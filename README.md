@@ -15,19 +15,21 @@ The original [native GGH target](GGH_ENDPOINT.txt), its exact proposition in [GG
 ## Main frontier — common theorem and two complementary outcomes
 
 The [main frontier theorem register](endpoints/MAIN_FRONTIER.txt) and
-[machine-readable M1–M7 index](endpoints/MAIN_FRONTIER.json) now define
+[machine-readable M1–M9 index](endpoints/MAIN_FRONTIER.json) now define
 the public structural package. **The common tree does not assume either
 conjectural outcome.**
 
-| Main edge | Structural theorem |
-| --- | --- |
-| M1 | `GGH_SURJECTIVE_REPRESENTATION` |
-| M2 | `GGH_REPRESENTATIONAL_FIDELITY` |
-| M3 | `GGH_LOCAL_FRECHET_LIE` |
-| M4 | `GGH_GLOBAL_HILBERT` |
-| M5 | `GGH_EHRENFEST_OBSTRUCTION` |
-| M6 | `GGH_NULL_FRONTIER_MEASURE` |
-| M7 | `GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY` |
+| Main edge | Statement | Role |
+| --- | --- | --- |
+| M1 | `GGH_SURJECTIVE_REPRESENTATION` | Common theorem |
+| M2 | `GGH_REPRESENTATIONAL_FIDELITY` | Common theorem |
+| M3 | `GGH_LOCAL_FRECHET_LIE` | Common theorem |
+| M4 | `GGH_GLOBAL_HILBERT` | Common theorem |
+| M5 | `GGH_EHRENFEST_OBSTRUCTION` | Common theorem |
+| M6 | `GGH_NULL_FRONTIER_MEASURE` | Common theorem |
+| M7 | `GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY` | Common theorem |
+| **M8** | `GGH_C` | **Constructive conjecture — open** |
+| **M9** | `GGH_O` | **Obstructive conjecture — open** |
 
 ```text
 C_INF_SIGMA_0 --> GGH quotient --> exact admitted NSE readout
@@ -38,13 +40,14 @@ C_INF_SIGMA_0 --> GGH quotient --> exact admitted NSE readout
                     |
           +---------+---------+
           |                   |
-       GGH_C               GGH_O
+       M8: GGH_C           M9: GGH_O
    Full exact admission   Nonempty accessible obstruction
    Finite flux via AB63   Infinite oriented Ehrenfest flux (necessary)
 ```
 
-The two branches are complementary under the native hypotheses, not two
-independent conjectures. AB63 is the principal quantitative constructive
+M8 and M9 are terminal alternative branches of M7. The common theorem
+is exactly M1–M7, independent of both conjectures. The two branches are
+complementary under the native hypotheses, not two independent conjectures. AB63 is the principal quantitative constructive
 condition. M6 is an independent measure theorem, mathematically
 A-Tierable at the abstract level after formal interface preparation;
 its native application remains under construction. Nullity of the

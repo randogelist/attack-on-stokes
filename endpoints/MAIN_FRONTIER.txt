@@ -1,14 +1,15 @@
-ATTACK ON STOKES | GGH MAIN FRONTIER | v1.0.0
+ATTACK ON STOKES | GGH MAIN FRONTIER | v1.1.0
 Date: 2026-12-01
 Tier: B-Tier theorem architecture
 Branch: main
 Macro goal: GGH_REGULAR_REPRESENTATION (unchanged)
 Common main endpoint: GGH_MAIN (proposed; no new Lean declaration)
-Ordered public main edges: M1, M2, M3, M4, M5, M6, M7.
+Ordered public Main entries: M1, M2, M3, M4, M5, M6, M7, M8, M9.
+Common theorem edges: M1--M7. Terminal conjectures: M8 and M9.
 Original M01--M07 implementation/module indices, R/E/P indices and
 AB01--AB64/AC01--AC07 dependency indices are retained exactly.
 One open coverage problem, two complementary conjectural outcomes:
-GGH_C (constructive) and GGH_O (obstructive).
+M8 GGH_C (constructive) and M9 GGH_O (obstructive).
 AB63 is the quantitative Ehrenfest/Osgood formulation of GGH_C.
 The common theorem does not require either conjectural outcome.
 
@@ -40,6 +41,8 @@ nonadmitted data; it is distinct from the total fallback Gamma_T.
   M5 intrinsic Ehrenfest obstruction theorem
   M6 measure-null accessible frontier theorem
   M7 constructive-obstructive duality
+  M8 GGH_C -- constructive conjecture (OPEN)
+  M9 GGH_O -- obstructive conjecture (OPEN)
 
 The common theorem GGH_MAIN is the conjunction of these seven
 structural statements for the calibrated contexts, not full coverage.
@@ -281,7 +284,7 @@ M7 all-context coverage plus native safe-data local smoothing/restart
 and gluing supplies the frozen root, not merely a modified equation.
 
 10. EVIDENCE AND ORDER
-The public M1--M7 order is newly designated. Existing source modules
+The public M1--M9 order is designated, with M1--M7 the common tree. Existing source modules
 M01--M07, all old indices, exact root and macro goal are unchanged.
 The latest supporting work pass is source bf74ecb0636edbbbac47e8626a85629649b7c3ab,
 Netcup run 46620944769: 15 modules, 44 individually
@@ -298,3 +301,14 @@ require a separately reviewed Netcup policy update. No compiler
 dispatch, Lean/Lake/kernel execution, provider-pin adoption, new
 hash computation, evidence promotion or production registration
 is part of this metadata update.
+
+11. M8 -- GGH_C (CONSTRUCTIVE CONJECTURE, OPEN)
+For every required native context, every smooth solenoidal datum has an exact GGH representative with ordinary NSE regularity through the chosen horizon. Equivalently D_T=S in each context. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under M1--M7 and native calibration; AB64 supplies the conditional closure. Globalization uses native uniqueness and applicable independent QFB tails.
+This is the terminal constructive outcome, not a premise of GGH_MAIN.
+
+12. M9 -- GGH_O (OBSTRUCTIVE CONJECTURE, OPEN)
+There exists a required native context with a nonempty accessible radial obstruction frontier. An actual endpoint would carry unbounded graph norms, q_W tending to zero, and infinite oriented Ehrenfest/Osgood flux, by M5; M6 supplies its null-frontier setting. This requires an actual nonadmitted datum, not mere failure of an upper estimate. Under M7 this outcome is the negation of M8.
+This is the terminal obstructive outcome, not a premise of GGH_MAIN.
+
+M8 and M9 are alternative successors of M7, not a chain M7->M8->M9.
+Neither conjectural outcome is established. The common theorem is M1--M7.

@@ -240,7 +240,19 @@
         "GGH_O"
       ],
       "coverage_problem_count": 1,
-      "principal_measure_endpoint": "M6_GGH_NULL_FRONTIER_MEASURE"
+      "principal_measure_endpoint": "M6_GGH_NULL_FRONTIER_MEASURE",
+      "terminal_conjectures": [
+        {
+          "index": "M8",
+          "name": "GGH_C",
+          "status": "OPEN"
+        },
+        {
+          "index": "M9",
+          "name": "GGH_O",
+          "status": "OPEN"
+        }
+      ]
     },
     "orthogonal_cut_extension": {
       "status": "MODULE_COMPILE_PASS_NOT_SEPARATELY_AXIOM_AUDITED",
@@ -288,40 +300,61 @@
         {
           "index": "M1",
           "name": "GGH_SURJECTIVE_REPRESENTATION",
-          "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN"
+          "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN",
+          "kind": "STRUCTURAL_THEOREM"
         },
         {
           "index": "M2",
           "name": "GGH_REPRESENTATIONAL_FIDELITY",
-          "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN"
+          "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN",
+          "kind": "STRUCTURAL_THEOREM"
         },
         {
           "index": "M3",
           "name": "GGH_LOCAL_FRECHET_LIE",
-          "status": "B_TIER_DERIVATION_NATIVE_COMPATIBILITY_OPEN"
+          "status": "B_TIER_DERIVATION_NATIVE_COMPATIBILITY_OPEN",
+          "kind": "STRUCTURAL_THEOREM"
         },
         {
           "index": "M4",
           "name": "GGH_GLOBAL_HILBERT",
-          "status": "NATIVE_FORMAL_REALIZATION_IN_PROGRESS"
+          "status": "NATIVE_FORMAL_REALIZATION_IN_PROGRESS",
+          "kind": "STRUCTURAL_THEOREM"
         },
         {
           "index": "M5",
           "name": "GGH_EHRENFEST_OBSTRUCTION",
-          "status": "B_TIER_EXACT_OPERATOR_DERIVATION_NATIVE_APPLICATION_OPEN"
+          "status": "B_TIER_EXACT_OPERATOR_DERIVATION_NATIVE_APPLICATION_OPEN",
+          "kind": "STRUCTURAL_THEOREM"
         },
         {
           "index": "M6",
           "name": "GGH_NULL_FRONTIER_MEASURE",
-          "status": "ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN"
+          "status": "ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN",
+          "kind": "STRUCTURAL_THEOREM"
         },
         {
           "index": "M7",
           "name": "GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY",
-          "status": "B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN"
+          "status": "B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN",
+          "kind": "STRUCTURAL_THEOREM"
+        },
+        {
+          "index": "M8",
+          "name": "GGH_C",
+          "kind": "CONJECTURE",
+          "status": "OPEN_CONSTRUCTIVE_CONJECTURE",
+          "terminal": true
+        },
+        {
+          "index": "M9",
+          "name": "GGH_O",
+          "kind": "CONJECTURE",
+          "status": "OPEN_OBSTRUCTIVE_CONJECTURE",
+          "terminal": true
         }
       ],
-      "main_edge_count": 7,
+      "main_edge_count": 9,
       "subedge_count": 23,
       "common_tree_coverage_conjecture_required": false,
       "primary_measure": "M6_GGH_NULL_FRONTIER_MEASURE",
@@ -337,7 +370,26 @@
       "whole_remainder_nullity": "OPEN",
       "full_native_common_tree_A_TIERABLE": false,
       "implementation_indices_preserved": true,
-      "new_lean_verified_endpoints": 0
+      "new_lean_verified_endpoints": 0,
+      "common_tree_edge_count": 7,
+      "main_edge_order": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8",
+        "M9"
+      ],
+      "terminal_conjecture_order": [
+        "M8",
+        "M9"
+      ],
+      "terminal_conjecture_count": 2,
+      "constructive_index": "M8",
+      "obstructive_index": "M9"
     }
   },
   "supporting_bridge": {

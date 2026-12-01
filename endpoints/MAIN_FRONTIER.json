@@ -1,10 +1,10 @@
 {
-  "schema": "ggh-main-frontier-v1",
+  "schema": "ggh-main-frontier-v2",
   "classification": "B_TIER_MAIN_ARCHITECTURE_NOT_LEAN_AUDIT_MANIFEST",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "supporting_root": "GGH",
   "main_endpoint": "GGH_MAIN",
-  "main_edge_count": 7,
+  "main_edge_count": 9,
   "main_edge_order": [
     "M1",
     "M2",
@@ -12,7 +12,9 @@
     "M4",
     "M5",
     "M6",
-    "M7"
+    "M7",
+    "M8",
+    "M9"
   ],
   "common_tree_requires_coverage_conjecture": false,
   "scope": "FIXED_NATIVE_CONTEXT_AND_HORIZON; GLOBAL_ADAPTER_SEPARATE",
@@ -64,7 +66,9 @@
         }
       ],
       "lean_declaration": null,
-      "verification": "NOT_RUN"
+      "verification": "NOT_RUN",
+      "kind": "STRUCTURAL_THEOREM",
+      "terminal": false
     },
     {
       "index": "M2",
@@ -99,7 +103,9 @@
         }
       ],
       "lean_declaration": null,
-      "verification": "NOT_RUN"
+      "verification": "NOT_RUN",
+      "kind": "STRUCTURAL_THEOREM",
+      "terminal": false
     },
     {
       "index": "M3",
@@ -143,7 +149,9 @@
         }
       ],
       "lean_declaration": null,
-      "verification": "NOT_RUN"
+      "verification": "NOT_RUN",
+      "kind": "STRUCTURAL_THEOREM",
+      "terminal": false
     },
     {
       "index": "M4",
@@ -202,7 +210,9 @@
         }
       ],
       "lean_declaration": null,
-      "verification": "NOT_RUN"
+      "verification": "NOT_RUN",
+      "kind": "STRUCTURAL_THEOREM",
+      "terminal": false
     },
     {
       "index": "M5",
@@ -258,7 +268,9 @@
         }
       ],
       "lean_declaration": null,
-      "verification": "NOT_RUN"
+      "verification": "NOT_RUN",
+      "kind": "STRUCTURAL_THEOREM",
+      "terminal": false
     },
     {
       "index": "M6",
@@ -308,7 +320,9 @@
         }
       ],
       "lean_declaration": null,
-      "verification": "NOT_RUN"
+      "verification": "NOT_RUN",
+      "kind": "STRUCTURAL_THEOREM",
+      "terminal": false
     },
     {
       "index": "M7",
@@ -365,7 +379,54 @@
         }
       ],
       "lean_declaration": null,
-      "verification": "NOT_RUN"
+      "verification": "NOT_RUN",
+      "kind": "STRUCTURAL_THEOREM",
+      "terminal": false
+    },
+    {
+      "index": "M8",
+      "name": "GGH_C",
+      "kind": "CONJECTURE",
+      "purpose": "Constructive terminal branch",
+      "statement": "For every required native context, every smooth solenoidal datum has an exact GGH representative with ordinary NSE regularity through the chosen horizon. Equivalently D_T=S in each context. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under M1--M7 and native calibration; AB64 supplies the conditional closure. Globalization uses native uniqueness and applicable independent QFB tails.",
+      "depends_on": [
+        "M7"
+      ],
+      "existing_support": [
+        "AB63",
+        "AB64"
+      ],
+      "status": "OPEN_CONSTRUCTIVE_CONJECTURE",
+      "subedges": [],
+      "lean_declaration": null,
+      "verification": "NOT_RUN",
+      "terminal": true,
+      "alternative_to": "M9",
+      "required_for_common_tree": false
+    },
+    {
+      "index": "M9",
+      "name": "GGH_O",
+      "kind": "CONJECTURE",
+      "purpose": "Obstructive terminal branch",
+      "statement": "There exists a required native context with a nonempty accessible radial obstruction frontier. An actual endpoint would carry unbounded graph norms, q_W tending to zero, and infinite oriented Ehrenfest/Osgood flux, by M5; M6 supplies its null-frontier setting. This requires an actual nonadmitted datum, not mere failure of an upper estimate. Under M7 this outcome is the negation of M8.",
+      "depends_on": [
+        "M7"
+      ],
+      "existing_support": [
+        "AB22",
+        "AB23",
+        "AB60",
+        "AB61",
+        "AB62"
+      ],
+      "status": "OPEN_OBSTRUCTIVE_CONJECTURE",
+      "subedges": [],
+      "lean_declaration": null,
+      "verification": "NOT_RUN",
+      "terminal": true,
+      "alternative_to": "M8",
+      "required_for_common_tree": false
     }
   ],
   "construction_order": [
@@ -383,15 +444,17 @@
       "name": "GGH_C",
       "statement": "Every required context has full exact-datum coverage; at each fixed context D_T=S.",
       "status": "OPEN",
-      "quantitative_route": "AB63_GGH_PRIME_OSGOOD_CONDITION"
+      "quantitative_route": "AB63_GGH_PRIME_OSGOOD_CONDITION",
+      "index": "M8"
     },
     "obstructive": {
       "name": "GGH_O",
       "statement": "At least one required calibrated context has a nonempty accessible radial obstruction frontier.",
       "status": "OPEN",
-      "necessary_condition": "Infinite oriented tower-renormalized Ehrenfest flux at a finite accessible endpoint."
+      "necessary_condition": "Infinite oriented tower-renormalized Ehrenfest flux at a finite accessible endpoint.",
+      "index": "M9"
     },
-    "relation": "GGH_C iff not GGH_O under native calibration; two complementary outcomes, not two independent assumptions",
+    "relation": "M8 (GGH_C) iff not M9 (GGH_O) under M7 and native calibration; terminal alternative outcomes, not sequential dependencies or two independent assumptions",
     "AB63": "OPEN_PRIMARY_CONJECTURE_EQUIVALENT_CONSTRUCTIVE_FORM_UNDER_NATIVE_INTERFACES",
     "AB64": "CONDITIONAL_CLOSURE_THEOREM",
     "density": "NOT_ESTABLISHED_WITHOUT_FURTHER_COVERAGE",
@@ -411,5 +474,20 @@
     "audited_endpoints": 44,
     "additional_compiled_theorem_bodies": 26,
     "new_verified_endpoints": 0
-  }
+  },
+  "common_tree_edge_count": 7,
+  "common_tree_edge_order": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7"
+  ],
+  "terminal_conjecture_order": [
+    "M8",
+    "M9"
+  ],
+  "terminal_conjecture_count": 2
 }

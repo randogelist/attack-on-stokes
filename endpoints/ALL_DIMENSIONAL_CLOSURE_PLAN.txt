@@ -291,3 +291,12 @@ The principal conjecture remains AB63, now expressed through
 the Ehrenfest observable. GGH_O is its complementary coverage
 outcome under the native equivalence, not a second premise.
 The next native batch remains WR05c.
+
+Terminal Main indexing (v1.1.0, 2026-12-01): M8 GGH_C (constructive
+conjecture) and M9 GGH_O (obstructive conjecture) are the last two public
+Main entries. M1--M7 remain the common theorem and are constructed
+independently of either conjecture. M8 and M9 both branch from M7;
+neither depends on the truth of the other. M8 iff not M9 under the
+native interfaces. The nine public indices consist of seven structural
+theorems and two complementary open conjectures (one coverage problem).
+No existing implementation module, bridge, goal or evidence changed.

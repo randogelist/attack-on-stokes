@@ -248,8 +248,9 @@ WR05b finite spectral Stokes calibration (AB01/AB04)
  Real Fourier mode algebra and finite sum differential, accumulated
  energy and forced mode construction. Not the infinite PDE theorem.
 
-MAIN FRONTIER AMENDMENT v1.0.0 (2026-12-01)
-Public theorem-tree namespace M1--M7 (not the frozen M01--M07 modules).
+MAIN FRONTIER AMENDMENT v1.1.0 (2026-12-01)
+Public Main namespace M1--M9 (not the frozen M01--M07 modules).
+Common theorem tree M1--M7; terminal conjectures M8/M9.
 Common theorem GGH_MAIN, with both conjectural outcomes outside the
 theorem's premises. See MAIN_FRONTIER.txt and MAIN_FRONTIER.json.
 M1 GGH_SURJECTIVE_REPRESENTATION | ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN
@@ -286,3 +287,15 @@ Conjectural branches GGH_C and GGH_O are complementary under M7;
 one open coverage problem, AB63 primary constructive estimate.
 M6 is the independent principal null-frontier measure theorem.
 No all-remainder nullity, density, full regularity or new verification claimed.
+
+M8 GGH_C | OPEN_CONSTRUCTIVE_CONJECTURE
+M9 GGH_O | OPEN_OBSTRUCTIVE_CONJECTURE
+
+Terminal Main indexing (v1.1.0, 2026-12-01): M8 GGH_C (constructive
+conjecture) and M9 GGH_O (obstructive conjecture) are the last two public
+Main entries. M1--M7 remain the common theorem and are constructed
+independently of either conjecture. M8 and M9 both branch from M7;
+neither depends on the truth of the other. M8 iff not M9 under the
+native interfaces. The nine public indices consist of seven structural
+theorems and two complementary open conjectures (one coverage problem).
+No existing implementation module, bridge, goal or evidence changed.
