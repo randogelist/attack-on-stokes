@@ -86,3 +86,15 @@ individually audited endpoints. See [exact evidence](evidence/netcup/46618951252
 The [native calibration register](endpoints/NATIVE_REFERENCE_CALIBRATION.txt)
 also records a finite-horizon inhomogeneous Stokes/Fourier analytical
 route for both domains. Its native formal realization and AB63 remain open.
+
+## Finite spectral Stokes calibration
+
+[Netcup run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769)
+at `bf74ecb0636edbbbac47e8626a85629649b7c3ab` passed all 15 modules and the unchanged 44 designated
+audits. Five additional theorem bodies compiled: the real spectral
+square completion, modal and finite-sum energy inequalities, accumulated
+inhomogeneous energy budget, and forced-mode construction from a
+specified primitive. There are now 26 additional compiled declarations,
+not 70 individually audited endpoints. See [evidence](evidence/netcup/46620944769.json).
+Native Fourier/Bochner completion, Stokes trace realization and AB63
+remain open; the root statement and compiler policy are unchanged.

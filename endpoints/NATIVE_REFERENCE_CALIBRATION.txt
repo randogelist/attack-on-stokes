@@ -294,3 +294,38 @@ These finite real-mode theorems use existing scalar calculus imports.
 The primitive construction for actual L2 forcing, infinite Hilbert
 completion, Fourier transforms, Sobolev products, Bochner traces,
 native nonlinear readout and AB63 remain open formal obligations.
+
+XI. WR05b work-pass result and remaining realization
+
+Netcup run 46620944769 at bf74ecb0636edbbbac47e8626a85629649b7c3ab
+rebuilt all 15 modules and passed the 44 designated axiom audits.
+The five added declarations in Spine/M06/ScalarDecay.lean compiled:
+  gghStokesMode_square
+  gghStokesMode_energy
+  GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL
+  GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET
+  GGH_STOKES_FORCED_MODE_CONSTRUCTION
+These are separately from the audited list, bringing the additional
+compiled theorem count to 26. The source and receipt were read back
+from the archive; no local Lean or hash computation was performed.
+The exact failed attempts and scope are retained in
+evidence/netcup/46620944769.json.
+
+The square-completion identity and finite sum differential are now
+formalized for real coefficient paths with their scalar Stokes
+equations. The accumulated budget requires differentiable primitives
+D'=Z, G'=F/nu and nonnegativity; it does not yet construct them from
+general Bochner L2 inputs. The forced-mode theorem constructs the
+coefficient from a supplied integrating-factor primitive P.
+It does not assert existence of P for arbitrary L2 forcing.
+
+WR05c: realize these primitives by interval integration for smooth
+forcing and an approximation/density argument for L2 forcing;
+prove the weighted coefficient sequence or Fourier-measure
+completion in both domains, including the native initial trace
+and graph isometry onto the initial/forcing Hilbert sum.
+Then supply actual Sobolev product and Leray calibration.
+The spectral estimates are independent of the number of modes,
+but finite-mode compilation is not the infinite-dimensional PDE
+realization. AB63 remains open. Use the fixed target QFB horizon
+only in a context with its separately justified tail.
