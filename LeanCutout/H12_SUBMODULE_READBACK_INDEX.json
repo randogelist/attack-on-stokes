@@ -10,9 +10,9 @@
   "summary": {
     "lane": "E02",
     "total_source_records": 46,
-    "readback_complete": 22,
-    "readback_remaining": 24,
-    "batch_count": 3,
+    "readback_complete": 29,
+    "readback_remaining": 17,
+    "batch_count": 4,
     "new_lean_verified": 0
   },
   "batch_registers": [
@@ -26,6 +26,12 @@
       "batches": [52],
       "source_record_count": 7,
       "record": "LeanCutout/H12_SUBMODULE_READBACKS_BATCH52.json",
+      "latest_registration_commit": "98fc194a83eb6da34c88215fee70191a61ea9b77"
+    },
+    {
+      "batches": [53],
+      "source_record_count": 7,
+      "record": "LeanCutout/H12_SUBMODULE_READBACKS_BATCH53.json",
       "registration_commit": null
     }
   ],

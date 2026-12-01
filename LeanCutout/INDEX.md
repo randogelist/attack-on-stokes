@@ -8,6 +8,7 @@
 - [H12 aggregate readback index](H12_SUBMODULE_READBACK_INDEX.json)
 - [H12 batches 50–51 register](H12_SUBMODULE_READBACKS.json)
 - [H12 batch 52 register](H12_SUBMODULE_READBACKS_BATCH52.json)
+- [H12 batch 53 register](H12_SUBMODULE_READBACKS_BATCH53.json)
 - [External pinned source snapshots](EXTERNAL_SOURCE_SNAPSHOTS.json)
 
 ## Source registers

@@ -2,21 +2,21 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_snapshot": "b6ef148e0dc8bfc0d845ba8b46df6f96f8696da7",
+  "consumer_input_snapshot": "98fc194a83eb6da34c88215fee70191a61ea9b77",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 52,
-  "latest_batch_name": "H12_COMPACTNESS_INVARIANCE_POSITIVE_TIME_READBACKS",
+  "latest_batch": 53,
+  "latest_batch_name": "H12_UNIFORM_LIMIT_AND_TRACE_READBACKS",
   "summary": {
     "directly_copied_source_files": 1045,
     "statically_closed_copied_source_files": 901,
     "copied_files_pending_transitive_closure": 144,
     "pinned_full_source_snapshots": 13,
     "batch49_openai_dependency_sources_completed": 10,
-    "h12_source_records_completed": 22,
+    "h12_source_records_completed": 29,
     "e02_source_records_total": 46,
-    "e02_source_records_remaining": 24,
-    "known_exact_submodule_paths_awaiting_per_source_readback": 56,
+    "e02_source_records_remaining": 17,
+    "known_exact_submodule_paths_awaiting_per_source_readback": 49,
     "external_dependency_imports_with_unknown_exact_pin": 3,
     "unresolved_endpoint_source_records": 2,
     "new_lean_verified": 0
@@ -38,19 +38,17 @@
     "name": "H12 / SingularClosure",
     "exact_revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
     "source_root": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
-    "readback_complete": 22,
-    "readback_remaining": 24,
+    "readback_complete": 29,
+    "readback_remaining": 17,
     "record": "LeanCutout/H12_SUBMODULE_READBACK_INDEX.json",
     "status": "IN_PROGRESS_EXACT_SUBMODULE_SOURCE_READBACK"
   },
   "next_priority_modules": [
-    "SingularClosure.CriticalLimitUniform",
-    "SingularClosure.CriticalQuantitative",
-    "SingularClosure.CriticalSmoothParseval",
-    "SingularClosure.CriticalTrace",
-    "SingularClosure.CriticalTraceFourier",
-    "SingularClosure.CriticalTraceTail",
-    "SingularClosure.SobolevTimeL2Compactness"
+    "SingularClosure.CriticalSerrinTime",
+    "SingularClosure.Ax6ExactBudget",
+    "SingularClosure.CriticalDissipation",
+    "SingularClosure.CriticalInitialEnergy",
+    "SingularClosure.CriticalInvariant"
   ],
   "queued_lanes": [
     {"id": "E03", "name": "FDSN-R3 historical", "source_records_to_read": 7},
@@ -63,7 +61,7 @@
     {"id": "C2", "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY", "status": "EXACT_REPOSITORY_REVISION_NOT_RECOVERED"}
   ],
   "policy": {
-    "next_action": "Continue E02 exact source readback through the uniform-limit and critical-trace cluster.",
+    "next_action": "Read back the five medium-impact E02 sources, then finish the twelve remaining exact submodule records.",
     "proof_boundary": "No extraction status implies Lean compilation, theorem audit, proof closure or binary publication.",
     "execution": "No local Lean, Lake or kernel audit."
   }

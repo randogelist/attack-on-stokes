@@ -1,4 +1,4 @@
-# Current extraction status — after Batch 52
+# Current extraction status — after Batch 53
 
 **Static source work only.** `!=!` means an exact source is available through a readback-matched direct copy or an exact pinned Git submodule with upstream source readback and a registered native path. It is not a Lean compilation or theorem proof.
 
@@ -11,9 +11,9 @@
 | Copied files with transitive closure still open | 144 |
 | Exact pinned full-source snapshots | 13 |
 | Batch 49 OpenAI dependency sources completed | 10 |
-| H12 E02 source records completed | 22/46 |
-| H12 E02 source records remaining | 24 |
-| Exact submodule paths still awaiting per-source readback across E02–E05 | 56 |
+| H12 E02 source records completed | 29/46 |
+| H12 E02 source records remaining | 17 |
+| Exact submodule paths still awaiting per-source readback across E02–E05 | 49 |
 | Unresolved endpoint source records | 2 |
 | New Lean verification | 0 |
 
@@ -23,27 +23,25 @@
 
 ## Active — E02 H12 / SingularClosure
 
-`!=!` Batches 50–52 registered **22 exact sources** at the `572fd9e…` Methboke snapshot. Batch 52 adds the compact-limit equation, coefficient compactness, invariant finite Fourier state, positive-time energy/seed, Sobolev coefficient calculus and countable compact extraction.
+`!=!` Batches 50–53 registered **29 exact sources** at the `572fd9e…` Methboke snapshot. Batch 53 adds uniform critical-limit convergence, quantitative limit bounds, smooth physical Parseval, finite-band trace infrastructure, cutoff-tail decay and strong time-L2 compactness.
 
-Progress: **22/46 read back; 24 remain.** See [`H12_SUBMODULE_READBACKS.md`](H12_SUBMODULE_READBACKS.md).
+Progress: **29/46 read back; 17 remain.** See [`H12_SUBMODULE_READBACKS.md`](H12_SUBMODULE_READBACKS.md).
 
 The next source-readback cluster is:
 
-1. `CriticalLimitUniform`.
-2. `CriticalQuantitative`.
-3. `CriticalSmoothParseval`.
-4. `CriticalTrace`.
-5. `CriticalTraceFourier`.
-6. `CriticalTraceTail`.
-7. `SobolevTimeL2Compactness`.
+1. `CriticalSerrinTime`.
+2. `Ax6ExactBudget`.
+3. `CriticalDissipation`.
+4. `CriticalInitialEnergy`.
+5. `CriticalInvariant`.
 
-The historical blocker counts overlap; source-readback progress must not be interpreted as an additive theorem-closure count.
+After that, twelve lower-impact exact-source records complete E02.
 
 ## Remaining lanes
 
 | Lane | Records | Condition |
 | --- | ---: | --- |
-| E02 — H12 / SingularClosure | 24 remaining | Exact `572fd9e` gitlink paths present |
+| E02 — H12 / SingularClosure | 17 remaining | Exact `572fd9e` gitlink paths present |
 | E03 — FDSN-R3 historical | 7 | Exact `572fd9e` gitlink paths present |
 | E04 — FDSN historical | 9 | Exact `87ab6b4` gitlink paths present |
 | E05 — FDSN / Ehrenfest primary | 16 | Exact `fb78468` gitlink paths present |
