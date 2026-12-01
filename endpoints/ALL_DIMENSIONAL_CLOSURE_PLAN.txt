@@ -278,25 +278,20 @@ The principal current conjecture is AB63. AB64 is the corresponding
 conditional theorem, with exact finite-horizon equivalence under
 native hypotheses. No proof evidence is promoted.
 
-8. MAIN FRONTIER PRESENTATION (2026-12-01)
-The public main assembly is now M1--M7 in MAIN_FRONTIER.txt/JSON,
-independent of the coverage outcome. AC01--AC07 and AB01--AB64
-remain the construction dependencies. M4 supplies the native
-prerequisites, M1--M3 assemble representation and tangent Lie
-structure, M5--M6 give the necessary obstruction identity and
-null accessible frontier without AB63, and M7 proves the
-constructive-obstructive equivalence. AC05 universal coverage is
-the constructive branch, not a condition of the common theorem.
-The principal conjecture remains AB63, now expressed through
-the Ehrenfest observable. GGH_O is its complementary coverage
-outcome under the native equivalence, not a second premise.
-The next native batch remains WR05c.
+8. MAIN FRONTIER PRESENTATION
+M4 supplies native prerequisites. M1--M3 assemble representation and
+tangent Lie structure. M5 is the independent null-frontier theorem;
+M6 proves the logical coverage duality. AC01--AC07 and AB01--AB64 remain
+the underlying construction indices; AC05 coverage is not assumed.
 
-Terminal Main indexing (v1.1.0, 2026-12-01): M8 GGH_C (constructive
-conjecture) and M9 GGH_O (obstructive conjecture) are the last two public
-Main entries. M1--M7 remain the common theorem and are constructed
-independently of either conjecture. M8 and M9 both branch from M7;
-neither depends on the truth of the other. M8 iff not M9 under the
-native interfaces. The nine public indices consist of seven structural
-theorems and two complementary open conjectures (one coverage problem).
-No existing implementation module, bridge, goal or evidence changed.
+MAIN FRONTIER v1.2.0 (2026-12-01), superseding public v1.1.0 numbering:
+M1--M4 unchanged. Former M5 Ehrenfest theorem moves to shared branch
+support EH (EH01--EH05, including the former M7.3 branch equivalence).
+Former M6 null-frontier measure is now M5, independent of EH/AB63.
+Former M7 logical duality is now M6. The common tree is M1--M6.
+The final two Main entries are M7 GGH_C and M8 GGH_O, complementary
+open conjectures with shared EH support; one coverage problem.
+Exact Ehrenfest identities remain theorem candidates, not conjectures.
+See MAIN_FRONTIER.txt/JSON for the current ordering and migration map.
+Implementation M01--M07, AB01--AB64, project goal and source-bound
+evidence remain unchanged. No new proof execution or promotion.

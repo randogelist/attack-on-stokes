@@ -248,11 +248,8 @@ WR05b finite spectral Stokes calibration (AB01/AB04)
  Real Fourier mode algebra and finite sum differential, accumulated
  energy and forced mode construction. Not the infinite PDE theorem.
 
-MAIN FRONTIER AMENDMENT v1.1.0 (2026-12-01)
-Public Main namespace M1--M9 (not the frozen M01--M07 modules).
-Common theorem tree M1--M7; terminal conjectures M8/M9.
-Common theorem GGH_MAIN, with both conjectural outcomes outside the
-theorem's premises. See MAIN_FRONTIER.txt and MAIN_FRONTIER.json.
+MAIN FRONTIER AMENDMENT v1.2.0 (2026-12-01)
+Public Main namespace M1--M8; common theorem tree M1--M6.
 M1 GGH_SURJECTIVE_REPRESENTATION | ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN
   M1.1 GGH_SMOOTH_READOUT_RESTRICTION
   M1.2 GGH_QUOTIENT_RETRACTION_SURJECTION
@@ -268,34 +265,33 @@ M4 GGH_GLOBAL_HILBERT | NATIVE_FORMAL_REALIZATION_IN_PROGRESS
   M4.2 GGH_NATIVE_DUHAMEL_RESPONSE
   M4.3 GGH_NATIVE_BOUNDED_LAYER_CONTINUATION
   M4.4 GGH_NATIVE_HORIZON_ADAPTER
-M5 GGH_EHRENFEST_OBSTRUCTION | B_TIER_EXACT_OPERATOR_DERIVATION_NATIVE_APPLICATION_OPEN
-  M5.1 GGH_NORMALIZED_EHRENFEST_GENERATOR
-  M5.2 GGH_EHRENFEST_EXPECTATION_IDENTITY
-  M5.3 GGH_ARITHMETIC_ESCAPE_EQUIVALENCE
-  M5.4 GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION
-M6 GGH_NULL_FRONTIER_MEASURE | ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN
-  M6.1 GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE
-  M6.2 GGH_ACCESSIBLE_ENDPOINTS_BOREL
-  M6.3 GGH_FINITE_SECTION_NULL_FRONTIER
-  M6.4 GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES
-M7 GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY | B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN
-  M7.1 GGH_MISSING_DATUM_FIRST_OBSTRUCTION
-  M7.2 GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE
-  M7.3 GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE
-  M7.4 GGH_GLOBAL_BRANCH_ASSEMBLY
-Conjectural branches GGH_C and GGH_O are complementary under M7;
-one open coverage problem, AB63 primary constructive estimate.
-M6 is the independent principal null-frontier measure theorem.
-No all-remainder nullity, density, full regularity or new verification claimed.
+M5 GGH_NULL_FRONTIER_MEASURE | ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN
+  M5.1 GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE
+  M5.2 GGH_ACCESSIBLE_ENDPOINTS_BOREL
+  M5.3 GGH_FINITE_SECTION_NULL_FRONTIER
+  M5.4 GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES
+M6 GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY | B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN
+  M6.1 GGH_MISSING_DATUM_FIRST_OBSTRUCTION
+  M6.2 GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE
+  M6.3 GGH_GLOBAL_BRANCH_ASSEMBLY
+Shared terminal-branch theorem support (not another Main edge):
+EH GGH_EHRENFEST_OBSTRUCTION | B_TIER_EXACT_OPERATOR_DERIVATION_NATIVE_APPLICATION_OPEN
+  EH01 GGH_NORMALIZED_EHRENFEST_GENERATOR
+  EH02 GGH_EHRENFEST_EXPECTATION_IDENTITY
+  EH03 GGH_ARITHMETIC_ESCAPE_EQUIVALENCE
+  EH04 GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION
+  EH05 GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE
+M7 GGH_C | OPEN_CONSTRUCTIVE_CONJECTURE
+M8 GGH_O | OPEN_OBSTRUCTIVE_CONJECTURE
 
-M8 GGH_C | OPEN_CONSTRUCTIVE_CONJECTURE
-M9 GGH_O | OPEN_OBSTRUCTIVE_CONJECTURE
-
-Terminal Main indexing (v1.1.0, 2026-12-01): M8 GGH_C (constructive
-conjecture) and M9 GGH_O (obstructive conjecture) are the last two public
-Main entries. M1--M7 remain the common theorem and are constructed
-independently of either conjecture. M8 and M9 both branch from M7;
-neither depends on the truth of the other. M8 iff not M9 under the
-native interfaces. The nine public indices consist of seven structural
-theorems and two complementary open conjectures (one coverage problem).
-No existing implementation module, bridge, goal or evidence changed.
+MAIN FRONTIER v1.2.0 (2026-12-01), superseding public v1.1.0 numbering:
+M1--M4 unchanged. Former M5 Ehrenfest theorem moves to shared branch
+support EH (EH01--EH05, including the former M7.3 branch equivalence).
+Former M6 null-frontier measure is now M5, independent of EH/AB63.
+Former M7 logical duality is now M6. The common tree is M1--M6.
+The final two Main entries are M7 GGH_C and M8 GGH_O, complementary
+open conjectures with shared EH support; one coverage problem.
+Exact Ehrenfest identities remain theorem candidates, not conjectures.
+See MAIN_FRONTIER.txt/JSON for the current ordering and migration map.
+Implementation M01--M07, AB01--AB64, project goal and source-bound
+evidence remain unchanged. No new proof execution or promotion.

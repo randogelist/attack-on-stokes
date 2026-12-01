@@ -1,10 +1,10 @@
 {
-  "schema": "ggh-main-frontier-v2",
+  "schema": "ggh-main-frontier-v3",
   "classification": "B_TIER_MAIN_ARCHITECTURE_NOT_LEAN_AUDIT_MANIFEST",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "supporting_root": "GGH",
   "main_endpoint": "GGH_MAIN",
-  "main_edge_count": 9,
+  "main_edge_count": 8,
   "main_edge_order": [
     "M1",
     "M2",
@@ -13,8 +13,7 @@
     "M5",
     "M6",
     "M7",
-    "M8",
-    "M9"
+    "M8"
   ],
   "common_tree_requires_coverage_conjecture": false,
   "scope": "FIXED_NATIVE_CONTEXT_AND_HORIZON; GLOBAL_ADAPTER_SEPARATE",
@@ -216,8 +215,219 @@
     },
     {
       "index": "M5",
+      "name": "GGH_NULL_FRONTIER_MEASURE",
+      "purpose": "Principal measure theorem independent of either conjectural outcome.",
+      "statement": "For an open D_T, set U_theta={tau:e^tau theta in D_T}. Its accessible endpoints F_theta are the finite endpoints of the countably many interval components of U_theta. Each F_theta is countable and log-amplitude null. F_acc={e^tau theta:tau in F_theta} has measurable finite-dimensional sections and Leb_V(V intersect F_acc)=0 for every finite-dimensional linear V of positive dimension. With M4 bounded-layer continuation, every such point is an exact-witness boundary not reachable by bounded admitted trajectory sequences. Nullity of the entire complement and density of D_T are not consequences.",
+      "depends_on": [
+        "M4"
+      ],
+      "existing_support": [
+        "AB22",
+        "AB23",
+        "AB60"
+      ],
+      "status": "ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN",
+      "subedges": [
+        {
+          "index": "M5.1",
+          "name": "GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE",
+          "statement": "Rational logarithmic amplitudes enumerate components of an open radial section.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M5.2",
+          "name": "GGH_ACCESSIBLE_ENDPOINTS_BOREL",
+          "statement": "On the open direction set for each rational anchor, left endpoints are upper semicontinuous and right endpoints lower semicontinuous; finite endpoint graphs are Borel.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M5.3",
+          "name": "GGH_FINITE_SECTION_NULL_FRONTIER",
+          "statement": "Polar integration in every finite-dimensional linear section yields nullity from countable radial sections.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M5.4",
+          "name": "GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES",
+          "statement": "Combine the measure theorem with M4 bounded-layer continuation: every admitted sequence tending to an accessible endpoint has unbounded graph norms tending to infinity. No Ehrenfest identity or obstruction existence is assumed.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        }
+      ],
+      "lean_declaration": null,
+      "verification": "NOT_RUN",
+      "kind": "STRUCTURAL_THEOREM",
+      "terminal": false
+    },
+    {
+      "index": "M6",
+      "name": "GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY",
+      "purpose": "Finish the common theorem independently of the truth value of either complementary conjectural outcome.",
+      "statement": "At each fixed calibrated horizon with small-data admission and an open D_T, define GGH_C := D_T=S (equivalently all exact readouts) and GGH_O := F_acc != empty. Then GGH_C iff not GGH_O: a missing datum gives a first radial endpoint from the small-data core; conversely any accessible endpoint is outside D_T. Full injectivity of the datum retraction is equivalent. Quantify all required native contexts/horizons for global coverage; use QFB prefix-tail only within its justified scope. No choice of branch is asserted.",
+      "depends_on": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "existing_support": [
+        "R10a",
+        "R13",
+        "AB12",
+        "AB14",
+        "AB15",
+        "AB19"
+      ],
+      "status": "B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN",
+      "subedges": [
+        {
+          "index": "M6.1",
+          "name": "GGH_MISSING_DATUM_FIRST_OBSTRUCTION",
+          "statement": "Every nonadmitted nonzero target has a first finite endpoint on the ray issuing from its small-data core.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M6.2",
+          "name": "GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE",
+          "statement": "Exact all-data representation iff no accessible radial endpoint iff full injectivity of the specified retraction.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M6.3",
+          "name": "GGH_GLOBAL_BRANCH_ASSEMBLY",
+          "statement": "All finite-horizon contexts imply compatible global strong trajectories by uniqueness, or use independently proved fixed-target QFB prefix/tail where applicable.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        }
+      ],
+      "lean_declaration": null,
+      "verification": "NOT_RUN",
+      "kind": "STRUCTURAL_THEOREM",
+      "terminal": false
+    },
+    {
+      "index": "M7",
+      "name": "GGH_C",
+      "kind": "CONJECTURE",
+      "purpose": "Constructive terminal branch",
+      "statement": "For every required native context, every smooth solenoidal datum has an exact GGH representative with ordinary NSE regularity through the chosen horizon. Equivalently D_T=S in each context. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under M1--M6, shared EH support and native calibration; AB64 supplies the conditional closure. Globalization uses native uniqueness and applicable independent QFB tails.",
+      "depends_on": [
+        "M6"
+      ],
+      "existing_support": [
+        "AB63",
+        "AB64"
+      ],
+      "status": "OPEN_CONSTRUCTIVE_CONJECTURE",
+      "subedges": [],
+      "lean_declaration": null,
+      "verification": "NOT_RUN",
+      "terminal": true,
+      "alternative_to": "M8",
+      "required_for_common_tree": false,
+      "shared_branch_support": [
+        "EH"
+      ]
+    },
+    {
+      "index": "M8",
+      "name": "GGH_O",
+      "kind": "CONJECTURE",
+      "purpose": "Obstructive terminal branch",
+      "statement": "There exists a required native context with a nonempty accessible radial obstruction frontier. An actual endpoint would carry unbounded graph norms by M4/M5, q_W tending to zero and infinite oriented Ehrenfest/Osgood flux by the shared EH support. M5 supplies its null-frontier setting. This requires an actual nonadmitted datum, not mere failure of an upper estimate. Under M6 this outcome is the negation of M7.",
+      "depends_on": [
+        "M6"
+      ],
+      "existing_support": [
+        "AB22",
+        "AB23",
+        "AB60",
+        "AB61",
+        "AB62"
+      ],
+      "status": "OPEN_OBSTRUCTIVE_CONJECTURE",
+      "subedges": [],
+      "lean_declaration": null,
+      "verification": "NOT_RUN",
+      "terminal": true,
+      "alternative_to": "M7",
+      "required_for_common_tree": false,
+      "shared_branch_support": [
+        "EH"
+      ]
+    }
+  ],
+  "construction_order": [
+    "M4",
+    "M1",
+    "M2",
+    "M3",
+    "M5",
+    "M6"
+  ],
+  "coverage_problem": {
+    "count": 1,
+    "constructive": {
+      "name": "GGH_C",
+      "statement": "Every required context has full exact-datum coverage; at each fixed context D_T=S.",
+      "status": "OPEN",
+      "quantitative_route": "AB63_GGH_PRIME_OSGOOD_CONDITION",
+      "index": "M7"
+    },
+    "obstructive": {
+      "name": "GGH_O",
+      "statement": "At least one required calibrated context has a nonempty accessible radial obstruction frontier.",
+      "status": "OPEN",
+      "necessary_condition": "Infinite oriented tower-renormalized Ehrenfest flux at a finite accessible endpoint.",
+      "index": "M8"
+    },
+    "relation": "M7 (GGH_C) iff not M8 (GGH_O) under M6 and native calibration; terminal alternative outcomes, not sequential dependencies or two independent assumptions",
+    "AB63": "OPEN_PRIMARY_CONJECTURE_EQUIVALENT_CONSTRUCTIVE_FORM_UNDER_NATIVE_INTERFACES",
+    "AB64": "CONDITIONAL_CLOSURE_THEOREM",
+    "density": "NOT_ESTABLISHED_WITHOUT_FURTHER_COVERAGE",
+    "whole_exceptional_set_nullity": "NOT_ESTABLISHED"
+  },
+  "qfb_policy": "FIXED_TARGET_HORIZON_WHERE_MATCHING_TAIL_VALID_OTHERWISE_ALL_FINITE_HORIZONS",
+  "formalization": {
+    "full_common_tree": "NOT_YET_A_TIERABLE_NATIVE_CALIBRATION_OPEN",
+    "native_next_batch": "WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE",
+    "provider_pin_adopted": false,
+    "production_registration": "NOT_ARMED",
+    "M5_abstract": "A_TIERABLE_MATHEMATICAL_CANDIDATE_EXACT_LEAN_INTERFACES_AND_DEPENDENCY_PLAN_PENDING",
+    "EH": "B_TIER_EXACT_OPERATOR_DERIVATION_SHARED_BRANCH_SUPPORT_NOT_COMPILED"
+  },
+  "evidence": {
+    "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+    "work_pass_run_id": 46620944769,
+    "audited_endpoints": 44,
+    "additional_compiled_theorem_bodies": 26,
+    "new_verified_endpoints": 0
+  },
+  "common_tree_edge_count": 6,
+  "common_tree_edge_order": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6"
+  ],
+  "terminal_conjecture_order": [
+    "M7",
+    "M8"
+  ],
+  "terminal_conjecture_count": 2,
+  "shared_branch_support": [
+    {
+      "index": "EH",
       "name": "GGH_EHRENFEST_OBSTRUCTION",
-      "purpose": "Construct the intrinsic operator commutator and characterize every accessible boundary by divergence of its normalized Ehrenfest flux.",
+      "purpose": "Exact Ehrenfest identities and conditional obstruction/closure implications shared by both terminal conjectures, outside the common Main tree. References to AB63 and AB64 are propositions and conditional implications, not assumptions of the identity.",
       "statement": "On an existing ray a_tau=e^tau theta in D_T, normalize psi=u/||u||_X, q=<psi,W psi> with W positive injective. Set G=R_u Q(u,-), S_G=(G+G*)/2, A_G=(G-G*)/2, P_psi=orthogonal rank-one projection, Acal=A_G+[S_G,P_psi]. Then psi'=Acal psi, Acal*=-Acal and q'=<psi,[W,Acal]psi>. At a right endpoint accessible from an admitted interval, bounded-layer continuation and weighted energy give ||u||->infinity, q->0 and signed renormalized flux integral of -<psi,[W,Acal]psi>/phi(q) diverges to +infinity. At left endpoints reverse orientation. This is necessary behavior of a hypothetical obstruction, not its existence.",
       "depends_on": [
         "M2",
@@ -234,260 +444,92 @@
         "AB59",
         "AB60",
         "AB61",
-        "AB62"
+        "AB62",
+        "AB63",
+        "AB64"
       ],
       "status": "B_TIER_EXACT_OPERATOR_DERIVATION_NATIVE_APPLICATION_OPEN",
       "subedges": [
         {
-          "index": "M5.1",
+          "index": "EH01",
           "name": "GGH_NORMALIZED_EHRENFEST_GENERATOR",
           "statement": "Derive normalized state equation and skew-adjoint lift, including commutator signs.",
           "lean_declaration": null,
           "verification": "NOT_RUN"
         },
         {
-          "index": "M5.2",
+          "index": "EH02",
           "name": "GGH_EHRENFEST_EXPECTATION_IDENTITY",
           "statement": "Differentiate bounded observable expectations; commutator plus symmetrized covariance.",
           "lean_declaration": null,
           "verification": "NOT_RUN"
         },
         {
-          "index": "M5.3",
+          "index": "EH03",
           "name": "GGH_ARITHMETIC_ESCAPE_EQUIVALENCE",
           "statement": "Weighted graph energy and nonzero trace yield q comparable to inverse graph norm squared near a nonzero ambient endpoint.",
           "lean_declaration": null,
           "verification": "NOT_RUN"
         },
         {
-          "index": "M5.4",
+          "index": "EH04",
           "name": "GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION",
           "statement": "Use divergent Osgood primitive at each accessible endpoint, with the path oriented toward it.",
           "lean_declaration": null,
           "verification": "NOT_RUN"
-        }
-      ],
-      "lean_declaration": null,
-      "verification": "NOT_RUN",
-      "kind": "STRUCTURAL_THEOREM",
-      "terminal": false
-    },
-    {
-      "index": "M6",
-      "name": "GGH_NULL_FRONTIER_MEASURE",
-      "purpose": "Principal measure theorem independent of either conjectural outcome.",
-      "statement": "For an open D_T, set U_theta={tau:e^tau theta in D_T}. Its accessible endpoints F_theta are the finite endpoints of the countably many interval components of U_theta. Each F_theta is countable and log-amplitude null. F_acc={e^tau theta:tau in F_theta} has measurable finite-dimensional sections and Leb_V(V intersect F_acc)=0 for every finite-dimensional linear V of positive dimension. With M5, every such point is an exact-witness boundary not reachable by bounded admitted trajectory sequences. Nullity of the entire complement and density of D_T are not consequences.",
-      "depends_on": [
-        "M4"
-      ],
-      "existing_support": [
-        "AB22",
-        "AB23",
-        "AB60"
-      ],
-      "status": "ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN",
-      "subedges": [
-        {
-          "index": "M6.1",
-          "name": "GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE",
-          "statement": "Rational logarithmic amplitudes enumerate components of an open radial section.",
-          "lean_declaration": null,
-          "verification": "NOT_RUN"
         },
         {
-          "index": "M6.2",
-          "name": "GGH_ACCESSIBLE_ENDPOINTS_BOREL",
-          "statement": "On the open direction set for each rational anchor, left endpoints are upper semicontinuous and right endpoints lower semicontinuous; finite endpoint graphs are Borel.",
-          "lean_declaration": null,
-          "verification": "NOT_RUN"
-        },
-        {
-          "index": "M6.3",
-          "name": "GGH_FINITE_SECTION_NULL_FRONTIER",
-          "statement": "Polar integration in every finite-dimensional linear section yields nullity from countable radial sections.",
-          "lean_declaration": null,
-          "verification": "NOT_RUN"
-        },
-        {
-          "index": "M6.4",
-          "name": "GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES",
-          "statement": "Combine the measure theorem with bounded-layer continuation and M5, without assuming that any obstruction exists.",
-          "additional_depends_on": [
-            "M5"
-          ],
-          "lean_declaration": null,
-          "verification": "NOT_RUN"
-        }
-      ],
-      "lean_declaration": null,
-      "verification": "NOT_RUN",
-      "kind": "STRUCTURAL_THEOREM",
-      "terminal": false
-    },
-    {
-      "index": "M7",
-      "name": "GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY",
-      "purpose": "Finish the common theorem independently of the truth value of either complementary conjectural outcome.",
-      "statement": "At each fixed calibrated horizon with small-data admission and an open D_T, define GGH_C := D_T=S (equivalently all exact readouts) and GGH_O := F_acc != empty. Then GGH_C iff not GGH_O: a missing datum gives a first radial endpoint from the small-data core; conversely any accessible endpoint is outside D_T. Full injectivity of the datum retraction is equivalent. Quantify all required native contexts/horizons for global coverage; use QFB prefix-tail only within its justified scope. No choice of branch is asserted.",
-      "depends_on": [
-        "M1",
-        "M2",
-        "M3",
-        "M4",
-        "M5",
-        "M6"
-      ],
-      "existing_support": [
-        "R10a",
-        "R13",
-        "AB12",
-        "AB14",
-        "AB15",
-        "AB19",
-        "AB63",
-        "AB64"
-      ],
-      "status": "B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN",
-      "subedges": [
-        {
-          "index": "M7.1",
-          "name": "GGH_MISSING_DATUM_FIRST_OBSTRUCTION",
-          "statement": "Every nonadmitted nonzero target has a first finite endpoint on the ray issuing from its small-data core.",
-          "lean_declaration": null,
-          "verification": "NOT_RUN"
-        },
-        {
-          "index": "M7.2",
-          "name": "GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE",
-          "statement": "Exact all-data representation iff no accessible radial endpoint iff full injectivity of the specified retraction.",
-          "lean_declaration": null,
-          "verification": "NOT_RUN"
-        },
-        {
-          "index": "M7.3",
+          "index": "EH05",
           "name": "GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE",
           "statement": "AB63 is exactly the locally bounded ambient majorant of the negative Ehrenfest flux. Under native continuation, it is equivalent as an existence statement to full finite-horizon coverage. AB63 is only a proposition here, never a premise of the common tree.",
           "lean_declaration": null,
           "verification": "NOT_RUN"
-        },
-        {
-          "index": "M7.4",
-          "name": "GGH_GLOBAL_BRANCH_ASSEMBLY",
-          "statement": "All finite-horizon contexts imply compatible global strong trajectories by uniqueness, or use independently proved fixed-target QFB prefix/tail where applicable.",
-          "lean_declaration": null,
-          "verification": "NOT_RUN"
         }
       ],
       "lean_declaration": null,
       "verification": "NOT_RUN",
-      "kind": "STRUCTURAL_THEOREM",
-      "terminal": false
-    },
-    {
-      "index": "M8",
-      "name": "GGH_C",
-      "kind": "CONJECTURE",
-      "purpose": "Constructive terminal branch",
-      "statement": "For every required native context, every smooth solenoidal datum has an exact GGH representative with ordinary NSE regularity through the chosen horizon. Equivalently D_T=S in each context. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under M1--M7 and native calibration; AB64 supplies the conditional closure. Globalization uses native uniqueness and applicable independent QFB tails.",
-      "depends_on": [
-        "M7"
-      ],
-      "existing_support": [
-        "AB63",
-        "AB64"
-      ],
-      "status": "OPEN_CONSTRUCTIVE_CONJECTURE",
-      "subedges": [],
-      "lean_declaration": null,
-      "verification": "NOT_RUN",
-      "terminal": true,
-      "alternative_to": "M9",
-      "required_for_common_tree": false
-    },
-    {
-      "index": "M9",
-      "name": "GGH_O",
-      "kind": "CONJECTURE",
-      "purpose": "Obstructive terminal branch",
-      "statement": "There exists a required native context with a nonempty accessible radial obstruction frontier. An actual endpoint would carry unbounded graph norms, q_W tending to zero, and infinite oriented Ehrenfest/Osgood flux, by M5; M6 supplies its null-frontier setting. This requires an actual nonadmitted datum, not mere failure of an upper estimate. Under M7 this outcome is the negation of M8.",
-      "depends_on": [
-        "M7"
-      ],
-      "existing_support": [
-        "AB22",
-        "AB23",
-        "AB60",
-        "AB61",
-        "AB62"
-      ],
-      "status": "OPEN_OBSTRUCTIVE_CONJECTURE",
-      "subedges": [],
-      "lean_declaration": null,
-      "verification": "NOT_RUN",
-      "terminal": true,
-      "alternative_to": "M8",
-      "required_for_common_tree": false
+      "kind": "SHARED_BRANCH_SUPPORT_THEOREM",
+      "terminal": false,
+      "required_for_common_tree": false,
+      "supports": [
+        "M7",
+        "M8"
+      ]
     }
   ],
-  "construction_order": [
-    "M4",
-    "M1",
-    "M2",
-    "M3",
-    "M5",
-    "M6",
-    "M7"
+  "shared_branch_support_order": [
+    "EH01",
+    "EH02",
+    "EH03",
+    "EH04",
+    "EH05"
   ],
-  "coverage_problem": {
-    "count": 1,
-    "constructive": {
-      "name": "GGH_C",
-      "statement": "Every required context has full exact-datum coverage; at each fixed context D_T=S.",
-      "status": "OPEN",
-      "quantitative_route": "AB63_GGH_PRIME_OSGOOD_CONDITION",
-      "index": "M8"
+  "index_migration": {
+    "from_schema": "ggh-main-frontier-v2",
+    "from_commit": "671fd4752d0a493271bb66de2a3266078eebd189",
+    "previous_public_indices": {
+      "M1": "M1",
+      "M2": "M2",
+      "M3": "M3",
+      "M4": "M4",
+      "M5": "EH",
+      "M6": "M5",
+      "M7": "M6",
+      "M8": "M7",
+      "M9": "M8",
+      "M5.1": "EH01",
+      "M5.2": "EH02",
+      "M5.3": "EH03",
+      "M5.4": "EH04",
+      "M7.3": "EH05",
+      "M6.1": "M5.1",
+      "M6.2": "M5.2",
+      "M6.3": "M5.3",
+      "M6.4": "M5.4",
+      "M7.1": "M6.1",
+      "M7.2": "M6.2",
+      "M7.4": "M6.3"
     },
-    "obstructive": {
-      "name": "GGH_O",
-      "statement": "At least one required calibrated context has a nonempty accessible radial obstruction frontier.",
-      "status": "OPEN",
-      "necessary_condition": "Infinite oriented tower-renormalized Ehrenfest flux at a finite accessible endpoint.",
-      "index": "M9"
-    },
-    "relation": "M8 (GGH_C) iff not M9 (GGH_O) under M7 and native calibration; terminal alternative outcomes, not sequential dependencies or two independent assumptions",
-    "AB63": "OPEN_PRIMARY_CONJECTURE_EQUIVALENT_CONSTRUCTIVE_FORM_UNDER_NATIVE_INTERFACES",
-    "AB64": "CONDITIONAL_CLOSURE_THEOREM",
-    "density": "NOT_ESTABLISHED_WITHOUT_FURTHER_COVERAGE",
-    "whole_exceptional_set_nullity": "NOT_ESTABLISHED"
-  },
-  "qfb_policy": "FIXED_TARGET_HORIZON_WHERE_MATCHING_TAIL_VALID_OTHERWISE_ALL_FINITE_HORIZONS",
-  "formalization": {
-    "M6_abstract": "A_TIERABLE_MATHEMATICAL_CANDIDATE_EXACT_LEAN_INTERFACES_AND_DEPENDENCY_PLAN_PENDING",
-    "full_common_tree": "NOT_YET_A_TIERABLE_NATIVE_CALIBRATION_OPEN",
-    "native_next_batch": "WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE",
-    "provider_pin_adopted": false,
-    "production_registration": "NOT_ARMED"
-  },
-  "evidence": {
-    "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
-    "work_pass_run_id": 46620944769,
-    "audited_endpoints": 44,
-    "additional_compiled_theorem_bodies": 26,
-    "new_verified_endpoints": 0
-  },
-  "common_tree_edge_count": 7,
-  "common_tree_edge_order": [
-    "M1",
-    "M2",
-    "M3",
-    "M4",
-    "M5",
-    "M6",
-    "M7"
-  ],
-  "terminal_conjecture_order": [
-    "M8",
-    "M9"
-  ],
-  "terminal_conjecture_count": 2
+    "implementation_indices_unchanged": true
+  }
 }

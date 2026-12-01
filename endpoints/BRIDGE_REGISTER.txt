@@ -345,22 +345,22 @@ Alternative open providers AB29/32/36/41/46/51/58 are optional,
 not cumulative closure assumptions. AB11 retained as the original
 action-bound formulation. See DIFFERENTIAL_CLOSURE.txt.
 
-MAIN FRONTIER COMMON TREE (2026-12-01)
-M1 GGH_SURJECTIVE_REPRESENTATION
+MAIN FRONTIER COMMON TREE v1.2.0 (2026-12-01)
+M1 GGH_SURJECTIVE_REPRESENTATION [ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN]
   Main dependencies: M4.
   Existing support: R01, R02, R03, R08a, R08b, R12, AB07, AB08, AB21.
   Given soundness and surjectivity of pi_T: W_T^infty -> D_T, its quotient readout pi_bar: W_T^infty/~ -> D_T is bijective. For a chosen regular seed a0, define P_T(a)=a on D_T and a0 otherwise. Gamma_T=pi_bar^{-1} o P_T is a total surjection onto the smooth-readout quotient; it need not preserve nonadmitted data or be continuous.
   M1.1 GGH_SMOOTH_READOUT_RESTRICTION: Restrict witnesses to smooth readouts, with actual regularity and matching trace.
   M1.2 GGH_QUOTIENT_RETRACTION_SURJECTION: Compose inverse bijective quotient readout with total regularity retraction, using a regular seed.
 
-M2 GGH_REPRESENTATIONAL_FIDELITY
+M2 GGH_REPRESENTATIONAL_FIDELITY [ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN]
   Main dependencies: M1.
   Existing support: R08c, R10a, R10b, R11, R13.
   pi_bar(Gamma_T(a))=a iff a in D_T. Restriction of Gamma_T to D_T is bijective onto the smooth-readout quotient; in particular injective. For a fixed total retraction, full injectivity is equivalent to D_T=S. No input-side a.e. exact admission or continuity of the fallback is inferred.
   M2.1 GGH_EXACT_ADMITTED_READOUT: Retract identity on D_T and prove the exact-fidelity equivalence.
   M2.2 GGH_ADMITTED_INJECTIVITY: Restriction to D_T is a bijection; global injectivity iff full coverage.
 
-M3 GGH_LOCAL_FRECHET_LIE
+M3 GGH_LOCAL_FRECHET_LIE [B_TIER_DERIVATION_NATIVE_COMPATIBILITY_OPEN]
   Main dependencies: M2, M4.
   Existing support: AB20, AB21, AB22, AB38, AB39, AB06.
   On the open finite-horizon admitted domain, the solution map U_T is a smooth Frechet chart with inverse trace in compatible safe Sobolev levels. J_a=D U_T(a)=R_u E and trace J_a=Id. On g_a=J_a(S) use its transported Frechet topology and [J_a h,J_a k]_a=J_a[h,k], where [h,k]=(h dot grad)k-(k dot grad)h. This is a fibrewise Lie algebra, with weak positive Hilbert metric g_a(h,k)=<J_a h,J_a k>_X. The whole domain is not claimed to be a Lie group or Lie algebra, nor is the bracket extended continuously to X.
@@ -368,7 +368,7 @@ M3 GGH_LOCAL_FRECHET_LIE
   M3.2 GGH_NATIVE_SMOOTH_ATLAS_RESPONSE: Compatible smooth-data solution maps and continuous tangent lifts on all safe Sobolev levels; prove trace inverse and Frechet smoothness.
   M3.3 GGH_TRANSPORTED_TANGENT_LIE_METRIC: Transport Lie bracket, Jacobi, adjoint representation and weak metric through the tangent isomorphism.
 
-M4 GGH_GLOBAL_HILBERT
+M4 GGH_GLOBAL_HILBERT [NATIVE_FORMAL_REALIZATION_IN_PROGRESS]
   Main dependencies: native starting construction.
   Existing support: AB01, AB02, AB03, AB04, AB05, AB06, AB07, AB08, AB09, AB10, AB12, AB13, AB14, AB15, AB19, AB22, AB30.
   Realize X_T as the complete Stokes graph Hilbert space, with trace and forcing coordinates, continuous symmetric bilinear Q, exact ordinary graph F(u)=u-Q(u,u)=Ea, and R_u=(DF(u))^{-1} via finite orthogonal causal cuts, uniformly bounded on graph-norm balls. Supply native strong readout, small-data admission, openness and bounded-layer closure. The word global refers to the Hilbert ambient geometry at fixed finite horizon, not all-data global NSE existence.
@@ -377,50 +377,51 @@ M4 GGH_GLOBAL_HILBERT
   M4.3 GGH_NATIVE_BOUNDED_LAYER_CONTINUATION: Small-data seed, finite-horizon regularity openness, uniform bounded-layer response and strong readout/closure.
   M4.4 GGH_NATIVE_HORIZON_ADAPTER: Compatible finite-horizon gluing or matching independently established QFB tail and overlap; native safe Sobolev restart.
 
-M5 GGH_EHRENFEST_OBSTRUCTION
-  Main dependencies: M2, M3, M4.
-  Existing support: AB22, AB23, AB35, AB38, AB39, AB53, AB59, AB60, AB61, AB62.
-  On an existing ray a_tau=e^tau theta in D_T, normalize psi=u/||u||_X, q=<psi,W psi> with W positive injective. Set G=R_u Q(u,-), S_G=(G+G*)/2, A_G=(G-G*)/2, P_psi=orthogonal rank-one projection, Acal=A_G+[S_G,P_psi]. Then psi'=Acal psi, Acal*=-Acal and q'=<psi,[W,Acal]psi>. At a right endpoint accessible from an admitted interval, bounded-layer continuation and weighted energy give ||u||->infinity, q->0 and signed renormalized flux integral of -<psi,[W,Acal]psi>/phi(q) diverges to +infinity. At left endpoints reverse orientation. This is necessary behavior of a hypothetical obstruction, not its existence.
-  M5.1 GGH_NORMALIZED_EHRENFEST_GENERATOR: Derive normalized state equation and skew-adjoint lift, including commutator signs.
-  M5.2 GGH_EHRENFEST_EXPECTATION_IDENTITY: Differentiate bounded observable expectations; commutator plus symmetrized covariance.
-  M5.3 GGH_ARITHMETIC_ESCAPE_EQUIVALENCE: Weighted graph energy and nonzero trace yield q comparable to inverse graph norm squared near a nonzero ambient endpoint.
-  M5.4 GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION: Use divergent Osgood primitive at each accessible endpoint, with the path oriented toward it.
-
-M6 GGH_NULL_FRONTIER_MEASURE
+M5 GGH_NULL_FRONTIER_MEASURE [ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN]
   Main dependencies: M4.
   Existing support: AB22, AB23, AB60.
-  For an open D_T, set U_theta={tau:e^tau theta in D_T}. Its accessible endpoints F_theta are the finite endpoints of the countably many interval components of U_theta. Each F_theta is countable and log-amplitude null. F_acc={e^tau theta:tau in F_theta} has measurable finite-dimensional sections and Leb_V(V intersect F_acc)=0 for every finite-dimensional linear V of positive dimension. With M5, every such point is an exact-witness boundary not reachable by bounded admitted trajectory sequences. Nullity of the entire complement and density of D_T are not consequences.
-  M6.1 GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE: Rational logarithmic amplitudes enumerate components of an open radial section.
-  M6.2 GGH_ACCESSIBLE_ENDPOINTS_BOREL: On the open direction set for each rational anchor, left endpoints are upper semicontinuous and right endpoints lower semicontinuous; finite endpoint graphs are Borel.
-  M6.3 GGH_FINITE_SECTION_NULL_FRONTIER: Polar integration in every finite-dimensional linear section yields nullity from countable radial sections.
-  M6.4 GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES: Combine the measure theorem with bounded-layer continuation and M5, without assuming that any obstruction exists.
+  For an open D_T, set U_theta={tau:e^tau theta in D_T}. Its accessible endpoints F_theta are the finite endpoints of the countably many interval components of U_theta. Each F_theta is countable and log-amplitude null. F_acc={e^tau theta:tau in F_theta} has measurable finite-dimensional sections and Leb_V(V intersect F_acc)=0 for every finite-dimensional linear V of positive dimension. With M4 bounded-layer continuation, every such point is an exact-witness boundary not reachable by bounded admitted trajectory sequences. Nullity of the entire complement and density of D_T are not consequences.
+  M5.1 GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE: Rational logarithmic amplitudes enumerate components of an open radial section.
+  M5.2 GGH_ACCESSIBLE_ENDPOINTS_BOREL: On the open direction set for each rational anchor, left endpoints are upper semicontinuous and right endpoints lower semicontinuous; finite endpoint graphs are Borel.
+  M5.3 GGH_FINITE_SECTION_NULL_FRONTIER: Polar integration in every finite-dimensional linear section yields nullity from countable radial sections.
+  M5.4 GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES: Combine the measure theorem with M4 bounded-layer continuation: every admitted sequence tending to an accessible endpoint has unbounded graph norms tending to infinity. No Ehrenfest identity or obstruction existence is assumed.
 
-M7 GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY
-  Main dependencies: M1, M2, M3, M4, M5, M6.
-  Existing support: R10a, R13, AB12, AB14, AB15, AB19, AB63, AB64.
+M6 GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY [B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN]
+  Main dependencies: M1, M2, M3, M4, M5.
+  Existing support: R10a, R13, AB12, AB14, AB15, AB19.
   At each fixed calibrated horizon with small-data admission and an open D_T, define GGH_C := D_T=S (equivalently all exact readouts) and GGH_O := F_acc != empty. Then GGH_C iff not GGH_O: a missing datum gives a first radial endpoint from the small-data core; conversely any accessible endpoint is outside D_T. Full injectivity of the datum retraction is equivalent. Quantify all required native contexts/horizons for global coverage; use QFB prefix-tail only within its justified scope. No choice of branch is asserted.
-  M7.1 GGH_MISSING_DATUM_FIRST_OBSTRUCTION: Every nonadmitted nonzero target has a first finite endpoint on the ray issuing from its small-data core.
-  M7.2 GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE: Exact all-data representation iff no accessible radial endpoint iff full injectivity of the specified retraction.
-  M7.3 GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE: AB63 is exactly the locally bounded ambient majorant of the negative Ehrenfest flux. Under native continuation, it is equivalent as an existence statement to full finite-horizon coverage. AB63 is only a proposition here, never a premise of the common tree.
-  M7.4 GGH_GLOBAL_BRANCH_ASSEMBLY: All finite-horizon contexts imply compatible global strong trajectories by uniqueness, or use independently proved fixed-target QFB prefix/tail where applicable.
-The M7 equivalence can be proved without AB63; references to AB63/AB64
-are branch statements/conditional implications, not assumptions of M7.
-Main frontier dependencies are distinct from source import indices.
-See MAIN_FRONTIER.txt for exact scope and proof outlines.
+  M6.1 GGH_MISSING_DATUM_FIRST_OBSTRUCTION: Every nonadmitted nonzero target has a first finite endpoint on the ray issuing from its small-data core.
+  M6.2 GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE: Exact all-data representation iff no accessible radial endpoint iff full injectivity of the specified retraction.
+  M6.3 GGH_GLOBAL_BRANCH_ASSEMBLY: All finite-horizon contexts imply compatible global strong trajectories by uniqueness, or use independently proved fixed-target QFB prefix/tail where applicable.
 
-M8 GGH_C [OPEN_CONSTRUCTIVE_CONJECTURE]
-  Main predecessor: M7. AB63/AB64 are the quantitative route.
-  For every required native context, every smooth solenoidal datum has an exact GGH representative with ordinary NSE regularity through the chosen horizon. Equivalently D_T=S in each context. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under M1--M7 and native calibration; AB64 supplies the conditional closure. Globalization uses native uniqueness and applicable independent QFB tails.
+EH GGH_EHRENFEST_OBSTRUCTION [B_TIER_EXACT_OPERATOR_DERIVATION_NATIVE_APPLICATION_OPEN]
+  Main dependencies: M2, M3, M4.
+  Existing support: AB22, AB23, AB35, AB38, AB39, AB53, AB59, AB60, AB61, AB62, AB63, AB64.
+  On an existing ray a_tau=e^tau theta in D_T, normalize psi=u/||u||_X, q=<psi,W psi> with W positive injective. Set G=R_u Q(u,-), S_G=(G+G*)/2, A_G=(G-G*)/2, P_psi=orthogonal rank-one projection, Acal=A_G+[S_G,P_psi]. Then psi'=Acal psi, Acal*=-Acal and q'=<psi,[W,Acal]psi>. At a right endpoint accessible from an admitted interval, bounded-layer continuation and weighted energy give ||u||->infinity, q->0 and signed renormalized flux integral of -<psi,[W,Acal]psi>/phi(q) diverges to +infinity. At left endpoints reverse orientation. This is necessary behavior of a hypothetical obstruction, not its existence.
+  EH01 GGH_NORMALIZED_EHRENFEST_GENERATOR: Derive normalized state equation and skew-adjoint lift, including commutator signs.
+  EH02 GGH_EHRENFEST_EXPECTATION_IDENTITY: Differentiate bounded observable expectations; commutator plus symmetrized covariance.
+  EH03 GGH_ARITHMETIC_ESCAPE_EQUIVALENCE: Weighted graph energy and nonzero trace yield q comparable to inverse graph norm squared near a nonzero ambient endpoint.
+  EH04 GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION: Use divergent Osgood primitive at each accessible endpoint, with the path oriented toward it.
+  EH05 GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE: AB63 is exactly the locally bounded ambient majorant of the negative Ehrenfest flux. Under native continuation, it is equivalent as an existence statement to full finite-horizon coverage. AB63 is only a proposition here, never a premise of the common tree.
 
-M9 GGH_O [OPEN_OBSTRUCTIVE_CONJECTURE]
-  Main predecessor: M7. M5/M6 give necessary obstruction properties.
-  There exists a required native context with a nonempty accessible radial obstruction frontier. An actual endpoint would carry unbounded graph norms, q_W tending to zero, and infinite oriented Ehrenfest/Osgood flux, by M5; M6 supplies its null-frontier setting. This requires an actual nonadmitted datum, not mere failure of an upper estimate. Under M7 this outcome is the negation of M8.
+M7 GGH_C [OPEN_CONSTRUCTIVE_CONJECTURE]
+  Main dependencies: M6.
+  Existing support: AB63, AB64.
+  For every required native context, every smooth solenoidal datum has an exact GGH representative with ordinary NSE regularity through the chosen horizon. Equivalently D_T=S in each context. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under M1--M6, shared EH support and native calibration; AB64 supplies the conditional closure. Globalization uses native uniqueness and applicable independent QFB tails.
 
-Terminal Main indexing (v1.1.0, 2026-12-01): M8 GGH_C (constructive
-conjecture) and M9 GGH_O (obstructive conjecture) are the last two public
-Main entries. M1--M7 remain the common theorem and are constructed
-independently of either conjecture. M8 and M9 both branch from M7;
-neither depends on the truth of the other. M8 iff not M9 under the
-native interfaces. The nine public indices consist of seven structural
-theorems and two complementary open conjectures (one coverage problem).
-No existing implementation module, bridge, goal or evidence changed.
+M8 GGH_O [OPEN_OBSTRUCTIVE_CONJECTURE]
+  Main dependencies: M6.
+  Existing support: AB22, AB23, AB60, AB61, AB62.
+  There exists a required native context with a nonempty accessible radial obstruction frontier. An actual endpoint would carry unbounded graph norms by M4/M5, q_W tending to zero and infinite oriented Ehrenfest/Osgood flux by the shared EH support. M5 supplies its null-frontier setting. This requires an actual nonadmitted datum, not mere failure of an upper estimate. Under M6 this outcome is the negation of M7.
+
+MAIN FRONTIER v1.2.0 (2026-12-01), superseding public v1.1.0 numbering:
+M1--M4 unchanged. Former M5 Ehrenfest theorem moves to shared branch
+support EH (EH01--EH05, including the former M7.3 branch equivalence).
+Former M6 null-frontier measure is now M5, independent of EH/AB63.
+Former M7 logical duality is now M6. The common tree is M1--M6.
+The final two Main entries are M7 GGH_C and M8 GGH_O, complementary
+open conjectures with shared EH support; one coverage problem.
+Exact Ehrenfest identities remain theorem candidates, not conjectures.
+See MAIN_FRONTIER.txt/JSON for the current ordering and migration map.
+Implementation M01--M07, AB01--AB64, project goal and source-bound
+evidence remain unchanged. No new proof execution or promotion.

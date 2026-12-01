@@ -155,31 +155,20 @@ Netcup compilation and axiom evidence; the prior 31-endpoint receipt
 remains scoped to its exact historical source. R09 is a proposition,
 not a new axiom or a proved declaration. R04/R05 remain open.
 
-7. MAIN FRONTIER STRUCTURAL ASSEMBLY (user-directed 2026-12-01)
-
+7. MAIN FRONTIER STRUCTURAL ASSEMBLY (user-directed)
 The macro goal remains GGH_REGULAR_REPRESENTATION.
-The ordered public M1--M7 common theorem tree is specified in
-endpoints/MAIN_FRONTIER.txt and endpoints/MAIN_FRONTIER.json.
-It merges total surjective smooth-readout quotient representation,
-exact fidelity on admitted data, local Frechet Lie tangent algebra,
-global ambient Hilbert geometry, Ehrenfest obstruction identity,
-the independent accessible-frontier null-measure theorem, and
-constructive-obstructive duality. The regular readout guarantee
-does not extend to nonadmitted original inputs via fallback.
-The M1--M7 common theorem assumes neither conjectural outcome.
-One coverage problem has complementary branches GGH_C (full exact
-admission) and GGH_O (nonempty accessible obstruction). AB63 is the
-preferred quantitative constructive condition expressed in Ehrenfest
-form; M5 is the necessary infinite-flux obstruction theorem.
-M6 concerns accessible endpoints only, not the entire remainder.
-The frozen implementation M01--M07, AB01--AB64 and exact native
-root are preserved. No new proof or evidence promotion.
+The common theorem GGH_MAIN is public M1--M6: surjective representation,
+exact fidelity, local Frechet Lie algebra, ambient Hilbert geometry,
+null accessible frontier, and constructive-obstructive duality.
 
-Terminal Main indexing (v1.1.0, 2026-12-01): M8 GGH_C (constructive
-conjecture) and M9 GGH_O (obstructive conjecture) are the last two public
-Main entries. M1--M7 remain the common theorem and are constructed
-independently of either conjecture. M8 and M9 both branch from M7;
-neither depends on the truth of the other. M8 iff not M9 under the
-native interfaces. The nine public indices consist of seven structural
-theorems and two complementary open conjectures (one coverage problem).
-No existing implementation module, bridge, goal or evidence changed.
+MAIN FRONTIER v1.2.0 (2026-12-01), superseding public v1.1.0 numbering:
+M1--M4 unchanged. Former M5 Ehrenfest theorem moves to shared branch
+support EH (EH01--EH05, including the former M7.3 branch equivalence).
+Former M6 null-frontier measure is now M5, independent of EH/AB63.
+Former M7 logical duality is now M6. The common tree is M1--M6.
+The final two Main entries are M7 GGH_C and M8 GGH_O, complementary
+open conjectures with shared EH support; one coverage problem.
+Exact Ehrenfest identities remain theorem candidates, not conjectures.
+See MAIN_FRONTIER.txt/JSON for the current ordering and migration map.
+Implementation M01--M07, AB01--AB64, project goal and source-bound
+evidence remain unchanged. No new proof execution or promotion.

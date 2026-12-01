@@ -15,54 +15,56 @@ The original [native GGH target](GGH_ENDPOINT.txt), its exact proposition in [GG
 ## Main frontier — common theorem and two complementary outcomes
 
 The [main frontier theorem register](endpoints/MAIN_FRONTIER.txt) and
-[machine-readable M1–M9 index](endpoints/MAIN_FRONTIER.json) now define
-the public structural package. **The common tree does not assume either
-conjectural outcome.**
+[machine-readable M1–M8 index](endpoints/MAIN_FRONTIER.json) define the
+public package. **M1–M6 form the independent common theorem tree.**
 
-| Main edge | Statement | Role |
+| Main | Statement | Role |
 | --- | --- | --- |
-| M1 | `GGH_SURJECTIVE_REPRESENTATION` | Common theorem |
-| M2 | `GGH_REPRESENTATIONAL_FIDELITY` | Common theorem |
-| M3 | `GGH_LOCAL_FRECHET_LIE` | Common theorem |
-| M4 | `GGH_GLOBAL_HILBERT` | Common theorem |
-| M5 | `GGH_EHRENFEST_OBSTRUCTION` | Common theorem |
-| M6 | `GGH_NULL_FRONTIER_MEASURE` | Common theorem |
-| M7 | `GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY` | Common theorem |
-| **M8** | `GGH_C` | **Constructive conjecture — open** |
-| **M9** | `GGH_O` | **Obstructive conjecture — open** |
+| M1 | `GGH_SURJECTIVE_REPRESENTATION` | Common theorem target |
+| M2 | `GGH_REPRESENTATIONAL_FIDELITY` | Common theorem target |
+| M3 | `GGH_LOCAL_FRECHET_LIE` | Common theorem target |
+| M4 | `GGH_GLOBAL_HILBERT` | Common theorem target |
+| M5 | `GGH_NULL_FRONTIER_MEASURE` | Common theorem target |
+| M6 | `GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY` | Common theorem target |
+| **M7** | `GGH_C` | Constructive conjecture — open |
+| **M8** | `GGH_O` | Obstructive conjecture — open |
 
 ```text
 C_INF_SIGMA_0 --> GGH quotient --> exact admitted NSE readout
         M1-M4: representation, fidelity, local Lie, ambient Hilbert
-        M5: intrinsic Ehrenfest obstruction
-        M6: nullity of accessible radial endpoints in every finite linear section
-        M7: constructive-obstructive duality
+        M5: nullity of accessible radial endpoints in every finite linear section
+        M6: constructive-obstructive duality
+                    |
+          Shared branch support EH
+          Exact Ehrenfest/commutator and Osgood identities
                     |
           +---------+---------+
           |                   |
-       M8: GGH_C           M9: GGH_O
+       M7: GGH_C           M8: GGH_O
    Full exact admission   Nonempty accessible obstruction
    Finite flux via AB63   Infinite oriented Ehrenfest flux (necessary)
 ```
 
-M8 and M9 are terminal alternative branches of M7. The common theorem
-is exactly M1–M7, independent of both conjectures. The two branches are
-complementary under the native hypotheses, not two independent conjectures. AB63 is the principal quantitative constructive
-condition. M6 is an independent measure theorem, mathematically
-A-Tierable at the abstract level after formal interface preparation;
-its native application remains under construction. Nullity of the
-accessible frontier does not imply nullity of the whole complement
-or density of admitted data.
+The Ehrenfest obstruction theorem has moved into shared terminal-branch
+support EH01–EH05. Its identities remain theorem candidates, not additional
+conjectures. The independent M5 measure theorem and M6 logical duality
+do not require EH or AB63. The two terminal conjectures are complementary
+under the native hypotheses (one coverage problem).
+
+M5 is mathematically A-Tierable at the abstract measure-theoretic level
+after formal interface preparation; its native application remains under
+construction. Nullity of accessible endpoints does not imply nullity of
+the entire nonadmitted remainder or density of admitted data.
 
 The total representation may retract nonadmitted inputs to regular
-outputs; exact-datum fidelity is guaranteed only on the admitted
-domain. Global Hilbert refers to the complete ambient space at fixed
-horizon. Use fixed target QFB time wherever an independent matching
-tail applies; otherwise use all finite horizons. The original source
-module indices M01–M07, AB01–AB64, project goal and work-pass evidence
-remain intact. Latest supporting evidence is 44 designated audits
-and 26 additional compiled declarations, not new certification of
-M1–M7.
+outputs; exact-datum fidelity is guaranteed only on the admitted domain.
+Global Hilbert refers to the complete ambient space at fixed horizon.
+Use fixed target QFB time wherever an independent matching tail applies;
+otherwise use all finite horizons. The public index migration is recorded
+in MAIN_FRONTIER.json. Original implementation M01–M07, AB01–AB64,
+the project goal, and source-bound evidence remain unchanged: 44 designated
+audits and 26 additional compiled declarations, not new certification
+of the Main tree or EH.
 
 ## Supporting conditional spine
 

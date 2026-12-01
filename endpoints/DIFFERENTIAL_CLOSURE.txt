@@ -206,25 +206,21 @@ regularity, no final certification or production admission.
 No new Lean execution, CI dispatch, provider pin adoption, hash
 work, deployment or retirement authorized by this index amendment.
 
-10. EHRENFEST JUNCTION AND PUBLIC MAIN TREE (2026-12-01)
-The normalized Hilbert state psi=u/||u|| and effective skew-adjoint
-generator Acal=A_G+[S_G,P_psi] give q_W'=<psi,[W,Acal]psi>.
-See MAIN_FRONTIER.txt M5 for the exact response derivation and
-necessary infinite signed/positive flux toward accessible endpoints.
-AB63 is equivalent pointwise to the negative Ehrenfest expectation
-flux divided by phi(q_W) being bounded by a locally bounded ambient
-majorant. It remains OPEN. AB64 is the constructive conditional
-closure. GGH_C and GGH_O are complementary under M7; M1--M7 form a
-common structural theorem independent of either outcome. The M6
-null-frontier theorem uses only admission openness for its abstract
-measure claim; it establishes no whole-remainder nullity or density.
-No change to the AB01--AB64 index or source evidence.
+10. EHRENFEST JUNCTION AND PUBLIC MAIN TREE
+The normalized state psi=u/||u|| and effective skew-adjoint generator
+Acal=A_G+[S_G,P_psi] give q_W'=<psi,[W,Acal]psi>.
+The exact response derivation and necessary infinite oriented flux
+are shared branch support EH. AB63 is the equivalent open constructive
+Ehrenfest/Osgood domination condition; AB64 is the conditional closure.
 
-Terminal Main indexing (v1.1.0, 2026-12-01): M8 GGH_C (constructive
-conjecture) and M9 GGH_O (obstructive conjecture) are the last two public
-Main entries. M1--M7 remain the common theorem and are constructed
-independently of either conjecture. M8 and M9 both branch from M7;
-neither depends on the truth of the other. M8 iff not M9 under the
-native interfaces. The nine public indices consist of seven structural
-theorems and two complementary open conjectures (one coverage problem).
-No existing implementation module, bridge, goal or evidence changed.
+MAIN FRONTIER v1.2.0 (2026-12-01), superseding public v1.1.0 numbering:
+M1--M4 unchanged. Former M5 Ehrenfest theorem moves to shared branch
+support EH (EH01--EH05, including the former M7.3 branch equivalence).
+Former M6 null-frontier measure is now M5, independent of EH/AB63.
+Former M7 logical duality is now M6. The common tree is M1--M6.
+The final two Main entries are M7 GGH_C and M8 GGH_O, complementary
+open conjectures with shared EH support; one coverage problem.
+Exact Ehrenfest identities remain theorem candidates, not conjectures.
+See MAIN_FRONTIER.txt/JSON for the current ordering and migration map.
+Implementation M01--M07, AB01--AB64, project goal and source-bound
+evidence remain unchanged. No new proof execution or promotion.

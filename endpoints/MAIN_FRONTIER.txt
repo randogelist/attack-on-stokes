@@ -1,15 +1,16 @@
-ATTACK ON STOKES | GGH MAIN FRONTIER | v1.1.0
+ATTACK ON STOKES | GGH MAIN FRONTIER | v1.2.0
 Date: 2026-12-01
 Tier: B-Tier theorem architecture
 Branch: main
 Macro goal: GGH_REGULAR_REPRESENTATION (unchanged)
 Common main endpoint: GGH_MAIN (proposed; no new Lean declaration)
-Ordered public Main entries: M1, M2, M3, M4, M5, M6, M7, M8, M9.
-Common theorem edges: M1--M7. Terminal conjectures: M8 and M9.
+Ordered public Main entries: M1, M2, M3, M4, M5, M6, M7, M8.
+Common theorem edges: M1--M6. Terminal conjectures: M7 and M8.
+EH: shared Ehrenfest theorem support for the terminal branches, not a Main edge.
 Original M01--M07 implementation/module indices, R/E/P indices and
 AB01--AB64/AC01--AC07 dependency indices are retained exactly.
 One open coverage problem, two complementary conjectural outcomes:
-M8 GGH_C (constructive) and M9 GGH_O (obstructive).
+M7 GGH_C (constructive) and M8 GGH_O (obstructive).
 AB63 is the quantitative Ehrenfest/Osgood formulation of GGH_C.
 The common theorem does not require either conjectural outcome.
 
@@ -38,13 +39,13 @@ nonadmitted data; it is distinct from the total fallback Gamma_T.
   M2 exact-on-admission fidelity
   M3 locally inherited Frechet Lie tangent algebra
   M4 global ambient Hilbert structure and native continuation
-  M5 intrinsic Ehrenfest obstruction theorem
-  M6 measure-null accessible frontier theorem
-  M7 constructive-obstructive duality
-  M8 GGH_C -- constructive conjecture (OPEN)
-  M9 GGH_O -- obstructive conjecture (OPEN)
+  M5 measure-null accessible frontier theorem
+  M6 constructive-obstructive duality
+  M7 GGH_C -- constructive conjecture (OPEN)
+  M8 GGH_O -- obstructive conjecture (OPEN)
+The EH Ehrenfest theorem and five EH subedges support M7/M8 only.
 
-The common theorem GGH_MAIN is the conjunction of these seven
+The common theorem GGH_MAIN is the conjunction of these six
 structural statements for the calibrated contexts, not full coverage.
 The public story order is not the import dependency order: M4 supplies
 native prerequisites of M1--M3, M5 and M6. Build M4 first where needed.
@@ -116,7 +117,128 @@ are supporting pieces, not the completed native PDE realization.
 Global Hilbert refers to the ambient trajectory space for each fixed T.
 The regular manifold and quotient need not be Hilbert vector spaces.
 
-6. M5 -- GGH_EHRENFEST_OBSTRUCTION
+6. M5 -- GGH_NULL_FRONTIER_MEASURE (PRINCIPAL INDEPENDENT THEOREM)
+For each direction theta with ||theta||_Hc=1, put
+  U_theta={tau in R : e^tau theta in D_T}.
+Finite-horizon openness implies U_theta is open. It is a disjoint
+union of at most countably many open interval components, each
+containing a rational anchor. Define F_theta as the union of their
+finite left and right endpoints. Thus F_theta is countable and
+Leb_R(F_theta)=0. In amplitude lambda=e^tau, the measure is
+d lambda/lambda (logarithmic Haar measure); each radial frontier is
+null. Let F_acc={e^tau theta:tau in F_theta}. The zero datum is
+excluded and is already admitted.
+
+Measurability and finite-section proof:
+For a finite-dimensional linear V of positive dimension choose the
+unit sphere Sigma_V of the restricted Hilbert norm. The set
+  U={(theta,tau):theta in Sigma_V, e^tau theta in D_T}
+is open in Sigma_V x R. For each rational anchor r, the direction
+domain U_r={theta:(theta,r) in U} is open. On U_r let alpha_r,beta_r
+be the extended-real endpoints of the component containing r.
+The condition beta_r>t for t>=r is equivalent to the compact
+segment [r,t] being inside U_theta (openness also extends beyond t).
+For t<r it holds automatically. Compactness of that segment gives
+an open condition in theta. Thus beta_r is lower semicontinuous.
+Similarly alpha_r is upper semicontinuous using [t,r].
+Their finite-value graphs are Borel in the product; their countable
+union is the set of all accessible endpoints. The log-polar map
+(theta,tau)->e^tau theta is a homeomorphism onto V minus zero.
+Consequently V intersect F_acc is Borel. Polar integration gives
+  Leb_V(V intersect F_acc)
+    = integral_(Sigma_V) integral_0^infty
+        1_(F_acc)(lambda theta) lambda^(dim V-1) d lambda d sigma(theta)
+    = 0.
+The induced Euclidean measure on V can use the Hc inner product;
+any other Lebesgue normalization has the same null sets. The
+dimension-one sphere uses the corresponding two directions.
+No infinite-dimensional Lebesgue measure is invoked.
+
+Combined with M4 bounded-layer continuation:
+  for every positive finite-dimensional linear V,
+    Leb_V(V intersect F_acc)=0;
+  a_* in F_acc implies all admitted sequences tending to a_*
+    in the chosen smooth topology have ||u||_X -> infinity.
+This identifies a potentially existing measure-null frontier that
+cannot be captured by bounded exact GGH witnesses. The measure
+proof requires openness only, not AB63, an actual singular datum,
+or the existence of a globally continuous total retraction.
+M5 abstract measure theorem is a mathematically A-Tierable candidate;
+exact Lean interfaces/dependencies still need locking and no
+formal submission or audit has been made. Native application and
+the blow-up addendum require the indicated M4 calibration.
+
+LIMIT: F_acc is the set of accessible radial interval endpoints,
+not necessarily the full topological boundary or the entire
+nonadmitted remainder S\D_T. Countability along rays is not a
+claim that the complement of D_T is countable or null. No density,
+input-side a.e. exact admission, or emptiness of the remainder
+follows from M5. All such claims require additional coverage work.
+
+7. M6 -- GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY
+For a fixed context define complementary statements:
+  GGH_C(context) : D_T=S (all smooth data have exact GGH witnesses).
+  GGH_O(context) : exists a_* in F_acc.
+By small-data admission, every ray has an initial admitted interval.
+If A is not admitted, its ray has a finite first endpoint at or
+before A's amplitude. Hence GGH_O. Conversely every accessible
+endpoint is outside D_T by openness. Therefore
+  GGH_C(context) iff not GGH_O(context).
+Full injectivity of the fixed retraction is equivalent to GGH_C.
+This equivalence is a theorem under the native hypotheses even
+without determining which branch holds. At all-context scope use
+  GGH_C := forall required contexts, GGH_C(context)
+  GGH_O := exists required context, GGH_O(context).
+These are logical complements in classical logic. Neither a
+hypothetical obstruction nor a singular solution has been asserted.
+
+The common theorem tree GGH_MAIN is M1--M6. The constructive and
+obstructive alternatives M7/M8 are not premises. Neither the EH
+observable nor its estimates are required for M5 or the logical
+duality M6. Full admission would imply density and no remainder;
+the obstructive outcome would identify a genuine failure of coverage.
+The whole remainder is not known to be null, even in that outcome.
+Guaranteed regularity applies to exact admitted readouts only.
+
+8. QFB AND GLOBALIZATION
+In the selected periodic 3D convention
+  T_Q(A,nu)=||A||_2^4/(4 pi^2 nu^5) = 2 tau_Q(A,nu).
+Where a matching independently established QFB tail and overlap
+apply, fix the TARGET datum's QFB horizon throughout the admissibility
+path. Use a longer fixed horizon if required by the verified tail.
+Do not differentiate a moving horizon as if it were fixed.
+The zero datum is separate. For contexts without a justified tail,
+use all finite horizons and glue by native uniqueness. A countable
+union of fixed integer-horizon accessible frontiers is still null in
+each finite-dimensional section; do not identify it with the entire
+global nonregular set or assert global openness from finite-horizon
+openness. The log-amplitude parameter is not physical time.
+M7 (constructive branch) all-context coverage plus native safe-data local smoothing/restart
+and gluing supplies the frozen root, not merely a modified equation.
+
+9. EVIDENCE AND ORDER
+The public M1--M8 order is designated, with M1--M6 the common tree. Existing source modules
+M01--M07, all old indices, exact root and macro goal are unchanged.
+The latest supporting work pass is source bf74ecb0636edbbbac47e8626a85629649b7c3ab,
+Netcup run 46620944769: 15 modules, 44 individually
+designated audits and 26 additional compiled theorem bodies. None of
+the new M1--M8 and EH research index records is itself a new compiled
+or audited declaration. Abstract R-series components retain their
+source-bound work-pass status. The native common tree is not yet a
+completed A-Tierable submission. Next routine construction remains
+WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE.
+M5 may be prepared separately as an exact abstract measure theorem
+without AB63 or EH. EH identities remain theorem candidates in the
+terminal-branch support, not assumptions of the common tree. New imports and designated audit endpoints
+require a separately reviewed Netcup policy update. No compiler
+dispatch, Lean/Lake/kernel execution, provider-pin adoption, new
+hash computation, evidence promotion or production registration
+is part of this metadata update.
+
+10. EH -- GGH_EHRENFEST_OBSTRUCTION (SHARED TERMINAL BRANCH SUPPORT)
+The former standalone public M5 is moved here. EH01--EH05 retain
+its exact identities and the Osgood branch equivalence. EH does not
+require either conjecture to be true and is not required for M1--M6.
 Fix a nonzero ray a_tau=e^tau theta and an existing regular interval.
 The response identities give r=Q(u,u) and u'=u+R_u r.
 With psi=u/||u||_X and G=R_u Q(u,-), use
@@ -160,87 +282,14 @@ reverse the parameter orientation (and the generator sign).
 This is an obstruction NECESSITY theorem, independent of AB63.
 It does not produce an actual obstruction or show all fluxes finite.
 
-7. M6 -- GGH_NULL_FRONTIER_MEASURE (PRINCIPAL INDEPENDENT THEOREM)
-For each direction theta with ||theta||_Hc=1, put
-  U_theta={tau in R : e^tau theta in D_T}.
-Finite-horizon openness implies U_theta is open. It is a disjoint
-union of at most countably many open interval components, each
-containing a rational anchor. Define F_theta as the union of their
-finite left and right endpoints. Thus F_theta is countable and
-Leb_R(F_theta)=0. In amplitude lambda=e^tau, the measure is
-d lambda/lambda (logarithmic Haar measure); each radial frontier is
-null. Let F_acc={e^tau theta:tau in F_theta}. The zero datum is
-excluded and is already admitted.
-
-Measurability and finite-section proof:
-For a finite-dimensional linear V of positive dimension choose the
-unit sphere Sigma_V of the restricted Hilbert norm. The set
-  U={(theta,tau):theta in Sigma_V, e^tau theta in D_T}
-is open in Sigma_V x R. For each rational anchor r, the direction
-domain U_r={theta:(theta,r) in U} is open. On U_r let alpha_r,beta_r
-be the extended-real endpoints of the component containing r.
-The condition beta_r>t for t>=r is equivalent to the compact
-segment [r,t] being inside U_theta (openness also extends beyond t).
-For t<r it holds automatically. Compactness of that segment gives
-an open condition in theta. Thus beta_r is lower semicontinuous.
-Similarly alpha_r is upper semicontinuous using [t,r].
-Their finite-value graphs are Borel in the product; their countable
-union is the set of all accessible endpoints. The log-polar map
-(theta,tau)->e^tau theta is a homeomorphism onto V minus zero.
-Consequently V intersect F_acc is Borel. Polar integration gives
-  Leb_V(V intersect F_acc)
-    = integral_(Sigma_V) integral_0^infty
-        1_(F_acc)(lambda theta) lambda^(dim V-1) d lambda d sigma(theta)
-    = 0.
-The induced Euclidean measure on V can use the Hc inner product;
-any other Lebesgue normalization has the same null sets. The
-dimension-one sphere uses the corresponding two directions.
-No infinite-dimensional Lebesgue measure is invoked.
-
-Combined with M5/M4:
-  for every positive finite-dimensional linear V,
-    Leb_V(V intersect F_acc)=0;
-  a_* in F_acc implies all admitted sequences tending to a_*
-    in the chosen smooth topology have ||u||_X -> infinity
-    and q_W -> 0.
-This identifies a potentially existing measure-null frontier that
-cannot be captured by bounded exact GGH witnesses. The measure
-proof requires openness only, not AB63, an actual singular datum,
-or the existence of a globally continuous total retraction.
-M6 abstract measure theorem is a mathematically A-Tierable candidate;
-exact Lean interfaces/dependencies still need locking and no
-formal submission or audit has been made. Native application and
-the blow-up addendum require the indicated M4/M5 calibrations.
-
-LIMIT: F_acc is the set of accessible radial interval endpoints,
-not necessarily the full topological boundary or the entire
-nonadmitted remainder S\D_T. Countability along rays is not a
-claim that the complement of D_T is countable or null. No density,
-input-side a.e. exact admission, or emptiness of the remainder
-follows from M6. All such claims require additional coverage work.
-
-8. M7 -- GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY
-For a fixed context define complementary statements:
-  GGH_C(context) : D_T=S (all smooth data have exact GGH witnesses).
-  GGH_O(context) : exists a_* in F_acc.
-By small-data admission, every ray has an initial admitted interval.
-If A is not admitted, its ray has a finite first endpoint at or
-before A's amplitude. Hence GGH_O. Conversely every accessible
-endpoint is outside D_T by openness. Therefore
-  GGH_C(context) iff not GGH_O(context).
-Full injectivity of the fixed retraction is equivalent to GGH_C.
-This equivalence is a theorem under the native hypotheses even
-without determining which branch holds. At all-context scope use
-  GGH_C := forall required contexts, GGH_C(context)
-  GGH_O := exists required context, GGH_O(context).
-These are logical complements in classical logic. Neither a
-hypothetical obstruction nor a singular solution has been asserted.
+11. M7 -- GGH_C (CONSTRUCTIVE CONJECTURE, OPEN)
+For every required native context, every smooth solenoidal datum has an exact GGH representative with ordinary NSE regularity through the chosen horizon. Equivalently D_T=S in each context. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under M1--M6, shared EH support and native calibration; AB64 supplies the conditional closure. Globalization uses native uniqueness and applicable independent QFB tails.
 
 Constructive quantitative route (AB63; OPEN):
   D_T^E(a)=[-<psi_a,[W,Acal_a]psi_a>]_+/phi(q_W(a)) <= K(a)
 for every nonzero admitted a, with finite K locally bounded on
 the entire nonzero ambient smooth space, including potential
-nonadmitted points. This is exactly AB63 by M5; it is not a
+nonadmitted points. This is exactly AB63 by EH; it is not a
 second independent conjecture. On each finite log-ray interval,
 the independent bound yields finite flux. On an interval of
 length log 2 the budget is at most sup K * log 2. AB64 then excludes
@@ -248,10 +297,13 @@ the first endpoint and gives full admission. Full coverage and
 local C^1 dependence conversely imply existence of a locally bounded
 majorant, not necessarily a constructive computable estimate.
 
+12. M8 -- GGH_O (OBSTRUCTIVE CONJECTURE, OPEN)
+There exists a required native context with a nonempty accessible radial obstruction frontier. An actual endpoint would carry unbounded graph norms by M4/M5, q_W tending to zero and infinite oriented Ehrenfest/Osgood flux by the shared EH support. M5 supplies its null-frontier setting. This requires an actual nonadmitted datum, not mere failure of an upper estimate. Under M6 this outcome is the negation of M7.
+
 Obstructive route (GGH_O; OPEN):
 Exhibit an ACTUAL nonempty accessible frontier in a required native
-context. By M5 it carries infinite oriented flux in a finite
-logarithmic parameter interval and by M6 belongs to the null
+context. By EH it carries infinite oriented flux in a finite
+logarithmic parameter interval and by M5 belongs to the null
 accessible frontier. Divergence of an unrelated estimate, or the
 failure of a proposed upper bound, is not a witness. A proof must
 give an actual nonadmitted datum/branch obstruction within the
@@ -259,56 +311,8 @@ original unforced PDE scope. Conditional infinite-flux necessity
 alone proves no nonempty obstruction. This is the negation of
 GGH_C, not an additional premise of the structural theorem.
 
-The common theorem tree is the proof of M1--M7 (including the
-duality as an equivalence), independent of either branch truth.
-Constructive success would imply density and no remainder.
-Obstructive success would identify a genuine failure of coverage.
-The whole remainder is not known to be null, even in the obstructive
-branch. Ordinary guaranteed regularity is only for exact admitted
-readouts, not all inputs of the fallback map.
-
-9. QFB AND GLOBALIZATION
-In the selected periodic 3D convention
-  T_Q(A,nu)=||A||_2^4/(4 pi^2 nu^5) = 2 tau_Q(A,nu).
-Where a matching independently established QFB tail and overlap
-apply, fix the TARGET datum's QFB horizon throughout the admissibility
-path. Use a longer fixed horizon if required by the verified tail.
-Do not differentiate a moving horizon as if it were fixed.
-The zero datum is separate. For contexts without a justified tail,
-use all finite horizons and glue by native uniqueness. A countable
-union of fixed integer-horizon accessible frontiers is still null in
-each finite-dimensional section; do not identify it with the entire
-global nonregular set or assert global openness from finite-horizon
-openness. The log-amplitude parameter is not physical time.
-M7 all-context coverage plus native safe-data local smoothing/restart
-and gluing supplies the frozen root, not merely a modified equation.
-
-10. EVIDENCE AND ORDER
-The public M1--M9 order is designated, with M1--M7 the common tree. Existing source modules
-M01--M07, all old indices, exact root and macro goal are unchanged.
-The latest supporting work pass is source bf74ecb0636edbbbac47e8626a85629649b7c3ab,
-Netcup run 46620944769: 15 modules, 44 individually
-designated audits and 26 additional compiled theorem bodies. None of
-the new M1--M7 main-tree/subedge records is itself a new compiled
-or audited declaration. Abstract R-series components retain their
-source-bound work-pass status. The native common tree is not yet a
-completed A-Tierable submission. Next routine construction remains
-WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE.
-M6 may be prepared separately as an exact abstract measure theorem
-without AB63; M5 abstract operator identities are another independent
-formalization route. New imports and designated audit endpoints
-require a separately reviewed Netcup policy update. No compiler
-dispatch, Lean/Lake/kernel execution, provider-pin adoption, new
-hash computation, evidence promotion or production registration
-is part of this metadata update.
-
-11. M8 -- GGH_C (CONSTRUCTIVE CONJECTURE, OPEN)
-For every required native context, every smooth solenoidal datum has an exact GGH representative with ordinary NSE regularity through the chosen horizon. Equivalently D_T=S in each context. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under M1--M7 and native calibration; AB64 supplies the conditional closure. Globalization uses native uniqueness and applicable independent QFB tails.
-This is the terminal constructive outcome, not a premise of GGH_MAIN.
-
-12. M9 -- GGH_O (OBSTRUCTIVE CONJECTURE, OPEN)
-There exists a required native context with a nonempty accessible radial obstruction frontier. An actual endpoint would carry unbounded graph norms, q_W tending to zero, and infinite oriented Ehrenfest/Osgood flux, by M5; M6 supplies its null-frontier setting. This requires an actual nonadmitted datum, not mere failure of an upper estimate. Under M7 this outcome is the negation of M8.
-This is the terminal obstructive outcome, not a premise of GGH_MAIN.
-
-M8 and M9 are alternative successors of M7, not a chain M7->M8->M9.
-Neither conjectural outcome is established. The common theorem is M1--M7.
+M7 and M8 are alternative successors of M6 with shared EH support.
+Neither conjectural outcome is established. The common theorem is M1--M6.
+The public index migration from v1.1.0 is recorded in MAIN_FRONTIER.json.
+No existing audited declaration, implementation module, or AB index
+has been renamed or promoted by this presentation change.
