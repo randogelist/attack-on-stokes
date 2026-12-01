@@ -265,7 +265,7 @@ theorem GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET
         rw [← Real.exp_zero]
         apply Real.exp_le_exp.mpr
         exact mul_nonpos_of_nonpos_of_nonneg (by linarith) ht'.1
-      have ha := mul_le_mul_of_nonneg_left hinside (Real.exp_pos _).le
+      have ha := mul_le_mul_of_nonneg_left hinside (Real.exp_pos (-(2*nu)*t)).le
       have hb := mul_le_mul_of_nonneg_right hfactor hp
       linarith only [ha, hb]
   intro t ht
