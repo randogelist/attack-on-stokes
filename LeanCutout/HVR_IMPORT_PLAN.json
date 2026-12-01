@@ -1,0 +1,581 @@
+{
+  "schema": "GGH_HVR_IMPORT_PLAN_V1",
+  "classification": "STATIC_SOURCE_GRAPH_NOT_PROOF_OR_ACTIVE_BUILD",
+  "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+  "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+  "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+  "base_consumer_commit": "b47e925dcf25598c1b6f23bd976de5f9e08f8db9",
+  "batch": 33,
+  "roots": [
+    "Derivations.BKQR.DefectGramSquare",
+    "RH_HilbertLimit.TwoRoutes.HausdorffMeasure",
+    "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
+    "RH_HilbertLimit.TwoRoutes.RouteTwoContractive"
+  ],
+  "existing_modules": [
+    {
+      "module": "Derivations.BKQR.DefectGramSquare",
+      "source_path": "Derivations/BKQR/DefectGramSquare.lean",
+      "imports": [
+        "Frontier.ContractiveOrbitFrontier"
+      ],
+      "batch": 27
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.HausdorffMeasure",
+      "source_path": "RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit",
+        "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+        "Mathlib.Order.Filter.Ultrafilter.Basic",
+        "Mathlib.Topology.ContinuousMap.Compact",
+        "Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Probability"
+      ],
+      "batch": 27
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
+      "source_path": "RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.ResolventAnalytic",
+        "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
+        "RH_HilbertLimit.TwoRoutes.HausdorffMeasure",
+        "RH_HilbertLimit.ActualMomentReality",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ],
+      "batch": 27
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.RouteTwoContractive",
+      "source_path": "RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean",
+      "imports": [
+        "Derivations.BKQR.HardyCoefficientTransfer"
+      ],
+      "batch": 27
+    },
+    {
+      "module": "Derivations.BKQR.HardyCoefficientTransfer",
+      "source_path": "Derivations/BKQR/HardyCoefficientTransfer.lean",
+      "imports": [
+        "Frontier.BKQRHardyCoeffFrontier",
+        "Derivations.BKQR.DefectGramSquare"
+      ],
+      "batch": 31
+    },
+    {
+      "module": "Frontier.ContractiveOrbitFrontier",
+      "source_path": "Frontier/ContractiveOrbitFrontier.lean",
+      "imports": [
+        "Frontier.FreeEnergyFrontier"
+      ],
+      "batch": 31
+    },
+    {
+      "module": "Frontier.FreeEnergyFrontier",
+      "source_path": "Frontier/FreeEnergyFrontier.lean",
+      "imports": [
+        "Derivations.BKQR.ScalarProduct",
+        "Frontier.OurFrontier"
+      ],
+      "batch": 31
+    },
+    {
+      "module": "Derivations.BKQR.ScalarProduct",
+      "source_path": "Derivations/BKQR/ScalarProduct.lean",
+      "imports": [],
+      "batch": 31
+    },
+    {
+      "module": "Frontier.OurFrontier",
+      "source_path": "Frontier/OurFrontier.lean",
+      "imports": [
+        "Core.Observable",
+        "Derivations.BKQR.ScalarProduct"
+      ],
+      "batch": 31
+    },
+    {
+      "module": "Core.Observable",
+      "source_path": "Core/Observable.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "batch": 31
+    },
+    {
+      "module": "Frontier.BKQRHardyCoeffFrontier",
+      "source_path": "Frontier/BKQRHardyCoeffFrontier.lean",
+      "imports": [
+        "Frontier.BKQRStrictPiFrontier"
+      ],
+      "batch": 31
+    },
+    {
+      "module": "Frontier.BKQRStrictPiFrontier",
+      "source_path": "Frontier/BKQRStrictPiFrontier.lean",
+      "imports": [
+        "Frontier.BKQRPiFrontier"
+      ],
+      "batch": 31
+    },
+    {
+      "module": "Frontier.BKQRPiFrontier",
+      "source_path": "Frontier/BKQRPiFrontier.lean",
+      "imports": [
+        "Frontier.ContractiveOrbitFrontier",
+        "Core.ActualThetaCayley"
+      ],
+      "batch": 31
+    },
+    {
+      "module": "Core.ActualThetaCayley",
+      "source_path": "Core/ActualThetaCayley.lean",
+      "imports": [
+        "Core.Observable"
+      ],
+      "batch": 31
+    },
+    {
+      "module": "RH_HilbertLimit.ActualMomentReality",
+      "source_path": "RH_HilbertLimit/ActualMomentReality.lean",
+      "imports": [
+        "RH_HilbertLimit.ActualXi",
+        "AngularMaster.ComplexScaleProduct",
+        "Mathlib.Analysis.Calculus.Deriv.Star"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+      "source_path": "RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.RouteOne",
+        "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
+      "source_path": "RH_HilbertLimit/TwoRoutes/ActualResolventContinuation.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure",
+        "Mathlib.Analysis.Convex.PathConnected"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit",
+      "source_path": "RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.ResolventAnalytic",
+      "source_path": "RH_HilbertLimit/TwoRoutes/ResolventAnalytic.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Tactic"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.ActualXi",
+      "source_path": "RH_HilbertLimit/ActualXi.lean",
+      "imports": [
+        "AWPIRH.ThetaEntire",
+        "RH_HilbertLimit.Geometry",
+        "RH_HilbertLimit.Bernstein",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "AngularMaster.ComplexScaleProduct",
+      "source_path": "AngularMaster/ComplexScaleProduct.lean",
+      "imports": [
+        "AngularMaster.ActualHadamard"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.RouteOne",
+      "source_path": "RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+      "imports": [
+        "RH_HilbertLimit.ZeroBudgetCandidate"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+      "source_path": "RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean",
+      "imports": [
+        "RH_HilbertLimit.Bernstein"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure",
+      "source_path": "RH_HilbertLimit/TwoRoutes/ActualHerglotzClosure.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+        "RiemannHypothesis.RealZeros.EntireFunctions"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "AWPIRH.ThetaEntire",
+      "source_path": "AWPIRH/ThetaEntire.lean",
+      "imports": [
+        "AWPIRH.XiCore"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.Geometry",
+      "source_path": "RH_HilbertLimit/Geometry.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.NormCast"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.Bernstein",
+      "source_path": "RH_HilbertLimit/Bernstein.lean",
+      "imports": [
+        "Mathlib.RingTheory.Polynomial.Bernstein",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "AngularMaster.ActualHadamard",
+      "source_path": "AngularMaster/ActualHadamard.lean",
+      "imports": [
+        "AWPIRH.ThetaEntire",
+        "AngularMaster.ZeroExclusion",
+        "RiemannHypothesis.Xi.CanonicalProductPairedGrowth",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.ZeroBudgetCandidate",
+      "source_path": "RH_HilbertLimit/ZeroBudgetCandidate.lean",
+      "imports": [
+        "RH_HilbertLimit.ActualCancellationWitness"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RiemannHypothesis.RealZeros.EntireFunctions",
+      "source_path": "RiemannHypothesis/RealZeros/EntireFunctions.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Tactic.Push",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+        "RiemannHypothesis.ComplexAnalysis.PoleProbe",
+        "RiemannHypothesis.RealZeros.Engine"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "AWPIRH.XiCore",
+      "source_path": "AWPIRH/XiCore.lean",
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.Analysis.Complex.SqrtDeriv",
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "AngularMaster.ZeroExclusion",
+      "source_path": "AngularMaster/ZeroExclusion.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Order.DenselyOrdered",
+        "Mathlib.Tactic.Continuity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RiemannHypothesis.Xi.CanonicalProductPairedGrowth",
+      "source_path": "RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth",
+        "RiemannHypothesis.Xi.CompletedLFunctionInstance"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.ActualCancellationWitness",
+      "source_path": "RH_HilbertLimit/ActualCancellationWitness.lean",
+      "imports": [
+        "RH_HilbertLimit.AnalyticClosure",
+        "RH_HilbertLimit.Cancellation",
+        "RH_HilbertLimit.EventualGrowth"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+      "imports": [
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Order.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Push"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/LogDerivative.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+        "Mathlib.Tactic.Linarith",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.PoleProbe",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/PoleProbe.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RiemannHypothesis.RealZeros.Engine",
+      "source_path": "RiemannHypothesis/RealZeros/Engine.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.ComplexAnalysis.RealSymmetry"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth",
+      "source_path": "RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean",
+      "imports": [
+        "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RiemannHypothesis.Xi.CompletedLFunctionInstance",
+      "source_path": "RiemannHypothesis/Xi/CompletedLFunctionInstance.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.AnalyticClosure",
+      "source_path": "RH_HilbertLimit/AnalyticClosure.lean",
+      "imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.Cancellation",
+      "source_path": "RH_HilbertLimit/Cancellation.lean",
+      "imports": [
+        "RH_HilbertLimit.Bernstein"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RH_HilbertLimit.EventualGrowth",
+      "source_path": "RH_HilbertLimit/EventualGrowth.lean",
+      "imports": [
+        "RH_HilbertLimit.GrowthStep"
+      ],
+      "batch": 32
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.RealSymmetry",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean",
+      "imports": [
+        "Mathlib.Data.Complex.Basic"
+      ],
+      "batch": 32
+    }
+  ],
+  "new_modules": [
+    {
+      "module": "RH_HilbertLimit.CanonicalPowerSums",
+      "source_path": "RH_HilbertLimit/CanonicalPowerSums.lean",
+      "imports": [
+        "RH_HilbertLimit.CanonicalBridge",
+        "Mathlib.Analysis.Complex.LocallyUniformLimit",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.LogDerivUniformlyOn",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RH_HilbertLimit.GrowthStep",
+      "source_path": "RH_HilbertLimit/GrowthStep.lean",
+      "imports": [
+        "RH_HilbertLimit.Main"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RH_HilbertLimit.SpectralExtraction",
+      "source_path": "RH_HilbertLimit/SpectralExtraction.lean",
+      "imports": [
+        "RH_HilbertLimit.SpectralPhase",
+        "RH_HilbertLimit.SpectralGenerating",
+        "RH_HilbertLimit.Main",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Fintype.EquivFin"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+      "source_path": "RiemannHypothesis/HadamardProduct/CanonicalProductDyadicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
+        "RiemannHypothesis.HadamardProduct.DyadicZeroCount"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+      "source_path": "RiemannHypothesis/HadamardProduct/CompletedLFunction.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDivisor",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
+        "RiemannHypothesis.HadamardProduct.DyadicZeroCount",
+        "RiemannHypothesis.HadamardProduct.IndexedRealZeroSign",
+        "RiemannHypothesis.RealZeros.EntireFunctions"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+      "source_path": "RiemannHypothesis/HadamardProduct/PairedGenusOne.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.InfiniteProducts"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence",
+      "source_path": "RiemannHypothesis/Xi/UnconditionalLagariasEquivalence.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth",
+        "RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    }
+  ],
+  "source_stage_commits": [
+    "9a66c048c8e0a732895c995dbc3a4a6c0a044cec"
+  ],
+  "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
+  "current_missing_project_modules": [
+    "RH_HilbertLimit.CanonicalBridge",
+    "RH_HilbertLimit.Main",
+    "RH_HilbertLimit.SpectralGenerating",
+    "RH_HilbertLimit.SpectralPhase",
+    "RiemannHypothesis.HadamardProduct.CanonicalProductDivisor",
+    "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
+    "RiemannHypothesis.HadamardProduct.DyadicZeroCount",
+    "RiemannHypothesis.HadamardProduct.IndexedRealZeroSign",
+    "RiemannHypothesis.HadamardProduct.InfiniteProducts",
+    "RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth",
+    "RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth"
+  ]
+}
