@@ -1134,6 +1134,20 @@ Each revision has two isolated source roots: `Quasi-Fefferman-B` and `regularity
 | `!=!` | [`SingularClosure.CriticalPositiveTimeEnergy @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeEnergy.lean) | 43 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.CriticalTracePrimitive @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTracePrimitive.lean) | 43 | Pending deeper imports |
 
+## QFB exact-revision dependencies — batch 44
+
+**Batch 44:** QFB eleventh dependency frontier at `f70d495` (1 new file) and `96033dd` (1 new file): both previous direct missing imports copied and matched on pinned source readback (`!=!`). `96033dd` has complete 257/257 static import closure relative to pinned Mathlib and toolchain (`!=!`). New deeper direct frontiers: 2 and 0; 19 additional source files are statically import-closed relative to Mathlib, including 18 previously extracted files. Current totals: 933 copied, 872 statically closed, 61 pending. No new Lean verification.
+
+| Exact Methlib revision | Extracted modules | Statically closed | Deeper direct missing imports |
+| --- | ---: | ---: | ---: |
+| `f70d495` | 251 | 235 | 2 |
+| `96033dd` | 257 | 257 | 0 |
+
+| Cutout | Local source | Batch | Static import status |
+| --- | --- | ---: | --- |
+| `!=!` | [`SingularClosure.CriticalTraceBand @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean) | 44 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceStrong @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceStrong.lean) | 44 | Pending deeper imports |
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

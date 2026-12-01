@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "73ec673e71e7a42781a20ffba12a6a782cff51bc",
+  "snapshot_consumer_commit": "0910a4fb133ce9523b1a3155a4dd3f0325902b61",
   "signal": "!=!",
   "signal_policy": "!=! applies to copied source with exact text readback and native reference, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. Storage scopes are recorded separately. No proof verification implied.",
   "source_registers": [
@@ -22,8 +22,8 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 931,
-    "new_cutout_source_files_this_round": 6,
+    "cutout_source_files": 933,
+    "new_cutout_source_files_this_round": 2,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
@@ -2136,7 +2136,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean",
         "module": "QUASI_FEFFERMAN_B",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -2144,7 +2144,7 @@
         "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/Methlib",
@@ -2302,7 +2302,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
         "module": "QuasiFeffermanB.ExactAdmission",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -2310,7 +2310,7 @@
         "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/Methlib",
