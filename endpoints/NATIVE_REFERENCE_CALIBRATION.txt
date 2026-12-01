@@ -165,3 +165,110 @@ GGHFiniteCellDecomposition. New source candidates include the
 partial diagonal restriction and energy lemmas, decomposition and
 linearized inverse. Actual Stokes cuts, cell norm bounds and finite
 partition remain native inputs. AB63 remains open.
+
+VIII. WR05a result
+
+Netcup run 46618951252 at 5287a726f615b4f0b42bfabe63a116936ed5b26b passed
+all 15 modules (12 reused, 3 rebuilt) and all 44 designated audits.
+Six additional theorem bodies compiled, including
+GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS and
+GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS.
+The diagonal and the advancing remainder are now derived, not fields.
+The actual nested Stokes cuts, energy splitting, causality and
+local smallness remain explicit hypotheses of this abstract theorem.
+The six new theorems are not separately axiom-audited. There are now
+21 additional compiled auxiliary theorem bodies, separately from
+the 44 designated audit entries.
+
+IX. WR05b analytical native realization (B-Tier; not Lean verified)
+
+For fixed finite n>=2, Omega=T^n or R^n, nu,T>0, set s=n/2-1.
+On both domains use the inhomogeneous Sobolev Fourier weights
+<xi>=(1+|xi|^2)^(1/2); restrict to solenoidal fields and zero mean
+on the torus. This choice handles low frequencies on R^n and must
+be calibrated, not identified silently with homogeneous norms.
+The periodic mean-zero inhomogeneous and homogeneous norms are
+equivalent with fixed constants. The following finite-time argument
+does not require a spectral gap on R^n.
+
+For a Stokes interval I=[l,r] of length <=T define
+  f=h_t+nu A h,
+  G_I(h)=||h(l)||_(H^s)^2 + nu^(-1) integral_I ||f||_(H^(s-1))^2.
+For smooth Fourier-regularized paths, pairing with (I+A)^s h,
+where A=-Delta on solenoidal fields, gives
+  Y' + nu Z <= 2nu Y + nu^(-1)||f||_(H^(s-1))^2,
+  Y=||h||_(H^s)^2, Z=||h||_(H^(s+1))^2.
+Here <A h,h>_(H^s)=Z-Y and the forcing term uses the H^(s-1),
+H^(s+1) dual pairing and Young inequality.
+Multiply by exp(-2nu(t-l)) and integrate:
+  exp(-2nu(t-l))Y(t)
+   + nu integral_l^t exp(-2nu(r'-l)) Z(r') dr' <= G_I(h).
+Consequently sup_I Y <= exp(2nu T) G_I and
+  nu integral_I Z <= exp(2nu T) G_I.
+Interpolation at exponent s+1/2 and integration give
+  ||h||_(L4(I;H^(s+1/2))) <= exp(nu T) nu^(-1/4) sqrt(G_I(h)).
+The constant is uniform over all subintervals of the fixed horizon.
+
+For actual initial data a in H^s and forcing f in L2 H^(s-1),
+the Fourier heat formula constructs h with the given trace.
+Approximate a and f by smooth Fourier-regularized data in the
+respective Hilbert norms, apply the displayed estimate to differences,
+and use h_t=f-nu A h for convergence in H1 H^(s-1) and L2 H^(s+1).
+This supplies the mathematical Stokes graph isometry onto the
+initial-data/forcing Hilbert sum and completeness; formal Fourier,
+Bochner and trace lemmas remain to be implemented.
+
+For V=H^(s+1/2), the standard Sobolev product estimate is
+  ||fg||_(H^s) <= C ||f||_V ||g||_V.
+For n>2 use the fractional Leibniz rule with exponents
+2n/(n-1) and 2n, and the Sobolev embeddings
+  ||Lambda^s f||_(L^(2n/(n-1))) <= C||f||_V,
+  ||g||_(L^(2n)) <= C||g||_V,
+where Lambda=(I-Delta)^(1/2); include the term exchanging f and g.
+For n=2 this is the H^(1/2)->L4 embedding and Holder.
+Divergence of the tensor product and bounded Leray projection yield
+  ||B(v,h)||_(H^(s-1)) <= C_(n,Omega)||v||_V||h||_V
+for solenoidal v. The standard fractional product, Sobolev and
+Leray facts are native library obligations, not proved by Lean
+in this batch. The Duhamel product Q is bounded by
+C_(n,Omega) exp(2nu T)/nu in this graph norm.
+
+Identify the graph Hilbert space with (a,f). Choose a finite time
+partition and take first the initial-trace block and then forcing
+blocks f 1_(I_j), disjoint almost everywhere. Orthogonal coordinate
+prefix maps transport back to the nested cuts of WR05a.
+Causality of the Fourier heat formula gives P_i K=P_i K P_i,
+K=Q(u,-)+Q(-,u). For a forcing-only cell block, the input h starts
+from zero before that cell. Its graph norm on the cell equals the
+norm of the original forcing block. The diagonal has zero initial
+trace block. The product estimate and local Stokes bound give
+  ||B_j K B_j x||_X
+   <= 2 C_(n,Omega) exp(nu T) nu^(-3/4)
+           ||u||_(L4(I_j;V)) ||B_j x||_X.
+For C_(n,Omega)>0 choose cells with
+  integral_(I_j)||u||_V^4 <= delta,
+  delta=nu^3/(4 C_(n,Omega) exp(nu T))^4.
+Then every block is small as required by the compiled theorem.
+By continuity of accumulated action A_T=int_0^T||u||_V^4, choose
+at most ceil(A_T/delta)+1 forcing cells, with one additional trace
+block (zero action can use one forcing cell). Thus N<=2+ceil(A_T/delta).
+If C=0 the nonlinear operator is zero. No NSE equation is required
+of the reference u for this linearized calibration, only u in X_T.
+Consequently the finite-cell inverse exists for every such u.
+On ||u||_X<=B, A_T<=exp(4nu T) B^4/nu, and
+||V_u||<=2||Q|| B+1/2. With the earlier compiled inverse estimate,
+N can be bounded independently of u on this ball.
+This gives a native analytical route to AB10/AB22 for both domains
+under the stated standard Sobolev/PDE calibrations. It does NOT give
+a bound for a family escaping all graph-norm balls.
+
+Smooth-reference density follows by approximating initial trace
+and forcing in the Stokes-coordinate Hilbert sum by smooth
+solenoidal data and smooth time/spatial forcing; their Stokes
+solutions approximate in graph norm. They need not solve NSE.
+All of this is B-Tier analytical work; actual Fourier/Sobolev
+Lean realization and critical-to-strong continuation remain open.
+The QFB horizon is fixed at the target datum's applicable cutoff
+only with a matching independently established tail. On other
+contexts use all finite horizons. AB63 is unchanged and remains
+the principal open universal-coverage conjecture.

@@ -73,3 +73,16 @@ not new Lean signatures. The exact 44 audited endpoints and 15
 additional compiled theorem bodies retain their existing evidence;
 no compiler policy, source, root, active native construction batch,
 or project goal has been changed.
+
+## Orthogonal causal cut calibration
+
+[Netcup run 46618951252](https://github.com/randogelist/attack-on-stokes/actions/runs/46618951252)
+at `5287a726f615b4f0b42bfabe63a116936ed5b26b` passed the 15-module build (12 reused, 3 rebuilt)
+and the unchanged 44 designated audits. Six new orthogonal-cut
+theorems compiled: the diagonal and causal remainder are constructed
+from nested cuts, Pythagorean splitting, causality and local smallness.
+There are now 21 additional compiled theorem bodies, not 65
+individually audited endpoints. See [exact evidence](evidence/netcup/46618951252.json).
+The [native calibration register](endpoints/NATIVE_REFERENCE_CALIBRATION.txt)
+also records a finite-horizon inhomogeneous Stokes/Fourier analytical
+route for both domains. Its native formal realization and AB63 remain open.
