@@ -37,7 +37,8 @@ if ! test -f "$runner/.runner"; then
 fi
 runuser -u ggh-relay -- python3 -I -B - "$runner/.runner" <<'PY'
 import json,sys
-d=json.load(open(sys.argv[1]))
+with open(sys.argv[1], encoding="utf-8-sig") as f:
+    d=json.load(f)
 assert d.get("agentName")=="ggh-netcup-01", "WRONG_RUNNER_NAME"
 assert d.get("gitHubUrl","").rstrip("/").lower()=="https://github.com/randogelist/attack-on-stokes", "WRONG_RUNNER_REPOSITORY"
 print("GGH_RUNNER_LOCAL_REGISTRATION_PRESENT")
