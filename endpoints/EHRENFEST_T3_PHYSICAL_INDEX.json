@@ -1061,7 +1061,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
             "line_start": 21,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1077,7 +1077,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
             "line_start": 34,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1093,7 +1093,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
             "line_start": 48,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1109,7 +1109,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
             "line_start": 105,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1125,7 +1125,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
             "line_start": 189,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1141,7 +1141,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
             "line_start": 258,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -1152,7 +1152,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -1676,7 +1676,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
             "line_start": 40,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1692,7 +1692,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
             "line_start": 60,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1708,7 +1708,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
             "line_start": 72,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1724,7 +1724,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
             "line_start": 85,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1740,7 +1740,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
             "line_start": 142,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1756,7 +1756,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
             "line_start": 162,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -1767,7 +1767,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
