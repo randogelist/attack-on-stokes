@@ -3,7 +3,7 @@
   "classification": "STATIC_SOURCE_HEADERS_NOT_ELABORATED_TYPES",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "base_commit": "985221c4d4a0171cb729e17a282de82c3a683ef3",
-  "source_headers": 214,
+  "source_headers": 240,
   "entries": [
     {
       "id": "ML_FOURIER_TORUS_EXT",
@@ -3195,9 +3195,13 @@
       ],
       "headers": [
         {
-          "name": "intervalIntegral.integral_hasDerivAt",
-          "status": "SOURCE_HEADER_NOT_LOCATED",
-          "candidates": []
+          "name": "intervalIntegral.integral_hasDerivAt_right",
+          "line_start": 725,
+          "line_end": 727,
+          "source_header": "theorem integral_hasDerivAt_right (hf : IntervalIntegrable f volume a b)\n    (hmeas : StronglyMeasurableAtFilter f (𝓝 b)) (hb : ContinuousAt f b) :\n    HasDerivAt (fun u => ∫ x in a..u, f x) (f b) b :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment.",
+          "correction_of": "intervalIntegral.integral_hasDerivAt"
         },
         {
           "name": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
@@ -3216,7 +3220,11 @@
         "theorem integral_hasDerivAt_right (hf : IntervalIntegrable f volume a b)",
         "theorem integral_hasDerivAt_of_tendsto_ae_left (hf : IntervalIntegrable f volume a b)",
         "theorem integral_hasDerivAt_left (hf : IntervalIntegrable f volume a b)"
-      ]
+      ],
+      "retired_candidate": {
+        "name": "intervalIntegral.integral_hasDerivAt",
+        "reason": "Not located in exact source; replace by existing right-endpoint FTC theorem with all hypotheses retained."
+      }
     },
     {
       "id": "ML_EXP",
@@ -3342,6 +3350,486 @@
           "source_header": "theorem canonicalWiredRoots_tendsto (d q : ℕ)\n    (hcont : ∀ n : ℕ, ContinuousOn (wiredObservable d (n + 1) q) (Set.Icc 0 1))\n    (hzero : ∀ n : ℕ, wiredObservable d (n + 1) q 0 = 0)\n    (hone : ∀ n : ℕ, wiredObservable d (n + 1) q 1 = 1)\n    (hstrict : ∀ n : ℕ, StrictMonoOn (wiredObservable d (n + 1) q) (Set.Icc 0 1))\n    (hpc0 : 0 < wiredCriticalPoint d q) (hpc1 : wiredCriticalPoint d q < 1)\n    (hsub : ∀ p : ℝ, 0 < p → p < wiredCriticalPoint d q → ∃ K : ℝ,\n      ∀ᶠ n in atTop, wiredObservable d (n + 1) q p ≤ K / ((n : ℝ) + 2) ^ 2) :\n    Tendsto (canonicalWiredRoot d q) atTop (𝓝 (wiredCriticalPoint d q)) :=",
           "source_written_name": "canonicalWiredRoots_tendsto",
           "lexical_name": "IsingCriticality.canonicalWiredRoots_tendsto",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "Q_HIST_ROOT",
+      "family": "QFB",
+      "repository": "randogelist/Methlib",
+      "source_ref": "f70d495e952c952ccc87a390194dd1621643a233",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+      "scope": "Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.",
+      "imports": [
+        "import QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "import QuasiFeffermanB.Endpoints.CaloricBudget",
+        "import QuasiFeffermanB.TailChain"
+      ],
+      "headers": [
+        {
+          "name": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
+          "line_start": 15,
+          "line_end": 15,
+          "source_header": "theorem QUASI_FEFFERMAN_B_COMPOSED : QuasiFeffermanBStatement :=",
+          "source_written_name": "QUASI_FEFFERMAN_B_COMPOSED",
+          "lexical_name": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "Q_HIST_CONTRACT",
+      "family": "QFB",
+      "repository": "randogelist/Methlib",
+      "source_ref": "f70d495e952c952ccc87a390194dd1621643a233",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean",
+      "scope": "Definition-level contract at audited root source. No claim these are separately designated proofs.",
+      "imports": [
+        "import QuasiFeffermanB.Semantics"
+      ],
+      "headers": [
+        {
+          "name": "QuasiFeffermanB.QuasiFeffermanBStatement",
+          "line_start": 52,
+          "line_end": 52,
+          "source_header": "def QuasiFeffermanBStatement : Prop :=",
+          "source_written_name": "QuasiFeffermanBStatement",
+          "lexical_name": "QuasiFeffermanB.QuasiFeffermanBStatement",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "QuasiFeffermanB.HasSmoothTail",
+          "line_start": 31,
+          "line_end": 31,
+          "source_header": "def HasSmoothTail (ν : ℝ) (u : Velocity) (δ : ℝ) : Prop :=",
+          "source_written_name": "HasSmoothTail",
+          "lexical_name": "QuasiFeffermanB.HasSmoothTail",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "QuasiFeffermanB.UniqueFuture",
+          "line_start": 42,
+          "line_end": 43,
+          "source_header": "def UniqueFuture (ν : ℝ) (u : Velocity)\n    (G : WeakGradientTrajectory) (δ : ℝ) : Prop :=",
+          "source_written_name": "UniqueFuture",
+          "lexical_name": "QuasiFeffermanB.UniqueFuture",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "Q_HIST_SEM",
+      "family": "QFB",
+      "repository": "randogelist/Methlib",
+      "source_ref": "f70d495e952c952ccc87a390194dd1621643a233",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+      "scope": "Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).",
+      "imports": [
+        "import SingularClosure.CriticalLerayHopf",
+        "import SingularClosure.CriticalInitialPhysicalFourier"
+      ],
+      "headers": [
+        {
+          "name": "QuasiFeffermanB.EnergySigmaZero",
+          "line_start": 19,
+          "line_end": 19,
+          "source_header": "structure EnergySigmaZero (a : CriticalPhysicalL2) : Prop where",
+          "source_written_name": "EnergySigmaZero",
+          "lexical_name": "QuasiFeffermanB.EnergySigmaZero",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "QuasiFeffermanB.cutoff",
+          "line_start": 42,
+          "line_end": 42,
+          "source_header": "def cutoff (a : CriticalPhysicalL2) (ν : ℝ) : ℝ :=",
+          "source_written_name": "cutoff",
+          "lexical_name": "QuasiFeffermanB.cutoff",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "QuasiFeffermanB.safeCutoff",
+          "line_start": 45,
+          "line_end": 45,
+          "source_header": "def safeCutoff (a : CriticalPhysicalL2) (ν : ℝ) : ℝ :=",
+          "source_written_name": "safeCutoff",
+          "lexical_name": "QuasiFeffermanB.safeCutoff",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "FD_HIST_T3_ROOT",
+      "family": "FDSN",
+      "repository": "randogelist/Methboke",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/Main.lean",
+      "scope": "Audited seed-to-family implication only.",
+      "imports": [
+        "import MethbokeAddon.FDSN.ActiveTriad",
+        "import MethbokeAddon.FDSN.FamilyRealization",
+        "import MethbokeAddon.FDSN.LocalizedPairSeparation",
+        "import MethbokeAddon.FDSN.LocalizedForceSeparation",
+        "import MethbokeAddon.FDSN.TimeBump"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
+          "line_start": 75,
+          "line_end": 77,
+          "source_header": "theorem FEFFERMAN_D_SPECTRAL_NONRIGIDITY\n    (ν T : ℝ) (u : Velocity) (p : Pressure) (F : Velocity) :\n    Seed ν T u p F → Family ν T u p F :=",
+          "source_written_name": "FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
+          "lexical_name": "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "FD_HIST_RESIDUAL",
+      "family": "FDSN",
+      "repository": "randogelist/Methboke",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "scope": "Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.",
+      "imports": [
+        "import MethbokeAddon.EhrenfestObstruction.CrossTransport",
+        "import MethbokeAddon.FeffermanFamily.LocalDifferential"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.FDSN.native_residual_momentum_at",
+          "line_start": 76,
+          "line_end": 86,
+          "source_header": "theorem native_residual_momentum_at\n    (ν : ℝ) (U F h : Velocity) (p : Pressure) (t : ℝ) (x : Vec)\n    (hU : ContDiff ℝ ∞ (U t)) (hh : ContDiff ℝ ∞ (h t))\n    (hUt : DifferentiableWithinAt ℝ (fun r => U r x) (Ici (0 : ℝ)) t)\n    (hht : DifferentiableWithinAt ℝ (fun r => h r x) (Ici (0 : ℝ)) t)\n    (hNSE : timeDerivative U t x + convection (U t) x +\n        SingularClosure.gradient (p t) x =\n      ν • laplacian (U t) x + F t x) :\n    timeDerivative (U + h) t x + convection ((U + h) t) x +\n        SingularClosure.gradient (p t) x =\n      ν • laplacian ((U + h) t) x + residualForce ν U F h t x :=",
+          "source_written_name": "native_residual_momentum_at",
+          "lexical_name": "MethbokeAddon.FDSN.native_residual_momentum_at",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MethbokeAddon.FDSN.native_divergence_add_zero",
+          "line_start": 107,
+          "line_end": 111,
+          "source_header": "theorem native_divergence_add_zero\n    (a b : Field) (ha : ContDiff ℝ ∞ a) (hb : ContDiff ℝ ∞ b)\n    (hda : ∀ x : Vec, divergence a x = 0)\n    (hdb : ∀ x : Vec, divergence b x = 0) :\n    ∀ x : Vec, divergence (a + b) x = 0 :=",
+          "source_written_name": "native_divergence_add_zero",
+          "lexical_name": "MethbokeAddon.FDSN.native_divergence_add_zero",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "FD_HIST_FAMILY",
+      "family": "FDSN",
+      "repository": "randogelist/Methboke",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+      "scope": "Audited localized same-seed family and terminal behavior, with support hypotheses retained.",
+      "imports": [
+        "import MethbokeAddon.FDSN.FamilyContracts",
+        "import MethbokeAddon.FDSN.FamilySmallness",
+        "import MethbokeAddon.FDSN.LocalizedResidual",
+        "import MethbokeAddon.FDSN.LocalizedFront"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.FDSN.localizedPair_exactRealization",
+          "line_start": 107,
+          "line_end": 113,
+          "source_header": "theorem localizedPair_exactRealization\n    {ν T : ℝ} {u F : Velocity} {p : Pressure} (h : Seed ν T u p F)\n    {k : Frequency} (hk : k ≠ 0) {β : ℝ → ℝ} (hβ : ContDiff ℝ ∞ β)\n    (hβc : HasCompactSupport β) (hβ0 : tsupport β ⊆ Ioo (0 : ℝ) T)\n    (a b ε : ℝ) (hbT : b < T) (hβI : tsupport β ⊆ Ioo a b) :\n    ExactRealizationAndAgreement ν T a b ε u p F\n      (localizedPairVelocity k β u) (localizedPairForce ν k β u F) :=",
+          "source_written_name": "localizedPair_exactRealization",
+          "lexical_name": "MethbokeAddon.FDSN.localizedPair_exactRealization",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
+          "line_start": 57,
+          "line_end": 61,
+          "source_header": "theorem localizedPairVelocity_terminal_blowup\n    {ν T : ℝ} {u F : Velocity} {p : Pressure} (h : Seed ν T u p F)\n    (k : Frequency) {β : ℝ → ℝ} (a b : ℝ) (hbT : b < T)\n    (hβI : tsupport β ⊆ Ioo a b) (lambda : ℝ) :\n    CofinalVelocityBlowup T (localizedPairVelocity k β u lambda) :=",
+          "source_written_name": "localizedPairVelocity_terminal_blowup",
+          "lexical_name": "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "FD_HIST_BUMP",
+      "family": "FDSN",
+      "repository": "randogelist/Methboke",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/TimeBump.lean",
+      "scope": "Audited time-bump witness supply for smooth manufactured corrections.",
+      "imports": [
+        "import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+        "import Mathlib.Tactic.Linarith",
+        "import Mathlib.Tactic.Positivity"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.FDSN.exists_normalized_time_bump",
+          "line_start": 24,
+          "line_end": 31,
+          "source_header": "theorem exists_normalized_time_bump {s t T : ℝ}\n    (hst : s < t) (htT : t < T) :\n    ∃ β : ℝ → ℝ,\n      ContDiff ℝ ∞ β ∧\n      HasCompactSupport β ∧\n      tsupport β ⊆ Ioo s T ∧\n      β t = 1 ∧\n      ∀ u : ℝ, 0 ≤ β u ∧ β u ≤ 1 :=",
+          "source_written_name": "exists_normalized_time_bump",
+          "lexical_name": "MethbokeAddon.FDSN.exists_normalized_time_bump",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "FD_HIST_ENERGY",
+      "family": "FDSN",
+      "repository": "randogelist/Methboke",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/ModalEnergy.lean",
+      "scope": "Audited finite complex-mode energy/work estimates; does not supply native critical continuation.",
+      "imports": [
+        "import Mathlib.Analysis.Complex.RealDeriv",
+        "import Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "import Mathlib.Tactic.Linarith",
+        "import Mathlib.Tactic.Ring"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.FDSN.complex_forced_energy_bound",
+          "line_start": 88,
+          "line_end": 91,
+          "source_header": "theorem complex_forced_energy_bound\n    (z N f : ℂ) (d : ℝ) (hd : 0 ≤ d) (hN : (star z * N).re = 0) :\n    2 * (star z * (-((d : ℂ) * z) - N + f)).re ≤\n      Complex.normSq z + Complex.normSq f :=",
+          "source_written_name": "complex_forced_energy_bound",
+          "lexical_name": "MethbokeAddon.FDSN.complex_forced_energy_bound",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MethbokeAddon.FDSN.complex_work_le_normSq",
+          "line_start": 80,
+          "line_end": 81,
+          "source_header": "theorem complex_work_le_normSq (z f : ℂ) :\n    2 * (star z * f).re ≤ Complex.normSq z + Complex.normSq f :=",
+          "source_written_name": "complex_work_le_normSq",
+          "lexical_name": "MethbokeAddon.FDSN.complex_work_le_normSq",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "FD_HIST_R3_ROOT",
+      "family": "FDSN",
+      "repository": "randogelist/Methboke",
+      "source_ref": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/MethbokeAddon/FDSNR3/Main.lean",
+      "scope": "Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.",
+      "imports": [
+        "import MethbokeAddon.FDSNR3.PhysicalFamily",
+        "import MethbokeAddon.FDSNR3.CorrectionAdmission",
+        "import MethbokeAddon.FDSNR3.LocalizedSeed",
+        "import MethbokeAddon.FDSNR3.CrossingTimePhase",
+        "import MethbokeAddon.FDSNR3.FrequencyCutoff",
+        "import MethbokeAddon.FDSNR3.TranslationRigidity"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.FDSNR3.FDSN_R3",
+          "line_start": 32,
+          "line_end": 33,
+          "source_header": "theorem FDSN_R3 {ν T : ℝ} {u F : Velocity} {p : Pressure}\n    (hseed : Seed ν T u p F) : Family ν T u p F :=",
+          "source_written_name": "FDSN_R3",
+          "lexical_name": "MethbokeAddon.FDSNR3.FDSN_R3",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "MB_HIST_HEAT_TIME",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "5a44e985c15a302110fd91d064431f1183e55857",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean",
+      "scope": "Historically audited H1 free-heat input, positive-time H2 output, no H2 trace at t=0. Need forced critical H^(s-1) -> graph X_T adapter.",
+      "imports": [
+        "import MethbokeAddon.QuasiFeffermanA.HeatTrajectory",
+        "import Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "import Mathlib.MeasureTheory.Integral.Prod",
+        "import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "import Mathlib.MeasureTheory.Function.L2Space"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two",
+          "line_start": 324,
+          "line_end": 326,
+          "source_header": "theorem heatTrajectory_memLp_two\n    (ν : ℝ≥0) (hν : 0 < ν) (u : PhysicalH1) (T : ℝ) (hT : 0 ≤ T) :\n    MemLp (heatTrajectory ν hν u) 2 (volume.restrict (Ioc (0 : ℝ) T)) :=",
+          "source_written_name": "heatTrajectory_memLp_two",
+          "lexical_name": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation",
+          "line_start": 284,
+          "line_end": 288,
+          "source_header": "theorem heatTrajectory_enstrophy_dissipation\n    (ν : ℝ≥0) (hν : 0 < ν) (u : PhysicalH1) (T : ℝ) (hT : 0 ≤ T) :\n    2 * (ν : ℝ) *\n        (∫ t in (0 : ℝ)..T, ‖physicalH2Laplacian (heatTrajectory ν hν u t)‖ ^ 2) =\n      physicalH1Enstrophy u - physicalH1Enstrophy (heatH1 ν T.toNNReal u) :=",
+          "source_written_name": "heatTrajectory_enstrophy_dissipation",
+          "lexical_name": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_norm_sq_integral_le",
+          "line_start": 333,
+          "line_end": 336,
+          "source_header": "theorem heatTrajectory_norm_sq_integral_le\n    (ν : ℝ≥0) (hν : 0 < ν) (u : PhysicalH1) (T : ℝ) (hT : 0 ≤ T) :\n    (∫ t in (0 : ℝ)..T, ‖heatTrajectory ν hν u t‖ ^ 2) ≤\n      T * ‖u‖ ^ 2 + physicalH1Enstrophy u / (2 * (ν : ℝ)) :=",
+          "source_written_name": "heatTrajectory_norm_sq_integral_le",
+          "lexical_name": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_norm_sq_integral_le",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "MB_HIST_HEAT_TRAJ",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "5a44e985c15a302110fd91d064431f1183e55857",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+      "scope": "Audited free-heat strong measurability and positive-time H2 norm bound.",
+      "imports": [
+        "import MethbokeAddon.QuasiFeffermanA.HeatSmoothing",
+        "import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic",
+        "import Mathlib.Topology.Instances.NNReal.Lemmas"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable",
+          "line_start": 125,
+          "line_end": 126,
+          "source_header": "theorem heatTrajectory_stronglyMeasurable (ν : ℝ≥0) (hν : 0 < ν)\n    (u : PhysicalH1) : StronglyMeasurable (heatTrajectory ν hν u) :=",
+          "source_written_name": "heatTrajectory_stronglyMeasurable",
+          "lexical_name": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le",
+          "line_start": 156,
+          "line_end": 159,
+          "source_header": "theorem heatTrajectory_norm_sq_le (ν : ℝ≥0) (hν : 0 < ν) (u : PhysicalH1)\n    (t : ℝ) :\n    ‖heatTrajectory ν hν u t‖ ^ 2 ≤\n      ‖u‖ ^ 2 + ‖physicalH2Laplacian (heatTrajectory ν hν u t)‖ ^ 2 :=",
+          "source_written_name": "heatTrajectory_norm_sq_le",
+          "lexical_name": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "MB_HIST_WFB_SOB",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "5a44e985c15a302110fd91d064431f1183e55857",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+      "scope": "Audited physical equation/trace once a compatible LocalSobolevFlow is supplied; its construction from GGH is a new interface.",
+      "imports": [
+        "import MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+        "import SingularClosure.SobolevCoefficientCalculus",
+        "import SingularClosure.SobolevScaleTimeSmooth",
+        "import SingularClosure.SobolevSpacetimeSmooth",
+        "import SingularClosure.SobolevPressure",
+        "import SingularClosure.PhysicalNSEIdentity",
+        "import SingularClosure.PeriodicFourierInjective",
+        "import Mathlib.Analysis.Calculus.TangentCone.Real"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
+          "line_start": 250,
+          "line_end": 253,
+          "source_header": "theorem LocalSobolevFlow.physical_equation\n    {ν T : ℝ} (L : LocalSobolevFlow ν T) (t : ℝ) (ht : t ∈ Ico (0 : ℝ) T) (x : Vec) :\n    timeDerivative L.velocity t x + convection (L.velocity t) x +\n      SingularClosure.gradient (L.pressure t) x = ν • laplacian (L.velocity t) x :=",
+          "source_written_name": "LocalSobolevFlow.physical_equation",
+          "lexical_name": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq",
+          "line_start": 268,
+          "line_end": 271,
+          "source_header": "theorem LocalSobolevFlow.initial_eq\n    {ν T : ℝ} (L : LocalSobolevFlow ν T) (hT : 0 ≤ T)\n    (a : Field) (ha : SmoothSigmaZero a)\n    (hinitial : (L.state 0 0).val = datumFourierCoeff a) : L.velocity 0 = a :=",
+          "source_written_name": "LocalSobolevFlow.initial_eq",
+          "lexical_name": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero",
+          "line_start": 262,
+          "line_end": 264,
+          "source_header": "theorem LocalSobolevFlow.velocity_smoothSigmaZero\n    {ν T : ℝ} (L : LocalSobolevFlow ν T) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) :\n    SmoothSigmaZero (L.velocity t) :=",
+          "source_written_name": "LocalSobolevFlow.velocity_smoothSigmaZero",
+          "lexical_name": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "MB_HIST_CONT",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "5a44e985c15a302110fd91d064431f1183e55857",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+      "scope": "Audited continuation conditional on uniform H1 in native periodic context; not the all-dimensional critical continuation target.",
+      "imports": [
+        "import MethbokeAddon.WeakFouriermanB.MaximalClassicalFront",
+        "import MethbokeAddon.WeakFouriermanB.LocalExistence",
+        "import MethbokeAddon.WeakFouriermanB.FiniteFrontGluing"
+      ],
+      "headers": [
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1",
+          "line_start": 42,
+          "line_end": 46,
+          "source_header": "theorem maximal_classical_lifetime_eq_top_of_uniform_H1\n    (ν R : ℝ) (a : Field) (u : Velocity) (p : Pressure) (Tmax : ℝ≥0∞)\n    (hν : 0 < ν) (H : MaximalClassicalFront ν a u p Tmax)\n    (hbound : ∀ t : ℝ, 0 ≤ t → ENNReal.ofReal t < Tmax →\n      physicalH1Square (u t) ≤ R) : Tmax = ⊤ :=",
+          "source_written_name": "maximal_classical_lifetime_eq_top_of_uniform_H1",
+          "lexical_name": "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1",
           "qualification": "STATIC_NAME_MATCH",
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."

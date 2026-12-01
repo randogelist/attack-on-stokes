@@ -1092,7 +1092,7 @@
       "family": "Mathlib",
       "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
       "declarations": [
-        "intervalIntegral.integral_hasDerivAt",
+        "intervalIntegral.integral_hasDerivAt_right",
         "intervalIntegral.integral_eq_sub_of_hasDerivAt"
       ],
       "classification": "SOURCE_CANDIDATE",
@@ -1153,7 +1153,8 @@
             "Quot.sound"
           ]
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_HIST_ROOT"
     },
     "Q_HIST_CONTRACT": {
       "family": "QFB",
@@ -1167,7 +1168,8 @@
       "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
       "note": "Definition-level contract at audited root source. No claim these are separately designated proofs.",
       "evidence_key": "QFB",
-      "declaration_evidence": []
+      "declaration_evidence": [],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_HIST_CONTRACT"
     },
     "Q_HIST_SEM": {
       "family": "QFB",
@@ -1181,7 +1183,8 @@
       "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
       "note": "Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).",
       "evidence_key": "QFB",
-      "declaration_evidence": []
+      "declaration_evidence": [],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_HIST_SEM"
     },
     "FD_HIST_T3_ROOT": {
       "family": "FDSN",
@@ -1204,7 +1207,8 @@
           ],
           "audit_package": "FDSNMain"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_T3_ROOT"
     },
     "FD_HIST_RESIDUAL": {
       "family": "FDSN",
@@ -1238,7 +1242,8 @@
           ],
           "audit_package": "FDSNResidualForce"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_RESIDUAL"
     },
     "FD_HIST_FAMILY": {
       "family": "FDSN",
@@ -1272,11 +1277,12 @@
           ],
           "audit_package": "FDSNFamilyRealization"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_FAMILY"
     },
     "FD_HIST_BUMP": {
       "family": "FDSN",
-      "path": "Material/MethbokeAddon/FDSN/Bump.lean",
+      "path": "Material/MethbokeAddon/FDSN/TimeBump.lean",
       "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
       "declarations": [
         "MethbokeAddon.FDSN.exists_normalized_time_bump"
@@ -1295,7 +1301,9 @@
           ],
           "audit_package": "FDSNBump"
         }
-      ]
+      ],
+      "previous_candidate_path": "Material/MethbokeAddon/FDSN/Bump.lean",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_BUMP"
     },
     "FD_HIST_ENERGY": {
       "family": "FDSN",
@@ -1329,7 +1337,8 @@
           ],
           "audit_package": "FDSNModalEnergy"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_ENERGY"
     },
     "FD_HIST_R3_ROOT": {
       "family": "FDSN",
@@ -1351,7 +1360,8 @@
             "propext"
           ]
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_R3_ROOT"
     },
     "MB_HIST_HEAT_TIME": {
       "family": "Methboke",
@@ -1399,7 +1409,8 @@
             "ac_000c1bd9"
           ]
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_HEAT_TIME"
     },
     "MB_HIST_HEAT_TRAJ": {
       "family": "Methboke",
@@ -1435,7 +1446,8 @@
             "ac_000c1bd9"
           ]
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_HEAT_TRAJ"
     },
     "MB_HIST_WFB_SOB": {
       "family": "Methboke",
@@ -1486,7 +1498,8 @@
             "ac_000c1bd9"
           ]
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_WFB_SOB"
     },
     "MB_HIST_CONT": {
       "family": "Methboke",
@@ -1511,7 +1524,8 @@
             "ac_000c1bd9"
           ]
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_CONT"
     },
     "ML_FOURIER_TORUS_EXT": {
       "family": "Mathlib",
@@ -2845,6 +2859,17 @@
         }
       ],
       "scope": "Source headers and retained hypotheses only. Arithmetic and FK analogies do not supply NSE closure."
+    },
+    {
+      "round": 8,
+      "title": "Historical accepted source signatures and FTC correction",
+      "base_commit": "5dfe0b3fac7c796813fb9e3aa6b8a5a853e38674",
+      "classification": "STATIC_SOURCE_HEADER_INDEXING",
+      "catalog_entries_reviewed": 13,
+      "new_located_headers": 25,
+      "unresolved_or_review_required": [],
+      "ftc_candidate_corrected": true,
+      "scope": "Historical accepted-source headers retained at exact recorded revisions; corrected TimeBump.lean path; no evidence transfer to new bridges."
     }
   ],
   "signature_index": "endpoints/BRIDGE_SIGNATURE_INDEX.json",
