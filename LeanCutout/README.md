@@ -356,7 +356,7 @@ No dependency equivalence is inferred across revisions or repositories. Historic
 - `f9e8bc5`: 2 total extracted files at that revision, 0 statically import-closed, 10 distinct missing direct non-Mathlib imports.
 - `87ab6b4`: 5 total extracted files at that revision, 2 statically import-closed, 9 distinct missing direct non-Mathlib imports.
 - `fb78468`: 4 total extracted files at that revision, 0 statically import-closed, 16 distinct missing direct non-Mathlib imports.
-- `572fd9e`: 24 total extracted files at that revision, 0 statically import-closed, 44 distinct missing direct non-Mathlib imports.
+- `572fd9e`: 62 total extracted files at that revision (61 SingularClosure, 1 FDSNR3), 1 statically import-closed, 57 distinct missing direct non-Mathlib imports (51 SingularClosure, 6 FDSNR3).
 
 The external project's [original license](NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/LICENSE) is preserved and readback matched. The six distinct direct Mathlib module paths in the two standalone historical FDSN files were located at the pinned Mathlib revision. No Lean compilation or kernel audit was performed.
 
@@ -1166,6 +1166,51 @@ Each revision has two isolated source roots: `Quasi-Fefferman-B` and `regularity
 | `!=!` | [`SingularClosure.CriticalTraceBand @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean) | 45 | Static closure relative to Mathlib |
 
 Earlier batch tables record status at the time of extraction; the current QFB status is the complete closure above and in the manifest.
+
+## SingularClosure exact-revision dependencies — batch 46
+
+**Batch 46:** SingularClosure first dependency frontier at `572fd9e`: all 38 previous direct SingularClosure imports copied and matched on exact pinned source readback (`!=!`). The copied SingularClosure slice now contains 61 modules; the revision also has one copied FDSNR3 module. 51 deeper SingularClosure direct imports and 6 separate FDSNR3 direct imports remain. 1 additional source file is statically import-closed relative to Mathlib. Current totals: 976 copied, 894 statically closed, 82 pending. Full pinned Methboke submodule retained. No new Lean verification.
+
+| Cutout | Local source | Batch | Static import status |
+| --- | --- | ---: | --- |
+| `!=!` | [`SingularClosure.CriticalComplexSobolev @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalComplexSobolev.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalEnergy @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalEnergy.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalGalerkinTrajectory @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGalerkinTrajectory.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalGlobalLp @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGlobalLp.lean) | 46 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalGlobalSerrin @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGlobalSerrin.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalHolder @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalHolder.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalInitialPhysicalFourier @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalInitialPhysicalFourier.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalLimitGlobal @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalLimitGlobal.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalLimitRepresentatives @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalLimitRepresentatives.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalPositiveLimit @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveLimit.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalPositivePhysical @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositivePhysical.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalPositiveTimeSmooth @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveTimeSmooth.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalSobolevInterpolation @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevInterpolation.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalSobolevMass @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevMass.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalSobolevSpectral @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevSpectral.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalSobolevVector @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevVector.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalStrongLerayHopf @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalStrongLerayHopf.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalTraceStrong @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTraceStrong.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalWeakMomentum @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalWeakMomentum.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.FourierProduct @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierProduct.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.FourierSobolevRhs @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierSobolevRhs.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.GalerkinEnergy @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/GalerkinEnergy.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.InitialCutoffBounds @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/InitialCutoffBounds.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.LerayL2Contraction @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/LerayL2Contraction.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.PeriodicFourierInjective @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PeriodicFourierInjective.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.PeriodicPoincare @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PeriodicPoincare.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.PhysicalEnergy @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalEnergy.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.PhysicalNSEIdentity @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalNSEIdentity.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.PhysicalProjection @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalProjection.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.SmallDataAX6Closure @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataAX6Closure.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.SmallDataQuantitative @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataQuantitative.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.SmallDataUniqueness @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataUniqueness.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.SmoothFourierLaplacian @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmoothFourierLaplacian.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.SobolevArzelaAscoli @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevArzelaAscoli.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.SobolevL2Realization @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevL2Realization.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.SobolevSmoothRealization @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevSmoothRealization.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.SobolevSpacetimeSmooth @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevSpacetimeSmooth.lean) | 46 | Pending deeper imports |
+| `!=!` | [`SingularClosure.TorusGalerkinSobolev @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/TorusGalerkinSobolev.lean) | 46 | Pending deeper imports |
 
 ## Current unresolved root import frontier
 
