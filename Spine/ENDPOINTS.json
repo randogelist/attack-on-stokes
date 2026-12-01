@@ -1,0 +1,84 @@
+{
+  "schema": "ggh-spine-work-test-v1",
+  "classification": "CONDITIONAL_ABSTRACT_WORK_TEST",
+  "root": "AttackOnStokes.GGH",
+  "modules": [
+    "GGH",
+    "Spine.M04.DualGP",
+    "Spine.M06.ScalarDecay",
+    "Spine.M06.NormalFlow",
+    "Spine.M07.Closure",
+    "Spine.Main"
+  ],
+  "endpoints": [
+    {
+      "index": "E04.07a",
+      "name": "AttackOnStokes.packetScore_completion",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E04.07b",
+      "name": "AttackOnStokes.packetScore_le_normalMass",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E04.07c",
+      "name": "AttackOnStokes.packetScore_optimum",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E06.01a",
+      "name": "AttackOnStokes.normalEquation_halfBound",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E06.02a",
+      "name": "AttackOnStokes.normalEquation_mass",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E06.04a",
+      "name": "AttackOnStokes.scalarDecay_of_deriv_le",
+      "module": "Spine.M06.ScalarDecay"
+    },
+    {
+      "index": "E06.07a",
+      "name": "AttackOnStokes.exponentialSpeed_tail",
+      "module": "Spine.M06.ScalarDecay"
+    },
+    {
+      "index": "E06.07b",
+      "name": "AttackOnStokes.targetHit_of_exponentialBounds",
+      "module": "Spine.M06.ScalarDecay"
+    },
+    {
+      "index": "E06.02b",
+      "name": "AttackOnStokes.normalFlow_pointwise",
+      "module": "Spine.M06.NormalFlow"
+    },
+    {
+      "index": "E06.05a",
+      "name": "AttackOnStokes.finiteGramCoercivity_targetHit",
+      "module": "Spine.M06.NormalFlow"
+    },
+    {
+      "index": "E07.05",
+      "name": "AttackOnStokes.candidateOne_finiteHorizonRegularity",
+      "module": "Spine.M07.Closure"
+    },
+    {
+      "index": "E07.06a",
+      "name": "AttackOnStokes.allDatumConditionalClosures_imply_GGHAt",
+      "module": "Spine.M07.Closure"
+    }
+  ],
+  "explicit_open": [
+    "global canonical flow witness",
+    "native graph calibration",
+    "actual finite libraries",
+    "uniform native packet floor",
+    "native uniqueness",
+    "full coverage"
+  ],
+  "status": "PREPARED_NOT_RUN"
+}

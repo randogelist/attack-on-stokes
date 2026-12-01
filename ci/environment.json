@@ -1,0 +1,9 @@
+{
+  "schema": "ggh-spine-environment-candidate-v1",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "reference": "existing Test02 foundation (requires host admission)",
+  "provider_observation": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_adopted_pin": null,
+  "production": false
+}
