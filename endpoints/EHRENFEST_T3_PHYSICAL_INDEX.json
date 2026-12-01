@@ -20,7 +20,7 @@
       "ref_policy": "CONSUMER_CHECKOUT",
       "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
       "module": "MethbokeAddon.EhrenfestObstruction.Root",
-      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "verification": "NOT_RUN"
     }
   },
@@ -1174,7 +1174,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
             "line_start": 42,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1190,7 +1190,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
             "line_start": 71,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1206,7 +1206,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
             "line_start": 92,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1222,7 +1222,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
             "line_start": 117,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -1233,7 +1233,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -1255,7 +1255,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorSlabBound.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
             "line_start": 19,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -1266,7 +1266,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorSlabBound.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -1288,7 +1288,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 58,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1304,7 +1304,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 90,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1320,7 +1320,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 94,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1336,7 +1336,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 102,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1352,7 +1352,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 109,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1368,7 +1368,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 118,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1384,7 +1384,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 125,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1400,7 +1400,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 141,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1416,7 +1416,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 149,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1432,7 +1432,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
             "line_start": 166,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -1443,7 +1443,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -1465,7 +1465,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
             "line_start": 27,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1481,7 +1481,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
             "line_start": 44,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1497,7 +1497,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
             "line_start": 61,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1513,7 +1513,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
             "line_start": 73,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -1524,7 +1524,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -1611,7 +1611,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.FourierTail",
             "line_start": 18,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1627,7 +1627,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.FourierTail",
             "line_start": 28,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1643,7 +1643,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.FourierTail",
             "line_start": 56,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -1654,7 +1654,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.FourierTail",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -1789,7 +1789,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
             "line_start": 48,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1805,7 +1805,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
             "line_start": 118,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1821,7 +1821,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
             "line_start": 138,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1837,7 +1837,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
             "line_start": 153,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1853,7 +1853,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
             "line_start": 178,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -1869,7 +1869,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
             "line_start": 201,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -1880,7 +1880,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -2048,7 +2048,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
             "line_start": 23,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2064,7 +2064,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
             "line_start": 86,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2080,7 +2080,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
             "line_start": 98,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2096,7 +2096,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
             "line_start": 113,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -2107,7 +2107,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -2129,7 +2129,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceC1Norm.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm",
             "line_start": 67,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2145,7 +2145,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceC1Norm.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm",
             "line_start": 95,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -2156,7 +2156,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceC1Norm.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -2178,7 +2178,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
             "line_start": 33,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2194,7 +2194,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
             "line_start": 130,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2210,7 +2210,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
             "line_start": 140,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2226,7 +2226,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
             "line_start": 152,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2242,7 +2242,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
             "line_start": 173,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -2253,7 +2253,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -2356,7 +2356,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
             "line_start": 89,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2372,7 +2372,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
             "line_start": 105,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2388,7 +2388,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
             "line_start": 130,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2404,7 +2404,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
             "line_start": 148,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2420,7 +2420,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
             "line_start": 170,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -2431,7 +2431,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -2518,7 +2518,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalErrorInequality.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
             "line_start": 27,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -2529,7 +2529,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalErrorInequality.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -2550,7 +2550,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2565,7 +2565,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2580,7 +2580,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -2591,7 +2591,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -2612,7 +2612,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
             "module": "MethbokeAddon.EhrenfestObstruction.Root",
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -2623,7 +2623,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
         "module": "MethbokeAddon.EhrenfestObstruction.Root",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },
@@ -2951,7 +2951,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
             "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
             "line_start": 29,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2965,7 +2965,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
             "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
             "line_start": 48,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -2979,7 +2979,7 @@
             "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
             "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
             "line_start": 135,
-            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -2994,7 +2994,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
         "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
-        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     }
