@@ -272,3 +272,25 @@ The QFB horizon is fixed at the target datum's applicable cutoff
 only with a matching independently established tail. On other
 contexts use all finite horizons. AB63 is unchanged and remains
 the principal open universal-coverage conjecture.
+
+X. WR05b finite spectral Stokes proof candidates
+
+For each real coefficient (including separate real and imaginary
+parts and spatial vector components), lambda>=0 and viscosity nu>0,
+write f=y'+nu lambda y and m=nu(1+lambda). Exact completion:
+  m (2 y y' + nu(lambda-1)y^2) = f^2-(f-m y)^2.
+Dividing by m and summing with nonnegative weights w=(1+lambda)^s
+proves Y'+nu Z<=2nu Y+nu^(-1)F for finite coefficient sets,
+with Y=sum w y^2, Z=sum w(1+lambda)y^2,
+F=sum w/(1+lambda) f^2. The derivative of the finite sum is
+formalized. Given primitives D'=Z and G'=F/nu starting at zero,
+D>=0 and F>=0, the function
+  exp(-2nu t)(Y+nu D)-G
+is nonincreasing on [0,T], yielding the combined energy bound
+  Y(t)+nu D(t)<=exp(2nu t)(Y(0)+G(t)).
+The forced mode itself is constructed as exp(-nu lambda t)(a+P(t)),
+with P(0)=0, P'=exp(nu lambda t)f(t).
+These finite real-mode theorems use existing scalar calculus imports.
+The primitive construction for actual L2 forcing, infinite Hilbert
+completion, Fourier transforms, Sobolev products, Bochner traces,
+native nonlinear readout and AB63 remain open formal obligations.

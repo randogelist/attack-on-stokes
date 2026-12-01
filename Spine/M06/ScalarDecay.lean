@@ -124,5 +124,185 @@ theorem targetHit_of_exponentialBounds (graph : X → Y) (y : Y)
   have hz : ‖graph x - y‖ = 0 := le_antisymm hle (norm_nonneg _)
   exact ⟨x, sub_eq_zero.mp (norm_eq_zero.mp hz)⟩
 
+/-! WR05b: actual real Fourier-coefficient Stokes energy algebra.
+Real and imaginary parts and vector components may be treated as
+separate indices in the finite sum. Arbitrary nonnegative spectral
+weights cover both homogeneous and inhomogeneous scales. The full
+Fourier transform, infinite Hilbert completion and Bochner trace
+realization are separate native obligations. -/
+section FourierStokes
+open scoped BigOperators
+
+/-- Exact square completion for an eigenmode of the Stokes operator.
+The frequency eigenvalue l is nonnegative, including l=0. -/
+theorem gghStokesMode_square (nu l y dy f : ℝ)
+    (hf : dy + nu * l * y = f) :
+    nu * (1+l) * (2*y*dy + nu*(l-1)*y^2) =
+      f^2 - (f-nu*(1+l)*y)^2 := by
+  rw [← hf]
+  ring
+
+theorem gghStokesMode_energy (nu l y dy f : ℝ)
+    (hnu : 0 < nu) (hl : 0 ≤ l)
+    (hf : dy + nu * l * y = f) :
+    2*y*dy + nu*(1+l)*y^2 ≤
+      2*nu*y^2 + nu⁻¹*(1+l)⁻¹*f^2 := by
+  have hm : 0 < nu*(1+l) := mul_pos hnu (by linarith)
+  have he := gghStokesMode_square nu l y dy f hf
+  have hh : nu*(1+l)*(2*y*dy+nu*(l-1)*y^2) ≤ f^2 := by
+    rw [he]
+    linarith [sq_nonneg (f-nu*(1+l)*y)]
+  have hdiv : 2*y*dy+nu*(l-1)*y^2 ≤ f^2/(nu*(1+l)) :=
+    (le_div_iff₀ hm).2 (by linarith only [hh, show nu*(1+l)*(2*y*dy+nu*(l-1)*y^2) =
+      (2*y*dy+nu*(l-1)*y^2)*(nu*(1+l)) by ring])
+  have hquot : f^2/(nu*(1+l)) = nu⁻¹*(1+l)⁻¹*f^2 := by
+    rw [div_eq_mul_inv, mul_inv_rev]
+    ring
+  rw [hquot] at hdiv
+  calc
+    2*y*dy+nu*(1+l)*y^2 =
+        (2*y*dy+nu*(l-1)*y^2)+2*nu*y^2 := by ring
+    _ ≤ nu⁻¹*(1+l)⁻¹*f^2+2*nu*y^2 :=
+      add_le_add_right hdiv _
+    _ = _ := by ring
+
+/-- Finite Fourier/Sobolev energy, using weights w_i=(1+l_i)^s. -/
+def gghSpectralEnergy {ι : Type*} (I : Finset ι) (w : ι → ℝ)
+    (y : ι → ℝ) : ℝ :=
+  ∑ i ∈ I, w i * (y i)^2
+
+/-- The diagonal Stokes energy inequality with exact derivative of
+the finite weighted coefficient sum. All Fourier coefficients obey
+their actual scalar forced Stokes equation at the specified time. -/
+theorem GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL {ι : Type*}
+    (I : Finset ι) (w l : ι → ℝ) (nu : ℝ) (hnu : 0 < nu)
+    (hw : ∀ i ∈ I, 0 ≤ w i) (hl : ∀ i ∈ I, 0 ≤ l i)
+    (y dy f : ι → ℝ → ℝ) (t : ℝ)
+    (hy : ∀ i ∈ I, HasDerivAt (y i) (dy i t) t)
+    (hf : ∀ i ∈ I, dy i t + nu*l i*y i t = f i t) :
+    ∃ d : ℝ,
+      HasDerivAt (fun r => gghSpectralEnergy I w (fun i => y i r)) d t ∧
+      d + nu*gghSpectralEnergy I (fun i => w i*(1+l i)) (fun i => y i t) ≤
+        2*nu*gghSpectralEnergy I w (fun i => y i t) +
+          nu⁻¹*gghSpectralEnergy I (fun i => w i*(1+l i)⁻¹) (fun i => f i t) := by
+  classical
+  let d : ℝ := ∑ i ∈ I, w i*(2*y i t*dy i t)
+  refine ⟨d, ?_, ?_⟩
+  · unfold gghSpectralEnergy
+    exact HasDerivAt.fun_sum (fun i hi => by
+      convert ((hy i hi).pow 2).const_mul (w i) using 1 <;> ring)
+  · have hs : (∑ i ∈ I, w i*(2*y i t*dy i t+nu*(1+l i)*(y i t)^2)) ≤
+        ∑ i ∈ I, w i*(2*nu*(y i t)^2+nu⁻¹*(1+l i)⁻¹*(f i t)^2) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact mul_le_mul_of_nonneg_left
+        (gghStokesMode_energy nu (l i) (y i t) (dy i t) (f i t) hnu (hl i hi) (hf i hi))
+        (hw i hi)
+    have hleft : d+nu*gghSpectralEnergy I (fun i => w i*(1+l i)) (fun i => y i t) =
+        ∑ i ∈ I, w i*(2*y i t*dy i t+nu*(1+l i)*(y i t)^2) := by
+      simp only [d, gghSpectralEnergy, Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+    have hright : 2*nu*gghSpectralEnergy I w (fun i => y i t) +
+          nu⁻¹*gghSpectralEnergy I (fun i => w i*(1+l i)⁻¹) (fun i => f i t) =
+        ∑ i ∈ I, w i*(2*nu*(y i t)^2+nu⁻¹*(1+l i)⁻¹*(f i t)^2) := by
+      simp only [gghSpectralEnergy, Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+    rw [hleft, hright]
+    exact hs
+
+/-- The finite-horizon Stokes energy budget. D and G are the actual
+accumulated dissipation and viscosity-weighted forcing primitives;
+their derivative laws are explicit so this lemma also works prior
+to importing the Bochner/interval integration realization. -/
+theorem GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET
+    (Y Z F D G : ℝ → ℝ) (nu T : ℝ)
+    (hnu : 0 < nu) (hT : 0 ≤ T)
+    (hD0 : D 0 = 0) (hG0 : G 0 = 0)
+    (hD : ∀ t ∈ Icc 0 T, HasDerivAt D (Z t) t)
+    (hG : ∀ t ∈ Icc 0 T, HasDerivAt G (nu⁻¹*F t) t)
+    (hY : ∀ t ∈ Icc 0 T, DifferentiableAt ℝ Y t)
+    (hDpos : ∀ t ∈ Icc 0 T, 0 ≤ D t)
+    (hFpos : ∀ t ∈ Icc 0 T, 0 ≤ F t)
+    (hlaw : ∀ t ∈ Icc 0 T,
+      deriv Y t + nu*Z t ≤ 2*nu*Y t+nu⁻¹*F t) :
+    ∀ t ∈ Icc 0 T,
+      Y t+nu*D t ≤ Real.exp (2*nu*t)*(Y 0+G t) := by
+  let H : ℝ → ℝ := fun t => Real.exp (-(2*nu)*t)*(Y t+nu*D t)-G t
+  have hder (t : ℝ) (ht : t ∈ Icc 0 T) :
+      HasDerivAt H (Real.exp (-(2*nu)*t) *
+        (deriv Y t+nu*Z t-2*nu*(Y t+nu*D t))-nu⁻¹*F t) t := by
+    have hexp : HasDerivAt (fun q : ℝ => Real.exp (-(2*nu)*q))
+        (Real.exp (-(2*nu)*t)*(-(2*nu))) t := by
+      simpa using ((hasDerivAt_id t).const_mul (-(2*nu))).exp
+    convert (hexp.mul ((hY t ht).hasDerivAt.add ((hD t ht).const_mul nu))).sub (hG t ht)
+      using 1 <;> try rfl
+    ring
+  have hanti : AntitoneOn H (Icc 0 T) := by
+    apply antitoneOn_of_deriv_nonpos (convex_Icc 0 T)
+    · intro t ht
+      exact (hder t ht).continuousAt.continuousWithinAt
+    · intro t ht
+      exact (hder t (interior_subset ht)).differentiableAt.differentiableWithinAt
+    · intro t ht
+      have ht' := interior_subset ht
+      rw [(hder t ht').deriv]
+      have hp : 0 ≤ nu⁻¹*F t := mul_nonneg (inv_nonneg.mpr hnu.le) (hFpos t ht')
+      have hnd : 0 ≤ (2*nu)*(nu*D t) :=
+        mul_nonneg (by positivity) (mul_nonneg hnu.le (hDpos t ht'))
+      have hinside : deriv Y t+nu*Z t-2*nu*(Y t+nu*D t) ≤ nu⁻¹*F t := by
+        linarith only [hlaw t ht', hnd]
+      have hfactor : Real.exp (-(2*nu)*t) ≤ 1 := by
+        rw [← Real.exp_zero]
+        apply Real.exp_le_exp.mpr
+        exact mul_nonpos_of_nonpos_of_nonneg (by linarith) ht'.1
+      have ha := mul_le_mul_of_nonneg_left hinside (Real.exp_pos _).le
+      have hb := mul_le_mul_of_nonneg_right hfactor hp
+      linarith only [ha, hb]
+  intro t ht
+  have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl,hT⟩
+  have hh := hanti h0 ht ht.1
+  dsimp [H] at hh
+  rw [hD0,hG0] at hh
+  simp only [mul_zero,add_zero,sub_zero,Real.exp_zero,one_mul] at hh
+  have hle : Real.exp (-(2*nu)*t)*(Y t+nu*D t) ≤ Y 0+G t := by linarith
+  have hc : Real.exp (2*nu*t)*Real.exp (-(2*nu)*t)=1 := by
+    rw [← Real.exp_add, show 2*nu*t+(-(2*nu)*t)=0 by ring, Real.exp_zero]
+  have h := mul_le_mul_of_nonneg_left hle (Real.exp_pos (2*nu*t)).le
+  rw [← mul_assoc,hc,one_mul] at h
+  exact h
+
+/-- Construct the forced Fourier coefficient from the primitive of
+the integrating-factor forcing, not from an assumed Stokes solution.
+For continuous forcing the primitive is supplied by the fundamental
+theorem of calculus in the future native integration adapter. -/
+theorem GGH_STOKES_FORCED_MODE_CONSTRUCTION (nu l a : ℝ)
+    (f P : ℝ → ℝ) (hP0 : P 0 = 0)
+    (hP : ∀ t : ℝ, HasDerivAt P (Real.exp (nu*l*t)*f t) t) :
+    ∃ y : ℝ → ℝ, y 0 = a ∧
+      ∀ t : ℝ, HasDerivAt y (f t-nu*l*y t) t := by
+  let y : ℝ → ℝ := fun t => Real.exp (-(nu*l)*t)*(a+P t)
+  refine ⟨y, ?_, ?_⟩
+  · simp [y,hP0]
+  · intro t
+    have hexp : HasDerivAt (fun q : ℝ => Real.exp (-(nu*l)*q))
+        (Real.exp (-(nu*l)*t)*(-(nu*l))) t := by
+      simpa using ((hasDerivAt_id t).const_mul (-(nu*l))).exp
+    have hd := hexp.mul ((hP t).const_add a)
+    have hc : Real.exp (-(nu*l)*t)*Real.exp (nu*l*t)=1 := by
+      rw [← Real.exp_add, show -(nu*l)*t+nu*l*t=0 by ring, Real.exp_zero]
+    convert hd using 1 <;> try rfl
+    dsimp [y]
+    calc
+      f t-nu*l*(Real.exp (-(nu*l)*t)*(a+P t)) =
+        (Real.exp (-(nu*l)*t)*Real.exp (nu*l*t))*f t+
+          (Real.exp (-(nu*l)*t)*(-(nu*l)))*(a+P t) := by rw [hc]; ring
+      _ = _ := by ring
+
+end FourierStokes
+
 end
 end AttackOnStokes

@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
-  "source_stage": "B_TIER_ORTHOGONAL_CAUSAL_CUTS_MODULE_COMPILE_PASS",
+  "source_stage": "B_TIER_FINITE_SPECTRAL_STOKES_SOURCE_PREPARED",
   "main_edges": [
     "M01",
     "M02",
@@ -50,7 +50,7 @@
     }
   },
   "active_native_obligation": "O07",
-  "next_batch": "WR05B_NATIVE_INHOMOGENEOUS_STOKES_FOURIER_SOBOLEV_CALIBRATION",
+  "next_batch": "WR05B_FINITE_SPECTRAL_STOKES_NETCUP_COMPILE",
   "metadata_only": false,
   "critical_admission": {
     "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
@@ -251,6 +251,20 @@
       "run_id": 46618951252,
       "compiled_theorems": 6,
       "individually_audited_new_theorems": 0
+    },
+    "fourier_stokes_extension": {
+      "status": "SOURCE_CANDIDATES_NOT_COMPILED",
+      "module": "Spine.M06.ScalarDecay",
+      "new_theorems": [
+        "gghStokesMode_square",
+        "gghStokesMode_energy",
+        "GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+        "GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+        "GGH_STOKES_FORCED_MODE_CONSTRUCTION"
+      ],
+      "endpoint_policy": "UNCHANGED_44_DESIGNATED_ENDPOINTS_NEW_HELPERS_NOT_INDIVIDUALLY_AUDITED",
+      "native_fourier_bocher_completion": "OPEN",
+      "scope": "FINITE_REAL_SPECTRAL_MODES_AND_ACCUMULATION_PRIMITIVES"
     }
   },
   "supporting_bridge": {

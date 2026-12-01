@@ -1,8 +1,8 @@
 {
   "schema": "ggh-work-test-dispatch-v1",
-  "purpose": "Compile orthogonal causal cut decomposition in existing reviewed representation module; no new designated axiom audit",
+  "purpose": "Compile finite spectral Stokes differential and energy budget in existing approved ScalarDecay module",
   "mode": "audit",
-  "previous_source_commit": "52de9c4da365e7b72e041808d345267291eae979",
+  "previous_source_commit": "1b98ff8492265420ed8f0188993f8efcfd78a56b",
   "classification": "WORK_TEST_ONLY",
   "production": false,
   "retire_container": false,

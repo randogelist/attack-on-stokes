@@ -242,3 +242,8 @@ WR05a AB04 ORTHOGONAL CAUSAL CUT ASSEMBLY
  Derived block diagonal and strictly advancing remainder, exact
  Pythagorean norm bound independent of cell count. Native Stokes
  calibration and individual theorem audits remain pending.
+
+WR05b finite spectral Stokes calibration (AB01/AB04)
+ Proposed source declarations: gghStokesMode_square, gghStokesMode_energy, GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL, GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET, GGH_STOKES_FORCED_MODE_CONSTRUCTION.
+ Real Fourier mode algebra and finite sum differential, accumulated
+ energy and forced mode construction. Not the infinite PDE theorem.
