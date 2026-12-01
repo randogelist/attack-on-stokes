@@ -1,0 +1,70 @@
+{
+  "schema": "GGH_H12_SUBMODULE_READBACK_BATCH_V1",
+  "classification": "PINNED_SOURCE_READBACK_NOT_PROOF_OR_ACTIVE_BUILD",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "batch": 54,
+  "lane": "E02",
+  "label": "H12 invariant, dissipation, AX6 budget and Serrin source readbacks",
+  "repository": "randogelist/Methboke",
+  "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+  "submodule_path": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
+  "consumer_input_snapshot": "90b2cd63b2a0b1294e6ec951738ec3d7aa06553d",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "source_record_count": 5,
+  "cutout_signal": "!=!",
+  "verification": "NOT_RUN",
+  "import_status": "EXACT_PINNED_SUBMODULE_SOURCE_AVAILABLE_TRANSITIVE_CLOSURE_NOT_ASSESSED",
+  "records": [
+    {
+      "module": "SingularClosure.CriticalSerrinTime",
+      "upstream_path": "Material/_vendor/SingularClosure/CriticalSerrinTime.lean",
+      "source_blob": "217b8ac93f73721ff56398d887754012e5b7eb12",
+      "imports": ["SingularClosure.CriticalPhysicalQuantitative", "SingularClosure.CriticalRegularityContracts", "SingularClosure.CriticalSmoothEnergyNorm", "SingularClosure.CriticalGradientEnergyBound", "SingularClosure.CriticalSpatialNormMeasurable", "SingularClosure.CriticalPhysicalLpZero"],
+      "prior_transitive_blocker_count": 5,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSerrinTime.lean"
+    },
+    {
+      "module": "SingularClosure.Ax6ExactBudget",
+      "upstream_path": "Material/_vendor/SingularClosure/Ax6ExactBudget.lean",
+      "source_blob": "871b1da2c77a3afff79cf941d554994bbdd5b801",
+      "imports": ["SingularClosure.FiniteParseval", "SingularClosure.GalerkinEnergyIntegral"],
+      "prior_transitive_blocker_count": 5,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/Ax6ExactBudget.lean"
+    },
+    {
+      "module": "SingularClosure.CriticalDissipation",
+      "upstream_path": "Material/_vendor/SingularClosure/CriticalDissipation.lean",
+      "source_blob": "f56a025ef31e10f1033813702e9ec7ed8c670972",
+      "imports": ["SingularClosure.CriticalInvariant"],
+      "prior_transitive_blocker_count": 5,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalDissipation.lean"
+    },
+    {
+      "module": "SingularClosure.CriticalInitialEnergy",
+      "upstream_path": "Material/_vendor/SingularClosure/CriticalInitialEnergy.lean",
+      "source_blob": "1e7f0a3b8bee7d59afaecc3bf102e0887c4e495c",
+      "imports": ["SingularClosure.CriticalEnergy", "SingularClosure.CriticalGalerkin"],
+      "prior_transitive_blocker_count": 5,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalInitialEnergy.lean"
+    },
+    {
+      "module": "SingularClosure.CriticalInvariant",
+      "upstream_path": "Material/_vendor/SingularClosure/CriticalInvariant.lean",
+      "source_blob": "af406054f59aad6d1567f048b9a6e66fe83c34f0",
+      "imports": ["SingularClosure.LinearBudget"],
+      "prior_transitive_blocker_count": 5,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalInvariant.lean"
+    }
+  ],
+  "readback": {
+    "status": "EXACT_PIN_AND_UPSTREAM_UTF8_SOURCE_READBACK",
+    "comparison": "Exact upstream revision, source path and native Git blob identity recorded. No new content hash computed.",
+    "full_source_files_retrieved": 5
+  },
+  "limits": [
+    "Source readback does not establish transitive import closure or compilation.",
+    "Historical blocker counts overlap and are scheduling indicators only.",
+    "No Lean, Lake or kernel audit was run locally."
+  ]
+}

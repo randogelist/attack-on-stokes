@@ -10,30 +10,16 @@
   "summary": {
     "lane": "E02",
     "total_source_records": 46,
-    "readback_complete": 29,
-    "readback_remaining": 17,
-    "batch_count": 4,
+    "readback_complete": 34,
+    "readback_remaining": 12,
+    "batch_count": 5,
     "new_lean_verified": 0
   },
   "batch_registers": [
-    {
-      "batches": [50, 51],
-      "source_record_count": 15,
-      "record": "LeanCutout/H12_SUBMODULE_READBACKS.json",
-      "latest_registration_commit": "b6ef148e0dc8bfc0d845ba8b46df6f96f8696da7"
-    },
-    {
-      "batches": [52],
-      "source_record_count": 7,
-      "record": "LeanCutout/H12_SUBMODULE_READBACKS_BATCH52.json",
-      "latest_registration_commit": "98fc194a83eb6da34c88215fee70191a61ea9b77"
-    },
-    {
-      "batches": [53],
-      "source_record_count": 7,
-      "record": "LeanCutout/H12_SUBMODULE_READBACKS_BATCH53.json",
-      "registration_commit": null
-    }
+    {"batches": [50, 51], "source_record_count": 15, "record": "LeanCutout/H12_SUBMODULE_READBACKS.json", "latest_registration_commit": "b6ef148e0dc8bfc0d845ba8b46df6f96f8696da7"},
+    {"batches": [52], "source_record_count": 7, "record": "LeanCutout/H12_SUBMODULE_READBACKS_BATCH52.json", "latest_registration_commit": "98fc194a83eb6da34c88215fee70191a61ea9b77"},
+    {"batches": [53], "source_record_count": 7, "record": "LeanCutout/H12_SUBMODULE_READBACKS_BATCH53.json", "latest_registration_commit": "90b2cd63b2a0b1294e6ec951738ec3d7aa06553d"},
+    {"batches": [54], "source_record_count": 5, "record": "LeanCutout/H12_SUBMODULE_READBACKS_BATCH54.json", "registration_commit": null}
   ],
   "status": "IN_PROGRESS_EXACT_SUBMODULE_SOURCE_READBACK",
   "verification": "NOT_RUN",
