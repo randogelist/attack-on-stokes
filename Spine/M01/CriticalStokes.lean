@@ -68,18 +68,27 @@ theorem criticalHeat_normSq_split (D : CriticalStokesData A X Y) (u : X) :
       rw [norm_add_sq_real, D.heat_norm, D.heat_orthogonal _ _ hw]
       ring
 
+/- The algebraic quadratic graph needs only a real normed vector space.
+   Keep the earlier critical Hilbert splitting contract unchanged. -/
+section Duhamel
+
+variable {Z : Type*}
+variable [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+
 /-- This coordinate graph is equivalent to the native graph only after
 the critical Stokes/Duhamel calibration has been proved. -/
-def criticalDuhamelGraph (Q : X →L[ℝ] (X →L[ℝ] X)) (u : X) : X :=
+def criticalDuhamelGraph (Q : Z →L[ℝ] (Z →L[ℝ] Z)) (u : Z) : Z :=
   u - Q u u
 
 /-- Exact quadratic remainder, with no PDE or regularity premise. -/
-theorem criticalDuhamelGraph_add (Q : X →L[ℝ] (X →L[ℝ] X)) (v h : X) :
+theorem criticalDuhamelGraph_add (Q : Z →L[ℝ] (Z →L[ℝ] Z)) (v h : Z) :
     criticalDuhamelGraph Q (v + h) =
       criticalDuhamelGraph Q v +
         (h - (Q v h + Q h v)) - Q h h := by
   simp only [criticalDuhamelGraph, map_add, ContinuousLinearMap.add_apply]
   abel
+
+end Duhamel
 
 end
 end AttackOnStokes
