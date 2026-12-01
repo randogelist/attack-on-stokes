@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
-  "source_stage": "B_TIER_REPRESENTATION_AND_RETRACTION_SOURCE_PREPARED",
+  "source_stage": "B_TIER_REPRESENTATION_RETRACTION_NETCUP_WORK_PASS",
   "main_edges": [
     "M01",
     "M02",
@@ -17,7 +17,7 @@
   "main_edge_count": 7,
   "prior_indices_preserved": true,
   "root_status": "OPEN",
-  "conditional_bridge_status": "B_TIER_CONDITIONAL_DERIVATION_NOT_LEAN_VERIFIED",
+  "conditional_bridge_status": "NETCUP_WORK_PASS_ABSTRACT_CONDITIONAL_REPRESENTATION",
   "provider": {
     "repository": "randogelist/workflows-paradise",
     "observed_main": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
@@ -36,15 +36,21 @@
     "dependency_candidate": "db584cd6d46c92f209a44c0f1c829460d327499d"
   },
   "proofs": {
-    "verified_endpoints": 31,
+    "verified_endpoints": 44,
     "certified_theorem_binary": null,
     "unconditional_closure": false,
     "verified_endpoint_scope": "WORK_TEST_AXIOM_AUDIT_ONLY",
-    "work_test_evidence": "evidence/netcup/46600150224.json",
-    "verified_source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327"
+    "work_test_evidence": "evidence/netcup/46603265952.json",
+    "verified_source_commit": "bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791",
+    "previous_work_pass": {
+      "source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327",
+      "run_id": 46600150224,
+      "endpoint_count": 31,
+      "evidence": "evidence/netcup/46600150224.json"
+    }
   },
   "active_native_obligation": "O07",
-  "next_batch": "WR02_REPRESENTATION_RETRACTION_NETCUP_AUDIT",
+  "next_batch": "WR03_NATIVE_REFERENCE_APPROXIMATION_AND_RETRACTION",
   "metadata_only": false,
   "critical_admission": {
     "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
@@ -63,13 +69,13 @@
     "policy": "ci/netcup/policy.json",
     "parallel_active_compilers": 1,
     "retirement": "BLOCKED_UNTIL_TRUSTED_TERMINAL_VERIFIER",
-    "verified_endpoints": 31,
+    "verified_endpoints": 44,
     "setup_observation": "USER_SHELL_AND_GITHUB_RUNNER_IDENTITY",
     "first_run": 46596169574,
     "diagnostic_run": 46596419527,
-    "source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327",
-    "run_id": 46600150224,
-    "artifact_id": 15462264674,
+    "source_commit": "bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791",
+    "run_id": 46603265952,
+    "artifact_id": 15464911795,
     "certificate": false,
     "failure_history": {
       "first_run": 46596169574,
@@ -77,19 +83,18 @@
       "failure": "LEAN_INTERPRETER_MEMORY_LIMIT_IMPORT_MATHLIB",
       "resolution": "NARROW_IMPORT_POLICY_DEPLOYED"
     },
-    "pending_policy_upgrade": {
-      "previous_installed_commit": "11edec697f7374b8734f1fb1c5ff4e57ee8db479",
-      "script": "ci/netcup/upgrade-representation-spine.sh",
+    "representation_policy_upgrade": {
+      "status": "DEPLOYED_CONFIRMED_BY_USER_SHELL_AND_MATCHING_WORK_PASS",
+      "installed_commit": "0aa40d9a2748d02e9a0f422f03101b7fc4ab57c4",
       "modules": 15,
-      "endpoints": 44,
-      "status": "PREPARED_NOT_DEPLOYED"
+      "endpoints": 44
     }
   },
   "project_goal": {
     "name": "GGH_REGULAR_REPRESENTATION",
     "record": "PROJECT_GOAL.txt",
     "authorization": "Explicit user goal designation 2026-12-01",
-    "status": "B_TIER_CONDITIONAL_REPRESENTATION_TARGET",
+    "status": "B_TIER_CONDITIONAL_ABSTRACT_REPRESENTATION_WORK_PASS",
     "macro_map": "C_INF_SIGMA_0 -> GGH representative space -> REGULAR",
     "readout": "pi(w)=reference_center+critical_correction",
     "surjectivity": "REQUIRED",
@@ -97,8 +102,8 @@
     "first_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
     "smooth_admission": "OPEN",
     "globalization": "OPEN",
-    "finite_horizon_soundness": "B_TIER_WITH_EXISTING_ABSTRACT_WORK_PASS_SUPPORT",
-    "new_verified_endpoints": 0,
+    "finite_horizon_soundness": "NETCUP_WORK_PASS_ABSTRACT_GRAPH_ONLY_NATIVE_CALIBRATION_OPEN",
+    "new_verified_endpoints": 13,
     "supporting_root": "GGH",
     "supporting_work_pass": {
       "source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327",
@@ -112,7 +117,14 @@
       "status": "OPEN_NATIVE_CONJECTURE",
       "raw_readout_injectivity": "NOT_REQUIRED",
       "conditional_equivalence": "GGH_INJECTIVITY_IFF_CLOSURE",
-      "conditional_admission_equivalence": "GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION"
+      "conditional_admission_equivalence": "GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+      "conditional_equivalence_evidence": {
+        "status": "NETCUP_WORK_PASS",
+        "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+        "axioms": [],
+        "source_commit": "bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791",
+        "run_id": 46603265952
+      }
     },
     "representation_source": {
       "modules": [
@@ -120,10 +132,13 @@
         "Spine.M09.RegularRetraction"
       ],
       "candidate_endpoints": 13,
-      "verified_new_endpoints": 0,
+      "verified_new_endpoints": 13,
       "conditional_approximation": "UNIFORMLY_BOUNDED_RESPONSE_CHARTS_NEAR_EACH_ALREADY_REGULAR_TRAJECTORY",
       "retraction_native": "OPEN",
-      "globalization": "OPEN"
+      "globalization": "OPEN",
+      "status": "NETCUP_WORK_PASS",
+      "source_commit": "bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791",
+      "run_id": 46603265952
     }
   },
   "supporting_bridge": {

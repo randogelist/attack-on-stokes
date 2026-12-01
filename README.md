@@ -33,7 +33,10 @@ retraction `P` on smooth data which fixes all already regular data,
 are regular. The meaningful native construction of P and its injectivity
 are open. See [R01–R03 representation](Spine/M07/RegularRepresentation.lean)
 and [R08–R13 retraction](Spine/M09/RegularRetraction.lean).
-Thirteen new theorem candidates extend the spine to 44 endpoints and
-15 modules. They are not yet audited. The older work-pass receipt remains
-source-bound and unchanged. The new policy requires the reviewed Netcup
-upgrade before another audit.
+The extended 15-module/44-endpoint spine passed the Netcup work audit at
+`bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791` ([run 46603265952](https://github.com/randogelist/attack-on-stokes/actions/runs/46603265952)).
+See [exact work-pass evidence](evidence/netcup/46603265952.json).
+`GGH_INJECTIVITY_IFF_CLOSURE` has no axiom dependencies. Its conditional
+equivalence is not a proof of native injectivity, and the native calibration,
+global retraction, and coverage remain open. The older work-pass receipt is
+retained unchanged. Production certification remains outstanding.
