@@ -28,3 +28,7 @@ not an adopted workflow-provider pin or a verified Netcup worker.
 
 See [Netcup setup and retirement](ci/netcup/README.md). Work-test source prepared;
 not deployed, no verified endpoints. No automatic unconditional proof publication.
+
+## Conditional GGH work pass (2026-12-01)
+
+[Netcup run 46600150224](https://github.com/randogelist/attack-on-stokes/actions/runs/46600150224) at source `910c5063e4754b3b7eeb2ca7093cd9ad40fd6327` passed all 13 modules and the 31 declared theorem-level axiom audits. See [retained evidence](evidence/netcup/46600150224.json). This is a conditional work pass, not production final certification, native PDE coverage, unconditional GGH, or a retirement authorization. The audited source files and installed policy are unchanged by this evidence-only record.

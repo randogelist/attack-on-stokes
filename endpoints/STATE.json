@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE",
-  "source_stage": "B_TIER_SEVEN_EDGE_CONDITIONAL_SOURCE_PREPARED_NOT_VERIFIED",
+  "source_stage": "B_TIER_CONDITIONAL_SPINE_NETCUP_WORK_PASS",
   "main_edges": [
     "M01",
     "M02",
@@ -17,7 +17,7 @@
   "main_edge_count": 7,
   "prior_indices_preserved": true,
   "root_status": "OPEN",
-  "conditional_bridge_status": "B_TIER_DERIVATION_NOT_VERIFIED",
+  "conditional_bridge_status": "NETCUP_WORK_PASS_CONDITIONAL_ONLY",
   "provider": {
     "repository": "randogelist/workflows-paradise",
     "observed_main": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
@@ -25,20 +25,23 @@
     "production_runtime": "NOT_IMPLEMENTED_OR_VERIFIED"
   },
   "environment": {
-    "toolchain": null,
-    "dependency_pin": null,
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "dependency_pin": "db584cd6d46c92f209a44c0f1c829460d327499d",
     "netcup_registration": "NOT_ARMED",
-    "lean_execution": "NOT_RUN",
+    "lean_execution": "NETCUP_WORK_PASS",
     "lake_execution": "NOT_RUN",
-    "kernel_audit": "NOT_RUN",
+    "kernel_audit": "NETCUP_THEOREM_AXIOM_AUDIT_PASS_WORK_TEST_ONLY",
     "github_ci_lean": false,
     "toolchain_candidate": "leanprover/lean4:v4.33.0",
     "dependency_candidate": "db584cd6d46c92f209a44c0f1c829460d327499d"
   },
   "proofs": {
-    "verified_endpoints": 0,
+    "verified_endpoints": 31,
     "certified_theorem_binary": null,
-    "unconditional_closure": false
+    "unconditional_closure": false,
+    "verified_endpoint_scope": "WORK_TEST_AXIOM_AUDIT_ONLY",
+    "work_test_evidence": "evidence/netcup/46600150224.json",
+    "verified_source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327"
   },
   "active_native_obligation": "O07",
   "next_batch": "WB01",
@@ -53,18 +56,26 @@
   },
   "work_test_endpoint_candidates": 31,
   "netcup_work_test": {
-    "status": "BASELINE_MEMORY_BLOCKED_NARROW_POLICY_PREPARED",
+    "status": "NETCUP_WORK_PASS",
     "profile": "GGH_WARMBASE_433",
     "workflow": ".github/workflows/netcup-spine.yml",
     "runner_label": "ggh-netcup-relay",
     "policy": "ci/netcup/policy.json",
     "parallel_active_compilers": 1,
     "retirement": "BLOCKED_UNTIL_TRUSTED_TERMINAL_VERIFIER",
-    "verified_endpoints": 0,
+    "verified_endpoints": 31,
     "setup_observation": "USER_SHELL_AND_GITHUB_RUNNER_IDENTITY",
     "first_run": 46596169574,
     "diagnostic_run": 46596419527,
-    "failure": "LEAN_INTERPRETER_MEMORY_LIMIT_IMPORT_MATHLIB",
-    "required_upgrade": "ci/netcup/upgrade-narrow-spine.sh"
+    "source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327",
+    "run_id": 46600150224,
+    "artifact_id": 15462264674,
+    "certificate": false,
+    "failure_history": {
+      "first_run": 46596169574,
+      "diagnostic_run": 46596419527,
+      "failure": "LEAN_INTERPRETER_MEMORY_LIMIT_IMPORT_MATHLIB",
+      "resolution": "NARROW_IMPORT_POLICY_DEPLOYED"
+    }
   }
 }
