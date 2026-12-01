@@ -2,14 +2,14 @@
 
 **Completion sign:** `!=!` = copied Lean source with exact text readback and registered native path, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. It is not a Lean proof or import-closure pass.
 
-Snapshot: `b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `7f92d057c789cd9f164206f6cd2e8cf27d1cfc8e`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 326 |
-| New source cutouts this round | 13 |
+| Readback-matched cutout source files | 336 |
+| New source cutouts this round | 10 |
 | Pending root dependency modules | 0 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 0 |
 | Listed declaration-name occurrences in pending indexed sources | 0 |
@@ -25,6 +25,8 @@ Snapshot: `b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94`. The source queue uses exac
 **Batch 29:** QQRH's two indexed modules now have their complete five-file static import closure relative to pinned Mathlib. Total copied files: 313; statically closed: 263; pending: 50. No new Lean verification.
 
 **Batch 30:** 13 additional AHVRPNT source files readback-matched. All 16 internal reachable modules present (`!=!` for internal extraction); full closure remains blocked by `AHVRAssembly`, `AHVRBuild`, and `AHVRCharacter` in the external local-path AHVR dependency. Current totals: 326 copied, 267 statically closed, 59 pending. No new Lean verification.
+
+**Batch 31:** HVR BKQR/contractive roots now have their complete 12-module import closure (`!=!`); 10 new files matched, two indexed roots remain pending. Current totals: 336 copied, 279 statically closed, 57 pending. No new Lean verification.
 
 ## A. Remaining original Ehrenfest root imports — dependency-first
 

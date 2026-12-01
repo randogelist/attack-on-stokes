@@ -450,6 +450,25 @@ Exact source revision: `03d04eadf1a3f54943ee2020a54492f552deaab7`. Added 13 modu
 
 The three direct external imports `AHVRAssembly`, `AHVRBuild`, `AHVRCharacter` come from the separate path dependency `../../ahvr-4330-v1/project` declared by the pinned AHVRPNT `project/lakefile.toml` and `project/lake-manifest.json`. Its exact Git revision was not recovered. Upstream `manifest.json` lists base-file digests, not a Git pin; no hashing was performed. Four of the 16 modules are statically closed relative to the retained Mathlib pin. All 13 new files matched their full pinned source text on readback; all 14 distinct new direct Mathlib import paths were located. Current overall totals: **326 copied files, 267 statically closed, 59 pending**. Resolved indexed source identities remain 117/117; two source-recovery records remain open. No new Lean verification, proof promotion, or build integration.
 
+## HVR BKQR dependency-root assembly — batch 31
+
+**`!=!` — 12/12 project modules in the BKQR and RouteTwoContractive import closure present and statically closed relative to pinned Mathlib.**
+
+Exact source revision: `29249c8ff158e97b20475320323206a29626e3b5`. Ten added modules:
+
+- [`Derivations.BKQR.HardyCoefficientTransfer`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/HardyCoefficientTransfer.lean)
+- [`Frontier.ContractiveOrbitFrontier`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Frontier/ContractiveOrbitFrontier.lean)
+- [`Frontier.FreeEnergyFrontier`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Frontier/FreeEnergyFrontier.lean)
+- [`Derivations.BKQR.ScalarProduct`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/ScalarProduct.lean)
+- [`Frontier.OurFrontier`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Frontier/OurFrontier.lean)
+- [`Core.Observable`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Core/Observable.lean)
+- [`Frontier.BKQRHardyCoeffFrontier`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Frontier/BKQRHardyCoeffFrontier.lean)
+- [`Frontier.BKQRStrictPiFrontier`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Frontier/BKQRStrictPiFrontier.lean)
+- [`Frontier.BKQRPiFrontier`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Frontier/BKQRPiFrontier.lean)
+- [`Core.ActualThetaCayley`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Core/ActualThetaCayley.lean)
+
+The `DefectGramSquare` and `RouteTwoContractive` indexed roots are now statically closed. `HausdorffMeasure` and `MeasureResolvent` remain pending. Their five current direct missing modules are `RH_HilbertLimit.ActualMomentReality`, `RH_HilbertLimit.TwoRoutes.ActualPositivePrefix`, `RH_HilbertLimit.TwoRoutes.ActualResolventContinuation`, `RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit`, `RH_HilbertLimit.TwoRoutes.ResolventAnalytic`. All 10 new files matched their full pinned source text on readback. Overall totals: **336 copied files, 279 statically closed, 57 pending**; 117/117 resolved indexed source identities unchanged. No new Lean verification or build integration.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

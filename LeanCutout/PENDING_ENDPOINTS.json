@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+  "snapshot_consumer_commit": "7f92d057c789cd9f164206f6cd2e8cf27d1cfc8e",
   "signal": "!=!",
   "signal_policy": "!=! applies to copied source with exact text readback and native reference, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. Storage scopes are recorded separately. No proof verification implied.",
   "source_registers": [
@@ -22,8 +22,8 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 326,
-    "new_cutout_source_files_this_round": 13,
+    "cutout_source_files": 336,
+    "new_cutout_source_files_this_round": 10,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
@@ -2968,7 +2968,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/DefectGramSquare.lean",
         "module": "Derivations.BKQR.DefectGramSquare",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -2976,7 +2976,7 @@
         "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
@@ -3068,7 +3068,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean",
         "module": "RH_HilbertLimit.TwoRoutes.RouteTwoContractive",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -3076,7 +3076,7 @@
         "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/ISING_CRITICALITY",
