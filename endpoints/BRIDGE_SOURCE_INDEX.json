@@ -1589,6 +1589,77 @@
       "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
       "note": "Existing periodic gluing source explicitly requires the matching Leray–Hopf path and lifetime past cutoff; cannot supply the regular prefix.",
       "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_GLUE"
+    },
+    "ML_RADIAL_INTERVAL": {
+      "family": "Mathlib",
+      "path": "Mathlib/Topology/Order/Basic.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "Set.PairwiseDisjoint.countable_of_Ioo"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Countability of pairwise disjoint nonempty bounded open intervals in a second-countable order topology. Handle unbounded components by rational anchors or explicit endpoint cases.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_RADIAL_INTERVAL"
+    },
+    "ML_NULL_COUNTABLE": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "Set.Countable.measure_zero"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Countable radial endpoint sections have measure zero in real Lebesgue measure after identifying its NullSingletonClass.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_NULL_COUNTABLE"
+    },
+    "ML_SEMICONT_BOREL": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "UpperSemicontinuous.measurable",
+        "LowerSemicontinuous.measurable"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Measurability of semicontinuous endpoint maps in appropriate ordered Borel codomains. Prove endpoint semicontinuity and handle finite/infinite values and anchor subdomains.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_SEMICONT_BOREL"
+    },
+    "ML_PROD_NULL": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "MeasureTheory.Measure.measure_prod_null_of_ae_null",
+        "MeasureTheory.Measure.measure_prod_null"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "A measurable set with a.e. null vertical sections has product measure zero; requires measurability and the measure instances of the source theorem.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_PROD_NULL"
+    },
+    "ML_LIP_HAUSDORFF": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Measure/Hausdorff.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "LipschitzOnWith.hausdorffMeasure_image_le",
+        "LipschitzWith.hausdorffMeasure_image_le",
+        "MeasureTheory.hausdorffMeasure_pi_real"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Lipschitz image bound for Hausdorff measure plus its equality to volume on finite real coordinate spaces. Provides a chart-based route, not a proof of chart measurability or bounded-box Lipschitz constants.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_LIP_HAUSDORFF"
+    },
+    "ML_HAAR_REPR": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "OrthonormalBasis.measurePreserving_repr",
+        "OrthonormalBasis.measurePreserving_repr_symm"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Transfer finite-dimensional inner-product volume to orthonormal coordinates; verify induced measure and coordinate-product identifications.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_HAAR_REPR"
     }
   },
   "bridges": [
@@ -1946,7 +2017,8 @@
       "primary_candidates": [
         "ML_CONNECTED",
         "ML_COUNT",
-        "ML_BOREL"
+        "ML_BOREL",
+        "ML_RADIAL_INTERVAL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Rational-anchor enumeration of components of open log-amplitude sections.",
@@ -1961,7 +2033,9 @@
         "ML_COUNT",
         "ML_BOREL",
         "ML_POLISH",
-        "ML_CONNECTED"
+        "ML_CONNECTED",
+        "ML_RADIAL_INTERVAL",
+        "ML_SEMICONT_BOREL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Prove upper/lower semicontinuity of interval endpoints and Borel finite graphs.",
@@ -1976,7 +2050,11 @@
         "ML_PRODUCT",
         "ML_HAAR",
         "ML_POLISH",
-        "ML_COUNT"
+        "ML_COUNT",
+        "ML_NULL_COUNTABLE",
+        "ML_PROD_NULL",
+        "ML_LIP_HAUSDORFF",
+        "ML_HAAR_REPR"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Exact polar integration or validated finite-dimensional charts; null radial sections imply null accessible frontier.",
@@ -2009,7 +2087,8 @@
         "L_ADMIT",
         "ML_CONNECTED",
         "ML_COUNT",
-        "L_RETRACT"
+        "L_RETRACT",
+        "ML_RADIAL_INTERVAL"
       ],
       "structural_references": [
         "QQ_GEOM"
@@ -2489,9 +2568,9 @@
     "common_tree": 22,
     "shared_du_eh": 8,
     "forced": 14,
-    "distinct_catalog_entries": 89,
-    "source_reference_occurrences": 325,
-    "reused_catalog_entries": 80,
+    "distinct_catalog_entries": 95,
+    "source_reference_occurrences": 333,
+    "reused_catalog_entries": 81,
     "new_verified_bridges": 0
   },
   "evidence": {
@@ -2620,7 +2699,18 @@
       "source_headers": 36,
       "focus": "M4.1–M4.5, M3, density and globalization",
       "scope": "No elaboration, imports adopted, theorem certification, or proof closure."
+    },
+    {
+      "round": 3,
+      "title": "Independent finite-section nullity route and construction order",
+      "base_commit": "a7834f4ca1fd59b868b5f71450e141d17edf79ae",
+      "classification": "STATIC_SOURCE_AND_INTERFACE_INDEXING",
+      "new_catalog_entries": 6,
+      "new_source_headers": 11,
+      "focus": "M6.4–M6.6, all 47 planning rows and WR05C linear interface decomposition",
+      "scope": "Planning dependencies only; actual mathematical and Lean proof obligations remain."
     }
   ],
-  "signature_index": "endpoints/BRIDGE_SIGNATURE_INDEX.json"
+  "signature_index": "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+  "construction_index": "endpoints/BRIDGE_CONSTRUCTION_INDEX.json"
 }

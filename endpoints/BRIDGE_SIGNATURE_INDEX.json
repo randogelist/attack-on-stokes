@@ -3,7 +3,7 @@
   "classification": "STATIC_SOURCE_HEADERS_NOT_ELABORATED_TYPES",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "base_commit": "985221c4d4a0171cb729e17a282de82c3a683ef3",
-  "source_headers": 36,
+  "source_headers": 47,
   "entries": [
     {
       "id": "ML_FOURIER_TORUS_EXT",
@@ -420,6 +420,154 @@
           "source_header": "theorem maximal_front_tail_gluing_of_leray_hopf\n    (ν : ℝ) (a : Field) (u v : Velocity) (p : Pressure)\n    (G : WeakGradientTrajectory) (Tmax : ℝ≥0∞)\n    (hν : 0 < ν) (ha : SmoothSigmaZero a)\n    (H : MaximalClassicalFront ν a u p Tmax)\n    (hv : CriticalLerayHopf ν (criticalL2Representative a) v G)\n    (hcut : ENNReal.ofReal (cutoff (criticalL2Representative a) ν) < Tmax) :\n    ∃ (δ η : ℝ) (w : Velocity) (q : Pressure) (U : Velocity) (P : Pressure),\n      cutoff (criticalL2Representative a) ν < δ ∧ δ < η ∧\n      ENNReal.ofReal η < Tmax ∧ ClassicalTail ν δ w q ∧\n      (∀ t : ℝ, δ ≤ t → v t =ᵐ[volume.restrict unitCube] w t) ∧\n      (∀ t : ℝ, δ < t → ENNReal.ofReal t < Tmax → u t = w t ∧ p t = q t) ∧\n      GlobalSmoothNSE ν a U P ∧\n      (∀ t : ℝ, 0 ≤ t → ENNReal.ofReal t < Tmax → U t = u t ∧ P t = p t) ∧\n      ∀ t : ℝ, η ≤ t → U t = w t ∧ P t = q t := by",
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "ML_RADIAL_INTERVAL",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Topology/Order/Basic.lean",
+      "scope": "Countability of pairwise disjoint nonempty bounded open intervals in a second-countable order topology. Handle unbounded components by rational anchors or explicit endpoint cases.",
+      "headers": [
+        {
+          "name": "Set.PairwiseDisjoint.countable_of_Ioo",
+          "line_start": 631,
+          "line_end": 633,
+          "source_header": "theorem Set.PairwiseDisjoint.countable_of_Ioo [SecondCountableTopology α]\n    {y : α → α} {s : Set α} (h : PairwiseDisjoint s fun x => Ioo x (y x))\n    (h' : ∀ x ∈ s, x < y x) : s.Countable :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_NULL_COUNTABLE",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean",
+      "scope": "Countable radial endpoint sections have measure zero in real Lebesgue measure after identifying its NullSingletonClass.",
+      "headers": [
+        {
+          "name": "Set.Countable.measure_zero",
+          "line_start": 58,
+          "line_end": 59,
+          "source_header": "theorem _root_.Set.Countable.measure_zero (h : s.Countable) (μ : Measure α) [NullSingletonClass μ] :\n    μ s = 0 := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_SEMICONT_BOREL",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean",
+      "scope": "Measurability of semicontinuous endpoint maps in appropriate ordered Borel codomains. Prove endpoint semicontinuity and handle finite/infinite values and anchor subdomains.",
+      "headers": [
+        {
+          "name": "UpperSemicontinuous.measurable",
+          "line_start": 648,
+          "line_end": 649,
+          "source_header": "theorem UpperSemicontinuous.measurable [TopologicalSpace δ] [OpensMeasurableSpace δ] {f : δ → α}\n    (hf : UpperSemicontinuous f) : Measurable f :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "LowerSemicontinuous.measurable",
+          "line_start": 685,
+          "line_end": 686,
+          "source_header": "theorem LowerSemicontinuous.measurable [TopologicalSpace δ] [OpensMeasurableSpace δ] {f : δ → α}\n    (hf : LowerSemicontinuous f) : Measurable f :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_PROD_NULL",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "scope": "A measurable set with a.e. null vertical sections has product measure zero; requires measurability and the measure instances of the source theorem.",
+      "headers": [
+        {
+          "name": "MeasureTheory.Measure.measure_prod_null_of_ae_null",
+          "line_start": 384,
+          "line_end": 385,
+          "source_header": "theorem measure_prod_null_of_ae_null {s : Set (α × β)} (hsm : MeasurableSet s)\n    (hs : (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0) : μ.prod ν s = 0 := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.Measure.measure_prod_null",
+          "line_start": 399,
+          "line_end": 400,
+          "source_header": "theorem measure_prod_null {s : Set (α × β)} (hs : MeasurableSet s) :\n    μ.prod ν s = 0 ↔ (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_LIP_HAUSDORFF",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Measure/Hausdorff.lean",
+      "scope": "Lipschitz image bound for Hausdorff measure plus its equality to volume on finite real coordinate spaces. Provides a chart-based route, not a proof of chart measurability or bounded-box Lipschitz constants.",
+      "headers": [
+        {
+          "name": "LipschitzOnWith.hausdorffMeasure_image_le",
+          "line_start": 724,
+          "line_end": 725,
+          "source_header": "theorem hausdorffMeasure_image_le (h : LipschitzOnWith K f s) {d : ℝ} (hd : 0 ≤ d) :\n    μH[d] (f '' s) ≤ (K : ℝ≥0∞) ^ d * μH[d] s := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "LipschitzWith.hausdorffMeasure_image_le",
+          "line_start": 736,
+          "line_end": 737,
+          "source_header": "theorem hausdorffMeasure_image_le (h : LipschitzWith K f) {d : ℝ} (hd : 0 ≤ d) (s : Set X) :\n    μH[d] (f '' s) ≤ (K : ℝ≥0∞) ^ d * μH[d] s :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.hausdorffMeasure_pi_real",
+          "line_start": 879,
+          "line_end": 880,
+          "source_header": "theorem hausdorffMeasure_pi_real {ι : Type*} [Fintype ι] :\n    (μH[Fintype.card ι] : Measure (ι → ℝ)) = volume := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_HAAR_REPR",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean",
+      "scope": "Transfer finite-dimensional inner-product volume to orthonormal coordinates; verify induced measure and coordinate-product identifications.",
+      "headers": [
+        {
+          "name": "OrthonormalBasis.measurePreserving_repr",
+          "line_start": 111,
+          "line_end": 125,
+          "source_header": "theorem OrthonormalBasis.measurePreserving_repr (b : OrthonormalBasis ι ℝ F) :\n    MeasurePreserving b.repr volume volume := b.measurePreserving_measurableEquiv\n\ntheorem OrthonormalBasis.measurePreserving_repr_symm (b : OrthonormalBasis ι ℝ F) :\n    MeasurePreserving b.repr.symm volume volume := b.measurePreserving_measurableEquiv.symm\n\nsection PiLp\n\nvariable (ι : Type*)\n\nvariable [Fintype ι]\n\n/-- The measure equivalence between `EuclideanSpace ℝ ι` and `ι → ℝ` is volume preserving. -/\ntheorem EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp :\n    MeasurePreserving (MeasurableEquiv.toLp 2 (ι → ℝ)).symm := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "OrthonormalBasis.measurePreserving_repr_symm",
+          "line_start": 114,
+          "line_end": 125,
+          "source_header": "theorem OrthonormalBasis.measurePreserving_repr_symm (b : OrthonormalBasis ι ℝ F) :\n    MeasurePreserving b.repr.symm volume volume := b.measurePreserving_measurableEquiv.symm\n\nsection PiLp\n\nvariable (ι : Type*)\n\nvariable [Fintype ι]\n\n/-- The measure equivalence between `EuclideanSpace ℝ ι` and `ι → ℝ` is volume preserving. -/\ntheorem EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp :\n    MeasurePreserving (MeasurableEquiv.toLp 2 (ι → ℝ)).symm := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
         }
       ]
     }

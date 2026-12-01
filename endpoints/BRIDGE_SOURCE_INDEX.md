@@ -4,9 +4,9 @@ B-Tier source inventory for `GGH_REGULAR_REPRESENTATION`. Canonical frontier: [M
 
 **Policy:** duplicate dependencies are allowed, not required. Reuse relevant sources independently for each bridge. No forced duplication, no premature minimal-import optimization, and no evidence promotion.
 
-47 public subbridges; 89 source entries; 325 reference occurrences. M7 and M8 remain open alternative outcomes.
+47 public subbridges; 95 source entries; 333 reference occurrences. M7 and M8 remain open alternative outcomes.
 
-[Static signature index](BRIDGE_SIGNATURE_INDEX.json): 36 source headers; not compiler-elaborated signatures.
+[Static signature index](BRIDGE_SIGNATURE_INDEX.json): 47 source headers; not compiler-elaborated signatures. [Construction index and indexing rounds](BRIDGE_CONSTRUCTION_INDEX.md).
 
 ## Source families
 
@@ -61,11 +61,11 @@ These are exact historical external receipt observations, not current Netcup cer
 | M6.1 | [ML_FOURIER](#mlfourier), [ML_L2](#mll2), [ML_BOCHNER](#mlbochner), [L_STOKES](#lstokes), [L_INVERSE](#linverse), [MB_R3_SMOOTH](#mbr3smooth), [ML_FOURIER_TORUS_EXT](#mlfouriertorusext), [ML_FOURIER_RN](#mlfourierrn), [MB_R3_APPROX](#mbr3approx) | — | Transport actual smooth initial/forcing density by the native Stokes isometry. |
 | M6.2 | [L_INVERSE](#linverse), [ML_L2](#mll2), [ML_ADJOINT](#mladjoint), [Q_TRACE](#qtrace), [MB_R3_SMOOTH](#mbr3smooth), [ML_LP_COMPLETE](#mllpcomplete) | — | Bounded-below tangent lift using trace and completeness. |
 | M6.3 | [L_REP](#lrep), [L_INVERSE](#linverse), [L_ADMIT](#ladmit), [ML_FOURIER](#mlfourier), [MB_SOB](#mbsob), [MB_R3_SMOOTH](#mbr3smooth), [MB_R3_APPROX](#mbr3approx), [MB_WFB_EXIST](#mbwfbexist) | — | Native openness and continuity give density relative to admitted critical data only. |
-| M6.4 | [ML_CONNECTED](#mlconnected), [ML_COUNT](#mlcount), [ML_BOREL](#mlborel) | — | Rational-anchor enumeration of components of open log-amplitude sections. |
-| M6.5 | [ML_COUNT](#mlcount), [ML_BOREL](#mlborel), [ML_POLISH](#mlpolish), [ML_CONNECTED](#mlconnected) | — | Prove upper/lower semicontinuity of interval endpoints and Borel finite graphs. |
-| M6.6 | [ML_PRODUCT](#mlproduct), [ML_HAAR](#mlhaar), [ML_POLISH](#mlpolish), [ML_COUNT](#mlcount) | — | Exact polar integration or validated finite-dimensional charts; null radial sections imply null accessible frontier. |
+| M6.4 | [ML_CONNECTED](#mlconnected), [ML_COUNT](#mlcount), [ML_BOREL](#mlborel), [ML_RADIAL_INTERVAL](#mlradialinterval) | — | Rational-anchor enumeration of components of open log-amplitude sections. |
+| M6.5 | [ML_COUNT](#mlcount), [ML_BOREL](#mlborel), [ML_POLISH](#mlpolish), [ML_CONNECTED](#mlconnected), [ML_RADIAL_INTERVAL](#mlradialinterval), [ML_SEMICONT_BOREL](#mlsemicontborel) | — | Prove upper/lower semicontinuity of interval endpoints and Borel finite graphs. |
+| M6.6 | [ML_PRODUCT](#mlproduct), [ML_HAAR](#mlhaar), [ML_POLISH](#mlpolish), [ML_COUNT](#mlcount), [ML_NULL_COUNTABLE](#mlnullcountable), [ML_PROD_NULL](#mlprodnull), [ML_LIP_HAUSDORFF](#mlliphausdorff), [ML_HAAR_REPR](#mlhaarrepr) | — | Exact polar integration or validated finite-dimensional charts; null radial sections imply null accessible frontier. |
 | M6.7 | [L_INVERSE](#linverse), [L_CELLS](#lcells), [L_REP](#lrep), [ML_PRODUCT](#mlproduct), [MB_CONT](#mbcont), [MB_HIST_CONT](#mbhistcont), [MB_WFB_UNIQUE](#mbwfbunique) | — | Combine M6.6 with native bounded-layer closure to force graph-norm escape. |
-| DU01 | [L_ADMIT](#ladmit), [ML_CONNECTED](#mlconnected), [ML_COUNT](#mlcount), [L_RETRACT](#lretract) | [QQ_GEOM](#qqgeom) | First accessible radial endpoint from a missing target and small-data openness. |
+| DU01 | [L_ADMIT](#ladmit), [ML_CONNECTED](#mlconnected), [ML_COUNT](#mlcount), [L_RETRACT](#lretract), [ML_RADIAL_INTERVAL](#mlradialinterval) | [QQ_GEOM](#qqgeom) | First accessible radial endpoint from a missing target and small-data openness. |
 | DU02 | [L_RETRACT](#lretract), [L_REP](#lrep), [ML_CONNECTED](#mlconnected) | — | Equivalence of full coverage, no endpoint and specified retraction injectivity. |
 | DU03 | [Q_TAIL](#qtail), [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont), [MB_WFB_UNIQUE](#mbwfbunique), [MB_WFB_GLUE](#mbwfbglue) | — | All-horizon gluing or matching independently certified tail. |
 | EH01 | [ML_ADJOINT](#mladjoint), [MB_EH_ALG](#mbehalg), [L_INVERSE](#linverse), [L_GP](#lgp) | [HV_GRAM](#hvgram) | Derive the GGH normalized log-amplitude evolution and skew-adjoint lift, including signs. |
@@ -1161,8 +1161,80 @@ Existing periodic gluing source explicitly requires the matching Leray–Hopf pa
 
 Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
 
+### MLRADIALINTERVAL
+
+**ML_RADIAL_INTERVAL** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/Topology/Order/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Order/Basic.lean)
+
+Countability of pairwise disjoint nonempty bounded open intervals in a second-countable order topology. Handle unbounded components by rational anchors or explicit endpoint cases.
+
+`Set.PairwiseDisjoint.countable_of_Ioo`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MLNULLCOUNTABLE
+
+**ML_NULL_COUNTABLE** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean)
+
+Countable radial endpoint sections have measure zero in real Lebesgue measure after identifying its NullSingletonClass.
+
+`Set.Countable.measure_zero`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MLSEMICONTBOREL
+
+**ML_SEMICONT_BOREL** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean)
+
+Measurability of semicontinuous endpoint maps in appropriate ordered Borel codomains. Prove endpoint semicontinuity and handle finite/infinite values and anchor subdomains.
+
+`UpperSemicontinuous.measurable`, `LowerSemicontinuous.measurable`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MLPRODNULL
+
+**ML_PROD_NULL** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/MeasureTheory/Measure/Prod.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Prod.lean)
+
+A measurable set with a.e. null vertical sections has product measure zero; requires measurability and the measure instances of the source theorem.
+
+`MeasureTheory.Measure.measure_prod_null_of_ae_null`, `MeasureTheory.Measure.measure_prod_null`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MLLIPHAUSDORFF
+
+**ML_LIP_HAUSDORFF** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/MeasureTheory/Measure/Hausdorff.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Hausdorff.lean)
+
+Lipschitz image bound for Hausdorff measure plus its equality to volume on finite real coordinate spaces. Provides a chart-based route, not a proof of chart measurability or bounded-box Lipschitz constants.
+
+`LipschitzOnWith.hausdorffMeasure_image_le`, `LipschitzWith.hausdorffMeasure_image_le`, `MeasureTheory.hausdorffMeasure_pi_real`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MLHAARREPR
+
+**ML_HAAR_REPR** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean)
+
+Transfer finite-dimensional inner-product volume to orthonormal coordinates; verify induced measure and coordinate-product identifications.
+
+`OrthonormalBasis.measurePreserving_repr`, `OrthonormalBasis.measurePreserving_repr_symm`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
 ## Outstanding identities and closure
 
 `Methbook` remains unresolved. `FSDN` remains a suggested name; FDSN is the provisional relevant source. No new proof execution, hash verification, provider adoption, final certification or closure.
 
-[Machine-readable index](BRIDGE_SOURCE_INDEX.json)
+[Machine-readable source index](BRIDGE_SOURCE_INDEX.json)

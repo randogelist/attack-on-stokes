@@ -1,0 +1,1218 @@
+{
+  "schema": "attack-on-stokes-bridge-construction-index-v1",
+  "classification": "B_TIER_SCHEDULING_AND_INTERFACE_INDEX_NOT_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "base_commit": "a7834f4ca1fd59b868b5f71450e141d17edf79ae",
+  "canonical_frontier": "endpoints/MAIN_FRONTIER.json",
+  "canonical_order": [
+    "M4",
+    "M3",
+    "M1",
+    "M2",
+    "M5",
+    "M6"
+  ],
+  "public_subbridges": 47,
+  "priority": "WR05C remains the active native batch",
+  "scheduling_policy": "Planning prerequisites concern the proposed proof route, not new canonical edges or mandatory minimal imports. Independent abstract cores may be prepared without their eventual native instantiation. Reuse permitted, not mandatory.",
+  "rows": [
+    {
+      "bridge": "M4.1",
+      "name": "GGH_NATIVE_STOKES_HILBERT",
+      "planning_prerequisites": [],
+      "lane": "NATIVE_FOUNDATION",
+      "detail": "Construct actual finite-horizon Stokes coordinates and onto isometry, not merely an abstract Hilbert completion.",
+      "source_candidates": [
+        "L_STOKES",
+        "L_MODES",
+        "ML_FOURIER",
+        "ML_L2",
+        "ML_LP",
+        "ML_BOCHNER",
+        "MB_HEAT",
+        "Q_FOURIER",
+        "Q_TRACE",
+        "MB_HIST_HEAT_TIME",
+        "MB_HIST_HEAT_TRAJ",
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "ML_LP_COMPLETE",
+        "ML_FTC_PRIMITIVE",
+        "ML_FTC_AC",
+        "MB_DUHAMEL_INT",
+        "MB_LERAY_SYMBOL",
+        "MB_LERAY_SOL"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M4.2",
+      "name": "GGH_NATIVE_DUHAMEL_RESPONSE",
+      "planning_prerequisites": [
+        "M4.1"
+      ],
+      "lane": "NATIVE_FOUNDATION",
+      "detail": "Calibrate the symmetric Duhamel operator, critical product estimate, finite causal cuts, and bounded inverse.",
+      "source_candidates": [
+        "L_CELLS",
+        "L_INVERSE",
+        "L_STOKES",
+        "MB_DUHAMEL",
+        "ML_ORTHO",
+        "ML_LP",
+        "Q_FOURIER",
+        "MB_HIST_HEAT_TIME",
+        "ML_LP_COMPLETE",
+        "MB_DUHAMEL_INT",
+        "MB_LERAY_SYMBOL",
+        "MB_LERAY_SOL"
+      ],
+      "structural_references": [
+        "HV_GRAM"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M4.3",
+      "name": "GGH_NATIVE_BOUNDED_LAYER_CONTINUATION",
+      "planning_prerequisites": [
+        "M4.2",
+        "M4.5"
+      ],
+      "lane": "NATIVE_FOUNDATION",
+      "detail": "Small-data ball, openness, bounded-layer continuation and exact native strong readout; no universal bound.",
+      "source_candidates": [
+        "L_ADMIT",
+        "L_RESPONSE",
+        "L_INVERSE",
+        "L_CELLS",
+        "Q_ADMIT",
+        "MB_CONT",
+        "MB_SOB",
+        "MB_HIST_WFB_SOB",
+        "MB_HIST_CONT",
+        "MB_WFB_EXIST",
+        "MB_WFB_UNIQUE"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M4.4",
+      "name": "GGH_NATIVE_HORIZON_ADAPTER",
+      "planning_prerequisites": [
+        "M4.3"
+      ],
+      "lane": "NATIVE_ADAPTER",
+      "detail": "Finite-horizon restriction/uniqueness and gluing, or separately matched 3D periodic QFB overlap.",
+      "source_candidates": [
+        "Q_CUT",
+        "Q_RESTART",
+        "Q_TAIL",
+        "Q_ROOT",
+        "BOOK_QFB",
+        "MB_CONT",
+        "MB_SOB",
+        "Q_HIST_ROOT",
+        "Q_HIST_CONTRACT",
+        "Q_HIST_SEM",
+        "MB_HIST_CONT",
+        "MB_WFB_UNIQUE",
+        "MB_WFB_GLUE"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M4.5",
+      "name": "GGH_SMOOTH_CORE_CALIBRATION",
+      "planning_prerequisites": [
+        "M4.1"
+      ],
+      "lane": "NATIVE_FOUNDATION",
+      "detail": "Density of actual smooth solenoidal data and reference paths via the Stokes-coordinate isometry.",
+      "source_candidates": [
+        "ML_FOURIER",
+        "ML_LP",
+        "ML_BOCHNER",
+        "L_STOKES",
+        "L_INVERSE",
+        "MB_R3_SMOOTH",
+        "MB_R3_DATUM",
+        "MB_HIST_HEAT_TRAJ",
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "ML_LP_COMPLETE",
+        "MB_R3_APPROX",
+        "MB_R3_CUTOFF",
+        "MB_LERAY_SOL"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M3.1",
+      "name": "GGH_EXACT_GRAPH_REGULARITY",
+      "planning_prerequisites": [
+        "M4.2",
+        "M4.3",
+        "M4.5"
+      ],
+      "lane": "NATIVE_ADAPTER",
+      "detail": "Identify the exact abstract graph hit with a strong ordinary NSE solution at the same trace.",
+      "source_candidates": [
+        "L_RESPONSE",
+        "L_REP",
+        "MB_SOB",
+        "Q_TRACE",
+        "Q_ADMIT",
+        "MB_HIST_WFB_SOB",
+        "MB_WFB_EXIST"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M3.2",
+      "name": "GGH_REGULARITY_HORIZON_COMPATIBILITY",
+      "planning_prerequisites": [
+        "M3.1",
+        "M4.4"
+      ],
+      "lane": "NATIVE_ADAPTER",
+      "detail": "Coherent horizons or an independently certified tail at that exact datum.",
+      "source_candidates": [
+        "Q_CUT",
+        "Q_RESTART",
+        "Q_TAIL",
+        "Q_ROOT",
+        "BOOK_QFB",
+        "MB_CONT",
+        "Q_HIST_ROOT",
+        "Q_HIST_CONTRACT",
+        "Q_HIST_SEM",
+        "MB_HIST_CONT",
+        "MB_WFB_UNIQUE",
+        "MB_WFB_GLUE"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M1.1",
+      "name": "GGH_SMOOTH_READOUT_RESTRICTION",
+      "planning_prerequisites": [
+        "M3.1",
+        "M4.5"
+      ],
+      "lane": "QUOTIENT_ASSEMBLY",
+      "detail": "Restrict witnesses to native smooth readouts.",
+      "source_candidates": [
+        "L_REP",
+        "Q_TRACE",
+        "MB_SOB",
+        "MB_R3_DATUM",
+        "MB_HIST_WFB_SOB",
+        "MB_WFB_EXIST"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M1.2",
+      "name": "GGH_QUOTIENT_RETRACTION_SURJECTION",
+      "planning_prerequisites": [
+        "M1.1"
+      ],
+      "lane": "QUOTIENT_ASSEMBLY",
+      "detail": "Prove quotient bijection in this bridge using L_REP, then compose its inverse with the total seed retraction. No M2 premise required.",
+      "source_candidates": [
+        "L_REP",
+        "L_RETRACT",
+        "L_INVERSE"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M2.1",
+      "name": "GGH_SMOOTH_QUOTIENT_READOUT",
+      "planning_prerequisites": [
+        "M1.2",
+        "M3.1"
+      ],
+      "lane": "QUOTIENT_ASSEMBLY",
+      "detail": "Expose the reverse quotient readout and image equality; do not identify the raw witness readout with a bijection.",
+      "source_candidates": [
+        "L_REP",
+        "Q_TRACE",
+        "MB_R3_DATUM",
+        "MB_HIST_WFB_SOB"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M2.2",
+      "name": "GGH_EXACT_ADMITTED_READOUT",
+      "planning_prerequisites": [
+        "M2.1"
+      ],
+      "lane": "QUOTIENT_ASSEMBLY",
+      "detail": "Composition equals the specified retraction, with exact admitted-data fidelity.",
+      "source_candidates": [
+        "L_RETRACT",
+        "L_REP"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M2.3",
+      "name": "GGH_ADMITTED_INJECTIVITY",
+      "planning_prerequisites": [
+        "M2.2"
+      ],
+      "lane": "QUOTIENT_ASSEMBLY",
+      "detail": "Admitted restriction is bijective; ambient injectivity remains equivalent to universal coverage.",
+      "source_candidates": [
+        "L_RETRACT",
+        "L_REP"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M5.1",
+      "name": "GGH_SMOOTH_SOLENOIDAL_FRECHET_LIE",
+      "planning_prerequisites": [],
+      "lane": "INDEPENDENT_CORE_CANDIDATE",
+      "detail": "Smooth solenoidal Lie algebra and projective-limit topology; independent of global NSE admission. Exact native core compatibility still required.",
+      "source_candidates": [
+        "ML_LIE",
+        "MB_SOB",
+        "ML_FOURIER",
+        "MB_LERAY_SOL"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M5.2",
+      "name": "GGH_NATIVE_SMOOTH_ATLAS_RESPONSE",
+      "planning_prerequisites": [
+        "M4.2",
+        "M4.3",
+        "M2.1",
+        "M5.1"
+      ],
+      "lane": "NATIVE_ADAPTER",
+      "detail": "Construct safe-Sobolev solution charts, differentiability, and tangent trace inverse.",
+      "source_candidates": [
+        "L_INVERSE",
+        "L_CELLS",
+        "MB_SOB",
+        "MB_DUHAMEL",
+        "Q_TRACE",
+        "MB_HIST_WFB_SOB",
+        "MB_WFB_EXIST",
+        "MB_WFB_UNIQUE"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M5.3",
+      "name": "GGH_TRANSPORTED_TANGENT_LIE_METRIC",
+      "planning_prerequisites": [
+        "M5.1",
+        "M5.2"
+      ],
+      "lane": "QUOTIENT_ASSEMBLY",
+      "detail": "Transport the smooth bracket and weak metric through the actual tangent isomorphism.",
+      "source_candidates": [
+        "ML_LIE",
+        "ML_ADJOINT",
+        "L_INVERSE",
+        "L_REP"
+      ],
+      "structural_references": [
+        "HV_GRAM"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.1",
+      "name": "GGH_SMOOTH_REFERENCE_HILBERT_DENSITY",
+      "planning_prerequisites": [
+        "M4.1",
+        "M4.5"
+      ],
+      "lane": "DENSITY_ASSEMBLY",
+      "detail": "Dense smooth reference core in X_T and separate dense heat core in E(H_c).",
+      "source_candidates": [
+        "ML_FOURIER",
+        "ML_L2",
+        "ML_BOCHNER",
+        "L_STOKES",
+        "L_INVERSE",
+        "MB_R3_SMOOTH",
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "MB_R3_APPROX"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.2",
+      "name": "GGH_LOCAL_TANGENT_HILBERT_DENSITY",
+      "planning_prerequisites": [
+        "M4.5",
+        "M5.2"
+      ],
+      "lane": "DENSITY_ASSEMBLY",
+      "detail": "Bounded-below tangent lift using trace and completeness, then relative density.",
+      "source_candidates": [
+        "L_INVERSE",
+        "ML_L2",
+        "ML_ADJOINT",
+        "Q_TRACE",
+        "MB_R3_SMOOTH",
+        "ML_LP_COMPLETE"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.3",
+      "name": "GGH_ADMITTED_SMOOTH_DATA_DENSITY",
+      "planning_prerequisites": [
+        "M4.3",
+        "M4.5",
+        "M3.1"
+      ],
+      "lane": "DENSITY_ASSEMBLY",
+      "detail": "Relative admitted-domain density via openness and continuous solution map.",
+      "source_candidates": [
+        "L_REP",
+        "L_INVERSE",
+        "L_ADMIT",
+        "ML_FOURIER",
+        "MB_SOB",
+        "MB_R3_SMOOTH",
+        "MB_R3_APPROX",
+        "MB_WFB_EXIST"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.4",
+      "name": "GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE",
+      "planning_prerequisites": [],
+      "lane": "INDEPENDENT_ABSTRACT_CANDIDATE",
+      "detail": "For an explicitly open radial section, enumerate components by rational anchors. Native instantiation later uses M4.3.",
+      "source_candidates": [
+        "ML_CONNECTED",
+        "ML_COUNT",
+        "ML_BOREL",
+        "ML_RADIAL_INTERVAL"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.5",
+      "name": "GGH_ACCESSIBLE_ENDPOINTS_BOREL",
+      "planning_prerequisites": [
+        "M6.4"
+      ],
+      "lane": "INDEPENDENT_ABSTRACT_CANDIDATE",
+      "detail": "Prove Borel endpoint graphs on each open anchor domain via upper/lower semicontinuity and finite-endpoint restriction.",
+      "source_candidates": [
+        "ML_COUNT",
+        "ML_BOREL",
+        "ML_POLISH",
+        "ML_CONNECTED",
+        "ML_RADIAL_INTERVAL",
+        "ML_SEMICONT_BOREL"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.6",
+      "name": "GGH_FINITE_SECTION_NULL_FRONTIER",
+      "planning_prerequisites": [
+        "M6.5"
+      ],
+      "lane": "INDEPENDENT_ABSTRACT_CANDIDATE",
+      "detail": "Use product-null sections in finite coordinate charts and Lipschitz preservation of d-dimensional nullity. Polar integration remains an alternative.",
+      "source_candidates": [
+        "ML_PRODUCT",
+        "ML_HAAR",
+        "ML_POLISH",
+        "ML_COUNT",
+        "ML_NULL_COUNTABLE",
+        "ML_PROD_NULL",
+        "ML_LIP_HAUSDORFF",
+        "ML_HAAR_REPR"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.7",
+      "name": "GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES",
+      "planning_prerequisites": [
+        "M6.6",
+        "M4.3"
+      ],
+      "lane": "NATIVE_ADAPTER",
+      "detail": "At actual accessible endpoints use bounded-layer closure to exclude every bounded subsequence of regular witnesses.",
+      "source_candidates": [
+        "L_INVERSE",
+        "L_CELLS",
+        "L_REP",
+        "ML_PRODUCT",
+        "MB_CONT",
+        "MB_HIST_CONT",
+        "MB_WFB_UNIQUE"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "DU01",
+      "name": "GGH_MISSING_DATUM_FIRST_OBSTRUCTION",
+      "planning_prerequisites": [
+        "M4.3",
+        "M6.4"
+      ],
+      "lane": "CONDITIONAL_LOGIC",
+      "detail": "Use open admission and nonempty small-data ball to get first finite accessible endpoint if a nonzero datum is missing.",
+      "source_candidates": [
+        "L_ADMIT",
+        "ML_CONNECTED",
+        "ML_COUNT",
+        "L_RETRACT",
+        "ML_RADIAL_INTERVAL"
+      ],
+      "structural_references": [
+        "QQ_GEOM"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "DU02",
+      "name": "GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE",
+      "planning_prerequisites": [
+        "DU01",
+        "M2.3"
+      ],
+      "lane": "CONDITIONAL_LOGIC",
+      "detail": "Full coverage iff no accessible endpoint iff full injectivity of specified retraction.",
+      "source_candidates": [
+        "L_RETRACT",
+        "L_REP",
+        "ML_CONNECTED"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "DU03",
+      "name": "GGH_GLOBAL_BRANCH_ASSEMBLY",
+      "planning_prerequisites": [
+        "M3.2"
+      ],
+      "lane": "NATIVE_ADAPTER",
+      "detail": "Glue compatible horizons or matched fixed-target QFB prefix/tail for the admitted datum.",
+      "source_candidates": [
+        "Q_TAIL",
+        "Q_CUT",
+        "Q_RESTART",
+        "Q_ROOT",
+        "BOOK_QFB",
+        "MB_CONT",
+        "Q_HIST_ROOT",
+        "Q_HIST_CONTRACT",
+        "Q_HIST_SEM",
+        "MB_HIST_CONT",
+        "MB_WFB_UNIQUE",
+        "MB_WFB_GLUE"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH01",
+      "name": "GGH_NORMALIZED_EHRENFEST_GENERATOR",
+      "planning_prerequisites": [
+        "M5.2"
+      ],
+      "lane": "NATIVE_ADAPTER",
+      "detail": "Normalized log-amplitude evolution and skew-adjoint lift, including commutator signs.",
+      "source_candidates": [
+        "ML_ADJOINT",
+        "MB_EH_ALG",
+        "L_INVERSE",
+        "L_GP"
+      ],
+      "structural_references": [
+        "HV_GRAM"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH02",
+      "name": "GGH_EHRENFEST_EXPECTATION_IDENTITY",
+      "planning_prerequisites": [
+        "EH01"
+      ],
+      "lane": "CONDITIONAL_OPERATOR",
+      "detail": "Differentiate expectations of bounded observables, with the symmetrized covariance and sign.",
+      "source_candidates": [
+        "ML_ADJOINT",
+        "MB_EH_ALG",
+        "L_GP"
+      ],
+      "structural_references": [
+        "HV_GRAM",
+        "QQ_HERG"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH03",
+      "name": "GGH_ARITHMETIC_ESCAPE_EQUIVALENCE",
+      "planning_prerequisites": [
+        "M4.1",
+        "M4.3",
+        "M6.7"
+      ],
+      "lane": "NATIVE_ESTIMATE_OPEN",
+      "detail": "Calibrate native weighted graph-energy numerator and nonzero trace lower bound; arithmetic/prime interpretation needs its own exact adapter.",
+      "source_candidates": [
+        "Q_FOURIER",
+        "Q_TRACE",
+        "L_STOKES",
+        "L_CELLS",
+        "MB_R3_SMOOTH",
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "MB_R3_CUTOFF"
+      ],
+      "structural_references": [
+        "AH_PRIME",
+        "AH_MOMENTS",
+        "HV_GRAM"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH04",
+      "name": "GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION",
+      "planning_prerequisites": [
+        "EH02",
+        "EH03"
+      ],
+      "lane": "CONDITIONAL_OPERATOR",
+      "detail": "Oriented divergent flux at an actual accessible endpoint, using the fixed Osgood primitive. This is necessity, not existence.",
+      "source_candidates": [
+        "ML_FTC",
+        "ML_BOCHNER",
+        "L_DECAY",
+        "R_DIFF",
+        "ML_FTC_AC",
+        "ML_FTC_PRIMITIVE"
+      ],
+      "structural_references": [
+        "MB_EH_ESCAPE",
+        "QQ_HERG"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH05",
+      "name": "GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE",
+      "planning_prerequisites": [
+        "EH04",
+        "DU02"
+      ],
+      "lane": "CONDITIONAL_LOGIC",
+      "detail": "Prove the equivalence/conditional no-escape logic for the AB63 locally bounded ambient majorant; AB63 itself remains open.",
+      "source_candidates": [
+        "R_DIFF",
+        "L_RETRACT",
+        "L_INVERSE",
+        "ML_FTC"
+      ],
+      "structural_references": [
+        "AH_BOUNDARY",
+        "HV_CONTRACT",
+        "QQ_GEOM"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.1",
+      "name": "FDSN_FORCED_GRAPH_IDENTITY",
+      "planning_prerequisites": [],
+      "lane": "INDEPENDENT_FORCED_CANDIDATE",
+      "detail": "General-dimensional pressure-form quadratic residual algebra; zero-trace divergence-free deformation.",
+      "source_candidates": [
+        "FD_RESIDUAL",
+        "MB_SOB",
+        "R_FORCED",
+        "FD_HIST_RESIDUAL"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.2",
+      "name": "FDSN_ADDITIVE_ACTION_AND_FIBRES",
+      "planning_prerequisites": [
+        "M9.1"
+      ],
+      "lane": "INDEPENDENT_FORCED_CANDIDATE",
+      "detail": "Additive action, inverse, and graph-fibre assertions with exact pressure/force conventions.",
+      "source_candidates": [
+        "FD_RESIDUAL",
+        "FD_FAMILY",
+        "R_FORCED",
+        "FD_HIST_RESIDUAL"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.3",
+      "name": "FDSN_EXPLICIT_REGULAR_WITNESSES",
+      "planning_prerequisites": [
+        "M9.1"
+      ],
+      "lane": "INDEPENDENT_FORCED_CANDIDATE",
+      "detail": "Construct explicit periodic shear and Euclidean curl-bump regular witnesses for all finite n>=2.",
+      "source_candidates": [
+        "FD_RESIDUAL",
+        "FD_FAMILY",
+        "ML_FOURIER",
+        "R_FORCED",
+        "FD_HIST_BUMP",
+        "FD_HIST_RESIDUAL",
+        "MB_LERAY_SYMBOL"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.4",
+      "name": "FDSN_PINNED_R3_T3_SINGULAR_SEEDS",
+      "planning_prerequisites": [],
+      "lane": "EXTERNAL_SEED_ADAPTER",
+      "detail": "Match pinned upstream seed definitions, viscosity, support, zero initial datum and competitor classes; independently verify exact import when authorized.",
+      "source_candidates": [
+        "FD_SEED_R3",
+        "FD_SEED_T3",
+        "FD_PERIODIC",
+        "FD_R3",
+        "FD_HIST_T3_ROOT",
+        "FD_HIST_R3_ROOT"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.5",
+      "name": "FDSN_PERIODIC_ALL_DIMENSIONAL_SUSPENSION",
+      "planning_prerequisites": [
+        "M9.4",
+        "M9.1"
+      ],
+      "lane": "FORCED_DIMENSION_ADAPTER",
+      "detail": "Periodic product extension with native n-D smooth uniqueness; do not derive n-D uniqueness from a 3D-only theorem.",
+      "source_candidates": [
+        "FD_SEED_T3",
+        "FD_PERIODIC",
+        "FD_RESIDUAL",
+        "R_FORCED",
+        "FD_HIST_T3_ROOT",
+        "MB_WFB_UNIQUE"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.6",
+      "name": "FDSN_R3_CYLINDRICAL_TRANSFER",
+      "planning_prerequisites": [
+        "M9.4",
+        "M9.1"
+      ],
+      "lane": "FORCED_DIMENSION_ADAPTER",
+      "detail": "Cylindrical R³×T^m finite transverse volume and source-class uniqueness, not pure R^(3+m).",
+      "source_candidates": [
+        "FD_SEED_R3",
+        "FD_R3",
+        "ML_PRODUCT",
+        "ML_L2",
+        "FD_HIST_R3_ROOT"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.7",
+      "name": "FDSN_PREFIX_SINGULAR_FAMILIES",
+      "planning_prerequisites": [
+        "M9.1",
+        "M9.4"
+      ],
+      "lane": "FORCED_FAMILY_ADAPTER",
+      "detail": "Apply prefix-supported deformations, retain exact tail and source admissibility, with distinct-force proof conditional on stated uniqueness. Product-domain instances consume M9.5/M9.6 separately.",
+      "source_candidates": [
+        "FD_RESIDUAL",
+        "FD_FAMILY",
+        "FD_PERIODIC",
+        "FD_R3",
+        "FD_HIST_FAMILY",
+        "FD_HIST_T3_ROOT",
+        "FD_HIST_R3_ROOT"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.8",
+      "name": "FDSN_TRANSVERSE_FLAT_RESIDUAL_LIFT",
+      "planning_prerequisites": [
+        "M9.4"
+      ],
+      "lane": "SEPARATE_OPEN_SCOPE_EXTENSION",
+      "detail": "TFRL_n: pure Euclidean finite-energy transverse flat-residual lift through terminal time. Not a prerequisite of M9.1–M9.7 or M10.",
+      "source_candidates": [
+        "FD_SEED_R3",
+        "FD_R3",
+        "FD_RESIDUAL",
+        "R_FORCED",
+        "FD_HIST_R3_ROOT"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.1",
+      "name": "FORCED_CRITICAL_DIRECTIONAL_ENERGY",
+      "planning_prerequisites": [
+        "M4.2"
+      ],
+      "lane": "FORCED_NATIVE_ADAPTER",
+      "detail": "Critical directional energy in the stated homogeneous pivot pairing; explicit norm/low-frequency conventions, actual forced equation, zero-state handling.",
+      "source_candidates": [
+        "L_MODES",
+        "MB_EH_ALG",
+        "Q_FOURIER",
+        "MB_SOB",
+        "R_FORCED",
+        "FD_HIST_ENERGY",
+        "MB_LERAY_SYMBOL",
+        "MB_LERAY_SOL"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.2",
+      "name": "FORCED_INTRINSIC_ACTION_CONTINUATION",
+      "planning_prerequisites": [
+        "M10.1",
+        "M4.3"
+      ],
+      "lane": "FORCED_NATIVE_ADAPTER",
+      "detail": "Forced critical action continuation under the forcing hypotheses; homogeneous-to-inhomogeneous comparison must be calibrated where used.",
+      "source_candidates": [
+        "L_CELLS",
+        "MB_CONT",
+        "Q_ADMIT",
+        "ML_FTC",
+        "R_FORCED",
+        "MB_HIST_CONT",
+        "MB_DUHAMEL_INT"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.3",
+      "name": "FORCED_UNIT_COMPENSATION_IDENTITY",
+      "planning_prerequisites": [
+        "M10.1"
+      ],
+      "lane": "SCALAR_CORE_PARALLEL",
+      "detail": "Scalar q'+rho q=0 and integral unit law can be built independently; full weighted velocity identity uses M10.1.",
+      "source_candidates": [
+        "ML_FTC",
+        "ML_EXP",
+        "L_DECAY",
+        "R_FORCED",
+        "ML_FTC_PRIMITIVE",
+        "ML_FTC_AC"
+      ],
+      "structural_references": [
+        "HV_CONTRACT"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.4",
+      "name": "FORCED_TERMINAL_TRACE_ONE",
+      "planning_prerequisites": [
+        "M10.3"
+      ],
+      "lane": "SCALAR_CORE_PARALLEL",
+      "detail": "Trace-class-valued measure and exact mass-one iff infinite action. Actual singularity implication additionally consumes M10.2.",
+      "source_candidates": [
+        "ML_FTC",
+        "ML_EXP",
+        "ML_BOCHNER",
+        "R_FORCED",
+        "ML_FTC_PRIMITIVE",
+        "ML_FTC_AC"
+      ],
+      "structural_references": [
+        "HV_MEASURE",
+        "HV_RESOLVENT"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.5",
+      "name": "FORCED_FDSN_TERMINAL_HERGLOTZ_INVARIANCE",
+      "planning_prerequisites": [
+        "M9.7",
+        "M10.4"
+      ],
+      "lane": "FORCED_MEASURE_ADAPTER",
+      "detail": "Tail identity, trace/resolvent/moments and support-root limit; no invariance for earlier restarts.",
+      "source_candidates": [
+        "FD_FAMILY",
+        "FD_RESIDUAL",
+        "HV_RESOLVENT",
+        "HV_MEASURE",
+        "ML_BOCHNER",
+        "R_FORCED",
+        "FD_HIST_FAMILY"
+      ],
+      "structural_references": [
+        "QQ_HERG",
+        "AH_MOMENTS"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.6",
+      "name": "FORCED_CLOSED_CRITICAL_ADMISSION_BUDGET",
+      "planning_prerequisites": [
+        "M4.1",
+        "M4.2",
+        "M10.1"
+      ],
+      "lane": "FORCED_NATIVE_ADAPTER",
+      "detail": "Separate forced cutoff budget and modified-flow continuation, including equality. Do not equate to M10.4.",
+      "source_candidates": [
+        "L_HEAT_BUDGET",
+        "L_RESPONSE",
+        "L_MODES",
+        "MB_DUHAMEL",
+        "Q_ADMIT",
+        "R_FORCED",
+        "MB_HIST_HEAT_TIME",
+        "FD_HIST_ENERGY",
+        "MB_DUHAMEL_INT",
+        "ML_FTC_AC"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M11.1",
+      "name": "PC_FINITE_FK_UNIT_ROOT",
+      "planning_prerequisites": [],
+      "lane": "OPTIONAL_FK",
+      "detail": "Finite wired sums and root relation.",
+      "source_candidates": [
+        "FK_FINITE",
+        "FK_LIMIT",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M11.2",
+      "name": "PC_SHARPNESS_LIMIT",
+      "planning_prerequisites": [
+        "M11.1"
+      ],
+      "lane": "OPTIONAL_FK",
+      "detail": "Limit using exact external sharpness and monotonicity assumptions.",
+      "source_candidates": [
+        "FK_LIMIT",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M11.3",
+      "name": "PC_GGH_STRUCTURAL_UNIT_GATE",
+      "planning_prerequisites": [
+        "M11.1",
+        "M10.4"
+      ],
+      "lane": "OPTIONAL_STRUCTURAL",
+      "detail": "Structural normalized-balance comparison only, not a proof of physical FK identification or a PDE–FK equivalence.",
+      "source_candidates": [
+        "L_HEAT_BUDGET",
+        "L_GP",
+        "FK_FINITE",
+        "FK_LIMIT",
+        "R_FORCED"
+      ],
+      "structural_references": [
+        "HV_GRAM",
+        "HV_MEASURE"
+      ],
+      "classification": "PROPOSED_SCHEDULING_NOT_A_PROVED_DEPENDENCY",
+      "status": "INDEXED_NOT_CLOSED"
+    }
+  ],
+  "acyclic_preparation_layers": [
+    [
+      "M4.1",
+      "M5.1",
+      "M6.4",
+      "M9.1",
+      "M9.4",
+      "M11.1"
+    ],
+    [
+      "M4.2",
+      "M4.5",
+      "M6.5",
+      "M9.2",
+      "M9.3",
+      "M9.5",
+      "M9.6",
+      "M9.7",
+      "M9.8",
+      "M11.2"
+    ],
+    [
+      "M4.3",
+      "M6.1",
+      "M6.6",
+      "M10.1"
+    ],
+    [
+      "M4.4",
+      "M3.1",
+      "M6.7",
+      "DU01",
+      "M10.2",
+      "M10.3",
+      "M10.6"
+    ],
+    [
+      "M3.2",
+      "M1.1",
+      "M6.3",
+      "EH03",
+      "M10.4"
+    ],
+    [
+      "M1.2",
+      "DU03",
+      "M10.5",
+      "M11.3"
+    ],
+    [
+      "M2.1"
+    ],
+    [
+      "M2.2",
+      "M5.2"
+    ],
+    [
+      "M2.3",
+      "M5.3",
+      "M6.2",
+      "EH01"
+    ],
+    [
+      "DU02",
+      "EH02"
+    ],
+    [
+      "EH04"
+    ],
+    [
+      "EH05"
+    ]
+  ],
+  "wr05c_linear_tasks": [
+    {
+      "slot": "WR05C-L1",
+      "description": "Define weighted solenoidal datum/forcing coordinate spaces with complete Hilbert instances, torus mean-zero and Rn real conjugate symmetry, and fixed Fourier normalization.",
+      "sources": [
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "ML_LP_COMPLETE",
+        "MB_LERAY_SYMBOL",
+        "MB_LERAY_SOL"
+      ],
+      "completion": "Actual real closed subspaces; no bare unconstrained coefficient space."
+    },
+    {
+      "slot": "WR05C-L2",
+      "description": "Construct scalar integrating-factor primitive P(t) for smooth modal forcing; use compiled forced-mode constructor and energy inequality.",
+      "sources": [
+        "ML_FTC_PRIMITIVE",
+        "L_MODES"
+      ],
+      "completion": "P(0)=0 and exact scalar ODE/initial trace on the horizon."
+    },
+    {
+      "slot": "WR05C-L3",
+      "description": "Prove smooth finite-mode estimates independent of number of modes, including the time derivative and inhomogeneous low frequencies.",
+      "sources": [
+        "L_MODES",
+        "ML_FTC_AC",
+        "MB_HIST_HEAT_TIME"
+      ],
+      "completion": "Uniform graph estimate for differences; distinguish supplied smooth primitives from arbitrary L² forcing."
+    },
+    {
+      "slot": "WR05C-L4",
+      "description": "Extend to arbitrary data and L²_t H^(s−1)_x forcing by Cauchy completion, establishing weak derivative and L²_t H^(s+1)_x output.",
+      "sources": [
+        "ML_LP_COMPLETE",
+        "ML_BOCHNER",
+        "MB_DUHAMEL_INT",
+        "MB_HIST_HEAT_TIME"
+      ],
+      "completion": "Native solution exists for every coordinate pair and preserves the exact PDE residual."
+    },
+    {
+      "slot": "WR05C-L5",
+      "description": "Establish C_t H^s trace, initial datum, uniqueness and linearity; identify the genuine trajectory space with the full initial/forcing Hilbert sum.",
+      "sources": [
+        "L_STOKES",
+        "Q_TRACE",
+        "MB_HIST_HEAT_TRAJ",
+        "ML_L2"
+      ],
+      "completion": "Onto linear isometry with scaled forcing norm; inverse is actual Stokes solution, not a definition disconnected from PDE."
+    },
+    {
+      "slot": "WR05C-L6",
+      "description": "Construct dense smooth initial/forcing/reference paths in the exact graph norm; no NSE-solution condition on smooth references.",
+      "sources": [
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "MB_R3_APPROX",
+        "MB_R3_CUTOFF",
+        "ML_LP_COMPLETE"
+      ],
+      "completion": "Supports M4.5; defer nonlinear Duhamel fields until M4.2."
+    }
+  ],
+  "abstract_measure_route": {
+    "bridge_sequence": [
+      "M6.4",
+      "M6.5",
+      "M6.6"
+    ],
+    "input": "An explicitly open subset U of a finite-dimensional real linear section; use unit-direction radial sections, or finite signed coordinate charts. A native admitted-domain instance requires M4.3.",
+    "steps": [
+      "On each fixed ray the preimage of U under tau ↦ exp(tau) e is open in R. Its interval components are pairwise disjoint; choose a rational anchor in each, with at most two finite endpoints per component. Treat unbounded intervals explicitly. Countable finite endpoints give null radial sections.",
+      "For each rational anchor, restrict to its open direction subdomain. Compact subintervals of the radial component persist locally by openness and compactness, yielding lower semicontinuity of the right endpoint and upper semicontinuity of the left endpoint (extended-real values). Restrict to finite endpoints and prove Borel graphs. Countable union gives a Borel accessible endpoint relation.",
+      "For dimension d>=1 identify V with R^d using orthonormal coordinates. Cover nonzero x by signed charts x_i ≠ 0: write x=r( e_i + sum_{j≠i} y_j e_j ) with r=x_i ≠ 0. For fixed y and fixed sign of r, countability of log-amplitude endpoints implies countable r-sections after the change of radial coordinate. Pull back the Borel endpoint relation to (y,r). Fubini/product-nullity gives nullity in coordinates.",
+      "Restrict the polynomial chart map (y,r) ↦ r(e_i+sum y_j e_j) to countably many bounded boxes. Establish LipschitzOnWith on each such box; use hausdorffMeasure_pi_real and the Lipschitz image bound in dimension d, plus finite-product measure coordinate identification, to obtain nullity of each image. Countably union charts and include the singleton origin (null for d>=1). Handle d=1 separately or by the zero-coordinate product.",
+      "Transport the result back to V by the orthonormal measure equivalence. This is an alternative derivation of the same polar-null statement, not an assertion that the entire boundary or exceptional set has measure zero."
+    ],
+    "critical_unproved_interfaces": [
+      "Exact semicontinuity/Borel graph formalization, including anchor subdomains and extended-real endpoints.",
+      "Exact finite-coordinate product measure identification, chart continuity and bounded-box Lipschitz proof, and the d=1 case.",
+      "Native openness and instantiation are separate from the abstract result."
+    ],
+    "sources": [
+      "ML_RADIAL_INTERVAL",
+      "ML_NULL_COUNTABLE",
+      "ML_SEMICONT_BOREL",
+      "ML_PROD_NULL",
+      "ML_LIP_HAUSDORFF",
+      "ML_HAAR_REPR"
+    ],
+    "classification": "MATHEMATICAL_INDEXING_ROUTE_NOT_LEAN_VERIFIED"
+  },
+  "terminal_boundary": {
+    "AB63": "OPEN primary universal coverage conjecture",
+    "AB64": "Conditional closure theorem; not proof of AB63",
+    "GGH_C": "OPEN",
+    "GGH_O": "OPEN",
+    "TFRL_n": "OPEN pure Euclidean transverse singular lift",
+    "note": "Common theorem tree does not require either M7 or M8."
+  },
+  "limits": "No new proof execution, hash computation, provider pin adoption, final certification, or proof promotion. The source headers are not compiled type checks."
+}
