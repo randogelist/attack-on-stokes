@@ -747,7 +747,8 @@
         "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Physical Ehrenfest algebra; not the GGH log-amplitude normalized state identity without adapter."
+      "note": "Physical Ehrenfest algebra; not the GGH log-amplitude normalized state identity without adapter.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_EH_ALG"
     },
     "MB_EH_ESCAPE": {
       "family": "Methboke",
@@ -757,7 +758,8 @@
         "MethbokeAddon.EhrenfestObstruction.stopped_eventually_large_enstrophy"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Stopped physical-time escape; different parameter and observable from GGH EH."
+      "note": "Stopped physical-time escape; different parameter and observable from GGH EH.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_EH_ESCAPE"
     },
     "FD_RESIDUAL": {
       "family": "FDSN",
@@ -769,7 +771,8 @@
         "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Literal forced residual algebra in source scope; lift dimensions explicitly."
+      "note": "Literal forced residual algebra in source scope; lift dimensions explicitly.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_RESIDUAL"
     },
     "FD_PERIODIC": {
       "family": "FDSN",
@@ -780,7 +783,8 @@
         "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Periodic singular-seed conditional family, not a seed-existence theorem."
+      "note": "Periodic singular-seed conditional family, not a seed-existence theorem.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_PERIODIC"
     },
     "FD_R3": {
       "family": "FDSN",
@@ -789,7 +793,8 @@
         "MethbokeAddon.FDSNR3.FDSN_R3"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "R3 family source; retain its hypotheses."
+      "note": "R3 family source; retain its hypotheses.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_R3"
     },
     "FD_FAMILY": {
       "family": "FDSN",
@@ -801,7 +806,8 @@
         "MethbokeAddon.FDSN.localizedPair_exactRealization"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Concrete localized family, not all-dimensional pure Rn singular lift."
+      "note": "Concrete localized family, not all-dimensional pure Rn singular lift.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_FAMILY"
     },
     "FD_SEED_R3": {
       "family": "UPSTREAM",
@@ -810,7 +816,8 @@
         "NavierStokesR3.theorem_1_1_with_dissipation"
       ],
       "classification": "UPSTREAM_SOURCE_INPUT",
-      "note": "Original finite-energy competitor exclusion and compact force scope; pinned source only."
+      "note": "Original finite-energy competitor exclusion and compact force scope; pinned source only.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_SEED_R3"
     },
     "FD_SEED_T3": {
       "family": "UPSTREAM",
@@ -819,7 +826,8 @@
         "NavierStokes.PeriodicPaper.periodic_corollary"
       ],
       "classification": "UPSTREAM_SOURCE_INPUT",
-      "note": "Original smooth periodic competitor exclusion; pinned source only."
+      "note": "Original smooth periodic competitor exclusion; pinned source only.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_SEED_T3"
     },
     "QQ_GEOM": {
       "family": "QQRH",
@@ -830,7 +838,8 @@
         "AngularMaster.centeredSquare_ne_zero_of_wedge"
       ],
       "classification": "STRUCTURAL_REFERENCE",
-      "note": "Angular wedge geometry. No NSE exclusion transfer."
+      "note": "Angular wedge geometry. No NSE exclusion transfer.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#QQ_GEOM"
     },
     "QQ_HERG": {
       "family": "QQRH",
@@ -840,7 +849,8 @@
         "OverflowResidueRH.real_weighted_residue_cloud_antiHerglotz_list"
       ],
       "classification": "STRUCTURAL_REFERENCE",
-      "note": "Analytic positivity/residue analogy; real weighted cloud is not yet a trace-class measure."
+      "note": "Analytic positivity/residue analogy; real weighted cloud is not yet a trace-class measure.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#QQ_HERG"
     },
     "HV_GRAM": {
       "family": "HVR",
@@ -850,7 +860,8 @@
         "NativeSolobolo.Derivations.BKQR.MOMENT_DEFECT_NONNEGATIVE"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Positive Gram structures; exact GGH operator type must be matched."
+      "note": "Positive Gram structures; exact GGH operator type must be matched.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_GRAM"
     },
     "HV_CONTRACT": {
       "family": "HVR",
@@ -860,7 +871,8 @@
         "RH_HilbertLimit.TwoRoutes.normalizedMultiplier_le_one"
       ],
       "classification": "STRUCTURAL_REFERENCE",
-      "note": "Normalized contractive multiplier structural reference."
+      "note": "Normalized contractive multiplier structural reference.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_CONTRACT"
     },
     "HV_MEASURE": {
       "family": "HVR",
@@ -870,7 +882,8 @@
         "RH_HilbertLimit.TwoRoutes.hausdorffValue_mono"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Positive moment functional construction; does not prove radial null frontier."
+      "note": "Positive moment functional construction; does not prove radial null frontier.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_MEASURE"
     },
     "HV_RESOLVENT": {
       "family": "HVR",
@@ -881,7 +894,8 @@
         "RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Scalar measure-resolvent source; sign convention and trace-class adapter needed."
+      "note": "Scalar measure-resolvent source; sign convention and trace-class adapter needed.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_RESOLVENT"
     },
     "AH_PRIME": {
       "family": "AHVRPNT",
@@ -2790,6 +2804,17 @@
       "new_located_headers": 33,
       "unresolved_or_review_required": [],
       "scope": "Original domain, norm, horizon, trace and seed premises remain. No proof promotion or package import."
+    },
+    {
+      "round": 6,
+      "title": "Forced, Ehrenfest, QQRH and HVR source headers; header-boundary normalization",
+      "base_commit": "8ae8a5773c3eb5a0f0378055c3c3761b1f004c43",
+      "classification": "STATIC_SOURCE_HEADER_INDEXING",
+      "catalog_entries_reviewed": 14,
+      "new_located_headers": 33,
+      "unresolved_or_review_required": [],
+      "normalized_existing_headers": 32,
+      "scope": "Source headers only, including exact seed premises and analogical boundaries; no proof promotion."
     }
   ],
   "signature_index": "endpoints/BRIDGE_SIGNATURE_INDEX.json",
