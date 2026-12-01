@@ -21,9 +21,9 @@ variable [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 def gghLinearized (Q : X →L[ℝ] (X →L[ℝ] X)) (v h : X) : X :=
   h - (Q v h + Q h v)
 
-/-- A reference-centered response chart with actual left and right inverse
-laws. The left inverse is used for approximation completeness and the
-right inverse for the existing fixed-point soundness theorem. -/
+/-- A reference-centered response chart with the actual right inverse law.
+A left inverse is an additional condition for approximation completeness,
+not a restriction on the original sound admission atlas. -/
 structure GGHReferenceChart (Q : X →L[ℝ] (X →L[ℝ] X))
     (trace : X → A) (smoothData : A → Prop) (smoothRef : X → Prop) where
   reference : X
@@ -34,7 +34,6 @@ structure GGHReferenceChart (Q : X →L[ℝ] (X →L[ℝ] X))
   beta : ℝ
   beta_nonneg : 0 ≤ beta
   right_inverse : ∀ e, gghLinearized Q reference (response e) = e
-  left_inverse : ∀ h, response (gghLinearized Q reference h) = h
   product_calibration : ∀ x z, product x z = response (Q x z)
   product_bound : ∀ x z, ‖product x z‖ ≤ beta * ‖x‖ * ‖z‖
 
@@ -68,6 +67,7 @@ theorem GGH_REGULAR_REPRESENTATION_SOUND
     (smoothData : A → Prop) (smoothRef : X → Prop)
     (w : GGHRegularRepresentative Q heat trace smoothData smoothRef) :
     GGHGraphRegular Q heat w.readout := by
+  change ∃ u : X, criticalDuhamelGraph Q u = heat w.readout
   apply criticalResponse_targetHit Q (heat w.readout)
   exact ⟨w.chart.reference, w.chart.response, w.chart.product, w.chart.beta,
     w.chart.right_inverse, w.chart.product_calibration, w.chart.product_bound,
@@ -80,6 +80,7 @@ theorem GGH_REGULAR_REPRESENTATION_APPROX
     (Q : X →L[ℝ] (X →L[ℝ] X)) (trace : X → A)
     (smoothData : A → Prop) (smoothRef : X → Prop)
     (c : GGHReferenceChart Q trace smoothData smoothRef) (u : X)
+    (hleft : ∀ h, c.response (gghLinearized Q c.reference h) = h)
     (hsmall : c.beta * ‖u - c.reference‖ < 1 / 8) :
     StrictCriticalAdmission c.beta
       ‖c.response (criticalDuhamelGraph Q u -
@@ -101,7 +102,7 @@ theorem GGH_REGULAR_REPRESENTATION_APPROX
         abel
   have hr : c.response (criticalDuhamelGraph Q u -
       criticalDuhamelGraph Q c.reference) = h - c.product h h := by
-    rw [he, map_sub, c.left_inverse, ← c.product_calibration]
+    rw [he, map_sub, hleft, ← c.product_calibration]
   have hnorm : ‖c.response (criticalDuhamelGraph Q u -
       criticalDuhamelGraph Q c.reference)‖ ≤
         ‖h‖ + c.beta * ‖h‖ * ‖h‖ := by
@@ -132,6 +133,7 @@ def GGHRegularReferenceApproximation
   ∀ (a : A) (u : X), criticalDuhamelGraph Q u = heat a →
     ∃ B : ℝ, 0 ≤ B ∧ ∀ ε : ℝ, 0 < ε →
       ∃ c : GGHReferenceChart Q trace smoothData smoothRef,
+        (∀ h, c.response (gghLinearized Q c.reference h) = h) ∧
         c.beta ≤ B ∧ ‖u - c.reference‖ < ε
 
 /-- R02: approximate references with a uniform bound produce a
@@ -147,7 +149,7 @@ theorem GGH_REGULAR_REPRESENTATION_SURJ
   obtain ⟨B, hB, hnear⟩ := happrox a u hu
   let ε : ℝ := 1 / (16 * (1 + B))
   have hε : 0 < ε := by dsimp [ε]; positivity
-  obtain ⟨c, hc, hd⟩ := hnear ε hε
+  obtain ⟨c, hleft, hc, hd⟩ := hnear ε hε
   have hsmall : c.beta * ‖u - c.reference‖ < 1 / 8 := by
     have hden : 0 < 16 * (1 + B) := by positivity
     have hbε : B * ε ≤ 1 / 16 := by
@@ -158,12 +160,15 @@ theorem GGH_REGULAR_REPRESENTATION_SURJ
     have hmul : c.beta * ‖u - c.reference‖ ≤ B * ε :=
       mul_le_mul hc hd.le (norm_nonneg _) hB
     linarith
-  have hadm := GGH_REGULAR_REPRESENTATION_APPROX Q trace smoothData smoothRef c u hsmall
+  have hadm := GGH_REGULAR_REPRESENTATION_APPROX Q trace smoothData smoothRef c u hleft hsmall
   rw [hu] at hadm
   let ξ : A := a - trace c.reference
   have hread : trace c.reference + ξ = a := by dsimp [ξ]; abel
   refine ⟨⟨c, ξ, ?_⟩, ?_⟩
-  · rw [hread]
+  · change StrictCriticalAdmission c.beta
+      ‖c.response (heat (trace c.reference + ξ) -
+        criticalDuhamelGraph Q c.reference)‖
+    rw [hread]
     exact hadm
   · exact hread
 
