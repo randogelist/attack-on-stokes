@@ -115,7 +115,7 @@ reference paths, not a regularity theorem for arbitrary initial
 data. Heat lift E has isometric graph norm in calibrated coordinates
 and image a closed subspace. Trace E=Id.
 
-5. M5 -- GGH_LOCAL_FRECHET_LIE
+6. M5 -- GGH_LOCAL_FRECHET_LIE
 S has its usual compatible Sobolev projective-limit topology and
 vector-field Lie bracket
   [h,k]=(h dot grad)k-(k dot grad)h.
@@ -140,7 +140,7 @@ Hilbert completion. It is not the commutator of symmetric Q.
 The exact smooth atlas compatibility and trace/response lifts are
 native formal obligations; a set bijection alone is insufficient.
 
-6. M6 -- GGH_SMOOTH_HILBERT_DENSITY
+7. M6 -- GGH_SMOOTH_HILBERT_DENSITY
 The appropriate density relations, independent of AB63 and EH,
 are the following. They are theorem targets under native realization,
 not new formal verification.
@@ -242,7 +242,7 @@ follows from the null-frontier theorem. All such claims require additional cover
 
 
 
-7. SHARED TERMINAL BRANCH SUPPORT DU
+8. SHARED TERMINAL BRANCH SUPPORT DU
 At each fixed calibrated horizon with small-data admission and an open D_T, define GGH_C := D_T=S (equivalently all exact readouts) and GGH_O := F_acc != empty. Then GGH_C iff not GGH_O: a missing datum gives a first radial endpoint from the small-data core; conversely any accessible endpoint is outside D_T. Full injectivity of the datum retraction is equivalent. Quantify all required native contexts/horizons for global coverage; use QFB prefix-tail only within its justified scope. No choice of branch is asserted.
 The proof uses openness and small-data admission: if a nonzero A is
 not admitted, follow its positive ray from its initial small-data
@@ -255,7 +255,7 @@ DU01--DU03 retain the old logical duality and globalization bridges.
 DU is a theorem target shared by the branches, not a conjectural
 premise or an additional Main edge.
 
-8. QFB AND GLOBALIZATION
+9. QFB AND GLOBALIZATION
 In the selected periodic 3D convention
   T_Q(A,nu)=||A||_2^4/(4 pi^2 nu^5) = 2 tau_Q(A,nu).
 Where a matching independently established QFB tail and overlap
@@ -272,7 +272,7 @@ M7 (constructive branch) all-context coverage plus native safe-data local smooth
 and gluing supplies the frozen root, not merely a modified equation.
 
 
-9. EVIDENCE AND ORDER
+10. EVIDENCE AND ORDER
 Existing work-pass: source bf74ecb0636edbbbac47e8626a85629649b7c3ab,
 Netcup run 46620944769, 15 modules, 44 individually
 audited endpoints and 26 additional compiled declarations.
@@ -285,7 +285,7 @@ Next native batch: WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE.
 No new Lean execution, provider pin adoption, hash work, compiler
 policy change, evidence promotion or production registration.
 
-10. EH -- GGH_EHRENFEST_OBSTRUCTION (SHARED TERMINAL BRANCH SUPPORT)
+11. EH -- GGH_EHRENFEST_OBSTRUCTION (SHARED TERMINAL BRANCH SUPPORT)
 EH01--EH05 retain
 its exact identities and the Osgood branch equivalence. EH does not
 require either conjecture to be true and is not required for M1--M6.
@@ -333,7 +333,7 @@ This is an obstruction NECESSITY theorem, independent of AB63.
 It does not produce an actual obstruction or show all fluxes finite.
 
 
-11. M7 -- GGH_C (CONSTRUCTIVE CONJECTURE, OPEN)
+12. M7 -- GGH_C (CONSTRUCTIVE CONJECTURE, OPEN)
 Constructive conjecture: for every required context and every a in S there is an exact ordinary NSE GGH witness of a, equivalently D_T^infty=S. In terms of the already constructed total surjection Gamma_T, require pi_bar o Gamma_T=Id_S, not merely existence of a fallback image. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under native calibration; AB64 gives its conditional closure. Use all finite horizons or the matching independent fixed-target QFB prefix/tail where justified.
 For every already admitted a!=0, AB63 proposes the independent estimate
   [-<psi_a,[W,Acal_a]psi_a>]_+/phi(q_W(a)) <= K(a),
@@ -346,7 +346,7 @@ existence of such a locally bounded majorant, not necessarily a
 computable explicit majorant. A finite log interval alone does not
 bound flux.
 
-12. M8 -- GGH_O (EHRENFEST OBSTRUCTION CONJECTURE, OPEN)
+13. M8 -- GGH_O (EHRENFEST OBSTRUCTION CONJECTURE, OPEN)
 There exists an actual accessible radial obstruction in at least one required calibrated context: F_acc is nonempty. Along an actual admitted interval approaching its finite endpoint, the graph norm tends to infinity, q_W tends to zero, and the oriented tower-renormalized Ehrenfest flux diverges, by EH01--EH05. M6 supplies the independent null-frontier measure theorem. This is the negation of the constructive exact-coverage conjecture under DU; failure of a proposed sufficient upper bound alone is not an obstruction witness.
 For an actual finite endpoint tau_* approached in its admitted
 interval with the parameter oriented toward the endpoint,
