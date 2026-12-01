@@ -5,6 +5,7 @@
 B-Tier theorem architecture — native realization in progress. Both terminal conjectures remain open.
 
 $$
+\large
 \boxed{C^\infty_{\sigma,0}
 \xrightarrow{\ \Gamma\ }
 \mathrm{GGH}_{\mathrm{rep}}^\infty
@@ -27,6 +28,7 @@ The following are the six common structural theorem targets under native calibra
 ### M1 · Surjective representation
 
 $$
+\large
 \boxed{\Gamma_T:S\twoheadrightarrow
 \mathrm{GGH}_{\mathrm{rep},T}^{\infty}}
 $$
@@ -36,6 +38,7 @@ The total map may retract nonadmitted inputs to a regular seed. Surjectivity ont
 ### M2 · Smooth readout fidelity
 
 $$
+\large
 \boxed{
 \bar\pi:\mathrm{GGH}_{\mathrm{rep},T}^{\infty}\hookrightarrow S,
 \qquad \operatorname{im}\bar\pi=D_T
@@ -43,6 +46,7 @@ $$
 $$
 
 $$
+\large
 \bar\pi(\Gamma_T(a))=a\iff a\in D_T.
 $$
 
@@ -51,6 +55,7 @@ Fidelity holds on admitted data; the raw witness readout need not be injective.
 ### M3 · Ordinary NSE regularity
 
 $$
+\large
 \begin{gathered}
 F(u)=u-Q(u,u),\\
 \gamma_T(a;v)=4\beta_v\|R_v(Ea-F(v))\|_{X_T},\\
@@ -64,6 +69,7 @@ The strict response gauge certifies an exact graph hit under the calibrated inve
 ### M4 · Global Hilbert structure
 
 $$
+\large
 \boxed{
 \mathrm{GGH}_{H,T}=X_T
 \cong_{\mathrm{isom.}}H_c\oplus Y_T
@@ -75,6 +81,7 @@ The trace/forcing Stokes coordinates supply complete Hilbert geometry at fixed $
 ### M5 · Local Fréchet–Lie structure
 
 $$
+\large
 \begin{gathered}
 [h,k]=(h\cdot\nabla)k-(k\cdot\nabla)h,\qquad
 J_a=DU_T(a)=R_{u_a}E,\\
@@ -87,6 +94,7 @@ The smooth tangent fibre $\mathfrak g_a=J_a(S)$ inherits the Fréchet Lie algebr
 ### M6 · Smooth–Hilbert density and null frontier
 
 $$
+\large
 \boxed{
 \begin{aligned}
 \overline{X_T^\infty}^{\,X_T}&=X_T,\\
@@ -99,6 +107,7 @@ $$
 For the accessible radial interval endpoints $F_{\mathrm{acc}}$, the independent measure theorem gives, under admission openness,
 
 $$
+\large
 \boxed{\operatorname{Leb}_V(V\cap F_{\mathrm{acc}})=0
 \qquad(0<\dim V<\infty,\ V\subset S).}
 $$
@@ -110,6 +119,7 @@ This does not establish density in all of $S$ or nullity of its entire nonadmitt
 ## Two terminal conjectures
 
 $$
+\large
 \boxed{\mathrm{GGH}_{C}\iff\neg\mathrm{GGH}_{O}}
 $$
 
@@ -120,12 +130,14 @@ Under the native calibration, small-data admission and openness, DU gives the lo
 **OPEN**
 
 $$
+\large
 \boxed{\forall a\in S,\quad\bar\pi(\Gamma_T(a))=a}
 $$
 
 Exact-data coverage for every required context and horizon. The preferred open differential estimate (AB63) is
 
 $$
+\large
 \frac{[-\langle\psi_a,[W,\mathcal A_a]\psi_a\rangle]_+}
 {\phi(q_W(a))}\le K(a),
 $$
@@ -137,12 +149,14 @@ with the fixed divergent Osgood primitive and a locally bounded ambient majorant
 **OPEN**
 
 $$
+\large
 \boxed{F_{\mathrm{acc}}\ne\varnothing}
 $$
 
 For an actual finite accessible endpoint, the calibrated obstruction law forces graph-norm escape and divergent oriented flux:
 
 $$
+\large
 \begin{gathered}
 \|u\|_{X_T}\to\infty,\qquad q_W\to0,\\
 \boxed{\lim_{b\uparrow\tau_*}
@@ -167,6 +181,7 @@ A separate package, not dependent on the truth of M7 or M8. Forced singularity i
 For smooth solenoidal $h$ with zero initial trace, the force is changed by the exact quadratic expansion:
 
 $$
+\large
 \begin{aligned}
 u_h&=u+h,\qquad p_h=p,\\
 f_h&=f+\partial_th-\nu\Delta h+(u\cdot\nabla)h
@@ -175,6 +190,7 @@ f_h&=f+\partial_th-\nu\Delta h+(u\cdot\nabla)h
 $$
 
 $$
+\large
 \boxed{
 (u_h(0),\mathcal N(u_h,p_h,f_h))=
 (u(0),\mathcal N(u,p,f)).
@@ -188,10 +204,12 @@ Concrete smooth regular witnesses exist by manufacture on $\mathbb T^n$ and $\ma
 With the intrinsic positive rate $\rho$, accumulated action $A_s(t)=\int_s^t\rho(r)\,dr$, and $q_s(t)=e^{-A_s(t)}$,
 
 $$
+\large
 \boxed{q_s(t)+\int_s^t q_s(r)\rho(r)\,dr=1.}
 $$
 
 $$
+\large
 \boxed{\operatorname{Tr}\Pi_s([s,T_*))=1
 \iff A_s(T_*^-)=+\infty.}
 $$
@@ -199,6 +217,7 @@ $$
 The terminal mass law is distinct from the sufficient closed forced regular-core admission condition
 
 $$
+\large
 \boxed{\frac{D(0)}{r^2}\le1.}
 $$
 
@@ -213,6 +232,7 @@ An actual singular witness requires the native continuation estimates and the so
 ### M11 · FK critical threshold link
 
 $$
+\large
 \boxed{(R+1)\theta_R(p_R)=1
 \iff (R+1)C_R=Z_R.}
 $$
