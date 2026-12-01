@@ -4,14 +4,7 @@
 
 B-Tier theorem architecture — native realization in progress. Both terminal conjectures remain open.
 
-```math
-\Large
-\boxed{C^\infty_{\sigma,0}
-\xrightarrow{\ \Gamma\ }
-\mathrm{GGH}_{\mathrm{rep}}^\infty
-\xrightarrow{\ \bar\pi\ }
-\mathrm{REGULAR}}
-```
+## $`\displaystyle\Large \boxed{C^\infty_{\sigma,0} \xrightarrow{\ \Gamma\ } \mathrm{GGH}_{\mathrm{rep}}^\infty \xrightarrow{\ \bar\pi\ } \mathrm{REGULAR}}`$
 
 <p align="center">
   <img src="docs/main-theorem-tree.svg" alt="Dark GGH theorem tree with typeset formulas for M1–M11: common unforced structure, parallel open conjectures, separate forced extension and optional FK threshold." width="720">
@@ -27,90 +20,43 @@ The following are the six common structural theorem targets under native calibra
 
 ### M1 · Surjective representation
 
-```math
-\Large
-\boxed{\Gamma_T:S\twoheadrightarrow
-\mathrm{GGH}_{\mathrm{rep},T}^{\infty}}
-```
+## $`\displaystyle\Large \boxed{\Gamma_T:S\twoheadrightarrow \mathrm{GGH}_{\mathrm{rep},T}^{\infty}}`$
 
 The total map may retract nonadmitted inputs to a regular seed. Surjectivity onto the representative quotient is not full exact-datum coverage.
 
 ### M2 · Smooth readout fidelity
 
-```math
-\Large
-\boxed{
-\bar\pi:\mathrm{GGH}_{\mathrm{rep},T}^{\infty}\hookrightarrow S,
-\qquad \operatorname{im}\bar\pi=D_T
-}
-```
+## $`\displaystyle\Large \boxed{ \bar\pi:\mathrm{GGH}_{\mathrm{rep},T}^{\infty}\hookrightarrow S, \qquad \operatorname{im}\bar\pi=D_T }`$
 
-```math
-\Large
-\bar\pi(\Gamma_T(a))=a\iff a\in D_T.
-```
+## $`\displaystyle\Large \bar\pi(\Gamma_T(a))=a\iff a\in D_T.`$
 
 Fidelity holds on admitted data; the raw witness readout need not be injective.
 
 ### M3 · Ordinary NSE regularity
 
-```math
-\Large
-\begin{gathered}
-F(u)=u-Q(u,u),\\
-\gamma_T(a;v)=4\beta_v\|R_v(Ea-F(v))\|_{X_T},\\
-\boxed{\gamma_T(a;v)<1\Longrightarrow
-\exists u\in X_T:\ F(u)=Ea.}
-\end{gathered}
-```
+## $`\displaystyle\Large \begin{gathered} F(u)=u-Q(u,u),\\ \gamma_T(a;v)=4\beta_v\|R_v(Ea-F(v))\|_{X_T},\\ \boxed{\gamma_T(a;v)<1\Longrightarrow \exists u\in X_T:\ F(u)=Ea.} \end{gathered}`$
 
 The strict response gauge certifies an exact graph hit under the calibrated inverse and bilinear estimates. Native trace and solution adapters yield ordinary NSE regularity through $T$.
 
 ### M4 · Global Hilbert structure
 
-```math
-\Large
-\boxed{
-\mathrm{GGH}_{H,T}=X_T
-\cong_{\mathrm{isom.}}H_c\oplus Y_T
-}
-```
+## $`\displaystyle\Large \boxed{ \mathrm{GGH}_{H,T}=X_T \cong_{\mathrm{isom.}}H_c\oplus Y_T }`$
 
 The trace/forcing Stokes coordinates supply complete Hilbert geometry at fixed $T$. The nonlinear regular solution manifold need not itself be a Hilbert vector space.
 
 ### M5 · Local Fréchet–Lie structure
 
-```math
-\Large
-\begin{gathered}
-[h,k]=(h\cdot\nabla)k-(k\cdot\nabla)h,\qquad
-J_a=DU_T(a)=R_{u_a}E,\\
-\boxed{[J_ah,J_ak]_a=J_a[h,k]}.
-\end{gathered}
-```
+## $`\displaystyle\Large \begin{gathered} [h,k]=(h\cdot\nabla)k-(k\cdot\nabla)h,\qquad J_a=DU_T(a)=R_{u_a}E,\\ \boxed{[J_ah,J_ak]_a=J_a[h,k]}. \end{gathered}`$
 
 The smooth tangent fibre $\mathfrak g_a=J_a(S)$ inherits the Fréchet Lie algebra and the weak Hilbert metric through the native solution chart.
 
 ### M6 · Smooth–Hilbert density and null frontier
 
-```math
-\Large
-\boxed{
-\begin{aligned}
-\overline{X_T^\infty}^{\,X_T}&=X_T,\\
-\overline{E(S)}^{\,X_T}&=E(H_c),\\
-\overline{\mathfrak g_a}^{\,X_T}&=J_a(H_c),\\
-\overline{D_T^c\cap S}^{\,D_T^c}&=D_T^c.
-\end{aligned}}
-```
+## $`\displaystyle\Large \boxed{ \begin{aligned} \overline{X_T^\infty}^{\,X_T}&=X_T,\\ \overline{E(S)}^{\,X_T}&=E(H_c),\\ \overline{\mathfrak g_a}^{\,X_T}&=J_a(H_c),\\ \overline{D_T^c\cap S}^{\,D_T^c}&=D_T^c. \end{aligned}}`$
 
 For the accessible radial interval endpoints $F_{\mathrm{acc}}$, the independent measure theorem gives, under admission openness,
 
-```math
-\Large
-\boxed{\operatorname{Leb}_V(V\cap F_{\mathrm{acc}})=0
-\qquad(0<\dim V<\infty,\ V\subset S).}
-```
+## $`\displaystyle\Large \boxed{\operatorname{Leb}_V(V\cap F_{\mathrm{acc}})=0 \qquad(0<\dim V<\infty,\ V\subset S).}`$
 
 This does not establish density in all of $S$ or nullity of its entire nonadmitted remainder.
 
@@ -118,10 +64,7 @@ This does not establish density in all of $S$ or nullity of its entire nonadmitt
 
 ## Two terminal conjectures
 
-```math
-\Large
-\boxed{\mathrm{GGH}_{C}\iff\neg\mathrm{GGH}_{O}}
-```
+## $`\displaystyle\Large \boxed{\mathrm{GGH}_{C}\iff\neg\mathrm{GGH}_{O}}`$
 
 Under the native calibration, small-data admission and openness, DU gives the logical duality. EH gives a necessary obstruction law. Neither branch is known to hold.
 
@@ -129,18 +72,11 @@ Under the native calibration, small-data admission and openness, DU gives the lo
 
 **OPEN**
 
-```math
-\Large
-\boxed{\forall a\in S,\quad\bar\pi(\Gamma_T(a))=a}
-```
+## $`\displaystyle\Large \boxed{\forall a\in S,\quad\bar\pi(\Gamma_T(a))=a}`$
 
 Exact-data coverage for every required context and horizon. The preferred open differential estimate (AB63) is
 
-```math
-\Large
-\frac{[-\langle\psi_a,[W,\mathcal A_a]\psi_a\rangle]_+}
-{\phi(q_W(a))}\le K(a),
-```
+## $`\displaystyle\Large \frac{[-\langle\psi_a,[W,\mathcal A_a]\psi_a\rangle]_+} {\phi(q_W(a))}\le K(a),`$
 
 with the fixed divergent Osgood primitive and a locally bounded ambient majorant $K$. AB64 is the corresponding conditional closure, not a proof of AB63.
 
@@ -148,23 +84,11 @@ with the fixed divergent Osgood primitive and a locally bounded ambient majorant
 
 **OPEN**
 
-```math
-\Large
-\boxed{F_{\mathrm{acc}}\ne\varnothing}
-```
+## $`\displaystyle\Large \boxed{F_{\mathrm{acc}}\ne\varnothing}`$
 
 For an actual finite accessible endpoint, the calibrated obstruction law forces graph-norm escape and divergent oriented flux:
 
-```math
-\Large
-\begin{gathered}
-\|u\|_{X_T}\to\infty,\qquad q_W\to0,\\
-\boxed{\lim_{b\uparrow\tau_*}
-\int_{\tau_0}^{b}
-\frac{-\langle\psi,[W,\mathcal A]\psi\rangle}
-{\phi(q_W)}\,d\tau=+\infty.}
-\end{gathered}
-```
+## $`\displaystyle\Large \begin{gathered} \|u\|_{X_T}\to\infty,\qquad q_W\to0,\\ \boxed{\lim_{b\uparrow\tau_*} \int_{\tau_0}^{b} \frac{-\langle\psi,[W,\mathcal A]\psi\rangle} {\phi(q_W)}\,d\tau=+\infty.} \end{gathered}`$
 
 Here $\tau$ is the log-amplitude parameter oriented toward the endpoint. The identity is a necessary consequence of an actual obstruction under the native hypotheses, not a constructed singularity.
 
@@ -180,22 +104,9 @@ A separate package, not dependent on the truth of M7 or M8. Forced singularity i
 
 For smooth solenoidal $h$ with zero initial trace, the force is changed by the exact quadratic expansion:
 
-```math
-\Large
-\begin{aligned}
-u_h&=u+h,\qquad p_h=p,\\
-f_h&=f+\partial_th-\nu\Delta h+(u\cdot\nabla)h
-+(h\cdot\nabla)u+(h\cdot\nabla)h.
-\end{aligned}
-```
+## $`\displaystyle\Large \begin{aligned} u_h&=u+h,\qquad p_h=p,\\ f_h&=f+\partial_th-\nu\Delta h+(u\cdot\nabla)h +(h\cdot\nabla)u+(h\cdot\nabla)h. \end{aligned}`$
 
-```math
-\Large
-\boxed{
-(u_h(0),\mathcal N(u_h,p_h,f_h))=
-(u(0),\mathcal N(u,p,f)).
-}
-```
+## $`\displaystyle\Large \boxed{ (u_h(0),\mathcal N(u_h,p_h,f_h))= (u(0),\mathcal N(u,p,f)). }`$
 
 Concrete smooth regular witnesses exist by manufacture on $\mathbb T^n$ and $\mathbb R^n$ for every finite $n\ge2$. The pinned 3D singular seeds provide the source-dependent periodic and cylindrical suspensions; pure finite-energy Euclidean singular lifts in $n>3$ remain open (TFRL_n).
 
@@ -203,23 +114,13 @@ Concrete smooth regular witnesses exist by manufacture on $\mathbb T^n$ and $\ma
 
 With the intrinsic positive rate $\rho$, accumulated action $A_s(t)=\int_s^t\rho(r)\,dr$, and $q_s(t)=e^{-A_s(t)}$,
 
-```math
-\Large
-\boxed{q_s(t)+\int_s^t q_s(r)\rho(r)\,dr=1.}
-```
+## $`\displaystyle\Large \boxed{q_s(t)+\int_s^t q_s(r)\rho(r)\,dr=1.}`$
 
-```math
-\Large
-\boxed{\operatorname{Tr}\Pi_s([s,T_*))=1
-\iff A_s(T_*^-)=+\infty.}
-```
+## $`\displaystyle\Large \boxed{\operatorname{Tr}\Pi_s([s,T_*))=1 \iff A_s(T_*^-)=+\infty.}`$
 
 The terminal mass law is distinct from the sufficient closed forced regular-core admission condition
 
-```math
-\Large
-\boxed{\frac{D(0)}{r^2}\le1.}
-```
+## $`\displaystyle\Large \boxed{\frac{D(0)}{r^2}\le1.}`$
 
 An actual singular witness requires the native continuation estimates and the source seed. The unity budget includes equality but is not a universal exact regularity threshold.
 
@@ -231,11 +132,7 @@ An actual singular witness requires the native continuation estimates and the so
 
 ### M11 · FK critical threshold link
 
-```math
-\Large
-\boxed{(R+1)\theta_R(p_R)=1
-\iff (R+1)C_R=Z_R.}
-```
+## $`\displaystyle\Large \boxed{(R+1)\theta_R(p_R)=1 \iff (R+1)C_R=Z_R.}`$
 
 For the wired finite FK model, $p_R\to p_c(d,q)$ under the stated sharpness, monotonicity and supercritical connectivity hypotheses. This is a structural unit-balance comparison, not a PDE–FK equivalence or a dependency of the other packages.
 
