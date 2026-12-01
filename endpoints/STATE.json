@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
-  "source_stage": "B_TIER_FINITE_CAUSAL_CELL_INVERSE_MODULE_COMPILE_PASS",
+  "source_stage": "B_TIER_ORTHOGONAL_CAUSAL_CUTS_SOURCE_PREPARED",
   "main_edges": [
     "M01",
     "M02",
@@ -50,8 +50,8 @@
     }
   },
   "active_native_obligation": "O07",
-  "next_batch": "WR05_NATIVE_ORTHOGONAL_CELL_CALIBRATION_AND_PARTITION",
-  "metadata_only": true,
+  "next_batch": "WR05A_ORTHOGONAL_CAUSAL_CUTS_NETCUP_COMPILE",
+  "metadata_only": false,
   "critical_admission": {
     "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
     "register": "endpoints/CRITICAL_ADMISSION.txt",
@@ -225,6 +225,21 @@
       "representation_bridge": "AB21",
       "qfb_policy": "FIXED_TARGET_HORIZON_WHERE_MATCHING_TAIL_VALID_OTHERWISE_ALL_FINITE_HORIZONS",
       "doubling": "OPTIONAL_NOT_PRIMARY"
+    },
+    "orthogonal_cut_extension": {
+      "status": "SOURCE_CANDIDATES_NOT_COMPILED",
+      "module": "Spine.M07.RegularRepresentation",
+      "new_theorems": [
+        "gghCutBlock_of_later",
+        "gghCutBlock_of_earlier",
+        "gghCutDiagonal_restrict",
+        "gghCutDiagonal_energy_bound",
+        "GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+        "GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS"
+      ],
+      "endpoint_policy": "UNCHANGED_44_DESIGNATED_ENDPOINTS_NEW_HELPERS_NOT_INDIVIDUALLY_AUDITED",
+      "native_stokes_cut_calibration": "OPEN",
+      "local_critical_product_bound": "OPEN"
     }
   },
   "supporting_bridge": {

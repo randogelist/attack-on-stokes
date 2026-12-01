@@ -236,3 +236,9 @@ Primary open coverage estimate: AB63 GGH_PRIME_OSGOOD_CONDITION.
 Conditional closure: AB64 GGH_PRIME_OSGOOD_CLOSURE.
 All 45 new indices are B-Tier research candidates; 44 designated
 audits and 15 extra compiled theorems remain exactly source-bound.
+
+WR05a AB04 ORTHOGONAL CAUSAL CUT ASSEMBLY
+ Six proposed theorem additions: gghCutBlock_of_later, gghCutBlock_of_earlier, gghCutDiagonal_restrict, gghCutDiagonal_energy_bound, GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS, GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS.
+ Derived block diagonal and strictly advancing remainder, exact
+ Pythagorean norm bound independent of cell count. Native Stokes
+ calibration and individual theorem audits remain pending.

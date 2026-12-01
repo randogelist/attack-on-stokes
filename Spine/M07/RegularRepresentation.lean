@@ -653,5 +653,226 @@ theorem GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS
   obtain ⟨R, hr, hl, _⟩ := GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS Q u c
   exact ⟨R, hr, hl⟩
 
+/-! WR05a: assemble the finite-cell decomposition from nested
+orthogonal cuts and ordinary causality, rather than assuming the
+diagonal/past decomposition itself. The energy split expresses
+orthogonality of the actual graph-coordinate cuts. -/
+
+def gghCutBlock (P : ℕ → X →L[ℝ] X) (i : ℕ) : X →L[ℝ] X :=
+  P (i+1) - P i
+
+def gghCutDiagonal (P : ℕ → X →L[ℝ] X) (K : X →L[ℝ] X) :
+    ℕ → (X →L[ℝ] X)
+  | 0 => 0
+  | i+1 => gghCutDiagonal P K i +
+      ((gghCutBlock P i).comp K).comp (gghCutBlock P i)
+
+/-- Calibrate the cuts to actual Stokes trace/forcing restrictions.
+The diagonal and the advancing remainder are not fields. -/
+structure GGHOrthogonalCausalCuts (K : X →L[ℝ] X) where
+  count : ℕ
+  cut : ℕ → X →L[ℝ] X
+  zero_cut : ∀ x : X, cut 0 x = 0
+  full_cut : ∀ x : X, cut count x = x
+  nested : ∀ i j : ℕ, i ≤ count → j ≤ count → ∀ x : X,
+    cut i (cut j x) = cut (min i j) x
+  energy_split : ∀ i : ℕ, i < count → ∀ x : X,
+    ‖cut (i+1) x‖ ^ 2 = ‖cut i x‖ ^ 2 + ‖gghCutBlock cut i x‖ ^ 2
+  causal : ∀ i : ℕ, i ≤ count → ∀ x : X,
+    cut i (K x) = cut i (K (cut i x))
+  local_small : ∀ i : ℕ, i < count → ∀ x : X,
+    ‖gghCutBlock cut i (K (gghCutBlock cut i x))‖ ≤
+      (1 / 2 : ℝ) * ‖gghCutBlock cut i x‖
+
+theorem gghCutBlock_of_later (K : X →L[ℝ] X)
+    (c : GGHOrthogonalCausalCuts K) (i j : ℕ)
+    (hij : i < j) (hj : j ≤ c.count) (x : X) :
+    c.cut j (gghCutBlock c.cut i x) = gghCutBlock c.cut i x ∧
+    gghCutBlock c.cut i (c.cut j x) = gghCutBlock c.cut i x := by
+  have hi1 : i+1 ≤ c.count := (Nat.succ_le_of_lt hij).trans hj
+  have hi : i ≤ c.count := (Nat.le_succ i).trans hi1
+  constructor
+  · change c.cut j (c.cut (i+1) x - c.cut i x) =
+      c.cut (i+1) x - c.cut i x
+    rw [map_sub, c.nested j (i+1) hj hi1, c.nested j i hj hi,
+      min_eq_right (Nat.succ_le_of_lt hij), min_eq_right hij.le]
+  · change c.cut (i+1) (c.cut j x) - c.cut i (c.cut j x) =
+      c.cut (i+1) x - c.cut i x
+    rw [c.nested (i+1) j hi1 hj, c.nested i j hi hj,
+      min_eq_left (Nat.succ_le_of_lt hij), min_eq_left hij.le]
+
+theorem gghCutBlock_of_earlier (K : X →L[ℝ] X)
+    (c : GGHOrthogonalCausalCuts K) (i j : ℕ)
+    (hi : i < c.count) (hji : j ≤ i) (x : X) :
+    c.cut j (gghCutBlock c.cut i x) = 0 ∧
+    gghCutBlock c.cut i (c.cut j x) = 0 := by
+  have hi1 : i+1 ≤ c.count := Nat.succ_le_of_lt hi
+  have hj : j ≤ c.count := hji.trans hi.le
+  have hj1 : j ≤ i+1 := hji.trans (Nat.le_succ i)
+  constructor
+  · change c.cut j (c.cut (i+1) x - c.cut i x) = 0
+    rw [map_sub, c.nested j (i+1) hj hi1, c.nested j i hj hi.le,
+      min_eq_left hj1, min_eq_left hji, sub_self]
+  · change c.cut (i+1) (c.cut j x) - c.cut i (c.cut j x) = 0
+    rw [c.nested (i+1) j hi1 hj, c.nested i j hi.le hj,
+      min_eq_right hj1, min_eq_right hji, sub_self]
+
+/-- Every partial diagonal has the exact prefix restriction on both
+input and output. This is obtained from the nested cut identities. -/
+theorem gghCutDiagonal_restrict (K : X →L[ℝ] X)
+    (c : GGHOrthogonalCausalCuts K) (j : ℕ)
+    (hj : j ≤ c.count) (x : X) :
+    ∀ m : ℕ, m ≤ c.count →
+      c.cut j (gghCutDiagonal c.cut K m x) =
+          gghCutDiagonal c.cut K (min m j) x ∧
+      gghCutDiagonal c.cut K m (c.cut j x) =
+          gghCutDiagonal c.cut K (min m j) x := by
+  intro m
+  induction m with
+  | zero =>
+    intro _
+    simp [gghCutDiagonal]
+  | succ m ih =>
+    intro hm
+    have hm' : m < c.count := Nat.lt_of_succ_le hm
+    obtain ⟨hl, hr⟩ := ih hm'.le
+    by_cases h : j ≤ m
+    · have h' : j ≤ m+1 := h.trans (Nat.le_succ m)
+      rw [min_eq_right h] at hl hr
+      rw [min_eq_right h']
+      constructor
+      · change c.cut j (gghCutDiagonal c.cut K m x +
+            gghCutBlock c.cut m (K (gghCutBlock c.cut m x))) =
+          gghCutDiagonal c.cut K j x
+        rw [map_add, hl,
+          (gghCutBlock_of_earlier K c m j hm' h _).1, add_zero]
+      · change gghCutDiagonal c.cut K m (c.cut j x) +
+            gghCutBlock c.cut m (K (gghCutBlock c.cut m (c.cut j x))) =
+          gghCutDiagonal c.cut K j x
+        rw [hr, (gghCutBlock_of_earlier K c m j hm' h x).2,
+          map_zero, map_zero, add_zero]
+    · have h' : m < j := lt_of_not_ge h
+      rw [min_eq_left h'.le] at hl hr
+      rw [min_eq_left (Nat.succ_le_of_lt h')]
+      constructor
+      · change c.cut j (gghCutDiagonal c.cut K m x +
+            gghCutBlock c.cut m (K (gghCutBlock c.cut m x))) =
+          gghCutDiagonal c.cut K m x +
+            gghCutBlock c.cut m (K (gghCutBlock c.cut m x))
+        rw [map_add, hl, (gghCutBlock_of_later K c m j h' hj _).1]
+      · change gghCutDiagonal c.cut K m (c.cut j x) +
+            gghCutBlock c.cut m (K (gghCutBlock c.cut m (c.cut j x))) =
+          gghCutDiagonal c.cut K m x +
+            gghCutBlock c.cut m (K (gghCutBlock c.cut m x))
+        rw [hr, (gghCutBlock_of_later K c m j h' hj x).2]
+
+/-- Orthogonal energy telescopes; the bound is independent of the
+number of time blocks. No triangle-inequality factor N is paid. -/
+theorem gghCutDiagonal_energy_bound (K : X →L[ℝ] X)
+    (c : GGHOrthogonalCausalCuts K) (x : X) :
+    ∀ m : ℕ, m ≤ c.count →
+      ‖gghCutDiagonal c.cut K m x‖ ^ 2 ≤
+        (1 / 4 : ℝ) * ‖c.cut m x‖ ^ 2 := by
+  intro m
+  induction m with
+  | zero =>
+    intro _
+    simp [gghCutDiagonal, c.zero_cut]
+  | succ m ih =>
+    intro hm
+    have hm' : m < c.count := Nat.lt_of_succ_le hm
+    have hprev := (gghCutDiagonal_restrict K c m hm'.le x (m+1) hm).1
+    rw [min_eq_right (Nat.le_succ m)] at hprev
+    have hfull := (gghCutDiagonal_restrict K c (m+1) hm x (m+1) hm).1
+    rw [min_self] at hfull
+    have hb : gghCutBlock c.cut m (gghCutDiagonal c.cut K (m+1) x) =
+        gghCutBlock c.cut m (K (gghCutBlock c.cut m x)) := by
+      change c.cut (m+1) (gghCutDiagonal c.cut K (m+1) x) -
+          c.cut m (gghCutDiagonal c.cut K (m+1) x) = _
+      rw [hfull, hprev]
+      change (gghCutDiagonal c.cut K m x +
+          gghCutBlock c.cut m (K (gghCutBlock c.cut m x))) -
+          gghCutDiagonal c.cut K m x = _
+      abel
+    have he := c.energy_split m hm' (gghCutDiagonal c.cut K (m+1) x)
+    rw [hfull, hprev, hb] at he
+    have hx := c.energy_split m hm' x
+    have hs := c.local_small m hm' x
+    have hsq :
+        ‖gghCutBlock c.cut m (K (gghCutBlock c.cut m x))‖ ^ 2 ≤
+          (1 / 4 : ℝ) * ‖gghCutBlock c.cut m x‖ ^ 2 := by
+      have hh := mul_le_mul hs hs (norm_nonneg _) (by positivity)
+      nlinarith only [hh]
+    have hi := ih hm'.le
+    linarith only [he, hx, hsq, hi]
+
+/-- WR05a: produce the exact compiled finite-cell inverse input from
+a nested causal cut calibration. -/
+theorem GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS
+    (K : X →L[ℝ] X) (c : GGHOrthogonalCausalCuts K) :
+    Nonempty (GGHFiniteCellDecomposition K) := by
+  let D := gghCutDiagonal c.cut K c.count
+  let V := K - D
+  have hD : ‖D‖ ≤ 1 / 2 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro x
+    have hsq := gghCutDiagonal_energy_bound K c x c.count le_rfl
+    rw [c.full_cut] at hsq
+    change ‖D x‖ ^ 2 ≤ (1 / 4 : ℝ) * ‖x‖ ^ 2 at hsq
+    by_contra! h
+    have hp : 0 < (‖D x‖ - (1 / 2 : ℝ) * ‖x‖) *
+        (‖D x‖ + (1 / 2 : ℝ) * ‖x‖) :=
+      mul_pos (sub_pos.mpr h) (by linarith [norm_nonneg x])
+    nlinarith only [hp, hsq]
+  have hrest (i : ℕ) (hi : i ≤ c.count) (x : X) :
+      c.cut i (D x) = gghCutDiagonal c.cut K i x ∧
+        D (c.cut i x) = gghCutDiagonal c.cut K i x := by
+    have hh := gghCutDiagonal_restrict K c i hi x c.count le_rfl
+    rw [min_eq_right hi] at hh
+    exact hh
+  refine ⟨⟨c.count, D, V, c.cut, ?_, hD, c.zero_cut, c.full_cut, ?_, ?_⟩⟩
+  · intro x
+    change K x = D x + (K x - D x)
+    abel
+  · intro i hi x
+    exact (hrest i hi x).1.trans (hrest i hi x).2.symm
+  · intro i hi x hx
+    have hi1 : i+1 ≤ c.count := Nat.succ_le_of_lt hi
+    have hb : gghCutBlock c.cut i x = c.cut (i+1) x := by
+      change c.cut (i+1) x - c.cut i x = _
+      rw [hx, sub_zero]
+    have hz : c.cut i (K (gghCutBlock c.cut i x)) = 0 := by
+      rw [c.causal i hi.le,
+        (gghCutBlock_of_earlier K c i i hi le_rfl x).1, map_zero, map_zero]
+    have hd0 : gghCutDiagonal c.cut K i x = 0 := by
+      rw [← (hrest i hi.le x).2, hx, map_zero]
+    have hk : c.cut (i+1) (K x) =
+        gghCutBlock c.cut i (K (gghCutBlock c.cut i x)) := by
+      calc
+        _ = c.cut (i+1) (K (c.cut (i+1) x)) := c.causal (i+1) hi1 x
+        _ = c.cut (i+1) (K (gghCutBlock c.cut i x)) :=
+          congrArg (fun y : X => c.cut (i+1) (K y)) hb.symm
+        _ = gghCutBlock c.cut i (K (gghCutBlock c.cut i x)) := by
+          change _ = c.cut (i+1) (K (gghCutBlock c.cut i x)) -
+            c.cut i (K (gghCutBlock c.cut i x))
+          rw [hz, sub_zero]
+    change c.cut (i+1) (K x - D x) = 0
+    rw [map_sub, hk, (hrest (i+1) hi1 x).1]
+    change gghCutBlock c.cut i (K (gghCutBlock c.cut i x)) -
+        (gghCutDiagonal c.cut K i x +
+          gghCutBlock c.cut i (K (gghCutBlock c.cut i x))) = 0
+    rw [hd0, zero_add, sub_self]
+
+theorem GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS
+    (Q : X →L[ℝ] (X →L[ℝ] X)) (u : X)
+    (c : GGHOrthogonalCausalCuts (Q u + Q.flip u)) :
+    ∃ R : X →L[ℝ] X,
+      (∀ e, gghLinearized Q u (R e) = e) ∧
+      (∀ h, R (gghLinearized Q u h) = h) := by
+  obtain ⟨cells⟩ := GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS
+    (Q u + Q.flip u) c
+  obtain ⟨R, hr, hl, _⟩ := GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS Q u cells
+  exact ⟨R, hr, hl⟩
+
 end
 end AttackOnStokes

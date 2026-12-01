@@ -148,3 +148,20 @@ Next WR05: construct orthogonal block diagonal, prove exact causal
 prefix advancement, implement the partition bound, and then calibrate
 the genuine Fourier/Stokes graph. No native uniform a priori bound
 for an unbounded normal-flow orbit follows.
+
+VII. WR05a orthogonal causal cuts (AB04)
+
+Given a finite family of nested cuts P_i with P_0=0, P_N=I,
+P_i P_j=P_min(i,j), and orthogonal square-norm splitting, define
+B_j=P_(j+1)-P_j, D=sum_j B_j K B_j and V=K-D.
+Causality means P_i K=P_i K P_i.
+The cut identities give P_i D=D P_i=sum_(j<i) B_j K B_j.
+If each local diagonal block has ||B_j K B_j x||<=||B_j x||/2,
+the Pythagorean telescoping identity gives ||D||<=1/2, with no
+factor N. If P_i x=0, causality yields P_(i+1)Kx=B_i K B_i x,
+and the same equality for D, hence P_(i+1)Vx=0.
+The compiled WR04 inverse construction can now consume the derived
+GGHFiniteCellDecomposition. New source candidates include the
+partial diagonal restriction and energy lemmas, decomposition and
+linearized inverse. Actual Stokes cuts, cell norm bounds and finite
+partition remain native inputs. AB63 remains open.
