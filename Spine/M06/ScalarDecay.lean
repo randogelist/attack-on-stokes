@@ -37,8 +37,8 @@ theorem scalarDecay_of_deriv_le (E : ℝ → ℝ) (k : ℝ)
         (by linarith [hder t (interior_subset ht)])
   intro t ht
   have hp : Real.exp (k * t) * E t ≤ E 0 := by
-    simpa [H] using hanti (show (0 : ℝ) ∈ Ici 0 from le_rfl)
-      (show t ∈ Ici 0 from ht) ht
+    simpa [H] using hanti (show (0 : ℝ) ∈ Ici 0 by simp)
+      (Set.mem_Ici.mpr ht) ht
   have h := mul_le_mul_of_nonneg_left hp (Real.exp_pos (-k * t)).le
   have hcancel : Real.exp (-k * t) * Real.exp (k * t) = 1 := by
     rw [← Real.exp_add, show -k * t + k * t = 0 by ring, Real.exp_zero]
@@ -54,6 +54,7 @@ variable [NormedAddCommGroup Y]
 
 /-- Exponentially integrable derivative implies an explicit Cauchy tail.
     The estimate is proved by the real-variable norm fencing theorem. -/
+omit [CompleteSpace X] in
 theorem exponentialSpeed_tail (U : ℝ → X) (K α : ℝ)
     (hK : 0 ≤ K) (hα : 0 < α)
     (hU : ∀ t : ℝ, 0 ≤ t → HasDerivAt U (deriv U t) t)
@@ -68,7 +69,7 @@ theorem exponentialSpeed_tail (U : ℝ → X) (K α : ℝ)
       simpa using ((hasDerivAt_id t).const_mul (-α)).exp
     convert (he.const_sub (Real.exp (-α * a))).const_mul (K / (2 * α))
       using 1 <;> try rfl
-    field_simp [ne_of_gt hα] <;> ring
+    field_simp [ne_of_gt hα]
   have hdiff : ∀ t ∈ Icc a b,
       ContinuousWithinAt (fun q => U q - U a) (Icc a b) t := by
     intro t ht
