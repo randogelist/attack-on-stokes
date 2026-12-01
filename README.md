@@ -352,6 +352,14 @@ The four principal constructive inputs are **NSE_A ↔ NSE_B**, **arithmetical C
 
 ---
 
+## Original periodic Ehrenfest obstruction
+
+The original physical-time three-dimensional periodic `EHRENFEST_OBSTRUCTION` is recovered at its exact historical source revision. Its stopped-commutator premise implies failure of `NSE_B`; existence of a stopped witness remains open. The physical clock is distinct from the GGH log-amplitude EH branch. A separate index tracks source lanes EP01–EP06 and conditional adapter candidates EP07–EP09.
+
+[Original T³ Ehrenfest source and adapter index →](endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md)
+
+---
+
 ## Formalization status
 
 | Recorded Netcup work pass | Compiled modules | Designated axiom audits | Additional compiled declarations |

@@ -1,0 +1,1376 @@
+{
+  "schema": "GGH_EHRENFEST_T3_PHYSICAL_SOURCE_INDEX_V1",
+  "classification": "B_TIER_HISTORICAL_SOURCE_INDEX_AND_CONDITIONAL_ADAPTERS_NOT_NEW_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "base_commit": "726928a24a5a7586ca759001a5ae567d92b82f7b",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "scope": "Original unforced physical-time periodic three-dimensional NSE, unit T^3, ν>0, smooth real solenoidal zero-mean datum. Separate from GGH log-amplitude Ehrenfest branch EH01–EH05.",
+  "root": {
+    "name": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION",
+    "repository": "randogelist/Methboke",
+    "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+    "path": "Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+    "statement": "∀ν>0, StoppedCommutatorBound ν → ¬ NSE_B ν",
+    "status": "HISTORICAL_CONDITIONAL_TYPE_AXIOM_PASS_OBSERVED",
+    "witness_status": "OPEN_NOT_PROVED"
+  },
+  "exact_contract": {
+    "physical_cutoff": "N=n+1",
+    "observable": "e_n(t)=coefficientDissipation(n+1,c_n(t))/2; q_n(t)=(1+e_n(t)/eStar)^−1",
+    "native_sign": "D_n'=-2νZ_n-2P_n; e_n'=−νZ_n−P_n; q_n'=(νZ_n+P_n)/(eStar(1+e_n/eStar)^2)",
+    "prehit": "0≤t<1/gamma and ∀0≤s≤t e_n(s)<R_n",
+    "stopped_for_datum": "eStar>0, gamma>0, ∀n R_n>0, R_n→∞, ∃n0 ∀n≥n0 ∀t: PreHit→q_n'≤−gamma",
+    "stopped_commutator_bound": "∃hν:0<ν, ∃a:SmoothDatum, ∃eStar gamma R, StoppedForDatum ν hν a eStar gamma R",
+    "NSE_B": "∀a:Field, SmoothSigmaZero a → ∃u p, GlobalSmoothNSE ν a u p",
+    "limits": "No quantification over arbitrary cutoff-dependent initial data or arbitrary Galerkin families; no first-hit assumption or singularity in the predicate; no assumed operator representation."
+  },
+  "historical_evidence": {
+    "repository": "randogelist/Methboke",
+    "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+    "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+    "summary_path": "audits/material-b730e52c-branch/summary.json",
+    "run_id": 44651224180,
+    "run_url": "https://github.com/randogelist/Methboke/actions/runs/44651224180",
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "summary_status": "BRANCH_CI_EXTERNAL_VERIFICATION_ACCEPTED",
+    "historical_runner": "ubuntu-24.04",
+    "external_controls_reported": 183,
+    "named_declaration_audits_whole_branch_reported": 448,
+    "explicitly_inspected_audits": 8,
+    "root_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stopped_witness_proved": false,
+    "full_operator_realization_proved": false,
+    "scope": "Historical external cached branch verification, not new authorized Netcup receipt or adopted provider/dependency. Eight individually inspected retained log entries explicitly attributed; summary counters not reclassified as new per-theorem evidence.",
+    "declaration_audits": [
+      {
+        "name": "MethbokeAddon.EhrenfestObstruction.stopped_forbids_initial_front",
+        "printed_type": "MethbokeAddon.EhrenfestObstruction.stopped_forbids_initial_front : ∀ (ν : ℝ) (hν : LT.lt.{0} 0 ν)\n  (a : MethbokeAddon.EhrenfestObstruction.SmoothDatum) (eStar gamma : ℝ) (R : ℕ → ℝ),\n  MethbokeAddon.EhrenfestObstruction.StoppedForDatum ν hν a eStar gamma R →\n    ∀ (S : ℝ) (u : SingularClosure.Velocity) (p : SingularClosure.Pressure),\n      MethbokeAddon.WeakFouriermanB.InitialClassicalFront ν S (↑a) u p →\n        LT.lt.{0} (HDiv.hDiv.{0, 0, 0} 1 gamma) S → False",
+        "reported_axioms": "'MethbokeAddon.EhrenfestObstruction.stopped_forbids_initial_front' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "audit_path": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log",
+        "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+        "run_id": 44651224180,
+        "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED"
+      },
+      {
+        "name": "MethbokeAddon.EhrenfestObstruction.stopped_forbids_global_smooth",
+        "printed_type": "MethbokeAddon.EhrenfestObstruction.stopped_forbids_global_smooth : ∀ (ν : ℝ) (hν : LT.lt.{0} 0 ν)\n  (a : MethbokeAddon.EhrenfestObstruction.SmoothDatum) (eStar gamma : ℝ) (R : ℕ → ℝ),\n  MethbokeAddon.EhrenfestObstruction.StoppedForDatum ν hν a eStar gamma R →\n    ∀ (u : SingularClosure.Velocity) (p : SingularClosure.Pressure), SingularClosure.GlobalSmoothNSE ν (↑a) u p → False",
+        "reported_axioms": "'MethbokeAddon.EhrenfestObstruction.stopped_forbids_global_smooth' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "audit_path": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log",
+        "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+        "run_id": 44651224180,
+        "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED"
+      },
+      {
+        "name": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION_DYNAMICAL",
+        "printed_type": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION_DYNAMICAL : ∀ (ν : ℝ),\n  LT.lt.{0} 0 ν →\n    MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound ν → ¬MethbokeAddon.EhrenfestObstruction.NSE_B ν",
+        "reported_axioms": "'MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION_DYNAMICAL' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "audit_path": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log",
+        "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+        "run_id": 44651224180,
+        "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED"
+      },
+      {
+        "name": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION",
+        "printed_type": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION : ∀ (ν : ℝ),\n  LT.lt.{0} 0 ν →\n    MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound ν → ¬MethbokeAddon.EhrenfestObstruction.NSE_B ν",
+        "reported_axioms": "'MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "audit_path": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log",
+        "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+        "run_id": 44651224180,
+        "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED"
+      },
+      {
+        "name": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_continuousOn_Icc",
+        "printed_type": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_continuousOn_Icc : ∀ (ν : ℝ) (hν : LT.lt.{0} 0 ν)\n  (a : MethbokeAddon.EhrenfestObstruction.SmoothDatum) (S T : ℝ) (u : SingularClosure.Velocity)\n  (p : SingularClosure.Pressure),\n  MethbokeAddon.WeakFouriermanB.InitialClassicalFront ν S (↑a) u p →\n    LT.lt.{0} T S →\n      ∀ (n : ℕ) (k : SingularClosure.Frequency) (i : Fin 3),\n        ContinuousOn.{0, 0} (fun t => MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff ν hν a u n t k i)\n          (Set.Icc.{0} 0 T)",
+        "reported_axioms": "'MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_continuousOn_Icc' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "audit_path": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log",
+        "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+        "run_id": 44651224180,
+        "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED"
+      },
+      {
+        "name": "MethbokeAddon.EhrenfestObstruction.canonical_error_dissipation_continuousOn_Icc",
+        "printed_type": "MethbokeAddon.EhrenfestObstruction.canonical_error_dissipation_continuousOn_Icc : ∀ (ν : ℝ) (hν : LT.lt.{0} 0 ν)\n  (a : MethbokeAddon.EhrenfestObstruction.SmoothDatum) (S T : ℝ) (u : SingularClosure.Velocity)\n  (p : SingularClosure.Pressure),\n  MethbokeAddon.WeakFouriermanB.InitialClassicalFront ν S (↑a) u p →\n    LT.lt.{0} T S →\n      ∀ (n : ℕ),\n        ContinuousOn.{0, 0}\n          (fun t =>\n            SingularClosure.coefficientDissipation (HAdd.hAdd.{0, 0, 0} n 1)\n              (MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff ν hν a u n t))\n          (Set.Icc.{0} 0 T)",
+        "reported_axioms": "'MethbokeAddon.EhrenfestObstruction.canonical_error_dissipation_continuousOn_Icc' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "audit_path": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log",
+        "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+        "run_id": 44651224180,
+        "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED"
+      },
+      {
+        "name": "MethbokeAddon.EhrenfestObstruction.forcing_div_nat_succ_sq_tendsto_zero",
+        "printed_type": "MethbokeAddon.EhrenfestObstruction.forcing_div_nat_succ_sq_tendsto_zero : ∀ (A : ℝ),\n  Filter.Tendsto.{0, 0} (fun n => HDiv.hDiv.{0, 0, 0} A (HPow.hPow.{0, 0, 0} (↑(HAdd.hAdd.{0, 0, 0} n 1)) 2))\n    Filter.atTop.{0} (nhds.{0} 0)",
+        "reported_axioms": "'MethbokeAddon.EhrenfestObstruction.forcing_div_nat_succ_sq_tendsto_zero' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "audit_path": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log",
+        "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+        "run_id": 44651224180,
+        "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED"
+      },
+      {
+        "name": "MethbokeAddon.EhrenfestObstruction.initial_front_eventual_canonical_enstrophy_bound",
+        "printed_type": "MethbokeAddon.EhrenfestObstruction.initial_front_eventual_canonical_enstrophy_bound : ∀ (ν : ℝ) (hν : LT.lt.{0} 0 ν)\n  (a : MethbokeAddon.EhrenfestObstruction.SmoothDatum) (S T : ℝ) (u : SingularClosure.Velocity)\n  (p : SingularClosure.Pressure),\n  MethbokeAddon.WeakFouriermanB.InitialClassicalFront ν S (↑a) u p →\n    LT.lt.{0} T S →\n      ∃ C,\n        ∀ᶠ (n : ℕ) in Filter.atTop.{0},\n          ∀ (t : ℝ),\n            Membership.mem.{0, 0} (Set.Icc.{0} 0 T) t →\n              LE.le.{0} (MethbokeAddon.EhrenfestObstruction.canonicalEnstrophy ν hν a n t) C",
+        "reported_axioms": "'MethbokeAddon.EhrenfestObstruction.initial_front_eventual_canonical_enstrophy_bound' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "audit_path": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log",
+        "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+        "run_id": 44651224180,
+        "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED"
+      }
+    ]
+  },
+  "source_stages": [
+    {
+      "id": "EP01",
+      "name": "EHRENFEST_T3_CANONICAL_STOPPED_CONTRACT",
+      "modules": [
+        "Definitions"
+      ],
+      "scope": "One actual smooth real periodic solenoidal mean-zero datum, one fixed viscosity, positive eStar and gamma, literal canonical cutoff n+1, divergent R_n and prehit guard. Open stopped witness is not a theorem conclusion."
+    },
+    {
+      "id": "EP02",
+      "name": "EHRENFEST_T3_RECIPROCAL_CLOCK",
+      "modules": [
+        "ReciprocalDrift",
+        "ReciprocalThreshold",
+        "SlabDescent",
+        "StoppedScalar"
+      ],
+      "scope": "Exact scalar reciprocal drift, positivity, strict/weak threshold equivalences, guarded descent."
+    },
+    {
+      "id": "EP03",
+      "name": "EHRENFEST_T3_STOPPED_GALERKIN_ESCAPE",
+      "modules": [
+        "StoppedFamily",
+        "SlabSupremum",
+        "CanonicalBarrier"
+      ],
+      "scope": "Eventually all large cutoffs cross their thresholds before 1/gamma, slab supremum divergence, contradiction with eventual uniform slab bound. A finite cutoff does not become singular."
+    },
+    {
+      "id": "EP04",
+      "name": "EHRENFEST_T3_SMOOTH_REFERENCE_STABILITY",
+      "modules": [
+        "CoefficientError",
+        "CrossTransport",
+        "ErrorEquation",
+        "ErrorSlabBound",
+        "ErrorState",
+        "EventualEnstrophyBound",
+        "FourierL1",
+        "FourierTail",
+        "PhysicalForcing",
+        "PhysicalReferenceTail",
+        "PressureFourier",
+        "ProjectedC1",
+        "ProjectedReferenceEvolution",
+        "ReferenceC1Norm",
+        "ReferenceCoefficientEvolution",
+        "SmallForcingBootstrap",
+        "SmoothReference",
+        "SmoothSobolevNorm",
+        "CanonicalErrorInequality"
+      ],
+      "scope": "Actual smooth initial front supplies zero initial cutoff error, reference/tail estimates, exact projected error evolution, cubic error inequality, scalar bootstrap and eventual canonical enstrophy bound. No assumed Galerkin stability premise."
+    },
+    {
+      "id": "EP05",
+      "name": "EHRENFEST_T3_CONDITIONAL_OBSTRUCTION_ROOT",
+      "modules": [
+        "DynamicalRoot",
+        "Root"
+      ],
+      "scope": "Fixed stopped datum forbids actual initial classical front strictly beyond 1/gamma, hence forbids global smooth pair; existential stopped predicate implies not NSE_B. Historical exact root audit."
+    },
+    {
+      "id": "EP06",
+      "name": "EHRENFEST_T3_COMMUTATOR_ALGEBRA",
+      "modules": [
+        "CoreAlgebra"
+      ],
+      "scope": "Pointwise multiplication/transport commutator; a separate interpretation/support branch, not an operator-domain, self-adjointness, unitary-group or negative drift proof."
+    }
+  ],
+  "source_modules": [
+    {
+      "module": "Definitions",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP01",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.SmoothDatum",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalFamily",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.halfEnstrophy",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.reciprocalValue",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.reciprocalDrift",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalEnstrophy",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalReciprocal",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalDrift",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.PreHit",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.StoppedForDatum",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.NSE_B",
+          "line": null,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "ReciprocalDrift",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP02",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.halfEnstrophy_nonneg",
+          "line": 20,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_denominator_pos",
+          "line": 24,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.reciprocalValue_bounds",
+          "line": 31,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.galerkin_reciprocal_hasDerivWithinAt",
+          "line": 45,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_bounds",
+          "line": 82,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_hasDerivAt",
+          "line": 98,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_continuousOn_Icc",
+          "line": 113,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "ReciprocalThreshold",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP02",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_threshold_pos",
+          "line": 22,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_threshold_strict_iff",
+          "line": 29,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_threshold_weak_iff",
+          "line": 45,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_threshold_eq_iff",
+          "line": 59,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "SlabDescent",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP02",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.terminal_le_of_rate_le",
+          "line": 17,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.positive_terminal_contradiction",
+          "line": 35,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "StoppedScalar",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP02",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.stopped_scalar_le_by_deadline",
+          "line": 18,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.stopped_scalar_hitting",
+          "line": 64,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "StoppedFamily",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP03",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_threshold_strict_iff",
+          "line": 19,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_threshold_weak_iff",
+          "line": 31,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_stopped_exact_threshold_hitting",
+          "line": 55,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_stopped_threshold_crossing",
+          "line": 96,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.stopped_threshold_escape",
+          "line": 113,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "SlabSupremum",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP03",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalSlabEnstrophySup",
+          "line": 35,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_slab_enstrophy_sup_attained",
+          "line": 46,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.stopped_threshold_le_slab_sup",
+          "line": 63,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.stopped_slab_sup_tendsto_atTop",
+          "line": 78,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.stopped_eventually_large_enstrophy",
+          "line": 97,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "CanonicalBarrier",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP03",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.stopped_rejects_eventual_slab_bound",
+          "line": 22,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "CoefficientError",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/CoefficientError.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.dissipationRatePairing",
+          "line": 24,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.coefficient_error_dissipation_hasDerivWithinAt",
+          "line": 45,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.forced_coefficient_dissipation_identity",
+          "line": 81,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.FINITE_ERROR_NONLINEAR_ABSORPTION",
+          "line": 99,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.FORCED_COEFFICIENT_ENSTROPHY_INEQUALITY",
+          "line": 142,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "CrossTransport",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.physicalTransport",
+          "line": 21,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.convection_add_eq_transport",
+          "line": 34,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.physicalReferenceResidual",
+          "line": 48,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.physicalReferenceResidual_l2_le",
+          "line": 105,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.finite_physicalErrorForcing_l2_le",
+          "line": 189,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.FINITE_ERROR_CROSS_ENSTROPHY_INEQUALITY",
+          "line": 258,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "ErrorEquation",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.finiteReferenceErrorForcing",
+          "line": 42,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.finiteReferenceErrorForcing_fourier",
+          "line": 71,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.finite_error_rhs_identity",
+          "line": 92,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_galerkin_error_hasDerivAt",
+          "line": 117,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "ErrorSlabBound",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/ErrorSlabBound.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.smooth_front_eventual_slab_bound_of_unit_error",
+          "line": 19,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "ErrorState",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.coefficientDissipation_le_error_plus_reference",
+          "line": 58,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff",
+          "line": 90,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_initial",
+          "line": 94,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_initial_front",
+          "line": 102,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_support",
+          "line": 109,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_reality",
+          "line": 118,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_solenoidal",
+          "line": 125,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_error_initial_dissipation",
+          "line": 141,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_enstrophy_le_error_plus_reference",
+          "line": 149,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.eventual_canonical_slab_bound_of_error_and_reference",
+          "line": 166,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "EventualEnstrophyBound",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_continuousOn_Icc",
+          "line": 27,
+          "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log"
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.canonical_error_dissipation_continuousOn_Icc",
+          "line": 44,
+          "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log"
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.forcing_div_nat_succ_sq_tendsto_zero",
+          "line": 61,
+          "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log"
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_eventual_canonical_enstrophy_bound",
+          "line": 73,
+          "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log"
+        }
+      ]
+    },
+    {
+      "module": "FourierL1",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/FourierL1.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.finite_component_l1_sq_le_H2_norm_sq",
+          "line": 40,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.finite_component_l1_le_H2_norm",
+          "line": 48,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.finiteSynthesis_component_abs_le_H2_norm",
+          "line": 82,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "FourierTail",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.referenceH1Tail",
+          "line": 18,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.referenceH1Tail_coeff",
+          "line": 28,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_uniform_H1_tail",
+          "line": 56,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "PhysicalForcing",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.FINITE_ERROR_ABSORPTION_FROM_PHYSICAL",
+          "line": 40,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.dissipationRatePairing_cutoff_right",
+          "line": 60,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.dissipationRatePairing_leray_right",
+          "line": 72,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.dissipationRatePairing_fourier_eq_physical",
+          "line": 85,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.dissipationRatePairing_projected_forcing_le",
+          "line": 142,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.PHYSICAL_FORCED_ERROR_ENSTROPHY_INEQUALITY",
+          "line": 162,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "PhysicalReferenceTail",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.smooth_periodic_component_parseval",
+          "line": 48,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.smooth_periodic_physical_H1_le_torusSobolev",
+          "line": 118,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.physicalReferenceTail",
+          "line": 138,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.physicalReferenceTail_coeff",
+          "line": 153,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.physicalReferenceTail_physical_H1_le_rate",
+          "line": 178,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_uniform_physical_H1_tail",
+          "line": 201,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "PressureFourier",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/PressureFourier.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.scalarPressureFourierCoeff",
+          "line": 29,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.datumFourierCoeff_gradient",
+          "line": 85,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.coefficientLeray_frequency_mul_eq_zero",
+          "line": 121,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.datumFourierCoeff_gradient_leray_eq_zero",
+          "line": 152,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "ProjectedC1",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/ProjectedC1.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.ehrenfest_coordinateDerivative_multiplier_bound",
+          "line": 22,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.finiteSynthesis_component_abs_le_H3_norm",
+          "line": 60,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.finiteSynthesis_C1_components_le_H3_norm",
+          "line": 83,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "ProjectedReferenceEvolution",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_projected_fourier_rhs",
+          "line": 23,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_projected_fourier_hasDerivAt",
+          "line": 86,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_cutoff_fourier_hasDerivAt",
+          "line": 98,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_cutoff_fourier_continuousOn_Icc",
+          "line": 113,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "ReferenceC1Norm",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/ReferenceC1Norm.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_joint_smooth_uniform_fderiv_norm",
+          "line": 67,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_uniform_C1_norms",
+          "line": 95,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "ReferenceCoefficientEvolution",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.local_hasDerivAt_complex_cube_integral",
+          "line": 33,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_datumFourierCoeff_hasDerivAt",
+          "line": 130,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_datumFourierCoeff_continuousOn_Icc",
+          "line": 140,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_timeDerivative_fourier_solenoidal",
+          "line": 152,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_timeDerivative_fourier_leray",
+          "line": 173,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "SmallForcingBootstrap",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.guarded_cubic_small_forcing_bound",
+          "line": 59,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.eventually_guarded_cubic_unit_bound",
+          "line": 151,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.guarded_cubic_small_forcing_bound_interior",
+          "line": 182,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.eventually_guarded_cubic_unit_bound_interior",
+          "line": 261,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "SmoothReference",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_uniform_decay_constant",
+          "line": 89,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initialFrontSobolev",
+          "line": 105,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_uniform_sobolev_norm",
+          "line": 130,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_uniform_projected_dissipation",
+          "line": 148,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_uniform_projected_C1_components",
+          "line": 170,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "SmoothSobolevNorm",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/SmoothSobolevNorm.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.smooth_datum_finite_weighted_sum_le",
+          "line": 19,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.smoothDatumSobolev_norm_le",
+          "line": 48,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.smoothDatumSobolev_norm_sq_le",
+          "line": 69,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "CanonicalErrorInequality",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/CanonicalErrorInequality.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP04",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.initial_front_canonical_error_differential_inequality",
+          "line": 27,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    },
+    {
+      "module": "DynamicalRoot",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP05",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.stopped_forbids_initial_front",
+          "line": null,
+          "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log"
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.stopped_forbids_global_smooth",
+          "line": null,
+          "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log"
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION_DYNAMICAL",
+          "line": null,
+          "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log"
+        }
+      ]
+    },
+    {
+      "module": "Root",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP05",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION",
+          "line": null,
+          "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log"
+        }
+      ]
+    },
+    {
+      "module": "CoreAlgebra",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "stage": "EP06",
+      "selected_declarations": [
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.transportExpression",
+          "line": 21,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.hamiltonianExpression",
+          "line": 25,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.transport_multiplication_commutator",
+          "line": 30,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
+          "line": 43,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        },
+        {
+          "name": "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator",
+          "line": 57,
+          "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
+          "audit_ref": null
+        }
+      ]
+    }
+  ],
+  "additional_support_sources": [
+    {
+      "path": "Material/_vendor/SingularClosure/Galerkin.lean",
+      "declarations": [
+        {
+          "name": "GalerkinSolution",
+          "line": 83
+        }
+      ],
+      "scope": "Canonical finite family initial coefficients, support, reality, solenoidality and ODE.",
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "classification": "PINNED_SOURCE_HEADERS_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "path": "Material/_vendor/SingularClosure/CanonicalGalerkin.lean",
+      "declarations": [
+        {
+          "name": "canonicalGalerkinSolution",
+          "line": 15
+        },
+        {
+          "name": "canonicalGalerkinSolution_unique",
+          "line": 19
+        },
+        {
+          "name": "AX6_IFF_CANONICAL_GALERKIN_BUDGET",
+          "line": 36
+        }
+      ],
+      "scope": "Actual canonical family and distinct AX6 budget relation; AX6 not a premise of the stopped predicate.",
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "classification": "PINNED_SOURCE_HEADERS_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "path": "Material/_vendor/SingularClosure/EnstrophyInequality.lean",
+      "declarations": [
+        {
+          "name": "coefficientEnstrophyNonlinearPower",
+          "line": 34
+        },
+        {
+          "name": "GalerkinSolution.coefficientEnstrophy_identity",
+          "line": 86
+        },
+        {
+          "name": "coefficientEnstrophyNonlinearPower_eq_transport",
+          "line": 96
+        }
+      ],
+      "scope": "Literal signs and half-enstrophy drift.",
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "classification": "PINNED_SOURCE_HEADERS_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "path": "Material/_vendor/SingularClosure/GalerkinEnergy.lean",
+      "declarations": [
+        {
+          "name": "mem_cutoffModes_iff",
+          "line": 21
+        },
+        {
+          "name": "GalerkinSolution.coefficientEnergy_identity",
+          "line": 211
+        },
+        {
+          "name": "GalerkinSolution.coefficientEnergy_le_initial",
+          "line": 252
+        }
+      ],
+      "scope": "Canonical cutoff geometry and separate kinetic-energy equality.",
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "classification": "PINNED_SOURCE_HEADERS_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+      "declarations": [
+        {
+          "name": "initial_front_restrict",
+          "line": 29
+        },
+        {
+          "name": "global_smooth_to_initial_front",
+          "line": 48
+        },
+        {
+          "name": "initial_classical_front_unique",
+          "line": 135
+        }
+      ],
+      "scope": "Actual physical front contract, restriction and global-to-front adapter.",
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "classification": "PINNED_SOURCE_HEADERS_INSPECTED_NOT_NEW_AUDIT"
+    }
+  ],
+  "adapter_edges": [
+    {
+      "id": "EP07",
+      "name": "GGH_T3_STOPPED_EHRENFEST_TO_EXACT_NONADMISSION",
+      "status": "B_TIER_ADAPTER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "statement": "For an actual fixed stopped datum a with the historical StoppedForDatum premise and S>1/gamma, no native exact GGH graph hit F_S(u)=E_S a exists once M3.1 smooth-data readout is calibrated to the source InitialClassicalFront contract. Every native strict same-datum reference certificate through S is therefore impossible. Under actual local existence, T_max(a)≤1/gamma.",
+      "dependencies": [
+        "EP01",
+        "EP04",
+        "EP05",
+        "M3.1",
+        "R01",
+        "CE08"
+      ],
+      "limit": "Conditional on a stopped witness and exact native source contract calibration. Not a proof that any stopped datum exists."
+    },
+    {
+      "id": "EP08",
+      "name": "GGH_T3_PHYSICAL_STOPPED_TO_RADIAL_OBSTRUCTION",
+      "status": "B_TIER_ADAPTER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "statement": "For the same stopped datum a and a horizon S>1/gamma, a is nonadmitted. Small-ball admission and finite-horizon openness imply a first radial component endpoint λ_*a with 0<λ_*≤1, which is not admitted. Along admitted λa approaching λ_*a, the GGH graph/action escape and conditional EH flux conclusions hold. StoppedCommutatorBound(ν) implies a periodic 3D GGH_O witness in some finite horizon after native calibration.",
+      "dependencies": [
+        "EP07",
+        "DU01",
+        "M6.7a",
+        "M6.7b",
+        "EH03",
+        "EH04"
+      ],
+      "limit": "One-way implication only. Radial amplitude parameter τ=log λ is not physical time t; normalized weighted GGH graph observable is not the Galerkin reciprocal enstrophy. No converse stopped-drift witness construction."
+    },
+    {
+      "id": "EP09",
+      "name": "EHRENFEST_T3_INITIAL_RECIPROCAL_CLOCK_REFINEMENT",
+      "status": "B_TIER_DERIVED_NEW_CANDIDATE_NOT_AUDITED",
+      "statement": "With the original stopped premise at a smooth fixed datum, let e_a=(1/2)||∇a||₂² and q_a=(1+e_a/eStar)^−1. Then any actual smooth front has lifetime at most q_a/gamma, hence the same bound on the maximal native lifetime after source calibration. If q_a<1 and a hypothetical front has length S>q_a/gamma, choose T in (q_a/gamma,min(S,1/gamma)); use eventual canonical slab bound and canonical initial Fourier convergence to select a sufficiently large cutoff. When q_a=1 use original horizon 1/gamma.",
+      "dependencies": [
+        "EP01",
+        "EP02",
+        "EP04",
+        "EP05",
+        "GalerkinSolution.initial",
+        "periodic H1 Parseval/cutoff convergence"
+      ],
+      "limit": "Sharpened conditional time bound, not an observed singular time, not an audited endpoint, and no assertion of a stopped premise."
+    }
+  ],
+  "relation_to_current_tree": {
+    "physical": "EP01–EP06 (source lanes); EP07–EP09 additive proposed adapters",
+    "parameter": "Physical time t vs GGH log-amplitude τ",
+    "shared": "DU01/DU02, EH03/EH04, M3.1, R01, CE08",
+    "terminal": "StoppedCommutatorBound remains a sufficient physical witness hypothesis. ¬NSE_B or GGH_O does not imply the particular stopped premise by the existing theorem. Neither AB63 nor actual obstruction existence is established."
+  },
+  "counts": {
+    "canonical_construction_targets_preserved": 48,
+    "previous_supporting_endpoints_preserved": 23,
+    "previous_constructive_edges_preserved": 8,
+    "physical_source_lanes": 6,
+    "source_modules": 30,
+    "selected_source_anchors": 126,
+    "additional_support_files": 5,
+    "explicit_historical_audit_entries_inspected": 8,
+    "new_adapter_candidates": 3,
+    "new_verified_endpoints": 0
+  },
+  "active_native_batch_unchanged": "WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE",
+  "limits": [
+    "No changes to macro goal, C1–C4, CE01–CE08, canonical M/AB/EH numbering, historical evidence or active native batch.",
+    "Selected anchors are not an exhaustive declaration inventory or transitive dependency closure; full automated scan exceeded retrieval limit.",
+    "No physical witness construction, new verified theorem, dimensional extension, whole-space transfer or full Hilbert operator realization.",
+    "No Lean/Lake/kernel run, hash calculation, provider adoption, final certification or production registration. Source header scan is static, not a proof audit."
+  ]
+}

@@ -1534,4 +1534,69 @@
     },
     "scope": "Additive constructive input/extension/bridge layer. No canonical target reclassification or goal change; existing universal coverage problem remains open."
   }
+,
+  "ehrenfest_t3_physical_source_index": {
+    "classification": "B_TIER_HISTORICAL_SOURCE_INDEX_AND_CONDITIONAL_ADAPTERS_NOT_NEW_PROOF",
+    "record": "endpoints/EHRENFEST_T3_PHYSICAL_INDEX.json",
+    "chapter": "endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md",
+    "root": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION",
+    "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+    "historical_run_id": 44651224180,
+    "physical_source_lanes": [
+      {
+        "id": "EP01",
+        "name": "EHRENFEST_T3_CANONICAL_STOPPED_CONTRACT"
+      },
+      {
+        "id": "EP02",
+        "name": "EHRENFEST_T3_RECIPROCAL_CLOCK"
+      },
+      {
+        "id": "EP03",
+        "name": "EHRENFEST_T3_STOPPED_GALERKIN_ESCAPE"
+      },
+      {
+        "id": "EP04",
+        "name": "EHRENFEST_T3_SMOOTH_REFERENCE_STABILITY"
+      },
+      {
+        "id": "EP05",
+        "name": "EHRENFEST_T3_CONDITIONAL_OBSTRUCTION_ROOT"
+      },
+      {
+        "id": "EP06",
+        "name": "EHRENFEST_T3_COMMUTATOR_ALGEBRA"
+      }
+    ],
+    "new_adapter_edges": [
+      {
+        "index": "EP07",
+        "name": "GGH_T3_STOPPED_EHRENFEST_TO_EXACT_NONADMISSION",
+        "status": "B_TIER_ADAPTER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+      },
+      {
+        "index": "EP08",
+        "name": "GGH_T3_PHYSICAL_STOPPED_TO_RADIAL_OBSTRUCTION",
+        "status": "B_TIER_ADAPTER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+      },
+      {
+        "index": "EP09",
+        "name": "EHRENFEST_T3_INITIAL_RECIPROCAL_CLOCK_REFINEMENT",
+        "status": "B_TIER_DERIVED_NEW_CANDIDATE_NOT_AUDITED"
+      }
+    ],
+    "counts": {
+      "canonical_construction_targets_preserved": 48,
+      "previous_supporting_endpoints_preserved": 23,
+      "previous_constructive_edges_preserved": 8,
+      "physical_source_lanes": 6,
+      "source_modules": 30,
+      "selected_source_anchors": 126,
+      "additional_support_files": 5,
+      "explicit_historical_audit_entries_inspected": 8,
+      "new_adapter_candidates": 3,
+      "new_verified_endpoints": 0
+    },
+    "scope": "Separate original periodic physical-time stopped-obstruction index, conditional native bridge to existing GGH M8; stopped witness remains open. No canonical target-count change."
+  }
 }

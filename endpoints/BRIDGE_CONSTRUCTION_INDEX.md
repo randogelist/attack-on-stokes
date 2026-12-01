@@ -142,3 +142,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Constructive entrypoints and dimensional extension amendment
 
 [Constructive input tree and eight new edges](CONSTRUCTIVE_ENTRYPOINTS.md) · [Machine-readable register](CONSTRUCTIVE_ENTRYPOINTS.json). C1–C4 → D1–D4 → G1–G4; CE01–CE08 are additive, separately counted (four B-Tier derived, four open/partially open). Original 48 canonical targets and 23 supporting indices preserved; no evidence or project-goal change.
+
+## Original periodic d=3 Ehrenfest obstruction — physical source layer
+
+[Historical physical-time source and adapter index](EHRENFEST_T3_PHYSICAL_INDEX.md) · [Machine-readable register](EHRENFEST_T3_PHYSICAL_INDEX.json). Six source lanes EP01–EP06, three conditional adapter candidates EP07–EP09, exact historical root and eight directly retained audit entries. Separate from GGH log-amplitude EH01–EH05. Stopped witness open; no new proof evidence or canonical target-count change.
