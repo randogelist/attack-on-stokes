@@ -277,3 +277,17 @@ doubling as an optional consequence, not the primary target.
 The principal current conjecture is AB63. AB64 is the corresponding
 conditional theorem, with exact finite-horizon equivalence under
 native hypotheses. No proof evidence is promoted.
+
+8. MAIN FRONTIER PRESENTATION (2026-12-01)
+The public main assembly is now M1--M7 in MAIN_FRONTIER.txt/JSON,
+independent of the coverage outcome. AC01--AC07 and AB01--AB64
+remain the construction dependencies. M4 supplies the native
+prerequisites, M1--M3 assemble representation and tangent Lie
+structure, M5--M6 give the necessary obstruction identity and
+null accessible frontier without AB63, and M7 proves the
+constructive-obstructive equivalence. AC05 universal coverage is
+the constructive branch, not a condition of the common theorem.
+The principal conjecture remains AB63, now expressed through
+the Ehrenfest observable. GGH_O is its complementary coverage
+outcome under the native equivalence, not a second premise.
+The next native batch remains WR05c.

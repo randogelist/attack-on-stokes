@@ -205,3 +205,17 @@ edges or their existing proof evidence. No native universal
 regularity, no final certification or production admission.
 No new Lean execution, CI dispatch, provider pin adoption, hash
 work, deployment or retirement authorized by this index amendment.
+
+10. EHRENFEST JUNCTION AND PUBLIC MAIN TREE (2026-12-01)
+The normalized Hilbert state psi=u/||u|| and effective skew-adjoint
+generator Acal=A_G+[S_G,P_psi] give q_W'=<psi,[W,Acal]psi>.
+See MAIN_FRONTIER.txt M5 for the exact response derivation and
+necessary infinite signed/positive flux toward accessible endpoints.
+AB63 is equivalent pointwise to the negative Ehrenfest expectation
+flux divided by phi(q_W) being bounded by a locally bounded ambient
+majorant. It remains OPEN. AB64 is the constructive conditional
+closure. GGH_C and GGH_O are complementary under M7; M1--M7 form a
+common structural theorem independent of either outcome. The M6
+null-frontier theorem uses only admission openness for its abstract
+measure claim; it establishes no whole-remainder nullity or density.
+No change to the AB01--AB64 index or source evidence.

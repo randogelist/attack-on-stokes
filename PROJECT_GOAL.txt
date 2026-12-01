@@ -154,3 +154,23 @@ Spine/M09/RegularRetraction.lean. New endpoints require their own
 Netcup compilation and axiom evidence; the prior 31-endpoint receipt
 remains scoped to its exact historical source. R09 is a proposition,
 not a new axiom or a proved declaration. R04/R05 remain open.
+
+7. MAIN FRONTIER STRUCTURAL ASSEMBLY (user-directed 2026-12-01)
+
+The macro goal remains GGH_REGULAR_REPRESENTATION.
+The ordered public M1--M7 common theorem tree is specified in
+endpoints/MAIN_FRONTIER.txt and endpoints/MAIN_FRONTIER.json.
+It merges total surjective smooth-readout quotient representation,
+exact fidelity on admitted data, local Frechet Lie tangent algebra,
+global ambient Hilbert geometry, Ehrenfest obstruction identity,
+the independent accessible-frontier null-measure theorem, and
+constructive-obstructive duality. The regular readout guarantee
+does not extend to nonadmitted original inputs via fallback.
+The M1--M7 common theorem assumes neither conjectural outcome.
+One coverage problem has complementary branches GGH_C (full exact
+admission) and GGH_O (nonempty accessible obstruction). AB63 is the
+preferred quantitative constructive condition expressed in Ehrenfest
+form; M5 is the necessary infinite-flux obstruction theorem.
+M6 concerns accessible endpoints only, not the entire remainder.
+The frozen implementation M01--M07, AB01--AB64 and exact native
+root are preserved. No new proof or evidence promotion.

@@ -12,6 +12,55 @@ The representative readout is surjective onto the ordinary NSE regularity domain
 
 The original [native GGH target](GGH_ENDPOINT.txt), its exact proposition in [GGH.lean](GGH.lean), and Candidate 1 remain supporting mathematical infrastructure. The frozen seven Main edges M01–M07, critical admission register, and existing Lean source are retained unchanged. A representation proof must not use universal native regularity as an unstated premise.
 
+## Main frontier — common theorem and two complementary outcomes
+
+The [main frontier theorem register](endpoints/MAIN_FRONTIER.txt) and
+[machine-readable M1–M7 index](endpoints/MAIN_FRONTIER.json) now define
+the public structural package. **The common tree does not assume either
+conjectural outcome.**
+
+| Main edge | Structural theorem |
+| --- | --- |
+| M1 | `GGH_SURJECTIVE_REPRESENTATION` |
+| M2 | `GGH_REPRESENTATIONAL_FIDELITY` |
+| M3 | `GGH_LOCAL_FRECHET_LIE` |
+| M4 | `GGH_GLOBAL_HILBERT` |
+| M5 | `GGH_EHRENFEST_OBSTRUCTION` |
+| M6 | `GGH_NULL_FRONTIER_MEASURE` |
+| M7 | `GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY` |
+
+```text
+C_INF_SIGMA_0 --> GGH quotient --> exact admitted NSE readout
+        M1-M4: representation, fidelity, local Lie, ambient Hilbert
+        M5: intrinsic Ehrenfest obstruction
+        M6: nullity of accessible radial endpoints in every finite linear section
+        M7: constructive-obstructive duality
+                    |
+          +---------+---------+
+          |                   |
+       GGH_C               GGH_O
+   Full exact admission   Nonempty accessible obstruction
+   Finite flux via AB63   Infinite oriented Ehrenfest flux (necessary)
+```
+
+The two branches are complementary under the native hypotheses, not two
+independent conjectures. AB63 is the principal quantitative constructive
+condition. M6 is an independent measure theorem, mathematically
+A-Tierable at the abstract level after formal interface preparation;
+its native application remains under construction. Nullity of the
+accessible frontier does not imply nullity of the whole complement
+or density of admitted data.
+
+The total representation may retract nonadmitted inputs to regular
+outputs; exact-datum fidelity is guaranteed only on the admitted
+domain. Global Hilbert refers to the complete ambient space at fixed
+horizon. Use fixed target QFB time wherever an independent matching
+tail applies; otherwise use all finite horizons. The original source
+module indices M01–M07, AB01–AB64, project goal and work-pass evidence
+remain intact. Latest supporting evidence is 44 designated audits
+and 26 additional compiled declarations, not new certification of
+M1–M7.
+
 ## Supporting conditional spine
 
 [Netcup run 46600150224](https://github.com/randogelist/attack-on-stokes/actions/runs/46600150224) at source `910c5063e4754b3b7eeb2ca7093cd9ad40fd6327` passed all 13 modules and 31 designated theorem-level axiom audits. See [retained evidence](evidence/netcup/46600150224.json). This is a conditional work pass, not production final certification, native PDE coverage, a proof of the new representation endpoints, unconditional GGH, or a retirement authorization.

@@ -1,0 +1,415 @@
+{
+  "schema": "ggh-main-frontier-v1",
+  "classification": "B_TIER_MAIN_ARCHITECTURE_NOT_LEAN_AUDIT_MANIFEST",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "supporting_root": "GGH",
+  "main_endpoint": "GGH_MAIN",
+  "main_edge_count": 7,
+  "main_edge_order": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7"
+  ],
+  "common_tree_requires_coverage_conjecture": false,
+  "scope": "FIXED_NATIVE_CONTEXT_AND_HORIZON; GLOBAL_ADAPTER_SEPARATE",
+  "original_module_indices": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07"
+  ],
+  "existing_ab_indices": "AB01-AB64",
+  "main_edges": [
+    {
+      "index": "M1",
+      "name": "GGH_SURJECTIVE_REPRESENTATION",
+      "purpose": "Total surjective representation from the smooth ambient data space onto the quotient of representatives with smooth regular readout.",
+      "statement": "Given soundness and surjectivity of pi_T: W_T^infty -> D_T, its quotient readout pi_bar: W_T^infty/~ -> D_T is bijective. For a chosen regular seed a0, define P_T(a)=a on D_T and a0 otherwise. Gamma_T=pi_bar^{-1} o P_T is a total surjection onto the smooth-readout quotient; it need not preserve nonadmitted data or be continuous.",
+      "depends_on": [
+        "M4"
+      ],
+      "existing_support": [
+        "R01",
+        "R02",
+        "R03",
+        "R08a",
+        "R08b",
+        "R12",
+        "AB07",
+        "AB08",
+        "AB21"
+      ],
+      "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN",
+      "subedges": [
+        {
+          "index": "M1.1",
+          "name": "GGH_SMOOTH_READOUT_RESTRICTION",
+          "statement": "Restrict witnesses to smooth readouts, with actual regularity and matching trace.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M1.2",
+          "name": "GGH_QUOTIENT_RETRACTION_SURJECTION",
+          "statement": "Compose inverse bijective quotient readout with total regularity retraction, using a regular seed.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        }
+      ],
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "M2",
+      "name": "GGH_REPRESENTATIONAL_FIDELITY",
+      "purpose": "Preserve all admitted initial data exactly and identify the distinction between total representation and total exact admission.",
+      "statement": "pi_bar(Gamma_T(a))=a iff a in D_T. Restriction of Gamma_T to D_T is bijective onto the smooth-readout quotient; in particular injective. For a fixed total retraction, full injectivity is equivalent to D_T=S. No input-side a.e. exact admission or continuity of the fallback is inferred.",
+      "depends_on": [
+        "M1"
+      ],
+      "existing_support": [
+        "R08c",
+        "R10a",
+        "R10b",
+        "R11",
+        "R13"
+      ],
+      "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN",
+      "subedges": [
+        {
+          "index": "M2.1",
+          "name": "GGH_EXACT_ADMITTED_READOUT",
+          "statement": "Retract identity on D_T and prove the exact-fidelity equivalence.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M2.2",
+          "name": "GGH_ADMITTED_INJECTIVITY",
+          "statement": "Restriction to D_T is a bijection; global injectivity iff full coverage.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        }
+      ],
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "M3",
+      "name": "GGH_LOCAL_FRECHET_LIE",
+      "purpose": "Inherit the original smooth solenoidal Lie algebra at every admitted smooth solution.",
+      "statement": "On the open finite-horizon admitted domain, the solution map U_T is a smooth Frechet chart with inverse trace in compatible safe Sobolev levels. J_a=D U_T(a)=R_u E and trace J_a=Id. On g_a=J_a(S) use its transported Frechet topology and [J_a h,J_a k]_a=J_a[h,k], where [h,k]=(h dot grad)k-(k dot grad)h. This is a fibrewise Lie algebra, with weak positive Hilbert metric g_a(h,k)=<J_a h,J_a k>_X. The whole domain is not claimed to be a Lie group or Lie algebra, nor is the bracket extended continuously to X.",
+      "depends_on": [
+        "M2",
+        "M4"
+      ],
+      "existing_support": [
+        "AB20",
+        "AB21",
+        "AB22",
+        "AB38",
+        "AB39",
+        "AB06"
+      ],
+      "status": "B_TIER_DERIVATION_NATIVE_COMPATIBILITY_OPEN",
+      "subedges": [
+        {
+          "index": "M3.1",
+          "name": "GGH_SMOOTH_SOLENOIDAL_FRECHET_LIE",
+          "statement": "Prove completeness of the smooth Sobolev projective limit and continuity/Jacobi/solenoidality/mean-zero preservation of the vector-field bracket.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M3.2",
+          "name": "GGH_NATIVE_SMOOTH_ATLAS_RESPONSE",
+          "statement": "Compatible smooth-data solution maps and continuous tangent lifts on all safe Sobolev levels; prove trace inverse and Frechet smoothness.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M3.3",
+          "name": "GGH_TRANSPORTED_TANGENT_LIE_METRIC",
+          "statement": "Transport Lie bracket, Jacobi, adjoint representation and weak metric through the tangent isomorphism.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        }
+      ],
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "M4",
+      "name": "GGH_GLOBAL_HILBERT",
+      "purpose": "Complete ambient Hilbert geometry, Duhamel product, native response and continuation.",
+      "statement": "Realize X_T as the complete Stokes graph Hilbert space, with trace and forcing coordinates, continuous symmetric bilinear Q, exact ordinary graph F(u)=u-Q(u,u)=Ea, and R_u=(DF(u))^{-1} via finite orthogonal causal cuts, uniformly bounded on graph-norm balls. Supply native strong readout, small-data admission, openness and bounded-layer closure. The word global refers to the Hilbert ambient geometry at fixed finite horizon, not all-data global NSE existence.",
+      "depends_on": [],
+      "existing_support": [
+        "AB01",
+        "AB02",
+        "AB03",
+        "AB04",
+        "AB05",
+        "AB06",
+        "AB07",
+        "AB08",
+        "AB09",
+        "AB10",
+        "AB12",
+        "AB13",
+        "AB14",
+        "AB15",
+        "AB19",
+        "AB22",
+        "AB30"
+      ],
+      "status": "NATIVE_FORMAL_REALIZATION_IN_PROGRESS",
+      "subedges": [
+        {
+          "index": "M4.1",
+          "name": "GGH_NATIVE_STOKES_HILBERT",
+          "statement": "Actual Stokes initial/forcing Hilbert sum, completeness, Fourier/Bochner realization and trace.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M4.2",
+          "name": "GGH_NATIVE_DUHAMEL_RESPONSE",
+          "statement": "Calibrate Sobolev product, Stokes causality, local smallness, partition and bounded two-sided response.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M4.3",
+          "name": "GGH_NATIVE_BOUNDED_LAYER_CONTINUATION",
+          "statement": "Small-data seed, finite-horizon regularity openness, uniform bounded-layer response and strong readout/closure.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M4.4",
+          "name": "GGH_NATIVE_HORIZON_ADAPTER",
+          "statement": "Compatible finite-horizon gluing or matching independently established QFB tail and overlap; native safe Sobolev restart.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        }
+      ],
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "M5",
+      "name": "GGH_EHRENFEST_OBSTRUCTION",
+      "purpose": "Construct the intrinsic operator commutator and characterize every accessible boundary by divergence of its normalized Ehrenfest flux.",
+      "statement": "On an existing ray a_tau=e^tau theta in D_T, normalize psi=u/||u||_X, q=<psi,W psi> with W positive injective. Set G=R_u Q(u,-), S_G=(G+G*)/2, A_G=(G-G*)/2, P_psi=orthogonal rank-one projection, Acal=A_G+[S_G,P_psi]. Then psi'=Acal psi, Acal*=-Acal and q'=<psi,[W,Acal]psi>. At a right endpoint accessible from an admitted interval, bounded-layer continuation and weighted energy give ||u||->infinity, q->0 and signed renormalized flux integral of -<psi,[W,Acal]psi>/phi(q) diverges to +infinity. At left endpoints reverse orientation. This is necessary behavior of a hypothetical obstruction, not its existence.",
+      "depends_on": [
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "existing_support": [
+        "AB22",
+        "AB23",
+        "AB35",
+        "AB38",
+        "AB39",
+        "AB53",
+        "AB59",
+        "AB60",
+        "AB61",
+        "AB62"
+      ],
+      "status": "B_TIER_EXACT_OPERATOR_DERIVATION_NATIVE_APPLICATION_OPEN",
+      "subedges": [
+        {
+          "index": "M5.1",
+          "name": "GGH_NORMALIZED_EHRENFEST_GENERATOR",
+          "statement": "Derive normalized state equation and skew-adjoint lift, including commutator signs.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M5.2",
+          "name": "GGH_EHRENFEST_EXPECTATION_IDENTITY",
+          "statement": "Differentiate bounded observable expectations; commutator plus symmetrized covariance.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M5.3",
+          "name": "GGH_ARITHMETIC_ESCAPE_EQUIVALENCE",
+          "statement": "Weighted graph energy and nonzero trace yield q comparable to inverse graph norm squared near a nonzero ambient endpoint.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M5.4",
+          "name": "GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION",
+          "statement": "Use divergent Osgood primitive at each accessible endpoint, with the path oriented toward it.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        }
+      ],
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "M6",
+      "name": "GGH_NULL_FRONTIER_MEASURE",
+      "purpose": "Principal measure theorem independent of either conjectural outcome.",
+      "statement": "For an open D_T, set U_theta={tau:e^tau theta in D_T}. Its accessible endpoints F_theta are the finite endpoints of the countably many interval components of U_theta. Each F_theta is countable and log-amplitude null. F_acc={e^tau theta:tau in F_theta} has measurable finite-dimensional sections and Leb_V(V intersect F_acc)=0 for every finite-dimensional linear V of positive dimension. With M5, every such point is an exact-witness boundary not reachable by bounded admitted trajectory sequences. Nullity of the entire complement and density of D_T are not consequences.",
+      "depends_on": [
+        "M4"
+      ],
+      "existing_support": [
+        "AB22",
+        "AB23",
+        "AB60"
+      ],
+      "status": "ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN",
+      "subedges": [
+        {
+          "index": "M6.1",
+          "name": "GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE",
+          "statement": "Rational logarithmic amplitudes enumerate components of an open radial section.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M6.2",
+          "name": "GGH_ACCESSIBLE_ENDPOINTS_BOREL",
+          "statement": "On the open direction set for each rational anchor, left endpoints are upper semicontinuous and right endpoints lower semicontinuous; finite endpoint graphs are Borel.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M6.3",
+          "name": "GGH_FINITE_SECTION_NULL_FRONTIER",
+          "statement": "Polar integration in every finite-dimensional linear section yields nullity from countable radial sections.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M6.4",
+          "name": "GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES",
+          "statement": "Combine the measure theorem with bounded-layer continuation and M5, without assuming that any obstruction exists.",
+          "additional_depends_on": [
+            "M5"
+          ],
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        }
+      ],
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "M7",
+      "name": "GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY",
+      "purpose": "Finish the common theorem independently of the truth value of either complementary conjectural outcome.",
+      "statement": "At each fixed calibrated horizon with small-data admission and an open D_T, define GGH_C := D_T=S (equivalently all exact readouts) and GGH_O := F_acc != empty. Then GGH_C iff not GGH_O: a missing datum gives a first radial endpoint from the small-data core; conversely any accessible endpoint is outside D_T. Full injectivity of the datum retraction is equivalent. Quantify all required native contexts/horizons for global coverage; use QFB prefix-tail only within its justified scope. No choice of branch is asserted.",
+      "depends_on": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "existing_support": [
+        "R10a",
+        "R13",
+        "AB12",
+        "AB14",
+        "AB15",
+        "AB19",
+        "AB63",
+        "AB64"
+      ],
+      "status": "B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN",
+      "subedges": [
+        {
+          "index": "M7.1",
+          "name": "GGH_MISSING_DATUM_FIRST_OBSTRUCTION",
+          "statement": "Every nonadmitted nonzero target has a first finite endpoint on the ray issuing from its small-data core.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M7.2",
+          "name": "GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE",
+          "statement": "Exact all-data representation iff no accessible radial endpoint iff full injectivity of the specified retraction.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M7.3",
+          "name": "GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE",
+          "statement": "AB63 is exactly the locally bounded ambient majorant of the negative Ehrenfest flux. Under native continuation, it is equivalent as an existence statement to full finite-horizon coverage. AB63 is only a proposition here, never a premise of the common tree.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        },
+        {
+          "index": "M7.4",
+          "name": "GGH_GLOBAL_BRANCH_ASSEMBLY",
+          "statement": "All finite-horizon contexts imply compatible global strong trajectories by uniqueness, or use independently proved fixed-target QFB prefix/tail where applicable.",
+          "lean_declaration": null,
+          "verification": "NOT_RUN"
+        }
+      ],
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    }
+  ],
+  "construction_order": [
+    "M4",
+    "M1",
+    "M2",
+    "M3",
+    "M5",
+    "M6",
+    "M7"
+  ],
+  "coverage_problem": {
+    "count": 1,
+    "constructive": {
+      "name": "GGH_C",
+      "statement": "Every required context has full exact-datum coverage; at each fixed context D_T=S.",
+      "status": "OPEN",
+      "quantitative_route": "AB63_GGH_PRIME_OSGOOD_CONDITION"
+    },
+    "obstructive": {
+      "name": "GGH_O",
+      "statement": "At least one required calibrated context has a nonempty accessible radial obstruction frontier.",
+      "status": "OPEN",
+      "necessary_condition": "Infinite oriented tower-renormalized Ehrenfest flux at a finite accessible endpoint."
+    },
+    "relation": "GGH_C iff not GGH_O under native calibration; two complementary outcomes, not two independent assumptions",
+    "AB63": "OPEN_PRIMARY_CONJECTURE_EQUIVALENT_CONSTRUCTIVE_FORM_UNDER_NATIVE_INTERFACES",
+    "AB64": "CONDITIONAL_CLOSURE_THEOREM",
+    "density": "NOT_ESTABLISHED_WITHOUT_FURTHER_COVERAGE",
+    "whole_exceptional_set_nullity": "NOT_ESTABLISHED"
+  },
+  "qfb_policy": "FIXED_TARGET_HORIZON_WHERE_MATCHING_TAIL_VALID_OTHERWISE_ALL_FINITE_HORIZONS",
+  "formalization": {
+    "M6_abstract": "A_TIERABLE_MATHEMATICAL_CANDIDATE_EXACT_LEAN_INTERFACES_AND_DEPENDENCY_PLAN_PENDING",
+    "full_common_tree": "NOT_YET_A_TIERABLE_NATIVE_CALIBRATION_OPEN",
+    "native_next_batch": "WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE",
+    "provider_pin_adopted": false,
+    "production_registration": "NOT_ARMED"
+  },
+  "evidence": {
+    "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+    "work_pass_run_id": 46620944769,
+    "audited_endpoints": 44,
+    "additional_compiled_theorem_bodies": 26,
+    "new_verified_endpoints": 0
+  }
+}

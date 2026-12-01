@@ -51,7 +51,7 @@
   },
   "active_native_obligation": "O07",
   "next_batch": "WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE",
-  "metadata_only": false,
+  "metadata_only": true,
   "critical_admission": {
     "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
     "register": "endpoints/CRITICAL_ADMISSION.txt",
@@ -231,7 +231,16 @@
         "audited_endpoint_count": 44,
         "additional_compiled_theorem_count": 26
       },
-      "index_amendment_preserved": true
+      "index_amendment_preserved": true,
+      "public_main_tree": "endpoints/MAIN_FRONTIER.txt",
+      "common_tree_status": "B_TIER_COMMON_TREE_INDEXED_NATIVE_CALIBRATION_OPEN",
+      "common_tree_independent_of_AB63": true,
+      "coverage_branch_pair": [
+        "GGH_C",
+        "GGH_O"
+      ],
+      "coverage_problem_count": 1,
+      "principal_measure_endpoint": "M6_GGH_NULL_FRONTIER_MEASURE"
     },
     "orthogonal_cut_extension": {
       "status": "MODULE_COMPILE_PASS_NOT_SEPARATELY_AXIOM_AUDITED",
@@ -269,6 +278,66 @@
       "run_id": 46620944769,
       "compiled_theorems": 5,
       "individually_audited_new_theorems": 0
+    },
+    "main_frontier": {
+      "name": "GGH_MAIN",
+      "status": "B_TIER_COMMON_TREE_INDEXED_NATIVE_CALIBRATION_OPEN",
+      "record": "endpoints/MAIN_FRONTIER.txt",
+      "index": "endpoints/MAIN_FRONTIER.json",
+      "main_edges": [
+        {
+          "index": "M1",
+          "name": "GGH_SURJECTIVE_REPRESENTATION",
+          "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN"
+        },
+        {
+          "index": "M2",
+          "name": "GGH_REPRESENTATIONAL_FIDELITY",
+          "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN"
+        },
+        {
+          "index": "M3",
+          "name": "GGH_LOCAL_FRECHET_LIE",
+          "status": "B_TIER_DERIVATION_NATIVE_COMPATIBILITY_OPEN"
+        },
+        {
+          "index": "M4",
+          "name": "GGH_GLOBAL_HILBERT",
+          "status": "NATIVE_FORMAL_REALIZATION_IN_PROGRESS"
+        },
+        {
+          "index": "M5",
+          "name": "GGH_EHRENFEST_OBSTRUCTION",
+          "status": "B_TIER_EXACT_OPERATOR_DERIVATION_NATIVE_APPLICATION_OPEN"
+        },
+        {
+          "index": "M6",
+          "name": "GGH_NULL_FRONTIER_MEASURE",
+          "status": "ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN"
+        },
+        {
+          "index": "M7",
+          "name": "GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY",
+          "status": "B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN"
+        }
+      ],
+      "main_edge_count": 7,
+      "subedge_count": 23,
+      "common_tree_coverage_conjecture_required": false,
+      "primary_measure": "M6_GGH_NULL_FRONTIER_MEASURE",
+      "measure_scope": "ACCESSIBLE_RADIAL_INTERVAL_ENDPOINTS_ONLY",
+      "measure_abstract_status": "A_TIERABLE_MATHEMATICAL_CANDIDATE_EXACT_FORMAL_INTERFACES_PENDING",
+      "coverage_problem_count": 1,
+      "constructive": "GGH_C",
+      "obstructive": "GGH_O",
+      "branch_relation": "GGH_C_IFF_NOT_GGH_O_UNDER_NATIVE_CALIBRATION",
+      "branch_status": "BOTH_OUTCOMES_UNRESOLVED",
+      "ehrenfest_conjecture": "AB63_GGH_PRIME_OSGOOD_CONDITION",
+      "density_of_admitted_domain": "OPEN",
+      "whole_remainder_nullity": "OPEN",
+      "full_native_common_tree_A_TIERABLE": false,
+      "implementation_indices_preserved": true,
+      "new_lean_verified_endpoints": 0
     }
   },
   "supporting_bridge": {
