@@ -1,4 +1,4 @@
-# Current extraction status — after Batch 50
+# Current extraction status — after Batch 51
 
 **Static source work only.** `!=!` means an exact source is available through a readback-matched direct copy or an exact pinned Git submodule with upstream source readback and a registered native path. It is not a Lean compilation or theorem proof.
 
@@ -11,9 +11,9 @@
 | Copied files with transitive closure still open | 144 |
 | Exact pinned full-source snapshots | 13 |
 | Batch 49 OpenAI dependency sources completed | 10 |
-| Batch 50 H12 source records completed | 8 |
-| H12 E02 source records remaining | 38 |
-| Exact submodule paths still awaiting per-source readback across E02–E05 | 70 |
+| H12 E02 source records completed | 15/46 |
+| H12 E02 source records remaining | 31 |
+| Exact submodule paths still awaiting per-source readback across E02–E05 | 63 |
 | Unresolved endpoint source records | 2 |
 | New Lean verification | 0 |
 
@@ -23,22 +23,19 @@
 
 ## Active — E02 H12 / SingularClosure
 
-`!=!` Batch 50 registered the eight highest-impact sources at the exact `572fd9e…` Methboke snapshot:
+`!=!` Batches 50–51 registered 15 exact sources at the `572fd9e…` Methboke snapshot. Batch 51 adds the high-order estimate, coordinate-average orthogonality, physical enstrophy, canonical Sobolev RHS, Sobolev operators, infinite scalar product and Sobolev pressure modules.
 
-- `SixChannels`, `PhysicalParseval`, `PeriodicCover`, `FourierIntegral`.
-- `FourierPressure`, `GalerkinTimeDerivative`, `SmoothSixOrthogonal`, `SobolevLimitBounds`.
-
-Progress: **8/46 read back; 38 remain.** See [`H12_SUBMODULE_READBACKS.md`](H12_SUBMODULE_READBACKS.md).
+Progress: **15/46 read back; 31 remain.** See [`H12_SUBMODULE_READBACKS.md`](H12_SUBMODULE_READBACKS.md).
 
 The next source-readback cluster is:
 
-1. `HighOrderEstimate`.
-2. `CoordinateAverageOrthogonal`.
-3. `PhysicalEnstrophy`.
-4. `CanonicalRhsSobolev`.
-5. `FourierSobolevOperators`.
-6. `InfiniteScalarProduct`.
-7. `SobolevPressure`.
+1. `CriticalLimitEquation`.
+2. `GalerkinCoefficientCompactness`.
+3. `GalerkinInvariant`.
+4. `CriticalPositiveTimeEnergy`.
+5. `CriticalPositiveTimeSeed`.
+6. `SobolevCoefficientCalculus`.
+7. `CountableCompactExtraction`.
 
 The historical blocker counts overlap; source-readback progress must not be interpreted as an additive theorem-closure count.
 
@@ -46,7 +43,7 @@ The historical blocker counts overlap; source-readback progress must not be inte
 
 | Lane | Records | Condition |
 | --- | ---: | --- |
-| E02 — H12 / SingularClosure | 38 remaining | Exact `572fd9e` gitlink paths present |
+| E02 — H12 / SingularClosure | 31 remaining | Exact `572fd9e` gitlink paths present |
 | E03 — FDSN-R3 historical | 7 | Exact `572fd9e` gitlink paths present |
 | E04 — FDSN historical | 9 | Exact `87ab6b4` gitlink paths present |
 | E05 — FDSN / Ehrenfest primary | 16 | Exact `fb78468` gitlink paths present |

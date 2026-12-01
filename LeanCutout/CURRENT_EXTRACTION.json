@@ -2,21 +2,21 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_snapshot": "89aaae7c77a79ec8b097b3a3806b5b450610d648",
+  "consumer_input_snapshot": "f84b77fef37bdb60afd15a0a13af100b7db0a126",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 50,
-  "latest_batch_name": "H12_HIGHEST_IMPACT_SUBMODULE_READBACKS",
+  "latest_batch": 51,
+  "latest_batch_name": "H12_HIGH_ORDER_PRESSURE_PHYSICAL_ENERGY_READBACKS",
   "summary": {
     "directly_copied_source_files": 1045,
     "statically_closed_copied_source_files": 901,
     "copied_files_pending_transitive_closure": 144,
     "pinned_full_source_snapshots": 13,
     "batch49_openai_dependency_sources_completed": 10,
-    "batch50_h12_source_records_completed": 8,
+    "h12_source_records_completed": 15,
     "e02_source_records_total": 46,
-    "e02_source_records_remaining": 38,
-    "known_exact_submodule_paths_awaiting_per_source_readback": 70,
+    "e02_source_records_remaining": 31,
+    "known_exact_submodule_paths_awaiting_per_source_readback": 63,
     "external_dependency_imports_with_unknown_exact_pin": 3,
     "unresolved_endpoint_source_records": 2,
     "new_lean_verified": 0
@@ -38,19 +38,19 @@
     "name": "H12 / SingularClosure",
     "exact_revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
     "source_root": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
-    "readback_complete": 8,
-    "readback_remaining": 38,
+    "readback_complete": 15,
+    "readback_remaining": 31,
     "record": "LeanCutout/H12_SUBMODULE_READBACKS.json",
     "status": "IN_PROGRESS_EXACT_SUBMODULE_SOURCE_READBACK"
   },
   "next_priority_modules": [
-    "SingularClosure.HighOrderEstimate",
-    "SingularClosure.CoordinateAverageOrthogonal",
-    "SingularClosure.PhysicalEnstrophy",
-    "SingularClosure.CanonicalRhsSobolev",
-    "SingularClosure.FourierSobolevOperators",
-    "SingularClosure.InfiniteScalarProduct",
-    "SingularClosure.SobolevPressure"
+    "SingularClosure.CriticalLimitEquation",
+    "SingularClosure.GalerkinCoefficientCompactness",
+    "SingularClosure.GalerkinInvariant",
+    "SingularClosure.CriticalPositiveTimeEnergy",
+    "SingularClosure.CriticalPositiveTimeSeed",
+    "SingularClosure.SobolevCoefficientCalculus",
+    "SingularClosure.CountableCompactExtraction"
   ],
   "queued_lanes": [
     {"id": "E03", "name": "FDSN-R3 historical", "source_records_to_read": 7},
@@ -63,7 +63,7 @@
     {"id": "C2", "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY", "status": "EXACT_REPOSITORY_REVISION_NOT_RECOVERED"}
   ],
   "policy": {
-    "next_action": "Continue E02 exact source readback in dependency-impact order. Register submodule references before deciding whether a redundant standalone copied closure is required.",
+    "next_action": "Continue E02 exact source readback through compactness, invariance and positive-time modules. Register submodule references before deciding whether a redundant standalone copied closure is required.",
     "proof_boundary": "No extraction status implies Lean compilation, theorem audit, proof closure or binary publication.",
     "execution": "No local Lean, Lake or kernel audit."
   }

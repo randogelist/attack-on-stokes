@@ -17,6 +17,20 @@
 | `SingularClosure.SmoothSixOrthogonal` | 21 | `SmoothSixProjectionAlgebra` |
 | `SingularClosure.SobolevLimitBounds` | 18 | `TorusSobolev` |
 
-E02 progress: **8/46 source records read back; 38 remain.** The blocker counts overlap and must not be added as independent closure gains.
+## Batch 51
+
+`!=!` Seven additional high-order, pressure, physical-energy and coordinate-average sources have exact source readback and native submodule references.
+
+| Module | Previous overlapping transitive blocker count | Direct imports |
+| --- | ---: | --- |
+| `SingularClosure.HighOrderEstimate` | 15 | `HighOrderProduct`, `HighOrderGalerkin` |
+| `SingularClosure.CoordinateAverageOrthogonal` | 15 | `CoordinateAverage`, `PhysicalEnstrophy` |
+| `SingularClosure.PhysicalEnstrophy` | 15 | `Admission`, `PhysicalChannels` |
+| `SingularClosure.CanonicalRhsSobolev` | 14 | `FourierLimitEquation`, `HighOrderTimeModulus`, `SobolevCoefficientCalculus` |
+| `SingularClosure.FourierSobolevOperators` | 14 | `TorusGalerkinSobolev`, `LerayL2Contraction` |
+| `SingularClosure.InfiniteScalarProduct` | 14 | `HighOrderProduct` |
+| `SingularClosure.SobolevPressure` | 14 | `InfiniteFourierPressure`, `FourierSobolevOperators`, `SobolevSpacetimeSmooth`, `FourierSobolevRhs` |
+
+E02 progress: **15/46 source records read back; 31 remain.** The blocker counts overlap and must not be added as independent closure gains.
 
 [Machine-readable register](H12_SUBMODULE_READBACKS.json) · [Current extraction status](CURRENT_EXTRACTION.md)

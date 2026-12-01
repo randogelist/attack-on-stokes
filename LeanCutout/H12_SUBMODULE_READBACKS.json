@@ -6,14 +6,14 @@
   "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
   "submodule_path": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
   "gitlink_readback_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
-  "consumer_input_snapshot": "89aaae7c77a79ec8b097b3a3806b5b450610d648",
+  "consumer_input_snapshot": "f84b77fef37bdb60afd15a0a13af100b7db0a126",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
   "summary": {
     "lane": "E02",
     "total_source_records": 46,
-    "readback_complete": 8,
-    "readback_remaining": 38,
+    "readback_complete": 15,
+    "readback_remaining": 31,
     "new_lean_verified": 0
   },
   "batches": [
@@ -90,12 +90,78 @@
           "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevLimitBounds.lean"
         }
       ]
+    },
+    {
+      "batch": 51,
+      "label": "H12 high-order, pressure and physical-energy submodule source readbacks",
+      "source_record_count": 7,
+      "cutout_signal": "!=!",
+      "verification": "NOT_RUN",
+      "import_status": "EXACT_PINNED_SUBMODULE_SOURCE_AVAILABLE_TRANSITIVE_CLOSURE_NOT_ASSESSED",
+      "records": [
+        {
+          "module": "SingularClosure.HighOrderEstimate",
+          "upstream_path": "Material/_vendor/SingularClosure/HighOrderEstimate.lean",
+          "source_blob": "28a4bb0df0006c7d1f506fe51cefb517d41527de",
+          "imports": ["SingularClosure.HighOrderProduct", "SingularClosure.HighOrderGalerkin"],
+          "prior_transitive_blocker_count": 15,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/HighOrderEstimate.lean"
+        },
+        {
+          "module": "SingularClosure.CoordinateAverageOrthogonal",
+          "upstream_path": "Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean",
+          "source_blob": "e5c0c5aeb8fa605712a252e0a8969c8d7b56600f",
+          "imports": ["SingularClosure.CoordinateAverage", "SingularClosure.PhysicalEnstrophy"],
+          "prior_transitive_blocker_count": 15,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean"
+        },
+        {
+          "module": "SingularClosure.PhysicalEnstrophy",
+          "upstream_path": "Material/_vendor/SingularClosure/PhysicalEnstrophy.lean",
+          "source_blob": "23c2cf54b457b402952c1f70108807fdf49114f1",
+          "imports": ["SingularClosure.Admission", "SingularClosure.PhysicalChannels"],
+          "prior_transitive_blocker_count": 15,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalEnstrophy.lean"
+        },
+        {
+          "module": "SingularClosure.CanonicalRhsSobolev",
+          "upstream_path": "Material/_vendor/SingularClosure/CanonicalRhsSobolev.lean",
+          "source_blob": "155e4a77cf7093702db8bcefc5ed30aab607091e",
+          "imports": ["SingularClosure.FourierLimitEquation", "SingularClosure.HighOrderTimeModulus", "SingularClosure.SobolevCoefficientCalculus"],
+          "prior_transitive_blocker_count": 14,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CanonicalRhsSobolev.lean"
+        },
+        {
+          "module": "SingularClosure.FourierSobolevOperators",
+          "upstream_path": "Material/_vendor/SingularClosure/FourierSobolevOperators.lean",
+          "source_blob": "98bbd557c7014537ecb77d85475cd7b05c1cb1b5",
+          "imports": ["SingularClosure.TorusGalerkinSobolev", "SingularClosure.LerayL2Contraction"],
+          "prior_transitive_blocker_count": 14,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierSobolevOperators.lean"
+        },
+        {
+          "module": "SingularClosure.InfiniteScalarProduct",
+          "upstream_path": "Material/_vendor/SingularClosure/InfiniteScalarProduct.lean",
+          "source_blob": "164e73d54c61226d120a064d5c05893571770da2",
+          "imports": ["SingularClosure.HighOrderProduct"],
+          "prior_transitive_blocker_count": 14,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/InfiniteScalarProduct.lean"
+        },
+        {
+          "module": "SingularClosure.SobolevPressure",
+          "upstream_path": "Material/_vendor/SingularClosure/SobolevPressure.lean",
+          "source_blob": "b277ceb27f4025cc872790a876e819a89cd8a991",
+          "imports": ["SingularClosure.InfiniteFourierPressure", "SingularClosure.FourierSobolevOperators", "SingularClosure.SobolevSpacetimeSmooth", "SingularClosure.FourierSobolevRhs"],
+          "prior_transitive_blocker_count": 14,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevPressure.lean"
+        }
+      ]
     }
   ],
   "readback": {
     "status": "EXACT_PIN_AND_UPSTREAM_UTF8_SOURCE_READBACK",
     "comparison": "Exact upstream revision, source path and native Git blob identity recorded. No new content hash computed.",
-    "full_source_files_retrieved": 8
+    "full_source_files_retrieved": 15
   },
   "limits": [
     "Source readback does not establish transitive import closure or compilation.",
