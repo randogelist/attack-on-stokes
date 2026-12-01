@@ -38,7 +38,7 @@ theorem criticalResponse_fixedPoint (Q : X →L[ℝ] (X →L[ℝ] X))
       _ ≤ q + β * ‖x‖ * ‖x‖ := add_le_add_left (hQ x x) _
       _ ≤ q + β * (2 * q) ^ 2 := by
         apply add_le_add_left
-        rw [pow_two, ← mul_assoc]
+        rw [pow_two, mul_assoc β ‖x‖ ‖x‖]
         apply mul_le_mul_of_nonneg_left _ hβ
         exact mul_le_mul hx' hx' (norm_nonneg _) (by positivity)
       _ ≤ 2 * q := criticalAdmission_ballMajorant β q ha

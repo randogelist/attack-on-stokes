@@ -24,7 +24,7 @@ theorem scalarDecay_of_deriv_le (E : ℝ → ℝ) (k : ℝ)
     have hexp : HasDerivAt (fun q : ℝ => Real.exp (k * q))
         (Real.exp (k * t) * k) t := by
       simpa using ((hasDerivAt_id t).const_mul k).exp
-    convert hexp.mul (hE t ht).hasDerivAt using 1 <;> ring
+    convert hexp.mul (hE t ht).hasDerivAt using 1 <;> first | rfl | ring
   have hanti : AntitoneOn H (Ici (0 : ℝ)) := by
     apply antitoneOn_of_deriv_nonpos (convex_Ici (0 : ℝ))
     · intro t ht

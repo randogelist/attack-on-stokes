@@ -33,4 +33,5 @@ finite spectral mass floor with actual normal-mass calibration; M02 adds
 Banach fixed-point recovery and recentering; M07 assembles alternative
 normal-flow, strict-response and closed heat-budget routes. All native
 calibrations and witness coverage remain explicit. GGH root types are
-unchanged. No compilation or certification of this amended source yet.
+unchanged. E07.06b now derives the family-level root from per-context
+calibration, uniqueness and witness coverage, not from assumed GGHAt. No compilation or certification of this amended source yet.

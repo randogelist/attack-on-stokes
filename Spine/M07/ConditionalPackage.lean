@@ -84,15 +84,30 @@ theorem conditionalPackage_GGHAt (graph : X → Y) (target : A → Y)
   obtain ⟨x, hx⟩ := hex
   exact ⟨x, hx, fun z hz => huniq a z x hz hx⟩
 
-/-- Family-level package theorem. The hypotheses are all explicit, and
-the context carrier is still required to be calibrated to actual NSE. -/
+/-- The frozen root with the actual per-context witness and calibration
+premises, NOT a hypothesis that every context is already regular. -/
 theorem allContextsConditionalPackage_imply_GGH
-    {I : Type*} {A X Y : I → Type*}
+    {I : Type*} {A X Y C : I → Type*}
+    [∀ i, NormedAddCommGroup (X i)] [∀ i, InnerProductSpace ℝ (X i)]
+    [∀ i, CompleteSpace (X i)]
+    [∀ i, NormedAddCommGroup (Y i)] [∀ i, InnerProductSpace ℝ (Y i)]
+    [∀ i, CompleteSpace (Y i)]
+    [∀ i, NormedAddCommGroup (C i)] [∀ i, NormedSpace ℝ (C i)]
+    [∀ i, CompleteSpace (C i)]
     (graph : (i : I) → X i → Y i)
     (target : (i : I) → A i → Y i)
-    (perContext : ∀ i, GGHAt (graph i) (target i)) :
+    (Q : (i : I) → C i →L[ℝ] (C i →L[ℝ] C i))
+    (heat : (i : I) → A i → C i)
+    (hg : ∀ i, ContDiff ℝ 2 (graph i))
+    (hlift : ∀ i (a : A i) (u : C i), criticalDuhamelGraph (Q i) u = heat i a →
+      ∃ v : X i, graph i v = target i a)
+    (huniq : ∀ i (a : A i) (x z : X i),
+      graph i x = target i a → graph i z = target i a → x = z)
+    (hcover : ∀ i, GGHConditionalCoverage (graph i) (target i) (Q i) (heat i)) :
     GGH graph target := by
-  exact perContext
+  intro i
+  exact conditionalPackage_GGHAt (graph i) (target i) (Q i) (heat i)
+    (hg i) (hlift i) (huniq i) (hcover i)
 
 end
 end AttackOnStokes

@@ -142,6 +142,6 @@ No index or root statement changed. New candidate source:
  E02.09  criticalResponse_targetHit (M02, exact recentered inverse law)
  E07.07a heatBudgetReadout_targetHit (M07, explicit native readout witness)
  E07.07b conditionalPackage_GGHAt (M07, alternative per-datum witnesses)
- E07.06b allContextsConditionalPackage_imply_GGH (pure root aggregation)
+ E07.06b allContextsConditionalPackage_imply_GGH (explicit per-context conditional premises)
 All candidate source, no Lean verification or native closure.
 M03 finite tail calibration and M05 actual measure/coverage remain open.
