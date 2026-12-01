@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "123068403f1acf59bf1e8818c66a527c2eb63124",
+  "snapshot_consumer_commit": "15a7b51a02d48881f70f0db4f18871705dfe0186",
   "signal": "!=!",
   "signal_policy": "!=! applies to copied source with exact text readback and native reference, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. Storage scopes are recorded separately. No proof verification implied.",
   "source_registers": [
@@ -22,8 +22,8 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 1033,
-    "new_cutout_source_files_this_round": 57,
+    "cutout_source_files": 1045,
+    "new_cutout_source_files_this_round": 12,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,

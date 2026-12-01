@@ -1276,6 +1276,25 @@ Earlier batch tables record status at the time of extraction; the current QFB st
 | `!=!` | [`SingularClosure.StrongSobolevRealization @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/StrongSobolevRealization.lean) | 47 | Pending deeper imports |
 | `!=!` | [`SingularClosure.TorusSobolev @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/TorusSobolev.lean) | 47 | Pending deeper imports |
 
+## Forced R³ and Galerkin exact-revision dependencies — batch 48
+
+**Batch 48:** At `572fd9e`, 12 exact-revision Lean files were copied and independently matched against pinned upstream text (`!=!`): 11 of the prior 57 direct imports plus one deeper prerequisite. 115 SingularClosure, 15 FDSNR3 and 1 related forced module(s) are now copied at this revision; 53 direct imports remain. Current totals: 1045 copied, 901 statically closed, 144 pending. Full pinned Methboke submodule retained. No new Lean verification.
+
+| Cutout | Local source | Batch | Static import status |
+| --- | --- | ---: | --- |
+| `!=!` | [`MethbokeAddon.FDSN.TimeBump @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSN/TimeBump.lean) | 48 | Static closure relative to Mathlib |
+| `!=!` | [`MethbokeAddon.FDSNR3.CompactFrequencyInverse @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/CompactFrequencyInverse.lean) | 48 | Pending deeper imports |
+| `!=!` | [`MethbokeAddon.FDSNR3.CompactSchwartz @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/CompactSchwartz.lean) | 48 | Static closure relative to Mathlib |
+| `!=!` | [`MethbokeAddon.FDSNR3.Contracts @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Contracts.lean) | 48 | Static closure relative to Mathlib |
+| `!=!` | [`MethbokeAddon.FDSNR3.CrossingDerivative @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/CrossingDerivative.lean) | 48 | Pending deeper imports |
+| `!=!` | [`MethbokeAddon.FDSNR3.Fourier @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Fourier.lean) | 48 | Pending deeper imports |
+| `!=!` | [`MethbokeAddon.FDSNR3.JointPacket @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/JointPacket.lean) | 48 | Pending deeper imports |
+| `!=!` | [`MethbokeAddon.FDSNR3.Phase @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Phase.lean) | 48 | Pending deeper imports |
+| `!=!` | [`MethbokeAddon.FDSNR3.ResidualSchwartz @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/ResidualSchwartz.lean) | 48 | Pending deeper imports |
+| `!=!` | [`SingularClosure.Contracts @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/Contracts.lean) | 48 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.Galerkin @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/Galerkin.lean) | 48 | Pending deeper imports |
+| `!=!` | [`SingularClosure.Admission @ 572fd9e`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/Admission.lean) | 48 | Pending deeper imports |
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

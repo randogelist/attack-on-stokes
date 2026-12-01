@@ -2,14 +2,14 @@
 
 **Completion sign:** `!=!` = copied Lean source with exact text readback and registered native path, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. It is not a Lean proof or import-closure pass.
 
-Snapshot: `123068403f1acf59bf1e8818c66a527c2eb63124`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `15a7b51a02d48881f70f0db4f18871705dfe0186`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 1033 |
-| New source cutouts this round | 57 |
+| Readback-matched cutout source files | 1045 |
+| New source cutouts this round | 12 |
 | Pending root dependency modules | 0 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 0 |
 | Listed declaration-name occurrences in pending indexed sources | 0 |
@@ -59,6 +59,8 @@ Snapshot: `123068403f1acf59bf1e8818c66a527c2eb63124`. The source queue uses exac
 **Batch 46:** SingularClosure first dependency frontier at `572fd9e`: all 38 previous direct SingularClosure imports copied and matched on exact pinned source readback (`!=!`). The copied SingularClosure slice now contains 61 modules; the revision also has one copied FDSNR3 module. 51 deeper SingularClosure direct imports and 6 separate FDSNR3 direct imports remain. 1 additional source file is statically import-closed relative to Mathlib. Current totals: 976 copied, 894 statically closed, 82 pending. Full pinned Methboke submodule retained. No new Lean verification.
 
 **Batch 47:** Exact-revision dependency frontier at `572fd9e`: all 57 previous direct imports copied and matched on exact pinned source readback (`!=!`), including 51 SingularClosure and 6 FDSNR3 files. The copied slice contains 112 SingularClosure and 7 FDSNR3 modules. 48 deeper SingularClosure and 9 forced-family direct imports remain. Current totals: 1033 copied, 894 statically closed, 139 pending. Full pinned Methboke submodule retained. No new Lean verification.
+
+**Batch 48:** At `572fd9e`, 12 exact-revision Lean files were copied and independently matched against pinned upstream text (`!=!`): 11 of the prior 57 direct imports plus one deeper prerequisite. 115 SingularClosure, 15 FDSNR3 and 1 related forced module(s) are now copied at this revision; 53 direct imports remain. Current totals: 1045 copied, 901 statically closed, 144 pending. Full pinned Methboke submodule retained. No new Lean verification.
 
 ## A. Remaining original Ehrenfest root imports — dependency-first
 
