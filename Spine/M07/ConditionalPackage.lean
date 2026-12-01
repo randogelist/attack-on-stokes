@@ -77,10 +77,10 @@ theorem conditionalPackage_GGHAt (graph : X → Y) (target : A → Y)
         · exact hd
         · exact finiteGram_of_spectralTail graph (target a) U libs hs
       exact finiteGramCoercivity_targetHit graph (target a) seed U libs hg hf hfinite
-    · rcases ho with hc | ⟨hw⟩
+    · rcases ho with hc | hw
       · obtain ⟨u, hu⟩ := criticalResponse_targetHit Q (heat a) hc
         exact hlift a u hu
-      · exact heatBudgetReadout_targetHit graph (target a) hw
+      · exact heatBudgetReadout_targetHit graph (target a) (Classical.choice hw)
   obtain ⟨x, hx⟩ := hex
   exact ⟨x, hx, fun z hz => huniq a z x hz hx⟩
 
