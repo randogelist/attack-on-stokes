@@ -1,4 +1,4 @@
-# Current extraction status — after Batch 54
+# Current extraction status — after Batch 55
 
 **Static source work only.** `!=!` means an exact source is available through a readback-matched direct copy or an exact pinned Git submodule with upstream source readback and a registered native path. It is not a Lean compilation or theorem proof.
 
@@ -10,10 +10,9 @@
 | Copied files statically closed relative to their pinned foundation | 901 |
 | Copied files with transitive closure still open | 144 |
 | Exact pinned full-source snapshots | 13 |
-| Batch 49 OpenAI dependency sources completed | 10 |
-| H12 E02 source records completed | 34/46 |
-| H12 E02 source records remaining | 12 |
-| Exact submodule paths still awaiting per-source readback across E02–E05 | 44 |
+| E01 OpenAI dependency sources completed | 10/10 |
+| E02 H12 source records completed | **46/46 `!=!`** |
+| Exact submodule paths still awaiting per-source readback across E03–E05 | 32 |
 | Unresolved endpoint source records | 2 |
 | New Lean verification | 0 |
 
@@ -21,19 +20,28 @@
 
 `!=!` The exact `openai/NavierStokesAndEuler` source tree is pinned at `f9e8bc5b38b6e212696e8a30e3e91517af887bbd` through [`NavierStokesAndEulerFull`](NavierStokesAndEulerFull). Its ten immediate E01 dependencies have exact upstream source readback and registered native paths.
 
-## Active — E02 H12 / SingularClosure
+## Completed — E02 H12 / SingularClosure
 
-`!=!` Batches 50–54 registered **34 exact sources** at the `572fd9e…` Methboke snapshot. Batch 54 adds the critical invariant, dissipation and initial-energy route, exact physical AX6 budget conversion and the Serrin-time bridge.
+`!=!` **46/46 exact source records are read back and registered** at the pinned `572fd9e…` Methboke snapshot. Batches 50–55 cover the six-channel and Fourier base, high-order and pressure infrastructure, compactness and positive-time construction, uniform limits and traces, invariant/AX6/Serrin routes, and the final relative-energy/strong-solution modules.
 
-Progress: **34/46 read back; 12 remain.** See [`H12_SUBMODULE_READBACKS.md`](H12_SUBMODULE_READBACKS.md).
+This completes the H12 **source-readback lane**. It does not assert independent copied-source closure, Lean compilation, theorem-level axiom audit, or proof certification.
 
-The final E02 cluster consists of twelve exact submodule sources: admissible times, gradient-energy/measurability, local uniqueness, physical Lp zero, relative-energy and rough-transport modules, smooth Lp continuity, strong Leray–Hopf energy, Galerkin global existence and uniform strong bounds.
+## Active — E03 FDSN-R3 historical
+
+Seven exact source records remain at the same pinned `572fd9e…` snapshot:
+
+1. `MethbokeAddon.FDSN.TimePhase`.
+2. `MethbokeAddon.FDSNR3.ForwardFourierSmooth`.
+3. `MethbokeAddon.FDSN.Phase`.
+4. `MethbokeAddon.FDSNR3.ForceSeparation`.
+5. `MethbokeAddon.FDSNR3.ParametricFourier`.
+6. `MethbokeAddon.FDSNR3.Realization`.
+7. `MethbokeAddon.FDSNR3.SchwartzJets`.
 
 ## Remaining lanes
 
 | Lane | Records | Condition |
 | --- | ---: | --- |
-| E02 — H12 / SingularClosure | 12 remaining | Exact `572fd9e` gitlink paths present |
 | E03 — FDSN-R3 historical | 7 | Exact `572fd9e` gitlink paths present |
 | E04 — FDSN historical | 9 | Exact `87ab6b4` gitlink paths present |
 | E05 — FDSN / Ehrenfest primary | 16 | Exact `fb78468` gitlink paths present |
