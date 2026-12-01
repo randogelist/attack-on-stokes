@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+  "snapshot_consumer_commit": "636d7752510effef08c032da8bef8ba713c0d044",
   "signal": "!=!",
   "signal_policy": "!=! applies to copied source with exact text readback and native reference, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. Storage scopes are recorded separately. No proof verification implied.",
   "source_registers": [
@@ -22,8 +22,8 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 366,
-    "new_cutout_source_files_this_round": 30,
+    "cutout_source_files": 435,
+    "new_cutout_source_files_this_round": 69,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
@@ -3001,7 +3001,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
         "module": "RH_HilbertLimit.TwoRoutes.HausdorffMeasure",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -3009,7 +3009,7 @@
         "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
@@ -3035,7 +3035,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
         "module": "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -3043,7 +3043,7 @@
         "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/Hilber-Vector-Resolvent-Theory",

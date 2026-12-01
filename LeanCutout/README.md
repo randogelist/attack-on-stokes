@@ -508,6 +508,14 @@ Exact source revision: `29249c8ff158e97b20475320323206a29626e3b5`. Added modules
 
 All five previous direct missing imports are now present. Current missing direct project modules: `RH_HilbertLimit.CanonicalPowerSums`, `RH_HilbertLimit.GrowthStep`, `RH_HilbertLimit.SpectralExtraction`, `RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth`, `RiemannHypothesis.HadamardProduct.CompletedLFunction`, `RiemannHypothesis.HadamardProduct.PairedGenusOne`, `RiemannHypothesis.Xi.UnconditionalLagariasEquivalence`. The 46 distinct new direct Mathlib module paths were located at the existing pin; `Lean.Elab.Tactic.NormCast` and `Lean.Elab.Tactic.Omega` were located at the retained Lean v4.33.0 toolchain. HVR now contains **44 copied modules, 28 statically import-closed**. Overall totals: **366 copied, 295 statically closed, 71 pending**. Two indexed HVR roots remain open. No new Lean verification, proof promotion, or build integration.
 
+## HVR complete indexed-root dependency assembly — batch 33
+
+**`!=!` — 113/113 reachable project modules and 4/4 indexed HVR roots statically import-closed relative to pinned Mathlib and Lean toolchain.**
+
+Exact source revision: `29249c8ff158e97b20475320323206a29626e3b5`. All 69 newly extracted files passed full-text readback. The [HVR import plan](HVR_IMPORT_PLAN.json) records the dependency-first order, all root-reachable project imports, source-stage readback evidence, and pinned external import paths. All 51 new direct Mathlib module paths were located at the retained pin; earlier Mathlib and toolchain paths remain recorded. Six of the 119 upstream tracked Lean files are outside this indexed-root dependency graph, and are not claimed extracted.
+
+Overall totals: **435 copied files, 380 statically closed, 55 pending**; 117/117 resolved indexed source identities unchanged. No new Lean verification, proof promotion, or build integration.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.
