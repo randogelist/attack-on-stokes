@@ -1,0 +1,204 @@
+{
+  "schema": "GGH_SCOPED_GLOBAL_COVERAGE_B_TIER_V1",
+  "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+  "base_commit": "bf39ea02118daa5256b1e3cbcf63bcac92dc1f4c",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "locked_bridge": "M4.4",
+  "supporting_scope": [
+    "M4.3",
+    "EH05",
+    "CH01"
+  ],
+  "scope": "Unforced native calibrated critical graphs, dimension two on T² and R² and specified higher-dimensional periodic mean-zero classes. Homogeneous and inhomogeneous constants kept distinct.",
+  "microgoals": [
+    {
+      "id": "M1",
+      "name": "Dimension-two energy coverage and explicit Osgood majorant",
+      "status": "DERIVED_NOT_FORMALIZED"
+    },
+    {
+      "id": "M2",
+      "name": "Uniform homogeneous global response tube and two-active periodic class",
+      "status": "DERIVED_NOT_FORMALIZED"
+    },
+    {
+      "id": "M3",
+      "name": "d≤4 logarithmic survival tail and explicit shear neighborhoods",
+      "status": "DERIVED_NOT_FORMALIZED"
+    }
+  ],
+  "new_supporting_endpoints": [
+    {
+      "index": "M4.3a",
+      "name": "GGH_2D_GLOBAL_CRITICAL_ACTION",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "scope": "d=2; T^2 mean zero or R^2 finite energy; inhomogeneous s=0.",
+      "statement": "Every a∈L²_sigma has a unique compatible global native graph trajectory and for all T>0, A_T(u)=∫₀ᵀ||u||_{H^(1/2)}⁴≤(T+1/(2ν))||a||₂⁴. On the mean-zero periodic homogeneous scale A∞(u)≤||a||₂⁴/(2ν). With native density/representation adapters every such datum has exact representatives on all horizons.",
+      "distinct": "Closes the dimension-two mathematical coverage route by an elementary critical-action bound; no new result in classical NSE literature is claimed."
+    },
+    {
+      "index": "EH05a",
+      "name": "GGH_2D_PRIME_OSGOOD_MAJORANT",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "scope": "d=2; inhomogeneous calibrated graph on T² or R²; AB59–62 observable and fixed positive Osgood weight.",
+      "statement": "Set B_T(a)=||a||₂²+D²ν⁻¹(T+1/(2ν))||a||₂⁴, Zmax=D⁴ν⁻³(T+1/(2ν))||a||₂⁴, ell(a)=||a||_{H^(−1)}²/B_T(a) for a≠0. Then the AB63 radial charge is ≤ K(a)=8exp(νT+109Zmax)/inf_{q∈[ell(a),1]}φ(q). K is finite and locally bounded on the entire nonzero ambient L²_sigma.",
+      "distinct": "An independently data-controlled AB63 provider in d=2, not the circular reverse implication from already global coverage; not a provider in d≥3."
+    },
+    {
+      "index": "M4.4a",
+      "name": "GGH_PERIODIC_FINITE_ACTION_GLOBAL_TUBE",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "scope": "d≥2, unit T^d, mean-zero, homogeneous critical s=d/2−1; positive homogeneous product bound D.",
+      "statement": "If a has an actual global trajectory with finite Z∞=D⁴ν⁻³∫₀∞||u||_{dot H^(s+1/2)}⁴, then every b with ||b−a||_{dot H^s}<exp(−218Z∞)/(64κ), κ=D/ν, has a compatible global trajectory with finite total critical action. Moreover ||U_T(b)−U_T(a)||_{X_T}≤8exp(109Z∞)||b−a|| for every T.",
+      "distinct": "Uniform-in-horizon global stability tube, stronger than the finite-horizon radius M5.2b; does not show that all global trajectories have finite action in arbitrary dimension."
+    },
+    {
+      "index": "M4.4b",
+      "name": "GGH_TWO_ACTIVE_COORDINATE_FINITE_ACTION",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "scope": "d≥2, unit T^d, a∈dot H^s_sigma,0 independent of all but any chosen two coordinate directions; all d vector components allowed.",
+      "statement": "Every such a has an actual global native trajectory with finite total homogeneous critical action. It stays invariant in the inactive coordinates. The active velocity solves 2D NSE and the other components solve passive advection-diffusion; post-restart high-order energy and 2D response persistence give finite total action. Hence the invariant subspace lies in the interior of the global finite-action GGH admission domain.",
+      "distinct": "All finite periodic dimensions, two active coordinates and arbitrary vector components, rough critical trace allowed. For d=3 it contains the usual 2D3C/NOH class in the matching critical trace scope; does not claim the historical rough L² NOH endpoint or a nontrivial invariant pure Euclidean finite-energy class."
+    },
+    {
+      "index": "M4.4c",
+      "name": "GGH_PERIODIC_DLE4_LOG_SURVIVAL_TAIL",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "scope": "d∈{2,3,4}, unit T^d, mean-zero homogeneous critical scale; actual regular prefix at original datum.",
+      "statement": "Let λ0=(2π)², s=d/2−1 and T_cut=1/(νλ0)+(1/(2νλ0))log_+(8D² λ0^s ||a||₂²/ν²), with log_+(0)=0. An actual native graph hit through any T>T_cut implies a unique compatible global solution at a with finite total critical action. Thus in this periodic scope global graph regularity is equivalent to finite total critical action and is an open domain.",
+      "distinct": "A survival-prefix to small-tail criterion, including d=4. Derived from Poincare energy and homogeneous critical contraction, separate from the original QFB formula; no extrapolation to d≥5 or Euclidean domains, no guarantee of surviving to T_cut."
+    },
+    {
+      "index": "M4.4d",
+      "name": "GGH_CALORIC_SHEAR_EXPLICIT_GLOBAL_TUBE",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "scope": "d≥2, unit T^d, transverse single-frequency real mean-zero shear, homogeneous critical norm; CH01 strict inclusion consequence in d=3 conditional on native CH01 calibration.",
+      "statement": "For a=A e_j sin(2πN x_i), i≠j, N≥1, the exact heat solution has A∞=||a||_{dot H^s}⁴/(4ν). Therefore B(a,ν/(64D) exp(−(218/4)(D||a||_{dot H^s}/ν)^4)) is globally admitted with finite critical action. These centers have arbitrarily large critical norms; in d=3 CH01 plus this witness gives strict inclusion of its original small ball in GGH.",
+      "distinct": "Explicit frequency-independent stability radius in terms of the critical norm of the shear center; an unbounded family of open global admission neighborhoods, not a proof of density or arbitrary-data coverage."
+    }
+  ],
+  "construction_counts": {
+    "total": 48,
+    "required": 45,
+    "optional": 3,
+    "previous_supporting_indices": 10,
+    "new_supporting_indices": 6,
+    "cumulative_supporting_indices_since_M5": 16
+  },
+  "index_policy": "Six additive supporting indices; no canonical target expansion or AB renumbering. Scoped coverage does not change M7/M8 or AB63 all-dimensional status.",
+  "source_records": [
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSmoothCancellation.lean",
+      "headers": [
+        {
+          "name": "SingularClosure.critical_smooth_integral_inner_gradient_eq_zero",
+          "line": 17
+        },
+        {
+          "name": "SingularClosure.critical_smooth_integral_inner_convection_eq_zero",
+          "line": 66
+        }
+      ],
+      "scope": "Periodic 3D cancellation model; new dimension-generic periodic and Euclidean integration-by-parts interfaces required.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean",
+      "headers": [
+        {
+          "name": "SingularClosure.critical_smooth_energy_pairing",
+          "line": 178
+        },
+        {
+          "name": "SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_HAS_DERIV",
+          "line": 207
+        },
+        {
+          "name": "SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_IDENTITY",
+          "line": 216
+        }
+      ],
+      "scope": "Existing positive-time smooth periodic energy identity model, not an already proved all-dimensional native adapter.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean",
+      "headers": [
+        {
+          "name": "SingularClosure.critical_integral_real_directionalDerivative_eq_zero",
+          "line": 20
+        },
+        {
+          "name": "SingularClosure.critical_integral_inner_laplacian_self",
+          "line": 100
+        }
+      ],
+      "scope": "Periodic integration-by-parts pattern; Euclidean boundary removal and general dimension still to formalize.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+      "headers": [
+        {
+          "name": "SingularClosure.finite_weighted_fourier_interpolation",
+          "line": 33
+        },
+        {
+          "name": "SingularClosure.finite_weighted_fourier_interpolation_sqrt",
+          "line": 52
+        },
+        {
+          "name": "SingularClosure.criticalEnergy_interpolation",
+          "line": 87
+        }
+      ],
+      "scope": "Finite Fourier interpolation pattern; actual full weighted L2 and time integration adapters pending.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    }
+  ],
+  "local_support": [
+    {
+      "name": "AttackOnStokes.criticalResponse_fixedPoint",
+      "path": "Spine/M02/CriticalFixedPoint.lean",
+      "line": 15,
+      "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "run_id": 46620944769,
+      "evidence": "DESIGNATED_AXIOM_AUDIT_WORK_PASS; abstract contraction support only"
+    },
+    {
+      "name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "line": 866,
+      "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "run_id": 46620944769,
+      "evidence": "MODULE_COMPILE_PASS_ONLY; abstract response support"
+    }
+  ],
+  "prior_records": [
+    "endpoints/WR05C_PERIODIC_NATIVE_INDEX.json",
+    "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json",
+    "endpoints/M4_2_NATIVE_RESPONSE_B_TIER.json",
+    "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json",
+    "endpoints/M5_NATIVE_ATLAS_B_TIER.json",
+    "endpoints/M6_ACTION_FRONTIER_B_TIER.json",
+    "endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json (AB59–64)",
+    "endpoints/GGH_CHARACTERISATION.json (CH01)"
+  ],
+  "limits": [
+    "All estimates are mathematical derivations conditional on actual native graph/response/physical calibration. No new formal theorem evidence.",
+    "No universal higher-dimensional regularity, no proof of AB63 outside d=2, no construction of an actual obstruction.",
+    "Periodic d≤4 tail criterion requires a verified actual regular prefix; does not extrapolate QFB or supply weak-to-strong continuation across a possible earlier singularity.",
+    "Homogeneous periodic response bound is separately derived; no frozen safe-order metric replacement, no identification with inhomogeneous constants. No local or Netcup Lean/Lake/kernel run, hashing, provider adoption, evidence promotion or final certification."
+  ],
+  "new_verified_endpoints": 0
+}

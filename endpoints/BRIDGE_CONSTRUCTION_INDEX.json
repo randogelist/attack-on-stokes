@@ -1368,4 +1368,44 @@
     ],
     "scope": "Action exponential response, logarithmic boundary action, extended action continuity, global flat gauge and affine directional nullity. Five additional support indices, 48 canonical targets unchanged."
   }
+,
+  "scoped_global_coverage_b_tier_derivation": {
+    "bridge": "M4.4",
+    "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+    "record": "endpoints/SCOPED_GLOBAL_COVERAGE_B_TIER.json",
+    "chapter": "endpoints/SCOPED_GLOBAL_COVERAGE_B_TIER.md",
+    "supporting_endpoint_indices": [
+      {
+        "index": "M4.3a",
+        "name": "GGH_2D_GLOBAL_CRITICAL_ACTION",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "EH05a",
+        "name": "GGH_2D_PRIME_OSGOOD_MAJORANT",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.4a",
+        "name": "GGH_PERIODIC_FINITE_ACTION_GLOBAL_TUBE",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.4b",
+        "name": "GGH_TWO_ACTIVE_COORDINATE_FINITE_ACTION",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.4c",
+        "name": "GGH_PERIODIC_DLE4_LOG_SURVIVAL_TAIL",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.4d",
+        "name": "GGH_CALORIC_SHEAR_EXPLICIT_GLOBAL_TUBE",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      }
+    ],
+    "scope": "2D critical coverage and scoped AB63 majorant, periodic finite-action global tube, two-active invariant class, d≤4 log survival tail and explicit shear tube. Six additive support indices; 48 canonical targets unchanged."
+  }
 }

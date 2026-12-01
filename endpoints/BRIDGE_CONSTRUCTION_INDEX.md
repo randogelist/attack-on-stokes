@@ -130,3 +130,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## M6 — B-Tier critical-action and frontier derivation
 
 [Reviewed mathematical derivation](M6_ACTION_FRONTIER_B_TIER.md) · [Machine-readable supporting endpoint register](M6_ACTION_FRONTIER_B_TIER.json). Five additive supporting indices M4.2a, M6.7a–c and M6.6a; 48 canonical targets and all historical evidence preserved.
+
+## Scoped global coverage and stability — B-Tier derivation
+
+[Reviewed mathematical derivation](SCOPED_GLOBAL_COVERAGE_B_TIER.md) · [Machine-readable supporting endpoint register](SCOPED_GLOBAL_COVERAGE_B_TIER.json). Six additive indices M4.3a, EH05a, M4.4a–d; 48 canonical targets and all historical evidence preserved. The all-dimensional coverage conjecture remains open.
