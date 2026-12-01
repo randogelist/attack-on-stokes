@@ -12,17 +12,24 @@ $$
   \mathrm{REGULAR}}
 $$
 
-[Project goal](PROJECT_GOAL.txt) · [Unforced theorem register](endpoints/MAIN_FRONTIER.txt) · [Forced theorem register](endpoints/FORCED_FRONTIER.txt) · [Proof evidence](#formalization-and-netcup-evidence)
-
-The objective is a Hilbert-geometric representation of ordinary Navier–Stokes regularity, with a faithful smooth readout on the admitted domain. The common theorem tree does not assume global smooth-data regularity. Universal exact-data admission and its complementary Ehrenfest obstruction are open.
-
 ## The Main theorem tree
 
 <p align="center">
-  <img src="docs/main-theorem-tree.svg" alt="M1–M6 common theorem tree; parallel open M7 GGH_C and M8 GGH_O conjectures; separate forced M9–M10 package and optional M11 FK threshold." width="680">
+  <img src="docs/main-theorem-tree.svg" alt="GGH common unforced theorem tree M1–M6, two parallel open conjectures M7 and M8, separate forced M9–M10 package and optional M11 FK threshold." width="680">
 </p>
 
+<p align="center"><a href="docs/main-theorem-tree.svg">View full-size dark theorem tree (SVG)</a></p>
+
+$$
+\mathrm{GGH_C}\ \Longleftrightarrow\ \neg\mathrm{GGH_O}
+\qquad\text{(under native calibration; both open)}
+$$
+
 The diagram groups the public statements; it is not the Lean import order. The forced and optional packages are independent of the two unforced conjectural outcomes. M11 is a structural comparison, not a dependency of M1–M10.
+
+[Project goal](PROJECT_GOAL.txt) · [Unforced theorem register](endpoints/MAIN_FRONTIER.txt) · [Forced theorem register](endpoints/FORCED_FRONTIER.txt) · [Proof evidence](#formalization-and-netcup-evidence)
+
+The objective is a Hilbert-geometric representation of ordinary Navier–Stokes regularity, with a faithful smooth readout on the admitted domain. The common theorem tree does not assume global smooth-data regularity. Universal exact-data admission and its complementary Ehrenfest obstruction are open.
 
 ---
 
