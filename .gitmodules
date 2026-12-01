@@ -34,3 +34,6 @@
 [submodule "LeanCutout/MethbokeBranches/maintenance/refresh-r3-datum-source-count"]
 	path = LeanCutout/MethbokeBranches/maintenance/refresh-r3-datum-source-count
 	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/NavierStokesAndEulerFull"]
+	path = LeanCutout/NavierStokesAndEulerFull
+	url = https://github.com/openai/NavierStokesAndEuler.git
