@@ -1,45 +1,45 @@
-# Current extraction status — after Batch 57
+# Current extraction status — after Batch 58
 
 **Static source work only.** `!=!` means an exact source is available through a readback-matched direct copy or an exact pinned Git submodule with upstream source readback and a registered native path. It is not a Lean compilation or theorem proof.
 
-## Current totals
+## Exact-pin source phase
+
+`!=!` **The reorganized exact-pin source-readback phase is complete: 88/88 records across E01–E05.**
+
+| Lane | Records | Result |
+| --- | ---: | --- |
+| E01 — OpenAI forced singularity seeds | 10/10 | `!=!` |
+| E02 — H12 / SingularClosure | 46/46 | `!=!` |
+| E03 — FDSN–R³ historical | 7/7 | `!=!` |
+| E04 — FDSN historical | 9/9 | `!=!` |
+| E05 — FDSN / Ehrenfest primary snapshot | 16/16 | `!=!` |
+| **Total** | **88/88** | **source readback complete** |
+
+Each lane has exact repository/revision/path, full upstream source readback and a registered native source path. This is source availability only—not independent copied-source closure, Lean compilation, theorem-level axiom audit or proof certification.
+
+## Independent copied-source lane
 
 | Scope | Count |
 | --- | ---: |
 | Directly copied Lean files | 1045 |
-| Copied files statically closed relative to their pinned foundation | 901 |
-| Copied files with transitive closure still open | 144 |
-| Exact pinned full-source snapshots | 13 |
-| E01 OpenAI dependency sources completed | 10/10 `!=!` |
-| E02 H12 source records completed | 46/46 `!=!` |
-| E03 FDSN–R³ source records completed | 7/7 `!=!` |
-| E04 FDSN historical source records completed | **9/9 `!=!`** |
-| Exact submodule paths still awaiting per-source readback in E05 | 16 |
-| Unresolved endpoint source records | 2 |
+| Statically import-closed relative to pinned foundation | 901 |
+| Copied files with open transitive closure | 144 |
 | New Lean verification | 0 |
 
-## Completed lanes
+Submodule source availability does not silently promote the 144 copied files.
 
-- **E01:** exact OpenAI forced singularity source snapshot and ten immediate dependency readbacks.
-- **E02:** all 46 H12/SingularClosure dependency records at `572fd9e…`.
-- **E03:** all seven historical FDSN–R³ records at `572fd9e…`.
-- **E04:** all nine historical FDSN, Ehrenfest transport and operator-locality records at `87ab6b4…`.
+## Remaining work — provenance only
 
-Each completion is exact source availability and native-path registration only. It does not assert independent copied-source closure, Lean compilation, theorem-level axiom audit or proof certification.
+Five records cannot yet enter ordinary extraction:
 
-## Active — E05 primary Methboke snapshot
+1. `AHVRAssembly` — external AHVR repository/revision unknown.
+2. `AHVRBuild` — external AHVR repository/revision unknown.
+3. `AHVRCharacter` — external AHVR repository/revision unknown.
+4. `equivalence_iff_obstruction_transfer` — exact published `NSEABReduction.lean` pin not established.
+5. `Emperor.ANALYTICAL_EMPORER_IDENTITY` — repository, revision and source path not recovered.
 
-Sixteen exact source records remain at `fb78468d9a9e3b6586b06b3461d485a4127a37e3`, supplied by [`MethbokeFull`](MethbokeFull). Nine names overlap E04 paths but are distinct exact-revision source identities. Seven are primary-snapshot FDSN–R³ files.
-
-## Remaining provenance lane
-
-| Lane | Records | Condition |
-| --- | ---: | --- |
-| E05 — FDSN / Ehrenfest primary | 16 | Exact `fb78468` gitlink paths present |
-| E06 — AHVR external foundation | 3 | Exact external pin unknown |
-
-C1 `equivalence_iff_obstruction_transfer` and C2 `Emperor.ANALYTICAL_EMPORER_IDENTITY` remain separate exact-provenance recovery tasks.
+See [`PROVENANCE_RECOVERY.md`](PROVENANCE_RECOVERY.md) for the exact recovery contract.
 
 No theorem statement, evidence classification, active Spine build, provider pin or Netcup request changed. No Lean, Lake, kernel audit or new hash computation was performed.
 
-[Current JSON status](CURRENT_EXTRACTION.json) · [E04 register](FDSN_HISTORICAL_SUBMODULE_READBACKS.json) · [E03 register](FDSNR3_SUBMODULE_READBACKS.json) · [H12 aggregate index](H12_SUBMODULE_READBACK_INDEX.json) · [Copied-source manifest](MANIFEST.json)
+[Current JSON status](CURRENT_EXTRACTION.json) · [Primary snapshot register](PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.json) · [Provenance queue](PROVENANCE_RECOVERY.json) · [Copied-source manifest](MANIFEST.json)

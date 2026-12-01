@@ -1,0 +1,75 @@
+{
+  "schema": "GGH_PROVENANCE_RECOVERY_QUEUE_V1",
+  "classification": "SOURCE_PROVENANCE_RECOVERY_NOT_PROOF_OR_EXTRACTION_COMPLETION",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "consumer_input_snapshot": "595c2da663e8aa68c58fea08034d6e09afd285a0",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "organized_exact_pin_source_records_complete": 88,
+    "organized_exact_pin_source_records_total": 88,
+    "provenance_blocked_records": 5,
+    "external_dependency_modules_without_exact_pin": 3,
+    "endpoint_sources_without_exact_published_pin": 2,
+    "new_lean_verified": 0
+  },
+  "queue": [
+    {
+      "id": "E06-AHVR-ASSEMBLY",
+      "kind": "EXTERNAL_DEPENDENCY_MODULE",
+      "consumer_repository": "randogelist/AHVRPNT",
+      "consumer_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "consumer_lake_path": "../../ahvr-4330-v1/project",
+      "module": "AHVRAssembly",
+      "status": "EXACT_EXTERNAL_REPOSITORY_AND_REVISION_NOT_RECOVERED",
+      "required_next_evidence": ["source repository", "exact Git revision", "source path", "full source readback"]
+    },
+    {
+      "id": "E06-AHVR-BUILD",
+      "kind": "EXTERNAL_DEPENDENCY_MODULE",
+      "consumer_repository": "randogelist/AHVRPNT",
+      "consumer_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "consumer_lake_path": "../../ahvr-4330-v1/project",
+      "module": "AHVRBuild",
+      "status": "EXACT_EXTERNAL_REPOSITORY_AND_REVISION_NOT_RECOVERED",
+      "required_next_evidence": ["source repository", "exact Git revision", "source path", "full source readback"]
+    },
+    {
+      "id": "E06-AHVR-CHARACTER",
+      "kind": "EXTERNAL_DEPENDENCY_MODULE",
+      "consumer_repository": "randogelist/AHVRPNT",
+      "consumer_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "consumer_lake_path": "../../ahvr-4330-v1/project",
+      "module": "AHVRCharacter",
+      "status": "EXACT_EXTERNAL_REPOSITORY_AND_REVISION_NOT_RECOVERED",
+      "required_next_evidence": ["source repository", "exact Git revision", "source path", "full source readback"]
+    },
+    {
+      "id": "C1",
+      "kind": "ENDPOINT_SOURCE",
+      "register": "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json",
+      "declaration": "equivalence_iff_obstruction_transfer",
+      "reported_module": "MethbokeAddon.NSEABReduction",
+      "reported_path": "NSEABReduction.lean (Library)",
+      "candidate_dependency_repository": "randogelist/Methboke",
+      "candidate_dependency_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "status": "EXACT_PUBLISHED_MODULE_REVISION_NOT_ESTABLISHED",
+      "required_next_evidence": ["exact source repository and revision", "source path", "declaration readback"]
+    },
+    {
+      "id": "C2",
+      "kind": "ENDPOINT_SOURCE",
+      "register": "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json",
+      "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
+      "reported_module": "Emperor",
+      "status": "EXACT_SOURCE_REPOSITORY_REVISION_AND_PATH_NOT_RECOVERED",
+      "required_next_evidence": ["source repository", "exact Git revision", "source path", "declaration readback"]
+    }
+  ],
+  "policy": {
+    "search": "Recover exact provenance from existing project repositories, historical branches, Library records or immutable receipts. Do not invent a source or infer a pin from a module name.",
+    "completion": "A record leaves this queue only after exact repository/revision/path and full source or declaration readback are established.",
+    "failure": "If external source provenance remains unavailable, retain the blocker and do not substitute another revision or local reconstruction.",
+    "proof_boundary": "Provenance recovery is not compilation, theorem audit or proof evidence."
+  }
+}

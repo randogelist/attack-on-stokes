@@ -4,6 +4,10 @@
 
 - [Current extraction status](CURRENT_EXTRACTION.md)
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
+- [Remaining provenance recovery](PROVENANCE_RECOVERY.md)
+- [Machine-readable provenance queue](PROVENANCE_RECOVERY.json)
+- [Primary Methboke snapshot readbacks — complete 16/16](PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.md)
+- [Primary snapshot machine-readable register](PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.json)
 - [FDSN historical source readbacks — complete 9/9](FDSN_HISTORICAL_SUBMODULE_READBACKS.md)
 - [FDSN historical machine-readable register](FDSN_HISTORICAL_SUBMODULE_READBACKS.json)
 - [FDSN–R³ historical source readbacks — complete 7/7](FDSNR3_SUBMODULE_READBACKS.md)
