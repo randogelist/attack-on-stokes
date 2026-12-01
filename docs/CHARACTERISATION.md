@@ -89,33 +89,33 @@ Here the norm is the exact homogeneous periodic critical norm and $C_{\mathrm{tr
 
 [SmallH12 exact audit at tested source 572fd9ee](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/audits/fdsn-r3-572fd9ee-accepted/audit_logs/SmallH12.log) · [Historical run 44848985720](https://github.com/randogelist/Methboke/actions/runs/44848985720). The original strict smallness remains in the audited theorem. The recorded Lean 4.33.0 and Mathlib revision match the GGH candidate environment; no new dependency adoption or compiler run.
 
-- [Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean) — Same global witness U, actual LH uniqueness, positive-time smoothness, L²H3/2 and L²H−1/2 time derivative with budgets.
+- [Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean) — Same global witness U, actual LH uniqueness, positive-time smoothness, L²H3/2 and L²H−1/2 time derivative with budgets.
   - `SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL`
-- [Material/_vendor/SingularClosure/SmallDataRoot.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataRoot.lean) — Actual critical global solution, original strict viscosity-scaled ball and positive universal constant.
+- [Material/_vendor/SingularClosure/SmallDataRoot.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataRoot.lean) — Actual critical global solution, original strict viscosity-scaled ball and positive universal constant.
   - `SingularClosure.SMALL_DATA_CRITICAL_REGULARITY`
   - `SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_REGULARITY`
   - `SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNIVERSAL_CONSTANT`
-- [Material/_vendor/SingularClosure/CriticalRegularityContracts.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalRegularityContracts.lean) — Exact reality, solenoidality, mean-zero, strong critical trace, coefficient agreement and norm bound.
+- [Material/_vendor/SingularClosure/CriticalRegularityContracts.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalRegularityContracts.lean) — Exact reality, solenoidality, mean-zero, strong critical trace, coefficient agreement and norm bound.
   - `SingularClosure.CriticalSigmaZero`
   - `SingularClosure.CriticalRegularSolution`
-- [Material/_vendor/SingularClosure/CriticalSpaces.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean) — Weighted half-order Fourier space and isometry; physical frequency weight on nonzero modes.
+- [Material/_vendor/SingularClosure/CriticalSpaces.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean) — Weighted half-order Fourier space and isometry; physical frequency weight on nonzero modes.
   - `SingularClosure.criticalFrequencyWeight`
   - `SingularClosure.CriticalSobolev`
   - `SingularClosure.criticalSobolevRepr`
   - `SingularClosure.criticalSobolev_norm_sq`
-- [Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean) — Identify H3/2 and H−1/2 derivative fields with the same solution.
+- [Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean) — Identify H3/2 and H−1/2 derivative fields with the same solution.
   - `SingularClosure.CriticalPositiveSobolevFlow.threeHalfState_coeff`
   - `SingularClosure.CriticalPositiveSobolevFlow.threeHalfState_physical_coeff`
   - `SingularClosure.CriticalPositiveSobolevFlow.negativeHalfDerivative_coeff`
-- [Material/_vendor/SingularClosure/CriticalPositiveFlow.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveFlow.lean) — Actual physical pressure equation and smooth solenoidal readout for t>0.
+- [Material/_vendor/SingularClosure/CriticalPositiveFlow.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveFlow.lean) — Actual physical pressure equation and smooth solenoidal readout for t>0.
   - `SingularClosure.CriticalPositiveSobolevFlow.physical_equation`
   - `SingularClosure.CriticalPositiveSobolevFlow.velocity_smoothSigmaZero`
-- [Material/_vendor/SingularClosure/CriticalUniformBounds.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalUniformBounds.lean) — Explicit global bounds with the original strict margin.
+- [Material/_vendor/SingularClosure/CriticalUniformBounds.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalUniformBounds.lean) — Explicit global bounds with the original strict margin.
   - `SingularClosure.criticalDissipationBudget`
   - `SingularClosure.criticalTimeDerivativeBudget`
-- [Material/_vendor/SingularClosure/CriticalSobolev.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolev.lean) — Finite Fourier H1/2 to L3 embedding; extend by density, pair with periodic H1 to L6 and L² derivative.
+- [Material/_vendor/SingularClosure/CriticalSobolev.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolev.lean) — Finite Fourier H1/2 to L3 embedding; extend by density, pair with periodic H1 to L6 and L² derivative.
   - `SingularClosure.FINITE_CRITICAL_HHALF_L3`
-- [Material/_vendor/SingularClosure/CriticalNonlinear.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNonlinear.lean) — Existing nonlinear energy estimates; not themselves the required mixed bilinear bound.
+- [Material/_vendor/SingularClosure/CriticalNonlinear.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNonlinear.lean) — Existing nonlinear energy estimates; not themselves the required mixed bilinear bound.
   - `SingularClosure.FINITE_CRITICAL_NONLINEAR_BOUND`
   - `SingularClosure.FINITE_CRITICAL_DERIVATIVE_L3`
 - [Spine/M07/RegularRepresentation.lean](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean) — Historical abstract support. R01/R02 work evidence and later compile-only helpers remain distinct; native calibration is not supplied.

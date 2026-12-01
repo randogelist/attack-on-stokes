@@ -66,7 +66,17 @@
       "names": [
         "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL"
       ],
-      "role": "Same global witness U, actual LH uniqueness, positive-time smoothness, L²H3/2 and L²H−1/2 time derivative with budgets."
+      "role": "Same global witness U, actual LH uniqueness, positive-time smoothness, L²H3/2 and L²H−1/2 time derivative with budgets.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+        "module": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -77,7 +87,17 @@
         "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_REGULARITY",
         "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNIVERSAL_CONSTANT"
       ],
-      "role": "Actual critical global solution, original strict viscosity-scaled ball and positive universal constant."
+      "role": "Actual critical global solution, original strict viscosity-scaled ball and positive universal constant.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataRoot.lean",
+        "module": "SingularClosure.SmallDataRoot",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -87,7 +107,17 @@
         "SingularClosure.CriticalSigmaZero",
         "SingularClosure.CriticalRegularSolution"
       ],
-      "role": "Exact reality, solenoidality, mean-zero, strong critical trace, coefficient agreement and norm bound."
+      "role": "Exact reality, solenoidality, mean-zero, strong critical trace, coefficient agreement and norm bound.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalRegularityContracts.lean",
+        "module": "SingularClosure.CriticalRegularityContracts",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -99,7 +129,17 @@
         "SingularClosure.criticalSobolevRepr",
         "SingularClosure.criticalSobolev_norm_sq"
       ],
-      "role": "Weighted half-order Fourier space and isometry; physical frequency weight on nonzero modes."
+      "role": "Weighted half-order Fourier space and isometry; physical frequency weight on nonzero modes.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean",
+        "module": "SingularClosure.CriticalSpaces",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -110,7 +150,17 @@
         "SingularClosure.CriticalPositiveSobolevFlow.threeHalfState_physical_coeff",
         "SingularClosure.CriticalPositiveSobolevFlow.negativeHalfDerivative_coeff"
       ],
-      "role": "Identify H3/2 and H−1/2 derivative fields with the same solution."
+      "role": "Identify H3/2 and H−1/2 derivative fields with the same solution.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean",
+        "module": "SingularClosure.CriticalGlobalEnergyClass",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -120,7 +170,17 @@
         "SingularClosure.CriticalPositiveSobolevFlow.physical_equation",
         "SingularClosure.CriticalPositiveSobolevFlow.velocity_smoothSigmaZero"
       ],
-      "role": "Actual physical pressure equation and smooth solenoidal readout for t>0."
+      "role": "Actual physical pressure equation and smooth solenoidal readout for t>0.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveFlow.lean",
+        "module": "SingularClosure.CriticalPositiveFlow",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -130,7 +190,17 @@
         "SingularClosure.criticalDissipationBudget",
         "SingularClosure.criticalTimeDerivativeBudget"
       ],
-      "role": "Explicit global bounds with the original strict margin."
+      "role": "Explicit global bounds with the original strict margin.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalUniformBounds.lean",
+        "module": "SingularClosure.CriticalUniformBounds",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -139,7 +209,17 @@
       "names": [
         "SingularClosure.FINITE_CRITICAL_HHALF_L3"
       ],
-      "role": "Finite Fourier H1/2 to L3 embedding; extend by density, pair with periodic H1 to L6 and L² derivative."
+      "role": "Finite Fourier H1/2 to L3 embedding; extend by density, pair with periodic H1 to L6 and L² derivative.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolev.lean",
+        "module": "SingularClosure.CriticalSobolev",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -149,7 +229,17 @@
         "SingularClosure.FINITE_CRITICAL_NONLINEAR_BOUND",
         "SingularClosure.FINITE_CRITICAL_DERIVATIVE_L3"
       ],
-      "role": "Existing nonlinear energy estimates; not themselves the required mixed bilinear bound."
+      "role": "Existing nonlinear energy estimates; not themselves the required mixed bilinear bound.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNonlinear.lean",
+        "module": "SingularClosure.CriticalNonlinear",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/attack-on-stokes",

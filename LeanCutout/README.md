@@ -271,6 +271,24 @@
 | `!=!` | [`MethbokeAddon.WeakFouriermanB.FiniteWindowSerrinComparison`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/FiniteWindowSerrinComparison.lean) | 22 | Static closure relative to Mathlib |
 | `!=!` | [`MethbokeAddon.WeakFouriermanB.LocalFrontIdentification`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalFrontIdentification.lean) | 22 | Static closure relative to Mathlib |
 
+## CH01 — pinned critical H1/2 source (batch 23)
+
+**9/9 indexed CH01 source identities extracted (`!=!`).** Separate Methboke revision `572fd9ee69a6b641f435cbfb2ef74e034809c583`; no cross-revision equivalence is assumed. The original Ehrenfest 253/253 inventory remains unchanged. Overall extraction: **262 files**, of which 253 are statically import-closed relative to Mathlib. Nine newly extracted files have pending non-Mathlib imports. The direct frontier contains 24 distinct module names. New Lean verification: 0.
+
+| Cutout | Local source | Batch | Static import status |
+| --- | --- | ---: | --- |
+| `!=!` | [`SingularClosure.CriticalGlobalEnergyClass`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean) | 23 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalNonlinear`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNonlinear.lean) | 23 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalPositiveFlow`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveFlow.lean) | 23 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalRegularityContracts`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalRegularityContracts.lean) | 23 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalSobolev`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolev.lean) | 23 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalSpaces`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean) | 23 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalUniformBounds`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalUniformBounds.lean) | 23 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean) | 23 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.SmallDataRoot`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataRoot.lean) | 23 | Pending non-Mathlib imports |
+
+The native source root is `Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor`. The [manifest](MANIFEST.json) records the exact source identities, full-text readback and separate revision import frontier. Historical theorem audit references are preserved; CH01 native GGH inclusion is not established by this extraction.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

@@ -82,7 +82,17 @@
         "path": "Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
         "declaration": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
         "evidence_pointer": "endpoints/GGH_CHARACTERISATION.json",
-        "historical_run_id": 44848985720
+        "historical_run_id": 44848985720,
+        "active_reference": {
+          "kind": "NATIVE_LEAN_CUTOUT",
+          "repository": "randogelist/attack-on-stokes",
+          "ref_policy": "CONSUMER_CHECKOUT",
+          "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+          "module": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+          "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+          "verification": "NOT_RUN"
+        },
+        "cutout_signal": "!=!"
       },
       "edges": [
         "D4"

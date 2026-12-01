@@ -11,7 +11,7 @@ Base: `0ae806fcc148674a0d9d2d6a9a6bb5524e5ed685`. Provider observed: `b98c3977ba
 | C1 | NSE_A ↔ NSE_B | Candidate `MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer` recovered from Library source NSEABReduction.lean, prepared against Methboke fb78468d… . Reduction only; both actual obstruction transfers remain open. No matching published module revision/authorized receipt established here. |
 | C2 | Arithmetical C∞_σ,0 | Reported name `Emperor.ANALYTICAL_EMPORER_IDENTITY` recovered from earlier project discussion; exact source repository/revision not located. Separate Library B-Tier AHVRPNT_NSE_Character_Realization_B_Tier.md describes the original T³ prime valuation representation and signed nonlinear reindexing. |
 | C3 | QFB | [Historical exact root](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean); existing Q_HIST_ROOT/CONTRACT/SEM. Periodic 3D tail only. |
-| C4 | H12_sigma_0_small | [Historical exact source](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean); CH01 source register, historical run 44848985720. Original strict constant preserved. |
+| C4 | H12_sigma_0_small | [Native cutout of historical exact source](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean); CH01 source register, historical run 44848985720. Original strict constant preserved. |
 
 C1 has the exact reduction
 

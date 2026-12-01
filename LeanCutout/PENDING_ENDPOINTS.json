@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "f56c3e03cdd788a8e5bacb7e43a08c7a3865c627",
+  "snapshot_consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
   "signal": "!=!",
   "signal_policy": "Only readback-matched actual Lean source with registered native path receives !=!. Pinned Mathlib and existing Spine sources are separate; unformalized targets cannot be cut out. No Lean verification implied.",
   "source_registers": [
@@ -22,17 +22,17 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 253,
-    "new_cutout_source_files_this_round": 17,
+    "cutout_source_files": 262,
+    "new_cutout_source_files_this_round": 9,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
     "root_current_import_frontier": 0,
     "indexed_source_file_identities": 170,
-    "pending_indexed_source_file_identities": 80,
-    "pending_indexed_name_occurrences": 232,
-    "pending_revision_comparison": 6,
-    "completed_indexed_source_file_identities": 37,
+    "pending_indexed_source_file_identities": 71,
+    "pending_indexed_name_occurrences": 203,
+    "pending_revision_comparison": 5,
+    "completed_indexed_source_file_identities": 46,
     "existing_spine_file_identities": 8,
     "pinned_mathlib_file_identities": 45,
     "unresolved_source_records": 2,
@@ -65,9 +65,9 @@
         "revision_comparison": 0
       },
       "randogelist/Methboke": {
-        "source_files": 56,
-        "indexed_name_occurrences": 178,
-        "revision_comparison": 6
+        "source_files": 47,
+        "indexed_name_occurrences": 149,
+        "revision_comparison": 5
       },
       "randogelist/Methlib": {
         "source_files": 10,
@@ -321,23 +321,6 @@
     {
       "repository": "randogelist/Methboke",
       "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "SingularClosure.CriticalPositiveSobolevFlow.negativeHalfDerivative_coeff",
-        "SingularClosure.CriticalPositiveSobolevFlow.threeHalfState_coeff",
-        "SingularClosure.CriticalPositiveSobolevFlow.threeHalfState_physical_coeff"
-      ],
-      "index_ids": [
-        "CH01"
-      ],
-      "registers": [
-        "endpoints/GGH_CHARACTERISATION.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
       "path": "Material/_vendor/SingularClosure/CriticalNegativeEnergy.lean",
       "state": "PENDING_EXACT_REVISION_COMPARISON",
       "endpoint_names": [
@@ -372,22 +355,6 @@
     {
       "repository": "randogelist/Methboke",
       "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/_vendor/SingularClosure/CriticalNonlinear.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "SingularClosure.FINITE_CRITICAL_DERIVATIVE_L3",
-        "SingularClosure.FINITE_CRITICAL_NONLINEAR_BOUND"
-      ],
-      "index_ids": [
-        "CH01"
-      ],
-      "registers": [
-        "endpoints/GGH_CHARACTERISATION.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
       "path": "Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean",
       "state": "PENDING_SOURCE_EXTRACTION",
       "endpoint_names": [
@@ -404,28 +371,6 @@
     {
       "repository": "randogelist/Methboke",
       "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/_vendor/SingularClosure/CriticalPositiveFlow.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "CriticalPositiveSobolevFlow.physical_equation",
-        "CriticalPositiveSobolevFlow.pressure_spacetime_smooth",
-        "CriticalPositiveSobolevFlow.velocity_smoothSigmaZero",
-        "CriticalPositiveSobolevFlow.velocity_spacetime_smooth",
-        "SingularClosure.CriticalPositiveSobolevFlow.physical_equation",
-        "SingularClosure.CriticalPositiveSobolevFlow.velocity_smoothSigmaZero"
-      ],
-      "index_ids": [
-        "CH01",
-        "M3.1"
-      ],
-      "registers": [
-        "endpoints/GGH_CHARACTERISATION.json",
-        "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
       "path": "Material/_vendor/SingularClosure/CriticalPositiveSpacetime.lean",
       "state": "PENDING_SOURCE_EXTRACTION",
       "endpoint_names": [
@@ -436,22 +381,6 @@
       ],
       "registers": [
         "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/_vendor/SingularClosure/CriticalRegularityContracts.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "SingularClosure.CriticalRegularSolution",
-        "SingularClosure.CriticalSigmaZero"
-      ],
-      "index_ids": [
-        "CH01"
-      ],
-      "registers": [
-        "endpoints/GGH_CHARACTERISATION.json"
       ]
     },
     {
@@ -487,51 +416,6 @@
       "registers": [
         "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json",
         "endpoints/SCOPED_GLOBAL_COVERAGE_B_TIER.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/_vendor/SingularClosure/CriticalSobolev.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "SingularClosure.FINITE_CRITICAL_HHALF_L3"
-      ],
-      "index_ids": [
-        "CH01"
-      ],
-      "registers": [
-        "endpoints/GGH_CHARACTERISATION.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/_vendor/SingularClosure/CriticalSpaces.lean",
-      "state": "PENDING_EXACT_REVISION_COMPARISON",
-      "endpoint_names": [
-        "SingularClosure.CriticalSobolev",
-        "SingularClosure.criticalCoeff_continuous",
-        "SingularClosure.criticalFrequencyWeight",
-        "SingularClosure.criticalSobolevCoeff",
-        "SingularClosure.criticalSobolevCompleteSpace",
-        "SingularClosure.criticalSobolevInnerProductSpace",
-        "SingularClosure.criticalSobolevNormedSpaceReal",
-        "SingularClosure.criticalSobolevRepr",
-        "SingularClosure.criticalSobolev_norm_sq"
-      ],
-      "index_ids": [
-        "CH01"
-      ],
-      "registers": [
-        "endpoints/GGH_CHARACTERISATION.json",
-        "endpoints/WR05C_PERIODIC_NATIVE_INDEX.json"
-      ],
-      "candidate_existing_copies": [
-        {
-          "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-          "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSpaces.lean"
-        }
       ]
     },
     {
@@ -604,22 +488,6 @@
     {
       "repository": "randogelist/Methboke",
       "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/_vendor/SingularClosure/CriticalUniformBounds.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "SingularClosure.criticalDissipationBudget",
-        "SingularClosure.criticalTimeDerivativeBudget"
-      ],
-      "index_ids": [
-        "CH01"
-      ],
-      "registers": [
-        "endpoints/GGH_CHARACTERISATION.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
       "path": "Material/_vendor/SingularClosure/FourierTransport.lean",
       "state": "PENDING_EXACT_REVISION_COMPARISON",
       "endpoint_names": [
@@ -657,40 +525,6 @@
       ],
       "registers": [
         "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL"
-      ],
-      "index_ids": [
-        "C4",
-        "CH01"
-      ],
-      "registers": [
-        "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json",
-        "endpoints/GGH_CHARACTERISATION.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/_vendor/SingularClosure/SmallDataRoot.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_REGULARITY",
-        "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNIVERSAL_CONSTANT",
-        "SingularClosure.SMALL_DATA_CRITICAL_REGULARITY"
-      ],
-      "index_ids": [
-        "CH01"
-      ],
-      "registers": [
-        "endpoints/GGH_CHARACTERISATION.json"
       ]
     },
     {
@@ -2798,6 +2632,316 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "SingularClosure.CriticalPositiveSobolevFlow.negativeHalfDerivative_coeff",
+        "SingularClosure.CriticalPositiveSobolevFlow.threeHalfState_coeff",
+        "SingularClosure.CriticalPositiveSobolevFlow.threeHalfState_physical_coeff"
+      ],
+      "index_ids": [
+        "CH01"
+      ],
+      "registers": [
+        "endpoints/GGH_CHARACTERISATION.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean",
+        "module": "SingularClosure.CriticalGlobalEnergyClass",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalNonlinear.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "SingularClosure.FINITE_CRITICAL_DERIVATIVE_L3",
+        "SingularClosure.FINITE_CRITICAL_NONLINEAR_BOUND"
+      ],
+      "index_ids": [
+        "CH01"
+      ],
+      "registers": [
+        "endpoints/GGH_CHARACTERISATION.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNonlinear.lean",
+        "module": "SingularClosure.CriticalNonlinear",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalPositiveFlow.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "CriticalPositiveSobolevFlow.physical_equation",
+        "CriticalPositiveSobolevFlow.pressure_spacetime_smooth",
+        "CriticalPositiveSobolevFlow.velocity_smoothSigmaZero",
+        "CriticalPositiveSobolevFlow.velocity_spacetime_smooth",
+        "SingularClosure.CriticalPositiveSobolevFlow.physical_equation",
+        "SingularClosure.CriticalPositiveSobolevFlow.velocity_smoothSigmaZero"
+      ],
+      "index_ids": [
+        "CH01",
+        "M3.1"
+      ],
+      "registers": [
+        "endpoints/GGH_CHARACTERISATION.json",
+        "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveFlow.lean",
+        "module": "SingularClosure.CriticalPositiveFlow",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalRegularityContracts.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "SingularClosure.CriticalRegularSolution",
+        "SingularClosure.CriticalSigmaZero"
+      ],
+      "index_ids": [
+        "CH01"
+      ],
+      "registers": [
+        "endpoints/GGH_CHARACTERISATION.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalRegularityContracts.lean",
+        "module": "SingularClosure.CriticalRegularityContracts",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSobolev.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "SingularClosure.FINITE_CRITICAL_HHALF_L3"
+      ],
+      "index_ids": [
+        "CH01"
+      ],
+      "registers": [
+        "endpoints/GGH_CHARACTERISATION.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolev.lean",
+        "module": "SingularClosure.CriticalSobolev",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSpaces.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "SingularClosure.CriticalSobolev",
+        "SingularClosure.criticalCoeff_continuous",
+        "SingularClosure.criticalFrequencyWeight",
+        "SingularClosure.criticalSobolevCoeff",
+        "SingularClosure.criticalSobolevCompleteSpace",
+        "SingularClosure.criticalSobolevInnerProductSpace",
+        "SingularClosure.criticalSobolevNormedSpaceReal",
+        "SingularClosure.criticalSobolevRepr",
+        "SingularClosure.criticalSobolev_norm_sq"
+      ],
+      "index_ids": [
+        "CH01"
+      ],
+      "registers": [
+        "endpoints/GGH_CHARACTERISATION.json",
+        "endpoints/WR05C_PERIODIC_NATIVE_INDEX.json"
+      ],
+      "candidate_existing_copies": [
+        {
+          "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+          "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSpaces.lean"
+        }
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean",
+        "module": "SingularClosure.CriticalSpaces",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalUniformBounds.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "SingularClosure.criticalDissipationBudget",
+        "SingularClosure.criticalTimeDerivativeBudget"
+      ],
+      "index_ids": [
+        "CH01"
+      ],
+      "registers": [
+        "endpoints/GGH_CHARACTERISATION.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalUniformBounds.lean",
+        "module": "SingularClosure.CriticalUniformBounds",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL"
+      ],
+      "index_ids": [
+        "C4",
+        "CH01"
+      ],
+      "registers": [
+        "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json",
+        "endpoints/GGH_CHARACTERISATION.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+        "module": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/SmallDataRoot.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_REGULARITY",
+        "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNIVERSAL_CONSTANT",
+        "SingularClosure.SMALL_DATA_CRITICAL_REGULARITY"
+      ],
+      "index_ids": [
+        "CH01"
+      ],
+      "registers": [
+        "endpoints/GGH_CHARACTERISATION.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataRoot.lean",
+        "module": "SingularClosure.SmallDataRoot",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
     }
   ],
   "existing_native_spine_sources": [

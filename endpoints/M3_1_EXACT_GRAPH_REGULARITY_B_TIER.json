@@ -304,7 +304,17 @@
         }
       ],
       "scope": "Existing periodic 3D physical readout model; native adapters separate.",
-      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveFlow.lean",
+        "module": "SingularClosure.CriticalPositiveFlow",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
