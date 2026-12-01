@@ -2,15 +2,15 @@
 
 **Completion sign:** `!=!` = actual Lean source extracted, exact upstream text matched on readback, native path registered. It is not a Lean proof or import-closure pass.
 
-Snapshot: `46c1c1dfd6c49eff58de302fa9021b83116eceb3`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `5e84fa93cf0171ea769066f4a18d25db61da2747`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 140 |
+| Readback-matched cutout source files | 164 |
 | New source cutouts this round | 24 |
-| Pending root dependency modules | 113 |
+| Pending root dependency modules | 89 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 80 |
 | Listed declaration-name occurrences in pending indexed sources | 232 |
 | Same path at another revision, comparison needed | 6 |
@@ -23,30 +23,6 @@ Snapshot: `46c1c1dfd6c49eff58de302fa9021b83116eceb3`. The source queue uses exac
 
 | Order | Module | Exact upstream source |
 | ---: | --- | --- |
-| 103 | `SingularClosure.CriticalTracePrimitive` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean) |
-| 104 | `SingularClosure.StrongCoefficientContracts` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/StrongCoefficientContracts.lean) |
-| 105 | `SingularClosure.CoordinateAverage` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CoordinateAverage.lean) |
-| 106 | `SingularClosure.CoordinateAverageOrthogonal` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean) |
-| 107 | `SingularClosure.PeriodicFourierRealization` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PeriodicFourierRealization.lean) |
-| 108 | `SingularClosure.SobolevLimitInitial` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevLimitInitial.lean) |
-| 109 | `SingularClosure.FourierLimitEquation` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/FourierLimitEquation.lean) |
-| 110 | `SingularClosure.CriticalLimitEquation` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLimitEquation.lean) |
-| 111 | `SingularClosure.CriticalTraceGalerkin` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceGalerkin.lean) |
-| 112 | `SingularClosure.CriticalLimitRepresentatives` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLimitRepresentatives.lean) |
-| 113 | `SingularClosure.CriticalQuantitative` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalQuantitative.lean) |
-| 114 | `SingularClosure.SobolevScaleTimeSmooth` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevScaleTimeSmooth.lean) |
-| 115 | `SingularClosure.CriticalPositiveTimeSmooth` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPositiveTimeSmooth.lean) |
-| 116 | `SingularClosure.SobolevLimitBounds` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevLimitBounds.lean) |
-| 117 | `SingularClosure.SmoothEvaluation` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothEvaluation.lean) |
-| 118 | `SingularClosure.HighOrderProduct` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderProduct.lean) |
-| 119 | `SingularClosure.HighOrderGalerkin` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderGalerkin.lean) |
-| 121 | `SingularClosure.HighOrderAccumulation` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderAccumulation.lean) |
-| 122 | `SingularClosure.HighOrderRhs` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderRhs.lean) |
-| 123 | `SingularClosure.HighOrderTimeModulus` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderTimeModulus.lean) |
-| 124 | `SingularClosure.SobolevCoefficientCalculus` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevCoefficientCalculus.lean) |
-| 125 | `SingularClosure.CanonicalRhsSobolev` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CanonicalRhsSobolev.lean) |
-| 126 | `SingularClosure.PhysicalTimeDerivative` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PhysicalTimeDerivative.lean) |
-| 127 | `SingularClosure.InfiniteFourierPressure` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InfiniteFourierPressure.lean) |
 | 129 | `SingularClosure.SobolevSpacetimeSmooth` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevSpacetimeSmooth.lean) |
 | 130 | `SingularClosure.InfiniteScalarProduct` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InfiniteScalarProduct.lean) |
 | 131 | `SingularClosure.FourierSobolevProduct` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/FourierSobolevProduct.lean) |

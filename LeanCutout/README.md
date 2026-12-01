@@ -7,11 +7,11 @@
 | Scope | Extracted | Total |
 | --- | ---: | ---: |
 | Original owned Ehrenfest family | 30 | 30 |
-| Root's project-module import closure | 135 | 248 |
+| Root's project-module import closure | 159 | 248 |
 | Auxiliary modules outside root closure | 5 | 5 |
-| Total copied source files | 140 | 253 |
+| Total copied source files | 164 | 253 |
 
-All 140 source files matched pinned source text on readback. 113 root modules remain, including the 12-module current import frontier. 116 copied files are statically closed relative to Mathlib; 24 await further imports. New Lean verification: **0**.
+All 164 source files matched pinned source text on readback. 89 root modules remain, including the 9-module current import frontier. 142 copied files are statically closed relative to Mathlib; 22 await further imports. New Lean verification: **0**.
 
 [Dependency-first root import plan](EHRENFEST_T3_IMPORT_PLAN.json). Mathlib remains the pinned external foundation.
 
@@ -27,43 +27,43 @@ All 140 source files matched pinned source text on readback. 113 root modules re
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.StoppedFamily`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean) | 1 | Static closure relative to Mathlib |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.SlabSupremum`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean) | 1 | Static closure relative to Mathlib |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.CanonicalBarrier`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean) | 1 | Static closure relative to Mathlib |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean) | 1 | Pending 10 frontier imports |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.DynamicalRoot`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean) | 1 | Pending 12 frontier imports |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.Root`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean) | 1 | Pending 12 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean) | 1 | Pending 8 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.DynamicalRoot`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean) | 1 | Pending 9 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.Root`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean) | 1 | Pending 9 frontier imports |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.CoefficientError`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoefficientError.lean) | 2 | Static closure relative to Mathlib |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.CrossTransport`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean) | 2 | Pending 2 frontier imports |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.ErrorEquation`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean) | 2 | Pending 6 frontier imports |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.ErrorSlabBound`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorSlabBound.lean) | 2 | Pending 7 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.ErrorSlabBound`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorSlabBound.lean) | 2 | Pending 5 frontier imports |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.FourierL1`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierL1.lean) | 2 | Static closure relative to Mathlib |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.ErrorState`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean) | 2 | Pending 3 frontier imports |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.FourierTail`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean) | 2 | Pending 7 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.FourierTail`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean) | 2 | Pending 5 frontier imports |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.PhysicalForcing`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean) | 2 | Pending 2 frontier imports |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean) | 2 | Pending 9 frontier imports |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.ProjectedC1`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedC1.lean) | 2 | Pending 2 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean) | 2 | Pending 7 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.ProjectedC1`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedC1.lean) | 2 | Static closure relative to Mathlib |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean) | 2 | Pending 6 frontier imports |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.PressureFourier`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PressureFourier.lean) | 2 | Static closure relative to Mathlib |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceC1Norm.lean) | 3 | Pending 7 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceC1Norm.lean) | 3 | Pending 5 frontier imports |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean) | 3 | Pending 5 frontier imports |
 | `!=!` | [`MethbokeAddon.EhrenfestObstruction.SmoothSobolevNorm`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothSobolevNorm.lean) | 3 | Static closure relative to Mathlib |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.SmoothReference`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean) | 3 | Pending 7 frontier imports |
-| `!=!` | [`MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalErrorInequality.lean) | 3 | Pending 10 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.SmoothReference`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean) | 3 | Pending 5 frontier imports |
+| `!=!` | [`MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalErrorInequality.lean) | 3 | Pending 8 frontier imports |
 | `!=!` | [`SingularClosure.Galerkin`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean) | 3 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.CanonicalGalerkin`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CanonicalGalerkin.lean) | 3 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.EnstrophyInequality`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyInequality.lean) | 3 | Static closure relative to Mathlib |
-| `!=!` | [`MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean) | 3 | Pending 6 frontier imports |
+| `!=!` | [`MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean) | 3 | Pending 5 frontier imports |
 | `!=!` | [`SingularClosure.GalerkinEnergy`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinEnergy.lean) | 3 | Static closure relative to Mathlib |
 | `!=!` | [`MethbokeAddon.WeakFouriermanB.InitialFrontAdmission`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/InitialFrontAdmission.lean) | 4 | Pending 3 frontier imports |
 | `!=!` | [`MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean) | 4 | Pending 5 frontier imports |
 | `!=!` | [`MethbokeAddon.WeakFouriermanB.PhysicalFourier`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalFourier.lean) | 4 | Pending 3 frontier imports |
 | `!=!` | [`MethbokeAddon.WeakFouriermanB.PhysicalNonlinear`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalNonlinear.lean) | 4 | Pending 2 frontier imports |
-| `!=!` | [`MethbokeAddon.WeakFouriermanB.PressureUniqueness`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PressureUniqueness.lean) | 4 | Pending 3 frontier imports |
+| `!=!` | [`MethbokeAddon.WeakFouriermanB.PressureUniqueness`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PressureUniqueness.lean) | 4 | Pending 2 frontier imports |
 | `!=!` | [`SingularClosure.Admission`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Admission.lean) | 4 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.CriticalGalerkin`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalGalerkin.lean) | 4 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.EnstrophyAbsorption`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyAbsorption.lean) | 4 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.FourierSobolevOperators`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/FourierSobolevOperators.lean) | 4 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.GalerkinAlgebra`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinAlgebra.lean) | 4 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.GalerkinGlobal`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinGlobal.lean) | 4 | Static closure relative to Mathlib |
-| `!=!` | [`SingularClosure.HighOrderEstimate`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderEstimate.lean) | 5 | Pending 2 frontier imports |
+| `!=!` | [`SingularClosure.HighOrderEstimate`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderEstimate.lean) | 5 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.InitialFourier`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialFourier.lean) | 5 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.InitialCutoffBounds`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialCutoffBounds.lean) | 5 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.LatticeSobolevSummability`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/LatticeSobolevSummability.lean) | 5 | Static closure relative to Mathlib |
@@ -157,6 +157,30 @@ All 140 source files matched pinned source text on readback. 113 root modules re
 | `!=!` | [`SingularClosure.CriticalTraceAnnulus`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceAnnulus.lean) | 12 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.CriticalTraceLimit`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceLimit.lean) | 12 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.CriticalTraceStrong`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceStrong.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTracePrimitive`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.StrongCoefficientContracts`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/StrongCoefficientContracts.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CoordinateAverage`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CoordinateAverage.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CoordinateAverageOrthogonal`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.PeriodicFourierRealization`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PeriodicFourierRealization.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevLimitInitial`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevLimitInitial.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.FourierLimitEquation`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/FourierLimitEquation.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalLimitEquation`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLimitEquation.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceGalerkin`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceGalerkin.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalLimitRepresentatives`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLimitRepresentatives.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalQuantitative`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalQuantitative.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevScaleTimeSmooth`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevScaleTimeSmooth.lean) | 13 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalPositiveTimeSmooth`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPositiveTimeSmooth.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevLimitBounds`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevLimitBounds.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SmoothEvaluation`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothEvaluation.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.HighOrderProduct`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderProduct.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.HighOrderGalerkin`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderGalerkin.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.HighOrderAccumulation`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderAccumulation.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.HighOrderRhs`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderRhs.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.HighOrderTimeModulus`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderTimeModulus.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevCoefficientCalculus`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevCoefficientCalculus.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CanonicalRhsSobolev`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CanonicalRhsSobolev.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.PhysicalTimeDerivative`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PhysicalTimeDerivative.lean) | 14 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.InfiniteFourierPressure`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InfiniteFourierPressure.lean) | 14 | Static closure relative to Mathlib |
 
 ## Current unresolved root import frontier
 
@@ -165,11 +189,8 @@ All 140 source files matched pinned source text on readback. 113 root modules re
 - `MethbokeAddon.WeakFouriermanB.HomogeneousBudget`
 - `MethbokeAddon.WeakFouriermanB.LocalFrontIdentification`
 - `QuasiFeffermanB.PhysicalH1Admission`
-- `SingularClosure.CoordinateAverageOrthogonal`
 - `SingularClosure.CriticalInitialPhysicalFourier`
 - `SingularClosure.CriticalSerrinTime`
-- `SingularClosure.HighOrderGalerkin`
-- `SingularClosure.HighOrderProduct`
 - `SingularClosure.PeriodicFourierInjective`
 - `SingularClosure.SmoothSixEnstrophy`
 
