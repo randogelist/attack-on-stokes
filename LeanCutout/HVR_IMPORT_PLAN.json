@@ -1187,6 +1187,71 @@
         "consumer_commit": "98c9e4a0237d407b68514a79057eeb4e06c83a1d",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.EntireQuotient",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/EntireQuotient.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.HasPrimitives",
+        "Mathlib.Analysis.Complex.Liouville",
+        "Mathlib.Analysis.Meromorphic.NormalForm",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.LinearCombination",
+        "RiemannHypothesis.ComplexAnalysis.GrowthRigidity"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Reduction.BacklundCanonicalDivisor",
+      "source_path": "RiemannHypothesis/Reduction/BacklundCanonicalDivisor.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "RiemannHypothesis.Xi.BacklundTuringBridge",
+        "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+        "RiemannHypothesis.Xi.ZetaMultiplicityBridge",
+        "RiemannHypothesis.ZeroCounting.SmoothMainTerm",
+        "RiemannHypothesis.ZeroCounting.ZetaZeros"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.DyadicZeroCountBridge",
+      "source_path": "RiemannHypothesis/Xi/DyadicZeroCountBridge.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.DyadicZeroCount",
+        "RiemannHypothesis.Xi.CanonicalDivisor"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.HadamardLogDerivativeCriterion",
+      "source_path": "RiemannHypothesis/Xi/HadamardLogDerivativeCriterion.lean",
+      "imports": [
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.NumberTheory.LSeries.HurwitzZetaValues",
+        "RiemannHypothesis.ComplexAnalysis.GrowthRigidity",
+        "RiemannHypothesis.HadamardProduct.IndexedRealZeroSign",
+        "RiemannHypothesis.Xi.BacklundTuringBridge",
+        "RiemannHypothesis.Xi.StrictLagariasCriterion"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
@@ -1198,13 +1263,16 @@
     "462ffc080d0fe2b284c8f90fe79753dee24af98d",
     "d6eafa3f5f33a43bab28e622d8ec0b57e64f48f4",
     "5f6de29555af87382043c2de1df7513eb34847ea",
-    "98c9e4a0237d407b68514a79057eeb4e06c83a1d"
+    "98c9e4a0237d407b68514a79057eeb4e06c83a1d",
+    "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "RiemannHypothesis.ComplexAnalysis.EntireQuotient",
-    "RiemannHypothesis.Reduction.BacklundCanonicalDivisor",
-    "RiemannHypothesis.Xi.DyadicZeroCountBridge",
-    "RiemannHypothesis.Xi.HadamardLogDerivativeCriterion"
+    "RiemannHypothesis.Xi.BacklundTuringBridge",
+    "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+    "RiemannHypothesis.Xi.StrictLagariasCriterion",
+    "RiemannHypothesis.Xi.ZetaMultiplicityBridge",
+    "RiemannHypothesis.ZeroCounting.SmoothMainTerm",
+    "RiemannHypothesis.ZeroCounting.ZetaZeros"
   ]
 }
