@@ -2,11 +2,11 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_commit": "3711437cfd598d7038805ce5f11ed0775127b71d",
+  "consumer_input_commit": "d06ff9e1e30c204ac323a425c684fd161d2f8563",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 61,
-  "latest_batch_name": "SOURCE_PROVENANCE_QUEUE_COMPLETE",
+  "latest_batch": 62,
+  "latest_batch_name": "FDSN_NATIVE_GAUGE_ROUTE_SELECTED",
   "summary": {
     "manifest_managed_copied_source_files": 1045,
     "additional_library_endpoint_root_copies": 5,
@@ -22,26 +22,47 @@
     "original_provenance_records": 5,
     "remaining_provenance_blockers": 0,
     "unresolved_endpoint_source_records": 0,
+    "native_fdsn_gauge_endpoints_indexed": 8,
     "new_lean_verified": 0
   },
   "completed_lanes": [
-    {"id": "E01-E05", "status": "COMPLETE_EXACT_PIN_SOURCE_READBACK", "source_records": 88, "cutout_signal": "!=!"},
-    {"id": "C1-C4_SOURCE_INDEX", "status": "COMPLETE_EXACT_SOURCE_AVAILABILITY", "source_records": 4, "cutout_signal": "!=!"},
-    {"id": "PROVENANCE_RECOVERY", "status": "COMPLETE", "source_records": 5, "cutout_signal": "!=!"}
+    {
+      "id": "E01-E05",
+      "status": "COMPLETE_EXACT_PIN_SOURCE_READBACK",
+      "source_records": 88,
+      "cutout_signal": "!=!"
+    },
+    {
+      "id": "C1-C4_SOURCE_INDEX",
+      "status": "COMPLETE_EXACT_SOURCE_AVAILABILITY",
+      "source_records": 4,
+      "cutout_signal": "!=!"
+    },
+    {
+      "id": "PROVENANCE_RECOVERY",
+      "status": "COMPLETE",
+      "source_records": 5,
+      "cutout_signal": "!=!"
+    }
   ],
   "active_lane": {
-    "id": "COPIED_SOURCE_CLOSURE",
-    "name": "Independent direct-copy transitive import closure",
-    "manifest": "LeanCutout/MANIFEST.json",
-    "manifest_managed_open_files": 144,
-    "additional_library_root_open_files": 5,
-    "status": "UNBLOCKED_NOT_PROMOTED"
+    "id": "FDSN_NATIVE_GAUGE",
+    "name": "Native FDSN residual-force gauge and localized exact realization",
+    "register": "endpoints/FDSN_NATIVE_GAUGE.json",
+    "source_repository": "randogelist/Methboke",
+    "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+    "source_root": "LeanCutout/MethbokeFull/Material",
+    "direct_copied_roots": 3,
+    "indexed_native_endpoints": 8,
+    "transitive_direct_copy_closure": "OPEN",
+    "status": "EXACT_PIN_SOURCE_AVAILABLE_ACTIVE_CUTOUT_ROUTE_NOT_VERIFIED"
   },
   "remaining_records": [],
   "policy": {
-    "next_action": "Continue an explicitly selected direct-copy closure batch while preserving exact revisions and avoiding cross-revision aliases.",
+    "next_action": "Close or isolate the native FDSN gauge chain in dependency order: ResidualForce → ResidualLocality → ResidualAdmission → JointResidual → LocalizedResidual → FamilyRealization → Main.",
+    "seed_policy": "The pinned OpenAI declarations remain optional singular-seed providers. They are not the FDSN construction root.",
     "copied_source_lane": "The main MANIFEST still governs 1045 copied sources at 901 closed and 144 open; five Library roots are tracked separately and remain closure-open.",
-    "proof_boundary": "No extraction status implies Lean compilation, theorem audit, proof closure or binary publication.",
+    "proof_boundary": "No extraction or indexing status implies Lean compilation, theorem audit, proof closure or binary publication.",
     "execution": "No local Lean, Lake or kernel audit."
   }
 }
