@@ -195,9 +195,15 @@ theorem GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL {ι : Type*}
   let d : ℝ := ∑ i ∈ I, w i*(2*y i t*dy i t)
   refine ⟨d, ?_, ?_⟩
   · unfold gghSpectralEnergy
-    exact HasDerivAt.fun_sum (fun i hi => by
-      convert ((hy i hi).mul (hy i hi)).const_mul (w i) using 1 <;>
-        simp only [pow_two] <;> ring)
+    have hterms : ∀ i ∈ I, HasDerivAt (fun r : ℝ => w i * (y i r)^2)
+        (w i*(2*y i t*dy i t)) t := by
+      intro i hi
+      have hh := ((hy i hi).mul (hy i hi)).const_mul (w i)
+      have hrew : w i*(dy i t*y i t + y i t*dy i t) =
+          w i*(2*y i t*dy i t) := by ring
+      rw [hrew] at hh
+      simpa only [Pi.mul_apply, pow_two] using hh
+    exact HasDerivAt.fun_sum hterms
   · have hs : (∑ i ∈ I, w i*(2*y i t*dy i t+nu*(1+l i)*(y i t)^2)) ≤
         ∑ i ∈ I, w i*(2*nu*(y i t)^2+nu⁻¹*(1+l i)⁻¹*(f i t)^2) := by
       apply Finset.sum_le_sum
