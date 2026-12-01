@@ -24,3 +24,16 @@ The original [native GGH target](GGH_ENDPOINT.txt), its exact proposition in [GG
 - [Netcup setup and retirement](ci/netcup/README.md): deployed work-test infrastructure and closure-gated retirement.
 
 Lean 4.33.0 and the pinned Mathlib foundation are retained on Netcup for authorized work tests. No provider pin has been adopted, production registration is unarmed, and local Lean/Lake/kernel execution and GitHub CI compilation are forbidden.
+
+## Injectivity frontier
+
+The certificate readout `pi` remains many-to-one. For a total regularity
+retraction `P` on smooth data which fixes all already regular data,
+`GGH_INJECTIVITY_IFF_CLOSURE` expresses injectivity iff all smooth data
+are regular. The meaningful native construction of P and its injectivity
+are open. See [R01–R03 representation](Spine/M07/RegularRepresentation.lean)
+and [R08–R13 retraction](Spine/M09/RegularRetraction.lean).
+Thirteen new theorem candidates extend the spine to 44 endpoints and
+15 modules. They are not yet audited. The older work-pass receipt remains
+source-bound and unchanged. The new policy requires the reviewed Netcup
+upgrade before another audit.

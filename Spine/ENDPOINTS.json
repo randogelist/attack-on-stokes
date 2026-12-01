@@ -15,6 +15,8 @@
     "Spine.M05.SpectralProvider",
     "Spine.M02.CriticalFixedPoint",
     "Spine.M07.ConditionalPackage",
+    "Spine.M07.RegularRepresentation",
+    "Spine.M09.RegularRetraction",
     "Spine.Main"
   ],
   "endpoints": [
@@ -191,6 +193,84 @@
       "name": "AttackOnStokes.allContextsConditionalPackage_imply_GGH",
       "module": "Spine.M07.ConditionalPackage",
       "scope": "CONDITIONAL_ABSTRACT_BRIDGE_CANDIDATE"
+    },
+    {
+      "index": "R01",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+      "module": "Spine.M07.RegularRepresentation",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R02a",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+      "module": "Spine.M07.RegularRepresentation",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R02",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+      "module": "Spine.M07.RegularRepresentation",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R02b",
+      "name": "AttackOnStokes.gghRegularReadout_surjective",
+      "module": "Spine.M07.RegularRepresentation",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R03",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT",
+      "module": "Spine.M07.RegularRepresentation",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R08a",
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R08b",
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R08c",
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R10a",
+      "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R10b",
+      "name": "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R11",
+      "name": "AttackOnStokes.GGH_RETRACTION_COLLISION",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R12",
+      "name": "AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
+    },
+    {
+      "index": "R13",
+      "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "CONDITIONAL_ABSTRACT_REPRESENTATION_CANDIDATE"
     }
   ],
   "explicit_open": [
@@ -208,7 +288,17 @@
     "actual critical Stokes graph and right inverse calibration",
     "uniform spectral moment calibration and quantitative finite-library tail",
     "modified-flow native readout",
-    "all-context native GGH realization and coverage"
+    "all-context native GGH realization and coverage",
+    "native smooth reference density and uniformly bounded calibrated inverse charts",
+    "native global retraction selection and its meaningful analytic injectivity conjecture",
+    "universal smooth-data admission and coherent global representatives"
   ],
-  "status": "PREPARED_NOT_RUN"
+  "status": "EXTENDED_REPRESENTATION_SOURCE_PREPARED_NOT_RUN",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "supporting_work_pass": {
+    "source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327",
+    "run_id": 46600150224,
+    "endpoint_count": 31,
+    "scope": "PRIOR_EXACT_SOURCE_ONLY"
+  }
 }

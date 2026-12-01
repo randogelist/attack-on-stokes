@@ -35,3 +35,15 @@ normal-flow, strict-response and closed heat-budget routes. All native
 calibrations and witness coverage remain explicit. GGH root types are
 unchanged. E07.06b now derives the family-level root from per-context
 calibration, uniqueness and witness coverage, not from assumed GGHAt. No compilation or certification of this amended source yet.
+
+## Representation/retraction extension
+
+The seven Main edges support the lifted representation, rather than a
+new unconditional root assertion. R01--R03 derive abstract soundness,
+quantitative approximate-reference admission, surjectivity conditional
+on bounded chart approximation, and the quotient readout. R08--R13
+derive abstract retraction facts and the injectivity/full-coverage
+equivalences. R09 is a conjecture definition only. Native calibration,
+globalization and the specified native retraction/injectivity are open.
+New total: 15 modules, 44 endpoint candidates. The 31-endpoint historical
+Netcup work pass is not promoted to the new revision.

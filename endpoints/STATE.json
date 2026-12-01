@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
-  "source_stage": "B_TIER_REPRESENTATION_GOAL_REGISTERED_SUPPORTING_SPINE_NETCUP_WORK_PASS",
+  "source_stage": "B_TIER_REPRESENTATION_AND_RETRACTION_SOURCE_PREPARED",
   "main_edges": [
     "M01",
     "M02",
@@ -44,7 +44,7 @@
     "verified_source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327"
   },
   "active_native_obligation": "O07",
-  "next_batch": "WR01_REPRESENTATION_SOUNDNESS_SURJECTIVITY_QUOTIENT",
+  "next_batch": "WR02_REPRESENTATION_RETRACTION_NETCUP_AUDIT",
   "metadata_only": false,
   "critical_admission": {
     "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
@@ -54,7 +54,7 @@
     "heat_budget_threshold": "CLOSED_LE_ONE",
     "main_edges_unchanged": true
   },
-  "work_test_endpoint_candidates": 31,
+  "work_test_endpoint_candidates": 44,
   "netcup_work_test": {
     "status": "NETCUP_WORK_PASS",
     "profile": "GGH_WARMBASE_433",
@@ -76,6 +76,13 @@
       "diagnostic_run": 46596419527,
       "failure": "LEAN_INTERPRETER_MEMORY_LIMIT_IMPORT_MATHLIB",
       "resolution": "NARROW_IMPORT_POLICY_DEPLOYED"
+    },
+    "pending_policy_upgrade": {
+      "previous_installed_commit": "11edec697f7374b8734f1fb1c5ff4e57ee8db479",
+      "script": "ci/netcup/upgrade-representation-spine.sh",
+      "modules": 15,
+      "endpoints": 44,
+      "status": "PREPARED_NOT_DEPLOYED"
     }
   },
   "project_goal": {
@@ -97,6 +104,26 @@
       "source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327",
       "run_id": 46600150224,
       "endpoints": 31
+    },
+    "injectivity_frontier": {
+      "name": "GGH_INJECTIVITY_CONJECTURE",
+      "map": "P : smooth data -> globally regular smooth data",
+      "fixes_regular": true,
+      "status": "OPEN_NATIVE_CONJECTURE",
+      "raw_readout_injectivity": "NOT_REQUIRED",
+      "conditional_equivalence": "GGH_INJECTIVITY_IFF_CLOSURE",
+      "conditional_admission_equivalence": "GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION"
+    },
+    "representation_source": {
+      "modules": [
+        "Spine.M07.RegularRepresentation",
+        "Spine.M09.RegularRetraction"
+      ],
+      "candidate_endpoints": 13,
+      "verified_new_endpoints": 0,
+      "conditional_approximation": "UNIFORMLY_BOUNDED_RESPONSE_CHARTS_NEAR_EACH_ALREADY_REGULAR_TRAJECTORY",
+      "retraction_native": "OPEN",
+      "globalization": "OPEN"
     }
   },
   "supporting_bridge": {

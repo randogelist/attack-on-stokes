@@ -141,3 +141,21 @@ B11--B17 and G16--G20 are indexed in CRITICAL_ADMISSION.txt.
 The critical resolvent gauge and closed heat budget are different admission
 routes. Neither supplies the canonical normal-flow uniform floor without a
 separate bridge. No change to GGH or its exact Candidate 1 proposition.
+
+REPRESENTATION BRIDGES (R-SERIES)
+ R01: strict response chart -> actual abstract graph hit at its readout.
+ R02a: left-inverse calibration and beta*||u-v|| < 1/8
+   -> strict admission by the exact quadratic remainder.
+ R02: uniformly bounded beta and dense smooth calibrated charts near
+   each already regular trajectory -> exact-datum representative.
+ R02b/R03: surjective typed readout and quotient bijection.
+ R08: abstract total retraction from a regular seed; fixes, surjectivity
+   and idempotence. This does not construct an analytic GGH map.
+ R09: conjecture: injectivity of a specified native regularity retraction.
+ R10/R11: injectivity iff full regularity; nonregular datum -> collision.
+ R12/R13: lift retraction through surjective witness readout; injectivity
+   iff universal exact-datum representative admission.
+ OPEN native interfaces: O-R01 critical/smooth graph calibration;
+ O-R02 dense controlled response charts; O-R03 global coherent witnesses;
+ O-R04 natural native total GGH retraction; O-R05 injectivity.
+ The new R-series is not a replacement of the prior seven-edge core.

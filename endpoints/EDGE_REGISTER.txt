@@ -145,3 +145,15 @@ No index or root statement changed. New candidate source:
  E07.06b allContextsConditionalPackage_imply_GGH (explicit per-context conditional premises)
 All candidate source, no Lean verification or native closure.
 M03 finite tail calibration and M05 actual measure/coverage remain open.
+
+REPRESENTATION AND INJECTIVITY AMENDMENT v0.4.0
+Project goal GGH_REGULAR_REPRESENTATION; original M01--M07 unchanged.
+ M07/RegularRepresentation: R01, R02a, R02, R02b, R03.
+ M09/RegularRetraction: R08a, R08b, R08c, R10a, R10b, R11, R12, R13.
+ R09 = GGH_INJECTIVITY_CONJECTURE, proposition only; OPEN.
+ R04/R05 universal smooth admission/globalization remain OPEN.
+ The raw certificate readout and the induced regularity retraction
+ are different maps. Native chart calibration, global representative
+ coverage and analytic retraction construction remain obligations.
+ All 13 new theorem bodies are source candidates pending Netcup.
+ Prior exact work pass (31 endpoints, 13 modules) remains historical.

@@ -100,3 +100,14 @@ and restarts only ggh-warmbase.service. The GitHub relay registration,
 foundation, receipts, retained build caches and existing containers are
 preserved. The main push dispatch requires an explicit [netcup-audit] commit
 marker or manual workflow_dispatch. No execution occurs during upgrade.
+
+## Representation/retraction policy extension
+
+The new 15-module/44-endpoint policy extends the deployed 13-module/31-endpoint
+policy without changing worker code, relay code, memory bounds, external import
+allowlist, foundation or retirement rules. Run
+`ci/netcup/upgrade-representation-spine.sh` from the exact reviewed commit on
+the authorized Netcup root shell while idle. It compares old installed bytes,
+checks the manifest extension, backs up the old policy, and restarts only
+the existing worker service. No Lean execution during installation.
+Dispatch an audit only after GGH_REPRESENTATION_POLICY_READY (or ALREADY_READY).

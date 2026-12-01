@@ -26,6 +26,8 @@
     "Spine.M05.SpectralProvider",
     "Spine.M02.CriticalFixedPoint",
     "Spine.M07.ConditionalPackage",
+    "Spine.M07.RegularRepresentation",
+    "Spine.M09.RegularRetraction",
     "Spine.Main"
   ],
   "endpoints": [
@@ -183,6 +185,71 @@
       "index": "E07.06b",
       "name": "AttackOnStokes.allContextsConditionalPackage_imply_GGH",
       "module": "Spine.M07.ConditionalPackage"
+    },
+    {
+      "index": "R01",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+      "module": "Spine.M07.RegularRepresentation"
+    },
+    {
+      "index": "R02a",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+      "module": "Spine.M07.RegularRepresentation"
+    },
+    {
+      "index": "R02",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+      "module": "Spine.M07.RegularRepresentation"
+    },
+    {
+      "index": "R02b",
+      "name": "AttackOnStokes.gghRegularReadout_surjective",
+      "module": "Spine.M07.RegularRepresentation"
+    },
+    {
+      "index": "R03",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT",
+      "module": "Spine.M07.RegularRepresentation"
+    },
+    {
+      "index": "R08a",
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION",
+      "module": "Spine.M09.RegularRetraction"
+    },
+    {
+      "index": "R08b",
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+      "module": "Spine.M09.RegularRetraction"
+    },
+    {
+      "index": "R08c",
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+      "module": "Spine.M09.RegularRetraction"
+    },
+    {
+      "index": "R10a",
+      "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+      "module": "Spine.M09.RegularRetraction"
+    },
+    {
+      "index": "R10b",
+      "name": "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+      "module": "Spine.M09.RegularRetraction"
+    },
+    {
+      "index": "R11",
+      "name": "AttackOnStokes.GGH_RETRACTION_COLLISION",
+      "module": "Spine.M09.RegularRetraction"
+    },
+    {
+      "index": "R12",
+      "name": "AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT",
+      "module": "Spine.M09.RegularRetraction"
+    },
+    {
+      "index": "R13",
+      "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+      "module": "Spine.M09.RegularRetraction"
     }
   ],
   "retirement": {
@@ -259,7 +326,15 @@
       "Spine.M07.Closure",
       "Spine.M02.CriticalAdmission",
       "Spine.M02.HeatBudgetAdmission",
-      "Spine.M07.ConditionalPackage"
+      "Spine.M07.ConditionalPackage",
+      "Spine.M07.RegularRepresentation",
+      "Spine.M09.RegularRetraction"
+    ],
+    "Spine.M07.RegularRepresentation": [
+      "Spine.M02.CriticalFixedPoint"
+    ],
+    "Spine.M09.RegularRetraction": [
+      "Spine.M07.RegularRepresentation"
     ]
   },
   "external_imports": [

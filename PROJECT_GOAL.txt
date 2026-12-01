@@ -121,3 +121,36 @@ Provider observed: b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555.
 No provider-pin adoption, production registration, new compilation,
 container retirement or evidence promotion is authorized by this
 goal record. Production final certification remains unavailable.
+
+6. INJECTIVITY FRONTIER AMENDMENT (2026-12-01)
+
+The original surjective representative readout pi remains unchanged.
+Introduce S = C_INF_SIGMA_0 and R = {a in S : a is globally REGULAR}.
+A native GGH regularity retraction P : S -> R must be total and satisfy
+  P(a)=a for every a in R (using the inclusion R -> S).
+The induced endomap is idempotent and P is surjective.
+
+R09 GGH_INJECTIVITY_CONJECTURE: Injective(P), for a specified such P.
+R10 GGH_INJECTIVITY_IFF_CLOSURE:
+  Injective(P) iff (forall a in S, a in R)
+  iff (forall a in S, P(a)=a).
+R11 GGH_RETRACTION_COLLISION: if a not in R then a and its distinct
+regular image P(a) collide under P.
+R12 GGH_RETRACTION_REPRESENTATIVE_LIFT: a surjective readout admits
+a witness-valued lift of P (by choice, not necessarily computable).
+R13 GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION: with surjective readout
+onto R, injectivity iff every smooth datum has an exact-datum witness.
+
+The raw pi need not be injective. Merely choosing a fallback regular
+datum outside R gives a set-theoretic retraction if R is nonempty;
+it proves neither a natural native GGH retraction nor injectivity.
+The analytic construction/identification of P, and R09 in the global
+native class, remain OPEN. The finite-horizon representation does not
+by itself certify a global retraction or global regularity.
+
+R01/R02/R03 and R08/R10--R13 now have abstract Lean proof-source
+candidates in Spine/M07/RegularRepresentation.lean and
+Spine/M09/RegularRetraction.lean. New endpoints require their own
+Netcup compilation and axiom evidence; the prior 31-endpoint receipt
+remains scoped to its exact historical source. R09 is a proposition,
+not a new axiom or a proved declaration. R04/R05 remain open.
