@@ -1,0 +1,1850 @@
+{
+  "schema": "attack-on-stokes-bridge-source-index-v1",
+  "classification": "B_TIER_SOURCE_CANDIDATES_ONLY",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "frontier_source_commit": "9a0976d947cd86f2f6043d57cc26de9c386f2797",
+  "frontier_file": "endpoints/MAIN_FRONTIER.json",
+  "policy": {
+    "duplicates_allowed": true,
+    "duplicates_required": false,
+    "forced_duplication": false,
+    "independent_bridge_lists": true,
+    "global_minimal_import_optimization": false,
+    "canonical_identity": "repository + exact observed commit + module path + exact declaration/type when locked",
+    "note": "References may recur across bridges where relevant; no arbitrary duplicate entries. No mandatory source use merely because it was suggested. A candidate is not an import, type match, verified theorem, final certificate, or proof of a bridge."
+  },
+  "source_family_observations": {
+    "LOCAL": {
+      "repository": "randogelist/attack-on-stokes",
+      "ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "branch": "historical work-pass source",
+      "scope": "Abstract conditional support. Retained work-test receipt, not final certification."
+    },
+    "REG": {
+      "repository": "randogelist/attack-on-stokes",
+      "ref": "9a0976d947cd86f2f6043d57cc26de9c386f2797",
+      "branch": "main",
+      "scope": "Canonical research statements only."
+    },
+    "QQRH": {
+      "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
+      "ref": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
+      "branch": "main",
+      "scope": "Angular and analytic geometry; only structural analogy unless an exact adapter is proved."
+    },
+    "HVR": {
+      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "ref": "29249c8ff158e97b20475320323206a29626e3b5",
+      "branch": "main",
+      "scope": "Gram, contractive and positive-measure source candidates; RH-specific statements are not NSE theorems."
+    },
+    "QFB": {
+      "repository": "randogelist/Methlib",
+      "ref": "96033dd69c994bec337a87369a6c27256e724980",
+      "branch": "QUASI-FEFFERMAN-B",
+      "scope": "Periodic 3D critical and tail source; root candidate and hypotheses require exact matching audit; no general-dimensional extrapolation."
+    },
+    "AHVRPNT": {
+      "repository": "randogelist/AHVRPNT",
+      "ref": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "branch": "main",
+      "scope": "Prime arithmetic and moment reconstruction; structural arithmetic candidates, not an actual Fourier/NSE calibration."
+    },
+    "Mathbook": {
+      "repository": "randogelist/Mathbook",
+      "ref": "24ba524e194a0b19a12f4eb796642aa28a989343",
+      "branch": "Methlib.QUASI_FEFFERMAN_B_extraction",
+      "scope": "Extraction/assembly candidate; locked premises require separate proof."
+    },
+    "Methboke": {
+      "repository": "randogelist/Methboke",
+      "ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "branch": "main",
+      "scope": "Native-source candidates; Material/*/Endpoint.lean wrappers are not proof evidence."
+    },
+    "FDSN": {
+      "repository": "randogelist/Methboke",
+      "ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "branch": "main",
+      "scope": "Documented FDSN source family, indexed provisionally for the user's FSDN suggestion; distinct identity of FSDN not established. 3D source families do not supply a pure higher-dimensional lift."
+    },
+    "UPSTREAM": {
+      "repository": "openai/NavierStokesAndEuler",
+      "ref": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "branch": null,
+      "scope": "Pinned external singular-seed declarations, not independently audited here."
+    },
+    "Mathlib": {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "branch": null,
+      "scope": "Recorded foundation dependency revision; source candidates, not newly verified imports."
+    },
+    "FK": {
+      "repository": "randogelist/ISING_CRITICALITY",
+      "ref": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
+      "branch": "main",
+      "scope": "Finite FK algebra and conditional identification; physical sharpness assumptions remain separate."
+    },
+    "Methbook": {
+      "repository": null,
+      "ref": null,
+      "branch": null,
+      "scope": "Unresolved exact source identity; not equated with Mathbook, Methboke or Methlib."
+    }
+  },
+  "user_suggested_families": [
+    "QQRH",
+    "HVR",
+    "QFB",
+    "FSDN",
+    "AHVRPNT",
+    "Mathbook",
+    "Methboke",
+    "Methbook"
+  ],
+  "source_identity_limits": {
+    "FSDN": "Provisionally index the existing documented FDSN source; a separate FSDN identity is not established.",
+    "Methbook": "Unresolved; keep distinct and do not manufacture dependencies."
+  },
+  "sources": {
+    "L_STOKES": {
+      "family": "LOCAL",
+      "path": "Spine/M01/CriticalStokes.lean",
+      "declarations": [
+        "AttackOnStokes.criticalHeat_zeroTrace_split",
+        "AttackOnStokes.criticalHeat_normSq_split",
+        "AttackOnStokes.criticalDuhamelGraph_add"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Abstract heat/zero-trace split; native Fourier/Bochner realization remains open.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.criticalHeat_zeroTrace_split",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.criticalHeat_normSq_split",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.criticalDuhamelGraph_add",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_MODES": {
+      "family": "LOCAL",
+      "path": "Spine/M06/ScalarDecay.lean",
+      "declarations": [
+        "AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+        "AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+        "AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Finite real spectral modes; primitive and completion must be calibrated.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_RESPONSE": {
+      "family": "LOCAL",
+      "path": "Spine/M02/CriticalFixedPoint.lean",
+      "declarations": [
+        "AttackOnStokes.criticalResponse_fixedPoint",
+        "AttackOnStokes.criticalResponse_targetHit"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Abstract strict-response graph hit.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.criticalResponse_fixedPoint",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.criticalResponse_targetHit",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_ADMIT": {
+      "family": "LOCAL",
+      "path": "Spine/M02/CriticalAdmission.lean",
+      "declarations": [
+        "AttackOnStokes.criticalAdmission_of_momentBound",
+        "AttackOnStokes.criticalAdmission_ballMajorant",
+        "AttackOnStokes.criticalAdmission_lipschitzMajorant"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Abstract gauge majorants, not global coverage.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.criticalAdmission_of_momentBound",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.criticalAdmission_ballMajorant",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.criticalAdmission_lipschitzMajorant",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_HEAT_BUDGET": {
+      "family": "LOCAL",
+      "path": "Spine/M02/HeatBudgetAdmission.lean",
+      "declarations": [
+        "AttackOnStokes.heatBudget_unit_iff",
+        "AttackOnStokes.heatBudget_forwardInvariant",
+        "AttackOnStokes.heatBudget_frontier_enters_strict",
+        "AttackOnStokes.heatBudget_error_inside"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Abstract heat-budget core; distinct from forced terminal mass one.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.heatBudget_unit_iff",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.heatBudget_forwardInvariant",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.heatBudget_frontier_enters_strict",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.heatBudget_error_inside",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_REP": {
+      "family": "LOCAL",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "declarations": [
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+        "AttackOnStokes.gghRegularReadout_surjective",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Abstract witness/readout/quotient theorem supply.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.gghRegularReadout_surjective",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_INVERSE": {
+      "family": "LOCAL",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "declarations": [
+        "AttackOnStokes.gghSmallOperatorInverse",
+        "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+        "AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Inverse stability and reference density conditional on supplied interfaces.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.gghSmallOperatorInverse",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_CELLS": {
+      "family": "LOCAL",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "declarations": [
+        "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+        "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS",
+        "AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+        "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Finite causal inverse, not a native Stokes proof.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_RETRACT": {
+      "family": "LOCAL",
+      "path": "Spine/M09/RegularRetraction.lean",
+      "declarations": [
+        "AttackOnStokes.GGH_REGULAR_RETRACTION",
+        "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+        "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+        "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+        "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+        "AttackOnStokes.GGH_RETRACTION_COLLISION",
+        "AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT",
+        "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+        "AttackOnStokes.GGH_REGULAR_RETRACTION_CLOSED",
+        "AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Abstract retraction, collision and equivalence; no universal coverage.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_RETRACTION",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_RETRACTION_COLLISION",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_CLOSED",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY",
+          "status": "MODULE_COMPILE_PASS_ONLY",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_GP": {
+      "family": "LOCAL",
+      "path": "Spine/M04/DualGP.lean",
+      "declarations": [
+        "AttackOnStokes.packetScore_completion",
+        "AttackOnStokes.packetScore_le_normalMass",
+        "AttackOnStokes.packetScore_optimum",
+        "AttackOnStokes.normalEquation_mass"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Abstract positive Gram response identities.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.packetScore_completion",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.packetScore_le_normalMass",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.packetScore_optimum",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.normalEquation_mass",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "L_DECAY": {
+      "family": "LOCAL",
+      "path": "Spine/M06/ScalarDecay.lean",
+      "declarations": [
+        "AttackOnStokes.scalarDecay_of_deriv_le",
+        "AttackOnStokes.exponentialSpeed_tail",
+        "AttackOnStokes.targetHit_of_exponentialBounds"
+      ],
+      "classification": "RECORDED_LOCAL_WORK_SUPPORT",
+      "note": "Abstract scalar decay, not the native oriented Osgood flux estimate.",
+      "declaration_evidence": [
+        {
+          "name": "AttackOnStokes.scalarDecay_of_deriv_le",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.exponentialSpeed_tail",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        },
+        {
+          "name": "AttackOnStokes.targetHit_of_exponentialBounds",
+          "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+          "run_id": 46620944769,
+          "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
+        }
+      ]
+    },
+    "R_MAIN": {
+      "family": "REG",
+      "path": "endpoints/MAIN_FRONTIER.txt",
+      "declarations": [],
+      "classification": "RESEARCH_SPEC",
+      "note": "Frozen public statements."
+    },
+    "R_FORCED": {
+      "family": "REG",
+      "path": "endpoints/FORCED_FRONTIER.txt",
+      "declarations": [],
+      "classification": "RESEARCH_SPEC",
+      "note": "Frozen forced statements and source bounds."
+    },
+    "R_DIFF": {
+      "family": "REG",
+      "path": "endpoints/DIFFERENTIAL_CLOSURE.txt",
+      "declarations": [],
+      "classification": "RESEARCH_SPEC",
+      "note": "AB63/AB64 and related derived conditional research statements."
+    },
+    "R_NATIVE": {
+      "family": "REG",
+      "path": "endpoints/NATIVE_REFERENCE_CALIBRATION.txt",
+      "declarations": [],
+      "classification": "RESEARCH_SPEC",
+      "note": "Native critical Stokes route, time cells, trace and density obligations."
+    },
+    "Q_TRACE": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+      "declarations": [
+        "QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE",
+        "QuasiFeffermanB.energyPhysicalVelocityL2_initial"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Physical periodic trace; transfer to exact GGH graph requires calibration."
+    },
+    "Q_FOURIER": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean",
+      "declarations": [
+        "QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq",
+        "QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2",
+        "QuasiFeffermanB.physicalH1_cutoff_bounds",
+        "QuasiFeffermanB.physicalH1_mem_halfSobolev"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Physical periodic Fourier and critical half-order infrastructure."
+    },
+    "Q_ADMIT": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
+      "declarations": [
+        "QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Admission theorem; exact spectral/caloric premises must be supplied."
+    },
+    "Q_TAIL": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean",
+      "declarations": [
+        "QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE",
+        "QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE",
+        "QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Candidate tail adapters within matching scope."
+    },
+    "Q_CUT": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean",
+      "declarations": [
+        "QuasiFeffermanB.CUTOFF_NONNEG",
+        "QuasiFeffermanB.CUTOFF_POS",
+        "QuasiFeffermanB.SAFE_CUTOFF_GT",
+        "QuasiFeffermanB.ENERGY_SLICE_CUTOFF"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Cutoff source; does not by itself establish global tail."
+    },
+    "Q_RESTART": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean",
+      "declarations": [
+        "QuasiFeffermanB.Q05_GOOD_RESTART_SET"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Restart-set source; inspect exact hypotheses."
+    },
+    "Q_ROOT": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean",
+      "declarations": [
+        "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "File labels composed root as candidate requiring exact external compile/audit."
+    },
+    "BOOK_QFB": {
+      "family": "Mathbook",
+      "path": "QFB_ENDPOINT_CANDIDATE.lean",
+      "declarations": [
+        "QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Extraction candidate, not independent evidence that its locked endpoints hold."
+    },
+    "MB_DUHAMEL": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean",
+      "declarations": [
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_norm_le",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_zero_trace",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_toLp_apply"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "H1/L2 native candidate; critical all-dimensional graph adapter pending."
+    },
+    "MB_HEAT": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+      "declarations": [
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable",
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_laplacian_stronglyMeasurable",
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Heat trajectory Bochner/energy supply."
+    },
+    "MB_SOB": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+      "declarations": [
+        "MethbokeAddon.WeakFouriermanB.local_sobolevScale_contDiffOn_nat",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Sobolev calculus/readout; local hypotheses and smooth solution chart must be matched."
+    },
+    "MB_CONT": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+      "declarations": [
+        "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Conditional H1 continuation; not a universal critical bound."
+    },
+    "MB_R3_DATUM": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/DatumAdmission.lean",
+      "declarations": [
+        "MethbokeAddon.R3Ehrenfest.DatumAdmission.smoothDatum_solenoidal",
+        "MethbokeAddon.R3Ehrenfest.DatumAdmission.smoothDatumToPhysicalH2Sigma_solenoidal"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "R3 datum/solenoidality source."
+    },
+    "MB_R3_SMOOTH": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/SmoothRepresentative.lean",
+      "declarations": [
+        "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.sharpCutoffRepresentative_ae",
+        "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.contDiff_sharpCutoffRepresentative",
+        "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.norm_sharpCutoffRepresentative_le"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "R3 sharp Fourier cutoff smooth-representative source."
+    },
+    "MB_EH_ALG": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+      "declarations": [
+        "MethbokeAddon.EhrenfestObstruction.transport_multiplication_commutator",
+        "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
+        "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Physical Ehrenfest algebra; not the GGH log-amplitude normalized state identity without adapter."
+    },
+    "MB_EH_ESCAPE": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+      "declarations": [
+        "MethbokeAddon.EhrenfestObstruction.stopped_slab_sup_tendsto_atTop",
+        "MethbokeAddon.EhrenfestObstruction.stopped_eventually_large_enstrophy"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Stopped physical-time escape; different parameter and observable from GGH EH."
+    },
+    "FD_RESIDUAL": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "declarations": [
+        "MethbokeAddon.FDSN.native_laplacian_add",
+        "MethbokeAddon.FDSN.native_residual_momentum_at",
+        "MethbokeAddon.FDSN.native_divergence_add_zero",
+        "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Literal forced residual algebra in source scope; lift dimensions explicitly."
+    },
+    "FD_PERIODIC": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSN/Main.lean",
+      "declarations": [
+        "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
+        "MethbokeAddon.FDSN.FDSN",
+        "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Periodic singular-seed conditional family, not a seed-existence theorem."
+    },
+    "FD_R3": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSNR3/Main.lean",
+      "declarations": [
+        "MethbokeAddon.FDSNR3.FDSN_R3"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "R3 family source; retain its hypotheses."
+    },
+    "FD_FAMILY": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+      "declarations": [
+        "MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection",
+        "MethbokeAddon.FDSN.localizedPairForce_compactCorrection",
+        "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
+        "MethbokeAddon.FDSN.localizedPair_exactRealization"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Concrete localized family, not all-dimensional pure Rn singular lift."
+    },
+    "FD_SEED_R3": {
+      "family": "UPSTREAM",
+      "path": "NavierStokes/R3/Theorem.lean",
+      "declarations": [
+        "NavierStokesR3.theorem_1_1_with_dissipation"
+      ],
+      "classification": "UPSTREAM_SOURCE_INPUT",
+      "note": "Original finite-energy competitor exclusion and compact force scope; pinned source only."
+    },
+    "FD_SEED_T3": {
+      "family": "UPSTREAM",
+      "path": "NavierStokes/PeriodicPaperTheorem.lean",
+      "declarations": [
+        "NavierStokes.PeriodicPaper.periodic_corollary"
+      ],
+      "classification": "UPSTREAM_SOURCE_INPUT",
+      "note": "Original smooth periodic competitor exclusion; pinned source only."
+    },
+    "QQ_GEOM": {
+      "family": "QQRH",
+      "path": "QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean",
+      "declarations": [
+        "AngularMaster.slopeCutoff_mem_Ioo",
+        "AngularMaster.slopeCutoff_lt_square_angle",
+        "AngularMaster.centeredSquare_ne_zero_of_wedge"
+      ],
+      "classification": "STRUCTURAL_REFERENCE",
+      "note": "Angular wedge geometry. No NSE exclusion transfer."
+    },
+    "QQ_HERG": {
+      "family": "QQRH",
+      "path": "QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+      "declarations": [
+        "OverflowResidueRH.antiHerglotz_iff_no_positiveUpperEscape",
+        "OverflowResidueRH.real_weighted_residue_cloud_antiHerglotz_list"
+      ],
+      "classification": "STRUCTURAL_REFERENCE",
+      "note": "Analytic positivity/residue analogy; real weighted cloud is not yet a trace-class measure."
+    },
+    "HV_GRAM": {
+      "family": "HVR",
+      "path": "Derivations/BKQR/DefectGramSquare.lean",
+      "declarations": [
+        "NativeSolobolo.Derivations.BKQR.GRAM_DEFECT_NONNEGATIVE",
+        "NativeSolobolo.Derivations.BKQR.MOMENT_DEFECT_NONNEGATIVE"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Positive Gram structures; exact GGH operator type must be matched."
+    },
+    "HV_CONTRACT": {
+      "family": "HVR",
+      "path": "RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean",
+      "declarations": [
+        "RH_HilbertLimit.TwoRoutes.normalizedMultiplier_nonnegative",
+        "RH_HilbertLimit.TwoRoutes.normalizedMultiplier_le_one"
+      ],
+      "classification": "STRUCTURAL_REFERENCE",
+      "note": "Normalized contractive multiplier structural reference."
+    },
+    "HV_MEASURE": {
+      "family": "HVR",
+      "path": "RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
+      "declarations": [
+        "RH_HilbertLimit.TwoRoutes.continuousBernsteinAverage_mono",
+        "RH_HilbertLimit.TwoRoutes.hausdorffValue_mono"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Positive moment functional construction; does not prove radial null frontier."
+    },
+    "HV_RESOLVENT": {
+      "family": "HVR",
+      "path": "RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+      "declarations": [
+        "RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent",
+        "RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos",
+        "RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Scalar measure-resolvent source; sign convention and trace-class adapter needed."
+    },
+    "AH_PRIME": {
+      "family": "AHVRPNT",
+      "path": "project/src/AHVRPrimeArithmetic.lean",
+      "declarations": [
+        "AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow",
+        "AHVR.PrimeReconstruction.primeSum_measurable",
+        "AHVR.PrimeReconstruction.width_tendsto_zero"
+      ],
+      "classification": "STRUCTURAL_REFERENCE",
+      "note": "Arithmetic indexing analogy, no NSE prime-fibre measure transfer."
+    },
+    "AH_MOMENTS": {
+      "family": "AHVRPNT",
+      "path": "project/src/AHVRPrimeMoments.lean",
+      "declarations": [
+        "AHVR.PrimeReconstruction.primePowerMoment_summable_norm",
+        "AHVR.PrimeReconstruction.hasSum_primePowerMoment",
+        "AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse"
+      ],
+      "classification": "STRUCTURAL_REFERENCE",
+      "note": "Arithmetic moment reconstruction reference; native graph comparability still required."
+    },
+    "AH_BOUNDARY": {
+      "family": "AHVRPNT",
+      "path": "project/src/AHVRPrimeBoundary.lean",
+      "declarations": [
+        "boundaryPrimeEstimate_of_characterPNT",
+        "zeroCountingMeasure_from_primePowers_of_characterPNT"
+      ],
+      "classification": "STRUCTURAL_REFERENCE",
+      "note": "Character PNT hypotheses and zero-counting measure are not PDE hypotheses; names observed, namespace resolution pending."
+    },
+    "ML_FOURIER": {
+      "family": "Mathlib",
+      "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "declarations": [
+        "UnitAddTorus.span_mFourier_closure_eq_top",
+        "UnitAddTorus.span_mFourierLp_closure_eq_top",
+        "UnitAddTorus.orthonormal_mFourier"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Native periodic Fourier foundation; weights, solenoidality and graph completion remain."
+    },
+    "ML_L2": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Function/L2Space.lean",
+      "declarations": [],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Hilbert L2 module."
+    },
+    "ML_LP": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+      "declarations": [],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Lp foundation and continuity/completeness interfaces."
+    },
+    "ML_BOCHNER": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+      "declarations": [],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Bochner integral foundation."
+    },
+    "ML_ORTHO": {
+      "family": "Mathlib",
+      "path": "Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "declarations": [
+        "DirectSum.IsInternal.isometryL2OfOrthogonalFamily"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Finite orthogonal decomposition candidate."
+    },
+    "ML_ADJOINT": {
+      "family": "Mathlib",
+      "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "declarations": [],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Adjoints and linear isometry foundation."
+    },
+    "ML_LIE": {
+      "family": "Mathlib",
+      "path": "Mathlib/Analysis/Calculus/VectorField.lean",
+      "declarations": [
+        "VectorField.lieBracket_swap",
+        "VectorField.lieBracket_add_left",
+        "VectorField.leibniz_identity_lieBracket",
+        "ContDiff.lieBracket_vectorField"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Vector-field bracket algebra and smoothness; divergence-free periodic adapter pending."
+    },
+    "ML_CONNECTED": {
+      "family": "Mathlib",
+      "path": "Mathlib/Topology/Connected/Basic.lean",
+      "declarations": [
+        "connectedComponentIn_subset",
+        "isPreconnected_connectedComponentIn"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Connected component definitions and basic properties."
+    },
+    "ML_COUNT": {
+      "family": "Mathlib",
+      "path": "Mathlib/Topology/Order/Basic.lean",
+      "declarations": [
+        "Set.PairwiseDisjoint.countable_of_Ioo"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Countability of disjoint nonempty open intervals."
+    },
+    "ML_BOREL": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean",
+      "declarations": [
+        "IsOpen.measurableSet",
+        "IsClosed.measurableSet"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Borel foundation; endpoint-graph measurability remains to prove."
+    },
+    "ML_POLISH": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Constructions/Polish/Basic.lean",
+      "declarations": [],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Borel image/Polish-space foundation."
+    },
+    "ML_HAAR": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean",
+      "declarations": [],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Finite-dimensional volume foundation; exact polar formula or coordinate chart route not locked."
+    },
+    "ML_PRODUCT": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "declarations": [
+        "MeasureTheory.Measure.measure_prod_null_of_ae_null",
+        "MeasureTheory.Measure.measure_prod_null"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Product-null/Fubini candidate; fully qualified namespace must be checked before imports."
+    },
+    "ML_FTC": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
+      "declarations": [
+        "intervalIntegral.integral_hasDerivAt",
+        "intervalIntegral.integral_eq_sub_of_hasDerivAt"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "FTC and scalar integral identities."
+    },
+    "ML_EXP": {
+      "family": "Mathlib",
+      "path": "Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean",
+      "declarations": [
+        "Real.hasDerivAt_exp"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Exponential chain rule."
+    },
+    "FK_FINITE": {
+      "family": "FK",
+      "path": "IsingCriticality/FinitePartition.lean",
+      "declarations": [
+        "IsingCriticality.probabilityOfActivity_strictMonoOn",
+        "IsingCriticality.pottsPartition_pos",
+        "IsingCriticality.restrictedPartition_pos"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Finite FK algebra, not physical infinite-volume identification."
+    },
+    "FK_LIMIT": {
+      "family": "FK",
+      "path": "IsingCriticality/Identification.lean",
+      "declarations": [
+        "IsingCriticality.finiteRoot_exists",
+        "IsingCriticality.finiteRoots_tendsto_pcInf",
+        "IsingCriticality.canonicalWiredRoots_tendsto"
+      ],
+      "classification": "SOURCE_CANDIDATE",
+      "note": "Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses."
+    }
+  },
+  "bridges": [
+    {
+      "bridge": "M1.1",
+      "name": "GGH_SMOOTH_READOUT_RESTRICTION",
+      "target": "Restrict witnesses to smooth readouts, with actual regularity and matching trace.",
+      "optional": false,
+      "primary_candidates": [
+        "L_REP",
+        "Q_TRACE",
+        "MB_SOB",
+        "MB_R3_DATUM"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Identify native smooth trace with exact GGH graph readout on the admitted domain.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M1.2",
+      "name": "GGH_QUOTIENT_RETRACTION_SURJECTION",
+      "target": "Compose inverse bijective quotient readout with total regularity retraction, using a regular seed.",
+      "optional": false,
+      "primary_candidates": [
+        "L_REP",
+        "L_RETRACT",
+        "L_INVERSE"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Transport quotient bijection and choose a regular seed; exact fidelity only on admitted data.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M2.1",
+      "name": "GGH_SMOOTH_QUOTIENT_READOUT",
+      "target": "Define the reverse smooth-data readout and prove its image is D_T^infty, with uniqueness at quotient level.",
+      "optional": false,
+      "primary_candidates": [
+        "L_REP",
+        "Q_TRACE",
+        "MB_R3_DATUM"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Native smooth quotient readout and image equality.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M2.2",
+      "name": "GGH_EXACT_ADMITTED_READOUT",
+      "target": "Prove pi_bar o Gamma_T=P_T and equality with the input iff exact admitted data.",
+      "optional": false,
+      "primary_candidates": [
+        "L_RETRACT",
+        "L_REP"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Prove the composition equals the retraction, not identity on all S.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M2.3",
+      "name": "GGH_ADMITTED_INJECTIVITY",
+      "target": "Gamma_T restricted to D_T^infty is a bijection. Full ambient injectivity iff full exact coverage.",
+      "optional": false,
+      "primary_candidates": [
+        "L_RETRACT",
+        "L_REP"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Restrict to admitted domain; ambient injectivity remains equivalent to coverage.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M3.1",
+      "name": "GGH_EXACT_GRAPH_REGULARITY",
+      "target": "Derive an exact ordinary NSE graph hit at the representative readout, then apply native strong readout with trace.",
+      "optional": false,
+      "primary_candidates": [
+        "L_RESPONSE",
+        "L_REP",
+        "MB_SOB",
+        "Q_TRACE",
+        "Q_ADMIT"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Exact ordinary NSE graph/trace/strong regularity calibration.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M3.2",
+      "name": "GGH_REGULARITY_HORIZON_COMPATIBILITY",
+      "target": "Use uniqueness and compatible restrictions to all finite horizons or an independently certified QFB tail to give global regularity at that exact datum.",
+      "optional": false,
+      "primary_candidates": [
+        "Q_CUT",
+        "Q_RESTART",
+        "Q_TAIL",
+        "Q_ROOT",
+        "BOOK_QFB",
+        "MB_CONT"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Finite-horizon uniqueness/gluing; optional QFB tail only in independently matched scope.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M4.1",
+      "name": "GGH_NATIVE_STOKES_HILBERT",
+      "target": "Actual Stokes initial/forcing Hilbert sum, completeness, Fourier/Bochner realization and trace.",
+      "optional": false,
+      "primary_candidates": [
+        "L_STOKES",
+        "L_MODES",
+        "ML_FOURIER",
+        "ML_L2",
+        "ML_LP",
+        "ML_BOCHNER",
+        "MB_HEAT",
+        "Q_FOURIER",
+        "Q_TRACE"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "WR05C: complete weighted solenoidal Fourier/Bochner graph and native trace; Rn low frequencies and n=2 separately.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M4.2",
+      "name": "GGH_NATIVE_DUHAMEL_RESPONSE",
+      "target": "Calibrate Sobolev product, Stokes causality, local smallness, partition and bounded two-sided response.",
+      "optional": false,
+      "primary_candidates": [
+        "L_CELLS",
+        "L_INVERSE",
+        "L_STOKES",
+        "MB_DUHAMEL",
+        "ML_ORTHO",
+        "ML_LP",
+        "Q_FOURIER"
+      ],
+      "structural_references": [
+        "HV_GRAM"
+      ],
+      "missing_adapter_or_obligation": "Prove native critical Sobolev product, causal cuts, diagonal smallness and bounded two-sided response.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M4.3",
+      "name": "GGH_NATIVE_BOUNDED_LAYER_CONTINUATION",
+      "target": "Small-data seed, finite-horizon regularity openness, uniform bounded-layer response and strong readout/closure.",
+      "optional": false,
+      "primary_candidates": [
+        "L_ADMIT",
+        "L_RESPONSE",
+        "L_INVERSE",
+        "L_CELLS",
+        "Q_ADMIT",
+        "MB_CONT",
+        "MB_SOB"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Native small ball, openness, uniform bounded-layer response and continuation; not a global a priori bound.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M4.4",
+      "name": "GGH_NATIVE_HORIZON_ADAPTER",
+      "target": "Compatible finite-horizon gluing or matching independently established QFB tail and overlap; native safe Sobolev restart.",
+      "optional": false,
+      "primary_candidates": [
+        "Q_CUT",
+        "Q_RESTART",
+        "Q_TAIL",
+        "Q_ROOT",
+        "BOOK_QFB",
+        "MB_CONT",
+        "MB_SOB"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Compatible horizons with exact trace; QFB tail optional and limited to matched 3D periodic scope.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M4.5",
+      "name": "GGH_SMOOTH_CORE_CALIBRATION",
+      "target": "Construct dense smooth initial and reference-path cores in their compatible Hilbert spaces, preserving the solenoidal constraint and the trace. Smooth references need not solve NSE.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_FOURIER",
+        "ML_LP",
+        "ML_BOCHNER",
+        "L_STOKES",
+        "L_INVERSE",
+        "MB_R3_SMOOTH",
+        "MB_R3_DATUM"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Dense smooth solenoidal initial and reference-path cores in graph norm.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M5.1",
+      "name": "GGH_SMOOTH_SOLENOIDAL_FRECHET_LIE",
+      "target": "Prove completeness of the smooth Sobolev projective limit and continuity/Jacobi/solenoidality/mean-zero preservation of the vector-field bracket.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_LIE",
+        "MB_SOB",
+        "ML_FOURIER"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Prove projective-limit completeness, continuity, Jacobi, divergence-free and zero-mean preservation.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M5.2",
+      "name": "GGH_NATIVE_SMOOTH_ATLAS_RESPONSE",
+      "target": "Compatible smooth-data solution maps and continuous tangent lifts on all safe Sobolev levels; prove trace inverse and Frechet smoothness.",
+      "optional": false,
+      "primary_candidates": [
+        "L_INVERSE",
+        "L_CELLS",
+        "MB_SOB",
+        "MB_DUHAMEL",
+        "Q_TRACE"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Compatible safe-Sobolev chart differentiability and trace inverse.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M5.3",
+      "name": "GGH_TRANSPORTED_TANGENT_LIE_METRIC",
+      "target": "Transport Lie bracket, Jacobi, adjoint representation and weak metric through the tangent isomorphism.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_LIE",
+        "ML_ADJOINT",
+        "L_INVERSE",
+        "L_REP"
+      ],
+      "structural_references": [
+        "HV_GRAM"
+      ],
+      "missing_adapter_or_obligation": "Transport bracket and metric through exact tangent isomorphism; not full Hilbert Lie algebra.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.1",
+      "name": "GGH_SMOOTH_REFERENCE_HILBERT_DENSITY",
+      "target": "Use the actual dense smooth initial/forcing cores and Stokes graph isometry to give closure_X(X_T^infty)=X_T. Heat-core density is closure_X(E(S))=E(H_c), not all of X_T.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_FOURIER",
+        "ML_L2",
+        "ML_BOCHNER",
+        "L_STOKES",
+        "L_INVERSE",
+        "MB_R3_SMOOTH"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Transport actual smooth initial/forcing density by the native Stokes isometry.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.2",
+      "name": "GGH_LOCAL_TANGENT_HILBERT_DENSITY",
+      "target": "Since trace J_a=Id, ||h||_Hc<=||trace|| ||J_a h||_X. Completeness gives closed J_a(H_c); continuity of J_a and density S in H_c give closure_X J_a(S)=J_a(H_c).",
+      "optional": false,
+      "primary_candidates": [
+        "L_INVERSE",
+        "ML_L2",
+        "ML_ADJOINT",
+        "Q_TRACE",
+        "MB_R3_SMOOTH"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Bounded-below tangent lift using trace and completeness.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.3",
+      "name": "GGH_ADMITTED_SMOOTH_DATA_DENSITY",
+      "target": "For a in open critical admitted D_T^c, choose smooth a_j->a in H_c. Eventually a_j are in D_T^c intersect S. The local continuous solution map gives u_(a_j)->u_a in X_T. This is relative admitted-domain density, not density in the whole ambient space.",
+      "optional": false,
+      "primary_candidates": [
+        "L_REP",
+        "L_INVERSE",
+        "L_ADMIT",
+        "ML_FOURIER",
+        "MB_SOB",
+        "MB_R3_SMOOTH"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Native openness and continuity give density relative to admitted critical data only.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.4",
+      "name": "GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE",
+      "target": "Rational logarithmic amplitudes enumerate components of an open radial section.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_CONNECTED",
+        "ML_COUNT",
+        "ML_BOREL"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Rational-anchor enumeration of components of open log-amplitude sections.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.5",
+      "name": "GGH_ACCESSIBLE_ENDPOINTS_BOREL",
+      "target": "On the open direction set for each rational anchor, left endpoints are upper semicontinuous and right endpoints lower semicontinuous; finite endpoint graphs are Borel.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_COUNT",
+        "ML_BOREL",
+        "ML_POLISH",
+        "ML_CONNECTED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Prove upper/lower semicontinuity of interval endpoints and Borel finite graphs.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.6",
+      "name": "GGH_FINITE_SECTION_NULL_FRONTIER",
+      "target": "Polar integration in every finite-dimensional linear section yields nullity from countable radial sections.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_PRODUCT",
+        "ML_HAAR",
+        "ML_POLISH",
+        "ML_COUNT"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Exact polar integration or validated finite-dimensional charts; null radial sections imply null accessible frontier.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M6.7",
+      "name": "GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES",
+      "target": "Combine the measure theorem with M4 bounded-layer continuation: every admitted sequence tending to an accessible endpoint has unbounded graph norms tending to infinity. No Ehrenfest identity or obstruction existence is assumed.",
+      "optional": false,
+      "primary_candidates": [
+        "L_INVERSE",
+        "L_CELLS",
+        "L_REP",
+        "ML_PRODUCT",
+        "MB_CONT"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Combine M6.6 with native bounded-layer closure to force graph-norm escape.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "DU01",
+      "name": "GGH_MISSING_DATUM_FIRST_OBSTRUCTION",
+      "target": "Every nonadmitted nonzero target has a first finite endpoint on the ray issuing from its small-data core.",
+      "optional": false,
+      "primary_candidates": [
+        "L_ADMIT",
+        "ML_CONNECTED",
+        "ML_COUNT",
+        "L_RETRACT"
+      ],
+      "structural_references": [
+        "QQ_GEOM"
+      ],
+      "missing_adapter_or_obligation": "First accessible radial endpoint from a missing target and small-data openness.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "DU02",
+      "name": "GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE",
+      "target": "Exact all-data representation iff no accessible radial endpoint iff full injectivity of the specified retraction.",
+      "optional": false,
+      "primary_candidates": [
+        "L_RETRACT",
+        "L_REP",
+        "ML_CONNECTED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Equivalence of full coverage, no endpoint and specified retraction injectivity.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "DU03",
+      "name": "GGH_GLOBAL_BRANCH_ASSEMBLY",
+      "target": "All finite-horizon contexts imply compatible global strong trajectories by uniqueness, or use independently proved fixed-target QFB prefix/tail where applicable.",
+      "optional": false,
+      "primary_candidates": [
+        "Q_TAIL",
+        "Q_CUT",
+        "Q_RESTART",
+        "Q_ROOT",
+        "BOOK_QFB",
+        "MB_CONT"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "All-horizon gluing or matching independently certified tail.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH01",
+      "name": "GGH_NORMALIZED_EHRENFEST_GENERATOR",
+      "target": "Derive normalized state equation and skew-adjoint lift, including commutator signs.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_ADJOINT",
+        "MB_EH_ALG",
+        "L_INVERSE",
+        "L_GP"
+      ],
+      "structural_references": [
+        "HV_GRAM"
+      ],
+      "missing_adapter_or_obligation": "Derive the GGH normalized log-amplitude evolution and skew-adjoint lift, including signs.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH02",
+      "name": "GGH_EHRENFEST_EXPECTATION_IDENTITY",
+      "target": "Differentiate bounded observable expectations; commutator plus symmetrized covariance.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_ADJOINT",
+        "MB_EH_ALG",
+        "L_GP"
+      ],
+      "structural_references": [
+        "HV_GRAM",
+        "QQ_HERG"
+      ],
+      "missing_adapter_or_obligation": "Differentiate bounded expectation with commutator and covariance.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH03",
+      "name": "GGH_ARITHMETIC_ESCAPE_EQUIVALENCE",
+      "target": "Weighted graph energy and nonzero trace yield q comparable to inverse graph norm squared near a nonzero ambient endpoint.",
+      "optional": false,
+      "primary_candidates": [
+        "Q_FOURIER",
+        "Q_TRACE",
+        "L_STOKES",
+        "L_CELLS",
+        "MB_R3_SMOOTH"
+      ],
+      "structural_references": [
+        "AH_PRIME",
+        "AH_MOMENTS",
+        "HV_GRAM"
+      ],
+      "missing_adapter_or_obligation": "Weighted numerator energy upper bound and nonvanishing trace lower bound; actual prime-fibre realization if used.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH04",
+      "name": "GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION",
+      "target": "Use divergent Osgood primitive at each accessible endpoint, with the path oriented toward it.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_FTC",
+        "ML_BOCHNER",
+        "L_DECAY",
+        "R_DIFF"
+      ],
+      "structural_references": [
+        "MB_EH_ESCAPE",
+        "QQ_HERG"
+      ],
+      "missing_adapter_or_obligation": "Divergent Osgood primitive and oriented flux at an actual accessible endpoint.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "EH05",
+      "name": "GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE",
+      "target": "AB63 is exactly the locally bounded ambient majorant of the negative Ehrenfest flux. Under native continuation, it is equivalent as an existence statement to full finite-horizon coverage. AB63 is only a proposition here, never a premise of the common tree.",
+      "optional": false,
+      "primary_candidates": [
+        "R_DIFF",
+        "L_RETRACT",
+        "L_INVERSE",
+        "ML_FTC"
+      ],
+      "structural_references": [
+        "AH_BOUNDARY",
+        "HV_CONTRACT",
+        "QQ_GEOM"
+      ],
+      "missing_adapter_or_obligation": "Exact majorant equivalence under native continuation; AB63 remains open.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.1",
+      "name": "FDSN_FORCED_GRAPH_IDENTITY",
+      "target": "Expand the quadratic graph with zero-trace solenoidal deformation. Use the full pressure-form force for compact support, rather than infer compact support after Leray projection.",
+      "optional": false,
+      "primary_candidates": [
+        "FD_RESIDUAL",
+        "MB_SOB",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "General-dimensional pressure-form quadratic residual identity with zero-trace divergence-free h.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.2",
+      "name": "FDSN_ADDITIVE_ACTION_AND_FIBRES",
+      "target": "Prove composition, identity, inverse and free action on the unrestricted pressure-fixed velocity/force graph; transitivity on the projected graph fibres after appropriate pressure identification.",
+      "optional": false,
+      "primary_candidates": [
+        "FD_RESIDUAL",
+        "FD_FAMILY",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Action composition, inverse and fibre transitivity on exact graph with pressure/scope fixed.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.3",
+      "name": "FDSN_EXPLICIT_REGULAR_WITNESSES",
+      "target": "For periodic n>=2 take u=beta(t) sin(2*pi*x_2)e_1 and f=(beta'+4*pi^2*nu*beta) sin(2*pi*x_2)e_1. For R^n take a smooth compact spatial bump chi and u=beta(t)(partial_2 chi,-partial_1 chi,0,...), p=0, f=u_t-nu Delta u+(u dot grad)u. Choose beta compactly supported in positive time for zero datum and compact-time force.",
+      "optional": false,
+      "primary_candidates": [
+        "FD_RESIDUAL",
+        "FD_FAMILY",
+        "ML_FOURIER",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Construct actual smooth periodic and compact Euclidean bump witnesses in all finite n>=2.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.4",
+      "name": "FDSN_PINNED_R3_T3_SINGULAR_SEEDS",
+      "target": "Import exact external theorem statements and witness properties at openai/NavierStokesAndEuler commit f9e8bc5b38b6e212696e8a30e3e91517af887bbd, including original support, force, zero-datum and nonexistence scope. Pinned source declarations were read, but not independently compiled or audited in this project.",
+      "optional": false,
+      "primary_candidates": [
+        "FD_SEED_R3",
+        "FD_SEED_T3",
+        "FD_PERIODIC",
+        "FD_R3"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Match pinned external seed statements, force support, competitor classes and initial trace; independent audit not yet done.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.5",
+      "name": "FDSN_PERIODIC_ALL_DIMENSIONAL_SUSPENSION",
+      "target": "For n>=3 use u_n(t,x',y)=(u_3(t,x'),0), p_n=p_3, f_n=(f_3,0) on T^3 x T^(n-3). Verify div, Laplacian, convection, support in time, zero datum and unchanged singular time. Use native smooth uniqueness for nonexistence of a global competitor.",
+      "optional": false,
+      "primary_candidates": [
+        "FD_SEED_T3",
+        "FD_PERIODIC",
+        "FD_RESIDUAL",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Prove constant transverse torus extension, unchanged singular time and native uniqueness.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.6",
+      "name": "FDSN_R3_CYLINDRICAL_TRANSFER",
+      "target": "For R^3 x T^m, extend the compact finite-energy seed constantly in transverse compact directions. Preserve energy up to the torus volume and source-class uniqueness. Do not equate this domain with pure R^(3+m).",
+      "optional": false,
+      "primary_candidates": [
+        "FD_SEED_R3",
+        "FD_R3",
+        "ML_PRODUCT",
+        "ML_L2"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Finite transverse-volume cylindrical extension, not pure Rn.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.7",
+      "name": "FDSN_PREFIX_SINGULAR_FAMILIES",
+      "target": "Apply zero-trace solenoidal h supported strictly before a restart s<T_*=1. Derive exact smooth compact-time force compensation, unchanged tail, infinite-dimensional velocity-force family, and distinct forces under the stated uniqueness assumptions. On R^3 preserve spatial compact support using the unprojected force formula and the source energy scope.",
+      "optional": false,
+      "primary_candidates": [
+        "FD_RESIDUAL",
+        "FD_FAMILY",
+        "FD_PERIODIC",
+        "FD_R3"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Prefix deformation preserves exact tail, admissibility and distinct-force conditions.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M9.8",
+      "name": "FDSN_TRANSVERSE_FLAT_RESIDUAL_LIFT",
+      "target": "For pure R^n with n>3, construct a finite-energy solenoidal transverse lift of the R3 singular seed with force smoothly extending through T_*. Constant extension has infinite energy and naive cutoff creates uncontrolled singular collar residuals. Retain TFRL_n as a separate unresolved scope-extension obligation, not a premise of the established graph action or periodic extension.",
+      "optional": false,
+      "primary_candidates": [
+        "FD_SEED_R3",
+        "FD_R3",
+        "FD_RESIDUAL",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "OPEN TFRL_n: finite-energy transverse solenoidal lift with force smoothly extending at T*, no naive cutoff argument.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.1",
+      "name": "FORCED_CRITICAL_DIRECTIONAL_ENERGY",
+      "target": "In H_n=dot H^(n/2-1), V_n=dot H^(n/2), V'_n=dot H^(n/2-2) with the appropriate pivot pairing, let Y=||u||_H^2, Z=||u||_V^2, e=u/||u||_H and J(u)v=-nu Av-B(u,v)-B(v,u). With lambda=2 Re<J(u)e,e>_H, rho=[lambda]_+, sigma=[-lambda]_+, prove 2Y'+2nu Z-4Re<f,u>_(V',V)=lambda Y and Y'+(nu/2)Z<=(rho/2)Y+(2/nu)||f||_(V')^2. Handle zero states separately.",
+      "optional": false,
+      "primary_candidates": [
+        "L_MODES",
+        "MB_EH_ALG",
+        "Q_FOURIER",
+        "MB_SOB",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Native critical directional energy and forcing pivot pairing, including zero-state convention.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.2",
+      "name": "FORCED_INTRINSIC_ACTION_CONTINUATION",
+      "target": "Finite integral rho over a finite physical horizon plus admissible critical forcing gives bounded critical energy, integrated dissipation, L4_t H^((n-1)/2) and the graph/continuation criterion. A smooth force extending through a finite singular endpoint forces infinite action, provided the exact native continuation adapter is established.",
+      "optional": false,
+      "primary_candidates": [
+        "L_CELLS",
+        "MB_CONT",
+        "Q_ADMIT",
+        "ML_FTC",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Finite intrinsic action yields native critical continuation under forcing hypotheses.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.3",
+      "name": "FORCED_UNIT_COMPENSATION_IDENTITY",
+      "target": "For restart s let A_s(t)=integral_s^t rho and q_s=exp(-A_s). Then q_s'=-rho q_s and q_s(t)+integral_s^t q_s(r)rho(r)dr=1. For v=q_s^(1/4)u the weighted identity is d||v||_H^2/dt+nu||v||_V^2+(sigma/2)||v||_H^2=2q_s^(1/4)Re<f,v>. This compactifies the critical energy, not the physical velocity.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_FTC",
+        "ML_EXP",
+        "L_DECAY",
+        "R_FORCED"
+      ],
+      "structural_references": [
+        "HV_CONTRACT"
+      ],
+      "missing_adapter_or_obligation": "Scalar unit law and weighted energy compactification; not physical velocity regularity.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.4",
+      "name": "FORCED_TERMINAL_TRACE_ONE",
+      "target": "Use P_u=|e_u><e_u| for u!=0 (zero otherwise), rho=0 at u=0, and dPi_s=q_s rho P_u dt. Its trace is 1-q_s(t) on [s,t]. At a finite endpoint, Tr Pi_s([s,T_*))=1 iff A_s(T_*-) is infinite. Actual singularity gives trace one only through M10.2; normalization alone is not a singularity construction.",
+      "optional": false,
+      "primary_candidates": [
+        "ML_FTC",
+        "ML_EXP",
+        "ML_BOCHNER",
+        "R_FORCED"
+      ],
+      "structural_references": [
+        "HV_MEASURE",
+        "HV_RESOLVENT"
+      ],
+      "missing_adapter_or_obligation": "Rank-one trace-class measure, exact trace and limit; terminal mass one iff infinite action.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.5",
+      "name": "FORCED_FDSN_TERMINAL_HERGLOTZ_INVARIANCE",
+      "target": "For prefix-supported h ending by restart s, the exact tail equality of u,f preserves rho, P_u and Pi_s. Its Herglotz transform and moments coincide. If action diverges at finite T_*, the scalar trace measure has support supremum T_* and moment-root limit T_*. The family of all restart measures is not asserted invariant at times before the deformation ends.",
+      "optional": false,
+      "primary_candidates": [
+        "FD_FAMILY",
+        "FD_RESIDUAL",
+        "HV_RESOLVENT",
+        "HV_MEASURE",
+        "ML_BOCHNER",
+        "R_FORCED"
+      ],
+      "structural_references": [
+        "QQ_HERG",
+        "AH_MOMENTS"
+      ],
+      "missing_adapter_or_obligation": "Exact restarted-tail invariance; resolvent convention and scalar/trace-class moment support-root adapter.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M10.6",
+      "name": "FORCED_CLOSED_CRITICAL_ADMISSION_BUDGET",
+      "target": "Retain the source's forced Stokes-reference cutoff system U_t+nu AU=f, w_t+nu Aw+B(U,w)+B(w,U)+theta(||w||_H^2)B(w,w)=-B(U,U). Let kappa=nu-K_n sup_q sqrt(q)theta(q)>0, theta=1 on [0,r_theta^2]. Define beta_U=(2K_n^2/kappa)||U||_V^2, Theta_U(t)=integral_t^T beta_U, D(t)=e^(Theta_U(t))||w||_H^2+(2/kappa)integral_t^T e^(Theta_U(r))||B(U,U)||_(V')^2 dr. Under the source's critical estimates D'<=-kappa e^Theta_U||w||_V^2. The normalized budget D/r_theta^2<=1 is forward invariant and gives theta=1 and exact forced readout, including the closed boundary D/r_theta^2=1. The all-time version requires the corresponding integrability and modified continuation. No equivalence to the terminal mass-one law or universal singular threshold.",
+      "optional": false,
+      "primary_candidates": [
+        "L_HEAT_BUDGET",
+        "L_RESPONSE",
+        "L_MODES",
+        "MB_DUHAMEL",
+        "Q_ADMIT",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Forced Stokes reference and cutoff budget, kappa positivity, closed unit boundary and modified continuation.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M11.1",
+      "name": "PC_FINITE_FK_UNIT_ROOT",
+      "target": "Establish finite wired partition sums and a root of (R+1) C_R=Z_R.",
+      "optional": true,
+      "primary_candidates": [
+        "FK_FINITE",
+        "FK_LIMIT",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Finite wired partition and connectivity root identity at stated d,q.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M11.2",
+      "name": "PC_SHARPNESS_LIMIT",
+      "target": "With the published FK sharpness/monotonicity and supercritical connectivity bounds, derive p_R->p_c(d,q). Preserve the exact FK hypotheses.",
+      "optional": true,
+      "primary_candidates": [
+        "FK_LIMIT",
+        "R_FORCED"
+      ],
+      "structural_references": [],
+      "missing_adapter_or_obligation": "Supply exact physical FK sharpness, monotonicity and supercritical estimates; conditional source not full identification.",
+      "status": "INDEXED_NOT_CLOSED"
+    },
+    {
+      "bridge": "M11.3",
+      "name": "PC_GGH_STRUCTURAL_UNIT_GATE",
+      "target": "Compare the two positive norm balance / unit-normalization architectures with GGH terminal laws, without identifying their observables or making this a dependency of the unforced or forced package.",
+      "optional": true,
+      "primary_candidates": [
+        "L_HEAT_BUDGET",
+        "L_GP",
+        "FK_FINITE",
+        "FK_LIMIT",
+        "R_FORCED"
+      ],
+      "structural_references": [
+        "HV_GRAM",
+        "HV_MEASURE"
+      ],
+      "missing_adapter_or_obligation": "Compare normalized balances only; no PDE–FK equivalence.",
+      "status": "INDEXED_NOT_CLOSED"
+    }
+  ],
+  "terminal_conjectures": [
+    {
+      "index": "M7",
+      "name": "GGH_C",
+      "source_candidates": [
+        "R_DIFF",
+        "L_RETRACT"
+      ],
+      "open": "AB63 native Osgood majorant; AB64 conditional closure.",
+      "status": "OPEN_NOT_COUNTED_AS_SUBBRIDGE"
+    },
+    {
+      "index": "M8",
+      "name": "GGH_O",
+      "source_candidates": [
+        "R_MAIN",
+        "R_DIFF",
+        "MB_EH_ESCAPE"
+      ],
+      "open": "Actual accessible endpoint witness; EH necessity is not existence.",
+      "status": "OPEN_NOT_COUNTED_AS_SUBBRIDGE"
+    }
+  ],
+  "counts": {
+    "public_subbridges": 47,
+    "nonoptional": 44,
+    "optional": 3,
+    "common_tree": 22,
+    "shared_du_eh": 8,
+    "forced": 14,
+    "distinct_catalog_entries": 63,
+    "source_reference_occurrences": 231,
+    "reused_catalog_entries": 55,
+    "new_verified_bridges": 0
+  },
+  "evidence": {
+    "local_work_pass": 46620944769,
+    "local_work_source": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+    "scope": "Retained historical source-bound work-test evidence only; no new audit, proof execution, dependency adoption, final certificate or native closure."
+  }
+}
