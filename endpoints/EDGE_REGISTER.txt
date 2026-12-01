@@ -171,3 +171,13 @@ WR03 NATIVE-FACING REFERENCE STABILITY CANDIDATES
  separately designated axiom-audited endpoints until an explicit
  policy extension. Native reference density, linearized invertibility,
  global openness and retraction continuity remain open formal inputs.
+
+WR04 FINITE CAUSAL CELL INVERSE
+ N-R03a gghFiniteCausalNilpotent: finite prefix advancement -> nilpotence
+ N-R03b GGH_FINITE_CELL_INVERSE: small diagonal + strictly advancing
+   past operator -> bounded two-sided inverse, explicit polynomial bound
+ N-R04 GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS
+ R02g GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS
+ Auxiliary finite series identities and norm estimates are included.
+ Source candidates, separate native calibration and individual audits pending.
+ No change to 44-endpoint deployed policy or macro goal.

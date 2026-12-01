@@ -429,5 +429,228 @@ theorem GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY
     (GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY Q heat trace
       smoothData smoothRef hdense hinv)
 
+/-! WR04 / N-R03--N-R04: finite causal cell elimination.
+
+A global linearized perturbation need not be small. In actual Stokes
+graph coordinates the finite orthogonal cell splitting is expected to
+produce a small diagonal and a strictly past-to-future remainder.
+The following theorem constructs the entire bounded inverse from
+those calibrated operator laws. It does NOT prove that the native PDE
+supplies them; that is the next analytic obligation. -/
+
+def gghCellPower (H : X →L[ℝ] X) : ℕ → (X →L[ℝ] X)
+  | 0 => ContinuousLinearMap.id ℝ X
+  | n+1 => H.comp (gghCellPower H n)
+
+def gghCellSeries (H : X →L[ℝ] X) : ℕ → (X →L[ℝ] X)
+  | 0 => 0
+  | n+1 => ContinuousLinearMap.id ℝ X + H.comp (gghCellSeries H n)
+
+theorem gghCellSeries_commute (H : X →L[ℝ] X) (n : ℕ) (x : X) :
+    gghCellSeries H n (H x) = H (gghCellSeries H n x) := by
+  induction n with
+  | zero => simp [gghCellSeries]
+  | succ n ih =>
+    change H x + H (gghCellSeries H n (H x)) =
+      H (x + H (gghCellSeries H n x))
+    rw [ih, map_add]
+
+/-- Both finite geometric identities are exact on the full operator space. -/
+theorem gghCellSeries_left (H : X →L[ℝ] X) (n : ℕ) (x : X) :
+    gghCellSeries H n (x - H x) = x - gghCellPower H n x := by
+  induction n with
+  | zero => simp [gghCellSeries, gghCellPower]
+  | succ n ih =>
+    change (x - H x) + H (gghCellSeries H n (x - H x)) =
+      x - H (gghCellPower H n x)
+    rw [ih, map_sub]
+    abel
+
+theorem gghCellSeries_right (H : X →L[ℝ] X) (n : ℕ) (x : X) :
+    gghCellSeries H n x - H (gghCellSeries H n x) =
+      x - gghCellPower H n x := by
+  rw [← gghCellSeries_commute H n x, ← map_sub]
+  exact gghCellSeries_left H n x
+
+/-- N-R03a: a strictly advancing causal operator vanishes after the
+number of cells, without any norm smallness for that operator. -/
+theorem gghFiniteCausalNilpotent (H : X →L[ℝ] X)
+    (prefix : ℕ → X →L[ℝ] X) (N : ℕ)
+    (hzero : ∀ x : X, prefix 0 x = 0)
+    (hfull : ∀ x : X, prefix N x = x)
+    (hstep : ∀ i : ℕ, i < N → ∀ x : X,
+      prefix i x = 0 → prefix (i+1) (H x) = 0)
+    (x : X) : gghCellPower H N x = 0 := by
+  have hp : ∀ i : ℕ, i ≤ N → prefix i (gghCellPower H i x) = 0 := by
+    intro i
+    induction i with
+    | zero =>
+      intro _
+      exact hzero _
+    | succ i ih =>
+      intro hi
+      change prefix (i+1) (H (gghCellPower H i x)) = 0
+      exact hstep i (Nat.lt_of_succ_le hi) _
+        (ih (Nat.le_of_succ_le hi))
+  have h := hp N le_rfl
+  rw [hfull] at h
+  exact h
+
+/-- Finite polynomial bound 1+m+...+m^(n-1), including m=0. -/
+def gghCellGain (m : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | n+1 => 1 + m * gghCellGain m n
+
+theorem gghCellGain_nonneg (m : ℝ) (hm : 0 ≤ m) (n : ℕ) :
+    0 ≤ gghCellGain m n := by
+  induction n with
+  | zero => simp [gghCellGain]
+  | succ n ih =>
+    change 0 ≤ 1 + m * gghCellGain m n
+    exact add_nonneg zero_le_one (mul_nonneg hm ih)
+
+theorem gghCellSeries_bound (H : X →L[ℝ] X) (m : ℝ) (hm : 0 ≤ m)
+    (hH : ∀ x : X, ‖H x‖ ≤ m * ‖x‖) (n : ℕ) (x : X) :
+    ‖gghCellSeries H n x‖ ≤ gghCellGain m n * ‖x‖ := by
+  induction n with
+  | zero => simp [gghCellSeries, gghCellGain]
+  | succ n ih =>
+    change ‖x + H (gghCellSeries H n x)‖ ≤
+      (1 + m * gghCellGain m n) * ‖x‖
+    calc
+      _ ≤ ‖x‖ + ‖H (gghCellSeries H n x)‖ := norm_add_le _ _
+      _ ≤ ‖x‖ + m * ‖gghCellSeries H n x‖ :=
+        add_le_add (le_refl _) (hH _)
+      _ ≤ ‖x‖ + m * (gghCellGain m n * ‖x‖) :=
+        add_le_add (le_refl _) (mul_le_mul_of_nonneg_left ih hm)
+      _ = _ := by ring
+
+/-- Calibrated finite time-cell data. Prefixes include the trace block
+as needed in Stokes graph coordinates. No inverse of I-K is a field.
+Only the within-cell diagonal has a norm smallness requirement. -/
+structure GGHFiniteCellDecomposition (K : X →L[ℝ] X) where
+  cells : ℕ
+  diagonal : X →L[ℝ] X
+  past : X →L[ℝ] X
+  prefix : ℕ → X →L[ℝ] X
+  split : ∀ x : X, K x = diagonal x + past x
+  diagonal_small : ‖diagonal‖ ≤ 1 / 2
+  prefix_zero : ∀ x : X, prefix 0 x = 0
+  prefix_full : ∀ x : X, prefix cells x = x
+  diagonal_commutes : ∀ i : ℕ, i ≤ cells → ∀ x : X,
+    prefix i (diagonal x) = diagonal (prefix i x)
+  past_advances : ∀ i : ℕ, i < cells → ∀ x : X,
+    prefix i x = 0 → prefix (i+1) (past x) = 0
+
+/-- N-R03b/N-R04: finite causal cell inverse, with explicit bound.
+This constructs both inverse laws and not just solvability of a single
+right-hand side. No global contraction bound for K or V is assumed. -/
+theorem GGH_FINITE_CELL_INVERSE (K : X →L[ℝ] X)
+    (c : GGHFiniteCellDecomposition K) :
+    ∃ R : X →L[ℝ] X,
+      (∀ e : X, R e - K (R e) = e) ∧
+      (∀ h : X, R (h - K h) = h) ∧
+      ‖R‖ ≤ 2 * gghCellGain (2 * ‖c.past‖) c.cells := by
+  obtain ⟨S, hsright, hsleft, hsbound⟩ :=
+    gghSmallOperatorInverse c.diagonal c.diagonal_small
+  have hcomm (i : ℕ) (hi : i ≤ c.cells) (e : X) :
+      c.prefix i (S e) = S (c.prefix i e) := by
+    have hp : c.prefix i (S e) -
+        c.diagonal (c.prefix i (S e)) = c.prefix i e := by
+      calc
+        _ = c.prefix i (S e - c.diagonal (S e)) := by
+          rw [map_sub, c.diagonal_commutes i hi]
+        _ = _ := by rw [hsright]
+    calc
+      c.prefix i (S e) = S (c.prefix i (S e) -
+          c.diagonal (c.prefix i (S e))) := (hsleft _).symm
+      _ = _ := congrArg (fun z : X => S z) hp
+  let H : X →L[ℝ] X := S.comp c.past
+  have hstep (i : ℕ) (hi : i < c.cells) (x : X)
+      (hx : c.prefix i x = 0) : c.prefix (i+1) (H x) = 0 := by
+    change c.prefix (i+1) (S (c.past x)) = 0
+    rw [hcomm (i+1) (Nat.succ_le_of_lt hi),
+      c.past_advances i hi x hx, map_zero]
+  have hnil (x : X) : gghCellPower H c.cells x = 0 :=
+    gghFiniteCausalNilpotent H c.prefix c.cells
+      c.prefix_zero c.prefix_full hstep x
+  let G := gghCellSeries H c.cells
+  have hGr (e : X) : G e - H (G e) = e := by
+    change gghCellSeries H c.cells e - H (gghCellSeries H c.cells e) = e
+    rw [gghCellSeries_right, hnil, sub_zero]
+  have hGl (h : X) : G (h - H h) = h := by
+    change gghCellSeries H c.cells (h - H h) = h
+    rw [gghCellSeries_left, hnil, sub_zero]
+  have hfactor (x : X) : x - K x =
+      (x - H x) - c.diagonal (x - H x) := by
+    have hh : H x - c.diagonal (H x) = c.past x :=
+      hsright (c.past x)
+    calc
+      x - K x = x - (c.diagonal x + c.past x) := by rw [c.split]
+      _ = x - (c.diagonal x + (H x - c.diagonal (H x))) := by rw [hh]
+      _ = (x - H x) - c.diagonal (x - H x) := by rw [map_sub]; abel
+  let R : X →L[ℝ] X := G.comp S
+  refine ⟨R, ?_, ?_, ?_⟩
+  · intro e
+    change G (S e) - K (G (S e)) = e
+    rw [hfactor, hGr, hsright]
+  · intro h
+    change G (S (h - K h)) = h
+    rw [hfactor, hsleft, hGl]
+  · let m : ℝ := 2 * ‖c.past‖
+    have hm : 0 ≤ m := by dsimp [m]; positivity
+    have hH (x : X) : ‖H x‖ ≤ m * ‖x‖ := by
+      change ‖S (c.past x)‖ ≤ m * ‖x‖
+      calc
+        _ ≤ 2 * ‖c.past x‖ := hsbound _
+        _ ≤ 2 * (‖c.past‖ * ‖x‖) :=
+          mul_le_mul_of_nonneg_left (c.past.le_opNorm x) (by norm_num)
+        _ = _ := by dsimp [m]; ring
+    change ‖R‖ ≤ 2 * gghCellGain m c.cells
+    apply ContinuousLinearMap.opNorm_le_bound _
+      (mul_nonneg (by norm_num) (gghCellGain_nonneg m hm c.cells))
+    intro e
+    change ‖G (S e)‖ ≤ (2 * gghCellGain m c.cells) * ‖e‖
+    calc
+      _ ≤ gghCellGain m c.cells * ‖S e‖ :=
+        gghCellSeries_bound H m hm hH c.cells (S e)
+      _ ≤ gghCellGain m c.cells * (2 * ‖e‖) :=
+        mul_le_mul_of_nonneg_left (hsbound e)
+          (gghCellGain_nonneg m hm c.cells)
+      _ = _ := by ring
+
+/-- N-R04: the actual quadratic linearization is I-(Q u + Q.flip u).
+A calibrated finite-cell decomposition now supplies its inverse. -/
+theorem GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS
+    (Q : X →L[ℝ] (X →L[ℝ] X)) (u : X)
+    (c : GGHFiniteCellDecomposition (Q u + Q.flip u)) :
+    ∃ R : X →L[ℝ] X,
+      (∀ e : X, gghLinearized Q u (R e) = e) ∧
+      (∀ h : X, R (gghLinearized Q u h) = h) ∧
+      ‖R‖ ≤ 2 * gghCellGain (2 * ‖c.past‖) c.cells := by
+  obtain ⟨R, hr, hl, hb⟩ := GGH_FINITE_CELL_INVERSE (Q u + Q.flip u) c
+  refine ⟨R, ?_, ?_, hb⟩
+  · intro e
+    simpa [gghLinearized] using hr e
+  · intro h
+    simpa [gghLinearized] using hl h
+
+/-- R02g: native-facing surjectivity assuming only smooth density and
+actual finite causal cell calibrations at the already regular paths.
+There is no assumed global inverse or chart-admission predicate. -/
+theorem GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS
+    (Q : X →L[ℝ] (X →L[ℝ] X)) (heat : A → X) (trace : X → A)
+    (smoothData : A → Prop) (smoothRef : X → Prop)
+    (hdense : GGHSmoothReferenceDense trace smoothData smoothRef)
+    (hcell : ∀ (a : A) (u : X), criticalDuhamelGraph Q u = heat a →
+      Nonempty (GGHFiniteCellDecomposition (Q u + Q.flip u))) :
+    Function.Surjective (gghRegularReadout Q heat trace smoothData smoothRef) := by
+  apply GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY Q heat trace
+    smoothData smoothRef hdense
+  intro a u hu
+  obtain ⟨c⟩ := hcell a u hu
+  obtain ⟨R, hr, hl, _⟩ := GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS Q u c
+  exact ⟨R, hr, hl⟩
+
 end
 end AttackOnStokes

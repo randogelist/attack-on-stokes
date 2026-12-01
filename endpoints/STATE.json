@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
-  "source_stage": "B_TIER_NATIVE_FACING_REFERENCE_STABILITY_MODULE_COMPILE_PASS",
+  "source_stage": "B_TIER_FINITE_CAUSAL_CELL_INVERSE_SOURCE_PREPARED",
   "main_edges": [
     "M01",
     "M02",
@@ -50,7 +50,7 @@
     }
   },
   "active_native_obligation": "O07",
-  "next_batch": "WR04_NATIVE_STOKES_LINEARIZED_TIME_CELL_AND_SMOOTH_DENSITY",
+  "next_batch": "WR04_FINITE_CELL_INVERSE_NETCUP_COMPILE",
   "metadata_only": false,
   "critical_admission": {
     "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
@@ -161,6 +161,24 @@
       "run_id": 46604876333,
       "compiled_theorems": 6,
       "individually_audited_new_theorems": 0
+    },
+    "finite_cell_extension": {
+      "status": "SOURCE_CANDIDATES_NOT_COMPILED",
+      "module": "Spine.M07.RegularRepresentation",
+      "new_theorems": [
+        "gghCellSeries_commute",
+        "gghCellSeries_left",
+        "gghCellSeries_right",
+        "gghFiniteCausalNilpotent",
+        "gghCellGain_nonneg",
+        "gghCellSeries_bound",
+        "GGH_FINITE_CELL_INVERSE",
+        "GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+        "GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS"
+      ],
+      "endpoint_policy": "UNCHANGED_44_DESIGNATED_ENDPOINTS_NEW_HELPERS_NOT_INDIVIDUALLY_AUDITED",
+      "native_finite_cell_calibration": "OPEN",
+      "native_smooth_density": "OPEN"
     }
   },
   "supporting_bridge": {

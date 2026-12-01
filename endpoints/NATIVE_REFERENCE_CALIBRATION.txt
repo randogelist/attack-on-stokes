@@ -87,3 +87,35 @@ N-R06 actual native finite-time representation surjectivity via R02f.
 N-R07 native global openness, only with a valid terminal/tail adapter.
 R09 native injectivity / continuous retraction remains OPEN.
 No new theorem about all smooth data has been proved by this record.
+
+V. WR04 finite causal cell inverse construction
+
+Use the Stokes graph isometry S_stokes to identify X_T with the
+Hilbert direct sum of the initial trace and L2 forcing. Split the latter
+over a finite time partition, using the initial trace as a separate
+first block. In this coordinate space take orthogonal prefix projections
+P_i including all blocks before i, P_0=0 and P_N=I, transported back
+by S_stokes. K=Q(u,-)+Q(-,u) is causal in these coordinates and has
+zero trace output. Let D be the block-diagonal part of K, V=K-D.
+Causality makes P_(i+1) V x=0 when P_i x=0. The diagonal commutes
+with every prefix. On each forcing block the Stokes path starts
+with zero incoming trace; the local critical bilinear estimate
+and finite partition of the L4 time norm yield a diagonal block norm
+<=1/2, in the orthogonal graph norm. The initial block of D is zero.
+Proving these concrete operator identities and bounds is still native
+work; a bare abstract GGHFiniteCellDecomposition is not evidence.
+
+Abstract construction: S=(I-D)^(-1) exists with ||S||<=2.
+S commutes with the prefix maps. Thus H=S V strictly advances
+the prefix filtration, H^N=0, and
+  R=(I+H+...+H^(N-1)) S
+is a bounded two-sided inverse of I-K by the exact factorization
+  I-K=(I-D)(I-H).
+In particular
+  ||R|| <= 2 sum_(j=0)^(N-1) (2||V||)^j.
+This is valid including V=0 and does not require ||K||<1.
+The representation atlas follows from the already compiled inverse
+stability/density bridge. Native Stokes graph, trace, causality,
+local bilinear bound, finite partition and smooth-reference density
+remain separate obligations. No universal uniform estimate or
+global retraction is inferred.

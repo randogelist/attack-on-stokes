@@ -1,8 +1,8 @@
 {
   "schema": "ggh-work-test-dispatch-v1",
-  "purpose": "Compile native-facing reference stability and retraction topology candidates in existing reviewed modules; retain 44 designated theorem audit policy",
+  "purpose": "Compile finite causal cell inverse and representation surjectivity bridge in existing reviewed module; 44 designated audit policy unchanged",
   "mode": "audit",
-  "previous_source_commit": "22e1e73a98cbf740016ccf53ebd083c115f0f6f8",
+  "previous_source_commit": "c449ea0ee895ef09987d3195bb6c9f256852fff1",
   "classification": "WORK_TEST_ONLY",
   "production": false,
   "retire_container": false,
