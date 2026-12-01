@@ -1051,3 +1051,11 @@ Separable Hilbert H, e(t)=u/||u|| for nonzero u, zero otherwise; finite positive
 - TFRL_n pure Euclidean transverse singular lift OPEN.
 - M7/M8 alternative terminal conjectures OPEN.
 - Methbook and distinct FSDN source identity unresolved. Neither is required as a guessed dependency.
+
+## Additional required construction endpoint — Characterisation of GGH
+
+| Endpoint | Target | Planning prerequisites | Status |
+| --- | --- | --- | --- |
+| CH01 | [GGH_H12_SIGMA_ZERO_SMALL_INCLUSION](../docs/CHARACTERISATION.md) | Periodic critical M4.1, M4.2, M4.5 | A-Tierable mathematical candidate; native adapters pending, NOT_RUN |
+
+[Machine-readable CH01 dossier](GGH_CHARACTERISATION.json). The original 47 bridge rows are preserved. Total: 48 construction targets, 45 nonoptional and 3 optional. CH01a–c are internal planning slots; no new proof verification.

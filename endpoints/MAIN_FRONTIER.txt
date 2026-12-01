@@ -379,3 +379,18 @@ See FORCED_FRONTIER.txt and MAIN_FRONTIER.json. The macro goal,
 unforced public indices, original modules, AB01--AB64, evidence,
 active native construction batch and provider status are preserved.
 No new theorem-level proof or certification is claimed.
+
+CHARACTERISATION AMENDMENT (2026-12-01)
+CH01 GGH_H12_SIGMA_ZERO_SMALL_INCLUSION
+Required additional construction endpoint, B-Tier A-Tierable mathematical
+candidate; exact native adapters and verification pending.
+For every ν>0 and every real divergence-free zero-mean a∈Ḣ^(1/2)(T³) satisfying the original strict source condition C_NL||a||_{Ḣ^(1/2)}<ν, there exists one global ordinary unforced NSE solution with exact strong critical initial trace and positive-time smoothness; for every finite T>0, the restriction admits an actual strict GGH critical representative w with readout exactly a and calibrated graph hit at that trace. Hence H12_sigma_0_small(ν)⊆G_ν.
+G_{nu,T} uses existing critical representatives with smooth centers and
+arbitrary critical corrections, not the smooth quotient. The global
+class is the intersection over every finite T>0. Source: SmallH12,
+retained exact audit at Methboke 572fd9ee, run 44848985720.
+Planning prerequisites: periodic critical instances of M4.1, M4.2, M4.5.
+See endpoints/GGH_CHARACTERISATION.json and docs/CHARACTERISATION.md. The original 47 subbridges and M1--M11 remain
+unchanged; there are 48 construction targets including CH01 (45 required,
+3 optional). Internal CH01a--c are not extra public bridges. No change
+to macro goal, active WR05C, source evidence or provider pin.

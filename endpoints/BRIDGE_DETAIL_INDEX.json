@@ -11299,5 +11299,69 @@
   "limits": [
     "Source headers not elaborated types. Native adapters and proof obligations remain open.",
     "AB63 and TFRL_n remain research gaps. Methbook and distinct FSDN identity unresolved."
-  ]
+  ],
+  "additional_endpoints": [
+    {
+      "index": "CH01",
+      "name": "GGH_H12_SIGMA_ZERO_SMALL_INCLUSION",
+      "kind": "CHARACTERISATION_THEOREM_CANDIDATE",
+      "required": true,
+      "section": "CHARACTERISATION",
+      "statement": "For every ν>0 and every real divergence-free zero-mean a∈Ḣ^(1/2)(T³) satisfying the original strict source condition C_NL||a||_{Ḣ^(1/2)}<ν, there exists one global ordinary unforced NSE solution with exact strong critical initial trace and positive-time smoothness; for every finite T>0, the restriction admits an actual strict GGH critical representative w with readout exactly a and calibrated graph hit at that trace. Hence H12_sigma_0_small(ν)⊆G_ν.",
+      "record": "endpoints/GGH_CHARACTERISATION.json",
+      "chapter": "docs/CHARACTERISATION.md",
+      "planning_prerequisites": [
+        "M4.1",
+        "M4.2",
+        "M4.5"
+      ],
+      "scope": "Periodic three-dimensional critical adapters only; not completion of all-dimensional M4. No M7/M8/AB63 premise. Source already supplies global solution; no QFB prefix-tail premise.",
+      "classification": "B_TIER_A_TIERABLE_MATHEMATICAL_CANDIDATE_NATIVE_ADAPTERS_PENDING",
+      "status": "INDEXED_NOT_CLOSED",
+      "verification": "NOT_RUN",
+      "lean_declaration": null,
+      "terminal": false,
+      "construction_steps": [
+        {
+          "id": "CH01a",
+          "target": "Same-witness graph membership and trace",
+          "steps": [
+            "Consume exact SmallH12 root and the same global solution U. Identify source CriticalSobolev 1,3,−1 with the real solenoidal periodic critical triple; retain exact Fourier coefficients, zero mean and norm.",
+            "Identify positive-time H3/2 state and H−1/2 derivative, restrict to each (0,T), test on interior to obtain weak derivative, and retain strong H1/2 trace at 0. No classical initial derivative required.",
+            "A:Ḣ3/2→Ḣ−1/2 is isometric on mean-zero data. Form residual u_t+νAu∈L²Ḣ−1/2 and verify exact projected NSE at that trace; use the explicit source budgets for graph bound."
+          ]
+        },
+        {
+          "id": "CH01b",
+          "target": "Periodic critical native response and smooth-reference calibration",
+          "steps": [
+            "Realize Stokes inverse for every trace/forcing pair via scalar Fourier ODEs, uniform energy estimates and completion (periodic M4.1); calibrate any inhomogeneous graph using norm equivalence and exact coefficient map.",
+            "Prove mixed periodic product ||B(v,w)||_{Ḣ−1/2}≤C||v||_{Ḣ1}||w||_{Ḣ1} by H1→L6, H1/2→L3, L² derivative, Holder pairing and Leray; extend by density. Interpolate X_T→L⁴Ḣ1 and construct signed symmetric Q.",
+            "Build finite causal cells with small diagonal action and two-sided response at the known solution; smooth reference density by Fourier truncation and time approximation; inverse stability. Only this periodic scope of M4.2/M4.5 is needed."
+          ]
+        },
+        {
+          "id": "CH01c",
+          "target": "Exact strict representative and all-horizon inclusion",
+          "steps": [
+            "For known graph hit choose smooth v close to u with controlled two-sided R_v, beta_v and beta_v||u−v||<1/8; use exact quadratic remainder and existing representation approximation.",
+            "Choose correction ξ=a−trace(v), obtain the existing strict GGHRegularRepresentative at exact readout a. Do not replace original source ball by a smaller zero-reference contraction radius.",
+            "Use one global U and all finite restrictions. For smooth a only, identify corresponding smooth quotient when calibrated; recovery of the original safe-high-s graph at t=0 is a separate smooth-data adapter."
+          ]
+        }
+      ],
+      "remaining_interface": "Actual exact Lean theorem in calibrated native periodic critical GGH, with original strict radius and same-datum representatives on every finite horizon. No added regularity, response, atlas or coverage premise at the final endpoint. Exact type, import policy, authorized Netcup verification and final certification remain pending.",
+      "source_register": "endpoints/GGH_CHARACTERISATION.json"
+    }
+  ],
+  "construction_target_counts": {
+    "existing_public_subbridges": 47,
+    "existing_nonoptional_subbridges": 44,
+    "optional_subbridges": 3,
+    "additional_required_characterisation_endpoints": 1,
+    "total_construction_targets": 48,
+    "nonoptional_construction_targets": 45,
+    "optional_construction_targets": 3,
+    "terminal_conjectures_counted_as_construction_targets": false
+  }
 }

@@ -15,7 +15,7 @@ The objective is to represent ordinary NSE regularity through a geometric Hilber
 
 **Status:** B-Tier theorem architecture. Native PDE realization remains in progress; neither terminal conjecture has been resolved.
 
-[Project goal](PROJECT_GOAL.txt) · [Unforced statements](docs/UNFORCED.md) · [Forced statements](docs/FORCED.md) · [Formalization and evidence](docs/FORMALIZATION.md) · [Bridge source index](endpoints/BRIDGE_SOURCE_INDEX.md) · [Detailed bridge dossiers](endpoints/BRIDGE_DETAIL_INDEX.md) · [Native source refinements](endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md) · [Bridge interface and acceptance index](endpoints/BRIDGE_INTERFACE_INDEX.md)
+[Project goal](PROJECT_GOAL.txt) · [Unforced statements](docs/UNFORCED.md) · [Forced statements](docs/FORCED.md) · [Formalization and evidence](docs/FORMALIZATION.md) · [Bridge source index](endpoints/BRIDGE_SOURCE_INDEX.md) · [Detailed bridge dossiers](endpoints/BRIDGE_DETAIL_INDEX.md) · [Native source refinements](endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md) · [Bridge interface and acceptance index](endpoints/BRIDGE_INTERFACE_INDEX.md) · [GGH characterisation](docs/CHARACTERISATION.md)
 
 ## The theorem structure
 
@@ -148,6 +148,48 @@ V\subset S\ \text{linear}
 This concerns accessible radial endpoints, not the entire nonadmitted remainder. It does not assert density of regular data in all of $S$.
 
 [Complete common theorem statements and analytic conditions →](docs/UNFORCED.md)
+
+---
+
+
+## Characterisation of GGH
+
+The critical exact-readout class is defined using the existing GGH representatives with smooth reference centres and arbitrary critical corrections. This is distinct from the smooth quotient and the ambient trajectory Hilbert space.
+
+```math
+\LARGE\displaystyle
+\begin{gathered}
+\mathcal G_{\nu,T}
+=\left\{a\in H_c:\exists w\in
+\mathrm{GGH}_{\mathrm{rep},T}^{c},\
+\pi(w)=a\right\},\\[5pt]
+\mathcal G_\nu=\bigcap_{T>0}\mathcal G_{\nu,T}
+\end{gathered}
+```
+
+### CH01 — Small critical data inside GGH
+
+**GGH_H12_SIGMA_ZERO_SMALL_INCLUSION** · Required construction endpoint · A-Tierable mathematical candidate; native adapters pending.
+
+```math
+\LARGE\displaystyle
+\boxed{\forall\nu>0:\quad
+H^{1/2}_{\sigma,0,\mathrm{small}}(\nu)
+\subseteq\mathcal G_\nu}
+```
+
+On the unit three-torus the small class uses the exact strict source condition:
+
+```math
+\LARGE\displaystyle
+H^{1/2}_{\sigma,0,\mathrm{small}}(\nu)
+=\left\{a\in\dot H^{1/2}_{\sigma,0}(\mathbb T^3):
+C_{\mathrm{NL}}\|a\|_{\dot H^{1/2}}<\nu\right\}
+```
+
+The retained SmallH12 source supplies one global ordinary solution with strong critical initial trace, positive-time smoothness, and global critical dissipation and derivative control. The new endpoint must transport that same solution into the native GGH graph and construct exact strict representatives for every finite horizon. No smaller ad hoc radius, initial-time smoothness of rough data, or universal admission is assumed.
+
+[Characterisation and construction dossier](docs/CHARACTERISATION.md) · [Registered CH01 endpoint](endpoints/GGH_CHARACTERISATION.json)
 
 ---
 
@@ -314,7 +356,7 @@ Evidence is bound to the exact historical source [bf74ecb…](https://github.com
 
 **Principal open coverage estimate:** AB63 — GGH_PRIME_OSGOOD_CONDITION (M7).
 
-The native construction order differs from the public presentation: M4 → M3 → M1 → M2 → M5 → M6.
+The native construction order differs from the public presentation: M4 → M3 → M1 → M2 → M5 → M6. CH01 is an additional required scoped characterisation endpoint, scheduled after its periodic critical adapters. The construction register now has 48 targets (45 nonoptional, 3 optional), including the original 47 subbridges.
 
 [Full construction order, work-pass history and source index →](docs/FORMALIZATION.md)
 
@@ -326,6 +368,7 @@ The native construction order differs from the public presentation: M4 → M3 �
 | [endpoints/MAIN_FRONTIER.txt](endpoints/MAIN_FRONTIER.txt) · [JSON](endpoints/MAIN_FRONTIER.json) | Canonical M1–M11 index |
 | [endpoints/FORCED_FRONTIER.txt](endpoints/FORCED_FRONTIER.txt) | Canonical forced and optional register |
 | [endpoints/STATE.json](endpoints/STATE.json) | Source-bound state and active obligations |
+| [endpoints/GGH_CHARACTERISATION.json](endpoints/GGH_CHARACTERISATION.json) | CH01: small critical exact-readout inclusion |
 | [GGH.lean](GGH.lean) · [GGH_ENDPOINT.txt](GGH_ENDPOINT.txt) | Frozen native root and conditional Candidate 1 |
 | [Spine/](Spine/) | Lean implementation and supporting conditional proofs |
 | [evidence/](evidence/) · [Netcup setup](ci/netcup/README.md) | Retained evidence and authorized work-test infrastructure |

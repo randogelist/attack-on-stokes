@@ -658,7 +658,8 @@
     "M6_density": "B_TIER_DERIVATION_REQUIRES_NATIVE_OPEN_CRITICAL_DOMAIN_AND_SMOOTH_DENSITY_CALIBRATION",
     "forced": "B_TIER_INDEXED_NO_NEW_LEAN_VERIFICATION",
     "optional_pc": "OPTIONAL_NOT_MAIN_CLOSURE_DEPENDENCY",
-    "critical_compensation": "TRACE_ONE_AND_CLOSED_CORE_UNIT_CONDITIONS_SEPARATE_EXACT_LEAN_INTERFACES_PENDING"
+    "critical_compensation": "TRACE_ONE_AND_CLOSED_CORE_UNIT_CONDITIONS_SEPARATE_EXACT_LEAN_INTERFACES_PENDING",
+    "characterisation": "CH01_A_TIERABLE_MATHEMATICAL_CANDIDATE_NATIVE_ADAPTERS_PENDING"
   },
   "evidence": {
     "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
@@ -919,6 +920,16 @@
         "M11"
       ],
       "required": false
+    },
+    "characterisation": {
+      "title": "Characterisation of GGH",
+      "order": [
+        "CH01"
+      ],
+      "required": true,
+      "independent_of_terminal_conjectures": true,
+      "register": "endpoints/GGH_CHARACTERISATION.json",
+      "chapter": "docs/CHARACTERISATION.md"
     }
   },
   "master_presentation": "GGH_FDSN_MASTER",
@@ -943,5 +954,38 @@
     "NATIVE_CRITICAL_AND_FORCED_CONTINUATION",
     "EXTERNAL_SEED_ADAPTERS",
     "TFRL_N_OPEN_FOR_PURE_RN_N_GT_3"
-  ]
+  ],
+  "characterisation_endpoints": [
+    {
+      "index": "CH01",
+      "name": "GGH_H12_SIGMA_ZERO_SMALL_INCLUSION",
+      "kind": "CHARACTERISATION_THEOREM_CANDIDATE",
+      "required": true,
+      "section": "CHARACTERISATION",
+      "statement": "For every ν>0 and every real divergence-free zero-mean a∈Ḣ^(1/2)(T³) satisfying the original strict source condition C_NL||a||_{Ḣ^(1/2)}<ν, there exists one global ordinary unforced NSE solution with exact strong critical initial trace and positive-time smoothness; for every finite T>0, the restriction admits an actual strict GGH critical representative w with readout exactly a and calibrated graph hit at that trace. Hence H12_sigma_0_small(ν)⊆G_ν.",
+      "record": "endpoints/GGH_CHARACTERISATION.json",
+      "chapter": "docs/CHARACTERISATION.md",
+      "planning_prerequisites": [
+        "M4.1",
+        "M4.2",
+        "M4.5"
+      ],
+      "scope": "Periodic three-dimensional critical adapters only; not completion of all-dimensional M4. No M7/M8/AB63 premise. Source already supplies global solution; no QFB prefix-tail premise.",
+      "classification": "B_TIER_A_TIERABLE_MATHEMATICAL_CANDIDATE_NATIVE_ADAPTERS_PENDING",
+      "status": "INDEXED_NOT_CLOSED",
+      "verification": "NOT_RUN",
+      "lean_declaration": null,
+      "terminal": false
+    }
+  ],
+  "construction_target_counts": {
+    "existing_public_subbridges": 47,
+    "existing_nonoptional_subbridges": 44,
+    "optional_subbridges": 3,
+    "additional_required_characterisation_endpoints": 1,
+    "total_construction_targets": 48,
+    "nonoptional_construction_targets": 45,
+    "optional_construction_targets": 3,
+    "terminal_conjectures_counted_as_construction_targets": false
+  }
 }

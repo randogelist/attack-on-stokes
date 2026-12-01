@@ -1,0 +1,216 @@
+{
+  "schema": "GGH_CHARACTERISATION_V1",
+  "classification": "B_TIER_A_TIERABLE_MATHEMATICAL_CANDIDATE_NATIVE_ADAPTERS_PENDING",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "index": "CH01",
+  "name": "GGH_H12_SIGMA_ZERO_SMALL_INCLUSION",
+  "required_construction_target": true,
+  "base_commit": "6337f74ecb37452ba3ea9021a044a684fc18a7e1",
+  "domain": "Unit-period T³, real divergence-free zero-mean, unforced, ν>0.",
+  "definitions": {
+    "critical_representatives": "Existing GGHRegularRepresentative specialized to actual periodic critical graph X_T, E, trace, symmetric Q, smooth reference center and arbitrary critical correction. The readout is not restricted to smooth data.",
+    "finite_admission": "G_{ν,T} = { a∈H_c : ∃ w∈GGH_rep,T^c, readout(w)=a }",
+    "global_admission": "G_ν = ⋂_{T>0} G_{ν,T}",
+    "small_class": "H12_sigma_0_small(ν) = { a∈Ḣ^(1/2)_{σ,0}(T³) : C_NL ||a||_{Ḣ^(1/2)}<ν }",
+    "norm": "Source CriticalSobolev q is order q/2. For mean-zero fields, squared homogeneous norm is Σ_{k≠0,j}(2π|k|)^(2r)|a_hat(k,j)|². C_NL is exactly SingularClosure.criticalNonlinearConstant, not an optimal constant.",
+    "native_characterisation": "Under actual graph calibration, soundness and native reference completeness, G_{ν,T} = { a : ∃u∈X_T, F(u)=E(a) }; compatible-horizon globalisation requires native uniqueness."
+  },
+  "statement": "For every ν>0 and every real divergence-free zero-mean a∈Ḣ^(1/2)(T³) satisfying the original strict source condition C_NL||a||_{Ḣ^(1/2)}<ν, there exists one global ordinary unforced NSE solution with exact strong critical initial trace and positive-time smoothness; for every finite T>0, the restriction admits an actual strict GGH critical representative w with readout exactly a and calibrated graph hit at that trace. Hence H12_sigma_0_small(ν)⊆G_ν.",
+  "planning_prerequisites": [
+    "M4.1",
+    "M4.2",
+    "M4.5"
+  ],
+  "planning_scope": "Periodic three-dimensional critical adapters only; not completion of all-dimensional M4. No M7/M8/AB63 premise. Source already supplies global solution; no QFB prefix-tail premise.",
+  "microgoals": [
+    {
+      "id": "CH01a",
+      "target": "Same-witness graph membership and trace",
+      "steps": [
+        "Consume exact SmallH12 root and the same global solution U. Identify source CriticalSobolev 1,3,−1 with the real solenoidal periodic critical triple; retain exact Fourier coefficients, zero mean and norm.",
+        "Identify positive-time H3/2 state and H−1/2 derivative, restrict to each (0,T), test on interior to obtain weak derivative, and retain strong H1/2 trace at 0. No classical initial derivative required.",
+        "A:Ḣ3/2→Ḣ−1/2 is isometric on mean-zero data. Form residual u_t+νAu∈L²Ḣ−1/2 and verify exact projected NSE at that trace; use the explicit source budgets for graph bound."
+      ]
+    },
+    {
+      "id": "CH01b",
+      "target": "Periodic critical native response and smooth-reference calibration",
+      "steps": [
+        "Realize Stokes inverse for every trace/forcing pair via scalar Fourier ODEs, uniform energy estimates and completion (periodic M4.1); calibrate any inhomogeneous graph using norm equivalence and exact coefficient map.",
+        "Prove mixed periodic product ||B(v,w)||_{Ḣ−1/2}≤C||v||_{Ḣ1}||w||_{Ḣ1} by H1→L6, H1/2→L3, L² derivative, Holder pairing and Leray; extend by density. Interpolate X_T→L⁴Ḣ1 and construct signed symmetric Q.",
+        "Build finite causal cells with small diagonal action and two-sided response at the known solution; smooth reference density by Fourier truncation and time approximation; inverse stability. Only this periodic scope of M4.2/M4.5 is needed."
+      ]
+    },
+    {
+      "id": "CH01c",
+      "target": "Exact strict representative and all-horizon inclusion",
+      "steps": [
+        "For known graph hit choose smooth v close to u with controlled two-sided R_v, beta_v and beta_v||u−v||<1/8; use exact quadratic remainder and existing representation approximation.",
+        "Choose correction ξ=a−trace(v), obtain the existing strict GGHRegularRepresentative at exact readout a. Do not replace original source ball by a smaller zero-reference contraction radius.",
+        "Use one global U and all finite restrictions. For smooth a only, identify corresponding smooth quotient when calibrated; recovery of the original safe-high-s graph at t=0 is a separate smooth-data adapter."
+      ]
+    }
+  ],
+  "quantitative": {
+    "delta": "ν−C_NL||a||>0",
+    "B_D": "||a||²/(2δ)",
+    "B_dt": "(ν+C_tr||a||)²||a||²/(2δ)",
+    "C_tr": "SingularClosure.criticalTransportConstant",
+    "uniform_graph_bound": "||u|_[0,T]||_X² ≤ ||a||² + ν⁻¹(√B_dt + ν√B_D)², for the matching homogeneous graph norm; no claim that this bound alone meets the zero-reference gauge."
+  },
+  "source_inputs": [
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+      "names": [
+        "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL"
+      ],
+      "role": "Same global witness U, actual LH uniqueness, positive-time smoothness, L²H3/2 and L²H−1/2 time derivative with budgets."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/SmallDataRoot.lean",
+      "names": [
+        "SingularClosure.SMALL_DATA_CRITICAL_REGULARITY",
+        "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_REGULARITY",
+        "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNIVERSAL_CONSTANT"
+      ],
+      "role": "Actual critical global solution, original strict viscosity-scaled ball and positive universal constant."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalRegularityContracts.lean",
+      "names": [
+        "SingularClosure.CriticalSigmaZero",
+        "SingularClosure.CriticalRegularSolution"
+      ],
+      "role": "Exact reality, solenoidality, mean-zero, strong critical trace, coefficient agreement and norm bound."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSpaces.lean",
+      "names": [
+        "SingularClosure.criticalFrequencyWeight",
+        "SingularClosure.CriticalSobolev",
+        "SingularClosure.criticalSobolevRepr",
+        "SingularClosure.criticalSobolev_norm_sq"
+      ],
+      "role": "Weighted half-order Fourier space and isometry; physical frequency weight on nonzero modes."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean",
+      "names": [
+        "SingularClosure.CriticalPositiveSobolevFlow.threeHalfState_coeff",
+        "SingularClosure.CriticalPositiveSobolevFlow.threeHalfState_physical_coeff",
+        "SingularClosure.CriticalPositiveSobolevFlow.negativeHalfDerivative_coeff"
+      ],
+      "role": "Identify H3/2 and H−1/2 derivative fields with the same solution."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalPositiveFlow.lean",
+      "names": [
+        "SingularClosure.CriticalPositiveSobolevFlow.physical_equation",
+        "SingularClosure.CriticalPositiveSobolevFlow.velocity_smoothSigmaZero"
+      ],
+      "role": "Actual physical pressure equation and smooth solenoidal readout for t>0."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalUniformBounds.lean",
+      "names": [
+        "SingularClosure.criticalDissipationBudget",
+        "SingularClosure.criticalTimeDerivativeBudget"
+      ],
+      "role": "Explicit global bounds with the original strict margin."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSobolev.lean",
+      "names": [
+        "SingularClosure.FINITE_CRITICAL_HHALF_L3"
+      ],
+      "role": "Finite Fourier H1/2 to L3 embedding; extend by density, pair with periodic H1 to L6 and L² derivative."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalNonlinear.lean",
+      "names": [
+        "SingularClosure.FINITE_CRITICAL_NONLINEAR_BOUND",
+        "SingularClosure.FINITE_CRITICAL_DERIVATIVE_L3"
+      ],
+      "role": "Existing nonlinear energy estimates; not themselves the required mixed bilinear bound."
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "names": [
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+        "AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+        "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS"
+      ],
+      "role": "Historical abstract support. R01/R02 work evidence and later compile-only helpers remain distinct; native calibration is not supplied."
+    }
+  ],
+  "historical_source_evidence": {
+    "repository": "randogelist/Methboke",
+    "tested_commit": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+    "run_id": 44848985720,
+    "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+    "receipt_path": "audits/fdsn-r3-572fd9ee-accepted/summary.json",
+    "audit_path": "audits/fdsn-r3-572fd9ee-accepted/audit_logs/SmallH12.log",
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "exact_declarations": [
+      {
+        "name": "SingularClosure.SMALL_DATA_CRITICAL_REGULARITY",
+        "printed_type": "SingularClosure.SMALL_DATA_CRITICAL_REGULARITY : ∀ (ν : ℝ),\n  LT.lt.{0} 0 ν →\n    ∀ (a : SingularClosure.CriticalSobolev 1),\n      SingularClosure.CriticalSigmaZero a →\n        LT.lt.{0} (HMul.hMul.{0, 0, 0} SingularClosure.criticalNonlinearConstant (norm.{0} a)) ν →\n          SingularClosure.CriticalGlobalRegularity ν a",
+        "reported_axioms": "'SingularClosure.SMALL_DATA_CRITICAL_REGULARITY' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]",
+        "classification": "HISTORICAL_EXTERNAL_TYPE_AXIOM_PASS_NOT_NEW_GGH_VERIFICATION"
+      },
+      {
+        "name": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_REGULARITY",
+        "printed_type": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_REGULARITY : ∀ (ν : ℝ),\n  LT.lt.{0} 0 ν →\n    ∀ (a : SingularClosure.CriticalSobolev 1),\n      SingularClosure.CriticalSigmaZero a →\n        LT.lt.{0} (HMul.hMul.{0, 0, 0} SingularClosure.criticalNonlinearConstant (norm.{0} a)) ν →\n          SingularClosure.CriticalDatumAX6 ν a ∧ SingularClosure.CriticalGlobalRegularity ν a",
+        "reported_axioms": "'SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_REGULARITY' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]",
+        "classification": "HISTORICAL_EXTERNAL_TYPE_AXIOM_PASS_NOT_NEW_GGH_VERIFICATION"
+      },
+      {
+        "name": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNIVERSAL_CONSTANT",
+        "printed_type": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNIVERSAL_CONSTANT : ∃ c,\n  LT.lt.{0} 0 c ∧\n    ∀ (ν : ℝ),\n      LT.lt.{0} 0 ν →\n        ∀ (a : SingularClosure.CriticalSobolev 1),\n          SingularClosure.CriticalSigmaZero a →\n            LT.lt.{0} (norm.{0} a) (HMul.hMul.{0, 0, 0} c ν) →\n              SingularClosure.CriticalDatumAX6 ν a ∧ SingularClosure.CriticalGlobalRegularity ν a",
+        "reported_axioms": "'SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNIVERSAL_CONSTANT' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "classification": "HISTORICAL_EXTERNAL_TYPE_AXIOM_PASS_NOT_NEW_GGH_VERIFICATION"
+      },
+      {
+        "name": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+        "printed_type": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL : ∀ (ν : ℝ),\n  LT.lt.{0} 0 ν →\n    ∀ (a : SingularClosure.CriticalSobolev 1),\n      SingularClosure.CriticalSigmaZero a →\n        LT.lt.{0} (HMul.hMul.{0, 0, 0} SingularClosure.criticalNonlinearConstant (norm.{0} a)) ν →\n          SingularClosure.CriticalDatumAX6 ν a ∧\n            ∃ U,\n              SingularClosure.CriticalLerayHopf ν (SingularClosure.criticalInitialPhysicalL2 a) U.lerayVelocity\n                  U.lerayGradient ∧\n                U.lerayHopfUnique ∧\n                  SingularClosure.PositiveSmoothNSE ν U.flow.velocity U.flow.pressure ∧\n                    (MeasureTheory.MemLp.{0, 0} U.flow.threeHalfState 2\n                          (MeasureTheory.Measure.restrict.{0} MeasureTheory.volume.{0} (Set.Ioi.{0} 0)) ∧\n                        LE.le.{0}\n                          (∫ (t : ℝ) in Set.Ioi.{0} 0, HPow.hPow.{0, 0, 0} (norm.{0} (U.flow.threeHalfState t)) 2)\n                          (SingularClosure.criticalDissipationBudget ν a)) ∧\n                      (MeasureTheory.MemLp.{0, 0} U.flow.negativeHalfDerivative 2\n                            (MeasureTheory.Measure.restrict.{0} MeasureTheory.volume.{0} (Set.Ioi.{0} 0)) ∧\n                          LE.le.{0}\n                            (∫ (t : ℝ) in Set.Ioi.{0} 0,\n                              HPow.hPow.{0, 0, 0} (norm.{0} (U.flow.negativeHalfDerivative t)) 2)\n                            (SingularClosure.criticalTimeDerivativeBudget ν a)) ∧\n                        MeasureTheory.MemLp.{0, 0}\n                            (fun t => SingularClosure.criticalSpatialNorm.{0} 6 (U.flow.velocity t)) 4\n                            (MeasureTheory.Measure.restrict.{0} MeasureTheory.volume.{0} (Set.Ioi.{0} 0)) ∧\n                          ∀ (T : ℝ),\n                            LT.lt.{0} 0 T →\n                              MeasureTheory.IntegrableOn.{0, 0}\n                                  (fun t =>\n                                    HPow.hPow.{0, 0, 0} (SingularClosure.physicalDissipation (U.flow.velocity t)) 2)\n                                  (Set.Icc.{0} 0 T) MeasureTheory.volume.{0} ∧\n                                LE.le.{0}\n                                  (∫ (t : ℝ) in 0..T,\n                                    HPow.hPow.{0, 0, 0} (SingularClosure.physicalDissipation (U.flow.velocity t)) 2)\n                                  (HDiv.hDiv.{0, 0, 0}\n                                    (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{0} a) 4)\n                                      (HPow.hPow.{0, 0, 0} (norm.{0} (U.critical T)) 4))\n                                    (HMul.hMul.{0, 0, 0} 4\n                                      (HSub.hSub.{0, 0, 0} ν\n                                        (HMul.hMul.{0, 0, 0} SingularClosure.criticalNonlinearConstant (norm.{0} a)))))",
+        "reported_axioms": "'SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL' depends on axioms: [propext,\n Classical.choice.{u},\n Quot.sound.{u}]",
+        "classification": "HISTORICAL_EXTERNAL_TYPE_AXIOM_PASS_NOT_NEW_GGH_VERIFICATION"
+      }
+    ],
+    "scope": "Retained historical source-bound compiler/type/axiom evidence for SmallH12, not an independently verified current Netcup relay, new GGH proof, adopted dependency or final certificate."
+  },
+  "status": "INDEXED_NOT_CLOSED",
+  "verification": "NOT_RUN",
+  "lean_declaration": null,
+  "acceptance": "Actual exact Lean theorem in calibrated native periodic critical GGH, with original strict radius and same-datum representatives on every finite horizon. No added regularity, response, atlas or coverage premise at the final endpoint. Exact type, import policy, authorized Netcup verification and final certification remain pending.",
+  "reject_if": [
+    "Only global ordinary NSE regularity is proved without a GGH representative.",
+    "Only the ambient Hilbert trace or a smooth quotient is used for rough data.",
+    "Smallness constant or strict inequality is changed without a proved matching equivalence.",
+    "Source scopes or abstract inverse/density assumptions remain as extra hypotheses in final theorem.",
+    "Claiming equality of GGH and the small ball, global all-data coverage, or new A-tier evidence."
+  ],
+  "count_policy": "One additional required construction endpoint. Three microgoals are internal planning slots, not three additional public bridges."
+}

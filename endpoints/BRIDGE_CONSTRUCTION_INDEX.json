@@ -1215,5 +1215,45 @@
     "note": "Common theorem tree does not require either M7 or M8."
   },
   "limits": "No new proof execution, hash computation, provider pin adoption, final certification, or proof promotion. The source headers are not compiled type checks.",
-  "detail_index": "endpoints/BRIDGE_DETAIL_INDEX.json"
+  "detail_index": "endpoints/BRIDGE_DETAIL_INDEX.json",
+  "additional_endpoints": [
+    {
+      "index": "CH01",
+      "name": "GGH_H12_SIGMA_ZERO_SMALL_INCLUSION",
+      "kind": "CHARACTERISATION_THEOREM_CANDIDATE",
+      "required": true,
+      "section": "CHARACTERISATION",
+      "statement": "For every ν>0 and every real divergence-free zero-mean a∈Ḣ^(1/2)(T³) satisfying the original strict source condition C_NL||a||_{Ḣ^(1/2)}<ν, there exists one global ordinary unforced NSE solution with exact strong critical initial trace and positive-time smoothness; for every finite T>0, the restriction admits an actual strict GGH critical representative w with readout exactly a and calibrated graph hit at that trace. Hence H12_sigma_0_small(ν)⊆G_ν.",
+      "record": "endpoints/GGH_CHARACTERISATION.json",
+      "chapter": "docs/CHARACTERISATION.md",
+      "planning_prerequisites": [
+        "M4.1",
+        "M4.2",
+        "M4.5"
+      ],
+      "scope": "Periodic three-dimensional critical adapters only; not completion of all-dimensional M4. No M7/M8/AB63 premise. Source already supplies global solution; no QFB prefix-tail premise.",
+      "classification": "B_TIER_A_TIERABLE_MATHEMATICAL_CANDIDATE_NATIVE_ADAPTERS_PENDING",
+      "status": "INDEXED_NOT_CLOSED",
+      "verification": "NOT_RUN",
+      "lean_declaration": null,
+      "terminal": false,
+      "lane": "PERIODIC_CRITICAL_ADMISSION",
+      "microgoal_ids": [
+        "CH01a",
+        "CH01b",
+        "CH01c"
+      ],
+      "source_register": "endpoints/GGH_CHARACTERISATION.json"
+    }
+  ],
+  "construction_target_counts": {
+    "existing_public_subbridges": 47,
+    "existing_nonoptional_subbridges": 44,
+    "optional_subbridges": 3,
+    "additional_required_characterisation_endpoints": 1,
+    "total_construction_targets": 48,
+    "nonoptional_construction_targets": 45,
+    "optional_construction_targets": 3,
+    "terminal_conjectures_counted_as_construction_targets": false
+  }
 }

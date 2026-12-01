@@ -98,3 +98,11 @@ The following are proposed prerequisites for the selected route. They are not a 
 [Machine-readable construction index](BRIDGE_CONSTRUCTION_INDEX.json) · [Source index](BRIDGE_SOURCE_INDEX.md) · [Static source headers](BRIDGE_SIGNATURE_INDEX.json)
 
 [Detailed dossiers: 47/47](BRIDGE_DETAIL_INDEX.md)
+
+## Additional required construction endpoint — Characterisation of GGH
+
+| Endpoint | Target | Planning prerequisites | Status |
+| --- | --- | --- | --- |
+| CH01 | [GGH_H12_SIGMA_ZERO_SMALL_INCLUSION](../docs/CHARACTERISATION.md) | Periodic critical M4.1, M4.2, M4.5 | A-Tierable mathematical candidate; native adapters pending, NOT_RUN |
+
+[Machine-readable CH01 dossier](GGH_CHARACTERISATION.json). The original 47 bridge rows are preserved. Total: 48 construction targets, 45 nonoptional and 3 optional. CH01a–c are internal planning slots; no new proof verification.

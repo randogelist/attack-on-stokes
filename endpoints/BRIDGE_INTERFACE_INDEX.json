@@ -5815,5 +5815,49 @@
     "TFRL_n pure Euclidean transverse singular lift OPEN.",
     "M7/M8 alternative terminal conjectures OPEN.",
     "Methbook and distinct FSDN source identity unresolved. Neither is required as a guessed dependency."
-  ]
+  ],
+  "additional_endpoints": [
+    {
+      "index": "CH01",
+      "name": "GGH_H12_SIGMA_ZERO_SMALL_INCLUSION",
+      "kind": "CHARACTERISATION_THEOREM_CANDIDATE",
+      "required": true,
+      "section": "CHARACTERISATION",
+      "statement": "For every ν>0 and every real divergence-free zero-mean a∈Ḣ^(1/2)(T³) satisfying the original strict source condition C_NL||a||_{Ḣ^(1/2)}<ν, there exists one global ordinary unforced NSE solution with exact strong critical initial trace and positive-time smoothness; for every finite T>0, the restriction admits an actual strict GGH critical representative w with readout exactly a and calibrated graph hit at that trace. Hence H12_sigma_0_small(ν)⊆G_ν.",
+      "record": "endpoints/GGH_CHARACTERISATION.json",
+      "chapter": "docs/CHARACTERISATION.md",
+      "planning_prerequisites": [
+        "M4.1",
+        "M4.2",
+        "M4.5"
+      ],
+      "scope": "Periodic three-dimensional critical adapters only; not completion of all-dimensional M4. No M7/M8/AB63 premise. Source already supplies global solution; no QFB prefix-tail premise.",
+      "classification": "B_TIER_A_TIERABLE_MATHEMATICAL_CANDIDATE_NATIVE_ADAPTERS_PENDING",
+      "status": "INDEXED_NOT_CLOSED",
+      "verification": "NOT_RUN",
+      "lean_declaration": null,
+      "terminal": false,
+      "mathematical_input": "H12_sigma_0_small(ν) = { a∈Ḣ^(1/2)_{σ,0}(T³) : C_NL ||a||_{Ḣ^(1/2)}<ν }",
+      "mathematical_output": "For every ν>0 and every real divergence-free zero-mean a∈Ḣ^(1/2)(T³) satisfying the original strict source condition C_NL||a||_{Ḣ^(1/2)}<ν, there exists one global ordinary unforced NSE solution with exact strong critical initial trace and positive-time smoothness; for every finite T>0, the restriction admits an actual strict GGH critical representative w with readout exactly a and calibrated graph hit at that trace. Hence H12_sigma_0_small(ν)⊆G_ν.",
+      "rejection_gates": [
+        "Only global ordinary NSE regularity is proved without a GGH representative.",
+        "Only the ambient Hilbert trace or a smooth quotient is used for rough data.",
+        "Smallness constant or strict inequality is changed without a proved matching equivalence.",
+        "Source scopes or abstract inverse/density assumptions remain as extra hypotheses in final theorem.",
+        "Claiming equality of GGH and the small ball, global all-data coverage, or new A-tier evidence."
+      ],
+      "completion_condition": "Actual exact Lean theorem in calibrated native periodic critical GGH, with original strict radius and same-datum representatives on every finite horizon. No added regularity, response, atlas or coverage premise at the final endpoint. Exact type, import policy, authorized Netcup verification and final certification remain pending.",
+      "source_register": "endpoints/GGH_CHARACTERISATION.json"
+    }
+  ],
+  "construction_target_counts": {
+    "existing_public_subbridges": 47,
+    "existing_nonoptional_subbridges": 44,
+    "optional_subbridges": 3,
+    "additional_required_characterisation_endpoints": 1,
+    "total_construction_targets": 48,
+    "nonoptional_construction_targets": 45,
+    "optional_construction_targets": 3,
+    "terminal_conjectures_counted_as_construction_targets": false
+  }
 }
