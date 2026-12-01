@@ -157,3 +157,17 @@ Project goal GGH_REGULAR_REPRESENTATION; original M01--M07 unchanged.
  coverage and analytic retraction construction remain obligations.
  All 13 new theorem bodies are source candidates pending Netcup.
  Prior exact work pass (31 endpoints, 13 modules) remains historical.
+
+WR03 NATIVE-FACING REFERENCE STABILITY CANDIDATES
+ R02c GGH_REFERENCE_INVERSE_STABILITY
+ R02d GGHSmoothReferenceDense (definition)
+ R02e GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY
+ R02f GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY
+ R14  GGH_REGULAR_RETRACTION_CLOSED
+ R15  GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY
+ Includes helper gghSmallOperatorInverse. These are new candidate
+ declarations inside two existing modules. The 44-endpoint installed
+ policy is unchanged for the first compilation. New helpers are not
+ separately designated axiom-audited endpoints until an explicit
+ policy extension. Native reference density, linearized invertibility,
+ global openness and retraction continuity remain open formal inputs.

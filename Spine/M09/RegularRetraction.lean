@@ -105,5 +105,54 @@ theorem GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION {W : Type*}
     obtain ⟨w, hw⟩ := h a
     exact hw ▸ (π w).property
 
+/-! R14--R15: the topological obstruction to a noninjective regularity
+retraction. These do not assert continuity of a native retraction. -/
+
+section RetractionTopology
+
+variable [TopologicalSpace S] [T2Space S]
+
+/-- Every continuous ambient retraction has a closed regular range.
+This follows from the equalizer with the identity, not from NSE. -/
+theorem GGH_REGULAR_RETRACTION_CLOSED
+    (P : GGHRegularRetraction S regular)
+    (hcont : Continuous (fun a : S => (P.project a).val)) :
+    IsClosed {a : S | regular a} := by
+  have he : {a : S | regular a} = {a : S | (P.project a).val = a} := by
+    ext a
+    change regular a ↔ (P.project a).val = a
+    exact ⟨P.fixes a, fun h => h ▸ (P.project a).property⟩
+  rw [he]
+  exact isClosed_eq hcont continuous_id
+
+/-- A continuous retraction onto a nonempty open subset of a connected
+Hausdorff data space is the identity. Thus continuity can substitute
+for injectivity, provided the actual regular set is open. -/
+theorem GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY
+    [PreconnectedSpace S] (P : GGHRegularRetraction S regular)
+    (hopen : IsOpen {a : S | regular a}) (a₀ : S) (ha₀ : regular a₀) :
+    Continuous (fun a : S => (P.project a).val) ↔
+      GGH_INJECTIVITY_CONJECTURE P := by
+  constructor
+  · intro hcont
+    have hc : IsClopen {a : S | regular a} :=
+      ⟨GGH_REGULAR_RETRACTION_CLOSED P hcont, hopen⟩
+    have hall : {a : S | regular a} = Set.univ :=
+      hc.eq_univ ⟨a₀, ha₀⟩
+    apply (GGH_INJECTIVITY_IFF_CLOSURE P).2
+    intro a
+    have h : a ∈ {a : S | regular a} := by
+      rw [hall]
+      exact Set.mem_univ _
+    exact h
+  · intro hinj
+    have hall := (GGH_INJECTIVITY_IFF_CLOSURE P).1 hinj
+    have he : (fun a : S => (P.project a).val) = id :=
+      funext (fun a => P.fixes a (hall a))
+    rw [he]
+    exact continuous_id
+
+end RetractionTopology
+
 end
 end AttackOnStokes

@@ -214,5 +214,214 @@ theorem GGH_REGULAR_REPRESENTATION_QUOTIENT {W V : Type*}
     obtain ⟨w, hw⟩ := hs v
     exact ⟨Quotient.mk (GGHReadoutSetoid π) w, hw⟩
 
+/-! R02c--R02f: construction of controlled reference charts.
+This extension derives the previous approximation premise from density
+and two-sided bounded invertibility at each already regular graph
+trajectory. It does not assert native PDE invertibility or density. -/
+
+/-- A small bounded operator has an actual two-sided inverse for I-K.
+We solve for the continuous linear inverse itself by a contraction on
+the complete operator space; no extra Neumann-series hypothesis. -/
+theorem gghSmallOperatorInverse (K : X →L[ℝ] X)
+    (hk : ‖K‖ ≤ 1 / 2) :
+    ∃ S : X →L[ℝ] X,
+      (∀ e : X, S e - K (S e) = e) ∧
+      (∀ h : X, S (h - K h) = h) ∧
+      (∀ e : X, ‖S e‖ ≤ 2 * ‖e‖) := by
+  let f : (X →L[ℝ] X) → (X →L[ℝ] X) :=
+    fun S => ContinuousLinearMap.id ℝ X + K.comp S
+  let k : NNReal := ⟨1 / 2, by norm_num⟩
+  have hk1 : k < 1 := by
+    change (1 / 2 : ℝ) < 1
+    norm_num
+  have hlip : LipschitzWith k f := by
+    apply lipschitzWith_iff_dist_le_mul.mpr
+    intro S T
+    rw [dist_eq_norm, dist_eq_norm]
+    have he : f S - f T = K.comp (S - T) := by
+      ext h
+      simp [f, map_sub] <;> abel
+    rw [he]
+    change ‖K.comp (S - T)‖ ≤ (1 / 2 : ℝ) * ‖S - T‖
+    apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro x
+    change ‖K ((S - T) x)‖ ≤ (1 / 2 : ℝ) * ‖S - T‖ * ‖x‖
+    calc
+      ‖K ((S - T) x)‖ ≤ ‖K‖ * ‖(S - T) x‖ := K.le_opNorm _
+      _ ≤ (1 / 2 : ℝ) * ‖(S - T) x‖ :=
+        mul_le_mul_of_nonneg_right hk (norm_nonneg _)
+      _ ≤ (1 / 2 : ℝ) * (‖S - T‖ * ‖x‖) :=
+        mul_le_mul_of_nonneg_left ((S - T).le_opNorm x) (by norm_num)
+      _ = (1 / 2 : ℝ) * ‖S - T‖ * ‖x‖ := by ring
+  have hc : ContractingWith k f := ⟨hk1, hlip⟩
+  obtain ⟨S, hfixed, _, _⟩ :=
+    hc.exists_fixedPoint (0 : X →L[ℝ] X) (edist_ne_top _ _)
+  have heq : ∀ e : X, e + K (S e) = S e := by
+    intro e
+    have hh := congrArg (fun T : X →L[ℝ] X => T e) hfixed.eq
+    exact hh
+  have hright : ∀ e : X, S e - K (S e) = e := by
+    intro e
+    calc
+      S e - K (S e) = (e + K (S e)) - K (S e) :=
+        congrArg (fun x : X => x - K (S e)) (heq e).symm
+      _ = e := by abel
+  have hinj : Function.Injective (fun x : X => x - K x) := by
+    intro x y he
+    have hd : x - y = K (x - y) := by
+      rw [map_sub]
+      calc
+        x - y = (x - K x) - (y - K y) + (K x - K y) := by abel
+        _ = K x - K y := by rw [he, sub_self, zero_add]
+    have hle : ‖x - y‖ ≤ (1 / 2 : ℝ) * ‖x - y‖ := by
+      calc
+        ‖x - y‖ = ‖K (x - y)‖ := congrArg norm hd
+        _ ≤ ‖K‖ * ‖x - y‖ := K.le_opNorm _
+        _ ≤ (1 / 2 : ℝ) * ‖x - y‖ :=
+          mul_le_mul_of_nonneg_right hk (norm_nonneg _)
+    have hz : ‖x - y‖ = 0 := by linarith [norm_nonneg (x-y)]
+    exact sub_eq_zero.mp (norm_eq_zero.mp hz)
+  refine ⟨S, hright, fun h => hinj (hright (h - K h)), ?_⟩
+  intro e
+  have hle : ‖S e‖ ≤ ‖e‖ + (1 / 2 : ℝ) * ‖S e‖ := by
+    calc
+      ‖S e‖ = ‖e + K (S e)‖ := congrArg norm (heq e).symm
+      _ ≤ ‖e‖ + ‖K (S e)‖ := norm_add_le _ _
+      _ ≤ ‖e‖ + (1 / 2 : ℝ) * ‖S e‖ :=
+        add_le_add (le_refl _) ((K.le_opNorm _).trans
+          (mul_le_mul_of_nonneg_right hk (norm_nonneg _)))
+  linarith
+
+/-- R02c: genuine two-sided inverse stability for the quadratic graph.
+The explicit response norm estimate has no dependence on v except the
+smallness of its distance from the already invertible base u. -/
+theorem GGH_REFERENCE_INVERSE_STABILITY
+    (Q : X →L[ℝ] (X →L[ℝ] X)) (u v : X) (R : X →L[ℝ] X)
+    (hright : ∀ e, gghLinearized Q u (R e) = e)
+    (hleft : ∀ h, R (gghLinearized Q u h) = h)
+    (hnear : 2 * ‖R‖ * ‖Q‖ * ‖v - u‖ ≤ 1 / 2) :
+    ∃ Rv : X →L[ℝ] X,
+      (∀ e, gghLinearized Q v (Rv e) = e) ∧
+      (∀ h, Rv (gghLinearized Q v h) = h) ∧
+      ‖Rv‖ ≤ 2 * ‖R‖ := by
+  let D : X →L[ℝ] X := Q (v - u) + Q.flip (v - u)
+  let K : X →L[ℝ] X := R.comp D
+  have hrel (h : X) : gghLinearized Q v h =
+      gghLinearized Q u h - D h := by
+    simp [gghLinearized, D, map_sub] <;> abel
+  have hD (h : X) : ‖D h‖ ≤ 2 * ‖Q‖ * ‖v-u‖ * ‖h‖ := by
+    change ‖Q (v-u) h + Q h (v-u)‖ ≤ _
+    calc
+      _ ≤ ‖Q (v-u) h‖ + ‖Q h (v-u)‖ := norm_add_le _ _
+      _ ≤ ‖Q‖ * ‖v-u‖ * ‖h‖ + ‖Q‖ * ‖h‖ * ‖v-u‖ :=
+        add_le_add (Q.le_opNorm₂ _ _) (Q.le_opNorm₂ _ _)
+      _ = 2 * ‖Q‖ * ‖v-u‖ * ‖h‖ := by ring
+  have hK : ‖K‖ ≤ 1 / 2 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro h
+    change ‖R (D h)‖ ≤ (1 / 2 : ℝ) * ‖h‖
+    calc
+      _ ≤ ‖R‖ * ‖D h‖ := R.le_opNorm _
+      _ ≤ ‖R‖ * (2 * ‖Q‖ * ‖v-u‖ * ‖h‖) :=
+        mul_le_mul_of_nonneg_left (hD h) (norm_nonneg _)
+      _ = (2 * ‖R‖ * ‖Q‖ * ‖v-u‖) * ‖h‖ := by ring
+      _ ≤ (1 / 2 : ℝ) * ‖h‖ :=
+        mul_le_mul_of_nonneg_right hnear (norm_nonneg _)
+  obtain ⟨S, hsright, hsleft, hsbound⟩ := gghSmallOperatorInverse K hK
+  let Rv : X →L[ℝ] X := S.comp R
+  have hinj : Function.Injective R := by
+    intro a b hab
+    calc
+      a = gghLinearized Q u (R a) := (hright a).symm
+      _ = gghLinearized Q u (R b) := congrArg (gghLinearized Q u) hab
+      _ = b := hright b
+  refine ⟨Rv, ?_, ?_, ?_⟩
+  · intro e
+    apply hinj
+    rw [hrel, map_sub, hleft]
+    change S (R e) - K (S (R e)) = R e
+    exact hsright (R e)
+  · intro h
+    change S (R (gghLinearized Q v h)) = h
+    rw [hrel, map_sub, hleft]
+    exact hsleft h
+  · apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro e
+    change ‖S (R e)‖ ≤ (2 * ‖R‖) * ‖e‖
+    calc
+      _ ≤ 2 * ‖R e‖ := hsbound _
+      _ ≤ 2 * (‖R‖ * ‖e‖) :=
+        mul_le_mul_of_nonneg_left (R.le_opNorm e) (by norm_num)
+      _ = _ := by ring
+
+/-- R02d: smooth reference density with trace calibration. -/
+def GGHSmoothReferenceDense (trace : X → A)
+    (smoothData : A → Prop) (smoothRef : X → Prop) : Prop :=
+  ∀ (u : X) (ε : ℝ), 0 < ε →
+    ∃ v : X, smoothRef v ∧ smoothData (trace v) ∧ ‖v-u‖ < ε
+
+/-- R02e: bounded two-sided response at each already regular trajectory,
+plus smooth density, yields the actual controlled-chart premise used by
+the audited R02 theorem. No chart-existence premise is retained. -/
+theorem GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY
+    (Q : X →L[ℝ] (X →L[ℝ] X)) (heat : A → X) (trace : X → A)
+    (smoothData : A → Prop) (smoothRef : X → Prop)
+    (hdense : GGHSmoothReferenceDense trace smoothData smoothRef)
+    (hinv : ∀ (a : A) (u : X), criticalDuhamelGraph Q u = heat a →
+      ∃ R : X →L[ℝ] X,
+        (∀ e, gghLinearized Q u (R e) = e) ∧
+        (∀ h, R (gghLinearized Q u h) = h)) :
+    GGHRegularReferenceApproximation Q heat trace smoothData smoothRef := by
+  intro a u hu
+  obtain ⟨R, hr, hl⟩ := hinv a u hu
+  let B : ℝ := 2 * ‖R‖ * ‖Q‖
+  have hB : 0 ≤ B := by dsimp [B]; positivity
+  refine ⟨B, hB, ?_⟩
+  intro ε hε
+  let δ : ℝ := min ε (1 / (4 * (1+B)))
+  have hδ : 0 < δ := by dsimp [δ]; exact lt_min hε (by positivity)
+  obtain ⟨v, hvs, hvt, hv⟩ := hdense u δ hδ
+  have hvb : ‖v-u‖ ≤ 1 / (4 * (1+B)) :=
+    hv.le.trans (min_le_right _ _)
+  have hb : B * (1 / (4 * (1+B))) ≤ 1 / 4 := by
+    rw [mul_one_div]
+    apply (div_le_iff₀ (by positivity : 0 < 4 * (1+B))).2
+    linarith
+  have hnear : 2 * ‖R‖ * ‖Q‖ * ‖v-u‖ ≤ 1 / 2 := by
+    change B * ‖v-u‖ ≤ 1 / 2
+    exact (mul_le_mul_of_nonneg_left hvb hB).trans (hb.trans (by norm_num))
+  obtain ⟨Rv, hvr, hvl, hvnorm⟩ :=
+    GGH_REFERENCE_INVERSE_STABILITY Q u v R hr hl hnear
+  let P : X →L[ℝ] (X →L[ℝ] X) :=
+    (ContinuousLinearMap.compL ℝ X X X Rv).comp Q
+  have hp (x z : X) : P x z = Rv (Q x z) := rfl
+  have hpb (x z : X) : ‖P x z‖ ≤ B * ‖x‖ * ‖z‖ := by
+    rw [hp]
+    calc
+      _ ≤ ‖Rv‖ * ‖Q x z‖ := Rv.le_opNorm _
+      _ ≤ (2 * ‖R‖) * (‖Q‖ * ‖x‖ * ‖z‖) :=
+        mul_le_mul hvnorm (Q.le_opNorm₂ _ _) (norm_nonneg _) (by positivity)
+      _ = B * ‖x‖ * ‖z‖ := by dsimp [B]; ring
+  let c : GGHReferenceChart Q trace smoothData smoothRef :=
+    ⟨v, hvs, hvt, Rv, P, B, hB, hvr, hp, hpb⟩
+  refine ⟨c, hvl, le_rfl, ?_⟩
+  change ‖u-v‖ < ε
+  rw [norm_sub_rev]
+  exact hv.trans_le (min_le_left _ _)
+
+/-- R02f: direct conditional surjectivity from density and invertibility. -/
+theorem GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY
+    (Q : X →L[ℝ] (X →L[ℝ] X)) (heat : A → X) (trace : X → A)
+    (smoothData : A → Prop) (smoothRef : X → Prop)
+    (hdense : GGHSmoothReferenceDense trace smoothData smoothRef)
+    (hinv : ∀ (a : A) (u : X), criticalDuhamelGraph Q u = heat a →
+      ∃ R : X →L[ℝ] X,
+        (∀ e, gghLinearized Q u (R e) = e) ∧
+        (∀ h, R (gghLinearized Q u h) = h)) :
+    Function.Surjective (gghRegularReadout Q heat trace smoothData smoothRef) := by
+  exact gghRegularReadout_surjective Q heat trace smoothData smoothRef
+    (GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY Q heat trace
+      smoothData smoothRef hdense hinv)
+
 end
 end AttackOnStokes

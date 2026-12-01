@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
-  "source_stage": "B_TIER_REPRESENTATION_RETRACTION_NETCUP_WORK_PASS",
+  "source_stage": "B_TIER_NATIVE_FACING_REFERENCE_STABILITY_SOURCE_PREPARED",
   "main_edges": [
     "M01",
     "M02",
@@ -50,7 +50,7 @@
     }
   },
   "active_native_obligation": "O07",
-  "next_batch": "WR03_NATIVE_REFERENCE_APPROXIMATION_AND_RETRACTION",
+  "next_batch": "WR03_REFERENCE_STABILITY_COMPILER_TEST_EXISTING_POLICY",
   "metadata_only": false,
   "critical_admission": {
     "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
@@ -139,6 +139,24 @@
       "status": "NETCUP_WORK_PASS",
       "source_commit": "bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791",
       "run_id": 46603265952
+    },
+    "native_facing_extension": {
+      "status": "SOURCE_CANDIDATES_NOT_COMPILED",
+      "modules": [
+        "Spine.M07.RegularRepresentation",
+        "Spine.M09.RegularRetraction"
+      ],
+      "new_theorems": [
+        "gghSmallOperatorInverse",
+        "GGH_REFERENCE_INVERSE_STABILITY",
+        "GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+        "GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+        "GGH_REGULAR_RETRACTION_CLOSED",
+        "GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY"
+      ],
+      "endpoint_policy": "UNCHANGED_44_DESIGNATED_ENDPOINTS_NEW_HELPERS_NOT_INDIVIDUALLY_AUDITED",
+      "native_inverse_density": "OPEN_NATIVE_CALIBRATION",
+      "native_topology_continuity": "OPEN_NATIVE_GLOBAL_RETRACTION"
     }
   },
   "supporting_bridge": {

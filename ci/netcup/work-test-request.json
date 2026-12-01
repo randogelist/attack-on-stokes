@@ -1,10 +1,10 @@
 {
   "schema": "ggh-work-test-dispatch-v1",
-  "purpose": "Audit the regular representation and injectivity/full-coverage bridge after successful Netcup policy upgrade",
+  "purpose": "Compile native-facing reference stability and retraction topology candidates in existing reviewed modules; retain 44 designated theorem audit policy",
   "mode": "audit",
-  "previous_source_commit": "0aa40d9a2748d02e9a0f422f03101b7fc4ab57c4",
+  "previous_source_commit": "22e1e73a98cbf740016ccf53ebd083c115f0f6f8",
   "classification": "WORK_TEST_ONLY",
   "production": false,
   "retire_container": false,
-  "setup_observation": "GGH_REPRESENTATION_POLICY_READY; GGH_SHARED_FOUNDATION_AND_CONTAINERS_RETAINED (user shell)"
+  "endpoint_policy_unchanged": true
 }
