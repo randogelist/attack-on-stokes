@@ -1,9 +1,10 @@
 {
   "schema": "ggh-work-test-dispatch-v1",
-  "purpose": "Repeat baseline audit with failure-receipt preservation (no source changes)",
+  "purpose": "Audit the 31-endpoint narrow-import conditional GGH spine after successful Netcup policy upgrade",
   "mode": "audit",
-  "previous_source_commit": "69645c0cb45b5241d6bad85a22fbd9e896272a1a",
+  "previous_source_commit": "11edec697f7374b8734f1fb1c5ff4e57ee8db479",
   "classification": "WORK_TEST_ONLY",
   "production": false,
-  "retire_container": false
+  "retire_container": false,
+  "setup_observation": "GGH_NARROW_SPINE_POLICY_READY; GGH_SHARED_FOUNDATION_AND_CONTAINERS_RETAINED (user shell)"
 }
