@@ -906,7 +906,8 @@
         "AHVR.PrimeReconstruction.width_tendsto_zero"
       ],
       "classification": "STRUCTURAL_REFERENCE",
-      "note": "Arithmetic indexing analogy, no NSE prime-fibre measure transfer."
+      "note": "Arithmetic indexing analogy, no NSE prime-fibre measure transfer.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#AH_PRIME"
     },
     "AH_MOMENTS": {
       "family": "AHVRPNT",
@@ -917,7 +918,8 @@
         "AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse"
       ],
       "classification": "STRUCTURAL_REFERENCE",
-      "note": "Arithmetic moment reconstruction reference; native graph comparability still required."
+      "note": "Arithmetic moment reconstruction reference; native graph comparability still required.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#AH_MOMENTS"
     },
     "AH_BOUNDARY": {
       "family": "AHVRPNT",
@@ -927,7 +929,8 @@
         "AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT"
       ],
       "classification": "STRUCTURAL_REFERENCE",
-      "note": "Character PNT hypotheses and zero-counting measure are not PDE hypotheses; names observed, namespace resolution pending."
+      "note": "Character PNT hypotheses and zero-counting measure are not PDE hypotheses; names observed, namespace resolution pending.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#AH_BOUNDARY"
     },
     "ML_FOURIER": {
       "family": "Mathlib",
@@ -938,7 +941,8 @@
         "UnitAddTorus.orthonormal_mFourier"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Native periodic Fourier foundation; weights, solenoidality and graph completion remain."
+      "note": "Native periodic Fourier foundation; weights, solenoidality and graph completion remain.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_FOURIER"
     },
     "ML_L2": {
       "family": "Mathlib",
@@ -986,7 +990,8 @@
         "DirectSum.IsInternal.isometryL2OfOrthogonalFamily"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Finite orthogonal decomposition candidate."
+      "note": "Finite orthogonal decomposition candidate.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_ORTHO"
     },
     "ML_ADJOINT": {
       "family": "Mathlib",
@@ -1013,7 +1018,8 @@
         "ContDiff.lieBracket_vectorField"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Vector-field bracket algebra and smoothness; divergence-free periodic adapter pending."
+      "note": "Vector-field bracket algebra and smoothness; divergence-free periodic adapter pending.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_LIE"
     },
     "ML_CONNECTED": {
       "family": "Mathlib",
@@ -1023,7 +1029,8 @@
         "isPreconnected_connectedComponentIn"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Connected component definitions and basic properties."
+      "note": "Connected component definitions and basic properties.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_CONNECTED"
     },
     "ML_COUNT": {
       "family": "Mathlib",
@@ -1032,7 +1039,8 @@
         "Set.PairwiseDisjoint.countable_of_Ioo"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Countability of disjoint nonempty open intervals."
+      "note": "Countability of disjoint nonempty open intervals.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_COUNT"
     },
     "ML_BOREL": {
       "family": "Mathlib",
@@ -1042,7 +1050,8 @@
         "IsClosed.measurableSet"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Borel foundation; endpoint-graph measurability remains to prove."
+      "note": "Borel foundation; endpoint-graph measurability remains to prove.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_BOREL"
     },
     "ML_POLISH": {
       "family": "Mathlib",
@@ -1076,7 +1085,8 @@
         "MeasureTheory.Measure.measure_prod_null"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Product-null/Fubini candidate; fully qualified namespace must be checked before imports."
+      "note": "Product-null/Fubini candidate; fully qualified namespace must be checked before imports.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_PRODUCT"
     },
     "ML_FTC": {
       "family": "Mathlib",
@@ -1086,7 +1096,8 @@
         "intervalIntegral.integral_eq_sub_of_hasDerivAt"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "FTC and scalar integral identities."
+      "note": "FTC and scalar integral identities.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_FTC"
     },
     "ML_EXP": {
       "family": "Mathlib",
@@ -1095,7 +1106,8 @@
         "Real.hasDerivAt_exp"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Exponential chain rule."
+      "note": "Exponential chain rule.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_EXP"
     },
     "FK_FINITE": {
       "family": "FK",
@@ -1106,7 +1118,8 @@
         "IsingCriticality.restrictedPartition_pos"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Finite FK algebra, not physical infinite-volume identification."
+      "note": "Finite FK algebra, not physical infinite-volume identification.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FK_FINITE"
     },
     "FK_LIMIT": {
       "family": "FK",
@@ -1117,7 +1130,8 @@
         "IsingCriticality.canonicalWiredRoots_tendsto"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses."
+      "note": "Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FK_LIMIT"
     },
     "Q_HIST_ROOT": {
       "family": "QFB",
@@ -2815,6 +2829,22 @@
       "unresolved_or_review_required": [],
       "normalized_existing_headers": 32,
       "scope": "Source headers only, including exact seed premises and analogical boundaries; no proof promotion."
+    },
+    {
+      "round": 7,
+      "title": "Arithmetic prime and moment witnesses, Mathlib geometry and FK finite/limit source declarations",
+      "base_commit": "304482b8641b905e129686fe619cc734bfada847",
+      "classification": "STATIC_SOURCE_HEADER_INDEXING",
+      "catalog_entries_reviewed": 14,
+      "new_located_headers": 31,
+      "unresolved_or_review_required": [
+        {
+          "id": "ML_FTC",
+          "name": "intervalIntegral.integral_hasDerivAt",
+          "status": "SOURCE_HEADER_NOT_LOCATED"
+        }
+      ],
+      "scope": "Source headers and retained hypotheses only. Arithmetic and FK analogies do not supply NSE closure."
     }
   ],
   "signature_index": "endpoints/BRIDGE_SIGNATURE_INDEX.json",

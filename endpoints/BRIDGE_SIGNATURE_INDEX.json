@@ -3,7 +3,7 @@
   "classification": "STATIC_SOURCE_HEADERS_NOT_ELABORATED_TYPES",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "base_commit": "985221c4d4a0171cb729e17a282de82c3a683ef3",
-  "source_headers": 183,
+  "source_headers": 214,
   "entries": [
     {
       "id": "ML_FOURIER_TORUS_EXT",
@@ -2760,6 +2760,588 @@
           "source_header": "theorem iteratedDeriv_resolvent (k : ℝ) (σ : Measure UnitInterval)\n    [IsFiniteMeasure σ] (hk : 0 < k) (n : ℕ) :\n    ∀ z : ℂ, z ∈ domain k →\n      iteratedDeriv n (resolvent k σ) z =\n        (((-1 : ℂ) ^ n * (n.factorial : ℂ)) * (k : ℂ) ^ (n + 1)) *\n          transform k σ n z :=",
           "source_written_name": "iteratedDeriv_resolvent",
           "lexical_name": "RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "AH_PRIME",
+      "family": "AHVRPNT",
+      "repository": "randogelist/AHVRPNT",
+      "source_ref": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "path": "project/src/AHVRPrimeArithmetic.lean",
+      "scope": "Arithmetic indexing analogy, no NSE prime-fibre measure transfer.",
+      "imports": [
+        "import AHVRCharacter",
+        "import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma",
+        "import Mathlib.Analysis.SpecialFunctions.Gamma.Beta",
+        "import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "import Mathlib.NumberTheory.LSeries.Dirichlet",
+        "import Mathlib.Algebra.BigOperators.Module",
+        "import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "import Mathlib.MeasureTheory.Integral.Prod",
+        "import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic",
+        "import Mathlib.Analysis.Calculus.FDeriv.Measurable"
+      ],
+      "headers": [
+        {
+          "name": "AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow",
+          "line_start": 45,
+          "line_end": 46,
+          "source_header": "theorem twistCoeff_eq_zero_of_not_isPrimePow {q n : ℕ} (χ : DirichletCharacter ℂ q)\n    (hn : ¬ IsPrimePow n) : twistCoeff χ n = 0 :=",
+          "source_written_name": "twistCoeff_eq_zero_of_not_isPrimePow",
+          "lexical_name": "AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AHVR.PrimeReconstruction.primeSum_measurable",
+          "line_start": 68,
+          "line_end": 69,
+          "source_header": "private theorem primeSum_measurable {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) :\n    Measurable (primeSum χ X) :=",
+          "source_written_name": "primeSum_measurable",
+          "lexical_name": "AHVR.PrimeReconstruction.primeSum_measurable",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AHVR.PrimeReconstruction.width_tendsto_zero",
+          "line_start": 33,
+          "line_end": 33,
+          "source_header": "theorem width_tendsto_zero : Tendsto width atTop (𝓝 0) :=",
+          "source_written_name": "width_tendsto_zero",
+          "lexical_name": "AHVR.PrimeReconstruction.width_tendsto_zero",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "AH_MOMENTS",
+      "family": "AHVRPNT",
+      "repository": "randogelist/AHVRPNT",
+      "source_ref": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "path": "project/src/AHVRPrimeMoments.lean",
+      "scope": "Arithmetic moment reconstruction reference; native graph comparability still required.",
+      "imports": [
+        "import AHVRPrimeTaylor",
+        "import Mathlib.NumberTheory.LSeries.Deriv"
+      ],
+      "headers": [
+        {
+          "name": "AHVR.PrimeReconstruction.primePowerMoment_summable_norm",
+          "line_start": 55,
+          "line_end": 57,
+          "source_header": "theorem primePowerMoment_summable_norm {q : ℕ} (χ : DirichletCharacter ℂ q)\n    (k : ℕ) {s : ℂ} (hs : 1 < s.re) :\n    Summable (fun n : ℕ => ‖LSeries.term (logWeightedCoeff χ k) s n‖) :=",
+          "source_written_name": "primePowerMoment_summable_norm",
+          "lexical_name": "AHVR.PrimeReconstruction.primePowerMoment_summable_norm",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AHVR.PrimeReconstruction.hasSum_primePowerMoment",
+          "line_start": 63,
+          "line_end": 65,
+          "source_header": "theorem hasSum_primePowerMoment {q : ℕ} (χ : DirichletCharacter ℂ q)\n    (k : ℕ) {s : ℂ} (hs : 1 < s.re) :\n    HasSum (LSeries.term (logWeightedCoeff χ k) s) (primePowerMoment χ k s) :=",
+          "source_written_name": "hasSum_primePowerMoment",
+          "lexical_name": "AHVR.PrimeReconstruction.hasSum_primePowerMoment",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse",
+          "line_start": 125,
+          "line_end": 127,
+          "source_header": "theorem primeMomentResponse_eq_taylorResponse {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)\n    (hp : χ.IsPrimitive) (a t : ℝ) :\n    primeMomentResponse χ a t = taylorPrimeResponse χ a t :=",
+          "source_written_name": "primeMomentResponse_eq_taylorResponse",
+          "lexical_name": "AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "AH_BOUNDARY",
+      "family": "AHVRPNT",
+      "repository": "randogelist/AHVRPNT",
+      "source_ref": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "path": "project/src/AHVRPrimeBoundary.lean",
+      "scope": "Character PNT hypotheses and zero-counting measure are not PDE hypotheses; names observed, namespace resolution pending.",
+      "imports": [
+        "import AHVRPrimeReconstruction",
+        "import AHVRPrimeContinuation",
+        "import AHVRPrimeGrowth"
+      ],
+      "headers": [
+        {
+          "name": "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
+          "line_start": 23,
+          "line_end": 25,
+          "source_header": "theorem boundaryPrimeEstimate_of_characterPNT {q : ℕ} [NeZero q]\n    (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) (h : RawCharacterEstimate χ) :\n    BoundaryPrimeEstimate χ :=",
+          "source_written_name": "boundaryPrimeEstimate_of_characterPNT",
+          "lexical_name": "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT",
+          "line_start": 89,
+          "line_end": 93,
+          "source_header": "theorem zeroCountingMeasure_from_primePowers_of_characterPNT\n    {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive)\n    {ι : Type} {γ : ι → ℝ} (w : CharacterWitness χ ι γ)\n    (h : RawCharacterEstimate χ) (f : C_c(ℝ, ℝ)) :\n    Tendsto (fun X : ℕ => primeStatistic χ X f) atTop (𝓝 (zeroStatistic χ f)) :=",
+          "source_written_name": "zeroCountingMeasure_from_primePowers_of_characterPNT",
+          "lexical_name": "AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_FOURIER",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "scope": "Native periodic Fourier foundation; weights, solenoidality and graph completion remain.",
+      "imports": [
+        "public import Mathlib.Analysis.Fourier.AddCircle",
+        "public import Mathlib.MeasureTheory.Integral.Pi"
+      ],
+      "headers": [
+        {
+          "name": "UnitAddTorus.span_mFourier_closure_eq_top",
+          "line_start": 134,
+          "line_end": 135,
+          "source_header": "theorem span_mFourier_closure_eq_top :\n    (span ℂ (range <| mFourier (d := d))).topologicalClosure = ⊤ :=",
+          "source_written_name": "span_mFourier_closure_eq_top",
+          "lexical_name": "UnitAddTorus.span_mFourier_closure_eq_top",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "UnitAddTorus.span_mFourierLp_closure_eq_top",
+          "line_start": 219,
+          "line_end": 220,
+          "source_header": "theorem span_mFourierLp_closure_eq_top {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) :\n    (span ℂ (range (@mFourierLp d _ p _))).topologicalClosure = ⊤ :=",
+          "source_written_name": "span_mFourierLp_closure_eq_top",
+          "lexical_name": "UnitAddTorus.span_mFourierLp_closure_eq_top",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "UnitAddTorus.orthonormal_mFourier",
+          "line_start": 226,
+          "line_end": 226,
+          "source_header": "theorem orthonormal_mFourier : Orthonormal ℂ (mFourierLp (d := d) 2) :=",
+          "source_written_name": "orthonormal_mFourier",
+          "lexical_name": "UnitAddTorus.orthonormal_mFourier",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_ORTHO",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "scope": "Finite orthogonal decomposition candidate.",
+      "imports": [
+        "public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+        "public import Mathlib.Analysis.Normed.Lp.PiLp",
+        "public import Mathlib.Analysis.Normed.Lp.Matrix",
+        "public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "public import Mathlib.LinearAlgebra.UnitaryGroup",
+        "public import Mathlib.Tactic.CrossRefAttribute",
+        "public import Mathlib.Util.Superscript"
+      ],
+      "headers": [
+        {
+          "name": "DirectSum.IsInternal.isometryL2OfOrthogonalFamily",
+          "line_start": 243,
+          "line_end": 246,
+          "source_header": "def DirectSum.IsInternal.isometryL2OfOrthogonalFamily [DecidableEq ι] {V : ι → Submodule 𝕜 E}\n    (hV : DirectSum.IsInternal V)\n    (hV' : OrthogonalFamily 𝕜 (fun i => V i) fun i => (V i).subtypeₗᵢ) :\n    E ≃ₗᵢ[𝕜] PiLp 2 fun i => V i :=",
+          "source_written_name": "DirectSum.IsInternal.isometryL2OfOrthogonalFamily",
+          "lexical_name": "DirectSum.IsInternal.isometryL2OfOrthogonalFamily",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_LIE",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Calculus/VectorField.lean",
+      "scope": "Vector-field bracket algebra and smoothness; divergence-free periodic adapter pending.",
+      "imports": [
+        "public import Mathlib.Analysis.Calculus.FDeriv.Symmetric"
+      ],
+      "headers": [
+        {
+          "name": "VectorField.lieBracket_swap",
+          "line_start": 91,
+          "line_end": 91,
+          "source_header": "lemma lieBracket_swap : lieBracket 𝕜 V W x = - lieBracket 𝕜 W V x :=",
+          "source_written_name": "lieBracket_swap",
+          "lexical_name": "VectorField.lieBracket_swap",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "VectorField.lieBracket_add_left",
+          "line_start": 175,
+          "line_end": 177,
+          "source_header": "lemma lieBracket_add_left (hV : DifferentiableAt 𝕜 V x) (hV₁ : DifferentiableAt 𝕜 V₁ x) :\n    lieBracket 𝕜 (V + V₁) W x =\n      lieBracket 𝕜 V W x + lieBracket 𝕜 V₁ W x :=",
+          "source_written_name": "lieBracket_add_left",
+          "lexical_name": "VectorField.lieBracket_add_left",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "VectorField.leibniz_identity_lieBracket",
+          "line_start": 460,
+          "line_end": 463,
+          "source_header": "lemma leibniz_identity_lieBracket (hn : minSmoothness 𝕜 2 ≤ n) {U V W : E → E} {x : E}\n    (hU : ContDiffAt 𝕜 n U x) (hV : ContDiffAt 𝕜 n V x) (hW : ContDiffAt 𝕜 n W x) :\n    lieBracket 𝕜 U (lieBracket 𝕜 V W) x =\n      lieBracket 𝕜 (lieBracket 𝕜 U V) W x + lieBracket 𝕜 V (lieBracket 𝕜 U W) x :=",
+          "source_written_name": "leibniz_identity_lieBracket",
+          "lexical_name": "VectorField.leibniz_identity_lieBracket",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "ContDiff.lieBracket_vectorField",
+          "line_start": 290,
+          "line_end": 292,
+          "source_header": "lemma _root_.ContDiff.lieBracket_vectorField {m n : ℕ∞ω} (hV : ContDiff 𝕜 n V)\n    (hW : ContDiff 𝕜 n W) (hmn : m + 1 ≤ n) :\n    ContDiff 𝕜 m (lieBracket 𝕜 V W) :=",
+          "source_written_name": "_root_.ContDiff.lieBracket_vectorField",
+          "lexical_name": "ContDiff.lieBracket_vectorField",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_CONNECTED",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Topology/Connected/Basic.lean",
+      "scope": "Connected component definitions and basic properties.",
+      "imports": [
+        "public import Mathlib.Order.SuccPred.Relation",
+        "public import Mathlib.Topology.Order.OrderClosed"
+      ],
+      "headers": [
+        {
+          "name": "connectedComponentIn_subset",
+          "line_start": 531,
+          "line_end": 531,
+          "source_header": "theorem connectedComponentIn_subset (F : Set α) (x : α) : connectedComponentIn F x ⊆ F :=",
+          "source_written_name": "connectedComponentIn_subset",
+          "lexical_name": "connectedComponentIn_subset",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "isPreconnected_connectedComponentIn",
+          "line_start": 538,
+          "line_end": 539,
+          "source_header": "theorem isPreconnected_connectedComponentIn {x : α} {F : Set α} :\n    IsPreconnected (connectedComponentIn F x) :=",
+          "source_written_name": "isPreconnected_connectedComponentIn",
+          "lexical_name": "isPreconnected_connectedComponentIn",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_COUNT",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Topology/Order/Basic.lean",
+      "scope": "Countability of disjoint nonempty open intervals.",
+      "imports": [
+        "public import Mathlib.Order.Filter.Interval",
+        "public import Mathlib.Order.Interval.Set.Pi",
+        "public import Mathlib.Order.OrdContinuous",
+        "public import Mathlib.Tactic.TFAE",
+        "public import Mathlib.Tactic.NormNum",
+        "public import Mathlib.Topology.Order.LeftRight",
+        "public import Mathlib.Topology.Order.OrderClosed"
+      ],
+      "headers": [
+        {
+          "name": "Set.PairwiseDisjoint.countable_of_Ioo",
+          "line_start": 631,
+          "line_end": 633,
+          "source_header": "theorem Set.PairwiseDisjoint.countable_of_Ioo [SecondCountableTopology α]\n    {y : α → α} {s : Set α} (h : PairwiseDisjoint s fun x => Ioo x (y x))\n    (h' : ∀ x ∈ s, x < y x) : s.Countable :=",
+          "source_written_name": "Set.PairwiseDisjoint.countable_of_Ioo",
+          "lexical_name": "Set.PairwiseDisjoint.countable_of_Ioo",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_BOREL",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean",
+      "scope": "Borel foundation; endpoint-graph measurability remains to prove.",
+      "imports": [
+        "public import Mathlib.MeasureTheory.Group.Arithmetic",
+        "public import Mathlib.Topology.GDelta.MetrizableSpace"
+      ],
+      "headers": [
+        {
+          "name": "IsOpen.measurableSet",
+          "line_start": 222,
+          "line_end": 222,
+          "source_header": "theorem IsOpen.measurableSet (h : IsOpen s) : MeasurableSet s :=",
+          "source_written_name": "IsOpen.measurableSet",
+          "lexical_name": "IsOpen.measurableSet",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "IsClosed.measurableSet",
+          "line_start": 256,
+          "line_end": 256,
+          "source_header": "theorem IsClosed.measurableSet (h : IsClosed s) : MeasurableSet s :=",
+          "source_written_name": "IsClosed.measurableSet",
+          "lexical_name": "IsClosed.measurableSet",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_PRODUCT",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "scope": "Product-null/Fubini candidate; fully qualified namespace must be checked before imports.",
+      "imports": [
+        "public import Mathlib.MeasureTheory.Measure.GiryMonad",
+        "public import Mathlib.MeasureTheory.Measure.OpenPos",
+        "public import Mathlib.MeasureTheory.Measure.Doubling"
+      ],
+      "headers": [
+        {
+          "name": "MeasureTheory.Measure.measure_prod_null_of_ae_null",
+          "line_start": 384,
+          "line_end": 385,
+          "source_header": "theorem measure_prod_null_of_ae_null {s : Set (α × β)} (hsm : MeasurableSet s)\n    (hs : (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0) : μ.prod ν s = 0 :=",
+          "source_written_name": "measure_prod_null_of_ae_null",
+          "lexical_name": "MeasureTheory.Measure.measure_prod_null_of_ae_null",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.Measure.measure_prod_null",
+          "line_start": 399,
+          "line_end": 400,
+          "source_header": "theorem measure_prod_null {s : Set (α × β)} (hs : MeasurableSet s) :\n    μ.prod ν s = 0 ↔ (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 :=",
+          "source_written_name": "measure_prod_null",
+          "lexical_name": "MeasureTheory.Measure.measure_prod_null",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_FTC",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
+      "scope": "FTC and scalar integral identities.",
+      "imports": [
+        "public import Mathlib.Analysis.Calculus.Deriv.Comp",
+        "public import Mathlib.Analysis.Calculus.FDeriv.Measurable",
+        "public import Mathlib.MeasureTheory.Integral.Bochner.FundThmCalculus",
+        "public import Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory",
+        "public import Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "public import Mathlib.Analysis.Calculus.TangentCone.Prod"
+      ],
+      "headers": [
+        {
+          "name": "intervalIntegral.integral_hasDerivAt",
+          "status": "SOURCE_HEADER_NOT_LOCATED",
+          "candidates": []
+        },
+        {
+          "name": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+          "line_start": 1148,
+          "line_end": 1149,
+          "source_header": "theorem integral_eq_sub_of_hasDerivAt (hderiv : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)\n    (hint : IntervalIntegrable f' volume a b) : ∫ y in a..b, f' y = f b - f a :=",
+          "source_written_name": "integral_eq_sub_of_hasDerivAt",
+          "lexical_name": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ],
+      "ftcAlternatives": [
+        "theorem integral_hasDerivAt_of_tendsto_ae_right (hf : IntervalIntegrable f volume a b)",
+        "theorem integral_hasDerivAt_right (hf : IntervalIntegrable f volume a b)",
+        "theorem integral_hasDerivAt_of_tendsto_ae_left (hf : IntervalIntegrable f volume a b)",
+        "theorem integral_hasDerivAt_left (hf : IntervalIntegrable f volume a b)"
+      ]
+    },
+    {
+      "id": "ML_EXP",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean",
+      "scope": "Exponential chain rule.",
+      "imports": [
+        "public import Mathlib.Analysis.Calculus.ContDiff.RCLike",
+        "public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+        "public import Mathlib.Analysis.Complex.RealDeriv",
+        "public import Mathlib.Analysis.SpecialFunctions.Exp",
+        "public import Mathlib.Analysis.SpecialFunctions.Exponential"
+      ],
+      "headers": [
+        {
+          "name": "Real.hasDerivAt_exp",
+          "line_start": 267,
+          "line_end": 267,
+          "source_header": "theorem hasDerivAt_exp (x : ℝ) : HasDerivAt exp (exp x) x :=",
+          "source_written_name": "hasDerivAt_exp",
+          "lexical_name": "Real.hasDerivAt_exp",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "FK_FINITE",
+      "family": "FK",
+      "repository": "randogelist/ISING_CRITICALITY",
+      "source_ref": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
+      "path": "IsingCriticality/FinitePartition.lean",
+      "scope": "Finite FK algebra, not physical infinite-volume identification.",
+      "imports": [
+        "import Mathlib.Algebra.Polynomial.Eval.Defs",
+        "import Mathlib.Analysis.SpecialFunctions.Exp",
+        "import Mathlib.Data.Fintype.Pi",
+        "import Mathlib.Tactic.FieldSimp",
+        "import Mathlib.Tactic.Linarith",
+        "import Mathlib.Tactic.Ring"
+      ],
+      "headers": [
+        {
+          "name": "IsingCriticality.probabilityOfActivity_strictMonoOn",
+          "line_start": 36,
+          "line_end": 37,
+          "source_header": "theorem probabilityOfActivity_strictMonoOn :\n    StrictMonoOn probabilityOfActivity (Set.Ici (0 : ℝ)) :=",
+          "source_written_name": "probabilityOfActivity_strictMonoOn",
+          "lexical_name": "IsingCriticality.probabilityOfActivity_strictMonoOn",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "IsingCriticality.pottsPartition_pos",
+          "line_start": 102,
+          "line_end": 104,
+          "source_header": "theorem pottsPartition_pos (edges : Finset (V × V))\n    {q : ℕ} (hq : 0 < q) {v : ℝ} (hv : 0 ≤ v) :\n    0 < pottsPartition edges q v :=",
+          "source_written_name": "pottsPartition_pos",
+          "lexical_name": "IsingCriticality.pottsPartition_pos",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "IsingCriticality.restrictedPartition_pos",
+          "line_start": 178,
+          "line_end": 180,
+          "source_header": "theorem restrictedPartition_pos (edges : Finset (V × V)) {q : ℕ}\n    (states : Finset (V → Fin q)) (hs : states.Nonempty) {v : ℝ} (hv : 0 ≤ v) :\n    0 < restrictedPartition edges states v :=",
+          "source_written_name": "restrictedPartition_pos",
+          "lexical_name": "IsingCriticality.restrictedPartition_pos",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "FK_LIMIT",
+      "family": "FK",
+      "repository": "randogelist/ISING_CRITICALITY",
+      "source_ref": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
+      "path": "IsingCriticality/Identification.lean",
+      "scope": "Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.",
+      "imports": [
+        "import IsingCriticality.FinitePartition",
+        "import Mathlib.Analysis.SpecificLimits.Basic",
+        "import Mathlib.Topology.Order.IntermediateValue",
+        "import Mathlib.Tactic.Linarith",
+        "import Mathlib.Tactic.Positivity",
+        "import Mathlib.Tactic.NormNum"
+      ],
+      "headers": [
+        {
+          "name": "IsingCriticality.finiteRoot_exists",
+          "line_start": 105,
+          "line_end": 107,
+          "source_header": "theorem finiteRoot_exists (f : ℝ → ℝ) (n : ℕ)\n    (hcont : ContinuousOn f (Set.Icc 0 1)) (hzero : f 0 = 0) (hone : f 1 = 1) :\n    ∃ r ∈ Set.Icc (0 : ℝ) 1, f r = rootLevel n :=",
+          "source_written_name": "finiteRoot_exists",
+          "lexical_name": "IsingCriticality.finiteRoot_exists",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "IsingCriticality.finiteRoots_tendsto_pcInf",
+          "line_start": 183,
+          "line_end": 194,
+          "source_header": "theorem finiteRoots_tendsto_pcInf\n    (W : ℕ → ℝ → ℝ) (theta : ℝ → ℝ) (r : ℕ → ℝ)\n    (htmono : MonotoneOn theta (Set.Icc 0 1))\n    (hne : {p : ℝ | p ∈ Set.Icc 0 1 ∧ 0 < theta p}.Nonempty)\n    (hpc0 : 0 < pcInf theta) (hpc1 : pcInf theta < 1)\n    (hr : ∀ n, r n ∈ Set.Icc 0 1)\n    (hmono : ∀ n, MonotoneOn (W n) (Set.Icc 0 1))\n    (hroot : ∀ n, W n (r n) = rootLevel n)\n    (hsub : ∀ p : ℝ, 0 < p → p < pcInf theta → ∃ K : ℝ,\n      ∀ᶠ n in atTop, W n p ≤ K / ((n : ℝ) + 2) ^ 2)\n    (hfinite : ∀ n p, p ∈ Set.Icc 0 1 → theta p ≤ W n p) :\n    Tendsto r atTop (𝓝 (pcInf theta)) :=",
+          "source_written_name": "finiteRoots_tendsto_pcInf",
+          "lexical_name": "IsingCriticality.finiteRoots_tendsto_pcInf",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "IsingCriticality.canonicalWiredRoots_tendsto",
+          "line_start": 303,
+          "line_end": 311,
+          "source_header": "theorem canonicalWiredRoots_tendsto (d q : ℕ)\n    (hcont : ∀ n : ℕ, ContinuousOn (wiredObservable d (n + 1) q) (Set.Icc 0 1))\n    (hzero : ∀ n : ℕ, wiredObservable d (n + 1) q 0 = 0)\n    (hone : ∀ n : ℕ, wiredObservable d (n + 1) q 1 = 1)\n    (hstrict : ∀ n : ℕ, StrictMonoOn (wiredObservable d (n + 1) q) (Set.Icc 0 1))\n    (hpc0 : 0 < wiredCriticalPoint d q) (hpc1 : wiredCriticalPoint d q < 1)\n    (hsub : ∀ p : ℝ, 0 < p → p < wiredCriticalPoint d q → ∃ K : ℝ,\n      ∀ᶠ n in atTop, wiredObservable d (n + 1) q p ≤ K / ((n : ℝ) + 2) ^ 2) :\n    Tendsto (canonicalWiredRoot d q) atTop (𝓝 (wiredCriticalPoint d q)) :=",
+          "source_written_name": "canonicalWiredRoots_tendsto",
+          "lexical_name": "IsingCriticality.canonicalWiredRoots_tendsto",
           "qualification": "STATIC_NAME_MATCH",
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
