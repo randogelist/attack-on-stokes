@@ -20399,27 +20399,31 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "cutout_signal": "!=!",
-      "direct_missing_non_mathlib_imports": [
-        "AngularMaster.ZeroGeometry"
-      ],
-      "transitive_missing_non_mathlib_imports": [
-        "AngularMaster.ZeroGeometry"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean",
         "module": "AngularMaster.QQRHGeometry",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
         {
           "module": "AngularMaster.ZeroGeometry",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/ZeroGeometry.lean",
+            "module": "AngularMaster.ZeroGeometry",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
       ]
     },
@@ -20487,22 +20491,203 @@
           "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
         }
       ]
+    },
+    {
+      "source_repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
+      "source_revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
+      "source_path": "QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/ZeroGeometry.lean",
+      "local_path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/ZeroGeometry.lean",
+      "module": "AngularMaster.ZeroGeometry",
+      "source_root": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0",
+      "equal_source_aliases": [],
+      "imports": [
+        "AWPIRH.ThetaEntire"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 29,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "8237469c438413e5844eef044b06e3aecf85d500",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/ZeroGeometry.lean",
+        "module": "AngularMaster.ZeroGeometry",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AWPIRH.ThetaEntire",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/ThetaEntire.lean",
+            "module": "AWPIRH.ThetaEntire",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
+      "source_revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
+      "source_path": "QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/ThetaEntire.lean",
+      "local_path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/ThetaEntire.lean",
+      "module": "AWPIRH.ThetaEntire",
+      "source_root": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0",
+      "equal_source_aliases": [],
+      "imports": [
+        "AWPIRH.XiCore"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 29,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "8237469c438413e5844eef044b06e3aecf85d500",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/ThetaEntire.lean",
+        "module": "AWPIRH.ThetaEntire",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AWPIRH.XiCore",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/XiCore.lean",
+            "module": "AWPIRH.XiCore",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
+      "source_revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
+      "source_path": "QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/XiCore.lean",
+      "local_path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/XiCore.lean",
+      "module": "AWPIRH.XiCore",
+      "source_root": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.Analysis.Complex.SqrtDeriv",
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 29,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "8237469c438413e5844eef044b06e3aecf85d500",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/XiCore.lean",
+        "module": "AWPIRH.XiCore",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.NumberTheory.LSeries.Nonvanishing",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.SqrtDeriv",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.RemovableSingularity",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.FunProp",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.FieldSimp",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Ring",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     }
   ],
   "summary": {
-    "source_files": 310,
+    "source_files": 313,
     "historical_t3_source_modules_extracted": 30,
     "historical_t3_source_module_family_total": 30,
     "source_text_equal_aliases": 2,
-    "static_closed_relative_to_mathlib": 259,
-    "pending_dependency_closure": 51,
+    "static_closed_relative_to_mathlib": 263,
+    "pending_dependency_closure": 50,
     "new_lean_verified": 0,
-    "readback_equal_files": 310,
+    "readback_equal_files": 313,
     "redirected_json_records": 520,
     "redirected_markdown_links": 646,
     "additional_t3_support_modules_extracted": 223,
     "root_current_missing_import_frontier_count": 0,
-    "native_direct_import_links": 556,
+    "native_direct_import_links": 559,
     "root_inventory_modules": 248,
     "root_inventory_extracted": 248,
     "root_inventory_remaining": 0,
@@ -21292,6 +21477,40 @@
       },
       "new_lean_verified": 0,
       "submodule_manifest": "LeanCutout/METHBOKE_SUBMODULES.json"
+    },
+    {
+      "batch": 29,
+      "label": "QQRH geometry exact revision dependency root assembly",
+      "source_revisions": [
+        "ae2d1401c94fa8d4c3c2d178d8a2965df0010718"
+      ],
+      "source_file_count": 3,
+      "scope": "Complete the non-Mathlib transitive import closure of the two indexed QQRH modules. All three added files full-text readback matched. Eight XiCore Mathlib import paths located at the existing consumer Mathlib pin. No change to proof statements, dependency pin, or active build.",
+      "extraction_commit": "8237469c438413e5844eef044b06e3aecf85d500",
+      "readback_commit": "8237469c438413e5844eef044b06e3aecf85d500",
+      "cutout_signal": "!=!",
+      "revision_import_frontiers": [
+        {
+          "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
+          "revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
+          "source_root": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0",
+          "scope": "Complete transitive project-module import closure for the two indexed source modules at this exact revision, relative to pinned Mathlib. Not an upstream whole-project build.",
+          "extracted_modules": 5,
+          "static_closed_modules": 5,
+          "missing_direct_non_mathlib_imports": []
+        }
+      ],
+      "pinned_mathlib_direct_module_paths_located": [
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.Analysis.Complex.SqrtDeriv",
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "new_lean_verified": 0
     }
   ],
   "limits": [
@@ -21804,12 +22023,10 @@
       "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
       "revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
       "source_root": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0",
-      "scope": "Indexed source slice at exact revision; not a full upstream dependency inventory. No cross-revision import equivalence assumed.",
-      "extracted_modules": 2,
-      "static_closed_modules": 1,
-      "missing_direct_non_mathlib_imports": [
-        "AngularMaster.ZeroGeometry"
-      ]
+      "scope": "Complete transitive project-module import closure for the two indexed source modules at this exact revision, relative to pinned Mathlib. Not an upstream whole-project build.",
+      "extracted_modules": 5,
+      "static_closed_modules": 5,
+      "missing_direct_non_mathlib_imports": []
     }
   ],
   "submodule_manifest": "LeanCutout/METHBOKE_SUBMODULES.json",

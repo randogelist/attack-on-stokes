@@ -1068,7 +1068,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean",
         "module": "AngularMaster.QQRHGeometry",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       }
     },

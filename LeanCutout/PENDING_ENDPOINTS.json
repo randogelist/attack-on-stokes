@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+  "snapshot_consumer_commit": "8237469c438413e5844eef044b06e3aecf85d500",
   "signal": "!=!",
   "signal_policy": "!=! applies to copied source with exact text readback and native reference, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. Storage scopes are recorded separately. No proof verification implied.",
   "source_registers": [
@@ -22,8 +22,8 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 310,
-    "new_cutout_source_files_this_round": 0,
+    "cutout_source_files": 313,
+    "new_cutout_source_files_this_round": 3,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
@@ -3202,7 +3202,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean",
         "module": "AngularMaster.QQRHGeometry",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -3210,7 +3210,7 @@
         "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",

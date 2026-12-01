@@ -416,6 +416,18 @@ git submodule update --init -- LeanCutout/MethbokeFull LeanCutout/MethbokeHistor
 
 Initialize all snapshots only when needed: `git submodule update --init --recursive`. Never use `--remote` to resolve these exact pinned source references. The full snapshots remain independent; existing copied sources and prior evidence are not migrated or deleted. Gitlink and source-path readback passed, but an actual clone/checkout, dependency compatibility, and Lean compilation were not tested.
 
+## QQRH dependency-root closure — batch 29
+
+**`!=!` — 5/5 project modules in the two indexed QQRH roots are now statically import-closed relative to pinned Mathlib.**
+
+Added exact source at revision `ae2d1401c94fa8d4c3c2d178d8a2965df0010718`:
+
+- [`AngularMaster.ZeroGeometry`](QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/ZeroGeometry.lean)
+- [`AWPIRH.ThetaEntire`](QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/ThetaEntire.lean)
+- [`AWPIRH.XiCore`](QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AWPIRH/XiCore.lean)
+
+All three full source texts matched the exact source-stage commit on readback. The eight direct Mathlib modules imported by XiCore were located at the retained Mathlib pin. The prior 310-file and 259-closed counts describe batch 28; the current totals are **313 copied files, 263 statically closed and 50 pending**. Resolved indexed source identities remain 117/117; two source-recovery records remain open. No new Lean verification, proof promotion, or build integration.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

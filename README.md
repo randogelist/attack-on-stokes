@@ -370,7 +370,7 @@ The existing constructive and obstructive conjectures M7/M8 now have a common pr
 
 ## Native Lean cutout
 
-The [LeanCutout source workspace](LeanCutout/README.md) stores actual indexed Lean modules at revision-isolated native paths. Batches 1–8 extract all 30 original periodic Ehrenfest modules and 62 support modules (92 source files); `!=!` marks readback-matched native source with registered reference, not verification. The [manifest](LeanCutout/MANIFEST.json) preserves exact provenance. The [dependency-first root import plan](LeanCutout/EHRENFEST_T3_IMPORT_PLAN.json) tracks 87 of 248 root-closure modules extracted, with 161 remaining. Missing imports and verification remain separate gates. The active build and Netcup request are unchanged.
+The [LeanCutout source workspace](LeanCutout/README.md) contains **313** directly copied, exact-readback-matched Lean files (263 statically import-closed relative to pinned Mathlib), plus **12** pinned full Methboke submodules. All **117/117 resolved indexed source identities** have native references; two unresolved source-recovery records remain. The original periodic Ehrenfest root closure is **248/248** project modules; its total source slice including auxiliary modules is **253/253**. The two indexed QQRH roots now have their complete **5/5** project-module import closure. `!=!` denotes exact native source availability, not Lean verification. See the [manifest](LeanCutout/MANIFEST.json), [pending register](LeanCutout/PENDING_ENDPOINTS.md) and [root import plan](LeanCutout/EHRENFEST_T3_IMPORT_PLAN.json). Active build and Netcup request remain unchanged.
 
 ---
 
