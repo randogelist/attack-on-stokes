@@ -240,7 +240,7 @@
         "GGH_O"
       ],
       "coverage_problem_count": 1,
-      "principal_measure_endpoint": "M5_GGH_NULL_FRONTIER_MEASURE",
+      "principal_measure_endpoint": "M6.6_GGH_FINITE_SECTION_NULL_FRONTIER",
       "terminal_conjectures": [
         {
           "index": "M7",
@@ -253,7 +253,11 @@
           "status": "OPEN"
         }
       ],
-      "shared_conjectural_branch_support": "EH_GGH_EHRENFEST_OBSTRUCTION"
+      "shared_conjectural_branch_support": [
+        "DU_GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY",
+        "EH_GGH_EHRENFEST_OBSTRUCTION"
+      ],
+      "principal_density_endpoint": "M6_GGH_SMOOTH_HILBERT_DENSITY"
     },
     "orthogonal_cut_extension": {
       "status": "MODULE_COMPILE_PASS_NOT_SEPARATELY_AXIOM_AUDITED",
@@ -307,16 +311,16 @@
         },
         {
           "index": "M2",
-          "name": "GGH_REPRESENTATIONAL_FIDELITY",
+          "name": "GGH_SMOOTH_READOUT_FIDELITY",
           "kind": "STRUCTURAL_THEOREM",
           "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN",
           "terminal": false
         },
         {
           "index": "M3",
-          "name": "GGH_LOCAL_FRECHET_LIE",
+          "name": "GGH_REGULARITY_READOUT",
           "kind": "STRUCTURAL_THEOREM",
-          "status": "B_TIER_DERIVATION_NATIVE_COMPATIBILITY_OPEN",
+          "status": "ABSTRACT_SOUNDNESS_WORK_PASS_NATIVE_APPLICATION_OPEN",
           "terminal": false
         },
         {
@@ -328,16 +332,16 @@
         },
         {
           "index": "M5",
-          "name": "GGH_NULL_FRONTIER_MEASURE",
+          "name": "GGH_LOCAL_FRECHET_LIE",
           "kind": "STRUCTURAL_THEOREM",
-          "status": "ABSTRACT_MEASURE_A_TIERABLE_CANDIDATE_NATIVE_APPLICATION_OPEN",
+          "status": "B_TIER_DERIVATION_NATIVE_COMPATIBILITY_OPEN",
           "terminal": false
         },
         {
           "index": "M6",
-          "name": "GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY",
+          "name": "GGH_SMOOTH_HILBERT_DENSITY",
           "kind": "STRUCTURAL_THEOREM",
-          "status": "B_TIER_LOGICAL_EQUIVALENCE_NATIVE_APPLICATION_OPEN",
+          "status": "B_TIER_DENSITY_AND_MEASURE_DERIVATION_NATIVE_CALIBRATION_OPEN",
           "terminal": false
         },
         {
@@ -356,9 +360,9 @@
         }
       ],
       "main_edge_count": 8,
-      "subedge_count": 18,
+      "subedge_count": 22,
       "common_tree_coverage_conjecture_required": false,
-      "primary_measure": "M5_GGH_NULL_FRONTIER_MEASURE",
+      "primary_measure": "M6.6_GGH_FINITE_SECTION_NULL_FRONTIER",
       "measure_scope": "ACCESSIBLE_RADIAL_INTERVAL_ENDPOINTS_ONLY",
       "measure_abstract_status": "A_TIERABLE_MATHEMATICAL_CANDIDATE_EXACT_FORMAL_INTERFACES_PENDING",
       "coverage_problem_count": 1,
@@ -390,37 +394,69 @@
       "terminal_conjecture_count": 2,
       "constructive_index": "M7",
       "obstructive_index": "M8",
-      "shared_branch_support": "EH_GGH_EHRENFEST_OBSTRUCTION",
-      "shared_branch_support_subedge_count": 5,
-      "total_indexed_subedge_count": 23,
+      "shared_branch_support": [
+        "DU_GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY",
+        "EH_GGH_EHRENFEST_OBSTRUCTION"
+      ],
+      "shared_branch_support_subedge_count": 8,
+      "total_indexed_subedge_count": 30,
       "index_migration": {
-        "from_schema": "ggh-main-frontier-v2",
-        "from_commit": "671fd4752d0a493271bb66de2a3266078eebd189",
+        "from_schema": "ggh-main-frontier-v3",
+        "from_commit": "e9764ecdb88087a650c666782c1c6dbf47d0177c",
         "previous_public_indices": {
           "M1": "M1",
           "M2": "M2",
-          "M3": "M3",
+          "M3": "M5",
           "M4": "M4",
-          "M5": "EH",
-          "M6": "M5",
-          "M7": "M6",
-          "M8": "M7",
-          "M9": "M8",
-          "M5.1": "EH01",
-          "M5.2": "EH02",
-          "M5.3": "EH03",
-          "M5.4": "EH04",
-          "M7.3": "EH05",
-          "M6.1": "M5.1",
-          "M6.2": "M5.2",
-          "M6.3": "M5.3",
-          "M6.4": "M5.4",
-          "M7.1": "M6.1",
-          "M7.2": "M6.2",
-          "M7.4": "M6.3"
+          "M5": "M6",
+          "M6": "DU",
+          "M7": "M7",
+          "M8": "M8",
+          "M2.1": "M2.2",
+          "M2.2": "M2.3",
+          "M3.1": "M5.1",
+          "M3.2": "M5.2",
+          "M3.3": "M5.3",
+          "M5.1": "M6.4",
+          "M5.2": "M6.5",
+          "M5.3": "M6.6",
+          "M5.4": "M6.7",
+          "M6.1": "DU01",
+          "M6.2": "DU02",
+          "M6.3": "DU03"
+        },
+        "previous_migration": {
+          "from_schema": "ggh-main-frontier-v2",
+          "from_commit": "671fd4752d0a493271bb66de2a3266078eebd189",
+          "previous_public_indices": {
+            "M1": "M1",
+            "M2": "M2",
+            "M3": "M3",
+            "M4": "M4",
+            "M5": "EH",
+            "M6": "M5",
+            "M7": "M6",
+            "M8": "M7",
+            "M9": "M8",
+            "M5.1": "EH01",
+            "M5.2": "EH02",
+            "M5.3": "EH03",
+            "M5.4": "EH04",
+            "M7.3": "EH05",
+            "M6.1": "M5.1",
+            "M6.2": "M5.2",
+            "M6.3": "M5.3",
+            "M6.4": "M5.4",
+            "M7.1": "M6.1",
+            "M7.2": "M6.2",
+            "M7.4": "M6.3"
+          },
+          "implementation_indices_unchanged": true
         },
         "implementation_indices_unchanged": true
-      }
+      },
+      "density_endpoint": "M6_GGH_SMOOTH_HILBERT_DENSITY",
+      "density_scope": "DENSE_SMOOTH_CORES_AND_RELATIVE_ADMITTED_DOMAIN; AMBIENT_REGULARITY_DENSITY_OPEN"
     }
   },
   "supporting_bridge": {

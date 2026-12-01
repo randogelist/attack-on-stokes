@@ -212,15 +212,21 @@ Acal=A_G+[S_G,P_psi] give q_W'=<psi,[W,Acal]psi>.
 The exact response derivation and necessary infinite oriented flux
 are shared branch support EH. AB63 is the equivalent open constructive
 Ehrenfest/Osgood domination condition; AB64 is the conditional closure.
+DU supplies complementary-outcome logic.
 
-MAIN FRONTIER v1.2.0 (2026-12-01), superseding public v1.1.0 numbering:
-M1--M4 unchanged. Former M5 Ehrenfest theorem moves to shared branch
-support EH (EH01--EH05, including the former M7.3 branch equivalence).
-Former M6 null-frontier measure is now M5, independent of EH/AB63.
-Former M7 logical duality is now M6. The common tree is M1--M6.
-The final two Main entries are M7 GGH_C and M8 GGH_O, complementary
-open conjectures with shared EH support; one coverage problem.
-Exact Ehrenfest identities remain theorem candidates, not conjectures.
-See MAIN_FRONTIER.txt/JSON for the current ordering and migration map.
-Implementation M01--M07, AB01--AB64, project goal and source-bound
-evidence remain unchanged. No new proof execution or promotion.
+MAIN FRONTIER v1.3.0 (2026-12-01), current public ordering:
+M1 surjection S -> GGH smooth-readout quotient.
+M2 reverse smooth-data readout and exact fidelity.
+M3 guaranteed ordinary NSE regularity readout.
+M4 complete ambient Hilbert structure.
+M5 local Frechet Lie algebra.
+M6 compatible smooth-core/tangent/admitted-domain density, including
+the independent finite-dimensional null accessible-frontier measure.
+M7 GGH_C constructive exact-datum coverage conjecture (OPEN).
+M8 GGH_O Ehrenfest obstruction conjecture (OPEN).
+The common tree is M1--M6; DU/EH are shared terminal theorem support.
+M6 does not claim regular data dense in the entire ambient S, or
+that the entire nonadmitted remainder is null. The stronger coverage
+problem remains unresolved. Migration from v1.2.0 is in
+MAIN_FRONTIER.json. No original implementation index, macro goal,
+compiled source, or proof evidence has been renamed or promoted.

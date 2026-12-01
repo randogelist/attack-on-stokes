@@ -12,7 +12,7 @@ The representative readout is surjective onto the ordinary NSE regularity domain
 
 The original [native GGH target](GGH_ENDPOINT.txt), its exact proposition in [GGH.lean](GGH.lean), and Candidate 1 remain supporting mathematical infrastructure. The frozen seven Main edges M01–M07, critical admission register, and existing Lean source are retained unchanged. A representation proof must not use universal native regularity as an unstated premise.
 
-## Main frontier — common theorem and two complementary outcomes
+## Main frontier — representation, structure, density and two conjectures
 
 The [main frontier theorem register](endpoints/MAIN_FRONTIER.txt) and
 [machine-readable M1–M8 index](endpoints/MAIN_FRONTIER.json) define the
@@ -21,50 +21,54 @@ public package. **M1–M6 form the independent common theorem tree.**
 | Main | Statement | Role |
 | --- | --- | --- |
 | M1 | `GGH_SURJECTIVE_REPRESENTATION` | Common theorem target |
-| M2 | `GGH_REPRESENTATIONAL_FIDELITY` | Common theorem target |
-| M3 | `GGH_LOCAL_FRECHET_LIE` | Common theorem target |
+| M2 | `GGH_SMOOTH_READOUT_FIDELITY` | Common theorem target |
+| M3 | `GGH_REGULARITY_READOUT` | Common theorem target |
 | M4 | `GGH_GLOBAL_HILBERT` | Common theorem target |
-| M5 | `GGH_NULL_FRONTIER_MEASURE` | Common theorem target |
-| M6 | `GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY` | Common theorem target |
+| M5 | `GGH_LOCAL_FRECHET_LIE` | Common theorem target |
+| M6 | `GGH_SMOOTH_HILBERT_DENSITY` | Common theorem target |
 | **M7** | `GGH_C` | Constructive conjecture — open |
-| **M8** | `GGH_O` | Obstructive conjecture — open |
+| **M8** | `GGH_O` | Ehrenfest obstruction conjecture — open |
 
 ```text
-C_INF_SIGMA_0 --> GGH quotient --> exact admitted NSE readout
-        M1-M4: representation, fidelity, local Lie, ambient Hilbert
-        M5: nullity of accessible radial endpoints in every finite linear section
-        M6: constructive-obstructive duality
+M1  C_INF_SIGMA_0 --> GGH smooth-readout quotient (surjective)
+M2  GGH smooth-readout quotient --> C_INF_SIGMA_0 (faithful on admission)
+M3  GGH exact admitted readout --> ordinary NSE regularity
+M4  GGH ambient space: complete Hilbert geometry
+M5  GGH smooth tangent fibres: local Frechet Lie structure
+M6  GGH / C_INF_SIGMA_0: compatible density and null accessible frontier
                     |
-          Shared branch support EH
-          Exact Ehrenfest/commutator and Osgood identities
+          Shared DU/EH theorem support
                     |
           +---------+---------+
           |                   |
        M7: GGH_C           M8: GGH_O
-   Full exact admission   Nonempty accessible obstruction
-   Finite flux via AB63   Infinite oriented Ehrenfest flux (necessary)
+   Full exact admission   Actual Ehrenfest obstruction
 ```
 
-The Ehrenfest obstruction theorem has moved into shared terminal-branch
-support EH01–EH05. Its identities remain theorem candidates, not additional
-conjectures. The independent M5 measure theorem and M6 logical duality
-do not require EH or AB63. The two terminal conjectures are complementary
-under the native hypotheses (one coverage problem).
-
-M5 is mathematically A-Tierable at the abstract measure-theoretic level
-after formal interface preparation; its native application remains under
-construction. Nullity of accessible endpoints does not imply nullity of
-the entire nonadmitted remainder or density of admitted data.
+M6 specifies density of the smooth initial/reference cores in the
+compatible Hilbert spaces, density of the smooth Lie tangent directions
+in their closed Hilbert tangent fibres, and density of smooth admitted
+data relative to the open critical admitted domain. It retains the
+independent null-frontier measure theorem in every finite-dimensional
+linear section. These statements do **not** establish density of
+regular data in the entire ambient smooth phase space or nullity
+of its whole nonadmitted remainder.
 
 The total representation may retract nonadmitted inputs to regular
-outputs; exact-datum fidelity is guaranteed only on the admitted domain.
-Global Hilbert refers to the complete ambient space at fixed horizon.
-Use fixed target QFB time wherever an independent matching tail applies;
-otherwise use all finite horizons. The public index migration is recorded
-in MAIN_FRONTIER.json. Original implementation M01–M07, AB01–AB64,
-the project goal, and source-bound evidence remain unchanged: 44 designated
-audits and 26 additional compiled declarations, not new certification
-of the Main tree or EH.
+outputs; exact-datum fidelity is guaranteed only on the admitted
+domain. The smooth-readout quotient is not the whole ambient Hilbert
+space. M7 asks for full exact fidelity, not merely the M1 surjection.
+M8 asks for an actual accessible obstruction necessarily carrying
+infinite oriented Ehrenfest flux. DU and EH are shared theorem support,
+not premises of the independent tree. The two open outcomes are
+logical complements under native calibration. AB63 is the constructive
+Ehrenfest/Osgood estimate. Use fixed target QFB time only with a
+matching independent tail; otherwise use all finite horizons.
+
+The public index migration is recorded in MAIN_FRONTIER.json.
+The original implementation M01–M07, AB01–AB64, project goal and
+source-bound evidence remain unchanged: 44 designated audits and
+26 additional compiled declarations, not new certification of this tree.
 
 ## Supporting conditional spine
 

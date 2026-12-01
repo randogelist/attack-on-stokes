@@ -1,102 +1,92 @@
-ATTACK ON STOKES | GGH MAIN FRONTIER | v1.2.0
+ATTACK ON STOKES | GGH MAIN FRONTIER | v1.3.0
 Date: 2026-12-01
 Tier: B-Tier theorem architecture
 Branch: main
 Macro goal: GGH_REGULAR_REPRESENTATION (unchanged)
 Common main endpoint: GGH_MAIN (proposed; no new Lean declaration)
 Ordered public Main entries: M1, M2, M3, M4, M5, M6, M7, M8.
-Common theorem edges: M1--M6. Terminal conjectures: M7 and M8.
-EH: shared Ehrenfest theorem support for the terminal branches, not a Main edge.
-Original M01--M07 implementation/module indices, R/E/P indices and
-AB01--AB64/AC01--AC07 dependency indices are retained exactly.
-One open coverage problem, two complementary conjectural outcomes:
-M7 GGH_C (constructive) and M8 GGH_O (obstructive).
-AB63 is the quantitative Ehrenfest/Osgood formulation of GGH_C.
-The common theorem does not require either conjectural outcome.
+Common theorem: M1--M6. Terminal conjectures: M7 GGH_C and M8 GGH_O.
+DU and EH are shared terminal-branch theorem support, not additional Main edges.
+Original implementation M01--M07, AB01--AB64/AC01--AC07, R/E/P
+indices and source-bound evidence are retained.
 
 1. SCOPE AND MAIN STORY
 
 For each fixed native context (n, Omega, nu, T), n>=2, nu,T>0,
-let S be C_INF_SIGMA_0 on T^n or smooth finite-energy H^infty
-solenoidal data on R^n. Use the independent two-dimensional adapter
-where appropriate. D_T is the actual ordinary unforced NSE regular
-data domain through the fixed finite horizon T. Native regularity,
-trace, uniqueness, smooth dependence, openness and bounded-layer
-closure must all be established in the stated scope.
+let S=C_INF_SIGMA_0 on the torus, or the smooth finite-energy
+solenoidal H^infty data space on R^n. Let H_c be the calibrated
+critical data Hilbert space with dense smooth core S. Let X_T
+be the complete Stokes graph Hilbert space. Define D_T^c as
+the actual critical admitted regularity domain through T and
+D_T=D_T^infty=D_T^c intersect S. These are native domains with
+actual exact ordinary NSE witnesses, not arbitrary graph vectors.
+Their openness and the native trace/readout/solution correspondence
+must be established by the analytic construction.
 
-Let W_T^infty be the admitted GGH representatives with smooth
-readout, and let Qrep_T=W_T^infty/~ where ~ is equality of readout.
-The proposed story is:
-  S -- Gamma_T (surjective) --> Qrep_T -- pi_bar (bijective) --> D_T
-  with pi_bar(Gamma_T(a))=a exactly on D_T.
-This is a regular-output representation even if D_T is proper.
-The raw representative readout can be noninjective. There is no
-surjectivity from smooth data onto arbitrary rough Hilbert paths.
-The exact regular solution map U_T is defined only on D_T, not on
-nonadmitted data; it is distinct from the total fallback Gamma_T.
+Let W_T^infty denote admitted representatives with smooth readout.
+Let Qrep_T=W_T^infty/~, with equality of readout as the equivalence.
+The term GGH has two distinct compatible levels:
+  GGH_rep^infty = Qrep_T (admitted smooth-readout representation);
+  GGH_H = X_T (complete ambient trajectory Hilbert space).
+The regular solution manifold is a nonlinear subset of X_T and
+need not be a Hilbert vector space. The raw witness readout can
+be noninjective. Smooth data are not claimed to surject onto all
+rough vectors of X_T.
 
-  M1 surjective representation
-  M2 exact-on-admission fidelity
-  M3 locally inherited Frechet Lie tangent algebra
-  M4 global ambient Hilbert structure and native continuation
-  M5 measure-null accessible frontier theorem
-  M6 constructive-obstructive duality
-  M7 GGH_C -- constructive conjecture (OPEN)
-  M8 GGH_O -- obstructive conjecture (OPEN)
-The EH Ehrenfest theorem and five EH subedges support M7/M8 only.
+Main order:
+  M1  C_INF_SIGMA_0 -> GGH_rep^infty, surjectively.
+  M2  GGH_rep^infty -> C_INF_SIGMA_0, by smooth initial readout,
+      faithfully on admitted data.
+  M3  GGH_rep^infty -> actual ordinary NSE regularity at that readout.
+  M4  GGH_H has a complete global Hilbert structure at fixed T.
+  M5  GGH inherits the smooth Frechet Lie algebra locally.
+  M6  GGH and C_INF_SIGMA_0 have compatible density relations;
+      includes the independent null-frontier measure theorem.
+  M7  GGH_C: constructive exact-data admission conjecture (OPEN).
+  M8  GGH_O: Ehrenfest obstruction conjecture (OPEN).
 
-The common theorem GGH_MAIN is the conjunction of these six
-structural statements for the calibrated contexts, not full coverage.
-The public story order is not the import dependency order: M4 supplies
-native prerequisites of M1--M3, M5 and M6. Build M4 first where needed.
-The exact subedges and dependencies are indexed in MAIN_FRONTIER.json.
-No new independent conjecture is added for density or injectivity.
+M1--M6 is the common structural theorem, independent of the two
+conjectural outcomes. M7 and M8 are alternative terminal branches.
+The abstract readout is constructed on already regular data; a
+total surjection may use a fallback regular seed. Universal exact
+readout is NOT assumed in M1. The technical construction order
+is M4 -> M3 -> M1 -> M2 -> M5 -> M6. Low-level smooth density
+lemmas are supplied in M4; M6 assembles the actual density statements.
+The public order expresses the mathematical story rather than a
+strict import order.
 
 2. M1 -- GGH_SURJECTIVE_REPRESENTATION
-Existing support: R01--R03, R08a/b, R12, AB07/08.
-Given native soundness and completeness for already regular smooth data,
-pi_bar:Qrep_T -> D_T is a bijection. Pick a0 in D_T (zero suffices);
-define P_T:S->D_T as identity on D_T and a0 on its complement.
-Then Gamma_T=pi_bar^{-1} o P_T is a total surjection. This is
-a set-theoretic construction; it makes no algorithmic, continuity,
-or exact-datum claim outside D_T. A native effective selection, if
-required, must be separately constructed, not assumed by this map.
+For the smooth-readout GGH representative quotient Qrep_T=W_T^infty/~, with soundness (M3) and representation completeness on the already regular smooth domain D_T^infty, the induced readout pi_bar:Qrep_T -> D_T^infty is bijective. With a fixed regular seed, construct the total retraction P_T:S->D_T^infty; Gamma_T=pi_bar^{-1} o P_T is a total surjection S onto Qrep_T. This is not a surjection from S onto every rough vector in X_T, and is not exact-data coverage of the entire S.
+The quotient readout is onto D_T by reference completeness at
+already regular trajectories; injectivity follows from equality
+of readout. Define P_T(a)=a for a in D_T, otherwise the chosen
+regular seed a0 (zero suffices). Then Gamma_T=pi_bar^{-1} o P_T
+is onto Qrep_T. This is set-theoretic, not a certified algorithm
+for deciding regularity, not a native continuous selection on
+all S, and not a universal exact-datum solution map.
 
-3. M2 -- GGH_REPRESENTATIONAL_FIDELITY
-  pi_bar o Gamma_T=P_T,
-  pi_bar(Gamma_T(a))=a iff a in D_T.
-Gamma_T restricted to D_T is bijective onto Qrep_T.
-For a fixed regularity retraction P_T, idempotence and the collision
-P_T(P_T(a))=P_T(a) imply injectivity iff D_T=S, by the existing
-R10/R13 abstract work-pass theorems. Exact fidelity for all inputs is
-the constructive coverage branch, NOT a hypothesis of M1/M2.
-Artificial Cantor-null encoding is not the native smooth atlas and
-is not needed for this common theorem or its measure endpoint.
+3. M2 -- GGH_SMOOTH_READOUT_FIDELITY
+The smooth-readout quotient has an injective readout pi_bar:Qrep_T -> S, with image exactly D_T^infty. Gamma_T|D_T^infty and pi_bar viewed into D_T^infty are mutually inverse. For the total retraction map Gamma_T, pi_bar(Gamma_T(a))=a iff a in D_T^infty. The raw witness readout may be noninjective; the trace of an arbitrary ambient Hilbert trajectory is in H_c, not necessarily smooth. No total map from arbitrary rough trajectories to smooth data preserving their actual traces is asserted.
+Precisely:
+  pi_bar:Qrep_T -> S; image(pi_bar)=D_T;
+  pi_bar o Gamma_T=P_T;
+  pi_bar(Gamma_T(a))=a iff a in D_T;
+  Gamma_T|D_T = inverse of pi_bar:Qrep_T -> D_T.
+The reverse readout is on the smooth-readout quotient. Do not
+identify it with trace of every arbitrary X_T vector. Continuity
+or Frechet smoothness uses the compatible native trajectory atlas,
+not merely set-theoretic quotient bijectivity.
 
-4. M3 -- GGH_LOCAL_FRECHET_LIE
-S has its usual compatible Sobolev projective-limit topology and
-vector-field Lie bracket
-  [h,k]=(h dot grad)k-(k dot grad)h.
-For smooth solenoidal fields the bracket is solenoidal; periodic
-integration by parts gives zero mean. Sobolev multiplication on the
-smooth core gives continuity in the Frechet topology with derivative
-loss absorbed by higher seminorms; Jacobi follows from vector fields.
-
-Under native compatible smooth solution charts U_T, let
-  J_a=D U_T(a)=R_(u_a) E, trace J_a=Id, a in D_T.
-The tangent fibre g_a=J_a(S) is equipped with the transported
-Frechet topology and the bracket
-  [J_a h,J_a k]_a=J_a[h,k].
-The inverse is trace on the fibre. Jacobi, antisymmetry, continuity,
-and the adjoint representation are transported by this isomorphism.
-The positive weak Hilbert metric is
-  g_a(h,k)=<J_a h,J_a k>_(X_T).
-The manifold of regular smooth trajectories is charted by D_T.
-This does not make D_T a Lie algebra, imply closure under addition,
-or make the bracket a continuous operation on the full critical
-Hilbert completion. It is not the commutator of symmetric Q.
-The exact smooth atlas compatibility and trace/response lifts are
-native formal obligations; a set bijection alone is insufficient.
+4. M3 -- GGH_REGULARITY_READOUT
+For each calibrated native context, every admitted representative w certifies an actual ordinary unforced NSE trajectory u through the fixed horizon T, with initial datum pi(w). Restricting to smooth readouts gives classical smooth-data regularity in the required strong class. The quotient readout takes values in D_T^infty. For global regularity, use compatible finite-horizon representatives with the same datum or a certified prefix plus an independently established matching tail. An arbitrary vector of the ambient GGH Hilbert space, an uncalibrated graph hit, a modified solution, or the original input to a fallback retraction does not automatically solve NSE.
+R01 gives the abstract exact quadratic graph hit using the strict
+response gauge. AB13 supplies actual projected NSE, exact trace,
+strong readout, smoothing and uniqueness. AB14/15 give native
+all-horizons assembly. M3 is the guaranteed implication, not a
+claim that every a in S has an exact witness. In the 3D periodic
+QFB route use a matching independently justified tail and overlap
+to extend the certified prefix; do not assume any 3D formula in
+arbitrary dimensions.
 
 5. M4 -- GGH_GLOBAL_HILBERT
 Realize the complete real Hilbert graph space X_T via the actual
@@ -117,7 +107,82 @@ are supporting pieces, not the completed native PDE realization.
 Global Hilbert refers to the ambient trajectory space for each fixed T.
 The regular manifold and quotient need not be Hilbert vector spaces.
 
-6. M5 -- GGH_NULL_FRONTIER_MEASURE (PRINCIPAL INDEPENDENT THEOREM)
+Smooth core calibration (M4.5): in the actual Stokes initial/forcing
+coordinates approximate initial data by smooth solenoidal data and
+forcing by smooth time/spatial solenoidal forcing. The Stokes
+isometry transports this density to X_T. This is density of smooth
+reference paths, not a regularity theorem for arbitrary initial
+data. Heat lift E has isometric graph norm in calibrated coordinates
+and image a closed subspace. Trace E=Id.
+
+5. M5 -- GGH_LOCAL_FRECHET_LIE
+S has its usual compatible Sobolev projective-limit topology and
+vector-field Lie bracket
+  [h,k]=(h dot grad)k-(k dot grad)h.
+For smooth solenoidal fields the bracket is solenoidal; periodic
+integration by parts gives zero mean. Sobolev multiplication on the
+smooth core gives continuity in the Frechet topology with derivative
+loss absorbed by higher seminorms; Jacobi follows from vector fields.
+
+Under native compatible smooth solution charts U_T, let
+  J_a=D U_T(a)=R_(u_a) E, trace J_a=Id, a in D_T.
+On the smooth tangent fibre g_a=J_a(S), transport the Frechet topology
+and bracket
+  [J_a h,J_a k]_a=J_a[h,k].
+The inverse is trace on this fibre. Jacobi, antisymmetry, continuity,
+and the adjoint representation are transported by the isomorphism.
+The positive weak Hilbert metric is
+  g_a(h,k)=<J_a h,J_a k>_(X_T).
+The manifold of regular smooth trajectories is charted by D_T.
+This does not make D_T a Lie algebra, imply closure under addition,
+or make the bracket a continuous operation on the full critical
+Hilbert completion. It is not the commutator of symmetric Q.
+The exact smooth atlas compatibility and trace/response lifts are
+native formal obligations; a set bijection alone is insufficient.
+
+6. M6 -- GGH_SMOOTH_HILBERT_DENSITY
+The appropriate density relations, independent of AB63 and EH,
+are the following. They are theorem targets under native realization,
+not new formal verification.
+
+M6.1. Smooth reference/heat density:
+  closure_(X_T)(X_T^infty)=X_T,
+  closure_(X_T)(E(S))=E(H_c).
+X_T^infty is the dense smooth solenoidal reference-path core, not
+the solution manifold. The heat subspace is closed by the Stokes
+isometry. Do not claim that E(S) is dense in all X_T.
+
+M6.2. Tangent Hilbert density:
+At admitted a, extend J_a=R_u E continuously on H_c and set
+  T_a^c=J_a(H_c),  g_a=J_a(S).
+Then trace J_a=Id and continuity of trace imply
+  ||h||_Hc <= ||trace|| ||J_a h||_X.
+Thus J_a is bounded below and T_a^c is closed (H_c complete).
+By density of S in H_c and continuity of J_a,
+  closure_(X_T)(g_a)=T_a^c.
+Consequently the smooth tangent Frechet Lie algebra is dense in
+the Hilbert tangent space. This is density of the underlying linear
+tangent directions, not continuity of the bracket in the Hilbert norm.
+
+M6.3. Exactly admitted smooth density within admitted critical data:
+If D_T^c is open in H_c by the calibrated local theory, S is dense
+in H_c, and U_T:D_T^c->X_T is continuous, then
+  closure_(D_T^c, H_c)(D_T^c intersect S)=D_T^c.
+Given a in D_T^c, choose smooth a_j->a in H_c; openness gives eventual
+admission, and U_T(a_j)->U_T(a) in X_T. Native strong readout supplies
+smooth-data solutions at these smooth traces. Thus the exact
+smooth-readout solution trajectories are dense relative to the
+admitted critical solution manifold, with the graph norm.
+No unknown global regularity input is used; local critical admission
+openness and solution dependence are required native interfaces.
+
+CRITICAL LIMIT: none of these relations proves
+  closure_(S, Frechet)(D_T^infty)=S.
+That stronger density of regularity in the entire ambient smooth
+space remains open. M6 is not silently made dependent on that claim.
+The following measure-null frontier theorem is retained independently.
+
+M6.4--M6.7 -- GGH_NULL_FRONTIER_MEASURE (INDEPENDENT)
 For each direction theta with ||theta||_Hc=1, put
   U_theta={tau in R : e^tau theta in D_T}.
 Finite-horizon openness implies U_theta is open. It is a disjoint
@@ -163,7 +228,7 @@ This identifies a potentially existing measure-null frontier that
 cannot be captured by bounded exact GGH witnesses. The measure
 proof requires openness only, not AB63, an actual singular datum,
 or the existence of a globally continuous total retraction.
-M5 abstract measure theorem is a mathematically A-Tierable candidate;
+The abstract null-frontier measure theorem is a mathematically A-Tierable candidate;
 exact Lean interfaces/dependencies still need locking and no
 formal submission or audit has been made. Native application and
 the blow-up addendum require the indicated M4 calibration.
@@ -173,32 +238,22 @@ not necessarily the full topological boundary or the entire
 nonadmitted remainder S\D_T. Countability along rays is not a
 claim that the complement of D_T is countable or null. No density,
 input-side a.e. exact admission, or emptiness of the remainder
-follows from M5. All such claims require additional coverage work.
+follows from the null-frontier theorem. All such claims require additional coverage work.
 
-7. M6 -- GGH_CONSTRUCTIVE_OBSTRUCTIVE_DUALITY
-For a fixed context define complementary statements:
-  GGH_C(context) : D_T=S (all smooth data have exact GGH witnesses).
-  GGH_O(context) : exists a_* in F_acc.
-By small-data admission, every ray has an initial admitted interval.
-If A is not admitted, its ray has a finite first endpoint at or
-before A's amplitude. Hence GGH_O. Conversely every accessible
-endpoint is outside D_T by openness. Therefore
-  GGH_C(context) iff not GGH_O(context).
-Full injectivity of the fixed retraction is equivalent to GGH_C.
-This equivalence is a theorem under the native hypotheses even
-without determining which branch holds. At all-context scope use
-  GGH_C := forall required contexts, GGH_C(context)
-  GGH_O := exists required context, GGH_O(context).
-These are logical complements in classical logic. Neither a
-hypothetical obstruction nor a singular solution has been asserted.
 
-The common theorem tree GGH_MAIN is M1--M6. The constructive and
-obstructive alternatives M7/M8 are not premises. Neither the EH
-observable nor its estimates are required for M5 or the logical
-duality M6. Full admission would imply density and no remainder;
-the obstructive outcome would identify a genuine failure of coverage.
-The whole remainder is not known to be null, even in that outcome.
-Guaranteed regularity applies to exact admitted readouts only.
+
+7. SHARED TERMINAL BRANCH SUPPORT DU
+At each fixed calibrated horizon with small-data admission and an open D_T, define GGH_C := D_T=S (equivalently all exact readouts) and GGH_O := F_acc != empty. Then GGH_C iff not GGH_O: a missing datum gives a first radial endpoint from the small-data core; conversely any accessible endpoint is outside D_T. Full injectivity of the datum retraction is equivalent. Quantify all required native contexts/horizons for global coverage; use QFB prefix-tail only within its justified scope. No choice of branch is asserted.
+The proof uses openness and small-data admission: if a nonzero A is
+not admitted, follow its positive ray from its initial small-data
+interval to the first finite endpoint. Thus F_acc is nonempty.
+Conversely an accessible endpoint is outside the open admitted set.
+So, context by context, full exact coverage iff no accessible endpoint.
+Across all required contexts, universal full exact coverage is the
+negation of existence of an accessible obstruction in any context.
+DU01--DU03 retain the old logical duality and globalization bridges.
+DU is a theorem target shared by the branches, not a conjectural
+premise or an additional Main edge.
 
 8. QFB AND GLOBALIZATION
 In the selected periodic 3D convention
@@ -216,27 +271,22 @@ openness. The log-amplitude parameter is not physical time.
 M7 (constructive branch) all-context coverage plus native safe-data local smoothing/restart
 and gluing supplies the frozen root, not merely a modified equation.
 
+
 9. EVIDENCE AND ORDER
-The public M1--M8 order is designated, with M1--M6 the common tree. Existing source modules
-M01--M07, all old indices, exact root and macro goal are unchanged.
-The latest supporting work pass is source bf74ecb0636edbbbac47e8626a85629649b7c3ab,
-Netcup run 46620944769: 15 modules, 44 individually
-designated audits and 26 additional compiled theorem bodies. None of
-the new M1--M8 and EH research index records is itself a new compiled
-or audited declaration. Abstract R-series components retain their
-source-bound work-pass status. The native common tree is not yet a
-completed A-Tierable submission. Next routine construction remains
-WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE.
-M5 may be prepared separately as an exact abstract measure theorem
-without AB63 or EH. EH identities remain theorem candidates in the
-terminal-branch support, not assumptions of the common tree. New imports and designated audit endpoints
-require a separately reviewed Netcup policy update. No compiler
-dispatch, Lean/Lake/kernel execution, provider-pin adoption, new
-hash computation, evidence promotion or production registration
-is part of this metadata update.
+Existing work-pass: source bf74ecb0636edbbbac47e8626a85629649b7c3ab,
+Netcup run 46620944769, 15 modules, 44 individually
+audited endpoints and 26 additional compiled declarations.
+No new Main or DU/EH subedge is an individually audited theorem.
+The native common tree remains under construction, not a completed
+A-Tierable submission. The abstract null-frontier theorem has a
+mathematical proof route independent of coverage; exact Lean
+interfaces and compatible import plan remain to be locked.
+Next native batch: WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE.
+No new Lean execution, provider pin adoption, hash work, compiler
+policy change, evidence promotion or production registration.
 
 10. EH -- GGH_EHRENFEST_OBSTRUCTION (SHARED TERMINAL BRANCH SUPPORT)
-The former standalone public M5 is moved here. EH01--EH05 retain
+EH01--EH05 retain
 its exact identities and the Osgood branch equivalence. EH does not
 require either conjecture to be true and is not required for M1--M6.
 Fix a nonzero ray a_tau=e^tau theta and an existing regular interval.
@@ -282,37 +332,31 @@ reverse the parameter orientation (and the generator sign).
 This is an obstruction NECESSITY theorem, independent of AB63.
 It does not produce an actual obstruction or show all fluxes finite.
 
+
 11. M7 -- GGH_C (CONSTRUCTIVE CONJECTURE, OPEN)
-For every required native context, every smooth solenoidal datum has an exact GGH representative with ordinary NSE regularity through the chosen horizon. Equivalently D_T=S in each context. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under M1--M6, shared EH support and native calibration; AB64 supplies the conditional closure. Globalization uses native uniqueness and applicable independent QFB tails.
+Constructive conjecture: for every required context and every a in S there is an exact ordinary NSE GGH witness of a, equivalently D_T^infty=S. In terms of the already constructed total surjection Gamma_T, require pi_bar o Gamma_T=Id_S, not merely existence of a fallback image. AB63 is the equivalent locally bounded ambient Ehrenfest/Osgood majorant condition under native calibration; AB64 gives its conditional closure. Use all finite horizons or the matching independent fixed-target QFB prefix/tail where justified.
+For every already admitted a!=0, AB63 proposes the independent estimate
+  [-<psi_a,[W,Acal_a]psi_a>]_+/phi(q_W(a)) <= K(a),
+where K is locally bounded on the entire nonzero ambient S, including
+potential nonadmitted data. With fixed divergent Osgood primitive,
+AB64 excludes a first endpoint. The exact EH identity proves that this
+is the AB63 differential formulation, not an additional conjecture.
+Universal coverage and local differentiability conversely yield
+existence of such a locally bounded majorant, not necessarily a
+computable explicit majorant. A finite log interval alone does not
+bound flux.
 
-Constructive quantitative route (AB63; OPEN):
-  D_T^E(a)=[-<psi_a,[W,Acal_a]psi_a>]_+/phi(q_W(a)) <= K(a)
-for every nonzero admitted a, with finite K locally bounded on
-the entire nonzero ambient smooth space, including potential
-nonadmitted points. This is exactly AB63 by EH; it is not a
-second independent conjecture. On each finite log-ray interval,
-the independent bound yields finite flux. On an interval of
-length log 2 the budget is at most sup K * log 2. AB64 then excludes
-the first endpoint and gives full admission. Full coverage and
-local C^1 dependence conversely imply existence of a locally bounded
-majorant, not necessarily a constructive computable estimate.
-
-12. M8 -- GGH_O (OBSTRUCTIVE CONJECTURE, OPEN)
-There exists a required native context with a nonempty accessible radial obstruction frontier. An actual endpoint would carry unbounded graph norms by M4/M5, q_W tending to zero and infinite oriented Ehrenfest/Osgood flux by the shared EH support. M5 supplies its null-frontier setting. This requires an actual nonadmitted datum, not mere failure of an upper estimate. Under M6 this outcome is the negation of M7.
-
-Obstructive route (GGH_O; OPEN):
-Exhibit an ACTUAL nonempty accessible frontier in a required native
-context. By EH it carries infinite oriented flux in a finite
-logarithmic parameter interval and by M5 belongs to the null
-accessible frontier. Divergence of an unrelated estimate, or the
-failure of a proposed upper bound, is not a witness. A proof must
-give an actual nonadmitted datum/branch obstruction within the
-original unforced PDE scope. Conditional infinite-flux necessity
-alone proves no nonempty obstruction. This is the negation of
-GGH_C, not an additional premise of the structural theorem.
-
-M7 and M8 are alternative successors of M6 with shared EH support.
-Neither conjectural outcome is established. The common theorem is M1--M6.
-The public index migration from v1.1.0 is recorded in MAIN_FRONTIER.json.
-No existing audited declaration, implementation module, or AB index
-has been renamed or promoted by this presentation change.
+12. M8 -- GGH_O (EHRENFEST OBSTRUCTION CONJECTURE, OPEN)
+There exists an actual accessible radial obstruction in at least one required calibrated context: F_acc is nonempty. Along an actual admitted interval approaching its finite endpoint, the graph norm tends to infinity, q_W tends to zero, and the oriented tower-renormalized Ehrenfest flux diverges, by EH01--EH05. M6 supplies the independent null-frontier measure theorem. This is the negation of the constructive exact-coverage conjecture under DU; failure of a proposed sufficient upper bound alone is not an obstruction witness.
+For an actual finite endpoint tau_* approached in its admitted
+interval with the parameter oriented toward the endpoint,
+  ||u||_X -> infinity, q_W -> 0,
+  integral^tau_* (-<psi,[W,Acal]psi>/phi(q_W)) d tau = +infinity.
+The signed improper integral and positive-part charge both diverge;
+at left endpoints reverse orientation. This necessary condition is
+derived by EH, not evidence that an obstruction exists.
+M7 and M8 are complementary terminal successors of the common
+M1--M6 theorem with DU/EH support, not sequential premises.
+Both remain unresolved. Historical public index mappings are retained
+in MAIN_FRONTIER.json; the original Lean implementation indices and
+the project goal are unchanged.
