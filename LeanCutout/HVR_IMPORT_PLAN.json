@@ -927,6 +927,79 @@
         "consumer_commit": "a26778626aa48ab3b994173a2a5f02f1fd2653bc",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "AngularMaster.ThetaKernelExplicitBound",
+      "source_path": "AngularMaster/ThetaKernelExplicitBound.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.ThetaKernelMellinGrowth",
+        "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "462ffc080d0fe2b284c8f90fe79753dee24af98d",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "AngularMaster.ZeroGeometry",
+      "source_path": "AngularMaster/ZeroGeometry.lean",
+      "imports": [
+        "AWPIRH.ThetaEntire"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "462ffc080d0fe2b284c8f90fe79753dee24af98d",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.CanonicalDivisor",
+      "source_path": "RiemannHypothesis/Xi/CanonicalDivisor.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Meromorphic.NormalForm",
+        "Mathlib.Data.Countable.Basic",
+        "Mathlib.Data.Set.Finite.Lattice",
+        "Mathlib.Topology.Compactness.Lindelof",
+        "RiemannHypothesis.HadamardProduct.LogDerivative",
+        "RiemannHypothesis.Xi.SignTargets"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "462ffc080d0fe2b284c8f90fe79753dee24af98d",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth",
+      "source_path": "RiemannHypothesis/Xi/CanonicalQuotientCharacteristicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.ProximityGrowth",
+        "RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "462ffc080d0fe2b284c8f90fe79753dee24af98d",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.EntireXiLogNormGrowth",
+      "source_path": "RiemannHypothesis/Xi/EntireXiLogNormGrowth.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.AbsMax",
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "RiemannHypothesis.Xi.EntireXiMellinGrowth",
+        "RiemannHypothesis.ComplexAnalysis.RealPartGrowth"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "462ffc080d0fe2b284c8f90fe79753dee24af98d",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
@@ -934,14 +1007,14 @@
     "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
     "246c2e3a7ec865399d8e4c252bfb840c48555b72",
     "5e028db299732960bfa2f97faf020beccb54cea3",
-    "a26778626aa48ab3b994173a2a5f02f1fd2653bc"
+    "a26778626aa48ab3b994173a2a5f02f1fd2653bc",
+    "462ffc080d0fe2b284c8f90fe79753dee24af98d"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "AngularMaster.ThetaKernelExplicitBound",
-    "AngularMaster.ZeroGeometry",
-    "RiemannHypothesis.Xi.CanonicalDivisor",
-    "RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth",
-    "RiemannHypothesis.Xi.EntireXiLogNormGrowth"
+    "RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth",
+    "RiemannHypothesis.Xi.EntireXiMellinGrowth",
+    "RiemannHypothesis.Xi.SignTargets",
+    "RiemannHypothesis.Xi.ThetaKernelMellinGrowth"
   ]
 }
