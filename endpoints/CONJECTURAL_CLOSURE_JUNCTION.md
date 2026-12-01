@@ -160,12 +160,12 @@ C1/D1: only after exact domain equivalence is proved may a proposition-level con
 
 | Exact pinned source | Role |
 | --- | --- |
-| [`cutoffModes`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean#L32) | Nonzero spherical integer Fourier cutoff. |
-| [`galerkinRhs`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean#L72) | Signed finite projected evolution. |
-| [`GalerkinSolution`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean#L83) | Actual coefficients, support, constraints and initial Fourier trace. |
-| [`canonicalGalerkinSolution`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CanonicalGalerkin.lean#L15) | One canonical family at the same fixed smooth datum and viscosity. |
-| [`GalerkinSolution.coefficientEnergy_identity`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinEnergy.lean#L211) | Actual finite-dimensional L2 energy identity. |
-| [`GalerkinSolution.coefficientEnstrophy_identity`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyInequality.lean#L86) | Native signed enstrophy production. |
+| [`cutoffModes`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean#L32) | Nonzero spherical integer Fourier cutoff. |
+| [`galerkinRhs`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean#L72) | Signed finite projected evolution. |
+| [`GalerkinSolution`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean#L83) | Actual coefficients, support, constraints and initial Fourier trace. |
+| [`canonicalGalerkinSolution`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CanonicalGalerkin.lean#L15) | One canonical family at the same fixed smooth datum and viscosity. |
+| [`GalerkinSolution.coefficientEnergy_identity`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinEnergy.lean#L211) | Actual finite-dimensional L2 energy identity. |
+| [`GalerkinSolution.coefficientEnstrophy_identity`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyInequality.lean#L86) | Native signed enstrophy production. |
 | [`initial_front_eventual_canonical_enstrophy_bound`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean#L73) | Actual smooth front extending strictly beyond a slab gives eventual uniform canonical enstrophy. |
 | [`stopped_slab_sup_tendsto_atTop`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean#L78) | Original stopped premise implies divergent canonical slab enstrophy. |
 | [`EHRENFEST_OBSTRUCTION`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean) | Conditional stopped premise implies not NSE_B. |

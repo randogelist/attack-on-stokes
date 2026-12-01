@@ -465,7 +465,12 @@
       "transitive_missing_non_mathlib_imports": [
         "SingularClosure.EnstrophyAbsorption"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -488,7 +493,12 @@
         "SingularClosure.CriticalGalerkin",
         "SingularClosure.EnstrophyAbsorption"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -522,7 +532,12 @@
         "SingularClosure.LerayPressure",
         "SingularClosure.SmoothFourierLaplacian"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -555,7 +570,12 @@
         "SingularClosure.PhysicalProjection",
         "SingularClosure.SmoothDatumSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -582,7 +602,12 @@
         "SingularClosure.FourierSobolevOperators",
         "SingularClosure.LatticeSobolevSummability"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -615,7 +640,12 @@
         "SingularClosure.GalerkinInvariant",
         "SingularClosure.InitialFourier"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -641,7 +671,12 @@
         "SingularClosure.PhysicalProjection",
         "SingularClosure.SmoothDatumSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -669,7 +704,12 @@
         "SingularClosure.CriticalGalerkin",
         "SingularClosure.EnstrophyAbsorption"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -704,7 +744,12 @@
         "SingularClosure.PhysicalProjection",
         "SingularClosure.SmoothDatumSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -733,7 +778,12 @@
         "SingularClosure.LatticeSobolevSummability",
         "SingularClosure.PhysicalProjection"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -765,7 +815,12 @@
         "SingularClosure.LerayPressure",
         "SingularClosure.SmoothFourierLaplacian"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -793,7 +848,12 @@
         "SingularClosure.InitialCutoffBounds",
         "SingularClosure.LerayPressure"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -823,7 +883,12 @@
         "SingularClosure.PhysicalProjection",
         "SingularClosure.SmoothDatumSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -849,7 +914,12 @@
         "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
         "SingularClosure.InitialFourier"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -872,7 +942,12 @@
       "transitive_missing_non_mathlib_imports": [
         "SingularClosure.SmoothDatumSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -902,7 +977,12 @@
         "SingularClosure.PhysicalProjection",
         "SingularClosure.SmoothDatumSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -945,7 +1025,12 @@
         "SingularClosure.SmoothDatumSobolev",
         "SingularClosure.SmoothFourierLaplacian"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -971,7 +1056,12 @@
         "SingularClosure.Contracts",
         "SingularClosure.SixChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -997,7 +1087,12 @@
         "SingularClosure.Admission",
         "SingularClosure.GalerkinGlobal"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1018,7 +1113,12 @@
       "transitive_missing_non_mathlib_imports": [
         "SingularClosure.GalerkinAlgebra"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1044,7 +1144,12 @@
         "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
         "MethbokeAddon.WeakFouriermanB.PressureUniqueness"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1067,7 +1172,12 @@
       "transitive_missing_non_mathlib_imports": [
         "SingularClosure.GalerkinAlgebra"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "summary": {
@@ -1078,10 +1188,11 @@
     "static_closed_relative_to_mathlib": 5,
     "pending_dependency_closure": 30,
     "new_lean_verified": 0,
-    "readback_equal_files": 13,
-    "redirected_json_records": 27,
-    "redirected_markdown_links": 89,
-    "additional_t3_support_modules_extracted": 5
+    "readback_equal_files": 35,
+    "redirected_json_records": 55,
+    "redirected_markdown_links": 183,
+    "additional_t3_support_modules_extracted": 5,
+    "root_current_missing_import_frontier_count": 21
   },
   "batch_history": [
     {
@@ -1111,16 +1222,22 @@
       "label": "Original T3 Ehrenfest smooth-reference and error evolution, part A",
       "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
       "source_file_count": 12,
-      "reference_migration": "PENDING_READBACK_BEFORE_REDIRECTION",
-      "scope": "Twelve additional full modules; external support imports explicitly tracked."
+      "reference_migration": "NATIVE_ACTIVE_REFERENCES_REDIRECTED_AFTER_READBACK",
+      "scope": "Twelve additional full modules; external support imports explicitly tracked.",
+      "readback_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+      "extraction_commit": "5ea4507a213a421047e05fe5ed905b5a40bb6bcc",
+      "shared_migration_group": "BATCH_2_3_REFERENCE_MIGRATION"
     },
     {
       "batch": 3,
       "label": "Complete T3 Ehrenfest owned family and five indexed physical support modules",
       "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
       "source_file_count": 10,
-      "reference_migration": "PENDING_READBACK_BEFORE_REDIRECTION",
-      "scope": "Five remaining Ehrenfest modules and all five previously indexed direct support source files. Further transitive imports remain open."
+      "reference_migration": "NATIVE_ACTIVE_REFERENCES_REDIRECTED_AFTER_READBACK",
+      "scope": "Five remaining Ehrenfest modules and all five previously indexed direct support source files. Further transitive imports remain open.",
+      "readback_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+      "extraction_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+      "shared_migration_group": "BATCH_2_3_REFERENCE_MIGRATION"
     }
   ],
   "limits": [
@@ -1128,5 +1245,35 @@
     "Source closure status is based on visible import statements and the extracted set, not actual import elaboration or compiler validation. The root is copied as source only, not a standalone buildable cutout.",
     "Do not copy or redirect conjectural endpoints without actual Lean source. Leave unresolved or unextracted references at their original source pins."
   ],
-  "reference_resolution": "For indexed JSON records, active_reference supersedes the upstream path as the working source location; upstream repository/revision/path remain exact provenance. If active_reference is absent, use the existing pinned source, never invent a local endpoint. The active ref uses the consumer checkout, not a mutable upstream branch."
+  "reference_resolution": "For indexed JSON records, active_reference supersedes the upstream path as the working source location; upstream repository/revision/path remain exact provenance. If active_reference is absent, use the existing pinned source, never invent a local endpoint. The active ref uses the consumer checkout, not a mutable upstream branch.",
+  "reference_migrations": [
+    {
+      "batches": [
+        2,
+        3
+      ],
+      "readback_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
+      "new_json_source_records": 28,
+      "new_json_reference_fields": 112,
+      "updated_existing_reference_fields": 0,
+      "new_markdown_links": 94,
+      "json_counts": {
+        "endpoints/EHRENFEST_T3_PHYSICAL_INDEX.json": {
+          "records": 22,
+          "added": 106,
+          "updated": 0
+        },
+        "endpoints/CONJECTURAL_CLOSURE_JUNCTION.json": {
+          "records": 6,
+          "added": 6,
+          "updated": 0
+        }
+      },
+      "markdown_counts": {
+        "endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md": 88,
+        "endpoints/CONJECTURAL_CLOSURE_JUNCTION.md": 6
+      },
+      "policy": "Only exact extracted identities and previously full-text-equal aliases; original provenance and historical evidence retained."
+    }
+  ]
 }

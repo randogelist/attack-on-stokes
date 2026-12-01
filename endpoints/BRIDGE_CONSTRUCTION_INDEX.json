@@ -1654,6 +1654,21 @@
       "redirected_markdown_links": 89
     },
     "reference_policy": "Prefer active_reference when present; retain upstream pin as provenance. Do not mark missing dependency closure or copied proof as verified.",
-    "scope": "Original T3 Ehrenfest selected actual modules; other source families remain at their original pins. No change to canonical counts, active batch or evidence."
+    "scope": "Complete original T3 Ehrenfest source family (30/30) and five indexed support modules; transitive dependencies still pending. No change to canonical counts, active batch or evidence.",
+    "current_summary": {
+      "source_files": 35,
+      "historical_t3_source_modules_extracted": 30,
+      "historical_t3_source_module_family_total": 30,
+      "source_text_equal_aliases": 2,
+      "static_closed_relative_to_mathlib": 5,
+      "pending_dependency_closure": 30,
+      "new_lean_verified": 0,
+      "readback_equal_files": 35,
+      "redirected_json_records": 55,
+      "redirected_markdown_links": 183,
+      "additional_t3_support_modules_extracted": 5,
+      "root_current_missing_import_frontier_count": 21
+    },
+    "latest_extraction_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a"
   }
 }

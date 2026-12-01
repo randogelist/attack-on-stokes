@@ -154,3 +154,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Native Lean cutout — extraction batch 1
 
 [Native source workspace](../LeanCutout/README.md) · [Manifest and import frontier](../LeanCutout/MANIFEST.json). Thirteen original T³ Ehrenfest modules are extracted and text-readback checked. Working source references are redirected only for extracted identities; upstream exact pins and historical audit records remain provenance. No active build or verification change.
+
+## Native Lean cutout — extraction batches 2–3
+
+[Manifest and current dependency frontier](../LeanCutout/MANIFEST.json) · [Native workspace](../LeanCutout/README.md). All 30 original periodic Ehrenfest modules and all five previously indexed physical support modules have been copied and readback matched. All matching working source references are native. The root still awaits its transitive non-Mathlib imports. No new proof verification.

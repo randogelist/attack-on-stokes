@@ -1,33 +1,80 @@
 # Lean cutout — native source workspace
 
-**Static extraction only.** This is an additive source layer for the indexed GGH endpoints. It is not part of the active Netcup build and is not a verified theorem package. All source content is copied without editing namespaces or imports; exact upstream identity is retained in [MANIFEST.json](MANIFEST.json).
+**Static extraction only.** This is an additive source layer for indexed GGH endpoints. It is not part of the active Netcup build and is not a verified theorem package. Original source identities and current working paths are retained in [MANIFEST.json](MANIFEST.json). Every copied source file has been compared with its pinned upstream source by direct retrieved-text equality, without hashing.
 
-## Batch 1 — periodic T³ Ehrenfest
+## Periodic T³ Ehrenfest progress
 
-13 of 30 original source-family modules extracted, 5 source files statically closed relative to the already pinned Mathlib, 8 awaiting additional non-Mathlib dependencies. The source of the historical conditional root is included; its full dependency closure is not yet present. The stopped-bound witness remains open.
+- Original Ehrenfest source family: **30/30** modules.
+- Directly indexed physical support: **5/5** modules.
+- Total source files: **35**, all readback matched.
+- Static import closure relative to pinned Mathlib: **5** files; **30** await further non-Mathlib imports.
+- Root currently has **21** unresolved non-Mathlib import-frontier modules. The number is not a full transitive dependency count.
+- New Lean verification: **0**.
 
-| Local source | Upstream exact source | Import status |
-| --- | --- | --- |
-| [`CoreAlgebra`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean) | Static closure relative to Mathlib |
-| [`ReciprocalThreshold`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean) | Static closure relative to Mathlib |
-| [`SlabDescent`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean) | Static closure relative to Mathlib |
-| [`StoppedScalar`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean) | Static closure relative to Mathlib |
-| [`SmallForcingBootstrap`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean) | Static closure relative to Mathlib |
-| [`Definitions`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean) | Pending 2 non-Mathlib imports |
-| [`ReciprocalDrift`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean) | Pending 2 non-Mathlib imports |
-| [`StoppedFamily`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean) | Pending 2 non-Mathlib imports |
-| [`SlabSupremum`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean) | Pending 2 non-Mathlib imports |
-| [`CanonicalBarrier`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean) | Pending 2 non-Mathlib imports |
-| [`EventualEnstrophyBound`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean) | Pending 2 non-Mathlib imports |
-| [`DynamicalRoot`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean) | Pending 5 non-Mathlib imports |
-| [`Root`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean) | [`b730e52`](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean) | Pending 5 non-Mathlib imports |
+| Local source | Batch | Static import status |
+| --- | ---: | --- |
+| [`MethbokeAddon.EhrenfestObstruction.CoreAlgebra`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean) | 1 | Static closure relative to Mathlib |
+| [`MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean) | 1 | Static closure relative to Mathlib |
+| [`MethbokeAddon.EhrenfestObstruction.SlabDescent`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean) | 1 | Static closure relative to Mathlib |
+| [`MethbokeAddon.EhrenfestObstruction.StoppedScalar`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean) | 1 | Static closure relative to Mathlib |
+| [`MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean) | 1 | Static closure relative to Mathlib |
+| [`MethbokeAddon.EhrenfestObstruction.Definitions`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean) | 1 | Pending 3 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.ReciprocalDrift`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean) | 1 | Pending 3 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.StoppedFamily`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean) | 1 | Pending 3 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.SlabSupremum`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean) | 1 | Pending 3 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.CanonicalBarrier`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean) | 1 | Pending 3 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean) | 1 | Pending 20 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.DynamicalRoot`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean) | 1 | Pending 21 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.Root`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean) | 1 | Pending 21 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.CoefficientError`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoefficientError.lean) | 2 | Pending 1 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.CrossTransport`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean) | 2 | Pending 3 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.ErrorEquation`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean) | 2 | Pending 10 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.ErrorSlabBound`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorSlabBound.lean) | 2 | Pending 12 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.FourierL1`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierL1.lean) | 2 | Pending 2 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.ErrorState`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean) | 2 | Pending 6 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.FourierTail`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean) | 2 | Pending 6 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.PhysicalForcing`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean) | 2 | Pending 3 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean) | 2 | Pending 8 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.ProjectedC1`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedC1.lean) | 2 | Pending 4 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean) | 2 | Pending 6 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.PressureFourier`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PressureFourier.lean) | 2 | Pending 2 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceC1Norm.lean) | 3 | Pending 7 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean) | 3 | Pending 2 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.SmoothSobolevNorm`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothSobolevNorm.lean) | 3 | Pending 1 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.SmoothReference`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean) | 3 | Pending 6 frontier imports |
+| [`MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalErrorInequality.lean) | 3 | Pending 20 frontier imports |
+| [`SingularClosure.Galerkin`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean) | 3 | Pending 2 frontier imports |
+| [`SingularClosure.CanonicalGalerkin`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CanonicalGalerkin.lean) | 3 | Pending 2 frontier imports |
+| [`SingularClosure.EnstrophyInequality`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyInequality.lean) | 3 | Pending 1 frontier imports |
+| [`MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean) | 3 | Pending 2 frontier imports |
+| [`SingularClosure.GalerkinEnergy`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinEnergy.lean) | 3 | Pending 1 frontier imports |
 
-## Layout and reference policy
+## Current unresolved root import frontier
 
-Use the source root `LeanCutout/Methboke/<revision>/Material` to preserve the original import names in a later authorized build integration. A separate revision is a separate source root; never add conflicting module versions to one search path. Exact upstream revision/path and historical audits remain immutable provenance. Redirect working source references only after the actual local source has been read back. No source-only claim is a compiler pass. A module whose imports are present still requires a matching authorized Netcup verification.
+- `MethbokeAddon.WeakFouriermanB.InitialFrontAdmission`
+- `MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution`
+- `MethbokeAddon.WeakFouriermanB.PhysicalFourier`
+- `MethbokeAddon.WeakFouriermanB.PhysicalNonlinear`
+- `MethbokeAddon.WeakFouriermanB.PressureUniqueness`
+- `SingularClosure.Admission`
+- `SingularClosure.CriticalGalerkin`
+- `SingularClosure.EnstrophyAbsorption`
+- `SingularClosure.FourierSobolevOperators`
+- `SingularClosure.GalerkinAlgebra`
+- `SingularClosure.GalerkinGlobal`
+- `SingularClosure.GalerkinInvariant`
+- `SingularClosure.HighOrderEstimate`
+- `SingularClosure.InitialCutoffBounds`
+- `SingularClosure.InitialFourier`
+- `SingularClosure.LatticeSobolevSummability`
+- `SingularClosure.LerayPressure`
+- `SingularClosure.PeriodicSobolev`
+- `SingularClosure.PhysicalProjection`
+- `SingularClosure.SmoothDatumSobolev`
+- `SingularClosure.SmoothFourierLaplacian`
 
-The existing `Spine/` already contains native GGH sources and is not duplicated. Neither the frozen root, active Netcup request, dependency lock nor provider pin is changed. No Lean/Lake/kernel run, hashing, CI dispatch, or proof promotion took place.
+## Source roots and reference policy
 
-## Reference migration completed
+Keep revision snapshots isolated. For this snapshot preserve both `Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material` (owned modules) and its `_vendor` source root (vendor modules). This is a future integration requirement, not a configured active build. Do not mix conflicting revisions on one search path. Native `active_reference` fields supersede the pinned upstream paths for working source lookup; the original repository, revision, path and historical evidence stay intact. The source family is complete, not the transitive import closure. No cutout root is claimed buildable or Lean verified.
 
-All 13 full source texts were read back at consumer commit `ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9` and compared directly with their pinned upstream sources. Two additional observed-revision source identities match the historical text exactly. The affected source, signature, detailed bridge, interface, physical Ehrenfest and conjectural junction records now prefer their native `active_reference` paths; corresponding Markdown source links were redirected. Original provenance and external historical audit records remain unchanged. The static import-frontier status is retained, and no active build integration or compiler verification was performed.
+Batches 1–3 copied actual Lean source, then redirected matching index references after readback. The existing `Spine/` stays the active native implementation. Frozen root, active Netcup request, dependency lock, provider pin, and all historical evidence remain unchanged.
