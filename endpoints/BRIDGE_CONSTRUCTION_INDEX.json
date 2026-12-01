@@ -1269,4 +1269,17 @@
       "new_verified_bridges": 0
     }
   }
+,
+  "wr05c_all_dimensional_linear_refinement": {
+    "round": 11,
+    "classification": "B_TIER_STATIC_SOURCE_AND_DERIVATION_INDEX_NOT_PROOF",
+    "record": "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json",
+    "chapter": "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.md",
+    "scope": "All-dimensional linear low-frequency, trace and metric calibration; no canonical target count change.",
+    "source_counts": {
+      "file_records": 18,
+      "declaration_occurrences": 59,
+      "new_verified_bridges": 0
+    }
+  }
 }

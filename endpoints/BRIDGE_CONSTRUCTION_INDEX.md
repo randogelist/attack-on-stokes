@@ -110,3 +110,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Round 10 — periodic critical native refinement
 
 [WR05C periodic native dossier](WR05C_PERIODIC_NATIVE_INDEX.md) · [Machine-readable index](WR05C_PERIODIC_NATIVE_INDEX.json). Additive scoped source and derivation index; preserves all previous rows and evidence.
+
+## Round 11 — all-dimensional linear Stokes refinement
+
+[WR05C all-dimensional linear dossier](WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.md) · [Machine-readable index](WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json). Additive low-frequency and trace construction, with separate frozen metric calibration; no new theorem evidence.
