@@ -13,10 +13,10 @@ $$
 $$
 
 <p align="center">
-  <img src="docs/main-theorem-tree.svg" alt="M1–M6 common unforced theorem tree; parallel open M7 GGH_C and M8 GGH_O conjectures; separate forced M9–M10 package and optional M11 FK threshold." width="680">
+  <img src="docs/main-theorem-tree.svg" alt="Dark GGH theorem tree with typeset formulas for M1–M11: common unforced structure, parallel open conjectures, separate forced extension and optional FK threshold." width="720">
 </p>
 
-<p align="center"><a href="docs/main-theorem-tree.svg">Full-size theorem tree</a> · <a href="docs/UNFORCED.md">Unforced statements</a> · <a href="docs/FORCED.md">Forced and optional statements</a> · <a href="docs/FORMALIZATION.md">Formalization &amp; evidence</a></p>
+<p align="center"><a href="docs/main-theorem-tree.svg">Full-size mathematical theorem tree (SVG)</a> · <a href="docs/UNFORCED.md">Unforced statements</a> · <a href="docs/FORCED.md">Forced and optional statements</a> · <a href="docs/FORMALIZATION.md">Formalization &amp; evidence</a></p>
 
 ## I. Unforced — GGH_MAIN
 
