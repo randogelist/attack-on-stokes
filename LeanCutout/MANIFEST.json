@@ -20051,13 +20051,11 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "cutout_signal": "!=!",
-      "direct_missing_non_mathlib_imports": [
-        "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
-        "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit"
-      ],
+      "direct_missing_non_mathlib_imports": [],
       "transitive_missing_non_mathlib_imports": [
-        "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
-        "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit"
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralExtraction"
       ],
       "import_status": "PENDING_NON_MATHLIB_IMPORTS",
       "active_reference": {
@@ -20072,13 +20070,29 @@
       "import_resolution": [
         {
           "module": "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "Mathlib.Order.Filter.Ultrafilter.Basic",
@@ -20128,17 +20142,15 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "cutout_signal": "!=!",
-      "direct_missing_non_mathlib_imports": [
-        "RH_HilbertLimit.ActualMomentReality",
-        "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
-        "RH_HilbertLimit.TwoRoutes.ResolventAnalytic"
-      ],
+      "direct_missing_non_mathlib_imports": [],
       "transitive_missing_non_mathlib_imports": [
-        "RH_HilbertLimit.ActualMomentReality",
-        "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
-        "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
-        "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit",
-        "RH_HilbertLimit.TwoRoutes.ResolventAnalytic"
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralExtraction",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
       ],
       "import_status": "PENDING_NON_MATHLIB_IMPORTS",
       "active_reference": {
@@ -20153,13 +20165,29 @@
       "import_resolution": [
         {
           "module": "RH_HilbertLimit.TwoRoutes.ResolventAnalytic",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ResolventAnalytic.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.ResolventAnalytic",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualResolventContinuation.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "RH_HilbertLimit.TwoRoutes.HausdorffMeasure",
@@ -20176,8 +20204,16 @@
         },
         {
           "module": "RH_HilbertLimit.ActualMomentReality",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualMomentReality.lean",
+            "module": "RH_HilbertLimit.ActualMomentReality",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
@@ -22103,22 +22139,2076 @@
           }
         }
       ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/ActualMomentReality.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualMomentReality.lean",
+      "module": "RH_HilbertLimit.ActualMomentReality",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.ActualXi",
+        "AngularMaster.ComplexScaleProduct",
+        "Mathlib.Analysis.Calculus.Deriv.Star"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualMomentReality.lean",
+        "module": "RH_HilbertLimit.ActualMomentReality",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.ActualXi",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualXi.lean",
+            "module": "RH_HilbertLimit.ActualXi",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AngularMaster.ComplexScaleProduct",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ComplexScaleProduct.lean",
+            "module": "AngularMaster.ComplexScaleProduct",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Star",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean",
+      "module": "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.RouteOne",
+        "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.TwoRoutes.RouteOne",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.RouteOne",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/TwoRoutes/ActualResolventContinuation.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualResolventContinuation.lean",
+      "module": "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure",
+        "Mathlib.Analysis.Convex.PathConnected"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualResolventContinuation.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualHerglotzClosure.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Convex.PathConnected",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean",
+      "module": "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.SpecificLimits.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/TwoRoutes/ResolventAnalytic.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ResolventAnalytic.lean",
+      "module": "RH_HilbertLimit.TwoRoutes.ResolventAnalytic",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Tactic"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ResolventAnalytic.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.ResolventAnalytic",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.Calculus.ParametricIntegral",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Pow",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.CauchyIntegral",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Topology.Order.Compact",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/ActualXi.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualXi.lean",
+      "module": "RH_HilbertLimit.ActualXi",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "AWPIRH.ThetaEntire",
+        "RH_HilbertLimit.Geometry",
+        "RH_HilbertLimit.Bernstein",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualXi.lean",
+        "module": "RH_HilbertLimit.ActualXi",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AWPIRH.ThetaEntire",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/ThetaEntire.lean",
+            "module": "AWPIRH.ThetaEntire",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RH_HilbertLimit.Geometry",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Geometry.lean",
+            "module": "RH_HilbertLimit.Geometry",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RH_HilbertLimit.Bernstein",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Bernstein.lean",
+            "module": "RH_HilbertLimit.Bernstein",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "AngularMaster/ComplexScaleProduct.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ComplexScaleProduct.lean",
+      "module": "AngularMaster.ComplexScaleProduct",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "AngularMaster.ActualHadamard"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ComplexScaleProduct.lean",
+        "module": "AngularMaster.ComplexScaleProduct",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AngularMaster.ActualHadamard",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ActualHadamard.lean",
+            "module": "AngularMaster.ActualHadamard",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+      "module": "RH_HilbertLimit.TwoRoutes.RouteOne",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.ZeroBudgetCandidate"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.RouteOne",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.ZeroBudgetCandidate",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ZeroBudgetCandidate.lean",
+            "module": "RH_HilbertLimit.ZeroBudgetCandidate",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean",
+      "module": "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.Bernstein"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.Bernstein",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Bernstein.lean",
+            "module": "RH_HilbertLimit.Bernstein",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/TwoRoutes/ActualHerglotzClosure.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualHerglotzClosure.lean",
+      "module": "RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+        "RiemannHypothesis.RealZeros.EntireFunctions"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualHerglotzClosure.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RiemannHypothesis.RealZeros.EntireFunctions",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/EntireFunctions.lean",
+            "module": "RiemannHypothesis.RealZeros.EntireFunctions",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "AWPIRH/ThetaEntire.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/ThetaEntire.lean",
+      "module": "AWPIRH.ThetaEntire",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "AWPIRH.XiCore"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/ThetaEntire.lean",
+        "module": "AWPIRH.ThetaEntire",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AWPIRH.XiCore",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/XiCore.lean",
+            "module": "AWPIRH.XiCore",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/Geometry.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Geometry.lean",
+      "module": "RH_HilbertLimit.Geometry",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.NormCast"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Geometry.lean",
+        "module": "RH_HilbertLimit.Geometry",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Positivity",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Ring",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Lean.Elab.Tactic.NormCast",
+          "state": "PINNED_LEAN_TOOLCHAIN_EXTERNAL",
+          "toolchain": "leanprover/lean4:v4.33.0",
+          "source_path": "src/Lean/Elab/Tactic/NormCast.lean"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/Bernstein.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Bernstein.lean",
+      "module": "RH_HilbertLimit.Bernstein",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.RingTheory.Polynomial.Bernstein",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Bernstein.lean",
+        "module": "RH_HilbertLimit.Bernstein",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.RingTheory.Polynomial.Bernstein",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Data.Real.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.FieldSimp",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.LinearCombination",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Positivity",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Ring",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Lean.Elab.Tactic.Omega",
+          "state": "PINNED_LEAN_TOOLCHAIN_EXTERNAL",
+          "toolchain": "leanprover/lean4:v4.33.0",
+          "source_path": "src/Lean/Elab/Tactic/Omega.lean"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "AngularMaster/ActualHadamard.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ActualHadamard.lean",
+      "module": "AngularMaster.ActualHadamard",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "AWPIRH.ThetaEntire",
+        "AngularMaster.ZeroExclusion",
+        "RiemannHypothesis.Xi.CanonicalProductPairedGrowth",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ActualHadamard.lean",
+        "module": "AngularMaster.ActualHadamard",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AWPIRH.ThetaEntire",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/ThetaEntire.lean",
+            "module": "AWPIRH.ThetaEntire",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AngularMaster.ZeroExclusion",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ZeroExclusion.lean",
+            "module": "AngularMaster.ZeroExclusion",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RiemannHypothesis.Xi.CanonicalProductPairedGrowth",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean",
+            "module": "RiemannHypothesis.Xi.CanonicalProductPairedGrowth",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/ZeroBudgetCandidate.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ZeroBudgetCandidate.lean",
+      "module": "RH_HilbertLimit.ZeroBudgetCandidate",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.ActualCancellationWitness"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ZeroBudgetCandidate.lean",
+        "module": "RH_HilbertLimit.ZeroBudgetCandidate",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.ActualCancellationWitness",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualCancellationWitness.lean",
+            "module": "RH_HilbertLimit.ActualCancellationWitness",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RiemannHypothesis/RealZeros/EntireFunctions.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/EntireFunctions.lean",
+      "module": "RiemannHypothesis.RealZeros.EntireFunctions",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Tactic.Push",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+        "RiemannHypothesis.ComplexAnalysis.PoleProbe",
+        "RiemannHypothesis.RealZeros.Engine"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/EntireFunctions.lean",
+        "module": "RiemannHypothesis.RealZeros.EntireFunctions",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Pow",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Mul",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Analytic.IsolatedZeros",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Push",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+            "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/LogDerivative.lean",
+            "module": "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RiemannHypothesis.ComplexAnalysis.PoleProbe",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/PoleProbe.lean",
+            "module": "RiemannHypothesis.ComplexAnalysis.PoleProbe",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RiemannHypothesis.RealZeros.Engine",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/Engine.lean",
+            "module": "RiemannHypothesis.RealZeros.Engine",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "AWPIRH/XiCore.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/XiCore.lean",
+      "module": "AWPIRH.XiCore",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.Analysis.Complex.SqrtDeriv",
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/XiCore.lean",
+        "module": "AWPIRH.XiCore",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.NumberTheory.LSeries.Nonvanishing",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.SqrtDeriv",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.RemovableSingularity",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.FunProp",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.FieldSimp",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Ring",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "AngularMaster/ZeroExclusion.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ZeroExclusion.lean",
+      "module": "AngularMaster.ZeroExclusion",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Order.DenselyOrdered",
+        "Mathlib.Tactic.Continuity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d0c87d99641ee65185883359a37282eca496bdad",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ZeroExclusion.lean",
+        "module": "AngularMaster.ZeroExclusion",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.Analytic.IsolatedZeros",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Topology.Order.DenselyOrdered",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Continuity",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.FieldSimp",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean",
+      "module": "RiemannHypothesis.Xi.CanonicalProductPairedGrowth",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth",
+        "RiemannHypothesis.Xi.CompletedLFunctionInstance"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean",
+        "module": "RiemannHypothesis.Xi.CanonicalProductPairedGrowth",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean",
+            "module": "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RiemannHypothesis.Xi.CompletedLFunctionInstance",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CompletedLFunctionInstance.lean",
+            "module": "RiemannHypothesis.Xi.CompletedLFunctionInstance",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/ActualCancellationWitness.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualCancellationWitness.lean",
+      "module": "RH_HilbertLimit.ActualCancellationWitness",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.AnalyticClosure",
+        "RH_HilbertLimit.Cancellation",
+        "RH_HilbertLimit.EventualGrowth"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualCancellationWitness.lean",
+        "module": "RH_HilbertLimit.ActualCancellationWitness",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.AnalyticClosure",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/AnalyticClosure.lean",
+            "module": "RH_HilbertLimit.AnalyticClosure",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RH_HilbertLimit.Cancellation",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Cancellation.lean",
+            "module": "RH_HilbertLimit.Cancellation",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RH_HilbertLimit.EventualGrowth",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/EventualGrowth.lean",
+            "module": "RH_HilbertLimit.EventualGrowth",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+      "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Order.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Push"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+        "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Data.Complex.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Topology.Order.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Push",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/LogDerivative.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/LogDerivative.lean",
+      "module": "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+        "Mathlib.Tactic.Linarith",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/LogDerivative.lean",
+        "module": "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.PSeries",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Real.Pi.Bounds",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.ExponentialBounds",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+            "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/PoleProbe.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/PoleProbe.lean",
+      "module": "RiemannHypothesis.ComplexAnalysis.PoleProbe",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/PoleProbe.lean",
+        "module": "RiemannHypothesis.ComplexAnalysis.PoleProbe",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.FieldSimp",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Positivity",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+            "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RiemannHypothesis/RealZeros/Engine.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/Engine.lean",
+      "module": "RiemannHypothesis.RealZeros.Engine",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.ComplexAnalysis.RealSymmetry"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/Engine.lean",
+        "module": "RiemannHypothesis.RealZeros.Engine",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+            "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "RiemannHypothesis.ComplexAnalysis.RealSymmetry",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean",
+            "module": "RiemannHypothesis.ComplexAnalysis.RealSymmetry",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean",
+      "module": "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean",
+        "module": "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+        },
+        {
+          "module": "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RiemannHypothesis/Xi/CompletedLFunctionInstance.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CompletedLFunctionInstance.lean",
+      "module": "RiemannHypothesis.Xi.CompletedLFunctionInstance",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CompletedLFunctionInstance.lean",
+        "module": "RiemannHypothesis.Xi.CompletedLFunctionInstance",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+        },
+        {
+          "module": "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/AnalyticClosure.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/AnalyticClosure.lean",
+      "module": "RH_HilbertLimit.AnalyticClosure",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/AnalyticClosure.lean",
+        "module": "RH_HilbertLimit.AnalyticClosure",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.CanonicalPowerSums",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+        },
+        {
+          "module": "RH_HilbertLimit.SpectralExtraction",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/Cancellation.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Cancellation.lean",
+      "module": "RH_HilbertLimit.Cancellation",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.Bernstein"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Cancellation.lean",
+        "module": "RH_HilbertLimit.Cancellation",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.Bernstein",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Bernstein.lean",
+            "module": "RH_HilbertLimit.Bernstein",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RH_HilbertLimit/EventualGrowth.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/EventualGrowth.lean",
+      "module": "RH_HilbertLimit.EventualGrowth",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "RH_HilbertLimit.GrowthStep"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.GrowthStep"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "RH_HilbertLimit.GrowthStep"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/EventualGrowth.lean",
+        "module": "RH_HilbertLimit.EventualGrowth",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "RH_HilbertLimit.GrowthStep",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "29249c8ff158e97b20475320323206a29626e3b5"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "source_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean",
+      "local_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean",
+      "module": "RiemannHypothesis.ComplexAnalysis.RealSymmetry",
+      "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Data.Complex.Basic"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 32,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean",
+        "module": "RiemannHypothesis.ComplexAnalysis.RealSymmetry",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Data.Complex.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     }
   ],
   "summary": {
-    "source_files": 336,
+    "source_files": 366,
     "historical_t3_source_modules_extracted": 30,
     "historical_t3_source_module_family_total": 30,
     "source_text_equal_aliases": 2,
-    "static_closed_relative_to_mathlib": 279,
-    "pending_dependency_closure": 57,
+    "static_closed_relative_to_mathlib": 295,
+    "pending_dependency_closure": 71,
     "new_lean_verified": 0,
-    "readback_equal_files": 336,
+    "readback_equal_files": 366,
     "redirected_json_records": 520,
     "redirected_markdown_links": 646,
     "additional_t3_support_modules_extracted": 223,
     "root_current_missing_import_frontier_count": 0,
-    "native_direct_import_links": 594,
+    "native_direct_import_links": 632,
     "root_inventory_modules": 248,
     "root_inventory_extracted": 248,
     "root_inventory_remaining": 0,
@@ -23032,6 +25122,94 @@
         "Mathlib"
       ],
       "new_lean_verified": 0
+    },
+    {
+      "batch": 32,
+      "label": "HVR measure-resolvent, Hadamard and spectral support extraction",
+      "source_revisions": [
+        "29249c8ff158e97b20475320323206a29626e3b5"
+      ],
+      "source_file_count": 30,
+      "scope": "All 30 new files readback matched. All five previous direct missing imports resolved natively; deeper dependency closure remains open. Direct Mathlib paths and two Lean core paths located at existing pins. No build integration or proof promotion.",
+      "extraction_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+      "readback_commit": "813e6b26dab0af53369c2dc4a983e0910f8806b3",
+      "source_stage_commits": [
+        "d0c87d99641ee65185883359a37282eca496bdad",
+        "813e6b26dab0af53369c2dc4a983e0910f8806b3"
+      ],
+      "cutout_signal": "!=!",
+      "revision_import_frontiers": [
+        {
+          "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+          "revision": "29249c8ff158e97b20475320323206a29626e3b5",
+          "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
+          "scope": "BKQR and RouteTwoContractive roots closed. All five formerly direct missing measure-resolvent and Hausdorff imports now present; deeper Hadamard and spectral project-module imports remain pending. Lean core imports are resolved relative to pinned toolchain v4.33.0.",
+          "extracted_modules": 44,
+          "static_closed_modules": 28,
+          "missing_direct_non_mathlib_imports": [
+            "RH_HilbertLimit.CanonicalPowerSums",
+            "RH_HilbertLimit.GrowthStep",
+            "RH_HilbertLimit.SpectralExtraction",
+            "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+            "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+            "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+            "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+          ]
+        }
+      ],
+      "pinned_mathlib_direct_module_paths_located": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Star",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.Analysis.Complex.SqrtDeriv",
+        "Mathlib.Analysis.Convex.PathConnected",
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.RingTheory.Polynomial.Bernstein",
+        "Mathlib.Tactic",
+        "Mathlib.Tactic.Continuity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Push",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+        "Mathlib.Topology.Order.Basic",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Topology.Order.DenselyOrdered"
+      ],
+      "pinned_lean_toolchain_direct_module_paths_located": [
+        "Lean.Elab.Tactic.NormCast",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "new_lean_verified": 0
     }
   ],
   "limits": [
@@ -23520,15 +25698,17 @@
       "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
       "revision": "29249c8ff158e97b20475320323206a29626e3b5",
       "source_root": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5",
-      "scope": "BKQR and RouteTwoContractive indexed roots fully statically import-closed relative to pinned Mathlib. Measure-resolvent and Hausdorff roots remain open. No cross-revision import equivalence assumed.",
-      "extracted_modules": 14,
-      "static_closed_modules": 12,
+      "scope": "BKQR and RouteTwoContractive roots closed. All five formerly direct missing measure-resolvent and Hausdorff imports now present; deeper Hadamard and spectral project-module imports remain pending. Lean core imports are resolved relative to pinned toolchain v4.33.0.",
+      "extracted_modules": 44,
+      "static_closed_modules": 28,
       "missing_direct_non_mathlib_imports": [
-        "RH_HilbertLimit.ActualMomentReality",
-        "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
-        "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
-        "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit",
-        "RH_HilbertLimit.TwoRoutes.ResolventAnalytic"
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralExtraction",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
       ]
     },
     {

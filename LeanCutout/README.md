@@ -469,6 +469,45 @@ Exact source revision: `29249c8ff158e97b20475320323206a29626e3b5`. Ten added mod
 
 The `DefectGramSquare` and `RouteTwoContractive` indexed roots are now statically closed. `HausdorffMeasure` and `MeasureResolvent` remain pending. Their five current direct missing modules are `RH_HilbertLimit.ActualMomentReality`, `RH_HilbertLimit.TwoRoutes.ActualPositivePrefix`, `RH_HilbertLimit.TwoRoutes.ActualResolventContinuation`, `RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit`, `RH_HilbertLimit.TwoRoutes.ResolventAnalytic`. All 10 new files matched their full pinned source text on readback. Overall totals: **336 copied files, 279 statically closed, 57 pending**; 117/117 resolved indexed source identities unchanged. No new Lean verification or build integration.
 
+## HVR measure-resolvent dependency assembly — batch 32
+
+**`!=!` — 30 additional pinned source files extracted and matched on readback.** Full closure of the two remaining indexed roots is not yet established.
+
+Exact source revision: `29249c8ff158e97b20475320323206a29626e3b5`. Added modules:
+
+- [`RH_HilbertLimit.ActualMomentReality`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualMomentReality.lean) — transitive project imports pending
+- [`RH_HilbertLimit.TwoRoutes.ActualPositivePrefix`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean) — transitive project imports pending
+- [`RH_HilbertLimit.TwoRoutes.ActualResolventContinuation`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualResolventContinuation.lean) — transitive project imports pending
+- [`RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean) — statically closed
+- [`RH_HilbertLimit.TwoRoutes.ResolventAnalytic`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ResolventAnalytic.lean) — statically closed
+- [`RH_HilbertLimit.ActualXi`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualXi.lean) — statically closed
+- [`AngularMaster.ComplexScaleProduct`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ComplexScaleProduct.lean) — transitive project imports pending
+- [`RH_HilbertLimit.TwoRoutes.RouteOne`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteOne.lean) — transitive project imports pending
+- [`RH_HilbertLimit.TwoRoutes.PositiveMomentBridge`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean) — statically closed
+- [`RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualHerglotzClosure.lean) — transitive project imports pending
+- [`AWPIRH.ThetaEntire`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/ThetaEntire.lean) — statically closed
+- [`RH_HilbertLimit.Geometry`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Geometry.lean) — statically closed
+- [`RH_HilbertLimit.Bernstein`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Bernstein.lean) — statically closed
+- [`AngularMaster.ActualHadamard`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ActualHadamard.lean) — transitive project imports pending
+- [`RH_HilbertLimit.ZeroBudgetCandidate`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ZeroBudgetCandidate.lean) — transitive project imports pending
+- [`RiemannHypothesis.RealZeros.EntireFunctions`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/EntireFunctions.lean) — statically closed
+- [`AWPIRH.XiCore`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/XiCore.lean) — statically closed
+- [`AngularMaster.ZeroExclusion`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ZeroExclusion.lean) — statically closed
+- [`RiemannHypothesis.Xi.CanonicalProductPairedGrowth`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean) — transitive project imports pending
+- [`RH_HilbertLimit.ActualCancellationWitness`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualCancellationWitness.lean) — transitive project imports pending
+- [`RiemannHypothesis.ComplexAnalysis.AntiHerglotz`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean) — statically closed
+- [`RiemannHypothesis.ComplexAnalysis.LogDerivative`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/LogDerivative.lean) — statically closed
+- [`RiemannHypothesis.ComplexAnalysis.PoleProbe`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/PoleProbe.lean) — statically closed
+- [`RiemannHypothesis.RealZeros.Engine`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/Engine.lean) — statically closed
+- [`RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean) — transitive project imports pending
+- [`RiemannHypothesis.Xi.CompletedLFunctionInstance`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CompletedLFunctionInstance.lean) — transitive project imports pending
+- [`RH_HilbertLimit.AnalyticClosure`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/AnalyticClosure.lean) — transitive project imports pending
+- [`RH_HilbertLimit.Cancellation`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Cancellation.lean) — statically closed
+- [`RH_HilbertLimit.EventualGrowth`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/EventualGrowth.lean) — transitive project imports pending
+- [`RiemannHypothesis.ComplexAnalysis.RealSymmetry`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean) — statically closed
+
+All five previous direct missing imports are now present. Current missing direct project modules: `RH_HilbertLimit.CanonicalPowerSums`, `RH_HilbertLimit.GrowthStep`, `RH_HilbertLimit.SpectralExtraction`, `RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth`, `RiemannHypothesis.HadamardProduct.CompletedLFunction`, `RiemannHypothesis.HadamardProduct.PairedGenusOne`, `RiemannHypothesis.Xi.UnconditionalLagariasEquivalence`. The 46 distinct new direct Mathlib module paths were located at the existing pin; `Lean.Elab.Tactic.NormCast` and `Lean.Elab.Tactic.Omega` were located at the retained Lean v4.33.0 toolchain. HVR now contains **44 copied modules, 28 statically import-closed**. Overall totals: **366 copied, 295 statically closed, 71 pending**. Two indexed HVR roots remain open. No new Lean verification, proof promotion, or build integration.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.
