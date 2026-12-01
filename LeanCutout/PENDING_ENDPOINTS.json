@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "636d7752510effef08c032da8bef8ba713c0d044",
+  "snapshot_consumer_commit": "f269cd34c712e0eac8558f14535866a2a006867c",
   "signal": "!=!",
   "signal_policy": "!=! applies to copied source with exact text readback and native reference, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. Storage scopes are recorded separately. No proof verification implied.",
   "source_registers": [
@@ -22,8 +22,8 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 435,
-    "new_cutout_source_files_this_round": 69,
+    "cutout_source_files": 459,
+    "new_cutout_source_files_this_round": 24,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
@@ -41,7 +41,7 @@
     "pending_by_repository": {},
     "completed_indexed_source_identities_via_copies": 94,
     "completed_indexed_source_identities_via_submodule": 23,
-    "new_submodule_snapshots_this_round": 12,
+    "new_submodule_snapshots_this_round": 0,
     "submodule_manifest": "LeanCutout/METHBOKE_SUBMODULES.json"
   },
   "pending_root_modules": [],

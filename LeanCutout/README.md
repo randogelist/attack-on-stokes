@@ -514,7 +514,45 @@ All five previous direct missing imports are now present. Current missing direct
 
 Exact source revision: `29249c8ff158e97b20475320323206a29626e3b5`. All 69 newly extracted files passed full-text readback. The [HVR import plan](HVR_IMPORT_PLAN.json) records the dependency-first order, all root-reachable project imports, source-stage readback evidence, and pinned external import paths. All 51 new direct Mathlib module paths were located at the retained pin; earlier Mathlib and toolchain paths remain recorded. Six of the 119 upstream tracked Lean files are outside this indexed-root dependency graph, and are not claimed extracted.
 
-Overall totals: **435 copied files, 380 statically closed, 55 pending**; 117/117 resolved indexed source identities unchanged. No new Lean verification, proof promotion, or build integration.
+Batch 33 totals: **435 copied files, 380 statically closed, 55 pending**; 117/117 resolved indexed source identities unchanged. No new Lean verification, proof promotion, or build integration.
+
+## QFB exact-revision dependencies — batch 34
+
+**Batch 34:** QFB direct-frontier extraction at `f70d495` (5 new files) and `96033dd` (19 new files): all 24 prior direct missing imports matched on pinned source readback (`!=!`). The sibling SingularClosure package is located at each exact revision and uses the retained Lean/Mathlib pins. New deeper direct frontiers: 11 and 29; no complete QFB import closure claimed. Current totals: 459 copied, 380 statically closed, 79 pending. No new Lean verification.
+
+| Exact Methlib revision | Extracted modules | Statically closed | Deeper direct missing imports |
+| --- | ---: | ---: | ---: |
+| `f70d495` | 8 | 0 | 11 |
+| `96033dd` | 26 | 0 | 29 |
+
+Each revision has two isolated source roots: `Quasi-Fefferman-B` and `regularity-B-assembly/Singular-Axiomatic-closure`. The latter is the relative Lake dependency recorded by the pinned upstream package; its manifest and toolchain match the retained pins. No change to active Lake or Netcup build.
+
+| Cutout | Native source | Batch | Static import status |
+| --- | --- | ---: | --- |
+| `!=!` | [`QuasiFeffermanB.Endpoints.CaloricBudget @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/CaloricBudget.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.LerayHopfExistence @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/LerayHopfExistence.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.TailChain @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/TailChain.lean) | 34 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalInitialPhysicalFourier @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalInitialPhysicalFourier.lean) | 34 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalLerayHopf @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLerayHopf.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.CaloricH1Regularity @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/CaloricH1Regularity.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.CaloricBudget @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/CaloricBudget.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.LerayHopfExistence @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/LerayHopfExistence.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.EnergyPeriodicRepresentative @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPeriodicRepresentative.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.EnergyWeakContinuity @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyWeakContinuity.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.LHRestart @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/LHRestart.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.MeanPreservation @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/MeanPreservation.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.PhysicalH1Admission @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/PhysicalH1Admission.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.RegularReference @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/RegularReference.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.RootContract @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Semantics @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) | 34 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.TailChain @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailChain.lean) | 34 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalFourierInterpolation @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalFourierInterpolation.lean) | 34 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalGradientEnergyBound @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalGradientEnergyBound.lean) | 34 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalInitialPhysicalFourier @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalInitialPhysicalFourier.lean) | 34 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalLerayHopf @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLerayHopf.lean) | 34 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalPhysicalH1 @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPhysicalH1.lean) | 34 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalPositiveFlow @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveFlow.lean) | 34 | Pending deeper imports |
+| `!=!` | [`SingularClosure.InitialCutoffBounds @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InitialCutoffBounds.lean) | 34 | Pending deeper imports |
 
 ## Current unresolved root import frontier
 
