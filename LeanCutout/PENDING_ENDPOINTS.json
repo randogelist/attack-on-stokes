@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "5e84fa93cf0171ea769066f4a18d25db61da2747",
+  "snapshot_consumer_commit": "7116cf1a6a2f157623f68cd4581294e14db5dd24",
   "signal": "!=!",
   "signal_policy": "Only readback-matched actual Lean source with registered native path receives !=!. Pinned Mathlib and existing Spine sources are separate; unformalized targets cannot be cut out. No Lean verification implied.",
   "source_registers": [
@@ -22,12 +22,12 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 164,
+    "cutout_source_files": 188,
     "new_cutout_source_files_this_round": 24,
-    "root_modules_extracted": 159,
+    "root_modules_extracted": 183,
     "root_modules_total": 248,
-    "root_modules_remaining": 89,
-    "root_current_import_frontier": 9,
+    "root_modules_remaining": 65,
+    "root_current_import_frontier": 7,
     "indexed_source_file_identities": 170,
     "pending_indexed_source_file_identities": 80,
     "pending_indexed_name_occurrences": 232,
@@ -82,246 +82,6 @@
     }
   },
   "pending_root_modules": [
-    {
-      "order": 129,
-      "module": "SingularClosure.SobolevSpacetimeSmooth",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/SobolevSpacetimeSmooth.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 130,
-      "module": "SingularClosure.InfiniteScalarProduct",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/InfiniteScalarProduct.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 131,
-      "module": "SingularClosure.FourierSobolevProduct",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/FourierSobolevProduct.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 132,
-      "module": "SingularClosure.FourierSobolevRhs",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/FourierSobolevRhs.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 133,
-      "module": "SingularClosure.SobolevPressure",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/SobolevPressure.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 134,
-      "module": "SingularClosure.CriticalPositiveSpacetime",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalPositiveSpacetime.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 135,
-      "module": "SingularClosure.CriticalPositivePressure",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalPositivePressure.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 136,
-      "module": "SingularClosure.CriticalPositivePhysical",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalPositivePhysical.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 137,
-      "module": "SingularClosure.CoordinateAverageCalculus",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CoordinateAverageCalculus.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 138,
-      "module": "SingularClosure.SmoothSixChannels",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/SmoothSixChannels.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 139,
-      "module": "SingularClosure.SmoothSixProjectionAlgebra",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/SmoothSixProjectionAlgebra.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 140,
-      "module": "SingularClosure.SmoothSixOrthogonal",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/SmoothSixOrthogonal.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 141,
-      "module": "SingularClosure.SmoothSixEnstrophy",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/SmoothSixEnstrophy.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 143,
-      "module": "SingularClosure.PeriodicFourierInjective",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/PeriodicFourierInjective.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 144,
-      "module": "SingularClosure.PhysicalNSEIdentity",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/PhysicalNSEIdentity.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 145,
-      "module": "SingularClosure.CriticalPositiveFlow",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalPositiveFlow.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 146,
-      "module": "SingularClosure.CriticalPhysicalQuantitative",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalPhysicalQuantitative.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 147,
-      "module": "SingularClosure.CriticalRegularityContracts",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalRegularityContracts.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 148,
-      "module": "SingularClosure.CriticalSmoothEnergyNorm",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalSmoothEnergyNorm.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 149,
-      "module": "SingularClosure.CriticalWeakMomentum",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalWeakMomentum.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 150,
-      "module": "SingularClosure.CriticalPeriodicIBP",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 151,
-      "module": "SingularClosure.CriticalWeakGradient",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalWeakGradient.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 152,
-      "module": "SingularClosure.CriticalPhysicalH1",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalPhysicalH1.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 153,
-      "module": "SingularClosure.CriticalRoughTransport",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalRoughTransport.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
     {
       "order": 154,
       "module": "SingularClosure.CriticalSmoothCancellation",

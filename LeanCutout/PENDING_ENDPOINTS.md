@@ -2,15 +2,15 @@
 
 **Completion sign:** `!=!` = actual Lean source extracted, exact upstream text matched on readback, native path registered. It is not a Lean proof or import-closure pass.
 
-Snapshot: `5e84fa93cf0171ea769066f4a18d25db61da2747`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `7116cf1a6a2f157623f68cd4581294e14db5dd24`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 164 |
+| Readback-matched cutout source files | 188 |
 | New source cutouts this round | 24 |
-| Pending root dependency modules | 89 |
+| Pending root dependency modules | 65 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 80 |
 | Listed declaration-name occurrences in pending indexed sources | 232 |
 | Same path at another revision, comparison needed | 6 |
@@ -23,30 +23,6 @@ Snapshot: `5e84fa93cf0171ea769066f4a18d25db61da2747`. The source queue uses exac
 
 | Order | Module | Exact upstream source |
 | ---: | --- | --- |
-| 129 | `SingularClosure.SobolevSpacetimeSmooth` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevSpacetimeSmooth.lean) |
-| 130 | `SingularClosure.InfiniteScalarProduct` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InfiniteScalarProduct.lean) |
-| 131 | `SingularClosure.FourierSobolevProduct` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/FourierSobolevProduct.lean) |
-| 132 | `SingularClosure.FourierSobolevRhs` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/FourierSobolevRhs.lean) |
-| 133 | `SingularClosure.SobolevPressure` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevPressure.lean) |
-| 134 | `SingularClosure.CriticalPositiveSpacetime` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPositiveSpacetime.lean) |
-| 135 | `SingularClosure.CriticalPositivePressure` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPositivePressure.lean) |
-| 136 | `SingularClosure.CriticalPositivePhysical` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPositivePhysical.lean) |
-| 137 | `SingularClosure.CoordinateAverageCalculus` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CoordinateAverageCalculus.lean) |
-| 138 | `SingularClosure.SmoothSixChannels` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothSixChannels.lean) |
-| 139 | `SingularClosure.SmoothSixProjectionAlgebra` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothSixProjectionAlgebra.lean) |
-| 140 | `SingularClosure.SmoothSixOrthogonal` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothSixOrthogonal.lean) |
-| 141 | `SingularClosure.SmoothSixEnstrophy` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothSixEnstrophy.lean) |
-| 143 | `SingularClosure.PeriodicFourierInjective` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PeriodicFourierInjective.lean) |
-| 144 | `SingularClosure.PhysicalNSEIdentity` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PhysicalNSEIdentity.lean) |
-| 145 | `SingularClosure.CriticalPositiveFlow` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPositiveFlow.lean) |
-| 146 | `SingularClosure.CriticalPhysicalQuantitative` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPhysicalQuantitative.lean) |
-| 147 | `SingularClosure.CriticalRegularityContracts` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalRegularityContracts.lean) |
-| 148 | `SingularClosure.CriticalSmoothEnergyNorm` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSmoothEnergyNorm.lean) |
-| 149 | `SingularClosure.CriticalWeakMomentum` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalWeakMomentum.lean) |
-| 150 | `SingularClosure.CriticalPeriodicIBP` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean) |
-| 151 | `SingularClosure.CriticalWeakGradient` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalWeakGradient.lean) |
-| 152 | `SingularClosure.CriticalPhysicalH1` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPhysicalH1.lean) |
-| 153 | `SingularClosure.CriticalRoughTransport` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalRoughTransport.lean) |
 | 154 | `SingularClosure.CriticalSmoothCancellation` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSmoothCancellation.lean) |
 | 155 | `SingularClosure.CriticalH1Algebra` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalH1Algebra.lean) |
 | 156 | `SingularClosure.CriticalYoung` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalYoung.lean) |
