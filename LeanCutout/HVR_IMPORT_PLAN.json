@@ -1373,6 +1373,51 @@
         "consumer_commit": "a40722f71e9144cf0f9399c3621257f8c24d5254",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "RiemannHypothesis.GammaCancellation.CompletedZeta",
+      "source_path": "RiemannHypothesis/GammaCancellation/CompletedZeta.lean",
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring",
+        "RiemannHypothesis.Xi.Definitions",
+        "RiemannHypothesis.GammaCancellation.PoleSet"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b18b0b4bb97596a2eaf3bb20bd5f5f7ffdc8113a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.GammaCancellation.PoleSet",
+      "source_path": "RiemannHypothesis/GammaCancellation/PoleSet.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Instances.Nat",
+        "Mathlib.Tactic.Ring"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b18b0b4bb97596a2eaf3bb20bd5f5f7ffdc8113a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion",
+      "source_path": "RiemannHypothesis/HadamardProduct/StrictRealZeroCriterion.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.ExponentialPrefactor",
+        "RiemannHypothesis.HadamardProduct.RealZeroSign",
+        "Mathlib.Analysis.Calculus.Deriv.Star"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b18b0b4bb97596a2eaf3bb20bd5f5f7ffdc8113a",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
@@ -1387,12 +1432,12 @@
     "98c9e4a0237d407b68514a79057eeb4e06c83a1d",
     "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1",
     "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
-    "a40722f71e9144cf0f9399c3621257f8c24d5254"
+    "a40722f71e9144cf0f9399c3621257f8c24d5254",
+    "b18b0b4bb97596a2eaf3bb20bd5f5f7ffdc8113a"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "RiemannHypothesis.GammaCancellation.CompletedZeta",
-    "RiemannHypothesis.GammaCancellation.PoleSet",
-    "RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion"
+    "RiemannHypothesis.HadamardProduct.ExponentialPrefactor",
+    "RiemannHypothesis.HadamardProduct.RealZeroSign"
   ]
 }
