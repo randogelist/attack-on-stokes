@@ -1,10 +1,10 @@
 {
   "schema": "ggh-work-test-dispatch-v1",
-  "purpose": "Audit the 31-endpoint narrow-import conditional GGH spine after successful Netcup policy upgrade",
+  "purpose": "Audit the regular representation and injectivity/full-coverage bridge after successful Netcup policy upgrade",
   "mode": "audit",
-  "previous_source_commit": "11edec697f7374b8734f1fb1c5ff4e57ee8db479",
+  "previous_source_commit": "0aa40d9a2748d02e9a0f422f03101b7fc4ab57c4",
   "classification": "WORK_TEST_ONLY",
   "production": false,
   "retire_container": false,
-  "setup_observation": "GGH_NARROW_SPINE_POLICY_READY; GGH_SHARED_FOUNDATION_AND_CONTAINERS_RETAINED (user shell)"
+  "setup_observation": "GGH_REPRESENTATION_POLICY_READY; GGH_SHARED_FOUNDATION_AND_CONTAINERS_RETAINED (user shell)"
 }
