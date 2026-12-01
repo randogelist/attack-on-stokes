@@ -1252,6 +1252,98 @@
         "consumer_commit": "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.BacklundTuringBridge",
+      "source_path": "RiemannHypothesis/Xi/BacklundTuringBridge.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.CanonicalDivisor"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "source_path": "RiemannHypothesis/Xi/RiemannHypothesisBridge.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "RiemannHypothesis.GammaCancellation.TextbookXi",
+        "RiemannHypothesis.Xi.FunctionalEquation",
+        "RiemannHypothesis.Xi.SignTargets"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.StrictLagariasCriterion",
+      "source_path": "RiemannHypothesis/Xi/StrictLagariasCriterion.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion",
+        "RiemannHypothesis.Xi.RiemannHypothesisBridge"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.ZetaMultiplicityBridge",
+      "source_path": "RiemannHypothesis/Xi/ZetaMultiplicityBridge.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.CanonicalDivisor",
+        "RiemannHypothesis.Xi.RiemannHypothesisBridge"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.ZeroCounting.SmoothMainTerm",
+      "source_path": "RiemannHypothesis/ZeroCounting/SmoothMainTerm.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.ZeroCounting.ZetaZeros",
+      "source_path": "RiemannHypothesis/ZeroCounting/ZetaZeros.lean",
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.ZetaZeros",
+        "RiemannHypothesis.Xi.RiemannHypothesisBridge"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
@@ -1264,15 +1356,12 @@
     "d6eafa3f5f33a43bab28e622d8ec0b57e64f48f4",
     "5f6de29555af87382043c2de1df7513eb34847ea",
     "98c9e4a0237d407b68514a79057eeb4e06c83a1d",
-    "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1"
+    "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1",
+    "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "RiemannHypothesis.Xi.BacklundTuringBridge",
-    "RiemannHypothesis.Xi.RiemannHypothesisBridge",
-    "RiemannHypothesis.Xi.StrictLagariasCriterion",
-    "RiemannHypothesis.Xi.ZetaMultiplicityBridge",
-    "RiemannHypothesis.ZeroCounting.SmoothMainTerm",
-    "RiemannHypothesis.ZeroCounting.ZetaZeros"
+    "RiemannHypothesis.GammaCancellation.TextbookXi",
+    "RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion"
   ]
 }
