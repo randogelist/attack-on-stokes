@@ -4,14 +4,13 @@
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "forced_index": "M9",
   "name": "FDSN_NATIVE_GAUGE_EXTENSION",
-  "consumer_base_commit": "b272ee0724307ed6ad862f7958cbb37e0d37e707",
+  "consumer_base_commit": "0c0c3016f7ee5e26f78f7309a0f5a73b5e26d649",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
   "source": {
     "repository": "randogelist/Methboke",
     "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
     "source_root": "LeanCutout/MethbokeFull/Material",
-    "storage": "EXACT_PINNED_GIT_SUBMODULE_AND_DIRECT_COPIES",
     "verification": "NOT_RUN"
   },
   "gauge_action": {
@@ -21,26 +20,22 @@
     "lean_definition": "MethbokeAddon.FDSN.residualForce",
     "meaning": "Exact pressure-fixed forced-NSE graph action; it changes the force and is not a symmetry of fixed-force NSE."
   },
-  "endpoint_order": ["FG01", "FG02", "FG03", "FG04", "FG05", "FG06", "FG07", "FG08"],
-  "endpoints": [
-    {"id":"FG01","name":"FDSN_NATIVE_GAUGE_POINT","declaration":"MethbokeAddon.FDSN.native_residual_momentum_at","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
-    {"id":"FG02","name":"FDSN_NATIVE_GAUGE_SLAB","declaration":"MethbokeAddon.FDSN.native_residual_momentum_on_open_slab","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
-    {"id":"FG03","name":"FDSN_NATIVE_GAUGE_DIVERGENCE","declaration":"MethbokeAddon.FDSN.native_divergence_add_zero","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
-    {"id":"FG04","name":"FDSN_NATIVE_GAUGE_LOCALITY","declaration":"MethbokeAddon.FDSN.tsupport_residualForce_sub_subset","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
-    {"id":"FG05","name":"FDSN_NATIVE_GAUGE_ADMISSION","declaration":"MethbokeAddon.FDSN.admissiblePeriodicForce_residual","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
-    {"id":"FG06","name":"FDSN_NATIVE_GAUGE_JOINT_SMOOTH","declaration":"MethbokeAddon.FDSN.residualForce_joint_contDiff_of_common_timeSupport","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
-    {"id":"FG07","name":"FDSN_NATIVE_LOCALIZED_EXACT_REALIZATION","declaration":"MethbokeAddon.FDSN.localizedPair_exactRealization","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
-    {"id":"FG08","name":"FDSN_NATIVE_SEED_TO_FAMILY","declaration":"MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"}
-  ],
-  "source_chain": [
-    "MethbokeAddon.FDSN.ResidualForce",
-    "MethbokeAddon.FDSN.ResidualLocality",
-    "MethbokeAddon.FDSN.ResidualAdmission",
-    "MethbokeAddon.FDSN.JointResidual",
-    "MethbokeAddon.FDSN.LocalizedResidual",
-    "MethbokeAddon.FDSN.FamilyRealization",
-    "MethbokeAddon.FDSN.Main"
-  ],
+  "endpoint_order": ["FG01","FG02","FG03","FG04","FG05","FG06","FG07","FG08"],
+  "cutout": {
+    "chain": {"records":7,"direct":7,"status":"COMPLETE"},
+    "immediate_support": {"records":12,"direct":4,"submodule":8,"status":"COMPLETE"},
+    "deep_support": {"records":18,"direct":6,"submodule":12,"status":"COMPLETE"},
+    "third_support": {"records":24,"direct":19,"submodule":5,"status":"COMPLETE"},
+    "direct_native_route_file_count": 36,
+    "submodule_native_route_source_count": 25,
+    "total_native_route_source_records": 61,
+    "next_unique_non_mathlib_import_frontier": 27,
+    "latest_batch": 67,
+    "latest_batch_name": "FDSN_NATIVE_GAUGE_THIRD_SUPPORT_AVAILABLE",
+    "third_support_register": "LeanCutout/FDSN_NATIVE_GAUGE_THIRD_SUPPORT.json",
+    "transitive_direct_copy_closure": "OPEN",
+    "cutout_signal": "!=!"
+  },
   "route_policy": {
     "primary": "Use the native FDSN residual-force gauge as the construction and extraction spine.",
     "external_seed": "The pinned openai/NavierStokesAndEuler declarations are optional singular-seed providers only.",
@@ -48,34 +43,14 @@
   },
   "scope": {
     "native_lean_scope": "Periodic three-dimensional native operators and FDSN seed/family contracts.",
-    "mathematical_extension": "The algebraic pressure-form gauge formula extends to every finite dimension and to T^n or R^n once matching native operators and smoothness/support contracts are supplied.",
+    "mathematical_extension": "The algebraic pressure-form gauge formula extends to every finite dimension once matching native adapters are supplied.",
     "open_native_adapter": "Dimension-generic and pure Euclidean native Lean adapters remain open.",
     "open_seed_obligation": "The gauge action does not itself construct a singular seed."
-  },
-  "cutout": {
-    "direct_chain_status": "SEVEN_OF_SEVEN_EXACT_SOURCE_COPIES",
-    "direct_chain_modules": 7,
-    "immediate_support_status": "TWELVE_OF_TWELVE_EXACT_SOURCE_AVAILABLE",
-    "immediate_support_direct_copies": 4,
-    "immediate_support_submodule_sources": 8,
-    "deep_support_status": "EIGHTEEN_OF_EIGHTEEN_EXACT_SOURCE_AVAILABLE",
-    "deep_support_direct_copies": 6,
-    "deep_support_submodule_sources": 12,
-    "direct_native_route_file_count": 17,
-    "next_unique_non_mathlib_import_frontier": 24,
-    "latest_batch": 66,
-    "latest_batch_name": "FDSN_NATIVE_GAUGE_DEEP_SUPPORT_AVAILABLE",
-    "chain_register": "LeanCutout/FDSN_NATIVE_GAUGE_CUTOUTS.json",
-    "immediate_support_register": "LeanCutout/FDSN_NATIVE_GAUGE_SUPPORT.json",
-    "deep_support_register": "LeanCutout/FDSN_NATIVE_GAUGE_DEEP_SUPPORT.json",
-    "transitive_direct_copy_closure": "OPEN",
-    "cutout_signal": "!=!"
   },
   "limits": [
     "No Lean, Lake or kernel audit was run.",
     "Prepared or source-available code is not a verified proof.",
     "No cross-revision source equivalence is inferred.",
-    "The gauge changes the force; it is not an unforced NSE symmetry.",
-    "External singular seeds are not promoted to native proof evidence."
+    "The gauge changes the force; it is not an unforced NSE symmetry."
   ]
 }

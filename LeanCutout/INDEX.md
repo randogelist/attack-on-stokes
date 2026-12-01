@@ -6,22 +6,13 @@
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
 - [Native FDSN gauged extension](../endpoints/FDSN_NATIVE_GAUGE.md)
 - [Native FDSN machine-readable register](../endpoints/FDSN_NATIVE_GAUGE.json)
-- [Native FDSN direct-chain cutouts](FDSN_NATIVE_GAUGE_CUTOUTS.md)
+- [Native FDSN direct chain](FDSN_NATIVE_GAUGE_CUTOUTS.md)
 - [Native FDSN immediate support](FDSN_NATIVE_GAUGE_SUPPORT.md)
 - [Native FDSN deeper support](FDSN_NATIVE_GAUGE_DEEP_SUPPORT.md)
-- [Native FDSN deeper support machine register](FDSN_NATIVE_GAUGE_DEEP_SUPPORT.json)
-- [AHVR Library source cutouts](AHVR_LIBRARY_SOURCE_CUTOUTS.md)
+- [Native FDSN third support](FDSN_NATIVE_GAUGE_THIRD_SUPPORT.md)
+- [Native FDSN third support machine register](FDSN_NATIVE_GAUGE_THIRD_SUPPORT.json)
 - [Source provenance recovery — complete](PROVENANCE_RECOVERY.md)
 - [Constructive entrypoint source recovery — 4/4](../endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md)
-- [Versioned Library source cutouts](LIBRARY_SOURCE_CUTOUTS.md)
-
-## Completed exact-pin source lanes
-
-- [Primary Methboke snapshot readbacks — 16/16](PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.md)
-- [FDSN historical source readbacks — 9/9](FDSN_HISTORICAL_SUBMODULE_READBACKS.md)
-- [FDSN–R³ historical source readbacks — 7/7](FDSNR3_SUBMODULE_READBACKS.md)
-- [H12 / SingularClosure readbacks — 46/46](H12_SUBMODULE_READBACKS.md)
-- [External pinned source snapshots](EXTERNAL_SOURCE_SNAPSHOTS.json)
 
 ## Source registers
 
