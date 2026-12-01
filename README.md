@@ -373,4 +373,4 @@ The native construction order differs from the public presentation: M4 → M3 �
 | [Spine/](Spine/) | Lean implementation and supporting conditional proofs |
 | [evidence/](evidence/) · [Netcup setup](ci/netcup/README.md) | Retained evidence and authorized work-test infrastructure |
 
-The canonical registers, implementation indices, project goal and source-bound evidence remain unchanged. Lean 4.33.0 and pinned Mathlib are retained on Netcup for authorized work tests. No provider pin has been adopted, production registration is unarmed, and native unconditional closure and final certification remain open.
+The original M1–M11 statements, implementation indices, project goal and source-bound evidence remain unchanged. CH01 is an additive characterisation endpoint in the construction registers. Lean 4.33.0 and pinned Mathlib are retained on Netcup for authorized work tests. No provider pin has been adopted, production registration is unarmed, and native unconditional closure and final certification remain open.
