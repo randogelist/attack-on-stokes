@@ -18,41 +18,9 @@ The objective is a Hilbert-geometric representation of ordinary Navier–Stokes 
 
 ## The Main theorem tree
 
-```mermaid
-flowchart TD
-    subgraph U["I · UNFORCED — GGH_MAIN (M1–M6)"]
-        direction TB
-        C["Smooth solenoidal data"]
-        R["M1 · Surjective representation"]
-        F["M2 · Smooth readout fidelity"]
-        S["M3 · Ordinary NSE regularity"]
-        H["M4 · Global Hilbert structure"]
-        L["M5 · Local Fréchet–Lie structure"]
-        D["M6 · Density and null accessible frontier"]
-        C --> R --> F --> S
-        H --- R
-        H --- S
-        H --> L --> D
-        F --- D
-    end
-    U --> DU["DU / EH · Shared terminal-branch support"]
-    DU --> C7["M7 · GGH_C<br/>Constructive conjecture · OPEN"]
-    DU --> O8["M8 · GGH_O<br/>Ehrenfest obstruction · OPEN"]
-    C7 <-. complementary under native calibration .-> O8
-    subgraph V["II · FORCED — separate package"]
-        direction TB
-        FS["M9 · FDSN all-dimensional extension"]
-        FC["M10 · Analytical critical compensation"]
-    end
-    subgraph OPT["III · OPTIONAL"]
-        FK["M11 · FK critical threshold link"]
-    end
-    FC -.- FK
-    classDef conjecture fill:#fff3cd,stroke:#b7791f,color:#663c00
-    classDef optional fill:#eef2ff,stroke:#6366f1,color:#312e81,stroke-dasharray: 4 3
-    class C7,O8 conjecture
-    class FK optional
-```
+<p align="center">
+  <img src="docs/main-theorem-tree.svg" alt="M1–M6 common theorem tree; parallel open M7 GGH_C and M8 GGH_O conjectures; separate forced M9–M10 package and optional M11 FK threshold." width="680">
+</p>
 
 The diagram groups the public statements; it is not the Lean import order. The forced and optional packages are independent of the two unforced conjectural outcomes. M11 is a structural comparison, not a dependency of M1–M10.
 
