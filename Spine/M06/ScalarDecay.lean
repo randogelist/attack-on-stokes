@@ -54,7 +54,6 @@ variable [NormedAddCommGroup Y]
 
 /-- Exponentially integrable derivative implies an explicit Cauchy tail.
     The estimate is proved by the real-variable norm fencing theorem. -/
-omit [CompleteSpace X] in
 theorem exponentialSpeed_tail (U : ℝ → X) (K α : ℝ)
     (hK : 0 ≤ K) (hα : 0 < α)
     (hU : ∀ t : ℝ, 0 ≤ t → HasDerivAt U (deriv U t) t)
