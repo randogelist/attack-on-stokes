@@ -1623,11 +1623,11 @@ Expand the quadratic graph with zero-trace solenoidal deformation. Use the full 
 
 **Sources:**
 
-- [FD_RESIDUAL](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
-  - [`MethbokeAddon.FDSN.native_laplacian_add`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
+- [FD_RESIDUAL](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
+  - [`MethbokeAddon.FDSN.native_laplacian_add`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
 - [MB_SOB](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean) — Sobolev calculus/readout; local hypotheses and smooth solution chart must be matched.
   - [`MethbokeAddon.WeakFouriermanB.local_sobolevScale_contDiffOn_nat`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L58-L66)
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L250-L253)
@@ -1635,9 +1635,9 @@ Expand the quadratic graph with zero-trace solenoidal deformation. Use the full 
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L268-L271)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
-- [FD_HIST_RESIDUAL](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+- [FD_HIST_RESIDUAL](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
 
 **Structural references:** None.
 
@@ -1661,21 +1661,21 @@ Prove composition, identity, inverse and free action on the unrestricted pressur
 
 **Sources:**
 
-- [FD_RESIDUAL](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
-  - [`MethbokeAddon.FDSN.native_laplacian_add`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
-- [FD_FAMILY](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Concrete localized family, not all-dimensional pure Rn singular lift.
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L23-L28)
-  - [`MethbokeAddon.FDSN.localizedPairForce_compactCorrection`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L36-L41)
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
-  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
+- [FD_RESIDUAL](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
+  - [`MethbokeAddon.FDSN.native_laplacian_add`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
+- [FD_FAMILY](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Concrete localized family, not all-dimensional pure Rn singular lift.
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L23-L28)
+  - [`MethbokeAddon.FDSN.localizedPairForce_compactCorrection`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L36-L41)
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
+  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
-- [FD_HIST_RESIDUAL](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+- [FD_HIST_RESIDUAL](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
 
 **Structural references:** None.
 
@@ -1699,27 +1699,27 @@ For periodic n>=2 take u=beta(t) sin(2*pi*x_2)e_1 and f=(beta'+4*pi^2*nu*beta) s
 
 **Sources:**
 
-- [FD_RESIDUAL](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
-  - [`MethbokeAddon.FDSN.native_laplacian_add`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
-- [FD_FAMILY](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Concrete localized family, not all-dimensional pure Rn singular lift.
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L23-L28)
-  - [`MethbokeAddon.FDSN.localizedPairForce_compactCorrection`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L36-L41)
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
-  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
+- [FD_RESIDUAL](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
+  - [`MethbokeAddon.FDSN.native_laplacian_add`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
+- [FD_FAMILY](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Concrete localized family, not all-dimensional pure Rn singular lift.
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L23-L28)
+  - [`MethbokeAddon.FDSN.localizedPairForce_compactCorrection`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L36-L41)
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
+  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
 - [ML_FOURIER](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/AddCircleMulti.lean) — Native periodic Fourier foundation; weights, solenoidality and graph completion remain.
   - [`UnitAddTorus.span_mFourier_closure_eq_top`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/AddCircleMulti.lean#L134-L135)
   - [`UnitAddTorus.span_mFourierLp_closure_eq_top`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/AddCircleMulti.lean#L219-L220)
   - [`UnitAddTorus.orthonormal_mFourier`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/AddCircleMulti.lean#L226-L226)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
-- [FD_HIST_BUMP](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean) — Audited time-bump witness supply for smooth manufactured corrections.
-  - [`MethbokeAddon.FDSN.exists_normalized_time_bump`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean#L24-L31)
-- [FD_HIST_RESIDUAL](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+- [FD_HIST_BUMP](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean) — Audited time-bump witness supply for smooth manufactured corrections.
+  - [`MethbokeAddon.FDSN.exists_normalized_time_bump`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean#L24-L31)
+- [FD_HIST_RESIDUAL](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
 - [MB_LERAY_SYMBOL](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean) — Actual 3D Leray symbol algebra and norm bound; prove dimension-general scalar-weighted multiplier and zero-frequency conventions.
   - [`MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_formula`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean#L41-L43)
   - [`MethbokeAddon.QuasiFeffermanA.LerayMultiplier.norm_leraySymbol_le`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean#L69-L70)
@@ -1749,20 +1749,20 @@ Import exact external theorem statements and witness properties at openai/Navier
 
 **Sources:**
 
-- [FD_SEED_R3](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean) — Original finite-energy competitor exclusion and compact force scope; pinned source only.
-  - [`NavierStokesR3.theorem_1_1_with_dissipation`](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean#L66-L77)
-- [FD_SEED_T3](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean) — Original smooth periodic competitor exclusion; pinned source only.
-  - [`NavierStokes.PeriodicPaper.periodic_corollary`](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L155-L155)
-- [FD_PERIODIC](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean) — Periodic singular-seed conditional family, not a seed-existence theorem.
-  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
-  - [`MethbokeAddon.FDSN.FDSN`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L81-L82)
-  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L87-L90)
-- [FD_R3](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) — R3 family source; retain its hypotheses.
-  - [`MethbokeAddon.FDSNR3.FDSN_R3`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
-- [FD_HIST_T3_ROOT](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) — Audited seed-to-family implication only.
-  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
-- [FD_HIST_R3_ROOT](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) — Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
-  - [`MethbokeAddon.FDSNR3.FDSN_R3`](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
+- [FD_SEED_R3](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean) — Original finite-energy competitor exclusion and compact force scope; pinned source only.
+  - [`NavierStokesR3.theorem_1_1_with_dissipation`](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean#L66-L77)
+- [FD_SEED_T3](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean) — Original smooth periodic competitor exclusion; pinned source only.
+  - [`NavierStokes.PeriodicPaper.periodic_corollary`](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L155-L155)
+- [FD_PERIODIC](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean) — Periodic singular-seed conditional family, not a seed-existence theorem.
+  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
+  - [`MethbokeAddon.FDSN.FDSN`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L81-L82)
+  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L87-L90)
+- [FD_R3](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) — R3 family source; retain its hypotheses.
+  - [`MethbokeAddon.FDSNR3.FDSN_R3`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
+- [FD_HIST_T3_ROOT](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) — Audited seed-to-family implication only.
+  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
+- [FD_HIST_R3_ROOT](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) — Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
+  - [`MethbokeAddon.FDSNR3.FDSN_R3`](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
 
 **Structural references:** None.
 
@@ -1786,21 +1786,21 @@ For n>=3 use u_n(t,x',y)=(u_3(t,x'),0), p_n=p_3, f_n=(f_3,0) on T^3 x T^(n-3). V
 
 **Sources:**
 
-- [FD_SEED_T3](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean) — Original smooth periodic competitor exclusion; pinned source only.
-  - [`NavierStokes.PeriodicPaper.periodic_corollary`](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L155-L155)
-- [FD_PERIODIC](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean) — Periodic singular-seed conditional family, not a seed-existence theorem.
-  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
-  - [`MethbokeAddon.FDSN.FDSN`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L81-L82)
-  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L87-L90)
-- [FD_RESIDUAL](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
-  - [`MethbokeAddon.FDSN.native_laplacian_add`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
+- [FD_SEED_T3](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean) — Original smooth periodic competitor exclusion; pinned source only.
+  - [`NavierStokes.PeriodicPaper.periodic_corollary`](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L155-L155)
+- [FD_PERIODIC](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean) — Periodic singular-seed conditional family, not a seed-existence theorem.
+  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
+  - [`MethbokeAddon.FDSN.FDSN`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L81-L82)
+  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L87-L90)
+- [FD_RESIDUAL](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
+  - [`MethbokeAddon.FDSN.native_laplacian_add`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
-- [FD_HIST_T3_ROOT](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) — Audited seed-to-family implication only.
-  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
+- [FD_HIST_T3_ROOT](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) — Audited seed-to-family implication only.
+  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
 - [MB_WFB_UNIQUE](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean) — Exact overlap uniqueness in periodic native initial-front class.
   - [`MethbokeAddon.WeakFouriermanB.initial_front_restrict`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean#L29-L32)
   - [`MethbokeAddon.WeakFouriermanB.initial_classical_front_unique`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean#L135-L140)
@@ -1827,10 +1827,10 @@ For R^3 x T^m, extend the compact finite-energy seed constantly in transverse co
 
 **Sources:**
 
-- [FD_SEED_R3](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean) — Original finite-energy competitor exclusion and compact force scope; pinned source only.
-  - [`NavierStokesR3.theorem_1_1_with_dissipation`](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean#L66-L77)
-- [FD_R3](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) — R3 family source; retain its hypotheses.
-  - [`MethbokeAddon.FDSNR3.FDSN_R3`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
+- [FD_SEED_R3](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean) — Original finite-energy competitor exclusion and compact force scope; pinned source only.
+  - [`NavierStokesR3.theorem_1_1_with_dissipation`](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean#L66-L77)
+- [FD_R3](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) — R3 family source; retain its hypotheses.
+  - [`MethbokeAddon.FDSNR3.FDSN_R3`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
 - [ML_PRODUCT](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Prod.lean) — Product-null/Fubini candidate; fully qualified namespace must be checked before imports.
   - [`MeasureTheory.Measure.measure_prod_null_of_ae_null`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Prod.lean#L384-L385)
   - [`MeasureTheory.Measure.measure_prod_null`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Prod.lean#L399-L400)
@@ -1839,8 +1839,8 @@ For R^3 x T^m, extend the compact finite-energy seed constantly in transverse co
   - [`MeasureTheory.L2.inner_def`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Function/L2Space.lean#L137-L137)
   - [`MeasureTheory.L2.innerProductSpace`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Function/L2Space.lean#L190-L190)
   - [`MeasureTheory.L2.integrable_inner`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Function/L2Space.lean#L172-L172)
-- [FD_HIST_R3_ROOT](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) — Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
-  - [`MethbokeAddon.FDSNR3.FDSN_R3`](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
+- [FD_HIST_R3_ROOT](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) — Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
+  - [`MethbokeAddon.FDSNR3.FDSN_R3`](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
 
 **Structural references:** None.
 
@@ -1864,29 +1864,29 @@ Apply zero-trace solenoidal h supported strictly before a restart s<T_*=1. Deriv
 
 **Sources:**
 
-- [FD_RESIDUAL](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
-  - [`MethbokeAddon.FDSN.native_laplacian_add`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
-- [FD_FAMILY](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Concrete localized family, not all-dimensional pure Rn singular lift.
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L23-L28)
-  - [`MethbokeAddon.FDSN.localizedPairForce_compactCorrection`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L36-L41)
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
-  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
-- [FD_PERIODIC](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean) — Periodic singular-seed conditional family, not a seed-existence theorem.
-  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
-  - [`MethbokeAddon.FDSN.FDSN`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L81-L82)
-  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L87-L90)
-- [FD_R3](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) — R3 family source; retain its hypotheses.
-  - [`MethbokeAddon.FDSNR3.FDSN_R3`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
-- [FD_HIST_FAMILY](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Audited localized same-seed family and terminal behavior, with support hypotheses retained.
-  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
-- [FD_HIST_T3_ROOT](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) — Audited seed-to-family implication only.
-  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
-- [FD_HIST_R3_ROOT](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) — Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
-  - [`MethbokeAddon.FDSNR3.FDSN_R3`](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
+- [FD_RESIDUAL](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
+  - [`MethbokeAddon.FDSN.native_laplacian_add`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
+- [FD_FAMILY](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Concrete localized family, not all-dimensional pure Rn singular lift.
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L23-L28)
+  - [`MethbokeAddon.FDSN.localizedPairForce_compactCorrection`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L36-L41)
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
+  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
+- [FD_PERIODIC](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean) — Periodic singular-seed conditional family, not a seed-existence theorem.
+  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
+  - [`MethbokeAddon.FDSN.FDSN`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L81-L82)
+  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean#L87-L90)
+- [FD_R3](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) — R3 family source; retain its hypotheses.
+  - [`MethbokeAddon.FDSNR3.FDSN_R3`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
+- [FD_HIST_FAMILY](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Audited localized same-seed family and terminal behavior, with support hypotheses retained.
+  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
+- [FD_HIST_T3_ROOT](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) — Audited seed-to-family implication only.
+  - [`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean#L75-L77)
+- [FD_HIST_R3_ROOT](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) — Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
+  - [`MethbokeAddon.FDSNR3.FDSN_R3`](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
 
 **Structural references:** None.
 
@@ -1910,19 +1910,19 @@ For pure R^n with n>3, construct a finite-energy solenoidal transverse lift of t
 
 **Sources:**
 
-- [FD_SEED_R3](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean) — Original finite-energy competitor exclusion and compact force scope; pinned source only.
-  - [`NavierStokesR3.theorem_1_1_with_dissipation`](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean#L66-L77)
-- [FD_R3](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) — R3 family source; retain its hypotheses.
-  - [`MethbokeAddon.FDSNR3.FDSN_R3`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
-- [FD_RESIDUAL](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
-  - [`MethbokeAddon.FDSN.native_laplacian_add`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
+- [FD_SEED_R3](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean) — Original finite-energy competitor exclusion and compact force scope; pinned source only.
+  - [`NavierStokesR3.theorem_1_1_with_dissipation`](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean#L66-L77)
+- [FD_R3](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) — R3 family source; retain its hypotheses.
+  - [`MethbokeAddon.FDSNR3.FDSN_R3`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
+- [FD_RESIDUAL](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
+  - [`MethbokeAddon.FDSN.native_laplacian_add`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
-- [FD_HIST_R3_ROOT](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) — Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
-  - [`MethbokeAddon.FDSNR3.FDSN_R3`](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
+- [FD_HIST_R3_ROOT](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) — Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
+  - [`MethbokeAddon.FDSNR3.FDSN_R3`](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean#L32-L33)
 
 **Structural references:** None.
 
@@ -1966,9 +1966,9 @@ In H_n=dot H^(n/2-1), V_n=dot H^(n/2), V'_n=dot H^(n/2-2) with the appropriate p
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L268-L271)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
-- [FD_HIST_ENERGY](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean) — Audited finite complex-mode energy/work estimates; does not supply native critical continuation.
-  - [`MethbokeAddon.FDSN.complex_forced_energy_bound`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean#L88-L91)
-  - [`MethbokeAddon.FDSN.complex_work_le_normSq`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean#L80-L81)
+- [FD_HIST_ENERGY](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean) — Audited finite complex-mode energy/work estimates; does not supply native critical continuation.
+  - [`MethbokeAddon.FDSN.complex_forced_energy_bound`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean#L88-L91)
+  - [`MethbokeAddon.FDSN.complex_work_le_normSq`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean#L80-L81)
 - [MB_LERAY_SYMBOL](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean) — Actual 3D Leray symbol algebra and norm bound; prove dimension-general scalar-weighted multiplier and zero-frequency conventions.
   - [`MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_formula`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean#L41-L43)
   - [`MethbokeAddon.QuasiFeffermanA.LerayMultiplier.norm_leraySymbol_le`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean#L69-L70)
@@ -2132,16 +2132,16 @@ For prefix-supported h ending by restart s, the exact tail equality of u,f prese
 
 **Sources:**
 
-- [FD_FAMILY](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Concrete localized family, not all-dimensional pure Rn singular lift.
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L23-L28)
-  - [`MethbokeAddon.FDSN.localizedPairForce_compactCorrection`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L36-L41)
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
-  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
-- [FD_RESIDUAL](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
-  - [`MethbokeAddon.FDSN.native_laplacian_add`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
-  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
-  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
+- [FD_FAMILY](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Concrete localized family, not all-dimensional pure Rn singular lift.
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L23-L28)
+  - [`MethbokeAddon.FDSN.localizedPairForce_compactCorrection`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L36-L41)
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
+  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
+- [FD_RESIDUAL](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — Literal forced residual algebra in source scope; lift dimensions explicitly.
+  - [`MethbokeAddon.FDSN.native_laplacian_add`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L45-L47)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
+  - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
+  - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
 - [HV_RESOLVENT](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean) — Scalar measure-resolvent source; sign convention and trace-class adapter needed.
   - [`RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent`](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean#L34-L34)
   - [`RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos`](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean#L88-L90)
@@ -2157,9 +2157,9 @@ For prefix-supported h ending by restart s, the exact tail equality of u,f prese
   - [`MeasureTheory.norm_integral_le_integral_norm`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean#L934-L934)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
-- [FD_HIST_FAMILY](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Audited localized same-seed family and terminal behavior, with support hypotheses retained.
-  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
-  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
+- [FD_HIST_FAMILY](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — Audited localized same-seed family and terminal behavior, with support hypotheses retained.
+  - [`MethbokeAddon.FDSN.localizedPair_exactRealization`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L107-L113)
+  - [`MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean#L57-L61)
 
 **Structural references:** QQ_HERG, AH_MOMENTS.
 
@@ -2207,9 +2207,9 @@ Retain the source's forced Stokes-reference cutoff system U_t+nu AU=f, w_t+nu Aw
   - [`MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean#L324-L326)
   - [`MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean#L284-L288)
   - [`MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_norm_sq_integral_le`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean#L333-L336)
-- [FD_HIST_ENERGY](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean) — Audited finite complex-mode energy/work estimates; does not supply native critical continuation.
-  - [`MethbokeAddon.FDSN.complex_forced_energy_bound`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean#L88-L91)
-  - [`MethbokeAddon.FDSN.complex_work_le_normSq`](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean#L80-L81)
+- [FD_HIST_ENERGY](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean) — Audited finite complex-mode energy/work estimates; does not supply native critical continuation.
+  - [`MethbokeAddon.FDSN.complex_forced_energy_bound`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean#L88-L91)
+  - [`MethbokeAddon.FDSN.complex_work_le_normSq`](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean#L80-L81)
 - [MB_DUHAMEL_INT](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean) — Physical 3D heat integral with L² forcing and continuous L² output; not forced maximal regularity at critical Sobolev weights.
   - [`MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_aestronglyMeasurable`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean#L80-L83)
   - [`MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_intervalIntegrable`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean#L117-L121)

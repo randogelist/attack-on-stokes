@@ -334,6 +334,32 @@ The [manifest](MANIFEST.json) carries the current separate revision frontier and
 
 No dependency equivalence is inferred across revisions or repositories. Historical exact theorem evidence remains external; no new Lean verification, and no new QFB regularity claim.
 
+## FDSN and forced NSE seed sources (batch 26)
+
+**12/12 indexed FDSN and external forced-seed source identities extracted (`!=!`).** Overall extraction: **298 files**, with **255** statically import-closed relative to pinned Mathlib. Exact revision separation is preserved; none of these cutouts asserts a new singular-seed existence theorem or a dimensional lift.
+
+| Cutout | Local source | Upstream revision | Static import status |
+| --- | --- | --- | --- |
+| `!=!` | [`NavierStokes.PeriodicPaperTheorem`](NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean) | `f9e8bc5` | Pending non-Mathlib imports |
+| `!=!` | [`NavierStokes.R3.Theorem`](NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean) | `f9e8bc5` | Pending non-Mathlib imports |
+| `!=!` | [`MethbokeAddon.FDSN.FamilyRealization`](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean) | `87ab6b4` | Pending non-Mathlib imports |
+| `!=!` | [`MethbokeAddon.FDSN.FamilyRealization`](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) | `fb78468` | Pending non-Mathlib imports |
+| `!=!` | [`MethbokeAddon.FDSN.Main`](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) | `87ab6b4` | Pending non-Mathlib imports |
+| `!=!` | [`MethbokeAddon.FDSN.Main`](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean) | `fb78468` | Pending non-Mathlib imports |
+| `!=!` | [`MethbokeAddon.FDSN.ModalEnergy`](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean) | `87ab6b4` | Static closure relative to Mathlib |
+| `!=!` | [`MethbokeAddon.FDSN.ResidualForce`](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean) | `87ab6b4` | Pending non-Mathlib imports |
+| `!=!` | [`MethbokeAddon.FDSN.ResidualForce`](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) | `fb78468` | Pending non-Mathlib imports |
+| `!=!` | [`MethbokeAddon.FDSN.TimeBump`](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean) | `87ab6b4` | Static closure relative to Mathlib |
+| `!=!` | [`MethbokeAddon.FDSNR3.Main`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) | `572fd9e` | Pending non-Mathlib imports |
+| `!=!` | [`MethbokeAddon.FDSNR3.Main`](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) | `fb78468` | Pending non-Mathlib imports |
+
+- `f9e8bc5`: 2 total extracted files at that revision, 0 statically import-closed, 10 distinct missing direct non-Mathlib imports.
+- `87ab6b4`: 5 total extracted files at that revision, 2 statically import-closed, 9 distinct missing direct non-Mathlib imports.
+- `fb78468`: 4 total extracted files at that revision, 0 statically import-closed, 16 distinct missing direct non-Mathlib imports.
+- `572fd9e`: 24 total extracted files at that revision, 0 statically import-closed, 44 distinct missing direct non-Mathlib imports.
+
+The external project's [original license](NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/LICENSE) is preserved and readback matched. The six distinct direct Mathlib module paths in the two standalone historical FDSN files were located at the pinned Mathlib revision. No Lean compilation or kernel audit was performed.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

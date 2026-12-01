@@ -4310,7 +4310,16 @@
             "MethbokeAddon.FDSN.native_divergence_add_zero",
             "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "MB_SOB",
@@ -4345,7 +4354,16 @@
             "MethbokeAddon.FDSN.native_residual_momentum_at",
             "MethbokeAddon.FDSN.native_divergence_add_zero"
           ],
-          "recorded_evidence_count": 2
+          "recorded_evidence_count": 2,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         }
       ],
       "native_refinements": [],
@@ -4383,7 +4401,16 @@
             "MethbokeAddon.FDSN.native_divergence_add_zero",
             "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_FAMILY",
@@ -4397,7 +4424,16 @@
             "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
             "MethbokeAddon.FDSN.localizedPair_exactRealization"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+            "module": "MethbokeAddon.FDSN.FamilyRealization",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "R_FORCED",
@@ -4418,7 +4454,16 @@
             "MethbokeAddon.FDSN.native_residual_momentum_at",
             "MethbokeAddon.FDSN.native_divergence_add_zero"
           ],
-          "recorded_evidence_count": 2
+          "recorded_evidence_count": 2,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         }
       ],
       "native_refinements": [],
@@ -4456,7 +4501,16 @@
             "MethbokeAddon.FDSN.native_divergence_add_zero",
             "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_FAMILY",
@@ -4470,7 +4524,16 @@
             "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
             "MethbokeAddon.FDSN.localizedPair_exactRealization"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+            "module": "MethbokeAddon.FDSN.FamilyRealization",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "ML_FOURIER",
@@ -4503,7 +4566,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSN.exists_normalized_time_bump"
           ],
-          "recorded_evidence_count": 1
+          "recorded_evidence_count": 1,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean",
+            "module": "MethbokeAddon.FDSN.TimeBump",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_HIST_RESIDUAL",
@@ -4515,7 +4587,16 @@
             "MethbokeAddon.FDSN.native_residual_momentum_at",
             "MethbokeAddon.FDSN.native_divergence_add_zero"
           ],
-          "recorded_evidence_count": 2
+          "recorded_evidence_count": 2,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "MB_LERAY_SYMBOL",
@@ -4574,7 +4655,16 @@
           "declaration_names": [
             "NavierStokesR3.theorem_1_1_with_dissipation"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+            "module": "NavierStokes.R3.Theorem",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_SEED_T3",
@@ -4585,7 +4675,16 @@
           "declaration_names": [
             "NavierStokes.PeriodicPaper.periodic_corollary"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+            "module": "NavierStokes.PeriodicPaperTheorem",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_PERIODIC",
@@ -4598,7 +4697,16 @@
             "MethbokeAddon.FDSN.FDSN",
             "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean",
+            "module": "MethbokeAddon.FDSN.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_R3",
@@ -4609,7 +4717,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSNR3.FDSN_R3"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean",
+            "module": "MethbokeAddon.FDSNR3.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_HIST_T3_ROOT",
@@ -4620,7 +4737,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY"
           ],
-          "recorded_evidence_count": 1
+          "recorded_evidence_count": 1,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean",
+            "module": "MethbokeAddon.FDSN.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_HIST_R3_ROOT",
@@ -4631,7 +4757,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSNR3.FDSN_R3"
           ],
-          "recorded_evidence_count": 1
+          "recorded_evidence_count": 1,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean",
+            "module": "MethbokeAddon.FDSNR3.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         }
       ],
       "native_refinements": [],
@@ -4667,7 +4802,16 @@
           "declaration_names": [
             "NavierStokes.PeriodicPaper.periodic_corollary"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+            "module": "NavierStokes.PeriodicPaperTheorem",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_PERIODIC",
@@ -4680,7 +4824,16 @@
             "MethbokeAddon.FDSN.FDSN",
             "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean",
+            "module": "MethbokeAddon.FDSN.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_RESIDUAL",
@@ -4694,7 +4847,16 @@
             "MethbokeAddon.FDSN.native_divergence_add_zero",
             "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "R_FORCED",
@@ -4714,7 +4876,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY"
           ],
-          "recorded_evidence_count": 1
+          "recorded_evidence_count": 1,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean",
+            "module": "MethbokeAddon.FDSN.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "MB_WFB_UNIQUE",
@@ -4762,7 +4933,16 @@
           "declaration_names": [
             "NavierStokesR3.theorem_1_1_with_dissipation"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+            "module": "NavierStokes.R3.Theorem",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_R3",
@@ -4773,7 +4953,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSNR3.FDSN_R3"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean",
+            "module": "MethbokeAddon.FDSNR3.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "ML_PRODUCT",
@@ -4810,7 +4999,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSNR3.FDSN_R3"
           ],
-          "recorded_evidence_count": 1
+          "recorded_evidence_count": 1,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean",
+            "module": "MethbokeAddon.FDSNR3.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         }
       ],
       "native_refinements": [],
@@ -4849,7 +5047,16 @@
             "MethbokeAddon.FDSN.native_divergence_add_zero",
             "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_FAMILY",
@@ -4863,7 +5070,16 @@
             "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
             "MethbokeAddon.FDSN.localizedPair_exactRealization"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+            "module": "MethbokeAddon.FDSN.FamilyRealization",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_PERIODIC",
@@ -4876,7 +5092,16 @@
             "MethbokeAddon.FDSN.FDSN",
             "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean",
+            "module": "MethbokeAddon.FDSN.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_R3",
@@ -4887,7 +5112,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSNR3.FDSN_R3"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean",
+            "module": "MethbokeAddon.FDSNR3.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_HIST_FAMILY",
@@ -4899,7 +5133,16 @@
             "MethbokeAddon.FDSN.localizedPair_exactRealization",
             "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup"
           ],
-          "recorded_evidence_count": 2
+          "recorded_evidence_count": 2,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+            "module": "MethbokeAddon.FDSN.FamilyRealization",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_HIST_T3_ROOT",
@@ -4910,7 +5153,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY"
           ],
-          "recorded_evidence_count": 1
+          "recorded_evidence_count": 1,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean",
+            "module": "MethbokeAddon.FDSN.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_HIST_R3_ROOT",
@@ -4921,7 +5173,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSNR3.FDSN_R3"
           ],
-          "recorded_evidence_count": 1
+          "recorded_evidence_count": 1,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean",
+            "module": "MethbokeAddon.FDSNR3.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         }
       ],
       "native_refinements": [
@@ -4967,7 +5228,16 @@
           "declaration_names": [
             "NavierStokesR3.theorem_1_1_with_dissipation"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+            "module": "NavierStokes.R3.Theorem",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_R3",
@@ -4978,7 +5248,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSNR3.FDSN_R3"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean",
+            "module": "MethbokeAddon.FDSNR3.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_RESIDUAL",
@@ -4992,7 +5271,16 @@
             "MethbokeAddon.FDSN.native_divergence_add_zero",
             "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "R_FORCED",
@@ -5012,7 +5300,16 @@
           "declaration_names": [
             "MethbokeAddon.FDSNR3.FDSN_R3"
           ],
-          "recorded_evidence_count": 1
+          "recorded_evidence_count": 1,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean",
+            "module": "MethbokeAddon.FDSNR3.Main",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         }
       ],
       "native_refinements": [],
@@ -5129,7 +5426,16 @@
             "MethbokeAddon.FDSN.complex_forced_energy_bound",
             "MethbokeAddon.FDSN.complex_work_le_normSq"
           ],
-          "recorded_evidence_count": 2
+          "recorded_evidence_count": 2,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean",
+            "module": "MethbokeAddon.FDSN.ModalEnergy",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "MB_LERAY_SYMBOL",
@@ -5610,7 +5916,16 @@
             "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
             "MethbokeAddon.FDSN.localizedPair_exactRealization"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+            "module": "MethbokeAddon.FDSN.FamilyRealization",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FD_RESIDUAL",
@@ -5624,7 +5939,16 @@
             "MethbokeAddon.FDSN.native_divergence_add_zero",
             "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+            "module": "MethbokeAddon.FDSN.ResidualForce",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "HV_RESOLVENT",
@@ -5685,7 +6009,16 @@
             "MethbokeAddon.FDSN.localizedPair_exactRealization",
             "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup"
           ],
-          "recorded_evidence_count": 2
+          "recorded_evidence_count": 2,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+            "module": "MethbokeAddon.FDSN.FamilyRealization",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         }
       ],
       "native_refinements": [
@@ -5846,7 +6179,16 @@
             "MethbokeAddon.FDSN.complex_forced_energy_bound",
             "MethbokeAddon.FDSN.complex_work_le_normSq"
           ],
-          "recorded_evidence_count": 2
+          "recorded_evidence_count": 2,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean",
+            "module": "MethbokeAddon.FDSN.ModalEnergy",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "MB_DUHAMEL_INT",

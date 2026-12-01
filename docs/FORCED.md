@@ -42,7 +42,7 @@ The transformations satisfy $T_k\circ T_h=T_{h+k}$ and $T_h^{-1}=T_{-h}$; on com
 
 These are explicit smooth manufactured regular solutions, not singular witnesses.
 
-**Source-dependent singular witnesses.** The pinned external 3D seed interface is [openai/NavierStokesAndEuler at f9e8bc5…](https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd): [Euclidean theorem](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean), [periodic corollary](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean).
+**Source-dependent singular witnesses.** The pinned external 3D seed interface is [openai/NavierStokesAndEuler at f9e8bc5…](https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd): [Euclidean theorem](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean), [periodic corollary](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean).
 
 ```mermaid
 flowchart TD

@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+  "snapshot_consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
   "signal": "!=!",
   "signal_policy": "Only readback-matched actual Lean source with registered native path receives !=!. Pinned Mathlib and existing Spine sources are separate; unformalized targets cannot be cut out. No Lean verification implied.",
   "source_registers": [
@@ -22,28 +22,23 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 286,
-    "new_cutout_source_files_this_round": 10,
+    "cutout_source_files": 298,
+    "new_cutout_source_files_this_round": 12,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
     "root_current_import_frontier": 0,
     "indexed_source_file_identities": 170,
-    "pending_indexed_source_file_identities": 47,
-    "pending_indexed_name_occurrences": 136,
+    "pending_indexed_source_file_identities": 35,
+    "pending_indexed_name_occurrences": 113,
     "pending_revision_comparison": 1,
-    "completed_indexed_source_file_identities": 70,
+    "completed_indexed_source_file_identities": 82,
     "existing_spine_file_identities": 8,
     "pinned_mathlib_file_identities": 45,
     "unresolved_source_records": 2,
     "pending_root_and_indexed_source_overlap": 0,
     "new_lean_verified": 0,
     "pending_by_repository": {
-      "openai/NavierStokesAndEuler": {
-        "source_files": 2,
-        "indexed_name_occurrences": 2,
-        "revision_comparison": 0
-      },
       "randogelist/AHVRPNT": {
         "source_files": 3,
         "indexed_name_occurrences": 8,
@@ -65,8 +60,8 @@
         "revision_comparison": 0
       },
       "randogelist/Methboke": {
-        "source_files": 33,
-        "indexed_name_occurrences": 105,
+        "source_files": 23,
+        "indexed_name_occurrences": 84,
         "revision_comparison": 1
       },
       "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS": {
@@ -78,38 +73,6 @@
   },
   "pending_root_modules": [],
   "pending_indexed_sources": [
-    {
-      "repository": "openai/NavierStokesAndEuler",
-      "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
-      "path": "NavierStokes/PeriodicPaperTheorem.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "NavierStokes.PeriodicPaper.periodic_corollary"
-      ],
-      "index_ids": [
-        "FD_SEED_T3"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "openai/NavierStokesAndEuler",
-      "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
-      "path": "NavierStokes/R3/Theorem.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "NavierStokesR3.theorem_1_1_with_dissipation"
-      ],
-      "index_ids": [
-        "FD_SEED_R3"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
     {
       "repository": "randogelist/AHVRPNT",
       "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
@@ -278,177 +241,6 @@
       ],
       "index_ids": [
         "BOOK_QFB"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
-      "path": "Material/MethbokeAddon/FDSN/FamilyRealization.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
-        "MethbokeAddon.FDSN.localizedPair_exactRealization"
-      ],
-      "index_ids": [
-        "FD_HIST_FAMILY"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/FDSN/FamilyRealization.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSN.localizedPairForce_compactCorrection",
-        "MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection",
-        "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
-        "MethbokeAddon.FDSN.localizedPair_exactRealization"
-      ],
-      "index_ids": [
-        "FD_FAMILY"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
-      "path": "Material/MethbokeAddon/FDSN/Main.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY"
-      ],
-      "index_ids": [
-        "FD_HIST_T3_ROOT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/FDSN/Main.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSN.FDSN",
-        "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
-        "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame"
-      ],
-      "index_ids": [
-        "FD_PERIODIC"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
-      "path": "Material/MethbokeAddon/FDSN/ModalEnergy.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSN.complex_forced_energy_bound",
-        "MethbokeAddon.FDSN.complex_work_le_normSq"
-      ],
-      "index_ids": [
-        "FD_HIST_ENERGY"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
-      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSN.native_divergence_add_zero",
-        "MethbokeAddon.FDSN.native_residual_momentum_at"
-      ],
-      "index_ids": [
-        "FD_HIST_RESIDUAL"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSN.native_divergence_add_zero",
-        "MethbokeAddon.FDSN.native_laplacian_add",
-        "MethbokeAddon.FDSN.native_residual_momentum_at",
-        "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
-      ],
-      "index_ids": [
-        "FD_RESIDUAL"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
-      "path": "Material/MethbokeAddon/FDSN/TimeBump.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSN.exists_normalized_time_bump"
-      ],
-      "index_ids": [
-        "FD_HIST_BUMP"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
-      "path": "Material/MethbokeAddon/FDSNR3/Main.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSNR3.FDSN_R3"
-      ],
-      "index_ids": [
-        "FD_HIST_R3_ROOT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/FDSNR3/Main.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.FDSNR3.FDSN_R3"
-      ],
-      "index_ids": [
-        "FD_R3"
       ],
       "registers": [
         "endpoints/BRIDGE_SIGNATURE_INDEX.json",
@@ -3318,6 +3110,401 @@
       "readback": {
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "openai/NavierStokesAndEuler",
+      "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "path": "NavierStokes/PeriodicPaperTheorem.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "NavierStokes.PeriodicPaper.periodic_corollary"
+      ],
+      "index_ids": [
+        "FD_SEED_T3"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+        "module": "NavierStokes.PeriodicPaperTheorem",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "openai/NavierStokesAndEuler",
+      "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "path": "NavierStokes/R3/Theorem.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "NavierStokesR3.theorem_1_1_with_dissipation"
+      ],
+      "index_ids": [
+        "FD_SEED_R3"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+        "module": "NavierStokes.R3.Theorem",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
+        "MethbokeAddon.FDSN.localizedPair_exactRealization"
+      ],
+      "index_ids": [
+        "FD_HIST_FAMILY"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+        "module": "MethbokeAddon.FDSN.FamilyRealization",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSN.localizedPairForce_compactCorrection",
+        "MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection",
+        "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
+        "MethbokeAddon.FDSN.localizedPair_exactRealization"
+      ],
+      "index_ids": [
+        "FD_FAMILY"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+        "module": "MethbokeAddon.FDSN.FamilyRealization",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/Main.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY"
+      ],
+      "index_ids": [
+        "FD_HIST_T3_ROOT"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean",
+        "module": "MethbokeAddon.FDSN.Main",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/FDSN/Main.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSN.FDSN",
+        "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
+        "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame"
+      ],
+      "index_ids": [
+        "FD_PERIODIC"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean",
+        "module": "MethbokeAddon.FDSN.Main",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/ModalEnergy.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSN.complex_forced_energy_bound",
+        "MethbokeAddon.FDSN.complex_work_le_normSq"
+      ],
+      "index_ids": [
+        "FD_HIST_ENERGY"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean",
+        "module": "MethbokeAddon.FDSN.ModalEnergy",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSN.native_divergence_add_zero",
+        "MethbokeAddon.FDSN.native_residual_momentum_at"
+      ],
+      "index_ids": [
+        "FD_HIST_RESIDUAL"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+        "module": "MethbokeAddon.FDSN.ResidualForce",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSN.native_divergence_add_zero",
+        "MethbokeAddon.FDSN.native_laplacian_add",
+        "MethbokeAddon.FDSN.native_residual_momentum_at",
+        "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab"
+      ],
+      "index_ids": [
+        "FD_RESIDUAL"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+        "module": "MethbokeAddon.FDSN.ResidualForce",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "path": "Material/MethbokeAddon/FDSN/TimeBump.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSN.exists_normalized_time_bump"
+      ],
+      "index_ids": [
+        "FD_HIST_BUMP"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean",
+        "module": "MethbokeAddon.FDSN.TimeBump",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/MethbokeAddon/FDSNR3/Main.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSNR3.FDSN_R3"
+      ],
+      "index_ids": [
+        "FD_HIST_R3_ROOT"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean",
+        "module": "MethbokeAddon.FDSNR3.Main",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/FDSNR3/Main.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.FDSNR3.FDSN_R3"
+      ],
+      "index_ids": [
+        "FD_R3"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean",
+        "module": "MethbokeAddon.FDSNR3.Main",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "import_status": "PENDING_NON_MATHLIB_IMPORTS"

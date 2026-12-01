@@ -469,7 +469,7 @@ Stopped physical-time escape; different parameter and observable from GGH EH.
 
 **FD_RESIDUAL** · FDSN · SOURCE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSN/ResidualForce.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean)
+[Material/MethbokeAddon/FDSN/ResidualForce.lean](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean)
 
 Literal forced residual algebra in source scope; lift dimensions explicitly.
 
@@ -481,7 +481,7 @@ Literal forced residual algebra in source scope; lift dimensions explicitly.
 
 **FD_PERIODIC** · FDSN · SOURCE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSN/Main.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean)
+[Material/MethbokeAddon/FDSN/Main.lean](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean)
 
 Periodic singular-seed conditional family, not a seed-existence theorem.
 
@@ -493,7 +493,7 @@ Periodic singular-seed conditional family, not a seed-existence theorem.
 
 **FD_R3** · FDSN · SOURCE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSNR3/Main.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean)
+[Material/MethbokeAddon/FDSNR3/Main.lean](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean)
 
 R3 family source; retain its hypotheses.
 
@@ -505,7 +505,7 @@ R3 family source; retain its hypotheses.
 
 **FD_FAMILY** · FDSN · SOURCE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSN/FamilyRealization.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean)
+[Material/MethbokeAddon/FDSN/FamilyRealization.lean](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean)
 
 Concrete localized family, not all-dimensional pure Rn singular lift.
 
@@ -517,7 +517,7 @@ Concrete localized family, not all-dimensional pure Rn singular lift.
 
 **FD_SEED_R3** · UPSTREAM · UPSTREAM_SOURCE_INPUT.
 
-[NavierStokes/R3/Theorem.lean](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean)
+[NavierStokes/R3/Theorem.lean](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean)
 
 Original finite-energy competitor exclusion and compact force scope; pinned source only.
 
@@ -529,7 +529,7 @@ Original finite-energy competitor exclusion and compact force scope; pinned sour
 
 **FD_SEED_T3** · UPSTREAM · UPSTREAM_SOURCE_INPUT.
 
-[NavierStokes/PeriodicPaperTheorem.lean](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean)
+[NavierStokes/PeriodicPaperTheorem.lean](../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean)
 
 Original smooth periodic competitor exclusion; pinned source only.
 
@@ -889,7 +889,7 @@ Historical evidence anchor: **QFB**. Named evidence retained in JSON; exact nati
 
 **FD_HIST_T3_ROOT** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSN/Main.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean)
+[Material/MethbokeAddon/FDSN/Main.lean](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean)
 
 Audited seed-to-family implication only.
 
@@ -901,7 +901,7 @@ Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact 
 
 **FD_HIST_RESIDUAL** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSN/ResidualForce.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean)
+[Material/MethbokeAddon/FDSN/ResidualForce.lean](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean)
 
 Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.
 
@@ -913,7 +913,7 @@ Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact 
 
 **FD_HIST_FAMILY** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSN/FamilyRealization.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean)
+[Material/MethbokeAddon/FDSN/FamilyRealization.lean](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean)
 
 Audited localized same-seed family and terminal behavior, with support hypotheses retained.
 
@@ -925,7 +925,7 @@ Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact 
 
 **FD_HIST_BUMP** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSN/TimeBump.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean)
+[Material/MethbokeAddon/FDSN/TimeBump.lean](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean)
 
 Audited time-bump witness supply for smooth manufactured corrections.
 
@@ -937,7 +937,7 @@ Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact 
 
 **FD_HIST_ENERGY** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSN/ModalEnergy.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean)
+[Material/MethbokeAddon/FDSN/ModalEnergy.lean](../LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean)
 
 Audited finite complex-mode energy/work estimates; does not supply native critical continuation.
 
@@ -949,7 +949,7 @@ Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact 
 
 **FD_HIST_R3_ROOT** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSNR3/Main.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean)
+[Material/MethbokeAddon/FDSNR3/Main.lean](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean)
 
 Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
 

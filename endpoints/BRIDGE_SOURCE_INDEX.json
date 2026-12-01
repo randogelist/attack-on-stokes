@@ -853,7 +853,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Literal forced residual algebra in source scope; lift dimensions explicitly.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_RESIDUAL"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_RESIDUAL",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+        "module": "MethbokeAddon.FDSN.ResidualForce",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_PERIODIC": {
       "family": "FDSN",
@@ -865,7 +874,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Periodic singular-seed conditional family, not a seed-existence theorem.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_PERIODIC"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_PERIODIC",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean",
+        "module": "MethbokeAddon.FDSN.Main",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_R3": {
       "family": "FDSN",
@@ -875,7 +893,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "R3 family source; retain its hypotheses.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_R3"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_R3",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean",
+        "module": "MethbokeAddon.FDSNR3.Main",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_FAMILY": {
       "family": "FDSN",
@@ -888,7 +915,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Concrete localized family, not all-dimensional pure Rn singular lift.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_FAMILY"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_FAMILY",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+        "module": "MethbokeAddon.FDSN.FamilyRealization",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_SEED_R3": {
       "family": "UPSTREAM",
@@ -898,7 +934,16 @@
       ],
       "classification": "UPSTREAM_SOURCE_INPUT",
       "note": "Original finite-energy competitor exclusion and compact force scope; pinned source only.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_SEED_R3"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_SEED_R3",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+        "module": "NavierStokes.R3.Theorem",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_SEED_T3": {
       "family": "UPSTREAM",
@@ -908,7 +953,16 @@
       ],
       "classification": "UPSTREAM_SOURCE_INPUT",
       "note": "Original smooth periodic competitor exclusion; pinned source only.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_SEED_T3"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_SEED_T3",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+        "module": "NavierStokes.PeriodicPaperTheorem",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "QQ_GEOM": {
       "family": "QQRH",
@@ -1316,7 +1370,16 @@
           "audit_package": "FDSNMain"
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_T3_ROOT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_T3_ROOT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean",
+        "module": "MethbokeAddon.FDSN.Main",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_HIST_RESIDUAL": {
       "family": "FDSN",
@@ -1351,7 +1414,16 @@
           "audit_package": "FDSNResidualForce"
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_RESIDUAL"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_RESIDUAL",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+        "module": "MethbokeAddon.FDSN.ResidualForce",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_HIST_FAMILY": {
       "family": "FDSN",
@@ -1386,7 +1458,16 @@
           "audit_package": "FDSNFamilyRealization"
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_FAMILY"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_FAMILY",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+        "module": "MethbokeAddon.FDSN.FamilyRealization",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_HIST_BUMP": {
       "family": "FDSN",
@@ -1411,7 +1492,16 @@
         }
       ],
       "previous_candidate_path": "Material/MethbokeAddon/FDSN/Bump.lean",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_BUMP"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_BUMP",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean",
+        "module": "MethbokeAddon.FDSN.TimeBump",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_HIST_ENERGY": {
       "family": "FDSN",
@@ -1446,7 +1536,16 @@
           "audit_package": "FDSNModalEnergy"
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_ENERGY"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_ENERGY",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean",
+        "module": "MethbokeAddon.FDSN.ModalEnergy",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_HIST_R3_ROOT": {
       "family": "FDSN",
@@ -1469,7 +1568,16 @@
           ]
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_R3_ROOT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FD_HIST_R3_ROOT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean",
+        "module": "MethbokeAddon.FDSNR3.Main",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_HIST_HEAT_TIME": {
       "family": "Methboke",

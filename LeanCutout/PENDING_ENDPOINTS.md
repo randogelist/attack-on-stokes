@@ -2,17 +2,17 @@
 
 **Completion sign:** `!=!` = actual Lean source extracted, exact upstream text matched on readback, native path registered. It is not a Lean proof or import-closure pass.
 
-Snapshot: `552dfb3ef22bc12701c65942b6d39b70793e6e20`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `1279c400e67ad33cd59838fd4c00b19c7dd37fb6`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 286 |
-| New source cutouts this round | 10 |
+| Readback-matched cutout source files | 298 |
+| New source cutouts this round | 12 |
 | Pending root dependency modules | 0 |
-| Pending indexed source-file identities (outside Mathlib/Spine) | 47 |
-| Listed declaration-name occurrences in pending indexed sources | 136 |
+| Pending indexed source-file identities (outside Mathlib/Spine) | 35 |
+| Listed declaration-name occurrences in pending indexed sources | 113 |
 | Same path at another revision, comparison needed | 1 |
 | Source identities unresolved | 2 |
 | Existing native Spine identities (no duplicate cutout) | 8 |
@@ -27,14 +27,9 @@ All 23 indexed SingularClosure sources at the separate Methboke revision `572fd9
 
 All 10 indexed Methlib QFB source identities are extracted at their two exact revisions. Their independent dependency frontiers remain open.
 
+All 12 indexed FDSN and external forced-seed identities are extracted at their exact revisions; independent import frontiers remain open.
+
 ## B. Indexed endpoints whose source is not cut out
-
-### openai/NavierStokesAndEuler
-
-| Exact source | Indexed endpoints (names as registered) | State |
-| --- | --- | --- |
-| [PeriodicPaperTheorem.lean @ f9e8bc5](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean) — FD_SEED_T3 | `NavierStokes.PeriodicPaper.periodic_corollary` | Pending extraction |
-| [Theorem.lean @ f9e8bc5](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean) — FD_SEED_R3 | `NavierStokesR3.theorem_1_1_with_dissipation` | Pending extraction |
 
 ### randogelist/AHVRPNT
 
@@ -70,16 +65,6 @@ All 10 indexed Methlib QFB source identities are extracted at their two exact re
 
 | Exact source | Indexed endpoints (names as registered) | State |
 | --- | --- | --- |
-| [FamilyRealization.lean @ 87ab6b4](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — FD_HIST_FAMILY | `MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`, `MethbokeAddon.FDSN.localizedPair_exactRealization` | Pending extraction |
-| [FamilyRealization.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — FD_FAMILY | `MethbokeAddon.FDSN.localizedPairForce_compactCorrection`, `MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`, `MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`, `MethbokeAddon.FDSN.localizedPair_exactRealization` | Pending extraction |
-| [Main.lean @ 87ab6b4](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) — FD_HIST_T3_ROOT | `MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY` | Pending extraction |
-| [Main.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean) — FD_PERIODIC | `MethbokeAddon.FDSN.FDSN`, `MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`, `MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame` | Pending extraction |
-| [ModalEnergy.lean @ 87ab6b4](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean) — FD_HIST_ENERGY | `MethbokeAddon.FDSN.complex_forced_energy_bound`, `MethbokeAddon.FDSN.complex_work_le_normSq` | Pending extraction |
-| [ResidualForce.lean @ 87ab6b4](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean) — FD_HIST_RESIDUAL | `MethbokeAddon.FDSN.native_divergence_add_zero`, `MethbokeAddon.FDSN.native_residual_momentum_at` | Pending extraction |
-| [ResidualForce.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) — FD_RESIDUAL | `MethbokeAddon.FDSN.native_divergence_add_zero`, `MethbokeAddon.FDSN.native_laplacian_add`, `MethbokeAddon.FDSN.native_residual_momentum_at`, `MethbokeAddon.FDSN.native_residual_momentum_on_open_slab` | Pending extraction |
-| [TimeBump.lean @ 87ab6b4](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean) — FD_HIST_BUMP | `MethbokeAddon.FDSN.exists_normalized_time_bump` | Pending extraction |
-| [Main.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) — FD_HIST_R3_ROOT | `MethbokeAddon.FDSNR3.FDSN_R3` | Pending extraction |
-| [Main.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) — FD_R3 | `MethbokeAddon.FDSNR3.FDSN_R3` | Pending extraction |
 | [FourierMultipliers.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/FourierMultipliers.lean) | `gradient_fourier_distribution_eq`, `laplacian_fourier_ae`, `laplacian_fourier_distribution_eq` | Pending extraction |
 | [HeatDuhamel.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean) — MB_DUHAMEL_INT | `MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_ae_eq`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_continuousOn`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_aestronglyMeasurable`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_intervalIntegrable`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_norm_le_sqrt_horizon` | Pending extraction |
 | [HeatDuhamelOperator.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean) — MB_DUHAMEL | `MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_norm_le`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_toLp_apply`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_zero_trace`, `duhamelL2Operator`, `duhamelL2Operator_norm_le`, `duhamelL2Operator_zero_trace` | Pending extraction |
@@ -195,6 +180,19 @@ All 10 indexed Methlib QFB source identities are extracted at their two exact re
 | `!=!` | [RootContract.lean @ f70d495](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) | `QuasiFeffermanB.HasSmoothTail`, `QuasiFeffermanB.QuasiFeffermanBStatement`, `QuasiFeffermanB.UniqueFuture` |
 | `!=!` | [Semantics.lean @ f70d495](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) | `QuasiFeffermanB.EnergySigmaZero`, `QuasiFeffermanB.cutoff`, `QuasiFeffermanB.safeCutoff` |
 | `!=!` | [TailRegularity.lean @ 96033dd](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) | `QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE`, `QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`, `QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE` |
+
+| `!=!` | [PeriodicPaperTheorem.lean @ f9e8bc5](NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean) | `NavierStokes.PeriodicPaper.periodic_corollary` |
+| `!=!` | [Theorem.lean @ f9e8bc5](NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean) | `NavierStokesR3.theorem_1_1_with_dissipation` |
+| `!=!` | [FamilyRealization.lean @ 87ab6b4](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean) | `MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`, `MethbokeAddon.FDSN.localizedPair_exactRealization` |
+| `!=!` | [FamilyRealization.lean @ fb78468](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) | `MethbokeAddon.FDSN.localizedPairForce_compactCorrection`, `MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`, `MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`, `MethbokeAddon.FDSN.localizedPair_exactRealization` |
+| `!=!` | [Main.lean @ 87ab6b4](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) | `MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY` |
+| `!=!` | [Main.lean @ fb78468](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean) | `MethbokeAddon.FDSN.FDSN`, `MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`, `MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY_fixed_frame` |
+| `!=!` | [ModalEnergy.lean @ 87ab6b4](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean) | `MethbokeAddon.FDSN.complex_forced_energy_bound`, `MethbokeAddon.FDSN.complex_work_le_normSq` |
+| `!=!` | [ResidualForce.lean @ 87ab6b4](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean) | `MethbokeAddon.FDSN.native_divergence_add_zero`, `MethbokeAddon.FDSN.native_residual_momentum_at` |
+| `!=!` | [ResidualForce.lean @ fb78468](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean) | `MethbokeAddon.FDSN.native_divergence_add_zero`, `MethbokeAddon.FDSN.native_laplacian_add`, `MethbokeAddon.FDSN.native_residual_momentum_at`, `MethbokeAddon.FDSN.native_residual_momentum_on_open_slab` |
+| `!=!` | [TimeBump.lean @ 87ab6b4](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean) | `MethbokeAddon.FDSN.exists_normalized_time_bump` |
+| `!=!` | [Main.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) | `MethbokeAddon.FDSNR3.FDSN_R3` |
+| `!=!` | [Main.lean @ fb78468](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) | `MethbokeAddon.FDSNR3.FDSN_R3` |
 
 All copied modules, including those without a named endpoint in the index, are marked individually in [MANIFEST.json](MANIFEST.json). Existing Spine declarations and Mathlib imports are included separately in [the machine-readable register](PENDING_ENDPOINTS.json). Their existing source availability is not a new cutout event.
 
