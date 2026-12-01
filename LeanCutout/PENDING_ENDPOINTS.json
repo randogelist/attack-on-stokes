@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "f32802b7e3fa3e80c1577af42ddc364e450e3bec",
+  "snapshot_consumer_commit": "fa74572a5b099f9c331261eeb4eb9ed6cc849f0d",
   "signal": "!=!",
   "signal_policy": "Only readback-matched actual Lean source with registered native path receives !=!. Pinned Mathlib and existing Spine sources are separate; unformalized targets cannot be cut out. No Lean verification implied.",
   "source_registers": [
@@ -22,12 +22,12 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 212,
+    "cutout_source_files": 236,
     "new_cutout_source_files_this_round": 24,
-    "root_modules_extracted": 207,
+    "root_modules_extracted": 231,
     "root_modules_total": 248,
-    "root_modules_remaining": 41,
-    "root_current_import_frontier": 3,
+    "root_modules_remaining": 17,
+    "root_current_import_frontier": 1,
     "indexed_source_file_identities": 170,
     "pending_indexed_source_file_identities": 80,
     "pending_indexed_name_occurrences": 232,
@@ -82,246 +82,6 @@
     }
   },
   "pending_root_modules": [
-    {
-      "order": 182,
-      "module": "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/MethbokeAddon/WeakFouriermanB/FiniteCapGluing.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 183,
-      "module": "MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/MethbokeAddon/WeakFouriermanB/CompactCylinderSerrin.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 184,
-      "module": "QuasiFeffermanB.EnergyGalerkinCompactness",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyGalerkinCompactness.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 185,
-      "module": "QuasiFeffermanB.EnergyTimeCompactness",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyTimeCompactness.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 186,
-      "module": "QuasiFeffermanB.LHExistence",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/LHExistence.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 187,
-      "module": "QuasiFeffermanB.EnergyLimitCompatibility",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyLimitCompatibility.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 188,
-      "module": "QuasiFeffermanB.EnergyDatumApproximation",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyDatumApproximation.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 189,
-      "module": "QuasiFeffermanB.Endpoints.InitialCoefficients",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/Endpoints/InitialCoefficients.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 190,
-      "module": "QuasiFeffermanB.EnergyWeakContinuity",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyWeakContinuity.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 191,
-      "module": "QuasiFeffermanB.EnergyH1Realization",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyH1Realization.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 192,
-      "module": "QuasiFeffermanB.EnergyGlobalPhysical",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyGlobalPhysical.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 193,
-      "module": "QuasiFeffermanB.EnergyPeriodicRepresentative",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyPeriodicRepresentative.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 194,
-      "module": "QuasiFeffermanB.EnergyPhysicalContinuity",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyPhysicalContinuity.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 195,
-      "module": "QuasiFeffermanB.Endpoints.WeakH0Limit",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/Endpoints/WeakH0Limit.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 196,
-      "module": "SingularClosure.CriticalClassicalWeakMomentum",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/SingularClosure/CriticalClassicalWeakMomentum.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 197,
-      "module": "QuasiFeffermanB.EnergyFiniteWeakPairing",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyFiniteWeakPairing.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 198,
-      "module": "QuasiFeffermanB.Endpoints.FiniteTimeTest",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/Endpoints/FiniteTimeTest.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 199,
-      "module": "QuasiFeffermanB.EnergyTestDecay",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyTestDecay.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 200,
-      "module": "QuasiFeffermanB.Endpoints.TestProjection",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/Endpoints/TestProjection.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 201,
-      "module": "QuasiFeffermanB.EnergyGlobalCoefficient",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyGlobalCoefficient.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 202,
-      "module": "QuasiFeffermanB.EnergyGlobalLimit",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyGlobalLimit.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 203,
-      "module": "QuasiFeffermanB.EnergyTransportContinuity",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyTransportContinuity.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 204,
-      "module": "QuasiFeffermanB.Endpoints.PhysicalMomentum",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/Endpoints/PhysicalMomentum.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
-    {
-      "order": 205,
-      "module": "QuasiFeffermanB.EnergyLimitEnergy",
-      "upstream": {
-        "repository": "randogelist/Methboke",
-        "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-        "path": "Material/_vendor/QuasiFeffermanB/EnergyLimitEnergy.lean"
-      },
-      "state": "PENDING_EXTRACTION_FROM_PINNED_SOURCE"
-    },
     {
       "order": 206,
       "module": "QuasiFeffermanB.Endpoints.LimitEnergy",

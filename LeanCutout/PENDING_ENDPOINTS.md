@@ -2,15 +2,15 @@
 
 **Completion sign:** `!=!` = actual Lean source extracted, exact upstream text matched on readback, native path registered. It is not a Lean proof or import-closure pass.
 
-Snapshot: `f32802b7e3fa3e80c1577af42ddc364e450e3bec`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `fa74572a5b099f9c331261eeb4eb9ed6cc849f0d`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 212 |
+| Readback-matched cutout source files | 236 |
 | New source cutouts this round | 24 |
-| Pending root dependency modules | 41 |
+| Pending root dependency modules | 17 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 80 |
 | Listed declaration-name occurrences in pending indexed sources | 232 |
 | Same path at another revision, comparison needed | 6 |
@@ -23,30 +23,6 @@ Snapshot: `f32802b7e3fa3e80c1577af42ddc364e450e3bec`. The source queue uses exac
 
 | Order | Module | Exact upstream source |
 | ---: | --- | --- |
-| 182 | `MethbokeAddon.WeakFouriermanB.FiniteCapGluing` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/FiniteCapGluing.lean) |
-| 183 | `MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/CompactCylinderSerrin.lean) |
-| 184 | `QuasiFeffermanB.EnergyGalerkinCompactness` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyGalerkinCompactness.lean) |
-| 185 | `QuasiFeffermanB.EnergyTimeCompactness` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyTimeCompactness.lean) |
-| 186 | `QuasiFeffermanB.LHExistence` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/LHExistence.lean) |
-| 187 | `QuasiFeffermanB.EnergyLimitCompatibility` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyLimitCompatibility.lean) |
-| 188 | `QuasiFeffermanB.EnergyDatumApproximation` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyDatumApproximation.lean) |
-| 189 | `QuasiFeffermanB.Endpoints.InitialCoefficients` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Endpoints/InitialCoefficients.lean) |
-| 190 | `QuasiFeffermanB.EnergyWeakContinuity` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyWeakContinuity.lean) |
-| 191 | `QuasiFeffermanB.EnergyH1Realization` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyH1Realization.lean) |
-| 192 | `QuasiFeffermanB.EnergyGlobalPhysical` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyGlobalPhysical.lean) |
-| 193 | `QuasiFeffermanB.EnergyPeriodicRepresentative` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyPeriodicRepresentative.lean) |
-| 194 | `QuasiFeffermanB.EnergyPhysicalContinuity` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyPhysicalContinuity.lean) |
-| 195 | `QuasiFeffermanB.Endpoints.WeakH0Limit` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Endpoints/WeakH0Limit.lean) |
-| 196 | `SingularClosure.CriticalClassicalWeakMomentum` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalClassicalWeakMomentum.lean) |
-| 197 | `QuasiFeffermanB.EnergyFiniteWeakPairing` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyFiniteWeakPairing.lean) |
-| 198 | `QuasiFeffermanB.Endpoints.FiniteTimeTest` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Endpoints/FiniteTimeTest.lean) |
-| 199 | `QuasiFeffermanB.EnergyTestDecay` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyTestDecay.lean) |
-| 200 | `QuasiFeffermanB.Endpoints.TestProjection` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Endpoints/TestProjection.lean) |
-| 201 | `QuasiFeffermanB.EnergyGlobalCoefficient` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyGlobalCoefficient.lean) |
-| 202 | `QuasiFeffermanB.EnergyGlobalLimit` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyGlobalLimit.lean) |
-| 203 | `QuasiFeffermanB.EnergyTransportContinuity` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyTransportContinuity.lean) |
-| 204 | `QuasiFeffermanB.Endpoints.PhysicalMomentum` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Endpoints/PhysicalMomentum.lean) |
-| 205 | `QuasiFeffermanB.EnergyLimitEnergy` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyLimitEnergy.lean) |
 | 206 | `QuasiFeffermanB.Endpoints.LimitEnergy` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Endpoints/LimitEnergy.lean) |
 | 207 | `QuasiFeffermanB.EnergyPhysicalTrace` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyPhysicalTrace.lean) |
 | 208 | `QuasiFeffermanB.Endpoints.LerayHopfExistence` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Endpoints/LerayHopfExistence.lean) |
