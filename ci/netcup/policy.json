@@ -148,5 +148,36 @@
     "retain_shared_image": true,
     "retain_receipts": true,
     "retain_branch_workspace": true
+  },
+  "imports": {
+    "GGH": [
+      "Mathlib"
+    ],
+    "Spine.M04.DualGP": [
+      "GGH"
+    ],
+    "Spine.M06.ScalarDecay": [
+      "Spine.M04.DualGP"
+    ],
+    "Spine.M06.NormalFlow": [
+      "Spine.M06.ScalarDecay"
+    ],
+    "Spine.M07.Closure": [
+      "Spine.M06.NormalFlow"
+    ],
+    "Spine.M01.CriticalStokes": [
+      "GGH"
+    ],
+    "Spine.M02.CriticalAdmission": [
+      "Spine.M01.CriticalStokes"
+    ],
+    "Spine.M02.HeatBudgetAdmission": [
+      "GGH"
+    ],
+    "Spine.Main": [
+      "Spine.M07.Closure",
+      "Spine.M02.CriticalAdmission",
+      "Spine.M02.HeatBudgetAdmission"
+    ]
   }
 }

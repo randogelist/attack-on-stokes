@@ -59,7 +59,12 @@ matching request and binary archive SHA256 before GitHub artifact upload.
 FAST_COMPILE_PASS and NETCUP_WORK_PASS are different from NETCUP_FINAL_PASS
 and certified publication. No _unconditional branch creation.
 Root-approved policy must be explicitly revised before adding/removing
-audited modules/endpoints; submitted repository manifest cannot change it.
+audited modules/endpoints or changing import headers; submitted repository
+manifest cannot change it. The source toolchain and endpoint registry must
+match the installed policy. The complete invalidated suffix is removed from
+the owned output overlay before recompiling. A failed or unexpected output
+inventory blocks reuse. These are conservative work-test checks, not a
+production Lean parser or certificate verifier.
 
 ## Closed-bridge retirement
 
@@ -70,7 +75,8 @@ trusted coordinator. No such verifier is supplied: provider production runtime
 is not implemented. Required output is a verified terminal signal
 (SUCCESS_SNAP or SOFT_SNAP), exact repository/branch/commit/container ID and
 theorem, verified signature, final certificate, database admission,
-publication/binary readback, and lease release. A separate local matching
+publication/binary readback, lease release, exact target binding and retained
+certified archive. The current remote bridge head must match. A separate local matching
 audit/archive is required. The verifier is not a user-editable GitHub JSON flag.
 Never substitute a compiler pass, stale branch receipt or dummy test.
 Under exclusive worker lock and exact container identity, stop status must

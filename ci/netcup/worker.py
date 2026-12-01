@@ -96,6 +96,12 @@ def initialize():
             len(set(POLICY["modules"])) == len(POLICY["modules"]) and
             all(NAME.fullmatch(e["name"]) and e["module"] in POLICY["modules"]
                 for e in POLICY["endpoints"]), "INVALID_ENDPOINT_POLICY")
+    require(set(POLICY["imports"]) == set(POLICY["modules"]), "IMPORT_POLICY_MISSING")
+    seen = set()
+    for module in POLICY["modules"]:
+        require(all(dep == "Mathlib" or dep in seen for dep in POLICY["imports"][module]),
+                "IMPORT_GRAPH_NOT_TOPOLOGICAL")
+        seen.add(module)
     ROOT.mkdir(mode=0o700, exist_ok=True)
     for d in ("requests", "branches"):
         (ROOT / d).mkdir(mode=0o700, exist_ok=True)
@@ -204,6 +210,20 @@ def regular_bytes(root, relative, limit=128 * 1024 * 1024):
     with p.open("rb") as f:
         return f.read(limit + 1)
 
+def check_output_tree(state):
+    out = state / "out"
+    allowed = {m.replace(".", "/") + s for m in POLICY["modules"] for s in EXT}
+    directories = {str(p) for rel in allowed for p in Path(rel).parents if str(p) != "."}
+    for path in out.rglob("*"):
+        rel = path.relative_to(out).as_posix()
+        st = path.lstat()
+        require(not stat.S_ISLNK(st.st_mode), "OUTPUT_SYMLINK")
+        if stat.S_ISDIR(st.st_mode):
+            require(rel in directories, "UNEXPECTED_OUTPUT_DIRECTORY")
+        else:
+            require(rel in allowed and stat.S_ISREG(st.st_mode) and st.st_nlink == 1,
+                    "UNEXPECTED_OUTPUT_FILE")
+
 def output_inventory(state, module):
     out = state / "out"
     stem = module.replace(".", "/")
@@ -257,6 +277,8 @@ def package(run, state, records, sources, audit_log):
             tar.addfile(info, io.BytesIO(data))
         for rel, data in sources.items():
             add_bytes("source/" + rel, data)
+        add_bytes("policy.json", canonical(POLICY))
+        add_bytes("request.json", (run / "request.json").read_bytes())
         add_bytes("audit/Audit.lean", audit_source())
         add_bytes("audit/audit.log", audit_log)
         add_bytes("inventory.json", canonical(records))
@@ -304,13 +326,29 @@ def build(req):
             git("fetch", "--no-tags", REPO, "refs/heads/" + req["branch"], timeout=180)
             tip = git("rev-parse", "FETCH_HEAD").stdout.decode().strip()
             require(tip == req["commit"], "STALE_OR_MISMATCHED_BRANCH_HEAD")
-            sources = {}
+            require(git("show", tip + ":lean-toolchain").stdout.decode().strip() ==
+                    POLICY["toolchain"], "SOURCE_TOOLCHAIN_PIN_CHANGED")
+            endpoint_bytes = git("show", tip + ":Spine/ENDPOINTS.json").stdout
+            endpoint_manifest = json.loads(endpoint_bytes)
+            require(endpoint_manifest["modules"] == POLICY["modules"] and
+                    [{k: e[k] for k in ("index", "name", "module")} for e in endpoint_manifest["endpoints"]]
+                    == POLICY["endpoints"], "ENDPOINT_POLICY_UPDATE_REQUIRED")
+            sources = {"lean-toolchain": git("show", tip + ":lean-toolchain").stdout,
+                       "Spine/ENDPOINTS.json": endpoint_bytes}
             for module in POLICY["modules"]:
                 rel = module.replace(".", "/") + ".lean"
                 item = git("ls-tree", tip, "--", rel).stdout.decode().strip()
                 require(item.startswith(("100644 blob ", "100755 blob ")), "NONREGULAR_SOURCE")
                 data = git("show", tip + ":" + rel).stdout
                 require(len(data) <= 2 * 1024 * 1024, "SOURCE_TOO_LARGE")
+                # This is a conservative reviewed-header check, not a Lean parser.
+                # Any changed import header requires an explicit policy update.
+                imports = []
+                for line in data.decode("utf-8").splitlines():
+                    m = re.fullmatch(r"\s*(?:public\s+)?import\s+([A-Za-z][A-Za-z0-9_.]*)\s*", line)
+                    if m:
+                        imports.append(m.group(1))
+                require(imports == POLICY["imports"][module], "IMPORT_POLICY_UPDATE_REQUIRED:" + module)
                 sources[rel] = data
             cid, reused = owned_container(req["branch"], state)
             result.update(container_id=cid, container_reused=reused,
@@ -324,6 +362,7 @@ def build(req):
                 saved.parent.mkdir(parents=True, exist_ok=True)
                 saved.write_bytes(data)
             write_source(src / "Audit.lean", audit_source(), src)
+            check_output_tree(state)
             cache = read_json(state / "cache.json") if (state / "cache.json").exists() else {}
             old = cache.get("modules", {}) if cache.get("image") == POLICY["foundation_image"] else {}
             skip = set()
@@ -344,6 +383,13 @@ def build(req):
             (state / "cache.json").unlink(missing_ok=True)
             cache_dirty = True
             docker("start", cid)
+            # Clear every invalidated owned binary before any source compile.
+            # This avoids accidental imports of stale downstream modules.
+            invalid = ["/out/" + m.replace(".", "/") + s
+                       for m in POLICY["modules"] if m not in skip for s in EXT]
+            if invalid:
+                docker("exec", cid, "/bin/rm", "-f", *invalid)
+            docker("exec", cid, "/usr/bin/test", "-r", "/opt/mathlib/.lake/build/lib/lean/Mathlib.olean")
             version = dexec(cid, ["--version"]).stdout.decode().strip()
             require("version 4.33.0" in version, "LEAN_VERSION_MISMATCH")
             result["lean_version"] = version
@@ -376,6 +422,7 @@ def build(req):
                         ("GGH_AUDIT_COMPLETE=" + str(len(POLICY["endpoints"]))).encode() in audit_log,
                         "THEOREM_AUDIT_FAILED")
             docker("stop", "-t", "5", cid)
+            check_output_tree(state)
             for module in POLICY["modules"]:
                 rel = module.replace(".", "/") + ".lean"
                 records[module] = {"source_sha256": sha(sources[rel]),
@@ -441,6 +488,10 @@ class Handler(socketserver.StreamRequestHandler):
                     if p.exists():
                         require(read_json(p / "request.json") == req, "REQUEST_ID_COLLISION")
                     else:
+                        pending = sum(read_json(x).get("status") in ("QUEUED", "RUNNING")
+                                      for x in (ROOT / "requests").glob("*/result.json"))
+                        require(pending < 8, "WORK_TEST_QUEUE_FULL")
+                        require(not (branch_path(req["branch"]) / "closed.json").exists(), "BRANCH_RETIRED")
                         p.mkdir(mode=0o700)
                         atomic(p / "request.json", req)
                         atomic(p / "result.json", {"request": req, "status": "QUEUED"})
@@ -507,6 +558,8 @@ def retire(branch, commit):
     safe_root_file(verifier)
     with (ROOT / "worker.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        remote = git("ls-remote", "--heads", REPO, "refs/heads/" + branch).stdout.decode().strip()
+        require(remote == commit + "\trefs/heads/" + branch, "BRANCH_HEAD_CHANGED")
         marker = read_json(state / "container.json")
         cid = marker["id"]
         last = read_json(state / "last-audit.json")
@@ -529,7 +582,8 @@ def retire(branch, commit):
                 and all(v.get(k) is True for k in ("receipt_signature_verified",
                     "final_certificate_verified", "database_admission_verified",
                     "publication_readback_verified", "binary_readback_verified",
-                    "lease_released_verified")), "TERMINAL_CLOSURE_NOT_VERIFIED")
+                    "lease_released_verified", "exact_target_binding_verified",
+                    "certified_archive_retained_verified")), "TERMINAL_CLOSURE_NOT_VERIFIED")
         observed = inspect_container(cid)
         if observed is not None:
             checked, _ = owned_container(branch, state, create=False)
