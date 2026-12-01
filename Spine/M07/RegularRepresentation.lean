@@ -120,7 +120,7 @@ theorem GGH_REGULAR_REPRESENTATION_APPROX
     4 * c.beta * ‖c.response (criticalDuhamelGraph Q u -
         criticalDuhamelGraph Q c.reference)‖
         ≤ (4 * c.beta) * (‖h‖ + c.beta * ‖h‖ * ‖h‖) :=
-      mul_le_mul_of_nonneg_left hnorm (by positivity)
+      mul_le_mul_of_nonneg_left hnorm (mul_nonneg (by norm_num) c.beta_nonneg)
     _ = 4 * t + 4 * (t * t) := by dsimp [t]; ring
     _ < 1 := by linarith only [ht, hsq]
 
