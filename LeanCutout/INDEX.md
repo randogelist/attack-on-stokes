@@ -1,0 +1,24 @@
+# LeanCutout index
+
+## Current
+
+- [Current extraction status](CURRENT_EXTRACTION.md)
+- [Current machine-readable status](CURRENT_EXTRACTION.json)
+- [External pinned source snapshots](EXTERNAL_SOURCE_SNAPSHOTS.json)
+
+## Source registers
+
+- [Copied-source workspace and batch history](README.md)
+- [Copied-source manifest](MANIFEST.json)
+- [Pending endpoint register](PENDING_ENDPOINTS.md)
+- [Machine-readable pending endpoint register](PENDING_ENDPOINTS.json)
+- [Methboke full snapshot register](METHBOKE_SUBMODULES.json)
+- [Batch-48 remaining extraction reorganization](REMAINING_EXTRACTION.md)
+- [Batch-48 machine-readable queue](REMAINING_EXTRACTION.json)
+
+## Root import plans
+
+- [Periodic T3 Ehrenfest plan](EHRENFEST_T3_IMPORT_PLAN.json)
+- [HVR import plan](HVR_IMPORT_PLAN.json)
+
+All extraction and indexing records are static source evidence only unless a separate exact Netcup compilation and theorem-level audit record says otherwise.

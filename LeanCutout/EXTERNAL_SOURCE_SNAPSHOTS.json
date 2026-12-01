@@ -1,0 +1,128 @@
+{
+  "schema": "GGH_EXTERNAL_SOURCE_SNAPSHOTS_V1",
+  "classification": "PINNED_SOURCE_SNAPSHOTS_NOT_PROOF_OR_ACTIVE_BUILD",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "consumer_source_stage_commit": "7fce5234bcca1d3c3820e89b84fa49d847f93075",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "external_submodule_snapshots": 1,
+    "new_immediate_dependency_sources_available": 10,
+    "indexed_root_sources_supported": 2,
+    "new_lean_verified": 0
+  },
+  "snapshots": [
+    {
+      "role": "PINNED_EXTERNAL_SOURCE",
+      "repository": "openai/NavierStokesAndEuler",
+      "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "path": "LeanCutout/NavierStokesAndEulerFull",
+      "gitlink_mode": "160000",
+      "gitmodules_url": "https://github.com/openai/NavierStokesAndEuler.git",
+      "gitlink_readback_commit": "7fce5234bcca1d3c3820e89b84fa49d847f93075",
+      "source_stage_commit": "7fce5234bcca1d3c3820e89b84fa49d847f93075",
+      "upstream_tree_complete": true,
+      "requires_submodule_initialization": true,
+      "verification": "NOT_RUN",
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+      "cutout_signal": "!=!",
+      "limits": [
+        "The gitlink and exact upstream source paths are source-availability evidence, not a Lean build or theorem proof.",
+        "No cross-revision equivalence is inferred.",
+        "No local Lean, Lake, kernel audit or hash computation was performed."
+      ]
+    }
+  ],
+  "supported_indexed_roots": [
+    {
+      "copied_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+      "upstream_path": "NavierStokes/PeriodicPaperTheorem.lean",
+      "declaration": "NavierStokes.PeriodicPaper.periodic_corollary",
+      "dependency_source_root": "LeanCutout/NavierStokesAndEulerFull"
+    },
+    {
+      "copied_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+      "upstream_path": "NavierStokes/R3/Theorem.lean",
+      "declaration": "NavierStokesR3.theorem_1_1_with_dissipation",
+      "dependency_source_root": "LeanCutout/NavierStokesAndEulerFull"
+    }
+  ],
+  "source_records": [
+    {
+      "module": "NavierStokes.R3.ActualCandidate",
+      "upstream_path": "NavierStokes/R3/ActualCandidate.lean",
+      "source_blob": "fef263fb3e99e1d452885a30ba1bdf237b27f7c1",
+      "imports": ["NavierStokes.R3ActualCandidate", "NavierStokes.R3.CompactEnergy", "NavierStokes.R3.PositiveTimeForce"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/R3/ActualCandidate.lean"
+    },
+    {
+      "module": "NavierStokes.R3.CandidateBreakdown",
+      "upstream_path": "NavierStokes/R3/CandidateBreakdown.lean",
+      "source_blob": "a9fd78b2c14ef103747ed8f923f37b65f1da21ae",
+      "imports": ["NavierStokes.R3.WholeSpaceUniqueness"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/R3/CandidateBreakdown.lean"
+    },
+    {
+      "module": "NavierStokes.R3.IntegratedDissipation",
+      "upstream_path": "NavierStokes/R3/IntegratedDissipation.lean",
+      "source_blob": "6a6efc2b3bd94a2d77bdf21318a01ca635d214ca",
+      "imports": ["NavierStokes.R3.ViscousEnergyBalance", "NavierStokes.R3.SpatialCauchySchwarz", "NavierStokes.R3.SharpEnergyBound", "NavierStokes.R3.ForceL2Norm", "Mathlib.MeasureTheory.Integral.IntegralEqImproper"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/R3/IntegratedDissipation.lean"
+    },
+    {
+      "module": "NavierStokes.R3.ViscosityScaling",
+      "upstream_path": "NavierStokes/R3/ViscosityScaling.lean",
+      "source_blob": "ac0343b0c84bffb0c6fd2d2793cb60c5564ec742",
+      "imports": ["NavierStokes.R3.ProblemStatement", "NavierStokes.R3.SpatialEnergyScaling", "NavierStokes.R3.SpatialSupportScaling", "Mathlib.Analysis.Calculus.FDeriv.Equiv", "Mathlib.Analysis.SpecialFunctions.Sqrt", "Mathlib.Tactic.FieldSimp", "Mathlib.Tactic.Ring"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/R3/ViscosityScaling.lean"
+    },
+    {
+      "module": "NavierStokes.CandidateConsequences",
+      "upstream_path": "NavierStokes/CandidateConsequences.lean",
+      "source_blob": "5f3eae72b029ea2503f9c2eaa20a1b11685062ff",
+      "imports": ["NavierStokes.MaximalLifespan", "NavierStokes.PeriodicSobolev", "NavierStokes.CompactForceDecay", "NavierStokes.CandidateFromLimits", "NavierStokes.MixedPeriodicAssembly"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/CandidateConsequences.lean"
+    },
+    {
+      "module": "NavierStokes.PeriodicPaperScalingSupport",
+      "upstream_path": "NavierStokes/PeriodicPaperScalingSupport.lean",
+      "source_blob": "e46b1b7e8c4dfc22ee18789ab23e3ef50437795f",
+      "imports": ["NavierStokes.PeriodicPaperSupport", "NavierStokes.R3.ParabolicDefinitions", "NavierStokes.R3.ParabolicSupport"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/PeriodicPaperScalingSupport.lean"
+    },
+    {
+      "module": "NavierStokes.PeriodicPaperSupport",
+      "upstream_path": "NavierStokes/PeriodicPaperSupport.lean",
+      "source_blob": "1ddcca82e104e09d773f708a55e1f83cdb7740f5",
+      "imports": ["NavierStokes.PeriodicLocalization", "NavierStokes.R3.ProblemStatement", "Mathlib.Analysis.Calculus.FDeriv.Const"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/PeriodicPaperSupport.lean"
+    },
+    {
+      "module": "NavierStokes.PeriodicViscosity",
+      "upstream_path": "NavierStokes/PeriodicViscosity.lean",
+      "source_blob": "c8554d731ac4678225a7dd024275888221c7c222",
+      "imports": ["NavierStokes.PeriodicViscosityUniqueness", "NavierStokes.MaximalLifespan"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/PeriodicViscosity.lean"
+    },
+    {
+      "module": "NavierStokes.PeriodizePDE",
+      "upstream_path": "NavierStokes/PeriodizePDE.lean",
+      "source_blob": "4c6e3ff34213e545836c2315568c2758c9356a86",
+      "imports": ["NavierStokes.PeriodicLocalization", "NavierStokes.PeriodizeLatticeCover", "NavierStokes.ResidualRegularity", "NavierStokes.R3.ProblemStatement"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/PeriodizePDE.lean"
+    },
+    {
+      "module": "NavierStokes.R3.ParabolicScaling",
+      "upstream_path": "NavierStokes/R3/ParabolicScaling.lean",
+      "source_blob": "5dd1d3756b0e43c56a063ae3dce0ee27349da1c3",
+      "imports": ["NavierStokes.R3.ParabolicCalculus", "NavierStokes.R3.ParabolicEnergy", "NavierStokes.R3.ParabolicSupport"],
+      "active_reference": "LeanCutout/NavierStokesAndEulerFull/NavierStokes/R3/ParabolicScaling.lean"
+    }
+  ],
+  "source_readback": {
+    "status": "EXACT_PIN_GITLINK_AND_UPSTREAM_UTF8_SOURCE_READBACK",
+    "readback_commit": "7fce5234bcca1d3c3820e89b84fa49d847f93075",
+    "files_read": 10,
+    "comparison": "Exact upstream revision, source path and native Git blob identity recorded; no new content hash computed."
+  }
+}

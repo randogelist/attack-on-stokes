@@ -1,0 +1,92 @@
+{
+  "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
+  "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "consumer_snapshot": "7fce5234bcca1d3c3820e89b84fa49d847f93075",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "latest_batch": 49,
+  "latest_batch_name": "OPENAI_NAVIER_STOKES_EXTERNAL_SOURCE_SNAPSHOT",
+  "summary": {
+    "directly_copied_source_files": 1045,
+    "statically_closed_copied_source_files": 901,
+    "copied_files_pending_transitive_closure": 144,
+    "pinned_full_source_snapshots": 13,
+    "methboke_snapshots": 12,
+    "openai_navier_stokes_snapshots": 1,
+    "batch49_dependency_sources_completed": 10,
+    "known_exact_submodule_paths_awaiting_per_source_readback": 78,
+    "external_dependency_imports_with_unknown_exact_pin": 3,
+    "unresolved_endpoint_source_records": 2,
+    "new_lean_verified": 0
+  },
+  "completed_lanes": [
+    {
+      "id": "E01",
+      "name": "OpenAI forced singularity seeds",
+      "status": "PINNED_SUBMODULE_SOURCE_AVAILABLE",
+      "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "source_root": "LeanCutout/NavierStokesAndEulerFull",
+      "immediate_dependency_sources": 10,
+      "record": "LeanCutout/EXTERNAL_SOURCE_SNAPSHOTS.json",
+      "cutout_signal": "!=!",
+      "verification": "NOT_RUN"
+    }
+  ],
+  "next_lanes": [
+    {
+      "id": "E02",
+      "name": "H12 / SingularClosure",
+      "exact_revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "source_root": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "source_records_to_read": 46,
+      "priority_modules": ["SingularClosure.SixChannels", "SingularClosure.PhysicalParseval", "SingularClosure.PeriodicCover", "SingularClosure.FourierIntegral"],
+      "status": "EXACT_GITLINK_PATHS_PRESENT_PER_SOURCE_READBACK_PENDING"
+    },
+    {
+      "id": "E03",
+      "name": "FDSN-R3 historical",
+      "exact_revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "source_records_to_read": 7,
+      "status": "EXACT_GITLINK_PATHS_PRESENT_PER_SOURCE_READBACK_PENDING"
+    },
+    {
+      "id": "E04",
+      "name": "FDSN historical",
+      "exact_revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "source_records_to_read": 9,
+      "status": "EXACT_GITLINK_PATHS_PRESENT_PER_SOURCE_READBACK_PENDING"
+    },
+    {
+      "id": "E05",
+      "name": "FDSN / Ehrenfest primary snapshot",
+      "exact_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "source_records_to_read": 16,
+      "status": "EXACT_GITLINK_PATHS_PRESENT_PER_SOURCE_READBACK_PENDING"
+    },
+    {
+      "id": "E06",
+      "name": "AHVR external dependency",
+      "source_records": ["AHVRAssembly", "AHVRBuild", "AHVRCharacter"],
+      "status": "EXACT_EXTERNAL_REPOSITORY_REVISION_NOT_RECOVERED"
+    }
+  ],
+  "unresolved_endpoint_sources": [
+    {
+      "id": "C1",
+      "declaration": "equivalence_iff_obstruction_transfer",
+      "status": "EXACT_PUBLISHED_PIN_NOT_ESTABLISHED"
+    },
+    {
+      "id": "C2",
+      "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
+      "status": "EXACT_REPOSITORY_REVISION_NOT_RECOVERED"
+    }
+  ],
+  "policy": {
+    "next_action": "Read back E02 sources from the exact 572fd9e gitlink in dependency-impact order; register native submodule references before deciding whether a redundant standalone copy is needed.",
+    "standalone_copy": "Not required when exact pinned submodule source availability is sufficient; copied-slice closure remains separately recorded.",
+    "proof_boundary": "No extraction status implies Lean compilation, theorem audit, proof closure or binary publication.",
+    "execution": "No local Lean, Lake or kernel audit."
+  }
+}
