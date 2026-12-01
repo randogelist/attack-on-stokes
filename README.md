@@ -360,6 +360,14 @@ The original physical-time three-dimensional periodic `EHRENFEST_OBSTRUCTION` is
 
 ---
 
+## Conjectural closure junction
+
+The existing constructive and obstructive conjectures M7/M8 now have a common proposed canonical Galerkin-action junction. CJ-C asks for bounded critical action along a cutoff subsequence at every smooth datum and required horizon; CJ-O asks for one fixed datum and finite horizon with eventual action escape. These are complementary under native calibration, not two additional conjectures. The original physical stopped Ehrenfest premise is a sufficient obstructive provider, not a proved witness.
+
+[Common junction and hypothesized closure edges →](endpoints/CONJECTURAL_CLOSURE_JUNCTION.md)
+
+---
+
 ## Formalization status
 
 | Recorded Netcup work pass | Compiled modules | Designated axiom audits | Additional compiled declarations |

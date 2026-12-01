@@ -1,0 +1,233 @@
+{
+  "schema": "GGH_CONJECTURAL_JUNCTION_CLOSURE_V1",
+  "classification": "B_TIER_COMMON_BRIDGE_DERIVATION_AND_OPEN_CONJECTURAL_CLOSURE_EDGES",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "base_commit": "0be2439fae9a81f2df7cebae333ca1604d4a9414",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "scope": "Original T³ canonical Galerkin source, separate conditional dimensional generalization. M7 and M8 retain their exact prior meaning over all required native contexts.",
+  "common_observable": "A_n(a,T)=∫₀ᵀ||u_n(t)||_{dot H^(d−1)/2}⁴dt; in T³ use actual literal canonical cutoff n+1.",
+  "edges": [
+    {
+      "id": "CJ01",
+      "name": "GGH_CANONICAL_GALERKIN_ADMISSION_JUNCTION_T3",
+      "kind": "COMMON_BRIDGE",
+      "status": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "scope": "Unit T^3, ν,T>0, smooth real solenoidal mean-zero datum a, literal historical cutoff N=n+1.",
+      "statement": "Let A_n(a,T)=∫₀ᵀ||u_n||_{dot H¹}⁴, M_n(a,T)=max_[0,T](||∇u_n||₂²/2). Under actual native Stokes graph and source-contract calibration, a∈D_T^c iff liminf A_n<∞ iff sup_n A_n<∞ iff liminf M_n<∞ iff sup_n M_n<∞. Equivalently a∉D_T^c iff A_n→∞ iff M_n→∞. Boundedness along one unbounded subsequence suffices.",
+      "dependencies": [
+        "EP01",
+        "EP04",
+        "M4.1",
+        "M4.2b",
+        "M3.1",
+        "M4.4",
+        "CE04"
+      ],
+      "gate": "Prove actual finite projected graph identity, native bounded weak compactness and strong spacetime L² on torus, distributional nonlinear identification, trace and smooth-front extension. Historical EP04 implication retained in exact scope; converse newly derived at B-Tier."
+    },
+    {
+      "id": "CJ02",
+      "name": "GGH_PHYSICAL_EHRENFEST_RECORD_CHARGE_JUNCTION_T3",
+      "kind": "COMMON_BRIDGE",
+      "status": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "scope": "Same T³ canonical family, fixed e_*>0.",
+      "statement": "Let e_n=||∇u_n||₂²/2, M_n(t)=max_{r≤t} e_n(r), q_n=(1+e_n/e_*)⁻¹. Define J_n(T)=∫₀ᵀ 1_{e_n=M_n}[-q_n′]_+/q_n dt. Then J_n=log((e_*+M_n(T))/(e_*+e_n(0))). Under CJ01, a∈D_T^c iff sup_n J_n<∞ iff liminf J_n<∞; missing a iff J_n→∞. Original StoppedForDatum implies J_n(1/γ)→∞, hence the obstruction branch by CJ01. No converse to the original pointwise stopped premise.",
+      "dependencies": [
+        "EP01",
+        "EP02",
+        "EP03",
+        "AB44 running maximum identity",
+        "CJ01"
+      ],
+      "gate": "Prove record maximum AC identity and scalar chain rule; retain same physical clock and source signs. Arbitrary negative variation without record restriction is not an equivalent detector."
+    },
+    {
+      "id": "CJ03",
+      "name": "GGH_DIMENSIONAL_CANONICAL_ACTION_JUNCTION",
+      "kind": "DIMENSIONAL_BRIDGE",
+      "status": "B_TIER_CONDITIONAL_GENERALIZATION_APPROXIMATION_ADAPTER_OPEN",
+      "scope": "Every required d≥2 and Ω=T^d or R^d, s=d/2−1, α=s+1/2; smooth finite-energy core.",
+      "statement": "For an actual dimension/domain-calibrated exhaustion of projected unforced trajectories u_n with P_n a initial data, A_n=∫₀ᵀ||u_n||_{dot H^α}⁴, prove the same finite-horizon admission iff liminf A_n<∞ iff sup_n A_n<∞, and missing iff A_n→∞. Requires actual cutoff dynamics, local compactness/physical nonlinear identification, and stability under approximation of an admitted reference. T³ instance CJ01; do not extend H¹ enstrophy equivalence to d≥5.",
+      "dependencies": [
+        "M4.1",
+        "M4.2b",
+        "M3.1",
+        "M4.4f",
+        "D1–D4 as applicable"
+      ],
+      "gate": "Native projected family existence, consistency, local compactness and finite-horizon approximation convergence in each scope. Euclidean bounded Fourier bands are infinite-rank and cannot be identified with periodic prime-mode Galerkin systems."
+    },
+    {
+      "id": "CJ-C",
+      "name": "GGH_CONSTRUCTIVE_CANONICAL_ACTION_CLOSURE_HYPOTHESIS",
+      "kind": "OPEN_CONJECTURAL_CLOSURE_EDGE",
+      "status": "OPEN_NO_PROVIDER_PROVED",
+      "scope": "All required native contexts and all smooth data.",
+      "statement": "For every d,Ω,ν,a∈S,T>0, there is a finite independently justified bound on A_n(a,T) along an unbounded subsequence of the actual calibrated canonical exhaustion (equivalently all sufficiently large n once CJ03 is proved). Under CJ03 and native R01/R02/M3.2, this closes M7 GGH_C.",
+      "dependencies": [
+        "CJ03",
+        "D2",
+        "D4",
+        "CE08",
+        "R01",
+        "R02",
+        "DU03"
+      ],
+      "alternative_providers": [
+        "AB63/AB64 independent Osgood domination",
+        "Actual finite-prefix certificates CE07/CE08",
+        "In a matched periodic 3D QFB context, uniform action on a sufficient fixed original-datum prefix and independently certified same-trajectory tail."
+      ],
+      "limit": "Open coverage reformulation, not an already proved bound or new independent conjecture. Per-cutoff bounds diverging with n are insufficient. C1/D1 and QFB optional scoped providers."
+    },
+    {
+      "id": "CJ-O",
+      "name": "GGH_OBSTRUCTIVE_CANONICAL_ACTION_ESCAPE_HYPOTHESIS",
+      "kind": "OPEN_CONJECTURAL_CLOSURE_EDGE",
+      "status": "OPEN_NO_WITNESS_PROVED",
+      "scope": "Existential in at least one required native context, one fixed smooth datum and finite horizon.",
+      "statement": "There exist d,Ω,ν,a∈S,T>0 such that A_n(a,T)→∞ for the actual calibrated canonical exhaustion. Under CJ03 and DU01/EH support this closes M8 GGH_O. In original T³, equivalent witnesses are M_n(T)→∞ or J_n(T)→∞ by CJ01–CJ02. A stronger sufficient provider is the original fixed-datum StoppedCommutatorBound ν; EP07–EP09 preserve its historical conditional root and clock.",
+      "dependencies": [
+        "CJ03",
+        "DU01",
+        "DU02",
+        "EH03",
+        "EH04"
+      ],
+      "limit": "An unbounded subsequence, failure to prove a bound, failure of a sufficient defect certificate, or large finite-cutoff action is not the stated witness. No actual singular datum is claimed."
+    }
+  ],
+  "counts": {
+    "canonical_construction_targets_preserved": 48,
+    "previous_supporting_endpoints_preserved": 23,
+    "previous_constructive_edges_preserved": 8,
+    "previous_physical_source_lanes_preserved": 6,
+    "previous_physical_adapter_candidates_preserved": 3,
+    "new_junction_edges": 5,
+    "new_common_bridge_candidates": 2,
+    "new_conditional_dimensional_adapter": 1,
+    "new_conjectural_closure_edges": 2,
+    "new_independent_coverage_problems": 0,
+    "new_verified_endpoints": 0
+  },
+  "logical_status": "Under the native context-wise junction CJ03, CJ-C iff GGH_C and CJ-O iff GGH_O, hence CJ-C iff ¬CJ-O. These are complementary formulations of the one existing problem, not an assertion either holds. The original stopped premise is only a sufficient O provider, not the logical negation of the C provider by itself.",
+  "input_roles": [
+    {
+      "id": "C1/D1",
+      "role": "Optional proposition-level equivalence transfer after both actual directions are proved; no implicit dimensional or datum-level transfer."
+    },
+    {
+      "id": "C2/D2",
+      "role": "Periodic prime valuation exact signed convolution makes the canonical finite family arithmetically indexed; no prime estimate supplied."
+    },
+    {
+      "id": "C3/D3",
+      "role": "Can replace all horizons by a fixed original-datum prefix only when independent tail/overlap has been calibrated in that context."
+    },
+    {
+      "id": "C4/D4",
+      "role": "Critical small ball, local seed and radial DU01; no universal coverage inferred."
+    },
+    {
+      "id": "EP01–EP09",
+      "role": "Original physical stopped witness is one sufficient provider of CJ-O; physical record charge CJ02 is distinct from log-amplitude weighted graph EH."
+    }
+  ],
+  "source_records": [
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "path": "Material/_vendor/SingularClosure/Galerkin.lean",
+      "source_spelling": "cutoffModes",
+      "line": 32,
+      "status": "STATIC_SOURCE_ANCHOR",
+      "role": "Nonzero spherical integer Fourier cutoff."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "path": "Material/_vendor/SingularClosure/Galerkin.lean",
+      "source_spelling": "galerkinRhs",
+      "line": 72,
+      "status": "STATIC_SOURCE_ANCHOR",
+      "role": "Signed finite projected evolution."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "path": "Material/_vendor/SingularClosure/Galerkin.lean",
+      "source_spelling": "GalerkinSolution",
+      "line": 83,
+      "status": "STATIC_SOURCE_ANCHOR",
+      "role": "Actual coefficients, support, constraints and initial Fourier trace."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "path": "Material/_vendor/SingularClosure/CanonicalGalerkin.lean",
+      "source_spelling": "canonicalGalerkinSolution",
+      "line": 15,
+      "status": "STATIC_SOURCE_ANCHOR",
+      "role": "One canonical family at the same fixed smooth datum and viscosity."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "path": "Material/_vendor/SingularClosure/GalerkinEnergy.lean",
+      "source_spelling": "GalerkinSolution.coefficientEnergy_identity",
+      "line": 211,
+      "status": "STATIC_SOURCE_ANCHOR",
+      "role": "Actual finite-dimensional L2 energy identity."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "path": "Material/_vendor/SingularClosure/EnstrophyInequality.lean",
+      "source_spelling": "GalerkinSolution.coefficientEnstrophy_identity",
+      "line": 86,
+      "status": "STATIC_SOURCE_ANCHOR",
+      "role": "Native signed enstrophy production."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+      "source_spelling": "initial_front_eventual_canonical_enstrophy_bound",
+      "line": 73,
+      "status": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+      "role": "Actual smooth front extending strictly beyond a slab gives eventual uniform canonical enstrophy."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+      "source_spelling": "stopped_slab_sup_tendsto_atTop",
+      "line": 78,
+      "status": "STATIC_SOURCE_ANCHOR",
+      "role": "Original stopped premise implies divergent canonical slab enstrophy."
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "path": "Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+      "source_spelling": "EHRENFEST_OBSTRUCTION",
+      "line": null,
+      "status": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
+      "role": "Conditional stopped premise implies not NSE_B."
+    }
+  ],
+  "historical_evidence": {
+    "repository": "randogelist/Methboke",
+    "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+    "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+    "run_id": 44651224180,
+    "scope": "Historical external exact conditional root and smooth-front eventual enstrophy bound only; source index EHRENFEST_T3_PHYSICAL_INDEX.json records eight direct log entries. No new proof or dependency adopted."
+  },
+  "active_native_batch_unchanged": "WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE",
+  "limits": [
+    "No new Lean or Lake execution, local kernel audit, hashing, provider adoption, evidence promotion or final certification.",
+    "No universal regularity or actual obstruction witness proved. CJ-C and CJ-O are not additional premises of the common M1–M6 tree.",
+    "The T³ compactness converse and all-dimensional approximation interfaces are not formally verified. C1, C2 exact source pin and general QFB remain as previously registered."
+  ]
+}

@@ -146,3 +146,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Original periodic d=3 Ehrenfest obstruction — physical source layer
 
 [Historical physical-time source and adapter index](EHRENFEST_T3_PHYSICAL_INDEX.md) · [Machine-readable register](EHRENFEST_T3_PHYSICAL_INDEX.json). Six source lanes EP01–EP06, three conditional adapter candidates EP07–EP09, exact historical root and eight directly retained audit entries. Separate from GGH log-amplitude EH01–EH05. Stopped witness open; no new proof evidence or canonical target-count change.
+
+## Conjectural closure junction — GGH_C and GGH_O
+
+[Common Galerkin-action junction and two open hypotheses](CONJECTURAL_CLOSURE_JUNCTION.md) · [Machine-readable register](CONJECTURAL_CLOSURE_JUNCTION.json). CJ01–CJ03 are common/conditional bridges, CJ-C and CJ-O are complementary open closure formulations of the existing M7/M8. Original canonical and support counts preserved; no new proof evidence.

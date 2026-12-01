@@ -1134,4 +1134,51 @@
     },
     "scope": "Separate original periodic physical-time stopped-obstruction index, conditional native bridge to existing GGH M8; stopped witness remains open. No canonical target-count change."
   }
+,
+  "conjectural_closure_junction": {
+    "classification": "B_TIER_COMMON_BRIDGE_DERIVATION_AND_OPEN_CONJECTURAL_CLOSURE_EDGES",
+    "record": "endpoints/CONJECTURAL_CLOSURE_JUNCTION.json",
+    "chapter": "endpoints/CONJECTURAL_CLOSURE_JUNCTION.md",
+    "edges": [
+      {
+        "index": "CJ01",
+        "name": "GGH_CANONICAL_GALERKIN_ADMISSION_JUNCTION_T3",
+        "status": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+      },
+      {
+        "index": "CJ02",
+        "name": "GGH_PHYSICAL_EHRENFEST_RECORD_CHARGE_JUNCTION_T3",
+        "status": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+      },
+      {
+        "index": "CJ03",
+        "name": "GGH_DIMENSIONAL_CANONICAL_ACTION_JUNCTION",
+        "status": "B_TIER_CONDITIONAL_GENERALIZATION_APPROXIMATION_ADAPTER_OPEN"
+      },
+      {
+        "index": "CJ-C",
+        "name": "GGH_CONSTRUCTIVE_CANONICAL_ACTION_CLOSURE_HYPOTHESIS",
+        "status": "OPEN_NO_PROVIDER_PROVED"
+      },
+      {
+        "index": "CJ-O",
+        "name": "GGH_OBSTRUCTIVE_CANONICAL_ACTION_ESCAPE_HYPOTHESIS",
+        "status": "OPEN_NO_WITNESS_PROVED"
+      }
+    ],
+    "counts": {
+      "canonical_construction_targets_preserved": 48,
+      "previous_supporting_endpoints_preserved": 23,
+      "previous_constructive_edges_preserved": 8,
+      "previous_physical_source_lanes_preserved": 6,
+      "previous_physical_adapter_candidates_preserved": 3,
+      "new_junction_edges": 5,
+      "new_common_bridge_candidates": 2,
+      "new_conditional_dimensional_adapter": 1,
+      "new_conjectural_closure_edges": 2,
+      "new_independent_coverage_problems": 0,
+      "new_verified_endpoints": 0
+    },
+    "scope": "Common Galerkin action and physical Ehrenfest record junction; two complementary open closure hypotheses for existing M7/M8. No goal or canonical target-count change."
+  }
 }
