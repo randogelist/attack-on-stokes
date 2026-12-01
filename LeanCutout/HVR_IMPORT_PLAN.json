@@ -1444,6 +1444,18 @@
         "consumer_commit": "f9ed75e414dbcc277a2cd217c5b95d17f339234e",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.NatZeroData",
+      "source_path": "RiemannHypothesis/HadamardProduct/NatZeroData.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.LogDerivative"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "76d151f6201a5404efe2fb25810d7dbb8c1977bb",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
@@ -1460,10 +1472,9 @@
     "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
     "a40722f71e9144cf0f9399c3621257f8c24d5254",
     "b18b0b4bb97596a2eaf3bb20bd5f5f7ffdc8113a",
-    "f9ed75e414dbcc277a2cd217c5b95d17f339234e"
+    "f9ed75e414dbcc277a2cd217c5b95d17f339234e",
+    "76d151f6201a5404efe2fb25810d7dbb8c1977bb"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
-  "current_missing_project_modules": [
-    "RiemannHypothesis.HadamardProduct.NatZeroData"
-  ]
+  "current_missing_project_modules": []
 }
