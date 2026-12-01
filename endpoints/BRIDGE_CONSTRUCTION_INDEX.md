@@ -126,3 +126,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## M5 — B-Tier native atlas and index-worthy endpoints
 
 [Reviewed mathematical derivation](M5_NATIVE_ATLAS_B_TIER.md) · [Machine-readable supporting endpoint register](M5_NATIVE_ATLAS_B_TIER.json). Five additive subindices M5.2a–c and M5.3a–b; preserves AB38 and the 48 canonical construction targets. No new proof evidence.
+
+## M6 — B-Tier critical-action and frontier derivation
+
+[Reviewed mathematical derivation](M6_ACTION_FRONTIER_B_TIER.md) · [Machine-readable supporting endpoint register](M6_ACTION_FRONTIER_B_TIER.json). Five additive supporting indices M4.2a, M6.7a–c and M6.6a; 48 canonical targets and all historical evidence preserved.
