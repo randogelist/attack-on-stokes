@@ -2,18 +2,18 @@
 
 **Completion sign:** `!=!` = actual Lean source extracted, exact upstream text matched on readback, native path registered. It is not a Lean proof or import-closure pass.
 
-Snapshot: `0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `4f34251b2f8ffb341d07fa01962302263ae09d8e`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 262 |
-| New source cutouts this round | 9 |
+| Readback-matched cutout source files | 276 |
+| New source cutouts this round | 14 |
 | Pending root dependency modules | 0 |
-| Pending indexed source-file identities (outside Mathlib/Spine) | 71 |
-| Listed declaration-name occurrences in pending indexed sources | 203 |
-| Same path at another revision, comparison needed | 5 |
+| Pending indexed source-file identities (outside Mathlib/Spine) | 57 |
+| Listed declaration-name occurrences in pending indexed sources | 159 |
+| Same path at another revision, comparison needed | 1 |
 | Source identities unresolved | 2 |
 | Existing native Spine identities (no duplicate cutout) | 8 |
 | Pinned external Mathlib identities (no vendoring in this lane) | 45 |
@@ -23,7 +23,7 @@ Snapshot: `0cea5dd75607a09c8c5f33a8f9346aeec9b3dadc`. The source queue uses exac
 
 **None (`!=!`).** The entire 248-module root inventory is extracted with exact source readback; all 253 files, including five auxiliary modules, are statically import-closed relative to pinned Mathlib. No new Lean verification.
 
-Nine CH01 sources at the separate Methboke revision are also extracted; their import closure is pending. See the [manifest](MANIFEST.json) for the separate frontier.
+All 23 indexed SingularClosure sources at the separate Methboke revision `572fd9e` are extracted; 38 distinct direct non-Mathlib imports remain missing. See the [manifest](MANIFEST.json) for the separate frontier.
 
 ## B. Indexed endpoints whose source is not cut out
 
@@ -68,20 +68,6 @@ Nine CH01 sources at the separate Methboke revision are also extracted; their im
 
 | Exact source | Indexed endpoints (names as registered) | State |
 | --- | --- | --- |
-| [CriticalFourierInterpolation.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean) — M4.4, M4.4f | `SingularClosure.criticalEnergy_interpolation`, `SingularClosure.criticalEnergy_interpolation_sqrt`, `SingularClosure.criticalEnergy_two_eq_coefficientDissipation`, `SingularClosure.finite_vector_weighted_fourier_interpolation`, `SingularClosure.finite_weighted_fourier_interpolation`, `SingularClosure.finite_weighted_fourier_interpolation_sqrt` | Exact revision comparison pending |
-| [CriticalNegativeEnergy.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeEnergy.lean) | `SingularClosure.criticalProjectedTransport`, `SingularClosure.criticalProjectedTransport_reality`, `SingularClosure.criticalProjectedTransport_solenoidal` | Exact revision comparison pending |
-| [CriticalNegativeTransport.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeTransport.lean) | `SingularClosure.FINITE_CRITICAL_NEGATIVE_TRANSPORT_BOUND` | Pending extraction |
-| [CriticalPeriodicIBP.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean) — M4.4 | `SingularClosure.critical_integral_inner_laplacian_self`, `SingularClosure.critical_integral_real_directionalDerivative_eq_zero` | Pending extraction |
-| [CriticalPositiveSpacetime.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveSpacetime.lean) — M3.1 | `critical_positiveCurve_spacetime_contDiffOn_nat` | Pending extraction |
-| [CriticalSmoothCancellation.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothCancellation.lean) — M4.4 | `SingularClosure.critical_smooth_integral_inner_convection_eq_zero`, `SingularClosure.critical_smooth_integral_inner_gradient_eq_zero` | Pending extraction |
-| [CriticalSmoothEnergy.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean) — M4.4, M4.4f | `SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_HAS_DERIV`, `SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_IDENTITY`, `SingularClosure.critical_smooth_energy_pairing` | Pending extraction |
-| [CriticalSpacesCutoff.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesCutoff.lean) | `SingularClosure.criticalFiniteSobolev_tendsto`, `SingularClosure.criticalSobolevCutoff`, `SingularClosure.criticalSobolevCutoff_eq_cutoffCoeff`, `SingularClosure.criticalSobolevCutoff_norm_le`, `SingularClosure.criticalSobolevCutoff_tendsto` | Exact revision comparison pending |
-| [CriticalSpacesEmbedding.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesEmbedding.lean) | `SingularClosure.criticalSobolevLower`, `SingularClosure.criticalSobolevLower_norm_le` | Pending extraction |
-| [CriticalTimeDerivative.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTimeDerivative.lean) | `SingularClosure.criticalFiniteSobolev_laplacian_neg_one_norm` | Pending extraction |
-| [CriticalTracePrimitive.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean) | `SingularClosure.CRITICAL_HHALF_STRONG_TRACE_OF_INTEGRAL_EVOLUTION`, `SingularClosure.criticalTracePrimitiveCoeff`, `SingularClosure.criticalTracePrimitive_absolutelyContinuous`, `SingularClosure.criticalTracePrimitive_ae_hasDerivAt`, `SingularClosure.criticalTracePrimitive_integrable_coords` | Pending extraction |
-| [FourierTransport.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierTransport.lean) | `SingularClosure.coefficientTransport_eq_divergenceTransport`, `SingularClosure.divergenceTransportCoefficient`, `SingularClosure.fourierTensorCoefficient_add_left`, `SingularClosure.fourierTensorCoefficient_add_right`, `SingularClosure.fourierTensorCoefficient_eq_sum` | Exact revision comparison pending |
-| [InfiniteFourierPressure.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/InfiniteFourierPressure.lean) — M3.1 | `infinitePressureCoefficient_reality`, `infinitePressureCoefficient_zero`, `infiniteTransportPressure_contDiff`, `infiniteTransportPressure_meanZero`, `infiniteTransportPressure_recovery` | Pending extraction |
-| [SobolevFourierConstraints.lean @ 572fd9e](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevFourierConstraints.lean) | `SingularClosure.torusSobolevH0_reality_of_tendsto`, `SingularClosure.torusSobolevH0_solenoidal_of_tendsto`, `SingularClosure.torusSobolevH0_zero_mode_of_tendsto` | Pending extraction |
 | [FamilyRealization.lean @ 87ab6b4](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — FD_HIST_FAMILY | `MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`, `MethbokeAddon.FDSN.localizedPair_exactRealization` | Pending extraction |
 | [FamilyRealization.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean) — FD_FAMILY | `MethbokeAddon.FDSN.localizedPairForce_compactCorrection`, `MethbokeAddon.FDSN.localizedPairVelocity_compactCorrection`, `MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`, `MethbokeAddon.FDSN.localizedPair_exactRealization` | Pending extraction |
 | [Main.lean @ 87ab6b4](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean) — FD_HIST_T3_ROOT | `MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY` | Pending extraction |
@@ -196,6 +182,21 @@ Nine CH01 sources at the separate Methboke revision are also extracted; their im
 | `!=!` | [CriticalUniformBounds.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalUniformBounds.lean) | `SingularClosure.criticalDissipationBudget`, `SingularClosure.criticalTimeDerivativeBudget` |
 | `!=!` | [NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean) | `SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL` |
 | `!=!` | [SmallDataRoot.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataRoot.lean) | `SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_REGULARITY`, `SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNIVERSAL_CONSTANT`, `SingularClosure.SMALL_DATA_CRITICAL_REGULARITY` |
+
+| `!=!` | [CriticalFourierInterpolation.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean) | `SingularClosure.criticalEnergy_interpolation`, `SingularClosure.criticalEnergy_interpolation_sqrt`, `SingularClosure.criticalEnergy_two_eq_coefficientDissipation`, `SingularClosure.finite_vector_weighted_fourier_interpolation`, `SingularClosure.finite_weighted_fourier_interpolation`, `SingularClosure.finite_weighted_fourier_interpolation_sqrt` |
+| `!=!` | [CriticalNegativeEnergy.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeEnergy.lean) | `SingularClosure.criticalProjectedTransport`, `SingularClosure.criticalProjectedTransport_reality`, `SingularClosure.criticalProjectedTransport_solenoidal` |
+| `!=!` | [CriticalNegativeTransport.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeTransport.lean) | `SingularClosure.FINITE_CRITICAL_NEGATIVE_TRANSPORT_BOUND` |
+| `!=!` | [CriticalPeriodicIBP.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean) | `SingularClosure.critical_integral_inner_laplacian_self`, `SingularClosure.critical_integral_real_directionalDerivative_eq_zero` |
+| `!=!` | [CriticalPositiveSpacetime.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveSpacetime.lean) | `critical_positiveCurve_spacetime_contDiffOn_nat` |
+| `!=!` | [CriticalSmoothCancellation.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothCancellation.lean) | `SingularClosure.critical_smooth_integral_inner_convection_eq_zero`, `SingularClosure.critical_smooth_integral_inner_gradient_eq_zero` |
+| `!=!` | [CriticalSmoothEnergy.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean) | `SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_HAS_DERIV`, `SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_IDENTITY`, `SingularClosure.critical_smooth_energy_pairing` |
+| `!=!` | [CriticalSpacesCutoff.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesCutoff.lean) | `SingularClosure.criticalFiniteSobolev_tendsto`, `SingularClosure.criticalSobolevCutoff`, `SingularClosure.criticalSobolevCutoff_eq_cutoffCoeff`, `SingularClosure.criticalSobolevCutoff_norm_le`, `SingularClosure.criticalSobolevCutoff_tendsto` |
+| `!=!` | [CriticalSpacesEmbedding.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesEmbedding.lean) | `SingularClosure.criticalSobolevLower`, `SingularClosure.criticalSobolevLower_norm_le` |
+| `!=!` | [CriticalTimeDerivative.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTimeDerivative.lean) | `SingularClosure.criticalFiniteSobolev_laplacian_neg_one_norm` |
+| `!=!` | [CriticalTracePrimitive.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean) | `SingularClosure.CRITICAL_HHALF_STRONG_TRACE_OF_INTEGRAL_EVOLUTION`, `SingularClosure.criticalTracePrimitiveCoeff`, `SingularClosure.criticalTracePrimitive_absolutelyContinuous`, `SingularClosure.criticalTracePrimitive_ae_hasDerivAt`, `SingularClosure.criticalTracePrimitive_integrable_coords` |
+| `!=!` | [FourierTransport.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierTransport.lean) | `SingularClosure.coefficientTransport_eq_divergenceTransport`, `SingularClosure.divergenceTransportCoefficient`, `SingularClosure.fourierTensorCoefficient_add_left`, `SingularClosure.fourierTensorCoefficient_add_right`, `SingularClosure.fourierTensorCoefficient_eq_sum` |
+| `!=!` | [InfiniteFourierPressure.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/InfiniteFourierPressure.lean) | `infinitePressureCoefficient_reality`, `infinitePressureCoefficient_zero`, `infiniteTransportPressure_contDiff`, `infiniteTransportPressure_meanZero`, `infiniteTransportPressure_recovery` |
+| `!=!` | [SobolevFourierConstraints.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevFourierConstraints.lean) | `SingularClosure.torusSobolevH0_reality_of_tendsto`, `SingularClosure.torusSobolevH0_solenoidal_of_tendsto`, `SingularClosure.torusSobolevH0_zero_mode_of_tendsto` |
 
 All copied modules, including those without a named endpoint in the index, are marked individually in [MANIFEST.json](MANIFEST.json). Existing Spine declarations and Mathlib imports are included separately in [the machine-readable register](PENDING_ENDPOINTS.json). Their existing source availability is not a new cutout event.
 

@@ -104,7 +104,17 @@
           "name": "SingularClosure.criticalFiniteSobolev_tendsto",
           "line": 170
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesCutoff.lean",
+        "module": "SingularClosure.CriticalSpacesCutoff",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -125,7 +135,17 @@
           "name": "SingularClosure.criticalSobolevLower_norm_le",
           "line": 81
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesEmbedding.lean",
+        "module": "SingularClosure.CriticalSpacesEmbedding",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -150,7 +170,17 @@
           "name": "SingularClosure.torusSobolevH0_zero_mode_of_tendsto",
           "line": 59
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevFourierConstraints.lean",
+        "module": "SingularClosure.SobolevFourierConstraints",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -184,7 +214,17 @@
           "name": "SingularClosure.CRITICAL_HHALF_STRONG_TRACE_OF_INTEGRAL_EVOLUTION",
           "line": 93
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean",
+        "module": "SingularClosure.CriticalTracePrimitive",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -201,7 +241,17 @@
           "name": "SingularClosure.criticalFiniteSobolev_laplacian_neg_one_norm",
           "line": 47
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTimeDerivative.lean",
+        "module": "SingularClosure.CriticalTimeDerivative",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -230,7 +280,17 @@
           "name": "SingularClosure.criticalEnergy_two_eq_coefficientDissipation",
           "line": 107
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+        "module": "SingularClosure.CriticalFourierInterpolation",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -247,7 +307,17 @@
           "name": "SingularClosure.FINITE_CRITICAL_NEGATIVE_TRANSPORT_BOUND",
           "line": 76
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeTransport.lean",
+        "module": "SingularClosure.CriticalNegativeTransport",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -272,7 +342,17 @@
           "name": "SingularClosure.criticalProjectedTransport_reality",
           "line": 78
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeEnergy.lean",
+        "module": "SingularClosure.CriticalNegativeEnergy",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -305,7 +385,17 @@
           "name": "SingularClosure.coefficientTransport_eq_divergenceTransport",
           "line": 227
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierTransport.lean",
+        "module": "SingularClosure.FourierTransport",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/attack-on-stokes",

@@ -273,7 +273,7 @@
 
 ## CH01 — pinned critical H1/2 source (batch 23)
 
-**9/9 indexed CH01 source identities extracted (`!=!`).** Separate Methboke revision `572fd9ee69a6b641f435cbfb2ef74e034809c583`; no cross-revision equivalence is assumed. The original Ehrenfest 253/253 inventory remains unchanged. Overall extraction: **262 files**, of which 253 are statically import-closed relative to Mathlib. Nine newly extracted files have pending non-Mathlib imports. The direct frontier contains 24 distinct module names. New Lean verification: 0.
+**9/9 indexed CH01 source identities extracted (`!=!`).** Separate Methboke revision `572fd9ee69a6b641f435cbfb2ef74e034809c583`; no cross-revision equivalence is assumed. The original Ehrenfest 253/253 inventory remains unchanged. At completion of batch 23: 262 files; 253 statically import-closed relative to Mathlib, with 24 distinct missing direct imports for the new slice. Current revision-wide frontier is updated below. New Lean verification: 0.
 
 | Cutout | Local source | Batch | Static import status |
 | --- | --- | ---: | --- |
@@ -288,6 +288,29 @@
 | `!=!` | [`SingularClosure.SmallDataRoot`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataRoot.lean) | 23 | Pending non-Mathlib imports |
 
 The native source root is `Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor`. The [manifest](MANIFEST.json) records the exact source identities, full-text readback and separate revision import frontier. Historical theorem audit references are preserved; CH01 native GGH inclusion is not established by this extraction.
+
+## Critical-space continuation (batch 24)
+
+**14/14 remaining indexed SingularClosure sources at `572fd9e` extracted (`!=!`).** All 23 indexed SingularClosure identities at that exact revision are now present. Overall extraction: **276 files**, with **253** statically import-closed relative to pinned Mathlib. The separate critical revision has 23 files, 0 statically import-closed, and 38 distinct missing direct non-Mathlib imports. No cross-revision alias is asserted.
+
+| Cutout | Local source | Batch | Static import status |
+| --- | --- | ---: | --- |
+| `!=!` | [`SingularClosure.CriticalFourierInterpolation`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalNegativeEnergy`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeEnergy.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalNegativeTransport`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeTransport.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalPeriodicIBP`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalPositiveSpacetime`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveSpacetime.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalSmoothCancellation`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothCancellation.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalSmoothEnergy`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalSpacesCutoff`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesCutoff.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalSpacesEmbedding`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesEmbedding.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalTimeDerivative`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTimeDerivative.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.CriticalTracePrimitive`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.FourierTransport`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierTransport.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.InfiniteFourierPressure`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/InfiniteFourierPressure.lean) | 24 | Pending non-Mathlib imports |
+| `!=!` | [`SingularClosure.SobolevFourierConstraints`](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevFourierConstraints.lean) | 24 | Pending non-Mathlib imports |
+
+The [manifest](MANIFEST.json) carries the current separate revision frontier and exact source provenance. The original Ehrenfest root inventory remains complete; no new Lean verification.
 
 ## Current unresolved root import frontier
 

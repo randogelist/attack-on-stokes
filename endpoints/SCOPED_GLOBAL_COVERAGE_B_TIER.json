@@ -104,7 +104,17 @@
         }
       ],
       "scope": "Periodic 3D cancellation model; new dimension-generic periodic and Euclidean integration-by-parts interfaces required.",
-      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothCancellation.lean",
+        "module": "SingularClosure.CriticalSmoothCancellation",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -125,7 +135,17 @@
         }
       ],
       "scope": "Existing positive-time smooth periodic energy identity model, not an already proved all-dimensional native adapter.",
-      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean",
+        "module": "SingularClosure.CriticalSmoothEnergy",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -142,7 +162,17 @@
         }
       ],
       "scope": "Periodic integration-by-parts pattern; Euclidean boundary removal and general dimension still to formalize.",
-      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean",
+        "module": "SingularClosure.CriticalPeriodicIBP",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -163,7 +193,17 @@
         }
       ],
       "scope": "Finite Fourier interpolation pattern; actual full weighted L2 and time integration adapters pending.",
-      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+        "module": "SingularClosure.CriticalFourierInterpolation",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     }
   ],
   "local_support": [

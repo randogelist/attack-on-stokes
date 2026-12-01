@@ -249,7 +249,17 @@
         }
       ],
       "scope": "Finite Fourier interpolation pattern in periodic dimension three; not generic homogeneous norm theorem.",
-      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+        "module": "SingularClosure.CriticalFourierInterpolation",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
@@ -262,7 +272,17 @@
         }
       ],
       "scope": "Periodic physical energy model; arbitrary-dimensional integration-by-parts adapter remains.",
-      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean",
+        "module": "SingularClosure.CriticalSmoothEnergy",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "cutout_signal": "!=!"
     },
     {
       "repository": "randogelist/Methboke",
