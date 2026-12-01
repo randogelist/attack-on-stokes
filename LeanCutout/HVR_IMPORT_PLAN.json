@@ -1061,6 +1061,103 @@
         "consumer_commit": "d6eafa3f5f33a43bab28e622d8ec0b57e64f48f4",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.FactorialDyadicGrowth",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/FactorialDyadicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.MellinGrowth"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5f6de29555af87382043c2de1df7513eb34847ea",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.MellinGrowth",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/MellinGrowth.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.MeasureTheory.Integral.Gamma"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5f6de29555af87382043c2de1df7513eb34847ea",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.CanonicalProductSymmetry",
+      "source_path": "RiemannHypothesis/Xi/CanonicalProductSymmetry.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.EvenAnalyticOrder",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+        "RiemannHypothesis.Xi.CanonicalQuotientCriterion"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5f6de29555af87382043c2de1df7513eb34847ea",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.Definitions",
+      "source_path": "RiemannHypothesis/Xi/Definitions.lean",
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Basic"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5f6de29555af87382043c2de1df7513eb34847ea",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.FunctionalEquation",
+      "source_path": "RiemannHypothesis/Xi/FunctionalEquation.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.NumberTheory.LSeries.HurwitzZetaEven",
+        "RiemannHypothesis.Xi.Definitions"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5f6de29555af87382043c2de1df7513eb34847ea",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.JensenDyadicCountBridge",
+      "source_path": "RiemannHypothesis/Xi/JensenDyadicCountBridge.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.JensenFormula",
+        "RiemannHypothesis.Xi.CanonicalQuotientCriterion"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5f6de29555af87382043c2de1df7513eb34847ea",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.Pullback",
+      "source_path": "RiemannHypothesis/Xi/Pullback.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Comp",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+        "RiemannHypothesis.Xi.Definitions",
+        "RiemannHypothesis.Xi.FunctionalEquation"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5f6de29555af87382043c2de1df7513eb34847ea",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
@@ -1070,16 +1167,12 @@
     "5e028db299732960bfa2f97faf020beccb54cea3",
     "a26778626aa48ab3b994173a2a5f02f1fd2653bc",
     "462ffc080d0fe2b284c8f90fe79753dee24af98d",
-    "d6eafa3f5f33a43bab28e622d8ec0b57e64f48f4"
+    "d6eafa3f5f33a43bab28e622d8ec0b57e64f48f4",
+    "5f6de29555af87382043c2de1df7513eb34847ea"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "RiemannHypothesis.ComplexAnalysis.FactorialDyadicGrowth",
-    "RiemannHypothesis.ComplexAnalysis.MellinGrowth",
-    "RiemannHypothesis.Xi.CanonicalProductSymmetry",
-    "RiemannHypothesis.Xi.Definitions",
-    "RiemannHypothesis.Xi.FunctionalEquation",
-    "RiemannHypothesis.Xi.JensenDyadicCountBridge",
-    "RiemannHypothesis.Xi.Pullback"
+    "RiemannHypothesis.ComplexAnalysis.EvenAnalyticOrder",
+    "RiemannHypothesis.Xi.CanonicalQuotientCriterion"
   ]
 }
