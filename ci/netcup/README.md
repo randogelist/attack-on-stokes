@@ -36,16 +36,14 @@ main or bridge/Bnn (optional lowercase suffix), and fixed approved module paths.
 No repository shell scripts run as root. Compiler containers have no network,
 credentials, Docker socket or writable source/dependency mount.
 
-Register a separate Linux x64 GitHub Actions runner at
-https://github.com/randogelist/attack-on-stokes/settings/actions/runners/new .
-Use a fresh official runner distribution under /home/ggh-relay/actions-runner,
-not an existing runner directory. Execute the displayed registration command
-as ggh-relay using its fresh short-lived token with
---name ggh-netcup-01 --labels ggh-netcup-relay --unattended.
-Do not paste tokens into chat or Git. Install/start the runner's service
-as root in its own directory using ./svc.sh install ggh-relay and ./svc.sh start.
-No PR workflows should run on this self-hosted runner. Manual on main;
-fast-on-push on bridge/B* only.
+Run bash ci/netcup/register-runner.sh to install/register the separate relay.
+It uses the exact official runner release v2.338.2 (checksum from the official
+release) and the dedicated ggh-relay account. Obtain a fresh token at
+https://github.com/randogelist/attack-on-stokes/settings/actions/runners/new
+and enter it only at the runner's interactive prompt. No existing runner
+installation or credentials are copied. The separate ggh-actions-relay.service
+runs as ggh-relay. Do not expose this public repository's runner to PR workflows.
+Manual on main; fast-on-push on bridge/B* only.
 
 ## Work-test evidence
 

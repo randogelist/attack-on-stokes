@@ -15,7 +15,9 @@ for name in ("worker.py", "relay.py"):
     ast.parse((p / name).read_text(), filename=name)
 print("GGH_PYTHON_SYNTAX=PASS")
 PY
-bash -n "$dir/preflight.sh" "$dir/install.sh"
+for script in preflight.sh install.sh register-runner.sh; do
+  bash -n "$dir/$script"
+done
 if systemctl is-active --quiet ggh-warmbase.service; then
   for name in worker.py relay.py; do
     cmp -s "$dir/$name" "/opt/ggh-warmbase/$name" || {

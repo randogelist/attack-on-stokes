@@ -34,7 +34,7 @@ BRANCH = re.compile(r"(?:main|bridge/B[0-9]{2}(?:-[a-z0-9-]{1,40})?)")
 RID = re.compile(r"[0-9]{1,20}-[0-9]{1,6}")
 MODULE = re.compile(r"(?:GGH|Spine(?:\.[A-Za-z][A-Za-z0-9_]*)+)")
 NAME = re.compile(r"AttackOnStokes\.[A-Za-z][A-Za-z0-9_]*")
-EXT = (".olean", ".olean.private", ".olean.server", ".ilean")
+EXT = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".ir.sig")
 
 def require(test, message):
     if not test:
