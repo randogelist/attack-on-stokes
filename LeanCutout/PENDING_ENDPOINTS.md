@@ -2,14 +2,14 @@
 
 **Completion sign:** `!=!` = copied Lean source with exact text readback and registered native path, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. It is not a Lean proof or import-closure pass.
 
-Snapshot: `f269cd34c712e0eac8558f14535866a2a006867c`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `30e9d5b61c866fc911b01cd542a3e309749a2067`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 459 |
-| New source cutouts this round | 24 |
+| Readback-matched cutout source files | 499 |
+| New source cutouts this round | 40 |
 | Pending root dependency modules | 0 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 0 |
 | Listed declaration-name occurrences in pending indexed sources | 0 |
@@ -33,6 +33,8 @@ Snapshot: `f269cd34c712e0eac8558f14535866a2a006867c`. The source queue uses exac
 **Batch 33:** HVR's four indexed roots now have their complete 113/113 reachable project-module static import closure (`!=!`). All 69 added files matched pinned source text. Current totals: 435 copied, 380 statically closed, 55 pending. No new Lean verification. See [HVR import plan](HVR_IMPORT_PLAN.json).
 
 **Batch 34:** QFB direct-frontier extraction at `f70d495` (5 new files) and `96033dd` (19 new files): all 24 prior direct missing imports matched on pinned source readback (`!=!`). The sibling SingularClosure package is located at each exact revision and uses the retained Lean/Mathlib pins. New deeper direct frontiers: 11 and 29; no complete QFB import closure claimed. Current totals: 459 copied, 380 statically closed, 79 pending. No new Lean verification.
+
+**Batch 35:** QFB second dependency frontier at `f70d495` (11 new files) and `96033dd` (29 new files): all 40 previous direct missing imports copied and matched on pinned source readback (`!=!`). New deeper direct frontiers: 32 and 53; 3 additional source files are statically import-closed relative to Mathlib. No complete QFB import closure claimed. Current totals: 499 copied, 383 statically closed, 116 pending. No new Lean verification.
 
 ## A. Remaining original Ehrenfest root imports — dependency-first
 

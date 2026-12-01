@@ -554,6 +554,58 @@ Each revision has two isolated source roots: `Quasi-Fefferman-B` and `regularity
 | `!=!` | [`SingularClosure.CriticalPositiveFlow @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveFlow.lean) | 34 | Pending deeper imports |
 | `!=!` | [`SingularClosure.InitialCutoffBounds @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InitialCutoffBounds.lean) | 34 | Pending deeper imports |
 
+## QFB exact-revision dependencies — batch 35
+
+**Batch 35:** QFB second dependency frontier at `f70d495` (11 new files) and `96033dd` (29 new files): all 40 previous direct missing imports copied and matched on pinned source readback (`!=!`). New deeper direct frontiers: 32 and 53; 3 additional source files are statically import-closed relative to Mathlib. No complete QFB import closure claimed. Current totals: 499 copied, 383 statically closed, 116 pending. No new Lean verification.
+
+| Exact Methlib revision | Extracted modules | Statically closed | Deeper direct missing imports |
+| --- | ---: | ---: | ---: |
+| `f70d495` | 19 | 1 | 32 |
+| `96033dd` | 55 | 2 | 53 |
+
+| Cutout | Native source | Batch | Static import status |
+| --- | --- | ---: | --- |
+| `!=!` | [`QuasiFeffermanB.CaloricNumericalAdmission @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricNumericalAdmission.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.InitialCoefficients @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/InitialCoefficients.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.LimitEnergy @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/LimitEnergy.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.PhysicalMomentum @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/PhysicalMomentum.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.EnergyPhysicalContinuity @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalContinuity.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.EnergyPhysicalTrace @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.RootAssembly @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootAssembly.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalCubeL2 @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalCubeL2.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalGalerkin @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalGalerkin.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalH1Algebra @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalH1Algebra.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalUniqueness @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalUniqueness.lean) | 35 | Static closure relative to Mathlib |
+| `!=!` | [`QuasiFeffermanB.CaloricFlowControl @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/CaloricFlowControl.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.CaloricNumericalAdmission @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/CaloricNumericalAdmission.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.InitialCoefficients @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/InitialCoefficients.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.LimitEnergy @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/LimitEnergy.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.PhysicalMomentum @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/PhysicalMomentum.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.EnergyGlobalPhysical @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyGlobalPhysical.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.EnergyPhysicalContinuity @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalContinuity.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.PhysicalFourierL2 @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/PhysicalFourierL2.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.RootAssembly @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/RootAssembly.lean) | 35 | Pending deeper imports |
+| `!=!` | [`QuasiFeffermanB.TimeTranslate @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TimeTranslate.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalCubeL2 @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalCubeL2.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalGalerkin @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalGalerkin.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalH1Algebra @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalH1Algebra.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalPositivePhysical @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositivePhysical.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalPositiveTimeSmooth @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeSmooth.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalSerrinEstimate @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinEstimate.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalSerrinUniqueness @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinUniqueness.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalSpaces @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpaces.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalSpacesCutoff @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpacesCutoff.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalUniqueness @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalUniqueness.lean) | 35 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalWeakGradient @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalWeakGradient.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalYoung @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalYoung.lean) | 35 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.FourierSobolevRhs @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierSobolevRhs.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.GalerkinEnergy @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinEnergy.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.InitialFourier @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InitialFourier.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.PeriodicFourierInjective @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicFourierInjective.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.PeriodicSobolev @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicSobolev.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.PhysicalBilinear @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalBilinear.lean) | 35 | Pending deeper imports |
+| `!=!` | [`SingularClosure.PhysicalNSEIdentity @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalNSEIdentity.lean) | 35 | Pending deeper imports |
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.
