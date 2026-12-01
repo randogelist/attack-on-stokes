@@ -2,11 +2,11 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_snapshot": "9c2fdecac5224efd00e8796990fe420fc633d9d5",
+  "consumer_input_snapshot": "454c5b8cdc376baf296e325a73281a66643db1cd",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 56,
-  "latest_batch_name": "FDSNR3_HISTORICAL_SOURCE_READBACK_COMPLETE",
+  "latest_batch": 57,
+  "latest_batch_name": "FDSN_HISTORICAL_SOURCE_READBACK_COMPLETE",
   "summary": {
     "directly_copied_source_files": 1045,
     "statically_closed_copied_source_files": 901,
@@ -15,7 +15,8 @@
     "e01_openai_dependency_sources_completed": 10,
     "e02_h12_source_records_completed": 46,
     "e03_fdsnr3_source_records_completed": 7,
-    "known_exact_submodule_paths_awaiting_per_source_readback": 25,
+    "e04_fdsn_historical_source_records_completed": 9,
+    "known_exact_submodule_paths_awaiting_per_source_readback": 16,
     "external_dependency_imports_with_unknown_exact_pin": 3,
     "unresolved_endpoint_source_records": 2,
     "new_lean_verified": 0
@@ -23,15 +24,16 @@
   "completed_lanes": [
     {"id": "E01", "name": "OpenAI forced singularity seeds", "status": "PINNED_SUBMODULE_SOURCE_AVAILABLE", "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd", "record": "LeanCutout/EXTERNAL_SOURCE_SNAPSHOTS.json", "source_records": 10, "cutout_signal": "!=!", "verification": "NOT_RUN"},
     {"id": "E02", "name": "H12 / SingularClosure", "status": "COMPLETE_EXACT_SUBMODULE_SOURCE_READBACK", "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583", "record": "LeanCutout/H12_SUBMODULE_READBACK_INDEX.json", "source_records": 46, "cutout_signal": "!=!", "verification": "NOT_RUN"},
-    {"id": "E03", "name": "FDSN-R3 historical", "status": "COMPLETE_EXACT_SUBMODULE_SOURCE_READBACK", "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583", "record": "LeanCutout/FDSNR3_SUBMODULE_READBACKS.json", "source_records": 7, "cutout_signal": "!=!", "verification": "NOT_RUN"}
+    {"id": "E03", "name": "FDSN-R3 historical", "status": "COMPLETE_EXACT_SUBMODULE_SOURCE_READBACK", "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583", "record": "LeanCutout/FDSNR3_SUBMODULE_READBACKS.json", "source_records": 7, "cutout_signal": "!=!", "verification": "NOT_RUN"},
+    {"id": "E04", "name": "FDSN historical", "status": "COMPLETE_EXACT_SUBMODULE_SOURCE_READBACK", "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef", "record": "LeanCutout/FDSN_HISTORICAL_SUBMODULE_READBACKS.json", "source_records": 9, "cutout_signal": "!=!", "verification": "NOT_RUN"}
   ],
   "active_lane": {
-    "id": "E04",
-    "name": "FDSN historical",
-    "exact_revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
-    "source_root": "LeanCutout/MethbokeHistorical/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+    "id": "E05",
+    "name": "FDSN / Ehrenfest primary snapshot",
+    "exact_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+    "source_root": "LeanCutout/MethbokeFull",
     "readback_complete": 0,
-    "readback_remaining": 9,
+    "readback_remaining": 16,
     "status": "QUEUED_EXACT_SUBMODULE_SOURCE_READBACK"
   },
   "next_priority_modules": [
@@ -43,10 +45,16 @@
     "MethbokeAddon.FDSN.ActiveTriad",
     "MethbokeAddon.FDSN.LocalizedForceSeparation",
     "MethbokeAddon.FDSN.LocalizedPairSeparation",
+    "MethbokeAddon.FDSN.TimeBump",
+    "MethbokeAddon.FDSNR3.CorrectionAdmission",
+    "MethbokeAddon.FDSNR3.CrossingTimePhase",
+    "MethbokeAddon.FDSNR3.FrequencyCutoff",
+    "MethbokeAddon.FDSNR3.LocalizedSeed",
+    "MethbokeAddon.FDSNR3.PhysicalFamily",
+    "MethbokeAddon.FDSNR3.TranslationRigidity",
     "MethbokeAddon.FeffermanFamily.LocalDifferential"
   ],
   "queued_lanes": [
-    {"id": "E05", "name": "FDSN / Ehrenfest primary snapshot", "source_records_to_read": 16},
     {"id": "E06", "name": "AHVR external dependency", "source_records_to_recover": 3}
   ],
   "unresolved_endpoint_sources": [
@@ -54,8 +62,8 @@
     {"id": "C2", "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY", "status": "EXACT_REPOSITORY_REVISION_NOT_RECOVERED"}
   ],
   "policy": {
-    "next_action": "Read back all nine E04 FDSN historical sources from the exact 87ab6b4 submodule snapshot.",
-    "proof_boundary": "The E01-E03 completion signals are source-readback completion only; no extraction status implies Lean compilation, theorem audit, proof closure or binary publication.",
+    "next_action": "Read back all sixteen E05 primary-snapshot source identities at fb78468. Preserve revision separation from E04.",
+    "proof_boundary": "The E01-E04 completion signals are source-readback completion only; no extraction status implies Lean compilation, theorem audit, proof closure or binary publication.",
     "execution": "No local Lean, Lake or kernel audit."
   }
 }

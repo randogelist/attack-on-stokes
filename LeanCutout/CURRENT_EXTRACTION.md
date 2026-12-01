@@ -1,4 +1,4 @@
-# Current extraction status — after Batch 56
+# Current extraction status — after Batch 57
 
 **Static source work only.** `!=!` means an exact source is available through a readback-matched direct copy or an exact pinned Git submodule with upstream source readback and a registered native path. It is not a Lean compilation or theorem proof.
 
@@ -12,8 +12,9 @@
 | Exact pinned full-source snapshots | 13 |
 | E01 OpenAI dependency sources completed | 10/10 `!=!` |
 | E02 H12 source records completed | 46/46 `!=!` |
-| E03 FDSN–R³ source records completed | **7/7 `!=!`** |
-| Exact submodule paths still awaiting per-source readback across E04–E05 | 25 |
+| E03 FDSN–R³ source records completed | 7/7 `!=!` |
+| E04 FDSN historical source records completed | **9/9 `!=!`** |
+| Exact submodule paths still awaiting per-source readback in E05 | 16 |
 | Unresolved endpoint source records | 2 |
 | New Lean verification | 0 |
 
@@ -21,29 +22,19 @@
 
 - **E01:** exact OpenAI forced singularity source snapshot and ten immediate dependency readbacks.
 - **E02:** all 46 H12/SingularClosure dependency records at `572fd9e…`.
-- **E03:** all seven historical FDSN–R³ phase, Fourier, separation, realization and Schwartz-jet records at `572fd9e…`.
+- **E03:** all seven historical FDSN–R³ records at `572fd9e…`.
+- **E04:** all nine historical FDSN, Ehrenfest transport and operator-locality records at `87ab6b4…`.
 
 Each completion is exact source availability and native-path registration only. It does not assert independent copied-source closure, Lean compilation, theorem-level axiom audit or proof certification.
 
-## Active — E04 FDSN historical
+## Active — E05 primary Methboke snapshot
 
-Nine exact source records remain at the pinned `87ab6b4…` Methboke snapshot:
+Sixteen exact source records remain at `fb78468d9a9e3b6586b06b3461d485a4127a37e3`, supplied by [`MethbokeFull`](MethbokeFull). Nine names overlap E04 paths but are distinct exact-revision source identities. Seven are primary-snapshot FDSN–R³ files.
 
-1. `MethbokeAddon.FDSN.FamilyContracts`.
-2. `MethbokeAddon.FDSN.FamilySmallness`.
-3. `MethbokeAddon.FDSN.LocalizedFront`.
-4. `MethbokeAddon.FDSN.LocalizedResidual`.
-5. `MethbokeAddon.EhrenfestObstruction.CrossTransport`.
-6. `MethbokeAddon.FDSN.ActiveTriad`.
-7. `MethbokeAddon.FDSN.LocalizedForceSeparation`.
-8. `MethbokeAddon.FDSN.LocalizedPairSeparation`.
-9. `MethbokeAddon.FeffermanFamily.LocalDifferential`.
-
-## Remaining lanes
+## Remaining provenance lane
 
 | Lane | Records | Condition |
 | --- | ---: | --- |
-| E04 — FDSN historical | 9 | Exact `87ab6b4` gitlink paths present |
 | E05 — FDSN / Ehrenfest primary | 16 | Exact `fb78468` gitlink paths present |
 | E06 — AHVR external foundation | 3 | Exact external pin unknown |
 
@@ -51,4 +42,4 @@ C1 `equivalence_iff_obstruction_transfer` and C2 `Emperor.ANALYTICAL_EMPORER_IDE
 
 No theorem statement, evidence classification, active Spine build, provider pin or Netcup request changed. No Lean, Lake, kernel audit or new hash computation was performed.
 
-[Current JSON status](CURRENT_EXTRACTION.json) · [FDSN–R³ register](FDSNR3_SUBMODULE_READBACKS.json) · [H12 aggregate index](H12_SUBMODULE_READBACK_INDEX.json) · [External snapshot register](EXTERNAL_SOURCE_SNAPSHOTS.json) · [Copied-source manifest](MANIFEST.json)
+[Current JSON status](CURRENT_EXTRACTION.json) · [E04 register](FDSN_HISTORICAL_SUBMODULE_READBACKS.json) · [E03 register](FDSNR3_SUBMODULE_READBACKS.json) · [H12 aggregate index](H12_SUBMODULE_READBACK_INDEX.json) · [Copied-source manifest](MANIFEST.json)
