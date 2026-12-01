@@ -1095,6 +1095,27 @@ Each revision has two isolated source roots: `Quasi-Fefferman-B` and `regularity
 | `!=!` | [`SingularClosure.SobolevLimitBounds @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevLimitBounds.lean) | 41 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.SobolevSpacetimeSmooth @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevSpacetimeSmooth.lean) | 41 | Static closure relative to Mathlib |
 
+## QFB exact-revision dependencies — batch 42
+
+**Batch 42:** QFB ninth dependency frontier at `f70d495` (7 new files) and `96033dd` (2 new files): all 9 previous direct missing imports copied and matched on pinned source readback (`!=!`). New deeper direct frontiers: 4 and 2; 90 additional source files are statically import-closed relative to Mathlib, including 85 previously extracted files. No complete QFB import closure claimed. Current totals: 925 copied, 845 statically closed, 80 pending. No new Lean verification.
+
+| Exact Methlib revision | Extracted modules | Statically closed | Deeper direct missing imports |
+| --- | ---: | ---: | ---: |
+| `f70d495` | 246 | 228 | 4 |
+| `96033dd` | 254 | 237 | 2 |
+
+| Cutout | Local source | Batch | Static import status |
+| --- | --- | ---: | --- |
+| `!=!` | [`SingularClosure.CriticalTraceAnnulus @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceAnnulus.lean) | 42 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalTraceLimit @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceLimit.lean) | 42 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CoordinateAverageCalculus @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CoordinateAverageCalculus.lean) | 42 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalPositiveLimit @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveLimit.lean) | 42 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalPositiveTimeHighOrder @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeHighOrder.lean) | 42 | Pending deeper imports |
+| `!=!` | [`SingularClosure.CriticalTraceGalerkin @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceGalerkin.lean) | 42 | Pending deeper imports |
+| `!=!` | [`SingularClosure.HighOrderAccumulation @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderAccumulation.lean) | 42 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.HighOrderRhs @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderRhs.lean) | 42 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.LinearBudget @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/LinearBudget.lean) | 42 | Static closure relative to Mathlib |
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.
