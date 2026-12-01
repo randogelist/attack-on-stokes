@@ -1,0 +1,360 @@
+{
+  "schema": "GGH_LEAN_CUTOUT_MANIFEST_V1",
+  "classification": "STATIC_SOURCE_EXTRACTION_NOT_PROOF_OR_ACTIVE_BUILD",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "created_from_project_commit": "49571f91a6244e0d006f43dc70220ba16f3f5301",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "reference_policy": "The active native reference is local_path in this consumer checkout. Original source repository, exact revision, module and path remain provenance. Only explicitly extracted source identities or full-text-equal alias identities may resolve here. Historical audit references remain external and unchanged. Extraction is not proof verification.",
+  "layout": "LeanCutout/<repository-name>/<exact-source-revision>/Material/... . Original namespaces, module imports and source text preserved. Distinct source revisions remain isolated unless the full retrieved text was compared equal. No Lake/CI integration in this batch.",
+  "sources": [
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [
+        {
+          "repository": "randogelist/Methboke",
+          "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+          "path": "Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+          "comparison": "FULL_RETRIEVED_TEXT_EQUAL_NO_HASH"
+        }
+      ],
+      "imports": [
+        "Mathlib.Analysis.Calculus.FDeriv.Mul",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.GroupWithZero.Basic",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.StoppedScalar",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+        "Mathlib.Topology.Order.IntermediateValue"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.Definitions",
+        "Mathlib.Analysis.Calculus.Deriv.Inv"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+        "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+        "MethbokeAddon.EhrenfestObstruction.StoppedScalar"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [
+        {
+          "repository": "randogelist/Methboke",
+          "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+          "path": "Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+          "comparison": "FULL_RETRIEVED_TEXT_EQUAL_NO_HASH"
+        }
+      ],
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.CanonicalBarrier",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+        "MethbokeAddon.EhrenfestObstruction.SlabDescent"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
+        "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
+        "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [
+        "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
+        "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
+        "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound"
+      ],
+      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+        "MethbokeAddon.EhrenfestObstruction.CanonicalBarrier",
+        "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
+        "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
+        "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+    },
+    {
+      "source_repository": "randogelist/Methboke",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+      "local_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.Root",
+      "source_root": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material",
+      "equal_source_aliases": [],
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.DynamicalRoot"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 1,
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
+        "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
+        "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+    }
+  ],
+  "summary": {
+    "source_files": 13,
+    "historical_t3_source_modules_extracted": 13,
+    "historical_t3_source_module_family_total": 30,
+    "source_text_equal_aliases": 2,
+    "static_closed_relative_to_mathlib": 5,
+    "pending_dependency_closure": 8,
+    "new_lean_verified": 0
+  },
+  "batch_history": [
+    {
+      "batch": 1,
+      "label": "Original T3 Ehrenfest stopped clock, commutator algebra, smooth-front root and bootstrap",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "source_file_count": 13,
+      "reference_migration": "PENDING_READBACK_BEFORE_REDIRECTION",
+      "scope": "Selected source files from the original 30-module Ehrenfest family; missing dependency closure explicitly recorded. No license text changed or third-party Mathlib source copied."
+    }
+  ],
+  "limits": [
+    "No new Lean, Lake, kernel audit, hashing, dependency adoption, workflow adoption, build policy change or evidence promotion.",
+    "Source closure status is based on visible import statements and the extracted set, not actual import elaboration or compiler validation. The root is copied as source only, not a standalone buildable cutout.",
+    "Do not copy or redirect conjectural endpoints without actual Lean source. Leave unresolved or unextracted references at their original source pins."
+  ]
+}
