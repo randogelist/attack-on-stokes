@@ -1282,4 +1282,12 @@
       "new_verified_bridges": 0
     }
   }
+,
+  "m4_2_b_tier_derivation": {
+    "bridge": "M4.2",
+    "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+    "record": "endpoints/M4_2_NATIVE_RESPONSE_B_TIER.json",
+    "chapter": "endpoints/M4_2_NATIVE_RESPONSE_B_TIER.md",
+    "scope": "Reviewed quantitative native response derivation; M4.1 realization and native Lean calibration pending. Consequences M4.3/R01-R03/CH01; no universal coverage or canonical target count change."
+  }
 }

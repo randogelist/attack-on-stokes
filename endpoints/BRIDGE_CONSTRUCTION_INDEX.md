@@ -114,3 +114,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Round 11 — all-dimensional linear Stokes refinement
 
 [WR05C all-dimensional linear dossier](WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.md) · [Machine-readable index](WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json). Additive low-frequency and trace construction, with separate frozen metric calibration; no new theorem evidence.
+
+## M4.2 — quantitative B-Tier native response derivation
+
+[Reviewed mathematical derivation](M4_2_NATIVE_RESPONSE_B_TIER.md) · [Machine-readable target](M4_2_NATIVE_RESPONSE_B_TIER.json). Uses native Stokes estimates and the existing abstract finite-cell inverse to derive uniform bounded-layer response. Native instantiation and exact formal verification pending; no evidence or target-count change.

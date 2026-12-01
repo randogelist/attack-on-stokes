@@ -1,0 +1,211 @@
+{
+  "schema": "GGH_M4_2_NATIVE_RESPONSE_B_TIER_V1",
+  "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+  "base_commit": "247116ca1aa27a377e41be5aac202c9f2af2fff7",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "locked_bridge": "M4.2",
+  "name": "GGH_NATIVE_DUHAMEL_RESPONSE",
+  "scope": "All finite d≥2, unit-period T^d (mean zero) or R^d, real solenoidal inhomogeneous H^s, s=d/2−1, ν,T>0. Separate safe-order adapter and separate homogeneous periodic adapter. No universal nonlinear coverage.",
+  "mathematical_input": "Actual native Stokes-coordinate linear realization M4.1, with exact trace, forcing, causality, Fourier/physical calibration and pullback graph norm. Proof uses previously indexed mathematical Stokes estimates, not a new formally verified instance.",
+  "statement": "For X_T with graph norm ||u||_X²=||u(0)||_{H^s}²+ν⁻¹||u_t+νAu||²_{L²H^(s−1)}, define Q_T(u,v)=−S_T⁻¹(0,B_sym(u,v)) and F_T=Id−Q_T(·,·) on the diagonal. Q_T is continuous symmetric real bilinear, ||Q_T||≤κ_T=D_d e^(2νT)/ν. For every u∈X_T the derivative L_u=Id−Q_T(u,·)−Q_T(·,u) admits a bounded two-sided inverse. Uniformly for ||u||≤R, ||L_u⁻¹||≤Γ_T(R)=2Σ_{j=0}^{m(R)}(1+4κ_T R)^j, m(R)=max(1,ceil((4κ_T R)^4)).",
+  "microgoals": [
+    {
+      "id": "M1",
+      "name": "Native critical bilinear graph",
+      "derivation": "Disjoint inhomogeneous Fourier annuli, L∞ Bernstein bound and convolution high-high bound; extend dense truncated inputs. Solenoidal divergence form and Leray give B_sym. Weighted L4 time interpolation and exact Stokes inverse yield κ_T.",
+      "formal_status": "NATIVE_PRODUCT_AND_OPERATOR_CALIBRATION_NOT_RUN"
+    },
+    {
+      "id": "M2",
+      "name": "Actual orthogonal causal cuts",
+      "derivation": "Use one initial-datum block and forcing time-cell blocks in the Stokes coordinate Hilbert sum; calibrate prefix restrictions by native uniqueness. Equal accumulated L4 action partitions give each diagonal norm≤1/2. All GGHOrthogonalCausalCuts fields supplied mathematically.",
+      "formal_status": "NATIVE_CUT_CONSTRUCTION_NOT_RUN"
+    },
+    {
+      "id": "M3",
+      "name": "Finite inverse and uniform bounded-layer estimate",
+      "derivation": "Consume existing GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS, GGH_FINITE_CELL_INVERSE and gain estimate. Bound past part by 2κ_TR+1/2, cell count≤m(R)+1; derive explicit Γ_T. Exact midpoint yields injectivity and bounded-layer inverse-Lipschitz. Reuse R01/R02 with smooth reference density downstream.",
+      "formal_status": "ABSTRACT_MODULE_COMPILE_SUPPORT_NATIVE_INSTANTIATION_NOT_RUN"
+    }
+  ],
+  "sources": [
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M01/CriticalStokes.lean",
+      "name": "AttackOnStokes.criticalDuhamelGraph_add",
+      "source_line": 84,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M02/CriticalFixedPoint.lean",
+      "name": "AttackOnStokes.criticalResponse_fixedPoint",
+      "source_line": 15,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M02/CriticalFixedPoint.lean",
+      "name": "AttackOnStokes.criticalResponse_targetHit",
+      "source_line": 93,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+      "source_line": 73,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+      "source_line": 87,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+      "source_line": 149,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT",
+      "source_line": 210,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+      "source_line": 304,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+      "source_line": 372,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+      "source_line": 419,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.gghCellGain",
+      "source_line": 500,
+      "status": "COMPILED_DEFINITION_SUPPORT",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+      "source_line": 548,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+      "source_line": 625,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGHOrthogonalCausalCuts",
+      "source_line": 672,
+      "status": "COMPILED_STRUCTURE_SUPPORT",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+      "source_line": 811,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+      "source_line": 866,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    }
+  ],
+  "additional_source_dossiers": [
+    "endpoints/WR05C_PERIODIC_NATIVE_INDEX.json",
+    "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json",
+    "endpoints/BRIDGE_INTERFACE_INDEX.json"
+  ],
+  "consequences": [
+    {
+      "target": "M4.3",
+      "statement": "F_T injective on the entire graph, image open by Banach inverse theorem; for ||u||,||v||≤R, ||u−v||≤Γ_T(R)||F_T(u)−F_T(v)||. Bounded witness limits and a zero-reference ball κ_T||a||<1/4 in graph class. Native strong/classical and pressure readout adapters remain separately required."
+    },
+    {
+      "target": "R01/R02/R03; M1/M2",
+      "statement": "With actual smooth-reference density M4.5, exact graph soundness and surjectivity onto already graph-regular data; quotient by equal trace. Not universal smooth admission."
+    },
+    {
+      "target": "CH01",
+      "statement": "With exact pinned SmallH12 solution and periodic native adapters, obtain a strict representative for the same datum on each finite horizon via approximation at that solution. Do not shrink original source radius to 1/(4κ_T)."
+    },
+    {
+      "target": "AB63/M7/M8",
+      "statement": "For finite-horizon target approached along graph image but not in image, all corresponding witnesses escape every bounded graph ball. The uniform inverse gain does not bound the actual witness or certificate-time orbit, so AB63, full coverage and actual obstruction existence remain open."
+    }
+  ],
+  "metric_boundary": "S_T is an onto isometry in the graph pullback metric and weighted target, not in the original frozen GGH Hilbert intersection metric. The derivative inverse transfers as DN(u)^−1=DF(u)^−1 S_T^−1 for the bounded isomorphism S_T; adjoints, Gram spectra, normal flows and coercivity do not transfer as identities.",
+  "acceptance": "Exact native Lean types, actual Fourier/Bochner graph and bilinear operator, physical equation and cut calibration; unconditional linear response theorem in the stated native context, ordinary theorem binders explicit. Historical work/compile evidence retains exact scope. No new Lean verification, provider adoption, hashing, proof promotion, final certification or change to canonical targets.",
+  "construction_counts": {
+    "total": 48,
+    "required": 45,
+    "optional": 3
+  },
+  "readiness": "REVIEWED_B_TIER_DERIVATION_CONDITIONAL_ON_NATIVE_M4_1_REALIZATION; EXACT_FORMAL_INTERFACES_PENDING",
+  "new_verified_endpoints": 0
+}
