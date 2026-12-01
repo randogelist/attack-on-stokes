@@ -4,14 +4,14 @@
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "forced_index": "M9",
   "name": "FDSN_NATIVE_GAUGE_EXTENSION",
-  "consumer_base_commit": "50dd61ed44d5b582a0d353c7f8241a7e5b510bcc",
+  "consumer_base_commit": "b680e8352f2bf5e5731b451f771b388ac2369583",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
   "source": {
     "repository": "randogelist/Methboke",
     "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
     "source_root": "LeanCutout/MethbokeFull/Material",
-    "storage": "EXACT_PINNED_GIT_SUBMODULE",
+    "storage": "EXACT_PINNED_GIT_SUBMODULE_AND_DIRECT_COPIES",
     "submodule": "LeanCutout/MethbokeFull",
     "verification": "NOT_RUN"
   },
@@ -38,7 +38,7 @@
       "name": "FDSN_NATIVE_GAUGE_POINT",
       "declaration": "MethbokeAddon.FDSN.native_residual_momentum_at",
       "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
-      "status": "SOURCE_AVAILABLE_NOT_AUDITED",
+      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
       "role": "Exact pointwise momentum equation for U+h with residualForce."
     },
     {
@@ -46,7 +46,7 @@
       "name": "FDSN_NATIVE_GAUGE_SLAB",
       "declaration": "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab",
       "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
-      "status": "SOURCE_AVAILABLE_NOT_AUDITED",
+      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
       "role": "Exact equation on a smooth open time slab."
     },
     {
@@ -54,7 +54,7 @@
       "name": "FDSN_NATIVE_GAUGE_DIVERGENCE",
       "declaration": "MethbokeAddon.FDSN.native_divergence_add_zero",
       "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
-      "status": "SOURCE_AVAILABLE_NOT_AUDITED",
+      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
       "role": "Solenoidal corrections preserve incompressibility."
     },
     {
@@ -62,7 +62,7 @@
       "name": "FDSN_NATIVE_GAUGE_LOCALITY",
       "declaration": "MethbokeAddon.FDSN.tsupport_residualForce_sub_subset",
       "path": "Material/MethbokeAddon/FDSN/ResidualLocality.lean",
-      "status": "SOURCE_AVAILABLE_NOT_AUDITED",
+      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
       "role": "The force correction has no larger temporal support than h."
     },
     {
@@ -70,7 +70,7 @@
       "name": "FDSN_NATIVE_GAUGE_ADMISSION",
       "declaration": "MethbokeAddon.FDSN.admissiblePeriodicForce_residual",
       "path": "Material/MethbokeAddon/FDSN/ResidualAdmission.lean",
-      "status": "SOURCE_AVAILABLE_NOT_AUDITED",
+      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
       "role": "Compact preterminal smooth corrections yield an admissible periodic force."
     },
     {
@@ -78,7 +78,7 @@
       "name": "FDSN_NATIVE_GAUGE_JOINT_SMOOTH",
       "declaration": "MethbokeAddon.FDSN.residualForce_joint_contDiff_of_common_timeSupport",
       "path": "Material/MethbokeAddon/FDSN/JointResidual.lean",
-      "status": "SOURCE_AVAILABLE_NOT_AUDITED",
+      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
       "role": "Joint parameter-time-space smoothness for a common compact support."
     },
     {
@@ -86,7 +86,7 @@
       "name": "FDSN_NATIVE_LOCALIZED_EXACT_REALIZATION",
       "declaration": "MethbokeAddon.FDSN.localizedPair_exactRealization",
       "path": "Material/MethbokeAddon/FDSN/FamilyRealization.lean",
-      "status": "SOURCE_AVAILABLE_NOT_AUDITED",
+      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
       "role": "Same initial datum and pressure, compact corrections, exact forced realization, preserved terminal blowup."
     },
     {
@@ -94,7 +94,7 @@
       "name": "FDSN_NATIVE_SEED_TO_FAMILY",
       "declaration": "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
       "path": "Material/MethbokeAddon/FDSN/Main.lean",
-      "status": "SOURCE_AVAILABLE_NOT_AUDITED",
+      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
       "role": "Every admitted periodic seed yields the canonical FDSN family."
     }
   ],
@@ -120,17 +120,21 @@
     "open_seed_obligation": "The gauge action does not itself construct a singular seed."
   },
   "cutout": {
+    "direct_chain_status": "SEVEN_OF_SEVEN_EXACT_SOURCE_COPIES",
     "direct_copied_roots": [
       "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
       "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean",
+      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualAdmission.lean",
+      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/JointResidual.lean",
+      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedResidual.lean",
       "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
       "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean"
     ],
-    "direct_copy_chain_modules": 4,
-    "latest_batch": 63,
-    "latest_batch_name": "FDSN_NATIVE_GAUGE_LOCALITY_CUTOUT",
+    "direct_copy_chain_modules": 7,
+    "latest_batch": 64,
+    "latest_batch_name": "FDSN_NATIVE_GAUGE_DIRECT_CHAIN_COMPLETE",
     "latest_readback_register": "LeanCutout/FDSN_NATIVE_GAUGE_CUTOUTS.json",
-    "next_direct_copy_target": "MethbokeAddon.FDSN.ResidualAdmission",
+    "next_direct_copy_target": "NATIVE_GAUGE_SUPPORT_DEPENDENCY_FRONTIER",
     "supporting_exact_submodule_source": "LeanCutout/MethbokeFull/Material",
     "transitive_direct_copy_closure": "OPEN",
     "cutout_signal": "!=!",

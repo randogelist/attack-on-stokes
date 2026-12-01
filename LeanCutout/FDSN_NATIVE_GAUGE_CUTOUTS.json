@@ -2,17 +2,20 @@
   "schema": "FDSN_NATIVE_GAUGE_CUTOUTS_V1",
   "classification": "STATIC_EXACT_SOURCE_CUTOUT_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "batch": 63,
-  "label": "Native FDSN gauge locality cutout",
-  "consumer_input_commit": "50dd61ed44d5b582a0d353c7f8241a7e5b510bcc",
+  "batch": 64,
+  "label": "Native FDSN gauge direct chain complete",
+  "consumer_input_commit": "b680e8352f2bf5e5731b451f771b388ac2369583",
   "source_repository": "randogelist/Methboke",
   "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
   "summary": {
-    "new_direct_source_copies": 1,
-    "native_gauge_direct_copied_modules": 4,
+    "new_direct_source_copies": 3,
+    "cumulative_additional_native_gauge_copies": 4,
+    "native_gauge_direct_chain_modules": 7,
     "native_gauge_indexed_endpoints": 8,
+    "direct_chain_complete": true,
+    "transitive_direct_copy_closure": false,
     "new_lean_verified": 0
   },
   "records": [
@@ -21,35 +24,65 @@
       "source_path": "Material/MethbokeAddon/FDSN/ResidualLocality.lean",
       "local_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean",
       "source_blob": "9309f862ee7eb6a45850af2988478e1514113158",
-      "imports": [
-        "MethbokeAddon.FDSN.ResidualForce"
-      ],
+      "imports": ["MethbokeAddon.FDSN.ResidualForce"],
+      "batch": 63,
       "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
-      "readback": {
-        "status": "EXACT_UPSTREAM_UTF8_SOURCE_MATCH",
-        "comparison": "The copied UTF-8 source produced the exact existing Git blob identity. No separate content hash was computed."
-      },
       "cutout_signal": "!=!",
-      "import_status": "PENDING_TRANSITIVE_NON_MATHLIB_IMPORTS",
-      "direct_import_resolution": [
-        {
-          "module": "MethbokeAddon.FDSN.ResidualForce",
-          "state": "NATIVE_SOURCE_PRESENT",
-          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean"
-        }
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ResidualAdmission",
+      "source_path": "Material/MethbokeAddon/FDSN/ResidualAdmission.lean",
+      "local_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualAdmission.lean",
+      "source_blob": "2945e4f1c255493e8a8fad717eb3b4cc495827f8",
+      "imports": [
+        "MethbokeAddon.FDSN.ResidualLocality",
+        "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+        "MethbokeAddon.FeffermanFamily.FamilyContracts"
       ],
+      "batch": 64,
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "cutout_signal": "!=!",
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.JointResidual",
+      "source_path": "Material/MethbokeAddon/FDSN/JointResidual.lean",
+      "local_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/JointResidual.lean",
+      "source_blob": "daefbc3240280fcaa4fa2d103aeb1a8548e3bd91",
+      "imports": ["MethbokeAddon.FDSN.ResidualAdmission"],
+      "batch": 64,
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "cutout_signal": "!=!",
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedResidual",
+      "source_path": "Material/MethbokeAddon/FDSN/LocalizedResidual.lean",
+      "local_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedResidual.lean",
+      "source_blob": "1fac5aec2d78a88a1f54c5a5033f6b6f832fc803",
+      "imports": [
+        "MethbokeAddon.FDSN.JointResidual",
+        "MethbokeAddon.FDSN.LocalizedPair"
+      ],
+      "batch": 64,
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "cutout_signal": "!=!",
       "verification": "NOT_RUN"
     }
   ],
-  "chain": {
-    "copied": [
-      "ResidualForce",
-      "ResidualLocality",
-      "FamilyRealization",
-      "Main"
+  "readback": {
+    "status": "EXACT_UPSTREAM_GIT_BLOB_IDENTITIES_REPRODUCED",
+    "batch_64_expected_blobs": [
+      "2945e4f1c255493e8a8fad717eb3b4cc495827f8",
+      "daefbc3240280fcaa4fa2d103aeb1a8548e3bd91",
+      "1fac5aec2d78a88a1f54c5a5033f6b6f832fc803"
     ],
-    "next": "ResidualAdmission",
-    "ordered_target": [
+    "comparison": "Each copied UTF-8 source reproduced the exact upstream Git blob identity. No additional content hash was computed."
+  },
+  "chain": {
+    "status": "DIRECT_SOURCE_CHAIN_COMPLETE",
+    "copied": [
       "ResidualForce",
       "ResidualLocality",
       "ResidualAdmission",
@@ -57,11 +90,26 @@
       "LocalizedResidual",
       "FamilyRealization",
       "Main"
-    ]
+    ],
+    "next": "NATIVE_GAUGE_SUPPORT_DEPENDENCY_FRONTIER"
   },
+  "support_frontier": [
+    "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+    "MethbokeAddon.FeffermanFamily.LocalDifferential",
+    "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+    "MethbokeAddon.FeffermanFamily.FamilyContracts",
+    "MethbokeAddon.FDSN.LocalizedPair",
+    "MethbokeAddon.FDSN.FamilyContracts",
+    "MethbokeAddon.FDSN.FamilySmallness",
+    "MethbokeAddon.FDSN.LocalizedFront",
+    "MethbokeAddon.FDSN.ActiveTriad",
+    "MethbokeAddon.FDSN.LocalizedPairSeparation",
+    "MethbokeAddon.FDSN.LocalizedForceSeparation",
+    "MethbokeAddon.FDSN.TimeBump"
+  ],
   "limits": [
-    "The cutout signal records exact source availability only.",
-    "ResidualLocality is not yet statically closed because ResidualForce has its own open exact-revision dependencies.",
+    "The direct chain completion is source availability only.",
+    "Supporting-import and transitive direct-copy closure remain open.",
     "No Lean, Lake or kernel audit was run.",
     "No cross-revision alias or evidence promotion is asserted."
   ]

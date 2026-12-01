@@ -1,10 +1,10 @@
-# Current extraction status — after Batch 63
+# Current extraction status — after Batch 64
 
 **Static source work only.** `!=!` is exact source availability with explicit storage scope; it is not Lean verification.
 
-## Active lane — native FDSN gauge
+## Active lane — native FDSN gauge support closure
 
-The active extraction route is the repository's native residual-force gauge:
+The native residual-force gauge remains the active construction route:
 
 \[
 (U,p,F)\longmapsto
@@ -18,46 +18,35 @@ F+\partial_t h-\nu\Delta h
 \right).
 \]
 
+### Direct construction chain
+
+```text
+ResidualForce          !=!
+  → ResidualLocality   !=!
+  → ResidualAdmission  !=!
+  → JointResidual      !=!
+  → LocalizedResidual  !=!
+  → FamilyRealization  !=!
+  → Main               !=!
+```
+
+**`!=!` Direct native FDSN gauge chain complete: 7/7.**
+
 | Item | Status |
 | --- | --- |
 | Exact source | `randogelist/Methboke@fb78468d9a9e3b6586b06b3461d485a4127a37e3` |
 | Native source root | `LeanCutout/MethbokeFull/Material` |
 | Indexed native gauge endpoints | 8 |
-| Direct copied gauge/FDSN roots | 4 |
-| New direct cut | `MethbokeAddon.FDSN.ResidualLocality` `!=!` |
-| Next direct cut | `MethbokeAddon.FDSN.ResidualAdmission` |
+| Direct copied gauge-chain modules | 7/7 |
+| Next lane | Supporting-import frontier |
 | Independent transitive copy closure | Open |
 | New Lean verification | 0 |
 
-The dependency order is:
+The OpenAI Navier–Stokes package remains only an optional singular-seed provider. It is not the FDSN construction root.
 
-```text
-ResidualForce          !=!
-  → ResidualLocality   !=!  ← Batch 63
-  → ResidualAdmission  next
-  → JointResidual      pending
-  → LocalizedResidual  pending
-  → FamilyRealization  !=!
-  → Main               !=!
-```
+[Native FDSN gauge register](../endpoints/FDSN_NATIVE_GAUGE.md) · [Batch 64 cutout receipt](FDSN_NATIVE_GAUGE_CUTOUTS.md) · [Machine receipt](FDSN_NATIVE_GAUGE_CUTOUTS.json)
 
-The OpenAI Navier–Stokes package remains only an optional singular-seed provider. It is not the FDSN construction root. The native gauge action, support control, force admission, localized realization and seed-to-family map are the primary route.
-
-[Native FDSN gauge register](../endpoints/FDSN_NATIVE_GAUGE.md) · [Batch 63 cutout receipt](FDSN_NATIVE_GAUGE_CUTOUTS.md) · [Machine receipt](FDSN_NATIVE_GAUGE_CUTOUTS.json)
-
-## Source provenance closure
-
-`!=!` **The source-provenance queue remains complete: 5/5 recovered, 0 blockers.**
-
-| Scope | Result |
-| --- | ---: |
-| Organized exact-pin lanes E01–E05 | 88/88 `!=!` |
-| Constructive entrypoint source records C1–C4 | 4/4 `!=!` |
-| Former provenance blockers | 5/5 recovered `!=!` |
-| Remaining provenance blockers | **0** |
-| Unresolved endpoint source records | **0** |
-
-## Independent copied-source lane
+## Source totals
 
 | Scope | Count |
 | --- | ---: |
@@ -65,12 +54,14 @@ The OpenAI Navier–Stokes package remains only an optional singular-seed provid
 | Manifest-managed sources statically closed | 901 |
 | Manifest-managed sources with open transitive closure | 144 |
 | Additional Library root copies | 5 |
-| Additional native-gauge direct copies | 1 |
-| Total direct Lean copies in `LeanCutout` | 1051 |
-| Total direct copies pending transitive closure | 150 |
+| Additional native-gauge direct copies | 4 |
+| Total direct Lean copies in `LeanCutout` | 1054 |
+| Total direct copies pending transitive closure | 153 |
+| Remaining provenance blockers | 0 |
+| Unresolved endpoint source records | 0 |
 | New Lean verification | 0 |
 
-The remaining source work is the independent direct-copy transitive import graph, prioritized by the native FDSN gauge chain. Exact submodule and Library source availability does not silently promote direct-copy closure.
+The remaining native FDSN work is supporting-import and transitive direct-copy closure at the same exact revision. Exact submodule and Library source availability does not silently promote direct-copy closure.
 
 No theorem statement, evidence classification, provider pin or Netcup request changed. No Lean, Lake, kernel audit or new hash computation was performed.
 

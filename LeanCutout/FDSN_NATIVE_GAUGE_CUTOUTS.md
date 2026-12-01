@@ -1,46 +1,66 @@
-# Native FDSN gauge cutouts — Batch 63
+# Native FDSN gauge cutouts — Batch 64
 
-**Static source extraction only.** `!=!` does not mean Lean verification or theorem closure.
+**Static source extraction only.** `!=!` means exact pinned source availability, not Lean verification or theorem closure.
 
-## New cut
+## Direct gauge chain — complete 7/7
 
-`!=!` [`MethbokeAddon.FDSN.ResidualLocality`](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean)
+| Module | Status | Batch |
+| --- | --- | ---: |
+| `MethbokeAddon.FDSN.ResidualForce` | `!=!` | 48 |
+| `MethbokeAddon.FDSN.ResidualLocality` | `!=!` | 63 |
+| `MethbokeAddon.FDSN.ResidualAdmission` | `!=!` | 64 |
+| `MethbokeAddon.FDSN.JointResidual` | `!=!` | 64 |
+| `MethbokeAddon.FDSN.LocalizedResidual` | `!=!` | 64 |
+| `MethbokeAddon.FDSN.FamilyRealization` | `!=!` | indexed copy |
+| `MethbokeAddon.FDSN.Main` | `!=!` | indexed copy |
 
-Exact source:
+Exact source revision:
 
 ```text
 randogelist/Methboke@fb78468d9a9e3b6586b06b3461d485a4127a37e3
-Material/MethbokeAddon/FDSN/ResidualLocality.lean
 ```
 
-The copied text reproduces the exact existing Git blob identity
-`9309f862ee7eb6a45850af2988478e1514113158`. No separate content hash was computed.
+Batch 64 reproduces these exact upstream Git blob identities:
 
-## What this adds
+| Module | Blob identity |
+| --- | --- |
+| `ResidualAdmission` | `2945e4f1c255493e8a8fad717eb3b4cc495827f8` |
+| `JointResidual` | `daefbc3240280fcaa4fa2d103aeb1a8548e3bd91` |
+| `LocalizedResidual` | `1fac5aec2d78a88a1f54c5a5033f6b6f832fc803` |
 
-The native gauge lane now has a direct source copy for the locality and support layer:
+No separate content hash was computed.
 
-- `residualForce_eq_of_zero_germ`
-- `residualForce_eq_of_notMem_timeSupport`
-- `tsupport_residualForce_sub_subset`
-- `hasCompactSupport_residualForce_sub`
-- `residualForce_eq_off_time_interval`
-- `residualForce_positive_time_support`
-
-The direct import `MethbokeAddon.FDSN.ResidualForce` is already present at the same exact revision.
-
-## Current direct-copy chain
+## Native construction spine
 
 ```text
-ResidualForce          !=!
-ResidualLocality       !=!  ← new
-ResidualAdmission      next
-JointResidual          pending
-LocalizedResidual      pending
-FamilyRealization      !=!
-Main                   !=!
+ResidualForce
+  → ResidualLocality
+  → ResidualAdmission
+  → JointResidual
+  → LocalizedResidual
+  → FamilyRealization
+  → Main
 ```
 
-This is not yet a statically closed root: `ResidualForce` still has its own exact-revision dependency frontier. The next cut is `ResidualAdmission`, followed by `JointResidual` and `LocalizedResidual`.
+The direct construction spine is now physically present in the consumer checkout. This makes the native residual-force gauge—not the optional OpenAI seed package—the root of the FDSN extraction architecture.
 
-[Machine-readable cutout receipt](FDSN_NATIVE_GAUGE_CUTOUTS.json) · [Native endpoint register](../endpoints/FDSN_NATIVE_GAUGE.md) · [Current extraction status](CURRENT_EXTRACTION.md)
+## Remaining support frontier
+
+The direct chain is not yet a statically closed import root. The next cutout work is its support layer:
+
+- `EhrenfestObstruction.CrossTransport`
+- `FeffermanFamily.LocalDifferential`
+- `WeakFouriermanB.PhysicalEnstrophyEvolution`
+- `FeffermanFamily.FamilyContracts`
+- `FDSN.LocalizedPair`
+- `FDSN.FamilyContracts`
+- `FDSN.FamilySmallness`
+- `FDSN.LocalizedFront`
+- `FDSN.ActiveTriad`
+- `FDSN.LocalizedPairSeparation`
+- `FDSN.LocalizedForceSeparation`
+- `FDSN.TimeBump`
+
+Some are already direct copies at other exact source revisions or are available in the exact pinned submodule. No cross-revision alias will be inferred. The `fb78468` direct-copy lane must use that exact revision.
+
+[Machine-readable receipt](FDSN_NATIVE_GAUGE_CUTOUTS.json) · [Endpoint register](../endpoints/FDSN_NATIVE_GAUGE.md) · [Current extraction status](CURRENT_EXTRACTION.md)

@@ -1,6 +1,6 @@
 # Native FDSN gauged extension
 
-**Status:** B-Tier native source route. Exact pinned source is available; no new Lean compilation or theorem-level audit is claimed.
+**Status:** B-Tier native source route. The complete seven-module direct chain is now copied at the exact pinned revision; no Lean compilation or theorem-level audit is claimed.
 
 ## Primary action
 
@@ -21,8 +21,7 @@ F+\partial_t h-\nu\Delta h
 }
 \]
 
-The native Lean definition is
-`MethbokeAddon.FDSN.residualForce` at
+The native Lean definition is `MethbokeAddon.FDSN.residualForce` at
 `randogelist/Methboke@fb78468d9a9e3b6586b06b3461d485a4127a37e3`.
 
 This is the primary FDSN construction spine. It is an exact pressure-fixed action on the forced equation graph. It changes the force, so it is not a symmetry of fixed-force or unforced NSE.
@@ -40,25 +39,25 @@ This is the primary FDSN construction spine. It is an exact pressure-fixed actio
 | FG07 | `FDSN_NATIVE_LOCALIZED_EXACT_REALIZATION` | `localizedPair_exactRealization` | Same initial datum and pressure, exact realization, compact corrections, preserved terminal behavior. |
 | FG08 | `FDSN_NATIVE_SEED_TO_FAMILY` | `FEFFERMAN_D_SPECTRAL_NONRIGIDITY` | An admitted periodic seed generates the canonical FDSN family. |
 
-The source chain is:
+## Direct source chain — 7/7 `!=!`
 
 ```text
-ResidualForce
-  → ResidualLocality
-  → ResidualAdmission
-  → JointResidual
-  → LocalizedResidual
-  → FamilyRealization
-  → Main
+ResidualForce          !=!
+  → ResidualLocality   !=!
+  → ResidualAdmission  !=!
+  → JointResidual      !=!
+  → LocalizedResidual  !=!
+  → FamilyRealization  !=!
+  → Main               !=!
 ```
+
+All seven modules are direct exact-revision copies in the consumer repository. Their supporting imports are also available through the exact pinned `MethbokeFull` submodule, but independent transitive direct-copy closure is still open.
 
 ## Seed policy
 
 The native gauge action and the native manufactured regular witnesses do not need the OpenAI seed package.
 
 The pinned `openai/NavierStokesAndEuler` declarations are retained only as optional providers of a singular seed satisfying the native `Seed` interface. Once such a seed is admitted, the native FDSN chain constructs the gauged family, preserves the initial datum and pressure, localizes the velocity and force corrections, and agrees with the original seed after the perturbation support.
-
-Thus the dependency direction is
 
 \[
 \boxed{
@@ -74,8 +73,6 @@ The external seed is not the definition of FDSN and is not the primary extractio
 
 ## Source and cutout scope
 
-Exact source revision:
-
 ```text
 randogelist/Methboke
 fb78468d9a9e3b6586b06b3461d485a4127a37e3
@@ -87,13 +84,17 @@ Primary native source root:
 LeanCutout/MethbokeFull/Material
 ```
 
-Three root modules are also direct exact-revision copies:
+Direct copies:
 
 - `FDSN/ResidualForce.lean`
+- `FDSN/ResidualLocality.lean`
+- `FDSN/ResidualAdmission.lean`
+- `FDSN/JointResidual.lean`
+- `FDSN/LocalizedResidual.lean`
 - `FDSN/FamilyRealization.lean`
 - `FDSN/Main.lean`
 
-The supporting modules are available through the exact pinned submodule. Independent direct-copy transitive closure remains open and is now ordered by the native gauge chain rather than by the external seed package.
+The next source task is the supporting-import frontier of these seven modules, not further discovery of the native gauge spine.
 
 ## Scope boundary
 
@@ -101,4 +102,4 @@ The current Lean source is native to the periodic three-dimensional operators an
 
 The gauge construction does not manufacture a singular seed. It transports and enriches a seed already satisfying the source contract. No forced result is an unforced counterexample.
 
-[Machine-readable register](FDSN_NATIVE_GAUGE.json) · [Forced theorem chapter](../docs/FORCED.md) · [Forced frontier](FORCED_FRONTIER.txt)
+[Machine-readable register](FDSN_NATIVE_GAUGE.json) · [Cutout receipt](../LeanCutout/FDSN_NATIVE_GAUGE_CUTOUTS.md) · [Forced theorem chapter](../docs/FORCED.md) · [Forced frontier](FORCED_FRONTIER.txt)
