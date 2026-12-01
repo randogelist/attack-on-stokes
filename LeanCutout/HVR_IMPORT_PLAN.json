@@ -1418,6 +1418,32 @@
         "consumer_commit": "b18b0b4bb97596a2eaf3bb20bd5f5f7ffdc8113a",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.ExponentialPrefactor",
+      "source_path": "RiemannHypothesis/HadamardProduct/ExponentialPrefactor.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.InfiniteProducts"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "f9ed75e414dbcc277a2cd217c5b95d17f339234e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.RealZeroSign",
+      "source_path": "RiemannHypothesis/HadamardProduct/RealZeroSign.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.HadamardProduct.NatZeroData",
+        "RiemannHypothesis.RealZeros.EntireFunctions"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "f9ed75e414dbcc277a2cd217c5b95d17f339234e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
@@ -1433,11 +1459,11 @@
     "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1",
     "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
     "a40722f71e9144cf0f9399c3621257f8c24d5254",
-    "b18b0b4bb97596a2eaf3bb20bd5f5f7ffdc8113a"
+    "b18b0b4bb97596a2eaf3bb20bd5f5f7ffdc8113a",
+    "f9ed75e414dbcc277a2cd217c5b95d17f339234e"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "RiemannHypothesis.HadamardProduct.ExponentialPrefactor",
-    "RiemannHypothesis.HadamardProduct.RealZeroSign"
+    "RiemannHypothesis.HadamardProduct.NatZeroData"
   ]
 }
