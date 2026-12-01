@@ -6,6 +6,8 @@
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
 - [Native FDSN gauged extension](../endpoints/FDSN_NATIVE_GAUGE.md)
 - [Native FDSN machine-readable register](../endpoints/FDSN_NATIVE_GAUGE.json)
+- [Native FDSN gauge source cutouts](FDSN_NATIVE_GAUGE_CUTOUTS.md)
+- [Native FDSN gauge machine cutout receipt](FDSN_NATIVE_GAUGE_CUTOUTS.json)
 - [AHVR Library source cutouts](AHVR_LIBRARY_SOURCE_CUTOUTS.md)
 - [AHVR machine-readable source register](AHVR_LIBRARY_SOURCE_CUTOUTS.json)
 - [Source provenance recovery — complete](PROVENANCE_RECOVERY.md)

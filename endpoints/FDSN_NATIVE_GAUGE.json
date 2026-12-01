@@ -4,7 +4,7 @@
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "forced_index": "M9",
   "name": "FDSN_NATIVE_GAUGE_EXTENSION",
-  "consumer_base_commit": "d06ff9e1e30c204ac323a425c684fd161d2f8563",
+  "consumer_base_commit": "50dd61ed44d5b582a0d353c7f8241a7e5b510bcc",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
   "source": {
@@ -122,16 +122,22 @@
   "cutout": {
     "direct_copied_roots": [
       "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean",
       "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
       "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean"
     ],
+    "direct_copy_chain_modules": 4,
+    "latest_batch": 63,
+    "latest_batch_name": "FDSN_NATIVE_GAUGE_LOCALITY_CUTOUT",
+    "latest_readback_register": "LeanCutout/FDSN_NATIVE_GAUGE_CUTOUTS.json",
+    "next_direct_copy_target": "MethbokeAddon.FDSN.ResidualAdmission",
     "supporting_exact_submodule_source": "LeanCutout/MethbokeFull/Material",
     "transitive_direct_copy_closure": "OPEN",
     "cutout_signal": "!=!",
     "signal_scope": "Exact pinned source availability only."
   },
   "limits": [
-    "No Lean, Lake or kernel audit was run in this indexing batch.",
+    "No Lean, Lake or kernel audit was run in this indexing or extraction batch.",
     "Prepared or source-available code is not a verified proof.",
     "No cross-revision source equivalence is inferred.",
     "The gauge changes the force; it is not an unforced NSE symmetry.",

@@ -1,0 +1,68 @@
+{
+  "schema": "FDSN_NATIVE_GAUGE_CUTOUTS_V1",
+  "classification": "STATIC_EXACT_SOURCE_CUTOUT_NOT_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "batch": 63,
+  "label": "Native FDSN gauge locality cutout",
+  "consumer_input_commit": "50dd61ed44d5b582a0d353c7f8241a7e5b510bcc",
+  "source_repository": "randogelist/Methboke",
+  "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "new_direct_source_copies": 1,
+    "native_gauge_direct_copied_modules": 4,
+    "native_gauge_indexed_endpoints": 8,
+    "new_lean_verified": 0
+  },
+  "records": [
+    {
+      "module": "MethbokeAddon.FDSN.ResidualLocality",
+      "source_path": "Material/MethbokeAddon/FDSN/ResidualLocality.lean",
+      "local_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean",
+      "source_blob": "9309f862ee7eb6a45850af2988478e1514113158",
+      "imports": [
+        "MethbokeAddon.FDSN.ResidualForce"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "readback": {
+        "status": "EXACT_UPSTREAM_UTF8_SOURCE_MATCH",
+        "comparison": "The copied UTF-8 source produced the exact existing Git blob identity. No separate content hash was computed."
+      },
+      "cutout_signal": "!=!",
+      "import_status": "PENDING_TRANSITIVE_NON_MATHLIB_IMPORTS",
+      "direct_import_resolution": [
+        {
+          "module": "MethbokeAddon.FDSN.ResidualForce",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean"
+        }
+      ],
+      "verification": "NOT_RUN"
+    }
+  ],
+  "chain": {
+    "copied": [
+      "ResidualForce",
+      "ResidualLocality",
+      "FamilyRealization",
+      "Main"
+    ],
+    "next": "ResidualAdmission",
+    "ordered_target": [
+      "ResidualForce",
+      "ResidualLocality",
+      "ResidualAdmission",
+      "JointResidual",
+      "LocalizedResidual",
+      "FamilyRealization",
+      "Main"
+    ]
+  },
+  "limits": [
+    "The cutout signal records exact source availability only.",
+    "ResidualLocality is not yet statically closed because ResidualForce has its own open exact-revision dependencies.",
+    "No Lean, Lake or kernel audit was run.",
+    "No cross-revision alias or evidence promotion is asserted."
+  ]
+}
