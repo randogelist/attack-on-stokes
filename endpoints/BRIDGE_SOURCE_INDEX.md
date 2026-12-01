@@ -1,10 +1,10 @@
 # Bridge source index
 
-B-Tier first-pass source inventory for `GGH_REGULAR_REPRESENTATION`. Canonical frontier: [MAIN_FRONTIER.json](MAIN_FRONTIER.json).
+B-Tier source inventory for `GGH_REGULAR_REPRESENTATION`. Canonical frontier: [MAIN_FRONTIER.json](MAIN_FRONTIER.json).
 
-**Policy:** duplicate dependencies are allowed, not required. Each bridge selects relevant source candidates independently; the same declaration may recur where useful. No artificial duplication and no premature minimal-import optimization. Source observations are not adopted dependency pins or verification evidence.
+**Policy:** duplicate dependencies are allowed, not required. Reuse relevant sources independently for each bridge. No forced duplication, no premature minimal-import optimization, and no evidence promotion.
 
-All 47 public subbridges are indexed, including 3 optional FK subbridges. M7 and M8 remain alternative open outcomes, not additional subbridges. Existing evidence is unchanged.
+47 public subbridges; 76 source entries; 271 reference occurrences. M7 and M8 remain open alternative outcomes.
 
 ## Source families
 
@@ -24,26 +24,37 @@ All 47 public subbridges are indexed, including 3 optional FK subbridges. M7 and
 | FK | [randogelist/ISING_CRITICALITY@ba79cd93](https://github.com/randogelist/ISING_CRITICALITY/tree/ba79cd935b51c0025c06fd683ff482b6a984bb25) | Finite FK algebra and conditional identification; physical sharpness assumptions remain separate. |
 | Methbook | Unresolved | Unresolved exact source identity; not equated with Mathbook, Methboke or Methlib. |
 
+## Historical evidence anchors
+
+These are exact historical external receipt observations, not current Netcup certification or newly adopted pins. For each declaration preserve the original type, premises and tested source.
+
+| Anchor | Tested commit | Evidence | Exact scope |
+| --- | --- | --- | --- |
+| QFB | [f70d495e](https://github.com/randogelist/Methlib/tree/f70d495e952c952ccc87a390194dd1621643a233) | [43535278019](https://github.com/randogelist/Methlib/actions/runs/43535278019) · [retained record](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/evidence/run-43535278019-verification.json) | Exact frozen periodic 3D root: existence of a physical Leray–Hopf path and smooth tail/energy equality/future uniqueness of every admitted path at the specified cutoffs. No regular prefix or all-dimensional extension. |
+| FDSN_T3 | [87ab6b4c](https://github.com/randogelist/Methboke/tree/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef) | [44811785125](https://github.com/randogelist/Methboke/actions/runs/44811785125) · [retained record](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/audits/fdsn-87ab6b4c-accepted/summary.json) | Periodic seed-to-family implication, not seed existence, fixed-force nonuniqueness, or all-dimensional singularity. |
+| FDSN_R3 | [572fd9ee](https://github.com/randogelist/Methboke/tree/572fd9ee69a6b641f435cbfb2ef74e034809c583) | [44848985720](https://github.com/randogelist/Methboke/actions/runs/44848985720) · [retained record](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/audits/fdsn-r3-572fd9ee-accepted/summary.json) | Original Seed ν T u p F implies the full same-witness Family ν T u p F; R3-01 through R3-16, including rapid-decay force admission, physical projected-force separation, fixed-frame powers and time-integrated dissipation. Seed existence is not proved. |
+| EH | [b730e52c](https://github.com/randogelist/Methboke/tree/b730e52ca1e4a661a83a09110378db542455097b) | [44651224180](https://github.com/randogelist/Methboke/actions/runs/44651224180) · [retained record](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/audits/material-b730e52c-branch/summary.json) | Physical-time stopped-commutator obstruction with explicit StoppedCommutatorBound; different from GGH log-amplitude obstruction. Neither its premise nor an actual GGH obstruction is supplied. |
+| METHBOKE_INTEGRATION | [5a44e985](https://github.com/randogelist/Methboke/tree/5a44e985c15a302110fd91d064431f1183e55857) | [44854389941](https://github.com/randogelist/Methboke/actions/runs/44854389941) · [retained record](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/audits/integration-5a44e985-accepted/summary.json) | Exact union of accepted baselines; named type and axiom maps retained. Does not prove general QFA or WFA. |
+| QFA_HEAT | [000c1bd9](https://github.com/randogelist/Methboke/tree/000c1bd9baded808b79a04b7f666cacabce64939) | [44851575278](https://github.com/randogelist/Methboke/actions/runs/44851575278) · [retained record](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/audits/material-000c1bd9-qfa-accepted/summary.json) | Actual positive-time physical H2 heat trajectory and strong time measurability; exact free-heat enstrophy-dissipation identity and finite-window MemLp2 H2 for arbitrary actual PhysicalH1 input; factor-one-quarter actual LH weighted budget for every finite T>=0. Zero extension at nonpositive times; no H2 initial trace for arbitrary H1 input is claimed. |
+
 ## Bridge-by-bridge candidates
 
-Primary candidates require exact native signature and premise matching. Structural references are optional analogies, not closure dependencies. Catalog IDs link to the source catalog below. The JSON retains exact targets, declarations and evidence classifications.
-
-| Bridge | Primary candidate IDs | Structural references (optional) | Remaining interface |
+| Bridge | Primary candidate IDs | Optional structural references | Remaining interface |
 | --- | --- | --- | --- |
-| M1.1 | [L_REP](#lrep), [Q_TRACE](#qtrace), [MB_SOB](#mbsob), [MB_R3_DATUM](#mbr3datum) | — | Identify native smooth trace with exact GGH graph readout on the admitted domain. |
+| M1.1 | [L_REP](#lrep), [Q_TRACE](#qtrace), [MB_SOB](#mbsob), [MB_R3_DATUM](#mbr3datum), [MB_HIST_WFB_SOB](#mbhistwfbsob) | — | Identify native smooth trace with exact GGH graph readout on the admitted domain. |
 | M1.2 | [L_REP](#lrep), [L_RETRACT](#lretract), [L_INVERSE](#linverse) | — | Transport quotient bijection and choose a regular seed; exact fidelity only on admitted data. |
-| M2.1 | [L_REP](#lrep), [Q_TRACE](#qtrace), [MB_R3_DATUM](#mbr3datum) | — | Native smooth quotient readout and image equality. |
+| M2.1 | [L_REP](#lrep), [Q_TRACE](#qtrace), [MB_R3_DATUM](#mbr3datum), [MB_HIST_WFB_SOB](#mbhistwfbsob) | — | Native smooth quotient readout and image equality. |
 | M2.2 | [L_RETRACT](#lretract), [L_REP](#lrep) | — | Prove the composition equals the retraction, not identity on all S. |
 | M2.3 | [L_RETRACT](#lretract), [L_REP](#lrep) | — | Restrict to admitted domain; ambient injectivity remains equivalent to coverage. |
-| M3.1 | [L_RESPONSE](#lresponse), [L_REP](#lrep), [MB_SOB](#mbsob), [Q_TRACE](#qtrace), [Q_ADMIT](#qadmit) | — | Exact ordinary NSE graph/trace/strong regularity calibration. |
-| M3.2 | [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_TAIL](#qtail), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont) | — | Finite-horizon uniqueness/gluing; optional QFB tail only in independently matched scope. |
-| M4.1 | [L_STOKES](#lstokes), [L_MODES](#lmodes), [ML_FOURIER](#mlfourier), [ML_L2](#mll2), [ML_LP](#mllp), [ML_BOCHNER](#mlbochner), [MB_HEAT](#mbheat), [Q_FOURIER](#qfourier), [Q_TRACE](#qtrace) | — | WR05C: complete weighted solenoidal Fourier/Bochner graph and native trace; Rn low frequencies and n=2 separately. |
-| M4.2 | [L_CELLS](#lcells), [L_INVERSE](#linverse), [L_STOKES](#lstokes), [MB_DUHAMEL](#mbduhamel), [ML_ORTHO](#mlortho), [ML_LP](#mllp), [Q_FOURIER](#qfourier) | [HV_GRAM](#hvgram) | Prove native critical Sobolev product, causal cuts, diagonal smallness and bounded two-sided response. |
-| M4.3 | [L_ADMIT](#ladmit), [L_RESPONSE](#lresponse), [L_INVERSE](#linverse), [L_CELLS](#lcells), [Q_ADMIT](#qadmit), [MB_CONT](#mbcont), [MB_SOB](#mbsob) | — | Native small ball, openness, uniform bounded-layer response and continuation; not a global a priori bound. |
-| M4.4 | [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_TAIL](#qtail), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [MB_SOB](#mbsob) | — | Compatible horizons with exact trace; QFB tail optional and limited to matched 3D periodic scope. |
-| M4.5 | [ML_FOURIER](#mlfourier), [ML_LP](#mllp), [ML_BOCHNER](#mlbochner), [L_STOKES](#lstokes), [L_INVERSE](#linverse), [MB_R3_SMOOTH](#mbr3smooth), [MB_R3_DATUM](#mbr3datum) | — | Dense smooth solenoidal initial and reference-path cores in graph norm. |
+| M3.1 | [L_RESPONSE](#lresponse), [L_REP](#lrep), [MB_SOB](#mbsob), [Q_TRACE](#qtrace), [Q_ADMIT](#qadmit), [MB_HIST_WFB_SOB](#mbhistwfbsob) | — | Exact ordinary NSE graph/trace/strong regularity calibration. |
+| M3.2 | [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_TAIL](#qtail), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont) | — | Finite-horizon uniqueness/gluing; optional QFB tail only in independently matched scope. |
+| M4.1 | [L_STOKES](#lstokes), [L_MODES](#lmodes), [ML_FOURIER](#mlfourier), [ML_L2](#mll2), [ML_LP](#mllp), [ML_BOCHNER](#mlbochner), [MB_HEAT](#mbheat), [Q_FOURIER](#qfourier), [Q_TRACE](#qtrace), [MB_HIST_HEAT_TIME](#mbhistheattime), [MB_HIST_HEAT_TRAJ](#mbhistheattraj) | — | WR05C: complete weighted solenoidal Fourier/Bochner graph and native trace; Rn low frequencies and n=2 separately. |
+| M4.2 | [L_CELLS](#lcells), [L_INVERSE](#linverse), [L_STOKES](#lstokes), [MB_DUHAMEL](#mbduhamel), [ML_ORTHO](#mlortho), [ML_LP](#mllp), [Q_FOURIER](#qfourier), [MB_HIST_HEAT_TIME](#mbhistheattime) | [HV_GRAM](#hvgram) | Prove native critical Sobolev product, causal cuts, diagonal smallness and bounded two-sided response. |
+| M4.3 | [L_ADMIT](#ladmit), [L_RESPONSE](#lresponse), [L_INVERSE](#linverse), [L_CELLS](#lcells), [Q_ADMIT](#qadmit), [MB_CONT](#mbcont), [MB_SOB](#mbsob), [MB_HIST_WFB_SOB](#mbhistwfbsob), [MB_HIST_CONT](#mbhistcont) | — | Native small ball, openness, uniform bounded-layer response and continuation; not a global a priori bound. |
+| M4.4 | [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_TAIL](#qtail), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [MB_SOB](#mbsob), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont) | — | Compatible horizons with exact trace; QFB tail optional and limited to matched 3D periodic scope. |
+| M4.5 | [ML_FOURIER](#mlfourier), [ML_LP](#mllp), [ML_BOCHNER](#mlbochner), [L_STOKES](#lstokes), [L_INVERSE](#linverse), [MB_R3_SMOOTH](#mbr3smooth), [MB_R3_DATUM](#mbr3datum), [MB_HIST_HEAT_TRAJ](#mbhistheattraj) | — | Dense smooth solenoidal initial and reference-path cores in graph norm. |
 | M5.1 | [ML_LIE](#mllie), [MB_SOB](#mbsob), [ML_FOURIER](#mlfourier) | — | Prove projective-limit completeness, continuity, Jacobi, divergence-free and zero-mean preservation. |
-| M5.2 | [L_INVERSE](#linverse), [L_CELLS](#lcells), [MB_SOB](#mbsob), [MB_DUHAMEL](#mbduhamel), [Q_TRACE](#qtrace) | — | Compatible safe-Sobolev chart differentiability and trace inverse. |
+| M5.2 | [L_INVERSE](#linverse), [L_CELLS](#lcells), [MB_SOB](#mbsob), [MB_DUHAMEL](#mbduhamel), [Q_TRACE](#qtrace), [MB_HIST_WFB_SOB](#mbhistwfbsob) | — | Compatible safe-Sobolev chart differentiability and trace inverse. |
 | M5.3 | [ML_LIE](#mllie), [ML_ADJOINT](#mladjoint), [L_INVERSE](#linverse), [L_REP](#lrep) | [HV_GRAM](#hvgram) | Transport bracket and metric through exact tangent isomorphism; not full Hilbert Lie algebra. |
 | M6.1 | [ML_FOURIER](#mlfourier), [ML_L2](#mll2), [ML_BOCHNER](#mlbochner), [L_STOKES](#lstokes), [L_INVERSE](#linverse), [MB_R3_SMOOTH](#mbr3smooth) | — | Transport actual smooth initial/forcing density by the native Stokes isometry. |
 | M6.2 | [L_INVERSE](#linverse), [ML_L2](#mll2), [ML_ADJOINT](#mladjoint), [Q_TRACE](#qtrace), [MB_R3_SMOOTH](#mbr3smooth) | — | Bounded-below tangent lift using trace and completeness. |
@@ -51,29 +62,29 @@ Primary candidates require exact native signature and premise matching. Structur
 | M6.4 | [ML_CONNECTED](#mlconnected), [ML_COUNT](#mlcount), [ML_BOREL](#mlborel) | — | Rational-anchor enumeration of components of open log-amplitude sections. |
 | M6.5 | [ML_COUNT](#mlcount), [ML_BOREL](#mlborel), [ML_POLISH](#mlpolish), [ML_CONNECTED](#mlconnected) | — | Prove upper/lower semicontinuity of interval endpoints and Borel finite graphs. |
 | M6.6 | [ML_PRODUCT](#mlproduct), [ML_HAAR](#mlhaar), [ML_POLISH](#mlpolish), [ML_COUNT](#mlcount) | — | Exact polar integration or validated finite-dimensional charts; null radial sections imply null accessible frontier. |
-| M6.7 | [L_INVERSE](#linverse), [L_CELLS](#lcells), [L_REP](#lrep), [ML_PRODUCT](#mlproduct), [MB_CONT](#mbcont) | — | Combine M6.6 with native bounded-layer closure to force graph-norm escape. |
+| M6.7 | [L_INVERSE](#linverse), [L_CELLS](#lcells), [L_REP](#lrep), [ML_PRODUCT](#mlproduct), [MB_CONT](#mbcont), [MB_HIST_CONT](#mbhistcont) | — | Combine M6.6 with native bounded-layer closure to force graph-norm escape. |
 | DU01 | [L_ADMIT](#ladmit), [ML_CONNECTED](#mlconnected), [ML_COUNT](#mlcount), [L_RETRACT](#lretract) | [QQ_GEOM](#qqgeom) | First accessible radial endpoint from a missing target and small-data openness. |
 | DU02 | [L_RETRACT](#lretract), [L_REP](#lrep), [ML_CONNECTED](#mlconnected) | — | Equivalence of full coverage, no endpoint and specified retraction injectivity. |
-| DU03 | [Q_TAIL](#qtail), [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont) | — | All-horizon gluing or matching independently certified tail. |
+| DU03 | [Q_TAIL](#qtail), [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont) | — | All-horizon gluing or matching independently certified tail. |
 | EH01 | [ML_ADJOINT](#mladjoint), [MB_EH_ALG](#mbehalg), [L_INVERSE](#linverse), [L_GP](#lgp) | [HV_GRAM](#hvgram) | Derive the GGH normalized log-amplitude evolution and skew-adjoint lift, including signs. |
 | EH02 | [ML_ADJOINT](#mladjoint), [MB_EH_ALG](#mbehalg), [L_GP](#lgp) | [HV_GRAM](#hvgram), [QQ_HERG](#qqherg) | Differentiate bounded expectation with commutator and covariance. |
 | EH03 | [Q_FOURIER](#qfourier), [Q_TRACE](#qtrace), [L_STOKES](#lstokes), [L_CELLS](#lcells), [MB_R3_SMOOTH](#mbr3smooth) | [AH_PRIME](#ahprime), [AH_MOMENTS](#ahmoments), [HV_GRAM](#hvgram) | Weighted numerator energy upper bound and nonvanishing trace lower bound; actual prime-fibre realization if used. |
 | EH04 | [ML_FTC](#mlftc), [ML_BOCHNER](#mlbochner), [L_DECAY](#ldecay), [R_DIFF](#rdiff) | [MB_EH_ESCAPE](#mbehescape), [QQ_HERG](#qqherg) | Divergent Osgood primitive and oriented flux at an actual accessible endpoint. |
 | EH05 | [R_DIFF](#rdiff), [L_RETRACT](#lretract), [L_INVERSE](#linverse), [ML_FTC](#mlftc) | [AH_BOUNDARY](#ahboundary), [HV_CONTRACT](#hvcontract), [QQ_GEOM](#qqgeom) | Exact majorant equivalence under native continuation; AB63 remains open. |
-| M9.1 | [FD_RESIDUAL](#fdresidual), [MB_SOB](#mbsob), [R_FORCED](#rforced) | — | General-dimensional pressure-form quadratic residual identity with zero-trace divergence-free h. |
-| M9.2 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [R_FORCED](#rforced) | — | Action composition, inverse and fibre transitivity on exact graph with pressure/scope fixed. |
-| M9.3 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [ML_FOURIER](#mlfourier), [R_FORCED](#rforced) | — | Construct actual smooth periodic and compact Euclidean bump witnesses in all finite n>=2. |
-| M9.4 | [FD_SEED_R3](#fdseedr3), [FD_SEED_T3](#fdseedt3), [FD_PERIODIC](#fdperiodic), [FD_R3](#fdr3) | — | Match pinned external seed statements, force support, competitor classes and initial trace; independent audit not yet done. |
-| M9.5 | [FD_SEED_T3](#fdseedt3), [FD_PERIODIC](#fdperiodic), [FD_RESIDUAL](#fdresidual), [R_FORCED](#rforced) | — | Prove constant transverse torus extension, unchanged singular time and native uniqueness. |
-| M9.6 | [FD_SEED_R3](#fdseedr3), [FD_R3](#fdr3), [ML_PRODUCT](#mlproduct), [ML_L2](#mll2) | — | Finite transverse-volume cylindrical extension, not pure Rn. |
-| M9.7 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [FD_PERIODIC](#fdperiodic), [FD_R3](#fdr3) | — | Prefix deformation preserves exact tail, admissibility and distinct-force conditions. |
-| M9.8 | [FD_SEED_R3](#fdseedr3), [FD_R3](#fdr3), [FD_RESIDUAL](#fdresidual), [R_FORCED](#rforced) | — | OPEN TFRL_n: finite-energy transverse solenoidal lift with force smoothly extending at T*, no naive cutoff argument. |
-| M10.1 | [L_MODES](#lmodes), [MB_EH_ALG](#mbehalg), [Q_FOURIER](#qfourier), [MB_SOB](#mbsob), [R_FORCED](#rforced) | — | Native critical directional energy and forcing pivot pairing, including zero-state convention. |
-| M10.2 | [L_CELLS](#lcells), [MB_CONT](#mbcont), [Q_ADMIT](#qadmit), [ML_FTC](#mlftc), [R_FORCED](#rforced) | — | Finite intrinsic action yields native critical continuation under forcing hypotheses. |
+| M9.1 | [FD_RESIDUAL](#fdresidual), [MB_SOB](#mbsob), [R_FORCED](#rforced), [FD_HIST_RESIDUAL](#fdhistresidual) | — | General-dimensional pressure-form quadratic residual identity with zero-trace divergence-free h. |
+| M9.2 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [R_FORCED](#rforced), [FD_HIST_RESIDUAL](#fdhistresidual) | — | Action composition, inverse and fibre transitivity on exact graph with pressure/scope fixed. |
+| M9.3 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [ML_FOURIER](#mlfourier), [R_FORCED](#rforced), [FD_HIST_BUMP](#fdhistbump), [FD_HIST_RESIDUAL](#fdhistresidual) | — | Construct actual smooth periodic and compact Euclidean bump witnesses in all finite n>=2. |
+| M9.4 | [FD_SEED_R3](#fdseedr3), [FD_SEED_T3](#fdseedt3), [FD_PERIODIC](#fdperiodic), [FD_R3](#fdr3), [FD_HIST_T3_ROOT](#fdhistt3root), [FD_HIST_R3_ROOT](#fdhistr3root) | — | Match pinned external seed statements, force support, competitor classes and initial trace; independent audit not yet done. |
+| M9.5 | [FD_SEED_T3](#fdseedt3), [FD_PERIODIC](#fdperiodic), [FD_RESIDUAL](#fdresidual), [R_FORCED](#rforced), [FD_HIST_T3_ROOT](#fdhistt3root) | — | Prove constant transverse torus extension, unchanged singular time and native uniqueness. |
+| M9.6 | [FD_SEED_R3](#fdseedr3), [FD_R3](#fdr3), [ML_PRODUCT](#mlproduct), [ML_L2](#mll2), [FD_HIST_R3_ROOT](#fdhistr3root) | — | Finite transverse-volume cylindrical extension, not pure Rn. |
+| M9.7 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [FD_PERIODIC](#fdperiodic), [FD_R3](#fdr3), [FD_HIST_FAMILY](#fdhistfamily), [FD_HIST_T3_ROOT](#fdhistt3root), [FD_HIST_R3_ROOT](#fdhistr3root) | — | Prefix deformation preserves exact tail, admissibility and distinct-force conditions. |
+| M9.8 | [FD_SEED_R3](#fdseedr3), [FD_R3](#fdr3), [FD_RESIDUAL](#fdresidual), [R_FORCED](#rforced), [FD_HIST_R3_ROOT](#fdhistr3root) | — | OPEN TFRL_n: finite-energy transverse solenoidal lift with force smoothly extending at T*, no naive cutoff argument. |
+| M10.1 | [L_MODES](#lmodes), [MB_EH_ALG](#mbehalg), [Q_FOURIER](#qfourier), [MB_SOB](#mbsob), [R_FORCED](#rforced), [FD_HIST_ENERGY](#fdhistenergy) | — | Native critical directional energy and forcing pivot pairing, including zero-state convention. |
+| M10.2 | [L_CELLS](#lcells), [MB_CONT](#mbcont), [Q_ADMIT](#qadmit), [ML_FTC](#mlftc), [R_FORCED](#rforced), [MB_HIST_CONT](#mbhistcont) | — | Finite intrinsic action yields native critical continuation under forcing hypotheses. |
 | M10.3 | [ML_FTC](#mlftc), [ML_EXP](#mlexp), [L_DECAY](#ldecay), [R_FORCED](#rforced) | [HV_CONTRACT](#hvcontract) | Scalar unit law and weighted energy compactification; not physical velocity regularity. |
 | M10.4 | [ML_FTC](#mlftc), [ML_EXP](#mlexp), [ML_BOCHNER](#mlbochner), [R_FORCED](#rforced) | [HV_MEASURE](#hvmeasure), [HV_RESOLVENT](#hvresolvent) | Rank-one trace-class measure, exact trace and limit; terminal mass one iff infinite action. |
-| M10.5 | [FD_FAMILY](#fdfamily), [FD_RESIDUAL](#fdresidual), [HV_RESOLVENT](#hvresolvent), [HV_MEASURE](#hvmeasure), [ML_BOCHNER](#mlbochner), [R_FORCED](#rforced) | [QQ_HERG](#qqherg), [AH_MOMENTS](#ahmoments) | Exact restarted-tail invariance; resolvent convention and scalar/trace-class moment support-root adapter. |
-| M10.6 | [L_HEAT_BUDGET](#lheatbudget), [L_RESPONSE](#lresponse), [L_MODES](#lmodes), [MB_DUHAMEL](#mbduhamel), [Q_ADMIT](#qadmit), [R_FORCED](#rforced) | — | Forced Stokes reference and cutoff budget, kappa positivity, closed unit boundary and modified continuation. |
+| M10.5 | [FD_FAMILY](#fdfamily), [FD_RESIDUAL](#fdresidual), [HV_RESOLVENT](#hvresolvent), [HV_MEASURE](#hvmeasure), [ML_BOCHNER](#mlbochner), [R_FORCED](#rforced), [FD_HIST_FAMILY](#fdhistfamily) | [QQ_HERG](#qqherg), [AH_MOMENTS](#ahmoments) | Exact restarted-tail invariance; resolvent convention and scalar/trace-class moment support-root adapter. |
+| M10.6 | [L_HEAT_BUDGET](#lheatbudget), [L_RESPONSE](#lresponse), [L_MODES](#lmodes), [MB_DUHAMEL](#mbduhamel), [Q_ADMIT](#qadmit), [R_FORCED](#rforced), [MB_HIST_HEAT_TIME](#mbhistheattime), [FD_HIST_ENERGY](#fdhistenergy) | — | Forced Stokes reference and cutoff budget, kappa positivity, closed unit boundary and modified continuation. |
 | M11.1 | [FK_FINITE](#fkfinite), [FK_LIMIT](#fklimit), [R_FORCED](#rforced) | — | Finite wired partition and connectivity root identity at stated d,q. |
 | M11.2 | [FK_LIMIT](#fklimit), [R_FORCED](#rforced) | — | Supply exact physical FK sharpness, monotonicity and supercritical estimates; conditional source not full identification. |
 | M11.3 | [L_HEAT_BUDGET](#lheatbudget), [L_GP](#lgp), [FK_FINITE](#fkfinite), [FK_LIMIT](#fklimit), [R_FORCED](#rforced) | [HV_GRAM](#hvgram), [HV_MEASURE](#hvmeasure) | Compare normalized balances only; no PDE–FK equivalence. |
@@ -90,7 +101,7 @@ Abstract heat/zero-trace split; native Fourier/Bochner realization remains open.
 
 `AttackOnStokes.criticalHeat_zeroTrace_split`, `AttackOnStokes.criticalHeat_normSq_split`, `AttackOnStokes.criticalDuhamelGraph_add`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LMODES
 
@@ -102,7 +113,7 @@ Finite real spectral modes; primitive and completion must be calibrated.
 
 `AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL`, `AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET`, `AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LRESPONSE
 
@@ -114,7 +125,7 @@ Abstract strict-response graph hit.
 
 `AttackOnStokes.criticalResponse_fixedPoint`, `AttackOnStokes.criticalResponse_targetHit`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LADMIT
 
@@ -126,7 +137,7 @@ Abstract gauge majorants, not global coverage.
 
 `AttackOnStokes.criticalAdmission_of_momentBound`, `AttackOnStokes.criticalAdmission_ballMajorant`, `AttackOnStokes.criticalAdmission_lipschitzMajorant`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LHEATBUDGET
 
@@ -138,7 +149,7 @@ Abstract heat-budget core; distinct from forced terminal mass one.
 
 `AttackOnStokes.heatBudget_unit_iff`, `AttackOnStokes.heatBudget_forwardInvariant`, `AttackOnStokes.heatBudget_frontier_enters_strict`, `AttackOnStokes.heatBudget_error_inside`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LREP
 
@@ -150,7 +161,7 @@ Abstract witness/readout/quotient theorem supply.
 
 `AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ`, `AttackOnStokes.gghRegularReadout_surjective`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LINVERSE
 
@@ -162,7 +173,7 @@ Inverse stability and reference density conditional on supplied interfaces.
 
 `AttackOnStokes.gghSmallOperatorInverse`, `AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY`, `AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LCELLS
 
@@ -174,7 +185,7 @@ Finite causal inverse, not a native Stokes proof.
 
 `AttackOnStokes.GGH_FINITE_CELL_INVERSE`, `AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS`, `AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS`, `AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LRETRACT
 
@@ -186,7 +197,7 @@ Abstract retraction, collision and equivalence; no universal coverage.
 
 `AttackOnStokes.GGH_REGULAR_RETRACTION`, `AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ`, `AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT`, `AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE`, `AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE`, `AttackOnStokes.GGH_RETRACTION_COLLISION`, `AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT`, `AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION`, `AttackOnStokes.GGH_REGULAR_RETRACTION_CLOSED`, `AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LGP
 
@@ -198,7 +209,7 @@ Abstract positive Gram response identities.
 
 `AttackOnStokes.packetScore_completion`, `AttackOnStokes.packetScore_le_normalMass`, `AttackOnStokes.packetScore_optimum`, `AttackOnStokes.normalEquation_mass`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### LDECAY
 
@@ -210,7 +221,7 @@ Abstract scalar decay, not the native oriented Osgood flux estimate.
 
 `AttackOnStokes.scalarDecay_of_deriv_le`, `AttackOnStokes.exponentialSpeed_tail`, `AttackOnStokes.targetHit_of_exponentialBounds`
 
-Historical work evidence: [run 46620944769](../evidence/netcup/46620944769.json). Individual audit versus compile-only status is preserved in JSON.
+Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
 
 ### RMAIN
 
@@ -338,7 +349,7 @@ Restart-set source; inspect exact hypotheses.
 
 [Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean)
 
-File labels composed root as candidate requiring exact external compile/audit.
+Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
 
 `QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`
 
@@ -350,7 +361,7 @@ File labels composed root as candidate requiring exact external compile/audit.
 
 [QFB_ENDPOINT_CANDIDATE.lean](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean)
 
-Extraction candidate, not independent evidence that its locked endpoints hold.
+Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
 
 `QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`
 
@@ -628,7 +639,7 @@ Arithmetic moment reconstruction reference; native graph comparability still req
 
 Character PNT hypotheses and zero-counting measure are not PDE hypotheses; names observed, namespace resolution pending.
 
-`boundaryPrimeEstimate_of_characterPNT`, `zeroCountingMeasure_from_primePowers_of_characterPNT`
+`AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT`, `AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT`
 
 
 
@@ -836,10 +847,164 @@ Conditional crossing/limit theorem; preserve physical sharpness and monotonicity
 
 
 
-## Outstanding source identities and closure
+### QHISTROOT
 
-- `Methbook`: unresolved; no guessed alias or dependency.
-- `FSDN`: suggested spelling retained. Existing `FDSN` material is the provisional matched candidate, not proof of a separate source identity.
-- All adapters and public subbridges remain open at their recorded verification levels. No new Lean execution, hash verification, provider adoption, theorem-binary certification or evidence promotion.
+**Q_HIST_ROOT** · QFB · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-Machine-readable version: [BRIDGE_SOURCE_INDEX.json](BRIDGE_SOURCE_INDEX.json).
+[Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean)
+
+Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
+
+`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`
+
+Historical evidence anchor: **QFB**. Named evidence retained in JSON; exact native adapter still required.
+
+### QHISTCONTRACT
+
+**Q_HIST_CONTRACT** · QFB · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean)
+
+Definition-level contract at audited root source. No claim these are separately designated proofs.
+
+`QuasiFeffermanB.QuasiFeffermanBStatement`, `QuasiFeffermanB.HasSmoothTail`, `QuasiFeffermanB.UniqueFuture`
+
+Historical evidence anchor: **QFB**. Named evidence retained in JSON; exact native adapter still required.
+
+### QHISTSEM
+
+**Q_HIST_SEM** · QFB · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean)
+
+Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).
+
+`QuasiFeffermanB.EnergySigmaZero`, `QuasiFeffermanB.cutoff`, `QuasiFeffermanB.safeCutoff`
+
+Historical evidence anchor: **QFB**. Named evidence retained in JSON; exact native adapter still required.
+
+### FDHISTT3ROOT
+
+**FD_HIST_T3_ROOT** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/FDSN/Main.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean)
+
+Audited seed-to-family implication only.
+
+`MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY`
+
+Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact native adapter still required.
+
+### FDHISTRESIDUAL
+
+**FD_HIST_RESIDUAL** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/FDSN/ResidualForce.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean)
+
+Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.
+
+`MethbokeAddon.FDSN.native_residual_momentum_at`, `MethbokeAddon.FDSN.native_divergence_add_zero`
+
+Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact native adapter still required.
+
+### FDHISTFAMILY
+
+**FD_HIST_FAMILY** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/FDSN/FamilyRealization.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean)
+
+Audited localized same-seed family and terminal behavior, with support hypotheses retained.
+
+`MethbokeAddon.FDSN.localizedPair_exactRealization`, `MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup`
+
+Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact native adapter still required.
+
+### FDHISTBUMP
+
+**FD_HIST_BUMP** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/FDSN/Bump.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Bump.lean)
+
+Audited time-bump witness supply for smooth manufactured corrections.
+
+`MethbokeAddon.FDSN.exists_normalized_time_bump`
+
+Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact native adapter still required.
+
+### FDHISTENERGY
+
+**FD_HIST_ENERGY** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/FDSN/ModalEnergy.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ModalEnergy.lean)
+
+Audited finite complex-mode energy/work estimates; does not supply native critical continuation.
+
+`MethbokeAddon.FDSN.complex_forced_energy_bound`, `MethbokeAddon.FDSN.complex_work_le_normSq`
+
+Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact native adapter still required.
+
+### FDHISTR3ROOT
+
+**FD_HIST_R3_ROOT** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/FDSNR3/Main.lean](https://github.com/randogelist/Methboke/blob/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean)
+
+Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.
+
+`MethbokeAddon.FDSNR3.FDSN_R3`
+
+Historical evidence anchor: **FDSN_R3**. Named evidence retained in JSON; exact native adapter still required.
+
+### MBHISTHEATTIME
+
+**MB_HIST_HEAT_TIME** · Methboke · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean)
+
+Historically audited H1 free-heat input, positive-time H2 output, no H2 trace at t=0. Need forced critical H^(s-1) -> graph X_T adapter.
+
+`MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two`, `MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation`, `MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_norm_sq_integral_le`
+
+Historical evidence anchor: **METHBOKE_INTEGRATION**. Named evidence retained in JSON; exact native adapter still required.
+
+### MBHISTHEATTRAJ
+
+**MB_HIST_HEAT_TRAJ** · Methboke · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean)
+
+Audited free-heat strong measurability and positive-time H2 norm bound.
+
+`MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable`, `MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le`
+
+Historical evidence anchor: **METHBOKE_INTEGRATION**. Named evidence retained in JSON; exact native adapter still required.
+
+### MBHISTWFBSOB
+
+**MB_HIST_WFB_SOB** · Methboke · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean)
+
+Audited physical equation/trace once a compatible LocalSobolevFlow is supplied; its construction from GGH is a new interface.
+
+`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation`, `MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq`, `MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero`
+
+Historical evidence anchor: **METHBOKE_INTEGRATION**. Named evidence retained in JSON; exact native adapter still required.
+
+### MBHISTCONT
+
+**MB_HIST_CONT** · Methboke · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
+
+[Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean)
+
+Audited continuation conditional on uniform H1 in native periodic context; not the all-dimensional critical continuation target.
+
+`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`
+
+Historical evidence anchor: **METHBOKE_INTEGRATION**. Named evidence retained in JSON; exact native adapter still required.
+
+## Outstanding identities and closure
+
+`Methbook` remains unresolved. `FSDN` remains a suggested name; FDSN is the provisional relevant source. No new proof execution, hash verification, provider adoption, final certification or closure.
+
+[Machine-readable index](BRIDGE_SOURCE_INDEX.json)

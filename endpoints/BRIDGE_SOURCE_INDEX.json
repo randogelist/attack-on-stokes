@@ -1,5 +1,5 @@
 {
-  "schema": "attack-on-stokes-bridge-source-index-v1",
+  "schema": "attack-on-stokes-bridge-source-index-v2",
   "classification": "B_TIER_SOURCE_CANDIDATES_ONLY",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "frontier_source_commit": "9a0976d947cd86f2f6043d57cc26de9c386f2797",
@@ -104,7 +104,7 @@
     "Methbook"
   ],
   "source_identity_limits": {
-    "FSDN": "Provisionally index the existing documented FDSN source; a separate FSDN identity is not established.",
+    "FSDN": "No distinct exact FSDN source found; existing Fefferman-D Spectral Nonrigidity (FDSN) is a provisional relevant source, not a confirmed alias.",
     "Methbook": "Unresolved; keep distinct and do not manufacture dependencies."
   },
   "sources": {
@@ -638,7 +638,7 @@
         "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "File labels composed root as candidate requiring exact external compile/audit."
+      "note": "Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred."
     },
     "BOOK_QFB": {
       "family": "Mathbook",
@@ -647,7 +647,7 @@
         "QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Extraction candidate, not independent evidence that its locked endpoints hold."
+      "note": "Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence."
     },
     "MB_DUHAMEL": {
       "family": "Methboke",
@@ -884,8 +884,8 @@
       "family": "AHVRPNT",
       "path": "project/src/AHVRPrimeBoundary.lean",
       "declarations": [
-        "boundaryPrimeEstimate_of_characterPNT",
-        "zeroCountingMeasure_from_primePowers_of_characterPNT"
+        "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
+        "AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT"
       ],
       "classification": "STRUCTURAL_REFERENCE",
       "note": "Character PNT hypotheses and zero-counting measure are not PDE hypotheses; names observed, namespace resolution pending."
@@ -1043,6 +1043,386 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses."
+    },
+    "Q_HIST_ROOT": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+      "source_ref": "f70d495e952c952ccc87a390194dd1621643a233",
+      "declarations": [
+        "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.",
+      "evidence_key": "QFB",
+      "declaration_evidence": [
+        {
+          "name": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
+          "exact_printed_type": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED : QuasiFeffermanB.QuasiFeffermanBStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    "Q_HIST_CONTRACT": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean",
+      "source_ref": "f70d495e952c952ccc87a390194dd1621643a233",
+      "declarations": [
+        "QuasiFeffermanB.QuasiFeffermanBStatement",
+        "QuasiFeffermanB.HasSmoothTail",
+        "QuasiFeffermanB.UniqueFuture"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Definition-level contract at audited root source. No claim these are separately designated proofs.",
+      "evidence_key": "QFB",
+      "declaration_evidence": []
+    },
+    "Q_HIST_SEM": {
+      "family": "QFB",
+      "path": "Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+      "source_ref": "f70d495e952c952ccc87a390194dd1621643a233",
+      "declarations": [
+        "QuasiFeffermanB.EnergySigmaZero",
+        "QuasiFeffermanB.cutoff",
+        "QuasiFeffermanB.safeCutoff"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).",
+      "evidence_key": "QFB",
+      "declaration_evidence": []
+    },
+    "FD_HIST_T3_ROOT": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSN/Main.lean",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "declarations": [
+        "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Audited seed-to-family implication only.",
+      "evidence_key": "FDSN_T3",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
+          "exact_printed_type": "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY : ∀ (ν T : ℝ) (u : SingularClosure.Velocity)\n  (p : SingularClosure.Pressure) (F : SingularClosure.Velocity),\n  MethbokeAddon.FDSN.Seed ν T u p F → MethbokeAddon.FDSN.Family ν T u p F",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "audit_package": "FDSNMain"
+        }
+      ]
+    },
+    "FD_HIST_RESIDUAL": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "declarations": [
+        "MethbokeAddon.FDSN.native_residual_momentum_at",
+        "MethbokeAddon.FDSN.native_divergence_add_zero"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Audited pressure-form residual transfer in original 3D contract. Not an all-dimensional adapter.",
+      "evidence_key": "FDSN_T3",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.FDSN.native_residual_momentum_at",
+          "exact_printed_type": "MethbokeAddon.FDSN.native_residual_momentum_at : ∀ (ν : ℝ) (U F h : SingularClosure.Velocity)\n  (p : SingularClosure.Pressure) (t : ℝ) (x : SingularClosure.Vec),\n  ContDiff.{0, 0, 0} ℝ ∞ (U t) →\n    ContDiff.{0, 0, 0} ℝ ∞ (h t) →\n      DifferentiableWithinAt.{0, 0, 0} ℝ (fun r => U r x) (Set.Ici.{0} 0) t →\n        DifferentiableWithinAt.{0, 0, 0} ℝ (fun r => h r x) (Set.Ici.{0} 0) t →\n          Eq.{1}\n              (HAdd.hAdd.{0, 0, 0}\n                (HAdd.hAdd.{0, 0, 0} (SingularClosure.timeDerivative U t x) (SingularClosure.convection (U t) x))\n                (SingularClosure.gradient (p t) x))\n              (HAdd.hAdd.{0, 0, 0} (HSMul.hSMul.{0, 0, 0} ν (SingularClosure.laplacian (U t) x)) (F t x)) →\n            Eq.{1}\n              (HAdd.hAdd.{0, 0, 0}\n                (HAdd.hAdd.{0, 0, 0} (SingularClosure.timeDerivative (HAdd.hAdd.{0, 0, 0} U h) t x)\n                  (SingularClosure.convection (HAdd.hAdd.{0, 0, 0} U h t) x))\n                (SingularClosure.gradient (p t) x))\n              (HAdd.hAdd.{0, 0, 0} (HSMul.hSMul.{0, 0, 0} ν (SingularClosure.laplacian (HAdd.hAdd.{0, 0, 0} U h t) x))\n                (MethbokeAddon.FDSN.residualForce ν U F h t x))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "audit_package": "FDSNResidualForce"
+        },
+        {
+          "name": "MethbokeAddon.FDSN.native_divergence_add_zero",
+          "exact_printed_type": "MethbokeAddon.FDSN.native_divergence_add_zero : ∀ (a b : SingularClosure.Field),\n  ContDiff.{0, 0, 0} ℝ ∞ a →\n    ContDiff.{0, 0, 0} ℝ ∞ b →\n      (∀ (x : SingularClosure.Vec), Eq.{1} (SingularClosure.divergence a x) 0) →\n        (∀ (x : SingularClosure.Vec), Eq.{1} (SingularClosure.divergence b x) 0) →\n          ∀ (x : SingularClosure.Vec), Eq.{1} (SingularClosure.divergence (HAdd.hAdd.{0, 0, 0} a b) x) 0",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "audit_package": "FDSNResidualForce"
+        }
+      ]
+    },
+    "FD_HIST_FAMILY": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "declarations": [
+        "MethbokeAddon.FDSN.localizedPair_exactRealization",
+        "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Audited localized same-seed family and terminal behavior, with support hypotheses retained.",
+      "evidence_key": "FDSN_T3",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.FDSN.localizedPair_exactRealization",
+          "exact_printed_type": "@MethbokeAddon.FDSN.localizedPair_exactRealization : ∀ {ν T : ℝ} {u F : SingularClosure.Velocity}\n  {p : SingularClosure.Pressure},\n  MethbokeAddon.FDSN.Seed ν T u p F →\n    ∀ {k : SingularClosure.Frequency},\n      Ne.{1} k 0 →\n        ∀ {β : ℝ → ℝ},\n          ContDiff.{0, 0, 0} ℝ ∞ β →\n            HasCompactSupport.{0, 0} β →\n              tsupport.{0, 0} β ⊆ Set.Ioo.{0} 0 T →\n                ∀ (a b ε : ℝ),\n                  LT.lt.{0} b T →\n                    tsupport.{0, 0} β ⊆ Set.Ioo.{0} a b →\n                      MethbokeAddon.FDSN.ExactRealizationAndAgreement ν T a b ε u p F\n                        (MethbokeAddon.FDSN.localizedPairVelocity k β u)\n                        (MethbokeAddon.FDSN.localizedPairForce ν k β u F)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "audit_package": "FDSNFamilyRealization"
+        },
+        {
+          "name": "MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup",
+          "exact_printed_type": "@MethbokeAddon.FDSN.localizedPairVelocity_terminal_blowup : ∀ {ν T : ℝ} {u F : SingularClosure.Velocity}\n  {p : SingularClosure.Pressure},\n  MethbokeAddon.FDSN.Seed ν T u p F →\n    ∀ (k : SingularClosure.Frequency) {β : ℝ → ℝ} (a b : ℝ),\n      LT.lt.{0} b T →\n        tsupport.{0, 0} β ⊆ Set.Ioo.{0} a b →\n          ∀ (lambda : ℝ),\n            MethbokeAddon.FDSN.CofinalVelocityBlowup T (MethbokeAddon.FDSN.localizedPairVelocity k β u lambda)",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "audit_package": "FDSNFamilyRealization"
+        }
+      ]
+    },
+    "FD_HIST_BUMP": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSN/Bump.lean",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "declarations": [
+        "MethbokeAddon.FDSN.exists_normalized_time_bump"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Audited time-bump witness supply for smooth manufactured corrections.",
+      "evidence_key": "FDSN_T3",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.FDSN.exists_normalized_time_bump",
+          "exact_printed_type": "@MethbokeAddon.FDSN.exists_normalized_time_bump : ∀ {s t T : ℝ},\n  LT.lt.{0} s t →\n    LT.lt.{0} t T →\n      ∃ β,\n        ContDiff.{0, 0, 0} ℝ ∞ β ∧\n          HasCompactSupport.{0, 0} β ∧\n            tsupport.{0, 0} β ⊆ Set.Ioo.{0} s T ∧ Eq.{1} (β t) 1 ∧ ∀ (u : ℝ), LE.le.{0} 0 (β u) ∧ LE.le.{0} (β u) 1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "audit_package": "FDSNBump"
+        }
+      ]
+    },
+    "FD_HIST_ENERGY": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSN/ModalEnergy.lean",
+      "source_ref": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "declarations": [
+        "MethbokeAddon.FDSN.complex_forced_energy_bound",
+        "MethbokeAddon.FDSN.complex_work_le_normSq"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Audited finite complex-mode energy/work estimates; does not supply native critical continuation.",
+      "evidence_key": "FDSN_T3",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.FDSN.complex_forced_energy_bound",
+          "exact_printed_type": "MethbokeAddon.FDSN.complex_forced_energy_bound : ∀ (z N f : ℂ) (d : ℝ),\n  LE.le.{0} 0 d →\n    Eq.{1} (HMul.hMul.{0, 0, 0} (Star.star.{0} z) N).re 0 →\n      LE.le.{0}\n        (HMul.hMul.{0, 0, 0} 2\n          (HMul.hMul.{0, 0, 0} (Star.star.{0} z)\n              (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} (Neg.neg.{0} (HMul.hMul.{0, 0, 0} (↑d) z)) N) f)).re)\n        (HAdd.hAdd.{0, 0, 0} (Complex.normSq z) (Complex.normSq f))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "audit_package": "FDSNModalEnergy"
+        },
+        {
+          "name": "MethbokeAddon.FDSN.complex_work_le_normSq",
+          "exact_printed_type": "MethbokeAddon.FDSN.complex_work_le_normSq : ∀ (z f : ℂ),\n  LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} (Star.star.{0} z) f).re)\n    (HAdd.hAdd.{0, 0, 0} (Complex.normSq z) (Complex.normSq f))",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "audit_package": "FDSNModalEnergy"
+        }
+      ]
+    },
+    "FD_HIST_R3_ROOT": {
+      "family": "FDSN",
+      "path": "Material/MethbokeAddon/FDSNR3/Main.lean",
+      "source_ref": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "declarations": [
+        "MethbokeAddon.FDSNR3.FDSN_R3"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Audited original whole-space Seed-to-Family, rapid decay, not necessarily compact spatial forcing. Seed existence and higher-dimensional transverse lift remain open.",
+      "evidence_key": "FDSN_R3",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.FDSNR3.FDSN_R3",
+          "exact_printed_type": "@MethbokeAddon.FDSNR3.FDSN_R3 : ∀ {ν T : ℝ} {u F : SingularClosure.Velocity} {p : SingularClosure.Pressure},\n  MethbokeAddon.FDSNR3.Seed ν T u p F → MethbokeAddon.FDSNR3.Family ν T u p F",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    "MB_HIST_HEAT_TIME": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean",
+      "source_ref": "5a44e985c15a302110fd91d064431f1183e55857",
+      "declarations": [
+        "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two",
+        "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation",
+        "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_norm_sq_integral_le"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Historically audited H1 free-heat input, positive-time H2 output, no H2 trace at t=0. Need forced critical H^(s-1) -> graph X_T adapter.",
+      "evidence_key": "METHBOKE_INTEGRATION",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "accepted_baselines": [
+            "ac_000c1bd9"
+          ]
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "accepted_baselines": [
+            "ac_000c1bd9"
+          ]
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_norm_sq_integral_le",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "accepted_baselines": [
+            "ac_000c1bd9"
+          ]
+        }
+      ]
+    },
+    "MB_HIST_HEAT_TRAJ": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+      "source_ref": "5a44e985c15a302110fd91d064431f1183e55857",
+      "declarations": [
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable",
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Audited free-heat strong measurability and positive-time H2 norm bound.",
+      "evidence_key": "METHBOKE_INTEGRATION",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "accepted_baselines": [
+            "ac_000c1bd9"
+          ]
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "accepted_baselines": [
+            "ac_000c1bd9"
+          ]
+        }
+      ]
+    },
+    "MB_HIST_WFB_SOB": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+      "source_ref": "5a44e985c15a302110fd91d064431f1183e55857",
+      "declarations": [
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Audited physical equation/trace once a compatible LocalSobolevFlow is supplied; its construction from GGH is a new interface.",
+      "evidence_key": "METHBOKE_INTEGRATION",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "accepted_baselines": [
+            "main_572fd9ee",
+            "ac_000c1bd9"
+          ]
+        },
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "accepted_baselines": [
+            "main_572fd9ee",
+            "ac_000c1bd9"
+          ]
+        },
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "accepted_baselines": [
+            "main_572fd9ee",
+            "ac_000c1bd9"
+          ]
+        }
+      ]
+    },
+    "MB_HIST_CONT": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+      "source_ref": "5a44e985c15a302110fd91d064431f1183e55857",
+      "declarations": [
+        "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1"
+      ],
+      "classification": "HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE",
+      "note": "Audited continuation conditional on uniform H1 in native periodic context; not the all-dimensional critical continuation target.",
+      "evidence_key": "METHBOKE_INTEGRATION",
+      "declaration_evidence": [
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "accepted_baselines": [
+            "main_572fd9ee",
+            "ac_000c1bd9"
+          ]
+        }
+      ]
     }
   },
   "bridges": [
@@ -1055,7 +1435,8 @@
         "L_REP",
         "Q_TRACE",
         "MB_SOB",
-        "MB_R3_DATUM"
+        "MB_R3_DATUM",
+        "MB_HIST_WFB_SOB"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Identify native smooth trace with exact GGH graph readout on the admitted domain.",
@@ -1083,7 +1464,8 @@
       "primary_candidates": [
         "L_REP",
         "Q_TRACE",
-        "MB_R3_DATUM"
+        "MB_R3_DATUM",
+        "MB_HIST_WFB_SOB"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Native smooth quotient readout and image equality.",
@@ -1125,7 +1507,8 @@
         "L_REP",
         "MB_SOB",
         "Q_TRACE",
-        "Q_ADMIT"
+        "Q_ADMIT",
+        "MB_HIST_WFB_SOB"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Exact ordinary NSE graph/trace/strong regularity calibration.",
@@ -1142,7 +1525,11 @@
         "Q_TAIL",
         "Q_ROOT",
         "BOOK_QFB",
-        "MB_CONT"
+        "MB_CONT",
+        "Q_HIST_ROOT",
+        "Q_HIST_CONTRACT",
+        "Q_HIST_SEM",
+        "MB_HIST_CONT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Finite-horizon uniqueness/gluing; optional QFB tail only in independently matched scope.",
@@ -1162,7 +1549,9 @@
         "ML_BOCHNER",
         "MB_HEAT",
         "Q_FOURIER",
-        "Q_TRACE"
+        "Q_TRACE",
+        "MB_HIST_HEAT_TIME",
+        "MB_HIST_HEAT_TRAJ"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "WR05C: complete weighted solenoidal Fourier/Bochner graph and native trace; Rn low frequencies and n=2 separately.",
@@ -1180,7 +1569,8 @@
         "MB_DUHAMEL",
         "ML_ORTHO",
         "ML_LP",
-        "Q_FOURIER"
+        "Q_FOURIER",
+        "MB_HIST_HEAT_TIME"
       ],
       "structural_references": [
         "HV_GRAM"
@@ -1200,7 +1590,9 @@
         "L_CELLS",
         "Q_ADMIT",
         "MB_CONT",
-        "MB_SOB"
+        "MB_SOB",
+        "MB_HIST_WFB_SOB",
+        "MB_HIST_CONT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Native small ball, openness, uniform bounded-layer response and continuation; not a global a priori bound.",
@@ -1218,7 +1610,11 @@
         "Q_ROOT",
         "BOOK_QFB",
         "MB_CONT",
-        "MB_SOB"
+        "MB_SOB",
+        "Q_HIST_ROOT",
+        "Q_HIST_CONTRACT",
+        "Q_HIST_SEM",
+        "MB_HIST_CONT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Compatible horizons with exact trace; QFB tail optional and limited to matched 3D periodic scope.",
@@ -1236,7 +1632,8 @@
         "L_STOKES",
         "L_INVERSE",
         "MB_R3_SMOOTH",
-        "MB_R3_DATUM"
+        "MB_R3_DATUM",
+        "MB_HIST_HEAT_TRAJ"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Dense smooth solenoidal initial and reference-path cores in graph norm.",
@@ -1266,7 +1663,8 @@
         "L_CELLS",
         "MB_SOB",
         "MB_DUHAMEL",
-        "Q_TRACE"
+        "Q_TRACE",
+        "MB_HIST_WFB_SOB"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Compatible safe-Sobolev chart differentiability and trace inverse.",
@@ -1393,7 +1791,8 @@
         "L_CELLS",
         "L_REP",
         "ML_PRODUCT",
-        "MB_CONT"
+        "MB_CONT",
+        "MB_HIST_CONT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Combine M6.6 with native bounded-layer closure to force graph-norm escape.",
@@ -1441,7 +1840,11 @@
         "Q_RESTART",
         "Q_ROOT",
         "BOOK_QFB",
-        "MB_CONT"
+        "MB_CONT",
+        "Q_HIST_ROOT",
+        "Q_HIST_CONTRACT",
+        "Q_HIST_SEM",
+        "MB_HIST_CONT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "All-horizon gluing or matching independently certified tail.",
@@ -1462,7 +1865,10 @@
         "HV_GRAM"
       ],
       "missing_adapter_or_obligation": "Derive the GGH normalized log-amplitude evolution and skew-adjoint lift, including signs.",
-      "status": "INDEXED_NOT_CLOSED"
+      "status": "INDEXED_NOT_CLOSED",
+      "historical_context_evidence": [
+        "EH"
+      ]
     },
     {
       "bridge": "EH02",
@@ -1479,7 +1885,10 @@
         "QQ_HERG"
       ],
       "missing_adapter_or_obligation": "Differentiate bounded expectation with commutator and covariance.",
-      "status": "INDEXED_NOT_CLOSED"
+      "status": "INDEXED_NOT_CLOSED",
+      "historical_context_evidence": [
+        "EH"
+      ]
     },
     {
       "bridge": "EH03",
@@ -1517,7 +1926,10 @@
         "QQ_HERG"
       ],
       "missing_adapter_or_obligation": "Divergent Osgood primitive and oriented flux at an actual accessible endpoint.",
-      "status": "INDEXED_NOT_CLOSED"
+      "status": "INDEXED_NOT_CLOSED",
+      "historical_context_evidence": [
+        "EH"
+      ]
     },
     {
       "bridge": "EH05",
@@ -1536,7 +1948,10 @@
         "QQ_GEOM"
       ],
       "missing_adapter_or_obligation": "Exact majorant equivalence under native continuation; AB63 remains open.",
-      "status": "INDEXED_NOT_CLOSED"
+      "status": "INDEXED_NOT_CLOSED",
+      "historical_context_evidence": [
+        "EH"
+      ]
     },
     {
       "bridge": "M9.1",
@@ -1546,7 +1961,8 @@
       "primary_candidates": [
         "FD_RESIDUAL",
         "MB_SOB",
-        "R_FORCED"
+        "R_FORCED",
+        "FD_HIST_RESIDUAL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "General-dimensional pressure-form quadratic residual identity with zero-trace divergence-free h.",
@@ -1560,7 +1976,8 @@
       "primary_candidates": [
         "FD_RESIDUAL",
         "FD_FAMILY",
-        "R_FORCED"
+        "R_FORCED",
+        "FD_HIST_RESIDUAL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Action composition, inverse and fibre transitivity on exact graph with pressure/scope fixed.",
@@ -1575,7 +1992,9 @@
         "FD_RESIDUAL",
         "FD_FAMILY",
         "ML_FOURIER",
-        "R_FORCED"
+        "R_FORCED",
+        "FD_HIST_BUMP",
+        "FD_HIST_RESIDUAL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Construct actual smooth periodic and compact Euclidean bump witnesses in all finite n>=2.",
@@ -1590,7 +2009,9 @@
         "FD_SEED_R3",
         "FD_SEED_T3",
         "FD_PERIODIC",
-        "FD_R3"
+        "FD_R3",
+        "FD_HIST_T3_ROOT",
+        "FD_HIST_R3_ROOT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Match pinned external seed statements, force support, competitor classes and initial trace; independent audit not yet done.",
@@ -1605,7 +2026,8 @@
         "FD_SEED_T3",
         "FD_PERIODIC",
         "FD_RESIDUAL",
-        "R_FORCED"
+        "R_FORCED",
+        "FD_HIST_T3_ROOT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Prove constant transverse torus extension, unchanged singular time and native uniqueness.",
@@ -1620,7 +2042,8 @@
         "FD_SEED_R3",
         "FD_R3",
         "ML_PRODUCT",
-        "ML_L2"
+        "ML_L2",
+        "FD_HIST_R3_ROOT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Finite transverse-volume cylindrical extension, not pure Rn.",
@@ -1635,7 +2058,10 @@
         "FD_RESIDUAL",
         "FD_FAMILY",
         "FD_PERIODIC",
-        "FD_R3"
+        "FD_R3",
+        "FD_HIST_FAMILY",
+        "FD_HIST_T3_ROOT",
+        "FD_HIST_R3_ROOT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Prefix deformation preserves exact tail, admissibility and distinct-force conditions.",
@@ -1650,7 +2076,8 @@
         "FD_SEED_R3",
         "FD_R3",
         "FD_RESIDUAL",
-        "R_FORCED"
+        "R_FORCED",
+        "FD_HIST_R3_ROOT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "OPEN TFRL_n: finite-energy transverse solenoidal lift with force smoothly extending at T*, no naive cutoff argument.",
@@ -1666,7 +2093,8 @@
         "MB_EH_ALG",
         "Q_FOURIER",
         "MB_SOB",
-        "R_FORCED"
+        "R_FORCED",
+        "FD_HIST_ENERGY"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Native critical directional energy and forcing pivot pairing, including zero-state convention.",
@@ -1682,7 +2110,8 @@
         "MB_CONT",
         "Q_ADMIT",
         "ML_FTC",
-        "R_FORCED"
+        "R_FORCED",
+        "MB_HIST_CONT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Finite intrinsic action yields native critical continuation under forcing hypotheses.",
@@ -1734,7 +2163,8 @@
         "HV_RESOLVENT",
         "HV_MEASURE",
         "ML_BOCHNER",
-        "R_FORCED"
+        "R_FORCED",
+        "FD_HIST_FAMILY"
       ],
       "structural_references": [
         "QQ_HERG",
@@ -1754,7 +2184,9 @@
         "L_MODES",
         "MB_DUHAMEL",
         "Q_ADMIT",
-        "R_FORCED"
+        "R_FORCED",
+        "MB_HIST_HEAT_TIME",
+        "FD_HIST_ENERGY"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Forced Stokes reference and cutoff budget, kappa positivity, closed unit boundary and modified continuation.",
@@ -1837,14 +2269,127 @@
     "common_tree": 22,
     "shared_du_eh": 8,
     "forced": 14,
-    "distinct_catalog_entries": 63,
-    "source_reference_occurrences": 231,
-    "reused_catalog_entries": 55,
+    "distinct_catalog_entries": 76,
+    "source_reference_occurrences": 271,
+    "reused_catalog_entries": 67,
     "new_verified_bridges": 0
   },
   "evidence": {
     "local_work_pass": 46620944769,
     "local_work_source": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
     "scope": "Retained historical source-bound work-test evidence only; no new audit, proof execution, dependency adoption, final certificate or native closure."
-  }
+  },
+  "historical_source_evidence": {
+    "QFB": {
+      "repository": "randogelist/Methlib",
+      "evidence_record_commit": "96033dd69c994bec337a87369a6c27256e724980",
+      "evidence_path": "Quasi-Fefferman-B/evidence/run-43535278019-verification.json",
+      "tested_commit": "f70d495e952c952ccc87a390194dd1621643a233",
+      "run_id": 43535278019,
+      "classification": "HISTORICAL_EXTERNAL_EVIDENCE_OBSERVED_NOT_CURRENT_NETCUP_CERTIFICATION",
+      "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "scope": "Exact frozen periodic 3D root: existence of a physical Leray–Hopf path and smooth tail/energy equality/future uniqueness of every admitted path at the specified cutoffs. No regular prefix or all-dimensional extension.",
+      "selected_modules": 74,
+      "exact_audited_declarations": 409,
+      "root_declaration": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
+      "root_exact_printed_type": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED : QuasiFeffermanB.QuasiFeffermanBStatement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "root_log_path": "Quasi-Fefferman-B/evidence/run-43535278019-exact/qfb/QuasiFeffermanB_Endpoints_Root-axioms.log"
+    },
+    "FDSN_T3": {
+      "repository": "randogelist/Methboke",
+      "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "evidence_path": "audits/fdsn-87ab6b4c-accepted/summary.json",
+      "tested_commit": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef",
+      "run_id": 44811785125,
+      "classification": "HISTORICAL_EXTERNAL_EVIDENCE_OBSERVED_NOT_CURRENT_NETCUP_CERTIFICATION",
+      "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "scope": "Periodic seed-to-family implication, not seed existence, fixed-force nonuniqueness, or all-dimensional singularity.",
+      "named_declarations": 317,
+      "root_declaration": "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY"
+    },
+    "FDSN_R3": {
+      "repository": "randogelist/Methboke",
+      "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "evidence_path": "audits/fdsn-r3-572fd9ee-accepted/summary.json",
+      "tested_commit": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "run_id": 44848985720,
+      "classification": "HISTORICAL_EXTERNAL_EVIDENCE_OBSERVED_NOT_CURRENT_NETCUP_CERTIFICATION",
+      "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "scope": "Original Seed ν T u p F implies the full same-witness Family ν T u p F; R3-01 through R3-16, including rapid-decay force admission, physical projected-force separation, fixed-frame powers and time-integrated dissipation. Seed existence is not proved.",
+      "named_r3_declarations": 493,
+      "root_declaration": "MethbokeAddon.FDSNR3.FDSN_R3",
+      "root_exact_printed_type": "@MethbokeAddon.FDSNR3.FDSN_R3 : ∀ {ν T : ℝ} {u F : SingularClosure.Velocity} {p : SingularClosure.Pressure},\n  MethbokeAddon.FDSNR3.Seed ν T u p F → MethbokeAddon.FDSNR3.Family ν T u p F",
+      "root_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "seed_existence_proved": false
+    },
+    "EH": {
+      "repository": "randogelist/Methboke",
+      "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "evidence_path": "audits/material-b730e52c-branch/summary.json",
+      "tested_commit": "b730e52ca1e4a661a83a09110378db542455097b",
+      "run_id": 44651224180,
+      "classification": "HISTORICAL_EXTERNAL_EVIDENCE_OBSERVED_NOT_CURRENT_NETCUP_CERTIFICATION",
+      "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "scope": "Physical-time stopped-commutator obstruction with explicit StoppedCommutatorBound; different from GGH log-amplitude obstruction. Neither its premise nor an actual GGH obstruction is supplied.",
+      "named_ehrenfest_declarations": 183,
+      "root_exact_printed_type": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION : ∀ (ν : ℝ),\n  LT.lt.{0} 0 ν →\n    MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound ν → ¬MethbokeAddon.EhrenfestObstruction.NSE_B ν",
+      "root_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stopped_bound_witness_proved": false
+    },
+    "METHBOKE_INTEGRATION": {
+      "repository": "randogelist/Methboke",
+      "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "evidence_path": "audits/integration-5a44e985-accepted/summary.json",
+      "tested_commit": "5a44e985c15a302110fd91d064431f1183e55857",
+      "run_id": 44854389941,
+      "classification": "HISTORICAL_EXTERNAL_EVIDENCE_OBSERVED_NOT_CURRENT_NETCUP_CERTIFICATION",
+      "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "scope": "Exact union of accepted baselines; named type and axiom maps retained. Does not prove general QFA or WFA.",
+      "modules": 654,
+      "named_type_axiom_reports": 2212,
+      "comparison_map": "audits/integration-5a44e985-accepted/endpoint-comparison-map.json"
+    },
+    "QFA_HEAT": {
+      "repository": "randogelist/Methboke",
+      "evidence_record_commit": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "evidence_path": "audits/material-000c1bd9-qfa-accepted/summary.json",
+      "tested_commit": "000c1bd9baded808b79a04b7f666cacabce64939",
+      "run_id": 44851575278,
+      "classification": "HISTORICAL_EXTERNAL_EVIDENCE_OBSERVED_NOT_CURRENT_NETCUP_CERTIFICATION",
+      "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "scope": "Actual positive-time physical H2 heat trajectory and strong time measurability; exact free-heat enstrophy-dissipation identity and finite-window MemLp2 H2 for arbitrary actual PhysicalH1 input; factor-one-quarter actual LH weighted budget for every finite T>=0. Zero extension at nonpositive times; no H2 initial trace for arbitrary H1 input is claimed.",
+      "new_named_declarations": 35,
+      "physical_qfa_root_proved": false
+    }
+  },
+  "round_history": [
+    {
+      "round": 1,
+      "title": "Historical evidence recovery",
+      "base_commit": "995694483445ed30e7fc80a31af4868670e04d52",
+      "classification": "STATIC_SOURCE_AND_RECEIPT_INDEXING",
+      "historical_anchors": [
+        "QFB",
+        "FDSN_T3",
+        "FDSN_R3",
+        "EH",
+        "METHBOKE_INTEGRATION",
+        "QFA_HEAT"
+      ],
+      "scope": "Observed source-bound historical receipts, no new theorem audit or dependency pin adoption."
+    }
+  ]
 }
