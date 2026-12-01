@@ -105,8 +105,8 @@ theorem finiteGramCoercivity_targetHit (graph : X → Y) (y : Y)
       exact div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)
   have hR (t : ℝ) (ht : 0 ≤ t) : ‖r t‖ ≤ K := by
     apply nonneg_le_of_sq_le_real (norm_nonneg _) hK
-    exact hanti (show (0 : ℝ) ∈ Ici 0 from le_rfl)
-      (show t ∈ Ici 0 from ht) ht
+    exact hanti (show (0 : ℝ) ∈ Ici 0 by simp)
+      (Set.mem_Ici.mpr ht) ht
   have hdecay (t : ℝ) (ht : 0 ≤ t) : deriv E t ≤ -(2 * α) * E t := by
     obtain ⟨d, _, hd, _, _, he⟩ := hlaw t ht
     rw [he.deriv]
