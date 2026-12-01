@@ -1,0 +1,54 @@
+name: "[GGH][NETCUP][WARMBASE] Spine work test"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: "fast: incremental compile; audit: theorem audit and work-test binary"
+        options:
+          - fast
+          - audit
+        default: audit
+  push:
+    branches:
+      - "bridge/B*"
+    paths:
+      - "GGH.lean"
+      - "Spine/**"
+permissions:
+  contents: read
+concurrency:
+  group: ggh-netcup-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  relay:
+    if: github.repository == 'randogelist/attack-on-stokes' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/bridge/B'))
+    runs-on: [self-hosted, linux, x64, ggh-netcup-relay]
+    timeout-minutes: 60
+    steps:
+      - name: Verify repository-scoped unprivileged relay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname -s)" = v2202607376101477840
+          test "$(id -un)" = ggh-relay
+          test "$(id -u)" != 0
+          test "$(id -Gn)" = ggh-relay
+          test -S /run/ggh-warmbase/worker.sock
+      - name: Submit exact GitHub revision to independent Netcup broker
+        shell: bash
+        env:
+          REQUEST_MODE: ${{ inputs.mode || 'fast' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ggh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cd "$RUNNER_TEMP/ggh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          /usr/bin/python3 -I /opt/ggh-warmbase/relay.py --mode "$REQUEST_MODE"
+      - name: Upload matching work-test receipt and verified transport bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ggh-work-test-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ggh-${{ github.run_id }}-${{ github.run_attempt }}/ci-results/
+          if-no-files-found: warn
+          retention-days: 30

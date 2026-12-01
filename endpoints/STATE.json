@@ -51,5 +51,15 @@
     "heat_budget_threshold": "CLOSED_LE_ONE",
     "main_edges_unchanged": true
   },
-  "work_test_endpoint_candidates": 23
+  "work_test_endpoint_candidates": 23,
+  "netcup_work_test": {
+    "status": "PREPARED_NOT_DEPLOYED",
+    "profile": "GGH_WARMBASE_433",
+    "workflow": ".github/workflows/netcup-spine.yml",
+    "runner_label": "ggh-netcup-relay",
+    "policy": "ci/netcup/policy.json",
+    "parallel_active_compilers": 1,
+    "retirement": "BLOCKED_UNTIL_TRUSTED_TERMINAL_VERIFIER",
+    "verified_endpoints": 0
+  }
 }

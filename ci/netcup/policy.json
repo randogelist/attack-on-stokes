@@ -1,0 +1,152 @@
+{
+  "schema": "ggh-netcup-work-test-v1",
+  "repository": "randogelist/attack-on-stokes",
+  "host": "v2202607376101477840",
+  "foundation_image": "sha256:e26ea40a60ac33aa560df302b1d2c23f2eefdd275bca49354ee61244a0d4eb38",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "reference_source": "f0c6090be44bc080ad7158934e1375ad7d2d5abe",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_adopted_pin": null,
+  "classification": "WORK_TEST_ONLY",
+  "memory_gib": 6,
+  "lean_heap_mib": 4096,
+  "cpus": 2,
+  "parallel_compiles": 1,
+  "modules": [
+    "GGH",
+    "Spine.M04.DualGP",
+    "Spine.M06.ScalarDecay",
+    "Spine.M06.NormalFlow",
+    "Spine.M07.Closure",
+    "Spine.M01.CriticalStokes",
+    "Spine.M02.CriticalAdmission",
+    "Spine.M02.HeatBudgetAdmission",
+    "Spine.Main"
+  ],
+  "endpoints": [
+    {
+      "index": "E04.07a",
+      "name": "AttackOnStokes.packetScore_completion",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E04.07b",
+      "name": "AttackOnStokes.packetScore_le_normalMass",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E04.07c",
+      "name": "AttackOnStokes.packetScore_optimum",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E06.01a",
+      "name": "AttackOnStokes.normalEquation_halfBound",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E06.02a",
+      "name": "AttackOnStokes.normalEquation_mass",
+      "module": "Spine.M04.DualGP"
+    },
+    {
+      "index": "E06.04a",
+      "name": "AttackOnStokes.scalarDecay_of_deriv_le",
+      "module": "Spine.M06.ScalarDecay"
+    },
+    {
+      "index": "E06.07a",
+      "name": "AttackOnStokes.exponentialSpeed_tail",
+      "module": "Spine.M06.ScalarDecay"
+    },
+    {
+      "index": "E06.07b",
+      "name": "AttackOnStokes.targetHit_of_exponentialBounds",
+      "module": "Spine.M06.ScalarDecay"
+    },
+    {
+      "index": "E06.02b",
+      "name": "AttackOnStokes.normalFlow_pointwise",
+      "module": "Spine.M06.NormalFlow"
+    },
+    {
+      "index": "E06.05a",
+      "name": "AttackOnStokes.finiteGramCoercivity_targetHit",
+      "module": "Spine.M06.NormalFlow"
+    },
+    {
+      "index": "E07.05",
+      "name": "AttackOnStokes.candidateOne_finiteHorizonRegularity",
+      "module": "Spine.M07.Closure"
+    },
+    {
+      "index": "E07.06a",
+      "name": "AttackOnStokes.allDatumConditionalClosures_imply_GGHAt",
+      "module": "Spine.M07.Closure"
+    },
+    {
+      "index": "E01.08a",
+      "name": "AttackOnStokes.criticalHeat_zeroTrace_split",
+      "module": "Spine.M01.CriticalStokes"
+    },
+    {
+      "index": "E01.08b",
+      "name": "AttackOnStokes.criticalHeat_normSq_split",
+      "module": "Spine.M01.CriticalStokes"
+    },
+    {
+      "index": "E01.09",
+      "name": "AttackOnStokes.criticalDuhamelGraph_add",
+      "module": "Spine.M01.CriticalStokes"
+    },
+    {
+      "index": "E02.06a",
+      "name": "AttackOnStokes.criticalAdmission_of_momentBound",
+      "module": "Spine.M02.CriticalAdmission"
+    },
+    {
+      "index": "E02.06b",
+      "name": "AttackOnStokes.criticalAdmission_ballMajorant",
+      "module": "Spine.M02.CriticalAdmission"
+    },
+    {
+      "index": "E02.06c",
+      "name": "AttackOnStokes.criticalAdmission_lipschitzMajorant",
+      "module": "Spine.M02.CriticalAdmission"
+    },
+    {
+      "index": "E02.07a",
+      "name": "AttackOnStokes.heatBudget_unit_iff",
+      "module": "Spine.M02.HeatBudgetAdmission"
+    },
+    {
+      "index": "E02.07b",
+      "name": "AttackOnStokes.heatBudget_strict_iff",
+      "module": "Spine.M02.HeatBudgetAdmission"
+    },
+    {
+      "index": "E02.07c",
+      "name": "AttackOnStokes.heatBudget_forwardInvariant",
+      "module": "Spine.M02.HeatBudgetAdmission"
+    },
+    {
+      "index": "E02.07d",
+      "name": "AttackOnStokes.heatBudget_frontier_enters_strict",
+      "module": "Spine.M02.HeatBudgetAdmission"
+    },
+    {
+      "index": "E02.07e",
+      "name": "AttackOnStokes.heatBudget_error_inside",
+      "module": "Spine.M02.HeatBudgetAdmission"
+    }
+  ],
+  "retirement": {
+    "main": false,
+    "automatic": false,
+    "requires_trusted_terminal_verifier": true,
+    "retain_shared_image": true,
+    "retain_receipts": true,
+    "retain_branch_workspace": true
+  }
+}

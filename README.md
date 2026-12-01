@@ -23,3 +23,8 @@ admission are indexed within the existing Main edges. Native realization,
 modified-flow existence and universal coverage remain open. The source
 candidate is still unelaborated; the work-test environment pin is a candidate,
 not an adopted workflow-provider pin or a verified Netcup worker.
+
+## Netcup warm runners
+
+See [Netcup setup and retirement](ci/netcup/README.md). Work-test source prepared;
+not deployed, no verified endpoints. No automatic unconditional proof publication.
