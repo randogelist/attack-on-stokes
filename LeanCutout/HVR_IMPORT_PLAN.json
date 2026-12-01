@@ -1344,6 +1344,35 @@
         "consumer_commit": "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "RiemannHypothesis.GammaCancellation.TextbookXi",
+      "source_path": "RiemannHypothesis/GammaCancellation/TextbookXi.lean",
+      "imports": [
+        "Mathlib.Tactic.Ring",
+        "RiemannHypothesis.Xi.Definitions",
+        "RiemannHypothesis.GammaCancellation.PoleSet",
+        "RiemannHypothesis.GammaCancellation.CompletedZeta"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a40722f71e9144cf0f9399c3621257f8c24d5254",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion",
+      "source_path": "RiemannHypothesis/HadamardProduct/OriginMultiplicityCriterion.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Complex.Cardinality",
+        "RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a40722f71e9144cf0f9399c3621257f8c24d5254",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
@@ -1357,11 +1386,13 @@
     "5f6de29555af87382043c2de1df7513eb34847ea",
     "98c9e4a0237d407b68514a79057eeb4e06c83a1d",
     "b4a40f8a788e4cd1aafe70fac8ffae25cfe199f1",
-    "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67"
+    "d1b5733dc11cd1a8892a0a4f6c845e6f6b33df67",
+    "a40722f71e9144cf0f9399c3621257f8c24d5254"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "RiemannHypothesis.GammaCancellation.TextbookXi",
-    "RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion"
+    "RiemannHypothesis.GammaCancellation.CompletedZeta",
+    "RiemannHypothesis.GammaCancellation.PoleSet",
+    "RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion"
   ]
 }
