@@ -559,22 +559,117 @@
         "consumer_commit": "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "RH_HilbertLimit.CanonicalBridge",
+      "source_path": "RH_HilbertLimit/CanonicalBridge.lean",
+      "imports": [
+        "RH_HilbertLimit.ActualCalibrationProgress",
+        "RH_HilbertLimit.ActualMomentReality",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralTail"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RH_HilbertLimit.Main",
+      "source_path": "RH_HilbertLimit/Main.lean",
+      "imports": [
+        "RH_HilbertLimit.Spectral",
+        "RH_HilbertLimit.Vandermonde"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RH_HilbertLimit.SpectralGenerating",
+      "source_path": "RH_HilbertLimit/SpectralGenerating.lean",
+      "imports": [
+        "RH_HilbertLimit.Spectral",
+        "RH_HilbertLimit.SpectralTail",
+        "Mathlib.Topology.Algebra.InfiniteSum.Group"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RH_HilbertLimit.SpectralPhase",
+      "source_path": "RH_HilbertLimit/SpectralPhase.lean",
+      "imports": [
+        "RH_HilbertLimit.SpectralTail"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.CanonicalProductDivisor",
+      "source_path": "RiemannHypothesis/HadamardProduct/CanonicalProductDivisor.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Topology.Algebra.InfiniteSum.Group",
+        "RiemannHypothesis.HadamardProduct.LogDerivative"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
+      "source_path": "RiemannHypothesis/HadamardProduct/CanonicalProductGrowth.lean",
+      "imports": [
+        "Mathlib.Topology.Algebra.InfiniteSum.Order",
+        "RiemannHypothesis.ComplexAnalysis.ProximityGrowth",
+        "RiemannHypothesis.HadamardProduct.LogDerivative"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.DyadicZeroCount",
+      "source_path": "RiemannHypothesis/HadamardProduct/DyadicZeroCount.lean",
+      "imports": [
+        "Mathlib.Data.Nat.Log",
+        "RiemannHypothesis.HadamardProduct.LogDerivative"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
-    "9a66c048c8e0a732895c995dbc3a4a6c0a044cec"
+    "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
+    "0e7bcf726149dcadf8e73a1a125c873b0c918fcc"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "RH_HilbertLimit.CanonicalBridge",
-    "RH_HilbertLimit.Main",
-    "RH_HilbertLimit.SpectralGenerating",
-    "RH_HilbertLimit.SpectralPhase",
-    "RiemannHypothesis.HadamardProduct.CanonicalProductDivisor",
-    "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
-    "RiemannHypothesis.HadamardProduct.DyadicZeroCount",
+    "RH_HilbertLimit.ActualCalibrationProgress",
+    "RH_HilbertLimit.Spectral",
+    "RH_HilbertLimit.SpectralTail",
+    "RH_HilbertLimit.Vandermonde",
+    "RiemannHypothesis.ComplexAnalysis.ProximityGrowth",
     "RiemannHypothesis.HadamardProduct.IndexedRealZeroSign",
     "RiemannHypothesis.HadamardProduct.InfiniteProducts",
+    "RiemannHypothesis.HadamardProduct.LogDerivative",
     "RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth",
     "RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth"
   ]
