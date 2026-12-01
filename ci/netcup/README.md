@@ -83,3 +83,20 @@ by ID without -f/-v, verifies absence and marks branch retired. Main cannot
 be retired. Shared image, caches, workspace, logs and receipts are preserved.
 An automatic coordinator invocation can be enabled only after a real terminal
 verifier is installed and tested. No existing container is removed by setup.
+
+## Baseline work-test and narrow-import upgrade
+
+Run 46596169574 reached Lean and failed in GGH. Run 46596419527 preserved
+the diagnostic: Lean interpreter memory_exception (4096 MiB threshold).
+The failure relay now retains the worker receipt on GitHub. The complete
+Mathlib image remains pinned, but project source no longer imports the
+umbrella Mathlib module. The root-owned import policy explicitly enumerates
+narrow external modules and the owned DAG. The amended candidate adds
+eight endpoints (31 total) and four modules (13 total).
+Run ci/netcup/upgrade-narrow-spine.sh from the reviewed exact new commit in
+the Netcup root shell, only while idle. It compares old installed bytes,
+preserves old files in a backup, installs the new reviewed policy and relay,
+and restarts only ggh-warmbase.service. The GitHub relay registration,
+foundation, receipts, retained build caches and existing containers are
+preserved. The main push dispatch requires an explicit [netcup-audit] commit
+marker or manual workflow_dispatch. No execution occurs during upgrade.

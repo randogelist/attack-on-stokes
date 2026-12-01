@@ -1,4 +1,5 @@
 import Spine.M06.ScalarDecay
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-! E06.01/02/04/05/07: the actual frozen normal-flow equation implies
 the differential and convergence estimates under its finite packet premise.

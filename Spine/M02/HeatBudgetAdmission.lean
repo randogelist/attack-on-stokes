@@ -1,4 +1,5 @@
 import GGH
+import Mathlib.Tactic.Linarith
 
 /-!
 P03.2C — the CLOSED heat-reference admission budget.

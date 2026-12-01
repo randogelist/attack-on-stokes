@@ -1,4 +1,7 @@
 import Spine.M01.CriticalStokes
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-!
 P04C — critical response gauge. beta is the bounded bilinear response

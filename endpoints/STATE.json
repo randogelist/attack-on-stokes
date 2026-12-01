@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE",
-  "source_stage": "B_TIER_SPINE_AND_CRITICAL_SOURCE_PREPARED_NOT_ELABORATED",
+  "source_stage": "B_TIER_SEVEN_EDGE_CONDITIONAL_SOURCE_PREPARED_NOT_VERIFIED",
   "main_edges": [
     "M01",
     "M02",
@@ -51,15 +51,20 @@
     "heat_budget_threshold": "CLOSED_LE_ONE",
     "main_edges_unchanged": true
   },
-  "work_test_endpoint_candidates": 23,
+  "work_test_endpoint_candidates": 31,
   "netcup_work_test": {
-    "status": "PREPARED_NOT_DEPLOYED",
+    "status": "BASELINE_MEMORY_BLOCKED_NARROW_POLICY_PREPARED",
     "profile": "GGH_WARMBASE_433",
     "workflow": ".github/workflows/netcup-spine.yml",
     "runner_label": "ggh-netcup-relay",
     "policy": "ci/netcup/policy.json",
     "parallel_active_compilers": 1,
     "retirement": "BLOCKED_UNTIL_TRUSTED_TERMINAL_VERIFIER",
-    "verified_endpoints": 0
+    "verified_endpoints": 0,
+    "setup_observation": "USER_SHELL_AND_GITHUB_RUNNER_IDENTITY",
+    "first_run": 46596169574,
+    "diagnostic_run": 46596419527,
+    "failure": "LEAN_INTERPRETER_MEMORY_LIMIT_IMPORT_MATHLIB",
+    "required_upgrade": "ci/netcup/upgrade-narrow-spine.sh"
   }
 }

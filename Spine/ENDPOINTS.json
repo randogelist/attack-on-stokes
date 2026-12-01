@@ -11,6 +11,10 @@
     "Spine.M01.CriticalStokes",
     "Spine.M02.CriticalAdmission",
     "Spine.M02.HeatBudgetAdmission",
+    "Spine.M03.FinitePacket",
+    "Spine.M05.SpectralProvider",
+    "Spine.M02.CriticalFixedPoint",
+    "Spine.M07.ConditionalPackage",
     "Spine.Main"
   ],
   "endpoints": [
@@ -139,6 +143,54 @@
       "name": "AttackOnStokes.heatBudget_error_inside",
       "module": "Spine.M02.HeatBudgetAdmission",
       "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E03.11",
+      "name": "AttackOnStokes.finitePacket_of_resolvent_tail",
+      "module": "Spine.M03.FinitePacket",
+      "scope": "CONDITIONAL_ABSTRACT_BRIDGE_CANDIDATE"
+    },
+    {
+      "index": "E05.04a",
+      "name": "AttackOnStokes.finiteSpectralMass_floor",
+      "module": "Spine.M05.SpectralProvider",
+      "scope": "CONDITIONAL_ABSTRACT_BRIDGE_CANDIDATE"
+    },
+    {
+      "index": "E05.06a",
+      "name": "AttackOnStokes.finiteGram_of_spectralTail",
+      "module": "Spine.M05.SpectralProvider",
+      "scope": "CONDITIONAL_ABSTRACT_BRIDGE_CANDIDATE"
+    },
+    {
+      "index": "E02.08",
+      "name": "AttackOnStokes.criticalResponse_fixedPoint",
+      "module": "Spine.M02.CriticalFixedPoint",
+      "scope": "CONDITIONAL_ABSTRACT_BRIDGE_CANDIDATE"
+    },
+    {
+      "index": "E02.09",
+      "name": "AttackOnStokes.criticalResponse_targetHit",
+      "module": "Spine.M02.CriticalFixedPoint",
+      "scope": "CONDITIONAL_ABSTRACT_BRIDGE_CANDIDATE"
+    },
+    {
+      "index": "E07.07a",
+      "name": "AttackOnStokes.heatBudgetReadout_targetHit",
+      "module": "Spine.M07.ConditionalPackage",
+      "scope": "CONDITIONAL_ABSTRACT_BRIDGE_CANDIDATE"
+    },
+    {
+      "index": "E07.07b",
+      "name": "AttackOnStokes.conditionalPackage_GGHAt",
+      "module": "Spine.M07.ConditionalPackage",
+      "scope": "CONDITIONAL_ABSTRACT_BRIDGE_CANDIDATE"
+    },
+    {
+      "index": "E07.06b",
+      "name": "AttackOnStokes.allContextsConditionalPackage_imply_GGH",
+      "module": "Spine.M07.ConditionalPackage",
+      "scope": "CONDITIONAL_ABSTRACT_BRIDGE_CANDIDATE"
     }
   ],
   "explicit_open": [
@@ -152,7 +204,11 @@
     "critical fixed-point existence/response calibration",
     "modified-flow existence and exact heat-budget readout",
     "SADM native integrability/strictness",
-    "critical-to-safe native strong solution bridge"
+    "critical-to-safe native strong solution bridge",
+    "actual critical Stokes graph and right inverse calibration",
+    "uniform spectral moment calibration and quantitative finite-library tail",
+    "modified-flow native readout",
+    "all-context native GGH realization and coverage"
   ],
   "status": "PREPARED_NOT_RUN"
 }

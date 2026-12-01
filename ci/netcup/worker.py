@@ -97,9 +97,11 @@ def initialize():
             all(NAME.fullmatch(e["name"]) and e["module"] in POLICY["modules"]
                 for e in POLICY["endpoints"]), "INVALID_ENDPOINT_POLICY")
     require(set(POLICY["imports"]) == set(POLICY["modules"]), "IMPORT_POLICY_MISSING")
+    require(all(re.fullmatch(r"Mathlib(?:\.[A-Za-z][A-Za-z0-9_]*)+", d)
+                for d in POLICY["external_imports"]), "EXTERNAL_IMPORT_POLICY_INVALID")
     seen = set()
     for module in POLICY["modules"]:
-        require(all(dep == "Mathlib" or dep in seen for dep in POLICY["imports"][module]),
+        require(all(dep in POLICY["external_imports"] or dep in seen for dep in POLICY["imports"][module]),
                 "IMPORT_GRAPH_NOT_TOPOLOGICAL")
         seen.add(module)
     ROOT.mkdir(mode=0o700, exist_ok=True)

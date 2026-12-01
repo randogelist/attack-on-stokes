@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
 B-TIER PREPARED ENDPOINT INTERFACE — NOT ELABORATED OR COMPILED.
@@ -11,6 +13,8 @@ conditional closure proposition below. No unresolved result is asserted.
 The finite-packet condition is the variational form of the tangent GP floor.
 E04.07 must establish the bridge to the frozen spectral-cell formulation.
 -/
+
+open scoped BigOperators
 
 namespace AttackOnStokes
 

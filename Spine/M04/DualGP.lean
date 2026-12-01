@@ -1,4 +1,9 @@
 import GGH
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 /-! E04.07 / B05. Direct variational route; no inverse or spectral API assumed.
 B-Tier proof source. Netcup elaboration and endpoint audit pending. -/

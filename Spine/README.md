@@ -24,3 +24,13 @@ budget invariance and positive-dissipation entry lemmas. `Spine.Main` imports
 all three. See `endpoints/CRITICAL_ADMISSION.txt` for native proof obligations,
 SADM, continuation and coverage. None has run on Lean. The abstract input
 contracts are not evidence of a physical Sobolev or modified-flow witness.
+
+## Seven-edge conditional work-test candidate (v0.3.0)
+
+The original 23 candidates and eight new ones form a 13-module narrow-import
+spine. M03 adds the exact finite approximation loss bridge; M05 adds the
+finite spectral mass floor with actual normal-mass calibration; M02 adds
+Banach fixed-point recovery and recentering; M07 assembles alternative
+normal-flow, strict-response and closed heat-budget routes. All native
+calibrations and witness coverage remain explicit. GGH root types are
+unchanged. No compilation or certification of this amended source yet.

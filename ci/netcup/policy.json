@@ -22,6 +22,10 @@
     "Spine.M01.CriticalStokes",
     "Spine.M02.CriticalAdmission",
     "Spine.M02.HeatBudgetAdmission",
+    "Spine.M03.FinitePacket",
+    "Spine.M05.SpectralProvider",
+    "Spine.M02.CriticalFixedPoint",
+    "Spine.M07.ConditionalPackage",
     "Spine.Main"
   ],
   "endpoints": [
@@ -139,6 +143,46 @@
       "index": "E02.07e",
       "name": "AttackOnStokes.heatBudget_error_inside",
       "module": "Spine.M02.HeatBudgetAdmission"
+    },
+    {
+      "index": "E03.11",
+      "name": "AttackOnStokes.finitePacket_of_resolvent_tail",
+      "module": "Spine.M03.FinitePacket"
+    },
+    {
+      "index": "E05.04a",
+      "name": "AttackOnStokes.finiteSpectralMass_floor",
+      "module": "Spine.M05.SpectralProvider"
+    },
+    {
+      "index": "E05.06a",
+      "name": "AttackOnStokes.finiteGram_of_spectralTail",
+      "module": "Spine.M05.SpectralProvider"
+    },
+    {
+      "index": "E02.08",
+      "name": "AttackOnStokes.criticalResponse_fixedPoint",
+      "module": "Spine.M02.CriticalFixedPoint"
+    },
+    {
+      "index": "E02.09",
+      "name": "AttackOnStokes.criticalResponse_targetHit",
+      "module": "Spine.M02.CriticalFixedPoint"
+    },
+    {
+      "index": "E07.07a",
+      "name": "AttackOnStokes.heatBudgetReadout_targetHit",
+      "module": "Spine.M07.ConditionalPackage"
+    },
+    {
+      "index": "E07.07b",
+      "name": "AttackOnStokes.conditionalPackage_GGHAt",
+      "module": "Spine.M07.ConditionalPackage"
+    },
+    {
+      "index": "E07.06b",
+      "name": "AttackOnStokes.allContextsConditionalPackage_imply_GGH",
+      "module": "Spine.M07.ConditionalPackage"
     }
   ],
   "retirement": {
@@ -151,33 +195,90 @@
   },
   "imports": {
     "GGH": [
-      "Mathlib"
+      "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "Mathlib.Analysis.Calculus.ContDiff.Defs",
+      "Mathlib.Analysis.Calculus.Deriv.Basic"
     ],
     "Spine.M04.DualGP": [
-      "GGH"
+      "GGH",
+      "Mathlib.Tactic.ByContra",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.Ring"
     ],
     "Spine.M06.ScalarDecay": [
-      "Spine.M04.DualGP"
+      "Spine.M04.DualGP",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Topology.MetricSpace.Cauchy",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.NormNum"
     ],
     "Spine.M06.NormalFlow": [
-      "Spine.M06.ScalarDecay"
+      "Spine.M06.ScalarDecay",
+      "Mathlib.Analysis.InnerProductSpace.Calculus"
     ],
     "Spine.M07.Closure": [
       "Spine.M06.NormalFlow"
     ],
     "Spine.M01.CriticalStokes": [
-      "GGH"
+      "GGH",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.Ring"
     ],
     "Spine.M02.CriticalAdmission": [
-      "Spine.M01.CriticalStokes"
+      "Spine.M01.CriticalStokes",
+      "Mathlib.Tactic.ByContra",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity"
     ],
     "Spine.M02.HeatBudgetAdmission": [
-      "GGH"
+      "GGH",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "Spine.M03.FinitePacket": [
+      "Spine.M04.DualGP"
+    ],
+    "Spine.M05.SpectralProvider": [
+      "Spine.M03.FinitePacket",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+    ],
+    "Spine.M02.CriticalFixedPoint": [
+      "Spine.M02.CriticalAdmission",
+      "Mathlib.Topology.MetricSpace.Contracting"
+    ],
+    "Spine.M07.ConditionalPackage": [
+      "Spine.M07.Closure",
+      "Spine.M05.SpectralProvider",
+      "Spine.M02.CriticalFixedPoint",
+      "Spine.M02.HeatBudgetAdmission"
     ],
     "Spine.Main": [
       "Spine.M07.Closure",
       "Spine.M02.CriticalAdmission",
-      "Spine.M02.HeatBudgetAdmission"
+      "Spine.M02.HeatBudgetAdmission",
+      "Spine.M07.ConditionalPackage"
     ]
-  }
+  },
+  "external_imports": [
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Analysis.Calculus.ContDiff.Defs",
+    "Mathlib.Analysis.Calculus.Deriv.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.MeanValue",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.ByContra",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.MetricSpace.Cauchy",
+    "Mathlib.Topology.MetricSpace.Contracting"
+  ]
 }

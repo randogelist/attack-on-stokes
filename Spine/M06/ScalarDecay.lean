@@ -1,4 +1,10 @@
 import Spine.M04.DualGP
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Topology.MetricSpace.Cauchy
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
 
 /-! Scalar comparison and finite-length completion. These are abstract
 Hilbert/metric tools; they do not assert native NSE a priori bounds. -/
@@ -18,8 +24,7 @@ theorem scalarDecay_of_deriv_le (E : ℝ → ℝ) (k : ℝ)
     have hexp : HasDerivAt (fun q : ℝ => Real.exp (k * q))
         (Real.exp (k * t) * k) t := by
       simpa using ((hasDerivAt_id t).const_mul k).exp
-    convert hexp.mul (hE t ht).hasDerivAt using 1 <;> try rfl
-    ring
+    convert hexp.mul (hE t ht).hasDerivAt using 1 <;> ring
   have hanti : AntitoneOn H (Ici (0 : ℝ)) := by
     apply antitoneOn_of_deriv_nonpos (convex_Ici (0 : ℝ))
     · intro t ht

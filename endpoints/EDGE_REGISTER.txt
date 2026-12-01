@@ -132,3 +132,16 @@ CRITICAL ADMISSION AMENDMENT v0.2.0 (retains all M/P/E indices):
 See CRITICAL_ADMISSION.txt for P00C/P01C, P03.2C/P04C, P10C/P12C,
 P20C/P25C, P32C/P33C/P35C and new E suffixes. P00C is now active.
 Native critical and safe graph realizations are separate. No extra Main edge.
+
+CONDITIONAL PACKAGE SOURCE AMENDMENT v0.3.0
+No index or root statement changed. New candidate source:
+ E03.11  finitePacket_of_resolvent_tail (M03, quantitative calibration)
+ E05.04a finiteSpectralMass_floor (M05, calibrated finite measure)
+ E05.06a finiteGram_of_spectralTail (M05 -> M03/M04 -> M06)
+ E02.08  criticalResponse_fixedPoint (M02, actual Banach recovery)
+ E02.09  criticalResponse_targetHit (M02, exact recentered inverse law)
+ E07.07a heatBudgetReadout_targetHit (M07, explicit native readout witness)
+ E07.07b conditionalPackage_GGHAt (M07, alternative per-datum witnesses)
+ E07.06b allContextsConditionalPackage_imply_GGH (pure root aggregation)
+All candidate source, no Lean verification or native closure.
+M03 finite tail calibration and M05 actual measure/coverage remain open.

@@ -1,4 +1,6 @@
 import GGH
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 /-!
 P00C/P01C — abstract critical Stokes-graph and Hilbert-Duhamel contracts.

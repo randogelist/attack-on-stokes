@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   relay:
-    if: github.repository == 'randogelist/attack-on-stokes' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/bridge/B'))
+    if: github.repository == 'randogelist/attack-on-stokes' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/bridge/B')) && (github.event_name == 'workflow_dispatch' || github.ref != 'refs/heads/main' || contains(github.event.head_commit.message, '[netcup-audit]'))
     runs-on: [self-hosted, linux, x64, ggh-netcup-relay]
     timeout-minutes: 60
     steps:
