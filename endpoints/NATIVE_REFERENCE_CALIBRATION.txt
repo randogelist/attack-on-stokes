@@ -119,3 +119,32 @@ stability/density bridge. Native Stokes graph, trace, causality,
 local bilinear bound, finite partition and smooth-reference density
 remain separate obligations. No universal uniform estimate or
 global retraction is inferred.
+
+VI. WR04 result and quantitative native diagonal calibration
+
+Netcup run 46606225197 at 5e649cac572b1bcceb8283f5014ef50253b5a395 passed all
+15 modules and the 44 designated audits. Nine additional finite-cell
+theorems compiled, but are not separately designated axiom-audited.
+See evidence/netcup/46606225197.json. Native calibration remains open.
+
+For I=[s,t], write H=dot H^(n/2-1), Hplus=dot H^(n/2),
+Hminus=dot H^(n/2-2), V=dot H^(n/2-1/2), with the solenoidal,
+mean-zero periodic realization. In the native Stokes graph norm
+  ||h||_X_I^2=||h(s)||_H^2+nu^(-1) integral_I ||h_t+nu A h||_Hminus^2,
+the Stokes energy bound and interpolation yield
+  ||h||_L4(I;V) <= nu^(-1/4) ||h||_X_I.
+If ||B(u,h)||_Hminus <= C_n ||u||_V ||h||_V, the Stokes-coordinate
+cell diagonal has the norm bound
+  ||D_j|| <= 2 C_n nu^(-3/4) ||u||_L4(I_j;V).
+In the cell diagonal response, incoming trace is zero for a forcing-only
+input, and the separate initial-trace diagonal block is zero.
+An orthogonal direct sum yields ||D|| <= max_j ||D_j||.
+For C_n>0, the threshold nu^(3/4)/(4 C_n) for the local L4 norm
+therefore ensures ||D||<=1/2. For C_n=0 the nonlinear operator is zero.
+A finite partition follows from the absolute continuity of the integral
+of ||u||_V^4. These are analytical estimates under the specified
+native hypotheses, not Lean-verified Stokes/PDE declarations.
+Next WR05: construct orthogonal block diagonal, prove exact causal
+prefix advancement, implement the partition bound, and then calibrate
+the genuine Fourier/Stokes graph. No native uniform a priori bound
+for an unbounded normal-flow orbit follows.
