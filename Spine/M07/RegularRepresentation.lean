@@ -13,6 +13,14 @@ near each already regular trajectory. -/
 namespace AttackOnStokes
 noncomputable section
 
+-- Keep the broker's short diagnostic tail focused on elaboration errors.
+-- Only stylistic linters are affected, not kernel or axiom checking.
+set_option linter.unusedSimpArgs false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedSectionVars false
+set_option linter.unusedTactic false
+
+
 variable {A X : Type*}
 variable [AddCommGroup A]
 variable [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
@@ -165,10 +173,7 @@ theorem GGH_REGULAR_REPRESENTATION_SURJ
   let ξ : A := a - trace c.reference
   have hread : trace c.reference + ξ = a := by dsimp [ξ]; abel
   refine ⟨⟨c, ξ, ?_⟩, ?_⟩
-  · change StrictCriticalAdmission c.beta
-      ‖c.response (heat (trace c.reference + ξ) -
-        criticalDuhamelGraph Q c.reference)‖
-    rw [hread]
+  · rw [hread]
     exact hadm
   · exact hread
 
