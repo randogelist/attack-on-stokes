@@ -864,20 +864,84 @@
         "consumer_commit": "5e028db299732960bfa2f97faf020beccb54cea3",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "AngularMaster.QQRHGeometry",
+      "source_path": "AngularMaster/QQRHGeometry.lean",
+      "imports": [
+        "AngularMaster.ZeroGeometry"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a26778626aa48ab3b994173a2a5f02f1fd2653bc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "AngularMaster.ZeroFreeSeed",
+      "source_path": "AngularMaster/ZeroFreeSeed.lean",
+      "imports": [
+        "AngularMaster.ZeroGeometry",
+        "AngularMaster.ThetaKernelExplicitBound"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a26778626aa48ab3b994173a2a5f02f1fd2653bc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.GrowthRigidity",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/GrowthRigidity.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Liouville"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a26778626aa48ab3b994173a2a5f02f1fd2653bc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity",
+      "source_path": "RiemannHypothesis/HadamardProduct/CanonicalProductMultiplicity.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDivisor",
+        "RiemannHypothesis.Xi.CanonicalDivisor"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a26778626aa48ab3b994173a2a5f02f1fd2653bc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth",
+      "source_path": "RiemannHypothesis/Xi/CanonicalQuotientThetaCharacteristicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth",
+        "RiemannHypothesis.Xi.EntireXiLogNormGrowth"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a26778626aa48ab3b994173a2a5f02f1fd2653bc",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
     "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
     "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
     "246c2e3a7ec865399d8e4c252bfb840c48555b72",
-    "5e028db299732960bfa2f97faf020beccb54cea3"
+    "5e028db299732960bfa2f97faf020beccb54cea3",
+    "a26778626aa48ab3b994173a2a5f02f1fd2653bc"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "AngularMaster.QQRHGeometry",
-    "AngularMaster.ZeroFreeSeed",
-    "RiemannHypothesis.ComplexAnalysis.GrowthRigidity",
-    "RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity",
-    "RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth"
+    "AngularMaster.ThetaKernelExplicitBound",
+    "AngularMaster.ZeroGeometry",
+    "RiemannHypothesis.Xi.CanonicalDivisor",
+    "RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth",
+    "RiemannHypothesis.Xi.EntireXiLogNormGrowth"
   ]
 }
