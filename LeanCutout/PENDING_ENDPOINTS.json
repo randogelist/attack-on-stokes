@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "e33eed20b786741b5632e5b39e5ddb3cc410ab64",
+  "snapshot_consumer_commit": "369631e3f0ca72ad99dd82f5ceebac77e208f6b7",
   "signal": "!=!",
   "signal_policy": "!=! applies to copied source with exact text readback and native reference, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. Storage scopes are recorded separately. No proof verification implied.",
   "source_registers": [
@@ -22,8 +22,8 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 888,
-    "new_cutout_source_files_this_round": 40,
+    "cutout_source_files": 916,
+    "new_cutout_source_files_this_round": 28,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
@@ -2171,7 +2171,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean",
         "module": "QuasiFeffermanB.Cutoff",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -2179,7 +2179,7 @@
         "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/Methlib",
@@ -2203,7 +2203,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean",
         "module": "QuasiFeffermanB.EndpointRestart",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -2211,7 +2211,7 @@
         "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/Methlib",
@@ -2270,7 +2270,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean",
         "module": "QuasiFeffermanB.EnergyPhysicalTrace",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -2278,7 +2278,7 @@
         "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/Methlib",
@@ -2337,7 +2337,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean",
         "module": "QuasiFeffermanB.FourierEnergy",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -2345,7 +2345,7 @@
         "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "randogelist/Methlib",
@@ -2439,7 +2439,7 @@
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean",
         "module": "QuasiFeffermanB.TailRegularity",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "readback": {
@@ -2447,7 +2447,7 @@
         "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
         "comparison": "Full retrieved source text equality; no hash computation."
       },
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     },
     {
       "repository": "openai/NavierStokesAndEuler",
