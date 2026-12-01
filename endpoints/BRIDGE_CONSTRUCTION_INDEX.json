@@ -1408,4 +1408,49 @@
     ],
     "scope": "2D critical coverage and scoped AB63 majorant, periodic finite-action global tube, two-active invariant class, d≤4 log survival tail and explicit shear tube. Six additive support indices; 48 canonical targets unchanged."
   }
+,
+  "global_defect_admission_b_tier_derivation": {
+    "bridge": "M4.4f",
+    "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+    "record": "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json",
+    "chapter": "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.md",
+    "supporting_endpoint_indices": [
+      {
+        "index": "M4.2b",
+        "name": "GGH_HOMOGENEOUS_CRITICAL_PRODUCT_NATIVE",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.3b",
+        "name": "GGH_HOMOGENEOUS_ENERGY_SMALL_BALL",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.4e",
+        "name": "GGH_HOMOGENEOUS_ENERGY_GLOBAL_STABILITY",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.4f",
+        "name": "GGH_GLOBAL_REFERENCE_DEFECT_ADMISSION",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.4g",
+        "name": "GGH_FINITE_ACTION_IFF_SMALL_RESTART",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.4h",
+        "name": "GGH_EUCLIDEAN_DLE4_POLYNOMIAL_SURVIVAL_TAIL",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M4.4i",
+        "name": "GGH_FINITE_PREFIX_HEAT_DEFECT_CERTIFICATE_COMPLETE",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      }
+    ],
+    "scope": "Homogeneous finite-energy product/pivot, improved energy small ball and global stability, strict arbitrary-reference defect certificate, finite-action small restart, Euclidean d≤4 tail and complete band-smooth finite-prefix heat certificate. Seven additive indices; 48 canonical construction targets unchanged."
+  }
 }

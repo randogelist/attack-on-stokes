@@ -1,0 +1,325 @@
+{
+  "schema": "GGH_GLOBAL_DEFECT_ADMISSION_B_TIER_V1",
+  "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+  "base_commit": "1e1701af2d0b70a233f6ff9b6f9a19bcc7c38f82",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "locked_bridge": "M4.4f",
+  "supporting_scope": [
+    "M4.2",
+    "M4.3",
+    "M4.4",
+    "M4.5",
+    "M3.1",
+    "CH01"
+  ],
+  "scope": "Unforced finite-energy critical data H^s_sigma, s=d/2−1, d≥2, T^d mean-zero or R^d. Actual finite-horizon inhomogeneous graph and homogeneous seminorm estimates kept distinct. Global GGH readout uses native exact representative adapters.",
+  "statement": "Let R_v=v_t+νAv+B(v,v), Z_v=D⁴ν⁻³∫₀∞||v||_{dot H^α}⁴ and E_v(b)=||b−v(0)||_{dot H^s}²+2ν⁻¹∫₀∞||R_v||_{dot H^(s−1)}². If both integrals finite and (16D²/ν²)E_v(b)exp(216Z_v)<1, the actual unforced solution at b is global with finite homogeneous action. Error w has sup y≤E_v exp(216Z_v), (ν/2)∫z≤same, and ∫||w||_{dot H^α}⁴≤(2/ν)E_v² exp(432Z_v).",
+  "microgoals": [
+    {
+      "id": "M1",
+      "name": "Homogeneous product and actual pivot energy",
+      "proof": "Two-sided dyadic shell estimates, physical convergence and symmetric band weak-energy identity; no pure homogeneous Euclidean onto-space assumption.",
+      "status": "DERIVED_NOT_FORMALIZED"
+    },
+    {
+      "id": "M2",
+      "name": "Strict reference defect and global continuation",
+      "proof": "Critical difference energy, stopped barrier, integrating factor, ordinary L² energy and finite-action continuation. Exact reference and zero-reference energy improvements.",
+      "status": "DERIVED_NOT_FORMALIZED"
+    },
+    {
+      "id": "M3",
+      "name": "Small restart, Euclidean tail and finite-prefix completeness",
+      "proof": "Strong heat stability and tail forcing, finite energy averaged critical norm for d≤4, mixed-norm Stokes approximation and explicit heat tail budgets.",
+      "status": "DERIVED_NOT_FORMALIZED"
+    }
+  ],
+  "new_supporting_endpoints": [
+    {
+      "index": "M4.2b",
+      "name": "GGH_HOMOGENEOUS_CRITICAL_PRODUCT_NATIVE",
+      "scope": "d≥2, T^d mean zero or R^d, finite-energy actual fields; s=d/2−1, α=s+1/2.",
+      "statement": "There is D_d>0 with ||B_sym(f,g)||_{dot H^(s−1)}≤D_d||f||_{dot H^α}||g||_{dot H^α} for actual solenoidal f,g∈H^α, where divergence form and Leray kill the periodic zero mode. Establish homogeneous energy pairing on actual finite-horizon inhomogeneous graph trajectories whose derivatives belong to L² dot H^(s−1), by two-sided Fourier bands.",
+      "distinct": "Extends M4.2's inhomogeneous and periodic homogeneous estimates to finite-energy Euclidean trajectories, including the negative forcing order at d=2, without asserting an onto pure homogeneous Euclidean Stokes graph.",
+      "gate": "Actual dyadic shell bounds including arbitrarily low Euclidean frequencies, physical product limit and AC pivot identity; no assumption of L² controlled by homogeneous norm on R^d.",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+    },
+    {
+      "index": "M4.3b",
+      "name": "GGH_HOMOGENEOUS_ENERGY_SMALL_BALL",
+      "scope": "d≥2, either domain; a∈H^s_sigma (mean zero on torus).",
+      "statement": "If D||a||_{dot H^s}<ν, then the native solution exists globally and has finite homogeneous critical action A∞≤||a||_{dot H^s}⁴/[2(ν−D||a||_{dot H^s})]. The homogeneous critical norm is nonincreasing.",
+      "distinct": "Strict energy radius ν/D versus ν/(4D) from the previous zero-reference contraction with the same D; not a comparison to the independently frozen CH01 C_NL.",
+      "gate": "Use stopped critical-energy inequality and actual inhomogeneous continuation via ordinary L² energy; strict inequality, no endpoint equality claim.",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+    },
+    {
+      "index": "M4.4e",
+      "name": "GGH_HOMOGENEOUS_ENERGY_GLOBAL_STABILITY",
+      "scope": "d≥2, T^d or R^d finite-energy critical datum; known global finite-homogeneous-action solution u.",
+      "statement": "Write Z∞=D⁴ν⁻³∫||u||_{dot H^α}⁴. If ||b−a||_{dot H^s}<ν/(4D)e^(−108 Z∞), then b has a global native solution v of finite homogeneous action; w=v−u satisfies sup_t||w(t)||_{dot H^s}²≤e^(216Z∞)||b−a||² and ν∫||w||_{dot H^(s+1)}²≤e^(216Z∞)||b−a||². Thus the finite-action global domain is relatively open in the homogeneous norm on finite-energy data.",
+      "distinct": "Extends M4.4a to R^d with no horizon-expanding low-frequency factor; periodic sufficient radius larger by 16 exp(110Z∞) for matching D. Difference energy proof rather than inverse norm.",
+      "gate": "No finite-energy conclusion for arbitrary infinite-energy homogeneous distributions; no claim that every global trajectory in d≥5 has finite action.",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+    },
+    {
+      "index": "M4.4f",
+      "name": "GGH_GLOBAL_REFERENCE_DEFECT_ADMISSION",
+      "scope": "d≥2, either domain; reference v belongs to actual compatible inhomogeneous X_T^s on every finite horizon; b∈H^s_sigma.",
+      "statement": "Let R_v=v_t+νAv+B(v,v), Z_v=D⁴ν⁻³∫₀∞||v||_{dot H^α}⁴ and E_v(b)=||b−v(0)||_{dot H^s}²+2ν⁻¹∫₀∞||R_v||_{dot H^(s−1)}². If both integrals finite and (16D²/ν²)E_v(b)exp(216Z_v)<1, the actual unforced solution at b is global with finite homogeneous action. Error w has sup y≤E_v exp(216Z_v), (ν/2)∫z≤same, and ∫||w||_{dot H^α}⁴≤(2/ν)E_v² exp(432Z_v).",
+      "distinct": "Ordinary unmodified NSE stability about arbitrary approximate global reference with finite signed projected defect. Unlike P03.2C/M10.6, no modified cutoff evolution or closed-budget premise; unlike M5.2b, no response chart or inverse norm needed.",
+      "gate": "Reference is an actual compatible path with exact trace and residual, not assumed ordinary NSE solution. Strict budget only; no replacement of the frozen modified-flow closed budget.",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+    },
+    {
+      "index": "M4.4g",
+      "name": "GGH_FINITE_ACTION_IFF_SMALL_RESTART",
+      "scope": "d≥2, either domain; finite-energy critical datum a.",
+      "statement": "Global finite homogeneous critical action is equivalent to existence of an actual finite native regular prefix with endpoint c satisfying D||c||_{dot H^s}<ν. Every finite-action global solution has ||u(t)||_{dot H^s}→0. Therefore the finite-action global domain is the union of open finite-horizon small-restart domains, and is their increasing union when allowing restart at any time ≤ each horizon.",
+      "distinct": "All-dimensional actual heat-tail decay and exact eventual-smallness characterization, not the previous d≤4 energy cutoff or only a sufficient restart implication.",
+      "gate": "Use actual linear difference to free heat, forcing L² dot norm and strong heat stability; Euclidean low frequency not controlled by Poincare. No uniform restart time for arbitrary data.",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+    },
+    {
+      "index": "M4.4h",
+      "name": "GGH_EUCLIDEAN_DLE4_POLYNOMIAL_SURVIVAL_TAIL",
+      "scope": "R^d, d=3,4 (d=2 already separately covered), s=d/2−1.",
+      "statement": "If an actual regular prefix at a survives to T > (2ν)^−1 (D²||a||₂²/ν²)^(1/s), then a has a compatible global finite-action solution. Hence on R^d for d=2,3,4, global graph regularity iff finite total homogeneous critical action, and the global regular domain is relatively open in homogeneous critical norm on finite-energy data.",
+      "distinct": "Euclidean energy-based prefix-to-tail criterion without a spectral gap. Separate from QFB and previous periodic logarithmic threshold; constants use D, not a literature-optimal cutoff.",
+      "gate": "Survival is a premise. No weak-solution restart across a missing prefix, no extrapolation to s>1.",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+    },
+    {
+      "index": "M4.4i",
+      "name": "GGH_FINITE_PREFIX_HEAT_DEFECT_CERTIFICATE_COMPLETE",
+      "scope": "d≥2, either domain, finite-energy critical datum b; smooth-in-time symmetric frequency-band reference v on [0,τ], with arbitrary trace mismatch; heat continuation after τ.",
+      "statement": "Let c=v(τ), Apre=∫₀^τ||v||_{dot H^α}⁴, Rpre²=∫₀^τ||v_t+νAv+B(v,v)||_{dot H^(s−1)}², Bpre=Apre+||c||_{dot H^s}⁴/(2ν), Epre=||b−v(0)||²+2ν⁻¹Rpre²+D²ν⁻²||c||_{dot H^s}⁴. Then b has a global finite-action trajectory iff there exists such a finite reference prefix with (16D²/ν²) Epre exp(216D⁴ν⁻³ Bpre)<1. Prefix may be restricted to finitely many Fourier modes on the torus, or symmetric bounded annuli away from zero with smooth time forcing on R^d.",
+      "distinct": "Exact certificate completeness for the finite-action domain using only finite-prefix quantities and explicit heat-tail bounds; stronger than a generic sufficient residual condition and no required exact nonlinear prefix for sufficiency.",
+      "gate": "Necessity uses a known finite-action solution, heat stability, and simultaneous inhomogeneous/homogeneous approximation of actual trace and Stokes forcing; prove actual strong endpoint convergence. Euclidean bounded frequency projection is not finite rank. No decision procedure or arbitrary-data coverage.",
+      "classification": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN"
+    }
+  ],
+  "construction_counts": {
+    "total": 48,
+    "required": 45,
+    "optional": 3,
+    "previous_supporting_indices": 16,
+    "new_supporting_indices": 7,
+    "cumulative_supporting_indices_since_M5": 23
+  },
+  "index_policy": "Seven additive supporting subindices; no canonical M, AB, CH01 or E/R renumbering. Preserve existing P03.2C/M10.6 closed modified-flow budget as distinct.",
+  "source_records": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Fourier/LpSpace.lean",
+      "headers": [
+        {
+          "name": "fourierTransformₗᵢ",
+          "line": 50
+        },
+        {
+          "name": "norm_fourier_eq",
+          "line": 89
+        },
+        {
+          "name": "fourier_toTemperedDistribution_eq",
+          "line": 120
+        }
+      ],
+      "scope": "Euclidean Plancherel and distribution identification; homogeneous weighted estimates are new derivations.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Fourier/Convolution.lean",
+      "headers": [
+        {
+          "name": "fourier_bilin_convolution_eq_integral",
+          "line": 55
+        },
+        {
+          "name": "fourier_bilin_convolution_eq",
+          "line": 87
+        },
+        {
+          "name": "fourier_convolution",
+          "line": 160
+        }
+      ],
+      "scope": "Fourier product/convolution calibration with actual source hypotheses; two-sided homogeneous dyadic estimates remain to formalize.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "headers": [
+        {
+          "name": "UnitAddTorus.orthonormal_mFourier",
+          "line": 226
+        },
+        {
+          "name": "UnitAddTorus.hasSum_sq_mFourierCoeff",
+          "line": 301
+        }
+      ],
+      "scope": "Periodic Parseval and nonzero-frequency weighted estimates.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+      "headers": [
+        {
+          "name": "tendsto_integral_of_dominated_convergence",
+          "line": 57
+        },
+        {
+          "name": "tendsto_integral_filter_of_dominated_convergence",
+          "line": 67
+        }
+      ],
+      "scope": "Homogeneous band convergence, heat strong stability and mixed weighted approximation.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean",
+      "headers": [
+        {
+          "name": "AbsolutelyContinuousOnInterval.integral_deriv_eq_sub",
+          "line": 225
+        },
+        {
+          "name": "AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub",
+          "line": 245
+        }
+      ],
+      "scope": "Scalar AC pivot budget and integrating factor after native energy identity.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Function/SimpleFuncDenseLp.lean",
+      "headers": [
+        {
+          "name": "MeasureTheory.Lp.simpleFunc.denseRange",
+          "line": 671
+        }
+      ],
+      "scope": "Finite-time smooth forcing approximation from simple functions; prove simultaneous mixed-norm convergence on bounded annuli.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Calculus/BumpFunction/SmoothApprox.lean",
+      "headers": [
+        {
+          "name": "UniformContinuous.exists_contDiff_dist_le",
+          "line": 48
+        },
+        {
+          "name": "ContinuousMap.dense_setOfPred_contDiff",
+          "line": 55
+        }
+      ],
+      "scope": "Temporal smoothing support; not alone an L² density theorem.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+      "headers": [
+        {
+          "name": "SingularClosure.finite_weighted_fourier_interpolation",
+          "line": 33
+        },
+        {
+          "name": "SingularClosure.criticalEnergy_interpolation",
+          "line": 87
+        }
+      ],
+      "scope": "Finite Fourier interpolation pattern in periodic dimension three; not generic homogeneous norm theorem.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean",
+      "headers": [
+        {
+          "name": "SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_IDENTITY",
+          "line": 216
+        }
+      ],
+      "scope": "Periodic physical energy model; arbitrary-dimensional integration-by-parts adapter remains.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatSemigroup.lean",
+      "headers": [
+        {
+          "name": "heatValue",
+          "line": 39
+        },
+        {
+          "name": "heatL2_fourier_ae",
+          "line": 100
+        },
+        {
+          "name": "heatL2_continuous",
+          "line": 221
+        }
+      ],
+      "scope": "Concrete Euclidean R3 heat support, generic dimension and homogeneous action estimate separate.",
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+    }
+  ],
+  "local_support": [
+    {
+      "name": "AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+      "path": "Spine/M06/ScalarDecay.lean",
+      "line": 234,
+      "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "run_id": 46620944769,
+      "evidence": "MODULE_COMPILE_PASS_ONLY; prior smooth scalar energy budget, not the new native homogeneous variable-coefficient identity"
+    },
+    {
+      "name": "AttackOnStokes.criticalResponse_fixedPoint",
+      "path": "Spine/M02/CriticalFixedPoint.lean",
+      "line": 15,
+      "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "run_id": 46620944769,
+      "evidence": "DESIGNATED_AXIOM_AUDIT_WORK_PASS; previous strict abstract contraction, not the new energy radius"
+    }
+  ],
+  "prior_records": [
+    "endpoints/WR05C_PERIODIC_NATIVE_INDEX.json",
+    "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json",
+    "endpoints/M4_2_NATIVE_RESPONSE_B_TIER.json",
+    "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json",
+    "endpoints/M6_ACTION_FRONTIER_B_TIER.json",
+    "endpoints/SCOPED_GLOBAL_COVERAGE_B_TIER.json",
+    "endpoints/CRITICAL_ADMISSION.txt (P03.2C/P04C)",
+    "endpoints/FORCED_FRONTIER.txt (M10.6)"
+  ],
+  "limits": [
+    "No new classical literature novelty claimed. Results derived using standard critical energy methods within GGH architecture.",
+    "The inhomogeneous native local existence, exact trace, energy equality, homogeneous Fourier/pivot and continuation adapters remain formal obligations.",
+    "No proof of arbitrary-data coverage in d≥3, AB63, existence of a frontier, or global-action equivalence in d≥5 without additional hypotheses.",
+    "No pure homogeneous Euclidean graph surjectivity or infinite-energy conclusion, no comparison of D with CH01 C_NL, no replacement of frozen safe metric or prior closed modified-flow budget.",
+    "No Lean/Lake/kernel run, hashing, provider adoption, evidence promotion or final certification."
+  ],
+  "new_verified_endpoints": 0
+}

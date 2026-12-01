@@ -134,3 +134,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Scoped global coverage and stability — B-Tier derivation
 
 [Reviewed mathematical derivation](SCOPED_GLOBAL_COVERAGE_B_TIER.md) · [Machine-readable supporting endpoint register](SCOPED_GLOBAL_COVERAGE_B_TIER.json). Six additive indices M4.3a, EH05a, M4.4a–d; 48 canonical targets and all historical evidence preserved. The all-dimensional coverage conjecture remains open.
+
+## Global perturbative admission and finite-prefix certificate — B-Tier
+
+[Reviewed mathematical derivation](GLOBAL_DEFECT_ADMISSION_B_TIER.md) · [Machine-readable supporting endpoint register](GLOBAL_DEFECT_ADMISSION_B_TIER.json). Seven additive indices M4.2b, M4.3b, M4.4e–i; 48 canonical targets, original CH01/modified-flow budget and all evidence preserved. No new Lean verification.
