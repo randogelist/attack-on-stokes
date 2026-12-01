@@ -1,4 +1,4 @@
-# Current extraction status — after Batch 51
+# Current extraction status — after Batch 52
 
 **Static source work only.** `!=!` means an exact source is available through a readback-matched direct copy or an exact pinned Git submodule with upstream source readback and a registered native path. It is not a Lean compilation or theorem proof.
 
@@ -11,31 +11,31 @@
 | Copied files with transitive closure still open | 144 |
 | Exact pinned full-source snapshots | 13 |
 | Batch 49 OpenAI dependency sources completed | 10 |
-| H12 E02 source records completed | 15/46 |
-| H12 E02 source records remaining | 31 |
-| Exact submodule paths still awaiting per-source readback across E02–E05 | 63 |
+| H12 E02 source records completed | 22/46 |
+| H12 E02 source records remaining | 24 |
+| Exact submodule paths still awaiting per-source readback across E02–E05 | 56 |
 | Unresolved endpoint source records | 2 |
 | New Lean verification | 0 |
 
 ## Completed — E01 OpenAI forced singularity sources
 
-`!=!` The exact `openai/NavierStokesAndEuler` source tree is pinned at `f9e8bc5b38b6e212696e8a30e3e91517af887bbd` through [`NavierStokesAndEulerFull`](NavierStokesAndEulerFull). Its ten immediate E01 dependencies have exact upstream source readback and registered native paths. See [`EXTERNAL_SOURCE_SNAPSHOTS.json`](EXTERNAL_SOURCE_SNAPSHOTS.json).
+`!=!` The exact `openai/NavierStokesAndEuler` source tree is pinned at `f9e8bc5b38b6e212696e8a30e3e91517af887bbd` through [`NavierStokesAndEulerFull`](NavierStokesAndEulerFull). Its ten immediate E01 dependencies have exact upstream source readback and registered native paths.
 
 ## Active — E02 H12 / SingularClosure
 
-`!=!` Batches 50–51 registered 15 exact sources at the `572fd9e…` Methboke snapshot. Batch 51 adds the high-order estimate, coordinate-average orthogonality, physical enstrophy, canonical Sobolev RHS, Sobolev operators, infinite scalar product and Sobolev pressure modules.
+`!=!` Batches 50–52 registered **22 exact sources** at the `572fd9e…` Methboke snapshot. Batch 52 adds the compact-limit equation, coefficient compactness, invariant finite Fourier state, positive-time energy/seed, Sobolev coefficient calculus and countable compact extraction.
 
-Progress: **15/46 read back; 31 remain.** See [`H12_SUBMODULE_READBACKS.md`](H12_SUBMODULE_READBACKS.md).
+Progress: **22/46 read back; 24 remain.** See [`H12_SUBMODULE_READBACKS.md`](H12_SUBMODULE_READBACKS.md).
 
 The next source-readback cluster is:
 
-1. `CriticalLimitEquation`.
-2. `GalerkinCoefficientCompactness`.
-3. `GalerkinInvariant`.
-4. `CriticalPositiveTimeEnergy`.
-5. `CriticalPositiveTimeSeed`.
-6. `SobolevCoefficientCalculus`.
-7. `CountableCompactExtraction`.
+1. `CriticalLimitUniform`.
+2. `CriticalQuantitative`.
+3. `CriticalSmoothParseval`.
+4. `CriticalTrace`.
+5. `CriticalTraceFourier`.
+6. `CriticalTraceTail`.
+7. `SobolevTimeL2Compactness`.
 
 The historical blocker counts overlap; source-readback progress must not be interpreted as an additive theorem-closure count.
 
@@ -43,7 +43,7 @@ The historical blocker counts overlap; source-readback progress must not be inte
 
 | Lane | Records | Condition |
 | --- | ---: | --- |
-| E02 — H12 / SingularClosure | 31 remaining | Exact `572fd9e` gitlink paths present |
+| E02 — H12 / SingularClosure | 24 remaining | Exact `572fd9e` gitlink paths present |
 | E03 — FDSN-R3 historical | 7 | Exact `572fd9e` gitlink paths present |
 | E04 — FDSN historical | 9 | Exact `87ab6b4` gitlink paths present |
 | E05 — FDSN / Ehrenfest primary | 16 | Exact `fb78468` gitlink paths present |
@@ -53,4 +53,4 @@ C1 `equivalence_iff_obstruction_transfer` and C2 `Emperor.ANALYTICAL_EMPORER_IDE
 
 No theorem statement, evidence classification, active Spine build, provider pin or Netcup request changed. No Lean, Lake, kernel audit or new hash computation was performed.
 
-[Current JSON status](CURRENT_EXTRACTION.json) · [H12 readback register](H12_SUBMODULE_READBACKS.json) · [External snapshot register](EXTERNAL_SOURCE_SNAPSHOTS.json) · [Copied-source manifest](MANIFEST.json)
+[Current JSON status](CURRENT_EXTRACTION.json) · [H12 aggregate index](H12_SUBMODULE_READBACK_INDEX.json) · [External snapshot register](EXTERNAL_SOURCE_SNAPSHOTS.json) · [Copied-source manifest](MANIFEST.json)

@@ -1,0 +1,39 @@
+{
+  "schema": "GGH_H12_SUBMODULE_READBACK_INDEX_V1",
+  "classification": "PINNED_SOURCE_READBACK_INDEX_NOT_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "repository": "randogelist/Methboke",
+  "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+  "source_root": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "lane": "E02",
+    "total_source_records": 46,
+    "readback_complete": 22,
+    "readback_remaining": 24,
+    "batch_count": 3,
+    "new_lean_verified": 0
+  },
+  "batch_registers": [
+    {
+      "batches": [50, 51],
+      "source_record_count": 15,
+      "record": "LeanCutout/H12_SUBMODULE_READBACKS.json",
+      "latest_registration_commit": "b6ef148e0dc8bfc0d845ba8b46df6f96f8696da7"
+    },
+    {
+      "batches": [52],
+      "source_record_count": 7,
+      "record": "LeanCutout/H12_SUBMODULE_READBACKS_BATCH52.json",
+      "registration_commit": null
+    }
+  ],
+  "status": "IN_PROGRESS_EXACT_SUBMODULE_SOURCE_READBACK",
+  "verification": "NOT_RUN",
+  "limits": [
+    "Readback is source availability, not import closure or Lean verification.",
+    "No cross-revision source equivalence is inferred.",
+    "No local Lean, Lake, kernel audit or hash computation was performed."
+  ]
+}
