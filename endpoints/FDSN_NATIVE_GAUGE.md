@@ -1,10 +1,8 @@
 # Native FDSN gauged extension
 
-**Status:** B-Tier native source route. The seven-module construction chain is directly copied at the exact pinned revision; its twelve immediate support modules are now source-available. No Lean compilation or theorem-level audit is claimed.
+**Status:** B-Tier native source route. The seven-module construction chain and its first two support layers are source-available at the exact pinned revision. No Lean compilation or theorem-level audit is claimed.
 
 ## Primary action
-
-For a forced NSE trajectory \((U,p,F)\) and a smooth solenoidal correction \(h\), use
 
 \[
 \boxed{
@@ -34,27 +32,14 @@ It is an exact pressure-fixed action on the forced equation graph. It changes th
 ## Source status
 
 ```text
-construction chain       7/7 direct copies       !=!
-immediate support       12/12 source available  !=!
-  direct support         4/12
-  pinned submodule       8/12
-deeper support          18 unique imports        OPEN
+construction chain       7/7   direct copies       !=!
+immediate support       12/12  source available   !=!
+deeper support          18/18  source available   !=!
+next unique frontier    24 modules                OPEN
 Lean verification                                 0
 ```
 
-The direct construction chain is:
-
-```text
-ResidualForce
-  → ResidualLocality
-  → ResidualAdmission
-  → JointResidual
-  → LocalizedResidual
-  → FamilyRealization
-  → Main
-```
-
-Batch 65 directly adds `CrossTransport`, `LocalDifferential`, `PhysicalEnstrophyEvolution`, and `TimeBump`. Eight larger support modules remain exact active references in `LeanCutout/MethbokeFull/Material`, with full upstream readback and no historical-revision substitution.
+Across the native route, 17 files are now direct exact-revision copies: seven chain modules, four immediate-support modules, and six deeper-support modules. Twenty remaining support files in the two registered layers use exact active references inside `LeanCutout/MethbokeFull/Material`.
 
 ## Seed policy
 
@@ -76,4 +61,4 @@ The external seed is not the definition or extraction root of FDSN. The gauge co
 
 The current Lean source is native to periodic three-dimensional operators and contracts. The algebraic formula is dimension-generic, but an all-dimensional Lean theorem still requires matching \(n\)-dimensional operator, function-space, smoothness, divergence, pressure, and support adapters. No forced result is an unforced counterexample.
 
-[Machine register](FDSN_NATIVE_GAUGE.json) · [Immediate support register](../LeanCutout/FDSN_NATIVE_GAUGE_SUPPORT.md) · [Direct-chain receipt](../LeanCutout/FDSN_NATIVE_GAUGE_CUTOUTS.md) · [Forced chapter](../docs/FORCED.md)
+[Machine register](FDSN_NATIVE_GAUGE.json) · [Deeper support](../LeanCutout/FDSN_NATIVE_GAUGE_DEEP_SUPPORT.md) · [Immediate support](../LeanCutout/FDSN_NATIVE_GAUGE_SUPPORT.md) · [Direct chain](../LeanCutout/FDSN_NATIVE_GAUGE_CUTOUTS.md)

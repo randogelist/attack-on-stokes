@@ -1,0 +1,263 @@
+{
+  "schema": "FDSN_NATIVE_GAUGE_DEEP_SUPPORT_V1",
+  "classification": "STATIC_EXACT_SOURCE_AVAILABILITY_NOT_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "batch": 66,
+  "label": "Native FDSN gauge deeper support availability",
+  "consumer_input_commit": "b272ee0724307ed6ad862f7958cbb37e0d37e707",
+  "source_repository": "randogelist/Methboke",
+  "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+  "submodule_path": "LeanCutout/MethbokeFull",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "deeper_support_records": 18,
+    "direct_exact_revision_copies": 6,
+    "exact_pinned_submodule_sources": 12,
+    "exact_source_readback_records": 18,
+    "next_unique_non_mathlib_import_frontier": 24,
+    "new_lean_verified": 0
+  },
+  "cutout_signal": "!=!",
+  "signal_policy": "Direct source path with exact upstream Git blob identity, or exact pinned submodule source with exact revision, path, blob identity and upstream source readback. No proof verification implied.",
+  "direct_records": [
+    {
+      "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
+      "source_blob": "d3944d71cc66752b4a7ff8901e41c171818b36c3",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.CoefficientError",
+        "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+        "SingularClosure.CriticalGalerkin"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "SingularClosure.Contracts",
+      "source_path": "Material/_vendor/SingularClosure/Contracts.lean",
+      "source_blob": "7d64a61a47bedb2bd7a2801641c5959178837f04",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean",
+      "imports": ["Mathlib"],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+      "source_path": "Material/MethbokeAddon/WeakFouriermanB/PhysicalNonlinear.lean",
+      "source_blob": "1b3ecaf2897c9a22610d4d328e08337e5402528a",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/PhysicalNonlinear.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.HomogeneousBudget",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.EnstrophyAbsorption"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+      "source_path": "Material/MethbokeAddon/WeakFouriermanB/InitialFrontAdmission.lean",
+      "source_blob": "3781bb2d75d55564de8ff01874862e4409cff497",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/InitialFrontAdmission.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+        "MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin",
+        "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification",
+        "Mathlib.Topology.Instances.ENNReal.Lemmas"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "SingularClosure.LerayL2Contraction",
+      "source_path": "Material/_vendor/SingularClosure/LerayL2Contraction.lean",
+      "source_blob": "bd8772077bbc762e93919ca02097c05491604bf8",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/LerayL2Contraction.lean",
+      "imports": [
+        "SingularClosure.LerayPressure",
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.FiniteParseval"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "SingularClosure.SmoothDatumSobolev",
+      "source_path": "Material/_vendor/SingularClosure/SmoothDatumSobolev.lean",
+      "source_blob": "c8e9c99280050ab80558cc2d05c491f5f9e400b9",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothDatumSobolev.lean",
+      "imports": [
+        "SingularClosure.FourierDecay",
+        "SingularClosure.LatticeSobolevSummability"
+      ],
+      "verification": "NOT_RUN"
+    }
+  ],
+  "submodule_records": [
+    {
+      "module": "MethbokeAddon.FeffermanFamily.LocalBlowup",
+      "source_path": "Material/MethbokeAddon/FeffermanFamily/LocalBlowup.lean",
+      "source_blob": "90eb25ff6e1b05dae2d27c11a62a5302e8b3a42d",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FeffermanFamily/LocalBlowup.lean",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Basic",
+        "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+        "Mathlib.Topology.Sequences",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "import_status": "SUBMODULE_SOURCE_STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FiniteCorrection",
+      "source_path": "Material/MethbokeAddon/FDSN/FiniteCorrection.lean",
+      "source_blob": "1abe0d41f6ab12a3913ab6f8a9e34247978baa2c",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/FiniteCorrection.lean",
+      "imports": ["MethbokeAddon.FDSN.PhysicalPair"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.CoefficientSmooth",
+      "source_path": "Material/MethbokeAddon/FDSN/CoefficientSmooth.lean",
+      "source_blob": "f137d0f86547404c34a497d781b424a3e76a66a3",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/CoefficientSmooth.lean",
+      "imports": [
+        "MethbokeAddon.FDSN.Contracts",
+        "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedCoefficient",
+      "source_path": "Material/MethbokeAddon/FDSN/LocalizedCoefficient.lean",
+      "source_blob": "e8be7453f4655f05c31ce95b3270bac514ab7f1a",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/LocalizedCoefficient.lean",
+      "imports": ["MethbokeAddon.FDSN.TimePhase", "Mathlib.Analysis.Normed.Group.Bounded"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.Contracts",
+      "source_path": "Material/MethbokeAddon/FDSN/Contracts.lean",
+      "source_blob": "d7f9d371510081a973967866114b8e157b80ba29",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/Contracts.lean",
+      "imports": ["MethbokeAddon.FeffermanFamily.FamilyContracts"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.SmoothSmallness",
+      "source_path": "Material/MethbokeAddon/FDSN/SmoothSmallness.lean",
+      "source_blob": "218d308ad3098ce3c3c29a0999018e4566db1394",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/SmoothSmallness.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Comp",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Normed.Group.Bounded",
+        "Mathlib.Tactic.Choose"
+      ],
+      "import_status": "SUBMODULE_SOURCE_STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ForcedFourierEvolution",
+      "source_path": "Material/MethbokeAddon/FDSN/ForcedFourierEvolution.lean",
+      "source_blob": "428c121cf4e23726eb4795d46458748e16d8d159",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/ForcedFourierEvolution.lean",
+      "imports": [
+        "MethbokeAddon.FDSN.Contracts",
+        "MethbokeAddon.FDSN.PhysicalPair",
+        "MethbokeAddon.FDSN.TriadCancellation",
+        "MethbokeAddon.FDSN.ModalEnergy",
+        "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+        "MethbokeAddon.EhrenfestObstruction.PressureFourier",
+        "SingularClosure.SmoothFourierLaplacian",
+        "SingularClosure.FourierSobolevOperators",
+        "Mathlib.Tactic.LinearCombination"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ModeEnvelope",
+      "source_path": "Material/MethbokeAddon/FDSN/ModeEnvelope.lean",
+      "source_blob": "5d097e6723a8cc8b568aa60dc507cd4226d848ac",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/ModeEnvelope.lean",
+      "imports": [
+        "MethbokeAddon.FDSN.ModalEnergy",
+        "SingularClosure.LerayL2Contraction",
+        "SingularClosure.SmoothDatumSobolev",
+        "Mathlib.Analysis.ODE.Gronwall"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.UniformForceDecay",
+      "source_path": "Material/MethbokeAddon/FDSN/UniformForceDecay.lean",
+      "source_blob": "b35070e7c268329c7e420c3bb6e82b7ba4c47b69",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/UniformForceDecay.lean",
+      "imports": [
+        "MethbokeAddon.FDSN.Contracts",
+        "SingularClosure.SmoothDatumSobolev",
+        "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.PointwiseEnvelope",
+      "source_path": "Material/MethbokeAddon/FDSN/PointwiseEnvelope.lean",
+      "source_blob": "408cd5748bf6d8ba46c44a5af535a29b44685d00",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/PointwiseEnvelope.lean",
+      "imports": ["MethbokeAddon.FDSN.PhysicalPair", "MethbokeAddon.FDSN.Contracts"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.PairForceUniqueness",
+      "source_path": "Material/MethbokeAddon/FDSN/PairForceUniqueness.lean",
+      "source_blob": "2ca52354f011e0be75cccde343fd62701fc4228f",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/PairForceUniqueness.lean",
+      "imports": ["MethbokeAddon.FDSN.PairTransport", "MethbokeAddon.FDSN.ForcedFourierEvolution"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FourierTranslation",
+      "source_path": "Material/MethbokeAddon/FDSN/FourierTranslation.lean",
+      "source_blob": "fb6c925194cb7b9e5c4a4b4e79480776be77c875",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/FourierTranslation.lean",
+      "imports": ["MethbokeAddon.FDSN.CharacterTriad", "MethbokeAddon.WeakFouriermanB.PhysicalFourier"],
+      "verification": "NOT_RUN"
+    }
+  ],
+  "next_frontier": [
+    "MethbokeAddon.EhrenfestObstruction.CoefficientError",
+    "SingularClosure.CriticalGalerkin",
+    "MethbokeAddon.WeakFouriermanB.HomogeneousBudget",
+    "SingularClosure.PeriodicFourierInjective",
+    "SingularClosure.EnstrophyAbsorption",
+    "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+    "MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin",
+    "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification",
+    "MethbokeAddon.FDSN.PhysicalPair",
+    "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+    "MethbokeAddon.FDSN.TimePhase",
+    "SingularClosure.LerayPressure",
+    "SingularClosure.GalerkinReality",
+    "SingularClosure.FiniteParseval",
+    "SingularClosure.FourierDecay",
+    "SingularClosure.LatticeSobolevSummability",
+    "MethbokeAddon.FDSN.TriadCancellation",
+    "MethbokeAddon.FDSN.ModalEnergy",
+    "MethbokeAddon.EhrenfestObstruction.PressureFourier",
+    "SingularClosure.SmoothFourierLaplacian",
+    "SingularClosure.FourierSobolevOperators",
+    "MethbokeAddon.FDSN.PairTransport",
+    "MethbokeAddon.FDSN.CharacterTriad",
+    "MethbokeAddon.WeakFouriermanB.PhysicalFourier"
+  ],
+  "readback": {
+    "status": "EIGHTEEN_OF_EIGHTEEN_EXACT_PIN_SOURCE_AVAILABLE",
+    "direct_blob_policy": "Six exact upstream Git blob identities were already resident in the consumer object database and are now placed at exact-revision native paths.",
+    "submodule_policy": "Twelve sources use the exact fb78468 gitlink and upstream source readback; no historical-revision substitution."
+  },
+  "limits": [
+    "Deeper source availability is not transitive closure.",
+    "The 24-module next frontier remains open.",
+    "No Lean, Lake or kernel audit was run.",
+    "No cross-revision alias or proof evidence promotion is asserted."
+  ]
+}
