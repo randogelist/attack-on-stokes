@@ -370,7 +370,7 @@ The existing constructive and obstructive conjectures M7/M8 now have a common pr
 
 ## Native Lean cutout
 
-The [LeanCutout source workspace](LeanCutout/README.md) stores actual indexed Lean modules at revision-isolated native paths. Batches 1–3 extract all 30 original periodic Ehrenfest modules and five indexed physical support modules (35 source files); matching working references now use the native copies, while exact source provenance and historical evidence are preserved in the [manifest](LeanCutout/MANIFEST.json). Missing imports and verification remain separate gates. The active build and Netcup request are unchanged.
+The [LeanCutout source workspace](LeanCutout/README.md) stores actual indexed Lean modules at revision-isolated native paths. Batches 1–5 extract all 30 original periodic Ehrenfest modules and 26 support modules (56 source files); matching working references and direct import links use the native copies, while exact source provenance and historical evidence are preserved in the [manifest](LeanCutout/MANIFEST.json). The [dependency-first root import plan](LeanCutout/EHRENFEST_T3_IMPORT_PLAN.json) tracks 51 of 248 root-closure modules extracted, with 197 remaining. Missing imports and verification remain separate gates. The active build and Netcup request are unchanged.
 
 ---
 

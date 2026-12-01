@@ -42,7 +42,38 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.Calculus.FDeriv.Mul",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Ring",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -68,7 +99,33 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Data.Real.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Algebra.Order.GroupWithZero.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -93,7 +150,28 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -118,7 +196,36 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.StoppedScalar",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Topology.Order.IntermediateValue",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -146,7 +253,43 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.Calculus.MeanValue",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.ODE.Gronwall",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Positivity",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Ring",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -179,7 +322,44 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.CanonicalGalerkin",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CanonicalGalerkin.lean",
+            "module": "SingularClosure.CanonicalGalerkin",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.EnstrophyInequality",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyInequality.lean",
+            "module": "SingularClosure.EnstrophyInequality",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -212,7 +392,36 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Inv",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -246,7 +455,57 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.StoppedScalar",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.StoppedScalar",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -287,7 +546,41 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Topology.Order.Compact",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Order.Filter.AtTopBot.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -320,7 +613,44 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.CanonicalBarrier",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -377,7 +707,62 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalErrorInequality.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorSlabBound.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.SpecificLimits.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -435,7 +820,57 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.CanonicalBarrier",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CanonicalBarrier",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -491,7 +926,31 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.Root",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -518,7 +977,31 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoefficientError.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.CoefficientError",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.EnstrophyAbsorption",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyAbsorption.lean",
+            "module": "SingularClosure.EnstrophyAbsorption",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -555,7 +1038,31 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -602,7 +1109,57 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.GalerkinInvariant",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinInvariant.lean",
+            "module": "SingularClosure.GalerkinInvariant",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -648,7 +1205,44 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorSlabBound.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -678,7 +1272,49 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierL1.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.FourierL1",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.LatticeSobolevSummability",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/LatticeSobolevSummability.lean",
+            "module": "SingularClosure.LatticeSobolevSummability",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.FourierSobolevOperators",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/FourierSobolevOperators.lean",
+            "module": "SingularClosure.FourierSobolevOperators",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Trigonometric",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -716,7 +1352,70 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/InitialFrontAdmission.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.GalerkinInvariant",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinInvariant.lean",
+            "module": "SingularClosure.GalerkinInvariant",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.InitialFourier",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialFourier.lean",
+            "module": "SingularClosure.InitialFourier",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -755,7 +1454,31 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.FourierTail",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -794,7 +1517,57 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.CoefficientError",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoefficientError.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoefficientError",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalNonlinear.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalGalerkin",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalGalerkin.lean",
+            "module": "SingularClosure.CriticalGalerkin",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -847,7 +1620,75 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.FourierTail",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierTail.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.FourierTail",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ProjectedC1",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedC1.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ProjectedC1",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.PhysicalFourier",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalFourier.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.PhysicalFourier",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalGalerkin",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalGalerkin.lean",
+            "module": "SingularClosure.CriticalGalerkin",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Topology.Algebra.InfiniteSum.Order",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -880,7 +1721,57 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedC1.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ProjectedC1",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.FourierL1",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/FourierL1.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.FourierL1",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.HighOrderEstimate",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderEstimate.lean",
+            "module": "SingularClosure.HighOrderEstimate",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.PhysicalProjection",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PhysicalProjection.lean",
+            "module": "SingularClosure.PhysicalProjection",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -924,7 +1815,70 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedReferenceEvolution.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.PressureFourier",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PressureFourier.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.PressureFourier",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.FourierSobolevOperators",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/FourierSobolevOperators.lean",
+            "module": "SingularClosure.FourierSobolevOperators",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.SmoothFourierLaplacian",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothFourierLaplacian.lean",
+            "module": "SingularClosure.SmoothFourierLaplacian",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -957,7 +1911,54 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PressureFourier.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.PressureFourier",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.InitialCutoffBounds",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialCutoffBounds.lean",
+            "module": "SingularClosure.InitialCutoffBounds",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.LerayPressure",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/LerayPressure.lean",
+            "module": "SingularClosure.LerayPressure",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Tactic.FieldSimp",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic.Ring",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -999,7 +2000,44 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceC1Norm.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.PeriodicSobolev",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PeriodicSobolev.lean",
+            "module": "SingularClosure.PeriodicSobolev",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1034,7 +2072,44 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.InitialFourier",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialFourier.lean",
+            "module": "SingularClosure.InitialFourier",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1061,7 +2136,31 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothSobolevNorm.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SmoothSobolevNorm",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.SmoothDatumSobolev",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothDatumSobolev.lean",
+            "module": "SingularClosure.SmoothDatumSobolev",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1102,7 +2201,57 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothReference.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SmoothReference",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.SmoothSobolevNorm",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmoothSobolevNorm.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SmoothSobolevNorm",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ProjectedC1",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ProjectedC1.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ProjectedC1",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1159,7 +2308,70 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalErrorInequality.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorEquation.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ErrorState.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ErrorState",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/PhysicalReferenceTail.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReferenceC1Norm.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1190,7 +2402,36 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean",
+        "module": "SingularClosure.Galerkin",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.Contracts",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/Contracts.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.SixChannels",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/SixChannels.lean"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1223,7 +2464,44 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CanonicalGalerkin.lean",
+        "module": "SingularClosure.CanonicalGalerkin",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.GalerkinGlobal",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinGlobal.lean",
+            "module": "SingularClosure.GalerkinGlobal",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.Admission",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Admission.lean",
+            "module": "SingularClosure.Admission",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1250,7 +2528,31 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyInequality.lean",
+        "module": "SingularClosure.EnstrophyInequality",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.GalerkinEnergy",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinEnergy.lean",
+            "module": "SingularClosure.GalerkinEnergy",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1284,7 +2586,44 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/InitialFrontAdmission.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.PressureUniqueness",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PressureUniqueness.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.PressureUniqueness",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1311,7 +2650,31 @@
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
         "consumer_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a",
         "comparison": "Full retrieved source text equality; no hash computation."
-      }
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinEnergy.lean",
+        "module": "SingularClosure.GalerkinEnergy",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.GalerkinAlgebra",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinAlgebra.lean",
+            "module": "SingularClosure.GalerkinAlgebra",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1341,7 +2704,55 @@
         "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
         "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/InitialFrontAdmission.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/MethbokeAddon/WeakFouriermanB/FiniteCapGluing.lean"
+          }
+        },
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/MethbokeAddon/WeakFouriermanB/CompactCylinderSerrin.lean"
+          }
+        },
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/MethbokeAddon/WeakFouriermanB/LocalFrontIdentification.lean"
+          }
+        },
+        {
+          "module": "Mathlib.Topology.Instances.ENNReal.Lemmas",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1372,7 +2783,64 @@
         "SingularClosure.PeriodicNonlinear",
         "SingularClosure.PhysicalBilinear"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalNonlinear.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/InitialFrontAdmission.lean",
+            "module": "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.TangentCone.Prod",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.TangentCone.Real",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1408,7 +2876,77 @@
         "SingularClosure.PeriodicFourierInjective",
         "SingularClosure.TorusSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalFourier.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.PhysicalFourier",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.CriticalSmoothParseval",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/CriticalSmoothParseval.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalSerrinTime",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/CriticalSerrinTime.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.SmoothDatumSobolev",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothDatumSobolev.lean",
+            "module": "SingularClosure.SmoothDatumSobolev",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.PeriodicFourierInjective",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/PeriodicFourierInjective.lean"
+          }
+        },
+        {
+          "module": "QuasiFeffermanB.PhysicalH1Admission",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/QuasiFeffermanB/PhysicalH1Admission.lean"
+          }
+        },
+        {
+          "module": "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1437,7 +2975,54 @@
         "SingularClosure.PeriodicNonlinear",
         "SingularClosure.PhysicalBilinear"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PhysicalNonlinear.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "MethbokeAddon.WeakFouriermanB.HomogeneousBudget",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/MethbokeAddon/WeakFouriermanB/HomogeneousBudget.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.PeriodicFourierInjective",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/PeriodicFourierInjective.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.EnstrophyAbsorption",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyAbsorption.lean",
+            "module": "SingularClosure.EnstrophyAbsorption",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1471,7 +3056,73 @@
         "SingularClosure.PeriodicFourierInjective",
         "SingularClosure.PeriodicPoincare"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/PressureUniqueness.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.PressureUniqueness",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.PeriodicSobolev",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PeriodicSobolev.lean",
+            "module": "SingularClosure.PeriodicSobolev",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.CoordinateAverageOrthogonal",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalInitialPhysicalFourier",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/CriticalInitialPhysicalFourier.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.PeriodicFourierInjective",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/PeriodicFourierInjective.lean"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.MeanValue",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Basic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1493,7 +3144,36 @@
         "SingularClosure.Contracts",
         "SingularClosure.SixChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Admission.lean",
+        "module": "SingularClosure.Admission",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.Galerkin",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean",
+            "module": "SingularClosure.Galerkin",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1527,7 +3207,67 @@
         "SingularClosure.PhysicalChannels",
         "SingularClosure.SixChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalGalerkin.lean",
+        "module": "SingularClosure.CriticalGalerkin",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.GalerkinInvariant",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinInvariant.lean",
+            "module": "SingularClosure.GalerkinInvariant",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.GalerkinExistence",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/GalerkinExistence.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.InitialFourier",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialFourier.lean",
+            "module": "SingularClosure.InitialFourier",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.FiniteParseval",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/FiniteParseval.lean"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1553,7 +3293,41 @@
         "SingularClosure.PeriodicNonlinear",
         "SingularClosure.PhysicalBilinear"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyAbsorption.lean",
+        "module": "SingularClosure.EnstrophyAbsorption",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.PeriodicNonlinear",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/PeriodicNonlinear.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.PhysicalBilinear",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/PhysicalBilinear.lean"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1579,7 +3353,41 @@
         "SingularClosure.LerayL2Contraction",
         "SingularClosure.TorusGalerkinSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/FourierSobolevOperators.lean",
+        "module": "SingularClosure.FourierSobolevOperators",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.TorusGalerkinSobolev",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/TorusGalerkinSobolev.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.LerayL2Contraction",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/LerayL2Contraction.lean"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1601,7 +3409,36 @@
         "SingularClosure.Contracts",
         "SingularClosure.SixChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinAlgebra.lean",
+        "module": "SingularClosure.GalerkinAlgebra",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.Galerkin",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/Galerkin.lean",
+            "module": "SingularClosure.Galerkin",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1632,7 +3469,58 @@
         "SingularClosure.PhysicalChannels",
         "SingularClosure.SixChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinGlobal.lean",
+        "module": "SingularClosure.GalerkinGlobal",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.GalerkinInvariant",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinInvariant.lean",
+            "module": "SingularClosure.GalerkinInvariant",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.GalerkinExistence",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/GalerkinExistence.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.InitialFourier",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialFourier.lean",
+            "module": "SingularClosure.InitialFourier",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1658,7 +3546,41 @@
         "SingularClosure.HighOrderGalerkin",
         "SingularClosure.HighOrderProduct"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/HighOrderEstimate.lean",
+        "module": "SingularClosure.HighOrderEstimate",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.HighOrderProduct",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/HighOrderProduct.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.HighOrderGalerkin",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/HighOrderGalerkin.lean"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1683,7 +3605,45 @@
         "SingularClosure.FourierIntegral",
         "SingularClosure.PhysicalChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialFourier.lean",
+        "module": "SingularClosure.InitialFourier",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.FourierIntegral",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/FourierIntegral.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.PhysicalProjection",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PhysicalProjection.lean",
+            "module": "SingularClosure.PhysicalProjection",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1709,7 +3669,45 @@
         "SingularClosure.PhysicalBilinear",
         "SingularClosure.PhysicalChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialCutoffBounds.lean",
+        "module": "SingularClosure.InitialCutoffBounds",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.PhysicalBilinear",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/PhysicalBilinear.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.InitialFourier",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/InitialFourier.lean",
+            "module": "SingularClosure.InitialFourier",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1733,7 +3731,37 @@
       "transitive_missing_non_mathlib_imports": [
         "SingularClosure.TorusSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/LatticeSobolevSummability.lean",
+        "module": "SingularClosure.LatticeSobolevSummability",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.TorusSobolev",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/TorusSobolev.lean"
+          }
+        },
+        {
+          "module": "Mathlib.Algebra.Module.ZLattice.Summable",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1762,7 +3790,54 @@
         "SingularClosure.GalerkinReality",
         "SingularClosure.SixChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinInvariant.lean",
+        "module": "SingularClosure.GalerkinInvariant",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.GalerkinReality",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/GalerkinReality.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.LerayPressure",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/LerayPressure.lean",
+            "module": "SingularClosure.LerayPressure",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.DissipativeODE",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/DissipativeODE.lean"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1784,7 +3859,36 @@
         "SingularClosure.Contracts",
         "SingularClosure.SixChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/LerayPressure.lean",
+        "module": "SingularClosure.LerayPressure",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.GalerkinAlgebra",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/GalerkinAlgebra.lean",
+            "module": "SingularClosure.GalerkinAlgebra",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1809,7 +3913,45 @@
         "SingularClosure.FourierDecay",
         "SingularClosure.TorusSobolev"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothDatumSobolev.lean",
+        "module": "SingularClosure.SmoothDatumSobolev",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.FourierDecay",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/FourierDecay.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.LatticeSobolevSummability",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/LatticeSobolevSummability.lean",
+            "module": "SingularClosure.LatticeSobolevSummability",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1835,7 +3977,41 @@
         "SingularClosure.PeriodicCover",
         "SingularClosure.PeriodicPoincare"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PeriodicSobolev.lean",
+        "module": "SingularClosure.PeriodicSobolev",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.PeriodicPoincare",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/PeriodicPoincare.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.PeriodicCover",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/PeriodicCover.lean"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1858,7 +4034,32 @@
       "transitive_missing_non_mathlib_imports": [
         "SingularClosure.PhysicalChannels"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/PhysicalProjection.lean",
+        "module": "SingularClosure.PhysicalProjection",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.PhysicalChannels",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/PhysicalChannels.lean"
+          }
+        }
+      ]
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -1887,7 +4088,50 @@
         "SingularClosure.SmoothSixEnstrophy",
         "SingularClosure.SobolevSmoothRealization"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmoothFourierLaplacian.lean",
+        "module": "SingularClosure.SmoothFourierLaplacian",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.SobolevSmoothRealization",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/SobolevSmoothRealization.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.FiniteHessian",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/FiniteHessian.lean"
+          }
+        },
+        {
+          "module": "SingularClosure.SmoothSixEnstrophy",
+          "state": "PENDING_EXTRACTION",
+          "upstream": {
+            "repository": "randogelist/Methboke",
+            "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+            "path": "Material/_vendor/SingularClosure/SmoothSixEnstrophy.lean"
+          }
+        }
+      ]
     }
   ],
   "summary": {
@@ -1898,11 +4142,15 @@
     "static_closed_relative_to_mathlib": 5,
     "pending_dependency_closure": 51,
     "new_lean_verified": 0,
-    "readback_equal_files": 35,
+    "readback_equal_files": 56,
     "redirected_json_records": 55,
     "redirected_markdown_links": 183,
     "additional_t3_support_modules_extracted": 26,
-    "root_current_missing_import_frontier_count": 31
+    "root_current_missing_import_frontier_count": 31,
+    "native_direct_import_links": 81,
+    "root_inventory_modules": 248,
+    "root_inventory_extracted": 51,
+    "root_inventory_remaining": 197
   },
   "batch_history": [
     {
@@ -1954,16 +4202,22 @@
       "label": "T3 Ehrenfest transitive import frontier, part A",
       "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
       "source_file_count": 11,
-      "reference_migration": "PENDING_READBACK_BEFORE_REDIRECTION",
-      "scope": "First eleven modules of the prior twenty-one-module root import frontier; includes WeakFouriermanB physical adapters. Additional imports recorded."
+      "reference_migration": "NATIVE_IMPORT_REFERENCES_REGISTERED_AFTER_READBACK",
+      "scope": "First eleven modules of the prior twenty-one-module root import frontier; includes WeakFouriermanB physical adapters. Additional imports recorded.",
+      "readback_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+      "extraction_commit": "7d03dfbb9ce84d4bd901cc7f4bb8d7ffd744f513",
+      "shared_migration_group": "BATCH_4_5_REFERENCE_MIGRATION"
     },
     {
       "batch": 5,
       "label": "T3 Ehrenfest transitive import frontier, part B",
       "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
       "source_file_count": 10,
-      "reference_migration": "PENDING_READBACK_BEFORE_REDIRECTION",
-      "scope": "Remaining ten modules of the prior twenty-one-module root import frontier. Additional imports recorded."
+      "reference_migration": "NATIVE_IMPORT_REFERENCES_REGISTERED_AFTER_READBACK",
+      "scope": "Remaining ten modules of the prior twenty-one-module root import frontier. Additional imports recorded.",
+      "readback_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+      "extraction_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+      "shared_migration_group": "BATCH_4_5_REFERENCE_MIGRATION"
     }
   ],
   "limits": [
@@ -2000,6 +4254,34 @@
         "endpoints/CONJECTURAL_CLOSURE_JUNCTION.md": 6
       },
       "policy": "Only exact extracted identities and previously full-text-equal aliases; original provenance and historical evidence retained."
+    },
+    {
+      "batches": [
+        4,
+        5
+      ],
+      "readback_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+      "new_json_source_records": 0,
+      "new_json_reference_fields": 0,
+      "updated_existing_reference_fields": 0,
+      "new_markdown_links": 0,
+      "json_counts": {},
+      "native_direct_import_links": 81,
+      "policy": "New dependency modules registered as active native paths and direct import links. Original source identities and historical evidence retained; no unverified cross-revision alias."
     }
-  ]
+  ],
+  "root_import_plan": {
+    "path": "LeanCutout/EHRENFEST_T3_IMPORT_PLAN.json",
+    "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+    "classification": "PINNED_UPSTREAM_CLOSURE_INVENTORY_STATIC_NOT_COMPILER_VALIDATED",
+    "summary": {
+      "upstream_manifest_project_modules": 248,
+      "root_modules_extracted": 51,
+      "root_modules_remaining": 197,
+      "auxiliary_modules_extracted": 5,
+      "upstream_manifest_mathlib_import_names": 58,
+      "current_missing_import_frontier": 31,
+      "verified_new_lean_endpoints": 0
+    }
+  }
 }

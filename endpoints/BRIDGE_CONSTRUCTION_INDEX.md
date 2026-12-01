@@ -158,3 +158,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Native Lean cutout — extraction batches 2–3
 
 [Manifest and current dependency frontier](../LeanCutout/MANIFEST.json) · [Native workspace](../LeanCutout/README.md). All 30 original periodic Ehrenfest modules and all five previously indexed physical support modules have been copied and readback matched. All matching working source references are native. The root still awaits its transitive non-Mathlib imports. No new proof verification.
+
+## Native Lean cutout — extraction batches 4–5
+
+[Manifest and direct import links](../LeanCutout/MANIFEST.json) · [Dependency-first root import plan](../LeanCutout/EHRENFEST_T3_IMPORT_PLAN.json). Twenty-one further dependencies were extracted and readback matched. The exact upstream closure inventory lists 248 project modules in the root, of which 51 are copied, plus five copied auxiliary modules outside the root closure. The remaining 197 root modules include the current 31-module frontier. Native reference resolution is recorded for every copied dependency. No new proof verification.

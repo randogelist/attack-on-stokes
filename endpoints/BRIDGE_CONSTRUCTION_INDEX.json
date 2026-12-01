@@ -1654,21 +1654,39 @@
       "redirected_markdown_links": 89
     },
     "reference_policy": "Prefer active_reference when present; retain upstream pin as provenance. Do not mark missing dependency closure or copied proof as verified.",
-    "scope": "Complete original T3 Ehrenfest source family (30/30) and five indexed support modules; transitive dependencies still pending. No change to canonical counts, active batch or evidence.",
+    "scope": "Complete original T3 Ehrenfest source family (30/30), 26 additional supports, full pinned root closure inventory (51/248 extracted). Transitive dependencies pending. No change to canonical counts, active batch or evidence.",
     "current_summary": {
-      "source_files": 35,
+      "source_files": 56,
       "historical_t3_source_modules_extracted": 30,
       "historical_t3_source_module_family_total": 30,
       "source_text_equal_aliases": 2,
       "static_closed_relative_to_mathlib": 5,
-      "pending_dependency_closure": 30,
+      "pending_dependency_closure": 51,
       "new_lean_verified": 0,
-      "readback_equal_files": 35,
+      "readback_equal_files": 56,
       "redirected_json_records": 55,
       "redirected_markdown_links": 183,
-      "additional_t3_support_modules_extracted": 5,
-      "root_current_missing_import_frontier_count": 21
+      "additional_t3_support_modules_extracted": 26,
+      "root_current_missing_import_frontier_count": 31,
+      "native_direct_import_links": 81,
+      "root_inventory_modules": 248,
+      "root_inventory_extracted": 51,
+      "root_inventory_remaining": 197
     },
-    "latest_extraction_commit": "c9b56108227e7cf95e1d7b63df4c61a1a06c112a"
+    "latest_extraction_commit": "c5560d766d5e5a8f0fc8294826346a52a0a572a0",
+    "root_import_plan": {
+      "path": "LeanCutout/EHRENFEST_T3_IMPORT_PLAN.json",
+      "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
+      "classification": "PINNED_UPSTREAM_CLOSURE_INVENTORY_STATIC_NOT_COMPILER_VALIDATED",
+      "summary": {
+        "upstream_manifest_project_modules": 248,
+        "root_modules_extracted": 51,
+        "root_modules_remaining": 197,
+        "auxiliary_modules_extracted": 5,
+        "upstream_manifest_mathlib_import_names": 58,
+        "current_missing_import_frontier": 31,
+        "verified_new_lean_endpoints": 0
+      }
+    }
   }
 }
