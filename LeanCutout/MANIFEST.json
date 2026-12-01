@@ -18521,18 +18521,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
         "module": "QuasiFeffermanB.Endpoints.Root",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -18558,7 +18555,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/CaloricBudget.lean",
             "module": "QuasiFeffermanB.Endpoints.CaloricBudget",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -18571,7 +18568,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/TailChain.lean",
             "module": "QuasiFeffermanB.TailChain",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -29181,18 +29178,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/CaloricBudget.lean",
         "module": "QuasiFeffermanB.Endpoints.CaloricBudget",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -29205,7 +29199,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricNumericalAdmission.lean",
             "module": "QuasiFeffermanB.CaloricNumericalAdmission",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -29345,18 +29339,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/TailChain.lean",
         "module": "QuasiFeffermanB.TailChain",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -29382,7 +29373,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricNumericalAdmission.lean",
             "module": "QuasiFeffermanB.CaloricNumericalAdmission",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -30826,18 +30817,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricNumericalAdmission.lean",
         "module": "QuasiFeffermanB.CaloricNumericalAdmission",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -30889,7 +30877,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
             "module": "QuasiFeffermanB.ExactAdmission",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -34798,18 +34786,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
         "module": "QuasiFeffermanB.ExactAdmission",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -34848,7 +34833,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricH1Regularity.lean",
             "module": "QuasiFeffermanB.CaloricH1Regularity",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -40086,18 +40071,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricH1Regularity.lean",
         "module": "QuasiFeffermanB.CaloricH1Regularity",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -40110,7 +40092,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricFlowControl.lean",
             "module": "QuasiFeffermanB.CaloricFlowControl",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -47278,18 +47260,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricFlowControl.lean",
         "module": "QuasiFeffermanB.CaloricFlowControl",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -47302,7 +47281,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricCompactness.lean",
             "module": "QuasiFeffermanB.CaloricCompactness",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -47328,7 +47307,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinTime.lean",
             "module": "SingularClosure.CriticalSerrinTime",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -54259,18 +54238,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricCompactness.lean",
         "module": "QuasiFeffermanB.CaloricCompactness",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -54296,7 +54272,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceClosure.lean",
             "module": "SingularClosure.CriticalTraceClosure",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -55236,18 +55212,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinTime.lean",
         "module": "SingularClosure.CriticalSerrinTime",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -55260,7 +55233,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPhysicalQuantitative.lean",
             "module": "SingularClosure.CriticalPhysicalQuantitative",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -58195,18 +58168,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPhysicalQuantitative.lean",
         "module": "SingularClosure.CriticalPhysicalQuantitative",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -58219,7 +58189,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalQuantitative.lean",
             "module": "SingularClosure.CriticalQuantitative",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -58672,18 +58642,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceClosure.lean",
         "module": "SingularClosure.CriticalTraceClosure",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -58696,7 +58663,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitRepresentatives.lean",
             "module": "SingularClosure.CriticalLimitRepresentatives",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -60389,18 +60356,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitRepresentatives.lean",
         "module": "SingularClosure.CriticalLimitRepresentatives",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -60426,7 +60390,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceGalerkin.lean",
             "module": "SingularClosure.CriticalTraceGalerkin",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -60455,18 +60419,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalQuantitative.lean",
         "module": "SingularClosure.CriticalQuantitative",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -60492,7 +60453,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitRepresentatives.lean",
             "module": "SingularClosure.CriticalLimitRepresentatives",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -61468,18 +61429,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceGalerkin.lean",
         "module": "SingularClosure.CriticalTraceGalerkin",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -61492,7 +61450,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTracePrimitive.lean",
             "module": "SingularClosure.CriticalTracePrimitive",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         },
@@ -62041,18 +61999,15 @@
       },
       "cutout_signal": "!=!",
       "direct_missing_non_mathlib_imports": [],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTracePrimitive.lean",
         "module": "SingularClosure.CriticalTracePrimitive",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
@@ -62065,7 +62020,7 @@
             "ref_policy": "CONSUMER_CHECKOUT",
             "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceStrong.lean",
             "module": "SingularClosure.CriticalTraceStrong",
-            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
             "verification": "NOT_RUN"
           }
         }
@@ -62156,52 +62111,391 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "cutout_signal": "!=!",
-      "direct_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "transitive_missing_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceStrong.lean",
         "module": "SingularClosure.CriticalTraceStrong",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
         {
           "module": "SingularClosure.CriticalTraceAnnulus",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "f70d495e952c952ccc87a390194dd1621643a233"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceAnnulus.lean",
+            "module": "SingularClosure.CriticalTraceAnnulus",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "SingularClosure.CriticalTraceLimit",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "f70d495e952c952ccc87a390194dd1621643a233"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceLimit.lean",
+            "module": "SingularClosure.CriticalTraceLimit",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "f70d495e952c952ccc87a390194dd1621643a233",
+      "source_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceAnnulus.lean",
+      "local_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceAnnulus.lean",
+      "module": "SingularClosure.CriticalTraceAnnulus",
+      "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure",
+      "equal_source_aliases": [],
+      "imports": [
+        "SingularClosure.CriticalTraceFourier",
+        "SingularClosure.CriticalTraceTail",
+        "SingularClosure.CriticalSpacesEmbedding"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 45,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "164ba0a02f4bfe966d6b53563eddf79558e4519f",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceAnnulus.lean",
+        "module": "SingularClosure.CriticalTraceAnnulus",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.CriticalTraceFourier",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceFourier.lean",
+            "module": "SingularClosure.CriticalTraceFourier",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalTraceTail",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceTail.lean",
+            "module": "SingularClosure.CriticalTraceTail",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalSpacesEmbedding",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpacesEmbedding.lean",
+            "module": "SingularClosure.CriticalSpacesEmbedding",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "f70d495e952c952ccc87a390194dd1621643a233",
+      "source_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceLimit.lean",
+      "local_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceLimit.lean",
+      "module": "SingularClosure.CriticalTraceLimit",
+      "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure",
+      "equal_source_aliases": [],
+      "imports": [
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.CriticalSpaces"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 45,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "164ba0a02f4bfe966d6b53563eddf79558e4519f",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceLimit.lean",
+        "module": "SingularClosure.CriticalTraceLimit",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.CriticalTrace",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTrace.lean",
+            "module": "SingularClosure.CriticalTrace",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalSpaces",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpaces.lean",
+            "module": "SingularClosure.CriticalSpaces",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "f70d495e952c952ccc87a390194dd1621643a233",
+      "source_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceFourier.lean",
+      "local_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceFourier.lean",
+      "module": "SingularClosure.CriticalTraceFourier",
+      "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure",
+      "equal_source_aliases": [],
+      "imports": [
+        "SingularClosure.CriticalTraceBand",
+        "SingularClosure.CriticalSpacesCutoff"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 45,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "164ba0a02f4bfe966d6b53563eddf79558e4519f",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceFourier.lean",
+        "module": "SingularClosure.CriticalTraceFourier",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.CriticalTraceBand",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean",
+            "module": "SingularClosure.CriticalTraceBand",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalSpacesCutoff",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpacesCutoff.lean",
+            "module": "SingularClosure.CriticalSpacesCutoff",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "f70d495e952c952ccc87a390194dd1621643a233",
+      "source_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceTail.lean",
+      "local_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceTail.lean",
+      "module": "SingularClosure.CriticalTraceTail",
+      "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure",
+      "equal_source_aliases": [],
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.CriticalTrace"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 45,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "164ba0a02f4bfe966d6b53563eddf79558e4519f",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceTail.lean",
+        "module": "SingularClosure.CriticalTraceTail",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.CriticalSpacesCutoff",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpacesCutoff.lean",
+            "module": "SingularClosure.CriticalSpacesCutoff",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalTrace",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTrace.lean",
+            "module": "SingularClosure.CriticalTrace",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "f70d495e952c952ccc87a390194dd1621643a233",
+      "source_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean",
+      "local_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean",
+      "module": "SingularClosure.CriticalTraceBand",
+      "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure",
+      "equal_source_aliases": [],
+      "imports": [
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.CriticalSpaces"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 45,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "164ba0a02f4bfe966d6b53563eddf79558e4519f",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean",
+        "module": "SingularClosure.CriticalTraceBand",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.CriticalTrace",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTrace.lean",
+            "module": "SingularClosure.CriticalTrace",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "SingularClosure.CriticalSpaces",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpaces.lean",
+            "module": "SingularClosure.CriticalSpaces",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
       ]
     }
   ],
   "summary": {
-    "source_files": 933,
+    "source_files": 938,
     "historical_t3_source_modules_extracted": 30,
     "historical_t3_source_module_family_total": 30,
     "source_text_equal_aliases": 2,
-    "static_closed_relative_to_mathlib": 872,
-    "pending_dependency_closure": 61,
+    "static_closed_relative_to_mathlib": 893,
+    "pending_dependency_closure": 45,
     "new_lean_verified": 0,
-    "readback_equal_files": 933,
+    "readback_equal_files": 938,
     "redirected_json_records": 520,
     "redirected_markdown_links": 646,
     "additional_t3_support_modules_extracted": 223,
     "root_current_missing_import_frontier_count": 0,
-    "native_direct_import_links": 1815,
+    "native_direct_import_links": 1828,
     "root_inventory_modules": 248,
     "root_inventory_extracted": 248,
     "root_inventory_remaining": 0,
@@ -64704,6 +64998,73 @@
       ],
       "pinned_mathlib_direct_module_paths_located": [],
       "new_lean_verified": 0
+    },
+    {
+      "batch": 45,
+      "label": "QFB final three-level trace dependency closure",
+      "source_revisions": [
+        "f70d495e952c952ccc87a390194dd1621643a233"
+      ],
+      "source_file_count": 5,
+      "scope": "The previous two direct imports and all three deeper imports copied and matched on pinned readback. Both QFB slices have complete reachable project-module static import closure relative to pinned Mathlib and toolchain (256 and 257 modules). No build integration or proof promotion.",
+      "extraction_commit": "164ba0a02f4bfe966d6b53563eddf79558e4519f",
+      "readback_commit": "164ba0a02f4bfe966d6b53563eddf79558e4519f",
+      "source_stage_commits": [
+        "164ba0a02f4bfe966d6b53563eddf79558e4519f"
+      ],
+      "cutout_signal": "!=!",
+      "revision_import_frontiers": [
+        {
+          "repository": "randogelist/Methlib",
+          "revision": "f70d495e952c952ccc87a390194dd1621643a233",
+          "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B",
+          "scope": "Complete reachable project-module graph for the exact-revision extracted QFB and sibling SingularClosure source slice, statically import-closed relative to pinned Mathlib and toolchain. No cross-revision alias, build integration or new Lean verification.",
+          "extracted_modules": 256,
+          "static_closed_modules": 256,
+          "missing_direct_non_mathlib_imports": [],
+          "source_roots": [
+            "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B",
+            "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure"
+          ],
+          "dependency_provenance": {
+            "qfb_lakefile": "Quasi-Fefferman-B/lakefile.lean",
+            "relative_dependency": "../regularity-B-assembly/Singular-Axiomatic-closure",
+            "dependency_lakefile": "regularity-B-assembly/Singular-Axiomatic-closure/lakefile.toml",
+            "dependency_manifest": "regularity-B-assembly/Singular-Axiomatic-closure/lake-manifest.json",
+            "dependency_toolchain": "leanprover/lean4:v4.33.0",
+            "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+          },
+          "previous_direct_frontier_count": 2,
+          "new_files": 5,
+          "previous_direct_frontier_resolved": true
+        },
+        {
+          "repository": "randogelist/Methlib",
+          "revision": "96033dd69c994bec337a87369a6c27256e724980",
+          "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+          "scope": "Complete reachable project-module graph for the exact-revision extracted QFB and sibling SingularClosure source slice, statically import-closed relative to pinned Mathlib and toolchain. No cross-revision alias, build integration or new Lean verification.",
+          "extracted_modules": 257,
+          "static_closed_modules": 257,
+          "missing_direct_non_mathlib_imports": [],
+          "source_roots": [
+            "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+            "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure"
+          ],
+          "dependency_provenance": {
+            "qfb_lakefile": "Quasi-Fefferman-B/lakefile.lean",
+            "relative_dependency": "../regularity-B-assembly/Singular-Axiomatic-closure",
+            "dependency_lakefile": "regularity-B-assembly/Singular-Axiomatic-closure/lakefile.toml",
+            "dependency_manifest": "regularity-B-assembly/Singular-Axiomatic-closure/lake-manifest.json",
+            "dependency_toolchain": "leanprover/lean4:v4.33.0",
+            "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+          },
+          "previous_direct_frontier_count": 1,
+          "new_files": 1,
+          "previous_direct_frontier_resolved": true
+        }
+      ],
+      "pinned_mathlib_direct_module_paths_located": [],
+      "new_lean_verified": 0
     }
   ],
   "limits": [
@@ -65022,6 +65383,15 @@
       "new_source_files": 90,
       "native_direct_import_links": 1464,
       "policy": "Exact new source identities and same-revision native direct imports registered. Prior pinned evidence and indexed source records preserved; no cross-revision aliases or proof promotion."
+    },
+    {
+      "batches": [
+        45
+      ],
+      "readback_commit": "164ba0a02f4bfe966d6b53563eddf79558e4519f",
+      "new_source_files": 5,
+      "native_direct_import_links": 1828,
+      "policy": "Exact new source identities and same-revision native direct imports registered. Prior pinned evidence and indexed source records preserved; no cross-revision aliases or proof promotion."
     }
   ],
   "root_import_plan": {
@@ -65068,13 +65438,10 @@
       "repository": "randogelist/Methlib",
       "revision": "f70d495e952c952ccc87a390194dd1621643a233",
       "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B",
-      "scope": "Exact-revision QFB and sibling SingularClosure source roots; previous direct frontier extracted. Deeper non-Mathlib imports remain pending. No cross-revision alias or build integration.",
-      "extracted_modules": 251,
-      "static_closed_modules": 235,
-      "missing_direct_non_mathlib_imports": [
-        "SingularClosure.CriticalTraceAnnulus",
-        "SingularClosure.CriticalTraceLimit"
-      ],
+      "scope": "Complete reachable project-module graph for the exact-revision extracted QFB and sibling SingularClosure source slice, statically import-closed relative to pinned Mathlib and toolchain. No cross-revision alias, build integration or new Lean verification.",
+      "extracted_modules": 256,
+      "static_closed_modules": 256,
+      "missing_direct_non_mathlib_imports": [],
       "source_roots": [
         "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B",
         "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure"
@@ -65087,8 +65454,8 @@
         "dependency_toolchain": "leanprover/lean4:v4.33.0",
         "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
       },
-      "previous_direct_frontier_count": 1,
-      "new_files": 1,
+      "previous_direct_frontier_count": 2,
+      "new_files": 5,
       "previous_direct_frontier_resolved": true
     },
     {

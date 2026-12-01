@@ -1148,6 +1148,25 @@ Each revision has two isolated source roots: `Quasi-Fefferman-B` and `regularity
 | `!=!` | [`SingularClosure.CriticalTraceBand @ 96033dd`](Methlib/96033dd69c994bec337a87369a6c27256e724980/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean) | 44 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.CriticalTraceStrong @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceStrong.lean) | 44 | Pending deeper imports |
 
+## QFB exact-revision dependencies — batch 45
+
+**Batch 45:** QFB final trace dependency chain at `f70d495`: all 5 files (two prior direct imports and three deeper imports) copied and matched on pinned source readback (`!=!`). Both exact-revision QFB slices now have complete static import closure relative to pinned Mathlib and toolchain: `f70d495` 256/256 and `96033dd` 257/257 (`!=!`). 21 additional files are statically import-closed, including 16 previously extracted files. Current totals: 938 copied, 893 statically closed, 45 pending. No new Lean verification.
+
+| Exact Methlib revision | Extracted modules | Statically closed | Deeper direct missing imports |
+| --- | ---: | ---: | ---: |
+| `f70d495` | 256 | 256 | 0 |
+| `96033dd` | 257 | 257 | 0 |
+
+| Cutout | Local source | Batch | Static import status |
+| --- | --- | ---: | --- |
+| `!=!` | [`SingularClosure.CriticalTraceAnnulus @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceAnnulus.lean) | 45 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceLimit @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceLimit.lean) | 45 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceFourier @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceFourier.lean) | 45 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceTail @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceTail.lean) | 45 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceBand @ f70d495`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean) | 45 | Static closure relative to Mathlib |
+
+Earlier batch tables record status at the time of extraction; the current QFB status is the complete closure above and in the manifest.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

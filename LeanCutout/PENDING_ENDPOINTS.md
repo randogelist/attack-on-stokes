@@ -2,14 +2,14 @@
 
 **Completion sign:** `!=!` = copied Lean source with exact text readback and registered native path, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. It is not a Lean proof or import-closure pass.
 
-Snapshot: `0910a4fb133ce9523b1a3155a4dd3f0325902b61`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `164ba0a02f4bfe966d6b53563eddf79558e4519f`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 933 |
-| New source cutouts this round | 2 |
+| Readback-matched cutout source files | 938 |
+| New source cutouts this round | 5 |
 | Pending root dependency modules | 0 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 0 |
 | Listed declaration-name occurrences in pending indexed sources | 0 |
@@ -54,13 +54,15 @@ Snapshot: `0910a4fb133ce9523b1a3155a4dd3f0325902b61`. The source queue uses exac
 
 **Batch 44:** QFB eleventh dependency frontier at `f70d495` (1 new file) and `96033dd` (1 new file): both previous direct missing imports copied and matched on pinned source readback (`!=!`). `96033dd` has complete 257/257 static import closure relative to pinned Mathlib and toolchain (`!=!`). New deeper direct frontiers: 2 and 0; 19 additional source files are statically import-closed relative to Mathlib, including 18 previously extracted files. Current totals: 933 copied, 872 statically closed, 61 pending. No new Lean verification.
 
+**Batch 45:** QFB final trace dependency chain at `f70d495`: all 5 files (two prior direct imports and three deeper imports) copied and matched on pinned source readback (`!=!`). Both exact-revision QFB slices now have complete static import closure relative to pinned Mathlib and toolchain: `f70d495` 256/256 and `96033dd` 257/257 (`!=!`). 21 additional files are statically import-closed, including 16 previously extracted files. Current totals: 938 copied, 893 statically closed, 45 pending. No new Lean verification.
+
 ## A. Remaining original Ehrenfest root imports — dependency-first
 
 **None (`!=!`).** The entire 248-module root inventory is extracted with exact source readback; all 253 files, including five auxiliary modules, are statically import-closed relative to pinned Mathlib. No new Lean verification.
 
 All 23 indexed SingularClosure sources at the separate Methboke revision `572fd9e` are extracted; 38 distinct direct non-Mathlib imports remain missing. See the [manifest](MANIFEST.json) for the separate frontier.
 
-All 10 indexed Methlib QFB source identities are extracted at their two exact revisions. Their independent dependency frontiers remain open.
+All 10 indexed Methlib QFB source identities are extracted at their two exact revisions. Both QFB source slices now have complete reachable project-module static import closure (256/256 and 257/257), relative to pinned Mathlib and toolchain (`!=!`).
 
 All 12 indexed FDSN and external forced-seed identities are extracted at their exact revisions; independent import frontiers remain open.
 
