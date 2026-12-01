@@ -307,6 +307,7 @@
           "name": "GGH_SURJECTIVE_REPRESENTATION",
           "kind": "STRUCTURAL_THEOREM",
           "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN",
+          "section": "UNFORCED",
           "terminal": false
         },
         {
@@ -314,6 +315,7 @@
           "name": "GGH_SMOOTH_READOUT_FIDELITY",
           "kind": "STRUCTURAL_THEOREM",
           "status": "ABSTRACT_COMPONENTS_WORK_PASS_NATIVE_APPLICATION_OPEN",
+          "section": "UNFORCED",
           "terminal": false
         },
         {
@@ -321,6 +323,7 @@
           "name": "GGH_REGULARITY_READOUT",
           "kind": "STRUCTURAL_THEOREM",
           "status": "ABSTRACT_SOUNDNESS_WORK_PASS_NATIVE_APPLICATION_OPEN",
+          "section": "UNFORCED",
           "terminal": false
         },
         {
@@ -328,6 +331,7 @@
           "name": "GGH_GLOBAL_HILBERT",
           "kind": "STRUCTURAL_THEOREM",
           "status": "NATIVE_FORMAL_REALIZATION_IN_PROGRESS",
+          "section": "UNFORCED",
           "terminal": false
         },
         {
@@ -335,6 +339,7 @@
           "name": "GGH_LOCAL_FRECHET_LIE",
           "kind": "STRUCTURAL_THEOREM",
           "status": "B_TIER_DERIVATION_NATIVE_COMPATIBILITY_OPEN",
+          "section": "UNFORCED",
           "terminal": false
         },
         {
@@ -342,6 +347,7 @@
           "name": "GGH_SMOOTH_HILBERT_DENSITY",
           "kind": "STRUCTURAL_THEOREM",
           "status": "B_TIER_DENSITY_AND_MEASURE_DERIVATION_NATIVE_CALIBRATION_OPEN",
+          "section": "UNFORCED",
           "terminal": false
         },
         {
@@ -349,6 +355,7 @@
           "name": "GGH_C",
           "kind": "CONJECTURE",
           "status": "OPEN_CONSTRUCTIVE_CONJECTURE",
+          "section": "UNFORCED",
           "terminal": true
         },
         {
@@ -356,11 +363,37 @@
           "name": "GGH_O",
           "kind": "CONJECTURE",
           "status": "OPEN_OBSTRUCTIVE_CONJECTURE",
+          "section": "UNFORCED",
           "terminal": true
+        },
+        {
+          "index": "M9",
+          "name": "FDSN_ALL_DIMENSIONAL_EXTENSION",
+          "kind": "FORCED_THEOREM_PACKAGE",
+          "status": "B_TIER_GRAPH_IDENTITIES_AND_SOURCE_BOUND_WITNESSES_NATIVE_FORMALIZATION_OPEN",
+          "section": "FORCED",
+          "terminal": false
+        },
+        {
+          "index": "M10",
+          "name": "FORCED_ANALYTICAL_CRITICAL_COMPENSATION",
+          "kind": "FORCED_THEOREM_PACKAGE",
+          "status": "B_TIER_IDENTITY_AND_CONDITIONAL_NATIVE_CONTINUATION_TARGET",
+          "section": "FORCED",
+          "terminal": false
+        },
+        {
+          "index": "M11",
+          "name": "PC_D_Q_CRITICAL_THRESHOLD_LINK",
+          "kind": "OPTIONAL_RESEARCH_ADAPTER",
+          "status": "OPTIONAL_STRUCTURAL_ADAPTER_CONCRETE_PDE_FK_EQUIVALENCE_NOT_ESTABLISHED",
+          "section": "OPTIONAL",
+          "terminal": false,
+          "optional": true
         }
       ],
-      "main_edge_count": 8,
-      "subedge_count": 22,
+      "main_edge_count": 11,
+      "subedge_count": 39,
       "common_tree_coverage_conjecture_required": false,
       "primary_measure": "M6.6_GGH_FINITE_SECTION_NULL_FRONTIER",
       "measure_scope": "ACCESSIBLE_RADIAL_INTERVAL_ENDPOINTS_ONLY",
@@ -385,7 +418,10 @@
         "M5",
         "M6",
         "M7",
-        "M8"
+        "M8",
+        "M9",
+        "M10",
+        "M11"
       ],
       "terminal_conjecture_order": [
         "M7",
@@ -399,7 +435,7 @@
         "EH_GGH_EHRENFEST_OBSTRUCTION"
       ],
       "shared_branch_support_subedge_count": 8,
-      "total_indexed_subedge_count": 30,
+      "total_indexed_subedge_count": 47,
       "index_migration": {
         "from_schema": "ggh-main-frontier-v3",
         "from_commit": "e9764ecdb88087a650c666782c1c6dbf47d0177c",
@@ -456,7 +492,103 @@
         "implementation_indices_unchanged": true
       },
       "density_endpoint": "M6_GGH_SMOOTH_HILBERT_DENSITY",
-      "density_scope": "DENSE_SMOOTH_CORES_AND_RELATIVE_ADMITTED_DOMAIN; AMBIENT_REGULARITY_DENSITY_OPEN"
+      "density_scope": "DENSE_SMOOTH_CORES_AND_RELATIVE_ADMITTED_DOMAIN; AMBIENT_REGULARITY_DENSITY_OPEN",
+      "required_public_entry_count": 10,
+      "optional_public_entry_count": 1,
+      "sections": {
+        "unforced": {
+          "order": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "common_tree": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6"
+          ],
+          "terminal_conjectures": [
+            "M7",
+            "M8"
+          ],
+          "root": "GGH_MAIN"
+        },
+        "forced": {
+          "order": [
+            "M9",
+            "M10"
+          ],
+          "root_candidate": "GGH_FDSN_FORCED_PACKAGE",
+          "independent_of_unforced_coverage_conjecture": true,
+          "algebraic_action_scope": "ALL_FINITE_N_GE_2",
+          "singular_scope_extension": "TFRL_n_OPEN_PURE_RN_N_GT_3"
+        },
+        "optional": {
+          "order": [
+            "M11"
+          ],
+          "required": false
+        }
+      },
+      "master_presentation": "GGH_FDSN_MASTER",
+      "forced_entries": [
+        "M9",
+        "M10"
+      ],
+      "optional_entries": [
+        "M11"
+      ],
+      "forced_source_status": "PINNED_SOURCE_DECLARATIONS_READ_NOT_INDEPENDENTLY_COMPILED_OR_AXIOM_AUDITED",
+      "forced_scope_extension": "OPEN_TFRL_N_PURE_RN_GT_3",
+      "coverage_problem_count_scope": "UNFORCED_ONLY",
+      "forced_critical_compensation": "M10_FORCED_ANALYTICAL_CRITICAL_COMPENSATION"
+    },
+    "forced_extension": {
+      "status": "B_TIER_SOURCE_GROUNDED_ARCHITECTURE",
+      "record": "endpoints/FORCED_FRONTIER.txt",
+      "main_entries": [
+        "M9",
+        "M10"
+      ],
+      "root_candidate": "GGH_FDSN_FORCED_PACKAGE",
+      "seed_source": {
+        "repository": "openai/NavierStokesAndEuler",
+        "source_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+        "status": "PINNED_SOURCE_DECLARATIONS_READ_NOT_INDEPENDENTLY_COMPILED_OR_AXIOM_AUDITED",
+        "R3": {
+          "path": "NavierStokes/R3/Theorem.lean",
+          "declaration": "NavierStokesR3.theorem_1_1_with_dissipation",
+          "contracts": "NavierStokes/R3/ProblemStatement.lean",
+          "scope": "positive viscosity; zero datum; smooth compact supported force; compact spatial pre-singular seed; unbounded speed at 1; excludes global smooth uniformly finite-energy competitor"
+        },
+        "T3": {
+          "path": "NavierStokes/PeriodicPaperTheorem.lean",
+          "declaration": "periodic_corollary",
+          "scope": "positive viscosity; unit periodic smooth pre-singular trajectory; smooth time-compact force; zero initial velocity; excludes global smooth periodic competitor"
+        }
+      },
+      "scope": {
+        "graph": "ALL_FINITE_N_GE_2",
+        "periodic_singular": "N_GE_3_FROM_T3_SEED",
+        "whole_space_singular": "R3_EXTERNAL_SEED_AND_PREFIX_FAMILIES",
+        "cylindrical": "R3_X_Tm_FROM_R3_SEED",
+        "pure_Rn_gt3": "OPEN_TFRL_N"
+      },
+      "independent_of_unforced_conjectures": true,
+      "new_lean_verified_endpoints": 0
+    },
+    "optional_threshold_link": {
+      "index": "M11",
+      "status": "OPTIONAL_STRUCTURAL_ADAPTER_CONCRETE_PDE_FK_EQUIVALENCE_NOT_ESTABLISHED",
+      "required": false
     }
   },
   "supporting_bridge": {

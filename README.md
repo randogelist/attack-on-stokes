@@ -70,6 +70,37 @@ The original implementation M01–M07, AB01–AB64, project goal and
 source-bound evidence remain unchanged: 44 designated audits and
 26 additional compiled declarations, not new certification of this tree.
 
+## Forced extension and optional threshold link
+
+The [forced frontier register](endpoints/FORCED_FRONTIER.txt) adds
+a separate source-grounded forced-NSE package without changing the
+unforced M1–M8 tree.
+
+| Main | Statement | Scope |
+| --- | --- | --- |
+| M9 | `FDSN_ALL_DIMENSIONAL_EXTENSION` | Exact graph action; concrete regular witnesses in every finite dimension; periodic singular suspension from the pinned 3D seed, R3 and cylindrical families |
+| M10 | `FORCED_ANALYTICAL_CRITICAL_COMPENSATION` | Forced critical energy, intrinsic action, unit compensation, terminal trace-one law and separate closed regular-core budget |
+| M11 | `PC_D_Q_CRITICAL_THRESHOLD_LINK` | Optional FK/GP unit-root structural adapter |
+
+M9 imports the external 3D seed statements from the pinned source
+`f9e8bc5b38b6e212696e8a30e3e91517af887bbd`. The higher-dimensional periodic suspension
+is exact; pure finite-energy Euclidean singular lifts for n>3 remain
+open (TFRL_n). The graph action and manufactured smooth witnesses
+are all-dimensional. No forced result is an unforced counterexample.
+
+M10 retains the exact scalar compensation identity
+`q_s + integral(q_s rho) = 1` and terminal trace one iff infinite
+intrinsic action. The latter characterizes the normalized terminal
+measure; an actual singular witness requires the native continuation
+theorem and source seed. The closed forced admission budget
+`D/r^2 <= 1`, including equality, and cutoff one are distinct.
+M11 compares this architecture to the finite FK root
+`(R+1) theta_R(p_R)=1`; it asserts no PDE/FK equivalence.
+
+The master presentation has 8 unforced entries, 2 forced entries,
+and 1 optional entry. The existing project goal and the unforced
+common theorem remain unchanged. No new proof execution or promotion.
+
 ## Supporting conditional spine
 
 [Netcup run 46600150224](https://github.com/randogelist/attack-on-stokes/actions/runs/46600150224) at source `910c5063e4754b3b7eeb2ca7093cd9ad40fd6327` passed all 13 modules and 31 designated theorem-level axiom audits. See [retained evidence](evidence/netcup/46600150224.json). This is a conditional work pass, not production final certification, native PDE coverage, a proof of the new representation endpoints, unconditional GGH, or a retirement authorization.

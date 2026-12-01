@@ -442,3 +442,52 @@ that the entire nonadmitted remainder is null. The stronger coverage
 problem remains unresolved. Migration from v1.2.0 is in
 MAIN_FRONTIER.json. No original implementation index, macro goal,
 compiled source, or proof evidence has been renamed or promoted.
+
+FORCED AND OPTIONAL MAIN BRIDGES v1.4.0
+M9 FDSN_ALL_DIMENSIONAL_EXTENSION [B_TIER_GRAPH_IDENTITIES_AND_SOURCE_BOUND_WITNESSES_NATIVE_FORMALIZATION_OPEN]
+  Dependencies: independent typed source/graph context.
+  For n>=2, define the ordinary forced graph Sigma(u,p,f)=(u(0), u_t-nu Delta u+(u dot grad)u+grad p-f), with div u=0 and the stated domain/regularity restrictions. For smooth solenoidal h with h(0)=0, T_h replaces u by u+h, retains p, and adds h_t-nu Delta h+(u dot grad)h+(h dot grad)u+(h dot grad)h to f. Sigma is invariant and T_k o T_h=T_(h+k). Concrete smooth witnesses exist in every T^n and R^n for n>=2. Using the pinned external R3 and T3 singular seeds and native uniqueness, exact suspension gives singular witness families on T^n for n>=3 and R^3 x T^m; compact prefix deformations preserve the seed tail and force support. R^3 nonexistence is stated only in the external uniformly bounded-energy class. Pure R^n finite-energy singular extension for n>3 is an unresolved TFRL_n extension, not a proved theorem. No fixed-force or unforced symmetry is asserted.
+  M9.1 FDSN_FORCED_GRAPH_IDENTITY: Expand the quadratic graph with zero-trace solenoidal deformation. Use the full pressure-form force for compact support, rather than infer compact support after Leray projection.
+  M9.2 FDSN_ADDITIVE_ACTION_AND_FIBRES: Prove composition, identity, inverse and free action on the unrestricted pressure-fixed velocity/force graph; transitivity on the projected graph fibres after appropriate pressure identification.
+  M9.3 FDSN_EXPLICIT_REGULAR_WITNESSES: For periodic n>=2 take u=beta(t) sin(2*pi*x_2)e_1 and f=(beta'+4*pi^2*nu*beta) sin(2*pi*x_2)e_1. For R^n take a smooth compact spatial bump chi and u=beta(t)(partial_2 chi,-partial_1 chi,0,...), p=0, f=u_t-nu Delta u+(u dot grad)u. Choose beta compactly supported in positive time for zero datum and compact-time force.
+  M9.4 FDSN_PINNED_R3_T3_SINGULAR_SEEDS: Import exact external theorem statements and witness properties at openai/NavierStokesAndEuler commit f9e8bc5b38b6e212696e8a30e3e91517af887bbd, including original support, force, zero-datum and nonexistence scope. Pinned source declarations were read, but not independently compiled or audited in this project.
+  M9.5 FDSN_PERIODIC_ALL_DIMENSIONAL_SUSPENSION: For n>=3 use u_n(t,x',y)=(u_3(t,x'),0), p_n=p_3, f_n=(f_3,0) on T^3 x T^(n-3). Verify div, Laplacian, convection, support in time, zero datum and unchanged singular time. Use native smooth uniqueness for nonexistence of a global competitor.
+  M9.6 FDSN_R3_CYLINDRICAL_TRANSFER: For R^3 x T^m, extend the compact finite-energy seed constantly in transverse compact directions. Preserve energy up to the torus volume and source-class uniqueness. Do not equate this domain with pure R^(3+m).
+  M9.7 FDSN_PREFIX_SINGULAR_FAMILIES: Apply zero-trace solenoidal h supported strictly before a restart s<T_*=1. Derive exact smooth compact-time force compensation, unchanged tail, infinite-dimensional velocity-force family, and distinct forces under the stated uniqueness assumptions. On R^3 preserve spatial compact support using the unprojected force formula and the source energy scope.
+  M9.8 FDSN_TRANSVERSE_FLAT_RESIDUAL_LIFT: For pure R^n with n>3, construct a finite-energy solenoidal transverse lift of the R3 singular seed with force smoothly extending through T_*. Constant extension has infinite energy and naive cutoff creates uncontrolled singular collar residuals. Retain TFRL_n as a separate unresolved scope-extension obligation, not a premise of the established graph action or periodic extension.
+
+M10 FORCED_ANALYTICAL_CRITICAL_COMPENSATION [B_TIER_IDENTITY_AND_CONDITIONAL_NATIVE_CONTINUATION_TARGET]
+  Dependencies: M9, M4.
+  For actual smooth forced NSE trajectories in the calibrated critical Sobolev scale, derive the forced directional energy identity, finite-action continuation, weighted GGH compensation identity, and normalized terminal mass law. For rho>=0, q_s(t)=exp(-integral_s^t rho), q_s(t)+integral_s^t q_s rho=1. The trace of the positive rank-one terminal measure is 1 iff the intrinsic action is infinite; finite-time singular seeds have this terminal normalization under the continuation theorem. Separately retain the closed forced GGH admission budget D_(theta,f)/r_theta^2<=1 and cutoff theta=1 on the regular invariant core. These are distinct unity laws; equality of a normalized admission budget is not asserted to characterize all singularities. The exact previously intended named =1 compensation observable is not independently disambiguated; the documented terminal trace-one law is the principal proposed normalization, with the forced core condition explicitly separate.
+  M10.1 FORCED_CRITICAL_DIRECTIONAL_ENERGY: In H_n=dot H^(n/2-1), V_n=dot H^(n/2), V'_n=dot H^(n/2-2) with the appropriate pivot pairing, let Y=||u||_H^2, Z=||u||_V^2, e=u/||u||_H and J(u)v=-nu Av-B(u,v)-B(v,u). With lambda=2 Re<J(u)e,e>_H, rho=[lambda]_+, sigma=[-lambda]_+, prove 2Y'+2nu Z-4Re<f,u>_(V',V)=lambda Y and Y'+(nu/2)Z<=(rho/2)Y+(2/nu)||f||_(V')^2. Handle zero states separately.
+  M10.2 FORCED_INTRINSIC_ACTION_CONTINUATION: Finite integral rho over a finite physical horizon plus admissible critical forcing gives bounded critical energy, integrated dissipation, L4_t H^((n-1)/2) and the graph/continuation criterion. A smooth force extending through a finite singular endpoint forces infinite action, provided the exact native continuation adapter is established.
+  M10.3 FORCED_UNIT_COMPENSATION_IDENTITY: For restart s let A_s(t)=integral_s^t rho and q_s=exp(-A_s). Then q_s'=-rho q_s and q_s(t)+integral_s^t q_s(r)rho(r)dr=1. For v=q_s^(1/4)u the weighted identity is d||v||_H^2/dt+nu||v||_V^2+(sigma/2)||v||_H^2=2q_s^(1/4)Re<f,v>. This compactifies the critical energy, not the physical velocity.
+  M10.4 FORCED_TERMINAL_TRACE_ONE: Use P_u=|e_u><e_u| for u!=0 (zero otherwise), rho=0 at u=0, and dPi_s=q_s rho P_u dt. Its trace is 1-q_s(t) on [s,t]. At a finite endpoint, Tr Pi_s([s,T_*))=1 iff A_s(T_*-) is infinite. Actual singularity gives trace one only through M10.2; normalization alone is not a singularity construction.
+  M10.5 FORCED_FDSN_TERMINAL_HERGLOTZ_INVARIANCE: For prefix-supported h ending by restart s, the exact tail equality of u,f preserves rho, P_u and Pi_s. Its Herglotz transform and moments coincide. If action diverges at finite T_*, the scalar trace measure has support supremum T_* and moment-root limit T_*. The family of all restart measures is not asserted invariant at times before the deformation ends.
+  M10.6 FORCED_CLOSED_CRITICAL_ADMISSION_BUDGET: Retain the source's forced Stokes-reference cutoff system U_t+nu AU=f, w_t+nu Aw+B(U,w)+B(w,U)+theta(||w||_H^2)B(w,w)=-B(U,U). Let kappa=nu-K_n sup_q sqrt(q)theta(q)>0, theta=1 on [0,r_theta^2]. Define beta_U=(2K_n^2/kappa)||U||_V^2, Theta_U(t)=integral_t^T beta_U, D(t)=e^(Theta_U(t))||w||_H^2+(2/kappa)integral_t^T e^(Theta_U(r))||B(U,U)||_(V')^2 dr. Under the source's critical estimates D'<=-kappa e^Theta_U||w||_V^2. The normalized budget D/r_theta^2<=1 is forward invariant and gives theta=1 and exact forced readout, including the closed boundary D/r_theta^2=1. The all-time version requires the corresponding integrability and modified continuation. No equivalence to the terminal mass-one law or universal singular threshold.
+
+M11 PC_D_Q_CRITICAL_THRESHOLD_LINK [OPTIONAL_STRUCTURAL_ADAPTER_CONCRETE_PDE_FK_EQUIVALENCE_NOT_ESTABLISHED]
+  Dependencies: independent typed source/graph context.
+  For integer d>=2 and q>=1, use the wired finite-box random-cluster connectivity theta_R(p)=C_R(v,q)/Z_R(v,q), v=p/(1-p). The normalized finite threshold (R+1)theta_R(p_R)=1 is an equality of two positive partition sums, with p_R->p_c(d,q) under established FK sharpness and monotonicity. The exact finite Gram and null-cone formulations are existing B-Tier structural results. Comparison with GGH/FDSN unity and spectral/Herglotz laws is optional; no identification of p_c with a Navier-Stokes singularity parameter, no physical dimension correspondence, and no implication from either PDE branch is established.
+  M11.1 PC_FINITE_FK_UNIT_ROOT: Establish finite wired partition sums and a root of (R+1) C_R=Z_R.
+  M11.2 PC_SHARPNESS_LIMIT: With the published FK sharpness/monotonicity and supercritical connectivity bounds, derive p_R->p_c(d,q). Preserve the exact FK hypotheses.
+  M11.3 PC_GGH_STRUCTURAL_UNIT_GATE: Compare the two positive norm balance / unit-normalization architectures with GGH terminal laws, without identifying their observables or making this a dependency of the unforced or forced package.
+
+MASTER PRESENTATION AMENDMENT v1.4.0 (2026-12-01)
+Unforced M1--M8 remain exactly the existing public package, with
+M1--M6 the independent GGH_MAIN tree and M7/M8 its complementary
+conjectural outcomes. Append a separate forced section:
+  M9 FDSN_ALL_DIMENSIONAL_EXTENSION (concrete witnesses; source scope)
+  M10 FORCED_ANALYTICAL_CRITICAL_COMPENSATION (unity laws)
+Optional:
+  M11 PC_D_Q_CRITICAL_THRESHOLD_LINK (structural comparison only).
+M9/M10 do not require unforced full coverage or its obstruction.
+The pure R^n n>3 singular lift TFRL_n remains unresolved; exact
+FDSN graph algebra and regular witnesses have all-dimensional scope.
+The earlier terminal trace-one and closed forced-core unity
+conditions are retained separately, not conflated.
+M11 is not a dependency of either main theorem package.
+See FORCED_FRONTIER.txt and MAIN_FRONTIER.json. The macro goal,
+unforced public indices, original modules, AB01--AB64, evidence,
+active native construction batch and provider status are preserved.
+No new theorem-level proof or certification is claimed.

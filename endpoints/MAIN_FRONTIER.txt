@@ -360,3 +360,22 @@ M1--M6 theorem with DU/EH support, not sequential premises.
 Both remain unresolved. Historical public index mappings are retained
 in MAIN_FRONTIER.json; the original Lean implementation indices and
 the project goal are unchanged.
+
+MASTER PRESENTATION AMENDMENT v1.4.0 (2026-12-01)
+Unforced M1--M8 remain exactly the existing public package, with
+M1--M6 the independent GGH_MAIN tree and M7/M8 its complementary
+conjectural outcomes. Append a separate forced section:
+  M9 FDSN_ALL_DIMENSIONAL_EXTENSION (concrete witnesses; source scope)
+  M10 FORCED_ANALYTICAL_CRITICAL_COMPENSATION (unity laws)
+Optional:
+  M11 PC_D_Q_CRITICAL_THRESHOLD_LINK (structural comparison only).
+M9/M10 do not require unforced full coverage or its obstruction.
+The pure R^n n>3 singular lift TFRL_n remains unresolved; exact
+FDSN graph algebra and regular witnesses have all-dimensional scope.
+The earlier terminal trace-one and closed forced-core unity
+conditions are retained separately, not conflated.
+M11 is not a dependency of either main theorem package.
+See FORCED_FRONTIER.txt and MAIN_FRONTIER.json. The macro goal,
+unforced public indices, original modules, AB01--AB64, evidence,
+active native construction batch and provider status are preserved.
+No new theorem-level proof or certification is claimed.
