@@ -1158,6 +1158,35 @@
         "consumer_commit": "5f6de29555af87382043c2de1df7513eb34847ea",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.EvenAnalyticOrder",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/EvenAnalyticOrder.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "98c9e4a0237d407b68514a79057eeb4e06c83a1d",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.CanonicalQuotientCriterion",
+      "source_path": "RiemannHypothesis/Xi/CanonicalQuotientCriterion.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.EntireQuotient",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity",
+        "RiemannHypothesis.Reduction.BacklundCanonicalDivisor",
+        "RiemannHypothesis.Xi.DyadicZeroCountBridge",
+        "RiemannHypothesis.Xi.HadamardLogDerivativeCriterion"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "98c9e4a0237d407b68514a79057eeb4e06c83a1d",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
@@ -1168,11 +1197,14 @@
     "a26778626aa48ab3b994173a2a5f02f1fd2653bc",
     "462ffc080d0fe2b284c8f90fe79753dee24af98d",
     "d6eafa3f5f33a43bab28e622d8ec0b57e64f48f4",
-    "5f6de29555af87382043c2de1df7513eb34847ea"
+    "5f6de29555af87382043c2de1df7513eb34847ea",
+    "98c9e4a0237d407b68514a79057eeb4e06c83a1d"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "RiemannHypothesis.ComplexAnalysis.EvenAnalyticOrder",
-    "RiemannHypothesis.Xi.CanonicalQuotientCriterion"
+    "RiemannHypothesis.ComplexAnalysis.EntireQuotient",
+    "RiemannHypothesis.Reduction.BacklundCanonicalDivisor",
+    "RiemannHypothesis.Xi.DyadicZeroCountBridge",
+    "RiemannHypothesis.Xi.HadamardLogDerivativeCriterion"
   ]
 }
