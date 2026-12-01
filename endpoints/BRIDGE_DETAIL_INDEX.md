@@ -320,8 +320,8 @@ Compatible finite-horizon gluing or matching independently established QFB tail 
   - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L79-L84)
 - [Q_ROOT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
   - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean#L15-L15)
-- [BOOK_QFB](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
-  - [`QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean#L259-L263)
+- [BOOK_QFB](../LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
+  - [`QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`](../LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean#L259-L263)
 - [MB_CONT](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Conditional H1 continuation; not a universal critical bound.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
 - [MB_SOB](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean) — Sobolev calculus/readout; local hypotheses and smooth solution chart must be matched.
@@ -509,8 +509,8 @@ Use uniqueness and compatible restrictions to all finite horizons or an independ
   - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L79-L84)
 - [Q_ROOT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
   - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean#L15-L15)
-- [BOOK_QFB](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
-  - [`QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean#L259-L263)
+- [BOOK_QFB](../LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
+  - [`QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`](../LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean#L259-L263)
 - [MB_CONT](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Conditional H1 continuation; not a universal critical bound.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
 - [Q_HIST_ROOT](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) — Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
@@ -1350,8 +1350,8 @@ All finite-horizon contexts imply compatible global strong trajectories by uniqu
   - [`QuasiFeffermanB.Q05_GOOD_RESTART_SET`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean#L14-L25)
 - [Q_ROOT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
   - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean#L15-L15)
-- [BOOK_QFB](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
-  - [`QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean#L259-L263)
+- [BOOK_QFB](../LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
+  - [`QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`](../LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean#L259-L263)
 - [MB_CONT](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Conditional H1 continuation; not a universal critical bound.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
 - [Q_HIST_ROOT](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) — Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
@@ -2142,13 +2142,13 @@ For prefix-supported h ending by restart s, the exact tail equality of u,f prese
   - [`MethbokeAddon.FDSN.native_residual_momentum_at`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L76-L86)
   - [`MethbokeAddon.FDSN.native_divergence_add_zero`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107-L111)
   - [`MethbokeAddon.FDSN.native_residual_momentum_on_open_slab`](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117-L129)
-- [HV_RESOLVENT](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean) — Scalar measure-resolvent source; sign convention and trace-class adapter needed.
-  - [`RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent`](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean#L34-L34)
-  - [`RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos`](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean#L88-L90)
-  - [`RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent`](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean#L44-L49)
-- [HV_MEASURE](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean) — Positive moment functional construction; does not prove radial null frontier.
-  - [`RH_HilbertLimit.TwoRoutes.continuousBernsteinAverage_mono`](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean#L87-L90)
-  - [`RH_HilbertLimit.TwoRoutes.hausdorffValue_mono`](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean#L156-L158)
+- [HV_RESOLVENT](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean) — Scalar measure-resolvent source; sign convention and trace-class adapter needed.
+  - [`RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent`](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean#L34-L34)
+  - [`RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos`](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean#L88-L90)
+  - [`RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent`](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean#L44-L49)
+- [HV_MEASURE](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean) — Positive moment functional construction; does not prove radial null frontier.
+  - [`RH_HilbertLimit.TwoRoutes.continuousBernsteinAverage_mono`](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean#L87-L90)
+  - [`RH_HilbertLimit.TwoRoutes.hausdorffValue_mono`](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean#L156-L158)
 - [ML_BOCHNER](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean) — Bochner integral foundation.
   - [`MeasureTheory.integral_add`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean#L237-L238)
   - [`MeasureTheory.integral_sub`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean#L261-L262)
@@ -2242,14 +2242,14 @@ Establish finite wired partition sums and a root of (R+1) C_R=Z_R.
 
 **Sources:**
 
-- [FK_FINITE](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean) — Finite FK algebra, not physical infinite-volume identification.
-  - [`IsingCriticality.probabilityOfActivity_strictMonoOn`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L36-L37)
-  - [`IsingCriticality.pottsPartition_pos`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L102-L104)
-  - [`IsingCriticality.restrictedPartition_pos`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L178-L180)
-- [FK_LIMIT](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean) — Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.
-  - [`IsingCriticality.finiteRoot_exists`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L105-L107)
-  - [`IsingCriticality.finiteRoots_tendsto_pcInf`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L183-L194)
-  - [`IsingCriticality.canonicalWiredRoots_tendsto`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L303-L311)
+- [FK_FINITE](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean) — Finite FK algebra, not physical infinite-volume identification.
+  - [`IsingCriticality.probabilityOfActivity_strictMonoOn`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L36-L37)
+  - [`IsingCriticality.pottsPartition_pos`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L102-L104)
+  - [`IsingCriticality.restrictedPartition_pos`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L178-L180)
+- [FK_LIMIT](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean) — Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.
+  - [`IsingCriticality.finiteRoot_exists`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L105-L107)
+  - [`IsingCriticality.finiteRoots_tendsto_pcInf`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L183-L194)
+  - [`IsingCriticality.canonicalWiredRoots_tendsto`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L303-L311)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
 
@@ -2275,10 +2275,10 @@ With the published FK sharpness/monotonicity and supercritical connectivity boun
 
 **Sources:**
 
-- [FK_LIMIT](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean) — Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.
-  - [`IsingCriticality.finiteRoot_exists`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L105-L107)
-  - [`IsingCriticality.finiteRoots_tendsto_pcInf`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L183-L194)
-  - [`IsingCriticality.canonicalWiredRoots_tendsto`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L303-L311)
+- [FK_LIMIT](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean) — Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.
+  - [`IsingCriticality.finiteRoot_exists`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L105-L107)
+  - [`IsingCriticality.finiteRoots_tendsto_pcInf`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L183-L194)
+  - [`IsingCriticality.canonicalWiredRoots_tendsto`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L303-L311)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
 
@@ -2314,14 +2314,14 @@ Compare the two positive norm balance / unit-normalization architectures with GG
   - [`AttackOnStokes.packetScore_le_normalMass`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M04/DualGP.lean#L79-L81)
   - [`AttackOnStokes.packetScore_optimum`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M04/DualGP.lean#L86-L88)
   - [`AttackOnStokes.normalEquation_mass`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M04/DualGP.lean#L26-L29)
-- [FK_FINITE](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean) — Finite FK algebra, not physical infinite-volume identification.
-  - [`IsingCriticality.probabilityOfActivity_strictMonoOn`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L36-L37)
-  - [`IsingCriticality.pottsPartition_pos`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L102-L104)
-  - [`IsingCriticality.restrictedPartition_pos`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L178-L180)
-- [FK_LIMIT](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean) — Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.
-  - [`IsingCriticality.finiteRoot_exists`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L105-L107)
-  - [`IsingCriticality.finiteRoots_tendsto_pcInf`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L183-L194)
-  - [`IsingCriticality.canonicalWiredRoots_tendsto`](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L303-L311)
+- [FK_FINITE](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean) — Finite FK algebra, not physical infinite-volume identification.
+  - [`IsingCriticality.probabilityOfActivity_strictMonoOn`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L36-L37)
+  - [`IsingCriticality.pottsPartition_pos`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L102-L104)
+  - [`IsingCriticality.restrictedPartition_pos`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L178-L180)
+- [FK_LIMIT](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean) — Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.
+  - [`IsingCriticality.finiteRoot_exists`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L105-L107)
+  - [`IsingCriticality.finiteRoots_tendsto_pcInf`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L183-L194)
+  - [`IsingCriticality.canonicalWiredRoots_tendsto`](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L303-L311)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
 

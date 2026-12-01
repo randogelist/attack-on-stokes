@@ -2,17 +2,17 @@
 
 **Completion sign:** `!=!` = actual Lean source extracted, exact upstream text matched on readback, native path registered. It is not a Lean proof or import-closure pass.
 
-Snapshot: `1279c400e67ad33cd59838fd4c00b19c7dd37fb6`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 298 |
+| Readback-matched cutout source files | 310 |
 | New source cutouts this round | 12 |
 | Pending root dependency modules | 0 |
-| Pending indexed source-file identities (outside Mathlib/Spine) | 35 |
-| Listed declaration-name occurrences in pending indexed sources | 113 |
+| Pending indexed source-file identities (outside Mathlib/Spine) | 23 |
+| Listed declaration-name occurrences in pending indexed sources | 84 |
 | Same path at another revision, comparison needed | 1 |
 | Source identities unresolved | 2 |
 | Existing native Spine identities (no duplicate cutout) | 8 |
@@ -29,37 +29,9 @@ All 10 indexed Methlib QFB source identities are extracted at their two exact re
 
 All 12 indexed FDSN and external forced-seed identities are extracted at their exact revisions; independent import frontiers remain open.
 
+All five previously small queues (HVR, AHVRPNT, QQRH, ISING_CRITICALITY and Mathbook) are exhausted at the source identity level. The remaining indexed source queue is solely Methboke.
+
 ## B. Indexed endpoints whose source is not cut out
-
-### randogelist/AHVRPNT
-
-| Exact source | Indexed endpoints (names as registered) | State |
-| --- | --- | --- |
-| [AHVRPrimeArithmetic.lean @ 03d04ea](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean) — AH_PRIME | `AHVR.PrimeReconstruction.primeSum_measurable`, `AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow`, `AHVR.PrimeReconstruction.width_tendsto_zero` | Pending extraction |
-| [AHVRPrimeBoundary.lean @ 03d04ea](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean) — AH_BOUNDARY | `AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT`, `AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT` | Pending extraction |
-| [AHVRPrimeMoments.lean @ 03d04ea](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean) — AH_MOMENTS | `AHVR.PrimeReconstruction.hasSum_primePowerMoment`, `AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse`, `AHVR.PrimeReconstruction.primePowerMoment_summable_norm` | Pending extraction |
-
-### randogelist/Hilber-Vector-Resolvent-Theory
-
-| Exact source | Indexed endpoints (names as registered) | State |
-| --- | --- | --- |
-| [DefectGramSquare.lean @ 29249c8](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/DefectGramSquare.lean) — HV_GRAM | `NativeSolobolo.Derivations.BKQR.GRAM_DEFECT_NONNEGATIVE`, `NativeSolobolo.Derivations.BKQR.MOMENT_DEFECT_NONNEGATIVE` | Pending extraction |
-| [HausdorffMeasure.lean @ 29249c8](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean) — HV_MEASURE | `RH_HilbertLimit.TwoRoutes.continuousBernsteinAverage_mono`, `RH_HilbertLimit.TwoRoutes.hausdorffValue_mono` | Pending extraction |
-| [MeasureResolvent.lean @ 29249c8](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean) — HV_RESOLVENT | `RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent`, `RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent`, `RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos` | Pending extraction |
-| [RouteTwoContractive.lean @ 29249c8](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean) — HV_CONTRACT | `RH_HilbertLimit.TwoRoutes.normalizedMultiplier_le_one`, `RH_HilbertLimit.TwoRoutes.normalizedMultiplier_nonnegative` | Pending extraction |
-
-### randogelist/ISING_CRITICALITY
-
-| Exact source | Indexed endpoints (names as registered) | State |
-| --- | --- | --- |
-| [FinitePartition.lean @ ba79cd9](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean) — FK_FINITE | `IsingCriticality.pottsPartition_pos`, `IsingCriticality.probabilityOfActivity_strictMonoOn`, `IsingCriticality.restrictedPartition_pos` | Pending extraction |
-| [Identification.lean @ ba79cd9](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean) — FK_LIMIT | `IsingCriticality.canonicalWiredRoots_tendsto`, `IsingCriticality.finiteRoot_exists`, `IsingCriticality.finiteRoots_tendsto_pcInf` | Pending extraction |
-
-### randogelist/Mathbook
-
-| Exact source | Indexed endpoints (names as registered) | State |
-| --- | --- | --- |
-| [QFB_ENDPOINT_CANDIDATE.lean @ 24ba524](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — BOOK_QFB | `QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS` | Pending extraction |
 
 ### randogelist/Methboke
 
@@ -88,13 +60,6 @@ All 12 indexed FDSN and external forced-seed identities are extracted at their e
 | [MaximalTailGluing.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean) — MB_WFB_GLUE | `MethbokeAddon.WeakFouriermanB.maximal_front_tail_gluing_of_leray_hopf`, `MethbokeAddon.WeakFouriermanB.maximal_front_tail_overlap_of_same_leray_hopf` | Pending extraction |
 | [StrongContinuation.lean @ 5a44e98](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — MB_HIST_CONT | `MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1` | Pending extraction |
 | [StrongContinuation.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — MB_CONT | `MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1` | Pending extraction |
-
-### randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS
-
-| Exact source | Indexed endpoints (names as registered) | State |
-| --- | --- | --- |
-| [QQRHGeometry.lean @ ae2d140](https://github.com/randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS/blob/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean) — QQ_GEOM | `AngularMaster.centeredSquare_ne_zero_of_wedge`, `AngularMaster.slopeCutoff_lt_square_angle`, `AngularMaster.slopeCutoff_mem_Ioo` | Pending extraction |
-| [AntiHerglotz.lean @ ae2d140](https://github.com/randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS/blob/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean) — QQ_HERG | `OverflowResidueRH.antiHerglotz_iff_no_positiveUpperEscape`, `OverflowResidueRH.real_weighted_residue_cloud_antiHerglotz_list` | Pending extraction |
 
 ## C. Source recovery required
 
@@ -193,6 +158,19 @@ All 12 indexed FDSN and external forced-seed identities are extracted at their e
 | `!=!` | [TimeBump.lean @ 87ab6b4](Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean) | `MethbokeAddon.FDSN.exists_normalized_time_bump` |
 | `!=!` | [Main.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean) | `MethbokeAddon.FDSNR3.FDSN_R3` |
 | `!=!` | [Main.lean @ fb78468](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean) | `MethbokeAddon.FDSNR3.FDSN_R3` |
+
+| `!=!` | [AHVRPrimeArithmetic.lean @ 03d04ea](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean) | `AHVR.PrimeReconstruction.primeSum_measurable`, `AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow`, `AHVR.PrimeReconstruction.width_tendsto_zero` |
+| `!=!` | [AHVRPrimeBoundary.lean @ 03d04ea](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean) | `AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT`, `AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT` |
+| `!=!` | [AHVRPrimeMoments.lean @ 03d04ea](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean) | `AHVR.PrimeReconstruction.hasSum_primePowerMoment`, `AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse`, `AHVR.PrimeReconstruction.primePowerMoment_summable_norm` |
+| `!=!` | [DefectGramSquare.lean @ 29249c8](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/DefectGramSquare.lean) | `NativeSolobolo.Derivations.BKQR.GRAM_DEFECT_NONNEGATIVE`, `NativeSolobolo.Derivations.BKQR.MOMENT_DEFECT_NONNEGATIVE` |
+| `!=!` | [HausdorffMeasure.lean @ 29249c8](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean) | `RH_HilbertLimit.TwoRoutes.continuousBernsteinAverage_mono`, `RH_HilbertLimit.TwoRoutes.hausdorffValue_mono` |
+| `!=!` | [MeasureResolvent.lean @ 29249c8](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean) | `RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent`, `RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent`, `RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos` |
+| `!=!` | [RouteTwoContractive.lean @ 29249c8](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean) | `RH_HilbertLimit.TwoRoutes.normalizedMultiplier_le_one`, `RH_HilbertLimit.TwoRoutes.normalizedMultiplier_nonnegative` |
+| `!=!` | [FinitePartition.lean @ ba79cd9](ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean) | `IsingCriticality.pottsPartition_pos`, `IsingCriticality.probabilityOfActivity_strictMonoOn`, `IsingCriticality.restrictedPartition_pos` |
+| `!=!` | [Identification.lean @ ba79cd9](ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean) | `IsingCriticality.canonicalWiredRoots_tendsto`, `IsingCriticality.finiteRoot_exists`, `IsingCriticality.finiteRoots_tendsto_pcInf` |
+| `!=!` | [QFB_ENDPOINT_CANDIDATE.lean @ 24ba524](Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) | `QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS` |
+| `!=!` | [QQRHGeometry.lean @ ae2d140](QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean) | `AngularMaster.centeredSquare_ne_zero_of_wedge`, `AngularMaster.slopeCutoff_lt_square_angle`, `AngularMaster.slopeCutoff_mem_Ioo` |
+| `!=!` | [AntiHerglotz.lean @ ae2d140](QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean) | `OverflowResidueRH.antiHerglotz_iff_no_positiveUpperEscape`, `OverflowResidueRH.real_weighted_residue_cloud_antiHerglotz_list` |
 
 All copied modules, including those without a named endpoint in the index, are marked individually in [MANIFEST.json](MANIFEST.json). Existing Spine declarations and Mathlib imports are included separately in [the machine-readable register](PENDING_ENDPOINTS.json). Their existing source availability is not a new cutout event.
 

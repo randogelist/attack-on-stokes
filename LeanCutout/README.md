@@ -360,6 +360,33 @@ No dependency equivalence is inferred across revisions or repositories. Historic
 
 The external project's [original license](NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/LICENSE) is preserved and readback matched. The six distinct direct Mathlib module paths in the two standalone historical FDSN files were located at the pinned Mathlib revision. No Lean compilation or kernel audit was performed.
 
+## Five small indexed source queues (batch 27)
+
+**12/12 indexed source identities extracted (`!=!`).** HVR, AHVRPNT, QQRH, ISING_CRITICALITY and Mathbook have no indexed source identities remaining. Overall extraction: **310 files**, with **259** statically import-closed relative to pinned Mathlib. Source queue completion is not theorem closure.
+
+| Cutout | Local source | Upstream revision | Static import status |
+| --- | --- | --- | --- |
+| `!=!` | [`AHVRPrimeArithmetic`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean) | `03d04ea` | Pending non-Mathlib imports |
+| `!=!` | [`AHVRPrimeBoundary`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean) | `03d04ea` | Pending non-Mathlib imports |
+| `!=!` | [`AHVRPrimeMoments`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean) | `03d04ea` | Pending non-Mathlib imports |
+| `!=!` | [`Derivations.BKQR.DefectGramSquare`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/DefectGramSquare.lean) | `29249c8` | Pending non-Mathlib imports |
+| `!=!` | [`RH_HilbertLimit.TwoRoutes.HausdorffMeasure`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean) | `29249c8` | Pending non-Mathlib imports |
+| `!=!` | [`RH_HilbertLimit.TwoRoutes.MeasureResolvent`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean) | `29249c8` | Pending non-Mathlib imports |
+| `!=!` | [`RH_HilbertLimit.TwoRoutes.RouteTwoContractive`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean) | `29249c8` | Pending non-Mathlib imports |
+| `!=!` | [`IsingCriticality.FinitePartition`](ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean) | `ba79cd9` | Static closure relative to Mathlib |
+| `!=!` | [`IsingCriticality.Identification`](ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean) | `ba79cd9` | Static closure relative to Mathlib |
+| `!=!` | [`QFB_ENDPOINT_CANDIDATE`](Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) | `24ba524` | Static closure relative to Mathlib |
+| `!=!` | [`AngularMaster.QQRHGeometry`](QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean) | `ae2d140` | Pending non-Mathlib imports |
+| `!=!` | [`RiemannHypothesis.ComplexAnalysis.AntiHerglotz`](QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean) | `ae2d140` | Static closure relative to Mathlib |
+
+- randogelist/AHVRPNT: 3 extracted files, 0 statically import-closed, 5 distinct missing direct non-Mathlib imports.
+- randogelist/Hilber-Vector-Resolvent-Theory: 4 extracted files, 0 statically import-closed, 7 distinct missing direct non-Mathlib imports.
+- randogelist/ISING_CRITICALITY: 2 extracted files, 2 statically import-closed, 0 distinct missing direct non-Mathlib imports.
+- randogelist/Mathbook: 1 extracted files, 1 statically import-closed, 0 distinct missing direct non-Mathlib imports.
+- randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS: 2 extracted files, 1 statically import-closed, 1 distinct missing direct non-Mathlib imports.
+
+All 31 distinct direct Mathlib module paths were located at the pinned Mathlib revision. No Lean compilation or kernel audit was performed. No arithmetic-to-NSE bridge or optional criticality-link theorem is newly proved. The remaining indexed source queue consists solely of 23 Methboke identities; two unresolved source identity records remain separate.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

@@ -361,7 +361,7 @@ Observed branch-head source candidate. Historical matching root/contract receipt
 
 **BOOK_QFB** · Mathbook · SOURCE_CANDIDATE.
 
-[QFB_ENDPOINT_CANDIDATE.lean](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean)
+[QFB_ENDPOINT_CANDIDATE.lean](../LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean)
 
 Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
 
@@ -541,7 +541,7 @@ Original smooth periodic competitor exclusion; pinned source only.
 
 **QQ_GEOM** · QQRH · STRUCTURAL_REFERENCE.
 
-[QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean](https://github.com/randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS/blob/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean)
+[QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean](../LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean)
 
 Angular wedge geometry. No NSE exclusion transfer.
 
@@ -553,7 +553,7 @@ Angular wedge geometry. No NSE exclusion transfer.
 
 **QQ_HERG** · QQRH · STRUCTURAL_REFERENCE.
 
-[QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean](https://github.com/randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS/blob/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean)
+[QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean](../LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean)
 
 Analytic positivity/residue analogy; real weighted cloud is not yet a trace-class measure.
 
@@ -565,7 +565,7 @@ Analytic positivity/residue analogy; real weighted cloud is not yet a trace-clas
 
 **HV_GRAM** · HVR · SOURCE_CANDIDATE.
 
-[Derivations/BKQR/DefectGramSquare.lean](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/DefectGramSquare.lean)
+[Derivations/BKQR/DefectGramSquare.lean](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/DefectGramSquare.lean)
 
 Positive Gram structures; exact GGH operator type must be matched.
 
@@ -577,7 +577,7 @@ Positive Gram structures; exact GGH operator type must be matched.
 
 **HV_CONTRACT** · HVR · STRUCTURAL_REFERENCE.
 
-[RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean)
+[RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean)
 
 Normalized contractive multiplier structural reference.
 
@@ -589,7 +589,7 @@ Normalized contractive multiplier structural reference.
 
 **HV_MEASURE** · HVR · SOURCE_CANDIDATE.
 
-[RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean)
+[RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean)
 
 Positive moment functional construction; does not prove radial null frontier.
 
@@ -601,7 +601,7 @@ Positive moment functional construction; does not prove radial null frontier.
 
 **HV_RESOLVENT** · HVR · SOURCE_CANDIDATE.
 
-[RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean](https://github.com/randogelist/Hilber-Vector-Resolvent-Theory/blob/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean)
+[RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean](../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean)
 
 Scalar measure-resolvent source; sign convention and trace-class adapter needed.
 
@@ -613,7 +613,7 @@ Scalar measure-resolvent source; sign convention and trace-class adapter needed.
 
 **AH_PRIME** · AHVRPNT · STRUCTURAL_REFERENCE.
 
-[project/src/AHVRPrimeArithmetic.lean](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean)
+[project/src/AHVRPrimeArithmetic.lean](../LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean)
 
 Arithmetic indexing analogy, no NSE prime-fibre measure transfer.
 
@@ -625,7 +625,7 @@ Arithmetic indexing analogy, no NSE prime-fibre measure transfer.
 
 **AH_MOMENTS** · AHVRPNT · STRUCTURAL_REFERENCE.
 
-[project/src/AHVRPrimeMoments.lean](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean)
+[project/src/AHVRPrimeMoments.lean](../LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean)
 
 Arithmetic moment reconstruction reference; native graph comparability still required.
 
@@ -637,7 +637,7 @@ Arithmetic moment reconstruction reference; native graph comparability still req
 
 **AH_BOUNDARY** · AHVRPNT · STRUCTURAL_REFERENCE.
 
-[project/src/AHVRPrimeBoundary.lean](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean)
+[project/src/AHVRPrimeBoundary.lean](../LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean)
 
 Character PNT hypotheses and zero-counting measure are not PDE hypotheses; names observed, namespace resolution pending.
 
@@ -829,7 +829,7 @@ Exponential chain rule.
 
 **FK_FINITE** · FK · SOURCE_CANDIDATE.
 
-[IsingCriticality/FinitePartition.lean](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean)
+[IsingCriticality/FinitePartition.lean](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean)
 
 Finite FK algebra, not physical infinite-volume identification.
 
@@ -841,7 +841,7 @@ Finite FK algebra, not physical infinite-volume identification.
 
 **FK_LIMIT** · FK · SOURCE_CANDIDATE.
 
-[IsingCriticality/Identification.lean](https://github.com/randogelist/ISING_CRITICALITY/blob/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean)
+[IsingCriticality/Identification.lean](../LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean)
 
 Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.
 

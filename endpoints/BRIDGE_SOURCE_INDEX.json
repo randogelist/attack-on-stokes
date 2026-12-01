@@ -729,7 +729,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#BOOK_QFB"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#BOOK_QFB",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean",
+        "module": "QFB_ENDPOINT_CANDIDATE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_DUHAMEL": {
       "family": "Methboke",
@@ -974,7 +983,16 @@
       ],
       "classification": "STRUCTURAL_REFERENCE",
       "note": "Angular wedge geometry. No NSE exclusion transfer.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#QQ_GEOM"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#QQ_GEOM",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean",
+        "module": "AngularMaster.QQRHGeometry",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "QQ_HERG": {
       "family": "QQRH",
@@ -985,7 +1003,16 @@
       ],
       "classification": "STRUCTURAL_REFERENCE",
       "note": "Analytic positivity/residue analogy; real weighted cloud is not yet a trace-class measure.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#QQ_HERG"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#QQ_HERG",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+        "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     "HV_GRAM": {
       "family": "HVR",
@@ -996,7 +1023,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Positive Gram structures; exact GGH operator type must be matched.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_GRAM"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_GRAM",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/DefectGramSquare.lean",
+        "module": "Derivations.BKQR.DefectGramSquare",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "HV_CONTRACT": {
       "family": "HVR",
@@ -1007,7 +1043,16 @@
       ],
       "classification": "STRUCTURAL_REFERENCE",
       "note": "Normalized contractive multiplier structural reference.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_CONTRACT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_CONTRACT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.RouteTwoContractive",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "HV_MEASURE": {
       "family": "HVR",
@@ -1018,7 +1063,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Positive moment functional construction; does not prove radial null frontier.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_MEASURE"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_MEASURE",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.HausdorffMeasure",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "HV_RESOLVENT": {
       "family": "HVR",
@@ -1030,7 +1084,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Scalar measure-resolvent source; sign convention and trace-class adapter needed.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_RESOLVENT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#HV_RESOLVENT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "AH_PRIME": {
       "family": "AHVRPNT",
@@ -1042,7 +1105,16 @@
       ],
       "classification": "STRUCTURAL_REFERENCE",
       "note": "Arithmetic indexing analogy, no NSE prime-fibre measure transfer.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#AH_PRIME"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#AH_PRIME",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+        "module": "AHVRPrimeArithmetic",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "AH_MOMENTS": {
       "family": "AHVRPNT",
@@ -1054,7 +1126,16 @@
       ],
       "classification": "STRUCTURAL_REFERENCE",
       "note": "Arithmetic moment reconstruction reference; native graph comparability still required.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#AH_MOMENTS"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#AH_MOMENTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+        "module": "AHVRPrimeMoments",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "AH_BOUNDARY": {
       "family": "AHVRPNT",
@@ -1065,7 +1146,16 @@
       ],
       "classification": "STRUCTURAL_REFERENCE",
       "note": "Character PNT hypotheses and zero-counting measure are not PDE hypotheses; names observed, namespace resolution pending.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#AH_BOUNDARY"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#AH_BOUNDARY",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean",
+        "module": "AHVRPrimeBoundary",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "ML_FOURIER": {
       "family": "Mathlib",
@@ -1254,7 +1344,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Finite FK algebra, not physical infinite-volume identification.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FK_FINITE"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FK_FINITE",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean",
+        "module": "IsingCriticality.FinitePartition",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     "FK_LIMIT": {
       "family": "FK",
@@ -1266,7 +1365,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Conditional crossing/limit theorem; preserve physical sharpness and monotonicity hypotheses.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FK_LIMIT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#FK_LIMIT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+        "module": "IsingCriticality.Identification",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     "Q_HIST_ROOT": {
       "family": "QFB",

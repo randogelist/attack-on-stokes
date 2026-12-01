@@ -1,7 +1,7 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "1279c400e67ad33cd59838fd4c00b19c7dd37fb6",
+  "snapshot_consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
   "signal": "!=!",
   "signal_policy": "Only readback-matched actual Lean source with registered native path receives !=!. Pinned Mathlib and existing Spine sources are separate; unformalized targets cannot be cut out. No Lean verification implied.",
   "source_registers": [
@@ -22,231 +22,32 @@
     "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json"
   ],
   "summary": {
-    "cutout_source_files": 298,
+    "cutout_source_files": 310,
     "new_cutout_source_files_this_round": 12,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
     "root_current_import_frontier": 0,
     "indexed_source_file_identities": 170,
-    "pending_indexed_source_file_identities": 35,
-    "pending_indexed_name_occurrences": 113,
+    "pending_indexed_source_file_identities": 23,
+    "pending_indexed_name_occurrences": 84,
     "pending_revision_comparison": 1,
-    "completed_indexed_source_file_identities": 82,
+    "completed_indexed_source_file_identities": 94,
     "existing_spine_file_identities": 8,
     "pinned_mathlib_file_identities": 45,
     "unresolved_source_records": 2,
     "pending_root_and_indexed_source_overlap": 0,
     "new_lean_verified": 0,
     "pending_by_repository": {
-      "randogelist/AHVRPNT": {
-        "source_files": 3,
-        "indexed_name_occurrences": 8,
-        "revision_comparison": 0
-      },
-      "randogelist/Hilber-Vector-Resolvent-Theory": {
-        "source_files": 4,
-        "indexed_name_occurrences": 9,
-        "revision_comparison": 0
-      },
-      "randogelist/ISING_CRITICALITY": {
-        "source_files": 2,
-        "indexed_name_occurrences": 6,
-        "revision_comparison": 0
-      },
-      "randogelist/Mathbook": {
-        "source_files": 1,
-        "indexed_name_occurrences": 1,
-        "revision_comparison": 0
-      },
       "randogelist/Methboke": {
         "source_files": 23,
         "indexed_name_occurrences": 84,
         "revision_comparison": 1
-      },
-      "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS": {
-        "source_files": 2,
-        "indexed_name_occurrences": 5,
-        "revision_comparison": 0
       }
     }
   },
   "pending_root_modules": [],
   "pending_indexed_sources": [
-    {
-      "repository": "randogelist/AHVRPNT",
-      "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
-      "path": "project/src/AHVRPrimeArithmetic.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "AHVR.PrimeReconstruction.primeSum_measurable",
-        "AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow",
-        "AHVR.PrimeReconstruction.width_tendsto_zero"
-      ],
-      "index_ids": [
-        "AH_PRIME"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/AHVRPNT",
-      "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
-      "path": "project/src/AHVRPrimeBoundary.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
-        "AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT"
-      ],
-      "index_ids": [
-        "AH_BOUNDARY"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/AHVRPNT",
-      "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
-      "path": "project/src/AHVRPrimeMoments.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "AHVR.PrimeReconstruction.hasSum_primePowerMoment",
-        "AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse",
-        "AHVR.PrimeReconstruction.primePowerMoment_summable_norm"
-      ],
-      "index_ids": [
-        "AH_MOMENTS"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
-      "revision": "29249c8ff158e97b20475320323206a29626e3b5",
-      "path": "Derivations/BKQR/DefectGramSquare.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "NativeSolobolo.Derivations.BKQR.GRAM_DEFECT_NONNEGATIVE",
-        "NativeSolobolo.Derivations.BKQR.MOMENT_DEFECT_NONNEGATIVE"
-      ],
-      "index_ids": [
-        "HV_GRAM"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
-      "revision": "29249c8ff158e97b20475320323206a29626e3b5",
-      "path": "RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "RH_HilbertLimit.TwoRoutes.continuousBernsteinAverage_mono",
-        "RH_HilbertLimit.TwoRoutes.hausdorffValue_mono"
-      ],
-      "index_ids": [
-        "HV_MEASURE"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
-      "revision": "29249c8ff158e97b20475320323206a29626e3b5",
-      "path": "RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent",
-        "RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent",
-        "RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos"
-      ],
-      "index_ids": [
-        "HV_RESOLVENT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
-      "revision": "29249c8ff158e97b20475320323206a29626e3b5",
-      "path": "RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "RH_HilbertLimit.TwoRoutes.normalizedMultiplier_le_one",
-        "RH_HilbertLimit.TwoRoutes.normalizedMultiplier_nonnegative"
-      ],
-      "index_ids": [
-        "HV_CONTRACT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/ISING_CRITICALITY",
-      "revision": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
-      "path": "IsingCriticality/FinitePartition.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "IsingCriticality.pottsPartition_pos",
-        "IsingCriticality.probabilityOfActivity_strictMonoOn",
-        "IsingCriticality.restrictedPartition_pos"
-      ],
-      "index_ids": [
-        "FK_FINITE"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/ISING_CRITICALITY",
-      "revision": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
-      "path": "IsingCriticality/Identification.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "IsingCriticality.canonicalWiredRoots_tendsto",
-        "IsingCriticality.finiteRoot_exists",
-        "IsingCriticality.finiteRoots_tendsto_pcInf"
-      ],
-      "index_ids": [
-        "FK_LIMIT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Mathbook",
-      "revision": "24ba524e194a0b19a12f4eb796642aa28a989343",
-      "path": "QFB_ENDPOINT_CANDIDATE.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS"
-      ],
-      "index_ids": [
-        "BOOK_QFB"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
     {
       "repository": "randogelist/Methboke",
       "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
@@ -669,41 +470,6 @@
       ],
       "index_ids": [
         "MB_CONT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
-      "revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
-      "path": "QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "AngularMaster.centeredSquare_ne_zero_of_wedge",
-        "AngularMaster.slopeCutoff_lt_square_angle",
-        "AngularMaster.slopeCutoff_mem_Ioo"
-      ],
-      "index_ids": [
-        "QQ_GEOM"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
-      "revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
-      "path": "QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "OverflowResidueRH.antiHerglotz_iff_no_positiveUpperEscape",
-        "OverflowResidueRH.real_weighted_residue_cloud_antiHerglotz_list"
-      ],
-      "index_ids": [
-        "QQ_HERG"
       ],
       "registers": [
         "endpoints/BRIDGE_SIGNATURE_INDEX.json",
@@ -3508,6 +3274,407 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/AHVRPNT",
+      "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "path": "project/src/AHVRPrimeArithmetic.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "AHVR.PrimeReconstruction.primeSum_measurable",
+        "AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow",
+        "AHVR.PrimeReconstruction.width_tendsto_zero"
+      ],
+      "index_ids": [
+        "AH_PRIME"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+        "module": "AHVRPrimeArithmetic",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/AHVRPNT",
+      "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "path": "project/src/AHVRPrimeBoundary.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
+        "AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT"
+      ],
+      "index_ids": [
+        "AH_BOUNDARY"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean",
+        "module": "AHVRPrimeBoundary",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/AHVRPNT",
+      "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "path": "project/src/AHVRPrimeMoments.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "AHVR.PrimeReconstruction.hasSum_primePowerMoment",
+        "AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse",
+        "AHVR.PrimeReconstruction.primePowerMoment_summable_norm"
+      ],
+      "index_ids": [
+        "AH_MOMENTS"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+        "module": "AHVRPrimeMoments",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "path": "Derivations/BKQR/DefectGramSquare.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "NativeSolobolo.Derivations.BKQR.GRAM_DEFECT_NONNEGATIVE",
+        "NativeSolobolo.Derivations.BKQR.MOMENT_DEFECT_NONNEGATIVE"
+      ],
+      "index_ids": [
+        "HV_GRAM"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/DefectGramSquare.lean",
+        "module": "Derivations.BKQR.DefectGramSquare",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "path": "RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "RH_HilbertLimit.TwoRoutes.continuousBernsteinAverage_mono",
+        "RH_HilbertLimit.TwoRoutes.hausdorffValue_mono"
+      ],
+      "index_ids": [
+        "HV_MEASURE"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.HausdorffMeasure",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "path": "RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent",
+        "RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent",
+        "RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos"
+      ],
+      "index_ids": [
+        "HV_RESOLVENT"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "path": "RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "RH_HilbertLimit.TwoRoutes.normalizedMultiplier_le_one",
+        "RH_HilbertLimit.TwoRoutes.normalizedMultiplier_nonnegative"
+      ],
+      "index_ids": [
+        "HV_CONTRACT"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean",
+        "module": "RH_HilbertLimit.TwoRoutes.RouteTwoContractive",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/ISING_CRITICALITY",
+      "revision": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
+      "path": "IsingCriticality/FinitePartition.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "IsingCriticality.pottsPartition_pos",
+        "IsingCriticality.probabilityOfActivity_strictMonoOn",
+        "IsingCriticality.restrictedPartition_pos"
+      ],
+      "index_ids": [
+        "FK_FINITE"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean",
+        "module": "IsingCriticality.FinitePartition",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "repository": "randogelist/ISING_CRITICALITY",
+      "revision": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
+      "path": "IsingCriticality/Identification.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "IsingCriticality.canonicalWiredRoots_tendsto",
+        "IsingCriticality.finiteRoot_exists",
+        "IsingCriticality.finiteRoots_tendsto_pcInf"
+      ],
+      "index_ids": [
+        "FK_LIMIT"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+        "module": "IsingCriticality.Identification",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "repository": "randogelist/Mathbook",
+      "revision": "24ba524e194a0b19a12f4eb796642aa28a989343",
+      "path": "QFB_ENDPOINT_CANDIDATE.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS"
+      ],
+      "index_ids": [
+        "BOOK_QFB"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean",
+        "module": "QFB_ENDPOINT_CANDIDATE",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
+      "revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
+      "path": "QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "AngularMaster.centeredSquare_ne_zero_of_wedge",
+        "AngularMaster.slopeCutoff_lt_square_angle",
+        "AngularMaster.slopeCutoff_mem_Ioo"
+      ],
+      "index_ids": [
+        "QQ_GEOM"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/AngularMaster/QQRHGeometry.lean",
+        "module": "AngularMaster.QQRHGeometry",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS"
+    },
+    {
+      "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
+      "revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
+      "path": "QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "OverflowResidueRH.antiHerglotz_iff_no_positiveUpperEscape",
+        "OverflowResidueRH.real_weighted_residue_cloud_antiHerglotz_list"
+      ],
+      "index_ids": [
+        "QQ_HERG"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+        "module": "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
     }
   ],
   "existing_native_spine_sources": [

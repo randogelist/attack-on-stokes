@@ -912,7 +912,16 @@
           "declaration_names": [
             "QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean",
+            "module": "QFB_ENDPOINT_CANDIDATE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "MB_CONT",
@@ -1560,7 +1569,16 @@
           "declaration_names": [
             "QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean",
+            "module": "QFB_ENDPOINT_CANDIDATE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "MB_CONT",
@@ -3585,7 +3603,16 @@
           "declaration_names": [
             "QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Mathbook/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean",
+            "module": "QFB_ENDPOINT_CANDIDATE",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "MB_CONT",
@@ -5961,7 +5988,16 @@
             "RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos",
             "RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "HV_MEASURE",
@@ -5973,7 +6009,16 @@
             "RH_HilbertLimit.TwoRoutes.continuousBernsteinAverage_mono",
             "RH_HilbertLimit.TwoRoutes.hausdorffValue_mono"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
+            "module": "RH_HilbertLimit.TwoRoutes.HausdorffMeasure",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "ML_BOCHNER",
@@ -6277,7 +6322,16 @@
             "IsingCriticality.pottsPartition_pos",
             "IsingCriticality.restrictedPartition_pos"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean",
+            "module": "IsingCriticality.FinitePartition",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FK_LIMIT",
@@ -6290,7 +6344,16 @@
             "IsingCriticality.finiteRoots_tendsto_pcInf",
             "IsingCriticality.canonicalWiredRoots_tendsto"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+            "module": "IsingCriticality.Identification",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "R_FORCED",
@@ -6336,7 +6399,16 @@
             "IsingCriticality.finiteRoots_tendsto_pcInf",
             "IsingCriticality.canonicalWiredRoots_tendsto"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+            "module": "IsingCriticality.Identification",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "R_FORCED",
@@ -6411,7 +6483,16 @@
             "IsingCriticality.pottsPartition_pos",
             "IsingCriticality.restrictedPartition_pos"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean",
+            "module": "IsingCriticality.FinitePartition",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "FK_LIMIT",
@@ -6424,7 +6505,16 @@
             "IsingCriticality.finiteRoots_tendsto_pcInf",
             "IsingCriticality.canonicalWiredRoots_tendsto"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+            "module": "IsingCriticality.Identification",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "R_FORCED",
