@@ -2870,8 +2870,32 @@
       "unresolved_or_review_required": [],
       "ftc_candidate_corrected": true,
       "scope": "Historical accepted-source headers retained at exact recorded revisions; corrected TimeBump.lean path; no evidence transfer to new bridges."
+    },
+    {
+      "round": 9,
+      "title": "Bridge-specific construction dossiers",
+      "coverage": {
+        "bridges": 47,
+        "dossiers": 47,
+        "named_source_entries": 91,
+        "header_occurrences": 240,
+        "distinct_source_identities": 233,
+        "construction_steps": 141,
+        "new_verified_bridges": 0
+      },
+      "classification": "STATIC_INDEX_ONLY"
     }
   ],
   "signature_index": "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-  "construction_index": "endpoints/BRIDGE_CONSTRUCTION_INDEX.json"
+  "construction_index": "endpoints/BRIDGE_CONSTRUCTION_INDEX.json",
+  "detail_index": "endpoints/BRIDGE_DETAIL_INDEX.json",
+  "detailed_index_coverage": {
+    "bridges": 47,
+    "dossiers": 47,
+    "named_source_entries": 91,
+    "header_occurrences": 240,
+    "distinct_source_identities": 233,
+    "construction_steps": 141,
+    "new_verified_bridges": 0
+  }
 }

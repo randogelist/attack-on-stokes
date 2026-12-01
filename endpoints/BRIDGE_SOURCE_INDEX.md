@@ -6,7 +6,7 @@ B-Tier source inventory for `GGH_REGULAR_REPRESENTATION`. Canonical frontier: [M
 
 47 public subbridges; 95 source entries; 333 reference occurrences. M7 and M8 remain open alternative outcomes.
 
-[Static signature index](BRIDGE_SIGNATURE_INDEX.json): 47 source headers; not compiler-elaborated signatures. [Construction index and indexing rounds](BRIDGE_CONSTRUCTION_INDEX.md).
+[Static signature index](BRIDGE_SIGNATURE_INDEX.json): 240 source header occurrences; not compiler-elaborated signatures. [Construction index and indexing rounds](BRIDGE_CONSTRUCTION_INDEX.md).
 
 ## Source families
 
@@ -809,7 +809,7 @@ Product-null/Fubini candidate; fully qualified namespace must be checked before 
 
 FTC and scalar integral identities.
 
-`intervalIntegral.integral_hasDerivAt`, `intervalIntegral.integral_eq_sub_of_hasDerivAt`
+`intervalIntegral.integral_hasDerivAt_right`, `intervalIntegral.integral_eq_sub_of_hasDerivAt`
 
 
 
@@ -925,7 +925,7 @@ Historical evidence anchor: **FDSN_T3**. Named evidence retained in JSON; exact 
 
 **FD_HIST_BUMP** · FDSN · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Material/MethbokeAddon/FDSN/Bump.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Bump.lean)
+[Material/MethbokeAddon/FDSN/TimeBump.lean](https://github.com/randogelist/Methboke/blob/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/TimeBump.lean)
 
 Audited time-bump witness supply for smooth manufactured corrections.
 
@@ -1238,3 +1238,5 @@ Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE
 `Methbook` remains unresolved. `FSDN` remains a suggested name; FDSN is the provisional relevant source. No new proof execution, hash verification, provider adoption, final certification or closure.
 
 [Machine-readable source index](BRIDGE_SOURCE_INDEX.json)
+
+[Detailed dossiers: 47/47](BRIDGE_DETAIL_INDEX.md)

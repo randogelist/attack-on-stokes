@@ -1,6 +1,6 @@
 # Bridge construction index
 
-Three indexing rounds. The 47 public subbridges remain exactly the entries of [MAIN_FRONTIER.json](MAIN_FRONTIER.json). This document is a proposed work order, not a new theorem or evidence promotion.
+Nine indexing rounds. The 47 public subbridges remain exactly the entries of [MAIN_FRONTIER.json](MAIN_FRONTIER.json). This document is a proposed work order, not a new theorem or evidence promotion.
 
 ## Indexing rounds
 
@@ -96,3 +96,5 @@ The following are proposed prerequisites for the selected route. They are not a 
 - No proof execution or new evidence promotion occurred.
 
 [Machine-readable construction index](BRIDGE_CONSTRUCTION_INDEX.json) · [Source index](BRIDGE_SOURCE_INDEX.md) · [Static source headers](BRIDGE_SIGNATURE_INDEX.json)
+
+[Detailed dossiers: 47/47](BRIDGE_DETAIL_INDEX.md)

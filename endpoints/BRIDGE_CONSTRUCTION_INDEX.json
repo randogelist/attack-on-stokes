@@ -1214,5 +1214,6 @@
     "TFRL_n": "OPEN pure Euclidean transverse singular lift",
     "note": "Common theorem tree does not require either M7 or M8."
   },
-  "limits": "No new proof execution, hash computation, provider pin adoption, final certification, or proof promotion. The source headers are not compiled type checks."
+  "limits": "No new proof execution, hash computation, provider pin adoption, final certification, or proof promotion. The source headers are not compiled type checks.",
+  "detail_index": "endpoints/BRIDGE_DETAIL_INDEX.json"
 }
