@@ -1,26 +1,19 @@
-# Remaining provenance recovery
+# Remaining provenance recovery — after Batch 59
 
-The exact-pin source-readback lanes E01–E05 are complete: **88/88 source records `!=!`**. Five records remain blocked before they can become ordinary extraction work.
+## Recovered
 
-## E06 — AHVR external foundation
+`!=!` C1 `equivalence_iff_obstruction_transfer` and C2 `Emperor.ANALYTICAL_EMPORER_IDENTITY` now have exact versioned Library source provenance and native root copies. See [the Library source register](LIBRARY_SOURCE_CUTOUTS.md).
 
-The pinned AHVRPNT consumer at `03d04eadf1a3f54943ee2020a54492f552deaab7` names an external relative dependency at `../../ahvr-4330-v1/project`, but does not establish its exact Git repository and revision.
+## Remaining blockers: 3
 
-| Module | Required recovery |
-| --- | --- |
-| `AHVRAssembly` | repository, exact revision, source path, full source readback |
-| `AHVRBuild` | repository, exact revision, source path, full source readback |
-| `AHVRCharacter` | repository, exact revision, source path, full source readback |
+The pinned AHVRPNT overlay at `03d04eadf1a3f54943ee2020a54492f552deaab7` imports an external installed base at `../../ahvr-4330-v1/project`. Its immutable Library archive contains the overlay but not these base sources:
 
-## Unresolved endpoint source records
+- `AHVRAssembly.lean`
+- `AHVRBuild.lean`
+- `AHVRCharacter.lean`
 
-| ID | Declaration | Blocker |
-| --- | --- | --- |
-| C1 | `equivalence_iff_obstruction_transfer` | Exact published `NSEABReduction.lean` module revision not established |
-| C2 | `Emperor.ANALYTICAL_EMPORER_IDENTITY` | Exact repository, revision and source path not recovered |
+GitHub exact searches returned no source hit. Library metadata records local mirror and compiled-module paths, but no immutable full-source archive or exact Git source revision was recovered. Search absence is not proof of nonexistence, so all three blockers remain explicit.
 
-These are provenance blockers, not missing theorem proofs. No replacement revision, reconstructed local module, or cross-revision assumption may clear them.
-
-The independent copied-source lane remains unchanged at 1045 files, of which 901 are statically import-closed relative to their pinned foundation and 144 still have open transitive copied-source closure. The submodule source-readback completion does not silently promote those copied files.
+The remaining contract is exact: source repository or immutable versioned source object, exact revision/version, path, and full source readback. Compiled metadata, path names, reconstructed files, and cross-revision substitutes do not clear the queue.
 
 [Machine-readable queue](PROVENANCE_RECOVERY.json) · [Current extraction status](CURRENT_EXTRACTION.md)

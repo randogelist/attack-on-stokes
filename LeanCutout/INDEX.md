@@ -4,21 +4,17 @@
 
 - [Current extraction status](CURRENT_EXTRACTION.md)
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
+- [Versioned Library source cutouts](LIBRARY_SOURCE_CUTOUTS.md)
+- [Versioned Library source register](LIBRARY_SOURCE_CUTOUTS.json)
 - [Remaining provenance recovery](PROVENANCE_RECOVERY.md)
 - [Machine-readable provenance queue](PROVENANCE_RECOVERY.json)
-- [Primary Methboke snapshot readbacks — complete 16/16](PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.md)
-- [Primary snapshot machine-readable register](PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.json)
-- [FDSN historical source readbacks — complete 9/9](FDSN_HISTORICAL_SUBMODULE_READBACKS.md)
-- [FDSN historical machine-readable register](FDSN_HISTORICAL_SUBMODULE_READBACKS.json)
-- [FDSN–R³ historical source readbacks — complete 7/7](FDSNR3_SUBMODULE_READBACKS.md)
-- [FDSN–R³ machine-readable register](FDSNR3_SUBMODULE_READBACKS.json)
-- [H12 / SingularClosure submodule readbacks — complete 46/46](H12_SUBMODULE_READBACKS.md)
-- [H12 aggregate readback index](H12_SUBMODULE_READBACK_INDEX.json)
-- [H12 batches 50–51 register](H12_SUBMODULE_READBACKS.json)
-- [H12 batch 52 register](H12_SUBMODULE_READBACKS_BATCH52.json)
-- [H12 batch 53 register](H12_SUBMODULE_READBACKS_BATCH53.json)
-- [H12 batch 54 register](H12_SUBMODULE_READBACKS_BATCH54.json)
-- [H12 batch 55 register](H12_SUBMODULE_READBACKS_BATCH55.json)
+
+## Completed exact-pin source lanes
+
+- [Primary Methboke snapshot readbacks — 16/16](PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.md)
+- [FDSN historical source readbacks — 9/9](FDSN_HISTORICAL_SUBMODULE_READBACKS.md)
+- [FDSN–R³ historical source readbacks — 7/7](FDSNR3_SUBMODULE_READBACKS.md)
+- [H12 / SingularClosure readbacks — 46/46](H12_SUBMODULE_READBACKS.md)
 - [External pinned source snapshots](EXTERNAL_SOURCE_SNAPSHOTS.json)
 
 ## Source registers
@@ -26,10 +22,8 @@
 - [Copied-source workspace and batch history](README.md)
 - [Copied-source manifest](MANIFEST.json)
 - [Pending endpoint register](PENDING_ENDPOINTS.md)
-- [Machine-readable pending endpoint register](PENDING_ENDPOINTS.json)
 - [Methboke full snapshot register](METHBOKE_SUBMODULES.json)
-- [Batch-48 remaining extraction reorganization](REMAINING_EXTRACTION.md)
-- [Batch-48 machine-readable queue](REMAINING_EXTRACTION.json)
+- [Batch-48 reorganization](REMAINING_EXTRACTION.md)
 
 ## Root import plans
 

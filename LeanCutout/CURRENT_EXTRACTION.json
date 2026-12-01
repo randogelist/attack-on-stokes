@@ -2,51 +2,41 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_snapshot": "595c2da663e8aa68c58fea08034d6e09afd285a0",
+  "consumer_input_commit": "4b1b39e77ce7d60dfc2a22d667eb6de3734b0a5a",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 58,
-  "latest_batch_name": "PRIMARY_SNAPSHOT_SOURCE_READBACK_COMPLETE",
+  "latest_batch": 59,
+  "latest_batch_name": "LIBRARY_ENDPOINT_SOURCE_RECOVERY",
   "summary": {
-    "directly_copied_source_files": 1045,
+    "directly_copied_source_files": 1047,
     "statically_closed_copied_source_files": 901,
-    "copied_files_pending_transitive_closure": 144,
+    "copied_files_pending_transitive_closure": 146,
     "pinned_full_source_snapshots": 13,
     "organized_exact_pin_source_records_completed": 88,
     "organized_exact_pin_source_records_total": 88,
-    "exact_pin_source_readback_lanes_completed": 5,
-    "exact_pin_source_readback_lanes_total": 5,
-    "known_exact_submodule_paths_awaiting_per_source_readback": 0,
-    "external_dependency_imports_with_unknown_exact_pin": 3,
-    "unresolved_endpoint_source_records": 2,
-    "provenance_blocked_records": 5,
+    "library_recovered_endpoint_sources": 2,
+    "versioned_library_archive_dependency_sources": 16,
+    "unresolved_endpoint_source_records": 0,
+    "remaining_provenance_blockers": 3,
     "new_lean_verified": 0
   },
   "completed_lanes": [
-    {"id": "E01", "name": "OpenAI forced singularity seeds", "status": "COMPLETE_EXACT_SOURCE_READBACK", "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd", "record": "LeanCutout/EXTERNAL_SOURCE_SNAPSHOTS.json", "source_records": 10, "cutout_signal": "!=!", "verification": "NOT_RUN"},
-    {"id": "E02", "name": "H12 / SingularClosure", "status": "COMPLETE_EXACT_SUBMODULE_SOURCE_READBACK", "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583", "record": "LeanCutout/H12_SUBMODULE_READBACK_INDEX.json", "source_records": 46, "cutout_signal": "!=!", "verification": "NOT_RUN"},
-    {"id": "E03", "name": "FDSN-R3 historical", "status": "COMPLETE_EXACT_SUBMODULE_SOURCE_READBACK", "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583", "record": "LeanCutout/FDSNR3_SUBMODULE_READBACKS.json", "source_records": 7, "cutout_signal": "!=!", "verification": "NOT_RUN"},
-    {"id": "E04", "name": "FDSN historical", "status": "COMPLETE_EXACT_SUBMODULE_SOURCE_READBACK", "revision": "87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef", "record": "LeanCutout/FDSN_HISTORICAL_SUBMODULE_READBACKS.json", "source_records": 9, "cutout_signal": "!=!", "verification": "NOT_RUN"},
-    {"id": "E05", "name": "FDSN / Ehrenfest primary snapshot", "status": "COMPLETE_EXACT_SUBMODULE_SOURCE_READBACK", "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3", "record": "LeanCutout/PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.json", "source_records": 16, "cutout_signal": "!=!", "verification": "NOT_RUN"}
+    {"id": "E01-E05", "status": "COMPLETE_EXACT_PIN_SOURCE_READBACK", "source_records": 88, "cutout_signal": "!=!"},
+    {"id": "C1", "status": "EXACT_VERSIONED_LIBRARY_SOURCE_COPIED", "record": "LeanCutout/LIBRARY_SOURCE_CUTOUTS.json", "cutout_signal": "!=!"},
+    {"id": "C2", "status": "EXACT_VERSIONED_LIBRARY_ARCHIVE_ROOT_COPIED_DEPENDENCIES_INDEXED", "record": "LeanCutout/LIBRARY_SOURCE_CUTOUTS.json", "cutout_signal": "!=!"}
   ],
   "active_lane": {
-    "id": "PROVENANCE_RECOVERY",
-    "name": "E06 plus unresolved endpoint sources",
+    "id": "E06",
+    "name": "AHVR external base provenance",
     "record": "LeanCutout/PROVENANCE_RECOVERY.json",
-    "record_count": 5,
-    "status": "BLOCKED_PENDING_EXACT_SOURCE_PROVENANCE"
+    "record_count": 3,
+    "status": "BLOCKED_PENDING_EXACT_EXTERNAL_SOURCE"
   },
-  "remaining_records": [
-    "AHVRAssembly",
-    "AHVRBuild",
-    "AHVRCharacter",
-    "equivalence_iff_obstruction_transfer",
-    "Emperor.ANALYTICAL_EMPORER_IDENTITY"
-  ],
+  "remaining_records": ["AHVRAssembly", "AHVRBuild", "AHVRCharacter"],
   "policy": {
-    "next_action": "Search exact project and historical provenance for the five blocked records. Retain every blocker unless an immutable repository/revision/path and source readback are recovered.",
-    "copied_source_lane": "The separate copied-source closure remains 901/1045 and is not promoted by submodule availability.",
-    "proof_boundary": "The 88/88 exact-pin source signal is source-readback completion only; no extraction status implies Lean compilation, theorem audit, proof closure or binary publication.",
+    "next_action": "Retain the AHVR blockers until immutable exact source provenance is recovered. Continue the independent copied-source closure only under an explicit copy-lane decision.",
+    "copied_source_lane": "Two new endpoint roots are copied but not promoted to static import closure, so the copied-source lane is 901/1047 with 146 open.",
+    "proof_boundary": "No extraction status implies Lean compilation, theorem audit, proof closure or binary publication.",
     "execution": "No local Lean, Lake or kernel audit."
   }
 }

@@ -1,0 +1,95 @@
+{
+  "schema": "GGH_LIBRARY_SOURCE_CUTOUTS_V1",
+  "classification": "VERSIONED_LIBRARY_SOURCE_RECOVERY_NOT_PROOF_OR_ACTIVE_BUILD",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "consumer_input_commit": "4b1b39e77ce7d60dfc2a22d667eb6de3734b0a5a",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "recovered_endpoint_source_records": 2,
+    "new_direct_lean_copies": 2,
+    "versioned_library_archive_dependency_sources": 16,
+    "remaining_provenance_blockers": 3,
+    "new_lean_verified": 0
+  },
+  "records": [
+    {
+      "id": "C1",
+      "declaration": "MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer",
+      "source_kind": "VERSIONED_LIBRARY_FILE",
+      "library_file_id": "file_0000000039f88210bb5e4ca0cb74beba",
+      "library_version_id": "1",
+      "library_name": "NSEABReduction.lean",
+      "local_path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "source_status": "EXACT_LIBRARY_VERSION_FULL_SOURCE_READBACK_AND_DIRECT_COPY",
+      "cutout_signal": "!=!",
+      "dependency_base": {
+        "repository": "randogelist/Methboke",
+        "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "imports": [
+          {"module": "MethbokeAddon.R3Ehrenfest.Contracts", "path": "Material/MethbokeAddon/R3Ehrenfest/Contracts.lean", "source_blob": "c05c546dbcbaeb0470359b4eea0b0dc2049b5b31"},
+          {"module": "MethbokeAddon.EhrenfestObstruction.Definitions", "path": "Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean", "source_blob": "573e48d6429bd7c865afcd9077ca5fc0b07ca754"},
+          {"module": "MethbokeAddon.WeakFouriermanB.WeakFouriermanB", "path": "Material/MethbokeAddon/WeakFouriermanB/WeakFouriermanB.lean", "source_blob": "f0f39bb697107c49d6551be2d906add701cdd05b"}
+        ]
+      },
+      "verification": "NOT_RUN",
+      "limits": [
+        "The source identifies fb78468 as its intended dependency base; it was not itself recovered from that Git commit.",
+        "Direct source copy is not Lean compilation, theorem audit or proof certification."
+      ]
+    },
+    {
+      "id": "C2",
+      "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
+      "source_kind": "VERSIONED_LIBRARY_ARCHIVE_MEMBER",
+      "archive_file_id": "file_000000005dd881f4a0f1e42ed9fb77e0",
+      "archive_version_id": "1",
+      "archive_name": "Modified-NSE-4330-v2.zip",
+      "archive_member": "Modified-NSE-4330-v2/src/AnalyticalEmporerIdentity.lean",
+      "local_path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean",
+      "source_status": "EXACT_LIBRARY_ARCHIVE_VERSION_FULL_MEMBER_READBACK_AND_DIRECT_ROOT_COPY",
+      "cutout_signal": "!=!",
+      "archive_dependency_members": [
+        "src/Emperor/Classification.lean",
+        "src/Emperor/Completeness.lean",
+        "src/Emperor/EuclideanMoments.lean",
+        "src/Emperor/Forward.lean",
+        "src/Emperor/FourierEquiv.lean",
+        "src/Emperor/Frechet.lean",
+        "src/Emperor/Homeo.lean",
+        "src/Emperor/Index.lean",
+        "src/Emperor/Inverse.lean",
+        "src/Emperor/JetEquiv.lean",
+        "src/Emperor/Linear.lean",
+        "src/Emperor/LocallyConvex.lean",
+        "src/Emperor/MomentTopology.lean",
+        "src/Emperor/Series.lean",
+        "src/Emperor/Topology.lean",
+        "src/Emperor/Weight.lean"
+      ],
+      "archive_dependency_status": "ALL_16_FULL_UTF8_SOURCES_READ_STATICALLY_FROM_EXACT_LIBRARY_ARCHIVE_VERSION_NOT_DUPLICATED_IN_GITHUB",
+      "dependency_base": {
+        "repository": "randogelist/Methboke",
+        "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "confirmed_singularclosure_modules": [
+          {"module": "SingularClosure.InitialFourier", "path": "Material/_vendor/SingularClosure/InitialFourier.lean", "source_blob": "c8f4073b788f8e055502c8e9b8574cbab9355402"},
+          {"module": "SingularClosure.PeriodicFourierInjective", "path": "Material/_vendor/SingularClosure/PeriodicFourierInjective.lean", "source_blob": "66acbb7c899060320f7aaf1d481ed1d28d41d9e6"},
+          {"module": "SingularClosure.PhysicalEnstrophy", "path": "Material/_vendor/SingularClosure/PhysicalEnstrophy.lean", "source_blob": "23c2cf54b457b402952c1f70108807fdf49114f1"},
+          {"module": "SingularClosure.SmoothDatumSobolev", "path": "Material/_vendor/SingularClosure/SmoothDatumSobolev.lean", "source_blob": "c8e9c99280050ab80558cc2d05c491f5f9e400b9"},
+          {"module": "SingularClosure.SmoothEvaluation", "path": "Material/_vendor/SingularClosure/SmoothEvaluation.lean", "source_blob": "d8df3ee740c5bbe91f04205bb6f93b7f9d746548"},
+          {"module": "SingularClosure.SmoothFourierLaplacian", "path": "Material/_vendor/SingularClosure/SmoothFourierLaplacian.lean", "source_blob": "b91594915513b3dcd316baee8bd62f81a670ea29"},
+          {"module": "SingularClosure.SobolevSmoothRealization", "path": "Material/_vendor/SingularClosure/SobolevSmoothRealization.lean", "source_blob": "197414ab411a8c65a82b936e00e77322c33bf8a1"},
+          {"module": "SingularClosure.SobolevTrajectoryCalculus", "path": "Material/_vendor/SingularClosure/SobolevTrajectoryCalculus.lean", "source_blob": "379952c8cabdfec26485e8b8240df6e355998f23"},
+          {"module": "SingularClosure.TorusGalerkinSobolev", "path": "Material/_vendor/SingularClosure/TorusGalerkinSobolev.lean", "source_blob": "2ee17b11e2417a19a05a14a6b170e68397ce26f2"},
+          {"module": "SingularClosure.TorusSobolev", "path": "Material/_vendor/SingularClosure/TorusSobolev.lean", "source_blob": "694c3996939724b61bd096c4dbf7967fe61e33ac"}
+        ],
+        "mathlib_revision": "NOT_INDEPENDENTLY_RECOVERED_FROM_LIBRARY_ARCHIVE"
+      },
+      "verification": "NOT_RUN",
+      "limits": [
+        "The sixteen Emperor dependency sources are pinned archive members, not direct GitHub copies.",
+        "Archive source readback and dependency-path resolution do not establish import closure, compilation, theorem audit or proof certification."
+      ]
+    }
+  ]
+}
