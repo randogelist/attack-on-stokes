@@ -587,7 +587,8 @@
         "QuasiFeffermanB.energyPhysicalVelocityL2_initial"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Physical periodic trace; transfer to exact GGH graph requires calibration."
+      "note": "Physical periodic trace; transfer to exact GGH graph requires calibration.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_TRACE"
     },
     "Q_FOURIER": {
       "family": "QFB",
@@ -599,7 +600,8 @@
         "QuasiFeffermanB.physicalH1_mem_halfSobolev"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Physical periodic Fourier and critical half-order infrastructure."
+      "note": "Physical periodic Fourier and critical half-order infrastructure.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_FOURIER"
     },
     "Q_ADMIT": {
       "family": "QFB",
@@ -608,7 +610,8 @@
         "QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Admission theorem; exact spectral/caloric premises must be supplied."
+      "note": "Admission theorem; exact spectral/caloric premises must be supplied.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_ADMIT"
     },
     "Q_TAIL": {
       "family": "QFB",
@@ -619,7 +622,8 @@
         "QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Candidate tail adapters within matching scope."
+      "note": "Candidate tail adapters within matching scope.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_TAIL"
     },
     "Q_CUT": {
       "family": "QFB",
@@ -631,7 +635,8 @@
         "QuasiFeffermanB.ENERGY_SLICE_CUTOFF"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Cutoff source; does not by itself establish global tail."
+      "note": "Cutoff source; does not by itself establish global tail.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_CUT"
     },
     "Q_RESTART": {
       "family": "QFB",
@@ -640,7 +645,8 @@
         "QuasiFeffermanB.Q05_GOOD_RESTART_SET"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Restart-set source; inspect exact hypotheses."
+      "note": "Restart-set source; inspect exact hypotheses.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_RESTART"
     },
     "Q_ROOT": {
       "family": "QFB",
@@ -649,7 +655,8 @@
         "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred."
+      "note": "Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_ROOT"
     },
     "BOOK_QFB": {
       "family": "Mathbook",
@@ -658,7 +665,8 @@
         "QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence."
+      "note": "Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#BOOK_QFB"
     },
     "MB_DUHAMEL": {
       "family": "Methboke",
@@ -669,7 +677,8 @@
         "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_toLp_apply"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "H1/L2 native candidate; critical all-dimensional graph adapter pending."
+      "note": "H1/L2 native candidate; critical all-dimensional graph adapter pending.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_DUHAMEL"
     },
     "MB_HEAT": {
       "family": "Methboke",
@@ -680,7 +689,8 @@
         "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Heat trajectory Bochner/energy supply."
+      "note": "Heat trajectory Bochner/energy supply.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HEAT"
     },
     "MB_SOB": {
       "family": "Methboke",
@@ -692,7 +702,8 @@
         "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Sobolev calculus/readout; local hypotheses and smooth solution chart must be matched."
+      "note": "Sobolev calculus/readout; local hypotheses and smooth solution chart must be matched.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_SOB"
     },
     "MB_CONT": {
       "family": "Methboke",
@@ -701,7 +712,8 @@
         "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Conditional H1 continuation; not a universal critical bound."
+      "note": "Conditional H1 continuation; not a universal critical bound.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_CONT"
     },
     "MB_R3_DATUM": {
       "family": "Methboke",
@@ -711,7 +723,8 @@
         "MethbokeAddon.R3Ehrenfest.DatumAdmission.smoothDatumToPhysicalH2Sigma_solenoidal"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "R3 datum/solenoidality source."
+      "note": "R3 datum/solenoidality source.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_DATUM"
     },
     "MB_R3_SMOOTH": {
       "family": "Methboke",
@@ -722,7 +735,8 @@
         "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.norm_sharpCutoffRepresentative_le"
       ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "R3 sharp Fourier cutoff smooth-representative source."
+      "note": "R3 sharp Fourier cutoff smooth-representative source.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_SMOOTH"
     },
     "MB_EH_ALG": {
       "family": "Methboke",
@@ -2766,6 +2780,16 @@
       "new_located_headers": 70,
       "unresolved_or_review_required": [],
       "scope": "Retain historical proof evidence unchanged. Static lexical matching is not a compiler type check."
+    },
+    {
+      "round": 5,
+      "title": "QFB, Mathbook and Methboke native readout signatures",
+      "base_commit": "ed3fa1d3d8dd04239f4845ac5e2e88107eab2ad1",
+      "classification": "STATIC_SOURCE_HEADER_INDEXING",
+      "catalog_entries_reviewed": 14,
+      "new_located_headers": 33,
+      "unresolved_or_review_required": [],
+      "scope": "Original domain, norm, horizon, trace and seed premises remain. No proof promotion or package import."
     }
   ],
   "signature_index": "endpoints/BRIDGE_SIGNATURE_INDEX.json",
