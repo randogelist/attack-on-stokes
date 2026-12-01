@@ -756,22 +756,128 @@
         "consumer_commit": "246c2e3a7ec865399d8e4c252bfb840c48555b72",
         "comparison": "Full retrieved source text equality; no hash computation."
       }
+    },
+    {
+      "module": "AngularMaster.LowHeightGeometry",
+      "source_path": "AngularMaster/LowHeightGeometry.lean",
+      "imports": [
+        "AngularMaster.QQRHGeometry",
+        "AngularMaster.ComplexScaleProduct"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5e028db299732960bfa2f97faf020beccb54cea3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "OriginTrace",
+      "source_path": "OriginTrace.lean",
+      "imports": [
+        "AngularMaster.ComplexScaleProduct",
+        "AngularMaster.ZeroFreeSeed",
+        "Mathlib.Analysis.Calculus.LogDerivUniformlyOn",
+        "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5e028db299732960bfa2f97faf020beccb54cea3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RH_HilbertLimit.Growth",
+      "source_path": "RH_HilbertLimit/Growth.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Topology.Order.OrderClosed",
+        "Mathlib.Tactic.ByContra",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5e028db299732960bfa2f97faf020beccb54cea3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.ComplexAnalysis.RealPartGrowth",
+      "source_path": "RiemannHypothesis/ComplexAnalysis/RealPartGrowth.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.BorelCaratheodory",
+        "RiemannHypothesis.ComplexAnalysis.GrowthRigidity"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5e028db299732960bfa2f97faf020beccb54cea3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.GenusOne",
+      "source_path": "RiemannHypothesis/HadamardProduct/GenusOne.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.Calculus.LogDeriv",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.LinearCombination",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5e028db299732960bfa2f97faf020beccb54cea3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.HadamardProduct.LogDerivative",
+      "source_path": "RiemannHypothesis/HadamardProduct/LogDerivative.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.LocallyUniformLimit",
+        "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn",
+        "Mathlib.Analysis.Normed.Group.InfiniteSum",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith",
+        "RiemannHypothesis.HadamardProduct.InfiniteProducts"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5e028db299732960bfa2f97faf020beccb54cea3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
+    },
+    {
+      "module": "RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth",
+      "source_path": "RiemannHypothesis/Xi/CanonicalProductCharacteristicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity"
+      ],
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "5e028db299732960bfa2f97faf020beccb54cea3",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "source_stage_commits": [
     "9a66c048c8e0a732895c995dbc3a4a6c0a044cec",
     "0e7bcf726149dcadf8e73a1a125c873b0c918fcc",
-    "246c2e3a7ec865399d8e4c252bfb840c48555b72"
+    "246c2e3a7ec865399d8e4c252bfb840c48555b72",
+    "5e028db299732960bfa2f97faf020beccb54cea3"
   ],
   "scope": "Static dependency-root extraction for four indexed HVR modules at exact source revision; no Lean verification, no build integration.",
   "current_missing_project_modules": [
-    "AngularMaster.LowHeightGeometry",
-    "OriginTrace",
-    "RH_HilbertLimit.Growth",
-    "RiemannHypothesis.ComplexAnalysis.RealPartGrowth",
-    "RiemannHypothesis.HadamardProduct.GenusOne",
-    "RiemannHypothesis.HadamardProduct.LogDerivative",
-    "RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth",
+    "AngularMaster.QQRHGeometry",
+    "AngularMaster.ZeroFreeSeed",
+    "RiemannHypothesis.ComplexAnalysis.GrowthRigidity",
+    "RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity",
     "RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth"
   ]
 }
