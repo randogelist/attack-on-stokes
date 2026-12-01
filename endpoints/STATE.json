@@ -183,6 +183,29 @@
       "run_id": 46606225197,
       "compiled_theorems": 9,
       "individually_audited_new_theorems": 0
+    },
+    "closure_architecture": {
+      "status": "B_TIER_PROPOSED_DEPENDENCY_PLAN",
+      "record": "endpoints/ALL_DIMENSIONAL_CLOSURE_PLAN.txt",
+      "macro_edges": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07"
+      ],
+      "primary_coverage_bridge": "AB11_GGH_RAY_CRITICAL_ACTION_BOUND",
+      "primary_coverage_status": "OPEN",
+      "alternative_coverage_bridges": [
+        "AB16",
+        "AB17",
+        "AB18",
+        "AB19"
+      ],
+      "next_construction": "WR05_NATIVE_ORTHOGONAL_CELL_CALIBRATION_AND_PARTITION",
+      "source_and_evidence_unchanged": true
     }
   },
   "supporting_bridge": {

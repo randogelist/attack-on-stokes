@@ -48,3 +48,7 @@ retained unchanged. Production certification remains outstanding.
 ## Finite causal cell inverse
 
 [Netcup run 46606225197](https://github.com/randogelist/attack-on-stokes/actions/runs/46606225197) at `5e649cac572b1bcceb8283f5014ef50253b5a395` passed 15 modules and the unchanged 44 designated theorem audits. The nine additional finite-cell lemmas, including the bounded two-sided inverse and conditional surjectivity from cell calibration, compiled. Together with the six previous auxiliary theorems this gives 15 additional compiled declarations, not 59 individually audited endpoints. See [evidence](evidence/netcup/46606225197.json) and the [native calibration register](endpoints/NATIVE_REFERENCE_CALIBRATION.txt). Actual NSE cell calibration and global coverage remain open.
+
+## All-dimensional closure architecture (proposed)
+
+[Seven closure-level packages and nineteen indexed bridges](endpoints/ALL_DIMENSIONAL_CLOSURE_PLAN.txt) identify the native realization, finite-cell response, regular representation, datum-amplitude continuation, universal no-escape frontier, native readout, and globalization. The principal open estimate is the critical action bound along an existing lifted branch (AB11); the alternative normal-flow and modified-flow routes remain available. Existing proof evidence and source are unchanged. This is a B-Tier dependency plan, not an unconditional regularity theorem.

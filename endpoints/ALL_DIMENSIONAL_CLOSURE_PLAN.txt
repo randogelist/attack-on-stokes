@@ -1,0 +1,258 @@
+ATTACK-ON-STOKES | ALL-DIMENSIONAL GGH CLOSURE ARCHITECTURE
+Version: 0.1.0
+Tier: B-Tier construction plan; proposed AC/AB indices.
+Branch: main
+Macro goal: GGH_REGULAR_REPRESENTATION (unchanged).
+Supporting native root: GGH_ENDPOINT.txt / AttackOnStokes.GGH (unchanged).
+Active bridge remains GGH_REGULAR_REPRESENTATION_SURJ.
+Scope: mathematical dependency structure, not an unconditional proof.
+
+1. EXACT TARGET AND DIMENSION SCOPE
+
+For each finite integer n >= 2, each nu>0, each domain Omega=T^n or R^n,
+and each T>0, construct the actual GGH space and a sound representative
+atlas for unforced incompressible NSE. On T^n the smooth admissible data
+are divergence-free and mean-zero. On R^n use finite-energy smooth
+admissible data, with all needed Sobolev derivatives (e.g. H^infty),
+not arbitrary C^infty intersect L2 without derivative integrability.
+The n=1 divergence-free mean-zero/finite-energy case is trivial if included.
+
+Let S_n be the smooth admissible data class. The target is
+
+  S_n subset image(pi_(nu,n,infty)) subset REGULAR_(nu,n).
+
+The readout pi is on certified representatives, potentially noninjective.
+Surjectivity onto already regular data is not universal admission.
+For each n, a total retraction P:S_n -> {a in S_n | REGULAR(a)}
+fixes every regular a. If the global smooth-restricted representative
+readout is onto that regular subtype, injectivity of P is equivalent to
+universal exact-datum witness admission, by R10/R13. This is a closure
+reformulation, not an independent NSE proof.
+Do not conflate injectivity of the Duhamel graph, P, or raw pi.
+
+The frozen safe native GGH endpoint also quantifies over each integer
+s>n/2+1 and all H^s solenoidal data. Extending smooth-data closure to
+this class needs the native local H^s solution, positive-time smoothing
+and restart/uniqueness adapter; density alone does not suffice.
+
+2. SEVEN CLOSURE-LEVEL EDGES
+
+AC01 NATIVE_CRITICAL_HILBERT
+  Realize Hc, Hplus, Hminus, actual Stokes graph and trace, E, Q.
+  Periodic homogeneous mean-zero class for n>=3 first.
+  Whole-space low-frequency/finite-energy realization and n=2 are
+  separately calibrated. Inhomogeneous finite-horizon norms may be used
+  if their relationship to the intended critical class is proved.
+  Output: complete actual graph space and F(u)=u-Q(u,u), F(u)=Ea iff NSE.
+  Existing: M01, P00A/B/C, B01/B11. Native formal work open.
+
+AC02 CAUSAL_RESPONSE_ISOMORPHISM
+  Realize orthogonal trace/time blocks in the Stokes graph image,
+  small cell diagonals, strict causal advancement and finite partitions.
+  Apply the compiled finite-cell inverse to L_u=I-Q(u,-)-Q(-,u).
+  Prove the calibration for every u in X_T, not just already regular
+  trajectories, so the inverse and uniqueness statements can be used
+  without an assumed solution at the new datum.
+  Output: actual bounded two-sided L_u inverse, with a bound controlled
+  on bounded action/graph-norm sets in each fixed native context.
+  Existing WR03/WR04 compiled abstract inverse; WR05 native open.
+
+AC03 REGULAR_REPRESENTATION
+  Smooth-reference density, controlled response charts, exact readout,
+  strict admission, soundness, completeness on the already regular
+  domain, quotient and local openness.
+  Output: image(pi_T)=D_T, a finite-horizon regularity atlas.
+  Existing R01-R03 work pass; R02c-g compiled, separate audits pending;
+  native realization open. Gram/HVR/KQ routes are optional providers.
+
+AC04 DATUM_AMPLITUDE_CONTINUATION
+  For fixed a,T, start at u_0=0. Lift lambda -> E(lambda a)
+  through the native graph on a maximal interval, by a local inverse.
+  u'_lambda=R_(u_lambda) E a. This is a datum parameter, not physical
+  time or the existing certificate-time normal flow.
+  Output: a coherent maximal path and a finite-endpoint extension lemma.
+  New route; requires AC01/AC02 and native differentiability.
+  A normalized certificate-time flow plus GP packets is an alternate route.
+
+AC05 UNIVERSAL_NO_ESCAPE (principal open edge)
+  Bound the critical action on each existing maximal datum-amplitude
+  branch up to any lambda_*<=1, or prove an alternative integrable
+  directional-response bound. Exclude finite-amplitude escape from X_T.
+  Output: F(u_1)=Ea for every smooth admissible a and finite T.
+  This is the actual missing global-in-data estimate. It is not a
+  consequence of pointwise invertibility, positivity, compactness of the
+  amplitude interval alone, or the compiled conditional root.
+
+AC06 NATIVE_STRONG_READOUT
+  Calibrate projected unforced NSE with pressure if required; preserve
+  initial trace, prove appropriate uniqueness and critical continuation,
+  smoothing, critical-to-safe graph membership on finite horizons.
+  For general safe H^s data use local existence and positive-time
+  smoothing followed by restart from smooth admissible data.
+  Output: actual regular solution in frozen safe native GGH scope.
+  Existing M01/M07, B15; native formalization open.
+
+AC07 ALL_DIMENSIONAL_GLOBALIZATION
+  Glue by uniqueness/restriction on all finite physical horizons, then
+  assemble every n>=2, nu, domain, and safe s with exact adapters.
+  Obtain compatible global representatives through their actual solutions.
+  A prefix plus independently proved terminal tail is an alternative,
+  not a mandatory dependency. QFB 3D periodic cutoff is NOT assumed in
+  arbitrary dimensions.
+  Output: all-dimensional native GGH and exact-datum global admission.
+  Existing M08/B10/B16, R04/R05; open until AC05 and native bridges pass.
+
+AC labels are seven conceptual packages, not seven independent direct
+imports. AC01/02/03 support AC04/05; AC06/07 consume actual target hits.
+The existing M01-M07 indices and the original source remain unchanged.
+
+3. BRIDGE REGISTER (proposed)
+
+AB01 AC01: actual complete Sobolev/Stokes graph isometry and heat/trace.
+AB02 AC01: bounded causal symmetric Duhamel product and exact NSE graph.
+AB03 AC01->AC03: smooth solenoidal reference density with smooth trace.
+AB04 AC01->AC02: Stokes orthogonal time slicing, critical L4 estimate,
+     local product bound, finite partition and small diagonal.
+AB05 AC02: diagonal contraction + strictly causal remainder -> bounded
+     two-sided inverse with explicit polynomial bound (WR04 abstract pass).
+AB06 AC02->AC04/AC06: midpoint graph difference identity and pointwise
+     inverse -> global graph injectivity; derivative and local inverse
+     -> open image. Not injectivity of P.
+AB07 AC02->AC03: strict response chart soundness (R01; abstract work pass).
+AB08 AC02/AC03: inverse stability + density -> exact-datum atlas
+     completeness and quotient (R02/R03; abstract support).
+AB09 AC02->AC04: lift datum-amplitude path from zero, derivative identity.
+AB10 AC02/AC04: critical action/graph norm control -> uniform inverse
+     bound on that branch, with number of cells quantitatively bounded.
+AB11 AC05: GGH_RAY_CRITICAL_ACTION_BOUND, or an independently proved
+     integrable directional response estimate (OPEN conjectural input).
+AB12 AC04/AC05: finite-length Cauchy limit + local inverse extension
+     excludes first amplitude boundary and supplies a target hit.
+AB13 AC03/AC05->AC06: native critical graph hit -> strong/smooth NSE,
+     native uniqueness and local safe-data smoothing/restart.
+AB14 AC06->AC07: unique finite-horizon restriction/gluing;
+     compatible global witnesses. Terminal-tail route is optional.
+AB15 AC07: all finite n and both domain adapters -> frozen root.
+AB16 optional characterization: R09/R10/R13/R14/R15, native smooth
+     retraction injectivity or continuity (requires same-scope openness).
+AB17 optional coverage provider: existing Candidate 1 global normal
+     flow + uniform finite Gram packet floor, or valid integral
+     alternative with both residual convergence and finite-length control.
+     HVR/QQRH, PrimeBand/KQ and GP are supporting ways to prove its floor.
+     They are not independent indispensable root assumptions.
+AB18 optional reference generator: globally controlled modified GGH
+     model + verified ordinary-NSE readout/strict response; arbitrary
+     modified regularity does not imply ordinary regularity.
+AB19 optional 3D periodic QFB prefix/tail composition: native exact
+     scope, overlap and terminal uniqueness. Do not extrapolate to n>=4.
+
+4. QUANTITATIVE CENTRAL FRONTIER (periodic critical calibration)
+
+Fix n>=3, nu,T, a. Hc=dot H_sigma,0^(n/2-1), V=dot H_sigma,0^(n/2-1/2),
+Hminus=dot H_sigma,0^(n/2-2). Write
+
+  X_T = actual Stokes graph Hilbert space,
+  ||u||_X^2 = ||u(0)||_Hc^2 + nu^(-1) integral ||u_t+nu A u||_Hminus^2,
+  Q = calibrated continuous symmetric bilinear Duhamel product,
+  F(u)=u-Q(u,u), K_u h=Q(u,h)+Q(h,u).
+
+The exact midpoint identity is
+
+  F(x)-F(y)=L_((x+y)/2)(x-y).
+
+If AC02 provides two-sided invertibility for every point of X_T,
+F is globally injective. Its derivative L_u is an isomorphism, so
+the inverse function theorem makes F an open embedding. Neither
+fact establishes that its image contains every heat target.
+
+The local lift lambda -> u_lambda obeys
+  F(u_lambda)=E(lambda a), u_0=0,
+  d u_lambda / d lambda = R_(u_lambda) E a.
+Let lambda_* be the first right endpoint of the branch (if <=1).
+Define A_T(u)=integral_0^T ||u(t)||_V^4 dt.
+
+AB11 asks for a finite bound A_* on A_T(u_lambda) for lambda<lambda_*.
+It asks only about existing regular branch solutions; it does not
+assume u_lambda exists at or beyond lambda_*.
+
+Given the native bilinear constant C_n>0 and the earlier graph
+interpolation bound, on actual branch solutions
+
+  ||u_lambda||_X^2 <= ||a||_Hc^2 + (C_n^2/nu) A_* = U_*^2.
+
+A cell action <= nu^3/(4 C_n)^4 makes its diagonal norm <=1/2.
+A finite partition by accumulated action uses at most
+  N_* = 2 + ceil( (4 C_n)^4 A_* / nu^3 )
+blocks, including the trace block. The C_n=0 case is linear.
+With C_Q=||Q||, the strictly causal remainder V_u has
+  ||V_u|| <= 2 C_Q U_* + 1/2.
+The compiled finite inverse gives the uniform bound
+  ||R_(u_lambda)|| <= M_* :=
+      2 sum_(j=0)^(N_*-1) (1+4 C_Q U_*)^j.
+Therefore ||u'_lambda||_X <= M_* ||Ea||_X.
+
+As lambda approaches lambda_*, the branch is Cauchy in complete X_T.
+Continuity gives an exact graph solution at lambda_*. The local
+inverse extends it if lambda_*<1, and includes the endpoint if
+lambda_*=1. Thus the original datum is admitted.
+A weaker sufficient condition is integral_0^lambda_*
+||R_(u_lambda) E a||_X d lambda < infinity, on the actual lifted
+branch. Uniform action control is sufficient, not claimed necessary
+for each individual branch in this formulation. With all native
+local inverses and all-datum closure, compactness of the full
+amplitude segment yields an action bound for each fixed datum.
+No new physical PDE a priori estimate follows from this reformulation.
+
+On R^n, any analogous action-to-graph and time-cell bound must be
+proved for the finite-energy/low-frequency calibrated norm. No
+dimension-independent constant or energy-only QFB cutoff is assumed.
+
+5. ALTERNATIVE PROVIDERS AND FAILURE MODES
+
+Primary route: AC01/02 -> AC04/05 -> AC06/07, with AC03 giving the
+project representation. A compact smoothness/admission atlas does
+not by itself eliminate an unbounded branch of solutions.
+
+Alternative normal-flow route: F(U)-Ea residual, actual bounded
+directional response or uniform finite Gram score along the entire
+certificate orbit -> compiled normal-flow target hit. Pointwise
+invertibility alone does not yield this uniform bound.
+M05 HVR/QQRH and M03 KQ/PrimeBand provide possible quantitative
+certificates, not coverage by positivity alone.
+
+Alternative modified-flow route: native GGH modified coercivity,
+intervention estimates and strict ordinary-NSE shadow, then an
+independent tail or all-horizons chain. No identification of
+modified and ordinary NSE without the exact readout.
+
+Alternative retraction topology: R10/R13/R15 express injectivity
+or continuity in the proper native topology. Existence of an abstract
+fallback retraction is trivial for a nonempty regular set, not evidence
+of continuity or injectivity. A proper nonempty open regular set
+cannot have a continuous total retraction. Global openness is an
+additional native theorem if using the global version.
+These alternative routes are not required together.
+
+6. ASSEMBLY ORDER / EVIDENCE
+
+Batch WR05a: AB04 abstract orthogonal block construction, finite-cell
+norm and strict advancement; then concrete Stokes coordinates.
+Batch WR05b: AB01/AB02 actual critical Fourier/Sobolev/Stokes and
+AB03 smooth reference density; initially periodic n>=3.
+Batch WR06: AB06/AB09/AB10/AB12 exact native-facing continuation
+and no-escape theorem, with AB11 explicitly retained.
+Batch WR07: AB13/AB14/AB15 native readout and all-dimensional
+adapters; use independent 2D theory, whole-space low frequencies.
+Batch WR08: attack AB11 or one of AB17/AB18/AB19 in its valid scope.
+Final root: only after actual universal coverage and native calibration.
+
+Observed main at plan creation: 3d38a4f97e77c15993faa9258c032c1676353eea
+Latest supporting work pass: source 5e649cac572b1bcceb8283f5014ef50253b5a395,
+Netcup run 46606225197. 15 modules, 44 individually designated audits,
+15 additional compiled theorem bodies (6+9), separate audits pending.
+All evidence is abstract work-test evidence at its exact source.
+Production final certification remains outstanding.
+Provider observed b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555; no adopted pin.
+This planning record does not change any frozen Lean declaration,
+active bridge, native root or macro goal. No new Lean execution,
+CI request, local hashing, deployment, or retirement.
