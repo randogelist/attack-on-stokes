@@ -4,6 +4,8 @@
 
 - [Current extraction status](CURRENT_EXTRACTION.md)
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
+- [H12 / SingularClosure submodule readbacks](H12_SUBMODULE_READBACKS.md)
+- [H12 machine-readable readback register](H12_SUBMODULE_READBACKS.json)
 - [External pinned source snapshots](EXTERNAL_SOURCE_SNAPSHOTS.json)
 
 ## Source registers

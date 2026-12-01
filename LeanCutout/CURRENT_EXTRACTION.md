@@ -1,4 +1,4 @@
-# Current extraction status — after Batch 49
+# Current extraction status — after Batch 50
 
 **Static source work only.** `!=!` means an exact source is available through a readback-matched direct copy or an exact pinned Git submodule with upstream source readback and a registered native path. It is not a Lean compilation or theorem proof.
 
@@ -10,51 +10,50 @@
 | Copied files statically closed relative to their pinned foundation | 901 |
 | Copied files with transitive closure still open | 144 |
 | Exact pinned full-source snapshots | 13 |
-| Resolved indexed source identities | 170/170 |
+| Batch 49 OpenAI dependency sources completed | 10 |
+| Batch 50 H12 source records completed | 8 |
+| H12 E02 source records remaining | 38 |
+| Exact submodule paths still awaiting per-source readback across E02–E05 | 70 |
 | Unresolved endpoint source records | 2 |
 | New Lean verification | 0 |
 
-## Batch 49 — E01 OpenAI forced singularity sources
+## Completed — E01 OpenAI forced singularity sources
 
-`!=!` **E01 source availability is complete.** The exact upstream repository is pinned at `f9e8bc5b38b6e212696e8a30e3e91517af887bbd` through [`NavierStokesAndEulerFull`](NavierStokesAndEulerFull). The gitlink was independently read back at consumer commit `7fce5234bcca1d3c3820e89b84fa49d847f93075`.
+`!=!` The exact `openai/NavierStokesAndEuler` source tree is pinned at `f9e8bc5b38b6e212696e8a30e3e91517af887bbd` through [`NavierStokesAndEulerFull`](NavierStokesAndEulerFull). Its ten immediate E01 dependencies have exact upstream source readback and registered native paths. See [`EXTERNAL_SOURCE_SNAPSHOTS.json`](EXTERNAL_SOURCE_SNAPSHOTS.json).
 
-The ten immediate dependencies of the copied periodic and whole-space theorem roots were retrieved from that exact revision and registered in [`EXTERNAL_SOURCE_SNAPSHOTS.json`](EXTERNAL_SOURCE_SNAPSHOTS.json). The full upstream snapshot also supplies their deeper project imports. Static import closure and Lean buildability have not been assessed.
+## Active — E02 H12 / SingularClosure
 
-The supported indexed roots remain the directly copied files:
+`!=!` Batch 50 registered the eight highest-impact sources at the exact `572fd9e…` Methboke snapshot:
 
-- `NavierStokes.PeriodicPaper.periodic_corollary` in `NavierStokes/PeriodicPaperTheorem.lean`.
-- `NavierStokesR3.theorem_1_1_with_dissipation` in `NavierStokes/R3/Theorem.lean`.
+- `SixChannels`, `PhysicalParseval`, `PeriodicCover`, `FourierIntegral`.
+- `FourierPressure`, `GalerkinTimeDerivative`, `SmoothSixOrthogonal`, `SobolevLimitBounds`.
 
-No theorem statement, evidence classification, active Spine build or Netcup request changed.
+Progress: **8/46 read back; 38 remain.** See [`H12_SUBMODULE_READBACKS.md`](H12_SUBMODULE_READBACKS.md).
+
+The next source-readback cluster is:
+
+1. `HighOrderEstimate`.
+2. `CoordinateAverageOrthogonal`.
+3. `PhysicalEnstrophy`.
+4. `CanonicalRhsSobolev`.
+5. `FourierSobolevOperators`.
+6. `InfiniteScalarProduct`.
+7. `SobolevPressure`.
+
+The historical blocker counts overlap; source-readback progress must not be interpreted as an additive theorem-closure count.
 
 ## Remaining lanes
 
-| Lane | Records | Present source condition | Next action |
-| --- | ---: | --- | --- |
-| E02 — H12 / SingularClosure | 46 | Exact `572fd9e` gitlink paths present | Per-source readback in dependency-impact order |
-| E03 — FDSN-R3 historical | 7 | Exact `572fd9e` gitlink paths present | Per-source readback |
-| E04 — FDSN historical | 9 | Exact `87ab6b4` gitlink paths present | Per-source readback |
-| E05 — FDSN / Ehrenfest primary | 16 | Exact `fb78468` gitlink paths present | Per-source readback |
-| E06 — AHVR external foundation | 3 | Exact external pin unknown | Recover repository and exact revision first |
+| Lane | Records | Condition |
+| --- | ---: | --- |
+| E02 — H12 / SingularClosure | 38 remaining | Exact `572fd9e` gitlink paths present |
+| E03 — FDSN-R3 historical | 7 | Exact `572fd9e` gitlink paths present |
+| E04 — FDSN historical | 9 | Exact `87ab6b4` gitlink paths present |
+| E05 — FDSN / Ehrenfest primary | 16 | Exact `fb78468` gitlink paths present |
+| E06 — AHVR external foundation | 3 | Exact external pin unknown |
 
-The 78 E02–E05 records are already located inside exact pinned Methboke snapshots. They are not absent source files; their new native references await individual upstream source readback. A redundant copied-source closure should be built only where a standalone slice is needed.
+C1 `equivalence_iff_obstruction_transfer` and C2 `Emperor.ANALYTICAL_EMPORER_IDENTITY` remain separate exact-provenance recovery tasks.
 
-The next dependency-impact order for E02 begins with:
+No theorem statement, evidence classification, active Spine build, provider pin or Netcup request changed. No Lean, Lake, kernel audit or new hash computation was performed.
 
-1. `SingularClosure.SixChannels` — currently blocks 99 copied files transitively.
-2. `SingularClosure.PhysicalParseval` — 79.
-3. `SingularClosure.PeriodicCover` — 58.
-4. `SingularClosure.FourierIntegral` — 50.
-
-These impact counts overlap and do not represent independent totals.
-
-## Separate provenance recovery
-
-Two endpoint records remain unresolved independently of the dependency lanes:
-
-- C1 `equivalence_iff_obstruction_transfer`: exact published `NSEABReduction.lean` pin not established.
-- C2 `Emperor.ANALYTICAL_EMPORER_IDENTITY`: exact repository and revision not recovered.
-
-The three AHVR dependency module names are also known, but the AHVRPNT revision does not pin the external AHVR source revision.
-
-[Current JSON status](CURRENT_EXTRACTION.json) · [External snapshot register](EXTERNAL_SOURCE_SNAPSHOTS.json) · [Batch-48 reorganization snapshot](REMAINING_EXTRACTION.md) · [Main copied-source manifest](MANIFEST.json)
+[Current JSON status](CURRENT_EXTRACTION.json) · [H12 readback register](H12_SUBMODULE_READBACKS.json) · [External snapshot register](EXTERNAL_SOURCE_SNAPSHOTS.json) · [Copied-source manifest](MANIFEST.json)

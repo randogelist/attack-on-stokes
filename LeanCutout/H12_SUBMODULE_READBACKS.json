@@ -1,0 +1,105 @@
+{
+  "schema": "GGH_H12_SUBMODULE_READBACKS_V1",
+  "classification": "PINNED_SOURCE_READBACK_NOT_PROOF_OR_ACTIVE_BUILD",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "repository": "randogelist/Methboke",
+  "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+  "submodule_path": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
+  "gitlink_readback_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+  "consumer_input_snapshot": "89aaae7c77a79ec8b097b3a3806b5b450610d648",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "lane": "E02",
+    "total_source_records": 46,
+    "readback_complete": 8,
+    "readback_remaining": 38,
+    "new_lean_verified": 0
+  },
+  "batches": [
+    {
+      "batch": 50,
+      "label": "Highest-impact H12/SingularClosure submodule source readbacks",
+      "source_record_count": 8,
+      "cutout_signal": "!=!",
+      "verification": "NOT_RUN",
+      "import_status": "EXACT_PINNED_SUBMODULE_SOURCE_AVAILABLE_TRANSITIVE_CLOSURE_NOT_ASSESSED",
+      "records": [
+        {
+          "module": "SingularClosure.SixChannels",
+          "upstream_path": "Material/_vendor/SingularClosure/SixChannels.lean",
+          "source_blob": "d39d32cba53e57ab7a8bd458eff1725d1a810e6f",
+          "imports": ["Mathlib"],
+          "prior_transitive_blocker_count": 99,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SixChannels.lean"
+        },
+        {
+          "module": "SingularClosure.PhysicalParseval",
+          "upstream_path": "Material/_vendor/SingularClosure/PhysicalParseval.lean",
+          "source_blob": "4f1d24f4b206c7a988ebcd191a54e789826ea0f5",
+          "imports": ["SingularClosure.FourierIntegral", "SingularClosure.PhysicalProjection"],
+          "prior_transitive_blocker_count": 79,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalParseval.lean"
+        },
+        {
+          "module": "SingularClosure.PeriodicCover",
+          "upstream_path": "Material/_vendor/SingularClosure/PeriodicCover.lean",
+          "source_blob": "a9425368b5a17e56bb469401b2fbae106e0ad1b1",
+          "imports": ["SingularClosure.PhysicalEnstrophy"],
+          "prior_transitive_blocker_count": 58,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PeriodicCover.lean"
+        },
+        {
+          "module": "SingularClosure.FourierIntegral",
+          "upstream_path": "Material/_vendor/SingularClosure/FourierIntegral.lean",
+          "source_blob": "7e5ee2ef060d2fc6530ddc64aac313342caa07ff",
+          "imports": ["SingularClosure.PhysicalEnstrophy"],
+          "prior_transitive_blocker_count": 50,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierIntegral.lean"
+        },
+        {
+          "module": "SingularClosure.FourierPressure",
+          "upstream_path": "Material/_vendor/SingularClosure/FourierPressure.lean",
+          "source_blob": "7d624acfec7e58d3f3719aeb14b9d310c2d5af73",
+          "imports": ["SingularClosure.FourierIntegral", "SingularClosure.PhysicalProjection", "SingularClosure.GalerkinReality", "SingularClosure.LerayPressure"],
+          "prior_transitive_blocker_count": 30,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierPressure.lean"
+        },
+        {
+          "module": "SingularClosure.GalerkinTimeDerivative",
+          "upstream_path": "Material/_vendor/SingularClosure/GalerkinTimeDerivative.lean",
+          "source_blob": "1397ab6ec55b1553e6b7336fca1e16713dcc3363",
+          "imports": ["SingularClosure.LerayL2Contraction", "SingularClosure.InitialCutoffBounds"],
+          "prior_transitive_blocker_count": 26,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/GalerkinTimeDerivative.lean"
+        },
+        {
+          "module": "SingularClosure.SmoothSixOrthogonal",
+          "upstream_path": "Material/_vendor/SingularClosure/SmoothSixOrthogonal.lean",
+          "source_blob": "cd18244b4f2fd27fb4b74d3dd062dce688218fbd",
+          "imports": ["SingularClosure.SmoothSixProjectionAlgebra"],
+          "prior_transitive_blocker_count": 21,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmoothSixOrthogonal.lean"
+        },
+        {
+          "module": "SingularClosure.SobolevLimitBounds",
+          "upstream_path": "Material/_vendor/SingularClosure/SobolevLimitBounds.lean",
+          "source_blob": "9c9e579ab1d073c0efc25a8b9dcbd225642726f5",
+          "imports": ["SingularClosure.TorusSobolev"],
+          "prior_transitive_blocker_count": 18,
+          "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevLimitBounds.lean"
+        }
+      ]
+    }
+  ],
+  "readback": {
+    "status": "EXACT_PIN_AND_UPSTREAM_UTF8_SOURCE_READBACK",
+    "comparison": "Exact upstream revision, source path and native Git blob identity recorded. No new content hash computed.",
+    "full_source_files_retrieved": 8
+  },
+  "limits": [
+    "Source readback does not establish transitive import closure or compilation.",
+    "The previous blocker counts overlap and are only scheduling indicators.",
+    "No Lean, Lake or kernel audit was run locally."
+  ]
+}
