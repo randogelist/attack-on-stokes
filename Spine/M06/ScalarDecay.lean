@@ -97,7 +97,7 @@ theorem targetHit_of_exponentialBounds (graph : X → Y) (y : Y)
     ∃ x : X, graph x = y := by
   have he : Tendsto (fun n : ℕ => Real.exp (-α * (n : ℝ))) atTop (𝓝 0) := by
     exact Real.tendsto_exp_atBot.comp
-      ((tendsto_const_mul_atTop_of_neg (neg_neg_of_pos hα)).2
+      ((tendsto_const_mul_atBot_of_neg (neg_neg_of_pos hα)).2
         (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop))
   have htail : Tendsto (fun n : ℕ => K / (2 * α) * Real.exp (-α * (n : ℝ)))
       atTop (𝓝 0) := by
