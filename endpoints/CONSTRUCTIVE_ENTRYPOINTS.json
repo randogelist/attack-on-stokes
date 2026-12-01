@@ -63,7 +63,16 @@
         "path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
         "declaration": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
         "evidence_pointer": "endpoints/BRIDGE_SOURCE_INDEX.json#Q_HIST_ROOT",
-        "contract": "Q_HIST_CONTRACT/Q_HIST_SEM; T_Q=||a||_2^4/(4π²ν^5) in the selected periodic convention."
+        "contract": "Q_HIST_CONTRACT/Q_HIST_SEM; T_Q=||a||_2^4/(4π²ν^5) in the selected periodic convention.",
+        "active_reference": {
+          "kind": "NATIVE_LEAN_CUTOUT",
+          "repository": "randogelist/attack-on-stokes",
+          "ref_policy": "CONSUMER_CHECKOUT",
+          "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+          "module": "QuasiFeffermanB.Endpoints.Root",
+          "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+          "verification": "NOT_RUN"
+        }
       },
       "edges": [
         "CE05"

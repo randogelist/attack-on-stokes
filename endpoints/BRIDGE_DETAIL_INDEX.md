@@ -99,14 +99,14 @@ Actual Stokes initial/forcing Hilbert sum, completeness, Fourier/Bochner realiza
   - [`MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean#L125-L126)
   - [`MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_laplacian_stronglyMeasurable`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean#L131-L133)
   - [`MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean#L156-L159)
-- [Q_FOURIER](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) — Physical periodic Fourier and critical half-order infrastructure.
-  - [`QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L19-L21)
-  - [`QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L55-L62)
-  - [`QuasiFeffermanB.physicalH1_cutoff_bounds`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L72-L75)
-  - [`QuasiFeffermanB.physicalH1_mem_halfSobolev`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L241-L244)
-- [Q_TRACE](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
-  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
-  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
+- [Q_FOURIER](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) — Physical periodic Fourier and critical half-order infrastructure.
+  - [`QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L19-L21)
+  - [`QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L55-L62)
+  - [`QuasiFeffermanB.physicalH1_cutoff_bounds`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L72-L75)
+  - [`QuasiFeffermanB.physicalH1_mem_halfSobolev`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L241-L244)
+- [Q_TRACE](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
+  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
+  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
 - [MB_HIST_HEAT_TIME](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean) — Historically audited H1 free-heat input, positive-time H2 output, no H2 trace at t=0. Need forced critical H^(s-1) -> graph X_T adapter.
   - [`MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean#L324-L326)
   - [`MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean#L284-L288)
@@ -195,11 +195,11 @@ Calibrate Sobolev product, Stokes causality, local smallness, partition and boun
   - [`MeasureTheory.Lp.norm_toLp`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean#L241-L241)
   - [`MeasureTheory.Lp.eq_zero_iff_ae_eq_zero`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean#L304-L304)
   - [`MeasureTheory.MemLp.continuousLinearMap_comp`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean#L677-L680)
-- [Q_FOURIER](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) — Physical periodic Fourier and critical half-order infrastructure.
-  - [`QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L19-L21)
-  - [`QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L55-L62)
-  - [`QuasiFeffermanB.physicalH1_cutoff_bounds`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L72-L75)
-  - [`QuasiFeffermanB.physicalH1_mem_halfSobolev`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L241-L244)
+- [Q_FOURIER](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) — Physical periodic Fourier and critical half-order infrastructure.
+  - [`QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L19-L21)
+  - [`QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L55-L62)
+  - [`QuasiFeffermanB.physicalH1_cutoff_bounds`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L72-L75)
+  - [`QuasiFeffermanB.physicalH1_mem_halfSobolev`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L241-L244)
 - [MB_HIST_HEAT_TIME](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean) — Historically audited H1 free-heat input, positive-time H2 output, no H2 trace at t=0. Need forced critical H^(s-1) -> graph X_T adapter.
   - [`MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean#L324-L326)
   - [`MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean#L284-L288)
@@ -263,8 +263,8 @@ Small-data seed, finite-horizon regularity openness, uniform bounded-layer respo
   - [`AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L642-L648)
   - [`AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L811-L813)
   - [`AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L866-L871)
-- [Q_ADMIT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) — Admission theorem; exact spectral/caloric premises must be supplied.
-  - [`QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean#L18-L29)
+- [Q_ADMIT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) — Admission theorem; exact spectral/caloric premises must be supplied.
+  - [`QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean#L18-L29)
 - [MB_CONT](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Conditional H1 continuation; not a universal critical bound.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
 - [MB_SOB](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean) — Sobolev calculus/readout; local hypotheses and smooth solution chart must be matched.
@@ -307,19 +307,19 @@ Compatible finite-horizon gluing or matching independently established QFB tail 
 
 **Sources:**
 
-- [Q_CUT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean) — Cutoff source; does not by itself establish global tail.
-  - [`QuasiFeffermanB.CUTOFF_NONNEG`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L11-L12)
-  - [`QuasiFeffermanB.CUTOFF_POS`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L19-L20)
-  - [`QuasiFeffermanB.SAFE_CUTOFF_GT`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L25-L26)
-  - [`QuasiFeffermanB.ENERGY_SLICE_CUTOFF`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L31-L33)
-- [Q_RESTART](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean) — Restart-set source; inspect exact hypotheses.
-  - [`QuasiFeffermanB.Q05_GOOD_RESTART_SET`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean#L14-L25)
-- [Q_TAIL](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) — Candidate tail adapters within matching scope.
-  - [`QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L39-L43)
-  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L67-L73)
-  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L79-L84)
-- [Q_ROOT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
-  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean#L15-L15)
+- [Q_CUT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean) — Cutoff source; does not by itself establish global tail.
+  - [`QuasiFeffermanB.CUTOFF_NONNEG`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L11-L12)
+  - [`QuasiFeffermanB.CUTOFF_POS`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L19-L20)
+  - [`QuasiFeffermanB.SAFE_CUTOFF_GT`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L25-L26)
+  - [`QuasiFeffermanB.ENERGY_SLICE_CUTOFF`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L31-L33)
+- [Q_RESTART](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean) — Restart-set source; inspect exact hypotheses.
+  - [`QuasiFeffermanB.Q05_GOOD_RESTART_SET`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean#L14-L25)
+- [Q_TAIL](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) — Candidate tail adapters within matching scope.
+  - [`QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L39-L43)
+  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L67-L73)
+  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L79-L84)
+- [Q_ROOT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
+  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean#L15-L15)
 - [BOOK_QFB](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
   - [`QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean#L259-L263)
 - [MB_CONT](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Conditional H1 continuation; not a universal critical bound.
@@ -329,16 +329,16 @@ Compatible finite-horizon gluing or matching independently established QFB tail 
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L250-L253)
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L262-L264)
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L268-L271)
-- [Q_HIST_ROOT](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) — Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
-  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15-L15)
-- [Q_HIST_CONTRACT](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) — Definition-level contract at audited root source. No claim these are separately designated proofs.
-  - [`QuasiFeffermanB.QuasiFeffermanBStatement`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52-L52)
-  - [`QuasiFeffermanB.HasSmoothTail`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L31-L31)
-  - [`QuasiFeffermanB.UniqueFuture`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L42-L43)
-- [Q_HIST_SEM](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) — Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).
-  - [`QuasiFeffermanB.EnergySigmaZero`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L19-L19)
-  - [`QuasiFeffermanB.cutoff`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42-L42)
-  - [`QuasiFeffermanB.safeCutoff`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L45-L45)
+- [Q_HIST_ROOT](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) — Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
+  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15-L15)
+- [Q_HIST_CONTRACT](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) — Definition-level contract at audited root source. No claim these are separately designated proofs.
+  - [`QuasiFeffermanB.QuasiFeffermanBStatement`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52-L52)
+  - [`QuasiFeffermanB.HasSmoothTail`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L31-L31)
+  - [`QuasiFeffermanB.UniqueFuture`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L42-L43)
+- [Q_HIST_SEM](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) — Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).
+  - [`QuasiFeffermanB.EnergySigmaZero`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L19-L19)
+  - [`QuasiFeffermanB.cutoff`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42-L42)
+  - [`QuasiFeffermanB.safeCutoff`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L45-L45)
 - [MB_HIST_CONT](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Audited continuation conditional on uniform H1 in native periodic context; not the all-dimensional critical continuation target.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
 - [MB_WFB_UNIQUE](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean) — Exact overlap uniqueness in periodic native initial-front class.
@@ -461,11 +461,11 @@ Derive an exact ordinary NSE graph hit at the representative readout, then apply
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L250-L253)
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L262-L264)
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L268-L271)
-- [Q_TRACE](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
-  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
-  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
-- [Q_ADMIT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) — Admission theorem; exact spectral/caloric premises must be supplied.
-  - [`QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean#L18-L29)
+- [Q_TRACE](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
+  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
+  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
+- [Q_ADMIT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) — Admission theorem; exact spectral/caloric premises must be supplied.
+  - [`QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean#L18-L29)
 - [MB_HIST_WFB_SOB](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean) — Audited physical equation/trace once a compatible LocalSobolevFlow is supplied; its construction from GGH is a new interface.
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L250-L253)
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L268-L271)
@@ -496,33 +496,33 @@ Use uniqueness and compatible restrictions to all finite horizons or an independ
 
 **Sources:**
 
-- [Q_CUT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean) — Cutoff source; does not by itself establish global tail.
-  - [`QuasiFeffermanB.CUTOFF_NONNEG`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L11-L12)
-  - [`QuasiFeffermanB.CUTOFF_POS`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L19-L20)
-  - [`QuasiFeffermanB.SAFE_CUTOFF_GT`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L25-L26)
-  - [`QuasiFeffermanB.ENERGY_SLICE_CUTOFF`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L31-L33)
-- [Q_RESTART](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean) — Restart-set source; inspect exact hypotheses.
-  - [`QuasiFeffermanB.Q05_GOOD_RESTART_SET`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean#L14-L25)
-- [Q_TAIL](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) — Candidate tail adapters within matching scope.
-  - [`QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L39-L43)
-  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L67-L73)
-  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L79-L84)
-- [Q_ROOT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
-  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean#L15-L15)
+- [Q_CUT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean) — Cutoff source; does not by itself establish global tail.
+  - [`QuasiFeffermanB.CUTOFF_NONNEG`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L11-L12)
+  - [`QuasiFeffermanB.CUTOFF_POS`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L19-L20)
+  - [`QuasiFeffermanB.SAFE_CUTOFF_GT`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L25-L26)
+  - [`QuasiFeffermanB.ENERGY_SLICE_CUTOFF`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L31-L33)
+- [Q_RESTART](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean) — Restart-set source; inspect exact hypotheses.
+  - [`QuasiFeffermanB.Q05_GOOD_RESTART_SET`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean#L14-L25)
+- [Q_TAIL](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) — Candidate tail adapters within matching scope.
+  - [`QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L39-L43)
+  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L67-L73)
+  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L79-L84)
+- [Q_ROOT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
+  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean#L15-L15)
 - [BOOK_QFB](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
   - [`QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean#L259-L263)
 - [MB_CONT](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Conditional H1 continuation; not a universal critical bound.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
-- [Q_HIST_ROOT](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) — Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
-  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15-L15)
-- [Q_HIST_CONTRACT](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) — Definition-level contract at audited root source. No claim these are separately designated proofs.
-  - [`QuasiFeffermanB.QuasiFeffermanBStatement`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52-L52)
-  - [`QuasiFeffermanB.HasSmoothTail`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L31-L31)
-  - [`QuasiFeffermanB.UniqueFuture`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L42-L43)
-- [Q_HIST_SEM](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) — Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).
-  - [`QuasiFeffermanB.EnergySigmaZero`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L19-L19)
-  - [`QuasiFeffermanB.cutoff`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42-L42)
-  - [`QuasiFeffermanB.safeCutoff`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L45-L45)
+- [Q_HIST_ROOT](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) — Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
+  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15-L15)
+- [Q_HIST_CONTRACT](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) — Definition-level contract at audited root source. No claim these are separately designated proofs.
+  - [`QuasiFeffermanB.QuasiFeffermanBStatement`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52-L52)
+  - [`QuasiFeffermanB.HasSmoothTail`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L31-L31)
+  - [`QuasiFeffermanB.UniqueFuture`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L42-L43)
+- [Q_HIST_SEM](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) — Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).
+  - [`QuasiFeffermanB.EnergySigmaZero`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L19-L19)
+  - [`QuasiFeffermanB.cutoff`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42-L42)
+  - [`QuasiFeffermanB.safeCutoff`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L45-L45)
 - [MB_HIST_CONT](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Audited continuation conditional on uniform H1 in native periodic context; not the all-dimensional critical continuation target.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
 - [MB_WFB_UNIQUE](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean) — Exact overlap uniqueness in periodic native initial-front class.
@@ -560,9 +560,9 @@ Restrict witnesses to smooth readouts, with actual regularity and matching trace
   - [`AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L149-L155)
   - [`AttackOnStokes.gghRegularReadout_surjective`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L189-L193)
   - [`AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L210-L212)
-- [Q_TRACE](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
-  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
-  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
+- [Q_TRACE](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
+  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
+  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
 - [MB_SOB](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean) — Sobolev calculus/readout; local hypotheses and smooth solution chart must be matched.
   - [`MethbokeAddon.WeakFouriermanB.local_sobolevScale_contDiffOn_nat`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L58-L66)
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L250-L253)
@@ -652,9 +652,9 @@ Define the reverse smooth-data readout and prove its image is D_T^infty, with un
   - [`AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L149-L155)
   - [`AttackOnStokes.gghRegularReadout_surjective`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L189-L193)
   - [`AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L210-L212)
-- [Q_TRACE](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
-  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
-  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
+- [Q_TRACE](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
+  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
+  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
 - [MB_R3_DATUM](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/DatumAdmission.lean) — R3 datum/solenoidality source.
   - [`MethbokeAddon.R3Ehrenfest.DatumAdmission.smoothDatum_solenoidal`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/DatumAdmission.lean#L64-L65)
   - [`MethbokeAddon.R3Ehrenfest.DatumAdmission.smoothDatumToPhysicalH2Sigma_solenoidal`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/DatumAdmission.lean#L125-L128)
@@ -826,9 +826,9 @@ Compatible smooth-data solution maps and continuous tangent lifts on all safe So
   - [`MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_norm_le`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean#L96-L97)
   - [`MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_zero_trace`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean#L102-L104)
   - [`MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_toLp_apply`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean#L110-L113)
-- [Q_TRACE](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
-  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
-  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
+- [Q_TRACE](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
+  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
+  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
 - [MB_HIST_WFB_SOB](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean) — Audited physical equation/trace once a compatible LocalSobolevFlow is supplied; its construction from GGH is a new interface.
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L250-L253)
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L268-L271)
@@ -988,9 +988,9 @@ Since trace J_a=Id, ||h||_Hc<=||trace|| ||J_a h||_X. Completeness gives closed J
   - [`ContinuousLinearMap.adjoint_adjoint`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L132-L132)
   - [`ContinuousLinearMap.adjoint_comp`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L138-L138)
   - [`InnerProductSpace.isStarProjection_rankOne_self`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L482-L483)
-- [Q_TRACE](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
-  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
-  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
+- [Q_TRACE](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
+  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
+  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
 - [MB_R3_SMOOTH](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/SmoothRepresentative.lean) — R3 sharp Fourier cutoff smooth-representative source.
   - [`MethbokeAddon.R3Ehrenfest.SmoothRepresentative.sharpCutoffRepresentative_ae`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/SmoothRepresentative.lean#L170-L172)
   - [`MethbokeAddon.R3Ehrenfest.SmoothRepresentative.contDiff_sharpCutoffRepresentative`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/SmoothRepresentative.lean#L184-L185)
@@ -1337,33 +1337,33 @@ All finite-horizon contexts imply compatible global strong trajectories by uniqu
 
 **Sources:**
 
-- [Q_TAIL](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) — Candidate tail adapters within matching scope.
-  - [`QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L39-L43)
-  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L67-L73)
-  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L79-L84)
-- [Q_CUT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean) — Cutoff source; does not by itself establish global tail.
-  - [`QuasiFeffermanB.CUTOFF_NONNEG`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L11-L12)
-  - [`QuasiFeffermanB.CUTOFF_POS`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L19-L20)
-  - [`QuasiFeffermanB.SAFE_CUTOFF_GT`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L25-L26)
-  - [`QuasiFeffermanB.ENERGY_SLICE_CUTOFF`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L31-L33)
-- [Q_RESTART](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean) — Restart-set source; inspect exact hypotheses.
-  - [`QuasiFeffermanB.Q05_GOOD_RESTART_SET`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean#L14-L25)
-- [Q_ROOT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
-  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean#L15-L15)
+- [Q_TAIL](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) — Candidate tail adapters within matching scope.
+  - [`QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L39-L43)
+  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L67-L73)
+  - [`QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean#L79-L84)
+- [Q_CUT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean) — Cutoff source; does not by itself establish global tail.
+  - [`QuasiFeffermanB.CUTOFF_NONNEG`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L11-L12)
+  - [`QuasiFeffermanB.CUTOFF_POS`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L19-L20)
+  - [`QuasiFeffermanB.SAFE_CUTOFF_GT`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L25-L26)
+  - [`QuasiFeffermanB.ENERGY_SLICE_CUTOFF`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean#L31-L33)
+- [Q_RESTART](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean) — Restart-set source; inspect exact hypotheses.
+  - [`QuasiFeffermanB.Q05_GOOD_RESTART_SET`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean#L14-L25)
+- [Q_ROOT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
+  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean#L15-L15)
 - [BOOK_QFB](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean) — Prepared extraction at Mathbook branch commit 24ba524e… . Exact declaration requires QFBLHExistence, QFBStrictTail, QFBSafeCutoffBridge. Historical audited upstream is Q_HIST_ROOT; do not treat extraction as independent evidence.
   - [`QuasiFeffermanB.QFB_FROM_LOCKED_ENDPOINTS`](https://github.com/randogelist/Mathbook/blob/24ba524e194a0b19a12f4eb796642aa28a989343/QFB_ENDPOINT_CANDIDATE.lean#L259-L263)
 - [MB_CONT](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Conditional H1 continuation; not a universal critical bound.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
-- [Q_HIST_ROOT](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) — Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
-  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15-L15)
-- [Q_HIST_CONTRACT](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) — Definition-level contract at audited root source. No claim these are separately designated proofs.
-  - [`QuasiFeffermanB.QuasiFeffermanBStatement`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52-L52)
-  - [`QuasiFeffermanB.HasSmoothTail`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L31-L31)
-  - [`QuasiFeffermanB.UniqueFuture`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L42-L43)
-- [Q_HIST_SEM](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) — Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).
-  - [`QuasiFeffermanB.EnergySigmaZero`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L19-L19)
-  - [`QuasiFeffermanB.cutoff`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42-L42)
-  - [`QuasiFeffermanB.safeCutoff`](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L45-L45)
+- [Q_HIST_ROOT](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) — Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
+  - [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15-L15)
+- [Q_HIST_CONTRACT](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) — Definition-level contract at audited root source. No claim these are separately designated proofs.
+  - [`QuasiFeffermanB.QuasiFeffermanBStatement`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52-L52)
+  - [`QuasiFeffermanB.HasSmoothTail`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L31-L31)
+  - [`QuasiFeffermanB.UniqueFuture`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L42-L43)
+- [Q_HIST_SEM](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) — Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).
+  - [`QuasiFeffermanB.EnergySigmaZero`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L19-L19)
+  - [`QuasiFeffermanB.cutoff`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42-L42)
+  - [`QuasiFeffermanB.safeCutoff`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L45-L45)
 - [MB_HIST_CONT](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Audited continuation conditional on uniform H1 in native periodic context; not the all-dimensional critical continuation target.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
 - [MB_WFB_UNIQUE](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean) — Exact overlap uniqueness in periodic native initial-front class.
@@ -1478,14 +1478,14 @@ Weighted graph energy and nonzero trace yield q comparable to inverse graph norm
 
 **Sources:**
 
-- [Q_FOURIER](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) — Physical periodic Fourier and critical half-order infrastructure.
-  - [`QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L19-L21)
-  - [`QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L55-L62)
-  - [`QuasiFeffermanB.physicalH1_cutoff_bounds`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L72-L75)
-  - [`QuasiFeffermanB.physicalH1_mem_halfSobolev`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L241-L244)
-- [Q_TRACE](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
-  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
-  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
+- [Q_FOURIER](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) — Physical periodic Fourier and critical half-order infrastructure.
+  - [`QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L19-L21)
+  - [`QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L55-L62)
+  - [`QuasiFeffermanB.physicalH1_cutoff_bounds`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L72-L75)
+  - [`QuasiFeffermanB.physicalH1_mem_halfSobolev`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L241-L244)
+- [Q_TRACE](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Physical periodic trace; transfer to exact GGH graph requires calibration.
+  - [`QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38-L44)
+  - [`QuasiFeffermanB.energyPhysicalVelocityL2_initial`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean#L14-L16)
 - [L_STOKES](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M01/CriticalStokes.lean) — Abstract heat/zero-trace split; native Fourier/Bochner realization remains open.
   - [`AttackOnStokes.criticalHeat_zeroTrace_split`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M01/CriticalStokes.lean#L42-L43)
   - [`AttackOnStokes.criticalHeat_normSq_split`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M01/CriticalStokes.lean#L54-L56)
@@ -1954,11 +1954,11 @@ In H_n=dot H^(n/2-1), V_n=dot H^(n/2), V'_n=dot H^(n/2-2) with the appropriate p
   - [`MethbokeAddon.EhrenfestObstruction.transport_multiplication_commutator`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean#L30-L35)
   - [`MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean#L43-L48)
   - [`MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator`](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean#L57-L64)
-- [Q_FOURIER](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) — Physical periodic Fourier and critical half-order infrastructure.
-  - [`QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L19-L21)
-  - [`QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L55-L62)
-  - [`QuasiFeffermanB.physicalH1_cutoff_bounds`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L72-L75)
-  - [`QuasiFeffermanB.physicalH1_mem_halfSobolev`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L241-L244)
+- [Q_FOURIER](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) — Physical periodic Fourier and critical half-order infrastructure.
+  - [`QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L19-L21)
+  - [`QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L55-L62)
+  - [`QuasiFeffermanB.physicalH1_cutoff_bounds`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L72-L75)
+  - [`QuasiFeffermanB.physicalH1_mem_halfSobolev`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean#L241-L244)
 - [MB_SOB](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean) — Sobolev calculus/readout; local hypotheses and smooth solution chart must be matched.
   - [`MethbokeAddon.WeakFouriermanB.local_sobolevScale_contDiffOn_nat`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L58-L66)
   - [`MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L250-L253)
@@ -2010,8 +2010,8 @@ Finite integral rho over a finite physical horizon plus admissible critical forc
   - [`AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS`](https://github.com/randogelist/attack-on-stokes/blob/bf74ecb0636edbbbac47e8626a85629649b7c3ab/Spine/M07/RegularRepresentation.lean#L866-L871)
 - [MB_CONT](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — Conditional H1 continuation; not a universal critical bound.
   - [`MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean#L42-L46)
-- [Q_ADMIT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) — Admission theorem; exact spectral/caloric premises must be supplied.
-  - [`QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean#L18-L29)
+- [Q_ADMIT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) — Admission theorem; exact spectral/caloric premises must be supplied.
+  - [`QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean#L18-L29)
 - [ML_FTC](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean) — FTC and scalar integral identities.
   - [`intervalIntegral.integral_hasDerivAt_right`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L725-L727)
   - [`intervalIntegral.integral_eq_sub_of_hasDerivAt`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L1148-L1149)
@@ -2199,8 +2199,8 @@ Retain the source's forced Stokes-reference cutoff system U_t+nu AU=f, w_t+nu Aw
   - [`MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_norm_le`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean#L96-L97)
   - [`MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_zero_trace`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean#L102-L104)
   - [`MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_toLp_apply`](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean#L110-L113)
-- [Q_ADMIT](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) — Admission theorem; exact spectral/caloric premises must be supplied.
-  - [`QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET`](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean#L18-L29)
+- [Q_ADMIT](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) — Admission theorem; exact spectral/caloric premises must be supplied.
+  - [`QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET`](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean#L18-L29)
 - [R_FORCED](https://github.com/randogelist/attack-on-stokes/blob/9a0976d947cd86f2f6043d57cc26de9c386f2797/endpoints/FORCED_FRONTIER.txt) — Frozen forced statements and source bounds.
 
 - [MB_HIST_HEAT_TIME](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean) — Historically audited H1 free-heat input, positive-time H2 output, no H2 trace at t=0. Need forced critical H^(s-1) -> graph X_T adapter.

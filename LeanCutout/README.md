@@ -312,6 +312,28 @@ The native source root is `Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Mat
 
 The [manifest](MANIFEST.json) carries the current separate revision frontier and exact source provenance. The original Ehrenfest root inventory remains complete; no new Lean verification.
 
+## QFB — pinned Methlib sources (batch 25)
+
+**10/10 indexed Methlib QFB source identities extracted (`!=!`).** Overall extraction: **286 files**, with **253** statically import-closed relative to pinned Mathlib. The revisions remain isolated. The original periodic Ehrenfest root inventory remains complete.
+
+| Cutout | Local source | Upstream revision | Static import status |
+| --- | --- | --- | --- |
+| `!=!` | [`QUASI_FEFFERMAN_B`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) | `96033dd` | Pending non-Mathlib imports |
+| `!=!` | [`QuasiFeffermanB.Cutoff`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean) | `96033dd` | Pending non-Mathlib imports |
+| `!=!` | [`QuasiFeffermanB.EndpointRestart`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean) | `96033dd` | Pending non-Mathlib imports |
+| `!=!` | [`QuasiFeffermanB.Endpoints.Root`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) | `f70d495` | Pending non-Mathlib imports |
+| `!=!` | [`QuasiFeffermanB.EnergyPhysicalTrace`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) | `96033dd` | Pending non-Mathlib imports |
+| `!=!` | [`QuasiFeffermanB.ExactAdmission`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) | `96033dd` | Pending non-Mathlib imports |
+| `!=!` | [`QuasiFeffermanB.FourierEnergy`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) | `96033dd` | Pending non-Mathlib imports |
+| `!=!` | [`QuasiFeffermanB.RootContract`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) | `f70d495` | Pending non-Mathlib imports |
+| `!=!` | [`QuasiFeffermanB.Semantics`](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) | `f70d495` | Pending non-Mathlib imports |
+| `!=!` | [`QuasiFeffermanB.TailRegularity`](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) | `96033dd` | Pending non-Mathlib imports |
+
+- `96033dd`: 7 extracted files, 19 distinct missing direct non-Mathlib imports.
+- `f70d495`: 3 extracted files, 5 distinct missing direct non-Mathlib imports.
+
+No dependency equivalence is inferred across revisions or repositories. Historical exact theorem evidence remains external; no new Lean verification, and no new QFB regularity claim.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

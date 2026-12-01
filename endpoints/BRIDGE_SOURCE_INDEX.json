@@ -588,7 +588,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Physical periodic trace; transfer to exact GGH graph requires calibration.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_TRACE"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_TRACE",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+        "module": "QuasiFeffermanB.EnergyPhysicalTrace",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "Q_FOURIER": {
       "family": "QFB",
@@ -601,7 +610,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Physical periodic Fourier and critical half-order infrastructure.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_FOURIER"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_FOURIER",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean",
+        "module": "QuasiFeffermanB.FourierEnergy",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "Q_ADMIT": {
       "family": "QFB",
@@ -611,7 +629,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Admission theorem; exact spectral/caloric premises must be supplied.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_ADMIT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_ADMIT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
+        "module": "QuasiFeffermanB.ExactAdmission",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "Q_TAIL": {
       "family": "QFB",
@@ -623,7 +650,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Candidate tail adapters within matching scope.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_TAIL"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_TAIL",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean",
+        "module": "QuasiFeffermanB.TailRegularity",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "Q_CUT": {
       "family": "QFB",
@@ -636,7 +672,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Cutoff source; does not by itself establish global tail.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_CUT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_CUT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean",
+        "module": "QuasiFeffermanB.Cutoff",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "Q_RESTART": {
       "family": "QFB",
@@ -646,7 +691,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Restart-set source; inspect exact hypotheses.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_RESTART"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_RESTART",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean",
+        "module": "QuasiFeffermanB.EndpointRestart",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "Q_ROOT": {
       "family": "QFB",
@@ -656,7 +710,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_ROOT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_ROOT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean",
+        "module": "QUASI_FEFFERMAN_B",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "BOOK_QFB": {
       "family": "Mathbook",
@@ -1172,7 +1235,16 @@
           ]
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_HIST_ROOT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_HIST_ROOT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+        "module": "QuasiFeffermanB.Endpoints.Root",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "Q_HIST_CONTRACT": {
       "family": "QFB",
@@ -1187,7 +1259,16 @@
       "note": "Definition-level contract at audited root source. No claim these are separately designated proofs.",
       "evidence_key": "QFB",
       "declaration_evidence": [],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_HIST_CONTRACT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_HIST_CONTRACT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean",
+        "module": "QuasiFeffermanB.RootContract",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "Q_HIST_SEM": {
       "family": "QFB",
@@ -1202,7 +1283,16 @@
       "note": "Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).",
       "evidence_key": "QFB",
       "declaration_evidence": [],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_HIST_SEM"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#Q_HIST_SEM",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+        "module": "QuasiFeffermanB.Semantics",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_HIST_T3_ROOT": {
       "family": "FDSN",

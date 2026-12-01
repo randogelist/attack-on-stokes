@@ -18307,22 +18307,598 @@
           "source_revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583"
         }
       ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "96033dd69c994bec337a87369a6c27256e724980",
+      "source_path": "Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean",
+      "local_path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean",
+      "module": "QUASI_FEFFERMAN_B",
+      "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "QuasiFeffermanB.Endpoints.CaloricBudget",
+        "QuasiFeffermanB.TailChain"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "QuasiFeffermanB.Endpoints.CaloricBudget",
+        "QuasiFeffermanB.TailChain"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.Endpoints.CaloricBudget",
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "QuasiFeffermanB.TailChain"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean",
+        "module": "QUASI_FEFFERMAN_B",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "QuasiFeffermanB.Endpoints.CaloricBudget",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "QuasiFeffermanB.TailChain",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "96033dd69c994bec337a87369a6c27256e724980",
+      "source_path": "Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean",
+      "local_path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean",
+      "module": "QuasiFeffermanB.Cutoff",
+      "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.Semantics"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.Semantics"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean",
+        "module": "QuasiFeffermanB.Cutoff",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "QuasiFeffermanB.Semantics",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "96033dd69c994bec337a87369a6c27256e724980",
+      "source_path": "Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean",
+      "local_path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean",
+      "module": "QuasiFeffermanB.EndpointRestart",
+      "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "QuasiFeffermanB.LHRestart",
+        "QuasiFeffermanB.MeanPreservation"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.LHRestart",
+        "QuasiFeffermanB.MeanPreservation"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.LHRestart",
+        "QuasiFeffermanB.MeanPreservation"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean",
+        "module": "QuasiFeffermanB.EndpointRestart",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "QuasiFeffermanB.LHRestart",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "QuasiFeffermanB.MeanPreservation",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "f70d495e952c952ccc87a390194dd1621643a233",
+      "source_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+      "local_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+      "module": "QuasiFeffermanB.Endpoints.Root",
+      "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "QuasiFeffermanB.Endpoints.CaloricBudget",
+        "QuasiFeffermanB.TailChain"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "QuasiFeffermanB.Endpoints.CaloricBudget",
+        "QuasiFeffermanB.TailChain"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.Endpoints.CaloricBudget",
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "QuasiFeffermanB.TailChain"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+        "module": "QuasiFeffermanB.Endpoints.Root",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "f70d495e952c952ccc87a390194dd1621643a233"
+        },
+        {
+          "module": "QuasiFeffermanB.Endpoints.CaloricBudget",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "f70d495e952c952ccc87a390194dd1621643a233"
+        },
+        {
+          "module": "QuasiFeffermanB.TailChain",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "f70d495e952c952ccc87a390194dd1621643a233"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "96033dd69c994bec337a87369a6c27256e724980",
+      "source_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+      "local_path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+      "module": "QuasiFeffermanB.EnergyPhysicalTrace",
+      "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "QuasiFeffermanB.EnergyWeakContinuity"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "QuasiFeffermanB.EnergyWeakContinuity"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "QuasiFeffermanB.EnergyWeakContinuity"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+        "module": "QuasiFeffermanB.EnergyPhysicalTrace",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "QuasiFeffermanB.EnergyPeriodicRepresentative",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "QuasiFeffermanB.EnergyWeakContinuity",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "96033dd69c994bec337a87369a6c27256e724980",
+      "source_path": "Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
+      "local_path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
+      "module": "QuasiFeffermanB.ExactAdmission",
+      "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "QuasiFeffermanB.RegularReference",
+        "QuasiFeffermanB.PhysicalH1Admission",
+        "QuasiFeffermanB.CaloricH1Regularity"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.RegularReference",
+        "QuasiFeffermanB.PhysicalH1Admission",
+        "QuasiFeffermanB.CaloricH1Regularity"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.CaloricH1Regularity",
+        "QuasiFeffermanB.PhysicalH1Admission",
+        "QuasiFeffermanB.RegularReference"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
+        "module": "QuasiFeffermanB.ExactAdmission",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "QuasiFeffermanB.RegularReference",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "QuasiFeffermanB.PhysicalH1Admission",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "QuasiFeffermanB.CaloricH1Regularity",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "96033dd69c994bec337a87369a6c27256e724980",
+      "source_path": "Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean",
+      "local_path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean",
+      "module": "QuasiFeffermanB.FourierEnergy",
+      "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.CriticalLerayHopf",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.CriticalLerayHopf"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.InitialCutoffBounds"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean",
+        "module": "QuasiFeffermanB.FourierEnergy",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.CriticalPhysicalH1",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "SingularClosure.CriticalGradientEnergyBound",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "SingularClosure.CriticalInitialPhysicalFourier",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "SingularClosure.CriticalFourierInterpolation",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "SingularClosure.InitialCutoffBounds",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "SingularClosure.CriticalLerayHopf",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "f70d495e952c952ccc87a390194dd1621643a233",
+      "source_path": "Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean",
+      "local_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean",
+      "module": "QuasiFeffermanB.RootContract",
+      "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalLerayHopf"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean",
+        "module": "QuasiFeffermanB.RootContract",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "QuasiFeffermanB.Semantics",
+          "state": "NATIVE_LEAN_CUTOUT",
+          "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+          "source_revision": "f70d495e952c952ccc87a390194dd1621643a233"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "f70d495e952c952ccc87a390194dd1621643a233",
+      "source_path": "Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+      "local_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+      "module": "QuasiFeffermanB.Semantics",
+      "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalInitialPhysicalFourier"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalInitialPhysicalFourier"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalLerayHopf"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+        "module": "QuasiFeffermanB.Semantics",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "SingularClosure.CriticalLerayHopf",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "f70d495e952c952ccc87a390194dd1621643a233"
+        },
+        {
+          "module": "SingularClosure.CriticalInitialPhysicalFourier",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "f70d495e952c952ccc87a390194dd1621643a233"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/Methlib",
+      "source_revision": "96033dd69c994bec337a87369a6c27256e724980",
+      "source_path": "Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean",
+      "local_path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean",
+      "module": "QuasiFeffermanB.TailRegularity",
+      "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+      "equal_source_aliases": [],
+      "imports": [
+        "QuasiFeffermanB.RootContract",
+        "SingularClosure.CriticalPositiveFlow"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 25,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.RootContract",
+        "SingularClosure.CriticalPositiveFlow"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "QuasiFeffermanB.RootContract",
+        "SingularClosure.CriticalPositiveFlow"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean",
+        "module": "QuasiFeffermanB.TailRegularity",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "QuasiFeffermanB.RootContract",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        },
+        {
+          "module": "SingularClosure.CriticalPositiveFlow",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "96033dd69c994bec337a87369a6c27256e724980"
+        }
+      ]
     }
   ],
   "summary": {
-    "source_files": 276,
+    "source_files": 286,
     "historical_t3_source_modules_extracted": 30,
     "historical_t3_source_module_family_total": 30,
     "source_text_equal_aliases": 2,
     "static_closed_relative_to_mathlib": 253,
-    "pending_dependency_closure": 23,
+    "pending_dependency_closure": 33,
     "new_lean_verified": 0,
-    "readback_equal_files": 276,
-    "redirected_json_records": 84,
-    "redirected_markdown_links": 252,
+    "readback_equal_files": 286,
+    "redirected_json_records": 177,
+    "redirected_markdown_links": 417,
     "additional_t3_support_modules_extracted": 223,
     "root_current_missing_import_frontier_count": 0,
-    "native_direct_import_links": 549,
+    "native_direct_import_links": 550,
     "root_inventory_modules": 248,
     "root_inventory_extracted": 248,
     "root_inventory_remaining": 0,
@@ -18709,6 +19285,78 @@
         "SingularClosure.SobolevSpacetimeSmooth",
         "SingularClosure.TorusGalerkinSobolev"
       ]
+    },
+    {
+      "batch": 25,
+      "label": "Pinned Methlib QFB root, restart, cutoff, admission, trace and tail sources",
+      "source_revisions": [
+        "96033dd69c994bec337a87369a6c27256e724980",
+        "f70d495e952c952ccc87a390194dd1621643a233"
+      ],
+      "source_file_count": 10,
+      "reference_migration": "NATIVE_ACTIVE_REFERENCES_REDIRECTED_AFTER_READBACK",
+      "scope": "Independent exact revision cutouts; no cross-revision aliases or import closure assumed.",
+      "extraction_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+      "readback_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+      "cutout_signal": "!=!",
+      "redirected_source_record_counts": {
+        "endpoints/BRIDGE_SOURCE_INDEX.json": 10,
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json": 10,
+        "endpoints/BRIDGE_DETAIL_INDEX.json": 36,
+        "endpoints/BRIDGE_INTERFACE_INDEX.json": 36,
+        "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json": 1,
+        "endpoints/BRIDGE_SOURCE_INDEX.md": 10,
+        "endpoints/BRIDGE_DETAIL_INDEX.md": 118,
+        "endpoints/BRIDGE_INTERFACE_INDEX.md": 36,
+        "endpoints/CONSTRUCTIVE_ENTRYPOINTS.md": 1
+      },
+      "new_lean_verified": 0,
+      "revision_import_frontiers": [
+        {
+          "repository": "randogelist/Methlib",
+          "revision": "96033dd69c994bec337a87369a6c27256e724980",
+          "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+          "scope": "Indexed QFB source slice at exact revision; external dependency provenance and compatibility not newly established.",
+          "extracted_modules": 7,
+          "static_closed_modules": 0,
+          "missing_direct_non_mathlib_imports": [
+            "QuasiFeffermanB.CaloricH1Regularity",
+            "QuasiFeffermanB.Endpoints.CaloricBudget",
+            "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+            "QuasiFeffermanB.EnergyPeriodicRepresentative",
+            "QuasiFeffermanB.EnergyWeakContinuity",
+            "QuasiFeffermanB.LHRestart",
+            "QuasiFeffermanB.MeanPreservation",
+            "QuasiFeffermanB.PhysicalH1Admission",
+            "QuasiFeffermanB.RegularReference",
+            "QuasiFeffermanB.RootContract",
+            "QuasiFeffermanB.Semantics",
+            "QuasiFeffermanB.TailChain",
+            "SingularClosure.CriticalFourierInterpolation",
+            "SingularClosure.CriticalGradientEnergyBound",
+            "SingularClosure.CriticalInitialPhysicalFourier",
+            "SingularClosure.CriticalLerayHopf",
+            "SingularClosure.CriticalPhysicalH1",
+            "SingularClosure.CriticalPositiveFlow",
+            "SingularClosure.InitialCutoffBounds"
+          ]
+        },
+        {
+          "repository": "randogelist/Methlib",
+          "revision": "f70d495e952c952ccc87a390194dd1621643a233",
+          "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B",
+          "scope": "Indexed QFB source slice at exact revision; external dependency provenance and compatibility not newly established.",
+          "extracted_modules": 3,
+          "static_closed_modules": 0,
+          "missing_direct_non_mathlib_imports": [
+            "QuasiFeffermanB.Endpoints.CaloricBudget",
+            "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+            "QuasiFeffermanB.TailChain",
+            "SingularClosure.CriticalInitialPhysicalFourier",
+            "SingularClosure.CriticalLerayHopf"
+          ]
+        }
+      ]
     }
   ],
   "limits": [
@@ -18886,6 +19534,30 @@
         "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.md": 6
       },
       "policy": "Exact repository/revision/path identities, full source readback; historical evidence retained."
+    },
+    {
+      "batches": [
+        25
+      ],
+      "readback_commit": "552dfb3ef22bc12701c65942b6d39b70793e6e20",
+      "new_json_source_records": 93,
+      "new_json_reference_fields": 93,
+      "updated_existing_reference_fields": 0,
+      "new_markdown_links": 165,
+      "json_counts": {
+        "endpoints/BRIDGE_SOURCE_INDEX.json": 10,
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json": 10,
+        "endpoints/BRIDGE_DETAIL_INDEX.json": 36,
+        "endpoints/BRIDGE_INTERFACE_INDEX.json": 36,
+        "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json": 1
+      },
+      "markdown_counts": {
+        "endpoints/BRIDGE_SOURCE_INDEX.md": 10,
+        "endpoints/BRIDGE_DETAIL_INDEX.md": 118,
+        "endpoints/BRIDGE_INTERFACE_INDEX.md": 36,
+        "endpoints/CONSTRUCTIVE_ENTRYPOINTS.md": 1
+      },
+      "policy": "Exact repository/revision/path identities, full source readback; historical evidence retained."
     }
   ],
   "root_import_plan": {
@@ -18950,6 +19622,50 @@
         "SingularClosure.SobolevSmoothRealization",
         "SingularClosure.SobolevSpacetimeSmooth",
         "SingularClosure.TorusGalerkinSobolev"
+      ]
+    },
+    {
+      "repository": "randogelist/Methlib",
+      "revision": "96033dd69c994bec337a87369a6c27256e724980",
+      "source_root": "LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B",
+      "scope": "Indexed QFB source slice at exact revision; external dependency provenance and compatibility not newly established.",
+      "extracted_modules": 7,
+      "static_closed_modules": 0,
+      "missing_direct_non_mathlib_imports": [
+        "QuasiFeffermanB.CaloricH1Regularity",
+        "QuasiFeffermanB.Endpoints.CaloricBudget",
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "QuasiFeffermanB.EnergyWeakContinuity",
+        "QuasiFeffermanB.LHRestart",
+        "QuasiFeffermanB.MeanPreservation",
+        "QuasiFeffermanB.PhysicalH1Admission",
+        "QuasiFeffermanB.RegularReference",
+        "QuasiFeffermanB.RootContract",
+        "QuasiFeffermanB.Semantics",
+        "QuasiFeffermanB.TailChain",
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.InitialCutoffBounds"
+      ]
+    },
+    {
+      "repository": "randogelist/Methlib",
+      "revision": "f70d495e952c952ccc87a390194dd1621643a233",
+      "source_root": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B",
+      "scope": "Indexed QFB source slice at exact revision; external dependency provenance and compatibility not newly established.",
+      "extracted_modules": 3,
+      "static_closed_modules": 0,
+      "missing_direct_non_mathlib_imports": [
+        "QuasiFeffermanB.Endpoints.CaloricBudget",
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "QuasiFeffermanB.TailChain",
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalLerayHopf"
       ]
     }
   ]

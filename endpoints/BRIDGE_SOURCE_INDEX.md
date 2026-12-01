@@ -277,7 +277,7 @@ Module/record-level candidate; declaration selection pending.
 
 **Q_TRACE** · QFB · SOURCE_CANDIDATE.
 
-[Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean)
+[Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean)
 
 Physical periodic trace; transfer to exact GGH graph requires calibration.
 
@@ -289,7 +289,7 @@ Physical periodic trace; transfer to exact GGH graph requires calibration.
 
 **Q_FOURIER** · QFB · SOURCE_CANDIDATE.
 
-[Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean)
+[Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean)
 
 Physical periodic Fourier and critical half-order infrastructure.
 
@@ -301,7 +301,7 @@ Physical periodic Fourier and critical half-order infrastructure.
 
 **Q_ADMIT** · QFB · SOURCE_CANDIDATE.
 
-[Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean)
+[Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean)
 
 Admission theorem; exact spectral/caloric premises must be supplied.
 
@@ -313,7 +313,7 @@ Admission theorem; exact spectral/caloric premises must be supplied.
 
 **Q_TAIL** · QFB · SOURCE_CANDIDATE.
 
-[Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean)
+[Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean)
 
 Candidate tail adapters within matching scope.
 
@@ -325,7 +325,7 @@ Candidate tail adapters within matching scope.
 
 **Q_CUT** · QFB · SOURCE_CANDIDATE.
 
-[Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean)
+[Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean)
 
 Cutoff source; does not by itself establish global tail.
 
@@ -337,7 +337,7 @@ Cutoff source; does not by itself establish global tail.
 
 **Q_RESTART** · QFB · SOURCE_CANDIDATE.
 
-[Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean)
+[Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean)
 
 Restart-set source; inspect exact hypotheses.
 
@@ -349,7 +349,7 @@ Restart-set source; inspect exact hypotheses.
 
 **Q_ROOT** · QFB · SOURCE_CANDIDATE.
 
-[Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean)
+[Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean](../LeanCutout/Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean)
 
 Observed branch-head source candidate. Historical matching root/contract receipt is separately indexed by Q_HIST_ROOT; no current transitive closure or new certification inferred.
 
@@ -853,7 +853,7 @@ Conditional crossing/limit theorem; preserve physical sharpness and monotonicity
 
 **Q_HIST_ROOT** · QFB · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean)
+[Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean)
 
 Historically audited exact root. Preserve the physical LH trajectory, original weak gradient, and fixed datum cutoff. Prefix and overlap must be supplied separately.
 
@@ -865,7 +865,7 @@ Historical evidence anchor: **QFB**. Named evidence retained in JSON; exact nati
 
 **Q_HIST_CONTRACT** · QFB · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean)
+[Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean)
 
 Definition-level contract at audited root source. No claim these are separately designated proofs.
 
@@ -877,7 +877,7 @@ Historical evidence anchor: **QFB**. Named evidence retained in JSON; exact nati
 
 **Q_HIST_SEM** · QFB · HISTORICAL_EXACT_SOURCE_REUSE_CANDIDATE.
 
-[Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean)
+[Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean)
 
 Periodic 3D mean-zero solenoidal physical L2 semantics; safeCutoff=2 cutoff=||a||_2^4/(4*pi^2*nu^5).
 

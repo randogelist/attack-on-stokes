@@ -2,17 +2,17 @@
 
 **Completion sign:** `!=!` = actual Lean source extracted, exact upstream text matched on readback, native path registered. It is not a Lean proof or import-closure pass.
 
-Snapshot: `4f34251b2f8ffb341d07fa01962302263ae09d8e`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `552dfb3ef22bc12701c65942b6d39b70793e6e20`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 276 |
-| New source cutouts this round | 14 |
+| Readback-matched cutout source files | 286 |
+| New source cutouts this round | 10 |
 | Pending root dependency modules | 0 |
-| Pending indexed source-file identities (outside Mathlib/Spine) | 57 |
-| Listed declaration-name occurrences in pending indexed sources | 159 |
+| Pending indexed source-file identities (outside Mathlib/Spine) | 47 |
+| Listed declaration-name occurrences in pending indexed sources | 136 |
 | Same path at another revision, comparison needed | 1 |
 | Source identities unresolved | 2 |
 | Existing native Spine identities (no duplicate cutout) | 8 |
@@ -24,6 +24,8 @@ Snapshot: `4f34251b2f8ffb341d07fa01962302263ae09d8e`. The source queue uses exac
 **None (`!=!`).** The entire 248-module root inventory is extracted with exact source readback; all 253 files, including five auxiliary modules, are statically import-closed relative to pinned Mathlib. No new Lean verification.
 
 All 23 indexed SingularClosure sources at the separate Methboke revision `572fd9e` are extracted; 38 distinct direct non-Mathlib imports remain missing. See the [manifest](MANIFEST.json) for the separate frontier.
+
+All 10 indexed Methlib QFB source identities are extracted at their two exact revisions. Their independent dependency frontiers remain open.
 
 ## B. Indexed endpoints whose source is not cut out
 
@@ -101,21 +103,6 @@ All 23 indexed SingularClosure sources at the separate Methboke revision `572fd9
 | [MaximalTailGluing.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean) — MB_WFB_GLUE | `MethbokeAddon.WeakFouriermanB.maximal_front_tail_gluing_of_leray_hopf`, `MethbokeAddon.WeakFouriermanB.maximal_front_tail_overlap_of_same_leray_hopf` | Pending extraction |
 | [StrongContinuation.lean @ 5a44e98](https://github.com/randogelist/Methboke/blob/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — MB_HIST_CONT | `MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1` | Pending extraction |
 | [StrongContinuation.lean @ fb78468](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean) — MB_CONT | `MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1` | Pending extraction |
-
-### randogelist/Methlib
-
-| Exact source | Indexed endpoints (names as registered) | State |
-| --- | --- | --- |
-| [QUASI_FEFFERMAN_B.lean @ 96033dd](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) — Q_ROOT | `QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED` | Pending extraction |
-| [Cutoff.lean @ 96033dd](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean) — Q_CUT | `QuasiFeffermanB.CUTOFF_NONNEG`, `QuasiFeffermanB.CUTOFF_POS`, `QuasiFeffermanB.ENERGY_SLICE_CUTOFF`, `QuasiFeffermanB.SAFE_CUTOFF_GT` | Pending extraction |
-| [EndpointRestart.lean @ 96033dd](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean) — Q_RESTART | `QuasiFeffermanB.Q05_GOOD_RESTART_SET` | Pending extraction |
-| [Root.lean @ f70d495](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) — C3, Q_HIST_ROOT | `QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED` | Pending extraction |
-| [EnergyPhysicalTrace.lean @ 96033dd](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) — Q_TRACE | `QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`, `QuasiFeffermanB.energyPhysicalVelocityL2_initial` | Pending extraction |
-| [ExactAdmission.lean @ 96033dd](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) — Q_ADMIT | `QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET` | Pending extraction |
-| [FourierEnergy.lean @ 96033dd](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) — Q_FOURIER | `QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`, `QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`, `QuasiFeffermanB.physicalH1_cutoff_bounds`, `QuasiFeffermanB.physicalH1_mem_halfSobolev` | Pending extraction |
-| [RootContract.lean @ f70d495](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) — Q_HIST_CONTRACT | `QuasiFeffermanB.HasSmoothTail`, `QuasiFeffermanB.QuasiFeffermanBStatement`, `QuasiFeffermanB.UniqueFuture` | Pending extraction |
-| [Semantics.lean @ f70d495](https://github.com/randogelist/Methlib/blob/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) — Q_HIST_SEM | `QuasiFeffermanB.EnergySigmaZero`, `QuasiFeffermanB.cutoff`, `QuasiFeffermanB.safeCutoff` | Pending extraction |
-| [TailRegularity.lean @ 96033dd](https://github.com/randogelist/Methlib/blob/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) — Q_TAIL | `QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE`, `QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`, `QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE` | Pending extraction |
 
 ### randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS
 
@@ -197,6 +184,17 @@ All 23 indexed SingularClosure sources at the separate Methboke revision `572fd9
 | `!=!` | [FourierTransport.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierTransport.lean) | `SingularClosure.coefficientTransport_eq_divergenceTransport`, `SingularClosure.divergenceTransportCoefficient`, `SingularClosure.fourierTensorCoefficient_add_left`, `SingularClosure.fourierTensorCoefficient_add_right`, `SingularClosure.fourierTensorCoefficient_eq_sum` |
 | `!=!` | [InfiniteFourierPressure.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/InfiniteFourierPressure.lean) | `infinitePressureCoefficient_reality`, `infinitePressureCoefficient_zero`, `infiniteTransportPressure_contDiff`, `infiniteTransportPressure_meanZero`, `infiniteTransportPressure_recovery` |
 | `!=!` | [SobolevFourierConstraints.lean @ 572fd9e](Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevFourierConstraints.lean) | `SingularClosure.torusSobolevH0_reality_of_tendsto`, `SingularClosure.torusSobolevH0_solenoidal_of_tendsto`, `SingularClosure.torusSobolevH0_zero_mode_of_tendsto` |
+
+| `!=!` | [QUASI_FEFFERMAN_B.lean @ 96033dd](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QUASI_FEFFERMAN_B.lean) | `QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED` |
+| `!=!` | [Cutoff.lean @ 96033dd](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean) | `QuasiFeffermanB.CUTOFF_NONNEG`, `QuasiFeffermanB.CUTOFF_POS`, `QuasiFeffermanB.ENERGY_SLICE_CUTOFF`, `QuasiFeffermanB.SAFE_CUTOFF_GT` |
+| `!=!` | [EndpointRestart.lean @ 96033dd](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EndpointRestart.lean) | `QuasiFeffermanB.Q05_GOOD_RESTART_SET` |
+| `!=!` | [Root.lean @ f70d495](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) | `QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED` |
+| `!=!` | [EnergyPhysicalTrace.lean @ 96033dd](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean) | `QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE`, `QuasiFeffermanB.energyPhysicalVelocityL2_initial` |
+| `!=!` | [ExactAdmission.lean @ 96033dd](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean) | `QuasiFeffermanB.EXACT_H1_ADMISSION_OF_SPECTRAL_CALORIC_BUDGET` |
+| `!=!` | [FourierEnergy.lean @ 96033dd](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean) | `QuasiFeffermanB.datumFourierCoeff_tendsto_of_L2`, `QuasiFeffermanB.physicalEnergy_eq_toLp_norm_sq`, `QuasiFeffermanB.physicalH1_cutoff_bounds`, `QuasiFeffermanB.physicalH1_mem_halfSobolev` |
+| `!=!` | [RootContract.lean @ f70d495](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean) | `QuasiFeffermanB.HasSmoothTail`, `QuasiFeffermanB.QuasiFeffermanBStatement`, `QuasiFeffermanB.UniqueFuture` |
+| `!=!` | [Semantics.lean @ f70d495](Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean) | `QuasiFeffermanB.EnergySigmaZero`, `QuasiFeffermanB.cutoff`, `QuasiFeffermanB.safeCutoff` |
+| `!=!` | [TailRegularity.lean @ 96033dd](Methlib/96033dd69c994bec337a87369a6c27256e724980/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean) | `QuasiFeffermanB.CLASSICAL_TAIL_OF_POSITIVE_SMOOTH_NSE`, `QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_FLOW`, `QuasiFeffermanB.HAS_SMOOTH_TAIL_OF_POSITIVE_REFERENCE` |
 
 All copied modules, including those without a named endpoint in the index, are marked individually in [MANIFEST.json](MANIFEST.json). Existing Spine declarations and Mathlib imports are included separately in [the machine-readable register](PENDING_ENDPOINTS.json). Their existing source availability is not a new cutout event.
 
