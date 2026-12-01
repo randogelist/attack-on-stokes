@@ -17581,8 +17581,8 @@
         },
         {
           "module": "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
-          "state": "PINNED_EXTERNAL_MATHLIB",
-          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
         }
       ]
     },
@@ -17925,13 +17925,13 @@
         },
         {
           "module": "Mathlib.Analysis.Calculus.ParametricIntegral",
-          "state": "PINNED_EXTERNAL_MATHLIB",
-          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
         },
         {
           "module": "Mathlib.Analysis.InnerProductSpace.Calculus",
-          "state": "PINNED_EXTERNAL_MATHLIB",
-          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
         }
       ]
     },
