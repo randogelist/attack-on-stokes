@@ -1,0 +1,102 @@
+GGH | ATTACK ON STOKES | ROOT ENDPOINT
+Version: 0.1.0
+Tier: B-Tier
+Branch: main (initial publication)
+Construction: ROOT (native target) / BRIDGE (Candidate 1 conditional route)
+Evidence: mathematical statement and reviewed conditional argument only.
+Lean/Lake/kernel: NOT_RUN. Netcup registration: NOT_ARMED.
+Certified theorem-binary: NONE. Unconditional closure: NOT_CLAIMED.
+
+1. ROOT TARGET -- GGH
+
+For every integer d >= 2, domain Omega in {T^d, R^d}, viscosity
+nu > 0, finite horizon T > 0, and integer s > d/2 + 1,
+take H_sigma^s(Omega) to be the divergence-free inhomogeneous
+Sobolev space (mean zero on the torus; finite energy on R^d).
+
+Define
+  X = H^1(0,T; H_sigma^(s-1)) intersect L^2(0,T; H_sigma^(s+1)),
+  Y = H_sigma^s direct_sum L^2(0,T; H_sigma^(s-1)).
+Use the Hilbert intersection norm on X and squared-sum norm on Y.
+A = -P Delta, B(u,v) = P((u dot grad)v), where P is the Leray projection.
+Define the native graph
+  N(u) = (u(0), partial_t u + nu A u + B(u,u)).
+
+GGH:
+  For every context above and every a in H_sigma^s,
+  there exists exactly one u in X with N(u) = (a,0).
+
+The native trace is continuous into H_sigma^s. With the standard
+local-theory, smoothing and uniqueness adapters, all finite-horizon
+solutions glue into a global strong solution, smooth for t > 0.
+The GGH root is a target, not a proved statement. The earlier GGH
+modified-viscosity models retain separate names and are not this native
+unforced target. No equivalence to external conjectures is assumed.
+
+2. FIRST CONDITIONAL BRIDGE -- CANDIDATE 1
+
+Name: GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE
+For a fixed context and datum, set F(u) = N(u) - (a,0).
+Let L_u = DF(u), G_u = L_u L_u^*, and use the exact Hilbert norms above.
+Heat seed: U(0)(t) = exp(-nu t A)a.
+Certificate time sigma is separate from physical time t.
+
+Canonical flow:
+  U'(sigma) = -L_U^*(I+G_U)^(-1) F(U)/(1+||F(U)||).
+
+Finite tangent library: a finite-rank orthogonal projection P_m on X.
+For each sigma, let G_{U,m} = L_U P_m L_U^*.
+All libraries must be calibrated to actual path-space tangent directions.
+A spatial-only band projection is not generally finite rank on X:
+temporal basis truncation is required.
+
+Candidate 1 finite spectral hypothesis:
+  there exist delta > 0 and 0 < theta <= 1 such that
+  for every sigma >= 0 there exists m with
+    ||E_{G_{U,m}}([delta,infinity)) F(U)||^2 >= theta ||F(U)||^2.
+
+Conditional conclusion:
+  if the canonical global certificate flow exists in X, the native graph
+  is C^2, the spectral hypothesis holds, and native uniqueness holds,
+  then exists exactly one u in X with N(u) = (a,0).
+  No universal spectral hypothesis or ordinary NSE existence is assumed
+  as a hidden axiom. Global flow and uniqueness are separate interfaces.
+
+3. EXACT PROOF ROUTE (B-Tier)
+
+Let r = F(U), R = ||r||, Q = G(I+G)^(-1).
+Since 0 <= G_m <= G, operator monotonicity gives
+  <r,Qr> >= <r,G_m(I+G_m)^(-1)r>
+           >= theta*delta/(1+delta) * ||r||^2.
+Write eta = theta*delta/(1+delta) > 0.
+Along the flow:
+  d(1/2 ||r||^2)/d sigma = -<r,Qr>/(1+||r||).
+  ||U'|| <= ||r||/[2(1+||r||)].
+Thus R(sigma) <= R(0) exp(-eta*sigma/(1+R(0))).
+The orbit has finite length, converges strongly in X, and F is
+continuous, so its limit is a zero of F. Native uniqueness upgrades
+existence to unique existence. If F is globally C^2 on X, the displayed
+bounded locally Lipschitz vector field also gives global certificate-time
+existence by finite-time Cauchy continuation; prove this in M06/M07.
+
+4. STATUS BOUNDARIES
+
+Root target: OPEN.
+Conditional bridge: B-Tier derivation; not Lean-elaborated or checked.
+Principal native open input: uniform finite-packet coercivity along the
+actual canonical heat-seed flow for arbitrary admissible data.
+The flow's bounded speed is not an all-time bound on its orbit.
+GP positivity, HVR reconstruction and QQRH cell geometry do not prove
+the native uniform mass floor by themselves.
+No unconditional NSE, Hodge, Dedekind RH or Ramanujan claim is made.
+
+5. WORKFLOW OBSERVATION
+
+Authority: https://github.com/randogelist/workflows-paradise
+Observed provider main: b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555
+Observed provider layout: 2.7.1; production runtime not implemented/verified.
+Consumer provider pin: ABSENT (empty repository at initialization).
+Observation is not pin adoption. No Sync Workflow was requested.
+This commit is B-Tier source/endpoint metadata only, not a compiler job,
+an ARMED assignment, a certified package, or a terminal evidence flag.
+No local Lean/Lake/kernel execution, no CI compilation, no hash audit.
