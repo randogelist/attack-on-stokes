@@ -1,222 +1,304 @@
 # Attack on Stokes
 
-**GGH · A Hilbert-geometric representation of Navier–Stokes regularity**
+**GGH — A Hilbert-geometric representation of Navier–Stokes regularity**
 
-B-Tier theorem architecture — native realization in progress. Both terminal conjectures remain open.
+The objective is to represent ordinary NSE regularity through a geometric Hilbert space, with smooth readout, local Lie structure and compatible density. The common representation theorem is independent of the two alternative terminal conjectures.
 
-<div align="center">
+```math
+\LARGE\displaystyle
+\boxed{C^\infty_{\sigma,0}
+\xrightarrow{\Gamma}
+\mathrm{GGH}_{\mathrm{rep}}^\infty
+\xrightarrow{\bar\pi}
+\mathrm{REGULAR}}
+```
 
-## $`\displaystyle\Large \boxed{C^\infty_{\sigma,0} \xrightarrow{\ \Gamma\ } \mathrm{GGH}_{\mathrm{rep}}^\infty \xrightarrow{\ \bar\pi\ } \mathrm{REGULAR}}`$
+**Status:** B-Tier theorem architecture. Native PDE realization remains in progress; neither terminal conjecture has been resolved.
 
-</div>
+[Project goal](PROJECT_GOAL.txt) · [Unforced statements](docs/UNFORCED.md) · [Forced statements](docs/FORCED.md) · [Formalization and evidence](docs/FORMALIZATION.md)
+
+## The theorem structure
 
 <p align="center">
-  <img src="docs/main-theorem-tree.svg" alt="Dark GGH theorem tree with typeset formulas for M1–M11: common unforced structure, parallel open conjectures, separate forced extension and optional FK threshold." width="720">
+  <img src="docs/main-theorem-tree.svg" alt="M1–M6 common unforced theorem tree, parallel open M7 and M8 conjectures, separate forced M9–M10 package and optional M11 threshold link." width="720">
 </p>
 
-<p align="center"><a href="docs/main-theorem-tree.svg">Full-size mathematical theorem tree (SVG)</a> · <a href="docs/UNFORCED.md">Unforced statements</a> · <a href="docs/FORCED.md">Forced and optional statements</a> · <a href="docs/FORMALIZATION.md">Formalization &amp; evidence</a></p>
+The six common statements form the unforced representation theorem. M7 and M8 are alternative outcomes, not premises of that theorem. The forced package is separate; M11 is an optional structural link.
+
+---
 
 ## I. Unforced — GGH_MAIN
 
-Let $S$ denote the smooth solenoidal data core (mean zero on the torus), $H_c$ the calibrated critical data Hilbert space, and $X_T$ the Stokes trajectory Hilbert space at fixed finite horizon $T$. Let $D_T^c\subset H_c$ be the ordinary NSE regularity domain through $T$, and $D_T=D_T^c\cap S$. The smooth-readout GGH quotient identifies admitted representatives exactly when they have the same initial readout.
+Fix a native context with viscosity $\nu>0$, finite physical horizon $T>0$, dimension $n\ge2$ and domain $\mathbb T^n$ or $\mathbb R^n$. Write $S$ for the smooth solenoidal data core, with zero mean on the torus and the compatible smooth finite-energy core on Euclidean space.
 
-The following are the six common structural theorem targets under native calibration, independent of the two terminal conjectures. They do not assert universal smooth-data admission.
+Let $H_c$ be the critical data Hilbert space, $X_T$ the calibrated Stokes trajectory Hilbert space, and $D_T^c\subset H_c$ the ordinary NSE regularity domain through $T$. Then $D_T=D_T^c\cap S$. In the smooth GGH quotient, representatives with the same initial readout are identified.
 
-### M1 · Surjective representation
+The following six statements are **the common native theorem targets**. Their analytic calibration is part of the project, not an assumed proof of universal regularity.
 
-<div align="center">
+### M1 — Surjective representation
 
-## $`\displaystyle\Large \boxed{\Gamma_T:S\twoheadrightarrow \mathrm{GGH}_{\mathrm{rep},T}^{\infty}}`$
+Every admitted smooth representative is reachable from smooth solenoidal data.
 
-</div>
+```math
+\LARGE\displaystyle
+\boxed{\Gamma_T:S\twoheadrightarrow
+\mathrm{GGH}_{\mathrm{rep},T}^{\infty}}
+```
 
 The total map may retract nonadmitted inputs to a regular seed. Surjectivity onto the representative quotient is not full exact-datum coverage.
 
-### M2 · Smooth readout fidelity
+### M2 — Smooth readout fidelity
 
-<div align="center">
+The readout identifies the smooth representative quotient with the already regular smooth domain.
 
-## $`\displaystyle\Large \boxed{ \bar\pi:\mathrm{GGH}_{\mathrm{rep},T}^{\infty}\hookrightarrow S, \qquad \operatorname{im}\bar\pi=D_T }`$
+```math
+\LARGE\displaystyle
+\boxed{\begin{gathered}
+\bar\pi:\mathrm{GGH}_{\mathrm{rep},T}^{\infty}\hookrightarrow S,\\[4pt]
+\mathrm{im}\,\bar\pi=D_T
+\end{gathered}}
+```
 
-</div>
+```math
+\LARGE\displaystyle
+\bar\pi(\Gamma_T(a))=a
+\quad\Longleftrightarrow\quad a\in D_T
+```
 
-<div align="center">
+Fidelity is exact on admitted data. The raw witness readout need not be injective.
 
-## $`\displaystyle\Large \bar\pi(\Gamma_T(a))=a\iff a\in D_T.`$
+### M3 — Ordinary NSE regularity
 
-</div>
+The calibrated nonlinear Stokes graph and its response gauge are
 
-Fidelity holds on admitted data; the raw witness readout need not be injective.
+```math
+\LARGE\displaystyle
+\begin{gathered}
+F(u)=u-Q(u,u),\\[5pt]
+\gamma_T(a;v)=4\beta_v\,
+\lVert R_v(Ea-F(v))\rVert_{X_T},\\[8pt]
+\boxed{\begin{gathered}
+\gamma_T(a;v)<1\\
+\Longrightarrow\
+\exists u\in X_T:\ F(u)=Ea
+\end{gathered}}
+\end{gathered}
+```
 
-### M3 · Ordinary NSE regularity
+Here $E$ is the heat lift, $Q$ the symmetric Duhamel product, $R_v$ the calibrated response inverse (or the right inverse needed for soundness), and $\beta_v$ its bilinear bound.
 
-<div align="center">
+With the native trace and solution adapters, the exact graph hit is an ordinary unforced NSE solution with the prescribed initial datum through $T$. Globalization requires compatible finite horizons or an independently certified matching tail.
 
-## $`\displaystyle\Large \begin{gathered} F(u)=u-Q(u,u),\\ \gamma_T(a;v)=4\beta_v\|R_v(Ea-F(v))\|_{X_T},\\ \boxed{\gamma_T(a;v)<1\Longrightarrow \exists u\in X_T:\ F(u)=Ea.} \end{gathered}`$
+### M4 — Global Hilbert structure
 
-</div>
+At fixed $T$, the ambient GGH space is the complete trajectory space in Stokes trace and forcing coordinates.
 
-The strict response gauge certifies an exact graph hit under the calibrated inverse and bilinear estimates. Native trace and solution adapters yield ordinary NSE regularity through $T$.
+```math
+\LARGE\displaystyle
+\boxed{
+\mathrm{GGH}_{H,T}=X_T
+\underset{\mathrm{isom.}}{\cong}
+H_c\oplus Y_T
+}
+```
 
-### M4 · Global Hilbert structure
+Here $Y_T$ is the calibrated forcing-coordinate space. The nonlinear regular solution manifold need not itself be a Hilbert vector space.
 
-<div align="center">
+### M5 — Local Fréchet–Lie structure
 
-## $`\displaystyle\Large \boxed{ \mathrm{GGH}_{H,T}=X_T \cong_{\mathrm{isom.}}H_c\oplus Y_T }`$
+Transport the smooth solenoidal vector-field bracket to the tangent fibre of a regular trajectory through its native solution chart.
 
-</div>
+```math
+\LARGE\displaystyle
+\begin{gathered}
+[h,k]=(h\cdot\nabla)k-(k\cdot\nabla)h,\\[5pt]
+J_a=DU_T(a)=R_{u_a}E,\\[8pt]
+\boxed{[J_ah,J_ak]_a=J_a[h,k]}
+\end{gathered}
+```
 
-The trace/forcing Stokes coordinates supply complete Hilbert geometry at fixed $T$. The nonlinear regular solution manifold need not itself be a Hilbert vector space.
+The fibre $\mathfrak g_a=J_a(S)$ carries the transported Fréchet Lie algebra and a positive weak Hilbert metric. The claim is local: it does not extend the Lie bracket to the whole critical completion without additional estimates.
 
-### M5 · Local Fréchet–Lie structure
+### M6 — Smooth–Hilbert density and null frontier
 
-<div align="center">
+The compatible smooth cores and tangent fibres are dense in their respective Hilbert spaces.
 
-## $`\displaystyle\Large \begin{gathered} [h,k]=(h\cdot\nabla)k-(k\cdot\nabla)h,\qquad J_a=DU_T(a)=R_{u_a}E,\\ \boxed{[J_ah,J_ak]_a=J_a[h,k]}. \end{gathered}`$
+```math
+\LARGE\displaystyle
+\boxed{\begin{aligned}
+\overline{X_T^\infty}^{\,X_T}&=X_T,\\[4pt]
+\overline{E(S)}^{\,X_T}&=E(H_c),\\[4pt]
+\overline{\mathfrak g_a}^{\,X_T}&=J_a(H_c),\\[4pt]
+\overline{D_T^c\cap S}^{\,D_T^c}&=D_T^c
+\end{aligned}}
+```
 
-</div>
+Let $F_{\mathrm{acc}}$ be the set of accessible radial interval endpoints. Under admission openness, the independent finite-section measure statement is
 
-The smooth tangent fibre $\mathfrak g_a=J_a(S)$ inherits the Fréchet Lie algebra and the weak Hilbert metric through the native solution chart.
+```math
+\LARGE\displaystyle
+\boxed{\mathrm{Leb}_V(V\cap F_{\mathrm{acc}})=0}
+\qquad
+\begin{gathered}
+0<\dim V<\infty,\\
+V\subset S\ \text{linear}
+\end{gathered}
+```
 
-### M6 · Smooth–Hilbert density and null frontier
+This concerns accessible radial endpoints, not the entire nonadmitted remainder. It does not assert density of regular data in all of $S$.
 
-<div align="center">
-
-## $`\displaystyle\Large \boxed{ \begin{aligned} \overline{X_T^\infty}^{\,X_T}&=X_T,\\ \overline{E(S)}^{\,X_T}&=E(H_c),\\ \overline{\mathfrak g_a}^{\,X_T}&=J_a(H_c),\\ \overline{D_T^c\cap S}^{\,D_T^c}&=D_T^c. \end{aligned}}`$
-
-</div>
-
-For the accessible radial interval endpoints $F_{\mathrm{acc}}$, the independent measure theorem gives, under admission openness,
-
-<div align="center">
-
-## $`\displaystyle\Large \boxed{\operatorname{Leb}_V(V\cap F_{\mathrm{acc}})=0 \qquad(0<\dim V<\infty,\ V\subset S).}`$
-
-</div>
-
-This does not establish density in all of $S$ or nullity of its entire nonadmitted remainder.
-
-[Read the complete M1–M6 statements and analytic conditions →](docs/UNFORCED.md)
-
-## Two terminal conjectures
-
-<div align="center">
-
-## $`\displaystyle\Large \boxed{\mathrm{GGH}_{C}\iff\neg\mathrm{GGH}_{O}}`$
-
-</div>
-
-Under the native calibration, small-data admission and openness, DU gives the logical duality. EH gives a necessary obstruction law. Neither branch is known to hold.
-
-### M7 · GGH_C — Constructive conjecture
-
-**OPEN**
-
-<div align="center">
-
-## $`\displaystyle\Large \boxed{\forall a\in S,\quad\bar\pi(\Gamma_T(a))=a}`$
-
-</div>
-
-Exact-data coverage for every required context and horizon. The preferred open differential estimate (AB63) is
-
-<div align="center">
-
-## $`\displaystyle\Large \frac{[-\langle\psi_a,[W,\mathcal A_a]\psi_a\rangle]_+} {\phi(q_W(a))}\le K(a),`$
-
-</div>
-
-with the fixed divergent Osgood primitive and a locally bounded ambient majorant $K$. AB64 is the corresponding conditional closure, not a proof of AB63.
-
-### M8 · GGH_O — Ehrenfest obstruction
-
-**OPEN**
-
-<div align="center">
-
-## $`\displaystyle\Large \boxed{F_{\mathrm{acc}}\ne\varnothing}`$
-
-</div>
-
-For an actual finite accessible endpoint, the calibrated obstruction law forces graph-norm escape and divergent oriented flux:
-
-<div align="center">
-
-## $`\displaystyle\Large \begin{gathered} \|u\|_{X_T}\to\infty,\qquad q_W\to0,\\ \boxed{\lim_{b\uparrow\tau_*} \int_{\tau_0}^{b} \frac{-\langle\psi,[W,\mathcal A]\psi\rangle} {\phi(q_W)}\,d\tau=+\infty.} \end{gathered}`$
-
-</div>
-
-Here $\tau$ is the log-amplitude parameter oriented toward the endpoint. The identity is a necessary consequence of an actual obstruction under the native hypotheses, not a constructed singularity.
-
-[Read the duality, Ehrenfest identity and globalization conditions →](docs/UNFORCED.md#the-two-terminal-conjectures)
+[Complete common theorem statements and analytic conditions →](docs/UNFORCED.md)
 
 ---
 
-## II. Forced — FDSN
+## II. The two terminal conjectures
 
-A separate package, not dependent on the truth of M7 or M8. Forced singularity is not an unforced counterexample.
+Under native calibration, openness and small-data admission, the constructive–obstructive duality (DU) gives
 
-### M9 · All-dimensional extension
+```math
+\LARGE\displaystyle
+\boxed{\mathrm{GGH}_C\iff\neg\mathrm{GGH}_O}
+```
 
-For smooth solenoidal $h$ with zero initial trace, the force is changed by the exact quadratic expansion:
+The two outcomes are complementary. **Both remain open.**
 
-<div align="center">
+### M7 — GGH_C · Constructive conjecture
 
-## $`\displaystyle\Large \begin{aligned} u_h&=u+h,\qquad p_h=p,\\ f_h&=f+\partial_th-\nu\Delta h+(u\cdot\nabla)h +(h\cdot\nabla)u+(h\cdot\nabla)h. \end{aligned}`$
+Every smooth datum has an exact ordinary NSE GGH representative, for every required context and horizon.
 
-</div>
+```math
+\LARGE\displaystyle
+\boxed{\forall a\in S,\quad\bar\pi(\Gamma_T(a))=a}
+```
 
-<div align="center">
+The preferred differential route is the open **AB63 — GGH_PRIME_OSGOOD_CONDITION**:
 
-## $`\displaystyle\Large \boxed{ (u_h(0),\mathcal N(u_h,p_h,f_h))= (u(0),\mathcal N(u,p,f)). }`$
+```math
+\LARGE\displaystyle
+\frac{
+[-\langle\psi_a,[W,\mathcal A_a]\psi_a\rangle]_+
+}{
+\phi(q_W(a))
+}
+\le K(a)
+```
 
-</div>
+The estimate requires a fixed divergent Osgood primitive and a majorant $K$ locally bounded on the entire nonzero ambient smooth space, including potential nonadmitted points. AB64 gives conditional no-escape closure if this estimate holds.
 
-Concrete smooth regular witnesses exist by manufacture on $\mathbb T^n$ and $\mathbb R^n$ for every finite $n\ge2$. The pinned 3D singular seeds provide the source-dependent periodic and cylindrical suspensions; pure finite-energy Euclidean singular lifts in $n>3$ remain open (TFRL_n).
+### M8 — GGH_O · Ehrenfest obstruction conjecture
 
-### M10 · Analytical critical compensation
+An actual accessible radial obstruction exists in at least one required calibrated context.
 
-With the intrinsic positive rate $\rho$, accumulated action $A_s(t)=\int_s^t\rho(r)\,dr$, and $q_s(t)=e^{-A_s(t)}$,
+```math
+\LARGE\displaystyle
+\boxed{F_{\mathrm{acc}}\ne\varnothing}
+```
 
-<div align="center">
+At any such finite accessible endpoint, the calibrated Ehrenfest obstruction theorem (EH) gives necessary graph-norm escape and divergent oriented flux:
 
-## $`\displaystyle\Large \boxed{q_s(t)+\int_s^t q_s(r)\rho(r)\,dr=1.}`$
+```math
+\LARGE\displaystyle
+\begin{gathered}
+\lVert u\rVert_{X_T}\longrightarrow\infty,
+\qquad q_W\longrightarrow0,\\[9pt]
+\boxed{\begin{gathered}
+\lim_{b\uparrow\tau_\ast}\int_{\tau_0}^{b}
+\frac{-\langle\psi,[W,\mathcal A]\psi\rangle}
+{\phi(q_W)}\,d\tau\\[3pt]
+=+\infty
+\end{gathered}}
+\end{gathered}
+```
 
-</div>
+Here $\tau$ is the log-amplitude parameter oriented toward the endpoint, not physical time. EH gives a necessary law under native calibration; it does not construct an obstruction. Failure to prove AB63 is not an obstruction witness.
 
-<div align="center">
-
-## $`\displaystyle\Large \boxed{\operatorname{Tr}\Pi_s([s,T_*))=1 \iff A_s(T_*^-)=+\infty.}`$
-
-</div>
-
-The terminal mass law is distinct from the sufficient closed forced regular-core admission condition
-
-<div align="center">
-
-## $`\displaystyle\Large \boxed{\frac{D(0)}{r^2}\le1.}`$
-
-</div>
-
-An actual singular witness requires the native continuation estimates and the source seed. The unity budget includes equality but is not a universal exact regularity threshold.
-
-[Read the concrete forced witnesses, source scope and full energy laws →](docs/FORCED.md)
+[Duality, Ehrenfest identity and globalization conditions →](docs/UNFORCED.md#the-two-terminal-conjectures)
 
 ---
 
-## III. Optional — arithmetic threshold
+## III. Forced — FDSN
 
-### M11 · FK critical threshold link
+The forced theorem package is independent of the unforced conjectural outcomes. Its graph action changes the force, so forced singularity is not an unforced counterexample.
 
-<div align="center">
+### M9 — All-dimensional extension
 
-## $`\displaystyle\Large \boxed{(R+1)\theta_R(p_R)=1 \iff (R+1)C_R=Z_R.}`$
+For any finite $n\ge2$, take a smooth solenoidal perturbation $h$ with zero initial trace. Define
 
-</div>
+```math
+\LARGE\displaystyle
+\begin{aligned}
+u_h&=u+h,\qquad p_h=p,\\[4pt]
+f_h&=f+\partial_t h-\nu\Delta h\\
+&\quad+(u\cdot\nabla)h+(h\cdot\nabla)u\\
+&\quad+(h\cdot\nabla)h .
+\end{aligned}
+```
 
-For the wired finite FK model, $p_R\to p_c(d,q)$ under the stated sharpness, monotonicity and supercritical connectivity hypotheses. This is a structural unit-balance comparison, not a PDE–FK equivalence or a dependency of the other packages.
+For the ordinary pressure-form forced residual $\mathcal N$, this preserves the graph and initial datum exactly:
 
-[Read the optional threshold statement →](docs/FORCED.md#iii-optional-arithmetic-threshold-bridge)
+```math
+\LARGE\displaystyle
+\boxed{\begin{gathered}
+u_h(0)=u(0),\\[4pt]
+\mathcal N(u_h,p_h,f_h)=\mathcal N(u,p,f)
+\end{gathered}}
+```
+
+Concrete manufactured smooth regular witnesses exist on $\mathbb T^n$ and $\mathbb R^n$ in every finite dimension $n\ge2$. The pinned external 3D singular seeds provide the source-dependent periodic and cylindrical suspensions. Pure finite-energy Euclidean singular lifts in $n>3$ remain open (TFRL_n).
+
+### M10 — Analytical critical compensation
+
+Let $\rho$ be the intrinsic positive rate, with accumulated action $A_s(t)=\int_s^t\rho(r)\,dr$ and $q_s(t)=e^{-A_s(t)}$.
+
+**Unit compensation**
+
+```math
+\LARGE\displaystyle
+\boxed{q_s(t)+\int_s^t q_s(r)\rho(r)\,dr=1}
+```
+
+**Terminal trace-one law**
+
+```math
+\LARGE\displaystyle
+\boxed{\begin{gathered}
+\mathrm{Tr}\,\Pi_s([s,T_\ast))=1\\[3pt]
+\Longleftrightarrow\quad A_s(T_\ast^-)=+\infty
+\end{gathered}}
+```
+
+An actual finite singular endpoint requires the native continuation estimates and the source seed; normalization alone is not a singularity witness.
+
+**Separate closed forced regular-core condition**
+
+```math
+\LARGE\displaystyle
+\boxed{\frac{D(0)}{r^2}\le1}
+```
+
+Equality is admitted in this sufficient core-budget condition. It is distinct from the terminal mass-one law and is not a universal exact regularity threshold.
+
+[Concrete forced witnesses, source scope and full energy laws →](docs/FORCED.md)
+
+---
+
+## IV. Optional — arithmetic threshold
+
+### M11 — FK critical threshold link
+
+For the wired finite random-cluster model, the finite unit root satisfies
+
+```math
+\LARGE\displaystyle
+\boxed{\begin{gathered}
+(R+1)\theta_R(p_R)=1\\[3pt]
+\Longleftrightarrow\quad (R+1)C_R=Z_R
+\end{gathered}}
+```
+
+Under the stated sharpness, monotonicity and supercritical connectivity hypotheses, $p_R\to p_c(d,q)$. This is a structural unit-balance comparison, not a PDE–FK equivalence or a dependency of M1–M10.
+
+[Optional threshold statement →](docs/FORCED.md#iii-optional-arithmetic-threshold-bridge)
 
 ---
 
@@ -226,23 +308,22 @@ For the wired finite FK model, $p_R\to p_c(d,q)$ under the stated sharpness, mon
 | --- | :---: | :---: | :---: |
 | [46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769) | 15 | 44 | 26 |
 
-Evidence is bound to the exact historical source [bf74ecb…](https://github.com/randogelist/attack-on-stokes/tree/bf74ecb0636edbbbac47e8626a85629649b7c3ab). The 26 additional declarations were not separately designated for theorem-level audit. This is **NETCUP_WORK_PASS**, not native GGH closure or final theorem-binary certification.
+Evidence is bound to the exact historical source [bf74ecb…](https://github.com/randogelist/attack-on-stokes/tree/bf74ecb0636edbbbac47e8626a85629649b7c3ab). The 26 additional declarations were not separately designated for theorem-level audit. This is **NETCUP_WORK_PASS**, not native GGH closure or final Theorem-binary certification.
 
 **Active native construction:** WR05C — Stokes primitives, Hilbert completion and native trace (M4).
 
 **Principal open coverage estimate:** AB63 — GGH_PRIME_OSGOOD_CONDITION (M7).
 
-The public theorem order is not the implementation order. The native construction proceeds through M4 → M3 → M1 → M2 → M5 → M6.
+The native construction order differs from the public presentation: M4 → M3 → M1 → M2 → M5 → M6.
+
+[Full construction order, work-pass history and source index →](docs/FORMALIZATION.md)
 
 ## Repository map
 
 | Location | Role |
 | --- | --- |
-| [docs/UNFORCED.md](docs/UNFORCED.md) | Detailed M1–M8, DU/EH and globalization |
-| [docs/FORCED.md](docs/FORCED.md) | Detailed M9–M11, witnesses and energy identities |
-| [docs/FORMALIZATION.md](docs/FORMALIZATION.md) | Work-pass chronology, construction order and source index |
 | [PROJECT_GOAL.txt](PROJECT_GOAL.txt) | Registered macro goal |
-| [endpoints/MAIN_FRONTIER.txt](endpoints/MAIN_FRONTIER.txt) · [JSON](endpoints/MAIN_FRONTIER.json) | Canonical public index and statement register |
+| [endpoints/MAIN_FRONTIER.txt](endpoints/MAIN_FRONTIER.txt) · [JSON](endpoints/MAIN_FRONTIER.json) | Canonical M1–M11 index |
 | [endpoints/FORCED_FRONTIER.txt](endpoints/FORCED_FRONTIER.txt) | Canonical forced and optional register |
 | [endpoints/STATE.json](endpoints/STATE.json) | Source-bound state and active obligations |
 | [GGH.lean](GGH.lean) · [GGH_ENDPOINT.txt](GGH_ENDPOINT.txt) | Frozen native root and conditional Candidate 1 |
