@@ -4,6 +4,8 @@
 
 - [Current extraction status](CURRENT_EXTRACTION.md)
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
+- [FDSN–R³ historical source readbacks — complete 7/7](FDSNR3_SUBMODULE_READBACKS.md)
+- [FDSN–R³ machine-readable register](FDSNR3_SUBMODULE_READBACKS.json)
 - [H12 / SingularClosure submodule readbacks — complete 46/46](H12_SUBMODULE_READBACKS.md)
 - [H12 aggregate readback index](H12_SUBMODULE_READBACK_INDEX.json)
 - [H12 batches 50–51 register](H12_SUBMODULE_READBACKS.json)

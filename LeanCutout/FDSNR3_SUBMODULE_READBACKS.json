@@ -1,0 +1,92 @@
+{
+  "schema": "GGH_FDSNR3_SUBMODULE_READBACKS_V1",
+  "classification": "PINNED_SOURCE_READBACK_NOT_PROOF_OR_ACTIVE_BUILD",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "batch": 56,
+  "lane": "E03",
+  "label": "FDSN-R3 historical exact-source readbacks",
+  "repository": "randogelist/Methboke",
+  "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+  "submodule_path": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
+  "consumer_input_snapshot": "9c2fdecac5224efd00e8796990fe420fc633d9d5",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "total_source_records": 7,
+    "readback_complete": 7,
+    "readback_remaining": 0,
+    "new_lean_verified": 0
+  },
+  "cutout_signal": "!=!",
+  "verification": "NOT_RUN",
+  "import_status": "EXACT_PINNED_SUBMODULE_SOURCE_AVAILABLE_TRANSITIVE_CLOSURE_NOT_ASSESSED",
+  "records": [
+    {
+      "module": "MethbokeAddon.FDSN.TimePhase",
+      "upstream_path": "Material/MethbokeAddon/FDSN/TimePhase.lean",
+      "source_blob": "10766ee482af2f6e7dc208d0b54f8ce2c7458e84",
+      "imports": ["MethbokeAddon.FDSN.Phase", "MethbokeAddon.FDSN.TimeBump", "Mathlib.Analysis.SpecialFunctions.ExpDeriv", "Mathlib.Analysis.Calculus.Deriv.Support"],
+      "prior_transitive_blocker_count": 5,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSN/TimePhase.lean"
+    },
+    {
+      "module": "MethbokeAddon.FDSNR3.ForwardFourierSmooth",
+      "upstream_path": "Material/MethbokeAddon/FDSNR3/ForwardFourierSmooth.lean",
+      "source_blob": "8609cc425ff8af430d34149dcc54b08ccb165d0c",
+      "imports": ["MethbokeAddon.FDSNR3.ParametricFourier"],
+      "prior_transitive_blocker_count": 4,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/ForwardFourierSmooth.lean"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.Phase",
+      "upstream_path": "Material/MethbokeAddon/FDSN/Phase.lean",
+      "source_blob": "7254f9dd0a15789034e5cbd6d8c9fe616ff6d9b6",
+      "imports": ["Mathlib.Analysis.SpecialFunctions.Complex.Log", "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds", "Mathlib.Tactic.Linarith", "Mathlib.Tactic.Ring"],
+      "prior_transitive_blocker_count": 3,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSN/Phase.lean"
+    },
+    {
+      "module": "MethbokeAddon.FDSNR3.ForceSeparation",
+      "upstream_path": "Material/MethbokeAddon/FDSNR3/ForceSeparation.lean",
+      "source_blob": "0e46de97f66a5289cfef813e615b6ee60b0db203",
+      "imports": ["MethbokeAddon.FDSNR3.SpectralGenerator", "MethbokeAddon.FDSN.ResidualLocality"],
+      "prior_transitive_blocker_count": 3,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/ForceSeparation.lean"
+    },
+    {
+      "module": "MethbokeAddon.FDSNR3.ParametricFourier",
+      "upstream_path": "Material/MethbokeAddon/FDSNR3/ParametricFourier.lean",
+      "source_blob": "b2dc47bea37a967e9c29e40c5a95f828ec6a9620",
+      "imports": ["MethbokeAddon.FDSNR3.SliceSchwartz", "Mathlib.Analysis.Calculus.ParametricIntegral", "Mathlib.Analysis.Calculus.ContDiff.Bounds", "Mathlib.Analysis.Fourier.FourierTransformDeriv"],
+      "prior_transitive_blocker_count": 3,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/ParametricFourier.lean"
+    },
+    {
+      "module": "MethbokeAddon.FDSNR3.Realization",
+      "upstream_path": "Material/MethbokeAddon/FDSNR3/Realization.lean",
+      "source_blob": "0f0e2a1142b54cb25ab3d3f503ec5ed6c0f4e5a4",
+      "imports": ["MethbokeAddon.FDSNR3.SliceSchwartz", "MethbokeAddon.FDSN.JointResidual"],
+      "prior_transitive_blocker_count": 3,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Realization.lean"
+    },
+    {
+      "module": "MethbokeAddon.FDSNR3.SchwartzJets",
+      "upstream_path": "Material/MethbokeAddon/FDSNR3/SchwartzJets.lean",
+      "source_blob": "1f7bc1ac5f77f5e1a5df1ee18329e0dec45e547b",
+      "imports": ["MethbokeAddon.FDSNR3.Contracts", "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv", "Mathlib.Analysis.Calculus.MeanValue"],
+      "prior_transitive_blocker_count": 3,
+      "active_reference": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/SchwartzJets.lean"
+    }
+  ],
+  "readback": {
+    "status": "EXACT_PIN_AND_UPSTREAM_UTF8_SOURCE_READBACK",
+    "comparison": "Exact upstream revision, source path and native Git blob identity recorded. No new content hash computed.",
+    "full_source_files_retrieved": 7
+  },
+  "limits": [
+    "The 7/7 completion is source readback and native-path registration only.",
+    "It does not establish transitive import closure, compilation, theorem audit or proof certification.",
+    "No cross-revision source equivalence is inferred.",
+    "No Lean, Lake or kernel audit was run locally."
+  ]
+}

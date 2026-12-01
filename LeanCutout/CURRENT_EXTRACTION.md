@@ -1,4 +1,4 @@
-# Current extraction status — after Batch 55
+# Current extraction status — after Batch 56
 
 **Static source work only.** `!=!` means an exact source is available through a readback-matched direct copy or an exact pinned Git submodule with upstream source readback and a registered native path. It is not a Lean compilation or theorem proof.
 
@@ -10,39 +10,39 @@
 | Copied files statically closed relative to their pinned foundation | 901 |
 | Copied files with transitive closure still open | 144 |
 | Exact pinned full-source snapshots | 13 |
-| E01 OpenAI dependency sources completed | 10/10 |
-| E02 H12 source records completed | **46/46 `!=!`** |
-| Exact submodule paths still awaiting per-source readback across E03–E05 | 32 |
+| E01 OpenAI dependency sources completed | 10/10 `!=!` |
+| E02 H12 source records completed | 46/46 `!=!` |
+| E03 FDSN–R³ source records completed | **7/7 `!=!`** |
+| Exact submodule paths still awaiting per-source readback across E04–E05 | 25 |
 | Unresolved endpoint source records | 2 |
 | New Lean verification | 0 |
 
-## Completed — E01 OpenAI forced singularity sources
+## Completed lanes
 
-`!=!` The exact `openai/NavierStokesAndEuler` source tree is pinned at `f9e8bc5b38b6e212696e8a30e3e91517af887bbd` through [`NavierStokesAndEulerFull`](NavierStokesAndEulerFull). Its ten immediate E01 dependencies have exact upstream source readback and registered native paths.
+- **E01:** exact OpenAI forced singularity source snapshot and ten immediate dependency readbacks.
+- **E02:** all 46 H12/SingularClosure dependency records at `572fd9e…`.
+- **E03:** all seven historical FDSN–R³ phase, Fourier, separation, realization and Schwartz-jet records at `572fd9e…`.
 
-## Completed — E02 H12 / SingularClosure
+Each completion is exact source availability and native-path registration only. It does not assert independent copied-source closure, Lean compilation, theorem-level axiom audit or proof certification.
 
-`!=!` **46/46 exact source records are read back and registered** at the pinned `572fd9e…` Methboke snapshot. Batches 50–55 cover the six-channel and Fourier base, high-order and pressure infrastructure, compactness and positive-time construction, uniform limits and traces, invariant/AX6/Serrin routes, and the final relative-energy/strong-solution modules.
+## Active — E04 FDSN historical
 
-This completes the H12 **source-readback lane**. It does not assert independent copied-source closure, Lean compilation, theorem-level axiom audit, or proof certification.
+Nine exact source records remain at the pinned `87ab6b4…` Methboke snapshot:
 
-## Active — E03 FDSN-R3 historical
-
-Seven exact source records remain at the same pinned `572fd9e…` snapshot:
-
-1. `MethbokeAddon.FDSN.TimePhase`.
-2. `MethbokeAddon.FDSNR3.ForwardFourierSmooth`.
-3. `MethbokeAddon.FDSN.Phase`.
-4. `MethbokeAddon.FDSNR3.ForceSeparation`.
-5. `MethbokeAddon.FDSNR3.ParametricFourier`.
-6. `MethbokeAddon.FDSNR3.Realization`.
-7. `MethbokeAddon.FDSNR3.SchwartzJets`.
+1. `MethbokeAddon.FDSN.FamilyContracts`.
+2. `MethbokeAddon.FDSN.FamilySmallness`.
+3. `MethbokeAddon.FDSN.LocalizedFront`.
+4. `MethbokeAddon.FDSN.LocalizedResidual`.
+5. `MethbokeAddon.EhrenfestObstruction.CrossTransport`.
+6. `MethbokeAddon.FDSN.ActiveTriad`.
+7. `MethbokeAddon.FDSN.LocalizedForceSeparation`.
+8. `MethbokeAddon.FDSN.LocalizedPairSeparation`.
+9. `MethbokeAddon.FeffermanFamily.LocalDifferential`.
 
 ## Remaining lanes
 
 | Lane | Records | Condition |
 | --- | ---: | --- |
-| E03 — FDSN-R3 historical | 7 | Exact `572fd9e` gitlink paths present |
 | E04 — FDSN historical | 9 | Exact `87ab6b4` gitlink paths present |
 | E05 — FDSN / Ehrenfest primary | 16 | Exact `fb78468` gitlink paths present |
 | E06 — AHVR external foundation | 3 | Exact external pin unknown |
@@ -51,4 +51,4 @@ C1 `equivalence_iff_obstruction_transfer` and C2 `Emperor.ANALYTICAL_EMPORER_IDE
 
 No theorem statement, evidence classification, active Spine build, provider pin or Netcup request changed. No Lean, Lake, kernel audit or new hash computation was performed.
 
-[Current JSON status](CURRENT_EXTRACTION.json) · [H12 aggregate index](H12_SUBMODULE_READBACK_INDEX.json) · [External snapshot register](EXTERNAL_SOURCE_SNAPSHOTS.json) · [Copied-source manifest](MANIFEST.json)
+[Current JSON status](CURRENT_EXTRACTION.json) · [FDSN–R³ register](FDSNR3_SUBMODULE_READBACKS.json) · [H12 aggregate index](H12_SUBMODULE_READBACK_INDEX.json) · [External snapshot register](EXTERNAL_SOURCE_SNAPSHOTS.json) · [Copied-source manifest](MANIFEST.json)
