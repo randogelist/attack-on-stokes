@@ -2,15 +2,15 @@
 
 **Completion sign:** `!=!` = actual Lean source extracted, exact upstream text matched on readback, native path registered. It is not a Lean proof or import-closure pass.
 
-Snapshot: `fa74572a5b099f9c331261eeb4eb9ed6cc849f0d`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `f56c3e03cdd788a8e5bacb7e43a08c7a3865c627`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 236 |
-| New source cutouts this round | 24 |
-| Pending root dependency modules | 17 |
+| Readback-matched cutout source files | 253 |
+| New source cutouts this round | 17 |
+| Pending root dependency modules | 0 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 80 |
 | Listed declaration-name occurrences in pending indexed sources | 232 |
 | Same path at another revision, comparison needed | 6 |
@@ -21,25 +21,7 @@ Snapshot: `fa74572a5b099f9c331261eeb4eb9ed6cc849f0d`. The source queue uses exac
 
 ## A. Remaining original Ehrenfest root imports — dependency-first
 
-| Order | Module | Exact upstream source |
-| ---: | --- | --- |
-| 206 | `QuasiFeffermanB.Endpoints.LimitEnergy` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Endpoints/LimitEnergy.lean) |
-| 207 | `QuasiFeffermanB.EnergyPhysicalTrace` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyPhysicalTrace.lean) |
-| 208 | `QuasiFeffermanB.Endpoints.LerayHopfExistence` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Endpoints/LerayHopfExistence.lean) |
-| 209 | `SingularClosure.CriticalRelativeEnergyIntegrable` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalRelativeEnergyIntegrable.lean) |
-| 210 | `MethbokeAddon.WeakFouriermanB.SmoothDatum` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/SmoothDatum.lean) |
-| 211 | `MethbokeAddon.WeakFouriermanB.FiniteFrontTest` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/FiniteFrontTest.lean) |
-| 212 | `SingularClosure.CriticalRelativeEnergy` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalRelativeEnergy.lean) |
-| 213 | `SingularClosure.CriticalRelativeNonlinear` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalRelativeNonlinear.lean) |
-| 214 | `SingularClosure.CriticalRelativeEnergyTransport` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalRelativeEnergyTransport.lean) |
-| 215 | `SingularClosure.CriticalSmoothLpContinuity` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSmoothLpContinuity.lean) |
-| 216 | `SingularClosure.CriticalAdmissibleTimes` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalAdmissibleTimes.lean) |
-| 217 | `SingularClosure.CriticalLocalUniqueness` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLocalUniqueness.lean) |
-| 218 | `SingularClosure.CriticalSerrinUniqueness` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSerrinUniqueness.lean) |
-| 219 | `MethbokeAddon.WeakFouriermanB.FiniteWindowCrossIdentity` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/FiniteWindowCrossIdentity.lean) |
-| 220 | `MethbokeAddon.WeakFouriermanB.FiniteWindowRelativeEnergy` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/FiniteWindowRelativeEnergy.lean) |
-| 221 | `MethbokeAddon.WeakFouriermanB.FiniteWindowSerrinComparison` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/FiniteWindowSerrinComparison.lean) |
-| 222 | `MethbokeAddon.WeakFouriermanB.LocalFrontIdentification` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalFrontIdentification.lean) |
+**None (`!=!`).** The entire 248-module root inventory is extracted with exact source readback; all 253 files, including five auxiliary modules, are statically import-closed relative to pinned Mathlib. No new Lean verification.
 
 ## B. Indexed endpoints whose source is not cut out
 
