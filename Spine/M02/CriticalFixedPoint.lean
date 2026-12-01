@@ -35,12 +35,15 @@ theorem criticalResponse_fixedPoint (Q : X →L[ℝ] (X →L[ℝ] X))
     change ‖b + Q x x‖ ≤ 2 * q
     calc
       ‖b + Q x x‖ ≤ ‖b‖ + ‖Q x x‖ := norm_add_le _ _
-      _ ≤ q + β * ‖x‖ * ‖x‖ := add_le_add_left (hQ x x) _
+      _ ≤ q + β * ‖x‖ * ‖x‖ := add_le_add (le_refl ‖b‖) (hQ x x)
       _ ≤ q + β * (2 * q) ^ 2 := by
-        apply add_le_add_left
-        rw [pow_two, mul_assoc β ‖x‖ ‖x‖]
-        apply mul_le_mul_of_nonneg_left _ hβ
-        exact mul_le_mul hx' hx' (norm_nonneg _) (by positivity)
+        have hprod : ‖x‖ * ‖x‖ ≤ (2 * q) * (2 * q) :=
+          mul_le_mul hx' hx' (norm_nonneg _) (by positivity)
+        calc
+          q + β * ‖x‖ * ‖x‖ = q + β * (‖x‖ * ‖x‖) := by ring
+          _ ≤ q + β * ((2 * q) * (2 * q)) :=
+            add_le_add (le_refl q) (mul_le_mul_of_nonneg_left hprod hβ)
+          _ = q + β * (2 * q) ^ 2 := by ring
       _ ≤ 2 * q := criticalAdmission_ballMajorant β q ha
   have hLip : LipschitzWith k (hmaps.restrict f s s) := by
     apply lipschitzWith_iff_dist_le_mul.mpr
