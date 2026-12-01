@@ -7212,21 +7212,63 @@
               "name": "MethbokeAddon.EhrenfestObstruction.transport_multiplication_commutator",
               "line_start": 30,
               "line_end": 35,
-              "evidence": null
+              "evidence": null,
+              "active_reference": {
+                "kind": "NATIVE_LEAN_CUTOUT",
+                "repository": "randogelist/attack-on-stokes",
+                "ref_policy": "CONSUMER_CHECKOUT",
+                "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+                "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+                "line_start": 30,
+                "line_end": 35,
+                "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+                "verification": "NOT_RUN"
+              }
             },
             {
               "name": "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
               "line_start": 43,
               "line_end": 48,
-              "evidence": null
+              "evidence": null,
+              "active_reference": {
+                "kind": "NATIVE_LEAN_CUTOUT",
+                "repository": "randogelist/attack-on-stokes",
+                "ref_policy": "CONSUMER_CHECKOUT",
+                "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+                "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+                "line_start": 43,
+                "line_end": 48,
+                "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+                "verification": "NOT_RUN"
+              }
             },
             {
               "name": "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator",
               "line_start": 57,
               "line_end": 64,
-              "evidence": null
+              "evidence": null,
+              "active_reference": {
+                "kind": "NATIVE_LEAN_CUTOUT",
+                "repository": "randogelist/attack-on-stokes",
+                "ref_policy": "CONSUMER_CHECKOUT",
+                "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+                "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+                "line_start": 57,
+                "line_end": 64,
+                "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+                "verification": "NOT_RUN"
+              }
             }
-          ]
+          ],
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "L_INVERSE",
@@ -7418,21 +7460,63 @@
               "name": "MethbokeAddon.EhrenfestObstruction.transport_multiplication_commutator",
               "line_start": 30,
               "line_end": 35,
-              "evidence": null
+              "evidence": null,
+              "active_reference": {
+                "kind": "NATIVE_LEAN_CUTOUT",
+                "repository": "randogelist/attack-on-stokes",
+                "ref_policy": "CONSUMER_CHECKOUT",
+                "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+                "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+                "line_start": 30,
+                "line_end": 35,
+                "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+                "verification": "NOT_RUN"
+              }
             },
             {
               "name": "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
               "line_start": 43,
               "line_end": 48,
-              "evidence": null
+              "evidence": null,
+              "active_reference": {
+                "kind": "NATIVE_LEAN_CUTOUT",
+                "repository": "randogelist/attack-on-stokes",
+                "ref_policy": "CONSUMER_CHECKOUT",
+                "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+                "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+                "line_start": 43,
+                "line_end": 48,
+                "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+                "verification": "NOT_RUN"
+              }
             },
             {
               "name": "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator",
               "line_start": 57,
               "line_end": 64,
-              "evidence": null
+              "evidence": null,
+              "active_reference": {
+                "kind": "NATIVE_LEAN_CUTOUT",
+                "repository": "randogelist/attack-on-stokes",
+                "ref_policy": "CONSUMER_CHECKOUT",
+                "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+                "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+                "line_start": 57,
+                "line_end": 64,
+                "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+                "verification": "NOT_RUN"
+              }
             }
-          ]
+          ],
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "L_GP",
@@ -9578,21 +9662,63 @@
               "name": "MethbokeAddon.EhrenfestObstruction.transport_multiplication_commutator",
               "line_start": 30,
               "line_end": 35,
-              "evidence": null
+              "evidence": null,
+              "active_reference": {
+                "kind": "NATIVE_LEAN_CUTOUT",
+                "repository": "randogelist/attack-on-stokes",
+                "ref_policy": "CONSUMER_CHECKOUT",
+                "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+                "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+                "line_start": 30,
+                "line_end": 35,
+                "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+                "verification": "NOT_RUN"
+              }
             },
             {
               "name": "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
               "line_start": 43,
               "line_end": 48,
-              "evidence": null
+              "evidence": null,
+              "active_reference": {
+                "kind": "NATIVE_LEAN_CUTOUT",
+                "repository": "randogelist/attack-on-stokes",
+                "ref_policy": "CONSUMER_CHECKOUT",
+                "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+                "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+                "line_start": 43,
+                "line_end": 48,
+                "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+                "verification": "NOT_RUN"
+              }
             },
             {
               "name": "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator",
               "line_start": 57,
               "line_end": 64,
-              "evidence": null
+              "evidence": null,
+              "active_reference": {
+                "kind": "NATIVE_LEAN_CUTOUT",
+                "repository": "randogelist/attack-on-stokes",
+                "ref_policy": "CONSUMER_CHECKOUT",
+                "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+                "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+                "line_start": 57,
+                "line_end": 64,
+                "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+                "verification": "NOT_RUN"
+              }
             }
-          ]
+          ],
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "Q_FOURIER",

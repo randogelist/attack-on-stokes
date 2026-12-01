@@ -3469,7 +3469,16 @@
             "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
             "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "L_INVERSE",
@@ -3579,7 +3588,16 @@
             "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
             "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "L_GP",
@@ -4747,7 +4765,16 @@
             "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
             "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator"
           ],
-          "recorded_evidence_count": 0
+          "recorded_evidence_count": 0,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "id": "Q_FOURIER",

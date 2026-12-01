@@ -150,3 +150,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Conjectural closure junction — GGH_C and GGH_O
 
 [Common Galerkin-action junction and two open hypotheses](CONJECTURAL_CLOSURE_JUNCTION.md) · [Machine-readable register](CONJECTURAL_CLOSURE_JUNCTION.json). CJ01–CJ03 are common/conditional bridges, CJ-C and CJ-O are complementary open closure formulations of the existing M7/M8. Original canonical and support counts preserved; no new proof evidence.
+
+## Native Lean cutout — extraction batch 1
+
+[Native source workspace](../LeanCutout/README.md) · [Manifest and import frontier](../LeanCutout/MANIFEST.json). Thirteen original T³ Ehrenfest modules are extracted and text-readback checked. Working source references are redirected only for extracted identities; upstream exact pins and historical audit records remain provenance. No active build or verification change.

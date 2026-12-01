@@ -27,3 +27,7 @@
 Use the source root `LeanCutout/Methboke/<revision>/Material` to preserve the original import names in a later authorized build integration. A separate revision is a separate source root; never add conflicting module versions to one search path. Exact upstream revision/path and historical audits remain immutable provenance. Redirect working source references only after the actual local source has been read back. No source-only claim is a compiler pass. A module whose imports are present still requires a matching authorized Netcup verification.
 
 The existing `Spine/` already contains native GGH sources and is not duplicated. Neither the frozen root, active Netcup request, dependency lock nor provider pin is changed. No Lean/Lake/kernel run, hashing, CI dispatch, or proof promotion took place.
+
+## Reference migration completed
+
+All 13 full source texts were read back at consumer commit `ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9` and compared directly with their pinned upstream sources. Two additional observed-revision source identities match the historical text exactly. The affected source, signature, detailed bridge, interface, physical Ehrenfest and conjectural junction records now prefer their native `active_reference` paths; corresponding Markdown source links were redirected. Original provenance and external historical audit records remain unchanged. The static import-frontier status is retained, and no active build integration or compiler verification was performed.

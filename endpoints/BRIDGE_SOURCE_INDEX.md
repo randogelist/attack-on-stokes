@@ -445,7 +445,7 @@ R3 sharp Fourier cutoff smooth-representative source.
 
 **MB_EH_ALG** · Methboke · SOURCE_CANDIDATE.
 
-[Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean)
+[Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean)
 
 Physical Ehrenfest algebra; not the GGH log-amplitude normalized state identity without adapter.
 
@@ -457,7 +457,7 @@ Physical Ehrenfest algebra; not the GGH log-amplitude normalized state identity 
 
 **MB_EH_ESCAPE** · Methboke · SOURCE_CANDIDATE.
 
-[Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean)
+[Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean](../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean)
 
 Stopped physical-time escape; different parameter and observable from GGH EH.
 
@@ -1240,3 +1240,5 @@ Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE
 [Machine-readable source index](BRIDGE_SOURCE_INDEX.json)
 
 [Detailed dossiers: 47/47](BRIDGE_DETAIL_INDEX.md)
+
+**Native source references:** extracted module links now resolve to [LeanCutout/](../LeanCutout/README.md). Exact upstream source identities remain in [the cutout manifest](../LeanCutout/MANIFEST.json) and the machine-readable source records; historical audit links remain unchanged. Extracted source is not newly verified.

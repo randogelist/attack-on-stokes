@@ -13,7 +13,16 @@
     "path": "Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
     "statement": "∀ν>0, StoppedCommutatorBound ν → ¬ NSE_B ν",
     "status": "HISTORICAL_CONDITIONAL_TYPE_AXIOM_PASS_OBSERVED",
-    "witness_status": "OPEN_NOT_PROVED"
+    "witness_status": "OPEN_NOT_PROVED",
+    "active_reference": {
+      "kind": "NATIVE_LEAN_CUTOUT",
+      "repository": "randogelist/attack-on-stokes",
+      "ref_policy": "CONSUMER_CHECKOUT",
+      "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+      "module": "MethbokeAddon.EhrenfestObstruction.Root",
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "verification": "NOT_RUN"
+    }
   },
   "exact_contract": {
     "physical_cutoff": "N=n+1",
@@ -215,75 +224,192 @@
           "name": "MethbokeAddon.EhrenfestObstruction.SmoothDatum",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonicalFamily",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.halfEnstrophy",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.reciprocalValue",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.reciprocalDrift",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonicalEnstrophy",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonicalReciprocal",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonicalDrift",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.PreHit",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.StoppedForDatum",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.NSE_B",
           "line": null,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.Definitions",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "ReciprocalDrift",
@@ -295,45 +421,124 @@
           "name": "MethbokeAddon.EhrenfestObstruction.halfEnstrophy_nonneg",
           "line": 20,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+            "line_start": 20,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_denominator_pos",
           "line": 24,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+            "line_start": 24,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.reciprocalValue_bounds",
           "line": 31,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+            "line_start": 31,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.galerkin_reciprocal_hasDerivWithinAt",
           "line": 45,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+            "line_start": 45,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_bounds",
           "line": 82,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+            "line_start": 82,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_hasDerivAt",
           "line": 98,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+            "line_start": 98,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_continuousOn_Icc",
           "line": 113,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+            "line_start": 113,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalDrift.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "ReciprocalThreshold",
@@ -345,27 +550,76 @@
           "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_threshold_pos",
           "line": 22,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+            "line_start": 22,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_threshold_strict_iff",
           "line": 29,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+            "line_start": 29,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_threshold_weak_iff",
           "line": 45,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+            "line_start": 45,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.reciprocal_threshold_eq_iff",
           "line": 59,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+            "line_start": 59,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/ReciprocalThreshold.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.ReciprocalThreshold",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "SlabDescent",
@@ -377,15 +631,44 @@
           "name": "MethbokeAddon.EhrenfestObstruction.terminal_le_of_rate_le",
           "line": 17,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+            "line_start": 17,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.positive_terminal_contradiction",
           "line": 35,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+            "line_start": 35,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "StoppedScalar",
@@ -397,15 +680,44 @@
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_scalar_le_by_deadline",
           "line": 18,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.StoppedScalar",
+            "line_start": 18,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_scalar_hitting",
           "line": 64,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.StoppedScalar",
+            "line_start": 64,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedScalar.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.StoppedScalar",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "StoppedFamily",
@@ -417,33 +729,92 @@
           "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_threshold_strict_iff",
           "line": 19,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+            "line_start": 19,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonical_reciprocal_threshold_weak_iff",
           "line": 31,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+            "line_start": 31,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonical_stopped_exact_threshold_hitting",
           "line": 55,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+            "line_start": 55,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonical_stopped_threshold_crossing",
           "line": 96,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+            "line_start": 96,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_threshold_escape",
           "line": 113,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+            "line_start": 113,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/StoppedFamily.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.StoppedFamily",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "SlabSupremum",
@@ -455,33 +826,92 @@
           "name": "MethbokeAddon.EhrenfestObstruction.canonicalSlabEnstrophySup",
           "line": 35,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+            "line_start": 35,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonical_slab_enstrophy_sup_attained",
           "line": 46,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+            "line_start": 46,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_threshold_le_slab_sup",
           "line": 63,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+            "line_start": 63,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_slab_sup_tendsto_atTop",
           "line": 78,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+            "line_start": 78,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_eventually_large_enstrophy",
           "line": 97,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+            "line_start": 97,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "CanonicalBarrier",
@@ -493,9 +923,28 @@
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_rejects_eventual_slab_bound",
           "line": 22,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CanonicalBarrier",
+            "line_start": 22,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CanonicalBarrier.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.CanonicalBarrier",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "CoefficientError",
@@ -703,27 +1152,76 @@
           "name": "MethbokeAddon.EhrenfestObstruction.canonicalErrorCoeff_continuousOn_Icc",
           "line": 27,
           "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log"
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+            "line_start": 27,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.canonical_error_dissipation_continuousOn_Icc",
           "line": 44,
           "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log"
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+            "line_start": 44,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.forcing_div_nat_succ_sq_tendsto_zero",
           "line": 61,
           "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log"
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+            "line_start": 61,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.initial_front_eventual_canonical_enstrophy_bound",
           "line": 73,
           "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log"
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestEventualEnstrophyBound.log",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+            "line_start": 73,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "FourierL1",
@@ -1023,27 +1521,76 @@
           "name": "MethbokeAddon.EhrenfestObstruction.guarded_cubic_small_forcing_bound",
           "line": 59,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+            "line_start": 59,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.eventually_guarded_cubic_unit_bound",
           "line": 151,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+            "line_start": 151,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.guarded_cubic_small_forcing_bound_interior",
           "line": 182,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+            "line_start": 182,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.eventually_guarded_cubic_unit_bound_interior",
           "line": 261,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+            "line_start": 261,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SmallForcingBootstrap.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "SmoothReference",
@@ -1133,21 +1680,57 @@
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_forbids_initial_front",
           "line": null,
           "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log"
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_forbids_global_smooth",
           "line": null,
           "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log"
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION_DYNAMICAL",
           "line": null,
           "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log"
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "Root",
@@ -1159,9 +1742,27 @@
           "name": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION",
           "line": null,
           "classification": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log"
+          "audit_ref": "audits/material-b730e52c-branch/EhrenfestObstructionRoot.log",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.Root",
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.Root",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "module": "CoreAlgebra",
@@ -1173,33 +1774,92 @@
           "name": "MethbokeAddon.EhrenfestObstruction.transportExpression",
           "line": 21,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "line_start": 21,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.hamiltonianExpression",
           "line": 25,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "line_start": 25,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.transport_multiplication_commutator",
           "line": 30,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "line_start": 30,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
           "line": 43,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "line_start": 43,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator",
           "line": 57,
           "classification": "STATIC_SELECTED_SOURCE_ANCHOR_NOT_NEW_AUDIT",
-          "audit_ref": null
+          "audit_ref": null,
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "line_start": 57,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     }
   ],
   "additional_support_sources": [

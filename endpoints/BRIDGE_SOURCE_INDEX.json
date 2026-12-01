@@ -748,7 +748,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Physical Ehrenfest algebra; not the GGH log-amplitude normalized state identity without adapter.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_EH_ALG"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_EH_ALG",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_EH_ESCAPE": {
       "family": "Methboke",
@@ -759,7 +768,16 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Stopped physical-time escape; different parameter and observable from GGH EH.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_EH_ESCAPE"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_EH_ESCAPE",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     "FD_RESIDUAL": {
       "family": "FDSN",

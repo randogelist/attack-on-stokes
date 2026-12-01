@@ -2203,7 +2203,18 @@
           "lexical_name": "MethbokeAddon.EhrenfestObstruction.transport_multiplication_commutator",
           "qualification": "STATIC_NAME_MATCH",
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
-          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking.",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "line_start": 30,
+            "line_end": 35,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
@@ -2214,7 +2225,18 @@
           "lexical_name": "MethbokeAddon.EhrenfestObstruction.hamiltonian_multiplication_commutator",
           "qualification": "STATIC_NAME_MATCH",
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
-          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking.",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "line_start": 43,
+            "line_end": 48,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator",
@@ -2225,9 +2247,29 @@
           "lexical_name": "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator",
           "qualification": "STATIC_NAME_MATCH",
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
-          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking.",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+            "line_start": 57,
+            "line_end": 64,
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_EH_ESCAPE",
@@ -2251,7 +2293,18 @@
           "lexical_name": "MethbokeAddon.EhrenfestObstruction.stopped_slab_sup_tendsto_atTop",
           "qualification": "STATIC_NAME_MATCH",
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
-          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking.",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+            "line_start": 78,
+            "line_end": 83,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "name": "MethbokeAddon.EhrenfestObstruction.stopped_eventually_large_enstrophy",
@@ -2262,9 +2315,29 @@
           "lexical_name": "MethbokeAddon.EhrenfestObstruction.stopped_eventually_large_enstrophy",
           "qualification": "STATIC_NAME_MATCH",
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
-          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking.",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+            "line_start": 97,
+            "line_end": 102,
+            "import_status": "PENDING_DEPENDENCY_CLOSURE",
+            "verification": "NOT_RUN"
+          }
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "FD_RESIDUAL",

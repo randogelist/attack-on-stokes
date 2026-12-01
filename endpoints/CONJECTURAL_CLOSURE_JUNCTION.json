@@ -196,7 +196,17 @@
       "source_spelling": "initial_front_eventual_canonical_enstrophy_bound",
       "line": 73,
       "status": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-      "role": "Actual smooth front extending strictly beyond a slab gives eventual uniform canonical enstrophy."
+      "role": "Actual smooth front extending strictly beyond a slab gives eventual uniform canonical enstrophy.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/EventualEnstrophyBound.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+        "line_start": 73,
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -205,7 +215,17 @@
       "source_spelling": "stopped_slab_sup_tendsto_atTop",
       "line": 78,
       "status": "STATIC_SOURCE_ANCHOR",
-      "role": "Original stopped premise implies divergent canonical slab enstrophy."
+      "role": "Original stopped premise implies divergent canonical slab enstrophy.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabSupremum.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.SlabSupremum",
+        "line_start": 78,
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -214,7 +234,16 @@
       "source_spelling": "EHRENFEST_OBSTRUCTION",
       "line": null,
       "status": "HISTORICAL_EXTERNAL_EXACT_TYPE_AND_AXIOM_AUDIT_OBSERVED",
-      "role": "Conditional stopped premise implies not NSE_B."
+      "role": "Conditional stopped premise implies not NSE_B.",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean",
+        "module": "MethbokeAddon.EhrenfestObstruction.Root",
+        "import_status": "PENDING_DEPENDENCY_CLOSURE",
+        "verification": "NOT_RUN"
+      }
     }
   ],
   "historical_evidence": {

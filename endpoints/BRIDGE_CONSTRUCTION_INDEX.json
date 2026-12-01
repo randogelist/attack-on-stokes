@@ -1255,8 +1255,7 @@
     "nonoptional_construction_targets": 45,
     "optional_construction_targets": 3,
     "terminal_conjectures_counted_as_construction_targets": false
-  }
-,
+  },
   "wr05c_periodic_native_refinement": {
     "round": 10,
     "classification": "B_TIER_STATIC_SOURCE_AND_DERIVATION_INDEX_NOT_PROOF",
@@ -1268,8 +1267,7 @@
       "declaration_occurrences": 39,
       "new_verified_bridges": 0
     }
-  }
-,
+  },
   "wr05c_all_dimensional_linear_refinement": {
     "round": 11,
     "classification": "B_TIER_STATIC_SOURCE_AND_DERIVATION_INDEX_NOT_PROOF",
@@ -1281,24 +1279,21 @@
       "declaration_occurrences": 59,
       "new_verified_bridges": 0
     }
-  }
-,
+  },
   "m4_2_b_tier_derivation": {
     "bridge": "M4.2",
     "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
     "record": "endpoints/M4_2_NATIVE_RESPONSE_B_TIER.json",
     "chapter": "endpoints/M4_2_NATIVE_RESPONSE_B_TIER.md",
     "scope": "Reviewed quantitative native response derivation; M4.1 realization and native Lean calibration pending. Consequences M4.3/R01-R03/CH01; no universal coverage or canonical target count change."
-  }
-,
+  },
   "m3_1_b_tier_derivation": {
     "bridge": "M3.1",
     "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
     "record": "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json",
     "chapter": "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.md",
     "scope": "Translation-inverse persistence, positive-time smoothing, exact pressure readout and supporting local continuation. Native M4.1/M4.2 realization and exact formal interfaces pending; no canonical target count change."
-  }
-,
+  },
   "m5_b_tier_derivation": {
     "bridge": "M5.2",
     "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
@@ -1332,8 +1327,7 @@
       }
     ],
     "scope": "Analytic response and boundary radius, split manifold, compatible Frechet chart, tangent Gram and periodic Lie-bracket obstruction. Five supporting indices, canonical construction count unchanged."
-  }
-,
+  },
   "m6_b_tier_derivation": {
     "bridge": "M6.7",
     "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
@@ -1367,8 +1361,7 @@
       }
     ],
     "scope": "Action exponential response, logarithmic boundary action, extended action continuity, global flat gauge and affine directional nullity. Five additional support indices, 48 canonical targets unchanged."
-  }
-,
+  },
   "scoped_global_coverage_b_tier_derivation": {
     "bridge": "M4.4",
     "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
@@ -1407,8 +1400,7 @@
       }
     ],
     "scope": "2D critical coverage and scoped AB63 majorant, periodic finite-action global tube, two-active invariant class, d≤4 log survival tail and explicit shear tube. Six additive support indices; 48 canonical targets unchanged."
-  }
-,
+  },
   "global_defect_admission_b_tier_derivation": {
     "bridge": "M4.4f",
     "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
@@ -1452,8 +1444,7 @@
       }
     ],
     "scope": "Homogeneous finite-energy product/pivot, improved energy small ball and global stability, strict arbitrary-reference defect certificate, finite-action small restart, Euclidean d≤4 tail and complete band-smooth finite-prefix heat certificate. Seven additive indices; 48 canonical construction targets unchanged."
-  }
-,
+  },
   "constructive_entrypoint_layer": {
     "classification": "B_TIER_ADDITIVE_CONSTRUCTIVE_DEPENDENCY_AMENDMENT_NOT_PROOF",
     "record": "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json",
@@ -1533,8 +1524,7 @@
       "new_verified_endpoints": 0
     },
     "scope": "Additive constructive input/extension/bridge layer. No canonical target reclassification or goal change; existing universal coverage problem remains open."
-  }
-,
+  },
   "ehrenfest_t3_physical_source_index": {
     "classification": "B_TIER_HISTORICAL_SOURCE_INDEX_AND_CONDITIONAL_ADAPTERS_NOT_NEW_PROOF",
     "record": "endpoints/EHRENFEST_T3_PHYSICAL_INDEX.json",
@@ -1598,8 +1588,7 @@
       "new_verified_endpoints": 0
     },
     "scope": "Separate original periodic physical-time stopped-obstruction index, conditional native bridge to existing GGH M8; stopped witness remains open. No canonical target-count change."
-  }
-,
+  },
   "conjectural_closure_junction": {
     "classification": "B_TIER_COMMON_BRIDGE_DERIVATION_AND_OPEN_CONJECTURAL_CLOSURE_EDGES",
     "record": "endpoints/CONJECTURAL_CLOSURE_JUNCTION.json",
@@ -1645,5 +1634,26 @@
       "new_verified_endpoints": 0
     },
     "scope": "Common Galerkin action and physical Ehrenfest record junction; two complementary open closure hypotheses for existing M7/M8. No goal or canonical target-count change."
+  },
+  "native_lean_cutout": {
+    "classification": "STATIC_SOURCE_EXTRACTION_NOT_PROOF_OR_ACTIVE_BUILD",
+    "folder": "LeanCutout/",
+    "manifest": "LeanCutout/MANIFEST.json",
+    "chapter": "LeanCutout/README.md",
+    "extraction_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+    "first_batch": {
+      "source_files": 13,
+      "historical_t3_source_modules_extracted": 13,
+      "historical_t3_source_module_family_total": 30,
+      "source_text_equal_aliases": 2,
+      "static_closed_relative_to_mathlib": 5,
+      "pending_dependency_closure": 8,
+      "new_lean_verified": 0,
+      "readback_equal_files": 13,
+      "redirected_json_records": 27,
+      "redirected_markdown_links": 89
+    },
+    "reference_policy": "Prefer active_reference when present; retain upstream pin as provenance. Do not mark missing dependency closure or copied proof as verified.",
+    "scope": "Original T3 Ehrenfest selected actual modules; other source families remain at their original pins. No change to canonical counts, active batch or evidence."
   }
 }

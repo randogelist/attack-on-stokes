@@ -37,7 +37,12 @@
       "batch": 1,
       "direct_missing_non_mathlib_imports": [],
       "transitive_missing_non_mathlib_imports": [],
-      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -58,7 +63,12 @@
       "batch": 1,
       "direct_missing_non_mathlib_imports": [],
       "transitive_missing_non_mathlib_imports": [],
-      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -78,7 +88,12 @@
       "batch": 1,
       "direct_missing_non_mathlib_imports": [],
       "transitive_missing_non_mathlib_imports": [],
-      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -98,7 +113,12 @@
       "batch": 1,
       "direct_missing_non_mathlib_imports": [],
       "transitive_missing_non_mathlib_imports": [],
-      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -121,7 +141,12 @@
       "batch": 1,
       "direct_missing_non_mathlib_imports": [],
       "transitive_missing_non_mathlib_imports": [],
-      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -147,7 +172,12 @@
         "SingularClosure.CanonicalGalerkin",
         "SingularClosure.EnstrophyInequality"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -170,7 +200,12 @@
         "SingularClosure.CanonicalGalerkin",
         "SingularClosure.EnstrophyInequality"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -194,7 +229,12 @@
         "SingularClosure.CanonicalGalerkin",
         "SingularClosure.EnstrophyInequality"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -225,7 +265,12 @@
         "SingularClosure.CanonicalGalerkin",
         "SingularClosure.EnstrophyInequality"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -248,7 +293,12 @@
         "SingularClosure.CanonicalGalerkin",
         "SingularClosure.EnstrophyInequality"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -276,7 +326,12 @@
         "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
         "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -305,7 +360,12 @@
         "SingularClosure.CanonicalGalerkin",
         "SingularClosure.EnstrophyInequality"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     },
     {
       "source_repository": "randogelist/Methboke",
@@ -330,7 +390,12 @@
         "SingularClosure.CanonicalGalerkin",
         "SingularClosure.EnstrophyInequality"
       ],
-      "import_status": "PENDING_DEPENDENCY_CLOSURE"
+      "import_status": "PENDING_DEPENDENCY_CLOSURE",
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      }
     }
   ],
   "summary": {
@@ -340,7 +405,10 @@
     "source_text_equal_aliases": 2,
     "static_closed_relative_to_mathlib": 5,
     "pending_dependency_closure": 8,
-    "new_lean_verified": 0
+    "new_lean_verified": 0,
+    "readback_equal_files": 13,
+    "redirected_json_records": 27,
+    "redirected_markdown_links": 89
   },
   "batch_history": [
     {
@@ -348,13 +416,28 @@
       "label": "Original T3 Ehrenfest stopped clock, commutator algebra, smooth-front root and bootstrap",
       "source_revision": "b730e52ca1e4a661a83a09110378db542455097b",
       "source_file_count": 13,
-      "reference_migration": "PENDING_READBACK_BEFORE_REDIRECTION",
-      "scope": "Selected source files from the original 30-module Ehrenfest family; missing dependency closure explicitly recorded. No license text changed or third-party Mathlib source copied."
+      "reference_migration": "NATIVE_ACTIVE_REFERENCES_REDIRECTED_AFTER_READBACK",
+      "scope": "Selected source files from the original 30-module Ehrenfest family; missing dependency closure explicitly recorded. No license text changed or third-party Mathlib source copied.",
+      "extraction_commit": "ef69a2cbf66e6f5d41554b53eb504d72e1d6cff9",
+      "redirected_source_record_counts": {
+        "endpoints/BRIDGE_SOURCE_INDEX.json": 2,
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json": 2,
+        "endpoints/BRIDGE_DETAIL_INDEX.json": 3,
+        "endpoints/BRIDGE_INTERFACE_INDEX.json": 3,
+        "endpoints/EHRENFEST_T3_PHYSICAL_INDEX.json": 14,
+        "endpoints/CONJECTURAL_CLOSURE_JUNCTION.json": 3,
+        "endpoints/BRIDGE_SOURCE_INDEX.md": 2,
+        "endpoints/BRIDGE_DETAIL_INDEX.md": 12,
+        "endpoints/BRIDGE_INTERFACE_INDEX.md": 3,
+        "endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md": 69,
+        "endpoints/CONJECTURAL_CLOSURE_JUNCTION.md": 3
+      }
     }
   ],
   "limits": [
     "No new Lean, Lake, kernel audit, hashing, dependency adoption, workflow adoption, build policy change or evidence promotion.",
     "Source closure status is based on visible import statements and the extracted set, not actual import elaboration or compiler validation. The root is copied as source only, not a standalone buildable cutout.",
     "Do not copy or redirect conjectural endpoints without actual Lean source. Leave unresolved or unextracted references at their original source pins."
-  ]
+  ],
+  "reference_resolution": "For indexed JSON records, active_reference supersedes the upstream path as the working source location; upstream repository/revision/path remain exact provenance. If active_reference is absent, use the existing pinned source, never invent a local endpoint. The active ref uses the consumer checkout, not a mutable upstream branch."
 }
