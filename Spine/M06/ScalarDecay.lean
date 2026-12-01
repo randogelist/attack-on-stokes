@@ -133,6 +133,12 @@ realization are separate native obligations. -/
 section FourierStokes
 open scoped BigOperators
 
+-- Only stylistic linters are disabled here to preserve the error tail.
+set_option linter.unusedSimpArgs false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedSectionVars false
+set_option linter.unusedTactic false
+
 /-- Exact square completion for an eigenmode of the Stokes operator.
 The frequency eigenvalue l is nonnegative, including l=0. -/
 theorem gghStokesMode_square (nu l y dy f : ℝ)
@@ -240,7 +246,7 @@ theorem GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET
       simpa using ((hasDerivAt_id t).const_mul (-(2*nu))).exp
     convert (hexp.mul ((hY t ht).hasDerivAt.add ((hD t ht).const_mul nu))).sub (hG t ht)
       using 1 <;> try rfl
-    ring
+    simp only [Pi.add_apply] <;> ring
   have hanti : AntitoneOn H (Icc 0 T) := by
     apply antitoneOn_of_deriv_nonpos (convex_Icc 0 T)
     · intro t ht
