@@ -1298,4 +1298,39 @@
     "chapter": "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.md",
     "scope": "Translation-inverse persistence, positive-time smoothing, exact pressure readout and supporting local continuation. Native M4.1/M4.2 realization and exact formal interfaces pending; no canonical target count change."
   }
+,
+  "m5_b_tier_derivation": {
+    "bridge": "M5.2",
+    "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+    "record": "endpoints/M5_NATIVE_ATLAS_B_TIER.json",
+    "chapter": "endpoints/M5_NATIVE_ATLAS_B_TIER.md",
+    "supporting_endpoint_indices": [
+      {
+        "index": "M5.2a",
+        "name": "GGH_CATALAN_ANALYTIC_RESPONSE",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M5.2b",
+        "name": "GGH_RESPONSE_RADIUS_BOUNDARY_ESCAPE",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M5.2c",
+        "name": "GGH_SPLIT_ANALYTIC_SOLUTION_MANIFOLD",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M5.3a",
+        "name": "GGH_TANGENT_GRAM_FACTORISATION",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "M5.3b",
+        "name": "GGH_CRITICAL_HILBERT_LIE_BRACKET_OBSTRUCTION",
+        "status": "PROPOSED_DERIVED_NOT_FORMALIZED"
+      }
+    ],
+    "scope": "Analytic response and boundary radius, split manifold, compatible Frechet chart, tangent Gram and periodic Lie-bracket obstruction. Five supporting indices, canonical construction count unchanged."
+  }
 }

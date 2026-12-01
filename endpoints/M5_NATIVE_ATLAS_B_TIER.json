@@ -1,0 +1,319 @@
+{
+  "schema": "GGH_M5_NATIVE_ATLAS_B_TIER_V1",
+  "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+  "base_commit": "d85a8c37dcca0b3d55f185959455d39939817d4b",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "locked_bridge": "M5.2",
+  "supporting_scope": [
+    "M5.1",
+    "M5.3",
+    "M6.1",
+    "M6.2",
+    "M6.3"
+  ],
+  "scope": "Actual calibrated native finite-horizon graph M4.1/M4.2, all finite d≥2, T^d or R^d; s=d/2−1, Euclidean smooth core H∞; periodic bracket counterexample only. Safe Sobolev levels s+k>d/2+1 and the critical level are compatible by M3.1.",
+  "statement": "On D_T^c, U_T is a locally real-analytic Hilbert solution chart with exact trace inverse, admitting compatible Bastiani C∞ charts on smooth data in the Sobolev projective limit. At smooth admitted a, J_a=R_u E identifies the smooth solenoidal Frechet Lie algebra with the smooth tangent fibre. Its pulled back graph metric is positive and Hilbert equivalent at the critical level, but the bracket cannot continuously extend to the critical periodic Hilbert tangent.",
+  "microgoals": [
+    {
+      "id": "M1",
+      "name": "Analytic response and split manifold",
+      "proof": "Catalan multilinear recurrence, radius, exact graph hit and uniqueness; flatten F into E(H_c); derive trace complement and response escape.",
+      "status": "DERIVED_NOT_FORMALIZED"
+    },
+    {
+      "id": "M2",
+      "name": "Compatible Frechet charts",
+      "proof": "Complete projective-limit spaces; M3.1 persistence identifies admitted safe-order domains with critical domain intersect H^r; safe-order M4.2 inverse and IFT give compatible maps. Prove iterated Bastiani derivatives via levelwise convergence and continuity.",
+      "status": "DERIVED_NOT_FORMALIZED"
+    },
+    {
+      "id": "M3",
+      "name": "Lie fibre and exact tangent Gram",
+      "proof": "Continuous bracket on smooth core via derivative-loss estimates, divergence and Jacobi; transport through J with trace inverse. Stokes coordinate factorization proves Gram and orthogonal projection; explicit two-mode periodic bracket obstruction.",
+      "status": "DERIVED_NOT_FORMALIZED"
+    }
+  ],
+  "new_supporting_endpoints": [
+    {
+      "index": "M5.2a",
+      "name": "GGH_CATALAN_ANALYTIC_RESPONSE",
+      "kind": "NEW_SUPPORTING_ENDPOINT",
+      "input": "Continuous bilinear Q on complete real graph Hilbert X; ||Q||≤κ, κ>0; L_u invertible; E isometric; exact graph hit F(u)=Ea.",
+      "statement": "For b=R_u E h and P=R_u Q, set w1=b and wn=Σ_{j=1}^{n−1} P(wj,w_{n−j}). Then ||wn||≤Cat_(n−1)(κ||R_u||)^(n−1)||b||^n; when 4κ||R_u||||b||<1 the series converges to the exact response u+Σwn at a+h. The solution map is real analytic locally; the same proof covers arbitrary graph target perturbations using b=R_u e.",
+      "novelty_within_register": "Extends AB38 first/Hessian identities to a convergent all-order series, not a renaming of AB38.",
+      "acceptance": "Construct bounded multilinear coefficients (or symmetrized tree sums), absolute convergence and Cauchy-product rearrangement, verify F hit and uniqueness from M4.2; do not claim a uniform radius on all data."
+    },
+    {
+      "index": "M5.2b",
+      "name": "GGH_RESPONSE_RADIUS_BOUNDARY_ESCAPE",
+      "kind": "NEW_SUPPORTING_ENDPOINT",
+      "input": "M5.2a, J_a=R_u E, a admitted, a_* nonadmitted in H_c; κ>0.",
+      "statement": "B(a,(4κ||R_u||||J_a||)^−1)⊂D_T^c. If a_*∉D_T^c, 4κ||R_u||||J_a||·||a−a_*||≥1, ||R_u||≥(4κ||a−a_*||)^−1/2 and inf_{||z||=1}||L_u z||²=||R_u||^−2≤4κ||a−a_*||.",
+      "novelty_within_register": "Quantifies response-inverse divergence and full graph linearization lower-bound collapse, beyond AB23 witness norm escape. No claim that an actual nonadmitted boundary exists.",
+      "acceptance": "Distinguish full derivative floor from finite-packet residual-direction Gram floor; both use fixed calibrated graph norm. Positive κ and nontrivial data space; use open ball, not closed boundary admission."
+    },
+    {
+      "index": "M5.2c",
+      "name": "GGH_SPLIT_ANALYTIC_SOLUTION_MANIFOLD",
+      "kind": "NEW_SUPPORTING_ENDPOINT",
+      "input": "M4.2 native graph diffeomorphism onto open image; M5.2a analytic local inverse; E:H_c→X is isometric with tr E=I and ker tr closed.",
+      "statement": "The set M_T=F^−1(E(H_c)) is a closed-in-X split real-analytic embedded Hilbert submanifold with global chart U:D_T^c→M_T and inverse trace. D_T^c is open in H_c. T_u M_T=R_u E(H_c)=J_a(H_c). X=J_a(H_c)⊕ker tr as a bounded topological direct sum, with generally nonorthogonal projection J_a tr.",
+      "novelty_within_register": "Strengthens AB21 smooth atlas and M6.2 closed tangent to a split analytic ambient submanifold and explicit complement. Does not imply the solution manifold is a linear Hilbert space.",
+      "acceptance": "Use F chart to flatten onto the closed heat subspace, show closedness by continuity and closed heat range, distinguish topology of raw witness quotient (requires its own definition) from transported solution manifold topology."
+    },
+    {
+      "index": "M5.3a",
+      "name": "GGH_TANGENT_GRAM_FACTORISATION",
+      "kind": "NEW_SUPPORTING_ENDPOINT",
+      "input": "Graph pullback Hilbert metric; scaled Stokes isometry S̃=(tr,ν^−1/2 residual); J=R_uE, tr J=I.",
+      "statement": "In scaled coordinates S̃ J h=(h,C_a h) with C_a h=−2ν^−1/2 B_sym(u,Jh). Then J*J=I+C_a* C_a, I≤J*J≤||R_u||²I. The positive Gram is invertible with inverse norm≤1; orthogonal tangent projector is J(J*J)^−1J*. The trace-preserving projector J tr is generally different.",
+      "novelty_within_register": "Exact data-tangent Gram operator, not the full graph residual response Gram from E04/GP; connects tangent metric to a concrete forcing coordinate.",
+      "acceptance": "Construct actual Hilbert adjoints, prove bounded-below closed range and self-adjoint onto property for J*J; do not silently substitute frozen safe intersection metric or identify with residual GP."
+    },
+    {
+      "index": "M5.3b",
+      "name": "GGH_CRITICAL_HILBERT_LIE_BRACKET_OBSTRUCTION",
+      "kind": "NEW_SUPPORTING_ENDPOINT",
+      "input": "Unit T^d, d≥2, s=d/2−1, smooth real divergence-free mean-zero core; usual vector-field bracket; native tangent isomorphism J if lifted.",
+      "statement": "No continuous bilinear map H^s_sigma,0×H^s_sigma,0→H^s_sigma,0 extends the smooth vector-field bracket. With h=e1 sin(2πx2), k_N=N^−s e2 sin(2πN x1), both input norms stay bounded but ||[h,k_N]||_Hs≥c_d N. Hence the transported smooth tangent bracket also has no continuous extension to its full Hilbert tangent fibre under the equivalent J norm.",
+      "novelty_within_register": "Makes the previously cautious nonextension boundary of M5/M6 into a concrete periodic counterexample theorem.",
+      "acceptance": "Prove exact Fourier support and norms, no cancellation across orthogonal components, and bound equivalence under J; claim only the periodic obstruction, not a Euclidean counterexample or failure of Frechet continuity."
+    }
+  ],
+  "index_policy": "Five additive supporting subindices, not new canonical construction targets, not AB renumbering. Existing AB38 first/second derivatives, AB21, M5.1–3, M6.1–3 retained and refined.",
+  "construction_counts": {
+    "total": 48,
+    "required": 45,
+    "optional": 3,
+    "new_supporting_indices": 5
+  },
+  "historical_local_support": [
+    {
+      "name": "AttackOnStokes.criticalDuhamelGraph_add",
+      "path": "Spine/M01/CriticalStokes.lean",
+      "line": 84,
+      "evidence": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "run_id": 46620944769
+    },
+    {
+      "name": "AttackOnStokes.criticalResponse_fixedPoint",
+      "path": "Spine/M02/CriticalFixedPoint.lean",
+      "line": 15,
+      "evidence": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "run_id": 46620944769
+    },
+    {
+      "name": "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "line": 304,
+      "evidence": "MODULE_COMPILE_PASS_ONLY",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "run_id": 46620944769
+    },
+    {
+      "name": "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "line": 548,
+      "evidence": "MODULE_COMPILE_PASS_ONLY",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "run_id": 46620944769
+    },
+    {
+      "name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "line": 866,
+      "evidence": "MODULE_COMPILE_PASS_ONLY",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "run_id": 46620944769
+    }
+  ],
+  "source_records": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Combinatorics/Enumerative/Catalan/Basic.lean",
+      "source_headers": [
+        {
+          "name": "catalan_zero",
+          "line": 59
+        },
+        {
+          "name": "catalan_succ",
+          "line": 61
+        },
+        {
+          "name": "catalan_eq_centralBinom_div",
+          "line": 102
+        }
+      ],
+      "scope": "Catalan recursion and bound via central binomial coefficient; construct continuous multilinear tree coefficients and analytic radius.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_ELABORATED_TYPE"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Analytic/Basic.lean",
+      "source_headers": [
+        {
+          "name": "HasFPowerSeriesOnBall",
+          "line": 73
+        },
+        {
+          "name": "HasFPowerSeriesAt",
+          "line": 94
+        },
+        {
+          "name": "AnalyticAt",
+          "line": 109
+        },
+        {
+          "name": "HasFPowerSeriesOnBall.hasFPowerSeriesAt",
+          "line": 132
+        },
+        {
+          "name": "HasFPowerSeriesOnBall.analyticAt",
+          "line": 139
+        }
+      ],
+      "scope": "Banach power-series interface; actual coefficient series and norm/radius bound are new proof work.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_ELABORATED_TYPE"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Calculus/InverseFunctionTheorem/ContDiff.lean",
+      "source_headers": [
+        {
+          "name": "ContDiffAt.toOpenPartialHomeomorph",
+          "line": 31
+        },
+        {
+          "name": "ContDiffAt.localInverse",
+          "line": 55
+        },
+        {
+          "name": "ContDiffAt.to_localInverse",
+          "line": 66
+        }
+      ],
+      "scope": "Compatible local smooth inverses at each Sobolev level; projective-limit Bastiani proof separate.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_ELABORATED_TYPE"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/LocallyConvex/WithSeminorms.lean",
+      "source_headers": [
+        {
+          "name": "WithSeminorms",
+          "line": 284
+        },
+        {
+          "name": "WithSeminorms.hasBasis",
+          "line": 316
+        },
+        {
+          "name": "WithSeminorms.tendsto_nhds",
+          "line": 399
+        }
+      ],
+      "scope": "Seminorm topology and convergence; prove compatible countable completion and directional derivative continuity.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_ELABORATED_TYPE"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Calculus/VectorField.lean",
+      "source_headers": [
+        {
+          "name": "VectorField.lieBracket",
+          "line": 59
+        },
+        {
+          "name": "VectorField.lieBracket_swap",
+          "line": 91
+        },
+        {
+          "name": "VectorField.lieBracket_add_left",
+          "line": 175
+        },
+        {
+          "name": "ContDiff.lieBracket_vectorField",
+          "line": 290
+        },
+        {
+          "name": "VectorField.leibniz_identity_lieBracket",
+          "line": 460
+        }
+      ],
+      "scope": "Ambient smooth vector-field bracket; restriction to solenoidal real mean-zero core and Jacobi need explicit argument.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_ELABORATED_TYPE"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
+      "source_headers": [
+        {
+          "name": "HasOrthogonalProjection.ofCompleteSpace",
+          "line": 54
+        },
+        {
+          "name": "starProjection",
+          "line": 124
+        },
+        {
+          "name": "starProjection_inner_eq_zero",
+          "line": 157
+        },
+        {
+          "name": "eq_starProjection_of_mem_of_inner_eq_zero",
+          "line": 173
+        }
+      ],
+      "scope": "Actual closed-range Hilbert orthogonal projection.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_ELABORATED_TYPE"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "source_headers": [
+        {
+          "name": "ContinuousLinearMap.adjoint_inner_left",
+          "line": 123
+        },
+        {
+          "name": "ContinuousLinearMap.adjoint_comp",
+          "line": 138
+        },
+        {
+          "name": "ContinuousLinearMap.ker_adjoint_comp_self",
+          "line": 231
+        },
+        {
+          "name": "ContinuousLinearMap.norm_adjoint_comp_self",
+          "line": 283
+        }
+      ],
+      "scope": "Tangent Gram factorization and projector verification; no residual GP identity inferred.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_ELABORATED_TYPE"
+    }
+  ],
+  "prior_registers": [
+    "endpoints/M4_2_NATIVE_RESPONSE_B_TIER.json",
+    "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json",
+    "endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json (AB20–23, AB38–39)",
+    "endpoints/BRIDGE_INTERFACE_INDEX.json (M5.1–3/M6.1–3)"
+  ],
+  "limits": [
+    "No global admission, no Frechet analytic radius simultaneous at all Sobolev levels (only Bastiani smoothness), no Lie group integration or Hilbert Lie bracket extension.",
+    "No proof of AB63 or existence of an accessible boundary, no identification of data tangent Gram with residual GP or frozen safe-order metric.",
+    "Native formal interfaces and exact Lean statements pending. No new Lean/Lake/kernel execution, provider adoption, hash computation, evidence promotion or final certification."
+  ],
+  "new_verified_endpoints": 0
+}
