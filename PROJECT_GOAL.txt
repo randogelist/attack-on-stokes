@@ -1,0 +1,123 @@
+ATTACK-ON-STOKES | PROJECT GOAL
+Version: 1.0.0
+Goal name: GGH_REGULAR_REPRESENTATION
+Active bridge: GGH_REGULAR_REPRESENTATION_SURJ
+Branch: main
+Authorized by explicit user goal designation on 2026-12-01.
+Status: conditional B-Tier mathematical candidate; not Lean-verified.
+
+1. MACRO TARGET
+
+C_INF_SIGMA_0 -- GGH REPRESENTATION --> R_GGH -- pi --> REGULAR
+
+The readout pi is to be surjective onto the ordinary, unforced NSE
+regularity domain. It need not be injective. Different admissible
+representatives may have the same readout. The left arrow expresses
+the construction/admission of representatives; it is not an assertion
+that each bare smooth initial datum already has a global regular
+representative, nor a specified single-valued map on all smooth data.
+
+Preserve the distinction:
+ (R) Representation surjectivity: every already regular datum has a
+     certified GGH representative with that datum as its readout.
+ (A) Universal smooth admission: every smooth initial datum has a
+     certified representative with that same datum as readout.
+ (G) Globalization: the representative certifies all physical times,
+     through compatible finite-horizon representatives or an independently
+     established tail.
+The complete smooth-data global objective requires soundness plus (A,G).
+(R) alone does not establish (A) or global NSE regularity.
+
+2. MATHEMATICAL CANDIDATE
+
+For the initial periodic critical route, let n >= 3, nu,T > 0,
+Hc = dot H_sigma,0^(n/2-1)(T^n), and let X_T be the actual
+critical Stokes-graph trajectory Hilbert space. Its heat lift E and
+continuous symmetric bilinear Duhamel product Q satisfy the calibrated
+NSE equation F(u) = E a, where F(u) = u - Q(u,u).
+REGULAR_(nu,T) denotes the set of critical initial data with an ordinary
+NSE solution in this trajectory class through T, not merely a positive
+formal graph certificate.
+
+For a smooth solenoidal reference trajectory v, write b=trace(v), with
+b in C_INF_SIGMA_0. A bounded right inverse R_v for
+L_v h = h - Q(v,h) - Q(h,v), and the calibrated bound beta_v for
+P_v(h,k) = R_v Q(h,k), give
+
+ gamma_T(a;v) = 4 beta_v ||R_v (E a - F(v))||_X_T.
+ E_T(v) = {a in Hc : gamma_T(a;v) < 1}.
+
+Use all suitably calibrated witnesses v, R_v, P_v, beta_v, with smooth
+reference centers and the strict gauge. References need not themselves
+solve NSE exactly. A representative consists of the reference, its
+certifying data and a critical correction xi with b+xi in E_T(v).
+The readout is pi(w)=b+xi; critical corrections may be nonsmooth.
+Define R_GGH_(nu,T) as this lifted representative space.
+Prove soundness: pi(R_GGH_(nu,T)) subset REGULAR_(nu,T).
+Prove surjectivity: REGULAR_(nu,T) subset pi(R_GGH_(nu,T)).
+Equivalently pi(R_GGH_(nu,T)) = REGULAR_(nu,T).
+Then quotient by w ~ w' iff pi(w)=pi(w') gives a canonical bijection
+with REGULAR_(nu,T). No linear or topological equivalence is asserted
+without the necessary additional proof.
+
+For a regular trajectory u, a route to surjectivity is the actual
+critical graph calibration, bounded inverse R_u for its linearization,
+density of admissible smooth reference trajectories in X_T,
+and stability of this inverse under graph-norm approximation.
+The existing conditional fixed-point endpoints give soundness; the
+representation completeness and quotient endpoints are new.
+
+3. GLOBAL TARGET AND SCOPE
+
+REGULAR_nu denotes initial data with a compatible global ordinary
+unforced NSE trajectory in the chosen critical/strong solution class.
+Construct the global representative space using a compatible family
+through every finite horizon, or an independently certified regular
+prefix plus global tail; readout must remain the same initial datum.
+Do not identify a finite-horizon representation with a global proof.
+Periodic 3D QFB may be used only with a matching independently proved
+tail and overlap. No dimensional extrapolation is assumed.
+The periodic critical route is the initial construction scope, not a
+restriction of the existing all-dimensional native GGH supporting goal.
+Whole-space finite-energy calibration and low frequencies, and the
+two-dimensional adapter, remain separate native obligations.
+
+The global smooth-data objective is
+  for every a in C_INF_SIGMA_0,
+    there exists w in R_GGH_nu with pi(w)=a.
+Together with soundness this yields a in REGULAR_nu.
+This assertion is OPEN and is not equivalent to surjectivity onto the
+already regular domain alone.
+
+4. ENDPOINTS / NEXT BRIDGES
+
+ R01 GGH_REGULAR_REPRESENTATION_SOUND
+ R02 GGH_REGULAR_REPRESENTATION_SURJ
+ R03 GGH_REGULAR_REPRESENTATION_QUOTIENT
+ R04 GGH_SMOOTH_ADMISSION (OPEN)
+ R05 GGH_GLOBAL_REPRESENTATION (OPEN)
+ R06 GGH_REGULAR_GRAM_METRIC (supporting)
+ R07 GGH_REGULAR_REPRESENTATION_GP (supporting directional response floor)
+
+R01-R03 are the first separate conditional representation bridge package.
+For R02 prove the approximate-reference admission estimate, not just
+assume coverage. For R03 use equality of readout, not the kernel of
+a linear map. R04/R05 require distinct universal and global arguments.
+All new endpoint names are proposed; no new Lean declaration or proof
+receipt exists at goal-registration time.
+
+5. SUPPORTING INFRASTRUCTURE
+
+The frozen native safe-Sobolev GGH target and Candidate 1 theorem in
+GGH_ENDPOINT.txt and GGH.lean remain byte-for-byte unchanged.
+M01--M07 and the previously indexed endpoints remain unchanged.
+The 31-endpoint conditional work pass is preserved at exact source
+910c5063e4754b3b7eeb2ca7093cd9ad40fd6327, Netcup run 46600150224,
+artifact 15462264674; evidence/netcup/46600150224.json.
+It is supporting work-test evidence only, not a proof of R01--R07
+or of unconditional native GGH.
+
+Provider observed: b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555.
+No provider-pin adoption, production registration, new compilation,
+container retirement or evidence promotion is authorized by this
+goal record. Production final certification remains unavailable.

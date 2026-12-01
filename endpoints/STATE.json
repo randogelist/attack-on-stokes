@@ -3,8 +3,8 @@
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "root": "GGH",
-  "active_bridge": "GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE",
-  "source_stage": "B_TIER_CONDITIONAL_SPINE_NETCUP_WORK_PASS",
+  "active_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
+  "source_stage": "B_TIER_REPRESENTATION_GOAL_REGISTERED_SUPPORTING_SPINE_NETCUP_WORK_PASS",
   "main_edges": [
     "M01",
     "M02",
@@ -17,7 +17,7 @@
   "main_edge_count": 7,
   "prior_indices_preserved": true,
   "root_status": "OPEN",
-  "conditional_bridge_status": "NETCUP_WORK_PASS_CONDITIONAL_ONLY",
+  "conditional_bridge_status": "B_TIER_CONDITIONAL_DERIVATION_NOT_LEAN_VERIFIED",
   "provider": {
     "repository": "randogelist/workflows-paradise",
     "observed_main": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
@@ -44,7 +44,7 @@
     "verified_source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327"
   },
   "active_native_obligation": "O07",
-  "next_batch": "WB01",
+  "next_batch": "WR01_REPRESENTATION_SOUNDNESS_SURJECTIVITY_QUOTIENT",
   "metadata_only": false,
   "critical_admission": {
     "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
@@ -77,5 +77,31 @@
       "failure": "LEAN_INTERPRETER_MEMORY_LIMIT_IMPORT_MATHLIB",
       "resolution": "NARROW_IMPORT_POLICY_DEPLOYED"
     }
+  },
+  "project_goal": {
+    "name": "GGH_REGULAR_REPRESENTATION",
+    "record": "PROJECT_GOAL.txt",
+    "authorization": "Explicit user goal designation 2026-12-01",
+    "status": "B_TIER_CONDITIONAL_REPRESENTATION_TARGET",
+    "macro_map": "C_INF_SIGMA_0 -> GGH representative space -> REGULAR",
+    "readout": "pi(w)=reference_center+critical_correction",
+    "surjectivity": "REQUIRED",
+    "injectivity": "NOT_REQUIRED",
+    "first_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
+    "smooth_admission": "OPEN",
+    "globalization": "OPEN",
+    "finite_horizon_soundness": "B_TIER_WITH_EXISTING_ABSTRACT_WORK_PASS_SUPPORT",
+    "new_verified_endpoints": 0,
+    "supporting_root": "GGH",
+    "supporting_work_pass": {
+      "source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327",
+      "run_id": 46600150224,
+      "endpoints": 31
+    }
+  },
+  "supporting_bridge": {
+    "name": "GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE",
+    "status": "NETCUP_WORK_PASS_CONDITIONAL_ONLY",
+    "native_obligation": "O07"
   }
 }
