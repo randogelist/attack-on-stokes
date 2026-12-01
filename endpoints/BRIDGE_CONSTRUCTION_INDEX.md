@@ -138,3 +138,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Global perturbative admission and finite-prefix certificate — B-Tier
 
 [Reviewed mathematical derivation](GLOBAL_DEFECT_ADMISSION_B_TIER.md) · [Machine-readable supporting endpoint register](GLOBAL_DEFECT_ADMISSION_B_TIER.json). Seven additive indices M4.2b, M4.3b, M4.4e–i; 48 canonical targets, original CH01/modified-flow budget and all evidence preserved. No new Lean verification.
+
+## Constructive entrypoints and dimensional extension amendment
+
+[Constructive input tree and eight new edges](CONSTRUCTIVE_ENTRYPOINTS.md) · [Machine-readable register](CONSTRUCTIVE_ENTRYPOINTS.json). C1–C4 → D1–D4 → G1–G4; CE01–CE08 are additive, separately counted (four B-Tier derived, four open/partially open). Original 48 canonical targets and 23 supporting indices preserved; no evidence or project-goal change.

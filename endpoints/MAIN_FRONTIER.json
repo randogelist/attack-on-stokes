@@ -988,4 +988,85 @@
     "optional_construction_targets": 3,
     "terminal_conjectures_counted_as_construction_targets": false
   }
+,
+  "constructive_entrypoint_layer": {
+    "classification": "B_TIER_ADDITIVE_CONSTRUCTIVE_DEPENDENCY_AMENDMENT_NOT_PROOF",
+    "record": "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json",
+    "chapter": "endpoints/CONSTRUCTIVE_ENTRYPOINTS.md",
+    "entrypoints": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "dimensional_adapters": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "native_bridges": [
+      "G1",
+      "G2",
+      "G3",
+      "G4"
+    ],
+    "new_constructive_edges": [
+      {
+        "index": "CE01",
+        "name": "NSE_AB_R3_TO_T3_OBSTRUCTION_TRANSFER",
+        "status": "OPEN"
+      },
+      {
+        "index": "CE02",
+        "name": "NSE_AB_T3_TO_R3_OBSTRUCTION_TRANSFER",
+        "status": "OPEN"
+      },
+      {
+        "index": "CE03",
+        "name": "NSE_AB_DIMENSIONAL_TRANSFER_CONTRACTS",
+        "status": "OPEN_EXCEPT_SCOPED_D2_MATHEMATICAL_COVERAGE"
+      },
+      {
+        "index": "CE04",
+        "name": "GGH_PRIME_VALUATION_DIMENSIONAL_REALIZATION",
+        "status": "B_TIER_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "CE05",
+        "name": "GGH_DIMENSIONAL_QFB_TAIL_SCOPE_ADAPTER",
+        "status": "GENERAL_EXTENSION_OPEN_SCOPED_SURVIVAL_SUPPORT_DERIVED"
+      },
+      {
+        "index": "CE06",
+        "name": "GGH_COUNTABLE_ARITHMETIC_REFERENCE_DICTIONARY",
+        "status": "B_TIER_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "CE07",
+        "name": "GGH_COUNTABLE_GLOBAL_FINITE_ACTION_CERTIFICATE_EXHAUSTION",
+        "status": "B_TIER_DERIVED_NOT_FORMALIZED"
+      },
+      {
+        "index": "CE08",
+        "name": "GGH_COUNTABLE_FINITE_HORIZON_COVER_GLOBAL_INTERSECTION",
+        "status": "B_TIER_DERIVED_NOT_FORMALIZED"
+      }
+    ],
+    "counts": {
+      "canonical_construction_targets_preserved": 48,
+      "canonical_nonoptional": 45,
+      "canonical_optional": 3,
+      "previous_supporting_endpoints_preserved": 23,
+      "new_constructive_edges": 8,
+      "derived_new_edges": 4,
+      "open_or_partially_open_new_edges": 4,
+      "total_separately_tracked_canonical_and_new_constructive_edges": 56,
+      "source_entrypoints": 4,
+      "dimensional_adapter_nodes": 4,
+      "native_bridge_nodes": 4,
+      "new_verified_endpoints": 0
+    },
+    "scope": "Additive constructive input/extension/bridge layer. No canonical target reclassification or goal change; existing universal coverage problem remains open."
+  }
 }

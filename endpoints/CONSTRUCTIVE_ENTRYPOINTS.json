@@ -1,0 +1,399 @@
+{
+  "schema": "GGH_CONSTRUCTIVE_ENTRYPOINTS_V1",
+  "classification": "B_TIER_ADDITIVE_CONSTRUCTIVE_DEPENDENCY_AMENDMENT_NOT_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "base_commit": "0ae806fcc148674a0d9d2d6a9a6bb5524e5ed685",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "entrypoint_order": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "entrypoints": [
+    {
+      "id": "C1",
+      "name": "NSE_A_IFF_NSE_B",
+      "role": "Whole-space/periodic regularity proposition transfer, not transfer of particular trajectories.",
+      "scope": "Original R^3/T^3 contracts at ν>0.",
+      "status": "REDUCTION_SOURCE_RECOVERED_TRANSFER_OPEN",
+      "source": {
+        "module": "MethbokeAddon.NSEABReduction",
+        "declaration": "equivalence_iff_obstruction_transfer",
+        "candidate_file": "NSEABReduction.lean (Library)",
+        "candidate_dependency_base": {
+          "repository": "randogelist/Methboke",
+          "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+        },
+        "candidate_note": "Source explicitly states that this is a reduction to both obstruction-transfer directions. Exact published module revision and matching authorized receipt not established here.",
+        "statement": "(NSE_A ν ↔ NSE_B ν) ↔ (WholeSpaceObstruction ν ↔ PeriodicObstruction ν)"
+      },
+      "edges": [
+        "CE01",
+        "CE02"
+      ],
+      "limit": "No unconditional equivalence asserted; no use of forced singular seeds to transfer an unforced obstruction."
+    },
+    {
+      "id": "C2",
+      "name": "ARITHMETICAL_CINF_SIGMA_ZERO",
+      "role": "Exact arithmetic encoding and reconstruction of the native smooth datum space and signed interaction.",
+      "scope": "Original periodic three-dimensional representation; dimension-generic periodic derivation CE04.",
+      "status": "SOURCE_NAME_RECOVERED_EXACT_PIN_PENDING",
+      "source": {
+        "reported_declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
+        "source_note": "Name recovered from prior project discussion; exact repository/revision and source receipt not recovered. Library AHVRPNT_NSE_Character_Realization_B_Tier.md independently records the representation and signed reindexing at B-Tier. No audited Emperor endpoint claimed."
+      },
+      "edges": [
+        "CE04",
+        "CE06"
+      ],
+      "limit": "Unique prime valuation labeling is not a prime-distribution estimate or RH implication; Euclidean continuum is not bijectively represented by the same countable group."
+    },
+    {
+      "id": "C3",
+      "name": "QFB",
+      "role": "Independently justified matching smooth tail at a fixed datum cutoff.",
+      "scope": "Historical periodic three-dimensional energy-data contract.",
+      "status": "HISTORICAL_EXTERNAL_SOURCE_REUSE_CANDIDATE",
+      "source": {
+        "repository": "randogelist/Methlib",
+        "revision": "f70d495e952c952ccc87a390194dd1621643a233",
+        "path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+        "declaration": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
+        "evidence_pointer": "endpoints/BRIDGE_SOURCE_INDEX.json#Q_HIST_ROOT",
+        "contract": "Q_HIST_CONTRACT/Q_HIST_SEM; T_Q=||a||_2^4/(4π²ν^5) in the selected periodic convention."
+      },
+      "edges": [
+        "CE05"
+      ],
+      "limit": "An eventual smooth tail does not itself give a regular prefix; same physical trajectory and matching overlap required."
+    },
+    {
+      "id": "C4",
+      "name": "H12_SIGMA_ZERO_SMALL",
+      "role": "Small critical exact-datum seed, global finite-action source.",
+      "scope": "Original strict periodic 3D source ball.",
+      "status": "HISTORICAL_EXTERNAL_SOURCE_REUSE_CANDIDATE",
+      "source": {
+        "repository": "randogelist/Methboke",
+        "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+        "path": "Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+        "declaration": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+        "evidence_pointer": "endpoints/GGH_CHARACTERISATION.json",
+        "historical_run_id": 44848985720
+      },
+      "edges": [
+        "D4"
+      ],
+      "limit": "Preserve original C_NL strict radius. General dimensional constant D_d separately calibrated; no radius equivalence by assertion."
+    }
+  ],
+  "dimensional_order": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "dimensional_adapters": [
+    {
+      "id": "D1",
+      "name": "NSE_AB_DIMENSIONAL_EXTENSION",
+      "status": "OPEN",
+      "consumes": [
+        "C1",
+        "CE03"
+      ],
+      "scope": "Separate proposition-level domain transfer in every d≥2, with actual dimension/domain smooth-data and obstruction contracts. d=2 both sides mathematically covered by M4.3a, conditional on native realization.",
+      "limit": "3D equivalence, even if eventually proved, does not imply higher-dimensional equivalence."
+    },
+    {
+      "id": "D2",
+      "name": "ARITHMETICAL_CINF_SIGMA_DIMENSIONAL",
+      "status": "B_TIER_PERIODIC_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "consumes": [
+        "C2",
+        "CE04",
+        "M4.1",
+        "M4.2b"
+      ],
+      "scope": "Prime valuation arithmetic on T^d; independent continuous Fourier realization on R^d using actual weighted norms and constraints.",
+      "limit": "No countable prime-group encoding of all Euclidean frequencies."
+    },
+    {
+      "id": "D3",
+      "name": "QFB_DIMENSIONAL_EXTENSION",
+      "status": "GENERAL_TAIL_OPEN_PARTIAL_PREFIX_TO_TAIL_DERIVED",
+      "consumes": [
+        "C3",
+        "CE05",
+        "M4.4c",
+        "M4.4h"
+      ],
+      "scope": "A separately proved tail for each actual domain/dimension, with a matching prefix and overlap; previous d≤4 survival bounds are sufficient prefix-to-tail results, not an all-data QFB theorem.",
+      "limit": "All-horizon gluing is an independent alternative. Do not require D3 for every global construction."
+    },
+    {
+      "id": "D4",
+      "name": "CRITICAL_SMALL_DIMENSIONAL_EXTENSION",
+      "status": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "consumes": [
+        "C4",
+        "M4.2b",
+        "M4.3a",
+        "M4.3b",
+        "M3.1",
+        "M4.5",
+        "CH01"
+      ],
+      "scope": "s=d/2−1, H^s_sigma finite-energy critical data, mean zero periodic; D_d||a||_{dot H^s}<ν by actual homogeneous energy argument.",
+      "limit": "This is a new dimensional mathematical derivation, not an automatic import of H12. The CH01 original 3D constant remains distinct."
+    }
+  ],
+  "native_order": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "native_bridges": [
+    {
+      "id": "G1",
+      "name": "GGH_NATIVE_HILBERT_REALIZATION",
+      "existing": [
+        "M4.1",
+        "M4.2",
+        "M4.5",
+        "M3.1"
+      ],
+      "status": "NATIVE_FORMALIZATION_OPEN",
+      "role": "Actual Fourier/Stokes graph, causal response, smooth reference density and physical readout; already indexed, not duplicated."
+    },
+    {
+      "id": "G2",
+      "name": "GGH_ARITHMETICAL_REFERENCE_GENERATION",
+      "existing": [
+        "AB18",
+        "M4.4i"
+      ],
+      "new": [
+        "CE06"
+      ],
+      "status": "DICTIONARY_DERIVED_UNIVERSAL_SUCCESS_OPEN",
+      "role": "Construct actual reference paths from codes. Arithmetic representation alone does not guarantee their nonlinear defects are small."
+    },
+    {
+      "id": "G3",
+      "name": "GGH_CRITICAL_ADMISSION_CERTIFICATE",
+      "existing": [
+        "R01",
+        "R02",
+        "M4.3b",
+        "M4.4f",
+        "M4.4i",
+        "M5.2a"
+      ],
+      "new": [
+        "CE07"
+      ],
+      "status": "B_TIER_DERIVED_NATIVE_FORMALIZATION_OPEN",
+      "role": "Sound strict certificate and completeness on finite-action domain; no universal certificate existence yet."
+    },
+    {
+      "id": "G4",
+      "name": "GGH_GLOBALIZATION",
+      "existing": [
+        "M4.4",
+        "M3.2",
+        "DU03",
+        "AB14",
+        "AB15",
+        "AB19"
+      ],
+      "new": [
+        "CE08"
+      ],
+      "status": "CONDITIONAL_GLUE_DERIVED_UNIVERSAL_AVAILABILITY_OPEN",
+      "role": "Either cofinal finite-horizon exact hits or a regular prefix and independently matching tail. QFB is optional scoped provider."
+    }
+  ],
+  "new_constructive_edges": [
+    {
+      "id": "CE01",
+      "from": [
+        "C1"
+      ],
+      "to": "C1a",
+      "name": "NSE_AB_R3_TO_T3_OBSTRUCTION_TRANSFER",
+      "status": "OPEN",
+      "statement": "For ν>0 transfer a genuine WholeSpaceObstruction ν to a genuine PeriodicObstruction ν in the exact recovered original contracts. Must construct an actual finite-box periodic datum with finite maximal lifetime/nonextension, not merely approximations of regular prefixes.",
+      "dependencies": [
+        "C1 reduction",
+        "native restriction/trace/pressure contracts"
+      ],
+      "limit": "No finite-box approximation limit alone; no forced-to-unforced substitution."
+    },
+    {
+      "id": "CE02",
+      "from": [
+        "C1"
+      ],
+      "to": "C1b",
+      "name": "NSE_AB_T3_TO_R3_OBSTRUCTION_TRANSFER",
+      "status": "OPEN",
+      "statement": "For ν>0 transfer a genuine PeriodicObstruction ν to a genuine WholeSpaceObstruction ν in the exact original finite-energy whole-space contract.",
+      "dependencies": [
+        "C1 reduction",
+        "actual finite-energy localization and nonlinear error/nonextension transfer"
+      ],
+      "limit": "Constant repetition of a nonzero periodic field on R³ has infinite energy; local approximation does not transfer singularity automatically."
+    },
+    {
+      "id": "CE03",
+      "from": [
+        "C1",
+        "M3.1",
+        "M4.4"
+      ],
+      "to": "D1",
+      "name": "NSE_AB_DIMENSIONAL_TRANSFER_CONTRACTS",
+      "status": "OPEN_EXCEPT_SCOPED_D2_MATHEMATICAL_COVERAGE",
+      "statement": "Define genuine dimension-specific R^d and T^d unforced regularity and obstruction contracts and prove both obstruction-transfer implications in each d. d=3 reduces to CE01/CE02; d=2 has the independent M4.3a mathematical route. No deduction of d>3 from d=3 alone.",
+      "dependencies": [
+        "native M4.1/M3.1",
+        "CE01/CE02 as d=3 instances"
+      ],
+      "limit": "Proposition equivalence does not transport a specified datum or its graph witness."
+    },
+    {
+      "id": "CE04",
+      "from": [
+        "C2",
+        "M4.1"
+      ],
+      "to": "D2",
+      "name": "GGH_PRIME_VALUATION_DIMENSIONAL_REALIZATION",
+      "status": "B_TIER_DERIVED_NOT_FORMALIZED",
+      "statement": "For any d≥2, identify C∞_{σ,0}(T^d) topologically and real-linearly with rapidly valuation-decaying transverse Hermitian coefficients indexed by G_d=⟨p_1,…,p_d⟩⊂Q_+^×. Transport Sobolev norms, Stokes symbol and signed projected convolution exactly. Euclidean adapter retains continuous Fourier measure.",
+      "dependencies": [
+        "unique factorization",
+        "periodic Fourier synthesis/Parseval",
+        "AB30 (existing supporting prime-fibre realization)"
+      ],
+      "limit": "No arithmetic magnitude decay substitution for valuation decay, no AHVRPNT/RH closure transfer."
+    },
+    {
+      "id": "CE05",
+      "from": [
+        "C3",
+        "M4.4c",
+        "M4.4h"
+      ],
+      "to": "D3",
+      "name": "GGH_DIMENSIONAL_QFB_TAIL_SCOPE_ADAPTER",
+      "status": "GENERAL_EXTENSION_OPEN_SCOPED_SURVIVAL_SUPPORT_DERIVED",
+      "statement": "For each requested domain/dimension and datum class, provide an independently established ordinary regular tail with explicit cutoff and exact same-trajectory overlap; preserve original C3 scope. d≤4 survival-to-small-tail endpoints are available at B-Tier but require an actual regular prefix and do not by themselves give an eventual weak-solution QFB theorem.",
+      "dependencies": [
+        "C3 exact contract",
+        "M4.4 native gluing",
+        "M4.3b small seed",
+        "M4.4c/M4.4h scoped survival criteria"
+      ],
+      "limit": "No general high-dimensional cutoff from dimensional notation; all-horizon CE08 is an independent route."
+    },
+    {
+      "id": "CE06",
+      "from": [
+        "D2",
+        "M4.1",
+        "M4.5",
+        "M4.2b"
+      ],
+      "to": "G2",
+      "name": "GGH_COUNTABLE_ARITHMETIC_REFERENCE_DICTIONARY",
+      "status": "B_TIER_DERIVED_NOT_FORMALIZED",
+      "statement": "For fixed ν,d,domain and a positive rational horizon, construct a countable dense family of actual smooth Stokes reference paths in the simultaneous inhomogeneous graph and homogeneous trace/forcing norms relevant to the defect certificate. Periodic codes are finite prime-labeled rational complex transverse Hermitian arrays and rational polynomial forcing in time. Euclidean codes use rational-box step functions on bounded symmetric annuli away from zero, reality and transverse projections, and rational polynomial time forcing. Only the relevant mixed-norm subspace is asserted dense in these simultaneous norms.",
+      "dependencies": [
+        "CE04 periodic coordinates",
+        "WR05C native Stokes lift",
+        "M4.4i simultaneous approximation"
+      ],
+      "limit": "Countability is not finite rank of Euclidean frequency bands; codes do not prove an admission inequality."
+    },
+    {
+      "id": "CE07",
+      "from": [
+        "CE06",
+        "D4",
+        "M4.4i"
+      ],
+      "to": "G3",
+      "name": "GGH_COUNTABLE_GLOBAL_FINITE_ACTION_CERTIFICATE_EXHAUSTION",
+      "status": "B_TIER_DERIVED_NOT_FORMALIZED",
+      "statement": "For fixed context let A_fin be the finite-energy data class with global finite homogeneous critical action. It equals the union, over all positive rational prefix horizons and countable reference codes v, of strict homogeneous balls B(v(0),sqrt(r_v²)) intersected with H^s_sigma, omitting r_v²≤0. Here r_v²=(ν²/(16D²))exp(−216D⁴ν⁻³B_pre(v))−2ν⁻¹R_pre(v)²−D²ν⁻²||v(τ)||_{dot H^s}⁴, with B_pre the finite-prefix plus heat-tail action bound and R_pre the actual signed residual L² norm.",
+      "dependencies": [
+        "CE06",
+        "M4.4f",
+        "M4.4g",
+        "M4.4i"
+      ],
+      "limit": "Exact existential certificate exhaustion, not a decision procedure, no uniform positive radius, no equality to all global regular data in d≥5."
+    },
+    {
+      "id": "CE08",
+      "from": [
+        "CE06",
+        "M4.4f",
+        "M4.4",
+        "M3.2"
+      ],
+      "to": "G4",
+      "name": "GGH_COUNTABLE_FINITE_HORIZON_COVER_GLOBAL_INTERSECTION",
+      "status": "B_TIER_DERIVED_NOT_FORMALIZED",
+      "statement": "For each positive integer N, the native finite-horizon admitted domain D_N is exactly a countable union of strict homogeneous balls from CE06 references on [0,N] using the stopped defect energy budget without a heat tail. Global regularity equals the intersection of D_N over N by exact restriction uniqueness, so it is a relative G_delta in finite-energy homogeneous critical topology. Universal smooth coverage is equivalent to every smooth datum belonging to some certified ball for every N. This characterization does not require finite total action in d≥5.",
+      "dependencies": [
+        "CE06",
+        "M4.4f finite-horizon stopped estimate",
+        "M3.1",
+        "M3.2"
+      ],
+      "limit": "Does not establish existence of a successful code at every datum/horizon; does not prove global domain open in d≥5; no assumed QFB."
+    }
+  ],
+  "counts": {
+    "canonical_construction_targets_preserved": 48,
+    "canonical_nonoptional": 45,
+    "canonical_optional": 3,
+    "previous_supporting_endpoints_preserved": 23,
+    "new_constructive_edges": 8,
+    "derived_new_edges": 4,
+    "open_or_partially_open_new_edges": 4,
+    "total_separately_tracked_canonical_and_new_constructive_edges": 56,
+    "source_entrypoints": 4,
+    "dimensional_adapter_nodes": 4,
+    "native_bridge_nodes": 4,
+    "new_verified_endpoints": 0
+  },
+  "dependency_policy": "C1 and C3 are principal user-designated input providers; their open extensions are not necessary hypotheses for the already regular representation theorem M1–M6, nor for the alternative all-horizon CE08 route. C4 seed and the native construction can be developed independently of C1 and C3. Reuse and duplicate source occurrences permitted. Do not turn the conceptual layer order into an artificial conjunction.",
+  "terminal_open": {
+    "name": "GGH_ARITHMETICAL_REFERENCE_GENERATION_UNIVERSAL",
+    "existing_open_references": [
+      "R04",
+      "M7 GGH_C",
+      "AB18",
+      "AB11",
+      "AB63"
+    ],
+    "statement": "For every smooth datum and every required native context/horizon N, exhibit a CE06 reference code with strict finite-horizon defect budget (CE08). Alternative finite-action certificates CE07 suffice for global admission but are not proved necessary for all global trajectories in d≥5.",
+    "status": "OPEN_UNIVERSAL_CERTIFICATE_EXISTENCE",
+    "limit": "A countable dictionary, exhaustive certification of already regular data, or enumeration of all codes does not prove a successful code for every datum."
+  },
+  "source_bound_evidence": "Historical 44 designated work audits and 26 module-compile-only additions retained at bf74ecb0636edbbbac47e8626a85629649b7c3ab, run 46620944769; external QFB and SmallH12 records remain scoped and not adopted. No fresh native type/axiom verification.",
+  "active_native_batch_unchanged": "WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE",
+  "limits": [
+    "No macro goal, canonical M/AB/R/E indices, theorem statement, or evidence status altered.",
+    "Exact C1 candidate source recovered in Library, exact committed source and authorized receipt not established. C2 exact source pin and receipt unresolved. No new dependency adoption.",
+    "No Lean/Lake/kernel run, hash calculation, final certification or production registration. No universal coverage or actual obstruction claim."
+  ]
+}

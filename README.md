@@ -344,6 +344,14 @@ Under the stated sharpness, monotonicity and supercritical connectivity hypothes
 
 ---
 
+## Constructive input tree
+
+The four principal constructive inputs are **NSE_A ↔ NSE_B**, **arithmetical C∞_σ,0**, **QFB**, and **H12 small critical data**. Their dimensional adapters and native GGH bridges are indexed separately. The new CE01–CE08 edges include a countable arithmetic reference dictionary and strict defect-certificate exhaustion. Universal certificate existence and the missing domain/tail transfers remain open.
+
+[Constructive dependency tree and edge register →](endpoints/CONSTRUCTIVE_ENTRYPOINTS.md)
+
+---
+
 ## Formalization status
 
 | Recorded Netcup work pass | Compiled modules | Designated axiom audits | Additional compiled declarations |
@@ -356,7 +364,7 @@ Evidence is bound to the exact historical source [bf74ecb…](https://github.com
 
 **Principal open coverage estimate:** AB63 — GGH_PRIME_OSGOOD_CONDITION (M7).
 
-The native construction order differs from the public presentation: M4 → M3 → M1 → M2 → M5 → M6. CH01 is an additional required scoped characterisation endpoint, scheduled after its periodic critical adapters. The construction register now has 48 targets (45 nonoptional, 3 optional), including the original 47 subbridges.
+The native construction order differs from the public presentation: M4 → M3 → M1 → M2 → M5 → M6. CH01 is an additional required scoped characterisation endpoint, scheduled after its periodic critical adapters. The construction register now has 48 targets (45 nonoptional, 3 optional), including the original 47 subbridges. The separate constructive layer adds eight edge indices CE01–CE08 (four B-Tier derived, four open/partially open); these do not renumber the canonical targets.
 
 [Full construction order, work-pass history and source index →](docs/FORMALIZATION.md)
 
@@ -369,6 +377,7 @@ The native construction order differs from the public presentation: M4 → M3 �
 | [endpoints/FORCED_FRONTIER.txt](endpoints/FORCED_FRONTIER.txt) | Canonical forced and optional register |
 | [endpoints/STATE.json](endpoints/STATE.json) | Source-bound state and active obligations |
 | [endpoints/GGH_CHARACTERISATION.json](endpoints/GGH_CHARACTERISATION.json) | CH01: small critical exact-readout inclusion |
+| [endpoints/CONSTRUCTIVE_ENTRYPOINTS.json](endpoints/CONSTRUCTIVE_ENTRYPOINTS.json) | Constructive inputs, dimensional adapters and CE01–CE08 |
 | [GGH.lean](GGH.lean) · [GGH_ENDPOINT.txt](GGH_ENDPOINT.txt) | Frozen native root and conditional Candidate 1 |
 | [Spine/](Spine/) | Lean implementation and supporting conditional proofs |
 | [evidence/](evidence/) · [Netcup setup](ci/netcup/README.md) | Retained evidence and authorized work-test infrastructure |
