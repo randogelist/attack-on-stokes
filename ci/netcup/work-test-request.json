@@ -1,8 +1,8 @@
 {
   "schema": "ggh-work-test-dispatch-v1",
-  "purpose": "Baseline 23-endpoint conditional spine audit on authorized Netcup",
+  "purpose": "Repeat baseline audit with failure-receipt preservation (no source changes)",
   "mode": "audit",
-  "previous_source_commit": "f8b82a74f64928f7950708ed53a18e5270c8c1da",
+  "previous_source_commit": "69645c0cb45b5241d6bad85a22fbd9e896272a1a",
   "classification": "WORK_TEST_ONLY",
   "production": false,
   "retire_container": false

@@ -19,7 +19,7 @@ def call(msg):
     s, f = connect(msg)
     with s, f:
         r = json.loads(f.readline(8 * 1024 * 1024))
-        if "error" in r:
+        if "error" in r and "status" not in r:
             raise RuntimeError(r["error"])
         return r
 

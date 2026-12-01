@@ -46,6 +46,44 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ggh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           cd "$RUNNER_TEMP/ggh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           /usr/bin/python3 -I /opt/ggh-warmbase/relay.py --mode "$REQUEST_MODE"
+      - name: Retain worker failure receipt (read-only)
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ggh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          /usr/bin/python3 -I - <<'PY'
+          import json, os, pathlib, socket
+          request_id = os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+          with socket.socket(socket.AF_UNIX) as s:
+              s.settimeout(30)
+              s.connect("/run/ggh-warmbase/worker.sock")
+              s.sendall(json.dumps({"op":"status","id":request_id}).encode() + b"\n")
+              with s.makefile("rb") as f:
+                  raw=f.readline(8*1024*1024)
+          result=json.loads(raw)
+          req=result.get("request", {})
+          if req.get("id") != request_id or req.get("commit") != os.environ["GITHUB_SHA"]:
+              raise SystemExit("FAILURE_RECEIPT_BINDING_MISMATCH")
+          out=pathlib.Path("ci-results")
+          out.mkdir(exist_ok=True)
+          (out/"receipt.json").write_text(json.dumps(result,indent=2)+"\n")
+          # Avoid executing workflow commands in compiler-controlled diagnostics.
+          import uuid
+          stop=uuid.uuid4().hex
+          print("::stop-commands::"+stop,flush=True)
+          try:
+              print("GGH_FAILURE_RECEIPT_STATUS="+str(result.get("status")))
+              for stage in result.get("stages", []):
+                  print("MODULE="+str(stage.get("module"))+" STATUS="+str(stage.get("status")))
+                  for line in stage.get("last_lines", []):
+                      print(str(line)[:4000])
+              for line in result.get("audit_tail", []):
+                  print(str(line)[:4000])
+              print("GGH_FAILURE="+str(result.get("error","")))
+          finally:
+              print("::"+stop+"::",flush=True)
+          PY
       - name: Upload matching work-test receipt and verified transport bytes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
