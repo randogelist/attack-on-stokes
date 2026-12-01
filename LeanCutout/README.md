@@ -428,6 +428,28 @@ Added exact source at revision `ae2d1401c94fa8d4c3c2d178d8a2965df0010718`:
 
 All three full source texts matched the exact source-stage commit on readback. The eight direct Mathlib modules imported by XiCore were located at the retained Mathlib pin. The prior 310-file and 259-closed counts describe batch 28; the current totals are **313 copied files, 263 statically closed and 50 pending**. Resolved indexed source identities remain 117/117; two source-recovery records remain open. No new Lean verification, proof promotion, or build integration.
 
+## AHVRPNT internal dependency-root assembly — batch 30
+
+**`!=!` — 16/16 reachable internal AHVRPNT project modules are present. Full static import closure remains open.**
+
+Exact source revision: `03d04eadf1a3f54943ee2020a54492f552deaab7`. Added 13 modules:
+
+- [`AHVRPrimeContinuation`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean) — external AHVR import dependency pending
+- [`AHVRPrimeGrowth`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGrowth.lean) — statically closed relative to pinned Mathlib
+- [`AHVRPrimeReconstruction`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeReconstruction.lean) — external AHVR import dependency pending
+- [`AHVRPrimeTaylor`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTaylor.lean) — external AHVR import dependency pending
+- [`AHVRPrimeTail`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean) — statically closed relative to pinned Mathlib
+- [`AHVRPrimeResponse`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean) — external AHVR import dependency pending
+- [`AHVRPrimeRate`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean) — statically closed relative to pinned Mathlib
+- [`AHVRPrimeGerm`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean) — external AHVR import dependency pending
+- [`AHVRPrimeMellin`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean) — external AHVR import dependency pending
+- [`AHVRPrimeEuler`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean) — external AHVR import dependency pending
+- [`AHVRPrimeIdentification`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean) — external AHVR import dependency pending
+- [`AHVRPrimeSpectral`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean) — statically closed relative to pinned Mathlib
+- [`AHVRPrimeZeros`](AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean) — external AHVR import dependency pending
+
+The three direct external imports `AHVRAssembly`, `AHVRBuild`, `AHVRCharacter` come from the separate path dependency `../../ahvr-4330-v1/project` declared by the pinned AHVRPNT `project/lakefile.toml` and `project/lake-manifest.json`. Its exact Git revision was not recovered. Upstream `manifest.json` lists base-file digests, not a Git pin; no hashing was performed. Four of the 16 modules are statically closed relative to the retained Mathlib pin. All 13 new files matched their full pinned source text on readback; all 14 distinct new direct Mathlib import paths were located. Current overall totals: **326 copied files, 267 statically closed, 59 pending**. Resolved indexed source identities remain 117/117; two source-recovery records remain open. No new Lean verification, proof promotion, or build integration.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

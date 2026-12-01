@@ -19784,7 +19784,10 @@
         {
           "module": "AHVRCharacter",
           "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7"
+          "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+          "external_package": "AHVR",
+          "external_path": "../../ahvr-4330-v1/project",
+          "exact_external_git_revision": null
         },
         {
           "module": "Mathlib.Analysis.SpecialFunctions.Gamma.Digamma",
@@ -19856,15 +19859,11 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "cutout_signal": "!=!",
-      "direct_missing_non_mathlib_imports": [
-        "AHVRPrimeReconstruction",
-        "AHVRPrimeContinuation",
-        "AHVRPrimeGrowth"
-      ],
+      "direct_missing_non_mathlib_imports": [],
       "transitive_missing_non_mathlib_imports": [
-        "AHVRPrimeContinuation",
-        "AHVRPrimeGrowth",
-        "AHVRPrimeReconstruction"
+        "AHVRAssembly",
+        "AHVRBuild",
+        "AHVRCharacter"
       ],
       "import_status": "PENDING_NON_MATHLIB_IMPORTS",
       "active_reference": {
@@ -19879,18 +19878,42 @@
       "import_resolution": [
         {
           "module": "AHVRPrimeReconstruction",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeReconstruction.lean",
+            "module": "AHVRPrimeReconstruction",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "AHVRPrimeContinuation",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
+            "module": "AHVRPrimeContinuation",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "AHVRPrimeGrowth",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGrowth.lean",
+            "module": "AHVRPrimeGrowth",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
       ]
     },
@@ -19916,11 +19939,11 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "cutout_signal": "!=!",
-      "direct_missing_non_mathlib_imports": [
-        "AHVRPrimeTaylor"
-      ],
+      "direct_missing_non_mathlib_imports": [],
       "transitive_missing_non_mathlib_imports": [
-        "AHVRPrimeTaylor"
+        "AHVRAssembly",
+        "AHVRBuild",
+        "AHVRCharacter"
       ],
       "import_status": "PENDING_NON_MATHLIB_IMPORTS",
       "active_reference": {
@@ -19935,8 +19958,16 @@
       "import_resolution": [
         {
           "module": "AHVRPrimeTaylor",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTaylor.lean",
+            "module": "AHVRPrimeTaylor",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "Mathlib.NumberTheory.LSeries.Deriv",
@@ -20672,22 +20703,885 @@
           "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
         }
       ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeContinuation.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
+      "module": "AHVRPrimeContinuation",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRPrimeMellin",
+        "AHVRPrimeEuler",
+        "AHVRPrimeGrowth",
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.Analysis.Complex.Convex"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "AHVRAssembly",
+        "AHVRCharacter"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
+        "module": "AHVRPrimeContinuation",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRPrimeMellin",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean",
+            "module": "AHVRPrimeMellin",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AHVRPrimeEuler",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
+            "module": "AHVRPrimeEuler",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AHVRPrimeGrowth",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGrowth.lean",
+            "module": "AHVRPrimeGrowth",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.MellinTransform",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Convex",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeGrowth.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGrowth.lean",
+      "module": "AHVRPrimeGrowth",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRPrimeTail"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGrowth.lean",
+        "module": "AHVRPrimeGrowth",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRPrimeTail",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean",
+            "module": "AHVRPrimeTail",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeReconstruction.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeReconstruction.lean",
+      "module": "AHVRPrimeReconstruction",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRPrimeResponse",
+        "AHVRPrimeRate",
+        "Mathlib.MeasureTheory.Integral.CompactlySupported"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "AHVRAssembly",
+        "AHVRBuild",
+        "AHVRCharacter"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeReconstruction.lean",
+        "module": "AHVRPrimeReconstruction",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRPrimeResponse",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean",
+            "module": "AHVRPrimeResponse",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AHVRPrimeRate",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean",
+            "module": "AHVRPrimeRate",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Integral.CompactlySupported",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeTaylor.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTaylor.lean",
+      "module": "AHVRPrimeTaylor",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRPrimeGerm",
+        "Mathlib.Analysis.Complex.TaylorSeries",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "AHVRAssembly",
+        "AHVRBuild",
+        "AHVRCharacter"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTaylor.lean",
+        "module": "AHVRPrimeTaylor",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRPrimeGerm",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
+            "module": "AHVRPrimeGerm",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.TaylorSeries",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeTail.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean",
+      "module": "AHVRPrimeTail",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRPrimeRate"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean",
+        "module": "AHVRPrimeTail",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRPrimeRate",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean",
+            "module": "AHVRPrimeRate",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeResponse.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean",
+      "module": "AHVRPrimeResponse",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRPrimeArithmetic",
+        "AHVRPrimeIdentification",
+        "AHVRPrimeSpectral"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "AHVRAssembly",
+        "AHVRBuild",
+        "AHVRCharacter"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean",
+        "module": "AHVRPrimeResponse",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRPrimeArithmetic",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+            "module": "AHVRPrimeArithmetic",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AHVRPrimeIdentification",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+            "module": "AHVRPrimeIdentification",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AHVRPrimeSpectral",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean",
+            "module": "AHVRPrimeSpectral",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeRate.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean",
+      "module": "AHVRPrimeRate",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean",
+        "module": "AHVRPrimeRate",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeGerm.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
+      "module": "AHVRPrimeGerm",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRPrimeResponse",
+        "AHVRPrimeEuler",
+        "Mathlib.Analysis.Complex.Convex"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "AHVRAssembly",
+        "AHVRBuild",
+        "AHVRCharacter"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
+        "module": "AHVRPrimeGerm",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRPrimeResponse",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean",
+            "module": "AHVRPrimeResponse",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AHVRPrimeEuler",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
+            "module": "AHVRPrimeEuler",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Complex.Convex",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeMellin.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean",
+      "module": "AHVRPrimeMellin",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRPrimeArithmetic",
+        "AHVRPrimeRate"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [
+        "AHVRCharacter"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean",
+        "module": "AHVRPrimeMellin",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRPrimeArithmetic",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+            "module": "AHVRPrimeArithmetic",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AHVRPrimeRate",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean",
+            "module": "AHVRPrimeRate",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeEuler.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
+      "module": "AHVRPrimeEuler",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRPrimeArithmetic",
+        "AHVRAssembly"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "AHVRAssembly"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "AHVRAssembly",
+        "AHVRCharacter"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
+        "module": "AHVRPrimeEuler",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRPrimeArithmetic",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+            "module": "AHVRPrimeArithmetic",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "AHVRAssembly",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+          "external_package": "AHVR",
+          "external_path": "../../ahvr-4330-v1/project",
+          "exact_external_git_revision": null
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeIdentification.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+      "module": "AHVRPrimeIdentification",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRBuild",
+        "AHVRPrimeZeros",
+        "Mathlib.Analysis.Normed.Group.Tannery",
+        "Mathlib.Analysis.Normed.Group.Bounded"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "AHVRBuild"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "AHVRAssembly",
+        "AHVRBuild"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+        "module": "AHVRPrimeIdentification",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRBuild",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+          "external_package": "AHVR",
+          "external_path": "../../ahvr-4330-v1/project",
+          "exact_external_git_revision": null
+        },
+        {
+          "module": "AHVRPrimeZeros",
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+            "module": "AHVRPrimeZeros",
+            "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+            "verification": "NOT_RUN"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Normed.Group.Tannery",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Normed.Group.Bounded",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeSpectral.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean",
+      "module": "AHVRPrimeSpectral",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+        "Mathlib.Analysis.Normed.Group.Tannery",
+        "Mathlib.Analysis.Normed.Group.Bounded",
+        "Mathlib.MeasureTheory.Integral.CompactlySupported",
+        "Mathlib.Tactic"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean",
+        "module": "AHVRPrimeSpectral",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Normed.Group.Tannery",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Analysis.Normed.Group.Bounded",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Integral.CompactlySupported",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Tactic",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
+    },
+    {
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeZeros.lean",
+      "local_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+      "module": "AHVRPrimeZeros",
+      "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+      "equal_source_aliases": [],
+      "imports": [
+        "AHVRAssembly",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Topology.ContinuousMap.CompactlySupported"
+      ],
+      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
+      "verification": "NOT_RUN",
+      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "batch": 30,
+      "readback": {
+        "status": "EXACT_RETRIEVED_TEXT_MATCH",
+        "consumer_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+        "comparison": "Full retrieved source text equality; no hash computation."
+      },
+      "cutout_signal": "!=!",
+      "direct_missing_non_mathlib_imports": [
+        "AHVRAssembly"
+      ],
+      "transitive_missing_non_mathlib_imports": [
+        "AHVRAssembly"
+      ],
+      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+        "module": "AHVRPrimeZeros",
+        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "verification": "NOT_RUN"
+      },
+      "import_resolution": [
+        {
+          "module": "AHVRAssembly",
+          "state": "PENDING_NON_MATHLIB_IMPORT",
+          "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+          "external_package": "AHVR",
+          "external_path": "../../ahvr-4330-v1/project",
+          "exact_external_git_revision": null
+        },
+        {
+          "module": "Mathlib.Analysis.Analytic.Order",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        },
+        {
+          "module": "Mathlib.Topology.ContinuousMap.CompactlySupported",
+          "state": "PINNED_MATHLIB_EXTERNAL",
+          "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+        }
+      ]
     }
   ],
   "summary": {
-    "source_files": 313,
+    "source_files": 326,
     "historical_t3_source_modules_extracted": 30,
     "historical_t3_source_module_family_total": 30,
     "source_text_equal_aliases": 2,
-    "static_closed_relative_to_mathlib": 263,
-    "pending_dependency_closure": 50,
+    "static_closed_relative_to_mathlib": 267,
+    "pending_dependency_closure": 59,
     "new_lean_verified": 0,
-    "readback_equal_files": 313,
+    "readback_equal_files": 326,
     "redirected_json_records": 520,
     "redirected_markdown_links": 646,
     "additional_t3_support_modules_extracted": 223,
     "root_current_missing_import_frontier_count": 0,
-    "native_direct_import_links": 559,
+    "native_direct_import_links": 580,
     "root_inventory_modules": 248,
     "root_inventory_extracted": 248,
     "root_inventory_remaining": 0,
@@ -21511,6 +22405,63 @@
         "Mathlib.Tactic.Linarith"
       ],
       "new_lean_verified": 0
+    },
+    {
+      "batch": 30,
+      "label": "AHVRPNT internal dependency-root assembly",
+      "source_revisions": [
+        "03d04eadf1a3f54943ee2020a54492f552deaab7"
+      ],
+      "source_file_count": 13,
+      "scope": "All 16 reachable internal modules for three indexed roots now present. Three direct external AHVR imports remain unresolved; four of 16 modules statically closed relative to Mathlib. No cross-revision equivalence, build integration or proof promotion.",
+      "extraction_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+      "readback_commit": "b49ad43fadc3f06c41d0dbdf1f08d039d6b63d94",
+      "cutout_signal": "!=!",
+      "revision_import_frontiers": [
+        {
+          "repository": "randogelist/AHVRPNT",
+          "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+          "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
+          "scope": "Complete reachable internal project-module graph for the three indexed roots at exact revision; external path dependency AHVR is not pinned to a recovered Git commit.",
+          "extracted_modules": 16,
+          "static_closed_modules": 4,
+          "missing_direct_non_mathlib_imports": [
+            "AHVRAssembly",
+            "AHVRBuild",
+            "AHVRCharacter"
+          ],
+          "internal_reachable_modules": 16,
+          "internal_missing_modules": 0,
+          "external_dependency": {
+            "name": "AHVR",
+            "lake_path": "../../ahvr-4330-v1/project",
+            "exact_git_revision": null,
+            "direct_imports": [
+              "AHVRAssembly",
+              "AHVRBuild",
+              "AHVRCharacter"
+            ],
+            "provenance": "project/lakefile.toml and project/lake-manifest.json at pinned AHVRPNT revision; manifest.json records baseFiles digests, not an exact base repository commit. No hash computation performed."
+          }
+        }
+      ],
+      "pinned_mathlib_direct_module_paths_located": [
+        "Mathlib",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+        "Mathlib.Analysis.Complex.Convex",
+        "Mathlib.Analysis.Complex.TaylorSeries",
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.Analysis.Normed.Group.Bounded",
+        "Mathlib.Analysis.Normed.Group.Tannery",
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.MeasureTheory.Integral.CompactlySupported",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+        "Mathlib.Tactic",
+        "Mathlib.Topology.ContinuousMap.CompactlySupported"
+      ],
+      "new_lean_verified": 0
     }
   ],
   "limits": [
@@ -21973,16 +22924,27 @@
       "repository": "randogelist/AHVRPNT",
       "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
       "source_root": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src",
-      "scope": "Indexed source slice at exact revision; not a full upstream dependency inventory. No cross-revision import equivalence assumed.",
-      "extracted_modules": 3,
-      "static_closed_modules": 0,
+      "scope": "Complete reachable internal project-module graph for the three indexed roots at exact revision; external path dependency AHVR is not pinned to a recovered Git commit.",
+      "extracted_modules": 16,
+      "static_closed_modules": 4,
       "missing_direct_non_mathlib_imports": [
-        "AHVRCharacter",
-        "AHVRPrimeContinuation",
-        "AHVRPrimeGrowth",
-        "AHVRPrimeReconstruction",
-        "AHVRPrimeTaylor"
-      ]
+        "AHVRAssembly",
+        "AHVRBuild",
+        "AHVRCharacter"
+      ],
+      "internal_reachable_modules": 16,
+      "internal_missing_modules": 0,
+      "external_dependency": {
+        "name": "AHVR",
+        "lake_path": "../../ahvr-4330-v1/project",
+        "exact_git_revision": null,
+        "direct_imports": [
+          "AHVRAssembly",
+          "AHVRBuild",
+          "AHVRCharacter"
+        ],
+        "provenance": "project/lakefile.toml and project/lake-manifest.json at pinned AHVRPNT revision; manifest.json records baseFiles digests, not an exact base repository commit. No hash computation performed."
+      }
     },
     {
       "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
