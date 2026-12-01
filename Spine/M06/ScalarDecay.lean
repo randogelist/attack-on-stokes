@@ -169,7 +169,7 @@ theorem gghStokesMode_energy (nu l y dy f : ℝ)
     2*y*dy+nu*(1+l)*y^2 =
         (2*y*dy+nu*(l-1)*y^2)+2*nu*y^2 := by ring
     _ ≤ nu⁻¹*(1+l)⁻¹*f^2+2*nu*y^2 :=
-      add_le_add_right hdiv _
+      add_le_add hdiv le_rfl
     _ = _ := by ring
 
 /-- Finite Fourier/Sobolev energy, using weights w_i=(1+l_i)^s. -/
@@ -196,7 +196,8 @@ theorem GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL {ι : Type*}
   refine ⟨d, ?_, ?_⟩
   · unfold gghSpectralEnergy
     exact HasDerivAt.fun_sum (fun i hi => by
-      convert ((hy i hi).pow 2).const_mul (w i) using 1 <;> ring)
+      convert ((hy i hi).mul (hy i hi)).const_mul (w i) using 1 <;>
+        simp only [pow_two] <;> ring)
   · have hs : (∑ i ∈ I, w i*(2*y i t*dy i t+nu*(1+l i)*(y i t)^2)) ≤
         ∑ i ∈ I, w i*(2*nu*(y i t)^2+nu⁻¹*(1+l i)⁻¹*(f i t)^2) := by
       apply Finset.sum_le_sum
