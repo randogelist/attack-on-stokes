@@ -4,7 +4,7 @@
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "forced_index": "M9",
   "name": "FDSN_NATIVE_GAUGE_EXTENSION",
-  "consumer_base_commit": "b680e8352f2bf5e5731b451f771b388ac2369583",
+  "consumer_base_commit": "1935c641d16f9a8d0fd4f927e319fe7b9b239671",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
   "source": {
@@ -12,7 +12,6 @@
     "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
     "source_root": "LeanCutout/MethbokeFull/Material",
     "storage": "EXACT_PINNED_GIT_SUBMODULE_AND_DIRECT_COPIES",
-    "submodule": "LeanCutout/MethbokeFull",
     "verification": "NOT_RUN"
   },
   "gauge_action": {
@@ -22,81 +21,16 @@
     "lean_definition": "MethbokeAddon.FDSN.residualForce",
     "meaning": "Exact pressure-fixed forced-NSE graph action; it changes the force and is not a symmetry of fixed-force NSE."
   },
-  "endpoint_order": [
-    "FG01",
-    "FG02",
-    "FG03",
-    "FG04",
-    "FG05",
-    "FG06",
-    "FG07",
-    "FG08"
-  ],
+  "endpoint_order": ["FG01", "FG02", "FG03", "FG04", "FG05", "FG06", "FG07", "FG08"],
   "endpoints": [
-    {
-      "id": "FG01",
-      "name": "FDSN_NATIVE_GAUGE_POINT",
-      "declaration": "MethbokeAddon.FDSN.native_residual_momentum_at",
-      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
-      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
-      "role": "Exact pointwise momentum equation for U+h with residualForce."
-    },
-    {
-      "id": "FG02",
-      "name": "FDSN_NATIVE_GAUGE_SLAB",
-      "declaration": "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab",
-      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
-      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
-      "role": "Exact equation on a smooth open time slab."
-    },
-    {
-      "id": "FG03",
-      "name": "FDSN_NATIVE_GAUGE_DIVERGENCE",
-      "declaration": "MethbokeAddon.FDSN.native_divergence_add_zero",
-      "path": "Material/MethbokeAddon/FDSN/ResidualForce.lean",
-      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
-      "role": "Solenoidal corrections preserve incompressibility."
-    },
-    {
-      "id": "FG04",
-      "name": "FDSN_NATIVE_GAUGE_LOCALITY",
-      "declaration": "MethbokeAddon.FDSN.tsupport_residualForce_sub_subset",
-      "path": "Material/MethbokeAddon/FDSN/ResidualLocality.lean",
-      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
-      "role": "The force correction has no larger temporal support than h."
-    },
-    {
-      "id": "FG05",
-      "name": "FDSN_NATIVE_GAUGE_ADMISSION",
-      "declaration": "MethbokeAddon.FDSN.admissiblePeriodicForce_residual",
-      "path": "Material/MethbokeAddon/FDSN/ResidualAdmission.lean",
-      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
-      "role": "Compact preterminal smooth corrections yield an admissible periodic force."
-    },
-    {
-      "id": "FG06",
-      "name": "FDSN_NATIVE_GAUGE_JOINT_SMOOTH",
-      "declaration": "MethbokeAddon.FDSN.residualForce_joint_contDiff_of_common_timeSupport",
-      "path": "Material/MethbokeAddon/FDSN/JointResidual.lean",
-      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
-      "role": "Joint parameter-time-space smoothness for a common compact support."
-    },
-    {
-      "id": "FG07",
-      "name": "FDSN_NATIVE_LOCALIZED_EXACT_REALIZATION",
-      "declaration": "MethbokeAddon.FDSN.localizedPair_exactRealization",
-      "path": "Material/MethbokeAddon/FDSN/FamilyRealization.lean",
-      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
-      "role": "Same initial datum and pressure, compact corrections, exact forced realization, preserved terminal blowup."
-    },
-    {
-      "id": "FG08",
-      "name": "FDSN_NATIVE_SEED_TO_FAMILY",
-      "declaration": "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
-      "path": "Material/MethbokeAddon/FDSN/Main.lean",
-      "status": "DIRECT_SOURCE_AVAILABLE_NOT_AUDITED",
-      "role": "Every admitted periodic seed yields the canonical FDSN family."
-    }
+    {"id":"FG01","name":"FDSN_NATIVE_GAUGE_POINT","declaration":"MethbokeAddon.FDSN.native_residual_momentum_at","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
+    {"id":"FG02","name":"FDSN_NATIVE_GAUGE_SLAB","declaration":"MethbokeAddon.FDSN.native_residual_momentum_on_open_slab","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
+    {"id":"FG03","name":"FDSN_NATIVE_GAUGE_DIVERGENCE","declaration":"MethbokeAddon.FDSN.native_divergence_add_zero","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
+    {"id":"FG04","name":"FDSN_NATIVE_GAUGE_LOCALITY","declaration":"MethbokeAddon.FDSN.tsupport_residualForce_sub_subset","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
+    {"id":"FG05","name":"FDSN_NATIVE_GAUGE_ADMISSION","declaration":"MethbokeAddon.FDSN.admissiblePeriodicForce_residual","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
+    {"id":"FG06","name":"FDSN_NATIVE_GAUGE_JOINT_SMOOTH","declaration":"MethbokeAddon.FDSN.residualForce_joint_contDiff_of_common_timeSupport","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
+    {"id":"FG07","name":"FDSN_NATIVE_LOCALIZED_EXACT_REALIZATION","declaration":"MethbokeAddon.FDSN.localizedPair_exactRealization","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"},
+    {"id":"FG08","name":"FDSN_NATIVE_SEED_TO_FAMILY","declaration":"MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY","status":"DIRECT_SOURCE_AVAILABLE_NOT_AUDITED"}
   ],
   "source_chain": [
     "MethbokeAddon.FDSN.ResidualForce",
@@ -110,7 +44,6 @@
   "route_policy": {
     "primary": "Use the native FDSN residual-force gauge as the construction and extraction spine.",
     "external_seed": "The pinned openai/NavierStokesAndEuler declarations are optional singular-seed providers only.",
-    "regular_witness": "Native manufactured smooth forced witnesses require no external seed.",
     "singular_instantiation": "A singular family remains conditional on an admitted singular Seed."
   },
   "scope": {
@@ -121,27 +54,21 @@
   },
   "cutout": {
     "direct_chain_status": "SEVEN_OF_SEVEN_EXACT_SOURCE_COPIES",
-    "direct_copied_roots": [
-      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
-      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean",
-      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualAdmission.lean",
-      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/JointResidual.lean",
-      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedResidual.lean",
-      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
-      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean"
-    ],
-    "direct_copy_chain_modules": 7,
-    "latest_batch": 64,
-    "latest_batch_name": "FDSN_NATIVE_GAUGE_DIRECT_CHAIN_COMPLETE",
-    "latest_readback_register": "LeanCutout/FDSN_NATIVE_GAUGE_CUTOUTS.json",
-    "next_direct_copy_target": "NATIVE_GAUGE_SUPPORT_DEPENDENCY_FRONTIER",
-    "supporting_exact_submodule_source": "LeanCutout/MethbokeFull/Material",
+    "direct_chain_modules": 7,
+    "immediate_support_status": "TWELVE_OF_TWELVE_EXACT_SOURCE_AVAILABLE",
+    "immediate_support_direct_copies": 4,
+    "immediate_support_submodule_sources": 8,
+    "direct_native_route_file_count": 11,
+    "next_unique_non_mathlib_import_frontier": 18,
+    "latest_batch": 65,
+    "latest_batch_name": "FDSN_NATIVE_GAUGE_IMMEDIATE_SUPPORT_AVAILABLE",
+    "chain_register": "LeanCutout/FDSN_NATIVE_GAUGE_CUTOUTS.json",
+    "support_register": "LeanCutout/FDSN_NATIVE_GAUGE_SUPPORT.json",
     "transitive_direct_copy_closure": "OPEN",
-    "cutout_signal": "!=!",
-    "signal_scope": "Exact pinned source availability only."
+    "cutout_signal": "!=!"
   },
   "limits": [
-    "No Lean, Lake or kernel audit was run in this indexing or extraction batch.",
+    "No Lean, Lake or kernel audit was run.",
     "Prepared or source-available code is not a verified proof.",
     "No cross-revision source equivalence is inferred.",
     "The gauge changes the force; it is not an unforced NSE symmetry.",

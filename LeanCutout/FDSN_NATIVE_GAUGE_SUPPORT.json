@@ -1,0 +1,197 @@
+{
+  "schema": "FDSN_NATIVE_GAUGE_SUPPORT_V1",
+  "classification": "STATIC_EXACT_SOURCE_AVAILABILITY_NOT_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "batch": 65,
+  "label": "Native FDSN gauge immediate support availability",
+  "consumer_input_commit": "1935c641d16f9a8d0fd4f927e319fe7b9b239671",
+  "source_repository": "randogelist/Methboke",
+  "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+  "submodule_path": "LeanCutout/MethbokeFull",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "immediate_support_records": 12,
+    "direct_exact_revision_copies": 4,
+    "exact_pinned_submodule_sources": 8,
+    "full_source_readback_records": 12,
+    "next_unique_non_mathlib_import_frontier": 18,
+    "new_lean_verified": 0
+  },
+  "cutout_signal": "!=!",
+  "signal_policy": "Direct source copy with exact Git blob identity, or exact pinned submodule source with path, blob identity and full upstream readback. No proof verification implied.",
+  "records": [
+    {
+      "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+      "source_path": "Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
+      "source_blob": "679365399153528e5fbc7701c003c1b9a7af2d46",
+      "storage": "DIRECT_EXACT_REVISION_COPY",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
+      "imports": ["MethbokeAddon.EhrenfestObstruction.PhysicalForcing"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FeffermanFamily.LocalDifferential",
+      "source_path": "Material/MethbokeAddon/FeffermanFamily/LocalDifferential.lean",
+      "source_blob": "ceb559372553d210d681119e9d93f8c3d71b23c2",
+      "storage": "DIRECT_EXACT_REVISION_COPY",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FeffermanFamily/LocalDifferential.lean",
+      "imports": ["SingularClosure.Contracts"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+      "source_path": "Material/MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean",
+      "source_blob": "2335a18ccbb0ee6dda235abf5bc1b6bab4df2024",
+      "storage": "DIRECT_EXACT_REVISION_COPY",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+        "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+        "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+        "Mathlib.Analysis.Calculus.TangentCone.Prod",
+        "Mathlib.Analysis.Calculus.TangentCone.Real"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.TimeBump",
+      "source_path": "Material/MethbokeAddon/FDSN/TimeBump.lean",
+      "source_blob": "72cf8b363efa5e1fde5a9ef5edc7bb3992028f58",
+      "storage": "DIRECT_EXACT_REVISION_COPY",
+      "active_reference": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/TimeBump.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FeffermanFamily.FamilyContracts",
+      "source_path": "Material/MethbokeAddon/FeffermanFamily/FamilyContracts.lean",
+      "source_blob": "b722c19f160cf625e3c659accf8d3cd28ab01dc7",
+      "storage": "EXACT_PINNED_SUBMODULE_SOURCE",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FeffermanFamily/FamilyContracts.lean",
+      "imports": ["SingularClosure.Contracts", "MethbokeAddon.FeffermanFamily.LocalBlowup"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedPair",
+      "source_path": "Material/MethbokeAddon/FDSN/LocalizedPair.lean",
+      "source_blob": "9dd729f77f10184c3550e0403cf4c021a55b9490",
+      "storage": "EXACT_PINNED_SUBMODULE_SOURCE",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/LocalizedPair.lean",
+      "imports": [
+        "MethbokeAddon.FDSN.FiniteCorrection",
+        "MethbokeAddon.FDSN.CoefficientSmooth",
+        "MethbokeAddon.FDSN.LocalizedCoefficient"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FamilyContracts",
+      "source_path": "Material/MethbokeAddon/FDSN/FamilyContracts.lean",
+      "source_blob": "9d5d7a56cb88a1f0d23618bb693b47803775e8de",
+      "storage": "EXACT_PINNED_SUBMODULE_SOURCE",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/FamilyContracts.lean",
+      "imports": [
+        "MethbokeAddon.FDSN.Contracts",
+        "SingularClosure.LerayL2Contraction",
+        "SingularClosure.SmoothDatumSobolev",
+        "Mathlib.LinearAlgebra.CrossProduct"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FamilySmallness",
+      "source_path": "Material/MethbokeAddon/FDSN/FamilySmallness.lean",
+      "source_blob": "3d10ba11d617953fa81859010bf757d583884ebd",
+      "storage": "EXACT_PINNED_SUBMODULE_SOURCE",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/FamilySmallness.lean",
+      "imports": ["MethbokeAddon.FDSN.FamilyContracts", "MethbokeAddon.FDSN.SmoothSmallness"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedFront",
+      "source_path": "Material/MethbokeAddon/FDSN/LocalizedFront.lean",
+      "source_blob": "c2d395b26f10f26c4f589e242f504715f155b05d",
+      "storage": "EXACT_PINNED_SUBMODULE_SOURCE",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/LocalizedFront.lean",
+      "imports": ["MethbokeAddon.FDSN.LocalizedResidual"],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ActiveTriad",
+      "source_path": "Material/MethbokeAddon/FDSN/ActiveTriad.lean",
+      "source_blob": "9d1a8d2b7a537ca43f746fb0062a2b587643203d",
+      "storage": "EXACT_PINNED_SUBMODULE_SOURCE",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/ActiveTriad.lean",
+      "imports": [
+        "MethbokeAddon.FDSN.ForcedFourierEvolution",
+        "MethbokeAddon.FDSN.ModeEnvelope",
+        "MethbokeAddon.FDSN.UniformForceDecay",
+        "MethbokeAddon.FDSN.PointwiseEnvelope"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedPairSeparation",
+      "source_path": "Material/MethbokeAddon/FDSN/LocalizedPairSeparation.lean",
+      "source_blob": "b5167926934bc98742688daab8b7fdb44e2805ac",
+      "storage": "EXACT_PINNED_SUBMODULE_SOURCE",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/LocalizedPairSeparation.lean",
+      "imports": [
+        "MethbokeAddon.FDSN.LocalizedPair",
+        "MethbokeAddon.FDSN.PairForceUniqueness",
+        "MethbokeAddon.FDSN.FourierTranslation"
+      ],
+      "verification": "NOT_RUN"
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedForceSeparation",
+      "source_path": "Material/MethbokeAddon/FDSN/LocalizedForceSeparation.lean",
+      "source_blob": "6ef6ac46e67a299b3b2949cc17cb426e5e2cfe31",
+      "storage": "EXACT_PINNED_SUBMODULE_SOURCE",
+      "active_reference": "LeanCutout/MethbokeFull/Material/MethbokeAddon/FDSN/LocalizedForceSeparation.lean",
+      "imports": [
+        "MethbokeAddon.FDSN.LocalizedFront",
+        "MethbokeAddon.FDSN.LocalizedPairSeparation",
+        "MethbokeAddon.FDSN.FamilyContracts"
+      ],
+      "verification": "NOT_RUN"
+    }
+  ],
+  "next_frontier": [
+    "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
+    "SingularClosure.Contracts",
+    "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+    "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+    "MethbokeAddon.FeffermanFamily.LocalBlowup",
+    "MethbokeAddon.FDSN.FiniteCorrection",
+    "MethbokeAddon.FDSN.CoefficientSmooth",
+    "MethbokeAddon.FDSN.LocalizedCoefficient",
+    "MethbokeAddon.FDSN.Contracts",
+    "SingularClosure.LerayL2Contraction",
+    "SingularClosure.SmoothDatumSobolev",
+    "MethbokeAddon.FDSN.SmoothSmallness",
+    "MethbokeAddon.FDSN.ForcedFourierEvolution",
+    "MethbokeAddon.FDSN.ModeEnvelope",
+    "MethbokeAddon.FDSN.UniformForceDecay",
+    "MethbokeAddon.FDSN.PointwiseEnvelope",
+    "MethbokeAddon.FDSN.PairForceUniqueness",
+    "MethbokeAddon.FDSN.FourierTranslation"
+  ],
+  "readback": {
+    "status": "TWELVE_OF_TWELVE_EXACT_PIN_SOURCE_READBACK",
+    "direct_blob_policy": "Only blobs already resident in the consumer object database, or recreated with the exact upstream Git blob identity, were used for direct copies.",
+    "submodule_policy": "Remaining sources use the exact fb78468 gitlink and full upstream source readback; no historical-revision substitution."
+  },
+  "limits": [
+    "Immediate source availability is not transitive closure.",
+    "The 18-module deeper frontier remains open.",
+    "No Lean, Lake or kernel audit was run.",
+    "No cross-revision alias or proof evidence promotion is asserted."
+  ]
+}
