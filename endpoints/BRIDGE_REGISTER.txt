@@ -1,0 +1,137 @@
+ATTACK ON STOKES | GGH BRIDGES | v0.1.0
+Root: GGH. Active bridge: Candidate 1 conditional finite-horizon closure.
+Bridge status means B-Tier mathematical derivation or planned interface only.
+No bridge is certified, sealed, or supplied from an unrelated binary.
+
+B01  NATIVE_GRAPH_CALIBRATION | M01 | E01.06, E01.07
+ Input: actual domain, s, nu, T, physical trace, derivative, Stokes and B.
+ Output: N : X -> Y, target(a)=(a,0), C^2, solution equivalence and uniqueness.
+ Open formal interface: inhomogeneous Sobolev/trace/Leray details for each domain.
+ No unrestricted abstract GraphData instance counts as native calibration.
+
+B02  LINEARIZED_RESPONSE | M01 -> M02 | E01.04--05, E02.01--05
+ L_v h = (h(0), h_t+nu A h+B(v,h)+B(h,v)).
+ Construct actual bounded inverse R_v on the safe spaces.
+ q=||R_v e||; beta=||-(R_v o (0,B))||.
+ Exact shadow w=R_v e - R_v(0,B(w,w)).
+ 4 beta q < 1 is the fixed-point route, separate from normal flow.
+ A high-s bilinear bound plus heat maximal regularity and time-cell
+ partitioning is the proof route for linearized solvability.
+ Uniform conditioning on an arbitrary normal-flow orbit is NOT automatic.
+
+B03  PRIME_BAND_TANGENT_CALIBRATION | M01 -> M03 | E03.02, E03.06--07
+ Use actual orthonormal vectors in the path Hilbert space, and spatial
+ prime bands with temporal basis truncations. Finite spatial modes alone
+ do not make a finite-rank path projection.
+ For isometric inclusion i_m, P_m=i_m i_m^*, Xi=L i_m,
+ C=Xi^*Xi, b=Xi^*r, G_m=Xi Xi^* = L P_m L^*.
+ Show 0 <= G_m <= G=LL^*. Prove strong exhaustion for nested libraries.
+ On R^d use finite-rank wave-packet/basis subspaces inside Fourier bands;
+ whole-space band projections themselves need not have finite rank.
+ Calibration is separate from the open uniform floor.
+
+B04  DUAL_GP | M02/M03 -> M04 | E04.01--06
+ Gtan=LL^*, Grsp=(L^dagger)^*L^dagger=(Gtan)^dagger
+ for bounded closed-range L.
+ Qtan=Gtan(I+Gtan)^(-1), Qrsp=Grsp(I+Grsp)^(-1).
+ Qtan+Qrsp+P_ker(Gtan)=I.
+ For finite orthogonal libraries,
+ delta^2=||r||^2-b^*C^dagger b,
+ kappa=b^*(I+C)^(-1)b,
+ soft=b^*C^dagger(I+C)^(-1)b,
+ ||r||^2=delta^2+kappa+soft.
+ Response endpoint=sum_{k>=1}<r,Qrsp^k r> = least correction norm^2.
+ Distinguish the full inverse response from its finite projected version;
+ finite moment and spectral claims need calibration to the same L.
+ Closed-range assumption matters for bounded pseudoinverse identities.
+
+B05  VARIATIONAL_FINITE_PACKET | M03/M04 -> M06 | E04.07, E07.02
+ J(h)=||r||^2-||r-Lh||^2-||h||^2.
+ On the span of i_m, write h=i_m c. Isometry gives
+ J(i_m c)=2 Re<b,c>-<c,(I+C)c>.
+ Completing the square gives max J=b^*(I+C)^(-1)b=kappa.
+ The exact optimizer is c=(I+C)^(-1)b.
+ Thus existence of an actual finite h with J(h)>=eta||r||^2
+ certifies <r,Qtan r>>=eta||r||^2.
+ This avoids pseudoinverse/spectral-projection implementation in the
+ minimal direct route. It does not remove their role from the GP API.
+ This is the preferred initial finite packet verification interface.
+
+B06  HVR_QQRH_MASS_PROVIDER | M04 -> M05 -> M06 | E05.01--06
+ For normalized residual measure of Qtan in [0,1],
+ eta=int q dmu(q)=mu1/mu0.
+ If mass on [epsilon,1]>=theta, then eta>=epsilon*theta.
+ Conversely eta>=eta0>0 implies for epsilon=eta0/2,
+ mass on [epsilon,1]>=(eta0-epsilon)/(1-epsilon)>0.
+ Translate epsilon to delta=epsilon/(1-epsilon) in the raw Gram.
+ With r=0 the inequality is automatic, normalized measure not needed.
+ Reflection q_rsp=1-q_tan holds only off the tangent kernel.
+ HVR realization and GP positivity alone cannot establish the native floor.
+ E05.06 connects the original finite spectral premise to B05 with a change
+ of constants, rather than silently changing the Candidate 1 target.
+
+B07  DIRECTIONAL_RESPONSE_PROVIDER | M02/M04 -> M06 | E04.08
+ For invertible L, R=L^(-1), r!=0,
+ Qtan=(I+R^*R)^(-1).
+ Cauchy-Schwarz for (I+R^*R) gives
+ <r,Qtan r> >= ||r||^4/(||r||^2+||Rr||^2).
+ Hence a uniform directional bound ||Rr|| <= M||r|| supplies
+ eta>=1/(1+M^2), even without a uniform operator-norm bound.
+ If P_m -> I strongly, finite regularized scores converge to the full
+ score by approximating the full maximizer in path norm.
+ Any strictly smaller uniform eta is attained by some finite library.
+ OPEN: establish such a bound along the canonical native heat-seed orbit
+ (or provide a different actual mass-floor proof). No circular use of GGH.
+
+B08  NORMAL_FLOW_CLOSURE | M06 | E06.01--07
+ On a complete Hilbert X, F globally C^2, vector field is locally Lipschitz
+ and bounded by 1/2, so the finite-time Cauchy extension is global.
+ E'= -<r,Qtan r>/(1+||r||).
+ Uniform eta>0 yields ||r(sigma)|| <= ||r(0)|| exp(-alpha sigma),
+ alpha=eta/(1+||r(0)||); speed <= ||r||/2; finite-length Cauchy limit.
+ Continuity gives F(limit)=0. Abstract uniqueness is not claimed.
+ Alternative B-Tier route: normal Palais-Smale + tangent onto at limits.
+ Distinguish global certificate time from physical time.
+
+B09  CONDITIONAL_NATIVE_ROOT_ASSEMBLY | M01/M03/M04/M06 -> M07 | E07.01--06
+ Fix a,d,domain,nu,T,s. Use actual heat seed and native graph.
+ If the global canonical orbit and actual uniform packet family exist,
+ B08 gives target hit. Native uniqueness from B01 gives exists unique u.
+ This is the exact conditional closure to prove (one theorem).
+ To obtain GGH, supply the corresponding hypotheses for all root contexts
+ and all admissible a. Conditional bridge closure does not prove coverage.
+
+B10  GLOBALIZATION | M07 -> M08
+ For the all-finite-horizons root: glue native unique solutions by restriction.
+ For one certified prefix: use separately proved small-data or QFB-tail
+ admission and same-trajectory compatibility. QFB scope currently periodic
+ 3D only; no all-dimensional energy-only cutoff assumed.
+ Regularity for all contexts/horizons remains the macro target.
+
+OPEN REGISTER / EXISTING IDS
+ O01 safe Hilbert graph; O02 linearized isomorphism; O03 actual adjoints;
+ O04 actual libraries; O05 packet algebra and calibration;
+ O06 global canonical orbit; O07 uniform native floor; O08 terminal
+ admission if using prefix route; O09 universal coverage.
+ At safe s, O06 can follow from O01 and B08; no separate PDE blow-up
+ premise is required for certificate-time global existence.
+ O07 is the main unresolved native estimate; O09 quantifies it globally.
+
+GATES
+ G01 GRAPH_TYPED; G02 LINEARIZED_RESPONSE; G03 NATIVE_RESPONSE_GRAM;
+ G04 QFB_SCHUR_SOUND; G05 DUAL_GRAM (A closed range / B isomorphism);
+ G06 GP_COMPLEMENT; G07 FINITE_DECOMPOSITION (A tangent / B response /
+ C calibrated dual); G08 GP_UNIT_RADIUS; G09 HVR_MEASURE;
+ G10 QQRH_MASS_FLOOR; G11 NORMAL_FLOW_GLOBAL; G12 PACKET_FAMILY_UNIFORM;
+ G13 TARGET_HIT; G14 TERMINAL_ADMISSION; G15 FULL_COVERAGE.
+ Apply gates by route: B05/B08 do not logically require G08--G10 once
+ the direct finite floor is supplied. M05 remains in the research tree.
+ G14 is needed for the single-prefix globalization route, not the
+ all-horizons gluing implication. No gate currently has proof evidence.
+
+NEXT THREE PREPARATION MICROGOALS (not API registration):
+  1. Freeze actual Hilbert/orthogonal library contracts and dependencies.
+  2. Derive and implement the finite variational/dual-GP identities.
+  3. Prove the generic normal-flow target-hit theorem with explicit floor.
+Do not declare A-TIERABLE for the native root until the exact theorem,
+interfaces, reviewed derivation, dependency plan and strict/soft route match.

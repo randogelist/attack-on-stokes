@@ -1,0 +1,44 @@
+{
+  "schema": "ggh-b-tier-preparation-v1",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "root": "GGH",
+  "active_bridge": "GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE",
+  "source_stage": "B_TIER_PREPARED_NOT_ELABORATED",
+  "main_edges": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07"
+  ],
+  "main_edge_count": 7,
+  "prior_indices_preserved": true,
+  "root_status": "OPEN",
+  "conditional_bridge_status": "B_TIER_DERIVATION_NOT_VERIFIED",
+  "provider": {
+    "repository": "randogelist/workflows-paradise",
+    "observed_main": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+    "adopted_pin": null,
+    "production_runtime": "NOT_IMPLEMENTED_OR_VERIFIED"
+  },
+  "environment": {
+    "toolchain": null,
+    "dependency_pin": null,
+    "netcup_registration": "NOT_ARMED",
+    "lean_execution": "NOT_RUN",
+    "lake_execution": "NOT_RUN",
+    "kernel_audit": "NOT_RUN",
+    "github_ci_lean": false
+  },
+  "proofs": {
+    "verified_endpoints": 0,
+    "certified_theorem_binary": null,
+    "unconditional_closure": false
+  },
+  "active_native_obligation": "O07",
+  "next_batch": "WB01",
+  "metadata_only": true
+}

@@ -1,0 +1,129 @@
+ATTACK ON STOKES | GGH ENDPOINT REGISTER | v0.1.0
+Tier: B-Tier. All declaration names are proposed unless separately certified.
+Frozen root: GGH_ENDPOINT.txt / AttackOnStokes.GGH (family interface).
+Active bridge target: GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE.
+Architecture only; no Lean verification, no edge frozen by proof evidence.
+
+GGH.Main -- seven conceptual direct edges
+|
++-- M01 NSEGraph.Main
+|   P00A PeriodicSafeSpaces; P00B EuclideanSafeSpaces
+|   P00C CriticalEndpointAdapter (deferred; not required for initial root)
+|   P01  NSEGraphGeometry
+|   P02  LinearizedMaximalRegularity
+|   E01.01  nseGraph_derivative
+|   E01.02  nseGraph_exactQuadraticRemainder
+|   E01.03  nseGraph_thirdDerivative_zero
+|   E01.04  linearizedInitialValue_onto
+|   E01.05  linearizedResponse_bounded
+|   E01.06  nativeGraph_targetCalibration (new suffix)
+|   E01.07  nativeStrongSolution_unique (new suffix)
+|
++-- M02 GGHResponse.Main
+|   P03.1 HeatReference; P03.2 ModifiedGGHReference
+|   P03.3 RegularHilbertLeafReference; P03.4 GalerkinReference
+|   P04 ResponsePackage; P05 ResponseGram
+|   E02.01 responseSource
+|   E02.02 linearShadow
+|   E02.03 nonlinearShadowEquation
+|   E02.04 quadraticDiscriminant
+|   E02.05 responseGram_quadratic
+|
++-- M03 PrimeBandQFB.Main
+|   P06 PrimeBandCoordinates; P07 InteractionGraph
+|   P08 NativeTangentLibrary; P09 QFBResponseGram
+|   P10 SchurReduction; P11 ResponseEllipsoid; P12 MultiRound
+|   E03.01 primeBandProjectedNonlinearity
+|   E03.02 nativeFiniteResponseGram
+|   E03.03 schurResidual_eq_minimum
+|   E03.04 optimalShift
+|   E03.05 responseEllipsoid
+|   E03.06 spaceTimeLibrary_isOrthogonalFiniteRank (new suffix)
+|   E03.07 libraryExhaustion_strong (new suffix)
+|
++-- M04 DualGP.Main
+|   P13A DualGramClosedRange; P13B DualGramIsomorphism
+|   P14 ComplementaryCayley; P15 FiniteLibraryDecomposition
+|   P16 DualMomentEndpoints; P17 ResponseMomentKernel
+|   P18 ResponseGeneratingResolvent; P19 UnitRadiusEndpoint
+|   P20 FiniteMomentCertificate; P21 TangentMomentKernel
+|   P22 NormalFlowCoercivity
+|   E04.01 responseGram_eq_tangentGram_pinv
+|   E04.02 complementaryCayley
+|   E04.03 finiteThreeWayDecomposition
+|   E04.04 responseUnitRadiusEndpoint
+|   E04.05 tangentFirstMoment_eq_coercivity
+|   E04.06 finiteMomentUpperCertificate
+|   E04.07 variationalPacketScore_eq_finiteTangentMoment (new suffix)
+|   E04.08 directionalResponseBound_implies_tangentFloor (new suffix)
+|
++-- M05 HVRQQRH.Main
+|   P23 DualGPMeasure; P24 DualGPCells; P25 ResidualMassFloor
+|   E05.01 dualGPMeasureRealization
+|   E05.02 dualGPMeasureReflection
+|   E05.03 lowTangentCell_eq_highResponseCell
+|   E05.04 massFloor_implies_firstMomentFloor
+|   E05.05 cofinalCellExclusion
+|   E05.06 uniformFirstMoment_iff_uniformCellFloor (new suffix; constants may change)
+|   Provider of coercivity, not prerequisite for the direct finite packet theorem.
+|
++-- M06 NormalFlow.Main
+|   P26 NormalizedNormalFlow; P27 NormalPalaisSmale
+|   P28 UniformCoercivity; P29 FiniteGramCoercivity
+|   E06.01 normalFlow_speed_lt_half
+|   E06.02 normalFlow_energyIdentity
+|   E06.03 normalPS_targetHit
+|   E06.04 uniformCoercivity_exponentialDecay
+|   E06.05 finiteGramCoercivity_targetHit
+|   E06.06 boundedSpeed_globalContinuation (new suffix)
+|   E06.07 residualDecay_finiteLength_targetHit (new suffix)
+|
++-- M07 CandidateOneClosure.Main
+    P30 HeatSeedNormalFlow
+    P31A FiniteTangentPacket; P31B ResponseMomentPacket
+    P31C DualPacketBridge
+    P32 PacketFamily
+    E07.01 finitePacket_threeWayIdentity
+    E07.02 finitePacket_sound
+    E07.03 packetFamily_implies_coercivity
+    E07.04 heatSeedPacketFamily_closure
+    E07.05 candidateOne_finiteHorizonRegularity
+    E07.06 allContextConditionalClosures_imply_GGH (new suffix)
+
+Separate aggregators; no extra conceptual edge in GGH.Main:
+M08 Globalization.Main -- P33 TerminalSmallAdmission; P34 QFBTailOverlap
+  E08.01 terminalSmallAdmission
+  E08.02 qfbOverlapAdmission
+  E08.03 prefixTailRestart
+  E08.04 candidateOne_globalRegularity
+M09 CoverageConjecture.Main -- P35, P36, P37 (OPEN)
+M10 ProjectiveEnvelope.Main -- P38, P39, P40 (support, not a proof)
+M11 MASTERAdapters.Main -- P41 Hodge; P42 Dedekind; P43 Ramanujan;
+  P44 TNCR; P45 StableEquivalence (future, independently calibrated).
+
+Logical route A:
+  M01 + M03(actual orthogonal library) + M04(E04.07)
+  + M06 -> M07.
+Logical route B:
+  route A + M05(spectral floor provider).
+Logical route C:
+  M01 + M02 + M03(Schur) + M04(response GP) -> M08.
+  Route C is not Candidate 1 normal-flow convergence.
+M06 is abstract and must not import native PDE packages.
+M01 native graph target calibration is not supplied by abstract Hilbert data.
+M07 imports only completed bridge contracts with remaining inputs explicit.
+Main is an aggregator, not an axiom, not a theorem proof.
+
+The 40 previously indexed endpoints E01.01--E08.04 are retained,
+with ten new suffix entries in E01/E03/E04/E05/E06/E07 as listed
+(additions may be grouped into modules; counts are not proof-size evidence).
+No Main edge was added. No endpoint status was promoted.
+
+Work sequence:
+ WB00 type contracts; WB01 dual Gram; WB02 normal-flow engine;
+ WB03 response fixed point; WB04 native graph/heat seed;
+ WB05 actual space-time tangent libraries; WB06 HVR/QQRH provider;
+ WB07 conditional assembly; WB08 global adapters; WB09 coverage;
+ WB10 later projective and MASTER adapters.
+The first active work batch is WB01, after explicit workflow adoption
+and compatible dependency selection are resolved. Static planning can continue.
