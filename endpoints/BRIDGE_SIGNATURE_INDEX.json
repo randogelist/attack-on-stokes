@@ -3,7 +3,7 @@
   "classification": "STATIC_SOURCE_HEADERS_NOT_ELABORATED_TYPES",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "base_commit": "985221c4d4a0171cb729e17a282de82c3a683ef3",
-  "source_headers": 47,
+  "source_headers": 117,
   "entries": [
     {
       "id": "ML_FOURIER_TORUS_EXT",
@@ -568,6 +568,1035 @@
           "source_header": "theorem OrthonormalBasis.measurePreserving_repr_symm (b : OrthonormalBasis ι ℝ F) :\n    MeasurePreserving b.repr.symm volume volume := b.measurePreserving_measurableEquiv.symm\n\nsection PiLp\n\nvariable (ι : Type*)\n\nvariable [Fintype ι]\n\n/-- The measure equivalence between `EuclideanSpace ℝ ι` and `ι → ℝ` is volume preserving. -/\ntheorem EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp :\n    MeasurePreserving (MeasurableEquiv.toLp 2 (ι → ℝ)).symm := by",
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_STOKES",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M01/CriticalStokes.lean",
+      "scope": "Abstract heat/zero-trace split; native Fourier/Bochner realization remains open.",
+      "imports": [
+        "import GGH",
+        "import Mathlib.Tactic.Abel",
+        "import Mathlib.Tactic.Ring"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.criticalHeat_zeroTrace_split",
+          "line_start": 42,
+          "line_end": 43,
+          "source_header": "theorem criticalHeat_zeroTrace_split (D : CriticalStokesData A X Y) (u : X) :\n    ∃! w : X, D.trace w = 0 ∧ u = D.heat (D.trace u) + w :=",
+          "source_written_name": "criticalHeat_zeroTrace_split",
+          "lexical_name": "AttackOnStokes.criticalHeat_zeroTrace_split",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.criticalHeat_normSq_split",
+          "line_start": 54,
+          "line_end": 56,
+          "source_header": "theorem criticalHeat_normSq_split (D : CriticalStokesData A X Y) (u : X) :\n    ‖u‖ ^ 2 = ‖D.trace u‖ ^ 2 +\n      ‖u - D.heat (D.trace u)‖ ^ 2 :=",
+          "source_written_name": "criticalHeat_normSq_split",
+          "lexical_name": "AttackOnStokes.criticalHeat_normSq_split",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.criticalDuhamelGraph_add",
+          "line_start": 84,
+          "line_end": 87,
+          "source_header": "theorem criticalDuhamelGraph_add (Q : Z →L[ℝ] (Z →L[ℝ] Z)) (v h : Z) :\n    criticalDuhamelGraph Q (v + h) =\n      criticalDuhamelGraph Q v +\n        (h - (Q v h + Q h v)) - Q h h :=",
+          "source_written_name": "criticalDuhamelGraph_add",
+          "lexical_name": "AttackOnStokes.criticalDuhamelGraph_add",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_MODES",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M06/ScalarDecay.lean",
+      "scope": "Finite real spectral modes; primitive and completion must be calibrated.",
+      "imports": [
+        "import Spine.M04.DualGP",
+        "import Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "import Mathlib.Analysis.Calculus.MeanValue",
+        "import Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "import Mathlib.Topology.MetricSpace.Cauchy",
+        "import Mathlib.Tactic.FieldSimp",
+        "import Mathlib.Tactic.NormNum"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+          "line_start": 183,
+          "line_end": 193,
+          "source_header": "theorem GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL {ι : Type*}\n    (I : Finset ι) (w l : ι → ℝ) (nu : ℝ) (hnu : 0 < nu)\n    (hw : ∀ i ∈ I, 0 ≤ w i) (hl : ∀ i ∈ I, 0 ≤ l i)\n    (y dy f : ι → ℝ → ℝ) (t : ℝ)\n    (hy : ∀ i ∈ I, HasDerivAt (y i) (dy i t) t)\n    (hf : ∀ i ∈ I, dy i t + nu*l i*y i t = f i t) :\n    ∃ d : ℝ,\n      HasDerivAt (fun r => gghSpectralEnergy I w (fun i => y i r)) d t ∧\n      d + nu*gghSpectralEnergy I (fun i => w i*(1+l i)) (fun i => y i t) ≤\n        2*nu*gghSpectralEnergy I w (fun i => y i t) +\n          nu⁻¹*gghSpectralEnergy I (fun i => w i*(1+l i)⁻¹) (fun i => f i t) :=",
+          "source_written_name": "GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+          "lexical_name": "AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+          "line_start": 234,
+          "line_end": 246,
+          "source_header": "theorem GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET\n    (Y Z F D G : ℝ → ℝ) (nu T : ℝ)\n    (hnu : 0 < nu) (hT : 0 ≤ T)\n    (hD0 : D 0 = 0) (hG0 : G 0 = 0)\n    (hD : ∀ t ∈ Icc 0 T, HasDerivAt D (Z t) t)\n    (hG : ∀ t ∈ Icc 0 T, HasDerivAt G (nu⁻¹*F t) t)\n    (hY : ∀ t ∈ Icc 0 T, DifferentiableAt ℝ Y t)\n    (hDpos : ∀ t ∈ Icc 0 T, 0 ≤ D t)\n    (hFpos : ∀ t ∈ Icc 0 T, 0 ≤ F t)\n    (hlaw : ∀ t ∈ Icc 0 T,\n      deriv Y t + nu*Z t ≤ 2*nu*Y t+nu⁻¹*F t) :\n    ∀ t ∈ Icc 0 T,\n      Y t+nu*D t ≤ Real.exp (2*nu*t)*(Y 0+G t) :=",
+          "source_written_name": "GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+          "lexical_name": "AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+          "line_start": 295,
+          "line_end": 299,
+          "source_header": "theorem GGH_STOKES_FORCED_MODE_CONSTRUCTION (nu l a : ℝ)\n    (f P : ℝ → ℝ) (hP0 : P 0 = 0)\n    (hP : ∀ t : ℝ, HasDerivAt P (Real.exp (nu*l*t)*f t) t) :\n    ∃ y : ℝ → ℝ, y 0 = a ∧\n      ∀ t : ℝ, HasDerivAt y (f t-nu*l*y t) t :=",
+          "source_written_name": "GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+          "lexical_name": "AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_DECAY",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M06/ScalarDecay.lean",
+      "scope": "Abstract scalar decay, not the native oriented Osgood flux estimate.",
+      "imports": [
+        "import Spine.M04.DualGP",
+        "import Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "import Mathlib.Analysis.Calculus.MeanValue",
+        "import Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "import Mathlib.Topology.MetricSpace.Cauchy",
+        "import Mathlib.Tactic.FieldSimp",
+        "import Mathlib.Tactic.NormNum"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.scalarDecay_of_deriv_le",
+          "line_start": 17,
+          "line_end": 20,
+          "source_header": "theorem scalarDecay_of_deriv_le (E : ℝ → ℝ) (k : ℝ)\n    (hE : ∀ t : ℝ, 0 ≤ t → DifferentiableAt ℝ E t)\n    (hder : ∀ t : ℝ, 0 ≤ t → deriv E t ≤ -k * E t) :\n    ∀ t : ℝ, 0 ≤ t → E t ≤ E 0 * Real.exp (-k * t) :=",
+          "source_written_name": "scalarDecay_of_deriv_le",
+          "lexical_name": "AttackOnStokes.scalarDecay_of_deriv_le",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.exponentialSpeed_tail",
+          "line_start": 57,
+          "line_end": 62,
+          "source_header": "theorem exponentialSpeed_tail (U : ℝ → X) (K α : ℝ)\n    (hK : 0 ≤ K) (hα : 0 < α)\n    (hU : ∀ t : ℝ, 0 ≤ t → HasDerivAt U (deriv U t) t)\n    (hs : ∀ t : ℝ, 0 ≤ t → ‖deriv U t‖ ≤ K / 2 * Real.exp (-α * t))\n    (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) :\n    dist (U a) (U b) ≤ K / (2 * α) * Real.exp (-α * a) :=",
+          "source_written_name": "exponentialSpeed_tail",
+          "lexical_name": "AttackOnStokes.exponentialSpeed_tail",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.targetHit_of_exponentialBounds",
+          "line_start": 91,
+          "line_end": 97,
+          "source_header": "theorem targetHit_of_exponentialBounds (graph : X → Y) (y : Y)\n    (U : ℝ → X) (K α : ℝ) (hK : 0 ≤ K) (hα : 0 < α)\n    (hg : Continuous graph)\n    (hU : ∀ t : ℝ, 0 ≤ t → HasDerivAt U (deriv U t) t)\n    (hr : ∀ t : ℝ, 0 ≤ t → ‖graph (U t) - y‖ ≤ K * Real.exp (-α * t))\n    (hs : ∀ t : ℝ, 0 ≤ t → ‖deriv U t‖ ≤ K / 2 * Real.exp (-α * t)) :\n    ∃ x : X, graph x = y :=",
+          "source_written_name": "targetHit_of_exponentialBounds",
+          "lexical_name": "AttackOnStokes.targetHit_of_exponentialBounds",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_RESPONSE",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M02/CriticalFixedPoint.lean",
+      "scope": "Abstract strict-response graph hit.",
+      "imports": [
+        "import Spine.M02.CriticalAdmission",
+        "import Mathlib.Topology.MetricSpace.Contracting"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.criticalResponse_fixedPoint",
+          "line_start": 15,
+          "line_end": 19,
+          "source_header": "theorem criticalResponse_fixedPoint (Q : X →L[ℝ] (X →L[ℝ] X))\n    (b : X) (β : ℝ)\n    (hQ : ∀ x z, ‖Q x z‖ ≤ β * ‖x‖ * ‖z‖)\n    (ha : StrictCriticalAdmission β ‖b‖) :\n    ∃ h : X, ‖h‖ ≤ 2 * ‖b‖ ∧ h = b + Q h h :=",
+          "source_written_name": "criticalResponse_fixedPoint",
+          "lexical_name": "AttackOnStokes.criticalResponse_fixedPoint",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.criticalResponse_targetHit",
+          "line_start": 93,
+          "line_end": 95,
+          "source_header": "theorem criticalResponse_targetHit (Q : X →L[ℝ] (X →L[ℝ] X)) (y : X)\n    (hw : CriticalResponseWitness Q y) :\n    ∃ u : X, criticalDuhamelGraph Q u = y :=",
+          "source_written_name": "criticalResponse_targetHit",
+          "lexical_name": "AttackOnStokes.criticalResponse_targetHit",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_ADMIT",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M02/CriticalAdmission.lean",
+      "scope": "Abstract gauge majorants, not global coverage.",
+      "imports": [
+        "import Spine.M01.CriticalStokes",
+        "import Mathlib.Tactic.ByContra",
+        "import Mathlib.Tactic.Linarith",
+        "import Mathlib.Tactic.Positivity"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.criticalAdmission_of_momentBound",
+          "line_start": 21,
+          "line_end": 24,
+          "source_header": "theorem criticalAdmission_of_momentBound (beta q m : ℝ)\n    (hb : 0 ≤ beta) (hq : 0 ≤ q)\n    (hm : q ^ 2 ≤ m) (hpass : 16 * beta ^ 2 * m < 1) :\n    StrictCriticalAdmission beta q :=",
+          "source_written_name": "criticalAdmission_of_momentBound",
+          "lexical_name": "AttackOnStokes.criticalAdmission_of_momentBound",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.criticalAdmission_ballMajorant",
+          "line_start": 40,
+          "line_end": 42,
+          "source_header": "theorem criticalAdmission_ballMajorant (beta q : ℝ)\n    (ha : StrictCriticalAdmission beta q) :\n    q + beta * (2 * q) ^ 2 ≤ 2 * q :=",
+          "source_written_name": "criticalAdmission_ballMajorant",
+          "lexical_name": "AttackOnStokes.criticalAdmission_ballMajorant",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.criticalAdmission_lipschitzMajorant",
+          "line_start": 49,
+          "line_end": 52,
+          "source_header": "theorem criticalAdmission_lipschitzMajorant (beta q x z : ℝ)\n    (ha : StrictCriticalAdmission beta q)\n    (hx : x ≤ 2 * q) (hz : z ≤ 2 * q) :\n    beta * (x + z) < 1 :=",
+          "source_written_name": "criticalAdmission_lipschitzMajorant",
+          "lexical_name": "AttackOnStokes.criticalAdmission_lipschitzMajorant",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_HEAT_BUDGET",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M02/HeatBudgetAdmission.lean",
+      "scope": "Abstract heat-budget core; distinct from forced terminal mass one.",
+      "imports": [
+        "import GGH",
+        "import Mathlib.Tactic.Linarith"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.heatBudget_unit_iff",
+          "line_start": 16,
+          "line_end": 17,
+          "source_header": "theorem heatBudget_unit_iff (radiusSq budget : ℝ) (hr : 0 < radiusSq) :\n    heatBudgetGauge radiusSq budget ≤ 1 ↔ budget ≤ radiusSq :=",
+          "source_written_name": "heatBudget_unit_iff",
+          "lexical_name": "AttackOnStokes.heatBudget_unit_iff",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.heatBudget_forwardInvariant",
+          "line_start": 27,
+          "line_end": 32,
+          "source_header": "theorem heatBudget_forwardInvariant (radiusSq : ℝ) (budget paid : ℝ → ℝ)\n    (hr : 0 < radiusSq)\n    (hinit : heatBudgetGauge radiusSq (budget 0) ≤ 1)\n    (hpaid : ∀ t : ℝ, 0 ≤ t → 0 ≤ paid t)\n    (hlaw : ∀ t : ℝ, 0 ≤ t → budget t + paid t ≤ budget 0) :\n    ∀ t : ℝ, 0 ≤ t → heatBudgetGauge radiusSq (budget t) ≤ 1 :=",
+          "source_written_name": "heatBudget_forwardInvariant",
+          "lexical_name": "AttackOnStokes.heatBudget_forwardInvariant",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.heatBudget_frontier_enters_strict",
+          "line_start": 40,
+          "line_end": 45,
+          "source_header": "theorem heatBudget_frontier_enters_strict (radiusSq : ℝ)\n    (budget paid : ℝ → ℝ) (hr : 0 < radiusSq)\n    (hinit : heatBudgetGauge radiusSq (budget 0) = 1)\n    (hpaid : ∀ t : ℝ, 0 < t → 0 < paid t)\n    (hlaw : ∀ t : ℝ, 0 ≤ t → budget t + paid t ≤ budget 0) :\n    ∀ t : ℝ, 0 < t → heatBudgetGauge radiusSq (budget t) < 1 :=",
+          "source_written_name": "heatBudget_frontier_enters_strict",
+          "lexical_name": "AttackOnStokes.heatBudget_frontier_enters_strict",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.heatBudget_error_inside",
+          "line_start": 53,
+          "line_end": 57,
+          "source_header": "theorem heatBudget_error_inside (radiusSq budget weight errorSq : ℝ)\n    (hr : 0 < radiusSq) (hw : 1 ≤ weight) (he : 0 ≤ errorSq)\n    (hweighted : weight * errorSq ≤ budget)\n    (ha : heatBudgetGauge radiusSq budget ≤ 1) :\n    errorSq ≤ radiusSq :=",
+          "source_written_name": "heatBudget_error_inside",
+          "lexical_name": "AttackOnStokes.heatBudget_error_inside",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_REP",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "scope": "Abstract witness/readout/quotient theorem supply.",
+      "imports": [
+        "import Spine.M02.CriticalFixedPoint"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+          "line_start": 73,
+          "line_end": 77,
+          "source_header": "theorem GGH_REGULAR_REPRESENTATION_SOUND\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (heat : A → X) (trace : X → A)\n    (smoothData : A → Prop) (smoothRef : X → Prop)\n    (w : GGHRegularRepresentative Q heat trace smoothData smoothRef) :\n    GGHGraphRegular Q heat w.readout :=",
+          "source_written_name": "GGH_REGULAR_REPRESENTATION_SOUND",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+          "line_start": 87,
+          "line_end": 95,
+          "source_header": "theorem GGH_REGULAR_REPRESENTATION_APPROX\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (trace : X → A)\n    (smoothData : A → Prop) (smoothRef : X → Prop)\n    (c : GGHReferenceChart Q trace smoothData smoothRef) (u : X)\n    (hleft : ∀ h, c.response (gghLinearized Q c.reference h) = h)\n    (hsmall : c.beta * ‖u - c.reference‖ < 1 / 8) :\n    StrictCriticalAdmission c.beta\n      ‖c.response (criticalDuhamelGraph Q u -\n        criticalDuhamelGraph Q c.reference)‖ :=",
+          "source_written_name": "GGH_REGULAR_REPRESENTATION_APPROX",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+          "line_start": 149,
+          "line_end": 155,
+          "source_header": "theorem GGH_REGULAR_REPRESENTATION_SURJ\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (heat : A → X) (trace : X → A)\n    (smoothData : A → Prop) (smoothRef : X → Prop)\n    (happrox : GGHRegularReferenceApproximation Q heat trace smoothData smoothRef)\n    (a : A) (ha : GGHGraphRegular Q heat a) :\n    ∃ w : GGHRegularRepresentative Q heat trace smoothData smoothRef,\n      w.readout = a :=",
+          "source_written_name": "GGH_REGULAR_REPRESENTATION_SURJ",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.gghRegularReadout_surjective",
+          "line_start": 189,
+          "line_end": 193,
+          "source_header": "theorem gghRegularReadout_surjective\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (heat : A → X) (trace : X → A)\n    (smoothData : A → Prop) (smoothRef : X → Prop)\n    (happrox : GGHRegularReferenceApproximation Q heat trace smoothData smoothRef) :\n    Function.Surjective (gghRegularReadout Q heat trace smoothData smoothRef) :=",
+          "source_written_name": "gghRegularReadout_surjective",
+          "lexical_name": "AttackOnStokes.gghRegularReadout_surjective",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT",
+          "line_start": 210,
+          "line_end": 212,
+          "source_header": "theorem GGH_REGULAR_REPRESENTATION_QUOTIENT {W V : Type*}\n    (π : W → V) (hs : Function.Surjective π) :\n    Function.Bijective (gghQuotientReadout π) :=",
+          "source_written_name": "GGH_REGULAR_REPRESENTATION_QUOTIENT",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_INVERSE",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "scope": "Inverse stability and reference density conditional on supplied interfaces.",
+      "imports": [
+        "import Spine.M02.CriticalFixedPoint"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.gghSmallOperatorInverse",
+          "line_start": 230,
+          "line_end": 235,
+          "source_header": "theorem gghSmallOperatorInverse (K : X →L[ℝ] X)\n    (hk : ‖K‖ ≤ 1 / 2) :\n    ∃ S : X →L[ℝ] X,\n      (∀ e : X, S e - K (S e) = e) ∧\n      (∀ h : X, S (h - K h) = h) ∧\n      (∀ e : X, ‖S e‖ ≤ 2 * ‖e‖) :=",
+          "source_written_name": "gghSmallOperatorInverse",
+          "lexical_name": "AttackOnStokes.gghSmallOperatorInverse",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+          "line_start": 304,
+          "line_end": 312,
+          "source_header": "theorem GGH_REFERENCE_INVERSE_STABILITY\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (u v : X) (R : X →L[ℝ] X)\n    (hright : ∀ e, gghLinearized Q u (R e) = e)\n    (hleft : ∀ h, R (gghLinearized Q u h) = h)\n    (hnear : 2 * ‖R‖ * ‖Q‖ * ‖v - u‖ ≤ 1 / 2) :\n    ∃ Rv : X →L[ℝ] X,\n      (∀ e, gghLinearized Q v (Rv e) = e) ∧\n      (∀ h, Rv (gghLinearized Q v h) = h) ∧\n      ‖Rv‖ ≤ 2 * ‖R‖ :=",
+          "source_written_name": "GGH_REFERENCE_INVERSE_STABILITY",
+          "lexical_name": "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+          "line_start": 372,
+          "line_end": 380,
+          "source_header": "theorem GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (heat : A → X) (trace : X → A)\n    (smoothData : A → Prop) (smoothRef : X → Prop)\n    (hdense : GGHSmoothReferenceDense trace smoothData smoothRef)\n    (hinv : ∀ (a : A) (u : X), criticalDuhamelGraph Q u = heat a →\n      ∃ R : X →L[ℝ] X,\n        (∀ e, gghLinearized Q u (R e) = e) ∧\n        (∀ h, R (gghLinearized Q u h) = h)) :\n    GGHRegularReferenceApproximation Q heat trace smoothData smoothRef :=",
+          "source_written_name": "GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+          "lexical_name": "AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+          "line_start": 419,
+          "line_end": 427,
+          "source_header": "theorem GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (heat : A → X) (trace : X → A)\n    (smoothData : A → Prop) (smoothRef : X → Prop)\n    (hdense : GGHSmoothReferenceDense trace smoothData smoothRef)\n    (hinv : ∀ (a : A) (u : X), criticalDuhamelGraph Q u = heat a →\n      ∃ R : X →L[ℝ] X,\n        (∀ e, gghLinearized Q u (R e) = e) ∧\n        (∀ h, R (gghLinearized Q u h) = h)) :\n    Function.Surjective (gghRegularReadout Q heat trace smoothData smoothRef) :=",
+          "source_written_name": "GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_CELLS",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "scope": "Finite causal inverse, not a native Stokes proof.",
+      "imports": [
+        "import Spine.M02.CriticalFixedPoint"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+          "line_start": 548,
+          "line_end": 553,
+          "source_header": "theorem GGH_FINITE_CELL_INVERSE (K : X →L[ℝ] X)\n    (c : GGHFiniteCellDecomposition K) :\n    ∃ R : X →L[ℝ] X,\n      (∀ e : X, R e - K (R e) = e) ∧\n      (∀ h : X, R (h - K h) = h) ∧\n      ‖R‖ ≤ 2 * gghCellGain (2 * ‖c.past‖) c.cells :=",
+          "source_written_name": "GGH_FINITE_CELL_INVERSE",
+          "lexical_name": "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+          "line_start": 625,
+          "line_end": 631,
+          "source_header": "theorem GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (u : X)\n    (c : GGHFiniteCellDecomposition (Q u + Q.flip u)) :\n    ∃ R : X →L[ℝ] X,\n      (∀ e : X, gghLinearized Q u (R e) = e) ∧\n      (∀ h : X, R (gghLinearized Q u h) = h) ∧\n      ‖R‖ ≤ 2 * gghCellGain (2 * ‖c.past‖) c.cells :=",
+          "source_written_name": "GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+          "lexical_name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS",
+          "line_start": 642,
+          "line_end": 648,
+          "source_header": "theorem GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (heat : A → X) (trace : X → A)\n    (smoothData : A → Prop) (smoothRef : X → Prop)\n    (hdense : GGHSmoothReferenceDense trace smoothData smoothRef)\n    (hcell : ∀ (a : A) (u : X), criticalDuhamelGraph Q u = heat a →\n      Nonempty (GGHFiniteCellDecomposition (Q u + Q.flip u))) :\n    Function.Surjective (gghRegularReadout Q heat trace smoothData smoothRef) :=",
+          "source_written_name": "GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+          "line_start": 811,
+          "line_end": 813,
+          "source_header": "theorem GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS\n    (K : X →L[ℝ] X) (c : GGHOrthogonalCausalCuts K) :\n    Nonempty (GGHFiniteCellDecomposition K) :=",
+          "source_written_name": "GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+          "lexical_name": "AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+          "line_start": 866,
+          "line_end": 871,
+          "source_header": "theorem GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS\n    (Q : X →L[ℝ] (X →L[ℝ] X)) (u : X)\n    (c : GGHOrthogonalCausalCuts (Q u + Q.flip u)) :\n    ∃ R : X →L[ℝ] X,\n      (∀ e, gghLinearized Q u (R e) = e) ∧\n      (∀ h, R (gghLinearized Q u h) = h) :=",
+          "source_written_name": "GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+          "lexical_name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_RETRACT",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M09/RegularRetraction.lean",
+      "scope": "Abstract retraction, collision and equivalence; no universal coverage.",
+      "imports": [
+        "import Spine.M07.RegularRepresentation"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_RETRACTION",
+          "line_start": 24,
+          "line_end": 26,
+          "source_header": "theorem GGH_REGULAR_RETRACTION {S : Type*} (regular : S → Prop)\n    (seed : {a : S // regular a}) :\n    Nonempty (GGHRegularRetraction S regular) :=",
+          "source_written_name": "GGH_REGULAR_RETRACTION",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_RETRACTION",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+          "line_start": 35,
+          "line_end": 36,
+          "source_header": "theorem GGH_REGULAR_RETRACTION_SURJ (P : GGHRegularRetraction S regular) :\n    Function.Surjective P.project :=",
+          "source_written_name": "GGH_REGULAR_RETRACTION_SURJ",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+          "line_start": 41,
+          "line_end": 42,
+          "source_header": "theorem GGH_REGULAR_RETRACTION_IDEMPOTENT (P : GGHRegularRetraction S regular)\n    (a : S) : (P.project (P.project a).val).val = (P.project a).val :=",
+          "source_written_name": "GGH_REGULAR_RETRACTION_IDEMPOTENT",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+          "line_start": 51,
+          "line_end": 52,
+          "source_header": "theorem GGH_INJECTIVITY_IFF_CLOSURE (P : GGHRegularRetraction S regular) :\n    GGH_INJECTIVITY_CONJECTURE P ↔ ∀ a : S, regular a :=",
+          "source_written_name": "GGH_INJECTIVITY_IFF_CLOSURE",
+          "lexical_name": "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+          "line_start": 64,
+          "line_end": 65,
+          "source_header": "theorem GGH_RETRACTION_ID_IFF_CLOSURE (P : GGHRegularRetraction S regular) :\n    (∀ a : S, (P.project a).val = a) ↔ ∀ a : S, regular a :=",
+          "source_written_name": "GGH_RETRACTION_ID_IFF_CLOSURE",
+          "lexical_name": "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_RETRACTION_COLLISION",
+          "line_start": 74,
+          "line_end": 76,
+          "source_header": "theorem GGH_RETRACTION_COLLISION (P : GGHRegularRetraction S regular)\n    (a : S) (ha : ¬ regular a) :\n    ∃ b : S, regular b ∧ b ≠ a ∧ P.project b = P.project a :=",
+          "source_written_name": "GGH_RETRACTION_COLLISION",
+          "lexical_name": "AttackOnStokes.GGH_RETRACTION_COLLISION",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT",
+          "line_start": 84,
+          "line_end": 87,
+          "source_header": "theorem GGH_RETRACTION_REPRESENTATIVE_LIFT {W : Type*}\n    (P : GGHRegularRetraction S regular) (π : W → {a : S // regular a})\n    (hs : Function.Surjective π) :\n    ∃ select : S → W, ∀ a : S, π (select a) = P.project a :=",
+          "source_written_name": "GGH_RETRACTION_REPRESENTATIVE_LIFT",
+          "lexical_name": "AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+          "line_start": 94,
+          "line_end": 98,
+          "source_header": "theorem GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION {W : Type*}\n    (P : GGHRegularRetraction S regular) (π : W → {a : S // regular a})\n    (hs : Function.Surjective π) :\n    GGH_INJECTIVITY_CONJECTURE P ↔\n      ∀ a : S, ∃ w : W, (π w).val = a :=",
+          "source_written_name": "GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+          "lexical_name": "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_CLOSED",
+          "line_start": 117,
+          "line_end": 120,
+          "source_header": "theorem GGH_REGULAR_RETRACTION_CLOSED\n    (P : GGHRegularRetraction S regular)\n    (hcont : Continuous (fun a : S => (P.project a).val)) :\n    IsClosed {a : S | regular a} :=",
+          "source_written_name": "GGH_REGULAR_RETRACTION_CLOSED",
+          "lexical_name": "AttackOnStokes.GGH_REGULAR_RETRACTION_CLOSED",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY",
+          "line_start": 131,
+          "line_end": 135,
+          "source_header": "theorem GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY\n    [PreconnectedSpace S] (P : GGHRegularRetraction S regular)\n    (hopen : IsOpen {a : S | regular a}) (a₀ : S) (ha₀ : regular a₀) :\n    Continuous (fun a : S => (P.project a).val) ↔\n      GGH_INJECTIVITY_CONJECTURE P :=",
+          "source_written_name": "GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY",
+          "lexical_name": "AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "L_GP",
+      "family": "LOCAL",
+      "repository": "randogelist/attack-on-stokes",
+      "source_ref": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M04/DualGP.lean",
+      "scope": "Abstract positive Gram response identities.",
+      "imports": [
+        "import GGH",
+        "import Mathlib.Tactic.ByContra",
+        "import Mathlib.Tactic.Linarith",
+        "import Mathlib.Tactic.Positivity",
+        "import Mathlib.Tactic.Abel",
+        "import Mathlib.Tactic.Ring"
+      ],
+      "headers": [
+        {
+          "name": "AttackOnStokes.packetScore_completion",
+          "line_start": 52,
+          "line_end": 55,
+          "source_header": "theorem packetScore_completion (L : X →L[ℝ] Y) (r z : Y) (h : X)\n    (hz : L (L.adjoint z) + z = r) :\n    packetScore L r h + ‖h - L.adjoint z‖ ^ 2 +\n      ‖L (h - L.adjoint z)‖ ^ 2 = ⟪r, L (L.adjoint z)⟫_ℝ :=",
+          "source_written_name": "packetScore_completion",
+          "lexical_name": "AttackOnStokes.packetScore_completion",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.packetScore_le_normalMass",
+          "line_start": 79,
+          "line_end": 81,
+          "source_header": "theorem packetScore_le_normalMass (L : X →L[ℝ] Y) (r z : Y) (h : X)\n    (hz : L (L.adjoint z) + z = r) :\n    packetScore L r h ≤ ⟪r, L (L.adjoint z)⟫_ℝ :=",
+          "source_written_name": "packetScore_le_normalMass",
+          "lexical_name": "AttackOnStokes.packetScore_le_normalMass",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.packetScore_optimum",
+          "line_start": 86,
+          "line_end": 88,
+          "source_header": "theorem packetScore_optimum (L : X →L[ℝ] Y) (r z : Y)\n    (hz : L (L.adjoint z) + z = r) :\n    packetScore L r (L.adjoint z) = ⟪r, L (L.adjoint z)⟫_ℝ :=",
+          "source_written_name": "packetScore_optimum",
+          "lexical_name": "AttackOnStokes.packetScore_optimum",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "AttackOnStokes.normalEquation_mass",
+          "line_start": 26,
+          "line_end": 29,
+          "source_header": "theorem normalEquation_mass (L : X →L[ℝ] Y) (r z : Y)\n    (hz : L (L.adjoint z) + z = r) :\n    ⟪r, L (L.adjoint z)⟫_ℝ =\n      ‖L (L.adjoint z)‖ ^ 2 + ‖L.adjoint z‖ ^ 2 :=",
+          "source_written_name": "normalEquation_mass",
+          "lexical_name": "AttackOnStokes.normalEquation_mass",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_L2",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Function/L2Space.lean",
+      "scope": "Hilbert L2 module.",
+      "imports": [
+        "public import Mathlib.Analysis.InnerProductSpace.GramMatrix",
+        "public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions",
+        "public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner",
+        "public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ],
+      "headers": [
+        {
+          "name": "MeasureTheory.memLp_two_iff_integrable_sq_norm",
+          "line_start": 45,
+          "line_end": 46,
+          "source_header": "theorem memLp_two_iff_integrable_sq_norm {f : α → F} (hf : AEStronglyMeasurable f μ) :\n    MemLp f 2 μ ↔ Integrable (fun x => ‖f x‖ ^ 2) μ :=",
+          "source_written_name": "memLp_two_iff_integrable_sq_norm",
+          "lexical_name": "MeasureTheory.memLp_two_iff_integrable_sq_norm",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.L2.inner_def",
+          "line_start": 137,
+          "line_end": 137,
+          "source_header": "theorem inner_def (f g : α →₂[μ] E) : ⟪f, g⟫ = ∫ a : α, ⟪f a, g a⟫ ∂μ :=",
+          "source_written_name": "inner_def",
+          "lexical_name": "MeasureTheory.L2.inner_def",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.L2.innerProductSpace",
+          "line_start": 190,
+          "line_end": 190,
+          "source_header": "instance innerProductSpace : InnerProductSpace 𝕜 (α →₂[μ] E) where",
+          "source_written_name": "innerProductSpace",
+          "lexical_name": "MeasureTheory.L2.innerProductSpace",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.L2.integrable_inner",
+          "line_start": 172,
+          "line_end": 172,
+          "source_header": "theorem integrable_inner (f g : α →₂[μ] E) : Integrable (fun x : α => ⟪f x, g x⟫) μ :=",
+          "source_written_name": "integrable_inner",
+          "lexical_name": "MeasureTheory.L2.integrable_inner",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_LP",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+      "scope": "Lp foundation and continuity/completeness interfaces.",
+      "imports": [
+        "public import Mathlib.Analysis.Normed.Operator.Bilinear",
+        "public import Mathlib.Analysis.Normed.Operator.NNNorm",
+        "public import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov",
+        "public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp",
+        "public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality"
+      ],
+      "headers": [
+        {
+          "name": "MeasureTheory.Lp.norm_toLp",
+          "line_start": 241,
+          "line_end": 241,
+          "source_header": "lemma norm_toLp (f : α → E) (hf : MemLp f p μ) : ‖hf.toLp f‖ = ENNReal.toReal (eLpNorm f p μ) :=",
+          "source_written_name": "norm_toLp",
+          "lexical_name": "MeasureTheory.Lp.norm_toLp",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.Lp.eq_zero_iff_ae_eq_zero",
+          "line_start": 304,
+          "line_end": 304,
+          "source_header": "theorem eq_zero_iff_ae_eq_zero {f : Lp E p μ} : f = 0 ↔ f =ᵐ[μ] 0 :=",
+          "source_written_name": "eq_zero_iff_ae_eq_zero",
+          "lexical_name": "MeasureTheory.Lp.eq_zero_iff_ae_eq_zero",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.MemLp.continuousLinearMap_comp",
+          "line_start": 677,
+          "line_end": 680,
+          "source_header": "lemma MeasureTheory.MemLp.continuousLinearMap_comp [NontriviallyNormedField 𝕜]\n    [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] {f : α → E}\n    (h_Lp : MemLp f p μ) (L : E →L[𝕜] F) :\n    MemLp (fun x ↦ L (f x)) p μ :=",
+          "source_written_name": "MeasureTheory.MemLp.continuousLinearMap_comp",
+          "lexical_name": "MeasureTheory.MemLp.continuousLinearMap_comp",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_BOCHNER",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+      "scope": "Bochner integral foundation.",
+      "imports": [
+        "public import Mathlib.MeasureTheory.Integral.Bochner.L1"
+      ],
+      "headers": [
+        {
+          "name": "MeasureTheory.integral_add",
+          "line_start": 237,
+          "line_end": 238,
+          "source_header": "theorem integral_add {f g : α → G} (hf : Integrable f μ) (hg : Integrable g μ) :\n    ∫ a, f a + g a ∂μ = ∫ a, f a ∂μ + ∫ a, g a ∂μ :=",
+          "source_written_name": "integral_add",
+          "lexical_name": "MeasureTheory.integral_add",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.integral_sub",
+          "line_start": 261,
+          "line_end": 262,
+          "source_header": "theorem integral_sub {f g : α → G} (hf : Integrable f μ) (hg : Integrable g μ) :\n    ∫ a, f a - g a ∂μ = ∫ a, f a ∂μ - ∫ a, g a ∂μ :=",
+          "source_written_name": "integral_sub",
+          "lexical_name": "MeasureTheory.integral_sub",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.integral_smul",
+          "line_start": 275,
+          "line_end": 276,
+          "source_header": "theorem integral_smul [Module 𝕜 G] [NormSMulClass 𝕜 G] [SMulCommClass ℝ 𝕜 G] (c : 𝕜) (f : α → G) :\n    ∫ a, c • f a ∂μ = c • ∫ a, f a ∂μ :=",
+          "source_written_name": "integral_smul",
+          "lexical_name": "MeasureTheory.integral_smul",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.integral_finsetSum",
+          "line_start": 246,
+          "line_end": 247,
+          "source_header": "theorem integral_finsetSum {ι} (s : Finset ι) {f : ι → α → G} (hf : ∀ i ∈ s, Integrable (f i) μ) :\n    ∫ a, ∑ i ∈ s, f i a ∂μ = ∑ i ∈ s, ∫ a, f i a ∂μ :=",
+          "source_written_name": "integral_finsetSum",
+          "lexical_name": "MeasureTheory.integral_finsetSum",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.norm_integral_le_integral_norm",
+          "line_start": 934,
+          "line_end": 934,
+          "source_header": "theorem norm_integral_le_integral_norm (f : α → G) : ‖∫ a, f a ∂μ‖ ≤ ∫ a, ‖f a‖ ∂μ :=",
+          "source_written_name": "norm_integral_le_integral_norm",
+          "lexical_name": "MeasureTheory.norm_integral_le_integral_norm",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_ADJOINT",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "scope": "Adjoints and linear isometry foundation.",
+      "imports": [
+        "public import Mathlib.Algebra.Star.UnitaryStarAlgAut",
+        "public import Mathlib.Analysis.InnerProductSpace.Dual",
+        "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+        "public import Mathlib.Analysis.LocallyConvex.SeparatingDual",
+        "public import Mathlib.Tactic.CrossRefAttribute"
+      ],
+      "headers": [
+        {
+          "name": "ContinuousLinearMap.adjoint",
+          "line_start": 114,
+          "line_end": 114,
+          "source_header": "def adjoint : (E →L[𝕜] F) ≃ₗᵢ⋆[𝕜] F →L[𝕜] E :=",
+          "source_written_name": "adjoint",
+          "lexical_name": "ContinuousLinearMap.adjoint",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "ContinuousLinearMap.adjoint_inner_left",
+          "line_start": 123,
+          "line_end": 123,
+          "source_header": "theorem adjoint_inner_left (A : E →L[𝕜] F) (x : E) (y : F) : ⟪(A†) y, x⟫ = ⟪y, A x⟫ :=",
+          "source_written_name": "adjoint_inner_left",
+          "lexical_name": "ContinuousLinearMap.adjoint_inner_left",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "ContinuousLinearMap.adjoint_inner_right",
+          "line_start": 127,
+          "line_end": 127,
+          "source_header": "theorem adjoint_inner_right (A : E →L[𝕜] F) (x : E) (y : F) : ⟪x, (A†) y⟫ = ⟪A x, y⟫ :=",
+          "source_written_name": "adjoint_inner_right",
+          "lexical_name": "ContinuousLinearMap.adjoint_inner_right",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "ContinuousLinearMap.adjoint_adjoint",
+          "line_start": 132,
+          "line_end": 132,
+          "source_header": "theorem adjoint_adjoint (A : E →L[𝕜] F) : A†† = A :=",
+          "source_written_name": "adjoint_adjoint",
+          "lexical_name": "ContinuousLinearMap.adjoint_adjoint",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "ContinuousLinearMap.adjoint_comp",
+          "line_start": 138,
+          "line_end": 138,
+          "source_header": "theorem adjoint_comp (A : F →L[𝕜] G) (B : E →L[𝕜] F) : (A ∘L B)† = B† ∘L A† :=",
+          "source_written_name": "adjoint_comp",
+          "lexical_name": "ContinuousLinearMap.adjoint_comp",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "InnerProductSpace.isStarProjection_rankOne_self",
+          "line_start": 482,
+          "line_end": 488,
+          "source_header": "theorem _root_.InnerProductSpace.isStarProjection_rankOne_self {x : E} (hx : ‖x‖ = 1) :\n    IsStarProjection (rankOne 𝕜 x x) := (isSymmetricProjection_rankOne_self hx).isStarProjection\n\nopen Module End Submodule in\ntheorem orthogonal_mem_invtSubmodule {T : E →L[𝕜] E} {U : Submodule 𝕜 E}\n    (h : U ∈ invtSubmodule T.adjoint.toLinearMap) :\n    Uᗮ ∈ invtSubmodule T.toLinearMap :=",
+          "source_written_name": "_root_.InnerProductSpace.isStarProjection_rankOne_self",
+          "lexical_name": "InnerProductSpace.isStarProjection_rankOne_self",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_POLISH",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Constructions/Polish/Basic.lean",
+      "scope": "Borel image/Polish-space foundation.",
+      "imports": [
+        "public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable",
+        "public import Mathlib.Tactic.CrossRefAttribute",
+        "public import Mathlib.Topology.MetricSpace.Perfect",
+        "public import Mathlib.Topology.Separation.CountableSeparatingOn"
+      ],
+      "headers": [
+        {
+          "name": "MeasurableSet.image_of_measurable_injOn",
+          "line_start": 834,
+          "line_end": 838,
+          "source_header": "theorem MeasurableSet.image_of_measurable_injOn {f : γ → α}\n    [MeasurableSpace.CountablySeparated α]\n    [MeasurableSpace γ] [StandardBorelSpace γ]\n    (hs : MeasurableSet s) (f_meas : Measurable f) (f_inj : InjOn f s) :\n    MeasurableSet (f '' s) :=",
+          "source_written_name": "MeasurableSet.image_of_measurable_injOn",
+          "lexical_name": "MeasurableSet.image_of_measurable_injOn",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "Continuous.measurableEmbedding",
+          "line_start": 853,
+          "line_end": 856,
+          "source_header": "theorem Continuous.measurableEmbedding [BorelSpace β]\n    [TopologicalSpace γ] [PolishSpace γ] [MeasurableSpace γ] [BorelSpace γ]\n    (f_cont : Continuous f) (f_inj : Injective f) :\n    MeasurableEmbedding f :=",
+          "source_written_name": "Continuous.measurableEmbedding",
+          "lexical_name": "Continuous.measurableEmbedding",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "Measurable.measurableEmbedding",
+          "line_start": 881,
+          "line_end": 884,
+          "source_header": "theorem Measurable.measurableEmbedding {f : γ → α}\n    [MeasurableSpace.CountablySeparated α]\n    [MeasurableSpace γ] [StandardBorelSpace γ]\n    (f_meas : Measurable f) (f_inj : Injective f) : MeasurableEmbedding f :=",
+          "source_written_name": "Measurable.measurableEmbedding",
+          "lexical_name": "Measurable.measurableEmbedding",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        }
+      ]
+    },
+    {
+      "id": "ML_HAAR",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean",
+      "scope": "Finite-dimensional volume foundation; exact polar formula or coordinate chart route not locked.",
+      "imports": [
+        "public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic"
+      ],
+      "headers": [
+        {
+          "name": "MeasureTheory.addHaarMeasure_eq_volume_pi",
+          "line_start": 117,
+          "line_end": 118,
+          "source_header": "theorem addHaarMeasure_eq_volume_pi (ι : Type*) [Fintype ι] :\n    addHaarMeasure (piIcc01 ι) = volume :=",
+          "source_written_name": "addHaarMeasure_eq_volume_pi",
+          "lexical_name": "MeasureTheory.addHaarMeasure_eq_volume_pi",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.Measure.addHaar_submodule",
+          "line_start": 172,
+          "line_end": 174,
+          "source_header": "theorem addHaar_submodule {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]\n    [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [IsAddHaarMeasure μ] (s : Submodule ℝ E)\n    (hs : s ≠ ⊤) : μ s = 0 :=",
+          "source_written_name": "addHaar_submodule",
+          "lexical_name": "MeasureTheory.Measure.addHaar_submodule",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
+        },
+        {
+          "name": "MeasureTheory.Measure.addHaar_image_continuousLinearEquiv",
+          "line_start": 317,
+          "line_end": 318,
+          "source_header": "theorem addHaar_image_continuousLinearEquiv (f : E ≃L[ℝ] E) (s : Set E) :\n    μ (f '' s) = ENNReal.ofReal |LinearMap.det (f : E →ₗ[ℝ] E)| * μ s :=",
+          "source_written_name": "addHaar_image_continuousLinearEquiv",
+          "lexical_name": "MeasureTheory.Measure.addHaar_image_continuousLinearEquiv",
+          "qualification": "STATIC_NAME_MATCH",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
       ]
     }

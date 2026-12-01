@@ -137,7 +137,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_STOKES"
     },
     "L_MODES": {
       "family": "LOCAL",
@@ -168,7 +169,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_MODES"
     },
     "L_RESPONSE": {
       "family": "LOCAL",
@@ -192,7 +194,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_RESPONSE"
     },
     "L_ADMIT": {
       "family": "LOCAL",
@@ -223,7 +226,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_ADMIT"
     },
     "L_HEAT_BUDGET": {
       "family": "LOCAL",
@@ -261,7 +265,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_HEAT_BUDGET"
     },
     "L_REP": {
       "family": "LOCAL",
@@ -306,7 +311,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_REP"
     },
     "L_INVERSE": {
       "family": "LOCAL",
@@ -344,7 +350,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_INVERSE"
     },
     "L_CELLS": {
       "family": "LOCAL",
@@ -389,7 +396,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_CELLS"
     },
     "L_RETRACT": {
       "family": "LOCAL",
@@ -469,7 +477,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_RETRACT"
     },
     "L_GP": {
       "family": "LOCAL",
@@ -507,7 +516,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_GP"
     },
     "L_DECAY": {
       "family": "LOCAL",
@@ -538,7 +548,8 @@
           "run_id": 46620944769,
           "source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab"
         }
-      ]
+      ],
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#L_DECAY"
     },
     "R_MAIN": {
       "family": "REG",
@@ -904,23 +915,41 @@
     "ML_L2": {
       "family": "Mathlib",
       "path": "Mathlib/MeasureTheory/Function/L2Space.lean",
-      "declarations": [],
+      "declarations": [
+        "MeasureTheory.memLp_two_iff_integrable_sq_norm",
+        "MeasureTheory.L2.inner_def",
+        "MeasureTheory.L2.innerProductSpace",
+        "MeasureTheory.L2.integrable_inner"
+      ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Hilbert L2 module."
+      "note": "Hilbert L2 module.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_L2"
     },
     "ML_LP": {
       "family": "Mathlib",
       "path": "Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
-      "declarations": [],
+      "declarations": [
+        "MeasureTheory.Lp.norm_toLp",
+        "MeasureTheory.Lp.eq_zero_iff_ae_eq_zero",
+        "MeasureTheory.MemLp.continuousLinearMap_comp"
+      ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Lp foundation and continuity/completeness interfaces."
+      "note": "Lp foundation and continuity/completeness interfaces.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_LP"
     },
     "ML_BOCHNER": {
       "family": "Mathlib",
       "path": "Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
-      "declarations": [],
+      "declarations": [
+        "MeasureTheory.integral_add",
+        "MeasureTheory.integral_sub",
+        "MeasureTheory.integral_smul",
+        "MeasureTheory.integral_finsetSum",
+        "MeasureTheory.norm_integral_le_integral_norm"
+      ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Bochner integral foundation."
+      "note": "Bochner integral foundation.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_BOCHNER"
     },
     "ML_ORTHO": {
       "family": "Mathlib",
@@ -934,9 +963,17 @@
     "ML_ADJOINT": {
       "family": "Mathlib",
       "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
-      "declarations": [],
+      "declarations": [
+        "ContinuousLinearMap.adjoint",
+        "ContinuousLinearMap.adjoint_inner_left",
+        "ContinuousLinearMap.adjoint_inner_right",
+        "ContinuousLinearMap.adjoint_adjoint",
+        "ContinuousLinearMap.adjoint_comp",
+        "InnerProductSpace.isStarProjection_rankOne_self"
+      ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Adjoints and linear isometry foundation."
+      "note": "Adjoints and linear isometry foundation.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_ADJOINT"
     },
     "ML_LIE": {
       "family": "Mathlib",
@@ -982,16 +1019,26 @@
     "ML_POLISH": {
       "family": "Mathlib",
       "path": "Mathlib/MeasureTheory/Constructions/Polish/Basic.lean",
-      "declarations": [],
+      "declarations": [
+        "MeasurableSet.image_of_measurable_injOn",
+        "Continuous.measurableEmbedding",
+        "Measurable.measurableEmbedding"
+      ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Borel image/Polish-space foundation."
+      "note": "Borel image/Polish-space foundation.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_POLISH"
     },
     "ML_HAAR": {
       "family": "Mathlib",
       "path": "Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean",
-      "declarations": [],
+      "declarations": [
+        "MeasureTheory.addHaarMeasure_eq_volume_pi",
+        "MeasureTheory.Measure.addHaar_submodule",
+        "MeasureTheory.Measure.addHaar_image_continuousLinearEquiv"
+      ],
       "classification": "SOURCE_CANDIDATE",
-      "note": "Finite-dimensional volume foundation; exact polar formula or coordinate chart route not locked."
+      "note": "Finite-dimensional volume foundation; exact polar formula or coordinate chart route not locked.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_HAAR"
     },
     "ML_PRODUCT": {
       "family": "Mathlib",
@@ -2709,6 +2756,16 @@
       "new_source_headers": 11,
       "focus": "M6.4–M6.6, all 47 planning rows and WR05C linear interface decomposition",
       "scope": "Planning dependencies only; actual mathematical and Lean proof obligations remain."
+    },
+    {
+      "round": 4,
+      "title": "Local supporting spine and core Mathlib declaration headers",
+      "base_commit": "ebfe5924d5d778e92b9ed1554bb3e9e1b7eafdcb",
+      "classification": "STATIC_SOURCE_HEADER_INDEXING",
+      "catalog_entries_reviewed": 17,
+      "new_located_headers": 70,
+      "unresolved_or_review_required": [],
+      "scope": "Retain historical proof evidence unchanged. Static lexical matching is not a compiler type check."
     }
   ],
   "signature_index": "endpoints/BRIDGE_SIGNATURE_INDEX.json",
