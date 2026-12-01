@@ -2,14 +2,14 @@
 
 **Completion sign:** `!=!` = copied Lean source with exact text readback and registered native path, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. It is not a Lean proof or import-closure pass.
 
-Snapshot: `c1e6d733cbe9c8216c75ac3381643b64807141c6`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `320f22778fe8317f7bc122131c1f6cfac670b0ca`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 584 |
-| New source cutouts this round | 85 |
+| Readback-matched cutout source files | 698 |
+| New source cutouts this round | 114 |
 | Pending root dependency modules | 0 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 0 |
 | Listed declaration-name occurrences in pending indexed sources | 0 |
@@ -37,6 +37,8 @@ Snapshot: `c1e6d733cbe9c8216c75ac3381643b64807141c6`. The source queue uses exac
 **Batch 35:** QFB second dependency frontier at `f70d495` (11 new files) and `96033dd` (29 new files): all 40 previous direct missing imports copied and matched on pinned source readback (`!=!`). New deeper direct frontiers: 32 and 53; 3 additional source files are statically import-closed relative to Mathlib. No complete QFB import closure claimed. Current totals: 499 copied, 383 statically closed, 116 pending. No new Lean verification.
 
 **Batch 36:** QFB third dependency frontier at `f70d495` (32 new files) and `96033dd` (53 new files): all 85 previous direct missing imports copied and matched on pinned source readback (`!=!`). New deeper direct frontiers: 54 and 60; 2 additional source files are statically import-closed relative to Mathlib. No complete QFB import closure claimed. Current totals: 584 copied, 385 statically closed, 199 pending. No new Lean verification.
+
+**Batch 37:** QFB fourth dependency frontier at `f70d495` (54 new files) and `96033dd` (60 new files): all 114 previous direct missing imports copied and matched on pinned source readback (`!=!`). New deeper direct frontiers: 54 and 36; 8 additional source files are statically import-closed relative to Mathlib. No complete QFB import closure claimed. Current totals: 698 copied, 393 statically closed, 305 pending. No new Lean verification.
 
 ## A. Remaining original Ehrenfest root imports — dependency-first
 
