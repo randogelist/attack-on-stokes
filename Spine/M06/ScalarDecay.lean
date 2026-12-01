@@ -101,7 +101,9 @@ theorem targetHit_of_exponentialBounds (graph : X → Y) (y : Y)
         (tendsto_natCast_atTop_atTop : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop))
   have htail : Tendsto (fun n : ℕ => K / (2 * α) * Real.exp (-α * (n : ℝ)))
       atTop (𝓝 0) := by
-    simpa using tendsto_const_nhds.mul he
+    have hc : Tendsto (fun _ : ℕ => K / (2 * α)) atTop
+        (𝓝 (K / (2 * α))) := tendsto_const_nhds
+    simpa only [mul_zero] using hc.mul he
   have hC : CauchySeq (fun n : ℕ => U (n : ℝ)) := by
     apply cauchySeq_of_le_tendsto_0' (fun n : ℕ => K / (2 * α) * Real.exp (-α * (n : ℝ)))
     · intro n m hnm
@@ -109,14 +111,17 @@ theorem targetHit_of_exponentialBounds (graph : X → Y) (y : Y)
         (by exact_mod_cast hnm)
     · exact htail
   obtain ⟨x, hx⟩ := cauchySeq_tendsto_of_complete hC
-  have hzero : Tendsto (fun n : ℕ => ‖graph (U (n : ℝ)) - y‖) atTop (𝓝 0) := by
-    apply squeeze_zero (fun _ => norm_nonneg _) (fun n => hr n (by positivity))
-    simpa using tendsto_const_nhds.mul he
+  have hc : Tendsto (fun _ : ℕ => K) atTop (𝓝 K) := tendsto_const_nhds
+  have hupper : Tendsto (fun n : ℕ => K * Real.exp (-α * (n : ℝ))) atTop (𝓝 0) := by
+    simpa only [mul_zero] using hc.mul he
   have hlim : Tendsto (fun n : ℕ => ‖graph (U (n : ℝ)) - y‖)
       atTop (𝓝 ‖graph x - y‖) :=
     (((hg.continuousAt : ContinuousAt graph x).tendsto.comp hx).sub
       tendsto_const_nhds).norm
-  have hz : ‖graph x - y‖ = 0 := tendsto_nhds_unique hlim hzero
+  have hle : ‖graph x - y‖ ≤ 0 :=
+    le_of_tendsto_of_tendsto' hlim hupper
+      (fun n : ℕ => hr (n : ℝ) (Nat.cast_nonneg n))
+  have hz : ‖graph x - y‖ = 0 := le_antisymm hle (norm_nonneg _)
   exact ⟨x, sub_eq_zero.mp (norm_eq_zero.mp hz)⟩
 
 end
