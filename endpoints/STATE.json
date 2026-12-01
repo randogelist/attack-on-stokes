@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
-  "source_stage": "B_TIER_NATIVE_FACING_REFERENCE_STABILITY_SOURCE_PREPARED",
+  "source_stage": "B_TIER_NATIVE_FACING_REFERENCE_STABILITY_MODULE_COMPILE_PASS",
   "main_edges": [
     "M01",
     "M02",
@@ -40,17 +40,17 @@
     "certified_theorem_binary": null,
     "unconditional_closure": false,
     "verified_endpoint_scope": "WORK_TEST_AXIOM_AUDIT_ONLY",
-    "work_test_evidence": "evidence/netcup/46603265952.json",
-    "verified_source_commit": "bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791",
+    "work_test_evidence": "evidence/netcup/46604876333.json",
+    "verified_source_commit": "0828341ed4f743f20d8f1aa45308a203eb13e738",
     "previous_work_pass": {
-      "source_commit": "910c5063e4754b3b7eeb2ca7093cd9ad40fd6327",
-      "run_id": 46600150224,
-      "endpoint_count": 31,
-      "evidence": "evidence/netcup/46600150224.json"
+      "source_commit": "bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791",
+      "run_id": 46603265952,
+      "endpoint_count": 44,
+      "evidence": "evidence/netcup/46603265952.json"
     }
   },
   "active_native_obligation": "O07",
-  "next_batch": "WR03_REFERENCE_STABILITY_COMPILER_TEST_EXISTING_POLICY",
+  "next_batch": "WR04_NATIVE_STOKES_LINEARIZED_TIME_CELL_AND_SMOOTH_DENSITY",
   "metadata_only": false,
   "critical_admission": {
     "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
@@ -73,9 +73,9 @@
     "setup_observation": "USER_SHELL_AND_GITHUB_RUNNER_IDENTITY",
     "first_run": 46596169574,
     "diagnostic_run": 46596419527,
-    "source_commit": "bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791",
-    "run_id": 46603265952,
-    "artifact_id": 15464911795,
+    "source_commit": "0828341ed4f743f20d8f1aa45308a203eb13e738",
+    "run_id": 46604876333,
+    "artifact_id": 15465762112,
     "certificate": false,
     "failure_history": {
       "first_run": 46596169574,
@@ -141,7 +141,7 @@
       "run_id": 46603265952
     },
     "native_facing_extension": {
-      "status": "SOURCE_CANDIDATES_NOT_COMPILED",
+      "status": "MODULE_COMPILE_PASS_NOT_SEPARATELY_AXIOM_AUDITED",
       "modules": [
         "Spine.M07.RegularRepresentation",
         "Spine.M09.RegularRetraction"
@@ -156,7 +156,11 @@
       ],
       "endpoint_policy": "UNCHANGED_44_DESIGNATED_ENDPOINTS_NEW_HELPERS_NOT_INDIVIDUALLY_AUDITED",
       "native_inverse_density": "OPEN_NATIVE_CALIBRATION",
-      "native_topology_continuity": "OPEN_NATIVE_GLOBAL_RETRACTION"
+      "native_topology_continuity": "OPEN_NATIVE_GLOBAL_RETRACTION",
+      "source_commit": "0828341ed4f743f20d8f1aa45308a203eb13e738",
+      "run_id": 46604876333,
+      "compiled_theorems": 6,
+      "individually_audited_new_theorems": 0
     }
   },
   "supporting_bridge": {

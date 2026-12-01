@@ -1,0 +1,513 @@
+{
+  "schema": "ggh-netcup-work-pass-evidence-v1",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "0828341ed4f743f20d8f1aa45308a203eb13e738",
+  "classification": "WORK_TEST_ONLY",
+  "status": "NETCUP_WORK_PASS",
+  "run_id": 46604876333,
+  "run_attempt": 1,
+  "job_id": 142495006997,
+  "artifact_id": 15465762112,
+  "workflow_url": "https://github.com/randogelist/attack-on-stokes/actions/runs/46604876333",
+  "artifact_url": "https://github.com/randogelist/attack-on-stokes/actions/runs/46604876333/artifacts/15465762112",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "lean_commit": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+  "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "foundation_image": "sha256:e26ea40a60ac33aa560df302b1d2c23f2eefdd275bca49354ee61244a0d4eb38",
+  "container_id": "65da38aca5612eeecab7a1f13c74bf030b861572f204f9f01172c4aca61cfc3b",
+  "container_reused": true,
+  "container_retained": true,
+  "elapsed_seconds": 54.377,
+  "rebuilt_modules": 15,
+  "reused_modules": 0,
+  "archive_size_bytes": 39055360,
+  "archive_sha256_reported_and_transport_verified": "789be0b5e9650ff4bca66ecdb9ca855a393df8a4da19c7627bf848c4f7b031ab",
+  "github_zip_size_bytes": 2701040,
+  "github_zip_reported_digest": "sha256:2675bfb005e4598869d9759d9964829b4982aabd96fa6f4a9dc6a2a2b0ec9d42",
+  "all_module_compilation_passed": true,
+  "audit_complete_count": 44,
+  "ordered_audited_declarations": [
+    {
+      "index": "E04.07a",
+      "name": "AttackOnStokes.packetScore_completion",
+      "module": "Spine.M04.DualGP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E04.07b",
+      "name": "AttackOnStokes.packetScore_le_normalMass",
+      "module": "Spine.M04.DualGP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E04.07c",
+      "name": "AttackOnStokes.packetScore_optimum",
+      "module": "Spine.M04.DualGP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E06.01a",
+      "name": "AttackOnStokes.normalEquation_halfBound",
+      "module": "Spine.M04.DualGP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E06.02a",
+      "name": "AttackOnStokes.normalEquation_mass",
+      "module": "Spine.M04.DualGP",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E06.04a",
+      "name": "AttackOnStokes.scalarDecay_of_deriv_le",
+      "module": "Spine.M06.ScalarDecay",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E06.07a",
+      "name": "AttackOnStokes.exponentialSpeed_tail",
+      "module": "Spine.M06.ScalarDecay",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E06.07b",
+      "name": "AttackOnStokes.targetHit_of_exponentialBounds",
+      "module": "Spine.M06.ScalarDecay",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E06.02b",
+      "name": "AttackOnStokes.normalFlow_pointwise",
+      "module": "Spine.M06.NormalFlow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E06.05a",
+      "name": "AttackOnStokes.finiteGramCoercivity_targetHit",
+      "module": "Spine.M06.NormalFlow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E07.05",
+      "name": "AttackOnStokes.candidateOne_finiteHorizonRegularity",
+      "module": "Spine.M07.Closure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E07.06a",
+      "name": "AttackOnStokes.allDatumConditionalClosures_imply_GGHAt",
+      "module": "Spine.M07.Closure",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E01.08a",
+      "name": "AttackOnStokes.criticalHeat_zeroTrace_split",
+      "module": "Spine.M01.CriticalStokes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E01.08b",
+      "name": "AttackOnStokes.criticalHeat_normSq_split",
+      "module": "Spine.M01.CriticalStokes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E01.09",
+      "name": "AttackOnStokes.criticalDuhamelGraph_add",
+      "module": "Spine.M01.CriticalStokes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.06a",
+      "name": "AttackOnStokes.criticalAdmission_of_momentBound",
+      "module": "Spine.M02.CriticalAdmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.06b",
+      "name": "AttackOnStokes.criticalAdmission_ballMajorant",
+      "module": "Spine.M02.CriticalAdmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.06c",
+      "name": "AttackOnStokes.criticalAdmission_lipschitzMajorant",
+      "module": "Spine.M02.CriticalAdmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.07a",
+      "name": "AttackOnStokes.heatBudget_unit_iff",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.07b",
+      "name": "AttackOnStokes.heatBudget_strict_iff",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.07c",
+      "name": "AttackOnStokes.heatBudget_forwardInvariant",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.07d",
+      "name": "AttackOnStokes.heatBudget_frontier_enters_strict",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.07e",
+      "name": "AttackOnStokes.heatBudget_error_inside",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E03.11",
+      "name": "AttackOnStokes.finitePacket_of_resolvent_tail",
+      "module": "Spine.M03.FinitePacket",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E05.04a",
+      "name": "AttackOnStokes.finiteSpectralMass_floor",
+      "module": "Spine.M05.SpectralProvider",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E05.06a",
+      "name": "AttackOnStokes.finiteGram_of_spectralTail",
+      "module": "Spine.M05.SpectralProvider",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.08",
+      "name": "AttackOnStokes.criticalResponse_fixedPoint",
+      "module": "Spine.M02.CriticalFixedPoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E02.09",
+      "name": "AttackOnStokes.criticalResponse_targetHit",
+      "module": "Spine.M02.CriticalFixedPoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E07.07a",
+      "name": "AttackOnStokes.heatBudgetReadout_targetHit",
+      "module": "Spine.M07.ConditionalPackage",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E07.07b",
+      "name": "AttackOnStokes.conditionalPackage_GGHAt",
+      "module": "Spine.M07.ConditionalPackage",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "E07.06b",
+      "name": "AttackOnStokes.allContextsConditionalPackage_imply_GGH",
+      "module": "Spine.M07.ConditionalPackage",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "R01",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+      "module": "Spine.M07.RegularRepresentation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "R02a",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+      "module": "Spine.M07.RegularRepresentation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "R02",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+      "module": "Spine.M07.RegularRepresentation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "R02b",
+      "name": "AttackOnStokes.gghRegularReadout_surjective",
+      "module": "Spine.M07.RegularRepresentation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "R03",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT",
+      "module": "Spine.M07.RegularRepresentation",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "R08a",
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION",
+      "module": "Spine.M09.RegularRetraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "index": "R08b",
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+      "module": "Spine.M09.RegularRetraction",
+      "axioms": []
+    },
+    {
+      "index": "R08c",
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+      "module": "Spine.M09.RegularRetraction",
+      "axioms": []
+    },
+    {
+      "index": "R10a",
+      "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+      "module": "Spine.M09.RegularRetraction",
+      "axioms": []
+    },
+    {
+      "index": "R10b",
+      "name": "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+      "module": "Spine.M09.RegularRetraction",
+      "axioms": []
+    },
+    {
+      "index": "R11",
+      "name": "AttackOnStokes.GGH_RETRACTION_COLLISION",
+      "module": "Spine.M09.RegularRetraction",
+      "axioms": []
+    },
+    {
+      "index": "R12",
+      "name": "AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT",
+      "module": "Spine.M09.RegularRetraction",
+      "axioms": [
+        "Classical.choice"
+      ]
+    },
+    {
+      "index": "R13",
+      "name": "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+      "module": "Spine.M09.RegularRetraction",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "static_archive_readback": {
+    "request_matches_receipt": true,
+    "endpoint_order_matches_archived_policy_and_manifest": true,
+    "actual_audit_axioms_only_allowed": true,
+    "compiled_olean_count": 15,
+    "stage_order_matches_archived_policy": true,
+    "archive_length_matches_receipt": true
+  },
+  "compiled_additions": [
+    {
+      "name": "AttackOnStokes.gghSmallOperatorInverse",
+      "module": "Spine.M07.RegularRepresentation",
+      "scope": "MODULE_COMPILE_PASS_ONLY_NOT_SEPARATELY_DESIGNATED_AXIOM_AUDIT"
+    },
+    {
+      "name": "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+      "module": "Spine.M07.RegularRepresentation",
+      "scope": "MODULE_COMPILE_PASS_ONLY_NOT_SEPARATELY_DESIGNATED_AXIOM_AUDIT"
+    },
+    {
+      "name": "AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+      "module": "Spine.M07.RegularRepresentation",
+      "scope": "MODULE_COMPILE_PASS_ONLY_NOT_SEPARATELY_DESIGNATED_AXIOM_AUDIT"
+    },
+    {
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+      "module": "Spine.M07.RegularRepresentation",
+      "scope": "MODULE_COMPILE_PASS_ONLY_NOT_SEPARATELY_DESIGNATED_AXIOM_AUDIT"
+    },
+    {
+      "name": "AttackOnStokes.GGH_REGULAR_RETRACTION_CLOSED",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "MODULE_COMPILE_PASS_ONLY_NOT_SEPARATELY_DESIGNATED_AXIOM_AUDIT"
+    },
+    {
+      "name": "AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY",
+      "module": "Spine.M09.RegularRetraction",
+      "scope": "MODULE_COMPILE_PASS_ONLY_NOT_SEPARATELY_DESIGNATED_AXIOM_AUDIT"
+    }
+  ],
+  "failure_history": [
+    {
+      "run_id": 46604550677,
+      "source_commit": "f1e7f6dae82289e1d9148b848b1b6ab0984f8cea",
+      "module": "Spine.M07.RegularRepresentation",
+      "diagnostic": "error obscured by short warning tail"
+    },
+    {
+      "run_id": 46604688034,
+      "source_commit": "3a57ee564603b4b163e8f923774260766685fcf4",
+      "module": "Spine.M07.RegularRepresentation",
+      "diagnostic": "pointwise small-operator equality not unfolded",
+      "resolution": "explicit change at injectivity equality"
+    }
+  ],
+  "limitations": [
+    "Six new theorems compiled but are not separately listed in the 44-declaration axiom audit. No evidence promotion to 50 audited endpoints.",
+    "Inverse/density theorem is abstract; actual native Stokes maximal regularity, Sobolev product estimates, trace calibration, and smooth density still need formal realization.",
+    "Topology theorem is conditional on openness, nonemptiness, connected Hausdorff space, and continuity of the actual retraction; no such global native retraction is proved.",
+    "No production final certification, separate exact target-type check, or fresh binary-only consumer check.",
+    "No local Lean or new local hashing performed."
+  ],
+  "production_admission": false,
+  "final_certificate": false,
+  "root_GGH_proved": false,
+  "provider_pin_adopted": false,
+  "retirement_authorized": false
+}

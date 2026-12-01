@@ -40,3 +40,7 @@ See [exact work-pass evidence](evidence/netcup/46603265952.json).
 equivalence is not a proof of native injectivity, and the native calibration,
 global retraction, and coverage remain open. The older work-pass receipt is
 retained unchanged. Production certification remains outstanding.
+
+## Reference stability and retraction topology
+
+[Netcup run 46604876333](https://github.com/randogelist/attack-on-stokes/actions/runs/46604876333) at source `0828341ed4f743f20d8f1aa45308a203eb13e738` passed all 15 modules and the unchanged 44 designated audits. Six new theorems compiled, including the inverse/density surjectivity bridge and continuity/injectivity equivalence. Their separate endpoint audit remains pending; do not report 50 audited declarations. See [evidence](evidence/netcup/46604876333.json) and the [native calibration route](endpoints/NATIVE_REFERENCE_CALIBRATION.txt). Actual NSE calibration and the native global injectivity conjecture remain open.

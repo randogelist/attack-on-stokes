@@ -1,0 +1,89 @@
+ATTACK-ON-STOKES | WR04 NATIVE REFERENCE CALIBRATION
+Status: B-Tier analytical route; native interfaces not Lean verified.
+Preserved project goal: GGH_REGULAR_REPRESENTATION.
+Supporting abstract compilation: 0828341ed4f743f20d8f1aa45308a203eb13e738
+Netcup run 46604876333, 15 modules, 44 designated theorem audits.
+Six additional theorem bodies compiled; their individual axiom audits
+require a separately extended reviewed policy.
+
+I. Exact abstract closure now in source
+
+GGH_REFERENCE_INVERSE_STABILITY:
+If L_u is two-sided boundedly invertible with inverse R, and
+  2 ||R|| ||Q|| ||v-u|| <= 1/2,
+then L_v has two-sided bounded inverse R_v with ||R_v|| <= 2||R||.
+The proof constructs (I-K)^(-1) as the fixed point of an affine
+contraction on the complete continuous-linear-operator space.
+
+GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY:
+Smooth-reference density with smooth trace and bounded two-sided
+invertibility at each already regular trajectory imply the exact
+GGHRegularReferenceApproximation premise. No admission conclusion
+is assumed by this construction.
+
+GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY:
+The same premises imply surjectivity of the typed regular readout.
+
+II. Native calibration route (initial periodic critical scope)
+
+Fix n>=3, viscosity nu>0, finite horizon T>0, H=dot H_sigma,0^(n/2-1),
+H_+=dot H_sigma,0^(n/2), H_-=dot H_sigma,0^(n/2-2).
+Use X_I=H^1(I;H_-) intersect L^2(I;H_+) with the Stokes-graph norm
+including its initial H trace. Prove native Stokes maximal regularity
+and uniform on subintervals trace/interpolation estimates for fixed nu.
+Set V=dot H_sigma,0^(n/2-1/2). Critical interpolation gives
+  X_I -> L^4(I;V)
+with a bound independent of cell length in the chosen graph norm.
+Prove the periodic Sobolev multiplication/Leray estimate
+  ||B(v,h)||_{L^2(I;H_-)}
+      <= C ||v||_{L^4(I;V)} ||h||_{L^4(I;V)}
+for the native convection B; use the corresponding symmetric estimate
+for B(v,h)+B(h,v). These are explicit analytic prerequisites, not
+Lean instances provided by the abstract graph.
+
+For every u in X_T the L^4 time norm is finite. Absolute continuity
+of its fourth power integral permits a finite partition with
+  2 C C_Stokes C_embed ||u||_{L^4(I_j;V)} <= 1/2
+on every cell. The linearized IVP with arbitrary initial trace and
+forcing in L^2 H_- is solved cell by cell using the small operator
+inverse. Match end/start traces and glue to a single X_T trajectory.
+The finite product of trace/solution bounds gives a bounded global
+linear response on this finite physical horizon. Uniqueness follows
+cell by cell. Invertibility for each u does not give a uniform bound
+along an unbounded normal-flow orbit.
+
+Smooth-reference density: truncate periodic spatial Fourier modes
+in both Bochner norms and approximate the finitely many time
+coefficients by smooth functions on the closed interval. Preserve
+solenoidality/zero mean; continuous trace gives smooth initial
+centers and convergence in the actual Stokes graph norm.
+No NSE equation is required of approximating references.
+The whole-space version needs its own low-frequency/finite-energy
+calibration, and dimension two is separate.
+
+III. Topological alternative to injectivity
+
+For a fixed total smooth-datum regular retraction P, the ambient
+endomap p=iota o P fixes precisely the regular subset R.
+If p is continuous and the ambient space Hausdorff, R is closed.
+If also R is nonempty/open and the ambient space preconnected, R
+is the entire space. Thus continuity(p) iff injectivity(P) iff full
+coverage under these hypotheses. The proof in
+Spine/M09/RegularRetraction.lean is abstract. Native regularity
+openness must be justified in the same topology and time scope;
+finite-horizon openness alone is not global openness. A proper
+nonempty open regular subset cannot have a continuous total
+retraction. This is a closure reformulation, not an easier theorem
+unless a continuity proof is supplied.
+
+IV. Next native formal endpoints (proposed)
+
+N-R01 actual periodic critical Stokes graph and trace.
+N-R02 periodic critical bilinear product bound and interpolation.
+N-R03 finite time-cell linearized IVP contraction.
+N-R04 bounded linearized inverse on a finite physical horizon.
+N-R05 smooth solenoidal reference density in graph norm.
+N-R06 actual native finite-time representation surjectivity via R02f.
+N-R07 native global openness, only with a valid terminal/tail adapter.
+R09 native injectivity / continuous retraction remains OPEN.
+No new theorem about all smooth data has been proved by this record.
