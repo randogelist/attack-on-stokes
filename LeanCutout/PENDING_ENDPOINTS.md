@@ -2,15 +2,15 @@
 
 **Completion sign:** `!=!` = actual Lean source extracted, exact upstream text matched on readback, native path registered. It is not a Lean proof or import-closure pass.
 
-Snapshot: `7116cf1a6a2f157623f68cd4581294e14db5dd24`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
+Snapshot: `f32802b7e3fa3e80c1577af42ddc364e450e3bec`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.
 
 ## Status summary
 
 | Scope | Count |
 | --- | ---: |
-| Readback-matched cutout source files | 188 |
+| Readback-matched cutout source files | 212 |
 | New source cutouts this round | 24 |
-| Pending root dependency modules | 65 |
+| Pending root dependency modules | 41 |
 | Pending indexed source-file identities (outside Mathlib/Spine) | 80 |
 | Listed declaration-name occurrences in pending indexed sources | 232 |
 | Same path at another revision, comparison needed | 6 |
@@ -23,30 +23,6 @@ Snapshot: `7116cf1a6a2f157623f68cd4581294e14db5dd24`. The source queue uses exac
 
 | Order | Module | Exact upstream source |
 | ---: | --- | --- |
-| 154 | `SingularClosure.CriticalSmoothCancellation` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSmoothCancellation.lean) |
-| 155 | `SingularClosure.CriticalH1Algebra` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalH1Algebra.lean) |
-| 156 | `SingularClosure.CriticalYoung` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalYoung.lean) |
-| 157 | `SingularClosure.CriticalRoughHolder` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalRoughHolder.lean) |
-| 158 | `SingularClosure.CriticalSerrinEstimate` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSerrinEstimate.lean) |
-| 159 | `SingularClosure.CriticalGradientEnergyBound` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalGradientEnergyBound.lean) |
-| 160 | `SingularClosure.CriticalSpatialNormMeasurable` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSpatialNormMeasurable.lean) |
-| 161 | `SingularClosure.CriticalPhysicalLpZero` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalPhysicalLpZero.lean) |
-| 162 | `SingularClosure.CriticalSerrinTime` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSerrinTime.lean) |
-| 163 | `SingularClosure.CriticalCubeL2` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalCubeL2.lean) |
-| 164 | `SingularClosure.CriticalInitialPhysicalFourier` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalInitialPhysicalFourier.lean) |
-| 165 | `SingularClosure.CriticalUniqueness` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalUniqueness.lean) |
-| 166 | `SingularClosure.CriticalLerayHopf` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLerayHopf.lean) |
-| 167 | `QuasiFeffermanB.FourierEnergy` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/FourierEnergy.lean) |
-| 168 | `QuasiFeffermanB.Semantics` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/Semantics.lean) |
-| 169 | `QuasiFeffermanB.MeanPreservation` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/MeanPreservation.lean) |
-| 170 | `QuasiFeffermanB.SpatialAdmission` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/SpatialAdmission.lean) |
-| 171 | `QuasiFeffermanB.PhysicalFourierL2` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/PhysicalFourierL2.lean) |
-| 172 | `QuasiFeffermanB.PhysicalH1Admission` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/PhysicalH1Admission.lean) |
-| 174 | `MethbokeAddon.WeakFouriermanB.FourierBudget` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/FourierBudget.lean) |
-| 175 | `SingularClosure.CriticalSmoothEnergy` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean) |
-| 176 | `MethbokeAddon.WeakFouriermanB.LocalFront` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalFront.lean) |
-| 177 | `MethbokeAddon.WeakFouriermanB.HomogeneousBudget` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/HomogeneousBudget.lean) |
-| 181 | `QuasiFeffermanB.RootContract` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/RootContract.lean) |
 | 182 | `MethbokeAddon.WeakFouriermanB.FiniteCapGluing` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/FiniteCapGluing.lean) |
 | 183 | `MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/CompactCylinderSerrin.lean) |
 | 184 | `QuasiFeffermanB.EnergyGalerkinCompactness` | [source](https://github.com/randogelist/Methboke/blob/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/QuasiFeffermanB/EnergyGalerkinCompactness.lean) |
