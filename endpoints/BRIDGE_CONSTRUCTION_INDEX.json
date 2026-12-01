@@ -1290,4 +1290,12 @@
     "chapter": "endpoints/M4_2_NATIVE_RESPONSE_B_TIER.md",
     "scope": "Reviewed quantitative native response derivation; M4.1 realization and native Lean calibration pending. Consequences M4.3/R01-R03/CH01; no universal coverage or canonical target count change."
   }
+,
+  "m3_1_b_tier_derivation": {
+    "bridge": "M3.1",
+    "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+    "record": "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json",
+    "chapter": "endpoints/M3_1_EXACT_GRAPH_REGULARITY_B_TIER.md",
+    "scope": "Translation-inverse persistence, positive-time smoothing, exact pressure readout and supporting local continuation. Native M4.1/M4.2 realization and exact formal interfaces pending; no canonical target count change."
+  }
 }

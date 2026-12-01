@@ -1,0 +1,336 @@
+{
+  "schema": "GGH_M3_1_EXACT_GRAPH_REGULARITY_B_TIER_V1",
+  "classification": "B_TIER_REVIEWED_MATHEMATICAL_DERIVATION_NATIVE_FORMALIZATION_OPEN",
+  "base_commit": "c0f8f59ebc345752e8aa3f091745628f20fe9b24",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "locked_bridge": "M3.1",
+  "name": "GGH_EXACT_GRAPH_REGULARITY",
+  "scope": "d≥2, T^d or R^d, ν,T>0, real solenoidal physical inhomogeneous H^s, s=d/2−1, mean-zero periodic. Separate calibrated homogeneous periodic adapter. Euclidean smooth core is H∞, not arbitrary smooth L² without Sobolev derivative control.",
+  "input": "Native M4.1 graph, M4.2 response, exact hit F_T(u)=E_Ta. R01 supplies abstract hit from an admitted representative after native instantiation.",
+  "statement": "The exact hit has strong critical trace a, is the unique velocity in the native graph class, solves ordinary unforced pressure-form NSE in distributions with p∈L²_tH^s, and is jointly smooth at positive times (one-sided at T). For integer k≥0, a∈H^(s+k) implies u∈X_T^(s+k) with strong trace in that order. Smooth-core data give the identical witness in every required frozen safe-order native graph, smooth also up to t=0 in the one-sided sense. No arbitrary-data existence through T asserted.",
+  "microgoals": [
+    {
+      "id": "M1",
+      "name": "Translation equivariance and higher Sobolev persistence",
+      "proof": "Use phase multiplier exp(2πiξ·h) on both Stokes coordinates, preserving constraints, isometry and strong continuity. Prove physical translation identification and equivariance. Smooth local inverse composed with the C^k orbit of a yields the C^k orbit of u in X_T^s; identify derivatives in distributions and recover higher graph norms.",
+      "status": "NATIVE_ADAPTER_NOT_RUN"
+    },
+    {
+      "id": "M2",
+      "name": "Positive-time smoothing and safe-order persistence",
+      "proof": "Choose successively increasing a.e. good times below any δ>0, restrict the identical graph hit and apply one more derivative persistence. Then use continuous all-order Sobolev traces and actual integrated PDE for repeated time derivatives and joint smoothness. Smooth core needs no restarts.",
+      "status": "NATIVE_ADAPTER_NOT_RUN"
+    },
+    {
+      "id": "M3",
+      "name": "Pressure and exact ordinary readout",
+      "proof": "Recover p through bounded Fourier tensor multiplier −ξ_iξ_j/|ξ|² with zero-mode gauge, then ∇p=−(I−P)div(u⊗u). R01 exact hit gives the actual same-datum solution; uniqueness only in the specified graph class.",
+      "status": "NATIVE_ADAPTER_NOT_RUN"
+    }
+  ],
+  "quantitative": {
+    "first_derivative": "∂_ju=R_u E_T∂_ja, ||∂_ju||_X≤Γ_T(||u||_X)||∂_ja||_Hs",
+    "recursion": "L_u∂^βu=E_T∂^βa+Σ_{0<γ<β} binom(β,γ) Q_T(∂^γu,∂^(β−γ)u), componentwise subindices excluding 0 and β. Derive only after orbit regularity."
+  },
+  "downstream": [
+    {
+      "target": "M4.3",
+      "statement": "Short-time existence for arbitrary H^s data via small L4 heat action, and continuation if the critical L4 trajectory integral remains finite at a finite maximal lifetime. No uniform action bound claimed."
+    },
+    {
+      "target": "M3.2/M4.4",
+      "statement": "Cofinal graph hits at the same datum glue by actual native restriction uniqueness; availability itself remains open."
+    },
+    {
+      "target": "CH01",
+      "statement": "Same-datum ordinary smoothing/readout, with original SmallH12 radius preserved; exact representative still needs source calibration and M4.5."
+    },
+    {
+      "target": "M5",
+      "statement": "Higher-order persistence supplies the same solution in each compatible Sobolev graph; smooth Frechet chart compatibility remains a separate next bridge."
+    }
+  ],
+  "local_source_support": [
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M01/CriticalStokes.lean",
+      "name": "AttackOnStokes.criticalDuhamelGraph_add",
+      "line": 84,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M02/CriticalFixedPoint.lean",
+      "name": "AttackOnStokes.criticalResponse_fixedPoint",
+      "line": 15,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+      "line": 73,
+      "status": "DESIGNATED_AXIOM_AUDIT_WORK_PASS",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+      "line": 304,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+      "line": 866,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+      "line": 548,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "name": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+      "line": 419,
+      "status": "MODULE_COMPILE_PASS_ONLY",
+      "run_id": 46620944769
+    }
+  ],
+  "native_source_support": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Calculus/InverseFunctionTheorem/ContDiff.lean",
+      "entries": [
+        {
+          "name": "ContDiffAt.toOpenPartialHomeomorph",
+          "line": 31
+        },
+        {
+          "name": "ContDiffAt.localInverse",
+          "line": 55
+        },
+        {
+          "name": "ContDiffAt.localInverse_apply_image",
+          "line": 59
+        },
+        {
+          "name": "ContDiffAt.to_localInverse",
+          "line": 66
+        }
+      ],
+      "scope": "Construct continuous linear equivalence from two-sided response laws; prove local smooth inverse.",
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+      "entries": [
+        {
+          "name": "HasStrictFDerivAt.eventually_left_inverse",
+          "line": 156
+        },
+        {
+          "name": "HasStrictFDerivAt.eventually_right_inverse",
+          "line": 165
+        },
+        {
+          "name": "HasStrictFDerivAt.localInverse_continuousAt",
+          "line": 169
+        },
+        {
+          "name": "HasStrictFDerivAt.localInverse_unique",
+          "line": 177
+        }
+      ],
+      "scope": "Local inverse laws; full imported types still need verification.",
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Fourier/FourierTransform.lean",
+      "entries": [
+        {
+          "name": "fourierIntegral_comp_add_right",
+          "line": 107
+        }
+      ],
+      "scope": "Translation character identity; extend to weighted L2 and distributions.",
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "entries": [
+        {
+          "name": "mFourier",
+          "line": 49
+        },
+        {
+          "name": "mFourier_norm",
+          "line": 66
+        },
+        {
+          "name": "mFourierCoeff",
+          "line": 247
+        },
+        {
+          "name": "mFourierCoeff_eq_integral",
+          "line": 251
+        },
+        {
+          "name": "hasSum_sq_mFourierCoeff",
+          "line": 301
+        }
+      ],
+      "scope": "Periodic character, integral coefficient, Parseval and exact normalization.",
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Fourier/FourierTransformDeriv.lean",
+      "entries": [
+        {
+          "name": "hasDerivAt_fourierChar",
+          "line": 99
+        },
+        {
+          "name": "hasFDerivAt_fourierChar_smul",
+          "line": 171
+        },
+        {
+          "name": "contDiff_fourierIntegral",
+          "line": 507
+        }
+      ],
+      "scope": "Fourier character differentiation and regularity from moments; weighted-L2 orbit still needs proof.",
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Distribution/Sobolev.lean",
+      "entries": [
+        {
+          "name": "MemSobolev.fourier_memL1",
+          "line": 241
+        },
+        {
+          "name": "MemSobolev.lineDerivOp",
+          "line": 316
+        },
+        {
+          "name": "MemSobolev.laplacian",
+          "line": 344
+        }
+      ],
+      "scope": "Physical Sobolev derivative and L1 Fourier support.",
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/InfiniteFourierPressure.lean",
+      "entries": [
+        {
+          "name": "infinitePressureCoefficient_zero",
+          "line": 82
+        },
+        {
+          "name": "infinitePressureCoefficient_reality",
+          "line": 102
+        },
+        {
+          "name": "infiniteTransportPressure_contDiff",
+          "line": 112
+        },
+        {
+          "name": "infiniteTransportPressure_meanZero",
+          "line": 121
+        },
+        {
+          "name": "infiniteTransportPressure_recovery",
+          "line": 158
+        }
+      ],
+      "scope": "Concrete periodic 3D pressure pattern, not a dimension-generic theorem.",
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalPositiveFlow.lean",
+      "entries": [
+        {
+          "name": "CriticalPositiveSobolevFlow.velocity_spacetime_smooth",
+          "line": 55
+        },
+        {
+          "name": "CriticalPositiveSobolevFlow.pressure_spacetime_smooth",
+          "line": 60
+        },
+        {
+          "name": "CriticalPositiveSobolevFlow.physical_equation",
+          "line": 80
+        },
+        {
+          "name": "CriticalPositiveSobolevFlow.velocity_smoothSigmaZero",
+          "line": 91
+        }
+      ],
+      "scope": "Existing periodic 3D physical readout model; native adapters separate.",
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalPositiveSpacetime.lean",
+      "entries": [
+        {
+          "name": "critical_positiveCurve_spacetime_contDiffOn_nat",
+          "line": 21
+        }
+      ],
+      "scope": "Concrete temporal Sobolev-to-spacetime smoothness model.",
+      "status": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT"
+    }
+  ],
+  "prerequisite_records": [
+    "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json",
+    "endpoints/WR05C_PERIODIC_NATIVE_INDEX.json",
+    "endpoints/M4_2_NATIVE_RESPONSE_B_TIER.json"
+  ],
+  "metric_boundary": "Critical Stokes pullback metric for response bounds. Frozen safe-order intersection metric unchanged; no adjoint, Gram or normal-flow identification by norm equivalence.",
+  "acceptance": "Actual native Fourier/Bochner realization, translation action, smooth local inverse, restriction, pressure, joint smoothness and exact Lean statements. Historical abstract work/compile evidence only. No new Lean/Lake/kernel run, hashing, provider adoption, or promotion.",
+  "construction_counts": {
+    "total": 48,
+    "required": 45,
+    "optional": 3
+  },
+  "new_verified_endpoints": 0
+}

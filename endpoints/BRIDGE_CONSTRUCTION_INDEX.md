@@ -118,3 +118,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## M4.2 — quantitative B-Tier native response derivation
 
 [Reviewed mathematical derivation](M4_2_NATIVE_RESPONSE_B_TIER.md) · [Machine-readable target](M4_2_NATIVE_RESPONSE_B_TIER.json). Uses native Stokes estimates and the existing abstract finite-cell inverse to derive uniform bounded-layer response. Native instantiation and exact formal verification pending; no evidence or target-count change.
+
+## M3.1 — B-Tier exact graph regularity derivation
+
+[Reviewed mathematical derivation](M3_1_EXACT_GRAPH_REGULARITY_B_TIER.md) · [Machine-readable target](M3_1_EXACT_GRAPH_REGULARITY_B_TIER.json). Spatial translation and response inverse give higher-order persistence, smoothing and actual pressure readout; short-time contraction and finite-action continuation support M4.3/M4.4. Native realization pending; no evidence or target-count change.
