@@ -1,0 +1,6 @@
+[submodule "LeanCutout/MethbokeFull"]
+	path = LeanCutout/MethbokeFull
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857"]
+	path = LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857
+	url = https://github.com/randogelist/Methboke.git
