@@ -1,0 +1,76 @@
+{
+  "schema": "GGH_CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY_V1",
+  "classification": "ADDITIVE_SOURCE_PROVENANCE_AMENDMENT_NOT_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "consumer_input_commit": "216ac721647df90d3c4001e61ed611609fdeb3b3",
+  "amends": "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "summary": {
+    "constructive_entrypoint_source_records": 4,
+    "constructive_entrypoint_source_records_resolved": 4,
+    "source_records_recovered_by_this_amendment": 2,
+    "remaining_constructive_entrypoint_source_blockers": 0,
+    "new_lean_verified": 0
+  },
+  "amendments": [
+    {
+      "entryId": "C1",
+      "name": "NSE_A_IFF_NSE_B",
+      "previous_source_status": "REDUCTION_SOURCE_RECOVERED_TRANSFER_OPEN",
+      "amended_source_status": "EXACT_VERSIONED_LIBRARY_SOURCE_RECOVERED_TRANSFER_OPEN",
+      "mathematical_status_unchanged": "TRANSFER_OPEN",
+      "declaration": "MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_LIBRARY_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+        "module": "MethbokeAddon.NSEABReduction",
+        "source_library_file_id": "file_0000000039f88210bb5e4ca0cb74beba",
+        "source_library_version_id": "1",
+        "dependency_repository": "randogelist/Methboke",
+        "dependency_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "import_status": "DIRECT_IMPORT_PATHS_CONFIRMED_TRANSITIVE_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "source_record": "LeanCutout/LIBRARY_SOURCE_CUTOUTS.json",
+      "cutout_signal": "!=!",
+      "limit": "The recovered file identifies fb78468 as its intended dependency base but was not itself recovered from that Git commit. The obstruction transfers remain open."
+    },
+    {
+      "entryId": "C2",
+      "name": "ARITHMETICAL_CINF_SIGMA_ZERO",
+      "previous_source_status": "SOURCE_NAME_RECOVERED_EXACT_PIN_PENDING",
+      "amended_source_status": "EXACT_VERSIONED_LIBRARY_ARCHIVE_SOURCE_RECOVERED_NATIVE_FORMALIZATION_OPEN",
+      "mathematical_status_unchanged": "B_TIER_REPRESENTATION_NATIVE_INTEGRATION_OPEN",
+      "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_LIBRARY_ARCHIVE_CUTOUT",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT_PLUS_VERSIONED_LIBRARY_ARCHIVE",
+        "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean",
+        "module": "Emperor",
+        "source_library_archive_file_id": "file_000000005dd881f4a0f1e42ed9fb77e0",
+        "source_library_archive_version_id": "1",
+        "internal_archive_dependency_sources": 16,
+        "dependency_repository": "randogelist/Methboke",
+        "dependency_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "import_status": "ROOT_COPIED_INTERNAL_ARCHIVE_DEPENDENCIES_READ_EXTERNAL_PATHS_CONFIRMED_TRANSITIVE_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "source_record": "LeanCutout/LIBRARY_SOURCE_CUTOUTS.json",
+      "cutout_signal": "!=!",
+      "limit": "Arithmetic representation does not prove universal GGH admission, RH, or the native dimensional bridges. The archive does not independently pin its Mathlib checkout."
+    }
+  ],
+  "unchanged_entrypoints": [
+    {"entryId": "C3", "name": "QFB", "source_status": "HISTORICAL_EXTERNAL_SOURCE_REUSE_CANDIDATE"},
+    {"entryId": "C4", "name": "H12_SIGMA_ZERO_SMALL", "source_status": "HISTORICAL_EXTERNAL_SOURCE_REUSE_CANDIDATE"}
+  ],
+  "policy": {
+    "precedence": "For C1 and C2 source lookup only, this amendment supersedes the older unresolved source fields in endpoints/CONSTRUCTIVE_ENTRYPOINTS.json. Statements, edges, dimensional adapters, limits and mathematical classifications remain unchanged.",
+    "proof_boundary": "Source recovery is not compilation, theorem audit, proof closure or binary publication.",
+    "execution": "No local Lean, Lake or kernel audit."
+  }
+}

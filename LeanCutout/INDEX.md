@@ -4,6 +4,8 @@
 
 - [Current extraction status](CURRENT_EXTRACTION.md)
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
+- [Constructive entrypoint source recovery — 4/4](../endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md)
+- [Constructive entrypoint source amendment](../endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.json)
 - [Versioned Library source cutouts](LIBRARY_SOURCE_CUTOUTS.md)
 - [Versioned Library source register](LIBRARY_SOURCE_CUTOUTS.json)
 - [Remaining provenance recovery](PROVENANCE_RECOVERY.md)

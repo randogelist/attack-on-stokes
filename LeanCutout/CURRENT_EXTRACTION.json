@@ -2,19 +2,22 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_commit": "4b1b39e77ce7d60dfc2a22d667eb6de3734b0a5a",
+  "consumer_input_commit": "216ac721647df90d3c4001e61ed611609fdeb3b3",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 59,
-  "latest_batch_name": "LIBRARY_ENDPOINT_SOURCE_RECOVERY",
+  "latest_batch": 60,
+  "latest_batch_name": "CONSTRUCTIVE_ENTRYPOINT_SOURCE_INDEX_RECONCILIATION",
   "summary": {
-    "directly_copied_source_files": 1047,
-    "statically_closed_copied_source_files": 901,
-    "copied_files_pending_transitive_closure": 146,
-    "pinned_full_source_snapshots": 13,
+    "manifest_managed_copied_source_files": 1045,
+    "additional_library_endpoint_root_copies": 2,
+    "total_direct_lean_copies_in_cutout": 1047,
+    "statically_closed_manifest_sources": 901,
+    "manifest_sources_pending_transitive_closure": 144,
+    "additional_library_roots_pending_transitive_closure": 2,
+    "total_direct_copies_pending_transitive_closure": 146,
     "organized_exact_pin_source_records_completed": 88,
-    "organized_exact_pin_source_records_total": 88,
-    "library_recovered_endpoint_sources": 2,
+    "constructive_entrypoint_source_records_resolved": 4,
+    "constructive_entrypoint_source_records_total": 4,
     "versioned_library_archive_dependency_sources": 16,
     "unresolved_endpoint_source_records": 0,
     "remaining_provenance_blockers": 3,
@@ -22,8 +25,7 @@
   },
   "completed_lanes": [
     {"id": "E01-E05", "status": "COMPLETE_EXACT_PIN_SOURCE_READBACK", "source_records": 88, "cutout_signal": "!=!"},
-    {"id": "C1", "status": "EXACT_VERSIONED_LIBRARY_SOURCE_COPIED", "record": "LeanCutout/LIBRARY_SOURCE_CUTOUTS.json", "cutout_signal": "!=!"},
-    {"id": "C2", "status": "EXACT_VERSIONED_LIBRARY_ARCHIVE_ROOT_COPIED_DEPENDENCIES_INDEXED", "record": "LeanCutout/LIBRARY_SOURCE_CUTOUTS.json", "cutout_signal": "!=!"}
+    {"id": "C1-C4_SOURCE_INDEX", "status": "COMPLETE_EXACT_SOURCE_AVAILABILITY", "source_records": 4, "record": "endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.json", "cutout_signal": "!=!"}
   ],
   "active_lane": {
     "id": "E06",
@@ -34,8 +36,8 @@
   },
   "remaining_records": ["AHVRAssembly", "AHVRBuild", "AHVRCharacter"],
   "policy": {
-    "next_action": "Retain the AHVR blockers until immutable exact source provenance is recovered. Continue the independent copied-source closure only under an explicit copy-lane decision.",
-    "copied_source_lane": "Two new endpoint roots are copied but not promoted to static import closure, so the copied-source lane is 901/1047 with 146 open.",
+    "next_action": "Retain the AHVR blockers until immutable exact source provenance is recovered. The next unblocked work is an explicitly selected independent copied-source closure batch.",
+    "copied_source_lane": "The main MANIFEST still governs 1045 copied sources at 901 closed and 144 open; two Library endpoint roots are tracked separately and remain closure-open.",
     "proof_boundary": "No extraction status implies Lean compilation, theorem audit, proof closure or binary publication.",
     "execution": "No local Lean, Lake or kernel audit."
   }

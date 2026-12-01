@@ -1,38 +1,35 @@
-# Current extraction status — after Batch 59
+# Current extraction status — after Batch 60
 
 **Static source work only.** `!=!` is exact source availability with explicit storage scope; it is not Lean verification.
 
-## Completed source work
+## Source-index convergence
 
 | Scope | Result |
 | --- | ---: |
 | Organized exact-pin lanes E01–E05 | 88/88 `!=!` |
-| C1 NSE-A/NSE-B reduction source | recovered and copied `!=!` |
-| C2 Emperor identity root | recovered and copied `!=!` |
-| C2 exact archive dependency sources | 16/16 read and indexed |
+| Constructive entrypoint source records C1–C4 | **4/4 `!=!`** |
 | Unresolved endpoint source records | **0** |
+| C2 exact archive dependency sources | 16/16 read and indexed |
 
-C1 comes from a versioned Library source file and is explicitly not represented as a file that already existed in Methboke `fb78468…`. C2 comes from a versioned Library archive; its endpoint root is copied while the complete 16-file Emperor dependency slice remains pinned to the exact archive version rather than duplicated.
+The stale C1/C2 fields in the original constructive-entrypoint register are superseded for source lookup by [`CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md`](../endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md). Their mathematical obligations remain unchanged: C1 still has open obstruction-transfer directions, and C2 still has open native integration and universal-admission obligations.
 
 ## Independent copied-source lane
 
 | Scope | Count |
 | --- | ---: |
-| Directly copied Lean files | 1047 |
-| Statically import-closed relative to pinned foundation | 901 |
-| Copied files with open transitive closure | 146 |
+| Manifest-managed copied Lean files | 1045 |
+| Manifest-managed sources statically closed | 901 |
+| Manifest-managed sources with open transitive closure | 144 |
+| Additional Library endpoint root copies | 2 |
+| Total direct Lean copies in `LeanCutout` | 1047 |
 | New Lean verification | 0 |
 
 ## Remaining provenance blockers
 
-Only the three external AHVR base modules remain:
+Only the three external AHVR base modules remain: `AHVRAssembly`, `AHVRBuild`, and `AHVRCharacter`. Their consumer overlay and archive were inspected, but no immutable full-source object or exact Git source revision was recovered.
 
-1. `AHVRAssembly`
-2. `AHVRBuild`
-3. `AHVRCharacter`
-
-The AHVRPNT overlay and immutable package were inspected. They reference an installed `ahvr-4330-v1/project` base but do not contain these full sources or establish an exact Git source revision. Compiled metadata and local mirror path records are insufficient.
+The next unblocked extraction work is a selected standalone copied-source closure batch. Submodule and Library source availability will not silently promote the independent copy lane.
 
 No theorem statement, evidence classification, active Spine build, provider pin or Netcup request changed. No Lean, Lake, kernel audit or new hash computation was performed.
 
-[Library source cutouts](LIBRARY_SOURCE_CUTOUTS.md) · [Provenance queue](PROVENANCE_RECOVERY.md) · [Machine status](CURRENT_EXTRACTION.json) · [Copied-source manifest](MANIFEST.json)
+[Constructive entrypoint amendment](../endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md) · [Library source cutouts](LIBRARY_SOURCE_CUTOUTS.md) · [Provenance queue](PROVENANCE_RECOVERY.md) · [Machine status](CURRENT_EXTRACTION.json)
