@@ -256,3 +256,24 @@ Provider observed b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555; no adopted pin.
 This planning record does not change any frozen Lean declaration,
 active bridge, native root or macro goal. No new Lean execution,
 CI request, local hashing, deployment, or retirement.
+
+7. DIFFERENTIAL ROUTE REFINEMENT v0.2.0 (2026-12-01)
+
+See DIFFERENTIAL_CLOSURE.txt and DIFFERENTIAL_CLOSURE_ENDPOINTS.json.
+The original AC meanings and AB01--AB19 remain stable. The seven-edge
+architecture is refined internally, not renumbered:
+ AC01 actual native Hilbert/Stokes/Fourier realization (AB30,59 calibration).
+ AC02 causal inverse on bounded layers (AB22).
+ AC03 Frechet regular representation (AB20,21,38).
+ AC04 intrinsic datum differential, weighted arithmetic escape coordinate
+      and admissibility-path transport (AB39,59,60,61).
+ AC05 primary tower--Osgood coverage estimate and conditional
+      no-escape closure (AB62,63,64). AB11 remains alternative.
+ AC06 actual ordinary NSE strong readout (AB13).
+ AC07 all-dimensional globalization and independent QFB tail where valid
+      (AB14,15,19).
+AB20--AB64 retain all intermediate alternative branches, including
+doubling as an optional consequence, not the primary target.
+The principal current conjecture is AB63. AB64 is the corresponding
+conditional theorem, with exact finite-horizon equivalence under
+native hypotheses. No proof evidence is promoted.

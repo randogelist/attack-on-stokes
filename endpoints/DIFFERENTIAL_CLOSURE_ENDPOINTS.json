@@ -1,0 +1,628 @@
+{
+  "schema": "ggh-closure-research-endpoints-v1",
+  "classification": "B_TIER_MATHEMATICAL_INDEX_NOT_LEAN_AUDIT_MANIFEST",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "root": "GGH",
+  "primary_conjecture": "AB63",
+  "conditional_closure": "AB64",
+  "prior_range": "AB01-AB19",
+  "added_range": "AB20-AB64",
+  "new_index_count": 45,
+  "total_closure_bridge_indices": 64,
+  "source_evidence": {
+    "source_commit": "5e649cac572b1bcceb8283f5014ef50253b5a395",
+    "work_pass_run_id": 46606225197,
+    "audited_endpoint_count": 44,
+    "additional_compiled_theorem_count": 15,
+    "individually_audited_new_endpoints": 0
+  },
+  "entries": [
+    {
+      "index": "AB20",
+      "name": "GGH_FRECHET_REALIZATION",
+      "edge": "AC03",
+      "dependencies": [
+        "AB01",
+        "AB03"
+      ],
+      "status": "NATIVE_FORMAL_INPUT",
+      "statement": "Compatible safe Sobolev trajectory graph spaces form a complete Frechet projective limit, with compatible trace, heat and bilinear graph maps.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB21",
+      "name": "GGH_FRECHET_REPRESENTATION",
+      "edge": "AC03",
+      "dependencies": [
+        "AB06",
+        "AB07",
+        "AB08",
+        "AB13",
+        "AB20"
+      ],
+      "status": "CONDITIONAL_NATIVE",
+      "statement": "On the smooth finite-horizon regular domain the quotient of admitted representatives by equal readout, the data domain and its actual solution manifold are Frechet-diffeomorphic in the induced compatible atlas. Requires compatible regularity lifts, not just set bijection.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB22",
+      "name": "GGH_FRECHET_BOUNDED_LAYER_CLOSED",
+      "edge": "AC02/AC03",
+      "dependencies": [
+        "AB06",
+        "AB10",
+        "AB13",
+        "AB20"
+      ],
+      "status": "CONDITIONAL_NATIVE",
+      "statement": "Converging smooth data with uniformly bounded critical graph solutions have a graph-norm Cauchy limit by the midpoint identity and inverse bounds on bounded sets; native lifting gives a regular limit with the same bound.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB23",
+      "name": "GGH_FRECHET_BOUNDARY_ESCAPE",
+      "edge": "AC03/AC05",
+      "dependencies": [
+        "AB21",
+        "AB22"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "If admitted smooth data tend to a point outside the open regular domain, their critical graph norms tend to infinity; any bounded subsequence contradicts AB22.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB24",
+      "name": "GGH_FRECHET_SPAN",
+      "edge": "AC05",
+      "dependencies": [
+        "AB07"
+      ],
+      "status": "DERIVED_SMALL_BALL",
+      "statement": "If the admitted smooth class G contains a positive critical-norm ball restricted to S, span(G)=S; indeed a=N(a/N) with a/N admitted.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB25",
+      "name": "GGH_DYADIC_GENERATION",
+      "edge": "AC05",
+      "dependencies": [
+        "AB24"
+      ],
+      "status": "DERIVED_SMALL_BALL",
+      "statement": "S=union_{k>=0} 2^k G. Additive or dyadic closure of G would imply full coverage. Auxiliary reformulation only.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB26",
+      "name": "GGH_DILATION_DEFECT_IDENTITY",
+      "edge": "AC04",
+      "dependencies": [
+        "AB02"
+      ],
+      "status": "EXACT_ABSTRACT_IDENTITY",
+      "statement": "F(mu u)=mu F(u)-mu(mu-1)Q(u,u). If F(u)=Ea, the defect at mu u for target mu a is mu(mu-1)Q(u,u).",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB27",
+      "name": "GGH_DYADIC_RESPONSE_ADMISSION",
+      "edge": "AC05",
+      "dependencies": [
+        "AB05",
+        "AB07",
+        "AB08",
+        "AB26"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "8 beta_(2u) ||R_(2u) Q(u,u)||<1 implies the doubled graph target is hit, with native completeness supplying admission. Sufficient, not necessary.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB28",
+      "name": "GGH_VISCOSITY_DILATION_EQUIVALENCE",
+      "edge": "AC04/AC07",
+      "dependencies": [
+        "AB02",
+        "AB13"
+      ],
+      "status": "EXACT_NATIVE_SCALING",
+      "statement": "mu a in D_(nu,T) iff a in D_(nu/mu,mu T), by u_mu(t,x)=mu u(mu t,x). Global viscosity equivalence follows; fixed graph norms and horizons must be transformed correctly.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB29",
+      "name": "GGH_DYADIC_CLOSURE_CONJECTURE",
+      "edge": "AC05",
+      "dependencies": [
+        "AB25",
+        "AB28"
+      ],
+      "status": "OPEN_ALTERNATIVE",
+      "statement": "2G subset G in the exact smooth admitted class; equivalent to full coverage given small-ball admission. Not the preferred differential target.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB30",
+      "name": "GGH_PRIME_FIBRE_REALIZATION",
+      "edge": "AC01/AC04",
+      "dependencies": [
+        "AB01",
+        "AB02"
+      ],
+      "status": "NATIVE_FORMAL_INPUT",
+      "statement": "Periodic Fourier mode k is labelled by g=product p_i^k_i in the free multiplicative group of positive rationals generated by the first n primes; v(hr)=v(h)+v(r); retain signed projected convolution before taking norms. Real conjugate fibres may be grouped as pairs. Whole-space uses continuous Fourier measure.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB31",
+      "name": "GGH_SUPERDYADIC_COVERING",
+      "edge": "AC04",
+      "dependencies": [
+        "AB28",
+        "AB30"
+      ],
+      "status": "EXACT_PERIODIC_SCALING",
+      "statement": "For positive integer m, m u(m^2 t,m x) solves same-viscosity periodic NSE and maps g to g^m. Critical norm of m a(m x) is m^(n/2)||a||_Hc. Tower choices m_(j+1)=2^m_j produce arbitrarily large regular data from a nonzero global regular seed, not pure amplitude closure.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB32",
+      "name": "GGH_PRIME_FIBRE_TOWER_BOUND",
+      "edge": "AC05",
+      "dependencies": [
+        "AB10",
+        "AB30"
+      ],
+      "status": "OPEN_ALTERNATIVE",
+      "statement": "Uniform finite-fibre bounds on actual critical graph mass over an existing continuation branch, with a prescribed superdyadic majorant, imply a full graph bound by exhaustion. The required uniform estimate is open.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB33",
+      "name": "GGH_TOWER_DOUBLING_CLOSURE",
+      "edge": "AC05",
+      "dependencies": [
+        "AB12",
+        "AB25",
+        "AB32"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "A uniform tower majorant up to a potential first endpoint of an admitted branch permits bounded-layer continuation. Doubling is optional.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB34",
+      "name": "GGH_TOWER_CHARGE_MEASURE",
+      "edge": "AC04",
+      "dependencies": [
+        "AB30"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "For an actual physical-time trajectory, accumulated graph mass b(t) has a derivative given by nonnegative nonlinear forcing fibre mass. A tower weight omega defines the positive charge omega(b) db.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB35",
+      "name": "GGH_NONSUMMABLE_TOWER_COST",
+      "edge": "AC05",
+      "dependencies": [
+        "AB34"
+      ],
+      "status": "EXACT_SCALAR_IDENTITY",
+      "statement": "Choose b_0>=1, b_(j+1)=2^b_j, positive c_j with divergent sum, omega(b)=c_j/(b log(b_(j+1)/b_j)) on each level. Each level costs c_j. With h_0=0, h_(r+1)=2^h_r and c_j=1/(h_(r+1)-h_r) on block r, each block costs one. Finite charge excludes infinite growth.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB36",
+      "name": "GGH_PRIME_TOWER_MEASURE_DOMINATION",
+      "edge": "AC05",
+      "dependencies": [
+        "AB34",
+        "AB35"
+      ],
+      "status": "OPEN_ALTERNATIVE",
+      "statement": "Uniform domination of finite-fibre physical-time tower charge by an independently bounded energy budget on existing regular prefixes. Energy identity alone does not supply domination.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB37",
+      "name": "GGH_FINITE_TOWER_DOUBLING",
+      "edge": "AC05",
+      "dependencies": [
+        "AB12",
+        "AB35",
+        "AB36"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "Dominated tower charge bounds the critical graph norm and extends the branch; pure doubling is an optional application with correct horizon/tail hypotheses.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB38",
+      "name": "GGH_ADMISSIBLE_FRECHET_DERIVATIVE",
+      "edge": "AC03/AC04",
+      "dependencies": [
+        "AB06",
+        "AB09",
+        "AB21"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "D S_T(a)[h]=R_u E h; D^2 S_T(a)[h,k]=2 R_u Q(R_u E h,R_u E k) for symmetric Q. First derivative at critical Banach level suffices for scalar closure; Frechet lifting is separate.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB39",
+      "name": "GGH_RADIAL_RESPONSE_IDENTITY",
+      "edge": "AC04",
+      "dependencies": [
+        "AB02",
+        "AB38"
+      ],
+      "status": "EXACT_ABSTRACT_IDENTITY",
+      "statement": "For r=Q(u,u), L_u u=Ea-r and D S_T(a)[a]=u+R_u r. No doubling assumption.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB40",
+      "name": "GGH_DIFFERENTIAL_PRIME_FIBRE_MEASURE",
+      "edge": "AC04",
+      "dependencies": [
+        "AB30",
+        "AB38",
+        "AB39"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "Differentiate signed Fourier nonlinear forcing before its squared norm: delta B=B(u,z)+B(z,u), z=D S_T(a)[h]. Preserve real inner-product cancellations and calibrated graph weights.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB41",
+      "name": "GGH_DIFFERENTIAL_TOWER_CONDITION",
+      "edge": "AC05",
+      "dependencies": [
+        "AB35",
+        "AB39",
+        "AB40"
+      ],
+      "status": "OPEN_ALTERNATIVE",
+      "statement": "The positive part of the tower-renormalized derivative along an existing admissible branch has uniformly finite integral up to its ambient endpoint.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB42",
+      "name": "GGH_DIFFERENTIAL_NO_ESCAPE",
+      "edge": "AC05",
+      "dependencies": [
+        "AB22",
+        "AB35",
+        "AB41"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "A finite tower-renormalized differential integral gives bounded critical graph norms and excludes the first nonadmitted endpoint.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB43",
+      "name": "GGH_NORMALIZED_RADIAL_RESPONSE",
+      "edge": "AC04",
+      "dependencies": [
+        "AB01",
+        "AB39"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "For a_tau=e^tau a, r_tau=Q(u_tau,u_tau), d_tau=R_u r_tau: (e^-tau r_tau)'=e^-tau d_tau, and (2+e^-2tau ||r_tau||^2/nu^2)'=2e^-2tau <r_tau,d_tau>/nu^2. Orthogonal trace splitting removes pure heat amplification.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB44",
+      "name": "GGH_DIFFERENTIAL_RECORD_MEASURE",
+      "edge": "AC04",
+      "dependencies": [
+        "AB35",
+        "AB43"
+      ],
+      "status": "EXACT_SCALAR_IDENTITY",
+      "statement": "For locally absolutely continuous growth c, running max M(s)=sup_{r<=s} c(r), M'=1_{c=M}[c']_+ a.e.; weighted record charge integrates to Psi(M(s))-Psi(M(0)). No charge for repeated subrecord fluctuations.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB45",
+      "name": "GGH_PRIME_DUAL_RESPONSE_CERTIFICATE",
+      "edge": "AC04",
+      "dependencies": [
+        "AB05",
+        "AB39",
+        "AB40"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "Ld=r,L* w=r; e=r-Ld_m,f=r-L* w_m. <r,Rr>=<r,d_m>+<w_m,e>+<R* f,e>. Error at most ||R|| ||e|| ||f||. Finite prime-time approximations require calibrated residual enclosures; a finite spatial band alone is not finite rank in time.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB46",
+      "name": "GGH_DIFFERENTIAL_RECORD_DOMINATION",
+      "edge": "AC05",
+      "dependencies": [
+        "AB44",
+        "AB45"
+      ],
+      "status": "OPEN_ALTERNATIVE",
+      "statement": "Dominate record charge by an independently finite parameter measure, e.g. normalized energy budget along a radial or viscosity path. The identity defining record charge is not a proof of this estimate.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB47",
+      "name": "GGH_RECORD_TOWER_CLOSURE",
+      "edge": "AC05",
+      "dependencies": [
+        "AB22",
+        "AB44",
+        "AB46"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "Bounded record charge prevents unbounded growth even for oscillatory response and yields endpoint admission.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB48",
+      "name": "GGH_LOW_FIBRE_DIFFERENTIAL_BOUND",
+      "edge": "AC04",
+      "dependencies": [
+        "AB30",
+        "AB40"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "For a bounded nonzero smooth datum path bounded away from zero in Hc, fixed finite fibre sums of normalized forcing mass are uniformly bounded by energy. Their signed integrated derivatives equal endpoint differences, not absolute variation.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB49",
+      "name": "GGH_TOWER_FIBRE_EXHAUSTION",
+      "edge": "AC04",
+      "dependencies": [
+        "AB35",
+        "AB48"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "For each increasing tower gap choose the largest finite frequency cutoff whose energy-controlled mass is <=epsilon_j times the gap; on the torus W_n(M) grows like M^(2n-4) for n>=3. Each selected cutoff is fixed during its crossing.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB50",
+      "name": "GGH_DIFFERENTIAL_FIBRE_ESCAPE",
+      "edge": "AC05",
+      "dependencies": [
+        "AB49"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "On a completed level crossing, integrated signed high-fibre derivative is >=(1-epsilon_j)(b_(j+1)-b_j). Normalized crossing costs then diverge for infinitely many crossings if sum c_j diverges and epsilon_j<=1/2.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB51",
+      "name": "GGH_DIFFERENTIAL_FIBRE_DOMINATION",
+      "edge": "AC05",
+      "dependencies": [
+        "AB50"
+      ],
+      "status": "OPEN_ALTERNATIVE",
+      "statement": "Dominate signed high-fibre crossing charge by a uniform constant times independently finite parameter measure, or prove an independently determined finite set of barriers with combined cost exceeding its budget.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB52",
+      "name": "GGH_DIFFERENTIAL_FIBRE_CLOSURE",
+      "edge": "AC05",
+      "dependencies": [
+        "AB22",
+        "AB50",
+        "AB51"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "High-fibre domination rules out infinitely many tower crossings and supplies no-escape continuation. No pointwise absolute bounds for low-fibre derivatives are required.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB53",
+      "name": "GGH_PROJECTIVE_DERIVATIVE",
+      "edge": "AC04",
+      "dependencies": [
+        "AB38",
+        "AB39"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "For nonzero u, D(u/||u||)[h]=Pi_(u^perp) R_u E h/||u||; radial derivative replaces R_u E a with R_u r.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB54",
+      "name": "GGH_PRIME_PROBABILITY_REPRESENTATION",
+      "edge": "AC04",
+      "dependencies": [
+        "AB30",
+        "AB53"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "p_g=||P_g u||_X^2/||u||_X^2 is a probability distribution under orthogonal Stokes Fourier blocks; its l1 differential has half-norm J(h)<=||Pi_(u^perp)R_u E h||/||u||. Whole-space counterpart is a probability measure.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB55",
+      "name": "GGH_BOUNDARY_MASS_ESCAPE",
+      "edge": "AC04/AC05",
+      "dependencies": [
+        "AB23",
+        "AB48",
+        "AB54"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "If graph norm diverges along a bounded smooth path, normalized mass of every fixed finite prime region tends to zero, by energy bound for its unnormalized graph mass.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB56",
+      "name": "GGH_FINITE_REDISTRIBUTION_CLOSURE",
+      "edge": "AC05",
+      "dependencies": [
+        "AB22",
+        "AB54",
+        "AB55"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "Finite integral of J along a path gives an l1 probability limit; mass escape on any unbounded subsequence contradicts normalization. Then bounded-layer continuation closes the endpoint.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB57",
+      "name": "GGH_ADAPTIVE_TOWER_COUNT",
+      "edge": "AC05",
+      "dependencies": [
+        "AB54",
+        "AB55",
+        "AB56"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "At each record choose a finite region carrying >=3/4 mass and its independent energy upper bound K_F. At a new graph-norm-square level >=4K_F its mass is <=1/4; this costs >=1/2 in integrated J. Finite budget B gives at most floor(2B) completed adaptive transitions. Finite tower heights depend on selected regions.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB58",
+      "name": "GGH_DIFFERENTIAL_REDISTRIBUTION_BOUND",
+      "edge": "AC05",
+      "dependencies": [
+        "AB54",
+        "AB56"
+      ],
+      "status": "OPEN_ALTERNATIVE",
+      "statement": "Independently locally bounded ambient majorant for J in a Frechet seminorm, or integrable bound along admitted radial paths. Energy alone does not supply it.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB59",
+      "name": "GGH_WEIGHTED_PRIME_ENERGY",
+      "edge": "AC04",
+      "dependencies": [
+        "AB01",
+        "AB02",
+        "AB30"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "For W multiplier w_n(xi)=(1+|xi|^2)^(-(n-1)), compatible inhomogeneous critical Stokes graph gives <u,Wu> <= ||a||_2^2+C_(n,Omega)||a||_2^4/nu^2 on an actual regular trajectory. Forcing weight is (1+|xi|^2)^(-(n+2)/2), summable on periodic lattice and integrable on R^n. Use correct inhomogeneous calibration or separate homogeneous periodic equivalent.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB60",
+      "name": "GGH_ARITHMETIC_ESCAPE_COORDINATE",
+      "edge": "AC04/AC05",
+      "dependencies": [
+        "AB22",
+        "AB59"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "q=<u,Wu>/||u||^2 in (0,1] for nonzero admitted a. On a smooth path approaching nonzero a_*, numerator is bounded above by energy and below by nonzero weighted initial trace. Thus q ->0 iff graph norm ->infinity; a positive q lower bound controls graph norm.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB61",
+      "name": "GGH_WEIGHTED_ADMISSIBILITY_DIFFERENTIAL",
+      "edge": "AC04",
+      "dependencies": [
+        "AB38",
+        "AB39",
+        "AB60"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "Dq(a)[h]=2 <(W-q I)u,R_u E h>/||u||^2. Radial derivative equals 2 <(W-q I)u,R_u Q(u,u)>/||u||^2. Define D_T(a)=[-Dq(a)[a]]_+/phi(q).",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB62",
+      "name": "GGH_TOWER_OSGOOD_IDENTITY",
+      "edge": "AC05",
+      "dependencies": [
+        "AB35"
+      ],
+      "status": "EXACT_SCALAR_IDENTITY",
+      "statement": "b_0=1, b_(j+1)=2^b_j, c_j>0 divergent in sum; phi(q)=q log(b_(j+1)/b_j)/c_j on (1/b_(j+1),1/b_j]. Integral of 1/phi on each interval is c_j; integral down to 0 diverges. Theta(q)=integral_q^1 1/phi is locally Lipschitz and diverges at 0.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB63",
+      "name": "GGH_PRIME_OSGOOD_CONDITION",
+      "edge": "AC05",
+      "dependencies": [
+        "AB59",
+        "AB60",
+        "AB61",
+        "AB62"
+      ],
+      "status": "OPEN_PRIMARY_CONJECTURE",
+      "statement": "For each fixed native context (n,Omega,nu,T) there is a locally bounded finite K on the entire nonzero ambient smooth data space such that D_T(a)<=K(a) for every nonzero already admitted a. K must be locally bounded at potentially nonregular points. Weaker sufficient route: integral of D_T(lambda A) d lambda/lambda is bounded up to each maximal admitted endpoint on the ray. No global existence may be assumed when establishing either estimate.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    },
+    {
+      "index": "AB64",
+      "name": "GGH_PRIME_OSGOOD_CLOSURE",
+      "edge": "AC05/AC06/AC07",
+      "dependencies": [
+        "AB07",
+        "AB13",
+        "AB14",
+        "AB15",
+        "AB22",
+        "AB60",
+        "AB61",
+        "AB62",
+        "AB63"
+      ],
+      "status": "DERIVED_CONDITIONAL",
+      "statement": "Under native soundness, small-ball admission, smooth solution differentiability and bounded-layer continuation, AB63 implies full finite-horizon coverage. Conversely full finite-horizon coverage and local C^1 solution map give local boundedness of D_T since q is locally bounded away from 0 and phi bounded below on positive compact subintervals. Quantify every required context for global closure; QFB prefix-tail is sufficient only in its independently justified scope.",
+      "lean_declaration": null,
+      "verification": "NOT_RUN"
+    }
+  ]
+}

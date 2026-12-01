@@ -1,0 +1,207 @@
+ATTACK-ON-STOKES | GGH DIFFERENTIAL CLOSURE | v0.2.0
+Tier: B-Tier theorem architecture and open conjecture
+Goal: GGH_REGULAR_REPRESENTATION (unchanged)
+Root: frozen native GGH in GGH_ENDPOINT.txt and GGH.lean (unchanged)
+Primary research frontier: AB63 GGH_PRIME_OSGOOD_CONDITION (OPEN)
+Conditional theorem: AB64 GGH_PRIME_OSGOOD_CLOSURE
+Index: DIFFERENTIAL_CLOSURE_ENDPOINTS.json (AB20--AB64)
+Earlier AB01--AB19 and all M/P/E/R indices are retained.
+
+1. SCOPE AND EXACT ROOT
+For each finite n>=2, nu>0, Omega=T^n or R^n, S is the smooth
+solenoidal admissible Frechet data space (zero mean on T^n, H^infty
+with finite energy on R^n). n=2 may use its independent native adapter.
+Fix a finite physical horizon T. Let D_T be actual strong/critical
+regularity through T in S. Let u=S_T(a) for a in D_T.
+Use a calibrated complete real Hilbert trajectory graph space X_T,
+heat E, trace, symmetric bounded bilinear Q, and
+  F(u)=u-Q(u,u),  L_u h=h-Q(u,h)-Q(h,u).
+Actual NSE means F(u)=Ea. The graph hit must imply native regularity
+through T, not simply abstract existence. Assume local differentiability
+of S_T on the open D_T, small-ball admission, and bounded-layer closure
+for smooth data tending to an ambient endpoint. The latter follows
+from the actual midpoint identity and inverse bounds on bounded graph
+norm sets plus critical-to-strong lifting, not just pointwise inversion.
+All these native calibrations remain formal obligations.
+
+2. WEIGHTED ARITHMETIC GRAPH SCALAR (AB59--AB60)
+Use the inhomogeneous graph norm
+  ||u||_X^2=||a||_{H^(n/2-1)}^2+
+             nu^(-1) integral_0^T ||u_t+nu A u||_{H^(n/2-2)}^2 dt.
+Here A is the native Stokes operator, not the target datum.
+On T^n, the frequency xi=2 pi k is labelled by
+  g=product_(i=1)^n p_i^k_i,  v(g)=k,
+and Fourier convolution is signed multiplication of these labels,
+with native Leray projection. Real-field Fourier blocks can be grouped
+in conjugate pairs. On R^n, use the actual continuous Fourier
+realization; no discrete prime encoding of arbitrary xi is asserted.
+A compatible inhomogeneous Stokes isometry and finite-horizon
+maximal regularity must be realized. This weight is not silently
+applied to the old homogeneous critical graph without calibration.
+
+Define W by w_n(xi)=(1+|xi|^2)^(-(n-1)).
+It is bounded, self-adjoint, positive and injective on the graph space.
+For an actual regular NSE path, define E_W=<u,Wu>_X.
+Its initial-trace weight is (1+|xi|^2)^(-n/2);
+its forcing weight is (1+|xi|^2)^(-(n+2)/2).
+The latter is summable on the lattice and integrable on R^n.
+The energy identity and Fourier Cauchy-Schwarz/convolution bound
+  |B_hat(u,u)(xi)| <= C_F ||u||_2 ||grad u||_2
+give
+  E_W <= ||a||_2^2 + C_(n,Omega)||a||_2^4/nu^2.
+C_F and C_(n,Omega) account for the Fourier normalization and
+the convergent sum/integral. This is a finite-energy bound for
+already existing regular paths; it is not a proof of critical
+graph regularity. Near every nonzero ambient datum, continuity in
+L2 gives a positive uniform lower bound for the weighted initial
+trace, hence for E_W. For a!=0, put
+  q_W(a)=E_W/||u||_X^2 in (0,1].
+Locally along bounded datum paths approaching nonzero a_*,
+  c/||u||_X^2 <= q_W(a) <= C/||u||_X^2
+for independent 0<c<=C<infinity.
+Thus q_W ->0 iff ||u||_X ->infinity on such paths. Lower bound on q
+gives bounded graph norm even if the dimension is large. The zero
+datum is already admitted separately. No global uniform lower bound
+on q_W has been proved.
+
+3. INTRINSIC DIFFERENTIAL (AB38,AB39,AB61)
+For a in D_T, h in S, R_u=L_u^(-1), r=Q(u,u),
+  D S_T(a)[h]=R_u E h,
+  D^2 S_T(a)[h,k]=2 R_u Q(R_u E h,R_u E k),
+  D S_T(a)[a]=u+R_u r.
+With the real graph inner product,
+  D q_W(a)[h]=2 <(W-q_W(a)I)u,R_u E h>/||u||_X^2,
+  D q_W(a)[a]=2 <(W-q_W(a)I)u,R_u r>/||u||_X^2.
+This removes the pure amplitude component exactly. The differentiated
+NSE interaction is the signed B(u,z)+B(z,u), not a sum of unrelated
+positive energies. All identities hold only with the calibrated
+actual solution map and response. No total map outside D_T is used.
+
+4. TOWER-OSGOOD COORDINATE (AB62)
+Set b_0=1, b_(j+1)=2^b_j. Fix positive c_j with sum c_j=infinity
+before estimating any path. Optional supertower blocks:
+  h_0=0, h_(r+1)=2^h_r,
+  c_j=1/(h_(r+1)-h_r) for h_r<=j<h_(r+1).
+Every complete block has charge one.
+For 1/b_(j+1)<q<=1/b_j set
+  phi(q)=q log(b_(j+1)/b_j)/c_j.
+It is positive and bounded below on compact subintervals of (0,1].
+It is piecewise smooth, not claimed globally continuous. The primitive
+  Theta(q)=integral_q^1 ds/phi(s)
+is locally Lipschitz, Theta(q)->infinity as q->0+, and
+  Theta(1/b_j)=sum_(i<j)c_i.
+Use the a.e. chain rule for a locally absolutely continuous q>0;
+on level-set plateaus q'=0 a.e. A smooth positive alternative with
+the same divergent charges may also be constructed.
+
+5. PRIMARY OPEN CONJECTURE (AB63)
+Define, only for nonzero already admitted a,
+  D_T(a)=[-D q_W(a)[a]]_+/phi(q_W(a))
+        =2[<(q_W(a)I-W)u,R_u Q(u,u)>]_+
+             /( ||u||_X^2 phi(q_W(a)) ).
+GGH_PRIME_OSGOOD_CONDITION:
+For each fixed n,Omega,nu,T, there exists a finite nonnegative K
+defined and locally bounded on the ENTIRE nonzero ambient S, such that
+  forall a in D_T except 0, D_T(a)<=K(a).
+Local boundedness at a potential nonregular datum is essential.
+The proposed proof must supply an independent analytic majorant
+from available data and parameters, not assume a solution there or
+choose a bound that diverges at an unknown first boundary.
+An integrable path-specific bound on D_T(lambda A) d lambda/lambda
+through the first endpoint is a weaker sufficient variant (AB63-path).
+No theorem-level evidence exists for either estimate.
+
+6. CONDITIONAL THEOREM (AB64)
+Assume the native hypotheses in section 1 and AB59--AB62.
+Fix any nonzero target A in S and choose 0<lambda_0<1 so that
+lambda_0 A is in the small-data ball. The component of admitted
+points along lambda A containing lambda_0 can have a first endpoint
+lambda_*<=1. Only consider existing regular solutions there.
+With tau=log lambda,
+  d/dtau Theta(q_W(e^tau A)) <= D_T(e^tau A)
+a.e. and thus
+  Theta(q_W(lambda A)) <= Theta(q_W(lambda_0 A))+
+       integral_(lambda_0)^lambda D_T(s A) ds/s.
+AB63 makes the last integral uniformly finite because the ambient
+segment [lambda_0,1]A is compact, nonzero and K is locally bounded.
+Let B be an independent upper bound on this integral, and
+C0=Theta(q_W(lambda_0 A))+B. Then q is bounded below by the inverse
+tower coordinate. For the block choice in section 4, with
+r=floor(C0)+1, Theta(1/b_(h_r))=r>C0, hence
+  q_W(lambda A)>1/b_(h_r)
+  ||u_(lambda A)||_X^2 < C_E b_(h_r)
+where C_E is the independent numerator bound along the path.
+This is a finite tower whose height is itself tower-bounded.
+The initial charge MUST be included. Finite logarithmic length
+alone is not a bound for the charge without AB63.
+Bounded-layer continuation admits the first endpoint, and openness
+extends the branch unless it already contains A. Thus D_T=S.
+Conversely, if D_T=S and the solution map is locally C^1 into X_T,
+then q and its radial derivative are continuous locally away from
+zero and phi is locally bounded below on positive compact q ranges.
+D_T(a) is locally bounded; a nonnegative locally bounded majorant
+exists (not thereby an explicit computable a priori estimate).
+Therefore, under the stated native hypotheses, the condition
+"admits a locally bounded ambient majorant" is equivalent to full
+finite-horizon coverage. Do not equate that reverse existence
+argument with a constructive proof of an independent majorant.
+The final all-dimensional equivalence quantifies every required
+domain/dimension/viscosity/horizon and uses native readout/gluing.
+
+7. QFB HORIZON POLICY
+For the periodic 3D convention selected in the project,
+  tau_Q(A,nu)=||A||_2^4/(8 pi^2 nu^5),
+  T_Q(A,nu)=2 tau_Q=||A||_2^4/(4 pi^2 nu^5).
+Use this fixed target-datum physical horizon throughout its
+admissibility path whenever a matching independent QFB_TAIL and
+overlap theorem have been established. If necessary use a longer
+fixed horizon to match the verified tail. Other historical notes
+use a different factor-two naming convention; do not identify
+them without checking their exact native tail endpoint.
+For A=0 the zero solution is separate.
+For other dimensions/domains, use a justified dimensional QFB
+or terminal-smallness adapter when available; otherwise require
+all finite horizons and compatible gluing by uniqueness.
+No 3D energy-only cutoff is extrapolated to n>=4.
+
+The logarithmic parameter is tau=log lambda. On any subinterval
+[lambda,2lambda], integral ds/s=log 2. This is a path measure,
+NOT a doubling theorem. For viscosity scaling the chosen periodic
+3D convention obeys T_Q(lambda A,nu)=lambda^4 T_Q(A,nu) and
+T_Q(A,nu/lambda)=lambda^5 T_Q(A,nu). Viscosity continuation at fixed
+horizon is an alternative coordinate; not required for AB64.
+The physical NSE time, the amplitude parameter, and certificate
+normal-flow time are distinct.
+
+8. OPTIONAL BRANCHES AND CONSTRUCTION ORDER
+AB24--AB37: algebraic span, dyadic generation, physical-time and
+prime-fibre tower routes. Retain as alternatives, not prerequisites.
+AB43--AB52: normalized radial, primal-dual, record and high-fibre
+crossing charges; alternative quantitative providers.
+AB53--AB58: projective probability distribution and finite
+redistribution; alternative sufficient route. A bounded scalar
+q does not imply finite full distribution variation.
+Preferred minimal path: AB01/02/04/05/06/07/13 -> AB22 ->
+AB59/60/61/62 -> AB63 -> AB64 -> AB14/15. AB21 is the full
+Frechet representation objective; not necessary for the scalar
+criterion if the needed smooth-data C^1 solution map is proved.
+Do not require all alternative conjectures simultaneously.
+
+Next native batch remains WR05 (orthogonal cell calibration and
+partition, actual Stokes/Fourier/Sobolev data). In parallel plan
+pure abstract scalar/weighted-Hilbert lemmas under WR06; separate
+individual audits are required before promotion. Source/manifest
+expansion needs an explicitly reviewed Netcup policy update.
+AB63 is the principal open coverage estimate, not the next
+routine compilation lemma.
+
+9. EVIDENCE BOUNDARY
+Existing exact Netcup work pass: source 5e649cac572b1bcceb8283f5014ef50253b5a395,
+run 46606225197, 15 modules, 44 individually audited
+endpoints, 15 additional compiled theorem bodies not separately audited.
+AB20--AB64 are 45 research indices, not Lean declarations or
+new audited endpoints. 64 AB indices total; no change to 7 M
+edges or their existing proof evidence. No native universal
+regularity, no final certification or production admission.
+No new Lean execution, CI dispatch, provider pin adoption, hash
+work, deployment or retirement authorized by this index amendment.

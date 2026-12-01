@@ -52,3 +52,24 @@ retained unchanged. Production certification remains outstanding.
 ## All-dimensional closure architecture (proposed)
 
 [Seven closure-level packages and nineteen indexed bridges](endpoints/ALL_DIMENSIONAL_CLOSURE_PLAN.txt) identify the native realization, finite-cell response, regular representation, datum-amplitude continuation, universal no-escape frontier, native readout, and globalization. The principal open estimate is the critical action bound along an existing lifted branch (AB11); the alternative normal-flow and modified-flow routes remain available. Existing proof evidence and source are unchanged. This is a B-Tier dependency plan, not an unconditional regularity theorem.
+
+## Differential closure architecture (preferred B-Tier route)
+
+The [differential theorem and conjecture](endpoints/DIFFERENTIAL_CLOSURE.txt)
+and [machine-readable research index](endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json)
+add AB20–AB64, retaining AB01–AB19 and all original Main edges.
+The proposed Fréchet representation (AB21) and energy-controlled
+arithmetic coordinate lead to **AB63 GGH_PRIME_OSGOOD_CONDITION**,
+the principal open differential domination estimate. **AB64
+GGH_PRIME_OSGOOD_CLOSURE** is its conditional no-escape theorem,
+not a proof of the conjecture. The logarithmic amplitude measure
+and finite tower charges do not require a separate doubling theorem.
+Use the fixed target QFB horizon only with a matching independently
+proved tail; otherwise use all finite horizons. AB11 and other
+coverage providers remain alternative research routes.
+
+The 45 newly indexed bridges are mathematical research entries,
+not new Lean signatures. The exact 44 audited endpoints and 15
+additional compiled theorem bodies retain their existing evidence;
+no compiler policy, source, root, active native construction batch,
+or project goal has been changed.
