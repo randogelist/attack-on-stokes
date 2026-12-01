@@ -750,7 +750,20 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "H1/L2 native candidate; critical all-dimensional graph adapter pending.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_DUHAMEL"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_DUHAMEL",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_HEAT": {
       "family": "Methboke",
@@ -762,7 +775,20 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Heat trajectory Bochner/energy supply.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HEAT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HEAT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_SOB": {
       "family": "Methboke",
@@ -775,7 +801,20 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Sobolev calculus/readout; local hypotheses and smooth solution chart must be matched.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_SOB"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_SOB",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_CONT": {
       "family": "Methboke",
@@ -785,7 +824,20 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "Conditional H1 continuation; not a universal critical bound.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_CONT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_CONT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.StrongContinuation",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_R3_DATUM": {
       "family": "Methboke",
@@ -796,7 +848,20 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "R3 datum/solenoidality source.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_DATUM"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_DATUM",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/DatumAdmission.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.DatumAdmission",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_R3_SMOOTH": {
       "family": "Methboke",
@@ -808,7 +873,20 @@
       ],
       "classification": "SOURCE_CANDIDATE",
       "note": "R3 sharp Fourier cutoff smooth-representative source.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_SMOOTH"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_SMOOTH",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/SmoothRepresentative.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.SmoothRepresentative",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_EH_ALG": {
       "family": "Methboke",
@@ -1734,7 +1812,20 @@
           ]
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_HEAT_TIME"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_HEAT_TIME",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_HIST_HEAT_TRAJ": {
       "family": "Methboke",
@@ -1771,7 +1862,20 @@
           ]
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_HEAT_TRAJ"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_HEAT_TRAJ",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_HIST_WFB_SOB": {
       "family": "Methboke",
@@ -1823,7 +1927,20 @@
           ]
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_WFB_SOB"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_WFB_SOB",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_HIST_CONT": {
       "family": "Methboke",
@@ -1849,7 +1966,20 @@
           ]
         }
       ],
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_CONT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_HIST_CONT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.StrongContinuation",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "ML_FOURIER_TORUS_EXT": {
       "family": "Mathlib",
@@ -1926,7 +2056,20 @@
       ],
       "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
       "note": "Physical 3D heat integral with L² forcing and continuous L² output; not forced maximal regularity at critical Sobolev weights.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_DUHAMEL_INT"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_DUHAMEL_INT",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatDuhamel",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_LERAY_SYMBOL": {
       "family": "Methboke",
@@ -1941,7 +2084,20 @@
       ],
       "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
       "note": "Actual 3D Leray symbol algebra and norm bound; prove dimension-general scalar-weighted multiplier and zero-frequency conventions.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_LERAY_SYMBOL"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_LERAY_SYMBOL",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.LerayMultiplier",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_LERAY_SOL": {
       "family": "Methboke",
@@ -1954,7 +2110,20 @@
       ],
       "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
       "note": "3D physical L² solenoidality and Fourier-transverse characterization. Not a complete all-dimensional Sobolev projection theorem.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_LERAY_SOL"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_LERAY_SOL",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_R3_APPROX": {
       "family": "Methboke",
@@ -1967,7 +2136,20 @@
       ],
       "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
       "note": "Physical L²/H¹ sharp Fourier cutoff convergence; weighted graph and forcing/time smooth density require more than this source.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_APPROX"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_APPROX",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/Approximation.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.Approximation",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_R3_CUTOFF": {
       "family": "Methboke",
@@ -1979,7 +2161,20 @@
       ],
       "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
       "note": "3D bounded real-even spectral truncation; weighted and solenoidal preservation must be transported.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_CUTOFF"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_CUTOFF",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.SharpCutoff",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_WFB_EXIST": {
       "family": "Methboke",
@@ -1991,7 +2186,20 @@
       ],
       "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
       "note": "Periodic smooth-data/H¹ local classical existence, not all-dimensional critical-data openness.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_EXIST"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_EXIST",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalExistence",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_WFB_UNIQUE": {
       "family": "Methboke",
@@ -2003,7 +2211,20 @@
       ],
       "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
       "note": "Exact overlap uniqueness in periodic native initial-front class.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_UNIQUE"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_UNIQUE",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "MB_WFB_GLUE": {
       "family": "Methboke",
@@ -2015,7 +2236,20 @@
       ],
       "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
       "note": "Existing periodic gluing source explicitly requires the matching Leray–Hopf path and lifetime past cutoff; cannot supply the regular prefix.",
-      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_GLUE"
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_GLUE",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.MaximalTailGluing",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     "ML_RADIAL_INTERVAL": {
       "family": "Mathlib",

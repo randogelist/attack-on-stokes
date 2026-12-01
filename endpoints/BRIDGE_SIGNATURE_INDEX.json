@@ -199,7 +199,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatDuhamel",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_LERAY_SYMBOL",
@@ -249,7 +262,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.LerayMultiplier",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_LERAY_SOL",
@@ -283,7 +309,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_R3_APPROX",
@@ -317,7 +356,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/Approximation.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.Approximation",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_R3_CUTOFF",
@@ -343,7 +395,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.SharpCutoff",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_WFB_EXIST",
@@ -369,7 +434,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalExistence",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_WFB_UNIQUE",
@@ -395,7 +473,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_WFB_GLUE",
@@ -421,7 +512,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.MaximalTailGluing",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "ML_RADIAL_INTERVAL",
@@ -2022,7 +2126,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_HEAT",
@@ -2070,7 +2187,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_SOB",
@@ -2134,7 +2264,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_CONT",
@@ -2160,7 +2303,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.StrongContinuation",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_R3_DATUM",
@@ -2197,7 +2353,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/DatumAdmission.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.DatumAdmission",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_R3_SMOOTH",
@@ -2250,7 +2419,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/SmoothRepresentative.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.SmoothRepresentative",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_EH_ALG",
@@ -4097,7 +4279,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_HIST_HEAT_TRAJ",
@@ -4134,7 +4329,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_HIST_WFB_SOB",
@@ -4187,7 +4395,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "id": "MB_HIST_CONT",
@@ -4213,7 +4434,20 @@
           "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
           "context": "Section variables, implicit instances, typeclasses and imported definitions still require exact-environment checking."
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.StrongContinuation",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     }
   ],
   "limits": [

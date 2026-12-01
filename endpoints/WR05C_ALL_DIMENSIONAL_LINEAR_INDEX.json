@@ -210,7 +210,20 @@
           "source_spelling": "exists_fourier_complexify_iff_hermitian_eq",
           "line": 261
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/RealFourier.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.RealFourier",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -251,7 +264,20 @@
           "source_spelling": "hermitian_frequencyLeray",
           "line": 209
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.LerayMultiplier",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -268,7 +294,20 @@
           "source_spelling": "realLeray_eq_self_iff_solenoidal",
           "line": 281
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -289,7 +328,20 @@
           "source_spelling": "laplacian_fourier_ae",
           "line": 198
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/FourierMultipliers.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.FourierMultipliers",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -314,7 +366,20 @@
           "source_spelling": "heatL2_continuous",
           "line": 221
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatSemigroup.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatSemigroup",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -335,7 +400,20 @@
           "source_spelling": "duhamelL2Operator_zero_trace",
           "line": 102
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -352,7 +430,20 @@
           "source_spelling": "heatH1_velocity_integrated_equation",
           "line": 315
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatGenerator.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatGenerator",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -373,7 +464,20 @@
           "source_spelling": "solenoidal_sharpCutoff",
           "line": 152
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.SharpCutoff",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -394,7 +498,20 @@
           "source_spelling": "tendsto_physicalH1SharpCutoff",
           "line": 125
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/Approximation.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.Approximation",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     },
     {
       "repository": "randogelist/Methboke",
@@ -415,7 +532,20 @@
           "source_spelling": "contDiff_inverseL1Representative",
           "line": 138
         }
-      ]
+      ],
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/FourierL1L2.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.FourierL1L2",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     }
   ],
   "wr05c_tasks": [

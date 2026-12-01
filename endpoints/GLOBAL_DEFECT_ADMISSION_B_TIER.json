@@ -303,7 +303,20 @@
         }
       ],
       "scope": "Concrete Euclidean R3 heat support, generic dimension and homogeneous action estimate separate.",
-      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION"
+      "classification": "PREVIOUSLY_INSPECTED_PINNED_SOURCE_HEADERS_NOT_NEW_ELABORATION",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatSemigroup.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatSemigroup",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      }
     }
   ],
   "local_support": [

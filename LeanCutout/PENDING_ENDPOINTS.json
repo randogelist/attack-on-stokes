@@ -1,9 +1,9 @@
 {
   "schema": "GGH_PENDING_ENDPOINT_CUTOUT_REGISTER_V1",
   "classification": "STATIC_SOURCE_EXTRACTION_QUEUE_NOT_PROOF_STATUS",
-  "snapshot_consumer_commit": "a1d76dd3733b896ecf1d7ea4f8d8cf0fc6088c4e",
+  "snapshot_consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
   "signal": "!=!",
-  "signal_policy": "Only readback-matched actual Lean source with registered native path receives !=!. Pinned Mathlib and existing Spine sources are separate; unformalized targets cannot be cut out. No Lean verification implied.",
+  "signal_policy": "!=! applies to copied source with exact text readback and native reference, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. Storage scopes are recorded separately. No proof verification implied.",
   "source_registers": [
     "endpoints/BRIDGE_SOURCE_INDEX.json",
     "endpoints/BRIDGE_SIGNATURE_INDEX.json",
@@ -23,460 +23,29 @@
   ],
   "summary": {
     "cutout_source_files": 310,
-    "new_cutout_source_files_this_round": 12,
+    "new_cutout_source_files_this_round": 0,
     "root_modules_extracted": 248,
     "root_modules_total": 248,
     "root_modules_remaining": 0,
     "root_current_import_frontier": 0,
     "indexed_source_file_identities": 170,
-    "pending_indexed_source_file_identities": 23,
-    "pending_indexed_name_occurrences": 84,
-    "pending_revision_comparison": 1,
-    "completed_indexed_source_file_identities": 94,
+    "pending_indexed_source_file_identities": 0,
+    "pending_indexed_name_occurrences": 0,
+    "pending_revision_comparison": 0,
+    "completed_indexed_source_file_identities": 117,
     "existing_spine_file_identities": 8,
     "pinned_mathlib_file_identities": 45,
     "unresolved_source_records": 2,
     "pending_root_and_indexed_source_overlap": 0,
     "new_lean_verified": 0,
-    "pending_by_repository": {
-      "randogelist/Methboke": {
-        "source_files": 23,
-        "indexed_name_occurrences": 84,
-        "revision_comparison": 1
-      }
-    }
+    "pending_by_repository": {},
+    "completed_indexed_source_identities_via_copies": 94,
+    "completed_indexed_source_identities_via_submodule": 23,
+    "new_submodule_snapshots_this_round": 12,
+    "submodule_manifest": "LeanCutout/METHBOKE_SUBMODULES.json"
   },
   "pending_root_modules": [],
-  "pending_indexed_sources": [
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/FourierMultipliers.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "gradient_fourier_distribution_eq",
-        "laplacian_fourier_ae",
-        "laplacian_fourier_distribution_eq"
-      ],
-      "index_ids": [],
-      "registers": [
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_ae_eq",
-        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_continuousOn",
-        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_aestronglyMeasurable",
-        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_intervalIntegrable",
-        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_norm_le_sqrt_horizon"
-      ],
-      "index_ids": [
-        "MB_DUHAMEL_INT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_norm_le",
-        "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_toLp_apply",
-        "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_zero_trace",
-        "duhamelL2Operator",
-        "duhamelL2Operator_norm_le",
-        "duhamelL2Operator_zero_trace"
-      ],
-      "index_ids": [
-        "MB_DUHAMEL"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json",
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatGenerator.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "heatH1_velocity_integrated_equation",
-        "heatH1_velocity_timeDerivative_memLp_two"
-      ],
-      "index_ids": [],
-      "registers": [
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatSemigroup.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "heatL2_add_time",
-        "heatL2_continuous",
-        "heatL2_fourier_ae",
-        "heatValue"
-      ],
-      "index_ids": [
-        "M4.4f"
-      ],
-      "registers": [
-        "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json",
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "5a44e985c15a302110fd91d064431f1183e55857",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation",
-        "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two",
-        "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_norm_sq_integral_le"
-      ],
-      "index_ids": [
-        "MB_HIST_HEAT_TIME"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "5a44e985c15a302110fd91d064431f1183e55857",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le",
-        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable"
-      ],
-      "index_ids": [
-        "MB_HIST_HEAT_TRAJ"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_laplacian_stronglyMeasurable",
-        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le",
-        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable"
-      ],
-      "index_ids": [
-        "MB_HEAT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_eq_self_iff",
-        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_formula",
-        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_idempotent",
-        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_transverse",
-        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.norm_leraySymbol_le",
-        "frequencyLerayCLM",
-        "frequencyLeray_ae",
-        "hermitian_frequencyLeray",
-        "leraySymbol_eq_self_iff",
-        "leraySymbol_formula",
-        "leraySymbol_idempotent",
-        "leraySymbol_neg",
-        "norm_leraySymbol_le"
-      ],
-      "index_ids": [
-        "MB_LERAY_SYMBOL"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json",
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_eq_self_iff_solenoidal",
-        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_range_iff_solenoidal",
-        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.solenoidal_iff_fourier_transverse",
-        "realLeray_eq_self_iff_solenoidal",
-        "solenoidal_iff_fourier_transverse"
-      ],
-      "index_ids": [
-        "MB_LERAY_SOL"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json",
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/QuasiFeffermanA/RealFourier.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "exists_fourier_complexify_iff_hermitian_eq",
-        "hermitianL2CLM",
-        "hermitian_fourier_complexify",
-        "reflectL2LI"
-      ],
-      "index_ids": [],
-      "registers": [
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/R3Ehrenfest/Approximation.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.R3Ehrenfest.Approximation.tendstoUniformlyOn_physicalH1SharpCutoff_trajectory",
-        "MethbokeAddon.R3Ehrenfest.Approximation.tendsto_physicalH1SharpCutoff",
-        "MethbokeAddon.R3Ehrenfest.Approximation.tendsto_sharpCutoff",
-        "tendsto_frequencyMultiplier_cutoff",
-        "tendsto_physicalH1SharpCutoff",
-        "tendsto_sharpCutoff"
-      ],
-      "index_ids": [
-        "MB_R3_APPROX"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json",
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/R3Ehrenfest/DatumAdmission.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.R3Ehrenfest.DatumAdmission.smoothDatumToPhysicalH2Sigma_solenoidal",
-        "MethbokeAddon.R3Ehrenfest.DatumAdmission.smoothDatum_solenoidal"
-      ],
-      "index_ids": [
-        "MB_R3_DATUM"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/R3Ehrenfest/FourierL1L2.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "contDiff_inverseL1Representative",
-        "fourierInv_integral_ae",
-        "inverseL1Representative_ae"
-      ],
-      "index_ids": [],
-      "registers": [
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.R3Ehrenfest.SharpCutoff.norm_sharpCutoff_le",
-        "MethbokeAddon.R3Ehrenfest.SharpCutoff.sharpCutoff_fourier_ae",
-        "sharpCutoff_fourier_ae",
-        "sharpCutoff_realLeray",
-        "solenoidal_sharpCutoff"
-      ],
-      "index_ids": [
-        "MB_R3_CUTOFF"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json",
-        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/R3Ehrenfest/SmoothRepresentative.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.contDiff_sharpCutoffRepresentative",
-        "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.norm_sharpCutoffRepresentative_le",
-        "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.sharpCutoffRepresentative_ae"
-      ],
-      "index_ids": [
-        "MB_R3_SMOOTH"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
-      "state": "PENDING_EXACT_REVISION_COMPARISON",
-      "endpoint_names": [
-        "MethbokeAddon.WeakFouriermanB.initial_classical_front_unique",
-        "MethbokeAddon.WeakFouriermanB.initial_front_restrict"
-      ],
-      "index_ids": [
-        "MB_WFB_UNIQUE"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ],
-      "candidate_existing_copies": [
-        {
-          "revision": "b730e52ca1e4a661a83a09110378db542455097b",
-          "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean"
-        }
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.WeakFouriermanB.local_initial_classical_front_exists",
-        "MethbokeAddon.WeakFouriermanB.uniform_H1_local_initial_classical_front_exists"
-      ],
-      "index_ids": [
-        "MB_WFB_EXIST"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "5a44e985c15a302110fd91d064431f1183e55857",
-      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq",
-        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
-        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero"
-      ],
-      "index_ids": [
-        "MB_HIST_WFB_SOB"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq",
-        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
-        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero",
-        "MethbokeAddon.WeakFouriermanB.local_sobolevScale_contDiffOn_nat"
-      ],
-      "index_ids": [
-        "MB_SOB"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.WeakFouriermanB.maximal_front_tail_gluing_of_leray_hopf",
-        "MethbokeAddon.WeakFouriermanB.maximal_front_tail_overlap_of_same_leray_hopf"
-      ],
-      "index_ids": [
-        "MB_WFB_GLUE"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "5a44e985c15a302110fd91d064431f1183e55857",
-      "path": "Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1"
-      ],
-      "index_ids": [
-        "MB_HIST_CONT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    },
-    {
-      "repository": "randogelist/Methboke",
-      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-      "path": "Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
-      "state": "PENDING_SOURCE_EXTRACTION",
-      "endpoint_names": [
-        "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1"
-      ],
-      "index_ids": [
-        "MB_CONT"
-      ],
-      "registers": [
-        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
-        "endpoints/BRIDGE_SOURCE_INDEX.json"
-      ]
-    }
-  ],
+  "pending_indexed_sources": [],
   "unresolved_source_identities": [
     {
       "register": "endpoints/CONSTRUCTIVE_ENTRYPOINTS.json",
@@ -3675,6 +3244,911 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/FourierMultipliers.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "gradient_fourier_distribution_eq",
+        "laplacian_fourier_ae",
+        "laplacian_fourier_distribution_eq"
+      ],
+      "index_ids": [],
+      "registers": [
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/FourierMultipliers.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.FourierMultipliers",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_ae_eq",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_continuousOn",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_aestronglyMeasurable",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_intervalIntegrable",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_norm_le_sqrt_horizon"
+      ],
+      "index_ids": [
+        "MB_DUHAMEL_INT"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatDuhamel",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_norm_le",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_toLp_apply",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator.duhamelL2Operator_zero_trace",
+        "duhamelL2Operator",
+        "duhamelL2Operator_norm_le",
+        "duhamelL2Operator_zero_trace"
+      ],
+      "index_ids": [
+        "MB_DUHAMEL"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json",
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamelOperator.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatDuhamelOperator",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatGenerator.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "heatH1_velocity_integrated_equation",
+        "heatH1_velocity_timeDerivative_memLp_two"
+      ],
+      "index_ids": [],
+      "registers": [
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatGenerator.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatGenerator",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatSemigroup.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "heatL2_add_time",
+        "heatL2_continuous",
+        "heatL2_fourier_ae",
+        "heatValue"
+      ],
+      "index_ids": [
+        "M4.4f"
+      ],
+      "registers": [
+        "endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.json",
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatSemigroup.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatSemigroup",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "5a44e985c15a302110fd91d064431f1183e55857",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_enstrophy_dissipation",
+        "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_memLp_two",
+        "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy.heatTrajectory_norm_sq_integral_le"
+      ],
+      "index_ids": [
+        "MB_HIST_HEAT_TIME"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTimeEnergy.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatTimeEnergy",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "5a44e985c15a302110fd91d064431f1183e55857",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le",
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable"
+      ],
+      "index_ids": [
+        "MB_HIST_HEAT_TRAJ"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_laplacian_stronglyMeasurable",
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_norm_sq_le",
+        "MethbokeAddon.QuasiFeffermanA.HeatTrajectory.heatTrajectory_stronglyMeasurable"
+      ],
+      "index_ids": [
+        "MB_HEAT"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/HeatTrajectory.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.HeatTrajectory",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_eq_self_iff",
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_formula",
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_idempotent",
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_transverse",
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.norm_leraySymbol_le",
+        "frequencyLerayCLM",
+        "frequencyLeray_ae",
+        "hermitian_frequencyLeray",
+        "leraySymbol_eq_self_iff",
+        "leraySymbol_formula",
+        "leraySymbol_idempotent",
+        "leraySymbol_neg",
+        "norm_leraySymbol_le"
+      ],
+      "index_ids": [
+        "MB_LERAY_SYMBOL"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json",
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.LerayMultiplier",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_eq_self_iff_solenoidal",
+        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_range_iff_solenoidal",
+        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.solenoidal_iff_fourier_transverse",
+        "realLeray_eq_self_iff_solenoidal",
+        "solenoidal_iff_fourier_transverse"
+      ],
+      "index_ids": [
+        "MB_LERAY_SOL"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json",
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/RealFourier.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "exists_fourier_complexify_iff_hermitian_eq",
+        "hermitianL2CLM",
+        "hermitian_fourier_complexify",
+        "reflectL2LI"
+      ],
+      "index_ids": [],
+      "registers": [
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/QuasiFeffermanA/RealFourier.lean",
+        "module": "MethbokeAddon.QuasiFeffermanA.RealFourier",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/Approximation.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.R3Ehrenfest.Approximation.tendstoUniformlyOn_physicalH1SharpCutoff_trajectory",
+        "MethbokeAddon.R3Ehrenfest.Approximation.tendsto_physicalH1SharpCutoff",
+        "MethbokeAddon.R3Ehrenfest.Approximation.tendsto_sharpCutoff",
+        "tendsto_frequencyMultiplier_cutoff",
+        "tendsto_physicalH1SharpCutoff",
+        "tendsto_sharpCutoff"
+      ],
+      "index_ids": [
+        "MB_R3_APPROX"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json",
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/Approximation.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.Approximation",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/DatumAdmission.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.R3Ehrenfest.DatumAdmission.smoothDatumToPhysicalH2Sigma_solenoidal",
+        "MethbokeAddon.R3Ehrenfest.DatumAdmission.smoothDatum_solenoidal"
+      ],
+      "index_ids": [
+        "MB_R3_DATUM"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/DatumAdmission.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.DatumAdmission",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/FourierL1L2.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "contDiff_inverseL1Representative",
+        "fourierInv_integral_ae",
+        "inverseL1Representative_ae"
+      ],
+      "index_ids": [],
+      "registers": [
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/FourierL1L2.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.FourierL1L2",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.R3Ehrenfest.SharpCutoff.norm_sharpCutoff_le",
+        "MethbokeAddon.R3Ehrenfest.SharpCutoff.sharpCutoff_fourier_ae",
+        "sharpCutoff_fourier_ae",
+        "sharpCutoff_realLeray",
+        "solenoidal_sharpCutoff"
+      ],
+      "index_ids": [
+        "MB_R3_CUTOFF"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json",
+        "endpoints/WR05C_ALL_DIMENSIONAL_LINEAR_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.SharpCutoff",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/SmoothRepresentative.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.contDiff_sharpCutoffRepresentative",
+        "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.norm_sharpCutoffRepresentative_le",
+        "MethbokeAddon.R3Ehrenfest.SmoothRepresentative.sharpCutoffRepresentative_ae"
+      ],
+      "index_ids": [
+        "MB_R3_SMOOTH"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/R3Ehrenfest/SmoothRepresentative.lean",
+        "module": "MethbokeAddon.R3Ehrenfest.SmoothRepresentative",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.WeakFouriermanB.initial_classical_front_unique",
+        "MethbokeAddon.WeakFouriermanB.initial_front_restrict"
+      ],
+      "index_ids": [
+        "MB_WFB_UNIQUE"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.WeakFouriermanB.local_initial_classical_front_exists",
+        "MethbokeAddon.WeakFouriermanB.uniform_H1_local_initial_classical_front_exists"
+      ],
+      "index_ids": [
+        "MB_WFB_EXIST"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalExistence",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "5a44e985c15a302110fd91d064431f1183e55857",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero"
+      ],
+      "index_ids": [
+        "MB_HIST_WFB_SOB"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.initial_eq",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.velocity_smoothSigmaZero",
+        "MethbokeAddon.WeakFouriermanB.local_sobolevScale_contDiffOn_nat"
+      ],
+      "index_ids": [
+        "MB_SOB"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.WeakFouriermanB.maximal_front_tail_gluing_of_leray_hopf",
+        "MethbokeAddon.WeakFouriermanB.maximal_front_tail_overlap_of_same_leray_hopf"
+      ],
+      "index_ids": [
+        "MB_WFB_GLUE"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.MaximalTailGluing",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "5a44e985c15a302110fd91d064431f1183e55857",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1"
+      ],
+      "index_ids": [
+        "MB_HIST_CONT"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.StrongContinuation",
+        "submodule_path": "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "5a44e985c15a302110fd91d064431f1183e55857",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+      "state": "CUTOUT_COMPLETE",
+      "endpoint_names": [
+        "MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1"
+      ],
+      "index_ids": [
+        "MB_CONT"
+      ],
+      "registers": [
+        "endpoints/BRIDGE_SIGNATURE_INDEX.json",
+        "endpoints/BRIDGE_SOURCE_INDEX.json"
+      ],
+      "source_storage": "PINNED_GIT_SUBMODULE",
+      "cutout_signal": "!=!",
+      "active_reference": {
+        "kind": "NATIVE_LEAN_SUBMODULE",
+        "repository": "randogelist/attack-on-stokes",
+        "ref_policy": "CONSUMER_CHECKOUT",
+        "path": "LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+        "module": "MethbokeAddon.WeakFouriermanB.StrongContinuation",
+        "submodule_path": "LeanCutout/MethbokeFull",
+        "upstream_repository": "randogelist/Methboke",
+        "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+        "requires_submodule_initialization": true,
+        "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED",
+        "verification": "NOT_RUN"
+      },
+      "readback": {
+        "status": "EXACT_PIN_AND_UPSTREAM_SOURCE_READ_VERIFIED",
+        "consumer_commit": "a774d0ae6dd7c59a5db595fbd29093e5846d1cee",
+        "comparison": "Gitlink mode and exact commit independently read back; source path present in complete upstream tree and full UTF-8 source retrieved at that commit. No local submodule checkout, local hashing, or compiler verification."
+      },
+      "import_status": "SUBMODULE_SOURCE_AVAILABLE_IMPORT_CLOSURE_NOT_ASSESSED"
     }
   ],
   "existing_native_spine_sources": [
@@ -4753,6 +5227,7 @@
     "Source identity means repository, exact commit and path, not unique theorem; listed declaration spellings may include qualified/unqualified aliases.",
     "The root module queue and indexed endpoint source queue may overlap; overlap count shown. Source paths shared at another revision remain pending until direct text equality or separate extraction.",
     "Historical audit and evidence links unchanged. No new proof or compilation.",
-    "Construction targets without actual Lean source require construction, not extraction."
+    "Construction targets without actual Lean source require construction, not extraction.",
+    "Submodule coverage does not increase copied-source counts or imply import closure; no local submodule checkout or compilation performed. Exact revisions remain isolated."
   ]
 }

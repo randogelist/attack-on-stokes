@@ -387,6 +387,35 @@ The external project's [original license](NavierStokesAndEuler/f9e8bc5b38b6e2126
 
 All 31 distinct direct Mathlib module paths were located at the pinned Mathlib revision. No Lean compilation or kernel audit was performed. No arithmetic-to-NSE bridge or optional criticality-link theorem is newly proved. The remaining indexed source queue consists solely of 23 Methboke identities; two unresolved source identity records remain separate.
 
+## Full Methboke submodules — batch 28
+
+**All 117/117 resolved indexed source identities are now available (`!=!`).** 94 were completed by copied sources and the remaining 23 by exact pinned submodules. The earlier 310 directly copied Lean files (259 statically import-closed relative to pinned Mathlib) remain unchanged. Two source identities remain unresolved and separately registered.
+
+The full [Methboke submodule register](METHBOKE_SUBMODULES.json) preserves all eight observed branch heads, plus four historical indexed revisions. These are actual Git mode-160000 links, not copied stubs. The main snapshot contains 1,433 tracked Lean files. Counts across snapshots include duplicates; no theorem or import-closure claim follows.
+
+| Role / observed branch | Full snapshot | Pin | Lean files |
+| --- | --- | --- | ---: |
+| main | [checkout](MethbokeFull) | [`fb78468`](https://github.com/randogelist/Methboke/tree/fb78468d9a9e3b6586b06b3461d485a4127a37e3) | 1433 |
+| Historical indexed revision | [checkout](MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857) | [`5a44e98`](https://github.com/randogelist/Methboke/tree/5a44e985c15a302110fd91d064431f1183e55857) | 1386 |
+| Historical indexed revision | [checkout](MethbokeHistorical/b730e52ca1e4a661a83a09110378db542455097b) | [`b730e52`](https://github.com/randogelist/Methboke/tree/b730e52ca1e4a661a83a09110378db542455097b) | 504 |
+| Historical indexed revision | [checkout](MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583) | [`572fd9e`](https://github.com/randogelist/Methboke/tree/572fd9ee69a6b641f435cbfb2ef74e034809c583) | 709 |
+| Historical indexed revision | [checkout](MethbokeHistorical/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef) | [`87ab6b4`](https://github.com/randogelist/Methboke/tree/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef) | 631 |
+| codex/nse-a-r3-ehrenfest | [checkout](MethbokeBranches/codex/nse-a-r3-ehrenfest) | [`00165d8`](https://github.com/randogelist/Methboke/tree/00165d8d16770e2cb383a232249334200cd4bcca) | 1416 |
+| codex/qfa | [checkout](MethbokeBranches/codex/qfa) | [`5f03b3f`](https://github.com/randogelist/Methboke/tree/5f03b3f02582e99d6225bff8d6476a9376f2645c) | 1398 |
+| codex/rh-pnt-stopped-witness-b-tier | [checkout](MethbokeBranches/codex/rh-pnt-stopped-witness-b-tier) | [`e9d3b7d`](https://github.com/randogelist/Methboke/tree/e9d3b7dc9d5e466f39c419569de28ab8d9f7a8a2) | 1394 |
+| integration/r3-datum-admission-main | [checkout](MethbokeBranches/integration/r3-datum-admission-main) | [`d8bb7f0`](https://github.com/randogelist/Methboke/tree/d8bb7f051174034a21e63e0d1d5de6db42c5ab95) | 1433 |
+| integration/r3-initial-state-main | [checkout](MethbokeBranches/integration/r3-initial-state-main) | [`e5ba1a0`](https://github.com/randogelist/Methboke/tree/e5ba1a095a985a2b8e9c2caab03feceecdf98ed4) | 1436 |
+| maintenance/cancel-obsolete-r3-initial-run | [checkout](MethbokeBranches/maintenance/cancel-obsolete-r3-initial-run) | [`5ed514f`](https://github.com/randogelist/Methboke/tree/5ed514fb04ae68cd0b69719facc4b197271944c9) | 1433 |
+| maintenance/refresh-r3-datum-source-count | [checkout](MethbokeBranches/maintenance/refresh-r3-datum-source-count) | [`893a49b`](https://github.com/randogelist/Methboke/tree/893a49b6a301772334fe99909bd787db0c777856) | 1433 |
+
+Initialize the primary and historical snapshot needed for the remaining indexed sources:
+
+```sh
+git submodule update --init -- LeanCutout/MethbokeFull LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857
+```
+
+Initialize all snapshots only when needed: `git submodule update --init --recursive`. Never use `--remote` to resolve these exact pinned source references. The full snapshots remain independent; existing copied sources and prior evidence are not migrated or deleted. Gitlink and source-path readback passed, but an actual clone/checkout, dependency compatibility, and Lean compilation were not tested.
+
 ## Current unresolved root import frontier
 
 None. The complete declared project-module graph is present, relative to pinned Mathlib. Compilation and native build integration remain unverified.

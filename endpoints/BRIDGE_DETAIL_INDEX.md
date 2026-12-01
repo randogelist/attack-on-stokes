@@ -1,5 +1,8 @@
 # Detailed bridge index
 
+> **Full Methboke submodule lookup (batch 28).** Remaining Methboke source references resolve to the exact pinned checkout paths recorded in [METHBOKE_SUBMODULES.json](../LeanCutout/METHBOKE_SUBMODULES.json) and the associated machine-readable endpoint index. The primary snapshot is `LeanCutout/MethbokeFull/` at `fb78468d9a9e3b6586b06b3461d485a4127a37e3`; the historical snapshot used for the four older entries is `LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/`. The original pinned GitHub source URLs remain clickable browser references, since a gitlink is not a regular superproject source directory. No cross-revision equivalence or new proof evidence is asserted.
+
+
 47 bridge dossiers; static indexing only, no proof closure.
 
 [Source headers](BRIDGE_SIGNATURE_INDEX.json) · [Machine-readable dossiers](BRIDGE_DETAIL_INDEX.json)

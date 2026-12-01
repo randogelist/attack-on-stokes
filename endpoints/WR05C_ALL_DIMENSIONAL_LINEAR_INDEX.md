@@ -1,5 +1,8 @@
 # WR05C — all-dimensional linear Stokes realization (round 11)
 
+> **Full Methboke submodule lookup (batch 28).** Remaining Methboke source references resolve to the exact pinned checkout paths recorded in [METHBOKE_SUBMODULES.json](../LeanCutout/METHBOKE_SUBMODULES.json) and the associated machine-readable endpoint index. The primary snapshot is `LeanCutout/MethbokeFull/` at `fb78468d9a9e3b6586b06b3461d485a4127a37e3`; the historical snapshot used for the four older entries is `LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857/`. The original pinned GitHub source URLs remain clickable browser references, since a gitlink is not a regular superproject source directory. No cross-revision equivalence or new proof evidence is asserted.
+
+
 **B-Tier indexing only.** Additive refinement of M4.1 and M4.5, scoped to finite n≥2, T^n or R^n, inhomogeneous physical Sobolev norms; covers critical s=n/2−1 and the separately frozen safe order. No theorem verification.
 
 Base `b6a429bf78d7830f8a85bad29f22ded654ee6426`; provider observed `b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555` (not adopted).
