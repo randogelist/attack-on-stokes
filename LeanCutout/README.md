@@ -7,11 +7,11 @@
 | Scope | Extracted | Total |
 | --- | ---: | ---: |
 | Original owned Ehrenfest family | 30 | 30 |
-| Root's project-module import closure | 111 | 248 |
+| Root's project-module import closure | 135 | 248 |
 | Auxiliary modules outside root closure | 5 | 5 |
-| Total copied source files | 116 | 253 |
+| Total copied source files | 140 | 253 |
 
-All 116 source files matched pinned source text on readback. 137 root modules remain, including the 12-module current import frontier. 92 copied files are statically closed relative to Mathlib; 24 await further imports. New Lean verification: **0**.
+All 140 source files matched pinned source text on readback. 113 root modules remain, including the 12-module current import frontier. 116 copied files are statically closed relative to Mathlib; 24 await further imports. New Lean verification: **0**.
 
 [Dependency-first root import plan](EHRENFEST_T3_IMPORT_PLAN.json). Mathlib remains the pinned external foundation.
 
@@ -133,6 +133,30 @@ All 116 source files matched pinned source text on readback. 137 root modules re
 | `!=!` | [`SingularClosure.CriticalDissipation`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalDissipation.lean) | 10 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.SmallDataAX6`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmallDataAX6.lean) | 10 | Static closure relative to Mathlib |
 | `!=!` | [`SingularClosure.CriticalNonlinear`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalNonlinear.lean) | 10 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SmallDataAX6Closure`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SmallDataAX6Closure.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTimeDerivative`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTimeDerivative.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalSpacesEmbedding`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalSpacesEmbedding.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalLimitTail`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLimitTail.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevTrajectoryCalculus`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevTrajectoryCalculus.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevTimeModulus`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevTimeModulus.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.UniformStrongBounds`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/UniformStrongBounds.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.StrongSobolevRealization`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/StrongSobolevRealization.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevArzelaAscoli`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevArzelaAscoli.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevFourierConstraints`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevFourierConstraints.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalLimitUniform`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLimitUniform.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevInterpolation`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevInterpolation.lean) | 11 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.SobolevTimeL2Compactness`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/SobolevTimeL2Compactness.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalLimitTimeL2`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLimitTimeL2.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalLimitGlobal`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLimitGlobal.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalUniformBounds`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalUniformBounds.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalLimitFatou`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalLimitFatou.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTrace`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTrace.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceBand`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceBand.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceFourier`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceFourier.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceTail`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceTail.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceAnnulus`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceAnnulus.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceLimit`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceLimit.lean) | 12 | Static closure relative to Mathlib |
+| `!=!` | [`SingularClosure.CriticalTraceStrong`](Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/CriticalTraceStrong.lean) | 12 | Static closure relative to Mathlib |
 
 ## Current unresolved root import frontier
 
