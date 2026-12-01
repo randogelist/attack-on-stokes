@@ -162,3 +162,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 ## Native Lean cutout — extraction batches 4–5
 
 [Manifest and direct import links](../LeanCutout/MANIFEST.json) · [Dependency-first root import plan](../LeanCutout/EHRENFEST_T3_IMPORT_PLAN.json). Twenty-one further dependencies were extracted and readback matched. The exact upstream closure inventory lists 248 project modules in the root, of which 51 are copied, plus five copied auxiliary modules outside the root closure. The remaining 197 root modules include the current 31-module frontier. Native reference resolution is recorded for every copied dependency. No new proof verification.
+
+## Native Lean cutout — extraction batches 6–8
+
+36 dependency-first foundational modules copied and exact source text matched on readback. The native source and import references are registered (`!=!`); root inventory 87/248, 161 remaining. [Manifest](../LeanCutout/MANIFEST.json) · [Import plan](../LeanCutout/EHRENFEST_T3_IMPORT_PLAN.json). No new proof verification.
