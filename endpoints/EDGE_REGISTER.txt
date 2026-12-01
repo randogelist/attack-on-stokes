@@ -127,3 +127,8 @@ Work sequence:
  WB10 later projective and MASTER adapters.
 The first active work batch is WB01, after explicit workflow adoption
 and compatible dependency selection are resolved. Static planning can continue.
+
+CRITICAL ADMISSION AMENDMENT v0.2.0 (retains all M/P/E indices):
+See CRITICAL_ADMISSION.txt for P00C/P01C, P03.2C/P04C, P10C/P12C,
+P20C/P25C, P32C/P33C/P35C and new E suffixes. P00C is now active.
+Native critical and safe graph realizations are separate. No extra Main edge.

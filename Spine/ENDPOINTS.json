@@ -8,6 +8,9 @@
     "Spine.M06.ScalarDecay",
     "Spine.M06.NormalFlow",
     "Spine.M07.Closure",
+    "Spine.M01.CriticalStokes",
+    "Spine.M02.CriticalAdmission",
+    "Spine.M02.HeatBudgetAdmission",
     "Spine.Main"
   ],
   "endpoints": [
@@ -70,6 +73,72 @@
       "index": "E07.06a",
       "name": "AttackOnStokes.allDatumConditionalClosures_imply_GGHAt",
       "module": "Spine.M07.Closure"
+    },
+    {
+      "index": "E01.08a",
+      "name": "AttackOnStokes.criticalHeat_zeroTrace_split",
+      "module": "Spine.M01.CriticalStokes",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E01.08b",
+      "name": "AttackOnStokes.criticalHeat_normSq_split",
+      "module": "Spine.M01.CriticalStokes",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E01.09",
+      "name": "AttackOnStokes.criticalDuhamelGraph_add",
+      "module": "Spine.M01.CriticalStokes",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E02.06a",
+      "name": "AttackOnStokes.criticalAdmission_of_momentBound",
+      "module": "Spine.M02.CriticalAdmission",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E02.06b",
+      "name": "AttackOnStokes.criticalAdmission_ballMajorant",
+      "module": "Spine.M02.CriticalAdmission",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E02.06c",
+      "name": "AttackOnStokes.criticalAdmission_lipschitzMajorant",
+      "module": "Spine.M02.CriticalAdmission",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E02.07a",
+      "name": "AttackOnStokes.heatBudget_unit_iff",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E02.07b",
+      "name": "AttackOnStokes.heatBudget_strict_iff",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E02.07c",
+      "name": "AttackOnStokes.heatBudget_forwardInvariant",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E02.07d",
+      "name": "AttackOnStokes.heatBudget_frontier_enters_strict",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
+    },
+    {
+      "index": "E02.07e",
+      "name": "AttackOnStokes.heatBudget_error_inside",
+      "module": "Spine.M02.HeatBudgetAdmission",
+      "scope": "ABSTRACT_CRITICAL_CONTRACT_OR_SCALAR_LEMMA"
     }
   ],
   "explicit_open": [
@@ -78,7 +147,12 @@
     "actual finite libraries",
     "uniform native packet floor",
     "native uniqueness",
-    "full coverage"
+    "full coverage",
+    "critical native Sobolev/Stokes calibration and whole-space low frequencies",
+    "critical fixed-point existence/response calibration",
+    "modified-flow existence and exact heat-budget readout",
+    "SADM native integrability/strictness",
+    "critical-to-safe native strong solution bridge"
   ],
   "status": "PREPARED_NOT_RUN"
 }

@@ -13,3 +13,13 @@ The permanent target is [GGH](GGH_ENDPOINT.txt): native, unforced, all-dimension
 Seven conceptual Main edges are retained: NSEGraph, GGHResponse, PrimeBandQFB, DualGP, HVRQQRH, NormalFlow, CandidateOneClosure. Globalization, coverage, projective support and MASTER adapters are separate. The direct finite-Gram route does not need HVR/QQRH as hypotheses once a valid finite packet is supplied.
 
 The source is intentionally unbuilt. No Lake/Lean toolchain or dependency pin has been selected; no workflow pin has been adopted. The provider observation is documented in the root endpoint. Production Netcup registration and certified theorem-binary publication are not established. Local Lean, Lake, kernel audit and GitHub CI compilation are forbidden.
+
+## Critical admission
+
+See [the critical subspine register](endpoints/CRITICAL_ADMISSION.txt) and
+[Spine](Spine/README.md). The root is unchanged. Critical Stokes/Duhamel,
+strict response admission, closed heat-budget frontier and spacetime layered
+admission are indexed within the existing Main edges. Native realization,
+modified-flow existence and universal coverage remain open. The source
+candidate is still unelaborated; the work-test environment pin is a candidate,
+not an adopted workflow-provider pin or a verified Netcup worker.

@@ -135,3 +135,9 @@ NEXT THREE PREPARATION MICROGOALS (not API registration):
   3. Prove the generic normal-flow target-hit theorem with explicit floor.
 Do not declare A-TIERABLE for the native root until the exact theorem,
 interfaces, reviewed derivation, dependency plan and strict/soft route match.
+
+CRITICAL ADMISSION AMENDMENT v0.2.0:
+B11--B17 and G16--G20 are indexed in CRITICAL_ADMISSION.txt.
+The critical resolvent gauge and closed heat budget are different admission
+routes. Neither supplies the canonical normal-flow uniform floor without a
+separate bridge. No change to GGH or its exact Candidate 1 proposition.

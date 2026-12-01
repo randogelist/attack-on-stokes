@@ -1,0 +1,158 @@
+ATTACK ON STOKES | CRITICAL ADMISSION SUBSPINE | v0.2.0
+Tier: B-Tier; root GGH unchanged. Not elaborated or verified.
+The seven conceptual Main edges M01--M07 are retained. The existing
+safe high-s direct Candidate 1 theorem remains the first work-test.
+Critical admission is a new native witness route, not a weaker root.
+
+1. CRITICAL HILBERT CONTRACT -- P00C/P01C (M01)
+For n >= 3, s_c=n/2-1:
+ H_c=dot H_sigma^(s_c), H_+=dot H_sigma^(s_c+1),
+ H_-=dot H_sigma^(s_c-1).
+ Periodic: mean zero. Whole space: require finite-energy L2 intersection
+ and a compatible low-frequency realization; homogeneous triple and
+ graph completeness/trace statements on R^n cannot simply be assumed.
+ Dimension 2 remains within the original GGH root via a separate adapter.
+ X_c=L2_t H_+ intersect {u: dt u in L2_t H_-},
+ Y_c=H_c direct_sum L2_t H_-.
+ ||(a,f)||_Y^2=||a||_Hc^2+nu^(-1)*integral ||f||_H-^2.
+ Stokes graph S(u)=(u(0),dt u+nu A u).
+ ||u||_Xc=||S(u)||_Y; S is an isometry by definition and must
+ be shown onto by actual maximal regularity. Establish trace into C_t H_c.
+ Heat E(a)=exp(-nu t A)a; trace-zero X_c^0=ker(trace).
+ X_c=E H_c orthogonal_direct_sum X_c^0.
+ circle(u,v)=-S^(-1)(0,(B(u,v)+B(v,u))/2).
+ Prove bounded, symmetric, bilinear, zero-trace and causal.
+ X_c is a Hilbert trajectory algebra (generally nonassociative), not
+ a Lie algebra of pointwise critical initial data.
+ The safe high-s and critical graph norms/adjoints are DIFFERENT.
+
+2. RESOLVENT ADMISSION -- P04C (M02), P10C/P20C (M03/M04)
+ u=E a+u circle u.
+ d_a(v)=E a+v circle v-v.
+ Lscr_v=I-2 M_v, M_v(h)=v circle h; Rscr_v=Lscr_v^(-1).
+ h=Rscr_v d_a(v)+Rscr_v(h circle h).
+ beta=C_circle ||Rscr_v||, q=||Rscr_v d_a(v)||_Xc.
+ gamma=4 beta q.
+ Strict admission gamma<1. The equality gamma=1 is NOT admitted by
+ the strict contraction theorem. Ball 2q invariant, contraction
+ factor <= 4 beta q. A tighter radius is
+ R_-=(1-sqrt(1-gamma))/(2 beta) for beta>0; beta=0 separately.
+ Critical graph solution and its native PDE meaning require calibration.
+ Gram A_v=Rscr_v E; c_v=Rscr_v(v circle v-v).
+ q^2=||A_v a+c_v||^2; Schur/ellipsoid reduction M03.
+ Response GP must use the actual critical norm:
+ G=R^*R for R=Rscr_v, r=d_a(v).
+ q^2=sum_{k>=1}<r,(G(I+G)^(-1))^k r>.
+ A finite upper bound m>=q^2 with 16 beta^2 m<1 suffices.
+ KQ tail enclosure must retain actual signed nonlinear residual before
+ taking norms. No arbitrary positive matrix supplies native admission.
+
+3. HEAT-REFERENCE FRONTIER -- P03.2C (M02)
+From the FDSN/modified GGH branch:
+ U(t)=S_heat(t)b; w(0)=a-b.
+ U_t+nu A U=0.
+ w_t+nu A w+B(U,w)+B(w,U)+theta(||w||_Hc^2)B(w,w)=-B(U,U).
+ theta in [0,1], theta(q)=1 for 0<=q<=r_theta^2,
+ m_theta=sup sqrt(q)*theta(q), kappa_theta=nu-K_n*m_theta>0.
+ Q_theta(U)=K_n^2/(nu*kappa_theta)*||U||_Hc^2.
+ D_theta(U,w)=exp(Q_theta(U))*||w||_Hc^2
+   +(2/kappa_theta)*integral_0^infty exp(Q_theta(S_heat(t)U))
+                              ||B(S_heat(t)U,S_heat(t)U)||_H-^2 dt.
+ Psi_theta(U,w)=D_theta(U,w)/r_theta^2.
+ On a suitable modified trajectory with finite budget, the derived law
+ D(t)+paid(t)<=D(0),
+ paid(t)=kappa_theta*integral_0^t exp(Q_theta(U(s)))*||w(s)||_H+^2 ds.
+ Psi<=1 is closed forward admission; it implies ||w||_Hc^2<=r_theta^2.
+ With a proved modified flow and actual readout identity, theta=1 and
+ u=U+w solves ordinary NSE. Existence, energy/trace law and passage
+ to critical weak limits remain explicit obligations.
+ Psi(0)=1 and positive paid(t) for every t>0 imply Psi(t)<1.
+ Positive paid(t) follows if w(0)!=0, w continuous in H_c, H_+ norm
+ nondegenerate a.e., and the stated dissipation identity is valid.
+ Do NOT infer Psi(t)->0 without an additional decay theorem.
+
+4. SPACETIME-LAYERED ADMISSION -- P12C (M03), M05 provider
+For a witness with Psi(0)=1 and strict entry, define
+ SADM_epsilon=(1/epsilon)*integral_0^epsilon Psi(U(s),w(s)) ds.
+ For positive epsilon, SADM<1 under integrability and strictness a.e.;
+ as epsilon decreases to 0, SADM->1 under continuity at 0.
+ Let A_b(t)=(2/(kappa_theta*r_theta^2))*exp(Q_theta(U(t)))
+                                    *||B(U(t),U(t))||_H-^2.
+ The future budget term in SADM is integral_0^infty
+ min(1,t/epsilon)*A_b(t) dt by Tonelli.
+ This layered certificate does not imply pointwise admission for an
+ arbitrary trajectory from its average alone. Measureman complementary
+ extension remains separate and open.
+
+5. NATIVE BRIDGES TO GGH -- M07/M08/M09
+ Critical admitted solution -> strong regularity on (0,T] by a
+ proved critical continuation/smoothing theorem. For smooth H^s input,
+ use local H^s existence, uniqueness/compatibility, critical continuation
+ and maximal regularity to recover the original high-s GGHAt target.
+ Critical admitted set is a nonlinear witness union/sublevel, not a
+ linear subspace containing a ball. No critical admission of every
+ datum or density-to-coverage inference is claimed.
+ Either a validated prefix plus terminal small admission or the
+ independently validated periodic 3D QFB tail yields a global result.
+ No dimensional extrapolation of QFB is assumed.
+ Candidate 1 still requires a uniform finite tangent floor along its
+ actual certificate-time normal flow. Critical physical-time admission
+ alone does not provide that floor. A uniform critical linear-response
+ bound along that orbit is a possible B07 provider, not a conclusion.
+
+6. INDEX AMENDMENTS (no existing index changed)
+ P00C    CriticalEndpointAdapter (activated)
+ P01C    CriticalStokes/Duhamel
+ P03.2C  HeatBudgetAdmission
+ P04C    CriticalResolventAdmission
+ P10C    CriticalResponseEllipsoid
+ P12C    SpacetimeLayeredAdmission
+ P20C    CriticalGPAdmission
+ P25C    CriticalSpectralProvider (optional)
+ P32C    CriticalToNativeClosure
+ P33C    CriticalRestart
+ P35C    CriticalAdmissionCoverage (OPEN)
+
+ Source theorem suffixes (pending Netcup):
+ E01.08a criticalHeat_zeroTrace_split
+ E01.08b criticalHeat_normSq_split
+ E01.09  criticalDuhamelGraph_add
+ E02.06a criticalAdmission_of_momentBound
+ E02.06b criticalAdmission_ballMajorant
+ E02.06c criticalAdmission_lipschitzMajorant
+ E02.07a heatBudget_unit_iff
+ E02.07b heatBudget_strict_iff
+ E02.07c heatBudget_forwardInvariant
+ E02.07d heatBudget_frontier_enters_strict
+ E02.07e heatBudget_error_inside
+
+ Planned subsequent endpoints (not declarations):
+ E01.10 criticalStokes_isometry_onto_native
+ E01.11 criticalDuhamel_calibrated
+ E02.08 criticalResponse_fixedPoint
+ E03.08 criticalResponse_ellipsoid
+ E03.09 SADM_futureBudget_identity
+ E03.10 SADM_strictEntry
+ E04.09 criticalGP_finiteAdmission
+ E07.07 criticalAdmission_implies_native_GGHAt
+ E08.05 criticalRestart_global
+ E09.01 criticalCoverage (OPEN)
+
+ B11 critical native Stokes calibration (M01 -> M02)
+ B12 actual critical resolvent/GP admission (M02/M03/M04 -> M07)
+ B13 heat budget modified flow and exact readout (M02 -> M07)
+ B14 layered strict admission/SADM (M03/M05 -> M07)
+ B15 critical admitted solution to safe GGH graph (M01/M07)
+ B16 critical continuation/restart (M07 -> M08)
+ B17 universal critical witness coverage (M09, OPEN)
+ G16 CRITICAL_GRAPH_CALIBRATED; G17 CRITICAL_ADMISSION_SOUND;
+ G18 HEAT_BUDGET_READOUT; G19 CRITICAL_TO_NATIVE;
+ G20 CRITICAL_COVERAGE (OPEN).
+ These gates are route-specific. Direct existing conditional closure
+ does not depend on B11--B17.
+
+ Sources: project B-Tier notes GGH_QFB_KQ_B_TIER_DERIVATION.txt,
+ sections 2--9, 29--31, and GGH_FDSN_ANYDIMENSIONAL_B_TIER_v1_0.txt,
+ sections 14--18; frontier/smeared-admission continuation of GGRH_FRONT.
+ The source abstract contracts and scalar estimates do not certify
+ native PDE realization or a GGH root proof. No Lean/Lake/kernel run.

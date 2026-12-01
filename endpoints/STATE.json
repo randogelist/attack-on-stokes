@@ -4,7 +4,7 @@
   "branch": "main",
   "root": "GGH",
   "active_bridge": "GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE",
-  "source_stage": "B_TIER_PREPARED_NOT_ELABORATED",
+  "source_stage": "B_TIER_SPINE_AND_CRITICAL_SOURCE_PREPARED_NOT_ELABORATED",
   "main_edges": [
     "M01",
     "M02",
@@ -31,7 +31,9 @@
     "lean_execution": "NOT_RUN",
     "lake_execution": "NOT_RUN",
     "kernel_audit": "NOT_RUN",
-    "github_ci_lean": false
+    "github_ci_lean": false,
+    "toolchain_candidate": "leanprover/lean4:v4.33.0",
+    "dependency_candidate": "db584cd6d46c92f209a44c0f1c829460d327499d"
   },
   "proofs": {
     "verified_endpoints": 0,
@@ -40,5 +42,14 @@
   },
   "active_native_obligation": "O07",
   "next_batch": "WB01",
-  "metadata_only": true
+  "metadata_only": false,
+  "critical_admission": {
+    "status": "B_TIER_ABSTRACT_SOURCE_PREPARED",
+    "register": "endpoints/CRITICAL_ADMISSION.txt",
+    "native_calibration": "OPEN",
+    "response_threshold": "STRICT_LT_ONE",
+    "heat_budget_threshold": "CLOSED_LE_ONE",
+    "main_edges_unchanged": true
+  },
+  "work_test_endpoint_candidates": 23
 }
