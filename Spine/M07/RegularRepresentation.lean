@@ -273,6 +273,7 @@ theorem gghSmallOperatorInverse (K : X →L[ℝ] X)
       _ = e := by abel
   have hinj : Function.Injective (fun x : X => x - K x) := by
     intro x y he
+    change x - K x = y - K y at he
     have hd : x - y = K (x - y) := by
       rw [map_sub]
       calc
