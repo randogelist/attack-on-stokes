@@ -1,17 +1,20 @@
-# Current extraction status — after Batch 60
+# Current extraction status — after Batch 61
 
 **Static source work only.** `!=!` is exact source availability with explicit storage scope; it is not Lean verification.
 
-## Source-index convergence
+## Source provenance closure
+
+`!=!` **The source-provenance queue is complete: 5/5 recovered, 0 blockers.**
 
 | Scope | Result |
 | --- | ---: |
 | Organized exact-pin lanes E01–E05 | 88/88 `!=!` |
-| Constructive entrypoint source records C1–C4 | **4/4 `!=!`** |
+| Constructive entrypoint source records C1–C4 | 4/4 `!=!` |
+| Former provenance blockers | 5/5 recovered `!=!` |
+| Remaining provenance blockers | **0** |
 | Unresolved endpoint source records | **0** |
-| C2 exact archive dependency sources | 16/16 read and indexed |
 
-The stale C1/C2 fields in the original constructive-entrypoint register are superseded for source lookup by [`CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md`](../endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md). Their mathematical obligations remain unchanged: C1 still has open obstruction-transfer directions, and C2 still has open native integration and universal-admission obligations.
+Batch 61 recovers `AHVRAssembly`, `AHVRBuild`, and `AHVRCharacter` from the exact versioned `AHVR-4330-v6.zip` Library archive. The archive includes all AHVR roots and full-source path dependencies with Lean 4.33.0 and mathlib `db584cd…` metadata.
 
 ## Independent copied-source lane
 
@@ -20,16 +23,12 @@ The stale C1/C2 fields in the original constructive-entrypoint register are supe
 | Manifest-managed copied Lean files | 1045 |
 | Manifest-managed sources statically closed | 901 |
 | Manifest-managed sources with open transitive closure | 144 |
-| Additional Library endpoint root copies | 2 |
-| Total direct Lean copies in `LeanCutout` | 1047 |
+| Additional Library root copies | 5 |
+| Total direct Lean copies in `LeanCutout` | 1050 |
 | New Lean verification | 0 |
 
-## Remaining provenance blockers
-
-Only the three external AHVR base modules remain: `AHVRAssembly`, `AHVRBuild`, and `AHVRCharacter`. Their consumer overlay and archive were inspected, but no immutable full-source object or exact Git source revision was recovered.
-
-The next unblocked extraction work is a selected standalone copied-source closure batch. Submodule and Library source availability will not silently promote the independent copy lane.
+The only remaining source work is the independent direct-copy transitive import graph. Submodule and Library archive source availability does not silently promote that lane.
 
 No theorem statement, evidence classification, active Spine build, provider pin or Netcup request changed. No Lean, Lake, kernel audit or new hash computation was performed.
 
-[Constructive entrypoint amendment](../endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md) · [Library source cutouts](LIBRARY_SOURCE_CUTOUTS.md) · [Provenance queue](PROVENANCE_RECOVERY.md) · [Machine status](CURRENT_EXTRACTION.json)
+[AHVR source cutouts](AHVR_LIBRARY_SOURCE_CUTOUTS.md) · [Complete provenance receipt](PROVENANCE_RECOVERY.md) · [Constructive entrypoint amendment](../endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md) · [Machine status](CURRENT_EXTRACTION.json)

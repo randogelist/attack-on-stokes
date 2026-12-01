@@ -1,19 +1,17 @@
-# Remaining provenance recovery — after Batch 59
+# Source provenance recovery — complete after Batch 61
 
-## Recovered
+`!=!` **All 5/5 previously blocked source-provenance records are recovered.**
 
-`!=!` C1 `equivalence_iff_obstruction_transfer` and C2 `Emperor.ANALYTICAL_EMPORER_IDENTITY` now have exact versioned Library source provenance and native root copies. See [the Library source register](LIBRARY_SOURCE_CUTOUTS.md).
+| Record | Source recovery |
+| --- | --- |
+| C1 `equivalence_iff_obstruction_transfer` | Exact versioned Library file copied |
+| C2 `Emperor.ANALYTICAL_EMPORER_IDENTITY` | Exact versioned Library archive root copied; 16 internal sources indexed |
+| `AHVRAssembly` | Exact `AHVR-4330-v6.zip` member copied |
+| `AHVRBuild` | Exact `AHVR-4330-v6.zip` member copied |
+| `AHVRCharacter` | Exact `AHVR-4330-v6.zip` member copied |
 
-## Remaining blockers: 3
+The AHVR archive was located through a retained source report and resolved to Library file `file_0000000074588243b694003a9dc7fac8`, version `1`. It contains all twelve AHVR source roots, Lean 4.33.0 metadata, mathlib pin `db584cd…`, and bundled full-source Compact-GRH/HVR dependencies.
 
-The pinned AHVRPNT overlay at `03d04eadf1a3f54943ee2020a54492f552deaab7` imports an external installed base at `../../ahvr-4330-v1/project`. Its immutable Library archive contains the overlay but not these base sources:
+The provenance queue is now empty. This does not close the independent copied-source import graph and does not constitute a Lean build, theorem-level axiom audit, or proof certification.
 
-- `AHVRAssembly.lean`
-- `AHVRBuild.lean`
-- `AHVRCharacter.lean`
-
-GitHub exact searches returned no source hit. Library metadata records local mirror and compiled-module paths, but no immutable full-source archive or exact Git source revision was recovered. Search absence is not proof of nonexistence, so all three blockers remain explicit.
-
-The remaining contract is exact: source repository or immutable versioned source object, exact revision/version, path, and full source readback. Compiled metadata, path names, reconstructed files, and cross-revision substitutes do not clear the queue.
-
-[Machine-readable queue](PROVENANCE_RECOVERY.json) · [Current extraction status](CURRENT_EXTRACTION.md)
+[Machine-readable receipt](PROVENANCE_RECOVERY.json) · [AHVR source register](AHVR_LIBRARY_SOURCE_CUTOUTS.json) · [Current extraction status](CURRENT_EXTRACTION.md)
