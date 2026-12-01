@@ -4,3 +4,33 @@
 [submodule "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857"]
 	path = LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857
 	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeHistorical/b730e52ca1e4a661a83a09110378db542455097b"]
+	path = LeanCutout/MethbokeHistorical/b730e52ca1e4a661a83a09110378db542455097b
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583"]
+	path = LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeHistorical/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef"]
+	path = LeanCutout/MethbokeHistorical/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeBranches/codex/nse-a-r3-ehrenfest"]
+	path = LeanCutout/MethbokeBranches/codex/nse-a-r3-ehrenfest
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeBranches/codex/qfa"]
+	path = LeanCutout/MethbokeBranches/codex/qfa
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeBranches/codex/rh-pnt-stopped-witness-b-tier"]
+	path = LeanCutout/MethbokeBranches/codex/rh-pnt-stopped-witness-b-tier
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeBranches/integration/r3-datum-admission-main"]
+	path = LeanCutout/MethbokeBranches/integration/r3-datum-admission-main
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeBranches/integration/r3-initial-state-main"]
+	path = LeanCutout/MethbokeBranches/integration/r3-initial-state-main
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeBranches/maintenance/cancel-obsolete-r3-initial-run"]
+	path = LeanCutout/MethbokeBranches/maintenance/cancel-obsolete-r3-initial-run
+	url = https://github.com/randogelist/Methboke.git
+[submodule "LeanCutout/MethbokeBranches/maintenance/refresh-r3-datum-source-count"]
+	path = LeanCutout/MethbokeBranches/maintenance/refresh-r3-datum-source-count
+	url = https://github.com/randogelist/Methboke.git
