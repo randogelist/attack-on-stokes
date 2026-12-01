@@ -1,5 +1,7 @@
 # Pending endpoint cutouts
 
+**Current extraction queue:** [Remaining extraction packages and exact import paths](REMAINING_EXTRACTION.md) · [JSON](REMAINING_EXTRACTION.json)
+
 **Completion sign:** `!=!` = copied Lean source with exact text readback and registered native path, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. It is not a Lean proof or import-closure pass.
 
 Snapshot: `15a7b51a02d48881f70f0db4f18871705dfe0186`. The source queue uses exact repository/revision/path identities; one file may supply many named endpoints. No cross-revision equivalence is assumed. The root dependency queue and endpoint source queue overlap in 0 exact source identities.

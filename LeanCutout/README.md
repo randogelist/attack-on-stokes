@@ -1,5 +1,7 @@
 # Lean cutout — native source workspace
 
+**Current extraction queue:** [Remaining extraction packages and exact import paths](REMAINING_EXTRACTION.md) · [JSON](REMAINING_EXTRACTION.json)
+
 **Static extraction only.** `!=!` means actual source copied, pinned upstream text matched on readback, and native reference registered. It does not mean Lean verification, complete imports, or theorem closure. This workspace is not part of the active Netcup build. See [MANIFEST.json](MANIFEST.json).
 
 ## Periodic T³ Ehrenfest progress
