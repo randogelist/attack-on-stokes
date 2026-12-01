@@ -1,0 +1,536 @@
+{
+  "schema": "GGH_NATIVE_SOURCE_REFINEMENT_V1",
+  "classification": "B_TIER_STATIC_SOURCE_SUPPLEMENT_ONLY",
+  "base_commit": "84cf2a06fe200ba7cc817c16a05a8008c73902c2",
+  "canonical_detail_index": "BRIDGE_DETAIL_INDEX.json",
+  "counts": {
+    "additional_source_entries": 12,
+    "additional_headers": 34,
+    "additional_reference_occurrences": 42,
+    "bridges_with_refinements": 20
+  },
+  "entries": [
+    {
+      "id": "ML_BESSEL",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Distribution/Sobolev.lean",
+      "scope": "Actual Euclidean Bessel potential and L² membership/derivative interfaces. The source convention (1+|xi|²) corresponds to I−Δ/(2π)²; GGH uses the physical Stokes eigenvalue, so an explicit norm/weight calibration is needed. The bounded multiplier theorem has temperate-growth assumptions and does not automatically cover the Leray symbol at zero.",
+      "bridges": [
+        "M4.1",
+        "M4.2",
+        "M4.5",
+        "M3.1",
+        "M5.1",
+        "M5.2",
+        "EH03",
+        "M10.1",
+        "M10.2",
+        "M10.6"
+      ],
+      "headers": [
+        {
+          "name": "TemperedDistribution.besselPotential",
+          "line_start": 71,
+          "line_end": 71,
+          "source_header": "def besselPotential (s : ℝ) : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "TemperedDistribution.memSobolev_iff_exists_smulLeftCLM_fourier",
+          "line_start": 218,
+          "line_end": 220,
+          "source_header": "theorem memSobolev_iff_exists_smulLeftCLM_fourier {s : ℝ} {f : 𝓢'(E, F)} :\n    MemSobolev s 2 f ↔ ∃ (f' : Lp F 2 (volume : Measure E)),\n    smulLeftCLM F (fun x ↦ ((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ)) (𝓕 f) = f' :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_bounded",
+          "line_start": 281,
+          "line_end": 283,
+          "source_header": "theorem MemSobolev.fourierMultiplierCLM_of_bounded {s : ℝ} {f : 𝓢'(E, F)}\n    (hf : MemSobolev s 2 f) {g : E → ℂ} (hg₁ : g.HasTemperateGrowth) (hg₂ : ∃ C, ∀ x, ‖g x‖ ≤ C) :\n    MemSobolev s 2 (fourierMultiplierCLM F g f) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "TemperedDistribution.MemSobolev.mono",
+          "line_start": 298,
+          "line_end": 299,
+          "source_header": "theorem MemSobolev.mono {s s' : ℝ} (h : s' ≤ s) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f) :\n    MemSobolev s' 2 f :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "TemperedDistribution.MemSobolev.lineDerivOp",
+          "line_start": 316,
+          "line_end": 317,
+          "source_header": "theorem MemSobolev.lineDerivOp {s : ℝ} {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f) {m : E} :\n    MemSobolev (s - 1) 2 (∂_{m} f) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "TemperedDistribution.MemSobolev.laplacian",
+          "line_start": 344,
+          "line_end": 345,
+          "source_header": "theorem MemSobolev.laplacian {s : ℝ} {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f) :\n    MemSobolev (s - 2) 2 (Δ f) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.Distribution.FourierMultiplier",
+        "public import Mathlib.Analysis.Fourier.LpSpace"
+      ]
+    },
+    {
+      "id": "ML_GNS",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+      "scope": "Integer first-derivative Sobolev inequality for compactly supported C¹ functions with its exponent, dimension and measure hypotheses. Not the fractional endpoint H^((n−1)/2) product estimate; that requires separate construction or a matched theorem.",
+      "bridges": [
+        "M4.2",
+        "M5.1",
+        "M10.1"
+      ],
+      "headers": [
+        {
+          "name": "MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq_inner",
+          "line_start": 469,
+          "line_end": 473,
+          "source_header": "theorem eLpNorm_le_eLpNorm_fderiv_of_eq_inner {u : E → F'}\n    (hu : ContDiff ℝ 1 u) (h2u : HasCompactSupport u)\n    {p p' : ℝ≥0} (hp : 1 ≤ p) (hn : 0 < finrank ℝ E)\n    (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (finrank ℝ E : ℝ)⁻¹) :\n    eLpNorm u p' μ ≤ eLpNormLESNormFDerivOfEqInnerConst μ p * eLpNorm (fderiv ℝ u) p μ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq",
+          "line_start": 600,
+          "line_end": 604,
+          "source_header": "theorem eLpNorm_le_eLpNorm_fderiv_of_eq [FiniteDimensional ℝ F]\n    {u : E → F} (hu : ContDiff ℝ 1 u) (h2u : HasCompactSupport u)\n    {p p' : ℝ≥0} (hp : 1 ≤ p) (hn : 0 < finrank ℝ E)\n    (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (finrank ℝ E : ℝ)⁻¹) :\n    eLpNorm u p' μ ≤ SNormLESNormFDerivOfEqConst F μ p * eLpNorm (fderiv ℝ u) p μ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.Calculus.Deriv.Pi",
+        "public import Mathlib.Analysis.InnerProductSpace.EuclideanDist",
+        "public import Mathlib.Analysis.InnerProductSpace.NormPow",
+        "public import Mathlib.Data.Finset.Interval",
+        "public import Mathlib.MeasureTheory.Integral.IntegralEqImproper"
+      ]
+    },
+    {
+      "id": "ML_IFT",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Calculus/ImplicitContDiff.lean",
+      "scope": "Actual Banach-space local implicit solution and derivative. Apply to F(u)−Ea, with invertible partial derivative in u. Compatibility of safe Sobolev levels, projective-limit smoothness and native solution readout remain separate.",
+      "bridges": [
+        "M4.3",
+        "M5.2",
+        "M6.3",
+        "EH01"
+      ],
+      "headers": [
+        {
+          "name": "ContDiffAt.implicitFunction_apply_self",
+          "line_start": 66,
+          "line_end": 68,
+          "source_header": "theorem implicitFunction_apply_self\n    (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :\n    cdf.implicitFunction pn if₂ u.1 = u.2 :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "ContDiffAt.eventually_apply_implicitFunction",
+          "line_start": 72,
+          "line_end": 74,
+          "source_header": "theorem eventually_apply_implicitFunction\n    (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :\n    ∀ᶠ x in 𝓝 u.1, f (x, cdf.implicitFunction pn if₂ x) = f u :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "ContDiffAt.eventually_apply_eq_iff_implicitFunction",
+          "line_start": 77,
+          "line_end": 79,
+          "source_header": "theorem eventually_apply_eq_iff_implicitFunction\n    (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :\n    ∀ᶠ v in 𝓝 u, f v = f u ↔ cdf.implicitFunction pn if₂ v.1 = v.2 :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "ContDiffAt.hasStrictFDerivAt_implicitFunction",
+          "line_start": 82,
+          "line_end": 85,
+          "source_header": "theorem hasStrictFDerivAt_implicitFunction\n    (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :\n    HasStrictFDerivAt (cdf.implicitFunction pn if₂)\n      (-(fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).inverse ∘L (fderiv 𝕜 f u ∘L .inl 𝕜 E₁ E₂)) u.1 :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "ContDiffAt.contDiffAt_implicitFunction",
+          "line_start": 90,
+          "line_end": 92,
+          "source_header": "theorem contDiffAt_implicitFunction\n    (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :\n    ContDiffAt 𝕜 n (cdf.implicitFunction pn if₂) u.1 :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.Calculus.ImplicitFunction.ProdDomain",
+        "public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff"
+      ]
+    },
+    {
+      "id": "ML_HILBERT_SUM",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "scope": "Actual Hilbert-basis expansion and Parseval-type sum; use for weighted coefficient completion and positive trace via summing diagonal elements. Establish complete Hilbert instances and countable basis where needed.",
+      "bridges": [
+        "M4.1",
+        "M4.2",
+        "M6.1",
+        "M6.2",
+        "EH03",
+        "M10.4",
+        "M10.5"
+      ],
+      "headers": [
+        {
+          "name": "IsHilbertSum.linearIsometryEquiv",
+          "line_start": 299,
+          "line_end": 299,
+          "source_header": "noncomputable def IsHilbertSum.linearIsometryEquiv (hV : IsHilbertSum 𝕜 G V) : E ≃ₗᵢ[𝕜] lp G 2 :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "HilbertBasis.hasSum_repr",
+          "line_start": 446,
+          "line_end": 447,
+          "source_header": "protected theorem hasSum_repr (b : HilbertBasis ι 𝕜 E) (x : E) :\n    HasSum (fun i => b.repr x i • b i) x :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "HilbertBasis.hasSum_inner_mul_inner",
+          "line_start": 462,
+          "line_end": 463,
+          "source_header": "protected theorem hasSum_inner_mul_inner (b : HilbertBasis ι 𝕜 E) (x y : E) :\n    HasSum (fun i => ⟪x, b i⟫ * ⟪b i, y⟫) ⟪x, y⟫ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "HilbertBasis.finite_spans_dense",
+          "line_start": 525,
+          "line_end": 526,
+          "source_header": "theorem finite_spans_dense [DecidableEq E] (b : HilbertBasis ι 𝕜 E) :\n    (⨆ J : Finset ι, span 𝕜 (J.image b : Set E)).topologicalClosure = ⊤ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+        "public import Mathlib.Analysis.Normed.Lp.lpSpace",
+        "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+        "public import Mathlib.Analysis.Normed.Module.Bases"
+      ]
+    },
+    {
+      "id": "ML_RANK_ONE",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/InnerProductSpace/LinearMap.lean",
+      "scope": "Bounded rank-one map algebra, not the trace-class norm. For unit e, rankOne e e is the orthogonal projection (self-adjointness separately).",
+      "bridges": [
+        "EH01",
+        "EH02",
+        "M10.4"
+      ],
+      "headers": [
+        {
+          "name": "InnerProductSpace.rankOne_def'",
+          "line_start": 312,
+          "line_end": 312,
+          "source_header": "lemma rankOne_def' (x : E) (y : F) : rankOne 𝕜 x y = .toSpanSingleton 𝕜 x ∘L innerSL 𝕜 y :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "InnerProductSpace.isIdempotentElem_rankOne_self",
+          "line_start": 332,
+          "line_end": 333,
+          "source_header": "theorem isIdempotentElem_rankOne_self {x : F} (hx : ‖x‖ = 1) :\n    IsIdempotentElem (rankOne 𝕜 x x) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "InnerProductSpace.inner_right_rankOne_apply",
+          "line_start": 348,
+          "line_end": 349,
+          "source_header": "lemma inner_right_rankOne_apply (x y : F) (z w : G) :\n    inner 𝕜 x (rankOne 𝕜 y z w) = inner 𝕜 x y * inner 𝕜 z w :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.InnerProductSpace.Continuous"
+      ]
+    },
+    {
+      "id": "ML_TRACE_FIN",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/InnerProductSpace/Trace.lean",
+      "scope": "Finite-dimensional linear-map trace; source section assumes finite-dimensional E. Not an infinite-dimensional trace-class theorem. Finite-section validation only.",
+      "bridges": [
+        "M10.4"
+      ],
+      "headers": [
+        {
+          "name": "InnerProductSpace.trace_rankOne",
+          "line_start": 50,
+          "line_end": 51,
+          "source_header": "lemma _root_.InnerProductSpace.trace_rankOne (x y : E) :\n    (rankOne 𝕜 x y).trace 𝕜 E = inner 𝕜 y x :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+        "public import Mathlib.Analysis.InnerProductSpace.Spectrum",
+        "public import Mathlib.LinearAlgebra.Eigenspace.Charpoly"
+      ]
+    },
+    {
+      "id": "ML_RESOLVENT",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Measure/ResolventTransform.lean",
+      "scope": "Scalar finite-measure resolvent with (x−z)⁻¹ convention, useful for the scalar trace measure and each positive quadratic-form measure. Operator-valued integration/analyticity and moment reconstruction are separate.",
+      "bridges": [
+        "M10.5"
+      ],
+      "headers": [
+        {
+          "name": "MeasureTheory.resolventTransform",
+          "line_start": 104,
+          "line_end": 104,
+          "source_header": "def resolventTransform (μ : Measure 𝕜) (a : A) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "MeasureTheory.resolventTransform_apply",
+          "line_start": 110,
+          "line_end": 111,
+          "source_header": "lemma resolventTransform_apply (μ : Measure 𝕜) (a : A) :\n    resolventTransform μ a = ∫ x, resolvent a x ∂μ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "MeasureTheory.analyticOn_resolventTransform",
+          "line_start": 174,
+          "line_end": 175,
+          "source_header": "theorem analyticOn_resolventTransform [NormedAlgebra 𝕜 ℂ] {μ : Measure 𝕜} [IsFiniteMeasure μ] :\n    AnalyticOn ℂ (resolventTransform μ) (algebraMap 𝕜 ℂ '' μ.support)ᶜ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.Calculus.ParametricIntegral",
+        "public import Mathlib.MeasureTheory.Measure.Support",
+        "import Mathlib.Analysis.Normed.Algebra.GelfandFormula",
+        "import Mathlib.Analysis.Complex.CauchyIntegral"
+      ]
+    },
+    {
+      "id": "ML_LP_SIMPLE",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Function/SimpleFuncDenseLp.lean",
+      "scope": "Dense simple functions in Lp for p finite, including Hilbert-valued Bochner forcing. Smooth projected approximations require extra temporal/spatial adapters.",
+      "bridges": [
+        "M4.1",
+        "M4.5",
+        "M6.1",
+        "M10.4"
+      ],
+      "headers": [
+        {
+          "name": "MeasureTheory.Lp.simpleFunc.isDenseEmbedding",
+          "line_start": 649,
+          "line_end": 650,
+          "source_header": "lemma isDenseEmbedding (hp_ne_top : p ≠ ∞) :\n    IsDenseEmbedding ((↑) : Lp.simpleFunc E p μ → Lp E p μ) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "MeasureTheory.Lp.simpleFunc.denseRange",
+          "line_start": 671,
+          "line_end": 672,
+          "source_header": "protected theorem denseRange (hp_ne_top : p ≠ ∞) :\n    DenseRange ((↑) : Lp.simpleFunc E p μ → Lp E p μ) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.MeasureTheory.Function.L1Space.AEEqFun",
+        "public import Mathlib.MeasureTheory.Function.LpSpace.Indicator"
+      ]
+    },
+    {
+      "id": "ML_CONT_APPROX",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Function/ContinuousMapDense.lean",
+      "scope": "Compactly supported continuous approximations with locally compact regular measure hypotheses, and bounded/compact-domain continuous approximations with finiteness hypotheses. Smooth density is an additional step.",
+      "bridges": [
+        "M4.5",
+        "M6.1"
+      ],
+      "headers": [
+        {
+          "name": "MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le",
+          "line_start": 135,
+          "line_end": 138,
+          "source_header": "theorem MemLp.exists_hasCompactSupport_eLpNorm_sub_le\n    [R1Space α] [WeaklyLocallyCompactSpace α] [μ.Regular]\n    (hp : p ≠ ∞) {f : α → E} (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :\n    ∃ g : α → E, HasCompactSupport g ∧ eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "BoundedContinuousFunction.toLp_denseRange",
+          "line_start": 349,
+          "line_end": 350,
+          "source_header": "theorem toLp_denseRange [μ.WeaklyRegular] [IsFiniteMeasure μ] (hp : p ≠ ∞) :\n    DenseRange (toLp p μ 𝕜 : (α →ᵇ E) →L[𝕜] Lp E p μ) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "ContinuousMap.toLp_denseRange",
+          "line_start": 361,
+          "line_end": 362,
+          "source_header": "theorem toLp_denseRange [CompactSpace α] [μ.WeaklyRegular] [IsFiniteMeasure μ] (hp : p ≠ ∞) :\n    DenseRange (toLp p μ 𝕜 : C(α, E) →L[𝕜] Lp E p μ) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Topology.UrysohnsLemma",
+        "public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions",
+        "public import Mathlib.MeasureTheory.Integral.Bochner.Basic"
+      ]
+    },
+    {
+      "id": "ML_BUMP",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Calculus/BumpFunction/FiniteDimension.lean",
+      "scope": "Actual compactly supported smooth bump in neighborhood of prescribed point, values in [0,1] and value one at center. Useful for all-dimensional witnesses and prefix deformations.",
+      "bridges": [
+        "M9.3",
+        "M9.7"
+      ],
+      "headers": [
+        {
+          "name": "exists_contDiff_tsupport_subset",
+          "line_start": 45,
+          "line_end": 47,
+          "source_header": "theorem exists_contDiff_tsupport_subset {s : Set E} {x : E} {n : ℕ∞} (hs : s ∈ 𝓝 x) :\n    ∃ f : E → ℝ,\n      tsupport f ⊆ s ∧ HasCompactSupport f ∧ ContDiff ℝ n f ∧ range f ⊆ Icc 0 1 ∧ f x = 1 :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.Calculus.SmoothSeries",
+        "public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+        "public import Mathlib.Analysis.Calculus.ContDiff.Convolution",
+        "public import Mathlib.Analysis.InnerProductSpace.EuclideanDist",
+        "public import Mathlib.Data.Set.Pointwise.Support",
+        "public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+        "public import Mathlib.MeasureTheory.Measure.Haar.Unique"
+      ]
+    },
+    {
+      "id": "ML_SMOOTH_APPROX",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Calculus/BumpFunction/SmoothApprox.lean",
+      "scope": "Smooth approximation on finite-dimensional real domain with Banach-valued functions. Compact-convergence/uniform approximation does not itself imply weighted Bochner L² density on unbounded domains.",
+      "bridges": [
+        "M4.5",
+        "M6.1",
+        "M6.3"
+      ],
+      "headers": [
+        {
+          "name": "UniformContinuous.exists_contDiff_dist_le",
+          "line_start": 48,
+          "line_end": 49,
+          "source_header": "theorem UniformContinuous.exists_contDiff_dist_le (hf : UniformContinuous f) (hε : 0 < ε) :\n    ∃ g : E → F, ContDiff ℝ ∞ g ∧ ∀ a, dist (g a) (f a) < ε :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "ContinuousMap.dense_setOfPred_contDiff",
+          "line_start": 55,
+          "line_end": 55,
+          "source_header": "theorem ContinuousMap.dense_setOfPred_contDiff : Dense {f : C(E, F) | ContDiff ℝ ∞ f} :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.Calculus.BumpFunction.Convolution",
+        "public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension"
+      ]
+    },
+    {
+      "id": "ML_GRONWALL",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/ODE/Gronwall.lean",
+      "scope": "Constant-coefficient Gronwall support. M10 variable coefficient requires separate integrating-factor/AC calculus; do not identify the two statements.",
+      "bridges": [
+        "M10.2",
+        "M10.6"
+      ],
+      "headers": [
+        {
+          "name": "le_gronwallBound_of_liminf_deriv_right_le",
+          "line_start": 112,
+          "line_end": 116,
+          "source_header": "theorem le_gronwallBound_of_liminf_deriv_right_le {f f' : ℝ → ℝ} {δ K ε : ℝ} {a b : ℝ}\n    (hf : ContinuousOn f (Icc a b))\n    (hf' : ∀ x ∈ Ico a b, ∀ r, f' x < r → ∃ᶠ z in 𝓝[>] x, (z - x)⁻¹ * (f z - f x) < r)\n    (ha : f a ≤ δ) (bound : ∀ x ∈ Ico a b, f' x ≤ K * f x + ε) :\n    ∀ x ∈ Icc a b, f x ≤ gronwallBound δ K ε (x - a) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        },
+        {
+          "name": "norm_le_gronwallBound_of_norm_deriv_right_le",
+          "line_start": 134,
+          "line_end": 137,
+          "source_header": "theorem norm_le_gronwallBound_of_norm_deriv_right_le {f f' : ℝ → E} {δ K ε : ℝ} {a b : ℝ}\n    (hf : ContinuousOn f (Icc a b)) (hf' : ∀ x ∈ Ico a b, HasDerivWithinAt f (f' x) (Ici x) x)\n    (ha : ‖f a‖ ≤ δ) (bound : ∀ x ∈ Ico a b, ‖f' x‖ ≤ K * ‖f x‖ + ε) :\n    ∀ x ∈ Icc a b, ‖f x‖ ≤ gronwallBound δ K ε (x - a) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Source name and header inspected; imported context, implicit instances and compiler type still require matching Netcup verification."
+        }
+      ],
+      "imports": [
+        "public import Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+      ]
+    }
+  ],
+  "limits": [
+    "The previous canonical index remains unchanged; this supplement is additive, not installed imports.",
+    "No evidence promotion. Finite-dimensional trace does not prove infinite-dimensional trace class. First-order Sobolev inequality does not prove fractional critical multiplication."
+  ]
+}
