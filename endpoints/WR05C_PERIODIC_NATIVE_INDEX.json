@@ -1,0 +1,452 @@
+{
+  "schema": "GGH_WR05C_PERIODIC_NATIVE_INDEX_V1",
+  "round": 10,
+  "classification": "B_TIER_STATIC_SOURCE_AND_DERIVATION_INDEX_NOT_PROOF",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "base_commit": "ecf3b507c80b1dced48d1240aadfad63d62a1eb7",
+  "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
+  "provider_pin_adopted": null,
+  "scope": "Unit-period real divergence-free mean-zero T^3, ν,T>0. Homogeneous critical s=1/2; source CriticalSobolev q is order q/2. Additional scoped indexing of existing WR05C, M4.1/M4.2/M4.5, CH01 only.",
+  "canonical_indices_preserved": true,
+  "construction_target_counts_unchanged": {
+    "total": 48,
+    "required": 45,
+    "optional": 3
+  },
+  "source_counts": {
+    "file_records": 11,
+    "declaration_occurrences": 39,
+    "new_verified_bridges": 0
+  },
+  "source_records": [
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSpaces.lean",
+      "slots": [
+        "WR05C-L1",
+        "WR05C-L4",
+        "WR05C-L5",
+        "CH01a"
+      ],
+      "scope": "Exact weighted complex Hilbert space, real scalar restriction and continuous coordinate evaluation. Must form the real constrained closed subspace, including at q=-1; complex Hilbert space alone is not the physical datum space.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.criticalSobolevInnerProductSpace",
+          "line": 191
+        },
+        {
+          "name": "SingularClosure.criticalSobolevRepr",
+          "line": 194
+        },
+        {
+          "name": "SingularClosure.criticalSobolevCompleteSpace",
+          "line": 203
+        },
+        {
+          "name": "SingularClosure.criticalSobolevNormedSpaceReal",
+          "line": 206
+        },
+        {
+          "name": "SingularClosure.criticalSobolev_norm_sq",
+          "line": 228
+        },
+        {
+          "name": "SingularClosure.criticalSobolevCoeff",
+          "line": 244
+        },
+        {
+          "name": "SingularClosure.criticalCoeff_continuous",
+          "line": 258
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSpacesCutoff.lean",
+      "slots": [
+        "WR05C-L1",
+        "WR05C-L4",
+        "WR05C-L6"
+      ],
+      "scope": "Finite Fourier contractions converging strongly. Constraint preservation, time L2 convergence and smooth temporal approximation must be proved.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.criticalSobolevCutoff",
+          "line": 45
+        },
+        {
+          "name": "SingularClosure.criticalSobolevCutoff_norm_le",
+          "line": 77
+        },
+        {
+          "name": "SingularClosure.criticalSobolevCutoff_eq_cutoffCoeff",
+          "line": 87
+        },
+        {
+          "name": "SingularClosure.criticalSobolevCutoff_tendsto",
+          "line": 123
+        },
+        {
+          "name": "SingularClosure.criticalFiniteSobolev_tendsto",
+          "line": 170
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalSpacesEmbedding.lean",
+      "slots": [
+        "WR05C-L4",
+        "WR05C-L5"
+      ],
+      "scope": "Coefficient-preserving lower-scale contraction; identifies the same solution across the critical triple.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.criticalSobolevLower",
+          "line": 68
+        },
+        {
+          "name": "SingularClosure.criticalSobolevLower_norm_le",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/SobolevFourierConstraints.lean",
+      "slots": [
+        "WR05C-L1",
+        "WR05C-L4"
+      ],
+      "scope": "H0 closure pattern only; lift to arbitrary q using criticalCoeff_continuous, including negative q. Do not silently use H0 embedding at negative order.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.torusSobolevH0_reality_of_tendsto",
+          "line": 36
+        },
+        {
+          "name": "SingularClosure.torusSobolevH0_solenoidal_of_tendsto",
+          "line": 46
+        },
+        {
+          "name": "SingularClosure.torusSobolevH0_zero_mode_of_tendsto",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalTracePrimitive.lean",
+      "slots": [
+        "WR05C-L4",
+        "WR05C-L5",
+        "CH01a"
+      ],
+      "scope": "Direct periodic critical trace adapter: requires L2 H3/2, L2 H-1/2 derivative and a.e. coefficient integral evolution, returns continuous H1/2 exact trace and a.e. equality to lower-scale state.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.criticalTracePrimitiveCoeff",
+          "line": 15
+        },
+        {
+          "name": "SingularClosure.criticalTracePrimitive_integrable_coords",
+          "line": 36
+        },
+        {
+          "name": "SingularClosure.criticalTracePrimitive_absolutelyContinuous",
+          "line": 52
+        },
+        {
+          "name": "SingularClosure.criticalTracePrimitive_ae_hasDerivAt",
+          "line": 68
+        },
+        {
+          "name": "SingularClosure.CRITICAL_HHALF_STRONG_TRACE_OF_INTEGRAL_EVOLUTION",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalTimeDerivative.lean",
+      "slots": [
+        "WR05C-L3",
+        "CH01a"
+      ],
+      "scope": "Finite homogeneous Laplacian norm equality, extend by cutoff and coefficient identification with A=-Δ.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.criticalFiniteSobolev_laplacian_neg_one_norm",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+      "slots": [
+        "M4.2",
+        "CH01b"
+      ],
+      "scope": "Finite weighted interpolation; pass to full norms and time integration.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.finite_vector_weighted_fourier_interpolation",
+          "line": 41
+        },
+        {
+          "name": "SingularClosure.criticalEnergy_interpolation",
+          "line": 87
+        },
+        {
+          "name": "SingularClosure.criticalEnergy_interpolation_sqrt",
+          "line": 97
+        },
+        {
+          "name": "SingularClosure.criticalEnergy_two_eq_coefficientDissipation",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalNegativeTransport.lean",
+      "slots": [
+        "M4.2",
+        "CH01b"
+      ],
+      "scope": "Uniform diagonal estimate on real finite coefficient arrays; derive symmetric mixed bound by real polarization only after identifying the same bilinear projected transport and exact output cutoff.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.FINITE_CRITICAL_NEGATIVE_TRANSPORT_BOUND",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/CriticalNegativeEnergy.lean",
+      "slots": [
+        "M4.2",
+        "CH01b"
+      ],
+      "scope": "Exact projected coefficient transport and reality/solenoidality; output zero mode and cutoff identification still require proof.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.criticalProjectedTransport",
+          "line": 25
+        },
+        {
+          "name": "SingularClosure.criticalProjectedTransport_solenoidal",
+          "line": 73
+        },
+        {
+          "name": "SingularClosure.criticalProjectedTransport_reality",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/Methboke",
+      "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "path": "Material/_vendor/SingularClosure/FourierTransport.lean",
+      "slots": [
+        "M4.2",
+        "CH01b"
+      ],
+      "scope": "Bilinear coefficient/convolution supply and diagonal divergence-form identification on solenoidal finite inputs; construct the symmetric mixed physical operator and output cutoff agreement.",
+      "classification": "PINNED_SOURCE_HEADER_INSPECTED_NOT_NEW_AUDIT",
+      "declarations": [
+        {
+          "name": "SingularClosure.fourierTensorCoefficient_add_left",
+          "line": 117
+        },
+        {
+          "name": "SingularClosure.fourierTensorCoefficient_add_right",
+          "line": 126
+        },
+        {
+          "name": "SingularClosure.divergenceTransportCoefficient",
+          "line": 180
+        },
+        {
+          "name": "SingularClosure.fourierTensorCoefficient_eq_sum",
+          "line": 196
+        },
+        {
+          "name": "SingularClosure.coefficientTransport_eq_divergenceTransport",
+          "line": 227
+        }
+      ]
+    },
+    {
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+      "path": "Spine/M06/ScalarDecay.lean",
+      "slots": [
+        "WR05C-L2",
+        "WR05C-L3"
+      ],
+      "scope": "Finite real forced scalar construction and inhomogeneous energy support. The homogeneous exact square identity below is a proposed new mathematical refinement, not the existing compiled theorem.",
+      "classification": "HISTORICAL_MODULE_COMPILE_PASS_ONLY_NOT_SEPARATELY_AUDITED",
+      "run_id": 46620944769,
+      "declarations": [
+        {
+          "name": "AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+          "line": 183
+        },
+        {
+          "name": "AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+          "line": 234
+        },
+        {
+          "name": "AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+          "line": 295
+        }
+      ]
+    }
+  ],
+  "wr05c_tasks": [
+    {
+      "id": "WR05C-L1",
+      "proposed_label": "Periodic critical real constrained Hilbert triple",
+      "inputs": [
+        "q in {-1,1,3} (source half-order convention); q=2 additionally for M4.2",
+        "source Fourier coefficient realization, physical lambda(k)=(2π|k|)^2 for k≠0"
+      ],
+      "outputs": [
+        "Closed real linear subspace defined by conjugate symmetry, k·c(k)=0 and c(0)=0; real Hilbert inner product and completeness",
+        "A: H^(3/2) → H^(-1/2) as coefficient multiplier λ, exact isometry; compatible lower inclusions",
+        "Finite symmetric cutoffs preserve all constraints and converge in norm"
+      ],
+      "acceptance": "Real constrained spaces, not bare complex coefficients or an assumed physical equivalence. Prove closure for negative q via continuous coefficient evaluation."
+    },
+    {
+      "id": "WR05C-L2",
+      "proposed_label": "Finite real Stokes solution",
+      "inputs": [
+        "a finite supported constrained coefficient datum; f smooth finite supported constrained forcing on R; ν,T>0"
+      ],
+      "outputs": [
+        "y_k(t)=exp(-νλ_k t)(a_k+∫_0^t exp(νλ_k r) f_k(r)dr)",
+        "y'_k+νλ_k y_k=f_k; y_k(0)=a_k",
+        "reality, transverse condition, zero mode and finite support preserved; linear dependence on (a,f)"
+      ],
+      "acceptance": "Use FTC on smooth forcing and existing forced real-mode constructor for real/imaginary parts. No supplied primitive or existing solution as theorem premise."
+    },
+    {
+      "id": "WR05C-L3",
+      "proposed_label": "Uniform exact homogeneous energy identity",
+      "inputs": [
+        "finite smooth Stokes solution from L2; s=1/2"
+      ],
+      "outputs": [
+        "For every 0≤t≤T, ||a||_s²+ν⁻¹∫_0^t||f||_(s-1)² = ||u(t)||_s²+ν⁻¹∫_0^t||u'||_(s-1)²+ν∫_0^t||u||_(s+1)²",
+        "Uniform C_t H^s, L²_t H^(s+1) and L²_t H^(s-1) derivative estimates for differences, independent of truncation"
+      ],
+      "acceptance": "Expand |y'+νλy|², use λ^s d|y|²/dt for the cross term and integrate finite sum; actual physical weights and complex/real component normalization. This exact homogeneous identity is a new derivation to formalize; the old inhomogeneous Gronwall lemma remains unchanged."
+    },
+    {
+      "id": "WR05C-L4",
+      "proposed_label": "Completion and integral evolution",
+      "inputs": [
+        "arbitrary constrained a in H^s, f in L²(0,T;H^(s-1)); smooth finite coordinate approximants"
+      ],
+      "outputs": [
+        "Cauchy convergence in C_t H^s and both L² graph components using L3 on differences",
+        "u'=v distributionally and v+νAu=f a.e.; justify testing and passage to the limit",
+        "a.e. criticalTracePrimitiveCoeff a v t = criticalCoeff 3 (u t) by integrating each coordinate, using continuity of coordinate functionals, L²→L¹ on finite time, and countable joint a.e. statements"
+      ],
+      "acceptance": "Use matching actual Bochner classes and coefficient maps; no arbitrary Hilbert completion detached from PDE. For time dependent cutoffs prove a.e. strong convergence and dominated convergence with uniform contractions; approximate finitely many real forcing coordinates by smooth functions preserving constraints."
+    },
+    {
+      "id": "WR05C-L5",
+      "proposed_label": "Native trace, uniqueness, onto Stokes graph isometry",
+      "inputs": [
+        "actual L4 completion; source integral-evolution trace theorem"
+      ],
+      "outputs": [
+        "continuous H^s representative, exact initial trace and equality to H^(s+1) field a.e.",
+        "uniqueness by scalar absolutely continuous integrating-factor ODE for every coordinate (zero initial and zero forcing implies zero)",
+        "linear isometric equivalence u ↦ (u(0),u'+νAu) onto H^s⊕₂ L²H^(s-1) with ν⁻¹ weighted squared forcing norm"
+      ],
+      "acceptance": "Choose the ℓ² direct sum, not an uncalibrated product norm. Verify the source trace theorem on arbitrary forced trajectories, not just small-data NSE; weak derivative, equality of representatives, and inverse are native."
+    },
+    {
+      "id": "WR05C-L6",
+      "proposed_label": "Smooth native reference core",
+      "inputs": [
+        "L5 isometry; symmetric finite-mode initial and smooth forcing approximants"
+      ],
+      "outputs": [
+        "smooth real solenoidal Stokes trajectories dense in X_T by isometry",
+        "smooth paths need not solve unforced NSE; smooth center b and exact trace coefficient identification"
+      ],
+      "acceptance": "Approximate datum and forcing independently in the native Hilbert coordinates; actual smooth periodic space-time representatives on the closed horizon. M4.5 consumes this result."
+    }
+  ],
+  "m42_ch01_refinement": {
+    "classification": "PROPOSED_MATHEMATICAL_ROUTE_NOT_NEW_PROOF",
+    "steps": [
+      {
+        "label": "Finite real polarization",
+        "argument": "Let q_N(x) be the diagonal finite projected transport with ||q_N(x)||_{-1/2}≤D||x||_1². Identify q_N(x)=S_N(x,x) for one real symmetric bilinear S_N at fixed N. Polarization S_N(x,y)=[q_N(x+y)-q_N(x-y)]/4, applied to unit-normalized nonzero x,y and the real Hilbert parallelogram law, gives ||S_N(x,y)||_{-1/2}≤D||x||_1||y||_1; handle zero inputs separately.",
+        "gate": "For each finite input pair choose an output cutoff containing the entire convolution support, prove equality to the physical projected transport including zero mode and normalization. Do not infer the unsymmetrized mixed estimate from a diagonal bound."
+      },
+      {
+        "label": "Full symmetric spatial extension",
+        "argument": "Use dense finite constrained inputs and the uniform bilinear difference bound to extend to H^1 × H^1 → H^(-1/2). Identify output coefficientwise with physical symmetrized Leray convection. Source FourierTransport provides bilinear coefficient candidates.",
+        "gate": "Prove coefficient/convolution identification, closedness of constraints and physical weak equation."
+      },
+      {
+        "label": "Trajectory interpolation and response",
+        "argument": "Finite weighted interpolation extends to ||u||_{H^1}²≤||u||_{H^(1/2)}||u||_{H^(3/2)}. L3 yields ||u||_{L4 H^1}≤ν^(-1/4)||u||_X. Set Q(u,v)=-StokesInverse(0,S(u,v)); then ||Q(u,v)||_X≤D/ν ||u||_X||v||_X and F(u)=u-Q(u,u).",
+        "gate": "Exact signed projected PDE, graph norm, measurability and trace-zero forcing; this proposed constant is for the homogeneous periodic graph and D is the source bound, not a new optimum."
+      },
+      {
+        "label": "Causal diagonal smallness",
+        "argument": "Use initial datum as a separate coordinate and disjoint time-restricted forcing coordinates in the ℓ² Stokes sum. The linearized K_v h=Q(v,h)+Q(h,v) is causal, its diagonal cell bound on zero-trace cell inputs is ≤2Dν^(-3/4)||v||_{L4 H^1(I_j)}. Partition by absolute continuity of the L4 integral to make each diagonal norm <1/2; use the existing finite-cell/orthogonal-cut inverse route and retain full off-diagonal terms.",
+        "gate": "Calibrate causal restriction, cell Stokes norm and local bound; prove operator block decomposition and identify actual inverse. No claim of global smallness of K_v for arbitrary v."
+      },
+      {
+        "label": "CH01 exact representative",
+        "argument": "For the same globally regular SmallH12 solution and each finite T, use bounded inverse at u, smooth graph density, inverse stability and exact quadratic remainder to obtain strict admission at smooth v with ξ=a−trace(v). Preserve the entire original source radius.",
+        "gate": "Consume exact pinned source root and verify its physical graph and derivative are the same witness. No new axiom or reduction to a smaller zero-reference ball."
+      }
+    ]
+  },
+  "existing_index_reuse": [
+    "ML_FTC_PRIMITIVE",
+    "ML_FTC_AC",
+    "ML_LP_COMPLETE",
+    "ML_LP_SIMPLE",
+    "ML_CONT_APPROX",
+    "ML_SMOOTH_APPROX",
+    "L_STOKES",
+    "L_INVERSE",
+    "L_CELLS"
+  ],
+  "scope_boundary": [
+    "This is not completion of all-dimensional M4. R^n low frequencies and Bessel/physical-frequency norm calibration need separate inhomogeneous estimates; do not extend the homogeneous periodic identity to zero modes by assumption.",
+    "All source declarations are static observations or historical compile-only support as marked. No new exact Lean signatures elaborated, imports adopted, Lean/kernel execution, hash calculation, theorem audit, final certification or evidence promotion.",
+    "No change to CH01 radius, macro goal, 47 original bridge rows, AB63, or M7/M8. Internal slot labels are not new public theorem targets."
+  ]
+}

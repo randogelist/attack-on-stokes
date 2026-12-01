@@ -1256,4 +1256,17 @@
     "optional_construction_targets": 3,
     "terminal_conjectures_counted_as_construction_targets": false
   }
+,
+  "wr05c_periodic_native_refinement": {
+    "round": 10,
+    "classification": "B_TIER_STATIC_SOURCE_AND_DERIVATION_INDEX_NOT_PROOF",
+    "record": "endpoints/WR05C_PERIODIC_NATIVE_INDEX.json",
+    "chapter": "endpoints/WR05C_PERIODIC_NATIVE_INDEX.md",
+    "scope": "Scoped periodic critical refinement; no canonical target count change.",
+    "source_counts": {
+      "file_records": 11,
+      "declaration_occurrences": 39,
+      "new_verified_bridges": 0
+    }
+  }
 }

@@ -106,3 +106,7 @@ The following are proposed prerequisites for the selected route. They are not a 
 | CH01 | [GGH_H12_SIGMA_ZERO_SMALL_INCLUSION](../docs/CHARACTERISATION.md) | Periodic critical M4.1, M4.2, M4.5 | A-Tierable mathematical candidate; native adapters pending, NOT_RUN |
 
 [Machine-readable CH01 dossier](GGH_CHARACTERISATION.json). The original 47 bridge rows are preserved. Total: 48 construction targets, 45 nonoptional and 3 optional. CH01a–c are internal planning slots; no new proof verification.
+
+## Round 10 — periodic critical native refinement
+
+[WR05C periodic native dossier](WR05C_PERIODIC_NATIVE_INDEX.md) · [Machine-readable index](WR05C_PERIODIC_NATIVE_INDEX.json). Additive scoped source and derivation index; preserves all previous rows and evidence.
