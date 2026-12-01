@@ -1,0 +1,432 @@
+{
+  "schema": "attack-on-stokes-source-signature-index-v1",
+  "classification": "STATIC_SOURCE_HEADERS_NOT_ELABORATED_TYPES",
+  "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "base_commit": "985221c4d4a0171cb729e17a282de82c3a683ef3",
+  "source_headers": 36,
+  "entries": [
+    {
+      "id": "ML_FOURIER_TORUS_EXT",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "scope": "Actual torus Fourier density, orthonormality and scalar Parseval. Vector, solenoidal and weighted Sobolev realizations remain.",
+      "headers": [
+        {
+          "name": "UnitAddTorus.span_mFourierLp_closure_eq_top",
+          "line_start": 219,
+          "line_end": 220,
+          "source_header": "theorem span_mFourierLp_closure_eq_top {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) :\n    (span ℂ (range (@mFourierLp d _ p _))).topologicalClosure = ⊤ := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "UnitAddTorus.orthonormal_mFourier",
+          "line_start": 226,
+          "line_end": 226,
+          "source_header": "theorem orthonormal_mFourier : Orthonormal ℂ (mFourierLp (d := d) 2) := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "UnitAddTorus.hasSum_sq_mFourierCoeff",
+          "line_start": 301,
+          "line_end": 302,
+          "source_header": "theorem hasSum_sq_mFourierCoeff (f : L²(UnitAddTorus d)) :\n    HasSum (fun i ↦ ‖mFourierCoeff f i‖ ^ 2) (∫ t, ‖f t‖ ^ 2) := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "ML_FOURIER_RN",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Fourier/LpSpace.lean",
+      "scope": "Actual complex Hilbert-valued Euclidean L² Fourier isometry; real conjugacy and divergence-free weighted subspaces need adapters.",
+      "headers": [
+        {
+          "name": "MeasureTheory.Lp.fourierTransformₗᵢ",
+          "line_start": 50,
+          "line_end": 50,
+          "source_header": "def fourierTransformₗᵢ : (Lp (α := E) F 2) ≃ₗᵢ[ℂ] (Lp (α := E) F 2) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MeasureTheory.Lp.norm_fourier_eq",
+          "line_start": 89,
+          "line_end": 89,
+          "source_header": "theorem norm_fourier_eq (f : Lp (α := E) F 2) : ‖𝓕 f‖ = ‖f‖ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MeasureTheory.Lp.inner_fourier_eq",
+          "line_start": 93,
+          "line_end": 93,
+          "source_header": "theorem inner_fourier_eq (f g : Lp (α := E) F 2) : ⟪𝓕 f, 𝓕 g⟫ = ⟪f, g⟫ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "ML_LP_COMPLETE",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Function/LpSpace/Complete.lean",
+      "scope": "CompleteSpace of Lp under complete value space and 1 ≤ p. This is completion infrastructure, not a Stokes graph trace theorem.",
+      "headers": [
+        {
+          "name": "MeasureTheory.Lp.instCompleteSpace",
+          "line_start": 378,
+          "line_end": 378,
+          "source_header": "instance instCompleteSpace [CompleteSpace E] [hp : Fact (1 ≤ p)] : CompleteSpace (Lp E p μ) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "ML_FTC_PRIMITIVE",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
+      "scope": "Classical interval primitive under integrability and continuity hypotheses; use smooth approximation, not an unjustified everywhere derivative of L² forcing.",
+      "headers": [
+        {
+          "name": "intervalIntegral.integral_hasDerivAt_right",
+          "line_start": 725,
+          "line_end": 727,
+          "source_header": "theorem integral_hasDerivAt_right (hf : IntervalIntegrable f volume a b)\n    (hmeas : StronglyMeasurableAtFilter f (𝓝 b)) (hb : ContinuousAt f b) :\n    HasDerivAt (fun u => ∫ x in a..u, f x) (f b) b :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le",
+          "line_start": 1140,
+          "line_end": 1142,
+          "source_header": "theorem integral_eq_sub_of_hasDerivAt_of_le (hab : a ≤ b) (hcont : ContinuousOn f (Icc a b))\n    (hderiv : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) (hint : IntervalIntegrable f' volume a b) :\n    ∫ y in a..b, f' y = f b - f a :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+          "line_start": 1148,
+          "line_end": 1149,
+          "source_header": "theorem integral_eq_sub_of_hasDerivAt (hderiv : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)\n    (hint : IntervalIntegrable f' volume a b) : ∫ y in a..b, f' y = f b - f a :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "ML_FTC_AC",
+      "family": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean",
+      "scope": "Scalar absolutely-continuous FTC and product law; general vector-valued weak-time derivative realization remains.",
+      "headers": [
+        {
+          "name": "AbsolutelyContinuousOnInterval.integral_deriv_eq_sub",
+          "line_start": 225,
+          "line_end": 227,
+          "source_header": "theorem AbsolutelyContinuousOnInterval.integral_deriv_eq_sub {f : ℝ → ℝ} {a b : ℝ}\n    (hf : AbsolutelyContinuousOnInterval f a b) :\n    ∫ (x : ℝ) in a..b, deriv f x = f b - f a := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub",
+          "line_start": 245,
+          "line_end": 248,
+          "source_header": "theorem AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub\n    {f g : ℝ → ℝ} {a b : ℝ}\n    (hf : AbsolutelyContinuousOnInterval f a b) (hg : AbsolutelyContinuousOnInterval g a b) :\n    ∫ x in a..b, deriv f x * g x + f x * deriv g x = f b * g b - f a * g a := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "MB_DUHAMEL_INT",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean",
+      "scope": "Physical 3D heat integral with L² forcing and continuous L² output; not forced maximal regularity at critical Sobolev weights.",
+      "headers": [
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_aestronglyMeasurable",
+          "line_start": 80,
+          "line_end": 83,
+          "source_header": "theorem duhamelL2_integrand_aestronglyMeasurable\n    (ν : ℝ≥0) (f : ℝ → SpatialL2) (μ : Measure ℝ)\n    (hf : AEStronglyMeasurable f μ) (t : ℝ) :\n    AEStronglyMeasurable (fun s : ℝ => heatL2 ν (t - s).toNNReal (f s)) μ := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_intervalIntegrable",
+          "line_start": 117,
+          "line_end": 121,
+          "source_header": "theorem duhamelL2_integrand_intervalIntegrable\n    (ν : ℝ≥0) (f : ℝ → SpatialL2) (T : ℝ)\n    (hf : MemLp f 2 (volume.restrict (Ioc (0 : ℝ) T)))\n    (t : ℝ) (ht : 0 ≤ t) (htT : t ≤ T) :\n    IntervalIntegrable (fun s : ℝ => heatL2 ν (t - s).toNNReal (f s)) volume 0 t :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_ae_eq",
+          "line_start": 137,
+          "line_end": 141,
+          "source_header": "theorem duhamelL2_ae_eq\n    (ν : ℝ≥0) (f g : ℝ → SpatialL2) (T : ℝ)\n    (hfg : f =ᵐ[volume.restrict (Ioc (0 : ℝ) T)] g)\n    (t : ℝ) (ht : 0 ≤ t) (htT : t ≤ T) :\n    duhamelL2 ν f t = duhamelL2 ν g t := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_norm_le_sqrt_horizon",
+          "line_start": 211,
+          "line_end": 216,
+          "source_header": "theorem duhamelL2_norm_le_sqrt_horizon\n    (ν : ℝ≥0) (f : ℝ → SpatialL2) (T : ℝ)\n    (hf : MemLp f 2 (volume.restrict (Ioc (0 : ℝ) T)))\n    (t : ℝ) (ht : 0 ≤ t) (htT : t ≤ T) :\n    ‖duhamelL2 ν f t‖ ≤\n      Real.sqrt T * Real.sqrt (∫ s in (0 : ℝ)..T, ‖f s‖ ^ 2) := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_continuousOn",
+          "line_start": 306,
+          "line_end": 309,
+          "source_header": "theorem duhamelL2_continuousOn\n    (ν : ℝ≥0) (f : ℝ → SpatialL2) (T : ℝ) (hT : 0 ≤ T)\n    (hf : MemLp f 2 (volume.restrict (Ioc (0 : ℝ) T))) :\n    ContinuousOn (duhamelL2 ν f) (Icc (0 : ℝ) T) := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "MB_LERAY_SYMBOL",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean",
+      "scope": "Actual 3D Leray symbol algebra and norm bound; prove dimension-general scalar-weighted multiplier and zero-frequency conventions.",
+      "headers": [
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_formula",
+          "line_start": 41,
+          "line_end": 43,
+          "source_header": "theorem leraySymbol_formula (ξ : Space) (z : ComplexVector) :\n    leraySymbol ξ z = z -\n      (inner ℂ (complexifyVectorLI ξ) z / ((‖ξ‖ ^ 2 : ℝ) : ℂ)) • complexifyVectorLI ξ := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.norm_leraySymbol_le",
+          "line_start": 69,
+          "line_end": 70,
+          "source_header": "theorem norm_leraySymbol_le (ξ : Space) (z : ComplexVector) :\n    ‖leraySymbol ξ z‖ ≤ ‖z‖ :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_idempotent",
+          "line_start": 79,
+          "line_end": 80,
+          "source_header": "theorem leraySymbol_idempotent (ξ : Space) (z : ComplexVector) :\n    leraySymbol ξ (leraySymbol ξ z) = leraySymbol ξ z := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_eq_self_iff",
+          "line_start": 87,
+          "line_end": 88,
+          "source_header": "theorem leraySymbol_eq_self_iff (ξ : Space) (z : ComplexVector) :\n    leraySymbol ξ z = z ↔ inner ℂ (complexifyVectorLI ξ) z = 0 := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_transverse",
+          "line_start": 93,
+          "line_end": 94,
+          "source_header": "theorem leraySymbol_transverse (ξ : Space) (z : ComplexVector) :\n    inner ℂ (complexifyVectorLI ξ) (leraySymbol ξ z) = 0 :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "MB_LERAY_SOL",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
+      "scope": "3D physical L² solenoidality and Fourier-transverse characterization. Not a complete all-dimensional Sobolev projection theorem.",
+      "headers": [
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.solenoidal_iff_fourier_transverse",
+          "line_start": 271,
+          "line_end": 273,
+          "source_header": "theorem solenoidal_iff_fourier_transverse (v : SpatialL2) :\n    Solenoidal v ↔ ∀ᵐ ξ : Space ∂volume,\n      inner ℂ (complexifyVectorLI ξ) ((𝓕 (complexifyL2 v) : ComplexL2) ξ) = 0 := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_eq_self_iff_solenoidal",
+          "line_start": 281,
+          "line_end": 282,
+          "source_header": "theorem realLeray_eq_self_iff_solenoidal (v : SpatialL2) :\n    realLeray v = v ↔ Solenoidal v :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_range_iff_solenoidal",
+          "line_start": 287,
+          "line_end": 288,
+          "source_header": "theorem realLeray_range_iff_solenoidal (v : SpatialL2) :\n    (∃ w : SpatialL2, realLeray w = v) ↔ Solenoidal v := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "MB_R3_APPROX",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/Approximation.lean",
+      "scope": "Physical L²/H¹ sharp Fourier cutoff convergence; weighted graph and forcing/time smooth density require more than this source.",
+      "headers": [
+        {
+          "name": "MethbokeAddon.R3Ehrenfest.Approximation.tendsto_sharpCutoff",
+          "line_start": 106,
+          "line_end": 107,
+          "source_header": "theorem tendsto_sharpCutoff (u : SpatialL2) :\n    Tendsto (fun n : ℕ => sharpCutoff n u) atTop (𝓝 u) := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.R3Ehrenfest.Approximation.tendsto_physicalH1SharpCutoff",
+          "line_start": 125,
+          "line_end": 126,
+          "source_header": "theorem tendsto_physicalH1SharpCutoff (u : PhysicalH1) :\n    Tendsto (fun n : ℕ => physicalH1SharpCutoff n u) atTop (𝓝 u) := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.R3Ehrenfest.Approximation.tendstoUniformlyOn_physicalH1SharpCutoff_trajectory",
+          "line_start": 173,
+          "line_end": 176,
+          "source_header": "theorem tendstoUniformlyOn_physicalH1SharpCutoff_trajectory\n    (U : ℝ → PhysicalH1) (T : ℝ) (hU : ContinuousOn U (Icc 0 T)) :\n    TendstoUniformlyOn (fun n : ℕ => fun t : ℝ => physicalH1SharpCutoff n (U t))\n      U atTop (Icc 0 T) := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "MB_R3_CUTOFF",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean",
+      "scope": "3D bounded real-even spectral truncation; weighted and solenoidal preservation must be transported.",
+      "headers": [
+        {
+          "name": "MethbokeAddon.R3Ehrenfest.SharpCutoff.sharpCutoff_fourier_ae",
+          "line_start": 80,
+          "line_end": 83,
+          "source_header": "theorem sharpCutoff_fourier_ae (n : ℕ) (u : SpatialL2) :\n    (fun ξ : Space => (𝓕 (complexifyL2 (sharpCutoff n u)) : ComplexL2) ξ) =ᵐ[volume]\n      (fun ξ : Space =>\n        (cutoffValue n ξ : ℂ) • (𝓕 (complexifyL2 u) : ComplexL2) ξ) :=",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.R3Ehrenfest.SharpCutoff.norm_sharpCutoff_le",
+          "line_start": 95,
+          "line_end": 96,
+          "source_header": "theorem norm_sharpCutoff_le (n : ℕ) (u : SpatialL2) :\n    ‖sharpCutoff n u‖ ≤ ‖u‖ := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "MB_WFB_EXIST",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean",
+      "scope": "Periodic smooth-data/H¹ local classical existence, not all-dimensional critical-data openness.",
+      "headers": [
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.local_initial_classical_front_exists",
+          "line_start": 24,
+          "line_end": 28,
+          "source_header": "theorem local_initial_classical_front_exists\n    (ν R : ℝ) (hν : 0 < ν) (hR : 0 ≤ R)\n    (a : Field) (ha : SmoothSigmaZero a) (hinit : physicalDissipation a ≤ R) :\n    ∃ u : Velocity, ∃ p : Pressure,\n      InitialClassicalFront ν (localGalerkinTime ν R) a u p := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.uniform_H1_local_initial_classical_front_exists",
+          "line_start": 46,
+          "line_end": 49,
+          "source_header": "theorem uniform_H1_local_initial_classical_front_exists\n    (ν R : ℝ) (hν : 0 < ν) (hR : 0 ≤ R) :\n    ∃ T : ℝ, 0 < T ∧ ∀ a : Field, SmoothSigmaZero a → physicalH1Square a ≤ R →\n      ∃ u : Velocity, ∃ p : Pressure, InitialClassicalFront ν T a u p := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "MB_WFB_UNIQUE",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+      "scope": "Exact overlap uniqueness in periodic native initial-front class.",
+      "headers": [
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.initial_front_restrict",
+          "line_start": 29,
+          "line_end": 32,
+          "source_header": "theorem initial_front_restrict\n    (ν T S : ℝ) (a : Field) (u : Velocity) (p : Pressure)\n    (H : InitialClassicalFront ν T a u p) (hST : S ≤ T) :\n    InitialClassicalFront ν S a u p := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.initial_classical_front_unique",
+          "line_start": 135,
+          "line_end": 140,
+          "source_header": "theorem initial_classical_front_unique\n    (ν T S : ℝ) (a : Field) (u v : Velocity) (p q : Pressure)\n    (hν : 0 < ν) (hT : 0 < T) (hS : 0 < S)\n    (H : InitialClassicalFront ν T a u p)\n    (K : InitialClassicalFront ν S a v q) :\n    ∀ r ∈ Ico (0 : ℝ) (min T S), u r = v r ∧ p r = q r := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    },
+    {
+      "id": "MB_WFB_GLUE",
+      "family": "Methboke",
+      "repository": "randogelist/Methboke",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean",
+      "scope": "Existing periodic gluing source explicitly requires the matching Leray–Hopf path and lifetime past cutoff; cannot supply the regular prefix.",
+      "headers": [
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.maximal_front_tail_overlap_of_same_leray_hopf",
+          "line_start": 33,
+          "line_end": 41,
+          "source_header": "theorem maximal_front_tail_overlap_of_same_leray_hopf\n    (ν δ : ℝ) (a : Field) (u v w : Velocity) (p q : Pressure)\n    (G : WeakGradientTrajectory) (Tmax : ℝ≥0∞)\n    (hν : 0 < ν) (ha : SmoothSigmaZero a)\n    (H : MaximalClassicalFront ν a u p Tmax)\n    (hv : CriticalLerayHopf ν (criticalL2Representative a) v G)\n    (K : ClassicalTail ν δ w q) (hδ0 : 0 ≤ δ)\n    (htail : ∀ t : ℝ, δ ≤ t → v t =ᵐ[volume.restrict unitCube] w t) :\n    ∀ t : ℝ, δ < t → ENNReal.ofReal t < Tmax → u t = w t ∧ p t = q t := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        },
+        {
+          "name": "MethbokeAddon.WeakFouriermanB.maximal_front_tail_gluing_of_leray_hopf",
+          "line_start": 66,
+          "line_end": 80,
+          "source_header": "theorem maximal_front_tail_gluing_of_leray_hopf\n    (ν : ℝ) (a : Field) (u v : Velocity) (p : Pressure)\n    (G : WeakGradientTrajectory) (Tmax : ℝ≥0∞)\n    (hν : 0 < ν) (ha : SmoothSigmaZero a)\n    (H : MaximalClassicalFront ν a u p Tmax)\n    (hv : CriticalLerayHopf ν (criticalL2Representative a) v G)\n    (hcut : ENNReal.ofReal (cutoff (criticalL2Representative a) ν) < Tmax) :\n    ∃ (δ η : ℝ) (w : Velocity) (q : Pressure) (U : Velocity) (P : Pressure),\n      cutoff (criticalL2Representative a) ν < δ ∧ δ < η ∧\n      ENNReal.ofReal η < Tmax ∧ ClassicalTail ν δ w q ∧\n      (∀ t : ℝ, δ ≤ t → v t =ᵐ[volume.restrict unitCube] w t) ∧\n      (∀ t : ℝ, δ < t → ENNReal.ofReal t < Tmax → u t = w t ∧ p t = q t) ∧\n      GlobalSmoothNSE ν a U P ∧\n      (∀ t : ℝ, 0 ≤ t → ENNReal.ofReal t < Tmax → U t = u t ∧ P t = p t) ∧\n      ∀ t : ℝ, η ≤ t → U t = w t ∧ P t = q t := by",
+          "classification": "STATIC_SOURCE_HEADER_NOT_ELABORATED_TYPE",
+          "context": "Section variables, implicit instances and imported definitions must still be checked in the exact environment."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "A source header may rely on section variables and imported definitions.",
+    "Historical audits are distinct from source headers at observed heads.",
+    "No Lean/Lake/kernel execution, hash computation, pin adoption or proof status change."
+  ]
+}

@@ -4,7 +4,9 @@ B-Tier source inventory for `GGH_REGULAR_REPRESENTATION`. Canonical frontier: [M
 
 **Policy:** duplicate dependencies are allowed, not required. Reuse relevant sources independently for each bridge. No forced duplication, no premature minimal-import optimization, and no evidence promotion.
 
-47 public subbridges; 76 source entries; 271 reference occurrences. M7 and M8 remain open alternative outcomes.
+47 public subbridges; 89 source entries; 325 reference occurrences. M7 and M8 remain open alternative outcomes.
+
+[Static signature index](BRIDGE_SIGNATURE_INDEX.json): 36 source headers; not compiler-elaborated signatures.
 
 ## Source families
 
@@ -41,50 +43,50 @@ These are exact historical external receipt observations, not current Netcup cer
 
 | Bridge | Primary candidate IDs | Optional structural references | Remaining interface |
 | --- | --- | --- | --- |
-| M1.1 | [L_REP](#lrep), [Q_TRACE](#qtrace), [MB_SOB](#mbsob), [MB_R3_DATUM](#mbr3datum), [MB_HIST_WFB_SOB](#mbhistwfbsob) | — | Identify native smooth trace with exact GGH graph readout on the admitted domain. |
+| M1.1 | [L_REP](#lrep), [Q_TRACE](#qtrace), [MB_SOB](#mbsob), [MB_R3_DATUM](#mbr3datum), [MB_HIST_WFB_SOB](#mbhistwfbsob), [MB_WFB_EXIST](#mbwfbexist) | — | Identify native smooth trace with exact GGH graph readout on the admitted domain. |
 | M1.2 | [L_REP](#lrep), [L_RETRACT](#lretract), [L_INVERSE](#linverse) | — | Transport quotient bijection and choose a regular seed; exact fidelity only on admitted data. |
 | M2.1 | [L_REP](#lrep), [Q_TRACE](#qtrace), [MB_R3_DATUM](#mbr3datum), [MB_HIST_WFB_SOB](#mbhistwfbsob) | — | Native smooth quotient readout and image equality. |
 | M2.2 | [L_RETRACT](#lretract), [L_REP](#lrep) | — | Prove the composition equals the retraction, not identity on all S. |
 | M2.3 | [L_RETRACT](#lretract), [L_REP](#lrep) | — | Restrict to admitted domain; ambient injectivity remains equivalent to coverage. |
-| M3.1 | [L_RESPONSE](#lresponse), [L_REP](#lrep), [MB_SOB](#mbsob), [Q_TRACE](#qtrace), [Q_ADMIT](#qadmit), [MB_HIST_WFB_SOB](#mbhistwfbsob) | — | Exact ordinary NSE graph/trace/strong regularity calibration. |
-| M3.2 | [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_TAIL](#qtail), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont) | — | Finite-horizon uniqueness/gluing; optional QFB tail only in independently matched scope. |
-| M4.1 | [L_STOKES](#lstokes), [L_MODES](#lmodes), [ML_FOURIER](#mlfourier), [ML_L2](#mll2), [ML_LP](#mllp), [ML_BOCHNER](#mlbochner), [MB_HEAT](#mbheat), [Q_FOURIER](#qfourier), [Q_TRACE](#qtrace), [MB_HIST_HEAT_TIME](#mbhistheattime), [MB_HIST_HEAT_TRAJ](#mbhistheattraj) | — | WR05C: complete weighted solenoidal Fourier/Bochner graph and native trace; Rn low frequencies and n=2 separately. |
-| M4.2 | [L_CELLS](#lcells), [L_INVERSE](#linverse), [L_STOKES](#lstokes), [MB_DUHAMEL](#mbduhamel), [ML_ORTHO](#mlortho), [ML_LP](#mllp), [Q_FOURIER](#qfourier), [MB_HIST_HEAT_TIME](#mbhistheattime) | [HV_GRAM](#hvgram) | Prove native critical Sobolev product, causal cuts, diagonal smallness and bounded two-sided response. |
-| M4.3 | [L_ADMIT](#ladmit), [L_RESPONSE](#lresponse), [L_INVERSE](#linverse), [L_CELLS](#lcells), [Q_ADMIT](#qadmit), [MB_CONT](#mbcont), [MB_SOB](#mbsob), [MB_HIST_WFB_SOB](#mbhistwfbsob), [MB_HIST_CONT](#mbhistcont) | — | Native small ball, openness, uniform bounded-layer response and continuation; not a global a priori bound. |
-| M4.4 | [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_TAIL](#qtail), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [MB_SOB](#mbsob), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont) | — | Compatible horizons with exact trace; QFB tail optional and limited to matched 3D periodic scope. |
-| M4.5 | [ML_FOURIER](#mlfourier), [ML_LP](#mllp), [ML_BOCHNER](#mlbochner), [L_STOKES](#lstokes), [L_INVERSE](#linverse), [MB_R3_SMOOTH](#mbr3smooth), [MB_R3_DATUM](#mbr3datum), [MB_HIST_HEAT_TRAJ](#mbhistheattraj) | — | Dense smooth solenoidal initial and reference-path cores in graph norm. |
-| M5.1 | [ML_LIE](#mllie), [MB_SOB](#mbsob), [ML_FOURIER](#mlfourier) | — | Prove projective-limit completeness, continuity, Jacobi, divergence-free and zero-mean preservation. |
-| M5.2 | [L_INVERSE](#linverse), [L_CELLS](#lcells), [MB_SOB](#mbsob), [MB_DUHAMEL](#mbduhamel), [Q_TRACE](#qtrace), [MB_HIST_WFB_SOB](#mbhistwfbsob) | — | Compatible safe-Sobolev chart differentiability and trace inverse. |
+| M3.1 | [L_RESPONSE](#lresponse), [L_REP](#lrep), [MB_SOB](#mbsob), [Q_TRACE](#qtrace), [Q_ADMIT](#qadmit), [MB_HIST_WFB_SOB](#mbhistwfbsob), [MB_WFB_EXIST](#mbwfbexist) | — | Exact ordinary NSE graph/trace/strong regularity calibration. |
+| M3.2 | [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_TAIL](#qtail), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont), [MB_WFB_UNIQUE](#mbwfbunique), [MB_WFB_GLUE](#mbwfbglue) | — | Finite-horizon uniqueness/gluing; optional QFB tail only in independently matched scope. |
+| M4.1 | [L_STOKES](#lstokes), [L_MODES](#lmodes), [ML_FOURIER](#mlfourier), [ML_L2](#mll2), [ML_LP](#mllp), [ML_BOCHNER](#mlbochner), [MB_HEAT](#mbheat), [Q_FOURIER](#qfourier), [Q_TRACE](#qtrace), [MB_HIST_HEAT_TIME](#mbhistheattime), [MB_HIST_HEAT_TRAJ](#mbhistheattraj), [ML_FOURIER_TORUS_EXT](#mlfouriertorusext), [ML_FOURIER_RN](#mlfourierrn), [ML_LP_COMPLETE](#mllpcomplete), [ML_FTC_PRIMITIVE](#mlftcprimitive), [ML_FTC_AC](#mlftcac), [MB_DUHAMEL_INT](#mbduhamelint), [MB_LERAY_SYMBOL](#mbleraysymbol), [MB_LERAY_SOL](#mbleraysol) | — | WR05C: complete weighted solenoidal Fourier/Bochner graph and native trace; Rn low frequencies and n=2 separately. |
+| M4.2 | [L_CELLS](#lcells), [L_INVERSE](#linverse), [L_STOKES](#lstokes), [MB_DUHAMEL](#mbduhamel), [ML_ORTHO](#mlortho), [ML_LP](#mllp), [Q_FOURIER](#qfourier), [MB_HIST_HEAT_TIME](#mbhistheattime), [ML_LP_COMPLETE](#mllpcomplete), [MB_DUHAMEL_INT](#mbduhamelint), [MB_LERAY_SYMBOL](#mbleraysymbol), [MB_LERAY_SOL](#mbleraysol) | [HV_GRAM](#hvgram) | Prove native critical Sobolev product, causal cuts, diagonal smallness and bounded two-sided response. |
+| M4.3 | [L_ADMIT](#ladmit), [L_RESPONSE](#lresponse), [L_INVERSE](#linverse), [L_CELLS](#lcells), [Q_ADMIT](#qadmit), [MB_CONT](#mbcont), [MB_SOB](#mbsob), [MB_HIST_WFB_SOB](#mbhistwfbsob), [MB_HIST_CONT](#mbhistcont), [MB_WFB_EXIST](#mbwfbexist), [MB_WFB_UNIQUE](#mbwfbunique) | — | Native small ball, openness, uniform bounded-layer response and continuation; not a global a priori bound. |
+| M4.4 | [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_TAIL](#qtail), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [MB_SOB](#mbsob), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont), [MB_WFB_UNIQUE](#mbwfbunique), [MB_WFB_GLUE](#mbwfbglue) | — | Compatible horizons with exact trace; QFB tail optional and limited to matched 3D periodic scope. |
+| M4.5 | [ML_FOURIER](#mlfourier), [ML_LP](#mllp), [ML_BOCHNER](#mlbochner), [L_STOKES](#lstokes), [L_INVERSE](#linverse), [MB_R3_SMOOTH](#mbr3smooth), [MB_R3_DATUM](#mbr3datum), [MB_HIST_HEAT_TRAJ](#mbhistheattraj), [ML_FOURIER_TORUS_EXT](#mlfouriertorusext), [ML_FOURIER_RN](#mlfourierrn), [ML_LP_COMPLETE](#mllpcomplete), [MB_R3_APPROX](#mbr3approx), [MB_R3_CUTOFF](#mbr3cutoff), [MB_LERAY_SOL](#mbleraysol) | — | Dense smooth solenoidal initial and reference-path cores in graph norm. |
+| M5.1 | [ML_LIE](#mllie), [MB_SOB](#mbsob), [ML_FOURIER](#mlfourier), [MB_LERAY_SOL](#mbleraysol) | — | Prove projective-limit completeness, continuity, Jacobi, divergence-free and zero-mean preservation. |
+| M5.2 | [L_INVERSE](#linverse), [L_CELLS](#lcells), [MB_SOB](#mbsob), [MB_DUHAMEL](#mbduhamel), [Q_TRACE](#qtrace), [MB_HIST_WFB_SOB](#mbhistwfbsob), [MB_WFB_EXIST](#mbwfbexist), [MB_WFB_UNIQUE](#mbwfbunique) | — | Compatible safe-Sobolev chart differentiability and trace inverse. |
 | M5.3 | [ML_LIE](#mllie), [ML_ADJOINT](#mladjoint), [L_INVERSE](#linverse), [L_REP](#lrep) | [HV_GRAM](#hvgram) | Transport bracket and metric through exact tangent isomorphism; not full Hilbert Lie algebra. |
-| M6.1 | [ML_FOURIER](#mlfourier), [ML_L2](#mll2), [ML_BOCHNER](#mlbochner), [L_STOKES](#lstokes), [L_INVERSE](#linverse), [MB_R3_SMOOTH](#mbr3smooth) | — | Transport actual smooth initial/forcing density by the native Stokes isometry. |
-| M6.2 | [L_INVERSE](#linverse), [ML_L2](#mll2), [ML_ADJOINT](#mladjoint), [Q_TRACE](#qtrace), [MB_R3_SMOOTH](#mbr3smooth) | — | Bounded-below tangent lift using trace and completeness. |
-| M6.3 | [L_REP](#lrep), [L_INVERSE](#linverse), [L_ADMIT](#ladmit), [ML_FOURIER](#mlfourier), [MB_SOB](#mbsob), [MB_R3_SMOOTH](#mbr3smooth) | — | Native openness and continuity give density relative to admitted critical data only. |
+| M6.1 | [ML_FOURIER](#mlfourier), [ML_L2](#mll2), [ML_BOCHNER](#mlbochner), [L_STOKES](#lstokes), [L_INVERSE](#linverse), [MB_R3_SMOOTH](#mbr3smooth), [ML_FOURIER_TORUS_EXT](#mlfouriertorusext), [ML_FOURIER_RN](#mlfourierrn), [MB_R3_APPROX](#mbr3approx) | — | Transport actual smooth initial/forcing density by the native Stokes isometry. |
+| M6.2 | [L_INVERSE](#linverse), [ML_L2](#mll2), [ML_ADJOINT](#mladjoint), [Q_TRACE](#qtrace), [MB_R3_SMOOTH](#mbr3smooth), [ML_LP_COMPLETE](#mllpcomplete) | — | Bounded-below tangent lift using trace and completeness. |
+| M6.3 | [L_REP](#lrep), [L_INVERSE](#linverse), [L_ADMIT](#ladmit), [ML_FOURIER](#mlfourier), [MB_SOB](#mbsob), [MB_R3_SMOOTH](#mbr3smooth), [MB_R3_APPROX](#mbr3approx), [MB_WFB_EXIST](#mbwfbexist) | — | Native openness and continuity give density relative to admitted critical data only. |
 | M6.4 | [ML_CONNECTED](#mlconnected), [ML_COUNT](#mlcount), [ML_BOREL](#mlborel) | — | Rational-anchor enumeration of components of open log-amplitude sections. |
 | M6.5 | [ML_COUNT](#mlcount), [ML_BOREL](#mlborel), [ML_POLISH](#mlpolish), [ML_CONNECTED](#mlconnected) | — | Prove upper/lower semicontinuity of interval endpoints and Borel finite graphs. |
 | M6.6 | [ML_PRODUCT](#mlproduct), [ML_HAAR](#mlhaar), [ML_POLISH](#mlpolish), [ML_COUNT](#mlcount) | — | Exact polar integration or validated finite-dimensional charts; null radial sections imply null accessible frontier. |
-| M6.7 | [L_INVERSE](#linverse), [L_CELLS](#lcells), [L_REP](#lrep), [ML_PRODUCT](#mlproduct), [MB_CONT](#mbcont), [MB_HIST_CONT](#mbhistcont) | — | Combine M6.6 with native bounded-layer closure to force graph-norm escape. |
+| M6.7 | [L_INVERSE](#linverse), [L_CELLS](#lcells), [L_REP](#lrep), [ML_PRODUCT](#mlproduct), [MB_CONT](#mbcont), [MB_HIST_CONT](#mbhistcont), [MB_WFB_UNIQUE](#mbwfbunique) | — | Combine M6.6 with native bounded-layer closure to force graph-norm escape. |
 | DU01 | [L_ADMIT](#ladmit), [ML_CONNECTED](#mlconnected), [ML_COUNT](#mlcount), [L_RETRACT](#lretract) | [QQ_GEOM](#qqgeom) | First accessible radial endpoint from a missing target and small-data openness. |
 | DU02 | [L_RETRACT](#lretract), [L_REP](#lrep), [ML_CONNECTED](#mlconnected) | — | Equivalence of full coverage, no endpoint and specified retraction injectivity. |
-| DU03 | [Q_TAIL](#qtail), [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont) | — | All-horizon gluing or matching independently certified tail. |
+| DU03 | [Q_TAIL](#qtail), [Q_CUT](#qcut), [Q_RESTART](#qrestart), [Q_ROOT](#qroot), [BOOK_QFB](#bookqfb), [MB_CONT](#mbcont), [Q_HIST_ROOT](#qhistroot), [Q_HIST_CONTRACT](#qhistcontract), [Q_HIST_SEM](#qhistsem), [MB_HIST_CONT](#mbhistcont), [MB_WFB_UNIQUE](#mbwfbunique), [MB_WFB_GLUE](#mbwfbglue) | — | All-horizon gluing or matching independently certified tail. |
 | EH01 | [ML_ADJOINT](#mladjoint), [MB_EH_ALG](#mbehalg), [L_INVERSE](#linverse), [L_GP](#lgp) | [HV_GRAM](#hvgram) | Derive the GGH normalized log-amplitude evolution and skew-adjoint lift, including signs. |
 | EH02 | [ML_ADJOINT](#mladjoint), [MB_EH_ALG](#mbehalg), [L_GP](#lgp) | [HV_GRAM](#hvgram), [QQ_HERG](#qqherg) | Differentiate bounded expectation with commutator and covariance. |
-| EH03 | [Q_FOURIER](#qfourier), [Q_TRACE](#qtrace), [L_STOKES](#lstokes), [L_CELLS](#lcells), [MB_R3_SMOOTH](#mbr3smooth) | [AH_PRIME](#ahprime), [AH_MOMENTS](#ahmoments), [HV_GRAM](#hvgram) | Weighted numerator energy upper bound and nonvanishing trace lower bound; actual prime-fibre realization if used. |
-| EH04 | [ML_FTC](#mlftc), [ML_BOCHNER](#mlbochner), [L_DECAY](#ldecay), [R_DIFF](#rdiff) | [MB_EH_ESCAPE](#mbehescape), [QQ_HERG](#qqherg) | Divergent Osgood primitive and oriented flux at an actual accessible endpoint. |
+| EH03 | [Q_FOURIER](#qfourier), [Q_TRACE](#qtrace), [L_STOKES](#lstokes), [L_CELLS](#lcells), [MB_R3_SMOOTH](#mbr3smooth), [ML_FOURIER_TORUS_EXT](#mlfouriertorusext), [ML_FOURIER_RN](#mlfourierrn), [MB_R3_CUTOFF](#mbr3cutoff) | [AH_PRIME](#ahprime), [AH_MOMENTS](#ahmoments), [HV_GRAM](#hvgram) | Weighted numerator energy upper bound and nonvanishing trace lower bound; actual prime-fibre realization if used. |
+| EH04 | [ML_FTC](#mlftc), [ML_BOCHNER](#mlbochner), [L_DECAY](#ldecay), [R_DIFF](#rdiff), [ML_FTC_AC](#mlftcac), [ML_FTC_PRIMITIVE](#mlftcprimitive) | [MB_EH_ESCAPE](#mbehescape), [QQ_HERG](#qqherg) | Divergent Osgood primitive and oriented flux at an actual accessible endpoint. |
 | EH05 | [R_DIFF](#rdiff), [L_RETRACT](#lretract), [L_INVERSE](#linverse), [ML_FTC](#mlftc) | [AH_BOUNDARY](#ahboundary), [HV_CONTRACT](#hvcontract), [QQ_GEOM](#qqgeom) | Exact majorant equivalence under native continuation; AB63 remains open. |
 | M9.1 | [FD_RESIDUAL](#fdresidual), [MB_SOB](#mbsob), [R_FORCED](#rforced), [FD_HIST_RESIDUAL](#fdhistresidual) | — | General-dimensional pressure-form quadratic residual identity with zero-trace divergence-free h. |
 | M9.2 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [R_FORCED](#rforced), [FD_HIST_RESIDUAL](#fdhistresidual) | — | Action composition, inverse and fibre transitivity on exact graph with pressure/scope fixed. |
-| M9.3 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [ML_FOURIER](#mlfourier), [R_FORCED](#rforced), [FD_HIST_BUMP](#fdhistbump), [FD_HIST_RESIDUAL](#fdhistresidual) | — | Construct actual smooth periodic and compact Euclidean bump witnesses in all finite n>=2. |
+| M9.3 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [ML_FOURIER](#mlfourier), [R_FORCED](#rforced), [FD_HIST_BUMP](#fdhistbump), [FD_HIST_RESIDUAL](#fdhistresidual), [MB_LERAY_SYMBOL](#mbleraysymbol) | — | Construct actual smooth periodic and compact Euclidean bump witnesses in all finite n>=2. |
 | M9.4 | [FD_SEED_R3](#fdseedr3), [FD_SEED_T3](#fdseedt3), [FD_PERIODIC](#fdperiodic), [FD_R3](#fdr3), [FD_HIST_T3_ROOT](#fdhistt3root), [FD_HIST_R3_ROOT](#fdhistr3root) | — | Match pinned external seed statements, force support, competitor classes and initial trace; independent audit not yet done. |
-| M9.5 | [FD_SEED_T3](#fdseedt3), [FD_PERIODIC](#fdperiodic), [FD_RESIDUAL](#fdresidual), [R_FORCED](#rforced), [FD_HIST_T3_ROOT](#fdhistt3root) | — | Prove constant transverse torus extension, unchanged singular time and native uniqueness. |
+| M9.5 | [FD_SEED_T3](#fdseedt3), [FD_PERIODIC](#fdperiodic), [FD_RESIDUAL](#fdresidual), [R_FORCED](#rforced), [FD_HIST_T3_ROOT](#fdhistt3root), [MB_WFB_UNIQUE](#mbwfbunique) | — | Prove constant transverse torus extension, unchanged singular time and native uniqueness. |
 | M9.6 | [FD_SEED_R3](#fdseedr3), [FD_R3](#fdr3), [ML_PRODUCT](#mlproduct), [ML_L2](#mll2), [FD_HIST_R3_ROOT](#fdhistr3root) | — | Finite transverse-volume cylindrical extension, not pure Rn. |
 | M9.7 | [FD_RESIDUAL](#fdresidual), [FD_FAMILY](#fdfamily), [FD_PERIODIC](#fdperiodic), [FD_R3](#fdr3), [FD_HIST_FAMILY](#fdhistfamily), [FD_HIST_T3_ROOT](#fdhistt3root), [FD_HIST_R3_ROOT](#fdhistr3root) | — | Prefix deformation preserves exact tail, admissibility and distinct-force conditions. |
 | M9.8 | [FD_SEED_R3](#fdseedr3), [FD_R3](#fdr3), [FD_RESIDUAL](#fdresidual), [R_FORCED](#rforced), [FD_HIST_R3_ROOT](#fdhistr3root) | — | OPEN TFRL_n: finite-energy transverse solenoidal lift with force smoothly extending at T*, no naive cutoff argument. |
-| M10.1 | [L_MODES](#lmodes), [MB_EH_ALG](#mbehalg), [Q_FOURIER](#qfourier), [MB_SOB](#mbsob), [R_FORCED](#rforced), [FD_HIST_ENERGY](#fdhistenergy) | — | Native critical directional energy and forcing pivot pairing, including zero-state convention. |
-| M10.2 | [L_CELLS](#lcells), [MB_CONT](#mbcont), [Q_ADMIT](#qadmit), [ML_FTC](#mlftc), [R_FORCED](#rforced), [MB_HIST_CONT](#mbhistcont) | — | Finite intrinsic action yields native critical continuation under forcing hypotheses. |
-| M10.3 | [ML_FTC](#mlftc), [ML_EXP](#mlexp), [L_DECAY](#ldecay), [R_FORCED](#rforced) | [HV_CONTRACT](#hvcontract) | Scalar unit law and weighted energy compactification; not physical velocity regularity. |
-| M10.4 | [ML_FTC](#mlftc), [ML_EXP](#mlexp), [ML_BOCHNER](#mlbochner), [R_FORCED](#rforced) | [HV_MEASURE](#hvmeasure), [HV_RESOLVENT](#hvresolvent) | Rank-one trace-class measure, exact trace and limit; terminal mass one iff infinite action. |
+| M10.1 | [L_MODES](#lmodes), [MB_EH_ALG](#mbehalg), [Q_FOURIER](#qfourier), [MB_SOB](#mbsob), [R_FORCED](#rforced), [FD_HIST_ENERGY](#fdhistenergy), [MB_LERAY_SYMBOL](#mbleraysymbol), [MB_LERAY_SOL](#mbleraysol) | — | Native critical directional energy and forcing pivot pairing, including zero-state convention. |
+| M10.2 | [L_CELLS](#lcells), [MB_CONT](#mbcont), [Q_ADMIT](#qadmit), [ML_FTC](#mlftc), [R_FORCED](#rforced), [MB_HIST_CONT](#mbhistcont), [MB_DUHAMEL_INT](#mbduhamelint) | — | Finite intrinsic action yields native critical continuation under forcing hypotheses. |
+| M10.3 | [ML_FTC](#mlftc), [ML_EXP](#mlexp), [L_DECAY](#ldecay), [R_FORCED](#rforced), [ML_FTC_PRIMITIVE](#mlftcprimitive), [ML_FTC_AC](#mlftcac) | [HV_CONTRACT](#hvcontract) | Scalar unit law and weighted energy compactification; not physical velocity regularity. |
+| M10.4 | [ML_FTC](#mlftc), [ML_EXP](#mlexp), [ML_BOCHNER](#mlbochner), [R_FORCED](#rforced), [ML_FTC_PRIMITIVE](#mlftcprimitive), [ML_FTC_AC](#mlftcac) | [HV_MEASURE](#hvmeasure), [HV_RESOLVENT](#hvresolvent) | Rank-one trace-class measure, exact trace and limit; terminal mass one iff infinite action. |
 | M10.5 | [FD_FAMILY](#fdfamily), [FD_RESIDUAL](#fdresidual), [HV_RESOLVENT](#hvresolvent), [HV_MEASURE](#hvmeasure), [ML_BOCHNER](#mlbochner), [R_FORCED](#rforced), [FD_HIST_FAMILY](#fdhistfamily) | [QQ_HERG](#qqherg), [AH_MOMENTS](#ahmoments) | Exact restarted-tail invariance; resolvent convention and scalar/trace-class moment support-root adapter. |
-| M10.6 | [L_HEAT_BUDGET](#lheatbudget), [L_RESPONSE](#lresponse), [L_MODES](#lmodes), [MB_DUHAMEL](#mbduhamel), [Q_ADMIT](#qadmit), [R_FORCED](#rforced), [MB_HIST_HEAT_TIME](#mbhistheattime), [FD_HIST_ENERGY](#fdhistenergy) | — | Forced Stokes reference and cutoff budget, kappa positivity, closed unit boundary and modified continuation. |
+| M10.6 | [L_HEAT_BUDGET](#lheatbudget), [L_RESPONSE](#lresponse), [L_MODES](#lmodes), [MB_DUHAMEL](#mbduhamel), [Q_ADMIT](#qadmit), [R_FORCED](#rforced), [MB_HIST_HEAT_TIME](#mbhistheattime), [FD_HIST_ENERGY](#fdhistenergy), [MB_DUHAMEL_INT](#mbduhamelint), [ML_FTC_AC](#mlftcac) | — | Forced Stokes reference and cutoff budget, kappa positivity, closed unit boundary and modified continuation. |
 | M11.1 | [FK_FINITE](#fkfinite), [FK_LIMIT](#fklimit), [R_FORCED](#rforced) | — | Finite wired partition and connectivity root identity at stated d,q. |
 | M11.2 | [FK_LIMIT](#fklimit), [R_FORCED](#rforced) | — | Supply exact physical FK sharpness, monotonicity and supercritical estimates; conditional source not full identification. |
 | M11.3 | [L_HEAT_BUDGET](#lheatbudget), [L_GP](#lgp), [FK_FINITE](#fkfinite), [FK_LIMIT](#fklimit), [R_FORCED](#rforced) | [HV_GRAM](#hvgram), [HV_MEASURE](#hvmeasure) | Compare normalized balances only; no PDE–FK equivalence. |
@@ -1002,6 +1004,162 @@ Audited continuation conditional on uniform H1 in native periodic context; not t
 `MethbokeAddon.WeakFouriermanB.maximal_classical_lifetime_eq_top_of_uniform_H1`
 
 Historical evidence anchor: **METHBOKE_INTEGRATION**. Named evidence retained in JSON; exact native adapter still required.
+
+### MLFOURIERTORUSEXT
+
+**ML_FOURIER_TORUS_EXT** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/Analysis/Fourier/AddCircleMulti.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/AddCircleMulti.lean)
+
+Actual torus Fourier density, orthonormality and scalar Parseval. Vector, solenoidal and weighted Sobolev realizations remain.
+
+`UnitAddTorus.span_mFourierLp_closure_eq_top`, `UnitAddTorus.orthonormal_mFourier`, `UnitAddTorus.hasSum_sq_mFourierCoeff`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MLFOURIERRN
+
+**ML_FOURIER_RN** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/Analysis/Fourier/LpSpace.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/LpSpace.lean)
+
+Actual complex Hilbert-valued Euclidean L² Fourier isometry; real conjugacy and divergence-free weighted subspaces need adapters.
+
+`MeasureTheory.Lp.fourierTransformₗᵢ`, `MeasureTheory.Lp.norm_fourier_eq`, `MeasureTheory.Lp.inner_fourier_eq`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MLLPCOMPLETE
+
+**ML_LP_COMPLETE** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/MeasureTheory/Function/LpSpace/Complete.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Function/LpSpace/Complete.lean)
+
+CompleteSpace of Lp under complete value space and 1 ≤ p. This is completion infrastructure, not a Stokes graph trace theorem.
+
+`MeasureTheory.Lp.instCompleteSpace`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MLFTCPRIMITIVE
+
+**ML_FTC_PRIMITIVE** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean)
+
+Classical interval primitive under integrability and continuity hypotheses; use smooth approximation, not an unjustified everywhere derivative of L² forcing.
+
+`intervalIntegral.integral_hasDerivAt_right`, `intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le`, `intervalIntegral.integral_eq_sub_of_hasDerivAt`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MLFTCAC
+
+**ML_FTC_AC** · Mathlib · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean)
+
+Scalar absolutely-continuous FTC and product law; general vector-valued weak-time derivative realization remains.
+
+`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`, `AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MBDUHAMELINT
+
+**MB_DUHAMEL_INT** · Methboke · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean)
+
+Physical 3D heat integral with L² forcing and continuous L² output; not forced maximal regularity at critical Sobolev weights.
+
+`MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_aestronglyMeasurable`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_intervalIntegrable`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_ae_eq`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_norm_le_sqrt_horizon`, `MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_continuousOn`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MBLERAYSYMBOL
+
+**MB_LERAY_SYMBOL** · Methboke · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean)
+
+Actual 3D Leray symbol algebra and norm bound; prove dimension-general scalar-weighted multiplier and zero-frequency conventions.
+
+`MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_formula`, `MethbokeAddon.QuasiFeffermanA.LerayMultiplier.norm_leraySymbol_le`, `MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_idempotent`, `MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_eq_self_iff`, `MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_transverse`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MBLERAYSOL
+
+**MB_LERAY_SOL** · Methboke · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean)
+
+3D physical L² solenoidality and Fourier-transverse characterization. Not a complete all-dimensional Sobolev projection theorem.
+
+`MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.solenoidal_iff_fourier_transverse`, `MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_eq_self_iff_solenoidal`, `MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_range_iff_solenoidal`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MBR3APPROX
+
+**MB_R3_APPROX** · Methboke · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Material/MethbokeAddon/R3Ehrenfest/Approximation.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/Approximation.lean)
+
+Physical L²/H¹ sharp Fourier cutoff convergence; weighted graph and forcing/time smooth density require more than this source.
+
+`MethbokeAddon.R3Ehrenfest.Approximation.tendsto_sharpCutoff`, `MethbokeAddon.R3Ehrenfest.Approximation.tendsto_physicalH1SharpCutoff`, `MethbokeAddon.R3Ehrenfest.Approximation.tendstoUniformlyOn_physicalH1SharpCutoff_trajectory`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MBR3CUTOFF
+
+**MB_R3_CUTOFF** · Methboke · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean)
+
+3D bounded real-even spectral truncation; weighted and solenoidal preservation must be transported.
+
+`MethbokeAddon.R3Ehrenfest.SharpCutoff.sharpCutoff_fourier_ae`, `MethbokeAddon.R3Ehrenfest.SharpCutoff.norm_sharpCutoff_le`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MBWFBEXIST
+
+**MB_WFB_EXIST** · Methboke · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean)
+
+Periodic smooth-data/H¹ local classical existence, not all-dimensional critical-data openness.
+
+`MethbokeAddon.WeakFouriermanB.local_initial_classical_front_exists`, `MethbokeAddon.WeakFouriermanB.uniform_H1_local_initial_classical_front_exists`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MBWFBUNIQUE
+
+**MB_WFB_UNIQUE** · Methboke · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean)
+
+Exact overlap uniqueness in periodic native initial-front class.
+
+`MethbokeAddon.WeakFouriermanB.initial_front_restrict`, `MethbokeAddon.WeakFouriermanB.initial_classical_front_unique`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
+
+### MBWFBGLUE
+
+**MB_WFB_GLUE** · Methboke · SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE.
+
+[Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean](https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean)
+
+Existing periodic gluing source explicitly requires the matching Leray–Hopf path and lifetime past cutoff; cannot supply the regular prefix.
+
+`MethbokeAddon.WeakFouriermanB.maximal_front_tail_overlap_of_same_leray_hopf`, `MethbokeAddon.WeakFouriermanB.maximal_front_tail_gluing_of_leray_hopf`
+
+Static source headers retained in [BRIDGE_SIGNATURE_INDEX.json](BRIDGE_SIGNATURE_INDEX.json).
 
 ## Outstanding identities and closure
 

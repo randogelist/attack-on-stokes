@@ -1423,6 +1423,172 @@
           ]
         }
       ]
+    },
+    "ML_FOURIER_TORUS_EXT": {
+      "family": "Mathlib",
+      "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "UnitAddTorus.span_mFourierLp_closure_eq_top",
+        "UnitAddTorus.orthonormal_mFourier",
+        "UnitAddTorus.hasSum_sq_mFourierCoeff"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Actual torus Fourier density, orthonormality and scalar Parseval. Vector, solenoidal and weighted Sobolev realizations remain.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_FOURIER_TORUS_EXT"
+    },
+    "ML_FOURIER_RN": {
+      "family": "Mathlib",
+      "path": "Mathlib/Analysis/Fourier/LpSpace.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "MeasureTheory.Lp.fourierTransformₗᵢ",
+        "MeasureTheory.Lp.norm_fourier_eq",
+        "MeasureTheory.Lp.inner_fourier_eq"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Actual complex Hilbert-valued Euclidean L² Fourier isometry; real conjugacy and divergence-free weighted subspaces need adapters.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_FOURIER_RN"
+    },
+    "ML_LP_COMPLETE": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Function/LpSpace/Complete.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "MeasureTheory.Lp.instCompleteSpace"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "CompleteSpace of Lp under complete value space and 1 ≤ p. This is completion infrastructure, not a Stokes graph trace theorem.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_LP_COMPLETE"
+    },
+    "ML_FTC_PRIMITIVE": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "intervalIntegral.integral_hasDerivAt_right",
+        "intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le",
+        "intervalIntegral.integral_eq_sub_of_hasDerivAt"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Classical interval primitive under integrability and continuity hypotheses; use smooth approximation, not an unjustified everywhere derivative of L² forcing.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_FTC_PRIMITIVE"
+    },
+    "ML_FTC_AC": {
+      "family": "Mathlib",
+      "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean",
+      "source_ref": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "declarations": [
+        "AbsolutelyContinuousOnInterval.integral_deriv_eq_sub",
+        "AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Scalar absolutely-continuous FTC and product law; general vector-valued weak-time derivative realization remains.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#ML_FTC_AC"
+    },
+    "MB_DUHAMEL_INT": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/HeatDuhamel.lean",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "declarations": [
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_aestronglyMeasurable",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_integrand_intervalIntegrable",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_ae_eq",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_norm_le_sqrt_horizon",
+        "MethbokeAddon.QuasiFeffermanA.HeatDuhamel.duhamelL2_continuousOn"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Physical 3D heat integral with L² forcing and continuous L² output; not forced maximal regularity at critical Sobolev weights.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_DUHAMEL_INT"
+    },
+    "MB_LERAY_SYMBOL": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/LerayMultiplier.lean",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "declarations": [
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_formula",
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.norm_leraySymbol_le",
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_idempotent",
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_eq_self_iff",
+        "MethbokeAddon.QuasiFeffermanA.LerayMultiplier.leraySymbol_transverse"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Actual 3D Leray symbol algebra and norm bound; prove dimension-general scalar-weighted multiplier and zero-frequency conventions.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_LERAY_SYMBOL"
+    },
+    "MB_LERAY_SOL": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "declarations": [
+        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.solenoidal_iff_fourier_transverse",
+        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_eq_self_iff_solenoidal",
+        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.realLeray_range_iff_solenoidal"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "3D physical L² solenoidality and Fourier-transverse characterization. Not a complete all-dimensional Sobolev projection theorem.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_LERAY_SOL"
+    },
+    "MB_R3_APPROX": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/Approximation.lean",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "declarations": [
+        "MethbokeAddon.R3Ehrenfest.Approximation.tendsto_sharpCutoff",
+        "MethbokeAddon.R3Ehrenfest.Approximation.tendsto_physicalH1SharpCutoff",
+        "MethbokeAddon.R3Ehrenfest.Approximation.tendstoUniformlyOn_physicalH1SharpCutoff_trajectory"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Physical L²/H¹ sharp Fourier cutoff convergence; weighted graph and forcing/time smooth density require more than this source.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_APPROX"
+    },
+    "MB_R3_CUTOFF": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/R3Ehrenfest/SharpCutoff.lean",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "declarations": [
+        "MethbokeAddon.R3Ehrenfest.SharpCutoff.sharpCutoff_fourier_ae",
+        "MethbokeAddon.R3Ehrenfest.SharpCutoff.norm_sharpCutoff_le"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "3D bounded real-even spectral truncation; weighted and solenoidal preservation must be transported.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_R3_CUTOFF"
+    },
+    "MB_WFB_EXIST": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "declarations": [
+        "MethbokeAddon.WeakFouriermanB.local_initial_classical_front_exists",
+        "MethbokeAddon.WeakFouriermanB.uniform_H1_local_initial_classical_front_exists"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Periodic smooth-data/H¹ local classical existence, not all-dimensional critical-data openness.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_EXIST"
+    },
+    "MB_WFB_UNIQUE": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "declarations": [
+        "MethbokeAddon.WeakFouriermanB.initial_front_restrict",
+        "MethbokeAddon.WeakFouriermanB.initial_classical_front_unique"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Exact overlap uniqueness in periodic native initial-front class.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_UNIQUE"
+    },
+    "MB_WFB_GLUE": {
+      "family": "Methboke",
+      "path": "Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean",
+      "source_ref": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "declarations": [
+        "MethbokeAddon.WeakFouriermanB.maximal_front_tail_overlap_of_same_leray_hopf",
+        "MethbokeAddon.WeakFouriermanB.maximal_front_tail_gluing_of_leray_hopf"
+      ],
+      "classification": "SOURCE_HEADER_INDEXED_NATIVE_CANDIDATE",
+      "note": "Existing periodic gluing source explicitly requires the matching Leray–Hopf path and lifetime past cutoff; cannot supply the regular prefix.",
+      "signature_record": "BRIDGE_SIGNATURE_INDEX.json#MB_WFB_GLUE"
     }
   },
   "bridges": [
@@ -1436,7 +1602,8 @@
         "Q_TRACE",
         "MB_SOB",
         "MB_R3_DATUM",
-        "MB_HIST_WFB_SOB"
+        "MB_HIST_WFB_SOB",
+        "MB_WFB_EXIST"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Identify native smooth trace with exact GGH graph readout on the admitted domain.",
@@ -1508,7 +1675,8 @@
         "MB_SOB",
         "Q_TRACE",
         "Q_ADMIT",
-        "MB_HIST_WFB_SOB"
+        "MB_HIST_WFB_SOB",
+        "MB_WFB_EXIST"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Exact ordinary NSE graph/trace/strong regularity calibration.",
@@ -1529,7 +1697,9 @@
         "Q_HIST_ROOT",
         "Q_HIST_CONTRACT",
         "Q_HIST_SEM",
-        "MB_HIST_CONT"
+        "MB_HIST_CONT",
+        "MB_WFB_UNIQUE",
+        "MB_WFB_GLUE"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Finite-horizon uniqueness/gluing; optional QFB tail only in independently matched scope.",
@@ -1551,7 +1721,15 @@
         "Q_FOURIER",
         "Q_TRACE",
         "MB_HIST_HEAT_TIME",
-        "MB_HIST_HEAT_TRAJ"
+        "MB_HIST_HEAT_TRAJ",
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "ML_LP_COMPLETE",
+        "ML_FTC_PRIMITIVE",
+        "ML_FTC_AC",
+        "MB_DUHAMEL_INT",
+        "MB_LERAY_SYMBOL",
+        "MB_LERAY_SOL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "WR05C: complete weighted solenoidal Fourier/Bochner graph and native trace; Rn low frequencies and n=2 separately.",
@@ -1570,7 +1748,11 @@
         "ML_ORTHO",
         "ML_LP",
         "Q_FOURIER",
-        "MB_HIST_HEAT_TIME"
+        "MB_HIST_HEAT_TIME",
+        "ML_LP_COMPLETE",
+        "MB_DUHAMEL_INT",
+        "MB_LERAY_SYMBOL",
+        "MB_LERAY_SOL"
       ],
       "structural_references": [
         "HV_GRAM"
@@ -1592,7 +1774,9 @@
         "MB_CONT",
         "MB_SOB",
         "MB_HIST_WFB_SOB",
-        "MB_HIST_CONT"
+        "MB_HIST_CONT",
+        "MB_WFB_EXIST",
+        "MB_WFB_UNIQUE"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Native small ball, openness, uniform bounded-layer response and continuation; not a global a priori bound.",
@@ -1614,7 +1798,9 @@
         "Q_HIST_ROOT",
         "Q_HIST_CONTRACT",
         "Q_HIST_SEM",
-        "MB_HIST_CONT"
+        "MB_HIST_CONT",
+        "MB_WFB_UNIQUE",
+        "MB_WFB_GLUE"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Compatible horizons with exact trace; QFB tail optional and limited to matched 3D periodic scope.",
@@ -1633,7 +1819,13 @@
         "L_INVERSE",
         "MB_R3_SMOOTH",
         "MB_R3_DATUM",
-        "MB_HIST_HEAT_TRAJ"
+        "MB_HIST_HEAT_TRAJ",
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "ML_LP_COMPLETE",
+        "MB_R3_APPROX",
+        "MB_R3_CUTOFF",
+        "MB_LERAY_SOL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Dense smooth solenoidal initial and reference-path cores in graph norm.",
@@ -1647,7 +1839,8 @@
       "primary_candidates": [
         "ML_LIE",
         "MB_SOB",
-        "ML_FOURIER"
+        "ML_FOURIER",
+        "MB_LERAY_SOL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Prove projective-limit completeness, continuity, Jacobi, divergence-free and zero-mean preservation.",
@@ -1664,7 +1857,9 @@
         "MB_SOB",
         "MB_DUHAMEL",
         "Q_TRACE",
-        "MB_HIST_WFB_SOB"
+        "MB_HIST_WFB_SOB",
+        "MB_WFB_EXIST",
+        "MB_WFB_UNIQUE"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Compatible safe-Sobolev chart differentiability and trace inverse.",
@@ -1698,7 +1893,10 @@
         "ML_BOCHNER",
         "L_STOKES",
         "L_INVERSE",
-        "MB_R3_SMOOTH"
+        "MB_R3_SMOOTH",
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "MB_R3_APPROX"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Transport actual smooth initial/forcing density by the native Stokes isometry.",
@@ -1714,7 +1912,8 @@
         "ML_L2",
         "ML_ADJOINT",
         "Q_TRACE",
-        "MB_R3_SMOOTH"
+        "MB_R3_SMOOTH",
+        "ML_LP_COMPLETE"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Bounded-below tangent lift using trace and completeness.",
@@ -1731,7 +1930,9 @@
         "L_ADMIT",
         "ML_FOURIER",
         "MB_SOB",
-        "MB_R3_SMOOTH"
+        "MB_R3_SMOOTH",
+        "MB_R3_APPROX",
+        "MB_WFB_EXIST"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Native openness and continuity give density relative to admitted critical data only.",
@@ -1792,7 +1993,8 @@
         "L_REP",
         "ML_PRODUCT",
         "MB_CONT",
-        "MB_HIST_CONT"
+        "MB_HIST_CONT",
+        "MB_WFB_UNIQUE"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Combine M6.6 with native bounded-layer closure to force graph-norm escape.",
@@ -1844,7 +2046,9 @@
         "Q_HIST_ROOT",
         "Q_HIST_CONTRACT",
         "Q_HIST_SEM",
-        "MB_HIST_CONT"
+        "MB_HIST_CONT",
+        "MB_WFB_UNIQUE",
+        "MB_WFB_GLUE"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "All-horizon gluing or matching independently certified tail.",
@@ -1900,7 +2104,10 @@
         "Q_TRACE",
         "L_STOKES",
         "L_CELLS",
-        "MB_R3_SMOOTH"
+        "MB_R3_SMOOTH",
+        "ML_FOURIER_TORUS_EXT",
+        "ML_FOURIER_RN",
+        "MB_R3_CUTOFF"
       ],
       "structural_references": [
         "AH_PRIME",
@@ -1919,7 +2126,9 @@
         "ML_FTC",
         "ML_BOCHNER",
         "L_DECAY",
-        "R_DIFF"
+        "R_DIFF",
+        "ML_FTC_AC",
+        "ML_FTC_PRIMITIVE"
       ],
       "structural_references": [
         "MB_EH_ESCAPE",
@@ -1994,7 +2203,8 @@
         "ML_FOURIER",
         "R_FORCED",
         "FD_HIST_BUMP",
-        "FD_HIST_RESIDUAL"
+        "FD_HIST_RESIDUAL",
+        "MB_LERAY_SYMBOL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Construct actual smooth periodic and compact Euclidean bump witnesses in all finite n>=2.",
@@ -2027,7 +2237,8 @@
         "FD_PERIODIC",
         "FD_RESIDUAL",
         "R_FORCED",
-        "FD_HIST_T3_ROOT"
+        "FD_HIST_T3_ROOT",
+        "MB_WFB_UNIQUE"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Prove constant transverse torus extension, unchanged singular time and native uniqueness.",
@@ -2094,7 +2305,9 @@
         "Q_FOURIER",
         "MB_SOB",
         "R_FORCED",
-        "FD_HIST_ENERGY"
+        "FD_HIST_ENERGY",
+        "MB_LERAY_SYMBOL",
+        "MB_LERAY_SOL"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Native critical directional energy and forcing pivot pairing, including zero-state convention.",
@@ -2111,7 +2324,8 @@
         "Q_ADMIT",
         "ML_FTC",
         "R_FORCED",
-        "MB_HIST_CONT"
+        "MB_HIST_CONT",
+        "MB_DUHAMEL_INT"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Finite intrinsic action yields native critical continuation under forcing hypotheses.",
@@ -2126,7 +2340,9 @@
         "ML_FTC",
         "ML_EXP",
         "L_DECAY",
-        "R_FORCED"
+        "R_FORCED",
+        "ML_FTC_PRIMITIVE",
+        "ML_FTC_AC"
       ],
       "structural_references": [
         "HV_CONTRACT"
@@ -2143,7 +2359,9 @@
         "ML_FTC",
         "ML_EXP",
         "ML_BOCHNER",
-        "R_FORCED"
+        "R_FORCED",
+        "ML_FTC_PRIMITIVE",
+        "ML_FTC_AC"
       ],
       "structural_references": [
         "HV_MEASURE",
@@ -2186,7 +2404,9 @@
         "Q_ADMIT",
         "R_FORCED",
         "MB_HIST_HEAT_TIME",
-        "FD_HIST_ENERGY"
+        "FD_HIST_ENERGY",
+        "MB_DUHAMEL_INT",
+        "ML_FTC_AC"
       ],
       "structural_references": [],
       "missing_adapter_or_obligation": "Forced Stokes reference and cutoff budget, kappa positivity, closed unit boundary and modified continuation.",
@@ -2269,9 +2489,9 @@
     "common_tree": 22,
     "shared_du_eh": 8,
     "forced": 14,
-    "distinct_catalog_entries": 76,
-    "source_reference_occurrences": 271,
-    "reused_catalog_entries": 67,
+    "distinct_catalog_entries": 89,
+    "source_reference_occurrences": 325,
+    "reused_catalog_entries": 80,
     "new_verified_bridges": 0
   },
   "evidence": {
@@ -2390,6 +2610,17 @@
         "QFA_HEAT"
       ],
       "scope": "Observed source-bound historical receipts, no new theorem audit or dependency pin adoption."
+    },
+    {
+      "round": 2,
+      "title": "Native source header and type-interface indexing",
+      "base_commit": "985221c4d4a0171cb729e17a282de82c3a683ef3",
+      "classification": "STATIC_SOURCE_HEADERS_ONLY",
+      "new_catalog_entries": 13,
+      "source_headers": 36,
+      "focus": "M4.1–M4.5, M3, density and globalization",
+      "scope": "No elaboration, imports adopted, theorem certification, or proof closure."
     }
-  ]
+  ],
+  "signature_index": "endpoints/BRIDGE_SIGNATURE_INDEX.json"
 }
