@@ -475,13 +475,13 @@ theorem gghCellSeries_right (H : X →L[ℝ] X) (n : ℕ) (x : X) :
 /-- N-R03a: a strictly advancing causal operator vanishes after the
 number of cells, without any norm smallness for that operator. -/
 theorem gghFiniteCausalNilpotent (H : X →L[ℝ] X)
-    (prefix : ℕ → X →L[ℝ] X) (N : ℕ)
-    (hzero : ∀ x : X, prefix 0 x = 0)
-    (hfull : ∀ x : X, prefix N x = x)
+    (initialCut : ℕ → X →L[ℝ] X) (N : ℕ)
+    (hzero : ∀ x : X, initialCut 0 x = 0)
+    (hfull : ∀ x : X, initialCut N x = x)
     (hstep : ∀ i : ℕ, i < N → ∀ x : X,
-      prefix i x = 0 → prefix (i+1) (H x) = 0)
+      initialCut i x = 0 → initialCut (i+1) (H x) = 0)
     (x : X) : gghCellPower H N x = 0 := by
-  have hp : ∀ i : ℕ, i ≤ N → prefix i (gghCellPower H i x) = 0 := by
+  have hp : ∀ i : ℕ, i ≤ N → initialCut i (gghCellPower H i x) = 0 := by
     intro i
     induction i with
     | zero =>
@@ -489,7 +489,7 @@ theorem gghFiniteCausalNilpotent (H : X →L[ℝ] X)
       exact hzero _
     | succ i ih =>
       intro hi
-      change prefix (i+1) (H (gghCellPower H i x)) = 0
+      change initialCut (i+1) (H (gghCellPower H i x)) = 0
       exact hstep i (Nat.lt_of_succ_le hi) _
         (ih (Nat.le_of_succ_le hi))
   have h := hp N le_rfl
@@ -532,15 +532,15 @@ structure GGHFiniteCellDecomposition (K : X →L[ℝ] X) where
   cells : ℕ
   diagonal : X →L[ℝ] X
   past : X →L[ℝ] X
-  prefix : ℕ → X →L[ℝ] X
-  split : ∀ x : X, K x = diagonal x + past x
+  initialCut : ℕ → X →L[ℝ] X
+  decompose : ∀ x : X, K x = diagonal x + past x
   diagonal_small : ‖diagonal‖ ≤ 1 / 2
-  prefix_zero : ∀ x : X, prefix 0 x = 0
-  prefix_full : ∀ x : X, prefix cells x = x
+  prefix_zero : ∀ x : X, initialCut 0 x = 0
+  prefix_full : ∀ x : X, initialCut cells x = x
   diagonal_commutes : ∀ i : ℕ, i ≤ cells → ∀ x : X,
-    prefix i (diagonal x) = diagonal (prefix i x)
+    initialCut i (diagonal x) = diagonal (initialCut i x)
   past_advances : ∀ i : ℕ, i < cells → ∀ x : X,
-    prefix i x = 0 → prefix (i+1) (past x) = 0
+    initialCut i x = 0 → initialCut (i+1) (past x) = 0
 
 /-- N-R03b/N-R04: finite causal cell inverse, with explicit bound.
 This constructs both inverse laws and not just solvability of a single
@@ -554,25 +554,25 @@ theorem GGH_FINITE_CELL_INVERSE (K : X →L[ℝ] X)
   obtain ⟨S, hsright, hsleft, hsbound⟩ :=
     gghSmallOperatorInverse c.diagonal c.diagonal_small
   have hcomm (i : ℕ) (hi : i ≤ c.cells) (e : X) :
-      c.prefix i (S e) = S (c.prefix i e) := by
-    have hp : c.prefix i (S e) -
-        c.diagonal (c.prefix i (S e)) = c.prefix i e := by
+      c.initialCut i (S e) = S (c.initialCut i e) := by
+    have hp : c.initialCut i (S e) -
+        c.diagonal (c.initialCut i (S e)) = c.initialCut i e := by
       calc
-        _ = c.prefix i (S e - c.diagonal (S e)) := by
+        _ = c.initialCut i (S e - c.diagonal (S e)) := by
           rw [map_sub, c.diagonal_commutes i hi]
         _ = _ := by rw [hsright]
     calc
-      c.prefix i (S e) = S (c.prefix i (S e) -
-          c.diagonal (c.prefix i (S e))) := (hsleft _).symm
+      c.initialCut i (S e) = S (c.initialCut i (S e) -
+          c.diagonal (c.initialCut i (S e))) := (hsleft _).symm
       _ = _ := congrArg (fun z : X => S z) hp
   let H : X →L[ℝ] X := S.comp c.past
   have hstep (i : ℕ) (hi : i < c.cells) (x : X)
-      (hx : c.prefix i x = 0) : c.prefix (i+1) (H x) = 0 := by
-    change c.prefix (i+1) (S (c.past x)) = 0
+      (hx : c.initialCut i x = 0) : c.initialCut (i+1) (H x) = 0 := by
+    change c.initialCut (i+1) (S (c.past x)) = 0
     rw [hcomm (i+1) (Nat.succ_le_of_lt hi),
       c.past_advances i hi x hx, map_zero]
   have hnil (x : X) : gghCellPower H c.cells x = 0 :=
-    gghFiniteCausalNilpotent H c.prefix c.cells
+    gghFiniteCausalNilpotent H c.initialCut c.cells
       c.prefix_zero c.prefix_full hstep x
   let G := gghCellSeries H c.cells
   have hGr (e : X) : G e - H (G e) = e := by
@@ -586,7 +586,8 @@ theorem GGH_FINITE_CELL_INVERSE (K : X →L[ℝ] X)
     have hh : H x - c.diagonal (H x) = c.past x :=
       hsright (c.past x)
     calc
-      x - K x = x - (c.diagonal x + c.past x) := by rw [c.split]
+      x - K x = x - (c.diagonal x + c.past x) :=
+        congrArg (fun z : X => x - z) (c.decompose x)
       _ = x - (c.diagonal x + (H x - c.diagonal (H x))) := by rw [hh]
       _ = (x - H x) - c.diagonal (x - H x) := by rw [map_sub]; abel
   let R : X →L[ℝ] X := G.comp S
