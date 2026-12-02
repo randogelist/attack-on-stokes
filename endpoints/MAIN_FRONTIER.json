@@ -317,7 +317,9 @@
       "M9.4R": "LeanCutout/CompilePackets/SeedProducers/SeedCertificates/R3.lean — AttackOnStokes.Bridges.M9_4R.pinnedConclusion",
       "M9.4T": "LeanCutout/CompilePackets/SeedProducers/SeedCertificates/Periodic.lean — AttackOnStokes.Bridges.M9_4T.pinnedConclusion",
       "M9.4": "LeanCutout/CompilePackets/SeedProducers/SeedCertificates.lean — AttackOnStokes.Bridges.M9_4.pinnedConclusion",
-      "D2-EUCLID": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D2_EUCLID.lean — AttackOnStokes.Bridges.D2_EUCLID.nativeConclusion"
+      "D2-EUCLID": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D2_EUCLID.lean — AttackOnStokes.Bridges.D2_EUCLID.nativeConclusion",
+      "D2-TORUS": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D2_TORUS.lean — AttackOnStokes.Bridges.D2_TORUS.nativeConclusion",
+      "M4.1R": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M4_1R_Native.lean — AttackOnStokes.Bridges.EuclideanGraph.native_conclusion"
     },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {
