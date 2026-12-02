@@ -260,6 +260,39 @@ theorem wholeSpaceThree_L6_of_finite_energy :
         (hK (vₙ n) (hs n) (hc n)).trans (mul_le_mul_of_nonneg_left (hC v hv n) bot_le))
     _ = _ := hb.liminf_eq
 
+/-- Transfer the whole-space Fourier budget to the L⁴ in time, L⁶ in space
+Serrin integral. The physical-slice hypothesis identifies the norm of the
+classical derivative with its enstrophy bound. -/
+theorem wholeSpaceThree_serrin_of_fourier_budget
+    (v : ℝ → Space → Space) (u : ℝ → PhysicalH1) (T : ℝ)
+    (hslice : ∀ᵐ t ∂((volume : Measure ℝ).restrict (Set.Ioo 0 T)),
+      ContDiff ℝ 1 (v t) ∧ eLpNorm (v t) 2 volume ≠ ∞ ∧
+        eLpNorm (fderiv ℝ (v t)) 2 volume ^ 2 ≤
+          ENNReal.ofReal (physicalH1Enstrophy (u t)))
+    (hbudget : (∫⁻ t in Set.Ioo 0 T,
+      (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
+        ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2) < ∞) :
+    (∫⁻ t in Set.Ioo 0 T, eLpNorm (v t) 6 volume ^ 4) < ∞ := by
+  obtain ⟨K, hK⟩ := wholeSpaceThree_L6_of_finite_energy
+  have henne : (∫⁻ t in Set.Ioo 0 T, ENNReal.ofReal (physicalH1Enstrophy (u t)) ^ 2) < ∞ := by
+    rw [wholeSpaceThree_enstrophy_time_budget]
+    exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.ofReal_lt_top) hbudget
+  have hcmp :
+      (∫⁻ t in Set.Ioo 0 T, eLpNorm (v t) 6 volume ^ 4) ≤
+        ∫⁻ t in Set.Ioo 0 T, (K : ℝ≥0∞) ^ 4 *
+          ENNReal.ofReal (physicalH1Enstrophy (u t)) ^ 2 := by
+    apply lintegral_mono_ae
+    filter_upwards [hslice] with t ht
+    calc
+      _ ≤ ((K : ℝ≥0∞) * eLpNorm (fderiv ℝ (v t)) 2 volume) ^ 4 :=
+        pow_le_pow_left' (hK (v t) ht.1 ht.2.1) 4
+      _ = (K : ℝ≥0∞) ^ 4 * (eLpNorm (fderiv ℝ (v t)) 2 volume ^ 2) ^ 2 := by
+        rw [mul_pow, ← pow_mul]
+      _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left' ht.2.2 2) bot_le
+  apply hcmp.trans_lt
+  rw [lintegral_const_mul' _ _ (ENNReal.pow_lt_top ENNReal.coe_lt_top).ne]
+  exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.coe_lt_top) henne
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -271,3 +304,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_velocity_fderiv_bound
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_velocity_eLpNorm_bound
 #print axioms Mejor.Fourierman.wholeSpaceThree_L6_of_finite_energy
+#print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_fourier_budget
