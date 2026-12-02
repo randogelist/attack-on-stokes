@@ -1278,3 +1278,63 @@ end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_hasDerivAt_laplacian
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_momentum
+
+namespace Mejor.Fourierman
+open MeasureTheory FourierTransform MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.H1Fourier
+open QFA.Endpoints.Agmon (ComplexL2)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped FourierTransform BigOperators
+
+/-- Transversality in Fourier space survives each native weak derivative. -/
+theorem wholeSpaceThree_weakGradient_preserves_fourier_transverse
+    (u : SpatialL2) (G : Fin 3 → SpatialL2) (hu : SpatialWeakGradient u G)
+    (ht : ∀ᵐ ξ : Space ∂volume,
+      inner ℂ (complexifyVectorLI ξ) ((𝓕 (complexifyL2 u) : ComplexL2) ξ) = 0)
+    (i : Fin 3) :
+    ∀ᵐ ξ : Space ∂volume,
+      inner ℂ (complexifyVectorLI ξ) ((𝓕 (complexifyL2 (G i)) : ComplexL2) ξ) = 0 := by
+  filter_upwards [ht, spatialWeakGradient_fourier_ae hu] with ξ hz h
+  rw [h i, inner_smul_right, hz, mul_zero]
+
+/-- A transverse native Laplacian pairs to zero with any longitudinal
+pressure field in L², as transferred through Plancherel. -/
+theorem wholeSpaceThree_pressure_orthogonal_to_laplacian
+    (u pressure : SpatialL2) (G : Fin 3 → SpatialL2) (H : Fin 3 → Fin 3 → SpatialL2)
+    (hu : SpatialWeakGradient u G) (hG : ∀ i, SpatialWeakGradient (G i) (H i))
+    (ht : ∀ᵐ ξ : Space ∂volume,
+      inner ℂ (complexifyVectorLI ξ) ((𝓕 (complexifyL2 u) : ComplexL2) ξ) = 0)
+    (hp : ∀ᵐ ξ : Space ∂volume, ∃ c : ℂ,
+      (𝓕 (complexifyL2 pressure) : ComplexL2) ξ = c • complexifyVectorLI ξ) :
+    inner ℝ (∑ i : Fin 3, H i i) pressure = 0 := by
+  let L : SpatialL2 := ∑ i : Fin 3, H i i
+  let F (w : SpatialL2) := (𝓕 (complexifyL2 w) : ComplexL2)
+  have hsum : F L = ∑ i : Fin 3, F (H i i) := by
+    change 𝓕 (complexifyL2LI (∑ i : Fin 3, H i i)) = ∑ i : Fin 3, 𝓕 (complexifyL2LI (H i i))
+    rw [map_sum, fourier_sum]
+  have hH (i : Fin 3) := wholeSpaceThree_weakGradient_preserves_fourier_transverse
+    (G i) (H i) (hG i) (wholeSpaceThree_weakGradient_preserves_fourier_transverse u G hu ht i) i
+  have hc : inner ℂ (F L) (F pressure) = 0 := by
+    rw [L2.inner_def, ← integral_zero Space ℂ (μ := volume)]
+    apply integral_congr_ae
+    filter_upwards [ae_all_iff.mpr hH, hp,
+      Lp.coeFn_finsetSum Finset.univ (fun i : Fin 3 => F (H i i))]
+      with ξ hzero hlong hsumAE
+    obtain ⟨c, hc⟩ := hlong
+    change inner ℂ (F L ξ) (F pressure ξ) = 0
+    rw [hsum]
+    rw [show (∑ i : Fin 3, F (H i i)) ξ = ∑ i : Fin 3, F (H i i) ξ from hsumAE]
+    change F pressure ξ = c • complexifyVectorLI ξ at hc
+    rw [hc, inner_smul_right, sum_inner]
+    have h (i : Fin 3) : inner ℂ (F (H i i) ξ) (complexifyVectorLI ξ) = 0 := by
+      rw [← inner_conj_symm, hzero i, map_zero]
+    simp only [h, Finset.sum_const_zero, mul_zero]
+  have h := congrArg Complex.re hc
+  change (inner ℂ (𝓕 (complexifyL2 L)) (𝓕 (complexifyL2 pressure))).re = 0 at h
+  rw [Lp.inner_fourier_eq] at h
+  let _ : InnerProductSpace ℝ ComplexL2 := InnerProductSpace.rclikeToReal ℂ ComplexL2
+  exact (complexifyL2LI.inner_map_map L pressure).symm.trans h
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_pressure_orthogonal_to_laplacian
