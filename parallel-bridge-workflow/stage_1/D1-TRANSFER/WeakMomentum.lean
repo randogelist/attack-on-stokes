@@ -512,4 +512,17 @@ theorem velocityPair_tendsto_locallyUniformly {ι : Type*} {l : Filter ι} [l.Is
     exact (L.continuous.continuousAt.tendsto.comp point).mul_const _
 
 #print axioms velocityPair_tendsto_locallyUniformly
+
+/-- A divergence-free slice annihilates the gradient of every smooth compact
+scalar test. The velocity may be a lift with infinite whole-space energy. -/
+theorem solenoidal_gradient_test {v : Field} (hv : ContDiff ℝ ∞ v) (div : ∀ x, Euclidean.divergence v x = 0)
+    {ψ : X → ℝ} (hψ : ContDiff ℝ ∞ ψ) (kψ : HasCompactSupport ψ) :
+    velocityPair v (Euclidean.gradient ψ) = 0 := by
+  have H (i : Fin d) : pair (comp v i) (D i ψ) = -pair (D i (comp v i)) ψ := by
+    have h := ibp (cs hv i) hψ kψ i
+    linarith only [h]
+  change ∑ i : Fin d, pair (comp v i) (D i ψ) = 0
+  simp only [H,Finset.sum_neg_distrib]
+  rw [sum_pair_left _ ψ (fun i => piInt (ds (cs hv i) i) hψ kψ)]
+  simp only [div_components hv,div,pair,zero_mul,integral_zero,neg_zero]
 end D1Transfer.WeakMomentum

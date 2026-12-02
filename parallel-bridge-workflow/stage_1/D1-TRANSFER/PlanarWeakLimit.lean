@@ -282,4 +282,147 @@ theorem expanding_square_test_subsequence {ν : ℝ} (hν : 0 < ν) (a : Euclide
 
 #print axioms expanding_square_test_subsequence
 
+
+private noncomputable abbrev Hvel := Lp X 2 (volume : Measure X)
+
+private theorem weak_slice {f : Ultrafilter ℕ} (v : ℕ → Hvel) (B : ℝ) (bound : ∀ n, ‖v n‖ ≤ B) :
+    ∃ w : Hvel, ‖w‖ ≤ B ∧ ∀ z : Hvel, Tendsto (fun n => inner ℝ (v n) z) f (𝓝 (inner ℝ w z)) := by
+  let D := InnerProductSpace.toDual ℝ Hvel
+  let F (n : ℕ) : WeakDual ℝ Hvel := StrongDual.toWeakDual (D (v n))
+  have hk := WeakDual.isCompact_closedBall (0 : StrongDual ℝ Hvel) B
+  have mem : WeakDual.toStrongDual ⁻¹' Metric.closedBall (0 : StrongDual ℝ Hvel) B ∈ f.map F := by
+    apply Filter.Eventually.of_forall (p := fun n => F n ∈ WeakDual.toStrongDual ⁻¹' Metric.closedBall 0 B)
+    intro n
+    change dist (D (v n)) 0 ≤ B
+    simpa [D] using bound n
+  obtain ⟨g,hg,hc⟩ := hk.ultrafilter_le_nhds' (f.map F) mem
+  refine ⟨D.symm (WeakDual.toStrongDual g),?_,?_⟩
+  · rw [D.symm.norm_map]
+    simpa only [Metric.mem_closedBall,dist_zero_right] using (show WeakDual.toStrongDual g ∈ Metric.closedBall 0 B from hg)
+  · intro z
+    have H : Tendsto F (f : Filter ℕ) (𝓝 g) := hc
+    have L := ((WeakDual.eval_continuous z).tendsto g).comp H
+    rw [show inner ℝ (D.symm (WeakDual.toStrongDual g)) z = g z from InnerProductSpace.toDual_symm_apply]
+    exact L
+
+private theorem mem_cell_slice {R : ℝ} {v : Field} (hv : Continuous v) :
+    MemLp ((cell R).indicator v) 2 volume := by
+  rw [memLp_indicator_iff_restrict (compact_cell R).measurableSet,
+    memLp_two_iff_integrable_sq_norm hv.aestronglyMeasurable]
+  exact (hv.norm.pow 2).continuousOn.integrableOn_compact (compact_cell R)
+
+private theorem norm_cell_slice {R : ℝ} {v : Field} (hv : Continuous v) :
+    ‖(mem_cell_slice (R := R) hv).toLp _‖^2 = ∫ x in cell R, ‖v x‖^2 := by
+  let z := (mem_cell_slice (R := R) hv).toLp _
+  rw [← real_inner_self_eq_norm_sq,L2.inner_def]
+  rw [← integral_indicator (compact_cell R).measurableSet]
+  apply integral_congr_ae
+  filter_upwards [(mem_cell_slice (R := R) hv).coeFn_toLp] with x hx
+  rw [hx,real_inner_self_eq_norm_sq]
+  by_cases h : x ∈ cell R <;> simp [h]
+
+private theorem inner_cell_test {R : ℝ} {v φ : Field} (hv : Continuous v) (hφ : ContDiff ℝ ∞ φ)
+    (kφ : HasCompactSupport φ) (sub : tsupport φ ⊆ cell R) :
+    inner ℝ ((mem_cell_slice (R := R) hv).toLp _) ((hφ.continuous.memLp_of_hasCompactSupport kφ).toLp φ) =
+      velocityPair v φ := by
+  rw [L2.inner_def]
+  let g (i : Fin 2) (x : X) := v x i * φ x i
+  have int (i : Fin 2) : Integrable (g i) := by
+    let L : X →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 2 => ℝ) i
+    exact ((L.continuous.comp hv).mul (L.continuous.comp hφ.continuous)).integrable_of_hasCompactSupport
+      (kφ.comp_left (g := L) (map_zero L)).mul_left
+  change _ = ∑ i, ∫ x, g i x
+  rw [← integral_finsetSum _ (fun i _ => int i)]
+  apply integral_congr_ae
+  filter_upwards [(mem_cell_slice (R := R) hv).coeFn_toLp,
+    (hφ.continuous.memLp_of_hasCompactSupport kφ (p := 2) (μ := volume)).coeFn_toLp] with x hx hy
+  rw [hx,hy]
+  by_cases h : x ∈ cell R
+  · simp [Set.indicator_of_mem h,PiLp.inner_apply,g,mul_comm]
+  · have hz := image_eq_zero_of_notMem_tsupport (fun hm => h (sub hm))
+    simp [h,hz,g]
+
+
+private theorem compact_gradient {ψ : X → ℝ} (hψ : ContDiff ℝ ∞ ψ) (kψ : HasCompactSupport ψ) :
+    ContDiff ℝ ∞ (Euclidean.gradient ψ) ∧ HasCompactSupport (Euclidean.gradient ψ) := by
+  constructor
+  · apply (PiLp.contDiff_toLp (p := 2) (𝕜 := ℝ)).comp
+    exact contDiff_pi.mpr fun i => (hψ.fderiv_right (by simp)).clm_apply (contDiff_const (c := Euclidean.basis i))
+  · exact (kψ.fderiv (𝕜 := ℝ)).comp_left
+      (g := fun L : X →L[ℝ] ℝ => WithLp.toLp 2 (fun i : Fin 2 => L (Euclidean.basis i))) rfl
+
+/-- A common filter of expanding radii gives a whole-space L² velocity at
+every nonnegative time. It is distributionally solenoidal, has the prescribed
+initial trace, and its compact solenoidal measurements are Lipschitz in time. -/
+theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2) :
+    ∃ (u : ℝ → Physical.Velocity 2) (p : ℝ → Periodic.Pressure 2) (U : Ici (0:ℝ) → Lp X 2 volume)
+      (E : ℝ) (f : Ultrafilter ℕ), (f : Filter ℕ) ≤ atTop ∧
+      (∀ R T : ℝ, 0 < T → Periodic.ClassicalOn ν (squareDatum R a) (u R) (p R) T) ∧
+      (∀ t, ‖U t‖ ≤ Real.sqrt E) ∧
+      (∀ (t : Ici (0:ℝ)) (z : Lp X 2 volume), Tendsto (fun n : ℕ => ∫ x in cell (n+1 : ℝ),
+        inner ℝ (squareVelocity (n+1 : ℝ) (u (n+1 : ℝ)) t x) (z x)) f (𝓝 (inner ℝ (U t) z))) ∧
+      (∀ (t : Ici (0:ℝ)) (ψ : X → ℝ), ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+        (∫ x, inner ℝ (U t x) (Euclidean.gradient ψ x)) = 0) ∧
+      (∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+        (∫ x, inner ℝ (U ⟨0,show (0:ℝ) ≤ 0 from le_rfl⟩ x) (φ x)) = velocityPair a.value φ) ∧
+      ∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ → (∀ x, Euclidean.divergence φ x = 0) →
+        ∃ B : ℝ≥0, LipschitzWith B (fun t => ∫ x, inner ℝ (U t x) (φ x)) := by
+  obtain ⟨u,p,E,front,lim,energy,tests⟩ := expanding_square_test_bounds hν a
+  let f := Ultrafilter.of (atTop : Filter ℕ)
+  let r (n : ℕ) := (n:ℝ)+1
+  let v (n : ℕ) (t : Ici (0:ℝ)) := squareVelocity (r n) (u (r n)) t
+  have rad : Tendsto r f atTop := (tendsto_atTop_mono
+    (fun (n : ℕ) => show (n:ℝ) ≤ r n by dsimp [r]; linarith) tendsto_natCast_atTop_atTop).mono_left (Ultrafilter.of_le _)
+  have sm (n : ℕ) (t : Ici (0:ℝ)) : ContDiff ℝ ∞ (v n t) := (slices (R := r n) (front _) t.property).1
+  let cut (t : Ici (0:ℝ)) (n : ℕ) : Hvel := (mem_cell_slice (R := r n) (sm n t).continuous).toLp _
+  have bound (t : Ici (0:ℝ)) (n : ℕ) : ‖cut t n‖ ≤ Real.sqrt E := by
+    have h := energy (r n) (by dsimp [r]; linarith [Nat.cast_nonneg (α := ℝ) n]) t t.property
+    have pos : 0 ≤ ∫ x in cell (r n), gradientSquare (v n t) x :=
+      integral_nonneg (fun _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    have H := (le_add_of_nonneg_right pos).trans h
+    apply Real.le_sqrt_of_sq_le
+    exact (norm_cell_slice (R := r n) (sm n t).continuous).le.trans H
+  choose U hU hlim using fun t => weak_slice (f := f) (cut t) _ (bound t)
+  have measurement (t : Ici (0:ℝ)) (φ : Field) (hφ : ContDiff ℝ ∞ φ) (kφ : HasCompactSupport φ) :
+      Tendsto (fun n => velocityPair (v n t) φ) f (𝓝 (∫ x, inner ℝ (U t x) (φ x))) := by
+    let z := (hφ.continuous.memLp_of_hasCompactSupport kφ (p := 2) (μ := volume)).toLp φ
+    have eq : inner ℝ (U t) z = ∫ x, inner ℝ (U t x) (φ x) := by
+      rw [L2.inner_def]
+      apply integral_congr_ae
+      filter_upwards [(hφ.continuous.memLp_of_hasCompactSupport kφ (p := 2) (μ := volume)).coeFn_toLp] with x hx
+      rw [show z x = φ x from hx]
+    rw [← eq]
+    apply (hlim t z).congr'
+    obtain ⟨A,_,hA⟩ := contains_compact kφ
+    filter_upwards [rad (eventually_ge_atTop A)] with n hn
+    exact inner_cell_test (sm n t).continuous hφ kφ (hA _ hn)
+  refine ⟨u,p,U,E,f,Ultrafilter.of_le _,front,hU,?_,?_,?_,?_⟩
+  · intro t z
+    apply (hlim t z).congr
+    intro n
+    rw [L2.inner_def,← integral_indicator (compact_cell _).measurableSet]
+    apply integral_congr_ae
+    filter_upwards [(mem_cell_slice (R := r n) (sm n t).continuous).coeFn_toLp] with x hx
+    rw [show cut t n x = _ from hx]
+    by_cases h : x ∈ cell (r n) <;> simp [r,v] at h ⊢ <;> simp [h]
+  · intro t ψ hψ kψ
+    obtain ⟨cg,kg⟩ := compact_gradient hψ kψ
+    apply tendsto_nhds_unique (measurement t _ cg kg)
+    have hz (n : ℕ) := solenoidal_gradient_test (sm n t)
+      (fun x => (square_physical_equation (R := r n) (front _) t.property x).1) hψ kψ
+    simpa only [hz] using (tendsto_const_nhds (x := (0:ℝ)) (f := (f : Filter ℕ)))
+  · intro φ hφ kφ
+    apply tendsto_nhds_unique (measurement ⟨0,show (0:ℝ) ≤ 0 from le_rfl⟩ φ hφ kφ)
+    exact (velocityPair_tendsto_locallyUniformly lim (fun R =>
+      (slices (R := R) (front R) (le_rfl : 0 ≤ (0:ℝ))).1.continuous)
+      (a.value.smooth ⊤).continuous hφ kφ).comp rad
+  · intro φ hφ kφ dφ
+    obtain ⟨A,B,H⟩ := tests φ hφ kφ dφ
+    refine ⟨B,LipschitzWith.of_dist_le_mul ?_⟩
+    intro t s
+    apply le_of_tendsto ((measurement t φ hφ kφ).dist (measurement s φ hφ kφ))
+    filter_upwards [rad (eventually_ge_atTop A)] with n hn
+    exact (H (r n) hn).2.dist_le_mul _ t.property _ s.property
+
+#print axioms expanding_square_weak_velocity
 end D1Transfer.PlanarLimit
