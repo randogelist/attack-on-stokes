@@ -2922,3 +2922,57 @@ theorem wholeSpaceThree_heat_duhamel_bound
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_duhamel_bound
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+theorem wholeSpaceThree_realHeat_solenoidal
+    (r : ℝ) (hr : 0 < r) (v : SpatialL2) (hv : Solenoidal v) :
+    Solenoidal (wholeSpaceThreeRealHeatCLM r hr.le v) := by
+  obtain ⟨u, hu, hsol⟩ := wholeSpaceThree_exists_nativeH1_heat r hr v
+  have he := wholeSpaceThree_heatH1CLM_velocity r hr v
+  have hU : u = wholeSpaceThreeHeatH1CLM r hr v := by
+    apply physicalH1Velocity_injective
+    rw [he]
+    exact (QFA.Endpoints.Representation.complexifyL2LI.injective
+      ((Lp.fourierTransformₗᵢ Space QFA.Endpoints.Agmon.ComplexVector).injective
+        (hu.trans (wholeSpaceThree_fourier_realHeatCLM r hr.le v).symm)))
+  rw [← he, ← hU]
+  exact hsol hv
+
+/-- The native H¹ Duhamel integral has exactly the real L² Duhamel
+velocity and is solenoidal whenever the forcing is solenoidal. -/
+theorem wholeSpaceThree_heat_duhamel_velocity_solenoidal
+    (F : ℝ → SpatialL2) (T : ℝ)
+    (hi : IntegrableOn (wholeSpaceThreeHeatDuhamelIntegrand F T) (Set.Ioo 0 T) volume) :
+    let V := physicalH1Velocity (∫ r in Set.Ioo 0 T, wholeSpaceThreeHeatDuhamelIntegrand F T r)
+    V = (∫ r in Set.Ioo 0 T, if hr : 0 < r then wholeSpaceThreeRealHeatCLM r hr.le (F (T - r)) else 0) ∧
+      ((∀ s ∈ Set.Ioo 0 T, Solenoidal (F s)) → Solenoidal V) := by
+  let V := physicalH1Velocity (∫ r in Set.Ioo 0 T, wholeSpaceThreeHeatDuhamelIntegrand F T r)
+  have he : V = ∫ r in Set.Ioo 0 T,
+      physicalH1Velocity (wholeSpaceThreeHeatDuhamelIntegrand F T r) :=
+    (physicalH1Velocity.integral_comp_comm hi).symm
+  refine ⟨he.trans ?_, ?_⟩
+  · apply integral_congr_ae
+    filter_upwards [ae_restrict_mem (μ := volume) (measurableSet_Ioo (a := 0) (b := T))]
+      with r hr
+    rw [wholeSpaceThreeHeatDuhamelIntegrand, dif_pos hr.1, dif_pos hr.1,
+      wholeSpaceThree_heatH1CLM_velocity]
+  · intro hF
+    apply (solenoidal_iff_testCLM V).mpr
+    intro φ
+    rw [he, ← (solenoidalTestCLM φ).integral_comp_comm (physicalH1Velocity.integrable_comp hi)]
+    calc
+      _ = ∫ _r in Set.Ioo 0 T, (0 : ℝ) := by
+        apply integral_congr_ae
+        filter_upwards [ae_restrict_mem (μ := volume) (measurableSet_Ioo (a := 0) (b := T))]
+          with r hr
+        rw [wholeSpaceThreeHeatDuhamelIntegrand, dif_pos hr.1, wholeSpaceThree_heatH1CLM_velocity]
+        exact (solenoidal_iff_testCLM _).mp
+          (wholeSpaceThree_realHeat_solenoidal r hr.1 _ (hF _ ⟨sub_pos.mpr hr.2, sub_lt_self _ hr.1⟩)) φ
+      _ = 0 := integral_zero _ _
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_duhamel_velocity_solenoidal
