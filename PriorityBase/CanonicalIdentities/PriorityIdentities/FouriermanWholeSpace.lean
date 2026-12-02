@@ -2570,3 +2570,56 @@ end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_hermitian
 #print axioms Mejor.Fourierman.wholeSpaceThree_direction_frequency_hermitian
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.H1Fourier
+open MethbokeAddon.QuasiFeffermanA.RealFourier
+open MethbokeAddon.QuasiFeffermanA.LeraySolenoidal
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped InnerProductSpace
+
+/-- Positive-time heat smoothing of a real datum produces the actual
+physical H¹ state. It preserves solenoidality of the datum. -/
+theorem wholeSpaceThree_exists_nativeH1_heat
+    (t : ℝ) (ht : 0 < t) (v : SpatialL2) :
+    ∃ u : PhysicalH1,
+      𝓕 (complexifyL2 (physicalH1Velocity u)) =
+        wholeSpaceThreeHeatFrequency t ht.le (𝓕 (complexifyL2 v)) ∧
+      (Solenoidal v → Solenoidal (physicalH1Velocity u)) := by
+  let f : ComplexL2 := 𝓕 (complexifyL2 v)
+  let g := wholeSpaceThreeHeatFrequency t ht.le f
+  have hg := wholeSpaceThree_heat_frequency_hermitian t ht.le f (hermitian_fourier_complexify v)
+  obtain ⟨w, hw⟩ := (exists_fourier_complexify_iff_hermitian_eq g).mpr hg
+  let F (i : Fin 3) (ξ : Space) :=
+    ((2 * Real.pi * Complex.I) * (inner ℝ ξ (coordinateVector i) : ℂ)) • g ξ
+  have hm (i : Fin 3) : MemLp (F i) 2 volume :=
+    wholeSpaceThree_heat_frequency_direction_memLp t ht f (coordinateVector i)
+  let d (i : Fin 3) : ComplexL2 := (hm i).toLp (F i)
+  have he (i : Fin 3) : hermitianL2CLM (d i) = d i :=
+    wholeSpaceThree_direction_frequency_hermitian g (d i) (coordinateVector i) hg (hm i).coeFn_toLp
+  choose G hG using fun i : Fin 3 =>
+    (exists_fourier_complexify_iff_hermitian_eq (d i)).mpr (he i)
+  have hweak : SpatialWeakGradient w G := by
+    apply (spatialWeakGradient_iff_fourier_ae w G).mpr
+    rw [hw, ae_all_iff]
+    intro i
+    rw [hG i]
+    exact (hm i).coeFn_toLp
+  refine ⟨physicalH1OfWeakGradient w G hweak, hw, ?_⟩
+  intro hv
+  change Solenoidal w
+  apply (solenoidal_iff_fourier_transverse w).mpr
+  rw [hw]
+  filter_upwards [(solenoidal_iff_fourier_transverse v).mp hv,
+    wholeSpaceThree_heat_frequency_ae t ht.le f] with ξ hzero hheat
+  rw [show g ξ = Real.exp (-(t * ‖ξ‖ ^ 2)) • f ξ from hheat]
+  change inner ℂ (complexifyVectorLI ξ) (((Real.exp (-(t * ‖ξ‖ ^ 2)) : ℝ) : ℂ) • f ξ) = 0
+  rw [inner_smul_right]
+  exact mul_eq_zero_of_right _ hzero
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_exists_nativeH1_heat
