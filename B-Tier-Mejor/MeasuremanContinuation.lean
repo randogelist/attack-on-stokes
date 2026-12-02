@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Order.IntermediateValue
@@ -88,7 +89,47 @@ theorem inverseNorm_dissipation {A B D : ℝ → ℝ} {T viscosity C : ℝ}
     linarith [mul_nonneg (sub_nonneg.mpr hcThreshold) hnonneg]
   exact fun t ht => bound t ht (A 0) fun s hs => hA0 s ⟨hs.1, hs.2.trans ht.2⟩
 
+/-- Cauchy–Schwarz with reciprocal frequency weights. Counting measure
+gives the lattice estimate and Lebesgue measure the Euclidean estimate. -/
+theorem inverseNorm_interpolation {F : Type*} [MeasurableSpace F] (μ : Measure F)
+    {amplitude radius : F → ℝ} (ha : ∀ x, 0 ≤ amplitude x) (hr : ∀ x, 0 < radius x)
+    (hlow : AEStronglyMeasurable (fun x => Real.sqrt (amplitude x / radius x)) μ)
+    (hhigh : AEStronglyMeasurable (fun x => Real.sqrt (amplitude x * radius x)) μ)
+    (hlowInt : Integrable (fun x => amplitude x / radius x) μ)
+    (hhighInt : Integrable (fun x => amplitude x * radius x) μ) :
+    (∫ x, amplitude x ∂μ) ^ 2 ≤
+      (∫ x, amplitude x / radius x ∂μ) * (∫ x, amplitude x * radius x ∂μ) := by
+  let f := fun x => Real.sqrt (amplitude x / radius x)
+  let g := fun x => Real.sqrt (amplitude x * radius x)
+  have hf (x : F) : f x ^ 2 = amplitude x / radius x :=
+    Real.sq_sqrt (div_nonneg (ha x) (hr x).le)
+  have hg (x : F) : g x ^ 2 = amplitude x * radius x :=
+    Real.sq_sqrt (mul_nonneg (ha x) (hr x).le)
+  have hfg (x : F) : f x * g x = amplitude x := by
+    dsimp [f, g]
+    rw [← Real.sqrt_mul (div_nonneg (ha x) (hr x).le)]
+    rw [show amplitude x / radius x * (amplitude x * radius x) = amplitude x ^ 2 by
+      field_simp [ne_of_gt (hr x)]]
+    exact (Real.sqrt_sq (ha x))
+  have hfLp : MemLp f 2 μ := (memLp_two_iff_integrable_sq (f := f) hlow).mpr (by simpa only [hf] using hlowInt)
+  have hgLp : MemLp g 2 μ := (memLp_two_iff_integrable_sq (f := g) hhigh).mpr (by simpa only [hg] using hhighInt)
+  have hc : (2 : ℝ).HolderConjugate 2 := by constructor <;> norm_num
+  have hle := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := μ) (f := f) (g := g) hc
+    (Filter.Eventually.of_forall fun x => Real.sqrt_nonneg (amplitude x / radius x))
+    (Filter.Eventually.of_forall fun x => Real.sqrt_nonneg (amplitude x * radius x))
+    (by simpa using hfLp) (by simpa using hgLp)
+  have hsqrt : (∫ x, amplitude x ∂μ) ≤
+      Real.sqrt (∫ x, amplitude x / radius x ∂μ) *
+        Real.sqrt (∫ x, amplitude x * radius x ∂μ) := by
+    simp only [hfg, Real.rpow_two] at hle
+    simpa only [hf, hg, Real.sqrt_eq_rpow] using hle
+  have hsq := pow_le_pow_left₀ (integral_nonneg ha) hsqrt 2
+  rw [mul_pow, Real.sq_sqrt (integral_nonneg fun x => div_nonneg (ha x) (hr x).le),
+    Real.sq_sqrt (integral_nonneg fun x => mul_nonneg (ha x) (hr x).le)] at hsq
+  exact hsq
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
 #print axioms Measureman.inverseNorm_dissipation
+#print axioms Measureman.inverseNorm_interpolation

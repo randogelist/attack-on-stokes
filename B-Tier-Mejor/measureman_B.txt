@@ -362,6 +362,11 @@ Fourier interpolation. Lean 4.33.0 reports propext, Classical.choice
 and Quot.sound for both results. The domain-specific derivation of
 the input inequalities remains outside this native check.
 
+The same file verifies Fourier interpolation using a measure-independent
+Cauchy–Schwarz argument with weights |ξ|⁻¹ and |ξ|. It applies to the
+nonzero-frequency counting or Lebesgue measure once the two weighted
+functions are integrable. The axiom report is the same.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
