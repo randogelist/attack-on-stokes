@@ -625,9 +625,20 @@ datum and Navier-Stokes viscosity and divergence factors. The axiom
 audit reported only propext, Classical.choice, and Quot.sound. The
 concrete solution satisfies the restarted equation at every intermediate
 time. Lean also checked uniqueness across common intervals for restarted
-paths and the Duhamel identity across a join. An a priori bound that
-prevents finite maximal lifetime and smooth physical recovery remain
-to be checked for the Euclidean bridge.
+paths and the Duhamel identity across a join.
+
+For Schwartz data in finite dimension d >= 2 with sufficiently small
+inverse Fourier mass, the inverse-mass and weighted energy estimates now
+give a uniform restart bound and a global projected mild solution.
+Uniqueness identifies the solutions at different Fourier weights.
+The resulting physical field takes the prescribed initial value, is
+jointly continuous in time and space, and is spatially smooth at every
+nonnegative time. Lean 4.33.0 checked
+exists_continuous_spatially_smooth_global_mild_solution with propext,
+Classical.choice and Quot.sound. The Euclidean bridge still needs the
+physical unforced velocity and pressure equations, time regularity,
+the real solenoidal specialization, and the Gaussian event argument.
+The registered torus and Euclidean probability bridges remain open.
 
 Repository sources
 
