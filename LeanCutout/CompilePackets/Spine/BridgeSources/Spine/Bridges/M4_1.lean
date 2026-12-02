@@ -1,3 +1,4 @@
+import Spine.Bridges.StokesSpectrum
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.InnerProductSpace.ProdL2
@@ -237,3 +238,119 @@ end AttackOnStokes.Bridges.M4_1
 
 #print axioms AttackOnStokes.Bridges.M4_1.calibratedStokesAssembly
 #print axioms AttackOnStokes.Bridges.M4_1.weakStokesWithPhysicalSymbol
+
+namespace AttackOnStokes.Bridges.M4_1
+
+noncomputable section
+
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 600000
+set_option synthInstance.maxHeartbeats 500000
+
+open MeasureTheory Set FourierTrace StokesSpectrum
+open scoped ENNReal Interval
+
+variable {d : ℕ} {α : Type*} [MeasurableSpace α] (M : Model d α)
+
+abbrev slab (T : ℝ) := StokesGraph.trajectories (J M) T
+
+def traceCoordinate (T : ℝ) : slab M T →L[ℝ] H M :=
+  (ContinuousLinearMap.fst ℝ (H M) (F M T × F M T)).comp (slab M T).subtypeL
+
+def upperCoordinate (T : ℝ) : slab M T →L[ℝ] F M T :=
+  (ContinuousLinearMap.fst ℝ (F M T) (F M T)).comp
+    ((ContinuousLinearMap.snd ℝ (H M) (F M T × F M T)).comp (slab M T).subtypeL)
+
+def rateCoordinate (T : ℝ) : slab M T →L[ℝ] F M T :=
+  (ContinuousLinearMap.snd ℝ (F M T) (F M T)).comp
+    ((ContinuousLinearMap.snd ℝ (H M) (F M T × F M T)).comp (slab M T).subtypeL)
+
+def laplaceCoordinate (b : Bool) (T : ℝ) : slab M T →L[ℝ] F M T :=
+  ((D M b).compLpL 2 (volume.restrict (Icc 0 T))).comp (upperCoordinate M T)
+
+def fourierContext (b : Bool) {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) : Context (H M) (F M T) (slab M T) :=
+  nativeCoordinateContext ν (traceCoordinate M T) (rateCoordinate M T) (laplaceCoordinate M b T)
+    (fun a f => (graphEquiv M b hT hν).symm (a,f))
+
+/-- The actual closed distributional graph realizes the full Stokes coordinate
+map with a Hilbert pullback norm and equivalent intersection norm. -/
+theorem fourierGraphIsomorphism (b : Bool) {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) :
+    conclusion (fourierContext M b hT hν) ∧
+      ∃ S : slab M T ≃L[ℝ] WithLp 2 (H M × F M T), ∀ u,
+        S u = weightedCoords ν (traceCoordinate M T) (rateCoordinate M T) (laplaceCoordinate M b T) u :=
+  calibratedStokesAssembly hν _ _ _ _
+    (fun a f => (graphEquiv M b hT hν).apply_symm_apply (a,f))
+    (fun u => (graphEquiv M b hT hν).symm_apply_apply u)
+
+/-- Reading the same coefficient at the high and low Sobolev orders recovers
+the unshifted physical Laplacian, including arbitrary real orders. -/
+theorem physicalLaplacian (b : Bool) (s : ℝ) (u : H M) :
+    coefficients M (s-1) (D M b u) =ᵐ[M.μ] fun ξ => wave M b ξ • coefficients M (s+1) u ξ := by
+  filter_upwards [multiplier_ae M (viscous M b) u] with ξ he
+  unfold coefficients
+  rw [he,smul_smul,smul_smul]
+  dsimp only [viscous]
+  have hp := zero_lt_one.trans_le (M.one_le ξ)
+  rw [show -(s-1)/2 = -(s+1)/2+1 by ring,Real.rpow_add hp,Real.rpow_one]
+  congr 1
+  field_simp
+
+private theorem lower_injective : Function.Injective (J M) := by
+  intro u v huv
+  apply Subtype.ext; apply Lp.ext
+  filter_upwards [multiplier_ae M (lower M) u,multiplier_ae M (lower M) v] with ξ hu hv
+  have he := congrArg (fun z : solenoidal M => z.1 ξ) huv
+  rw [hu,hv] at he
+  exact smul_right_injective _ (inv_ne_zero (Real.sqrt_pos.mpr (zero_lt_one.trans_le (M.one_le ξ))).ne') he
+
+private theorem timeRepresentative {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+    (S : SpectralTrace.Scale V) (inj : Function.Injective S.embed) {T : ℝ} (hT : 0 < T)
+    (u : StokesGraph.trajectories S.embed T) :
+    ∃ p : ℝ → V, ContinuousOn p (Icc 0 T) ∧ p 0 = u.1.1 ∧
+      (∀ r ∈ Icc 0 T, S.embed (p r) = S.embed u.1.1 + ∫ t in 0..r, u.1.2.2 t) ∧
+      p =ᵐ[volume.restrict (Icc 0 T)] fun t => S.embed (u.1.2.1 t) := by
+  have hw := StokesGraph.weak_of_mem hT.le S.embed u
+  obtain ⟨_,p,_,hp,hr,_,_⟩ := SpectralTrace.exists_trace S hT (Lp.memLp u.1.2.1) (Lp.memLp u.1.2.2) hw
+  have hu := (StokesGraph.mem_iff_primitive hT S.embed u.1.1 u.1.2.1 u.1.2.2).mp u.2
+  have hi : IntervalIntegrable (fun t => u.1.2.2 t) volume 0 T :=
+    (intervalIntegrable_iff_integrableOn_Icc_of_le hT.le).mpr ((Lp.memLp u.1.2.2).integrable (by norm_num))
+  have hc : ContinuousOn (fun r => ∫ t in 0..r, u.1.2.2 t) (Icc 0 T) :=
+    by simpa only [uIcc_of_le hT.le] using (StokesBand.ac_integral hi).continuousOn
+  have eq : EqOn (fun r => S.embed (p r)) (fun r => S.embed u.1.1 + ∫ t in 0..r, u.1.2.2 t) (Icc 0 T) := by
+    apply Measure.eqOn_of_ae_eq ((hr.fun_comp S.embed).trans hu) (S.embed.continuous.comp_continuousOn hp) (continuousOn_const.add hc)
+    rw [interior_Icc,closure_Ioo hT.ne]
+  refine ⟨p,hp,inj ?_,eq,hr⟩
+  simpa only [intervalIntegral.integral_same,add_zero] using eq (left_mem_Icc.mpr hT.le)
+
+/-- On the full interval the initial coordinate really is time evaluation of
+the strong Sobolev representative. Its lower-order realization is the Bochner
+primitive of the weak derivative. -/
+theorem graphTrace {T : ℝ} (hT : 0 < T) (u : StokesGraph.trajectories (scale M).embed T) :
+    ∃ p : ℝ → H M, ContinuousOn p (Icc 0 T) ∧ p 0 = u.1.1 ∧
+      (∀ r ∈ Icc 0 T, (scale M).embed (p r) = (scale M).embed u.1.1 + ∫ t in 0..r, u.1.2.2 t) ∧
+      p =ᵐ[volume.restrict (Icc 0 T)] fun t => (scale M).embed (u.1.2.1 t) :=
+  timeRepresentative (V:=H M) (scale M) (lower_injective M) hT u
+
+/-- Both physical frequency domains carry the registered graph in all dimensions. -/
+theorem euclideanNativeStokes (n : ℕ) {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) :
+    conclusion (fourierContext (euclidean n) true hT hν) ∧
+      ∀ ξ, wave (euclidean n) true ξ = 4*Real.pi^2*‖ξ‖^2 := by
+  refine ⟨(fourierGraphIsomorphism _ _ hT hν).1,fun ξ => ?_⟩
+  change 1 + 4*Real.pi^2*‖ξ‖^2 - 1 = _
+  ring
+
+theorem periodicNativeStokes (n : ℕ) (homogeneous : Bool) {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) :
+    conclusion (fourierContext (periodic n homogeneous) (!homogeneous) hT hν) ∧
+      ∀ k, wave (periodic n homogeneous) (!homogeneous) k = latticeEigen k := by
+  refine ⟨(fourierGraphIsomorphism _ _ hT hν).1,fun k => ?_⟩
+  cases homogeneous
+  · change 1 + latticeEigen k - 1 = _; ring
+  · change 0 + latticeEigen k - 0 = _; ring
+
+#print axioms physicalLaplacian
+#print axioms graphTrace
+#print axioms euclideanNativeStokes
+#print axioms periodicNativeStokes
+
+end
+end AttackOnStokes.Bridges.M4_1
