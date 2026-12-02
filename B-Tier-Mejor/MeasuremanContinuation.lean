@@ -171,6 +171,64 @@ theorem inverseNorm_budget_of_integrated_energy {A B D : ℝ → ℝ} {T viscosi
   intro t ht
   exact ⟨(add_le_add_left (hM t ht) _).trans (hd t ht), hb t ht⟩
 
+/-- Convert the extended-real Fourier energy estimate to a finite inverse
+mass and the small-data bounds on a compact existence interval. -/
+theorem inverseNorm_budget_of_lintegral_energy {A : ℝ → ℝ≥0∞} {B D : ℝ → ℝ}
+    {T viscosity C : ℝ} (hT : 0 ≤ T) (hν : 0 ≤ viscosity) (hC : 0 ≤ C)
+    (hinit : A 0 ≠ ⊤) (hsmall : C * (A 0).toReal < viscosity)
+    (hB : ContinuousOn B (Icc 0 T)) (hD : ContinuousOn D (Icc 0 T))
+    (hD₀ : ∀ t ∈ Icc 0 T, 0 ≤ D t)
+    (hinterp : ∀ t ∈ Icc 0 T, A t ≠ ⊤ → B t ^ 2 ≤ (A t).toReal * D t)
+    (henergy : ∀ t ∈ Icc 0 T,
+      A t + ENNReal.ofReal viscosity * (∫⁻ s in Ioc 0 t, ENNReal.ofReal (D s)) ≤
+      A 0 + ENNReal.ofReal C * (∫⁻ s in Ioc 0 t, (ENNReal.ofReal (B s)) ^ 2))
+    (hB₀ : ∀ t ∈ Icc 0 T, 0 ≤ B t) :
+    ∀ t ∈ Icc 0 T, A t ≠ ⊤ ∧
+      (A t).toReal + (viscosity - C * (A 0).toReal) * (∫ s in 0..t, D s) ≤ (A 0).toReal ∧
+      (∫ s in 0..t, B s ^ 2) ≤ (A 0).toReal ^ 2 / (viscosity - C * (A 0).toReal) := by
+  have restrict {t : ℝ} (ht : t ∈ Icc 0 T) : uIcc 0 t ⊆ Icc 0 T := by
+    rw [uIcc_of_le ht.1]
+    exact Icc_subset_Icc_right ht.2
+  have timeInt {g : ℝ → ℝ} (hg : ContinuousOn g (Icc 0 T)) (t : ℝ) (ht : t ∈ Icc 0 T) :
+      IntervalIntegrable g volume 0 t := (hg.mono (restrict ht)).intervalIntegrable
+  have convertInt {g : ℝ → ℝ} (hg : ContinuousOn g (Icc 0 T))
+      (h₀ : ∀ s ∈ Icc 0 T, 0 ≤ g s) (t : ℝ) (ht : t ∈ Icc 0 T) :
+      (∫⁻ s in Ioc 0 t, ENNReal.ofReal (g s)) = ENNReal.ofReal (∫ s in 0..t, g s) := by
+    rw [intervalIntegral.integral_of_le ht.1]
+    apply (ofReal_integral_eq_lintegral_ofReal ((timeInt hg t ht).1) _).symm
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
+    exact h₀ s ⟨hs.1.le, hs.2.trans ht.2⟩
+  have hraw (t : ℝ) (ht : t ∈ Icc 0 T) :
+      A t + ENNReal.ofReal viscosity * ENNReal.ofReal (∫ s in 0..t, D s) ≤
+      A 0 + ENNReal.ofReal C * ENNReal.ofReal (∫ s in 0..t, B s ^ 2) := by
+    rw [← convertInt hD hD₀ t ht,
+      ← convertInt (g := fun s => B s ^ 2) (hB.pow 2) (fun s _ => sq_nonneg (B s)) t ht]
+    apply (henergy t ht).trans_eq
+    congr 2
+    apply lintegral_congr_ae
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
+    exact (ENNReal.ofReal_pow (hB₀ s ⟨hs.1.le, hs.2.trans ht.2⟩) 2).symm
+  have hfinite (t : ℝ) (ht : t ∈ Icc 0 T) : A t ≠ ⊤ :=
+    ne_top_of_le_ne_top (ENNReal.add_ne_top.mpr ⟨hinit, ENNReal.mul_ne_top
+      ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top⟩) (le_self_add.trans (hraw t ht))
+  have hre (t : ℝ) (ht : t ∈ Icc 0 T) := (ENNReal.toReal_le_toReal
+    (ENNReal.add_ne_top.mpr ⟨hfinite t ht, ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top⟩)
+    (ENNReal.add_ne_top.mpr ⟨hinit, ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top⟩)).mpr (hraw t ht)
+  have he (t : ℝ) (ht : t ∈ Icc 0 T) :
+      (A t).toReal + viscosity * (∫ s in 0..t, D s) ≤
+      (A 0).toReal + C * (∫ s in 0..t, B s ^ 2) := by
+    have d := intervalIntegral.integral_nonneg (μ := volume) ht.1
+      (fun s hs => hD₀ s ⟨hs.1, hs.2.trans ht.2⟩)
+    have b := intervalIntegral.integral_nonneg (μ := volume) ht.1 (fun s _ => sq_nonneg (B s))
+    simpa only [ENNReal.toReal_add (hfinite t ht) (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top),
+      ENNReal.toReal_add hinit (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top),
+      ENNReal.toReal_mul, ENNReal.toReal_ofReal hν, ENNReal.toReal_ofReal hC,
+      ENNReal.toReal_ofReal d, ENNReal.toReal_ofReal b] using hre t ht
+  have bound := inverseNorm_budget_of_integrated_energy (A := fun s => (A s).toReal)
+    hT hC hsmall (fun s hs => ⟨ENNReal.toReal_nonneg, hD₀ s hs⟩)
+    (fun s hs => hinterp s hs (hfinite s hs)) (timeInt hD) (timeInt (hB.pow 2)) he
+  exact fun t ht => ⟨hfinite t ht, bound t ht⟩
+
 /-- Cauchy–Schwarz with reciprocal frequency weights. Counting measure
 gives the lattice estimate and Lebesgue measure the Euclidean estimate. -/
 theorem inverseNorm_interpolation_ae {F : Type*} [MeasurableSpace F] (μ : Measure F)
@@ -1297,3 +1355,4 @@ end Measureman
 #print axioms Measureman.inverseNorm_energy_of_ae_duhamel_convolution
 #print axioms Measureman.inverseNorm_budget_of_integrated_energy
 #print axioms Measureman.inverseNorm_interpolation_ae
+#print axioms Measureman.inverseNorm_budget_of_lintegral_energy
