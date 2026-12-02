@@ -361,6 +361,45 @@ theorem exists_schwartz_weighted_approximation
     exact happ n
   simpa only [heq] using hlimit
 
+/-- The reciprocal Sobolev weight converts weighted L² control into
+Fourier L¹ control. This is the estimate used before Fourier inversion. -/
+theorem integral_norm_le_reciprocalWeight {V : Type*} [MeasurableSpace V]
+    (μ : Measure V) {weight : V → ℝ} (hw : ∀ x, 0 < weight x) {f : V → ℂ}
+    (hinv : MemLp (fun x => (weight x)⁻¹) 2 μ)
+    (hweighted : MemLp (fun x => (weight x : ℂ) * f x) 2 μ) :
+    (∫ x, ‖f x‖ ∂μ) ≤
+      Real.sqrt (∫ x, ((weight x)⁻¹) ^ 2 ∂μ) *
+        Real.sqrt (∫ x, ‖(weight x : ℂ) * f x‖ ^ 2 ∂μ) := by
+  let a (x : V) := (weight x)⁻¹
+  let b (x : V) := ‖(weight x : ℂ) * f x‖
+  have ha (x : V) : 0 ≤ a x := inv_nonneg.mpr (hw x).le
+  have hb (x : V) : 0 ≤ b x := norm_nonneg _
+  have hab (x : V) : a x * b x = ‖f x‖ := by
+    dsimp [a, b]
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (hw x).le,
+      ← mul_assoc, inv_mul_cancel₀ (hw x).ne', one_mul]
+  have hc : (2 : ℝ).HolderConjugate 2 := by constructor <;> norm_num
+  have hbLp : MemLp b 2 μ := hweighted.norm
+  have h := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := μ) (f := a) (g := b) hc
+    (Eventually.of_forall ha) (Eventually.of_forall hb)
+    (by simpa using hinv) (by simpa using hbLp)
+  simpa only [hab, Real.rpow_two, Real.sqrt_eq_rpow] using h
+
+/-- The reciprocal-weight estimate controls the inverse Fourier
+transform uniformly in physical space. -/
+theorem norm_fourierInv_le_reciprocalWeight {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {weight : V → ℝ} (hw : ∀ x, 0 < weight x) {f : V → ℂ}
+    (hinv : MemLp (fun x => (weight x)⁻¹) 2 volume)
+    (hweighted : MemLp (fun x => (weight x : ℂ) * f x) 2 volume) (x : V) :
+    ‖(𝓕⁻ f : V → ℂ) x‖ ≤
+      Real.sqrt (∫ y, ((weight y)⁻¹) ^ 2) *
+        Real.sqrt (∫ y, ‖(weight y : ℂ) * f y‖ ^ 2) := by
+  rw [Real.fourierInv_eq]
+  refine (norm_integral_le_integral_norm _).trans ?_
+  simpa only [Circle.smul_def, norm_smul, Circle.norm_coe, one_mul] using
+    integral_norm_le_reciprocalWeight volume hw hinv hweighted
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -376,3 +415,5 @@ end Measureman
 #print axioms Measureman.ae_euclidean_L2_fourier_pairing
 #print axioms Measureman.ae_euclidean_fourier_pairing_of_physical_limits
 #print axioms Measureman.exists_schwartz_weighted_approximation
+#print axioms Measureman.integral_norm_le_reciprocalWeight
+#print axioms Measureman.norm_fourierInv_le_reciprocalWeight

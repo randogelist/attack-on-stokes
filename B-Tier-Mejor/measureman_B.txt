@@ -506,6 +506,10 @@ L² target using density and the reciprocal Bessel multiplier. This
 provides the weighted frequency approximants without a separate
 mollification formalization.
 
+The reciprocal-weight estimate and inverse Fourier bound turn weighted
+L² control into uniform physical-space control when the reciprocal
+weight is square integrable. Both are now checked in Lean.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
