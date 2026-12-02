@@ -927,3 +927,68 @@ theorem wholeSpaceThree_laplacian_norm_sq_eq_hessian
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_laplacian_norm_sq_eq_hessian
+
+namespace Mejor.Fourierman
+open MeasureTheory MethbokeAddon.QuasiFeffermanA
+open scoped ENNReal BigOperators
+
+/-- For a classical slice with square-integrable derivatives through order two,
+the L² Hessian operator norm is controlled by the classical Laplacian. -/
+theorem wholeSpaceThree_classical_hessian_L2_le_laplacian
+    (v : Space → Space) (hv : ContDiff ℝ 1 v) (hv' : ContDiff ℝ 1 (fderiv ℝ v))
+    (hL2 : MemLp v 2 volume)
+    (h₁ : ∀ i : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector i)) 2 volume)
+    (h₂ : ∀ i j : Fin 3, MemLp (fun x =>
+      fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)) 2 volume) :
+    eLpNorm (fderiv ℝ (fderiv ℝ v)) 2 volume ≤
+      eLpNorm (fun x => ∑ i : Fin 3,
+        fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector i)) 2 volume := by
+  let V (i : Fin 3) (x : Space) := fderiv ℝ v x (coordinateVector i)
+  let d (i j : Fin 3) (x : Space) :=
+    fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)
+  have hc (i : Fin 3) : ContDiff ℝ 1 (V i) := hv'.clm_apply contDiff_const
+  have hd (i j : Fin 3) (x : Space) : fderiv ℝ (V i) x (coordinateVector j) = d j i x := by
+    change fderiv ℝ (fun y => fderiv ℝ v y (coordinateVector i)) x (coordinateVector j) = _
+    rw [fderiv_clm_apply (hv'.differentiable one_ne_zero x) (differentiableAt_const (coordinateVector i))]
+    simp [d, ContinuousLinearMap.flip_apply]
+  have hL2' (i j : Fin 3) :
+      MemLp (fun x => fderiv ℝ (V i) x (coordinateVector j)) 2 volume := by
+    simpa only [hd] using h₂ j i
+  obtain ⟨U, _, hU⟩ := wholeSpaceThree_exists_nativeH1 v hv hL2 h₁
+  choose W hW hDW using fun i : Fin 3 =>
+    wholeSpaceThree_exists_nativeH1 (V i) (hc i) (h₁ i) (hL2' i)
+  let G (i : Fin 3) := physicalH1Gradient i U
+  let H (i j : Fin 3) := physicalH1Gradient j (W i)
+  have hG (i : Fin 3) : physicalH1Velocity (W i) = G i :=
+    Lp.ext ((hW i).symm.trans (hU i))
+  have hweak (i : Fin 3) : SpatialWeakGradient (G i) (H i) := by
+    rw [← hG]
+    exact physicalH1_weakGradient (W i)
+  have hAE (i j : Fin 3) : d j i =ᵐ[volume] (H i j : Space → Space) := by
+    simpa only [hd] using hDW i j
+  have hsAE : (fun x => ∑ i : Fin 3, d i i x) =ᵐ[volume]
+      ((∑ i : Fin 3, H i i) : SpatialL2) := by
+    filter_upwards [ae_all_iff.mpr (fun i => hAE i i),
+      Lp.coeFn_finsetSum Finset.univ (fun i : Fin 3 => H i i)] with x heq hsum
+    rw [hsum]
+    exact Finset.sum_congr rfl fun i _ => heq i
+  have hlp (v₀ : SpatialL2) : eLpNorm v₀ 2 volume ^ 2 = ENNReal.ofReal (‖v₀‖ ^ 2) := by
+    rw [ENNReal.ofReal_pow (norm_nonneg _), Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top v₀)]
+  have hbound := wholeSpaceThree_hessian_L2_sq_le_entries
+    (EuclideanSpace.basisFun (Fin 3) ℝ) v hv'
+  simp only [EuclideanSpace.basisFun_apply] at hbound
+  rw [← ENNReal.rpow_le_rpow_iff (by norm_num : (0 : ℝ) < 2)]
+  simp only [ENNReal.rpow_two]
+  rw [eLpNorm_congr_ae hsAE, hlp]
+  refine hbound.trans ?_
+  rw [Finset.sum_comm]
+  change (∑ i : Fin 3, ∑ j : Fin 3, eLpNorm (d j i) 2 volume ^ 2) ≤ _
+  simp_rw [eLpNorm_congr_ae (hAE _ _), hlp]
+  rw [← Finset.sum_congr rfl (fun i _ =>
+    ENNReal.ofReal_sum_of_nonneg (fun j _ => sq_nonneg ‖H i j‖))]
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg ‖H i j‖)]
+  rw [wholeSpaceThree_laplacian_norm_sq_eq_hessian _ _ _ (physicalH1_weakGradient U) hweak]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_classical_hessian_L2_le_laplacian
