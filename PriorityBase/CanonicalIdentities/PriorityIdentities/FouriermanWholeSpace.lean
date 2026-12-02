@@ -847,3 +847,24 @@ theorem wholeSpaceThree_hessian_L2_sq_le_entries
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_hessian_L2_sq_le_entries
+
+namespace Mejor.Fourierman
+open scoped BigOperators
+
+/-- At each Fourier frequency, the squared norms of all mixed second
+derivative multipliers sum to the squared Laplacian multiplier norm. -/
+theorem hessian_fourier_multiplier_sq_sum {ι F : Type*} [Fintype ι]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (a : ι → ℝ) (z : F) :
+    (∑ i, ∑ j, ‖(a i * a j) • z‖ ^ 2) =
+      ‖(∑ i, a i ^ 2) • z‖ ^ 2 := by
+  calc
+    _ = ∑ i, ∑ j, (a i ^ 2 * a j ^ 2) * ‖z‖ ^ 2 := by
+      simp only [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+    _ = (∑ i, a i ^ 2) * (∑ j, a j ^ 2) * ‖z‖ ^ 2 := by
+      simp only [Finset.sum_mul, Finset.mul_sum, mul_comm (a _ ^ 2) (a _ ^ 2)]
+    _ = _ := by
+      rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, ← pow_two (∑ i, a i ^ 2)]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.hessian_fourier_multiplier_sq_sum
