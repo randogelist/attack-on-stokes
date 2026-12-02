@@ -358,7 +358,7 @@ Schwartz packets. In every even Euclidean dimension the explicit swirl gives the
 fixed-direction construction. The all-dimensional analytic estimate still
 needs its native local solution and continuation contracts. The limit varies the
 law at fixed d, Ω and ν. It leaves the reference probability of Reg_ν
-undetermined. Both domain bridges remain open in the project register.
+undetermined. Native verification of the Euclidean case is recorded below.
 
 Native Gaussian check
 
@@ -807,15 +807,44 @@ For each positive viscosity there is a family, indexed by real R, of finite
 strictly positive diagonal variance changes equivalent to that reference.
 The probabilities of the open interiors of the joint regularity and size
 events tend to one as R tends to infinity. By monotonicity the outer
-probabilities of the entire events also tend to one. Measurability of the
-entire joint event remains to be verified for the Euclidean bridge.
+probabilities of the entire events also tend to one.
 Native Lean 4.33.0 rechecked the eight preceding Measureman modules
 together with MeasuremanGaussianSeries, MeasuremanGaussianChanges,
 MeasuremanSchwartzTopology and MeasuremanEuclideanProbability in one
 fresh build. The final Euclidean family theorem uses propext,
 Classical.choice and Quot.sound.
-The original T³ Gaussian and permitted variance choices also remain open.
-The registered torus and Euclidean probability bridges remain open.
+
+MeasuremanEuclideanEvent proves measurability of the full smooth PDE
+event with both strict size bounds in the completion of every finite
+Borel law on the solenoidal Schwartz space. The Gaussian concentration
+limit therefore applies to this event for every finite d ≥ 2 and ν > 0.
+
+MeasuremanSmoothFields represents a smooth field on the closed half-space
+by its value and all continuous derivative fields in the topology of
+uniform convergence on compact sets. The mean value estimate on segments
+makes the derivative constraints closed. Taking the initial trace of the
+closed set of smooth divergence-free velocity and pressure solutions
+gives an analytic set of continuous velocities. MeasuremanAnalyticEvents
+proves measurability of analytic sets for completed finite measures.
+
+Native Lean 4.33.0 checked all 15 local Measureman modules in a fresh
+build. The final module was then rechecked with
+smooth_momentum_on_closed_halfline, which extends the momentum identity
+to time zero using the right derivative. The smooth-event concentration
+theorem euclidean_smooth_event_gaussian_family and the right-derivative
+theorem use propext, Classical.choice and Quot.sound.
+
+MEASUREMAN-EUCLID remains open. ModifiedNSE.Euclidean.Evolution requires
+finite L² slices, local bounds for every spectral moment, and a uniform
+energy bound. The concentration and measurability theorems above use the
+smooth PDE predicate. A proof for the native evolution must identify
+witnesses satisfying its bounds and prove measurability for that precise
+event.
+
+MEASUREMAN-TORUS remains open. The local small-inverse-norm result is
+three-dimensional. The dimension-general bridge and verification of the
+historical T³ reference Gaussian and permitted variance changes against
+the original source are outstanding.
 
 Repository sources
 
