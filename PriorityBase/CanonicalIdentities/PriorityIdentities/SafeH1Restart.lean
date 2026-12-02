@@ -40,3 +40,5 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.finite_sum_test_work
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.testGradientWork_L1_bound
 #print axioms MethbokeAddon.QuasiFeffermanA.restartGradient_time_L2
+#print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_energy
+#print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_dissipation

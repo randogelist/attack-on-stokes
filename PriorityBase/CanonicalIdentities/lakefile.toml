@@ -128,6 +128,7 @@ globs = [
   "QFASafeH1Restart.ConditionalTail",
   "QFASafeH1Restart.NonlinearRestart",
   "QFASafeH1Restart.DuhamelContinuity",
+  "QFASafeH1Restart.HeatModeEnergy",
   "QFASafeH1Restart.RelativeTransport",
   "QFASafeH1Restart.WeakMomentumWindow",
 ]

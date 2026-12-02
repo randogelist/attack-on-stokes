@@ -1,4 +1,4 @@
-import QFASafeH1Restart.DuhamelContinuity
+import QFASafeH1Restart.HeatModeEnergy
 
 set_option autoImplicit false
 
