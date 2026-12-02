@@ -530,6 +530,10 @@ Weighted L² convergence now implies ordinary L² convergence of the
 same amplitudes and a uniform inverse Fourier error tending to zero.
 The latter estimate uses the actual Bessel dimension threshold.
 
+The weighted Schwartz limit theorem identifies the ordinary inverse
+Fourier transform with the almost-everywhere L² representative and
+supplies uniform error bounds for the physical Schwartz sequence.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

@@ -611,6 +611,49 @@ theorem besselWeight_approximation_controls
       rw [hnorm]
       simpa only [scale, weighted, w, mul_sub] using h
 
+/-- For weighted Schwartz approximations, the pointwise inverse transform
+of the limit agrees with the inverse in L². The same scalar errors
+give uniform bounds for the physical Schwartz approximations. -/
+theorem inverseFourier_weighted_schwartz_limits
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {r : ℝ} (hr : (Module.finrank ℝ V : ℝ) < 4 * r)
+    {f : V → ℂ} (hf : MemLp f 2 volume) (fs : ℕ → 𝓢(V, ℂ))
+    (hfW : MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * f x) 2 volume)
+    (hfsW : ∀ n, MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * fs n x) 2 volume)
+    (hlimit : Tendsto (fun n => (hfsW n).toLp _) atTop (𝓝 (hfW.toLp _))) :
+    let physical : Lp ℂ 2 (volume : Measure V) := 𝓕⁻ (hf.toLp f)
+    Tendsto (fun n => (𝓕⁻ (fs n)).toLp 2 volume) atTop (𝓝 physical) ∧
+      (∀ᵐ x ∂(volume : Measure V), physical x = (𝓕⁻ f : V → ℂ) x) ∧
+      ∃ ε : ℕ → ℝ, (∀ n, 0 ≤ ε n) ∧ Tendsto ε atTop (𝓝 0) ∧
+        ∀ n x, ‖(𝓕⁻ (fs n)) x - (𝓕⁻ f : V → ℂ) x‖ ≤ ε n := by
+  let : Fact (1 ≤ (2 : ENNReal)) := ⟨by norm_num⟩
+  let physical : Lp ℂ 2 (volume : Measure V) := 𝓕⁻ (hf.toLp f)
+  obtain ⟨hLp, ε, hε0, hε, hbound⟩ :=
+    besselWeight_approximation_controls hr hf (fun n => (fs n).memLp 2 volume) hfW hfsW hlimit
+  have hc : Continuous (𝓕⁻ : Lp ℂ 2 (volume : Measure V) → Lp ℂ 2 (volume : Measure V)) :=
+    continuous_fourierInv
+  have hLp' : Tendsto (fun n => (fs n).toLp 2 volume) atTop (𝓝 (hf.toLp f)) := hLp
+  have hphysical : Tendsto (fun n => (𝓕⁻ (fs n)).toLp 2 volume) atTop (𝓝 physical) := by
+    simpa only [Function.comp_def, SchwartzMap.toLp_fourierInv_eq] using
+      (hc.tendsto (hf.toLp f)).comp hLp'
+  have hseq (x : V) :
+      Tendsto (fun n => (𝓕⁻ (fs n)) x) atTop (𝓝 ((𝓕⁻ f : V → ℂ) x)) := by
+    apply tendsto_iff_norm_sub_tendsto_zero.mpr
+    refine squeeze_zero (fun _ => norm_nonneg _) (fun n => ?_) hε
+    exact (SchwartzMap.fourierInv_coe (fs n)).symm ▸ hbound n x
+  obtain ⟨subseq, hmono, hae⟩ :=
+    (tendstoInMeasure_of_tendsto_Lp hphysical).exists_seq_tendsto_ae
+  refine ⟨hphysical, ?_, ε, hε0, hε, fun n x => ?_⟩
+  · have hreps : ∀ᵐ x ∂(volume : Measure V), ∀ n,
+        ((𝓕⁻ (fs n)).toLp 2 volume) x = (𝓕⁻ (fs n)) x :=
+      ae_all_iff.mpr fun n => (𝓕⁻ (fs n)).coeFn_toLp 2 volume
+    filter_upwards [hae, hreps] with x hx hrep
+    have hphys : Tendsto (fun n => (𝓕⁻ (fs (subseq n))) x) atTop (𝓝 (physical x)) := by
+      simpa only [hrep] using hx
+    exact tendsto_nhds_unique hphys ((hseq x).comp hmono.tendsto_atTop)
+  · exact (SchwartzMap.fourierInv_coe (fs n)).symm ▸ hbound n x
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -635,3 +678,4 @@ end Measureman
 #print axioms Measureman.integrable_of_reciprocalWeight
 #print axioms Measureman.norm_fourierInv_sub_le_besselWeight
 #print axioms Measureman.besselWeight_approximation_controls
+#print axioms Measureman.inverseFourier_weighted_schwartz_limits
