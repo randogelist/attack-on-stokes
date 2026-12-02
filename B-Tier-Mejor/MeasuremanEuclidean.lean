@@ -7,6 +7,7 @@ import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
@@ -2445,6 +2446,46 @@ theorem eqOn_restart_mild_paths {E : Type*} [NormedAddCommGroup E]
   have hmem : r + d ∈ agree := ⟨⟨add_nonneg hrT.1 hd.le, hreach⟩, hlast⟩
   exact (not_le_of_gt (lt_add_of_pos_right r hd)) (hgreat hmem)
 
+/-- In dimension at least two, a bounded integrable Fourier amplitude
+has a finite inverse-frequency norm, including in dimension two. -/
+theorem integrable_norm_div_frequency {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E]
+    (hd : 1 < Module.finrank ℝ V) {f : V → E} (hf : Integrable f volume)
+    {M : ℝ} (hb : ∀ x ∈ Metric.ball (0 : V) 1, ‖f x‖ ≤ M) :
+    Integrable (fun x => ‖f x‖ / ‖x‖) volume := by
+  let g (x : V) := ‖f x‖ / ‖x‖
+  have hm : AEStronglyMeasurable g volume := by
+    have h := hf.aestronglyMeasurable.norm.aemeasurable.div continuous_norm.measurable.aemeasurable
+    exact h.aestronglyMeasurable
+  have hsmall : IntegrableOn g (Metric.ball (0 : V) 1) volume := by
+    refine integrableOn_ball_of_norm_le_rpow hd.le (α := 1) (C := M)
+      (by exact_mod_cast hd) ?_ hm
+    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
+    change ‖‖f x‖ / ‖x‖‖ ≤ M * ‖x‖ ^ (-(1 : ℝ))
+    rw [Real.norm_of_nonneg (div_nonneg (norm_nonneg _) (norm_nonneg _)),
+      Real.rpow_neg (norm_nonneg _), Real.rpow_one, div_eq_mul_inv]
+    exact mul_le_mul_of_nonneg_right (hb x hx) (inv_nonneg.mpr (norm_nonneg _))
+  have hlarge : IntegrableOn g (Metric.ball (0 : V) 1)ᶜ volume := by
+    apply hf.norm.integrableOn.mono' hm.restrict
+    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet.compl] with x hx
+    have hx' : 1 ≤ ‖x‖ := by
+      simpa only [Set.mem_compl_iff, Metric.mem_ball, dist_zero_right, not_lt] using hx
+    change ‖‖f x‖ / ‖x‖‖ ≤ ‖f x‖
+    rw [Real.norm_of_nonneg (div_nonneg (norm_nonneg _) (norm_nonneg _))]
+    exact div_le_self (norm_nonneg _) hx'
+  rw [← integrableOn_univ, ← Set.union_compl_self (Metric.ball (0 : V) 1)]
+  exact integrableOn_union.mpr ⟨hsmall, hlarge⟩
+
+theorem integrable_schwartz_inverse_fourier_mass {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (hd : 1 < Module.finrank ℝ V) (a : 𝓢(V, E)) :
+    Integrable (fun x => ‖(SchwartzMap.fourierTransformCLM ℝ a) x‖ / ‖x‖) volume :=
+  integrable_norm_div_frequency hd (SchwartzMap.fourierTransformCLM ℝ a).integrable
+    (fun x _ => SchwartzMap.norm_le_seminorm ℝ (SchwartzMap.fourierTransformCLM ℝ a) x)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2513,3 +2554,4 @@ end Measureman
 #print axioms Measureman.mild_join_identity
 #print axioms Measureman.norm_euclideanFourierDivergence_le_L2
 #print axioms Measureman.norm_projectedFourierDivergence_div_frequency_le
+#print axioms Measureman.integrable_schwartz_inverse_fourier_mass
