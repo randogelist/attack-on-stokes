@@ -7,6 +7,7 @@ import Spine.Bridges.FDSN_PRODUCT
 import Spine.Bridges.M11_1
 import Spine.Bridges.M11_1_Wired
 import Spine.Bridges.M5_1
+import Spine.Bridges.SolenoidalLieCore
 import Spine.Bridges.M6_4
 import Spine.Bridges.M9_1
 import Spine.Bridges.M9_4R
