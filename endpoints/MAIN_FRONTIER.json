@@ -268,7 +268,21 @@
       "M2.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRetraction.lean — AttackOnStokes.Bridges.NativeRetraction.smoothQuotientReadout",
       "M2.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRetraction.lean — AttackOnStokes.Bridges.NativeRetraction.smoothQuotientProjection",
       "M2.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRetraction.lean — AttackOnStokes.Bridges.NativeRetraction.smoothQuotientInjection",
-      "M6.6": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_6.lean — AttackOnStokes.Bridges.M6_6.ofCountableRadialSections"
+      "M6.6": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_6.lean — AttackOnStokes.Bridges.M6_6.ofCountableRadialSections",
+      "M11.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M11_1_Wired.lean — AttackOnStokes.Bridges.M11_1.wired_conclusion",
+      "M11.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M11_2_Wired.lean — AttackOnStokes.Bridges.M11_2.wired_conclusion",
+      "M11.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M11_3.lean — AttackOnStokes.Bridges.M11_3.separateUnitBalances",
+      "M6.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_1.lean — AttackOnStokes.Bridges.M6_1.ofStokesCoordinates",
+      "M6.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_2.lean — AttackOnStokes.Bridges.M6_2.ofStokesResponse",
+      "M10.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M10_1.lean — AttackOnStokes.Bridges.M10_1.directionalEnergy",
+      "M9.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M9_1.lean — AttackOnStokes.Bridges.M9_1.fixedPressureConclusion",
+      "M9.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M9_2.lean — AttackOnStokes.Bridges.M9_2.orbit_iff_same_residual",
+      "DU01": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/DU01.lean — AttackOnStokes.Bridges.DU01.firstMissingOnRay",
+      "DU02": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/DU02.lean — AttackOnStokes.Bridges.DU02.ofOpenDomainRetraction",
+      "M10.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M10_3.lean — AttackOnStokes.Bridges.M10_3.quarterPowerCompensation",
+      "M6.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_3.lean — AttackOnStokes.Bridges.M6_3.ofContinuousAdmittedSolution",
+      "M6.7": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_7.lean — AttackOnStokes.Bridges.M6_7.ofBoundedResponses",
+      "EH02": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EH02.lean — AttackOnStokes.Bridges.EH02.ofNormalizedEvolution"
     },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {

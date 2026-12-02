@@ -1,3 +1,4 @@
+import Mathlib.Topology.Sequences
 import Spine.Bridges.M4_3
 import Spine.Bridges.M4_5
 import Spine.Bridges.M3_1
@@ -48,6 +49,31 @@ def step2 : Prop :=
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
   step1 ctx ∧ step2 ctx
+
+open Filter Set in
+/-- Density on the exact admitted domain. Smooth lifting applies to the same
+sequence whose physical solutions converge in the trajectory graph topology. -/
+theorem ofContinuousAdmittedSolution [FirstCountableTopology A]
+    (ho : IsOpen ctx.admitted) (hs : Dense ctx.smoothData)
+    (solutionContinuous : ContinuousOn ctx.solution ctx.admitted)
+    (realizes : ∀ a ∈ ctx.admitted, ctx.hit a (ctx.solution a))
+    (smoothPath : X → Prop)
+    (lift : ∀ a ∈ ctx.admitted ∩ ctx.smoothData, smoothPath (ctx.solution a)) :
+    conclusion ctx ∧ ∀ a ∈ ctx.admitted, ∃ b : ℕ → A,
+      (∀ n, b n ∈ ctx.admitted ∩ ctx.smoothData ∧ smoothPath (ctx.solution (b n))) ∧
+      Tendsto b atTop (nhds a) ∧ Tendsto (ctx.solution ∘ b) atTop (nhds (ctx.solution a)) := by
+  have approximate (a : A) (ha : a ∈ ctx.admitted) :
+      ∃ b : ℕ → A, (∀ n, b n ∈ ctx.admitted ∩ ctx.smoothData) ∧
+        Tendsto b atTop (nhds a) ∧ Tendsto (ctx.solution ∘ b) atTop (nhds (ctx.solution a)) := by
+    obtain ⟨b, hb, hlim⟩ := mem_closure_iff_seq_limit.mp (ho.inter_closure ⟨ha, hs a⟩)
+    exact ⟨b, hb, hlim, (solutionContinuous a ha).tendsto.comp
+      (tendsto_nhdsWithin_iff.mpr ⟨hlim, Eventually.of_forall (fun n => (hb n).1)⟩)⟩
+  refine ⟨⟨?_, approximate⟩, ?_⟩
+  · intro a ha
+    exact ⟨ctx.admitted, ho, ha, fun b hb => ⟨hb.1, realizes b hb.1⟩⟩
+  · intro a ha
+    obtain ⟨b, hb, hlim, hsol⟩ := approximate a ha
+    exact ⟨b, fun n => ⟨hb n, lift _ (hb n)⟩, hlim, hsol⟩
 
 end
 

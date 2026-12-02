@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import Mathlib.Tactic.Module
 import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Tactic.Linarith
 import Spine.Bridges.M4_2
@@ -98,6 +101,91 @@ theorem limitOfBoundedHits [CompleteSpace X] (estimate : layerEstimate ctx)
   have hit := tendsto_nhds_unique hgu ((heatContinuous.tendsto b).comp ha)
   have bound : ‖v‖ ≤ M := le_of_tendsto hv.norm (Filter.Eventually.of_forall fun n => (hits n).2)
   exact ⟨v, ⟨hv, hit, bound⟩, fun w hw => tendsto_nhds_unique hw.1 hv⟩
+
+open Filter Set
+
+variable [NormedSpace ℝ X]
+
+/-- The quadratic graph difference is exactly its differential at the
+midpoint of the two witnesses, with both bilinear terms retained. -/
+theorem layerEstimateOfQuadraticResponse
+    (Q : X →L[ℝ] (X →L[ℝ] X)) (L : X → X ≃L[ℝ] X)
+    (graph : ∀ u, ctx.graph u = u - Q u u)
+    (linear : ∀ z w, L z w = w - (Q z w + Q w z))
+    (inverseBound : ∀ M z, ‖z‖ ≤ M → ‖((L z).symm : X →L[ℝ] X)‖ ≤ ctx.gamma M)
+    (heat : Isometry ctx.heat) : layerEstimate ctx := by
+  intro a b u v M hu hv bu bv
+  let z := (1 / 2 : ℝ) • (u + v)
+  have bz : ‖z‖ ≤ M := by
+    calc
+      ‖z‖ = (1 / 2 : ℝ) * ‖u + v‖ := by
+        rw [show z = (1 / 2 : ℝ) • (u + v) from rfl, norm_smul]
+        norm_num
+      _ ≤ M := by linarith [norm_add_le u v]
+  have hmid : L z (u - v) = ctx.graph u - ctx.graph v := by
+    rw [linear, graph, graph]
+    simp only [z, map_add, map_sub, map_smul, add_apply,
+      sub_apply, smul_apply]
+    module
+  rw [hu, hv] at hmid
+  have inv := congrArg (L z).symm hmid
+  simp only [ContinuousLinearEquiv.symm_apply_apply] at inv
+  calc
+    dist u v = ‖(L z).symm (ctx.heat a - ctx.heat b)‖ := by rw [dist_eq_norm, inv]
+    _ ≤ ‖((L z).symm : X →L[ℝ] X)‖ * ‖ctx.heat a - ctx.heat b‖ :=
+      ((L z).symm : X →L[ℝ] X).le_opNorm _
+    _ ≤ ctx.gamma M * dist a b := by
+      rw [← dist_eq_norm, heat.dist_eq]
+      exact mul_le_mul_of_nonneg_right (inverseBound _ _ bz) dist_nonneg
+
+/-- At each hit the invertible differential maps a ball onto a neighborhood.
+The midpoint estimate identifies any two preimages of the same datum. -/
+theorem nearbyHitsOfQuadraticResponse [CompleteSpace X]
+    (Q : X →L[ℝ] (X →L[ℝ] X)) (L : X → X ≃L[ℝ] X)
+    (graph : ∀ u, ctx.graph u = u - Q u u)
+    (linear : ∀ z w, L z w = w - (Q z w + Q w z))
+    (estimate : layerEstimate ctx) (heat : Continuous ctx.heat) : step1 ctx := by
+  intro a u hit
+  have id' := hasStrictFDerivAt_id (𝕜 := ℝ) u
+  have hder : HasStrictFDerivAt ctx.graph (L u : X →L[ℝ] X) u := by
+    rw [show ctx.graph = fun x => x - Q x x from funext graph]
+    convert id'.sub (Q.hasStrictFDerivAt_of_bilinear id' id') using 1 <;> first | rfl | ext w
+    change L u w = w - (Q u w + Q w u)
+    exact linear u w
+  have img : ctx.graph '' Metric.ball u 1 ∈ 𝓝 (ctx.graph u) := by
+    rw [← hder.map_nhds_eq_of_equiv]
+    exact Filter.image_mem_map (Metric.ball_mem_nhds _ zero_lt_one)
+  rw [hit] at img
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp ((heat.tendsto a) img)
+  refine ⟨r, 1, hr, zero_lt_one, ?_⟩
+  intro b hb
+  obtain ⟨v, hv, heq⟩ := hball (show b ∈ Metric.ball a r from hb)
+  refine ⟨v, ⟨hv, heq⟩, ?_⟩
+  intro w hw
+  exact uniqueInLayer ctx estimate hw.2 heq (le_max_left ‖w‖ ‖v‖) (le_max_right _ _)
+
+/-- Assemble the bounded-layer theorem after calibrating the quadratic graph,
+its trace and the smooth solution readout on the chosen physical domain. -/
+theorem conclusionOfQuadraticResponse [CompleteSpace X]
+    (Q : X →L[ℝ] (X →L[ℝ] X)) (L : X → X ≃L[ℝ] X)
+    (graph : ∀ u, ctx.graph u = u - Q u u)
+    (linear : ∀ z w, L z w = w - (Q z w + Q w z))
+    (inverseBound : ∀ M z, ‖z‖ ≤ M → ‖((L z).symm : X →L[ℝ] X)‖ ≤ ctx.gamma M)
+    (heat : Isometry ctx.heat)
+    (graphTrace : ∀ u, ctx.trace (ctx.graph u) = ctx.trace u)
+    (heatTrace : ∀ a, ctx.trace (ctx.heat a) = a)
+    (readout : ∀ u a, ctx.graph u = ctx.heat a → ctx.smoothData a →
+      ctx.smoothPath u ∧ ctx.normalizedPressure u) : conclusion ctx := by
+  have estimate := layerEstimateOfQuadraticResponse ctx Q L graph linear inverseBound heat
+  have hgraph : Continuous ctx.graph := by
+    rw [show ctx.graph = fun x => x - Q x x from funext graph]
+    fun_prop
+  refine ⟨estimate, nearbyHitsOfQuadraticResponse ctx Q L graph linear estimate heat.continuous,
+    limitOfBoundedHits ctx estimate hgraph heat.continuous,
+    fun u a hit hs => (readout u a hit hs).1, ?_⟩
+  intro u a hit hs
+  exact ⟨(graphTrace u).symm.trans ((congrArg ctx.trace hit).trans (heatTrace a)),
+    (readout u a hit hs).2⟩
 
 end
 

@@ -69,6 +69,12 @@ roots = []
 globs = ["Spine.M04.PeriodicStokesCutoff"]
 
 [[lean_lib]]
+name = "IsingFinitePartition"
+srcDir = "../../ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25"
+roots = []
+globs = ["IsingCriticality.FinitePartition"]
+
+[[lean_lib]]
 name = "BridgeEndpoints"
 srcDir = "BridgeSources"
 roots = ["Spine.Bridges"]
