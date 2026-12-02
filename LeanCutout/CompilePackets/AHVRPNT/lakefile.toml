@@ -1,0 +1,23 @@
+name = "AHVRPNT"
+srcDir = "."
+defaultTargets = ["AHVRPNTChecks"]
+moreLeanArgs = ["--tstack=400000"]
+
+[[require]]
+name = "AHVR"
+path = "packages/AHVR"
+
+[[lean_lib]]
+name = "AHVRPNTLib"
+srcDir = "../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src"
+roots = ["AHVRPrimeArithmetic", "AHVRPrimeBoundary", "AHVRPrimeContinuation", "AHVRPrimeCount", "AHVRPrimeEuler", "AHVRPrimeExplicitFormula", "AHVRPrimeGerm", "AHVRPrimeGrowth", "AHVRPrimeIdentification", "AHVRPrimeLogCutoff", "AHVRPrimeMellin", "AHVRPrimeMoments", "AHVRPrimeOrderTransfer", "AHVRPrimeRate", "AHVRPrimeRealDigamma", "AHVRPrimeRealResponse", "AHVRPrimeReconstruction", "AHVRPrimeResponse", "AHVRPrimeSpectral", "AHVRPrimeTail", "AHVRPrimeTaylor", "AHVRPrimeTruncatedImport", "AHVRPrimeWideKernel", "AHVRPrimeZeroSum", "AHVRPrimeZeros", "AHVRPNT", "DonorPsiCenter"]
+
+[[lean_lib]]
+name = "Development"
+srcDir = "../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src"
+roots = ["Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi", "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe"]
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, maxHeartbeats = 4000000}
+
+[[lean_lib]]
+name = "AHVRPNTChecks"
+roots = ["AHVRPNTChecks"]

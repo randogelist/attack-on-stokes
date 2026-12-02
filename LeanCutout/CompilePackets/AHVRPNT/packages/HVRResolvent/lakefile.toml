@@ -1,0 +1,71 @@
+name = "HVRResolvent"
+srcDir = "../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src"
+defaultTargets = ["HVRResolvent"]
+moreLeanArgs = ["--tstack=400000"]
+
+[[require]]
+name = "GRH"
+path = "../GRH"
+
+[[lean_lib]]
+name = "HVRResolvent"
+roots = [
+  "HVRCrown",
+  "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+  "RiemannHypothesis.ComplexAnalysis.EntireQuotient",
+  "RiemannHypothesis.ComplexAnalysis.EvenAnalyticOrder",
+  "RiemannHypothesis.ComplexAnalysis.FactorialDyadicGrowth",
+  "RiemannHypothesis.ComplexAnalysis.GrowthRigidity",
+  "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+  "RiemannHypothesis.ComplexAnalysis.MellinGrowth",
+  "RiemannHypothesis.ComplexAnalysis.PoleProbe",
+  "RiemannHypothesis.ComplexAnalysis.ProximityGrowth",
+  "RiemannHypothesis.ComplexAnalysis.RealPartGrowth",
+  "RiemannHypothesis.ComplexAnalysis.RealSymmetry",
+  "RiemannHypothesis.GammaCancellation.CompletedZeta",
+  "RiemannHypothesis.GammaCancellation.PoleSet",
+  "RiemannHypothesis.GammaCancellation.TextbookXi",
+  "RiemannHypothesis.HadamardProduct.CanonicalProductDivisor",
+  "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
+  "RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity",
+  "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+  "RiemannHypothesis.HadamardProduct.DyadicZeroCount",
+  "RiemannHypothesis.HadamardProduct.ExponentialPrefactor",
+  "RiemannHypothesis.HadamardProduct.GenusOne",
+  "RiemannHypothesis.HadamardProduct.IndexedRealZeroSign",
+  "RiemannHypothesis.HadamardProduct.InfiniteProducts",
+  "RiemannHypothesis.HadamardProduct.LogDerivative",
+  "RiemannHypothesis.HadamardProduct.NatZeroData",
+  "RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion",
+  "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+  "RiemannHypothesis.HadamardProduct.RealZeroSign",
+  "RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion",
+  "RiemannHypothesis.RealZeros.Engine",
+  "RiemannHypothesis.RealZeros.EntireFunctions",
+  "RiemannHypothesis.Reduction.BacklundCanonicalDivisor",
+  "RiemannHypothesis.Xi.BacklundTuringBridge",
+  "RiemannHypothesis.Xi.CanonicalDivisor",
+  "RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth",
+  "RiemannHypothesis.Xi.CanonicalProductSymmetry",
+  "RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth",
+  "RiemannHypothesis.Xi.CanonicalQuotientCriterion",
+  "RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth",
+  "RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth",
+  "RiemannHypothesis.Xi.CompletedLFunctionInstance",
+  "RiemannHypothesis.Xi.Definitions",
+  "RiemannHypothesis.Xi.DyadicZeroCountBridge",
+  "RiemannHypothesis.Xi.EntireXiLogNormGrowth",
+  "RiemannHypothesis.Xi.EntireXiMellinGrowth",
+  "RiemannHypothesis.Xi.FunctionalEquation",
+  "RiemannHypothesis.Xi.HadamardLogDerivativeCriterion",
+  "RiemannHypothesis.Xi.JensenDyadicCountBridge",
+  "RiemannHypothesis.Xi.Pullback",
+  "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+  "RiemannHypothesis.Xi.SignTargets",
+  "RiemannHypothesis.Xi.StrictLagariasCriterion",
+  "RiemannHypothesis.Xi.ThetaKernelMellinGrowth",
+  "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence",
+  "RiemannHypothesis.Xi.ZetaMultiplicityBridge",
+  "RiemannHypothesis.ZeroCounting.SmoothMainTerm",
+  "RiemannHypothesis.ZeroCounting.ZetaZeros",
+]
