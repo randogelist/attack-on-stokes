@@ -644,9 +644,16 @@ each frequency it satisfies the projected Fourier differential equation
 with its own quadratic convolution. Its longitudinal component evolves
 by the free heat factor, so Fourier orthogonality at time zero persists.
 Inverting this representative gives the spatially smooth physical field.
-Recovering the time derivative after inversion, the physical unforced
-velocity and pressure equations, the real solenoidal specialization
-and the Gaussian event argument remain open.
+At every positive time the physical time derivative is the inverse
+Fourier transform of the projected quadratic term minus the diffusion
+multiplier. This derivative is jointly continuous in time and space.
+The proof bounds the quadratic forcing by a decaying frequency weight
+uniformly on compact time intervals, then uses the heat equation and
+the Schwartz initial datum to dominate the mode derivatives in L1.
+Lean 4.33.0 checked exists_global_schwartz_physical_time_derivative with
+propext, Classical.choice and Quot.sound. Identifying the physical
+Laplacian, advection and pressure gradient, proving the real solenoidal
+specialization and completing the Gaussian event argument remain open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources

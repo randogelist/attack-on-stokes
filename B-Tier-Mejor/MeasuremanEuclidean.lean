@@ -1525,6 +1525,23 @@ theorem norm_euclideanFourierDivergence_le_convolution {V E : Type*}
       exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
     _ = _ := integral_const_mul _ _
 
+private theorem convolution_amplitude_le_L2 {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
+    (∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ) ≤
+      Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ) := by
+  have hshift := μ.measurePreserving_sub_left x
+  have hc : (2 : ℝ).HolderConjugate 2 := by constructor <;> norm_num
+  have hholder := integral_mul_norm_le_Lp_mul_Lq (μ := μ) (f := f)
+    (g := fun y => g (x - y)) hc (by simpa using hf)
+    (by simpa [Function.comp_def] using hg.comp_measurePreserving hshift)
+  have heq : (∫ y, ‖g (x - y)‖ ^ (2 : ℕ) ∂μ) = ∫ y, ‖g y‖ ^ (2 : ℕ) ∂μ :=
+    hshift.integral_comp (MeasurableEquiv.subLeft x).measurableEmbedding (fun y => ‖g y‖ ^ 2)
+  norm_num [Real.rpow_two, ← Real.sqrt_eq_rpow, heq] at hholder
+  exact hholder
+
 /-- The unprojected frequency contraction is uniformly controlled by the
 two L² norms after dividing out its single output-frequency factor. -/
 theorem norm_euclideanFourierDivergence_le_L2 {V E : Type*}
@@ -1534,17 +1551,7 @@ theorem norm_euclideanFourierDivergence_le_L2 {V E : Type*}
     (frequency : V → E) {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
     ‖euclideanFourierDivergence μ frequency f g x‖ ≤ ‖frequency x‖ *
       (Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ)) := by
-  have hshift := μ.measurePreserving_sub_left x
-  have hc : (2 : ℝ).HolderConjugate 2 := by constructor <;> norm_num
-  have hholder := integral_mul_norm_le_Lp_mul_Lq (μ := μ) (f := f)
-    (g := fun y => g (x - y)) hc (by simpa using hf)
-    (by simpa [Function.comp_def] using hg.comp_measurePreserving hshift)
-  have heq : (∫ y, ‖g (x - y)‖ ^ (2 : ℕ) ∂μ) = ∫ y, ‖g y‖ ^ (2 : ℕ) ∂μ :=
-    hshift.integral_comp (MeasurableEquiv.subLeft x).measurableEmbedding (fun y => ‖g y‖ ^ 2)
-  have hpair : (∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ) ≤
-      Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ) := by
-    norm_num [Real.rpow_two, ← Real.sqrt_eq_rpow, heq] at hholder
-    exact hholder
+  have hpair := convolution_amplitude_le_L2 μ hf hg x
   exact (norm_euclideanFourierDivergence_le_convolution μ frequency hf hg x).trans
     (mul_le_mul_of_nonneg_left hpair (norm_nonneg _))
 
@@ -4527,6 +4534,265 @@ theorem global_mild_path_has_classical_fourier_modes {V E : Type*}
   dsimp only
   rw [euclideanFourierDivergence_congr volume frequency (hfg s hs) (hfg s hs)]
 
+/-- Polynomial decay of the quadratic forcing at every output frequency.
+Each input carries a Fourier weight and the constant is independent of the
+output frequency and the choice of slice representatives. -/
+theorem weighted_projected_mode_bound {V E : Type*}
+    [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant] (frequency : V → E)
+    (k : ℕ) (U W : Lp E 2 μ) {f g : V → E}
+    (hf : f =ᵐ[μ] fun y => (((1 + ‖y‖)^k : ℝ))⁻¹ • U y)
+    (hg : g =ᵐ[μ] fun y => (((1 + ‖y‖)^k : ℝ))⁻¹ • W y) (x : V) :
+    ‖euclideanLeray (frequency x) (euclideanFourierDivergence μ frequency f g x)‖ ≤
+      ‖frequency x‖ * (((1 + ‖x‖)^k : ℝ))⁻¹ * (‖U‖ * ‖W‖) := by
+  let w (y : V) := (1 + ‖y‖)^k
+  have hw (y : V) : 0 < w y := by dsimp [w]; positivity
+  have hsub (y : V) : w x ≤ w y * w (x-y) := by
+    unfold w
+    rw [← mul_pow]
+    apply pow_le_pow_left₀ (by positivity)
+    have h := norm_add_le (x-y) y
+    rw [sub_add_cancel] at h
+    nlinarith [mul_nonneg (norm_nonneg y) (norm_nonneg (x-y))]
+  obtain ⟨L, hL, _⟩ := exists_lower_fourier_weight (E := E) μ k
+  have hf₂ := (Lp.memLp (L U)).ae_eq ((hL U).trans hf.symm)
+  have hg₂ := (Lp.memLp (L W)).ae_eq ((hL W).trans hg.symm)
+  have hpair : (∫ y, ‖f y‖ * ‖g (x-y)‖ ∂μ) ≤
+      (w x)⁻¹ * (∫ y, ‖U y‖ * ‖W (x-y)‖ ∂μ) := by
+    rw [← integral_const_mul]
+    apply integral_mono_of_nonneg (Eventually.of_forall fun _ => by positivity)
+      ((integrable_convolutionAmplitude μ (Lp.memLp U) (Lp.memLp W) x).const_mul _)
+    have hshift := (μ.measurePreserving_sub_left x).quasiMeasurePreserving.ae_eq_comp hg
+    filter_upwards [hf, hshift] with y hy hy'
+    change g (x-y) = (w (x-y))⁻¹ • W (x-y) at hy'
+    change f y = (w y)⁻¹ • U y at hy
+    change ‖f y‖ * ‖g (x-y)‖ ≤ (w x)⁻¹ * (‖U y‖ * ‖W (x-y)‖)
+    rw [hy, hy', norm_smul, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (hw y).le),
+      Real.norm_of_nonneg (inv_nonneg.mpr (hw (x-y)).le)]
+    calc
+      _ = (w y * w (x-y))⁻¹ * (‖U y‖ * ‖W (x-y)‖) := by rw [mul_inv_rev]; ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right (inv_anti₀ (hw x) (hsub y)) (by positivity)
+  have hh := convolution_amplitude_le_L2 μ (Lp.memLp U) (Lp.memLp W) x
+  rw [← l2_norm_eq_sqrt U, ← l2_norm_eq_sqrt W] at hh
+  calc
+    _ ≤ _ := norm_projectedFourierDivergence_le_convolution μ frequency hf₂ hg₂ x
+    _ ≤ ‖frequency x‖ * ((w x)⁻¹ * (‖U‖ * ‖W‖)) :=
+      mul_le_mul_of_nonneg_left (hpair.trans (mul_le_mul_of_nonneg_left hh (inv_nonneg.mpr (hw x).le))) (norm_nonneg _)
+    _ = _ := by rw [mul_assoc]
+
+/-- A bound on the forcing of a single heat mode also controls its time
+derivative. Multiplication by the heat rate cancels the time integral of
+the heat kernel, including the zero-rate mode. -/
+theorem heat_mode_derivative_norm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {u F : ℝ → E} {t q M : ℝ} (ht : 0 ≤ t) (hq : 0 ≤ q) (hM : 0 ≤ M)
+    (hu : ContinuousOn u (Set.Icc 0 t)) (hf : ContinuousOn F (Set.Icc 0 t))
+    (hode : ∀ s ∈ Set.Ioo 0 t, HasDerivAt u (F s - q • u s) s)
+    (hb : ∀ s ∈ Set.Icc 0 t, ‖F s‖ ≤ M) :
+    ‖F t - q • u t‖ ≤ q * ‖u 0‖ + 2*M := by
+  let H (s : ℝ) := Real.exp (q*(s-t))
+  have hc : Continuous H := by unfold H; fun_prop
+  have hI : (∫ s in 0..t, H s * ‖F s‖) ≤ (∫ s in 0..t, H s) * M := by
+    rw [← intervalIntegral.integral_mul_const]
+    apply intervalIntegral.integral_mono_on ht
+      ((hc.continuousOn.mul hf.norm).intervalIntegrable_of_Icc ht)
+      ((hc.mul continuous_const).intervalIntegrable _ _)
+    intro s hs
+    exact mul_le_mul_of_nonneg_left (hb s hs) (Real.exp_pos _).le
+  have hheat := heatMode_duhamel_norm_le ht hu hf hode
+  have harea := heatMode_remaining_add_dissipated q 0 t
+  change H 0 + q * (∫ s in 0..t, H s) = 1 at harea
+  have hk : q * (∫ s in 0..t, H s) ≤ 1 := by linarith [show 0 ≤ H 0 from (Real.exp_pos _).le]
+  have hdec : H 0 ≤ 1 := Real.exp_le_one_iff.mpr (mul_nonpos_of_nonneg_of_nonpos hq (by linarith))
+  have ham : ‖u t‖ ≤ ‖u 0‖ + (∫ s in 0..t, H s) * M :=
+    hheat.trans (add_le_add (mul_le_of_le_one_left (norm_nonneg _) hdec) hI)
+  calc
+    _ ≤ ‖F t‖ + ‖q • u t‖ := norm_sub_le _ _
+    _ ≤ M + q * (‖u 0‖ + (∫ s in 0..t, H s) * M) := by
+      rw [norm_smul, Real.norm_of_nonneg hq]
+      exact add_le_add (hb t ⟨ht, le_rfl⟩) (mul_le_mul_of_nonneg_left ham hq)
+    _ ≤ _ := by nlinarith [mul_le_mul_of_nonneg_right hk hM]
+
+/-- An integrable bound uniform in time permits differentiation of the
+inverse Fourier integral at each physical point. -/
+theorem hasDerivAt_inverse_fourier_of_dominated_modes {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] {u D : ℝ → V → E} {t : ℝ} {S : Set ℝ} (hS : S ∈ 𝓝 t)
+    (hu : ∀ s ∈ S, Integrable (u s) volume) (hD : ∀ s ∈ S, AEStronglyMeasurable (D s) volume)
+    (hcD : ∀ x, ContinuousAt (fun s => D s x) t)
+    {b : V → ℝ} (hb : Integrable b volume) (hbound : ∀ x s, s ∈ S → ‖D s x‖ ≤ b x)
+    (hode : ∀ x s, s ∈ S → HasDerivAt (fun r => u r x) (D s x) s) (p : V) :
+    HasDerivAt (fun s => 𝓕⁻ (u s) p) (𝓕⁻ (D t) p) t ∧
+      ContinuousAt (fun y : ℝ × V => 𝓕⁻ (D y.1) y.2) (t,p) := by
+  let phase (w x : V) := Complex.exp (((2 * Real.pi * inner ℝ x w : ℝ) : ℂ) * Complex.I)
+  let c := phase p
+  have hphase (w : V) : Continuous (phase w) := by unfold phase; fun_prop
+  have hc := hphase p
+  have hn (x : V) : ‖c x‖ = 1 := by simp [c, phase, Complex.norm_exp]
+  have hi (s : ℝ) (hs : s ∈ S) : Integrable (fun x => c x • u s x) volume := by
+    refine (hu s hs).norm.mono' (hc.aestronglyMeasurable.smul (hu s hs).aestronglyMeasurable) ?_
+    filter_upwards with x
+    simp only [norm_smul, hn, one_mul, le_refl]
+  have hh := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := (volume : Measure V))
+    (F := fun s x => c x • u s x) (F' := fun s x => c x • D s x) hS
+    ((show ∀ᶠ s in 𝓝 t, s ∈ S from hS).mono fun s hs => (hi s hs).aestronglyMeasurable) (hi t (mem_of_mem_nhds hS))
+    (hc.aestronglyMeasurable.smul (hD t (mem_of_mem_nhds hS)))
+    (Eventually.of_forall fun x s hs => by simpa only [norm_smul, hn, one_mul] using hbound x s hs)
+    hb (Eventually.of_forall fun x s hs => (hode x s hs).const_smul (c x))
+  refine ⟨by simpa only [Real.fourierInv_eq', c, phase] using hh.2, ?_⟩
+  have hnear : ∀ᶠ y : ℝ × V in 𝓝 (t,p), y.1 ∈ S :=
+    continuousAt_fst.preimage_mem_nhds hS
+  have hlim := tendsto_integral_filter_of_dominated_convergence (μ := (volume : Measure V))
+    (F := fun (y : ℝ × V) x => phase y.2 x • D y.1 x)
+    (f := fun x => phase p x • D t x) b
+    (hnear.mono fun y hy => (hphase y.2).aestronglyMeasurable.smul (hD y.1 hy))
+    (hnear.mono fun y hy => Eventually.of_forall fun x => by
+      simpa only [norm_smul, show ‖phase y.2 x‖ = 1 by simp [phase, Complex.norm_exp], one_mul] using hbound x y.1 hy)
+    hb (Eventually.of_forall fun x => by
+      have hcp : Continuous (fun y : ℝ × V => phase y.2 x) := by dsimp [phase]; fun_prop
+      have hdx : Tendsto (fun y : ℝ × V => D y.1 x) (𝓝 (t,p)) (𝓝 (D t x)) :=
+        (hcD x).tendsto.comp (continuous_fst.tendsto (t,p))
+      exact (hcp.tendsto (t,p)).smul hdx)
+  simpa only [ContinuousAt, Real.fourierInv_eq', phase] using hlim
+
+/-- Differentiate a global projected Fourier solution in physical space. The
+compact-time bound on its weighted norm controls the nonlinear convolution,
+and the heat equation controls the Laplacian term with the same majorant. -/
+theorem hasDerivAt_inverse_projected_mode_path {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < m) {a : ℝ} (ha : 0 ≤ a) (σ : ℂ)
+    {z : ℝ → Lp E 2 (volume : Measure V)} (hz : Continuous z)
+    {u : ℝ → V → E} (hrep : ∀ t ≥ 0, u t =ᵐ[volume] fun x => (((1+‖x‖)^(m+1) : ℝ))⁻¹ • z t x)
+    (g : 𝓢(V,E)) (hzero : u 0 = g)
+    (hode : ∀ t ≥ 0, ∀ x, HasDerivAt (fun s => u s x)
+      (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency (u t) (u t) x) -
+        (a*‖x‖^2) • u t x) t) {t : ℝ} (ht : 0 < t) (p : V) :
+    HasDerivAt (fun s => 𝓕⁻ (u s) p)
+      (𝓕⁻ (fun x => σ • euclideanLeray (frequency x)
+        (euclideanFourierDivergence volume frequency (u t) (u t) x) - (a*‖x‖^2) • u t x) p) t ∧
+    ContinuousAt (fun y : ℝ × V => 𝓕⁻ (fun x => σ • euclideanLeray (frequency x)
+      (euclideanFourierDivergence volume frequency (u y.1) (u y.1) x) - (a*‖x‖^2) • u y.1 x) y.2) (t,p) := by
+  let T := t+1
+  let b (x : V) := (((1+‖x‖)^(m+1) : ℝ))⁻¹
+  let f (s : ℝ) (x : V) := b x • z s x
+  let F (s : ℝ) (x : V) := σ • euclideanLeray (frequency x)
+    (euclideanFourierDivergence volume frequency (u s) (u s) x)
+  let q (x : V) := a*‖x‖^2
+  have hq (x : V) : 0 ≤ q x := by dsimp [q]; positivity
+  have hT : t < T := by dsimp [T]; linarith
+  obtain ⟨B, hB⟩ := (isCompact_Icc (α := ℝ) (a := 0) (b := T)).exists_bound_of_continuousOn hz.continuousOn
+  let C := ‖σ‖ * (B*B)
+  let M (x : V) := C * (((1+‖x‖)^m : ℝ))⁻¹
+  have hC : 0 ≤ C := mul_nonneg (norm_nonneg _) (mul_self_nonneg B)
+  have hM (x : V) : 0 ≤ M x := mul_nonneg hC (by positivity)
+  have hMi : Integrable M volume := by
+    have hh := integrable_one_add_norm (E := V) (μ := (volume : Measure V))
+      (r := (m : ℝ)) (by exact_mod_cast hm)
+    apply (hh.const_mul C).congr
+    filter_upwards with x
+    change C * (1+‖x‖)^(-(m:ℝ)) = C * (((1+‖x‖)^m : ℝ))⁻¹
+    rw [Real.rpow_neg (by positivity), Real.rpow_natCast]
+  have hF (x : V) (s : ℝ) (hs : s ∈ Set.Icc 0 T) : ‖F s x‖ ≤ M x := by
+    have hh := weighted_projected_mode_bound volume frequency (m+1) (z s) (z s)
+      (hrep s hs.1) (hrep s hs.1) x
+    have hw : ‖x‖ * (((1+‖x‖)^(m+1) : ℝ))⁻¹ ≤ (((1+‖x‖)^m : ℝ))⁻¹ := by
+      rw [pow_succ, mul_inv_rev, ← mul_assoc]
+      exact mul_le_of_le_one_left (by positivity) ((mul_inv_le_iff₀ (by positivity : 0 < 1+‖x‖)).mpr (by linarith))
+    rw [hnorm] at hh
+    calc
+      ‖F s x‖ = ‖σ‖ * _ := norm_smul _ _
+      _ ≤ ‖σ‖ * ((((1+‖x‖)^m : ℝ))⁻¹ * (B*B)) :=
+        mul_le_mul_of_nonneg_left (hh.trans (mul_le_mul hw
+          (mul_self_le_mul_self (norm_nonneg _) (hB s hs)) (by positivity) (by positivity))) (norm_nonneg _)
+      _ = M x := by dsimp [M, C]; ring
+  have hFc (x : V) : ContinuousOn (fun s => F s x) (Set.Ici 0) := by
+    have hc := continuous_projected_mode_forcing volume frequency (m+1) hz
+      (f := f) (fun _ => EventuallyEq.rfl) σ x
+    apply hc.continuousOn.congr
+    intro s hs
+    dsimp only [F]
+    rw [euclideanFourierDivergence_congr volume frequency (hrep s hs) (hrep s hs)]
+  have hFm (s : ℝ) (hs : 0 ≤ s) : Measurable (F s) := by
+    have hfm : Measurable (f s) := (show Measurable b by dsimp [b]; fun_prop).smul (Lp.stronglyMeasurable (z s)).measurable
+    have hd := measurable_euclideanFourierDivergence_path (X := ℝ) volume hfreq
+      (hfm.comp measurable_snd) (hfm.comp measurable_snd)
+    have hslice := hd.comp ((measurable_const (a := s)).prodMk (measurable_id (α := V)))
+    unfold F
+    rw [euclideanFourierDivergence_congr volume frequency (hrep s hs) (hrep s hs)]
+    exact measurable_const.smul (measurable_euclideanLeray hfreq hslice)
+  have hi (s : ℝ) (hs : 0 ≤ s) : Integrable (u s) volume := by
+    obtain ⟨L, _, hL⟩ := exists_lipschitz_L2_to_L1_multiplier (E := E)
+      (memLp_polynomialWeight_inv (V := V) (m := m+1) (by omega))
+    exact (L1.integrable_coeFn (L (z s))).congr ((hL (z s)).trans (hrep s hs).symm)
+  have hD (x : V) (s : ℝ) (hs : s ∈ Set.Ioo 0 T) :
+      ‖F s x - q x • u s x‖ ≤ q x * ‖g x‖ + 2*M x := by
+    rw [← hzero]
+    exact heat_mode_derivative_norm_le hs.1.le (hq x) (hM x)
+      (fun r hr => (hode r hr.1 x).continuousAt.continuousWithinAt)
+      ((hFc x).mono fun _ hr => hr.1)
+      (fun r hr => hode r hr.1.le x) (fun r hr => hF x r ⟨hr.1, hr.2.trans hs.2.le⟩)
+  apply hasDerivAt_inverse_fourier_of_dominated_modes (D := fun s x => F s x - q x • u s x)
+    (Ioo_mem_nhds ht hT) (fun s hs => hi s hs.1.le)
+    (fun s hs => (hFm s hs.1.le).aestronglyMeasurable.sub ((show Measurable q by dsimp [q]; fun_prop).aestronglyMeasurable.smul
+      (hi s hs.1.le).aestronglyMeasurable))
+    (fun x => ((hFc x).continuousAt (Ici_mem_nhds ht)).sub
+      (continuousAt_const.smul (hode t ht.le x).continuousAt))
+    (b := fun x => q x * ‖g x‖ + 2*M x) _ hD (fun x s hs => hode s hs.1.le x) p
+  simpa only [q, mul_assoc, Pi.add_def] using ((g.integrable_pow_mul volume 2).const_mul a).add (hMi.const_mul 2)
+
+/-- The inverse Fourier field of the global small-inverse-mass solution has
+a jointly continuous time derivative on positive spacetime. Its derivative
+is the inverse transform of the projected quadratic and diffusion terms. -/
+theorem exists_global_schwartz_physical_time_derivative {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {ν : ℝ} (hν : 0 < ν) (g : 𝓢(V, E)) :
+    let a := ν * (2 * Real.pi) ^ 2
+    let σ : ℂ := -(2 * Real.pi) * Complex.I
+    let A₀ := ∫⁻ x, ‖(𝓕 g) x‖ₑ / ‖x‖ₑ
+    1 < Module.finrank ℝ V → ‖σ‖ * A₀.toReal < a →
+    ∃ (u : ℝ → V → E) (v : ℝ → V → E), u 0 = (𝓕 g : 𝓢(V,E)) ∧ v 0 = g ∧
+      Continuous (fun p : ℝ × V => v p.1 p.2) ∧
+      (∀ t ≥ 0, v t = 𝓕⁻ (u t) ∧ ContDiff ℝ (⊤ : ℕ∞) (v t)) ∧
+      (∀ t ≥ 0, ∀ x, inner ℂ (frequency x) (u t x) =
+        Real.exp (-((a*‖x‖^2)*t)) • inner ℂ (frequency x) ((𝓕 g) x)) ∧
+      (∀ t > 0, ∀ p, HasDerivAt (fun s => v s p)
+        (𝓕⁻ (fun x => σ • euclideanLeray (frequency x)
+          (euclideanFourierDivergence volume frequency (u t) (u t) x) - (a*‖x‖^2) • u t x) p) t ∧
+        ContinuousAt (fun y : ℝ × V => deriv (fun s => v s y.2) y.1) (t,p)) ∧
+      ∀ t ≥ 0, ∀ x, HasDerivAt (fun s => u s x)
+        (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency (u t) (u t) x) -
+          (a*‖x‖^2) • u t x) t := by
+  intro a σ A₀ hd hsmall
+  let m := Module.finrank ℝ V + 1
+  have hm : Module.finrank ℝ V < 2*m := by dsimp [m]; omega
+  obtain ⟨i, K, C, hi, hC, hc, hKn, hKr, z, hz, _, htrace, hjoint, hsmooth, he⟩ :=
+    global_smooth_mild_with_fourier_trace hfreq hnorm hm hν g hd hsmall
+  have ha : 0 < a := by dsimp [a]; positivity
+  obtain ⟨u, hzero, hrep, hlong, hode⟩ :=
+    global_mild_path_has_classical_fourier_modes (m := m+1) hfreq ha σ hC i _ hi z hz K hc hKn
+      (fun t ht Y Z => (hKr t ht Y Z).mono (fun x hx => hx.trans (smul_comm _ _ _))) he
+  let v (t : ℝ) := 𝓕⁻ (fun x : V => (((1 + ‖x‖) ^ (m+1) : ℝ))⁻¹ • z t x)
+  have hv (t : ℝ) (ht : 0 ≤ t) : v t = 𝓕⁻ (u t) := funext (Real.fourierInv_congr_ae (hrep t ht).symm)
+  refine ⟨u, v, hzero, htrace, hjoint, fun t ht => ⟨hv t ht, hsmooth t ht⟩,
+    fun t _ => hlong t, ?_, hode⟩
+  intro t ht p
+  have hh (r : ℝ) (hr : 0 < r) (y : V) := hasDerivAt_inverse_projected_mode_path (m := m)
+    hfreq hnorm (by dsimp [m]; omega) ha.le σ hz hrep (𝓕 g) hzero hode hr y
+  have hd (r : ℝ) (hr : 0 < r) (y : V) := (hh r hr y).1.congr_of_eventuallyEq
+    ((lt_mem_nhds hr).mono fun s hs => congrFun (hv s hs.le) y)
+  refine ⟨hd t ht p, (hh t ht p).2.congr_of_eventuallyEq ?_⟩
+  have hn : ∀ᶠ y : ℝ × V in 𝓝 (t,p), 0 < y.1 := continuousAt_fst.preimage_mem_nhds (Ioi_mem_nhds ht)
+  exact hn.mono fun y hy => (hd y.1 hy y.2).deriv
+
 /-- For sufficiently small inverse Fourier mass there is one global projected
 mode solution with the exact Schwartz Fourier trace. Its inverse is the jointly
 continuous, spatially smooth physical field at every nonnegative time. -/
@@ -4550,18 +4816,9 @@ theorem exists_global_schwartz_fourier_mode_solution {V E : Type*}
         (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency (u t) (u t) x) -
           (a*‖x‖^2) • u t x) t := by
   intro a σ A₀ hd hsmall
-  let m := Module.finrank ℝ V
-  have hm : Module.finrank ℝ V < 2*m := by dsimp [m]; omega
-  obtain ⟨i, K, C, hi, hC, hc, hKn, hKr, z, hz, _, htrace, hjoint, hsmooth, he⟩ :=
-    global_smooth_mild_with_fourier_trace hfreq hnorm hm hν g hd hsmall
-  have ha : 0 < a := by dsimp [a]; positivity
-  obtain ⟨u, hzero, hrep, hlong, hode⟩ :=
-    global_mild_path_has_classical_fourier_modes (m := m+1) hfreq ha σ hC i _ hi z hz K hc hKn
-      (fun t ht Y Z => (hKr t ht Y Z).mono (fun x hx => hx.trans (smul_comm _ _ _))) he
-  let v (t : ℝ) := 𝓕⁻ (fun x : V => (((1 + ‖x‖) ^ (m+1) : ℝ))⁻¹ • z t x)
-  refine ⟨u, v, hzero, htrace, hjoint, ?_, fun t _ => hlong t, hode⟩
-  intro t ht
-  exact ⟨funext (Real.fourierInv_congr_ae (hrep t ht).symm), hsmooth t ht⟩
+  obtain ⟨u, v, hzero, htrace, hc, hreg, hlong, _, hode⟩ :=
+    exists_global_schwartz_physical_time_derivative hfreq hnorm hν g hd hsmall
+  exact ⟨u, v, hzero, htrace, hc, hreg, hlong, hode⟩
 
 end Measureman
 
@@ -4678,3 +4935,7 @@ end Measureman
 #print axioms Measureman.exists_classical_fourier_modes
 #print axioms Measureman.global_mild_path_has_classical_fourier_modes
 #print axioms Measureman.exists_global_schwartz_fourier_mode_solution
+#print axioms Measureman.weighted_projected_mode_bound
+#print axioms Measureman.heat_mode_derivative_norm_le
+#print axioms Measureman.hasDerivAt_inverse_projected_mode_path
+#print axioms Measureman.exists_global_schwartz_physical_time_derivative
