@@ -518,6 +518,10 @@ A native multiplication estimate constructs the L² product of an L²
 field with an essentially bounded measurable multiplier and bounds its
 norm by the multiplier bound times the input norm.
 
+The L² product convergence theorem combines convergence of one factor
+in L² with uniform convergence and a common essential bound for the
+other. It uses the two-term product error decomposition.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

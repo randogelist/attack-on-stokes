@@ -455,6 +455,55 @@ theorem exists_mul_memLp_norm_le {V : Type*} [MeasurableSpace V]
       rw [show eLpNorm majorant 2 μ = ‖(C : ℂ)‖ₑ * eLpNorm f 2 μ from eLpNorm_const_smul _ _ _ _,
         ENNReal.toReal_mul, toReal_enorm, Complex.norm_real, Real.norm_of_nonneg hC]
 
+/-- Products converge in L² if one input converges in L², the
+other converges uniformly almost everywhere, and the latter input
+sequence has a common essential bound. -/
+theorem tendsto_L2_products {V : Type*} [MeasurableSpace V]
+    {μ : Measure V} {f g : V → ℂ} {fs gs : ℕ → V → ℂ}
+    (hf : MemLp f 2 μ) (hfs : ∀ n, MemLp (fs n) 2 μ)
+    (hg : AEStronglyMeasurable g μ) (hgs : ∀ n, AEStronglyMeasurable (gs n) μ)
+    {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ n, ∀ᵐ x ∂μ, ‖gs n x‖ ≤ C)
+    (hLp : Tendsto (fun n => (hfs n).toLp (fs n)) atTop (𝓝 (hf.toLp f)))
+    {ε : ℕ → ℝ} (hε0 : ∀ n, 0 ≤ ε n) (hε : Tendsto ε atTop (𝓝 0))
+    (hclose : ∀ n, ∀ᵐ x ∂μ, ‖gs n x - g x‖ ≤ ε n) :
+    ∃ hp : MemLp (fun x => f x * g x) 2 μ,
+      ∃ hps : ∀ n, MemLp (fun x => fs n x * gs n x) 2 μ,
+        Tendsto (fun n => (hps n).toLp _) atTop (𝓝 (hp.toLp _)) := by
+  have hgbound : ∀ᵐ x ∂μ, ‖g x‖ ≤ C + ε 0 := by
+    filter_upwards [hbound 0, hclose 0] with x hx hxe
+    have hnorm : ‖g x - gs 0 x‖ ≤ ε 0 := by rwa [norm_sub_rev]
+    calc
+      ‖g x‖ = ‖(g x - gs 0 x) + gs 0 x‖ := by rw [sub_add_cancel]
+      _ ≤ C + ε 0 := (norm_add_le _ _).trans (by linarith)
+  obtain ⟨hp, _⟩ := exists_mul_memLp_norm_le hf hg (add_nonneg hC (hε0 0)) hgbound
+  have hps (n : ℕ) : MemLp (fun x => fs n x * gs n x) 2 μ :=
+    (exists_mul_memLp_norm_le (hfs n) (hgs n) hC (hbound n)).choose
+  refine ⟨hp, hps, tendsto_iff_norm_sub_tendsto_zero.mpr ?_⟩
+  have herror (n : ℕ) : ‖(hps n).toLp _ - hp.toLp _‖ ≤
+      C * ‖(hfs n).toLp _ - hf.toLp _‖ + ε n * ‖hf.toLp _‖ := by
+    let a (x : V) := (fs n x - f x) * gs n x
+    let b (x : V) := f x * (gs n x - g x)
+    obtain ⟨ha, haNorm⟩ := exists_mul_memLp_norm_le
+      ((hfs n).sub hf) (hgs n) hC (hbound n)
+    obtain ⟨hb, hbNorm⟩ := exists_mul_memLp_norm_le
+      hf ((hgs n).sub hg) (hε0 n) (hclose n)
+    have ha' : MemLp a 2 μ := ha
+    have hb' : MemLp b 2 μ := hb
+    have hdecomp : (fun x => fs n x * gs n x) - (fun x => f x * g x) = a + b := by
+      funext x
+      simp only [Pi.sub_apply, Pi.add_apply, a, b]
+      ring
+    have htoLp : (hps n).toLp _ - hp.toLp _ = ha'.toLp a + hb'.toLp b := by
+      rw [← MemLp.toLp_sub, ← MemLp.toLp_add]
+      exact MemLp.toLp_congr ((hps n).sub hp) (ha'.add hb') (Filter.Eventually.of_forall (congrFun hdecomp))
+    rw [htoLp]
+    rw [(hfs n).toLp_sub hf] at haNorm
+    exact (norm_add_le _ _).trans (add_le_add haNorm hbNorm)
+  refine squeeze_zero (fun _ => norm_nonneg _) herror ?_
+  simpa only [mul_zero, zero_mul, add_zero] using
+    ((tendsto_const_nhds (x := C)).mul (tendsto_iff_norm_sub_tendsto_zero.mp hLp)).add
+      (hε.mul (tendsto_const_nhds (x := ‖hf.toLp f‖)))
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -475,3 +524,4 @@ end Measureman
 #print axioms Measureman.memLp_besselWeight_inv
 #print axioms Measureman.norm_fourierInv_le_besselWeight
 #print axioms Measureman.exists_mul_memLp_norm_le
+#print axioms Measureman.tendsto_L2_products
