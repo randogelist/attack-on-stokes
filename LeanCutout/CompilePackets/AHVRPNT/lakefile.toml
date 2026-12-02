@@ -10,7 +10,7 @@ path = "packages/AHVR"
 [[lean_lib]]
 name = "AHVRPNTLib"
 srcDir = "../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src"
-roots = ["AHVRPrimeArithmetic", "AHVRPrimeBoundary", "AHVRPrimeCoefficients", "AHVRPrimeContinuation", "AHVRPrimeCount", "AHVRPrimeCutoffRate", "AHVRPrimeEuler", "AHVRPrimeExplicitFormula", "AHVRPrimeGerm", "AHVRPrimeGermWitness", "AHVRPrimeGrowth", "AHVRPrimeIdentification", "AHVRPrimeLogCutoff", "AHVRPrimeMellin", "AHVRPrimeMoments", "AHVRPrimeMomentWitness", "AHVRPrimeOrderTransfer", "AHVRPrimeRate", "AHVRPrimeRealDigamma", "AHVRPrimeRealResponse", "AHVRPrimeReconstruction", "AHVRPrimeResponse", "AHVRPrimeSpectral", "AHVRPrimeSpectralResponse", "AHVRPrimeTail", "AHVRPrimeTaylor", "AHVRPrimeTaylorWitness", "AHVRPrimeTruncatedImport", "AHVRPrimeWideKernel", "AHVRPrimeZeroSum", "AHVRPrimeZeros", "AHVRPNT", "DonorPsiCenter", "AHVRPrimeMomentConvergence"]
+roots = ["AHVRPrimeArithmetic", "AHVRPrimeBoundary", "AHVRPrimeCoefficients", "AHVRPrimeContinuation", "AHVRPrimeCount", "AHVRPrimeCutoffRate", "AHVRPrimeDyadicCount", "AHVRPrimeEuler", "AHVRPrimeExplicitFormula", "AHVRPrimeGerm", "AHVRPrimeGermWitness", "AHVRPrimeGrowth", "AHVRPrimeIdentification", "AHVRPrimeLogCutoff", "AHVRPrimeMellin", "AHVRPrimeMoments", "AHVRPrimeMomentWitness", "AHVRPrimeOrderTransfer", "AHVRPrimeRate", "AHVRPrimeRealDigamma", "AHVRPrimeRealResponse", "AHVRPrimeReconstruction", "AHVRPrimeResponse", "AHVRPrimeSpectral", "AHVRPrimeSpectralResponse", "AHVRPrimeTail", "AHVRPrimeTaylor", "AHVRPrimeTaylorWitness", "AHVRPrimeTruncatedImport", "AHVRPrimeWideKernel", "AHVRPrimeZeroBounds", "AHVRPrimeZeroSum", "AHVRPrimeZeros", "AHVRPNT", "DonorPsiCenter", "AHVRPrimeMomentConvergence"]
 
 [[lean_lib]]
 name = "Development"

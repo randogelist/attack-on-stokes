@@ -1,4 +1,5 @@
-import AHVRPrimeCount
+import AHVRPrimeDyadicCount
+import AHVRPrimeContinuation
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula
 
 /-! Apply the sharp primitive-character Perron formula at height equal to the

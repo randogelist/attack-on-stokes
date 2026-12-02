@@ -5,6 +5,7 @@ Authors: Tristen Harr
 -/
 import RiemannHypothesis.Xi.StrictLagariasCriterion
 import RiemannHypothesis.Xi.HadamardLogDerivativeData
+import RiemannHypothesis.Xi.BacklundTuringBridge
 
 namespace OverflowResidueRH
 
@@ -31,5 +32,26 @@ noncomputable def
     rw [logDerivativeResponse_infiniteHadamardProduct_eq_tsum_nat
       H.zeroData.toHadamardZeroInvSqSummability hzloc]
   support_nonempty := Or.inr (inferInstance : Nonempty ℕ)
+
+/-- Build the canonical logarithmic-derivative package from the exact
+multiplicity-aware output expected of a Backlund--Turing zero-count theorem
+and the still-separate punctured expansion.  Thus Backlund--Turing discharges
+the inverse-square field, but does not manufacture the expansion. -/
+noncomputable def
+    EntireXiPullbackCanonicalHadamardLogDerivativeData.of_backlundTuringShellBound
+    (Hcount : EntireXiPullbackBacklundTuringShellBound)
+    (b : ℂ)
+    (hexpansion :
+      ∀ z : ℂ, z ≠ 0 →
+        (∀ i : EntireXiPullbackZeroOccurrence,
+          z ≠ entireXiPullbackZeroOccurrenceLoc i) →
+        logDerivativeResponse EntireXiPullback z =
+          (entireXiPullbackOriginMultiplicity : ℂ) / z + b +
+            hadamardRegularizedLogDerivSeries
+              entireXiPullbackZeroOccurrenceLoc z) :
+    EntireXiPullbackCanonicalHadamardLogDerivativeData where
+  zeroDistribution := Hcount.toCanonicalZeroDistribution
+  b := b
+  logDerivative_expansion := hexpansion
 
 end OverflowResidueRH

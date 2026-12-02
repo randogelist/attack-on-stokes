@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tristen Harr
 -/
 import RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth
-import RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth
+import RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData
 import RiemannHypothesis.Xi.EntireXiLogNormGrowth
 
 /-!

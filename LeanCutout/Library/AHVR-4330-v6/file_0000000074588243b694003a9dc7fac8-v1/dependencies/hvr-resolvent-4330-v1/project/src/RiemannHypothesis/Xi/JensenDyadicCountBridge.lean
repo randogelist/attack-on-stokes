@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tristen Harr
 -/
 import Mathlib.Analysis.Complex.JensenFormula
-import RiemannHypothesis.Xi.CanonicalQuotientCriterion
+import RiemannHypothesis.Xi.CanonicalQuotientGrowthData
 
 /-!
 # Jensen growth implies the canonical dyadic xi zero count

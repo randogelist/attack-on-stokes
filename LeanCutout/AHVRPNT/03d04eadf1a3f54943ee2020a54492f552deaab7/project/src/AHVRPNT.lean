@@ -1,3 +1,4 @@
+import AHVRPrimeBoundary
 import AHVRPrimeTruncatedImport
 
 /-! Sharp-cutoff reconstruction from the arithmetic Hilbert vector resolvent.

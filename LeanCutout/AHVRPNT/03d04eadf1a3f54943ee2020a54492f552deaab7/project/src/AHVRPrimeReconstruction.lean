@@ -1,7 +1,6 @@
 import AHVRPrimeSpectralResponse
 import AHVRPrimeContinuation
 import AHVRPrimeCutoffRate
-import Mathlib.MeasureTheory.Integral.CompactlySupported
 
 /-! Weighted prime-power reconstruction: assembly and the exact arithmetic estimate
 needed at the moving abscissa. The zero side uses the order of the actual completion.
@@ -27,7 +26,7 @@ theorem weighted_prime_error_tendsto_zero (χ : DirichletCharacter ℂ q)
   obtain ⟨C, _, hK⟩ := h (tsupport (f : ℝ → ℝ)) f.hasCompactSupport
   let b (X : ℕ) := C * primeTailRate 5 X
   let err (X : ℕ) (t : ℝ) := f t * (approxResponse χ X t - exactResponse χ X t)
-  have hbase : Integrable (fun t : ℝ => ‖f t‖) := (f.integrable (μ := volume)).norm
+  have hbase : Integrable (fun t : ℝ => ‖f t‖) := (f.continuous.integrable_of_hasCompactSupport f.hasCompactSupport (μ := volume)).norm
   have hev : ∀ᶠ X : ℕ in atTop,
       ‖primeStatistic χ X f - weightedStatistic (exactResponse χ X) f‖ ≤
         ‖Real.pi⁻¹‖ * ((∫ t : ℝ, ‖f t‖) * b X) := by

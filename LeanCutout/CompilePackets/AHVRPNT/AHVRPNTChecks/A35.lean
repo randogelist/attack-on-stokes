@@ -1,3 +1,3 @@
-import AHVRPrimeCount
+import AHVRPrimeDyadicCount
 
 #check AHVR.PrimeReconstruction.characterDyadicZeroCount_of_ahvr

@@ -7,7 +7,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 import RiemannHypothesis.ComplexAnalysis.GrowthRigidity
 import RiemannHypothesis.HadamardProduct.IndexedRealZeroSign
-import RiemannHypothesis.Xi.BacklundTuringBridge
+import RiemannHypothesis.Xi.CanonicalDivisor
 import RiemannHypothesis.Xi.StrictLagariasSign
 
 /-!
@@ -254,27 +254,6 @@ structure EntireXiPullbackCanonicalHadamardLogDerivativeData : Type where
         (entireXiPullbackOriginMultiplicity : ℂ) / z + b +
           hadamardRegularizedLogDerivSeries
             entireXiPullbackZeroOccurrenceLoc z
-
-/-- Build the canonical logarithmic-derivative package from the exact
-multiplicity-aware output expected of a Backlund--Turing zero-count theorem
-and the still-separate punctured expansion.  Thus Backlund--Turing discharges
-the inverse-square field, but does not manufacture the expansion. -/
-noncomputable def
-    EntireXiPullbackCanonicalHadamardLogDerivativeData.of_backlundTuringShellBound
-    (Hcount : EntireXiPullbackBacklundTuringShellBound)
-    (b : ℂ)
-    (hexpansion :
-      ∀ z : ℂ, z ≠ 0 →
-        (∀ i : EntireXiPullbackZeroOccurrence,
-          z ≠ entireXiPullbackZeroOccurrenceLoc i) →
-        logDerivativeResponse EntireXiPullback z =
-          (entireXiPullbackOriginMultiplicity : ℂ) / z + b +
-            hadamardRegularizedLogDerivSeries
-              entireXiPullbackZeroOccurrenceLoc z) :
-    EntireXiPullbackCanonicalHadamardLogDerivativeData where
-  zeroDistribution := Hcount.toCanonicalZeroDistribution
-  b := b
-  logDerivative_expansion := hexpansion
 
 /-- An alternative, growth-explicit input for the canonical xi divisor.
 
