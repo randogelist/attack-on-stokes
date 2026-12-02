@@ -282,6 +282,48 @@ theorem convolution_mass {F : Type*} [MeasurableSpace F] [AddGroup F]
     _ = (∫⁻ x, f x ∂μ) * (∫⁻ x, g x ∂μ) :=
       lintegral_mul_const _ hf
 
+private theorem sqrtENNReal_sq (x : ℝ≥0∞) : (x ^ (1 / 2 : ℝ)) ^ (2 : ℕ) = x := by
+  rw [← ENNReal.rpow_two, ← ENNReal.rpow_mul]
+  norm_num
+
+/-- Young's L¹–L² convolution bound in nonnegative integral form.
+It works for both frequency measures and requires no finite-mass
+assumptions until the final bound is applied. -/
+theorem convolution_square_mass_le {F : Type*} [MeasurableSpace F] [AddGroup F]
+    [MeasurableAdd₂ F] [MeasurableNeg F] (μ : Measure F)
+    [SFinite μ] [μ.IsAddRightInvariant] {f g : F → ℝ≥0∞}
+    (hf : Measurable f) (hg : Measurable g) :
+    (∫⁻ x, (∫⁻ y, f y * g (x - y) ∂μ) ^ 2 ∂μ) ≤
+      (∫⁻ x, f x ∂μ) ^ 2 * (∫⁻ x, g x ^ 2 ∂μ) := by
+  have hc : (2 : ℝ).HolderConjugate 2 := by constructor <;> norm_num
+  have hpoint (x : F) : (∫⁻ y, f y * g (x - y) ∂μ) ^ 2 ≤
+      (∫⁻ y, f y ∂μ) * (∫⁻ y, f y * g (x - y) ^ 2 ∂μ) := by
+    let a (y : F) := f y ^ (1 / 2 : ℝ)
+    let b (y : F) := a y * g (x - y)
+    have ha : Measurable a := ENNReal.continuous_rpow_const.measurable.comp hf
+    have hb : Measurable b := ha.mul (hg.comp (measurable_const.sub measurable_id))
+    have ha_sq (y : F) : a y ^ (2 : ℕ) = f y := sqrtENNReal_sq _
+    have hb_sq (y : F) : b y ^ (2 : ℕ) = f y * g (x - y) ^ 2 := by
+      change (a y * g (x - y)) ^ (2 : ℕ) = _
+      rw [mul_pow, ha_sq]
+    have hab (y : F) : (a * b) y = f y * g (x - y) := by
+      change a y * (a y * g (x - y)) = _
+      rw [← mul_assoc, ← pow_two, ha_sq]
+    have h := ENNReal.lintegral_mul_le_Lp_mul_Lq μ hc ha.aemeasurable hb.aemeasurable
+    simp only [hab, ENNReal.rpow_two, ha_sq, hb_sq] at h
+    have hsq := pow_le_pow_left' h 2
+    simpa only [mul_pow, sqrtENNReal_sq] using hsq
+  have hjoint : Measurable (fun p : F × F => f p.2 * (g (p.1 - p.2)) ^ (2 : ℕ)) :=
+    (hf.comp measurable_snd).mul ((hg.comp (measurable_fst.sub measurable_snd)).pow_const _)
+  calc
+    (∫⁻ x, (∫⁻ y, f y * g (x - y) ∂μ) ^ 2 ∂μ) ≤
+        ∫⁻ x, (∫⁻ y, f y ∂μ) * (∫⁻ y, f y * g (x - y) ^ 2 ∂μ) ∂μ :=
+      lintegral_mono hpoint
+    _ = (∫⁻ x, f x ∂μ) ^ 2 * (∫⁻ x, g x ^ 2 ∂μ) := by
+      rw [lintegral_const_mul _ (Measurable.lintegral_prod_right' hjoint)]
+      have hm := convolution_mass μ hf (hg.pow_const (2 : ℕ))
+      rw [hm, ← mul_assoc, ← pow_two]
+
 /-- An output-radius factor in the projected forcing cancels the inverse
 weight. The zero mode contributes zero under the same pointwise bound. -/
 theorem inverseNorm_forcing_bound {F : Type*} [MeasurableSpace F] [AddGroup F]
@@ -355,6 +397,76 @@ theorem norm_projectedDivergence {F E 𝕜 : Type*} [MeasurableSpace F]
       exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
     _ = ‖frequency‖ * (∫ y, ‖left y‖ * ‖right y‖ ∂μ) := integral_const_mul _ _
 
+/-- The inhomogeneous Sobolev weight at the output is bounded by the
+sum of the weights at the two input frequencies, up to 2^m. -/
+theorem sobolevWeight_split {F : Type*} [SeminormedAddCommGroup F] (m : ℕ) (x y : F) :
+    (1 + ‖x‖) ^ m ≤ (2 : ℝ) ^ m * ((1 + ‖y‖) ^ m + (1 + ‖x - y‖) ^ m) := by
+  let L : ℝ := 1 + ‖y‖
+  let R : ℝ := 1 + ‖x - y‖
+  have hL : 0 ≤ L := by dsimp [L]; positivity
+  have hR : 0 ≤ R := by dsimp [R]; positivity
+  have htriangle : ‖x‖ ≤ ‖y‖ + ‖x - y‖ := by
+    calc
+      ‖x‖ = ‖y + (x - y)‖ := by rw [add_comm, sub_add_cancel]
+      _ ≤ ‖y‖ + ‖x - y‖ := norm_add_le _ _
+  have hx : 1 + ‖x‖ ≤ 2 * max L R := by
+    have hl : L ≤ max L R := le_max_left _ _
+    have hr : R ≤ max L R := le_max_right _ _
+    dsimp [L, R] at hl hr
+    linarith
+  have hsplit : (max L R) ^ m ≤ L ^ m + R ^ m := by
+    rcases le_total L R with h | h
+    · rw [max_eq_right h]
+      linarith [pow_nonneg hL m]
+    · rw [max_eq_left h]
+      linarith [pow_nonneg hR m]
+  calc
+    (1 + ‖x‖) ^ m ≤ (2 * max L R) ^ m := pow_le_pow_left₀ (by positivity) hx _
+    _ = (2 : ℝ) ^ m * (max L R) ^ m := mul_pow _ _ _
+    _ ≤ (2 : ℝ) ^ m * (L ^ m + R ^ m) := mul_le_mul_of_nonneg_left hsplit (by positivity)
+
+/-- The frequency-split weight bounds the weighted convolution by the
+sum of two convolutions, each with only one weighted input. -/
+theorem weighted_convolution_le {F : Type*} [SeminormedAddCommGroup F]
+    [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
+    (μ : Measure F) {a : F → ℝ≥0∞} (ha : Measurable a) (m : ℕ) (x : F) :
+    let w (y : F) := ENNReal.ofReal ((1 + ‖y‖) ^ m)
+    w x * (∫⁻ y, a y * a (x - y) ∂μ) ≤
+      ENNReal.ofReal ((2 : ℝ) ^ m) *
+        ((∫⁻ y, (w y * a y) * a (x - y) ∂μ) +
+          (∫⁻ y, a y * (w (x - y) * a (x - y)) ∂μ)) := by
+  let w (y : F) := ENNReal.ofReal ((1 + ‖y‖) ^ m)
+  let C := ENNReal.ofReal ((2 : ℝ) ^ m)
+  change w x * (∫⁻ y, a y * a (x - y) ∂μ) ≤ C *
+    ((∫⁻ y, (w y * a y) * a (x - y) ∂μ) +
+      (∫⁻ y, a y * (w (x - y) * a (x - y)) ∂μ))
+  have hw : Measurable w := by dsimp [w]; fun_prop
+  have hx : Measurable (fun y : F => x - y) :=
+    (continuous_const.sub continuous_id).measurable
+  have hleft : Measurable (fun y => (w y * a y) * a (x - y)) :=
+    (hw.mul ha).mul (ha.comp hx)
+  have hright : Measurable (fun y => a y * (w (x - y) * a (x - y))) :=
+    ha.mul ((hw.mul ha).comp hx)
+  have hprod : Measurable (fun y => a y * a (x - y)) := ha.mul (ha.comp hx)
+  have hsum : Measurable (fun y => (w y * a y) * a (x - y) + a y * (w (x - y) * a (x - y))) :=
+    hleft.add hright
+  rw [← lintegral_const_mul _ hprod, ← lintegral_add_left hleft,
+    ← lintegral_const_mul _ hsum]
+  apply lintegral_mono
+  intro y
+  have hsplit : w x ≤ C * (w y + w (x - y)) := by
+    dsimp [w, C]
+    rw [← ENNReal.ofReal_add (by positivity) (by positivity),
+      ← ENNReal.ofReal_mul (by positivity)]
+    exact ENNReal.ofReal_le_ofReal (sobolevWeight_split m x y)
+  calc
+    w x * (a y * a (x - y)) ≤ C * (w y + w (x - y)) * (a y * a (x - y)) :=
+      by gcongr
+    _ = C * ((w y * a y) * a (x - y) + a y * (w (x - y) * a (x - y))) := by
+      rw [mul_assoc, add_mul, ← mul_assoc (w y)]
+      congr 2
+      ac_rfl
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -370,3 +482,6 @@ end Measureman
 #print axioms Measureman.integrable_convolutionAmplitude
 #print axioms Measureman.integrable_torus_convolutionAmplitude
 #print axioms Measureman.integrable_euclidean_convolutionAmplitude
+#print axioms Measureman.convolution_square_mass_le
+#print axioms Measureman.sobolevWeight_split
+#print axioms Measureman.weighted_convolution_le

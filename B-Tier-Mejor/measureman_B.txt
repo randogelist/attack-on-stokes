@@ -417,6 +417,15 @@ The weighted Euclidean pressure coefficient is square integrable
 when its weighted convolution majorant is square integrable. The
 Lean theorem covers nonzero frequencies and the zero-mode convention.
 
+The L¹–L² convolution estimate in MeasuremanContinuation.lean
+bounds the squared convolution mass on both frequency measures. The
+Lean check uses weighted Cauchy–Schwarz and the convolution mass
+identity, with propext, Classical.choice and Quot.sound.
+
+The weighted estimate splits the inhomogeneous Sobolev weight
+between the input frequencies and bounds the result by the sum of
+two convolutions with one weighted input each.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
