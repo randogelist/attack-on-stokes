@@ -89,8 +89,8 @@ def lakefile(plan):
         if "weakLeanArgs" in lib:
             lines.append(f'weakLeanArgs = {json.dumps(lib["weakLeanArgs"])}')
         if "leanOptions" in lib:
-            lines.append("[lean_lib.leanOptions]")
-            lines.extend(f'{json.dumps(key)} = {json.dumps(value)}' for key, value in lib["leanOptions"].items())
+            # Lake decodes option-name strings in pairs as hierarchical Lean names.
+            lines.append(f'leanOptions = {json.dumps(list(lib["leanOptions"].items()))}')
     return "\n".join(lines) + "\n"
 
 

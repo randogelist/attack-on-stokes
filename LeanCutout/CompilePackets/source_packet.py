@@ -76,8 +76,8 @@ class SourcePacket:
             lines.extend(["", "[[lean_lib]]", f'name = "{library}"', "roots = []",
                           f"globs = {json.dumps(modules)}"])
             if options:
-                lines.append("[lean_lib.leanOptions]")
-                lines.extend(f"{json.dumps(key)} = {json.dumps(value)}" for key, value in options.items())
+                # A quoted dotted TOML table key denotes one literal name component.
+                lines.append(f"leanOptions = {json.dumps(list(options.items()))}")
         return "\n".join(lines) + "\n"
 
     def main(self):
