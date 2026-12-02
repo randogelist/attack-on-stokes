@@ -2483,3 +2483,50 @@ theorem wholeSpaceThree_heat_frequency_first_moment
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_first_moment
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open scoped InnerProductSpace
+
+theorem wholeSpaceThree_heat_frequency_direction_memLp
+    (t : ℝ) (ht : 0 < t) (f : ComplexL2) (e : Space) :
+    MemLp (fun ξ : Space => ((2 * Real.pi * Complex.I) * (inner ℝ ξ e : ℂ)) •
+      wholeSpaceThreeHeatFrequency t ht.le f ξ) 2 volume := by
+  let g := wholeSpaceThreeHeatFrequency t ht.le f
+  let radial (ξ : Space) := ‖ξ‖ • g ξ
+  have hr : MemLp radial 2 volume := by
+    refine ⟨continuous_norm.aestronglyMeasurable.smul (Lp.aestronglyMeasurable g), ?_⟩
+    have hf : eLpNorm f 2 volume < ∞ := (Lp.memLp f).eLpNorm_lt_top
+    have hb : (eLpNorm radial 2 volume) ^ 2 < ∞ := by
+      have hfinite : ENNReal.ofReal (2 * t)⁻¹ * eLpNorm f 2 volume ^ 2 < ∞ :=
+        ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.pow_lt_top hf)
+      refine lt_of_le_of_lt ?_ hfinite
+      have h := wholeSpaceThree_heat_frequency_first_moment t ht f
+      rw [eLpNorm_two_sq_eq_lintegral_norm_sq]
+      simpa only [radial, norm_smul, norm_norm, mul_pow] using h
+    by_contra ht'
+    rw [not_lt_top_iff.mp ht', ENNReal.top_pow (by decide : (2 : ℕ) ≠ 0)] at hb
+    exact (lt_irrefl _ hb)
+  let K := ‖(2 * Real.pi * Complex.I : ℂ)‖ * ‖e‖
+  have hm : MemLp (fun ξ => K • radial ξ) 2 volume := hr.const_smul K
+  refine hm.of_le ?_ (Filter.Eventually.of_forall fun ξ => ?_)
+  · have hcont : Continuous (fun ξ : Space =>
+        (2 * Real.pi * Complex.I : ℂ) * (inner ℝ ξ e : ℂ)) :=
+      continuous_const.mul (Complex.continuous_ofReal.comp (continuous_id.inner continuous_const))
+    exact hcont.aestronglyMeasurable.smul (Lp.aestronglyMeasurable g)
+  · change ‖((2 * Real.pi * Complex.I : ℂ) * (inner ℝ ξ e : ℂ)) • g ξ‖ ≤
+      ‖K • (‖ξ‖ • g ξ)‖
+    have hK : 0 ≤ K := mul_nonneg (norm_nonneg _) (norm_nonneg _)
+    rw [norm_smul, Complex.norm_mul, Complex.norm_real, Real.norm_eq_abs (inner ℝ ξ e),
+      norm_smul, Real.norm_eq_abs K, abs_of_nonneg hK, norm_smul, norm_norm]
+    calc
+      _ ≤ ‖(2 * Real.pi * Complex.I : ℂ)‖ * (‖ξ‖ * ‖e‖) * ‖g ξ‖ :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left (abs_real_inner_le_norm ξ e) (norm_nonneg _)) (norm_nonneg _)
+      _ = _ := by dsimp [K]; ring
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_direction_memLp
