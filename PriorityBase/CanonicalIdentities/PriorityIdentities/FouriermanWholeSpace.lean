@@ -3168,3 +3168,51 @@ theorem wholeSpaceThree_heat_duhamel_aestronglyMeasurable
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_duhamel_aestronglyMeasurable
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.H1Spectral
+open QFA.Endpoints.Agmon (ComplexL2)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+/-- Smoothing an existing H¹ datum contracts the physical H¹ norm,
+uniformly all the way down to time zero. -/
+theorem wholeSpaceThree_heatH1_norm_le_initial
+    (t : ℝ) (ht : 0 < t) (u : PhysicalH1) :
+    ‖wholeSpaceThreeHeatH1CLM t ht (physicalH1Velocity u)‖ ≤ ‖u‖ := by
+  let w := wholeSpaceThreeHeatH1CLM t ht (physicalH1Velocity u)
+  let f : ComplexL2 := 𝓕 (complexifyL2 (physicalH1Velocity u))
+  have hw : 𝓕 (complexifyL2 (physicalH1Velocity w)) = wholeSpaceThreeHeatFrequency t ht.le f := by
+    change 𝓕 (complexifyL2 (physicalH1Velocity (wholeSpaceThreeHeatH1CLM t ht
+      (physicalH1Velocity u)))) = _
+    rw [wholeSpaceThree_heatH1CLM_velocity, wholeSpaceThree_fourier_realHeatCLM]
+  have henergy : physicalH1Energy w ≤ physicalH1Energy u := by
+    change ‖physicalH1Velocity w‖ ^ 2 ≤ ‖physicalH1Velocity u‖ ^ 2
+    apply pow_le_pow_left₀ (norm_nonneg _) _ 2
+    change ‖physicalH1Velocity (wholeSpaceThreeHeatH1CLM t ht (physicalH1Velocity u))‖ ≤ _
+    rw [wholeSpaceThree_heatH1CLM_velocity]
+    exact ((wholeSpaceThreeRealHeatCLM t ht.le).le_opNorm _).trans
+      (by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right
+          (wholeSpaceThree_realHeatCLM_norm_le t ht.le) (norm_nonneg (physicalH1Velocity u)))
+  have hY : physicalH1Enstrophy w ≤ physicalH1Enstrophy u := by
+    rw [physicalH1_enstrophy_eq_fourier, physicalH1_enstrophy_eq_fourier]
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    apply integral_mono_ae (physicalH1_fourier_enstrophy_integrable w)
+      (physicalH1_fourier_enstrophy_integrable u)
+    filter_upwards [wholeSpaceThree_heat_frequency_ae t ht.le f] with ξ hξ
+    rw [hw, hξ]
+    apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
+    apply pow_le_pow_left₀ (norm_nonneg _) _ 2
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+    exact mul_le_of_le_one_left (norm_nonneg _)
+      (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg ht.le (sq_nonneg _))))
+  apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  change ‖w‖ ^ 2 ≤ ‖u‖ ^ 2
+  rw [physicalH1_norm_sq_eq_energy_add_enstrophy, physicalH1_norm_sq_eq_energy_add_enstrophy]
+  exact add_le_add henergy hY
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heatH1_norm_le_initial
