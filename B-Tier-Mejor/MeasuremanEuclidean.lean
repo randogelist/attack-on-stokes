@@ -2032,6 +2032,51 @@ noncomputable def heatL2CLM {V E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
     (t : ℝ) (U : Lp E 2 μ) : heatL2CLM t U = heatL2 t U := rfl
 
+
+/-- Any positive-time Fourier family obtained by heating a fixed symbol
+obeys the same restart composition law as the heat semigroup. -/
+theorem heatL2_comp_of_fourierSymbol {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
+    {a : ℝ} (ha : 0 ≤ a) (K : ℝ → Lp E 2 μ) (Q : V → E)
+    (hK : ∀ t > 0, (K t : V → E) =ᵐ[μ] fun x => Real.exp (-(a * t * ‖x‖ ^ 2)) • Q x)
+    {s t : ℝ} (hs : 0 ≤ s) (ht : 0 < t) :
+    heatL2 (a * s) (K t) = K (s + t) := by
+  apply Lp.ext
+  filter_upwards [heatL2_ae_eq (a * s) (K t), hK t ht, hK (s + t) (add_pos_of_nonneg_of_pos hs ht)]
+    with x h₁ h₂ h₃
+  rw [h₁, h₂, h₃, smul_smul, ← Real.exp_add, max_eq_left (mul_nonneg ha hs)]
+  congr 2
+  ring
+
+/-- If the heat and nonlinear propagators have the restart composition
+law, splitting the original Duhamel integral gives the restarted equation. -/
+theorem mild_restart_identity {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {t r : ℝ} (hr : 0 ≤ r) (hrt : r ≤ t)
+    (S : ℝ → E →L[ℝ] E) (K : ℝ → E →L[ℝ] E →L[ℝ] E)
+    (u : ℝ → E) (initial : E)
+    (hS : S (t - r) (S r initial) = S t initial)
+    (hK : ∀ s ∈ Set.Ioo 0 r, S (t - r) (K (r - s) (u s) (u s)) = K (t - s) (u s) (u s))
+    (hri : IntervalIntegrable (fun s => K (r - s) (u s) (u s)) volume 0 r)
+    (hti : IntervalIntegrable (fun s => K (t - s) (u s) (u s)) volume 0 t)
+    (hur : u r = S r initial + ∫ s in 0..r, K (r - s) (u s) (u s))
+    (hut : u t = S t initial + ∫ s in 0..t, K (t - s) (u s) (u s)) :
+    u t = S (t - r) (u r) + ∫ s in r..t, K (t - s) (u s) (u s) := by
+  have he : (∫ s in 0..r, S (t - r) (K (r - s) (u s) (u s))) =
+      ∫ s in 0..r, K (t - s) (u s) (u s) := by
+    simp only [intervalIntegral.integral_of_le hr]
+    rw [← restrict_Ioo_eq_restrict_Ioc]
+    apply integral_congr_ae
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    exact hK s hs
+  have hr' : r ∈ Set.uIcc (0 : ℝ) t := by
+    rw [Set.uIcc_of_le (hr.trans hrt)]
+    exact ⟨hr, hrt⟩
+  have hti₁ := hti.mono_set (Set.uIcc_subset_uIcc Set.left_mem_uIcc hr')
+  have hti₂ := hti.mono_set (Set.uIcc_subset_uIcc hr' Set.right_mem_uIcc)
+  rw [hut, hur, map_add, hS, ← ContinuousLinearMap.intervalIntegral_comp_comm _ hri, he,
+    add_assoc, intervalIntegral.integral_add_adjacent_intervals hti₁ hti₂]
+
 /-- Local Euclidean mild evolution in the weighted Fourier Sobolev space.
 The chosen time interval depends only on the norm bound and viscosity. -/
 theorem exists_euclidean_mild_solution {V E : Type*}
@@ -2204,3 +2249,5 @@ end Measureman
 #print axioms Measureman.exists_euclidean_mild_solution
 #print axioms Measureman.heatL2_add_time
 #print axioms Measureman.heatL2CLM_apply
+#print axioms Measureman.heatL2_comp_of_fourierSymbol
+#print axioms Measureman.mild_restart_identity
