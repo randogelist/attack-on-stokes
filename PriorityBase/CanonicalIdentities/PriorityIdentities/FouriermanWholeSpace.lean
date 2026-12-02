@@ -1042,3 +1042,75 @@ theorem wholeSpaceThree_convection_L1_le_derivative_laplacian :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_convection_L1_le_derivative_laplacian
+
+namespace Mejor.Fourierman
+open MeasureTheory MethbokeAddon.QuasiFeffermanA
+open scoped ENNReal NNReal BigOperators
+
+/-- The absolute real convection integral is bounded by the cubic powers
+of the square roots of the first-derivative and Laplacian L² norms. -/
+theorem wholeSpaceThree_convection_integral_bound :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (v : Space → Space), ContDiff ℝ 1 v →
+      ContDiff ℝ 1 (fderiv ℝ v) → MemLp v 2 volume →
+      (∀ i : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector i)) 2 volume) →
+      (∀ i j : Fin 3, MemLp (fun x =>
+        fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)) 2 volume) →
+      let D := fderiv ℝ v
+      let lap := fun x => ∑ i : Fin 3, fderiv ℝ D x (coordinateVector i) (coordinateVector i)
+      let A := (eLpNorm D 2 volume).toReal
+      let B := (eLpNorm lap 2 volume).toReal
+      |∫ x, inner ℝ (D x (v x)) (lap x)| ≤ C * (Real.sqrt A) ^ 3 * (Real.sqrt B) ^ 3 := by
+  obtain ⟨K₁, K₂, hK⟩ := wholeSpaceThree_convection_L1_le_derivative_laplacian
+  refine ⟨(K₁ : ℝ) * Real.sqrt (K₂ : ℝ), by positivity, ?_⟩
+  intro v hv hD hv₂ h₁ h₂ D lap A B
+  let X := eLpNorm D 2 volume
+  let Z := eLpNorm lap 2 volume
+  obtain ⟨u, _, huD⟩ := wholeSpaceThree_exists_nativeH1 v hv hv₂ h₁
+  have hx := wholeSpaceThree_fderiv_L2_sq_le_enstrophy
+    (EuclideanSpace.basisFun (Fin 3) ℝ) v u hv
+    (fun j => by simpa only [EuclideanSpace.basisFun_apply, coordinateVector] using huD j)
+  have hX : X ≠ ∞ := by
+    intro ht
+    change eLpNorm (fderiv ℝ v) 2 volume = ∞ at ht
+    rw [ht, ENNReal.top_pow (by decide : (2 : ℕ) ≠ 0)] at hx
+    exact ENNReal.ofReal_ne_top (top_unique hx)
+  have hLap : MemLp lap 2 volume := by
+    exact memLp_finsetSum Finset.univ (fun i _ => h₂ i i)
+  have hZ : Z ≠ ∞ := hLap.eLpNorm_ne_top
+  let g : Space → ℝ := fun x => inner ℝ (D x (v x)) (lap x)
+  let R := (X ^ (1 / 2 : ℝ) * ((K₂ : ℝ≥0∞) * Z) ^ (1 / 2 : ℝ)) *
+    ((K₁ : ℝ≥0∞) * X) * Z
+  have hR : R ≠ ∞ := by
+    dsimp [R]
+    apply ENNReal.mul_ne_top
+    · apply ENNReal.mul_ne_top
+      · exact ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg (by norm_num) hX)
+          (ENNReal.rpow_ne_top_of_nonneg (by norm_num) (ENNReal.mul_ne_top ENNReal.coe_ne_top hZ))
+      · exact ENNReal.mul_ne_top ENNReal.coe_ne_top hX
+    · exact hZ
+  have hi : ENNReal.ofReal |∫ x, g x| ≤ eLpNorm g 1 volume := by
+    rw [eLpNorm_one_eq_lintegral_enorm]
+    simpa only [← ofReal_norm, Real.norm_eq_abs] using
+      (enorm_integral_le_lintegral_enorm (μ := volume) g)
+  have hreal := ENNReal.toReal_mono hR (hi.trans (hK v hv hD hv₂ h₁ h₂))
+  change (ENNReal.ofReal |∫ x, g x|).toReal ≤ R.toReal at hreal
+  rw [ENNReal.toReal_ofReal (abs_nonneg _)] at hreal
+  refine hreal.trans_eq ?_
+  dsimp [R, A, B, X, Z]
+  simp only [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, ENNReal.coe_toReal, ← Real.sqrt_eq_rpow]
+  rw [Real.sqrt_mul (show 0 ≤ (K₂ : ℝ) by positivity)]
+  let a := (eLpNorm D 2 volume).toReal
+  let b := (eLpNorm lap 2 volume).toReal
+  have hcub (x : ℝ) (hx : 0 ≤ x) : Real.sqrt x * x = (Real.sqrt x) ^ 3 := by
+    calc
+      _ = Real.sqrt x * (Real.sqrt x) ^ 2 := by rw [Real.sq_sqrt hx]
+      _ = _ := by ring
+  calc
+    _ = (K₁ : ℝ) * Real.sqrt (K₂ : ℝ) * (Real.sqrt a * a) * (Real.sqrt b * b) := by
+      dsimp [a, b]
+      ring
+    _ = _ := by rw [hcub a ENNReal.toReal_nonneg, hcub b ENNReal.toReal_nonneg]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_convection_integral_bound
