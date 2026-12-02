@@ -12,6 +12,116 @@ local instance : Fact (1 ≤ (3 : ℝ≥0∞)) := ⟨by norm_num⟩
 
 attribute [local irreducible] restartPathGraph physicalH1SigmaL6 convectionCoordinate
 
+/-- Strong continuity of the free evolution on the physical H¹ graph,
+including the datum at elapsed time zero. -/
+theorem continuous_wholeSpaceHeatH1Sigma {ν : ℝ} (hν : 0 ≤ ν) (v : PhysicalH1Sigma) :
+    Continuous (fun t : ℝ => wholeSpaceHeatH1Sigma hν (le_max_right t 0) v) := by
+  have hc (z : SpatialL2) : Continuous (fun t : ℝ => realWholeSpaceHeat hν (le_max_right t 0) z) := by
+    let T := Lp.fourierTransformₗᵢ Space QFA.Endpoints.Agmon.ComplexVector
+    exact RealFourier.realPartL2CLM.continuous.comp (T.symm.continuous.comp
+      (continuous_wholeSpaceHeatFourier hν (𝓕 (QFA.Endpoints.Representation.complexifyL2 z))))
+  apply Continuous.subtype_mk
+  let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => SpatialL2)
+  apply e.symm.continuous.comp
+  apply continuous_pi
+  intro i
+  exact Fin.cases (hc (v.val 0)) (fun j => hc (v.val j.succ)) i
+
+private theorem projectedHeat_eq_freeHeat {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t)
+    (v : PhysicalH1Sigma) :
+    projectedWholeSpaceHeatKernel hν t (v.val 0) = wholeSpaceHeatH1Sigma hν.le ht.le v := by
+  apply physicalH1Sigma_velocity_injective
+  change (projectedWholeSpaceHeatKernel hν t (v.val 0)).val 0 = realWholeSpaceHeat hν.le ht.le (v.val 0)
+  rw [projectedWholeSpaceHeatKernel_velocity hν ht,
+    (LeraySolenoidal.realLeray_eq_self_iff_solenoidal _).mpr (physicalH1Sigma_solenoidal v)]
+
+/-- The free derivative from H¹ data only costs a quarter power of elapsed time. -/
+theorem norm_weightedFreeHeatGradient_le {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t)
+    (j : Fin 3) (v : PhysicalH1Sigma) :
+    ‖t ^ (1 / 4 : ℝ) • projectedHeatGradientKernel hν j t (v.val 0)‖ ≤
+      Real.sqrt (3 * (SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2 : ℝ)) *
+        ν ^ (-(1 / 4) : ℝ) * ‖v.val j.succ‖ := by
+  let g := projectedHeatGradientL3 hν ht j (v.val 0)
+  have he := projectedHeatGradientL3_ae hν ht j (v.val 0)
+  rw [projectedHeat_eq_freeHeat hν ht v] at he
+  have hn : ‖g‖ = (eLpNorm (realWholeSpaceHeat hν.le ht.le (v.val j.succ)) 3 volume).toReal := by
+    rw [Lp.norm_def]
+    exact congrArg ENNReal.toReal (eLpNorm_congr_ae he)
+  rw [projectedHeatGradientKernel, dif_pos ht, norm_smul, Real.norm_eq_abs,
+    abs_of_nonneg (Real.rpow_nonneg ht.le _)]
+  change t ^ (1 / 4 : ℝ) * ‖g‖ ≤ _
+  rw [hn]
+  apply (mul_le_mul_of_nonneg_left (realWholeSpaceHeat_L3_bound hν ht (v.val j.succ)).2
+    (Real.rpow_nonneg ht.le _)).trans_eq
+  rw [Real.mul_rpow hν.le ht.le, Real.rpow_neg ht.le]
+  field_simp [ne_of_gt (Real.rpow_pos_of_pos ht (1 / 4 : ℝ))]
+
+/-- The free evolution belongs to the complete restart space, with the
+weighted L³ gradient representing the weak derivative of its H¹ component. -/
+noncomputable def freeHeatRestartPath {ν : ℝ} (hν : 0 < ν) (T : ℝ)
+    (v : PhysicalH1Sigma) : PhysicalRestartPath T := by
+  let U (t : Set.Icc (0 : ℝ) T) := wholeSpaceHeatH1Sigma hν.le (le_max_right t.val 0) v
+  have hU : Continuous U := (continuous_wholeSpaceHeatH1Sigma hν.le v).comp continuous_subtype_val
+  let V := BoundedContinuousFunction.ofNormedAddCommGroup U hU ‖v‖
+    (fun t => norm_wholeSpaceHeatH1Sigma_le hν.le _ v)
+  let G (j : Fin 3) (t : Set.Ioc (0 : ℝ) T) :=
+    t.val ^ (1 / 4 : ℝ) • projectedHeatGradientKernel hν j t.val (v.val 0)
+  have hG (j : Fin 3) : Continuous (G j) := by
+    have hc := continuousOn_projectedHeatGradientKernel_apply (T := T + 1) hν j
+      (f := fun _ => v.val 0) continuousOn_const
+    have hi : Set.Ioc (0 : ℝ) T ⊆ Set.Ioo 0 (T + 1) :=
+      fun t ht => ⟨ht.1, lt_of_le_of_lt ht.2 (lt_add_one T)⟩
+    exact (continuous_subtype_val.rpow_const (fun t => Or.inl t.property.1.ne')).smul
+      ((hc.mono hi).restrict)
+  let B (j : Fin 3) := Real.sqrt (3 * (SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2 : ℝ)) *
+    ν ^ (-(1 / 4) : ℝ) * ‖v.val j.succ‖
+  let W (j : Fin 3) := BoundedContinuousFunction.ofNormedAddCommGroup (G j) (hG j) (B j)
+    (fun t => norm_weightedFreeHeatGradient_le hν t.property.1 j v)
+  refine ⟨(V, W), ?_⟩
+  change (V, W) ∈ restartPathGraph T
+  simp only [restartPathGraph, ClosedSubmodule.mem_iInf, ClosedSubmodule.mem_comap]
+  intro t j
+  let t₀ : Set.Icc (0 : ℝ) T := ⟨t.val, t.property.1.le, t.property.2⟩
+  change ⇑(t.val ^ (1 / 4 : ℝ) • (U t₀).val j.succ) =ᵐ[volume] ⇑(G j t)
+  have he := projectedHeatGradientL3_ae hν t.property.1 j (v.val 0)
+  rw [projectedHeat_eq_freeHeat hν t.property.1 v] at he
+  have hu : U t₀ = wholeSpaceHeatH1Sigma hν.le t.property.1.le v := by
+    simp only [U, t₀, max_eq_left t.property.1.le]
+  rw [hu]
+  dsimp only [G, projectedHeatGradientKernel, dif_pos t.property.1]
+  exact (Lp.coeFn_smul _ _).trans ((he.symm.const_smul _).trans (Lp.coeFn_smul _ _).symm)
+
+theorem freeHeatRestartPath_initial {ν T : ℝ} (hν : 0 < ν) (hT : 0 ≤ T)
+    (v : PhysicalH1Sigma) :
+    (freeHeatRestartPath hν T v).val.1 ⟨0, le_rfl, hT⟩ = v := by
+  change wholeSpaceHeatH1Sigma hν.le (le_max_right (0 : ℝ) 0) v = v
+  simpa only [max_self] using wholeSpaceHeatH1Sigma_zero hν.le v
+
+/-- A radius for the linear part independent of the chosen restart horizon. -/
+theorem norm_freeHeatRestartPath_le {ν : ℝ} (hν : 0 < ν) (T : ℝ) (v : PhysicalH1Sigma) :
+    ‖freeHeatRestartPath hν T v‖ ≤
+      max 1 (Real.sqrt (3 * (SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2 : ℝ)) *
+        ν ^ (-(1 / 4) : ℝ)) * ‖v‖ := by
+  let c := Real.sqrt (3 * (SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2 : ℝ)) *
+    ν ^ (-(1 / 4) : ℝ)
+  let R := max 1 c * ‖v‖
+  have hc : 0 ≤ c := mul_nonneg (Real.sqrt_nonneg _) (Real.rpow_nonneg hν.le _)
+  have hR : 0 ≤ R := mul_nonneg (hc.trans (le_max_right _ _)) (norm_nonneg _)
+  let p := freeHeatRestartPath hν T v
+  change max ‖p.val.1‖ ‖p.val.2‖ ≤ R
+  apply max_le
+  · apply (BoundedContinuousFunction.norm_le hR).mpr
+    intro t
+    exact (norm_wholeSpaceHeatH1Sigma_le hν.le (le_max_right t.val 0) v).trans
+      (le_mul_of_one_le_left (norm_nonneg _) (le_max_left _ _))
+  · apply (pi_norm_le_iff_of_nonneg hR).mpr
+    intro j
+    apply (BoundedContinuousFunction.norm_le hR).mpr
+    intro t
+    exact (norm_weightedFreeHeatGradient_le hν t.property.1 j v).trans
+      (mul_le_mul (le_max_right 1 c) (PiLp.norm_apply_le v.val j.succ)
+        (norm_nonneg _) (hc.trans (le_max_right _ _)))
+
 /-- The factor t^(1/4) is already present in the stored derivative.
 This is the weighted physical convection of two restart paths. -/
 noncomputable def weightedRestartConvection {T : ℝ} (x y : PhysicalRestartPath T)
@@ -154,6 +264,16 @@ noncomputable def restartDuhamel {ν T : ℝ} (hν : 0 < ν) (x : PhysicalRestar
     PhysicalH1Sigma :=
   ∫ r in (0 : ℝ)..t, projectedWholeSpaceHeatKernel hν r (restartConvection x x (t - r))
 
+theorem restartDuhamel_zero_path {ν T : ℝ} (hν : 0 < ν) (t : ℝ) :
+    restartDuhamel hν (0 : PhysicalRestartPath T) t = 0 := by
+  have hf (s : ℝ) : restartConvection (0 : PhysicalRestartPath T) 0 s = 0 := by
+    by_cases hs : s ∈ Set.Ioc 0 T
+    · apply norm_le_zero_iff.mp
+      simpa only [norm_zero, mul_zero, zero_mul] using
+        norm_restartConvection_le (0 : PhysicalRestartPath T) 0 hs
+    · simp only [restartConvection, dif_neg hs]
+  simp only [restartDuhamel, hf, map_zero, intervalIntegral.integral_zero]
+
 /-- Pointwise H¹ and weighted derivative bounds for the integrated field,
 in terms of the size M of its L² forcing. -/
 def DuhamelBounds (ν t M : ℝ) (w : PhysicalH1Sigma) : Prop :=
@@ -174,6 +294,31 @@ private theorem duhamelBounds_of_force {ν t M : ℝ} (hν : 0 < ν) (ht : 0 < t
   refine ⟨(memLp_congr_ae hae).mpr (Lp.memLp g), mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg ht.le _)⟩
   have he := congrArg ENNReal.toReal (eLpNorm_congr_ae (p := 3) hae)
   exact (he.trans (Lp.norm_def g).symm).le.trans (projectedHeatGradient_weighted_duhamel hν ht j hf hM).2
+
+/-- The nonlinear correction starts at zero in the physical H¹ topology. -/
+theorem continuousWithinAt_restartDuhamel_zero {ν T : ℝ} (hν : 0 < ν)
+    (x : PhysicalRestartPath T) :
+    ContinuousWithinAt (restartDuhamel (T := T) hν x) (Set.Icc 0 T) 0 := by
+  let M := 3 * ‖physicalH1SigmaL6‖ * ‖x‖ * ‖x‖
+  let B := fun p : ℝ => ∫ z in (0 : ℝ)..1, z ^ p * (1 - z) ^ (-(1 / 4) : ℝ)
+  let b := fun t : ℝ => M * (t ^ (3 / 4 : ℝ) * B 0 +
+    (3 * (Real.sqrt ν)⁻¹) * t ^ (1 / 4 : ℝ) * B (-(1/2)))
+  have hb : ContinuousAt b 0 := by dsimp only [b]; fun_prop (disch := norm_num)
+  have he : b 0 = 0 := by norm_num [b, Real.zero_rpow]
+  have hz : restartDuhamel hν x 0 = 0 := intervalIntegral.integral_same
+  rw [Metric.continuousWithinAt_iff]
+  intro ε hε
+  obtain ⟨δ, hδ, hd⟩ := Metric.eventually_nhds_iff.mp
+    (hb.eventually_lt continuousAt_const (he.trans_lt hε))
+  refine ⟨δ, hδ, ?_⟩
+  intro t ht hdist
+  rw [hz, dist_zero_right]
+  rcases eq_or_lt_of_le ht.1 with h | hp
+  · simpa only [← h, hz, norm_zero] using hε
+  have hs : Set.Ioo 0 t ⊆ Set.Ioc 0 T := fun _ h => ⟨h.1, h.2.le.trans ht.2⟩
+  exact ((projectedWholeSpaceHeat_weighted_duhamel hν hp
+    ((continuousOn_restartConvection x x).mono hs)
+    (fun s h => norm_restartConvection_le x x (hs h))).2).trans_lt (hd hdist)
 
 private theorem heat_integral_sub {ν t : ℝ} (hν : 0 < ν) (p q : ℝ → SpatialL2)
     (hp : IntervalIntegrable (fun r => projectedWholeSpaceHeatKernel hν r (p (t-r))) volume 0 t)
