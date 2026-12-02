@@ -2796,6 +2796,71 @@ theorem exists_measurable_L2_path_rep {X Y E : Type*}
   exact (sub_ae_eq_zero _ _).mp ((eLpNorm_eq_zero_iff ((Lp.memLp (U t)).1.sub hgm)
     (by norm_num)).mp (le_antisymm hzero bot_le))
 
+/-- Joint measurability and integrability of the L²-valued curve already
+imply the local product integrability needed for its frequency formula. -/
+theorem integral_L2_ae_eq_integral_fiber_of_stronglyMeasurable {X Y E : Type*}
+    [MeasurableSpace X] [MeasurableSpace Y]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {μ : Measure X} {ν : Measure Y} [SigmaFinite μ] [SigmaFinite ν]
+    {F : X → Lp E 2 ν} {f : X → Y → E} (hF : Integrable F μ)
+    (hf : StronglyMeasurable (Function.uncurry f))
+    (hrep : ∀ᵐ x ∂μ, (F x : Y → E) =ᵐ[ν] f x) :
+    (((∫ x, F x ∂μ) : Lp E 2 ν) : Y → E) =ᵐ[ν] fun y => ∫ x, f x y ∂μ := by
+  apply integral_L2_ae_eq_integral_fiber hF ?_ hrep
+  intro s hs hν
+  letI : IsFiniteMeasure (ν.restrict s) := ⟨by simpa using hν⟩
+  let J : Lp E 2 ν →L[ℝ] Lp E 1 (ν.restrict s) :=
+    finiteMeasure_L2_to_L1.comp (LpToLpRestrictCLM Y E ℝ ν 2 s)
+  have hJ (u : Lp E 2 ν) : (J u : Y → E) =ᵐ[ν.restrict s] u :=
+    (finiteMeasure_L2_to_L1_ae_eq (LpToLpRestrictCLM Y E ℝ ν 2 s u)).trans
+      (LpToLpRestrictCLM_coeFn ℝ s u)
+  have hJrep : ∀ᵐ x ∂μ, (J (F x) : Y → E) =ᵐ[ν.restrict s] f x := by
+    filter_upwards [hrep] with x hx
+    exact (hJ (F x)).trans (ae_restrict_of_ae hx)
+  apply (integrable_prod_iff hf.aestronglyMeasurable).2
+  constructor
+  · filter_upwards [hJrep] with x hx
+    exact (L1.integrable_coeFn (J (F x))).congr hx
+  · apply (J.integrable_comp hF).norm.congr
+    filter_upwards [hJrep] with x hx
+    rw [L1.norm_eq_integral_norm]
+    exact integral_congr_ae (hx.fun_comp norm)
+
+/-- The nonlinear Fourier coefficient is jointly measurable for a
+jointly measurable time-frequency representative. -/
+theorem measurable_euclideanFourierDivergence_path {X V E : Type*}
+    [MeasurableSpace X] [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    (μ : Measure V) [SFinite μ] {frequency : V → E} (hfreq : Measurable frequency)
+    {f g : X × V → E} (hf : Measurable f) (hg : Measurable g) :
+    Measurable (fun z : X × V => euclideanFourierDivergence μ frequency
+      (fun y => f (z.1, y)) (fun y => g (z.1, y)) z.2) := by
+  apply StronglyMeasurable.measurable
+  apply StronglyMeasurable.integral_prod_right
+  have ht : Measurable (fun z : (X × V) × V => z.1.1) :=
+    measurable_fst.comp measurable_fst
+  have hx : Measurable (fun z : (X × V) × V => z.1.2) :=
+    measurable_snd.comp measurable_fst
+  have hi : Measurable (fun z : (X × V) × V => inner ℂ (frequency z.1.2) (f (z.1.1, z.2))) :=
+    (continuous_inner (𝕜 := ℂ)).measurable.comp
+      ((hfreq.comp hx).prodMk (hf.comp (ht.prodMk measurable_snd)))
+  have hj : Measurable (fun z : (X × V) × V => g (z.1.1, z.1.2 - z.2)) :=
+    hg.comp (ht.prodMk (hx.sub measurable_snd))
+  exact (hi.smul hj).stronglyMeasurable
+
+theorem measurable_euclideanLeray {X E : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [MeasurableSpace E] [BorelSpace E]
+    [SecondCountableTopology E] {frequency f : X → E}
+    (hfreq : Measurable frequency) (hf : Measurable f) :
+    Measurable (fun x => euclideanLeray (frequency x) (f x)) := by
+  have hi : Measurable (fun x => inner ℂ (frequency x) (f x)) :=
+    (continuous_inner (𝕜 := ℂ)).measurable.comp (hfreq.prodMk hf)
+  have hd : Measurable (fun x => ((‖frequency x‖ ^ 2 : ℝ) : ℂ)) :=
+    Complex.continuous_ofReal.measurable.comp (hfreq.norm.pow_const _)
+  exact hf.sub ((hi.div hd).smul hfreq)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2872,3 +2937,6 @@ end Measureman
 #print axioms Measureman.exists_measurable_limit_selector
 #print axioms Measureman.exists_simpleFunc_dist_lt_of_isCompact
 #print axioms Measureman.exists_measurable_L2_path_rep
+#print axioms Measureman.integral_L2_ae_eq_integral_fiber_of_stronglyMeasurable
+#print axioms Measureman.measurable_euclideanFourierDivergence_path
+#print axioms Measureman.measurable_euclideanLeray
