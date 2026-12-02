@@ -3816,3 +3816,62 @@ end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_realHeat_leray_commute
 #print axioms Mejor.Fourierman.wholeSpaceThree_realHeat_add
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open scoped ContDiff SchwartzMap InnerProductSpace
+
+/-- On integrable physical data, the native Plancherel transform agrees
+almost everywhere with the pointwise Fourier integral. -/
+theorem wholeSpaceThree_fourier_L2_ae_eq_integral
+    (f : Space → ComplexVector) (hf₁ : Integrable f volume) (hf₂ : MemLp f 2 volume) :
+    (fun ξ : Space => (𝓕 (hf₂.toLp f) : ComplexL2) ξ) =ᵐ[volume] 𝓕 f := by
+  let L : Space →ₗ[ℝ] Space →ₗ[ℝ] ℝ := innerₗ Space
+  have hL : Continuous (fun p : Space × Space => L p.1 p.2) := continuous_fst.inner continuous_snd
+  have hchar := Real.continuous_fourierChar
+  have hcont : Continuous (𝓕 f) := VectorFourier.fourierIntegral_continuous hchar hL hf₁
+  apply ae_eq_of_integral_contDiff_smul_eq
+  · exact (Lp.memLp (𝓕 (hf₂.toLp f) : ComplexL2)).locallyIntegrable (by norm_num)
+  · exact hcont.locallyIntegrable
+  · intro g hg hgcompact
+    have hc : HasCompactSupport (Complex.ofRealCLM ∘ g) := hgcompact.comp_left rfl
+    have hs : ContDiff ℝ ∞ (Complex.ofRealCLM ∘ g) := by fun_prop
+    let ψ : 𝓢(Space, ℂ) := hc.toSchwartzMap hs
+    have hp (x : Space) : ψ x = (g x : ℂ) := rfl
+    have hflip : L.flip = L := by
+      apply LinearMap.ext
+      intro x
+      apply LinearMap.ext
+      intro y
+      change inner ℝ y x = inner ℝ x y
+      exact real_inner_comm x y
+    have hpair := VectorFourier.integral_bilin_fourierIntegral_eq_flip
+      (μ := (volume : Measure Space)) (ν := (volume : Measure Space))
+      ((ContinuousLinearMap.lsmul ℂ ℂ : ℂ →L[ℂ] ComplexVector →L[ℂ] ComplexVector).flip)
+      hchar hL hf₁ ψ.integrable
+    rw [hflip] at hpair
+    change (∫ x, ψ x • (𝓕 f) x) = ∫ x, ((𝓕 ψ : 𝓢(Space, ℂ)) x) • f x at hpair
+    have hEval := congrArg (fun U : 𝓢'(Space, ComplexVector) => U ψ)
+      (Lp.fourier_toTemperedDistribution_eq (hf₂.toLp f))
+    have hNative :
+        (∫ x, (𝓕 ψ : 𝓢(Space, ℂ)) x • (hf₂.toLp f) x) =
+          ∫ x, ψ x • (𝓕 (hf₂.toLp f) : ComplexL2) x := by
+      simpa only [TemperedDistribution.fourier_apply, Lp.toTemperedDistribution_apply] using hEval
+    have hrep : (∫ x, (𝓕 ψ : 𝓢(Space, ℂ)) x • (hf₂.toLp f) x) =
+        ∫ x, (𝓕 ψ : 𝓢(Space, ℂ)) x • f x := by
+      apply integral_congr_ae
+      filter_upwards [hf₂.coeFn_toLp] with x hx
+      rw [hx]
+    have h := hNative.symm.trans (hrep.trans hpair.symm)
+    have hr (r : ℝ) (z : ComplexVector) : r • z = (r : ℂ) • z := by
+      apply PiLp.ext
+      intro j
+      change r • z j = (r : ℂ) * z j
+      exact Complex.real_smul
+    simpa only [hp, ← hr] using h
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_fourier_L2_ae_eq_integral
