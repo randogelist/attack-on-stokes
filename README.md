@@ -17,6 +17,16 @@ The objective is to represent ordinary NSE regularity through a geometric Hilber
 
 [Project goal](PROJECT_GOAL.txt) · [Unforced statements](docs/UNFORCED.md) · [Forced statements](docs/FORCED.md) · [CI on WSL-Leaner](ci/README.md) · [Formalization and evidence](docs/FORMALIZATION.md) · [Bridge source index](endpoints/BRIDGE_SOURCE_INDEX.md) · [Detailed bridge dossiers](endpoints/BRIDGE_DETAIL_INDEX.md) · [Native source refinements](endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md) · [Bridge interface and acceptance index](endpoints/BRIDGE_INTERFACE_INDEX.md) · [GGH characterisation](docs/CHARACTERISATION.md)
 
+## Priority theorems
+
+| Priority | What it supplies | Native check |
+|---|---|---|
+| NSE_A ↔ NSE_B | Reduces the whole-space/periodic equivalence to two open obstruction transfers at fixed viscosity. | [H0108](LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0108/Check.lean) |
+| $C^\infty_{\sigma,0}$ representation | Encodes smooth periodic three-dimensional data by admissible arithmetic Fourier coefficients and reconstructs the field uniquely. | [PR01](LeanCutout/CompilePackets/PlannedRoots/endpoints/PR01/Check.lean) |
+| QFB | Gives a smooth tail for every periodic three-dimensional Leray–Hopf solution with mean-zero solenoidal energy data. | [PO07](LeanCutout/CompilePackets/ProjectOwners/endpoints/PO07/Check.lean) |
+
+[Priority statements, source declarations and hypotheses](endpoints/CONSTRUCTIVE_ENTRYPOINTS.md#priority-theorems)
+
 ## The theorem structure
 
 <p align="center">

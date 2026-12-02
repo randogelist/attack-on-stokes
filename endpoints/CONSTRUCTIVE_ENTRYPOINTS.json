@@ -5,6 +5,13 @@
   "base_commit": "0ae806fcc148674a0d9d2d6a9a6bb5524e5ed685",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
+  "priority_entrypoints": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "priority_selector_register": "LeanCutout/BATCH_74_ENDPOINT_COVERAGE.json",
+  "priority_selector_snapshot": "20283bd1766f5c2ecf045895e44bdea8b1084dce",
   "entrypoint_order": [
     "C1",
     "C2",
@@ -17,67 +24,91 @@
       "name": "NSE_A_IFF_NSE_B",
       "role": "Whole-space/periodic regularity proposition transfer, not transfer of particular trajectories.",
       "scope": "Original R^3/T^3 contracts at ν>0.",
-      "status": "REDUCTION_SOURCE_RECOVERED_TRANSFER_OPEN",
+      "status": "NATIVE_REDUCTION_INDEXED_OBSTRUCTION_TRANSFERS_OPEN",
       "source": {
-        "module": "MethbokeAddon.NSEABReduction",
-        "declaration": "equivalence_iff_obstruction_transfer",
-        "candidate_file": "NSEABReduction.lean (Library)",
-        "candidate_dependency_base": {
-          "repository": "randogelist/Methboke",
-          "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
-        },
-        "candidate_note": "Source explicitly states that this is a reduction to both obstruction-transfer directions. Exact published module revision and matching authorized receipt not established here.",
-        "statement": "(NSE_A ν ↔ NSE_B ν) ↔ (WholeSpaceObstruction ν ↔ PeriodicObstruction ν)"
+        "module": "NSEABReduction",
+        "declaration": "MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer",
+        "statement": "(NSE_A ν ↔ NSE_B ν) ↔ (WholeSpaceObstruction ν ↔ PeriodicObstruction ν)",
+        "active_reference": {
+          "kind": "NATIVE_LEAN_LIBRARY_CUTOUT",
+          "repository": "randogelist/attack-on-stokes",
+          "ref_policy": "CONSUMER_CHECKOUT",
+          "path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+          "module": "NSEABReduction",
+          "source_library_file_id": "file_0000000039f88210bb5e4ca0cb74beba",
+          "source_library_version_id": "1",
+          "dependency_repository": "randogelist/Methboke",
+          "dependency_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+          "import_status": "STATIC_PROJECT_IMPORT_CLOSURE",
+          "verification": "STATIC_STAGING_ONLY"
+        }
       },
       "edges": [
         "CE01",
         "CE02"
       ],
-      "limit": "No unconditional equivalence asserted; no use of forced singular seeds to transfer an unforced obstruction."
+      "limit": "No unconditional equivalence asserted; no use of forced singular seeds to transfer an unforced obstruction.",
+      "packet_selector": "H0108"
     },
     {
       "id": "C2",
       "name": "ARITHMETICAL_CINF_SIGMA_ZERO",
       "role": "Exact arithmetic encoding and reconstruction of the native smooth datum space and signed interaction.",
       "scope": "Original periodic three-dimensional representation; dimension-generic periodic derivation CE04.",
-      "status": "SOURCE_NAME_RECOVERED_EXACT_PIN_PENDING",
+      "status": "NATIVE_ARITHMETIC_REPRESENTATION_INDEXED_GGH_ADMISSION_OPEN",
       "source": {
-        "reported_declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
-        "source_note": "Name recovered from prior project discussion; exact repository/revision and source receipt not recovered. Library AHVRPNT_NSE_Character_Realization_B_Tier.md independently records the representation and signed reindexing at B-Tier. No audited Emperor endpoint claimed."
+        "active_reference": {
+          "kind": "NATIVE_LEAN_LIBRARY_ARCHIVE_CUTOUT",
+          "repository": "randogelist/attack-on-stokes",
+          "ref_policy": "CONSUMER_CHECKOUT_PLUS_VERSIONED_LIBRARY_ARCHIVE",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean",
+          "module": "AnalyticalEmporerIdentity",
+          "source_library_archive_file_id": "file_000000005dd881f4a0f1e42ed9fb77e0",
+          "source_library_archive_version_id": "1",
+          "internal_archive_dependency_sources": 16,
+          "dependency_repository": "randogelist/Methboke",
+          "dependency_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+          "import_status": "STATIC_PROJECT_IMPORT_CLOSURE",
+          "verification": "STATIC_STAGING_ONLY"
+        },
+        "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
+        "statement": "Continuous real-linear equivalence between smooth solenoidal mean-zero fields on the unit three-torus and admissible prime-indexed Fourier coefficients, with unique reconstruction."
       },
       "edges": [
         "CE04",
         "CE06"
       ],
-      "limit": "Unique prime valuation labeling is not a prime-distribution estimate or RH implication; Euclidean continuum is not bijectively represented by the same countable group."
+      "limit": "Unique prime valuation labeling is not a prime-distribution estimate or RH implication; Euclidean continuum is not bijectively represented by the same countable group.",
+      "packet_selector": "PR01"
     },
     {
       "id": "C3",
       "name": "QFB",
       "role": "Independently justified matching smooth tail at a fixed datum cutoff.",
       "scope": "Historical periodic three-dimensional energy-data contract.",
-      "status": "HISTORICAL_EXTERNAL_SOURCE_REUSE_CANDIDATE",
+      "status": "NATIVE_PERIODIC_TAIL_INDEXED",
       "source": {
         "repository": "randogelist/Methlib",
         "revision": "f70d495e952c952ccc87a390194dd1621643a233",
         "path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
         "declaration": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
         "evidence_pointer": "endpoints/BRIDGE_SOURCE_INDEX.json#Q_HIST_ROOT",
-        "contract": "Q_HIST_CONTRACT/Q_HIST_SEM; T_Q=||a||_2^4/(4π²ν^5) in the selected periodic convention.",
+        "contract": "Periodic 3D Leray–Hopf existence and a smooth tail. cutoff = ‖a‖₂⁴/(8π²ν⁵), safeCutoff = 2·cutoff. Every δ > cutoff admits a smooth tail with energy equality and uniqueness from the trace at δ.",
         "active_reference": {
           "kind": "NATIVE_LEAN_CUTOUT",
           "repository": "randogelist/attack-on-stokes",
           "ref_policy": "CONSUMER_CHECKOUT",
           "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
           "module": "QuasiFeffermanB.Endpoints.Root",
-          "import_status": "PENDING_NON_MATHLIB_IMPORTS",
-          "verification": "NOT_RUN"
+          "import_status": "STATIC_PROJECT_IMPORT_CLOSURE",
+          "verification": "STATIC_STAGING_ONLY"
         }
       },
       "edges": [
         "CE05"
       ],
-      "limit": "An eventual smooth tail does not itself give a regular prefix; same physical trajectory and matching overlap required."
+      "limit": "An eventual smooth tail does not itself give a regular prefix; same physical trajectory and matching overlap required.",
+      "packet_selector": "PO07"
     },
     {
       "id": "C4",
@@ -412,7 +443,7 @@
   "active_native_batch_unchanged": "WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE",
   "limits": [
     "No macro goal, canonical M/AB/R/E indices, theorem statement, or evidence status altered.",
-    "Exact C1 candidate source recovered in Library, exact committed source and authorized receipt not established. C2 exact source pin and receipt unresolved. No new dependency adoption.",
+    "The C1 and C2 source declarations are pinned by the priority selector register. A check at the native revision requires its own compilation receipt.",
     "No Lean/Lake/kernel run, hash calculation, final certification or production registration. No universal coverage or actual obstruction claim."
   ]
 }

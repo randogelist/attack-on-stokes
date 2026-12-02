@@ -6,22 +6,30 @@ Base: `0ae806fcc148674a0d9d2d6a9a6bb5524e5ed685`. Provider observed: `b98c3977ba
 
 ## 1. User-designated constructive inputs
 
-| ID | Input | Source/status |
-| --- | --- | --- |
-| C1 | NSE_A ↔ NSE_B | Candidate `MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer` recovered from Library source NSEABReduction.lean, prepared against Methboke fb78468d… . Reduction only; both actual obstruction transfers remain open. No matching published module revision/authorized receipt established here. |
-| C2 | Arithmetical C∞_σ,0 | Reported name `Emperor.ANALYTICAL_EMPORER_IDENTITY` recovered from earlier project discussion; exact source repository/revision not located. Separate Library B-Tier AHVRPNT_NSE_Character_Realization_B_Tier.md describes the original T³ prime valuation representation and signed nonlinear reindexing. |
-| C3 | QFB | [Native cutout of historical exact root](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean); existing Q_HIST_ROOT/CONTRACT/SEM. Periodic 3D tail only. |
-| C4 | H12_sigma_0_small | [Native cutout of historical exact source](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean); CH01 source register, historical run 44848985720. Original strict constant preserved. |
+### Priority theorems
 
-C1 has the exact reduction
+| ID | Priority | Native declaration | Packet selector |
+|---|---|---|---|
+| C1 | NSE_A ↔ NSE_B | [`MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer`](../LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L98) | [H0108](../LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0108/Check.lean) |
+| C2 | $C^\infty_{\sigma,0}$ representation | [`Emperor.ANALYTICAL_EMPORER_IDENTITY`](../LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean#L22) | [PR01](../LeanCutout/CompilePackets/PlannedRoots/endpoints/PR01/Check.lean) |
+| C3 | QFB | [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15) | [PO07](../LeanCutout/CompilePackets/ProjectOwners/endpoints/PO07/Check.lean) |
+
+**C1 reduces domain transfer to two obstruction transfers.** At each fixed $\nu>0$, $A_\nu$ concerns global smooth unforced solvability on $\mathbb R^3$ and $B_\nu$ the corresponding periodic problem on $\mathbb T^3$. The native declaration gives
 
 $$
-(A_\nu\leftrightarrow B_\nu)\Longleftrightarrow
-(\mathrm{Obstruction}_{\mathbb R^3}(\nu)\leftrightarrow
-\mathrm{Obstruction}_{\mathbb T^3}(\nu)).
+(A_\nu \leftrightarrow B_\nu) \quad\Longleftrightarrow\quad
+(\mathrm{Obstruction}_{\mathbb R^3}(\nu) \leftrightarrow \mathrm{Obstruction}_{\mathbb T^3}(\nu)).
 $$
 
-Its right-hand side must still be proved in both directions. Proposition-level equivalence, even if obtained, is not a datum-level or trajectory-level transfer map.
+Both directions on the right remain open (CE01 and CE02).
+
+**C2 gives coordinates for the initial datum.** On the unit three-torus, the arithmetic Fourier map is a continuous real-linear equivalence from $C^\infty_{\sigma,0}(\mathbb T^3)$ to the admissible prime-indexed coefficient space. Fourier synthesis recovers the original field pointwise, and every admissible family determines a unique smooth field. Passing from this data representation to GGH admission requires a separate certificate.
+
+**C3 supplies the smooth tail.** For $\nu>0$ and periodic, solenoidal, mean-zero $L^2$ data $a$, QFB supplies Leray–Hopf existence. Every such solution has a smooth representative on the tail from $T_Q=2\tau_Q$, where $\tau_Q=\lVert a\rVert_2^4/(8\pi^2\nu^5)$. At every restart time $\delta>\tau_Q$, the tail satisfies energy equality and uniqueness from the restart trace. Globalization from time zero still requires a regular prefix that agrees with this tail. [QFB contract](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52) · [Cutoff definitions](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42)
+
+The three selectors were staged at `20283bd`. The QFB root also has an upstream verification record at the selected Methlib revision. [Native declaration coverage](../LeanCutout/BATCH_74_ENDPOINT_COVERAGE.json) · [Historical QFB evidence](BRIDGE_SOURCE_INDEX.md#historical-evidence-anchors)
+
+**Additional constructive input.** C4 supplies the periodic three-dimensional small-$H^{1/2}_{\sigma,0}$ seed with its original strict constant. [C4 source](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean)
 
 ## 2. Dimensional adapters and existing native bridges
 
@@ -169,6 +177,6 @@ This is an equivalent certificate formulation of the existing universal coverage
 
 Four principal source inputs, four dimensional adapter nodes, four GGH construction nodes. Eight additive constructive edges, with four derived mathematically (CE04, CE06–08), four open or partially open (CE01–03, CE05). Keep 48 canonical targets (45 required, 3 optional) and 23 previous supporting endpoints; 56 is the separately tracked canonical-plus-new-constructive edge count, not a replacement of the original 48 or a count of verified declarations. The universal certificate existence question is the existing coverage problem, not an extra counted edge.
 
-No Lean execution, hash calculation, evidence promotion, provider pin adoption or production certification. Exact C1 published source and exact C2 pin remain unresolved. Native Fourier/Bochner/PDE calibration remains required; no proof of general dimensional NSE_A↔NSE_B or QFB, no proof of universal coverage, no assertion of an actual obstruction. The project goal and native batch WR05C are unchanged.
+No Lean execution, hash calculation, evidence promotion, provider pin adoption or production certification. C1 and C2 have native source selectors H0108 and PR01. Their mathematical transfer and admission obligations are recorded above. Native Fourier/Bochner/PDE calibration remains required; no proof of general dimensional NSE_A↔NSE_B or QFB, no proof of universal coverage, no assertion of an actual obstruction. The project goal and native batch WR05C are unchanged.
 
 [Machine-readable constructive register](CONSTRUCTIVE_ENTRYPOINTS.json) · [Global defect certificate](GLOBAL_DEFECT_ADMISSION_B_TIER.md) · [Original frontier](MAIN_FRONTIER.json)
