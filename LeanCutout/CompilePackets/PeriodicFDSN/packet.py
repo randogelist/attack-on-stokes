@@ -42,7 +42,12 @@ def foundation_lock(index, graph):
 
 def make_plan(index, selector):
     graph = json.loads((REPO / index["graph"]).read_text())
-    checks = [row for row in index["selectors"] if selector in ("all", row["id"])]
+    if selector == "gauge":
+        gauge = json.loads((REPO / index["endpoint_source_register"]).read_text())
+        wanted = set(gauge["endpoint_order"])
+        checks = [row for row in index["selectors"] if row["id"] in wanted]
+    else:
+        checks = [row for row in index["selectors"] if selector in ("all", row["id"])]
     if not checks:
         raise ValueError(f"Unknown periodic FDSN selector {selector}")
     modules = {row["module"]: row for row in graph["modules"]}
@@ -110,10 +115,10 @@ def stage(plan, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("list", help="show all eight declaration selectors")
+    commands.add_parser("list", help="show all declaration selectors")
     for action in ("plan", "stage"):
         command = commands.add_parser(action)
-        command.add_argument("selector", help="FG01–FG08, or all")
+        command.add_argument("selector", help="endpoint ID, gauge (the original eight), or all")
         if action == "stage":
             command.add_argument("destination", type=Path, help="new directory for the linked workspace")
     args = parser.parse_args()

@@ -1,0 +1,3 @@
+import IsingCriticality.Identification
+
+#check @IsingCriticality.finiteRoots_tendsto_pcInf

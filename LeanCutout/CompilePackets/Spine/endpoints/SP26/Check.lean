@@ -1,0 +1,3 @@
+import Spine.M06.ScalarDecay
+
+#check AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL

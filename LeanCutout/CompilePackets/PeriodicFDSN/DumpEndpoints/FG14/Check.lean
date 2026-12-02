@@ -1,0 +1,3 @@
+import MethbokeAddon.FDSN.LocalizedPair
+
+#check MethbokeAddon.FDSN.localizedPairVelocity_eq_seed_off_support

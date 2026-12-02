@@ -2,12 +2,13 @@
 
 ## Current
 
+- [187 curated native selectors, eight foundation references and 48 bridge-anchor mappings](BATCH_74_ENDPOINT_COVERAGE.json)
 - [Current extraction status](CURRENT_EXTRACTION.md)
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
 - [Native bridge anchor import closure](BATCH_73_IMPORT_CLOSURE.json) · [Five bridge declaration checks](CompilePackets/BridgeAnchors/endpoints.json)
 - [Native AHVRPNT v12 public import closure](BATCH_72_IMPORT_CLOSURE.json) · [36 public declaration checks](CompilePackets/AHVRPNT/endpoints.json)
-- [8 periodic FDSN declaration checks](CompilePackets/PeriodicFDSN/endpoints.json) · [Native selector and staging command](CompilePackets/PeriodicFDSN/packet.py)
-- [24 historical declaration checks](CompilePackets/Historical/endpoints.json)
+- [Periodic FDSN declaration checks](CompilePackets/PeriodicFDSN/endpoints.json) · [Native selector and staging command](CompilePackets/PeriodicFDSN/packet.py)
+- [Historical declaration checks](CompilePackets/Historical/endpoints.json)
 - [Static import closure for all 314 historical Lean files](BATCH_71_IMPORT_CLOSURE.json) · [Offline static checker](ImportClosure71/check_imports.py)
 - [Ten unpacked historical Lean packages](HISTORICAL_PACKAGES.md) · [Package member register](HISTORICAL_PACKAGES.json)
 - [All 146 previously pending direct imports](BATCH_69_IMPORT_CLOSURE.json)

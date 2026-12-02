@@ -43,7 +43,10 @@ def module_plan(graph, endpoints, external_modules, overrides):
 
     for endpoint in endpoints:
         module = endpoint["module"]
-        if module not in graph["roots"] or nodes[module]["path"] != endpoint["source_path"]:
+        if module not in graph["roots"] and endpoint.get("owner_scope") != "dependency":
+            raise ValueError(f"Unregistered selector owner {module} for {endpoint['id']}")
+        provider = overrides.get(module, module)
+        if provider not in nodes or nodes[provider]["path"] != endpoint["source_path"]:
             raise ValueError(f"Definition path differs from the package graph for {endpoint['id']}")
         visit(module)
     return ordered

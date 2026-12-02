@@ -85,6 +85,167 @@
       "project_modules": 263,
       "selector_module": "DumpEndpoints.FG08.Check",
       "selector_path": "DumpEndpoints/FG08/Check.lean"
+    },
+    {
+      "id": "FG09",
+      "declaration": "MethbokeAddon.FDSN.CofinalVelocityBlowup",
+      "owner": "MethbokeAddon.FDSN.Contracts",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean",
+      "source_line": 70,
+      "project_modules": 4,
+      "selector_module": "DumpEndpoints.FG09.Check",
+      "selector_path": "DumpEndpoints/FG09/Check.lean"
+    },
+    {
+      "id": "FG10",
+      "declaration": "MethbokeAddon.FDSN.Seed",
+      "owner": "MethbokeAddon.FDSN.Contracts",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean",
+      "source_line": 76,
+      "project_modules": 4,
+      "selector_module": "DumpEndpoints.FG10.Check",
+      "selector_path": "DumpEndpoints/FG10/Check.lean"
+    },
+    {
+      "id": "FG11",
+      "declaration": "MethbokeAddon.FDSN.cofinalVelocityBlowup_of_late_eq",
+      "owner": "MethbokeAddon.FDSN.Contracts",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean",
+      "source_line": 100,
+      "project_modules": 4,
+      "selector_module": "DumpEndpoints.FG11.Check",
+      "selector_path": "DumpEndpoints/FG11/Check.lean"
+    },
+    {
+      "id": "FG12",
+      "declaration": "MethbokeAddon.FDSN.residualForce_zero_correction",
+      "owner": "MethbokeAddon.FDSN.JointResidual",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/JointResidual.lean",
+      "source_line": 204,
+      "project_modules": 231,
+      "selector_module": "DumpEndpoints.FG12.Check",
+      "selector_path": "DumpEndpoints/FG12/Check.lean"
+    },
+    {
+      "id": "FG13",
+      "declaration": "MethbokeAddon.FDSN.localizedPairForce_projectedSeparation",
+      "owner": "MethbokeAddon.FDSN.LocalizedForceSeparation",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedForceSeparation.lean",
+      "source_line": 60,
+      "project_modules": 255,
+      "selector_module": "DumpEndpoints.FG13.Check",
+      "selector_path": "DumpEndpoints/FG13/Check.lean"
+    },
+    {
+      "id": "FG14",
+      "declaration": "MethbokeAddon.FDSN.localizedPairVelocity_eq_seed_off_support",
+      "owner": "MethbokeAddon.FDSN.LocalizedPair",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedPair.lean",
+      "source_line": 101,
+      "project_modules": 234,
+      "selector_module": "DumpEndpoints.FG14.Check",
+      "selector_path": "DumpEndpoints/FG14/Check.lean"
+    },
+    {
+      "id": "FG15",
+      "declaration": "MethbokeAddon.FDSN.localizedPairForceCorrection_tsupport_subset",
+      "owner": "MethbokeAddon.FDSN.LocalizedResidual",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedResidual.lean",
+      "source_line": 54,
+      "project_modules": 243,
+      "selector_module": "DumpEndpoints.FG15.Check",
+      "selector_path": "DumpEndpoints/FG15/Check.lean"
+    },
+    {
+      "id": "FG16",
+      "declaration": "MethbokeAddon.FDSN.complex_normSq_hasDerivAt",
+      "owner": "MethbokeAddon.FDSN.ModalEnergy",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ModalEnergy.lean",
+      "source_line": 20,
+      "project_modules": 1,
+      "selector_module": "DumpEndpoints.FG16.Check",
+      "selector_path": "DumpEndpoints/FG16/Check.lean"
+    },
+    {
+      "id": "FG17",
+      "declaration": "MethbokeAddon.FDSN.residualForce",
+      "owner": "MethbokeAddon.FDSN.ResidualForce",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "source_line": 24,
+      "project_modules": 182,
+      "selector_module": "DumpEndpoints.FG17.Check",
+      "selector_path": "DumpEndpoints/FG17/Check.lean"
+    },
+    {
+      "id": "FG18",
+      "declaration": "MethbokeAddon.FDSN.exists_normalized_time_bump",
+      "owner": "MethbokeAddon.FDSN.TimeBump",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/TimeBump.lean",
+      "source_line": 24,
+      "project_modules": 1,
+      "selector_module": "DumpEndpoints.FG18.Check",
+      "selector_path": "DumpEndpoints/FG18/Check.lean"
+    },
+    {
+      "id": "FG19",
+      "declaration": "QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE",
+      "owner": "QuasiFeffermanB.EnergyPhysicalTrace",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+      "source_line": 38,
+      "project_modules": 130,
+      "selector_module": "DumpEndpoints.FG19.Check",
+      "selector_path": "DumpEndpoints/FG19/Check.lean"
+    },
+    {
+      "id": "FG20",
+      "declaration": "SingularClosure.GalerkinSolution.criticalEnergy_balance",
+      "owner": "SingularClosure.CriticalEnergy",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalEnergy.lean",
+      "source_line": 78,
+      "project_modules": 28,
+      "selector_module": "DumpEndpoints.FG20.Check",
+      "selector_path": "DumpEndpoints/FG20/Check.lean"
+    },
+    {
+      "id": "FG21",
+      "declaration": "SingularClosure.criticalEnergy_interpolation",
+      "owner": "SingularClosure.CriticalFourierInterpolation",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+      "source_line": 87,
+      "project_modules": 27,
+      "selector_module": "DumpEndpoints.FG21.Check",
+      "selector_path": "DumpEndpoints/FG21/Check.lean"
+    },
+    {
+      "id": "FG22",
+      "declaration": "SingularClosure.CriticalRegularSolution.serrin_time_memLp",
+      "owner": "SingularClosure.CriticalSerrinTime",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSerrinTime.lean",
+      "source_line": 90,
+      "project_modules": 161,
+      "selector_module": "DumpEndpoints.FG22.Check",
+      "selector_path": "DumpEndpoints/FG22/Check.lean"
+    },
+    {
+      "id": "FG23",
+      "declaration": "SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_IDENTITY",
+      "owner": "SingularClosure.CriticalSmoothEnergy",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean",
+      "source_line": 216,
+      "project_modules": 39,
+      "selector_module": "DumpEndpoints.FG23.Check",
+      "selector_path": "DumpEndpoints/FG23/Check.lean"
+    },
+    {
+      "id": "FG24",
+      "declaration": "SingularClosure.criticalTracePrimitive_ae_hasDerivAt",
+      "owner": "SingularClosure.CriticalTracePrimitive",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean",
+      "source_line": 68,
+      "project_modules": 38,
+      "selector_module": "DumpEndpoints.FG24.Check",
+      "selector_path": "DumpEndpoints/FG24/Check.lean"
     }
-  ]
+  ],
+  "bridge_source_register": "endpoints/BRIDGE_IMPORT_DERIVATIONS.json"
 }

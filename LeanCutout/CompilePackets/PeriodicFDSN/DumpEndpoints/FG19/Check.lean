@@ -1,0 +1,3 @@
+import QuasiFeffermanB.EnergyPhysicalTrace
+
+#check QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE

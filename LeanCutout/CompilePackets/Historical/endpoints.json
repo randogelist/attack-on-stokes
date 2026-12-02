@@ -2,7 +2,7 @@
   "schema": "HISTORICAL_DECLARATION_SELECTORS_V1",
   "graph_register": "LeanCutout/BATCH_71_IMPORT_CLOSURE.json",
   "source_graph_commit": "1344de7fded3e7699827c9cefedfd0ab9c8935f1",
-  "scope": "24 selected declarations from the ten historical packages, each with a separate import and name check. The package graph defines its module bindings and pinned foundations. HP05 uses the original FIX16 launcher view.",
+  "scope": "Twenty-four archived package declarations and four bridge or constructive source declarations supported by the Modified NSE graph. Each selector has an independent import and name check. HP05 uses the original FIX16 launcher view.",
   "verification": "STATIC_SOURCE_BINDINGS_ONLY",
   "contexts": {
     "HP01": {
@@ -46,6 +46,46 @@
           "source_line": 154,
           "selector_module": "DumpEndpoints.H0104.Check",
           "selector_path": "HP01/DumpEndpoints/H0104/Check.lean"
+        },
+        {
+          "id": "H0105",
+          "declaration": "MethbokeAddon.WeakFouriermanB.initial_classical_front_unique",
+          "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+          "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+          "source_line": 135,
+          "owner_scope": "dependency",
+          "selector_module": "DumpEndpoints.H0105.Check",
+          "selector_path": "HP01/DumpEndpoints/H0105/Check.lean"
+        },
+        {
+          "id": "H0106",
+          "declaration": "MethbokeAddon.WeakFouriermanB.initial_front_restrict",
+          "module": "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+          "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+          "source_line": 29,
+          "owner_scope": "dependency",
+          "selector_module": "DumpEndpoints.H0106.Check",
+          "selector_path": "HP01/DumpEndpoints/H0106/Check.lean"
+        },
+        {
+          "id": "H0107",
+          "declaration": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
+          "module": "MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus",
+          "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+          "source_line": 250,
+          "owner_scope": "dependency",
+          "selector_module": "DumpEndpoints.H0107.Check",
+          "selector_path": "HP01/DumpEndpoints/H0107/Check.lean"
+        },
+        {
+          "id": "H0108",
+          "declaration": "MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer",
+          "module": "NSEABReduction",
+          "source_path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+          "source_line": 98,
+          "owner_scope": "dependency",
+          "selector_module": "DumpEndpoints.H0108.Check",
+          "selector_path": "HP01/DumpEndpoints/H0108/Check.lean"
         }
       ],
       "launcher_settings": {

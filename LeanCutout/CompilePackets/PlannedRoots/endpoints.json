@@ -1,0 +1,119 @@
+{
+  "schema": "attack-on-stokes.native-planned-roots.v1",
+  "contexts": {
+    "Emperor": {
+      "registers": [
+        "LeanCutout/ImportClosure69/RecoveredNSERoots.json",
+        "LeanCutout/ImportClosure69/Methboke87AndFb.json"
+      ],
+      "lockfile": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+      "settings_source": "Modified-NSE-4330-v2/Run.ps1 lines 149–172 and NSEAB-Reduction-4330-v5/project/lakefile.toml lines 4–10. The archived v2 runner overlays the completed v5 material package.",
+      "endpoints": [
+        {
+          "id": "PR01",
+          "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
+          "module": "AnalyticalEmporerIdentity",
+          "source_path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean",
+          "source_line": 22,
+          "selector_module": "PlannedRoots.PR01.Check",
+          "selector_path": "endpoints/PR01/Check.lean"
+        }
+      ],
+      "route": "AnalyticalEmporerIdentity",
+      "overlay_source_prefix": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/",
+      "builtinLint": false,
+      "overlay_args": [
+        "-Dlinter.all=false",
+        "-Dlinter.extra=false"
+      ],
+      "base_options": {
+        "linter.all": false,
+        "linter.extra": false,
+        "linter.unusedSimpArgs": false,
+        "linter.deprecated": false,
+        "linter.deprecated.options": false
+      }
+    },
+    "FDSNR3": {
+      "registers": [
+        "LeanCutout/ImportClosure69/Methboke87AndFb.json"
+      ],
+      "lockfile": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+      "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "settings_source": "randogelist/Methboke at fb78468, Material/lakefile.lean. The original package has no elaboration options. Its Lake targets omit MethbokeAddon, so explicit module globs select the recorded source closure.",
+      "endpoints": [
+        {
+          "id": "PR02",
+          "declaration": "MethbokeAddon.FDSNR3.FDSN_R3",
+          "module": "MethbokeAddon.FDSNR3.Main",
+          "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean",
+          "source_line": 32,
+          "selector_module": "PlannedRoots.PR02.Check",
+          "selector_path": "endpoints/PR02/Check.lean"
+        }
+      ],
+      "upstream_lakefile_blob": "ca8df24e0fd60edf03d9d34b0690b6ff3148299b",
+      "upstream_lockfile_blob": "6061c2e9f61f4b47cc4a230fa6d4564e70d23e16"
+    },
+    "OpenAI": {
+      "registers": [
+        "LeanCutout/ImportClosure69/OptionalSeeds.json"
+      ],
+      "lockfile": "LeanCutout/CompilePackets/BridgeAnchors/foundations/4.34.0-rc2.lake-manifest.json",
+      "source_revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "settings_source": "openai/NavierStokesAndEuler at f9e8bc5, lakefile.toml. The NavierStokes library has no extra Lean options. The original lock includes Mathlib and Comparator as direct dependencies.",
+      "endpoints": [
+        {
+          "id": "PR03",
+          "declaration": "NavierStokes.PeriodicPaper.periodic_corollary",
+          "module": "NavierStokes.PeriodicPaperTheorem",
+          "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+          "source_line": 155,
+          "selector_module": "PlannedRoots.PR03.Check",
+          "selector_path": "endpoints/PR03/Check.lean"
+        },
+        {
+          "id": "PR04",
+          "declaration": "NavierStokesR3.theorem_1_1_with_dissipation",
+          "module": "NavierStokes.R3.Theorem",
+          "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+          "source_line": 66,
+          "selector_module": "PlannedRoots.PR04.Check",
+          "selector_path": "endpoints/PR04/Check.lean"
+        }
+      ],
+      "upstream_lakefile_blob": "9ebc030daf98b40aeb90636ef2016d791ad5dd3a",
+      "upstream_lockfile_blob": "f07a8454cb6200d90bcc4371bc9965e9f8f46c7d"
+    },
+    "HistoricalMethboke": {
+      "registers": [
+        "LeanCutout/ImportClosure69/Methboke572.json"
+      ],
+      "lockfile": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+      "source_revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+      "settings_source": "randogelist/Methboke at 572fd9e, Material/lakefile.lean. SingularClosure is declared as a submodule glob with no additional elaboration options.",
+      "endpoints": [
+        {
+          "id": "PR05",
+          "declaration": "SingularClosure.criticalSobolevRepr",
+          "module": "SingularClosure.CriticalSpaces",
+          "source_path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean",
+          "source_line": 194,
+          "selector_module": "PlannedRoots.PR05.Check",
+          "selector_path": "endpoints/PR05/Check.lean"
+        },
+        {
+          "id": "PR06",
+          "declaration": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+          "module": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+          "source_path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+          "source_line": 18,
+          "selector_module": "PlannedRoots.PR06.Check",
+          "selector_path": "endpoints/PR06/Check.lean"
+        }
+      ],
+      "upstream_lakefile_blob": "ca8df24e0fd60edf03d9d34b0690b6ff3148299b",
+      "upstream_lockfile_blob": "6061c2e9f61f4b47cc4a230fa6d4564e70d23e16"
+    }
+  }
+}

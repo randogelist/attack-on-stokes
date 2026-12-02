@@ -1,0 +1,3 @@
+import SingularClosure.CriticalSerrinTime
+
+#check SingularClosure.CriticalRegularSolution.serrin_time_memLp

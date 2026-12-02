@@ -1,0 +1,3 @@
+import SingularClosure.CriticalTracePrimitive
+
+#check SingularClosure.criticalTracePrimitive_ae_hasDerivAt

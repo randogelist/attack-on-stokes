@@ -1,0 +1,2737 @@
+{
+  "schema": "CURATED_NATIVE_ENDPOINT_COVERAGE_V1",
+  "batch": 74,
+  "consumer_input_commit": "da24b9aaf776b65efd68286a02697b7b6e2fb09d",
+  "scope": "Curated declarations from AHVRPNT, the historical releases, the periodic FDSN pilot, native Spine registers and bridge import anchors.",
+  "evidence": "Pinned source, declaration and selector mapping. Source staging does not establish a bridge theorem or supply a compiler receipt.",
+  "summary": {
+    "curated_declarations": 195,
+    "native_project_declarations_with_selectors": 187,
+    "external_mathlib_references": 8,
+    "project_declarations_without_selectors": 0,
+    "new_selectors": 114,
+    "new_source_copies": 0,
+    "curated_bridge_targets": 48,
+    "bridge_targets_with_all_source_anchors_selected_or_pinned": 48,
+    "bridge_targets_with_all_anchors_selected_in_project": 44,
+    "new_lean_verifications": 0
+  },
+  "new_selectors_by_prior_action": {
+    "ADD_PACKET_DECLARATION_CHECK": 20,
+    "ADMIT_OWNER_GRAPH_AND_ADD_CHECK": 88,
+    "PROMOTE_PLANNED_OWNER_AND_ADD_CHECK": 6
+  },
+  "total_selectors_by_packet": {
+    "AHVRPNT": 36,
+    "BridgeAnchors": 5,
+    "Historical": 28,
+    "PeriodicFDSN": 24,
+    "PlannedRoots": 6,
+    "ProjectOwners": 9,
+    "Spine": 79
+  },
+  "declarations": [
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowers",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean",
+      "line": 16,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A01",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A01.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.characterDyadicZeroCount_of_ahvr",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeCount.lean",
+      "line": 35,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A35",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A35.lean"
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowers_of_explicitFormula",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeCount.lean",
+      "line": 92,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A36",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A36.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.rawCharacterEstimate_of_truncatedExplicitFormula",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeExplicitFormula.lean",
+      "line": 76,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A31",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A31.lean"
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowers_of_explicitFormula_and_zeroCounts",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeExplicitFormula.lean",
+      "line": 198,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A32",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A32.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.logWeightedPrimeSum_succ_sub",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeLogCutoff.lean",
+      "line": 17,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A29",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A29.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.lFunction_order_eq_multiplicity",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean",
+      "line": 38,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A34",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A34.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.digamma_re_ofReal_le_log",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRealDigamma.lean",
+      "line": 16,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A33",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A33.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.dyadic_zero_reciprocal_bound",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroSum.lean",
+      "line": 14,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A30",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A30.lean"
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.CofinalVelocityBlowup",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean",
+      "line": 70,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG09",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG09/Check.lean",
+      "bridges": [
+        "M9.5"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.Seed",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean",
+      "line": 76,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG10",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG10/Check.lean",
+      "bridges": [
+        "M9.4"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.cofinalVelocityBlowup_of_late_eq",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean",
+      "line": 100,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG11",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG11/Check.lean",
+      "bridges": [
+        "M9.7"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.residualForce_zero_correction",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/JointResidual.lean",
+      "line": 204,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG12",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG12/Check.lean",
+      "bridges": [
+        "M9.2"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.localizedPairForce_projectedSeparation",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedForceSeparation.lean",
+      "line": 60,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG13",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG13/Check.lean",
+      "bridges": [
+        "M9.7"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.localizedPairVelocity_eq_seed_off_support",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedPair.lean",
+      "line": 101,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG14",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG14/Check.lean",
+      "bridges": [
+        "M10.5"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.localizedPairForceCorrection_tsupport_subset",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedResidual.lean",
+      "line": 54,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG15",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG15/Check.lean",
+      "bridges": [
+        "M10.5"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.complex_normSq_hasDerivAt",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ModalEnergy.lean",
+      "line": 20,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG16",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG16/Check.lean",
+      "bridges": [
+        "M10.1"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.residualForce",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "line": 24,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG17",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG17/Check.lean",
+      "bridges": [
+        "M9.2",
+        "M9.3",
+        "M9.8"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.exists_normalized_time_bump",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/TimeBump.lean",
+      "line": 24,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG18",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG18/Check.lean",
+      "bridges": [
+        "M9.3"
+      ]
+    },
+    {
+      "declaration": "QuasiFeffermanB.ENERGY_PHYSICAL_STRONG_INITIAL_TRACE",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+      "line": 38,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG19",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG19/Check.lean",
+      "bridges": [
+        "EH03"
+      ]
+    },
+    {
+      "declaration": "SingularClosure.GalerkinSolution.criticalEnergy_balance",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalEnergy.lean",
+      "line": 78,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG20",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG20/Check.lean",
+      "bridges": [
+        "M10.1"
+      ]
+    },
+    {
+      "declaration": "SingularClosure.criticalEnergy_interpolation",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+      "line": 87,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG21",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG21/Check.lean",
+      "bridges": [
+        "M10.2"
+      ]
+    },
+    {
+      "declaration": "SingularClosure.CriticalRegularSolution.serrin_time_memLp",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSerrinTime.lean",
+      "line": 90,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG22",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG22/Check.lean",
+      "bridges": [
+        "M10.2"
+      ]
+    },
+    {
+      "declaration": "SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_IDENTITY",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean",
+      "line": 216,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG23",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG23/Check.lean",
+      "bridges": [
+        "EH03"
+      ]
+    },
+    {
+      "declaration": "SingularClosure.criticalTracePrimitive_ae_hasDerivAt",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean",
+      "line": 68,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG24",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG24/Check.lean",
+      "bridges": [
+        "M10.3"
+      ]
+    },
+    {
+      "declaration": "IsingCriticality.wiredMagnetization_root_iff",
+      "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean",
+      "line": 248,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PO01",
+      "packet": "ProjectOwners",
+      "context": "POIsing",
+      "wrapper": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO01/Check.lean",
+      "bridges": [
+        "M11.1"
+      ]
+    },
+    {
+      "declaration": "IsingCriticality.canonicalWiredRoots_tendsto",
+      "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+      "line": 303,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PO02",
+      "packet": "ProjectOwners",
+      "context": "POIsing",
+      "wrapper": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO02/Check.lean",
+      "bridges": [
+        "M11.2"
+      ]
+    },
+    {
+      "declaration": "IsingCriticality.finiteRoot_exists",
+      "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+      "line": 105,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PO03",
+      "packet": "ProjectOwners",
+      "context": "POIsing",
+      "wrapper": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO03/Check.lean",
+      "bridges": [
+        "M11.1",
+        "M11.3"
+      ]
+    },
+    {
+      "declaration": "IsingCriticality.finiteRoots_tendsto_pcInf",
+      "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+      "line": 183,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PO04",
+      "packet": "ProjectOwners",
+      "context": "POIsing",
+      "wrapper": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO04/Check.lean",
+      "bridges": [
+        "M11.2"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator",
+      "source_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+      "line": 57,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PO05",
+      "packet": "ProjectOwners",
+      "context": "POEhrenfest",
+      "wrapper": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO05/Check.lean",
+      "bridges": [
+        "EH02"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.EhrenfestObstruction.terminal_le_of_rate_le",
+      "source_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+      "line": 17,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PO06",
+      "packet": "ProjectOwners",
+      "context": "POEhrenfest",
+      "wrapper": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO06/Check.lean",
+      "bridges": [
+        "EH04"
+      ]
+    },
+    {
+      "declaration": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
+      "source_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+      "line": 15,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PO07",
+      "packet": "ProjectOwners",
+      "context": "POQuasi",
+      "wrapper": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO07/Check.lean"
+    },
+    {
+      "declaration": "RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos",
+      "source_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+      "line": 88,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PO08",
+      "packet": "ProjectOwners",
+      "context": "POHilbert",
+      "wrapper": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO08/Check.lean",
+      "bridges": [
+        "M10.5"
+      ]
+    },
+    {
+      "declaration": "RH_HilbertLimit.TwoRoutes.MeasureResolvent.transform_zero",
+      "source_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+      "line": 37,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PO09",
+      "packet": "ProjectOwners",
+      "context": "POHilbert",
+      "wrapper": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO09/Check.lean",
+      "bridges": [
+        "M10.4"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.CriticalStokesData",
+      "source_path": "Spine/M01/CriticalStokes.lean",
+      "line": 25,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP01",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP01/Check.lean",
+      "bridges": [
+        "M6.1",
+        "M6.2"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.criticalDuhamelGraph",
+      "source_path": "Spine/M01/CriticalStokes.lean",
+      "line": 80,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP02",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP02/Check.lean",
+      "bridges": [
+        "DU01"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.criticalDuhamelGraph_add",
+      "source_path": "Spine/M01/CriticalStokes.lean",
+      "line": 84,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP03",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP03/Check.lean",
+      "bridges": [
+        "M4.3",
+        "M3.1",
+        "M5.2",
+        "M6.3",
+        "M6.7",
+        "EH01",
+        "E01.09"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.criticalHeat_normSq_split",
+      "source_path": "Spine/M01/CriticalStokes.lean",
+      "line": 54,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP04",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP04/Check.lean",
+      "bridges": [
+        "M4.5",
+        "M5.3",
+        "M6.1",
+        "E01.08b"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.criticalHeat_zeroTrace_split",
+      "source_path": "Spine/M01/CriticalStokes.lean",
+      "line": 42,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP05",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP05/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.criticalAdmission_ballMajorant",
+      "source_path": "Spine/M02/CriticalAdmission.lean",
+      "line": 40,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP06",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP06/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.criticalAdmission_lipschitzMajorant",
+      "source_path": "Spine/M02/CriticalAdmission.lean",
+      "line": 49,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP07",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP07/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.criticalAdmission_of_momentBound",
+      "source_path": "Spine/M02/CriticalAdmission.lean",
+      "line": 21,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP08",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP08/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.criticalResponse_fixedPoint",
+      "source_path": "Spine/M02/CriticalFixedPoint.lean",
+      "line": 15,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP09",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP09/Check.lean",
+      "bridges": [
+        "M4.3",
+        "M6.3",
+        "M6.7",
+        "DU01",
+        "E02.08"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.criticalResponse_targetHit",
+      "source_path": "Spine/M02/CriticalFixedPoint.lean",
+      "line": 93,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP10",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP10/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.heatBudget_error_inside",
+      "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+      "line": 53,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP11",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP11/Check.lean",
+      "bridges": [
+        "M10.6",
+        "E02.07e"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.heatBudget_forwardInvariant",
+      "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+      "line": 27,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP12",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP12/Check.lean",
+      "bridges": [
+        "M10.6",
+        "E02.07c"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.heatBudget_frontier_enters_strict",
+      "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+      "line": 40,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP13",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP13/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.heatBudget_strict_iff",
+      "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+      "line": 21,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP14",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP14/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.heatBudget_unit_iff",
+      "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+      "line": 16,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP15",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP15/Check.lean",
+      "bridges": [
+        "M10.6",
+        "M11.3",
+        "E02.07a"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.finitePacket_of_resolvent_tail",
+      "source_path": "Spine/M03/FinitePacket.lean",
+      "line": 17,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP16",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP16/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.normalEquation_halfBound",
+      "source_path": "Spine/M04/DualGP.lean",
+      "line": 34,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP17",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP17/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.normalEquation_mass",
+      "source_path": "Spine/M04/DualGP.lean",
+      "line": 26,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP18",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP18/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.packetScore_completion",
+      "source_path": "Spine/M04/DualGP.lean",
+      "line": 52,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP19",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP19/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.packetScore_le_normalMass",
+      "source_path": "Spine/M04/DualGP.lean",
+      "line": 79,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP20",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP20/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.packetScore_optimum",
+      "source_path": "Spine/M04/DualGP.lean",
+      "line": 86,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP21",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP21/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.finiteGram_of_spectralTail",
+      "source_path": "Spine/M05/SpectralProvider.lean",
+      "line": 67,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP22",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP22/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.finiteSpectralMass_floor",
+      "source_path": "Spine/M05/SpectralProvider.lean",
+      "line": 28,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP23",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP23/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.finiteGramCoercivity_targetHit",
+      "source_path": "Spine/M06/NormalFlow.lean",
+      "line": 71,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP24",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP24/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.normalFlow_pointwise",
+      "source_path": "Spine/M06/NormalFlow.lean",
+      "line": 17,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP25",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP25/Check.lean",
+      "bridges": [
+        "EH02",
+        "E06.02b"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+      "source_path": "Spine/M06/ScalarDecay.lean",
+      "line": 183,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP26",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP26/Check.lean",
+      "bridges": [
+        "M4.1"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+      "source_path": "Spine/M06/ScalarDecay.lean",
+      "line": 295,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP27",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP27/Check.lean",
+      "bridges": [
+        "M4.1"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+      "source_path": "Spine/M06/ScalarDecay.lean",
+      "line": 234,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP28",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP28/Check.lean",
+      "bridges": [
+        "M4.1"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.exponentialSpeed_tail",
+      "source_path": "Spine/M06/ScalarDecay.lean",
+      "line": 57,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP29",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP29/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghStokesMode_energy",
+      "source_path": "Spine/M06/ScalarDecay.lean",
+      "line": 151,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP30",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP30/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghStokesMode_square",
+      "source_path": "Spine/M06/ScalarDecay.lean",
+      "line": 144,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP31",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP31/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.scalarDecay_of_deriv_le",
+      "source_path": "Spine/M06/ScalarDecay.lean",
+      "line": 17,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP32",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP32/Check.lean",
+      "bridges": [
+        "M10.3",
+        "E06.04a"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.targetHit_of_exponentialBounds",
+      "source_path": "Spine/M06/ScalarDecay.lean",
+      "line": 91,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP33",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP33/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.allDatumConditionalClosures_imply_GGHAt",
+      "source_path": "Spine/M07/Closure.lean",
+      "line": 22,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP34",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP34/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.candidateOne_finiteHorizonRegularity",
+      "source_path": "Spine/M07/Closure.lean",
+      "line": 14,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP35",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP35/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.allContextsConditionalPackage_imply_GGH",
+      "source_path": "Spine/M07/ConditionalPackage.lean",
+      "line": 89,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP36",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP36/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.conditionalPackage_GGHAt",
+      "source_path": "Spine/M07/ConditionalPackage.lean",
+      "line": 63,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP37",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP37/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.heatBudgetReadout_targetHit",
+      "source_path": "Spine/M07/ConditionalPackage.lean",
+      "line": 38,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP38",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP38/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.GGHGraphRegular",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 50,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP39",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP39/Check.lean",
+      "bridges": [
+        "M6.3",
+        "M6.4",
+        "M6.7"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGHOrthogonalCausalCuts",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 672,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP40",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP40/Check.lean",
+      "bridges": [
+        "M4.2"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGHReadoutSetoid",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 200,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP41",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP41/Check.lean",
+      "bridges": [
+        "M2.1"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGHSmoothReferenceDense",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 364,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP42",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP42/Check.lean",
+      "bridges": [
+        "M4.5",
+        "M6.1"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 811,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP43",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP43/Check.lean",
+      "bridges": [
+        "M4.2"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 548,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP44",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP44/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 625,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP45",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP45/Check.lean",
+      "bridges": [
+        "M4.2",
+        "M4.3"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 866,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP46",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP46/Check.lean",
+      "bridges": [
+        "M5.2",
+        "M5.3",
+        "M6.2",
+        "EH01"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 372,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP47",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP47/Check.lean",
+      "bridges": [
+        "CH01"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 304,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP48",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP48/Check.lean",
+      "bridges": [
+        "EH05"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 87,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP49",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP49/Check.lean",
+      "bridges": [
+        "M1.1",
+        "CH01",
+        "R02a"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 210,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP50",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP50/Check.lean",
+      "bridges": [
+        "M1.2",
+        "M2.1",
+        "M2.2",
+        "M2.3",
+        "R03"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 73,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP51",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP51/Check.lean",
+      "bridges": [
+        "M3.1",
+        "M1.1",
+        "R01"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 149,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP52",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP52/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 642,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP53",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP53/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 419,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP54",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP54/Check.lean",
+      "bridges": [
+        "M1.1"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.gghCellGain_nonneg",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 504,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP55",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP55/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghCellSeries_bound",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 512,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP56",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP56/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghCellSeries_commute",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 449,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP57",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP57/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghCellSeries_left",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 459,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP58",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP58/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghCellSeries_right",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 469,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP59",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP59/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghCutBlock_of_earlier",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 704,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP60",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP60/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghCutBlock_of_later",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 687,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP61",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP61/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghCutDiagonal_energy_bound",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 771,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP62",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP62/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghCutDiagonal_restrict",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 722,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP63",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP63/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghFiniteCausalNilpotent",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 477,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP64",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP64/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghLinearized",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 29,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP65",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP65/Check.lean",
+      "bridges": [
+        "M6.2"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.gghQuotientReadout",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 204,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP66",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP66/Check.lean",
+      "bridges": [
+        "M2.1"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.gghRegularReadout_surjective",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 189,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP67",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP67/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.gghSmallOperatorInverse",
+      "source_path": "Spine/M07/RegularRepresentation.lean",
+      "line": 230,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP68",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP68/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.GGHRegularRetraction",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 18,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP69",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP69/Check.lean",
+      "bridges": [
+        "M2.2"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 51,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP70",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP70/Check.lean",
+      "bridges": [
+        "M2.3",
+        "DU02",
+        "EH05",
+        "R10a"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 94,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP71",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP71/Check.lean",
+      "bridges": [
+        "DU02",
+        "R13"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_RETRACTION",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 24,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP72",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP72/Check.lean",
+      "bridges": [
+        "M1.2",
+        "R08a"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_RETRACTION_CLOSED",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 117,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP73",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP73/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 41,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP74",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP74/Check.lean",
+      "bridges": [
+        "M2.2",
+        "R08c"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 35,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP75",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP75/Check.lean",
+      "bridges": [
+        "M1.2",
+        "R08b"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_RETRACTION_COLLISION",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 74,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP76",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP76/Check.lean",
+      "bridges": [
+        "M2.3",
+        "DU02",
+        "R11"
+      ]
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 131,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP77",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP77/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 64,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP78",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP78/Check.lean"
+    },
+    {
+      "declaration": "AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT",
+      "source_path": "Spine/M09/RegularRetraction.lean",
+      "line": 84,
+      "status": "NATIVE_SELECTOR",
+      "selector": "SP79",
+      "packet": "Spine",
+      "context": "Spine",
+      "wrapper": "LeanCutout/CompilePackets/Spine/endpoints/SP79/Check.lean"
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.localizedPair_exactRealization",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+      "line": 107,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG07",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG07/Check.lean",
+      "bridges": [
+        "FG07",
+        "M9.7"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.residualForce_joint_contDiff_of_common_timeSupport",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/JointResidual.lean",
+      "line": 177,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG06",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG06/Check.lean"
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean",
+      "line": 75,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG08",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG08/Check.lean"
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.admissiblePeriodicForce_residual",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualAdmission.lean",
+      "line": 172,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG05",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG05/Check.lean"
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.native_divergence_add_zero",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "line": 107,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG03",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG03/Check.lean",
+      "bridges": [
+        "FG03",
+        "M9.1"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.native_residual_momentum_at",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "line": 76,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG01",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG01/Check.lean"
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "line": 117,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG02",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG02/Check.lean",
+      "bridges": [
+        "FG02",
+        "M9.1"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.FDSN.tsupport_residualForce_sub_subset",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean",
+      "line": 76,
+      "status": "NATIVE_SELECTOR",
+      "selector": "FG04",
+      "packet": "PeriodicFDSN",
+      "context": "PeriodicFDSN",
+      "wrapper": "LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG04/Check.lean",
+      "bridges": [
+        "FG04",
+        "M9.1"
+      ]
+    },
+    {
+      "declaration": "AnalyticFeffermanB.ANALYTIC_FEFFERMAN_B_COUNTEREXAMPLE",
+      "source_path": "LeanCutout/Library/ANALYTIC_FEFFERMAN_B_433_UPGRADE_V0_1_2_CACHED_FIX2/ANALYTIC_FEFFERMAN_B.lean",
+      "line": 83,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0801",
+      "packet": "Historical",
+      "context": "HP08",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP08/DumpEndpoints/H0801/Check.lean"
+    },
+    {
+      "declaration": "AnalyticFeffermanB.ANALYTIC_FEFFERMAN_B_OBSTRUCT",
+      "source_path": "LeanCutout/Library/ANALYTIC_FEFFERMAN_B_433_UPGRADE_V0_1_2_CACHED_FIX2/ANALYTIC_FEFFERMAN_B.lean",
+      "line": 97,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0802",
+      "packet": "Historical",
+      "context": "HP08",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP08/DumpEndpoints/H0802/Check.lean"
+    },
+    {
+      "declaration": "CInfSmall.ZeroMilestone.ZERO_DATUM_GLOBAL_REGULARITY",
+      "source_path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/CInfSmall/ZeroUniqueness.lean",
+      "line": 154,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0701",
+      "packet": "Historical",
+      "context": "HP07",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP07/DumpEndpoints/H0701/Check.lean"
+    },
+    {
+      "declaration": "CInfSmall.ZeroMilestone.ZERO_SMALL_DATUM_CALIBRATION",
+      "source_path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/CInfSmall/ZeroUniqueness.lean",
+      "line": 164,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0702",
+      "packet": "Historical",
+      "context": "HP07",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP07/DumpEndpoints/H0702/Check.lean"
+    },
+    {
+      "declaration": "CInfSigmaZeroSmallEnergy.C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN",
+      "source_path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN.lean",
+      "line": 141,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0301",
+      "packet": "Historical",
+      "context": "HP03",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP03/DumpEndpoints/H0301/Check.lean"
+    },
+    {
+      "declaration": "CInfSmall.C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_OF_ENDPOINTS",
+      "source_path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY.lean",
+      "line": 19,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0703",
+      "packet": "Historical",
+      "context": "HP07",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP07/DumpEndpoints/H0703/Check.lean"
+    },
+    {
+      "declaration": "FiniteFourierShear.FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY",
+      "source_path": "LeanCutout/Library/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY_433_v0_1_4_CMD_ONLY_FIX4_construction/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY.lean",
+      "line": 435,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0901",
+      "packet": "Historical",
+      "context": "HP09",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP09/DumpEndpoints/H0901/Check.lean"
+    },
+    {
+      "declaration": "Fefferman.ConcreteReal.AdjustedB.FrontierHull.FRONTIER_HULL_CRITICAL_BMO_SCOPE",
+      "source_path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_CRITICAL_BMO_SCOPE.lean",
+      "line": 211,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0401",
+      "packet": "Historical",
+      "context": "HP04",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP04/DumpEndpoints/H0401/Check.lean"
+    },
+    {
+      "declaration": "Fefferman.ConcreteReal.AdjustedB.FrontierHull.arbitrarily_large_regular_bmoInv",
+      "source_path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_CRITICAL_BMO_SCOPE.lean",
+      "line": 182,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0403",
+      "packet": "Historical",
+      "context": "HP04",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP04/DumpEndpoints/H0403/Check.lean"
+    },
+    {
+      "declaration": "Fefferman.ConcreteReal.AdjustedB.FrontierHull.small_h12_mem_unified_frontier",
+      "source_path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_CRITICAL_BMO_SCOPE.lean",
+      "line": 125,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0402",
+      "packet": "Historical",
+      "context": "HP04",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP04/DumpEndpoints/H0402/Check.lean"
+    },
+    {
+      "declaration": "FrontierClosedGraphSlicing.ae_mem_closed_submodule_of_smooth_averages",
+      "source_path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierClosedGraphSlicing.lean",
+      "line": 18,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0603",
+      "packet": "Historical",
+      "context": "HP06",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP06/DumpEndpoints/H0603/Check.lean"
+    },
+    {
+      "declaration": "FrontierPhysicalGramTransport.real_gradient_pullback_gram_bound",
+      "source_path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPhysicalGramTransport.lean",
+      "line": 65,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0602",
+      "packet": "Historical",
+      "context": "HP06",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP06/DumpEndpoints/H0602/Check.lean"
+    },
+    {
+      "declaration": "FrontierSlicingEnergyClass.weak_at_ae_of_energy_class_and_smooth_averages",
+      "source_path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSlicingEnergyClass.lean",
+      "line": 50,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0601",
+      "packet": "Historical",
+      "context": "HP06",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP06/DumpEndpoints/H0601/Check.lean"
+    },
+    {
+      "declaration": "H12SigmaHierarchyInstantiation.H12_SIGMA_HIERARCHY_INSTANTIATION",
+      "source_path": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/H12_SIGMA_HIERARCHY_INSTANTIATION.lean",
+      "line": 156,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H1001",
+      "packet": "Historical",
+      "context": "HP10",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP10/DumpEndpoints/H1001/Check.lean"
+    },
+    {
+      "declaration": "H12SigmaSmallInstantiation.H12_SIGMA_SMALL_INSTANTIATION",
+      "source_path": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/H12_SIGMA_SMALL_INSTANTIATION.lean",
+      "line": 155,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H1002",
+      "packet": "Historical",
+      "context": "HP10",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP10/DumpEndpoints/H1002/Check.lean"
+    },
+    {
+      "declaration": "ModifiedNSE.NativeCoverage.covered_of_lattice_sum_lt",
+      "source_path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ClassEquality.lean",
+      "line": 44,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0103",
+      "packet": "Historical",
+      "context": "HP01",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0103/Check.lean"
+    },
+    {
+      "declaration": "ModifiedNSE.Native.regular3_iff_periodicFourierFinite",
+      "source_path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Native.lean",
+      "line": 141,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0102",
+      "packet": "Historical",
+      "context": "HP01",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0102/Check.lean"
+    },
+    {
+      "declaration": "ModifiedNSE.ShearExamples.exists_covered_with_halfEnergy",
+      "source_path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ShearExamples.lean",
+      "line": 154,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0104",
+      "packet": "Historical",
+      "context": "HP01",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0104/Check.lean"
+    },
+    {
+      "declaration": "ModifiedNSE.monster_theorem_nseab",
+      "source_path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ViscosityUnionAB.lean",
+      "line": 85,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0101",
+      "packet": "Historical",
+      "context": "HP01",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0101/Check.lean"
+    },
+    {
+      "declaration": "NSE.nse_lh_ledger_gp_bkqr_m7_serrin_continuation",
+      "source_path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/NSEAnchor.lean",
+      "line": 132,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0201",
+      "packet": "Historical",
+      "context": "HP02",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP02/DumpEndpoints/H0201/Check.lean"
+    },
+    {
+      "declaration": "NSE.Representation.exact_bkqr_state_classification",
+      "source_path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/Representation.lean",
+      "line": 170,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0202",
+      "packet": "Historical",
+      "context": "HP02",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP02/DumpEndpoints/H0202/Check.lean"
+    },
+    {
+      "declaration": "NSE_NOH.n02_divfree_iff_planar_under_support",
+      "source_path": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH_N02.lean",
+      "line": 141,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0502",
+      "packet": "Historical",
+      "context": "HP05",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP05/DumpEndpoints/H0502/Check.lean"
+    },
+    {
+      "declaration": "NSE_NOH.n02_mode_derivative_zero_iff_support",
+      "source_path": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH_N02.lean",
+      "line": 76,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0501",
+      "packet": "Historical",
+      "context": "HP05",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP05/DumpEndpoints/H0501/Check.lean"
+    },
+    {
+      "declaration": "NSE_NOH.n02_energy_join_finset",
+      "source_path": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH_N02_Split.lean",
+      "line": 139,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0503",
+      "packet": "Historical",
+      "context": "HP05",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP05/DumpEndpoints/H0503/Check.lean"
+    },
+    {
+      "declaration": "EulerOrdinarySobolev.SobolevTower.smoothField_realization",
+      "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/Euler/OrdinarySobolevTower.lean",
+      "line": 61,
+      "status": "NATIVE_SELECTOR",
+      "selector": "BA05",
+      "packet": "BridgeAnchors",
+      "context": "Euler",
+      "wrapper": "LeanCutout/CompilePackets/BridgeAnchors/endpoints/BA05/Check.lean",
+      "bridges": [
+        "M5.2"
+      ]
+    },
+    {
+      "declaration": "EulerSobolevL2Product.productHq_ae",
+      "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/Euler/SobolevProduct.lean",
+      "line": 62,
+      "status": "NATIVE_SELECTOR",
+      "selector": "BA04",
+      "packet": "BridgeAnchors",
+      "context": "Euler",
+      "wrapper": "LeanCutout/CompilePackets/BridgeAnchors/endpoints/BA04/Check.lean",
+      "bridges": [
+        "M5.1"
+      ]
+    },
+    {
+      "declaration": "EulerSobolevL2Product.productHq_norm",
+      "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/Euler/SobolevProduct.lean",
+      "line": 56,
+      "status": "NATIVE_SELECTOR",
+      "selector": "BA03",
+      "packet": "BridgeAnchors",
+      "context": "Euler",
+      "wrapper": "LeanCutout/CompilePackets/BridgeAnchors/endpoints/BA03/Check.lean",
+      "bridges": [
+        "M5.1"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.solenoidal_iff_fourier_transverse",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
+      "line": 271,
+      "status": "NATIVE_SELECTOR",
+      "selector": "BA02",
+      "packet": "BridgeAnchors",
+      "context": "Methboke",
+      "wrapper": "LeanCutout/CompilePackets/BridgeAnchors/endpoints/BA02/Check.lean",
+      "bridges": [
+        "M5.1"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.WeakFouriermanB.maximal_front_tail_gluing_of_leray_hopf",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean",
+      "line": 66,
+      "status": "NATIVE_SELECTOR",
+      "selector": "BA01",
+      "packet": "BridgeAnchors",
+      "context": "Methboke",
+      "wrapper": "LeanCutout/CompilePackets/BridgeAnchors/endpoints/BA01/Check.lean",
+      "bridges": [
+        "M4.4",
+        "M3.2",
+        "DU03"
+      ]
+    },
+    {
+      "declaration": "LowerSemicontinuous.measurable",
+      "source_path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean",
+      "line": 685,
+      "status": "EXTERNAL_MATHLIB_REFERENCE",
+      "pinned_source": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean#L685",
+      "bridges": [
+        "M6.5"
+      ]
+    },
+    {
+      "declaration": "UpperSemicontinuous.measurable",
+      "source_path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean",
+      "line": 648,
+      "status": "EXTERNAL_MATHLIB_REFERENCE",
+      "pinned_source": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean#L648",
+      "bridges": [
+        "M6.5"
+      ]
+    },
+    {
+      "declaration": "MeasureTheory.Measure.addHaar_preimage_smul",
+      "source_path": "Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean",
+      "line": 352,
+      "status": "EXTERNAL_MATHLIB_REFERENCE",
+      "pinned_source": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean#L352",
+      "bridges": [
+        "M6.6"
+      ]
+    },
+    {
+      "declaration": "MeasureTheory.Measure.measure_prod_null",
+      "source_path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "line": 399,
+      "status": "EXTERNAL_MATHLIB_REFERENCE",
+      "pinned_source": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Prod.lean#L399",
+      "bridges": [
+        "M6.6"
+      ]
+    },
+    {
+      "declaration": "Set.Countable.measure_zero",
+      "source_path": "Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean",
+      "line": 58,
+      "status": "EXTERNAL_MATHLIB_REFERENCE",
+      "pinned_source": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean#L58",
+      "bridges": [
+        "M6.6"
+      ]
+    },
+    {
+      "declaration": "connectedComponentIn_subset",
+      "source_path": "Mathlib/Topology/Connected/Basic.lean",
+      "line": 531,
+      "status": "EXTERNAL_MATHLIB_REFERENCE",
+      "pinned_source": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Connected/Basic.lean#L531",
+      "bridges": [
+        "DU01"
+      ]
+    },
+    {
+      "declaration": "isPreconnected_connectedComponentIn",
+      "source_path": "Mathlib/Topology/Connected/Basic.lean",
+      "line": 538,
+      "status": "EXTERNAL_MATHLIB_REFERENCE",
+      "pinned_source": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Connected/Basic.lean#L538",
+      "bridges": [
+        "M6.4"
+      ]
+    },
+    {
+      "declaration": "Set.PairwiseDisjoint.countable_of_Ioo",
+      "source_path": "Mathlib/Topology/Order/Basic.lean",
+      "line": 631,
+      "status": "EXTERNAL_MATHLIB_REFERENCE",
+      "pinned_source": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Order/Basic.lean#L631",
+      "bridges": [
+        "M6.4"
+      ]
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.primeSum_by_parts",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+      "line": 127,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A04",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A04.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+      "line": 45,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A03",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A03.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean",
+      "line": 23,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A22",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A22.lean"
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean",
+      "line": 89,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A23",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A23.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.fullMellin_eq_correctedResponse",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
+      "line": 161,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A08",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A08.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.correctedResponse_tendsto_euler",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
+      "line": 155,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A05",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A05.lean"
+    },
+    {
+      "declaration": "AHVR.principal_zeroCountingMeasure_from_continuedPrimePowers",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
+      "line": 78,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A21",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A21.lean"
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_continuedPrimePowers",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
+      "line": 71,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A20",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A20.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.multiplicity_eq_spectral_fiber",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+      "line": 79,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A16",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A16.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.poissonIdentity_of_characterWitness",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+      "line": 21,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A15",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A15.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.spectrumStatistic_eq_zeroStatistic",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+      "line": 97,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A17",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A17.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.correctedPrimeSum_eq_finiteMellin",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean",
+      "line": 71,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A06",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A06.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.correctedPrimeSum_sub_fullMellin",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean",
+      "line": 117,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A07",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A07.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "line": 81,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A26",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A26.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.hasSum_primeMomentResponse",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "line": 119,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A27",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A27.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.hasSum_primePowerMoment",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "line": 63,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A24",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A24.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.primePowerMoment_summable_norm",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "line": 55,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A25",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A25.lean"
+    },
+    {
+      "declaration": "AHVR.principal_zeroCountingMeasure_from_primePowerMoments",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "line": 146,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A28",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A28.lean"
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowerMoments",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "line": 138,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A02",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A02.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.primeTailRate_tendsto_zero",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean",
+      "line": 22,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A11",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A11.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.zeroStatistic_from_logDerivative",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean",
+      "line": 37,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A19",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A19.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.poisson_spectrum_weak_limit",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean",
+      "line": 137,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A18",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A18.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.eventually_mellin_endpoint_bound",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean",
+      "line": 151,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A09",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A09.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.eventually_scaled_mellin_tail_bound",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean",
+      "line": 125,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A10",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A10.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.characterResponse_scaled_tendsto",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+      "line": 143,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A14",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A14.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.finite_zeros_on_compact",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+      "line": 66,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A13",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A13.lean"
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.multiplicity_pos_iff",
+      "source_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+      "line": 50,
+      "status": "NATIVE_SELECTOR",
+      "selector": "A12",
+      "packet": "AHVRPNT",
+      "context": "AHVRPNT",
+      "wrapper": "LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A12.lean"
+    },
+    {
+      "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
+      "source_path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean",
+      "line": 22,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PR01",
+      "packet": "PlannedRoots",
+      "context": "Emperor",
+      "wrapper": "LeanCutout/CompilePackets/PlannedRoots/endpoints/PR01/Check.lean"
+    },
+    {
+      "declaration": "MethbokeAddon.FDSNR3.FDSN_R3",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean",
+      "line": 32,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PR02",
+      "packet": "PlannedRoots",
+      "context": "FDSNR3",
+      "wrapper": "LeanCutout/CompilePackets/PlannedRoots/endpoints/PR02/Check.lean",
+      "bridges": [
+        "M9.6"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.WeakFouriermanB.initial_classical_front_unique",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+      "line": 135,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0105",
+      "packet": "Historical",
+      "context": "HP01",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0105/Check.lean",
+      "bridges": [
+        "M4.4",
+        "M3.2",
+        "DU03"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.WeakFouriermanB.initial_front_restrict",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+      "line": 29,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0106",
+      "packet": "Historical",
+      "context": "HP01",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0106/Check.lean",
+      "bridges": [
+        "M4.4",
+        "M3.2",
+        "DU03"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+      "line": 250,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0107",
+      "packet": "Historical",
+      "context": "HP01",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0107/Check.lean",
+      "bridges": [
+        "M3.1"
+      ]
+    },
+    {
+      "declaration": "MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer",
+      "source_path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "line": 98,
+      "status": "NATIVE_SELECTOR",
+      "selector": "H0108",
+      "packet": "Historical",
+      "context": "HP01",
+      "wrapper": "LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0108/Check.lean"
+    },
+    {
+      "declaration": "NavierStokes.PeriodicPaper.periodic_corollary",
+      "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+      "line": 155,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PR03",
+      "packet": "PlannedRoots",
+      "context": "OpenAI",
+      "wrapper": "LeanCutout/CompilePackets/PlannedRoots/endpoints/PR03/Check.lean",
+      "bridges": [
+        "M9.4",
+        "M9.5"
+      ]
+    },
+    {
+      "declaration": "NavierStokesR3.theorem_1_1_with_dissipation",
+      "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+      "line": 66,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PR04",
+      "packet": "PlannedRoots",
+      "context": "OpenAI",
+      "wrapper": "LeanCutout/CompilePackets/PlannedRoots/endpoints/PR04/Check.lean",
+      "bridges": [
+        "M9.4",
+        "M9.6",
+        "M9.8"
+      ]
+    },
+    {
+      "declaration": "SingularClosure.criticalSobolevRepr",
+      "source_path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean",
+      "line": 194,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PR05",
+      "packet": "PlannedRoots",
+      "context": "HistoricalMethboke",
+      "wrapper": "LeanCutout/CompilePackets/PlannedRoots/endpoints/PR05/Check.lean",
+      "bridges": [
+        "M4.5"
+      ]
+    },
+    {
+      "declaration": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+      "source_path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+      "line": 18,
+      "status": "NATIVE_SELECTOR",
+      "selector": "PR06",
+      "packet": "PlannedRoots",
+      "context": "HistoricalMethboke",
+      "wrapper": "LeanCutout/CompilePackets/PlannedRoots/endpoints/PR06/Check.lean",
+      "bridges": [
+        "CH01",
+        "C4"
+      ]
+    }
+  ],
+  "bridge_anchor_coverage": [
+    {
+      "bridge": "M4.1",
+      "bridge_target": "GGH_NATIVE_STOKES_HILBERT",
+      "selector_ids": [
+        "SP26",
+        "SP27",
+        "SP28"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M4.2",
+      "bridge_target": "GGH_NATIVE_DUHAMEL_RESPONSE",
+      "selector_ids": [
+        "SP40",
+        "SP43",
+        "SP45"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M4.3",
+      "bridge_target": "GGH_NATIVE_BOUNDED_LAYER_CONTINUATION",
+      "selector_ids": [
+        "SP03",
+        "SP09",
+        "SP45"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M4.4",
+      "bridge_target": "GGH_NATIVE_HORIZON_ADAPTER",
+      "selector_ids": [
+        "BA01",
+        "H0105",
+        "H0106"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M4.5",
+      "bridge_target": "GGH_SMOOTH_CORE_CALIBRATION",
+      "selector_ids": [
+        "SP04",
+        "SP42",
+        "PR05"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M3.1",
+      "bridge_target": "GGH_EXACT_GRAPH_REGULARITY",
+      "selector_ids": [
+        "SP03",
+        "SP51",
+        "H0107"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M3.2",
+      "bridge_target": "GGH_REGULARITY_HORIZON_COMPATIBILITY",
+      "selector_ids": [
+        "BA01",
+        "H0105",
+        "H0106"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M1.1",
+      "bridge_target": "GGH_SMOOTH_READOUT_RESTRICTION",
+      "selector_ids": [
+        "SP49",
+        "SP51",
+        "SP54"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M1.2",
+      "bridge_target": "GGH_QUOTIENT_RETRACTION_SURJECTION",
+      "selector_ids": [
+        "SP50",
+        "SP72",
+        "SP75"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M2.1",
+      "bridge_target": "GGH_SMOOTH_QUOTIENT_READOUT",
+      "selector_ids": [
+        "SP41",
+        "SP50",
+        "SP66"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M2.2",
+      "bridge_target": "GGH_EXACT_ADMITTED_READOUT",
+      "selector_ids": [
+        "SP50",
+        "SP69",
+        "SP74"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M2.3",
+      "bridge_target": "GGH_ADMITTED_INJECTIVITY",
+      "selector_ids": [
+        "SP50",
+        "SP70",
+        "SP76"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M5.1",
+      "bridge_target": "GGH_SMOOTH_SOLENOIDAL_FRECHET_LIE",
+      "selector_ids": [
+        "BA04",
+        "BA03",
+        "BA02"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M5.2",
+      "bridge_target": "GGH_NATIVE_SMOOTH_ATLAS_RESPONSE",
+      "selector_ids": [
+        "SP03",
+        "SP46",
+        "BA05"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M5.3",
+      "bridge_target": "GGH_TRANSPORTED_TANGENT_LIE_METRIC",
+      "selector_ids": [
+        "SP04",
+        "SP46"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M6.1",
+      "bridge_target": "GGH_SMOOTH_REFERENCE_HILBERT_DENSITY",
+      "selector_ids": [
+        "SP01",
+        "SP04",
+        "SP42"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M6.2",
+      "bridge_target": "GGH_LOCAL_TANGENT_HILBERT_DENSITY",
+      "selector_ids": [
+        "SP01",
+        "SP46",
+        "SP65"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M6.3",
+      "bridge_target": "GGH_ADMITTED_SMOOTH_DATA_DENSITY",
+      "selector_ids": [
+        "SP03",
+        "SP09",
+        "SP39"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M6.4",
+      "bridge_target": "GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE",
+      "selector_ids": [
+        "SP39"
+      ],
+      "mathlib_references": [
+        "isPreconnected_connectedComponentIn",
+        "Set.PairwiseDisjoint.countable_of_Ioo"
+      ]
+    },
+    {
+      "bridge": "M6.5",
+      "bridge_target": "GGH_ACCESSIBLE_ENDPOINTS_BOREL",
+      "selector_ids": [],
+      "mathlib_references": [
+        "LowerSemicontinuous.measurable",
+        "UpperSemicontinuous.measurable"
+      ]
+    },
+    {
+      "bridge": "M6.6",
+      "bridge_target": "GGH_FINITE_SECTION_NULL_FRONTIER",
+      "selector_ids": [],
+      "mathlib_references": [
+        "MeasureTheory.Measure.addHaar_preimage_smul",
+        "MeasureTheory.Measure.measure_prod_null",
+        "Set.Countable.measure_zero"
+      ]
+    },
+    {
+      "bridge": "M6.7",
+      "bridge_target": "GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES",
+      "selector_ids": [
+        "SP03",
+        "SP09",
+        "SP39"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "DU01",
+      "bridge_target": "GGH_MISSING_DATUM_FIRST_OBSTRUCTION",
+      "selector_ids": [
+        "SP02",
+        "SP09"
+      ],
+      "mathlib_references": [
+        "connectedComponentIn_subset"
+      ]
+    },
+    {
+      "bridge": "DU02",
+      "bridge_target": "GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE",
+      "selector_ids": [
+        "SP70",
+        "SP71",
+        "SP76"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "DU03",
+      "bridge_target": "GGH_GLOBAL_BRANCH_ASSEMBLY",
+      "selector_ids": [
+        "BA01",
+        "H0105",
+        "H0106"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "EH01",
+      "bridge_target": "GGH_NORMALIZED_EHRENFEST_GENERATOR",
+      "selector_ids": [
+        "SP03",
+        "SP46"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "EH02",
+      "bridge_target": "GGH_EHRENFEST_EXPECTATION_IDENTITY",
+      "selector_ids": [
+        "PO05",
+        "SP25"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "EH03",
+      "bridge_target": "GGH_ARITHMETIC_ESCAPE_EQUIVALENCE",
+      "selector_ids": [
+        "FG19",
+        "FG23"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "EH04",
+      "bridge_target": "GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION",
+      "selector_ids": [
+        "PO06"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "EH05",
+      "bridge_target": "GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE",
+      "selector_ids": [
+        "SP48",
+        "SP70"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M9.1",
+      "bridge_target": "FDSN_FORCED_GRAPH_IDENTITY",
+      "selector_ids": [
+        "FG03",
+        "FG02",
+        "FG04"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M9.2",
+      "bridge_target": "FDSN_ADDITIVE_ACTION_AND_FIBRES",
+      "selector_ids": [
+        "FG12",
+        "FG17"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M9.3",
+      "bridge_target": "FDSN_EXPLICIT_REGULAR_WITNESSES",
+      "selector_ids": [
+        "FG17",
+        "FG18"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M9.4",
+      "bridge_target": "FDSN_PINNED_R3_T3_SINGULAR_SEEDS",
+      "selector_ids": [
+        "FG10",
+        "PR03",
+        "PR04"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M9.5",
+      "bridge_target": "FDSN_PERIODIC_ALL_DIMENSIONAL_SUSPENSION",
+      "selector_ids": [
+        "FG09",
+        "PR03"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M9.6",
+      "bridge_target": "FDSN_R3_CYLINDRICAL_TRANSFER",
+      "selector_ids": [
+        "PR02",
+        "PR04"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M9.7",
+      "bridge_target": "FDSN_PREFIX_SINGULAR_FAMILIES",
+      "selector_ids": [
+        "FG11",
+        "FG13",
+        "FG07"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M9.8",
+      "bridge_target": "FDSN_TRANSVERSE_FLAT_RESIDUAL_LIFT",
+      "selector_ids": [
+        "FG17",
+        "PR04"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M10.1",
+      "bridge_target": "FORCED_CRITICAL_DIRECTIONAL_ENERGY",
+      "selector_ids": [
+        "FG16",
+        "FG20"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M10.2",
+      "bridge_target": "FORCED_INTRINSIC_ACTION_CONTINUATION",
+      "selector_ids": [
+        "FG21",
+        "FG22"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M10.3",
+      "bridge_target": "FORCED_UNIT_COMPENSATION_IDENTITY",
+      "selector_ids": [
+        "FG24",
+        "SP32"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M10.4",
+      "bridge_target": "FORCED_TERMINAL_TRACE_ONE",
+      "selector_ids": [
+        "PO09"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M10.5",
+      "bridge_target": "FORCED_FDSN_TERMINAL_HERGLOTZ_INVARIANCE",
+      "selector_ids": [
+        "FG14",
+        "FG15",
+        "PO08"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M10.6",
+      "bridge_target": "FORCED_CLOSED_CRITICAL_ADMISSION_BUDGET",
+      "selector_ids": [
+        "SP11",
+        "SP12",
+        "SP15"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M11.1",
+      "bridge_target": "PC_FINITE_FK_UNIT_ROOT",
+      "selector_ids": [
+        "PO01",
+        "PO03"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M11.2",
+      "bridge_target": "PC_SHARPNESS_LIMIT",
+      "selector_ids": [
+        "PO02",
+        "PO04"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "M11.3",
+      "bridge_target": "PC_GGH_STRUCTURAL_UNIT_GATE",
+      "selector_ids": [
+        "PO03",
+        "SP15"
+      ],
+      "mathlib_references": []
+    },
+    {
+      "bridge": "CH01",
+      "bridge_target": "GGH_H12_SIGMA_ZERO_SMALL_INCLUSION",
+      "selector_ids": [
+        "SP47",
+        "SP49",
+        "PR06"
+      ],
+      "mathlib_references": []
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+import SingularClosure.CriticalFourierInterpolation
+
+#check SingularClosure.criticalEnergy_interpolation

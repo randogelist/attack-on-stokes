@@ -1,0 +1,3 @@
+import SingularClosure.CriticalEnergy
+
+#check SingularClosure.GalerkinSolution.criticalEnergy_balance

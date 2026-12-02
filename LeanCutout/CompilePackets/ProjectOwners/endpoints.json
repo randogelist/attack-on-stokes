@@ -1,0 +1,110 @@
+{
+  "schema": "attack-on-stokes.native-project-owner-checks.v1",
+  "contexts": {
+    "POIsing": {
+      "graph": "LeanCutout/CompilePackets/ProjectOwners/graphs/POIsing.json",
+      "lockfile": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/lake-manifest.json",
+      "endpoints": [
+        {
+          "id": "PO01",
+          "declaration": "IsingCriticality.wiredMagnetization_root_iff",
+          "module": "IsingCriticality.FinitePartition",
+          "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean",
+          "source_line": 248,
+          "selector_module": "ProjectOwners.PO01.Check",
+          "selector_path": "endpoints/PO01/Check.lean"
+        },
+        {
+          "id": "PO02",
+          "declaration": "IsingCriticality.canonicalWiredRoots_tendsto",
+          "module": "IsingCriticality.Identification",
+          "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+          "source_line": 303,
+          "selector_module": "ProjectOwners.PO02.Check",
+          "selector_path": "endpoints/PO02/Check.lean"
+        },
+        {
+          "id": "PO03",
+          "declaration": "IsingCriticality.finiteRoot_exists",
+          "module": "IsingCriticality.Identification",
+          "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+          "source_line": 105,
+          "selector_module": "ProjectOwners.PO03.Check",
+          "selector_path": "endpoints/PO03/Check.lean"
+        },
+        {
+          "id": "PO04",
+          "declaration": "IsingCriticality.finiteRoots_tendsto_pcInf",
+          "module": "IsingCriticality.Identification",
+          "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+          "source_line": 183,
+          "selector_module": "ProjectOwners.PO04.Check",
+          "selector_path": "endpoints/PO04/Check.lean"
+        }
+      ]
+    },
+    "POEhrenfest": {
+      "graph": "LeanCutout/CompilePackets/ProjectOwners/graphs/POEhrenfest.json",
+      "lockfile": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+      "endpoints": [
+        {
+          "id": "PO05",
+          "declaration": "MethbokeAddon.EhrenfestObstruction.normalized_hamiltonian_commutator",
+          "module": "MethbokeAddon.EhrenfestObstruction.CoreAlgebra",
+          "source_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+          "source_line": 57,
+          "selector_module": "ProjectOwners.PO05.Check",
+          "selector_path": "endpoints/PO05/Check.lean"
+        },
+        {
+          "id": "PO06",
+          "declaration": "MethbokeAddon.EhrenfestObstruction.terminal_le_of_rate_le",
+          "module": "MethbokeAddon.EhrenfestObstruction.SlabDescent",
+          "source_path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+          "source_line": 17,
+          "selector_module": "ProjectOwners.PO06.Check",
+          "selector_path": "endpoints/PO06/Check.lean"
+        }
+      ]
+    },
+    "POQuasi": {
+      "graph": "LeanCutout/CompilePackets/ProjectOwners/graphs/POQuasi.json",
+      "lockfile": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+      "endpoints": [
+        {
+          "id": "PO07",
+          "declaration": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
+          "module": "QuasiFeffermanB.Endpoints.Root",
+          "source_path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+          "source_line": 15,
+          "selector_module": "ProjectOwners.PO07.Check",
+          "selector_path": "endpoints/PO07/Check.lean"
+        }
+      ]
+    },
+    "POHilbert": {
+      "graph": "LeanCutout/CompilePackets/ProjectOwners/graphs/POHilbert.json",
+      "lockfile": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+      "endpoints": [
+        {
+          "id": "PO08",
+          "declaration": "RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos",
+          "module": "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
+          "source_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+          "source_line": 88,
+          "selector_module": "ProjectOwners.PO08.Check",
+          "selector_path": "endpoints/PO08/Check.lean"
+        },
+        {
+          "id": "PO09",
+          "declaration": "RH_HilbertLimit.TwoRoutes.MeasureResolvent.transform_zero",
+          "module": "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
+          "source_path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+          "source_line": 37,
+          "selector_module": "ProjectOwners.PO09.Check",
+          "selector_path": "endpoints/PO09/Check.lean"
+        }
+      ]
+    }
+  }
+}

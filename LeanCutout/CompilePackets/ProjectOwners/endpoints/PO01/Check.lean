@@ -1,0 +1,3 @@
+import IsingCriticality.FinitePartition
+
+#check @IsingCriticality.wiredMagnetization_root_iff

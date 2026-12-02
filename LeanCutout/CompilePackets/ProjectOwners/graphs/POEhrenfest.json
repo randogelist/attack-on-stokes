@@ -1,0 +1,99 @@
+{
+  "schema": "PINNED_PROJECT_ROOT_IMPORT_GRAPH_V1",
+  "repository": "randogelist/Methboke",
+  "revision": "b730e52ca1e4a661a83a09110378db542455097b",
+  "consumer_input_commit": "da24b9aaf776b65efd68286a02697b7b6e2fb09d",
+  "classification": "STATIC_PROJECT_IMPORT_CLOSURE",
+  "roots": {
+    "MethbokeAddon.EhrenfestObstruction.CoreAlgebra": 1,
+    "MethbokeAddon.EhrenfestObstruction.SlabDescent": 1
+  },
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "lean_repository": "leanprover/lean4",
+    "lean_revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+    "mathlib_repository": "leanprover-community/mathlib4",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "lean_options": {},
+    "basis": "The native lock is byte-identical to the pinned Material project lock. Selected owner modules are exposed explicitly under Material.",
+    "configuration": [
+      {
+        "upstream_path": "Material/lakefile.lean",
+        "upstream_blob": "ca8df24e0fd60edf03d9d34b0690b6ff3148299b"
+      },
+      {
+        "upstream_path": "Material/lake-manifest.json",
+        "upstream_blob": "6061c2e9f61f4b47cc4a230fa6d4564e70d23e16"
+      },
+      {
+        "upstream_path": "Material/lean-toolchain",
+        "upstream_blob": "025e59548e48cf71f2744154e2890beefe30a258"
+      }
+    ]
+  },
+  "summary": {
+    "new_direct_copies": 0,
+    "existing_direct_copies": 2,
+    "new_lean_verifications": 0
+  },
+  "nodes": {
+    "MethbokeAddon.EhrenfestObstruction.CoreAlgebra": {
+      "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+      "upstream_path": "Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.FDeriv.Mul",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "upstream_blob": "85fd00b5db5bb1311b3523d9cc0c59a85d457fc2",
+      "storage": "existing_direct_copy"
+    },
+    "MethbokeAddon.EhrenfestObstruction.SlabDescent": {
+      "path": "LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+      "upstream_path": "Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "upstream_blob": "3998dd3f9b548ef9aea50a8e6fc9369ad465051a",
+      "storage": "existing_direct_copy"
+    }
+  },
+  "external_mathlib": [
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.FDeriv.Mul",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring"
+  ],
+  "external_lean": [],
+  "external_mathlib_sources": {
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue": {
+      "upstream_path": "Mathlib/Analysis/Calculus/Deriv/MeanValue.lean",
+      "upstream_blob": "06e0420d287d978fa56d45627ec52220688e16a6"
+    },
+    "Mathlib.Analysis.Calculus.FDeriv.Mul": {
+      "upstream_path": "Mathlib/Analysis/Calculus/FDeriv/Mul.lean",
+      "upstream_blob": "78915282e98b0d897bef526fc8b00b7faf097653"
+    },
+    "Mathlib.Analysis.Complex.Basic": {
+      "upstream_path": "Mathlib/Analysis/Complex/Basic.lean",
+      "upstream_blob": "bc2acadf83f392e9144a7eb142947709381db61d"
+    },
+    "Mathlib.Tactic.Linarith": {
+      "upstream_path": "Mathlib/Tactic/Linarith.lean",
+      "upstream_blob": "8cf3ec37fc80830c8af828638c75ff84f1282697"
+    },
+    "Mathlib.Tactic.NormNum": {
+      "upstream_path": "Mathlib/Tactic/NormNum.lean",
+      "upstream_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6"
+    },
+    "Mathlib.Tactic.Ring": {
+      "upstream_path": "Mathlib/Tactic/Ring.lean",
+      "upstream_blob": "a0dab621a2ef7cf31047a5144a31a5fcde10b1ee"
+    }
+  },
+  "external_lean_sources": {}
+}

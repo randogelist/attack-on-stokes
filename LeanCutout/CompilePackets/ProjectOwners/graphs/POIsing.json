@@ -1,0 +1,121 @@
+{
+  "schema": "PINNED_PROJECT_ROOT_IMPORT_GRAPH_V1",
+  "repository": "randogelist/ISING_CRITICALITY",
+  "revision": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
+  "consumer_input_commit": "da24b9aaf776b65efd68286a02697b7b6e2fb09d",
+  "classification": "STATIC_PROJECT_IMPORT_CLOSURE",
+  "roots": {
+    "IsingCriticality.FinitePartition": 1,
+    "IsingCriticality.Identification": 2
+  },
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "lean_repository": "leanprover/lean4",
+    "lean_revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+    "mathlib_repository": "leanprover-community/mathlib4",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "lean_options": {},
+    "basis": "The root lakefile pins Mathlib directly. Its pinned Mathlib manifest supplies the eight transitive dependencies. The reused lock matches those package revisions and the declared direct Git requirement.",
+    "configuration": [
+      {
+        "upstream_path": "lean-toolchain",
+        "upstream_blob": "025e59548e48cf71f2744154e2890beefe30a258"
+      },
+      {
+        "upstream_path": "lakefile.toml",
+        "upstream_blob": "6cf060f09fe021fceb8a4fe1cb3a929ede89ccff"
+      }
+    ]
+  },
+  "summary": {
+    "new_direct_copies": 0,
+    "existing_direct_copies": 2,
+    "new_lean_verifications": 0
+  },
+  "nodes": {
+    "IsingCriticality.FinitePartition": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean",
+      "upstream_path": "IsingCriticality/FinitePartition.lean",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Eval.Defs",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "upstream_blob": "5df6da885a2a9236fe9e0f180eddd50e975164d6",
+      "storage": "existing_direct_copy"
+    },
+    "IsingCriticality.Identification": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean",
+      "upstream_path": "IsingCriticality/Identification.lean",
+      "imports": [
+        "IsingCriticality.FinitePartition",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Topology.Order.IntermediateValue",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "upstream_blob": "0f8bac4b6da1e679d5a89fa568ef0cf99b689ddf",
+      "storage": "existing_direct_copy"
+    }
+  },
+  "external_mathlib": [
+    "Mathlib.Algebra.Polynomial.Eval.Defs",
+    "Mathlib.Analysis.SpecialFunctions.Exp",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Order.IntermediateValue"
+  ],
+  "external_lean": [],
+  "external_mathlib_sources": {
+    "Mathlib.Algebra.Polynomial.Eval.Defs": {
+      "upstream_path": "Mathlib/Algebra/Polynomial/Eval/Defs.lean",
+      "upstream_blob": "c42ff574f952192ec1f14d4e4c4091432ab0aec7"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Exp": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Exp.lean",
+      "upstream_blob": "8042b6b7f1f5151398ba4b6a7e9ef2d3710f596e"
+    },
+    "Mathlib.Analysis.SpecificLimits.Basic": {
+      "upstream_path": "Mathlib/Analysis/SpecificLimits/Basic.lean",
+      "upstream_blob": "3e6f9b38f9ce90f06575354ef64c4c2190dde107"
+    },
+    "Mathlib.Data.Fintype.Pi": {
+      "upstream_path": "Mathlib/Data/Fintype/Pi.lean",
+      "upstream_blob": "e04e7d7d844da2b960d0c667fb22115d5730debf"
+    },
+    "Mathlib.Tactic.FieldSimp": {
+      "upstream_path": "Mathlib/Tactic/FieldSimp.lean",
+      "upstream_blob": "9622a688c192e987bac24cf48545b909fdae00b2"
+    },
+    "Mathlib.Tactic.Linarith": {
+      "upstream_path": "Mathlib/Tactic/Linarith.lean",
+      "upstream_blob": "8cf3ec37fc80830c8af828638c75ff84f1282697"
+    },
+    "Mathlib.Tactic.NormNum": {
+      "upstream_path": "Mathlib/Tactic/NormNum.lean",
+      "upstream_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6"
+    },
+    "Mathlib.Tactic.Positivity": {
+      "upstream_path": "Mathlib/Tactic/Positivity.lean",
+      "upstream_blob": "eb572be5d1060a5a07072555a748da2692eb0a37"
+    },
+    "Mathlib.Tactic.Ring": {
+      "upstream_path": "Mathlib/Tactic/Ring.lean",
+      "upstream_blob": "a0dab621a2ef7cf31047a5144a31a5fcde10b1ee"
+    },
+    "Mathlib.Topology.Order.IntermediateValue": {
+      "upstream_path": "Mathlib/Topology/Order/IntermediateValue.lean",
+      "upstream_blob": "c860a7b10030ec0bf2c28afa03b46bd489adb2f7"
+    }
+  },
+  "external_lean_sources": {}
+}

@@ -1,0 +1,3 @@
+import SingularClosure.CriticalSmoothEnergy
+
+#check SingularClosure.CRITICAL_SMOOTH_NSE_ENERGY_IDENTITY

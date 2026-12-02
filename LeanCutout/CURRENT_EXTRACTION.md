@@ -1,4 +1,10 @@
-# Current extraction status — Batch 73
+# Current extraction status — Batch 74
+
+All **187 curated project declarations** now have individual native checks. Eight additional entries are references to pinned Mathlib declarations. The batch added 114 selectors using existing source files. Twenty select declarations within existing periodic FDSN and Modified NSE build contexts. The other 94 select Spine declarations or use additional pinned project contexts. [Full declaration and bridge-anchor register](BATCH_74_ENDPOINT_COVERAGE.json) · [Native packet entry points](CompilePackets/README.md)
+
+The cutout contains **4,571 imported source files, 187 declaration checks and one aggregate**, a total of **4,759 Lean paths**. Static coverage records the sources and bindings for the 48 bridge targets. Compilation, theorem audits and completion of the bridges each require separate evidence.
+
+## Batch 73 bridge source cutouts
 
 The five bridge declarations previously supplied only by pinned submodules now have directly tracked source files and individual selectors. Their four defining modules resolve across two package graphs. [Bridge declaration register](CompilePackets/BridgeAnchors/endpoints.json) · [Batch 73 source register](BATCH_73_IMPORT_CLOSURE.json)
 
@@ -8,7 +14,7 @@ The five bridge declarations previously supplied only by pinned submodules now h
 | [OpenAI Euler](ImportClosure73/Euler.json) | 3 | 2 | 868 | 0 | 868 | 4.34.0-rc2 / `85e3a25e` |
 | **Total** | **5** | **4** | **1,171** | **278** | **893** | |
 
-The cutout now contains **4,645 directly tracked Lean files**. Of these, 4,571 are imported sources and 74 are generated files comprising 73 individual selectors and one aggregate. The two package graphs have zero unresolved project imports. Compilation and theorem verification of the new checks await authorized worker evidence.
+At Batch 73 the cutout contained **4,645 directly tracked Lean files**, comprising 4,571 imported sources, 73 selectors and one aggregate. The two package graphs have zero unresolved project imports. Compilation and theorem verification of the new checks await authorized worker evidence.
 
 ## Batch 72 AHVRPNT release and native selectors
 

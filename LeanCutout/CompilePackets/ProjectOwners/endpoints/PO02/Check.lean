@@ -1,0 +1,3 @@
+import IsingCriticality.Identification
+
+#check @IsingCriticality.canonicalWiredRoots_tendsto

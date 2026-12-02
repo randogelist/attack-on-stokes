@@ -1,0 +1,3 @@
+import MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus
+
+#check MethbokeAddon.WeakFouriermanB.LocalSobolevFlow.physical_equation

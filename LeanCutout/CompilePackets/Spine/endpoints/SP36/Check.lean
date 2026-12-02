@@ -1,0 +1,3 @@
+import Spine.M07.ConditionalPackage
+
+#check AttackOnStokes.allContextsConditionalPackage_imply_GGH

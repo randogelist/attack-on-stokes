@@ -1,0 +1,3 @@
+import Spine.M06.ScalarDecay
+
+#check AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET

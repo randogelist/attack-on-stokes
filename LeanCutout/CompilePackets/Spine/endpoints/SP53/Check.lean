@@ -1,0 +1,3 @@
+import Spine.M07.RegularRepresentation
+
+#check AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS

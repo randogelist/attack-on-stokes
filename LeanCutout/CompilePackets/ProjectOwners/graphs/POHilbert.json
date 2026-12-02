@@ -1,0 +1,1742 @@
+{
+  "schema": "PINNED_PROJECT_ROOT_IMPORT_GRAPH_V1",
+  "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+  "revision": "29249c8ff158e97b20475320323206a29626e3b5",
+  "consumer_input_commit": "da24b9aaf776b65efd68286a02697b7b6e2fb09d",
+  "classification": "STATIC_PROJECT_IMPORT_CLOSURE",
+  "roots": {
+    "RH_HilbertLimit.TwoRoutes.MeasureResolvent": 101
+  },
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "lean_repository": "leanprover/lean4",
+    "lean_revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+    "mathlib_repository": "leanprover-community/mathlib4",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "lean_options": {},
+    "basis": "All nine package entries agree with the original project lock. The staged root package has its own name.",
+    "configuration": [
+      {
+        "upstream_path": "lean-toolchain",
+        "upstream_blob": "025e59548e48cf71f2744154e2890beefe30a258"
+      },
+      {
+        "upstream_path": "lakefile.toml",
+        "upstream_blob": "1f13900d852cb0be92a2a419dae714f3ce564e4b"
+      },
+      {
+        "upstream_path": "lake-manifest.json",
+        "upstream_blob": "e3a0af3dd56de2978abe9abaa6252d3679890b1d"
+      }
+    ]
+  },
+  "summary": {
+    "new_direct_copies": 0,
+    "existing_direct_copies": 101,
+    "new_lean_verifications": 0
+  },
+  "nodes": {
+    "AWPIRH.ThetaEntire": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/ThetaEntire.lean",
+      "upstream_path": "AWPIRH/ThetaEntire.lean",
+      "imports": [
+        "AWPIRH.XiCore"
+      ],
+      "upstream_blob": "48bd5a082cfc495c761f2624b1fffbb75467bfbc",
+      "storage": "existing_direct_copy"
+    },
+    "AWPIRH.XiCore": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AWPIRH/XiCore.lean",
+      "upstream_path": "AWPIRH/XiCore.lean",
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.Analysis.Complex.SqrtDeriv",
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "upstream_blob": "f69dd819529f0a50c1fc47965ab1a027854ef307",
+      "storage": "existing_direct_copy"
+    },
+    "AngularMaster.ActualHadamard": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ActualHadamard.lean",
+      "upstream_path": "AngularMaster/ActualHadamard.lean",
+      "imports": [
+        "AWPIRH.ThetaEntire",
+        "AngularMaster.ZeroExclusion",
+        "RiemannHypothesis.Xi.CanonicalProductPairedGrowth",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable"
+      ],
+      "upstream_blob": "6cf0237f2cecfcf20ffe422f38dcba629dc6fa41",
+      "storage": "existing_direct_copy"
+    },
+    "AngularMaster.ComplexScaleProduct": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ComplexScaleProduct.lean",
+      "upstream_path": "AngularMaster/ComplexScaleProduct.lean",
+      "imports": [
+        "AngularMaster.ActualHadamard"
+      ],
+      "upstream_blob": "dbdc689beb312f426d117fbea88afb7497195c14",
+      "storage": "existing_direct_copy"
+    },
+    "AngularMaster.LowHeightGeometry": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/LowHeightGeometry.lean",
+      "upstream_path": "AngularMaster/LowHeightGeometry.lean",
+      "imports": [
+        "AngularMaster.QQRHGeometry",
+        "AngularMaster.ComplexScaleProduct"
+      ],
+      "upstream_blob": "a465be9df5c43719e26f3c702fcb5417ddac8ba0",
+      "storage": "existing_direct_copy"
+    },
+    "AngularMaster.QQRHGeometry": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/QQRHGeometry.lean",
+      "upstream_path": "AngularMaster/QQRHGeometry.lean",
+      "imports": [
+        "AngularMaster.ZeroGeometry"
+      ],
+      "upstream_blob": "cbb64db062dba30970769fd81025843875c38cc6",
+      "storage": "existing_direct_copy"
+    },
+    "AngularMaster.ThetaKernelExplicitBound": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ThetaKernelExplicitBound.lean",
+      "upstream_path": "AngularMaster/ThetaKernelExplicitBound.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.ThetaKernelMellinGrowth",
+        "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ],
+      "upstream_blob": "adafd4b3b17f01bc301ac5d5c46ffd996cd6f57c",
+      "storage": "existing_direct_copy"
+    },
+    "AngularMaster.ZeroExclusion": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ZeroExclusion.lean",
+      "upstream_path": "AngularMaster/ZeroExclusion.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Order.DenselyOrdered",
+        "Mathlib.Tactic.Continuity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "upstream_blob": "129d66c15097bdc9b0371d188d6e5a608e6f78a5",
+      "storage": "existing_direct_copy"
+    },
+    "AngularMaster.ZeroFreeSeed": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ZeroFreeSeed.lean",
+      "upstream_path": "AngularMaster/ZeroFreeSeed.lean",
+      "imports": [
+        "AngularMaster.ZeroGeometry",
+        "AngularMaster.ThetaKernelExplicitBound"
+      ],
+      "upstream_blob": "2ccc4eee08c95b3ea2601c8f1d57f0fe29b0cada",
+      "storage": "existing_direct_copy"
+    },
+    "AngularMaster.ZeroGeometry": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/AngularMaster/ZeroGeometry.lean",
+      "upstream_path": "AngularMaster/ZeroGeometry.lean",
+      "imports": [
+        "AWPIRH.ThetaEntire"
+      ],
+      "upstream_blob": "61d1ec8d68cdcee4bab5667d414aebc5a9f5530e",
+      "storage": "existing_direct_copy"
+    },
+    "OriginTrace": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/OriginTrace.lean",
+      "upstream_path": "OriginTrace.lean",
+      "imports": [
+        "AngularMaster.ComplexScaleProduct",
+        "AngularMaster.ZeroFreeSeed",
+        "Mathlib.Analysis.Calculus.LogDerivUniformlyOn",
+        "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn"
+      ],
+      "upstream_blob": "328327bd073e715816f4483327164a26ed0168ff",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.ActualCalibrationProgress": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualCalibrationProgress.lean",
+      "upstream_path": "RH_HilbertLimit/ActualCalibrationProgress.lean",
+      "imports": [
+        "RH_HilbertLimit.ActualXi",
+        "OriginTrace",
+        "AngularMaster.LowHeightGeometry"
+      ],
+      "upstream_blob": "afba45f20351a69651de9787f3a42f718908e4d7",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.ActualCancellationWitness": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualCancellationWitness.lean",
+      "upstream_path": "RH_HilbertLimit/ActualCancellationWitness.lean",
+      "imports": [
+        "RH_HilbertLimit.AnalyticClosure",
+        "RH_HilbertLimit.Cancellation",
+        "RH_HilbertLimit.EventualGrowth"
+      ],
+      "upstream_blob": "b82cdc052549d0f4cd886d4013dbba7b95ab5a17",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.ActualMomentReality": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualMomentReality.lean",
+      "upstream_path": "RH_HilbertLimit/ActualMomentReality.lean",
+      "imports": [
+        "RH_HilbertLimit.ActualXi",
+        "AngularMaster.ComplexScaleProduct",
+        "Mathlib.Analysis.Calculus.Deriv.Star"
+      ],
+      "upstream_blob": "f421e64b73e18fa0edb58b81d62bd844fd63365f",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.ActualXi": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ActualXi.lean",
+      "upstream_path": "RH_HilbertLimit/ActualXi.lean",
+      "imports": [
+        "AWPIRH.ThetaEntire",
+        "RH_HilbertLimit.Geometry",
+        "RH_HilbertLimit.Bernstein",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas"
+      ],
+      "upstream_blob": "6d14a44cc4a4fb2219c31e784b8f21272de469a3",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.AnalyticClosure": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/AnalyticClosure.lean",
+      "upstream_path": "RH_HilbertLimit/AnalyticClosure.lean",
+      "imports": [
+        "RH_HilbertLimit.CanonicalPowerSums",
+        "RH_HilbertLimit.SpectralExtraction"
+      ],
+      "upstream_blob": "3401a655de545ccf4efdb3552ae6246f77ee2928",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.Bernstein": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Bernstein.lean",
+      "upstream_path": "RH_HilbertLimit/Bernstein.lean",
+      "imports": [
+        "Mathlib.RingTheory.Polynomial.Bernstein",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "upstream_blob": "eda4f13f71cea08d28492ac7b252c2aa25a7bc0b",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.Cancellation": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Cancellation.lean",
+      "upstream_path": "RH_HilbertLimit/Cancellation.lean",
+      "imports": [
+        "RH_HilbertLimit.Bernstein"
+      ],
+      "upstream_blob": "b6fdbd3f2a17ef9f1bdf99dbb448c5eb41851c91",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.CanonicalBridge": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/CanonicalBridge.lean",
+      "upstream_path": "RH_HilbertLimit/CanonicalBridge.lean",
+      "imports": [
+        "RH_HilbertLimit.ActualCalibrationProgress",
+        "RH_HilbertLimit.ActualMomentReality",
+        "RH_HilbertLimit.GrowthStep",
+        "RH_HilbertLimit.SpectralTail"
+      ],
+      "upstream_blob": "60cdb2f09905c64939d4992dab5e98b5c855f23e",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.CanonicalPowerSums": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/CanonicalPowerSums.lean",
+      "upstream_path": "RH_HilbertLimit/CanonicalPowerSums.lean",
+      "imports": [
+        "RH_HilbertLimit.CanonicalBridge",
+        "Mathlib.Analysis.Complex.LocallyUniformLimit",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.LogDerivUniformlyOn",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable"
+      ],
+      "upstream_blob": "a60b7427366fd6924f6e4747e016cbaf573aab10",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.EventualGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/EventualGrowth.lean",
+      "upstream_path": "RH_HilbertLimit/EventualGrowth.lean",
+      "imports": [
+        "RH_HilbertLimit.GrowthStep"
+      ],
+      "upstream_blob": "9248a37a6394395eb2c264cc3c877f7c734ba82b",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.Geometry": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Geometry.lean",
+      "upstream_path": "RH_HilbertLimit/Geometry.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.NormCast"
+      ],
+      "upstream_blob": "3d6f1ba041fdad2314297fcf3b5fb17e3e6c20c7",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.Growth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Growth.lean",
+      "upstream_path": "RH_HilbertLimit/Growth.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Topology.Order.OrderClosed",
+        "Mathlib.Tactic.ByContra",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "upstream_blob": "b146c91471e98f3c29d7e2fd5ab75df6d6587652",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.GrowthStep": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/GrowthStep.lean",
+      "upstream_path": "RH_HilbertLimit/GrowthStep.lean",
+      "imports": [
+        "RH_HilbertLimit.Main"
+      ],
+      "upstream_blob": "fee6e940ee01cd870a0fb87fea11caa1ff4bd236",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.Main": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Main.lean",
+      "upstream_path": "RH_HilbertLimit/Main.lean",
+      "imports": [
+        "RH_HilbertLimit.Spectral",
+        "RH_HilbertLimit.Vandermonde"
+      ],
+      "upstream_blob": "04ab40e34f47ab481de001442a9979e976d02e44",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.Spectral": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Spectral.lean",
+      "upstream_path": "RH_HilbertLimit/Spectral.lean",
+      "imports": [
+        "RH_HilbertLimit.ActualXi",
+        "Mathlib.Analysis.Normed.Group.InfiniteSum",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order",
+        "Mathlib.Tactic.GCongr"
+      ],
+      "upstream_blob": "35e684efb25836dc10e66e618ac103cb8986757e",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.SpectralExtraction": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/SpectralExtraction.lean",
+      "upstream_path": "RH_HilbertLimit/SpectralExtraction.lean",
+      "imports": [
+        "RH_HilbertLimit.SpectralPhase",
+        "RH_HilbertLimit.SpectralGenerating",
+        "RH_HilbertLimit.Main",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Fintype.EquivFin"
+      ],
+      "upstream_blob": "4c5dd2c161e0d5d55619a203679e240aae254098",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.SpectralGenerating": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/SpectralGenerating.lean",
+      "upstream_path": "RH_HilbertLimit/SpectralGenerating.lean",
+      "imports": [
+        "RH_HilbertLimit.Spectral",
+        "RH_HilbertLimit.SpectralTail",
+        "Mathlib.Topology.Algebra.InfiniteSum.Group"
+      ],
+      "upstream_blob": "747eed730ade2ae22ad11998879f9ef4e8bf489f",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.SpectralPhase": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/SpectralPhase.lean",
+      "upstream_path": "RH_HilbertLimit/SpectralPhase.lean",
+      "imports": [
+        "RH_HilbertLimit.SpectralTail"
+      ],
+      "upstream_blob": "3f0f2dea4fc3d9ab7158e73c657cee217d519543",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.SpectralTail": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/SpectralTail.lean",
+      "upstream_path": "RH_HilbertLimit/SpectralTail.lean",
+      "imports": [
+        "RH_HilbertLimit.Geometry",
+        "RH_HilbertLimit.ActualXi",
+        "Mathlib.Analysis.Normed.Group.InfiniteSum",
+        "Mathlib.Data.Finset.Max"
+      ],
+      "upstream_blob": "fcf1e18f6c48337bffbb3eda5ebdbe98987e14a8",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualHerglotzClosure.lean",
+      "upstream_path": "RH_HilbertLimit/TwoRoutes/ActualHerglotzClosure.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+        "RiemannHypothesis.RealZeros.EntireFunctions"
+      ],
+      "upstream_blob": "5b88f41419c564d394218bdbee4108300c307572",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean",
+      "upstream_path": "RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.RouteOne",
+        "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge"
+      ],
+      "upstream_blob": "e74eb16531b254d6ee678be775bcbf673037d781",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ActualResolventContinuation.lean",
+      "upstream_path": "RH_HilbertLimit/TwoRoutes/ActualResolventContinuation.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.ActualHerglotzClosure",
+        "Mathlib.Analysis.Convex.PathConnected"
+      ],
+      "upstream_blob": "01f98277c7444cbdd90a879ce115cd740e58c7ce",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean",
+      "upstream_path": "RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge",
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "upstream_blob": "858aa432128fed71a7f28f7655b046c7751f05b3",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.TwoRoutes.HausdorffMeasure": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
+      "upstream_path": "RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.BernsteinMomentLimit",
+        "RH_HilbertLimit.TwoRoutes.ActualPositivePrefix",
+        "Mathlib.Order.Filter.Ultrafilter.Basic",
+        "Mathlib.Topology.ContinuousMap.Compact",
+        "Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Probability"
+      ],
+      "upstream_blob": "7a09895bcced5104ab3e6552b645a6f9a5c7ead3",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.TwoRoutes.MeasureResolvent": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+      "upstream_path": "RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean",
+      "imports": [
+        "RH_HilbertLimit.TwoRoutes.ResolventAnalytic",
+        "RH_HilbertLimit.TwoRoutes.ActualResolventContinuation",
+        "RH_HilbertLimit.TwoRoutes.HausdorffMeasure",
+        "RH_HilbertLimit.ActualMomentReality",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ],
+      "upstream_blob": "142c457ba38eb262d728933448d0f53410c4f912",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.TwoRoutes.PositiveMomentBridge": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean",
+      "upstream_path": "RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean",
+      "imports": [
+        "RH_HilbertLimit.Bernstein"
+      ],
+      "upstream_blob": "fd12d19e42855bdbc52e32d1a8a578420525c65c",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.TwoRoutes.ResolventAnalytic": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/ResolventAnalytic.lean",
+      "upstream_path": "RH_HilbertLimit/TwoRoutes/ResolventAnalytic.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Tactic"
+      ],
+      "upstream_blob": "31a15dac00f6682112702208b33bed9e9df102d1",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.TwoRoutes.RouteOne": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+      "upstream_path": "RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+      "imports": [
+        "RH_HilbertLimit.ZeroBudgetCandidate"
+      ],
+      "upstream_blob": "1928b853b80c99a22bd6cf015a59f3f024dbfc9e",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.Vandermonde": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/Vandermonde.lean",
+      "upstream_path": "RH_HilbertLimit/Vandermonde.lean",
+      "imports": [
+        "RH_HilbertLimit.Growth",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.LinearAlgebra.Vandermonde",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+      ],
+      "upstream_blob": "56320aadb3a0b1252c1cf7062a519ceb61cc2f4b",
+      "storage": "existing_direct_copy"
+    },
+    "RH_HilbertLimit.ZeroBudgetCandidate": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/ZeroBudgetCandidate.lean",
+      "upstream_path": "RH_HilbertLimit/ZeroBudgetCandidate.lean",
+      "imports": [
+        "RH_HilbertLimit.ActualCancellationWitness"
+      ],
+      "upstream_blob": "e4e88f59aab72667fe000f089eec9e19d3c781b8",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.AntiHerglotz": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+      "imports": [
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Order.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Push"
+      ],
+      "upstream_blob": "566fd65c8426b08121edf9bec7e80ba7d3850393",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.EntireQuotient": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/EntireQuotient.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/EntireQuotient.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.HasPrimitives",
+        "Mathlib.Analysis.Complex.Liouville",
+        "Mathlib.Analysis.Meromorphic.NormalForm",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.LinearCombination",
+        "RiemannHypothesis.ComplexAnalysis.GrowthRigidity"
+      ],
+      "upstream_blob": "6a0168aaa492a7cb84ff28092fdd00d83d36e3c4",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.EvenAnalyticOrder": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/EvenAnalyticOrder.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/EvenAnalyticOrder.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic"
+      ],
+      "upstream_blob": "433c27535efc992ce3ff65ae42f24a505d8f9efd",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.FactorialDyadicGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/FactorialDyadicGrowth.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/FactorialDyadicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.MellinGrowth"
+      ],
+      "upstream_blob": "fe59b92724b6c949a7630a53690ff05f75681a78",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.GrowthRigidity": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/GrowthRigidity.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/GrowthRigidity.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Liouville"
+      ],
+      "upstream_blob": "ff035a361103775ca04c6acfbd1a2ea9d80eee9f",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.LogDerivative": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/LogDerivative.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/LogDerivative.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+        "Mathlib.Tactic.Linarith",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz"
+      ],
+      "upstream_blob": "cae486eb8411d06b28f3aea3566ebf0f293445f2",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.MellinGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/MellinGrowth.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/MellinGrowth.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.MeasureTheory.Integral.Gamma"
+      ],
+      "upstream_blob": "5fbeadb7e5e110e1b827da747f00ebb1554cfb51",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.PoleProbe": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/PoleProbe.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/PoleProbe.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz"
+      ],
+      "upstream_blob": "a74db92d1c07b67d9f761d12f7b8efcf1a1c25cd",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.ProximityGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/ProximityGrowth.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/ProximityGrowth.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Harmonic.Poisson",
+        "Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem",
+        "Mathlib.Analysis.Meromorphic.Divisor",
+        "RiemannHypothesis.ComplexAnalysis.RealPartGrowth"
+      ],
+      "upstream_blob": "78de3b4a9027ccf17093146baf4259324f9d6c51",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.RealPartGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/RealPartGrowth.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/RealPartGrowth.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.BorelCaratheodory",
+        "RiemannHypothesis.ComplexAnalysis.GrowthRigidity"
+      ],
+      "upstream_blob": "6a63e3fe3ce2eed477fd51cfdb0a89cd93701aaa",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ComplexAnalysis.RealSymmetry": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean",
+      "upstream_path": "RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean",
+      "imports": [
+        "Mathlib.Data.Complex.Basic"
+      ],
+      "upstream_blob": "4b9498701d307298067fb9d60b8aa3a6c14d26f2",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.GammaCancellation.CompletedZeta": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/GammaCancellation/CompletedZeta.lean",
+      "upstream_path": "RiemannHypothesis/GammaCancellation/CompletedZeta.lean",
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring",
+        "RiemannHypothesis.Xi.Definitions",
+        "RiemannHypothesis.GammaCancellation.PoleSet"
+      ],
+      "upstream_blob": "241e16b352269bb520c4cdbe6666eb1a95d1a7e7",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.GammaCancellation.PoleSet": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/GammaCancellation/PoleSet.lean",
+      "upstream_path": "RiemannHypothesis/GammaCancellation/PoleSet.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Instances.Nat",
+        "Mathlib.Tactic.Ring"
+      ],
+      "upstream_blob": "18872130e14f09b0ec1a76c00799d2e4a2746ad7",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.GammaCancellation.TextbookXi": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/GammaCancellation/TextbookXi.lean",
+      "upstream_path": "RiemannHypothesis/GammaCancellation/TextbookXi.lean",
+      "imports": [
+        "Mathlib.Tactic.Ring",
+        "RiemannHypothesis.Xi.Definitions",
+        "RiemannHypothesis.GammaCancellation.PoleSet",
+        "RiemannHypothesis.GammaCancellation.CompletedZeta"
+      ],
+      "upstream_blob": "99a096b98a8a6151673b09e2e415c803956b2590",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.CanonicalProductDivisor": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/CanonicalProductDivisor.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/CanonicalProductDivisor.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Topology.Algebra.InfiniteSum.Group",
+        "RiemannHypothesis.HadamardProduct.LogDerivative"
+      ],
+      "upstream_blob": "abe2f5721bc14a14a4969f835c79f6a1d1601cc5",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/CanonicalProductDyadicGrowth.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/CanonicalProductDyadicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
+        "RiemannHypothesis.HadamardProduct.DyadicZeroCount"
+      ],
+      "upstream_blob": "227084ef958577633c3cd4b1f93326ff52092284",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/CanonicalProductGrowth.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/CanonicalProductGrowth.lean",
+      "imports": [
+        "Mathlib.Topology.Algebra.InfiniteSum.Order",
+        "RiemannHypothesis.ComplexAnalysis.ProximityGrowth",
+        "RiemannHypothesis.HadamardProduct.LogDerivative"
+      ],
+      "upstream_blob": "479272cda7d73a7592ea63821efaf686acc71888",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/CanonicalProductMultiplicity.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/CanonicalProductMultiplicity.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDivisor",
+        "RiemannHypothesis.Xi.CanonicalDivisor"
+      ],
+      "upstream_blob": "7d4e015cc19764b85d6444458ab3caee1fee388a",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.CompletedLFunction": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/CompletedLFunction.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/CompletedLFunction.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDivisor",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
+        "RiemannHypothesis.HadamardProduct.DyadicZeroCount",
+        "RiemannHypothesis.HadamardProduct.IndexedRealZeroSign",
+        "RiemannHypothesis.RealZeros.EntireFunctions"
+      ],
+      "upstream_blob": "e6488361228554c78047f60e062347d057d99abe",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.DyadicZeroCount": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/DyadicZeroCount.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/DyadicZeroCount.lean",
+      "imports": [
+        "Mathlib.Data.Nat.Log",
+        "RiemannHypothesis.HadamardProduct.LogDerivative"
+      ],
+      "upstream_blob": "52275ce50f635ee3f11c0544b5ef8da7d0bcb0af",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.ExponentialPrefactor": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/ExponentialPrefactor.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/ExponentialPrefactor.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.InfiniteProducts"
+      ],
+      "upstream_blob": "18deddd9213d8ab317cb2f07517b8ca45383363f",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.GenusOne": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/GenusOne.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/GenusOne.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.Calculus.LogDeriv",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.LinearCombination",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative"
+      ],
+      "upstream_blob": "c6c344a622d9bcad390868dbd23b83452845f988",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.IndexedRealZeroSign": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/IndexedRealZeroSign.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/IndexedRealZeroSign.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.HadamardProduct.LogDerivative"
+      ],
+      "upstream_blob": "8f8f1f9ec24c7137fa221b06bdf1daa14a5284c4",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.InfiniteProducts": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/InfiniteProducts.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/InfiniteProducts.lean",
+      "imports": [
+        "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+        "Mathlib.Analysis.Calculus.LogDeriv",
+        "Mathlib.Tactic.FieldSimp",
+        "RiemannHypothesis.HadamardProduct.GenusOne"
+      ],
+      "upstream_blob": "cd33898707efaa7d83014282e0d90357b32b7b6f",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.LogDerivative": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/LogDerivative.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/LogDerivative.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.LocallyUniformLimit",
+        "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn",
+        "Mathlib.Analysis.Normed.Group.InfiniteSum",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith",
+        "RiemannHypothesis.HadamardProduct.InfiniteProducts"
+      ],
+      "upstream_blob": "52ab73097ddbc748ba2f7198616364ebde45ef1c",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.NatZeroData": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/NatZeroData.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/NatZeroData.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.LogDerivative"
+      ],
+      "upstream_blob": "0d65ba13669028207f55663cf96ac923bf058e27",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/OriginMultiplicityCriterion.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/OriginMultiplicityCriterion.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Complex.Cardinality",
+        "RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion"
+      ],
+      "upstream_blob": "d62c6b8a5bd50d904961781a5389d502d780d017",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean",
+      "imports": [
+        "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne"
+      ],
+      "upstream_blob": "c292d7a0c6c972024f578f5366ddd66e1edbb5c7",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.PairedGenusOne": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/PairedGenusOne.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/PairedGenusOne.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.InfiniteProducts"
+      ],
+      "upstream_blob": "82c043ac712f39f278467b91edea9c230033d581",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.RealZeroSign": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/RealZeroSign.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/RealZeroSign.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.HadamardProduct.NatZeroData",
+        "RiemannHypothesis.RealZeros.EntireFunctions"
+      ],
+      "upstream_blob": "f99b344ef7a1398da1f3ea1392cbfa7fce8ff301",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/HadamardProduct/StrictRealZeroCriterion.lean",
+      "upstream_path": "RiemannHypothesis/HadamardProduct/StrictRealZeroCriterion.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.ExponentialPrefactor",
+        "RiemannHypothesis.HadamardProduct.RealZeroSign",
+        "Mathlib.Analysis.Calculus.Deriv.Star"
+      ],
+      "upstream_blob": "01a562e528c0b28e0ef56d869779d59e76f7b8e2",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.RealZeros.Engine": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/Engine.lean",
+      "upstream_path": "RiemannHypothesis/RealZeros/Engine.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.ComplexAnalysis.RealSymmetry"
+      ],
+      "upstream_blob": "98dfa763e883e0bc2fcd994c1d069a3c7c4e4996",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.RealZeros.EntireFunctions": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/RealZeros/EntireFunctions.lean",
+      "upstream_path": "RiemannHypothesis/RealZeros/EntireFunctions.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Tactic.Push",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+        "RiemannHypothesis.ComplexAnalysis.PoleProbe",
+        "RiemannHypothesis.RealZeros.Engine"
+      ],
+      "upstream_blob": "45e73b5d38158f500e58550af7a1b6099b3a5179",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Reduction.BacklundCanonicalDivisor": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Reduction/BacklundCanonicalDivisor.lean",
+      "upstream_path": "RiemannHypothesis/Reduction/BacklundCanonicalDivisor.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "RiemannHypothesis.Xi.BacklundTuringBridge",
+        "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+        "RiemannHypothesis.Xi.ZetaMultiplicityBridge",
+        "RiemannHypothesis.ZeroCounting.SmoothMainTerm",
+        "RiemannHypothesis.ZeroCounting.ZetaZeros"
+      ],
+      "upstream_blob": "a9567303abbc0b7e1134a8703cf2cc93f622cee9",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.BacklundTuringBridge": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/BacklundTuringBridge.lean",
+      "upstream_path": "RiemannHypothesis/Xi/BacklundTuringBridge.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.CanonicalDivisor"
+      ],
+      "upstream_blob": "37b371608dbe73f56cfbc8db915d1701a818beba",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.CanonicalDivisor": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalDivisor.lean",
+      "upstream_path": "RiemannHypothesis/Xi/CanonicalDivisor.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Meromorphic.NormalForm",
+        "Mathlib.Data.Countable.Basic",
+        "Mathlib.Data.Set.Finite.Lattice",
+        "Mathlib.Topology.Compactness.Lindelof",
+        "RiemannHypothesis.HadamardProduct.LogDerivative",
+        "RiemannHypothesis.Xi.SignTargets"
+      ],
+      "upstream_blob": "bb156fc86c0a9ca428ea622d1237177ca25e7ef5",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalProductCharacteristicGrowth.lean",
+      "upstream_path": "RiemannHypothesis/Xi/CanonicalProductCharacteristicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CanonicalProductGrowth",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity"
+      ],
+      "upstream_blob": "2f996e6fee4077dc5dc4d2d4cb73a92dcd0167df",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.CanonicalProductPairedGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean",
+      "upstream_path": "RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth",
+        "RiemannHypothesis.Xi.CompletedLFunctionInstance"
+      ],
+      "upstream_blob": "b59e478c25384113add011dfbfa7b17c04ad740d",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.CanonicalProductSymmetry": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalProductSymmetry.lean",
+      "upstream_path": "RiemannHypothesis/Xi/CanonicalProductSymmetry.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.EvenAnalyticOrder",
+        "RiemannHypothesis.HadamardProduct.PairedGenusOne",
+        "RiemannHypothesis.Xi.CanonicalQuotientCriterion"
+      ],
+      "upstream_blob": "bccd789d5828f8fb0d4aef2ceca11fe7cfe8b003",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalQuotientCharacteristicGrowth.lean",
+      "upstream_path": "RiemannHypothesis/Xi/CanonicalQuotientCharacteristicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.ProximityGrowth",
+        "RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth"
+      ],
+      "upstream_blob": "62c468848fcce9a4eaa1ff1117e48a185ab8bccb",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.CanonicalQuotientCriterion": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalQuotientCriterion.lean",
+      "upstream_path": "RiemannHypothesis/Xi/CanonicalQuotientCriterion.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.EntireQuotient",
+        "RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity",
+        "RiemannHypothesis.Reduction.BacklundCanonicalDivisor",
+        "RiemannHypothesis.Xi.DyadicZeroCountBridge",
+        "RiemannHypothesis.Xi.HadamardLogDerivativeCriterion"
+      ],
+      "upstream_blob": "eb0b1eb959a0163a6cf2720dbe93865bb9f6ad78",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalQuotientLogNormGrowth.lean",
+      "upstream_path": "RiemannHypothesis/Xi/CanonicalQuotientLogNormGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.ComplexAnalysis.RealPartGrowth",
+        "RiemannHypothesis.Xi.CanonicalProductSymmetry"
+      ],
+      "upstream_blob": "e28b78388e8969f777dd2d3022a4783ae8fb57d2",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CanonicalQuotientThetaCharacteristicGrowth.lean",
+      "upstream_path": "RiemannHypothesis/Xi/CanonicalQuotientThetaCharacteristicGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth",
+        "RiemannHypothesis.Xi.EntireXiLogNormGrowth"
+      ],
+      "upstream_blob": "7003bed8cbdfdf883a3533f5ecc860d85a624239",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.CompletedLFunctionInstance": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/CompletedLFunctionInstance.lean",
+      "upstream_path": "RiemannHypothesis/Xi/CompletedLFunctionInstance.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.CompletedLFunction",
+        "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence"
+      ],
+      "upstream_blob": "46d5380930ed31169343ff8a60ef34cc6bc405e9",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.Definitions": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/Definitions.lean",
+      "upstream_path": "RiemannHypothesis/Xi/Definitions.lean",
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Basic"
+      ],
+      "upstream_blob": "8f9953aaeaa8e0513e721cad20dc80e49fd27a2e",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.DyadicZeroCountBridge": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/DyadicZeroCountBridge.lean",
+      "upstream_path": "RiemannHypothesis/Xi/DyadicZeroCountBridge.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.DyadicZeroCount",
+        "RiemannHypothesis.Xi.CanonicalDivisor"
+      ],
+      "upstream_blob": "c547b811d456326980563a1e3f597eb15e51760b",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.EntireXiLogNormGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/EntireXiLogNormGrowth.lean",
+      "upstream_path": "RiemannHypothesis/Xi/EntireXiLogNormGrowth.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.AbsMax",
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "RiemannHypothesis.Xi.EntireXiMellinGrowth",
+        "RiemannHypothesis.ComplexAnalysis.RealPartGrowth"
+      ],
+      "upstream_blob": "e22429d5127e62f704d5af6bfc250b7b9d2233cc",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.EntireXiMellinGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/EntireXiMellinGrowth.lean",
+      "upstream_path": "RiemannHypothesis/Xi/EntireXiMellinGrowth.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.ThetaKernelMellinGrowth",
+        "RiemannHypothesis.Xi.Definitions",
+        "RiemannHypothesis.ComplexAnalysis.FactorialDyadicGrowth",
+        "RiemannHypothesis.Xi.JensenDyadicCountBridge"
+      ],
+      "upstream_blob": "cec64c7e400fa98b45545bd1d445341f71434ba3",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.FunctionalEquation": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/FunctionalEquation.lean",
+      "upstream_path": "RiemannHypothesis/Xi/FunctionalEquation.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.NumberTheory.LSeries.HurwitzZetaEven",
+        "RiemannHypothesis.Xi.Definitions"
+      ],
+      "upstream_blob": "854e820f68987dd30344f2c183eb1fc22098131a",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.HadamardLogDerivativeCriterion": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/HadamardLogDerivativeCriterion.lean",
+      "upstream_path": "RiemannHypothesis/Xi/HadamardLogDerivativeCriterion.lean",
+      "imports": [
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.NumberTheory.LSeries.HurwitzZetaValues",
+        "RiemannHypothesis.ComplexAnalysis.GrowthRigidity",
+        "RiemannHypothesis.HadamardProduct.IndexedRealZeroSign",
+        "RiemannHypothesis.Xi.BacklundTuringBridge",
+        "RiemannHypothesis.Xi.StrictLagariasCriterion"
+      ],
+      "upstream_blob": "541434b6429e59a41db85fd9448068a63e5546c4",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.JensenDyadicCountBridge": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/JensenDyadicCountBridge.lean",
+      "upstream_path": "RiemannHypothesis/Xi/JensenDyadicCountBridge.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.JensenFormula",
+        "RiemannHypothesis.Xi.CanonicalQuotientCriterion"
+      ],
+      "upstream_blob": "e50e9590167600d3509261515807370d218f5b21",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.Pullback": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/Pullback.lean",
+      "upstream_path": "RiemannHypothesis/Xi/Pullback.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Comp",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+        "RiemannHypothesis.Xi.Definitions",
+        "RiemannHypothesis.Xi.FunctionalEquation"
+      ],
+      "upstream_blob": "68eed47199f5796861cd0367a6e96f21191422a1",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.RiemannHypothesisBridge": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/RiemannHypothesisBridge.lean",
+      "upstream_path": "RiemannHypothesis/Xi/RiemannHypothesisBridge.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "RiemannHypothesis.GammaCancellation.TextbookXi",
+        "RiemannHypothesis.Xi.FunctionalEquation",
+        "RiemannHypothesis.Xi.SignTargets"
+      ],
+      "upstream_blob": "7cba38de7cc644aa6b0401e9aca7b92d9631e244",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.SignTargets": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/SignTargets.lean",
+      "upstream_path": "RiemannHypothesis/Xi/SignTargets.lean",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Uniqueness",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+        "RiemannHypothesis.RealZeros.Engine",
+        "RiemannHypothesis.RealZeros.EntireFunctions",
+        "RiemannHypothesis.Xi.Definitions",
+        "RiemannHypothesis.Xi.Pullback",
+        "RiemannHypothesis.Xi.FunctionalEquation"
+      ],
+      "upstream_blob": "1491789a57fed9b79073ed39c7d7babfbf3cd483",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.StrictLagariasCriterion": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/StrictLagariasCriterion.lean",
+      "upstream_path": "RiemannHypothesis/Xi/StrictLagariasCriterion.lean",
+      "imports": [
+        "RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion",
+        "RiemannHypothesis.Xi.RiemannHypothesisBridge"
+      ],
+      "upstream_blob": "06f7fbdaf0ec55be9ccf8b09a16b28e09dada53b",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.ThetaKernelMellinGrowth": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/ThetaKernelMellinGrowth.lean",
+      "upstream_path": "RiemannHypothesis/Xi/ThetaKernelMellinGrowth.lean",
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.HurwitzZetaEven",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "RiemannHypothesis.ComplexAnalysis.MellinGrowth"
+      ],
+      "upstream_blob": "1c56599db1cda3ff82dd683e343d038bc985883f",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.UnconditionalLagariasEquivalence": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/UnconditionalLagariasEquivalence.lean",
+      "upstream_path": "RiemannHypothesis/Xi/UnconditionalLagariasEquivalence.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth",
+        "RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth"
+      ],
+      "upstream_blob": "5d0464ecea42f6b00bc69fc4005c6c0140bff9cd",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.Xi.ZetaMultiplicityBridge": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/Xi/ZetaMultiplicityBridge.lean",
+      "upstream_path": "RiemannHypothesis/Xi/ZetaMultiplicityBridge.lean",
+      "imports": [
+        "RiemannHypothesis.Xi.CanonicalDivisor",
+        "RiemannHypothesis.Xi.RiemannHypothesisBridge"
+      ],
+      "upstream_blob": "c321d43b71a6d0df372d58cca9ffc28c1d461888",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ZeroCounting.SmoothMainTerm": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ZeroCounting/SmoothMainTerm.lean",
+      "upstream_path": "RiemannHypothesis/ZeroCounting/SmoothMainTerm.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "RiemannHypothesis.ComplexAnalysis.AntiHerglotz",
+        "RiemannHypothesis.ComplexAnalysis.LogDerivative"
+      ],
+      "upstream_blob": "a293aa57a47ac7d8d012e901950307987d1ddfea",
+      "storage": "existing_direct_copy"
+    },
+    "RiemannHypothesis.ZeroCounting.ZetaZeros": {
+      "path": "LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RiemannHypothesis/ZeroCounting/ZetaZeros.lean",
+      "upstream_path": "RiemannHypothesis/ZeroCounting/ZetaZeros.lean",
+      "imports": [
+        "Mathlib.NumberTheory.LSeries.ZetaZeros",
+        "RiemannHypothesis.Xi.RiemannHypothesisBridge"
+      ],
+      "upstream_blob": "a278a57a04517e249cd1b35ef15fa35a795664e8",
+      "storage": "existing_direct_copy"
+    }
+  },
+  "external_mathlib": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Analysis.Analytic.IsolatedZeros",
+    "Mathlib.Analysis.Analytic.Order",
+    "Mathlib.Analysis.Analytic.Uniqueness",
+    "Mathlib.Analysis.Calculus.Deriv.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.Comp",
+    "Mathlib.Analysis.Calculus.Deriv.Inv",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.Deriv.Star",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Calculus.LogDeriv",
+    "Mathlib.Analysis.Calculus.LogDerivUniformlyOn",
+    "Mathlib.Analysis.Calculus.MeanValue",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.Analysis.Complex.AbsMax",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Complex.BorelCaratheodory",
+    "Mathlib.Analysis.Complex.Cardinality",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.Complex.Harmonic.Poisson",
+    "Mathlib.Analysis.Complex.HasPrimitives",
+    "Mathlib.Analysis.Complex.JensenFormula",
+    "Mathlib.Analysis.Complex.Liouville",
+    "Mathlib.Analysis.Complex.LocallyUniformLimit",
+    "Mathlib.Analysis.Complex.RemovableSingularity",
+    "Mathlib.Analysis.Complex.SqrtDeriv",
+    "Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem",
+    "Mathlib.Analysis.Convex.PathConnected",
+    "Mathlib.Analysis.MellinTransform",
+    "Mathlib.Analysis.Meromorphic.Divisor",
+    "Mathlib.Analysis.Meromorphic.NormalForm",
+    "Mathlib.Analysis.Normed.Group.InfiniteSum",
+    "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn",
+    "Mathlib.Analysis.PSeries",
+    "Mathlib.Analysis.Real.Pi.Bounds",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+    "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Analysis.SpecificLimits.Normed",
+    "Mathlib.Data.Complex.Basic",
+    "Mathlib.Data.Countable.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Set.Finite.Lattice",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+    "Mathlib.MeasureTheory.Integral.Gamma",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real",
+    "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+    "Mathlib.NumberTheory.LSeries.HurwitzZetaEven",
+    "Mathlib.NumberTheory.LSeries.HurwitzZetaValues",
+    "Mathlib.NumberTheory.LSeries.Nonvanishing",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "Mathlib.NumberTheory.LSeries.ZetaZeros",
+    "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable",
+    "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+    "Mathlib.Order.Filter.AtTopBot.Basic",
+    "Mathlib.Order.Filter.Ultrafilter.Basic",
+    "Mathlib.RingTheory.Polynomial.Bernstein",
+    "Mathlib.Tactic",
+    "Mathlib.Tactic.ByContra",
+    "Mathlib.Tactic.Continuity",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.FunProp",
+    "Mathlib.Tactic.GCongr",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Push",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+    "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+    "Mathlib.Topology.Algebra.InfiniteSum.Group",
+    "Mathlib.Topology.Algebra.InfiniteSum.Order",
+    "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+    "Mathlib.Topology.Compactness.Lindelof",
+    "Mathlib.Topology.ContinuousMap.Compact",
+    "Mathlib.Topology.Instances.Nat",
+    "Mathlib.Topology.Order.Basic",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.Order.DenselyOrdered",
+    "Mathlib.Topology.Order.OrderClosed"
+  ],
+  "external_lean": [
+    "Lean.Elab.Tactic.NormCast",
+    "Lean.Elab.Tactic.Omega"
+  ],
+  "external_mathlib_sources": {
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic": {
+      "upstream_path": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      "upstream_blob": "b7faa997208659115d93cbefa5faca923d861a09"
+    },
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset": {
+      "upstream_path": "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+      "upstream_blob": "3745e5cb7ff4b16ad6532357837698f4bf54c4a8"
+    },
+    "Mathlib.Analysis.Analytic.IsolatedZeros": {
+      "upstream_path": "Mathlib/Analysis/Analytic/IsolatedZeros.lean",
+      "upstream_blob": "9bad403947a1959b68846a3a407f28fdd19d320e"
+    },
+    "Mathlib.Analysis.Analytic.Order": {
+      "upstream_path": "Mathlib/Analysis/Analytic/Order.lean",
+      "upstream_blob": "43cc6d88cb0ecba9560d4c29a410b271d9432628"
+    },
+    "Mathlib.Analysis.Analytic.Uniqueness": {
+      "upstream_path": "Mathlib/Analysis/Analytic/Uniqueness.lean",
+      "upstream_blob": "20fe97cfe84c8c26280250418f78ab8f317207e2"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Basic": {
+      "upstream_path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+      "upstream_blob": "99b298181811591362a2467cfd825017ac9d0fef"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Comp": {
+      "upstream_path": "Mathlib/Analysis/Calculus/Deriv/Comp.lean",
+      "upstream_blob": "0b9db5a45db7989755faf336238545ee35543aef"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Inv": {
+      "upstream_path": "Mathlib/Analysis/Calculus/Deriv/Inv.lean",
+      "upstream_blob": "9872e356f606bd1be308cc10127da3c716f7a6f8"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue": {
+      "upstream_path": "Mathlib/Analysis/Calculus/Deriv/MeanValue.lean",
+      "upstream_blob": "06e0420d287d978fa56d45627ec52220688e16a6"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Mul": {
+      "upstream_path": "Mathlib/Analysis/Calculus/Deriv/Mul.lean",
+      "upstream_blob": "f688112f3812e3f50cdf169956d6c1323d32c19a"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Pow": {
+      "upstream_path": "Mathlib/Analysis/Calculus/Deriv/Pow.lean",
+      "upstream_blob": "8576c79ea7fe0d0139893acd6dcf509a41efdbb3"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Star": {
+      "upstream_path": "Mathlib/Analysis/Calculus/Deriv/Star.lean",
+      "upstream_blob": "d59765b95981d2436f134a93b3506e360bfacbaf"
+    },
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Defs": {
+      "upstream_path": "Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean",
+      "upstream_blob": "301c2076a2ee07b61d38cacb1d0995e327a36500"
+    },
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas": {
+      "upstream_path": "Mathlib/Analysis/Calculus/IteratedDeriv/Lemmas.lean",
+      "upstream_blob": "aff008563104c5cf0dc9a22dc6d791f98ff188e6"
+    },
+    "Mathlib.Analysis.Calculus.LogDeriv": {
+      "upstream_path": "Mathlib/Analysis/Calculus/LogDeriv.lean",
+      "upstream_blob": "6ae0d79a0c326276a40b0c9d708728d932391c54"
+    },
+    "Mathlib.Analysis.Calculus.LogDerivUniformlyOn": {
+      "upstream_path": "Mathlib/Analysis/Calculus/LogDerivUniformlyOn.lean",
+      "upstream_blob": "63327e43eca317de6222b54aa2006ea2d93ac9e8"
+    },
+    "Mathlib.Analysis.Calculus.MeanValue": {
+      "upstream_path": "Mathlib/Analysis/Calculus/MeanValue.lean",
+      "upstream_blob": "0cb69990a3dea0765ecded27124f1df538867f7a"
+    },
+    "Mathlib.Analysis.Calculus.ParametricIntegral": {
+      "upstream_path": "Mathlib/Analysis/Calculus/ParametricIntegral.lean",
+      "upstream_blob": "c7937b328d3ab054a967d37f82132612a3ce83e6"
+    },
+    "Mathlib.Analysis.Complex.AbsMax": {
+      "upstream_path": "Mathlib/Analysis/Complex/AbsMax.lean",
+      "upstream_blob": "d3f4f0ec12187f82ad59582f1ea617ec04bf5232"
+    },
+    "Mathlib.Analysis.Complex.Basic": {
+      "upstream_path": "Mathlib/Analysis/Complex/Basic.lean",
+      "upstream_blob": "bc2acadf83f392e9144a7eb142947709381db61d"
+    },
+    "Mathlib.Analysis.Complex.BorelCaratheodory": {
+      "upstream_path": "Mathlib/Analysis/Complex/BorelCaratheodory.lean",
+      "upstream_blob": "36f54a4482ca6051c5f4dfb614fd3845ab4c6bd1"
+    },
+    "Mathlib.Analysis.Complex.Cardinality": {
+      "upstream_path": "Mathlib/Analysis/Complex/Cardinality.lean",
+      "upstream_blob": "fe3d3e54f47bd7fbc47c1e65971f54f593eae78a"
+    },
+    "Mathlib.Analysis.Complex.CauchyIntegral": {
+      "upstream_path": "Mathlib/Analysis/Complex/CauchyIntegral.lean",
+      "upstream_blob": "7ab35a8eefd071d78383042b0806e30664a62cca"
+    },
+    "Mathlib.Analysis.Complex.ExponentialBounds": {
+      "upstream_path": "Mathlib/Analysis/Complex/ExponentialBounds.lean",
+      "upstream_blob": "747071091440887040140f84067ad4afd2f4cc4b"
+    },
+    "Mathlib.Analysis.Complex.Harmonic.Poisson": {
+      "upstream_path": "Mathlib/Analysis/Complex/Harmonic/Poisson.lean",
+      "upstream_blob": "a496e295af0e66e5c4e9c410d005dea584f30240"
+    },
+    "Mathlib.Analysis.Complex.HasPrimitives": {
+      "upstream_path": "Mathlib/Analysis/Complex/HasPrimitives.lean",
+      "upstream_blob": "fbb3957cd971b3084cab91d9fcd53b923e2d0eb3"
+    },
+    "Mathlib.Analysis.Complex.JensenFormula": {
+      "upstream_path": "Mathlib/Analysis/Complex/JensenFormula.lean",
+      "upstream_blob": "30f876358168c0de05f939ae173552420a967a0e"
+    },
+    "Mathlib.Analysis.Complex.Liouville": {
+      "upstream_path": "Mathlib/Analysis/Complex/Liouville.lean",
+      "upstream_blob": "6dbaa4eb65d1a6a0858121d7dea60481a1055a7d"
+    },
+    "Mathlib.Analysis.Complex.LocallyUniformLimit": {
+      "upstream_path": "Mathlib/Analysis/Complex/LocallyUniformLimit.lean",
+      "upstream_blob": "afc9908533c3076986a43c9d963c53899f0669c3"
+    },
+    "Mathlib.Analysis.Complex.RemovableSingularity": {
+      "upstream_path": "Mathlib/Analysis/Complex/RemovableSingularity.lean",
+      "upstream_blob": "8e7041227bba49af1abb884b670498be9f004c63"
+    },
+    "Mathlib.Analysis.Complex.SqrtDeriv": {
+      "upstream_path": "Mathlib/Analysis/Complex/SqrtDeriv.lean",
+      "upstream_blob": "1b213fbe6bcb7d2828fd8dc8e8690ada008c0123"
+    },
+    "Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem": {
+      "upstream_path": "Mathlib/Analysis/Complex/ValueDistribution/FirstMainTheorem.lean",
+      "upstream_blob": "d51c71156612ef3ca219a6624669afba2bbbeb38"
+    },
+    "Mathlib.Analysis.Convex.PathConnected": {
+      "upstream_path": "Mathlib/Analysis/Convex/PathConnected.lean",
+      "upstream_blob": "dbd84861469cb4b4a7c534a147a546fc6b7c0452"
+    },
+    "Mathlib.Analysis.MellinTransform": {
+      "upstream_path": "Mathlib/Analysis/MellinTransform.lean",
+      "upstream_blob": "665d618fa526c81b3606cb8fbadf27b5a7913d32"
+    },
+    "Mathlib.Analysis.Meromorphic.Divisor": {
+      "upstream_path": "Mathlib/Analysis/Meromorphic/Divisor.lean",
+      "upstream_blob": "7a261b40486bff48471dcad9c29e2a2fd5f996fd"
+    },
+    "Mathlib.Analysis.Meromorphic.NormalForm": {
+      "upstream_path": "Mathlib/Analysis/Meromorphic/NormalForm.lean",
+      "upstream_blob": "1c64648a3556483c6e950777c449b74cc842fda9"
+    },
+    "Mathlib.Analysis.Normed.Group.InfiniteSum": {
+      "upstream_path": "Mathlib/Analysis/Normed/Group/InfiniteSum.lean",
+      "upstream_blob": "9b88acb3c7b6034cb118bde2e1c34c5030d0f531"
+    },
+    "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn": {
+      "upstream_path": "Mathlib/Analysis/Normed/Module/MultipliableUniformlyOn.lean",
+      "upstream_blob": "11855889c53cd9fe9584dbae979b433afb0db009"
+    },
+    "Mathlib.Analysis.PSeries": {
+      "upstream_path": "Mathlib/Analysis/PSeries.lean",
+      "upstream_blob": "6499506f39f848904fbf7c0aca08bc303c19dca4"
+    },
+    "Mathlib.Analysis.Real.Pi.Bounds": {
+      "upstream_path": "Mathlib/Analysis/Real/Pi/Bounds.lean",
+      "upstream_blob": "86147be4daf2ed3b598f0aed9ff73822336f0e2a"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Complex.Analytic": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Complex/Analytic.lean",
+      "upstream_blob": "3b4689beba9938b3c13d4892e592cfe3d0d9f9e3"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Gamma.Basic": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean",
+      "upstream_blob": "8aea69baf716966861315823d437f041abc7b9a4"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Gaussian/GaussianIntegral.lean",
+      "upstream_blob": "13927ae74e7ce60a2d053df06eacec80b3f924a0"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      "upstream_blob": "2776daac653ac8de9603408765b37a02d63f3e55"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean",
+      "upstream_blob": "56c2032d5fbaf0982487b6eff864a4f04bea9fa3"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Log.Summable": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Log/Summable.lean",
+      "upstream_blob": "60d8611ab55778e75511025fd1a035b86752fa48"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Pow/Asymptotics.lean",
+      "upstream_blob": "40bde6d8539f88ebf65d15f623d6d521c578404c"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Pow.Complex": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Pow/Complex.lean",
+      "upstream_blob": "3aac623dd59cb26b15c78396a3a817cbf8991e96"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Pow/Real.lean",
+      "upstream_blob": "4fa7722f332deb748b54c7b0bda553bb1b979ad0"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Arctan.lean",
+      "upstream_blob": "dc89658bb21aeb4e93311ea74956f0f08870751a"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Trigonometric/ArctanDeriv.lean",
+      "upstream_blob": "ddbd9a85f0b34e76ee4f9e7614a57018eedcc103"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+      "upstream_blob": "86ee5817a80feccb86eb9e6fae7b0730007c54c4"
+    },
+    "Mathlib.Analysis.SpecificLimits.Basic": {
+      "upstream_path": "Mathlib/Analysis/SpecificLimits/Basic.lean",
+      "upstream_blob": "3e6f9b38f9ce90f06575354ef64c4c2190dde107"
+    },
+    "Mathlib.Analysis.SpecificLimits.Normed": {
+      "upstream_path": "Mathlib/Analysis/SpecificLimits/Normed.lean",
+      "upstream_blob": "deecc84a1b389905bfddde42a9aa08ebc8ed944a"
+    },
+    "Mathlib.Data.Complex.Basic": {
+      "upstream_path": "Mathlib/Data/Complex/Basic.lean",
+      "upstream_blob": "05d0f1c424d5d04e267109290b2ad0ae657b6f00"
+    },
+    "Mathlib.Data.Countable.Basic": {
+      "upstream_path": "Mathlib/Data/Countable/Basic.lean",
+      "upstream_blob": "76caa2864f8a529bc012d9e310c4391dc2af9a89"
+    },
+    "Mathlib.Data.Finset.Max": {
+      "upstream_path": "Mathlib/Data/Finset/Max.lean",
+      "upstream_blob": "9b281484b8f465846713498a0e86b69e8dd0e8b4"
+    },
+    "Mathlib.Data.Fintype.EquivFin": {
+      "upstream_path": "Mathlib/Data/Fintype/EquivFin.lean",
+      "upstream_blob": "da18f6fa261c2e24e13d49375d83e60de6a25705"
+    },
+    "Mathlib.Data.Nat.Log": {
+      "upstream_path": "Mathlib/Data/Nat/Log.lean",
+      "upstream_blob": "2fc1a49008cd8812482395755b35af809b805b88"
+    },
+    "Mathlib.Data.Real.Basic": {
+      "upstream_path": "Mathlib/Data/Real/Basic.lean",
+      "upstream_blob": "e632e98c8667f52aee0727090ad56fba8dcc41ba"
+    },
+    "Mathlib.Data.Set.Finite.Lattice": {
+      "upstream_path": "Mathlib/Data/Set/Finite/Lattice.lean",
+      "upstream_blob": "0c37fc4e09374a1a553f2ca7d131af71c0ca2d06"
+    },
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse": {
+      "upstream_path": "Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean",
+      "upstream_blob": "b3ea61392d1cea6611deddfcf2c1da7938f3d9e6"
+    },
+    "Mathlib.LinearAlgebra.Vandermonde": {
+      "upstream_path": "Mathlib/LinearAlgebra/Vandermonde.lean",
+      "upstream_blob": "5822e62d221874b434f8cd5fc270260b86258334"
+    },
+    "Mathlib.MeasureTheory.Function.LocallyIntegrable": {
+      "upstream_path": "Mathlib/MeasureTheory/Function/LocallyIntegrable.lean",
+      "upstream_blob": "dc00e515b31d960ce61d0ce79d08ba0d8ab3af83"
+    },
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap": {
+      "upstream_path": "Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean",
+      "upstream_blob": "222cd4649f08e9b969a92ad5d64a87ea5cbbe4d9"
+    },
+    "Mathlib.MeasureTheory.Integral.Gamma": {
+      "upstream_path": "Mathlib/MeasureTheory/Integral/Gamma.lean",
+      "upstream_blob": "4126186d275ec7aadb18b8ee76a48a1d4739c750"
+    },
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": {
+      "upstream_path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
+      "upstream_blob": "82d269a5e9269d791f5581f5f0da29cfc125541a"
+    },
+    "Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real": {
+      "upstream_path": "Mathlib/MeasureTheory/Integral/RieszMarkovKakutani/Real.lean",
+      "upstream_blob": "04a8f8eae5dbb95516b98da6e102ea7024c51396"
+    },
+    "Mathlib.MeasureTheory.Measure.Typeclasses.Probability": {
+      "upstream_path": "Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean",
+      "upstream_blob": "7e9ed301634d09077d2544d1dd69559191a7eb0c"
+    },
+    "Mathlib.NumberTheory.LSeries.HurwitzZetaEven": {
+      "upstream_path": "Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean",
+      "upstream_blob": "e24ca61b0261ee1627bdeaeaaac8ef7bcec437ba"
+    },
+    "Mathlib.NumberTheory.LSeries.HurwitzZetaValues": {
+      "upstream_path": "Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean",
+      "upstream_blob": "4bdfedf2cf474a721e0687852a5782f304781eb7"
+    },
+    "Mathlib.NumberTheory.LSeries.Nonvanishing": {
+      "upstream_path": "Mathlib/NumberTheory/LSeries/Nonvanishing.lean",
+      "upstream_blob": "610bd56365d49c5ffa9ebeb29e0a383c768248e2"
+    },
+    "Mathlib.NumberTheory.LSeries.RiemannZeta": {
+      "upstream_path": "Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+      "upstream_blob": "3c92195fce20df7fda41cfd823b3266f83cf3070"
+    },
+    "Mathlib.NumberTheory.LSeries.ZetaZeros": {
+      "upstream_path": "Mathlib/NumberTheory/LSeries/ZetaZeros.lean",
+      "upstream_blob": "0b8046e67ae5d1e613366e86fdf6b205eea3a6b1"
+    },
+    "Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable": {
+      "upstream_path": "Mathlib/NumberTheory/ModularForms/JacobiTheta/OneVariable.lean",
+      "upstream_blob": "50f73393eb58b1d2a5c2b61465d9cf0a7d9498b9"
+    },
+    "Mathlib.Order.ConditionallyCompleteLattice.Basic": {
+      "upstream_path": "Mathlib/Order/ConditionallyCompleteLattice/Basic.lean",
+      "upstream_blob": "f55de6c45230386d380f8b3c7e92819e1870f583"
+    },
+    "Mathlib.Order.Filter.AtTopBot.Basic": {
+      "upstream_path": "Mathlib/Order/Filter/AtTopBot/Basic.lean",
+      "upstream_blob": "63fceba64c99d69c691a8ffec81542ad62e05683"
+    },
+    "Mathlib.Order.Filter.Ultrafilter.Basic": {
+      "upstream_path": "Mathlib/Order/Filter/Ultrafilter/Basic.lean",
+      "upstream_blob": "be4726c37ad990e9617e1be3ba0f7b1c2c128959"
+    },
+    "Mathlib.RingTheory.Polynomial.Bernstein": {
+      "upstream_path": "Mathlib/RingTheory/Polynomial/Bernstein.lean",
+      "upstream_blob": "21d772e327d470ed2a61c865a2b9a0bc2b45bb63"
+    },
+    "Mathlib.Tactic": {
+      "upstream_path": "Mathlib/Tactic.lean",
+      "upstream_blob": "32e81e1659ee120f8e716c0e905e6683656e0a63"
+    },
+    "Mathlib.Tactic.ByContra": {
+      "upstream_path": "Mathlib/Tactic/ByContra.lean",
+      "upstream_blob": "e47cd3d1b821e0d3c2f7be2345062dcf34d3ac1c"
+    },
+    "Mathlib.Tactic.Continuity": {
+      "upstream_path": "Mathlib/Tactic/Continuity.lean",
+      "upstream_blob": "3b52fa7ece37f53a64dd734612b87c599b59d046"
+    },
+    "Mathlib.Tactic.FieldSimp": {
+      "upstream_path": "Mathlib/Tactic/FieldSimp.lean",
+      "upstream_blob": "9622a688c192e987bac24cf48545b909fdae00b2"
+    },
+    "Mathlib.Tactic.FunProp": {
+      "upstream_path": "Mathlib/Tactic/FunProp.lean",
+      "upstream_blob": "5520c3927b2e92d9b64d78bb9727ade421c8c857"
+    },
+    "Mathlib.Tactic.GCongr": {
+      "upstream_path": "Mathlib/Tactic/GCongr.lean",
+      "upstream_blob": "0f78c50a5cc5cd897f5e680ba0cd7e2fde0d3f57"
+    },
+    "Mathlib.Tactic.Linarith": {
+      "upstream_path": "Mathlib/Tactic/Linarith.lean",
+      "upstream_blob": "8cf3ec37fc80830c8af828638c75ff84f1282697"
+    },
+    "Mathlib.Tactic.LinearCombination": {
+      "upstream_path": "Mathlib/Tactic/LinearCombination.lean",
+      "upstream_blob": "f6d218b9c8661e1b815ce47ae0bd0b28754d5887"
+    },
+    "Mathlib.Tactic.NormNum": {
+      "upstream_path": "Mathlib/Tactic/NormNum.lean",
+      "upstream_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6"
+    },
+    "Mathlib.Tactic.Positivity": {
+      "upstream_path": "Mathlib/Tactic/Positivity.lean",
+      "upstream_blob": "eb572be5d1060a5a07072555a748da2692eb0a37"
+    },
+    "Mathlib.Tactic.Push": {
+      "upstream_path": "Mathlib/Tactic/Push.lean",
+      "upstream_blob": "3ebc12e181ebcfb0579c84ade1b7b9667d040d60"
+    },
+    "Mathlib.Tactic.Ring": {
+      "upstream_path": "Mathlib/Tactic/Ring.lean",
+      "upstream_blob": "a0dab621a2ef7cf31047a5144a31a5fcde10b1ee"
+    },
+    "Mathlib.Topology.Algebra.InfiniteSum.Basic": {
+      "upstream_path": "Mathlib/Topology/Algebra/InfiniteSum/Basic.lean",
+      "upstream_blob": "2480307ec0476c3b269497f70302a7998f5e79aa"
+    },
+    "Mathlib.Topology.Algebra.InfiniteSum.Constructions": {
+      "upstream_path": "Mathlib/Topology/Algebra/InfiniteSum/Constructions.lean",
+      "upstream_blob": "0c1829e9cc57418b3746581d8bd9ab86c1bf6a62"
+    },
+    "Mathlib.Topology.Algebra.InfiniteSum.Group": {
+      "upstream_path": "Mathlib/Topology/Algebra/InfiniteSum/Group.lean",
+      "upstream_blob": "089c65ef760b25ccb400042c1f4c7f396328c146"
+    },
+    "Mathlib.Topology.Algebra.InfiniteSum.Order": {
+      "upstream_path": "Mathlib/Topology/Algebra/InfiniteSum/Order.lean",
+      "upstream_blob": "b4f1deac691bc893b3056879276aee865a530b6c"
+    },
+    "Mathlib.Topology.Algebra.InfiniteSum.Ring": {
+      "upstream_path": "Mathlib/Topology/Algebra/InfiniteSum/Ring.lean",
+      "upstream_blob": "e35bbff9e5feaa71d0cb229fa5f9ec6ffbf2be65"
+    },
+    "Mathlib.Topology.Compactness.Lindelof": {
+      "upstream_path": "Mathlib/Topology/Compactness/Lindelof.lean",
+      "upstream_blob": "d7ccffdcb649fc5f757e03b7359003f7a21e156a"
+    },
+    "Mathlib.Topology.ContinuousMap.Compact": {
+      "upstream_path": "Mathlib/Topology/ContinuousMap/Compact.lean",
+      "upstream_blob": "5565d1fb17d209a5b7c459253d50edd7d3ba7b47"
+    },
+    "Mathlib.Topology.Instances.Nat": {
+      "upstream_path": "Mathlib/Topology/Instances/Nat.lean",
+      "upstream_blob": "d14479e55807b7398e83690dc767ecdae36f6806"
+    },
+    "Mathlib.Topology.Order.Basic": {
+      "upstream_path": "Mathlib/Topology/Order/Basic.lean",
+      "upstream_blob": "66db37930cd711f538d839f3639b6241e5d17892"
+    },
+    "Mathlib.Topology.Order.Compact": {
+      "upstream_path": "Mathlib/Topology/Order/Compact.lean",
+      "upstream_blob": "676c1bf5eb219ad6da734a31ac967130757e1421"
+    },
+    "Mathlib.Topology.Order.DenselyOrdered": {
+      "upstream_path": "Mathlib/Topology/Order/DenselyOrdered.lean",
+      "upstream_blob": "96fae95f47aa9eab1e28797322f82e80edb9b02a"
+    },
+    "Mathlib.Topology.Order.OrderClosed": {
+      "upstream_path": "Mathlib/Topology/Order/OrderClosed.lean",
+      "upstream_blob": "9603945a9c797c1d1d695ddf79281f6887211098"
+    }
+  },
+  "external_lean_sources": {
+    "Lean.Elab.Tactic.NormCast": {
+      "upstream_path": "src/Lean/Elab/Tactic/NormCast.lean",
+      "upstream_blob": "a2dfa2b9cb87567b69705c29c93b23f7b2344644"
+    },
+    "Lean.Elab.Tactic.Omega": {
+      "upstream_path": "src/Lean/Elab/Tactic/Omega.lean",
+      "upstream_blob": "708d3657f2995a06b489e781f8739c80c7b7b8b1"
+    }
+  }
+}

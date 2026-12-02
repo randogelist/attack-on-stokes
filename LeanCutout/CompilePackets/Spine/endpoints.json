@@ -1,0 +1,1009 @@
+{
+  "schema": "attack-on-stokes.native-spine-checks.v1",
+  "source_revision": "da24b9aaf776b65efd68286a02697b7b6e2fb09d",
+  "registers": [
+    "Spine/ENDPOINTS.json",
+    "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
+    "evidence/netcup/46620944769.json"
+  ],
+  "contexts": {
+    "Spine": {
+      "graph": "LeanCutout/CompilePackets/Spine/graph.json",
+      "lockfile": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/lake-manifest.json",
+      "endpoints": [
+        {
+          "id": "SP01",
+          "declaration": "AttackOnStokes.CriticalStokesData",
+          "module": "Spine.M01.CriticalStokes",
+          "source_path": "Spine/M01/CriticalStokes.lean",
+          "source_line": 25,
+          "selector_module": "SpineChecks.SP01.Check",
+          "selector_path": "endpoints/SP01/Check.lean",
+          "associations": [
+            "M6.1",
+            "M6.2"
+          ]
+        },
+        {
+          "id": "SP02",
+          "declaration": "AttackOnStokes.criticalDuhamelGraph",
+          "module": "Spine.M01.CriticalStokes",
+          "source_path": "Spine/M01/CriticalStokes.lean",
+          "source_line": 80,
+          "selector_module": "SpineChecks.SP02.Check",
+          "selector_path": "endpoints/SP02/Check.lean",
+          "associations": [
+            "DU01"
+          ]
+        },
+        {
+          "id": "SP03",
+          "declaration": "AttackOnStokes.criticalDuhamelGraph_add",
+          "module": "Spine.M01.CriticalStokes",
+          "source_path": "Spine/M01/CriticalStokes.lean",
+          "source_line": 84,
+          "selector_module": "SpineChecks.SP03.Check",
+          "selector_path": "endpoints/SP03/Check.lean",
+          "associations": [
+            "M4.3",
+            "M3.1",
+            "M5.2",
+            "M6.3",
+            "M6.7",
+            "EH01",
+            "E01.09"
+          ]
+        },
+        {
+          "id": "SP04",
+          "declaration": "AttackOnStokes.criticalHeat_normSq_split",
+          "module": "Spine.M01.CriticalStokes",
+          "source_path": "Spine/M01/CriticalStokes.lean",
+          "source_line": 54,
+          "selector_module": "SpineChecks.SP04.Check",
+          "selector_path": "endpoints/SP04/Check.lean",
+          "associations": [
+            "M4.5",
+            "M5.3",
+            "M6.1",
+            "E01.08b"
+          ]
+        },
+        {
+          "id": "SP05",
+          "declaration": "AttackOnStokes.criticalHeat_zeroTrace_split",
+          "module": "Spine.M01.CriticalStokes",
+          "source_path": "Spine/M01/CriticalStokes.lean",
+          "source_line": 42,
+          "selector_module": "SpineChecks.SP05.Check",
+          "selector_path": "endpoints/SP05/Check.lean",
+          "associations": [
+            "E01.08a"
+          ]
+        },
+        {
+          "id": "SP06",
+          "declaration": "AttackOnStokes.criticalAdmission_ballMajorant",
+          "module": "Spine.M02.CriticalAdmission",
+          "source_path": "Spine/M02/CriticalAdmission.lean",
+          "source_line": 40,
+          "selector_module": "SpineChecks.SP06.Check",
+          "selector_path": "endpoints/SP06/Check.lean",
+          "associations": [
+            "E02.06b"
+          ]
+        },
+        {
+          "id": "SP07",
+          "declaration": "AttackOnStokes.criticalAdmission_lipschitzMajorant",
+          "module": "Spine.M02.CriticalAdmission",
+          "source_path": "Spine/M02/CriticalAdmission.lean",
+          "source_line": 49,
+          "selector_module": "SpineChecks.SP07.Check",
+          "selector_path": "endpoints/SP07/Check.lean",
+          "associations": [
+            "E02.06c"
+          ]
+        },
+        {
+          "id": "SP08",
+          "declaration": "AttackOnStokes.criticalAdmission_of_momentBound",
+          "module": "Spine.M02.CriticalAdmission",
+          "source_path": "Spine/M02/CriticalAdmission.lean",
+          "source_line": 21,
+          "selector_module": "SpineChecks.SP08.Check",
+          "selector_path": "endpoints/SP08/Check.lean",
+          "associations": [
+            "E02.06a"
+          ]
+        },
+        {
+          "id": "SP09",
+          "declaration": "AttackOnStokes.criticalResponse_fixedPoint",
+          "module": "Spine.M02.CriticalFixedPoint",
+          "source_path": "Spine/M02/CriticalFixedPoint.lean",
+          "source_line": 15,
+          "selector_module": "SpineChecks.SP09.Check",
+          "selector_path": "endpoints/SP09/Check.lean",
+          "associations": [
+            "M4.3",
+            "M6.3",
+            "M6.7",
+            "DU01",
+            "E02.08"
+          ]
+        },
+        {
+          "id": "SP10",
+          "declaration": "AttackOnStokes.criticalResponse_targetHit",
+          "module": "Spine.M02.CriticalFixedPoint",
+          "source_path": "Spine/M02/CriticalFixedPoint.lean",
+          "source_line": 93,
+          "selector_module": "SpineChecks.SP10.Check",
+          "selector_path": "endpoints/SP10/Check.lean",
+          "associations": [
+            "E02.09"
+          ]
+        },
+        {
+          "id": "SP11",
+          "declaration": "AttackOnStokes.heatBudget_error_inside",
+          "module": "Spine.M02.HeatBudgetAdmission",
+          "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+          "source_line": 53,
+          "selector_module": "SpineChecks.SP11.Check",
+          "selector_path": "endpoints/SP11/Check.lean",
+          "associations": [
+            "M10.6",
+            "E02.07e"
+          ]
+        },
+        {
+          "id": "SP12",
+          "declaration": "AttackOnStokes.heatBudget_forwardInvariant",
+          "module": "Spine.M02.HeatBudgetAdmission",
+          "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+          "source_line": 27,
+          "selector_module": "SpineChecks.SP12.Check",
+          "selector_path": "endpoints/SP12/Check.lean",
+          "associations": [
+            "M10.6",
+            "E02.07c"
+          ]
+        },
+        {
+          "id": "SP13",
+          "declaration": "AttackOnStokes.heatBudget_frontier_enters_strict",
+          "module": "Spine.M02.HeatBudgetAdmission",
+          "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+          "source_line": 40,
+          "selector_module": "SpineChecks.SP13.Check",
+          "selector_path": "endpoints/SP13/Check.lean",
+          "associations": [
+            "E02.07d"
+          ]
+        },
+        {
+          "id": "SP14",
+          "declaration": "AttackOnStokes.heatBudget_strict_iff",
+          "module": "Spine.M02.HeatBudgetAdmission",
+          "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+          "source_line": 21,
+          "selector_module": "SpineChecks.SP14.Check",
+          "selector_path": "endpoints/SP14/Check.lean",
+          "associations": [
+            "E02.07b"
+          ]
+        },
+        {
+          "id": "SP15",
+          "declaration": "AttackOnStokes.heatBudget_unit_iff",
+          "module": "Spine.M02.HeatBudgetAdmission",
+          "source_path": "Spine/M02/HeatBudgetAdmission.lean",
+          "source_line": 16,
+          "selector_module": "SpineChecks.SP15.Check",
+          "selector_path": "endpoints/SP15/Check.lean",
+          "associations": [
+            "M10.6",
+            "M11.3",
+            "E02.07a"
+          ]
+        },
+        {
+          "id": "SP16",
+          "declaration": "AttackOnStokes.finitePacket_of_resolvent_tail",
+          "module": "Spine.M03.FinitePacket",
+          "source_path": "Spine/M03/FinitePacket.lean",
+          "source_line": 17,
+          "selector_module": "SpineChecks.SP16.Check",
+          "selector_path": "endpoints/SP16/Check.lean",
+          "associations": [
+            "E03.11"
+          ]
+        },
+        {
+          "id": "SP17",
+          "declaration": "AttackOnStokes.normalEquation_halfBound",
+          "module": "Spine.M04.DualGP",
+          "source_path": "Spine/M04/DualGP.lean",
+          "source_line": 34,
+          "selector_module": "SpineChecks.SP17.Check",
+          "selector_path": "endpoints/SP17/Check.lean",
+          "associations": [
+            "E06.01a"
+          ]
+        },
+        {
+          "id": "SP18",
+          "declaration": "AttackOnStokes.normalEquation_mass",
+          "module": "Spine.M04.DualGP",
+          "source_path": "Spine/M04/DualGP.lean",
+          "source_line": 26,
+          "selector_module": "SpineChecks.SP18.Check",
+          "selector_path": "endpoints/SP18/Check.lean",
+          "associations": [
+            "E06.02a"
+          ]
+        },
+        {
+          "id": "SP19",
+          "declaration": "AttackOnStokes.packetScore_completion",
+          "module": "Spine.M04.DualGP",
+          "source_path": "Spine/M04/DualGP.lean",
+          "source_line": 52,
+          "selector_module": "SpineChecks.SP19.Check",
+          "selector_path": "endpoints/SP19/Check.lean",
+          "associations": [
+            "E04.07a"
+          ]
+        },
+        {
+          "id": "SP20",
+          "declaration": "AttackOnStokes.packetScore_le_normalMass",
+          "module": "Spine.M04.DualGP",
+          "source_path": "Spine/M04/DualGP.lean",
+          "source_line": 79,
+          "selector_module": "SpineChecks.SP20.Check",
+          "selector_path": "endpoints/SP20/Check.lean",
+          "associations": [
+            "E04.07b"
+          ]
+        },
+        {
+          "id": "SP21",
+          "declaration": "AttackOnStokes.packetScore_optimum",
+          "module": "Spine.M04.DualGP",
+          "source_path": "Spine/M04/DualGP.lean",
+          "source_line": 86,
+          "selector_module": "SpineChecks.SP21.Check",
+          "selector_path": "endpoints/SP21/Check.lean",
+          "associations": [
+            "E04.07c"
+          ]
+        },
+        {
+          "id": "SP22",
+          "declaration": "AttackOnStokes.finiteGram_of_spectralTail",
+          "module": "Spine.M05.SpectralProvider",
+          "source_path": "Spine/M05/SpectralProvider.lean",
+          "source_line": 67,
+          "selector_module": "SpineChecks.SP22.Check",
+          "selector_path": "endpoints/SP22/Check.lean",
+          "associations": [
+            "E05.06a"
+          ]
+        },
+        {
+          "id": "SP23",
+          "declaration": "AttackOnStokes.finiteSpectralMass_floor",
+          "module": "Spine.M05.SpectralProvider",
+          "source_path": "Spine/M05/SpectralProvider.lean",
+          "source_line": 28,
+          "selector_module": "SpineChecks.SP23.Check",
+          "selector_path": "endpoints/SP23/Check.lean",
+          "associations": [
+            "E05.04a"
+          ]
+        },
+        {
+          "id": "SP24",
+          "declaration": "AttackOnStokes.finiteGramCoercivity_targetHit",
+          "module": "Spine.M06.NormalFlow",
+          "source_path": "Spine/M06/NormalFlow.lean",
+          "source_line": 71,
+          "selector_module": "SpineChecks.SP24.Check",
+          "selector_path": "endpoints/SP24/Check.lean",
+          "associations": [
+            "E06.05a"
+          ]
+        },
+        {
+          "id": "SP25",
+          "declaration": "AttackOnStokes.normalFlow_pointwise",
+          "module": "Spine.M06.NormalFlow",
+          "source_path": "Spine/M06/NormalFlow.lean",
+          "source_line": 17,
+          "selector_module": "SpineChecks.SP25.Check",
+          "selector_path": "endpoints/SP25/Check.lean",
+          "associations": [
+            "EH02",
+            "E06.02b"
+          ]
+        },
+        {
+          "id": "SP26",
+          "declaration": "AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+          "module": "Spine.M06.ScalarDecay",
+          "source_path": "Spine/M06/ScalarDecay.lean",
+          "source_line": 183,
+          "selector_module": "SpineChecks.SP26.Check",
+          "selector_path": "endpoints/SP26/Check.lean",
+          "associations": [
+            "M4.1"
+          ]
+        },
+        {
+          "id": "SP27",
+          "declaration": "AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+          "module": "Spine.M06.ScalarDecay",
+          "source_path": "Spine/M06/ScalarDecay.lean",
+          "source_line": 295,
+          "selector_module": "SpineChecks.SP27.Check",
+          "selector_path": "endpoints/SP27/Check.lean",
+          "associations": [
+            "M4.1"
+          ]
+        },
+        {
+          "id": "SP28",
+          "declaration": "AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+          "module": "Spine.M06.ScalarDecay",
+          "source_path": "Spine/M06/ScalarDecay.lean",
+          "source_line": 234,
+          "selector_module": "SpineChecks.SP28.Check",
+          "selector_path": "endpoints/SP28/Check.lean",
+          "associations": [
+            "M4.1"
+          ]
+        },
+        {
+          "id": "SP29",
+          "declaration": "AttackOnStokes.exponentialSpeed_tail",
+          "module": "Spine.M06.ScalarDecay",
+          "source_path": "Spine/M06/ScalarDecay.lean",
+          "source_line": 57,
+          "selector_module": "SpineChecks.SP29.Check",
+          "selector_path": "endpoints/SP29/Check.lean",
+          "associations": [
+            "E06.07a"
+          ]
+        },
+        {
+          "id": "SP30",
+          "declaration": "AttackOnStokes.gghStokesMode_energy",
+          "module": "Spine.M06.ScalarDecay",
+          "source_path": "Spine/M06/ScalarDecay.lean",
+          "source_line": 151,
+          "selector_module": "SpineChecks.SP30.Check",
+          "selector_path": "endpoints/SP30/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP31",
+          "declaration": "AttackOnStokes.gghStokesMode_square",
+          "module": "Spine.M06.ScalarDecay",
+          "source_path": "Spine/M06/ScalarDecay.lean",
+          "source_line": 144,
+          "selector_module": "SpineChecks.SP31.Check",
+          "selector_path": "endpoints/SP31/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP32",
+          "declaration": "AttackOnStokes.scalarDecay_of_deriv_le",
+          "module": "Spine.M06.ScalarDecay",
+          "source_path": "Spine/M06/ScalarDecay.lean",
+          "source_line": 17,
+          "selector_module": "SpineChecks.SP32.Check",
+          "selector_path": "endpoints/SP32/Check.lean",
+          "associations": [
+            "M10.3",
+            "E06.04a"
+          ]
+        },
+        {
+          "id": "SP33",
+          "declaration": "AttackOnStokes.targetHit_of_exponentialBounds",
+          "module": "Spine.M06.ScalarDecay",
+          "source_path": "Spine/M06/ScalarDecay.lean",
+          "source_line": 91,
+          "selector_module": "SpineChecks.SP33.Check",
+          "selector_path": "endpoints/SP33/Check.lean",
+          "associations": [
+            "E06.07b"
+          ]
+        },
+        {
+          "id": "SP34",
+          "declaration": "AttackOnStokes.allDatumConditionalClosures_imply_GGHAt",
+          "module": "Spine.M07.Closure",
+          "source_path": "Spine/M07/Closure.lean",
+          "source_line": 22,
+          "selector_module": "SpineChecks.SP34.Check",
+          "selector_path": "endpoints/SP34/Check.lean",
+          "associations": [
+            "E07.06a"
+          ]
+        },
+        {
+          "id": "SP35",
+          "declaration": "AttackOnStokes.candidateOne_finiteHorizonRegularity",
+          "module": "Spine.M07.Closure",
+          "source_path": "Spine/M07/Closure.lean",
+          "source_line": 14,
+          "selector_module": "SpineChecks.SP35.Check",
+          "selector_path": "endpoints/SP35/Check.lean",
+          "associations": [
+            "E07.05"
+          ]
+        },
+        {
+          "id": "SP36",
+          "declaration": "AttackOnStokes.allContextsConditionalPackage_imply_GGH",
+          "module": "Spine.M07.ConditionalPackage",
+          "source_path": "Spine/M07/ConditionalPackage.lean",
+          "source_line": 89,
+          "selector_module": "SpineChecks.SP36.Check",
+          "selector_path": "endpoints/SP36/Check.lean",
+          "associations": [
+            "E07.06b"
+          ]
+        },
+        {
+          "id": "SP37",
+          "declaration": "AttackOnStokes.conditionalPackage_GGHAt",
+          "module": "Spine.M07.ConditionalPackage",
+          "source_path": "Spine/M07/ConditionalPackage.lean",
+          "source_line": 63,
+          "selector_module": "SpineChecks.SP37.Check",
+          "selector_path": "endpoints/SP37/Check.lean",
+          "associations": [
+            "E07.07b"
+          ]
+        },
+        {
+          "id": "SP38",
+          "declaration": "AttackOnStokes.heatBudgetReadout_targetHit",
+          "module": "Spine.M07.ConditionalPackage",
+          "source_path": "Spine/M07/ConditionalPackage.lean",
+          "source_line": 38,
+          "selector_module": "SpineChecks.SP38.Check",
+          "selector_path": "endpoints/SP38/Check.lean",
+          "associations": [
+            "E07.07a"
+          ]
+        },
+        {
+          "id": "SP39",
+          "declaration": "AttackOnStokes.GGHGraphRegular",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 50,
+          "selector_module": "SpineChecks.SP39.Check",
+          "selector_path": "endpoints/SP39/Check.lean",
+          "associations": [
+            "M6.3",
+            "M6.4",
+            "M6.7"
+          ]
+        },
+        {
+          "id": "SP40",
+          "declaration": "AttackOnStokes.GGHOrthogonalCausalCuts",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 672,
+          "selector_module": "SpineChecks.SP40.Check",
+          "selector_path": "endpoints/SP40/Check.lean",
+          "associations": [
+            "M4.2"
+          ]
+        },
+        {
+          "id": "SP41",
+          "declaration": "AttackOnStokes.GGHReadoutSetoid",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 200,
+          "selector_module": "SpineChecks.SP41.Check",
+          "selector_path": "endpoints/SP41/Check.lean",
+          "associations": [
+            "M2.1"
+          ]
+        },
+        {
+          "id": "SP42",
+          "declaration": "AttackOnStokes.GGHSmoothReferenceDense",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 364,
+          "selector_module": "SpineChecks.SP42.Check",
+          "selector_path": "endpoints/SP42/Check.lean",
+          "associations": [
+            "M4.5",
+            "M6.1"
+          ]
+        },
+        {
+          "id": "SP43",
+          "declaration": "AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 811,
+          "selector_module": "SpineChecks.SP43.Check",
+          "selector_path": "endpoints/SP43/Check.lean",
+          "associations": [
+            "M4.2"
+          ]
+        },
+        {
+          "id": "SP44",
+          "declaration": "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 548,
+          "selector_module": "SpineChecks.SP44.Check",
+          "selector_path": "endpoints/SP44/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP45",
+          "declaration": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 625,
+          "selector_module": "SpineChecks.SP45.Check",
+          "selector_path": "endpoints/SP45/Check.lean",
+          "associations": [
+            "M4.2",
+            "M4.3"
+          ]
+        },
+        {
+          "id": "SP46",
+          "declaration": "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 866,
+          "selector_module": "SpineChecks.SP46.Check",
+          "selector_path": "endpoints/SP46/Check.lean",
+          "associations": [
+            "M5.2",
+            "M5.3",
+            "M6.2",
+            "EH01"
+          ]
+        },
+        {
+          "id": "SP47",
+          "declaration": "AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 372,
+          "selector_module": "SpineChecks.SP47.Check",
+          "selector_path": "endpoints/SP47/Check.lean",
+          "associations": [
+            "CH01"
+          ]
+        },
+        {
+          "id": "SP48",
+          "declaration": "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 304,
+          "selector_module": "SpineChecks.SP48.Check",
+          "selector_path": "endpoints/SP48/Check.lean",
+          "associations": [
+            "EH05"
+          ]
+        },
+        {
+          "id": "SP49",
+          "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 87,
+          "selector_module": "SpineChecks.SP49.Check",
+          "selector_path": "endpoints/SP49/Check.lean",
+          "associations": [
+            "M1.1",
+            "CH01",
+            "R02a"
+          ]
+        },
+        {
+          "id": "SP50",
+          "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 210,
+          "selector_module": "SpineChecks.SP50.Check",
+          "selector_path": "endpoints/SP50/Check.lean",
+          "associations": [
+            "M1.2",
+            "M2.1",
+            "M2.2",
+            "M2.3",
+            "R03"
+          ]
+        },
+        {
+          "id": "SP51",
+          "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 73,
+          "selector_module": "SpineChecks.SP51.Check",
+          "selector_path": "endpoints/SP51/Check.lean",
+          "associations": [
+            "M3.1",
+            "M1.1",
+            "R01"
+          ]
+        },
+        {
+          "id": "SP52",
+          "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 149,
+          "selector_module": "SpineChecks.SP52.Check",
+          "selector_path": "endpoints/SP52/Check.lean",
+          "associations": [
+            "R02"
+          ]
+        },
+        {
+          "id": "SP53",
+          "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 642,
+          "selector_module": "SpineChecks.SP53.Check",
+          "selector_path": "endpoints/SP53/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP54",
+          "declaration": "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 419,
+          "selector_module": "SpineChecks.SP54.Check",
+          "selector_path": "endpoints/SP54/Check.lean",
+          "associations": [
+            "M1.1"
+          ]
+        },
+        {
+          "id": "SP55",
+          "declaration": "AttackOnStokes.gghCellGain_nonneg",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 504,
+          "selector_module": "SpineChecks.SP55.Check",
+          "selector_path": "endpoints/SP55/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP56",
+          "declaration": "AttackOnStokes.gghCellSeries_bound",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 512,
+          "selector_module": "SpineChecks.SP56.Check",
+          "selector_path": "endpoints/SP56/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP57",
+          "declaration": "AttackOnStokes.gghCellSeries_commute",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 449,
+          "selector_module": "SpineChecks.SP57.Check",
+          "selector_path": "endpoints/SP57/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP58",
+          "declaration": "AttackOnStokes.gghCellSeries_left",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 459,
+          "selector_module": "SpineChecks.SP58.Check",
+          "selector_path": "endpoints/SP58/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP59",
+          "declaration": "AttackOnStokes.gghCellSeries_right",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 469,
+          "selector_module": "SpineChecks.SP59.Check",
+          "selector_path": "endpoints/SP59/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP60",
+          "declaration": "AttackOnStokes.gghCutBlock_of_earlier",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 704,
+          "selector_module": "SpineChecks.SP60.Check",
+          "selector_path": "endpoints/SP60/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP61",
+          "declaration": "AttackOnStokes.gghCutBlock_of_later",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 687,
+          "selector_module": "SpineChecks.SP61.Check",
+          "selector_path": "endpoints/SP61/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP62",
+          "declaration": "AttackOnStokes.gghCutDiagonal_energy_bound",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 771,
+          "selector_module": "SpineChecks.SP62.Check",
+          "selector_path": "endpoints/SP62/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP63",
+          "declaration": "AttackOnStokes.gghCutDiagonal_restrict",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 722,
+          "selector_module": "SpineChecks.SP63.Check",
+          "selector_path": "endpoints/SP63/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP64",
+          "declaration": "AttackOnStokes.gghFiniteCausalNilpotent",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 477,
+          "selector_module": "SpineChecks.SP64.Check",
+          "selector_path": "endpoints/SP64/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP65",
+          "declaration": "AttackOnStokes.gghLinearized",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 29,
+          "selector_module": "SpineChecks.SP65.Check",
+          "selector_path": "endpoints/SP65/Check.lean",
+          "associations": [
+            "M6.2"
+          ]
+        },
+        {
+          "id": "SP66",
+          "declaration": "AttackOnStokes.gghQuotientReadout",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 204,
+          "selector_module": "SpineChecks.SP66.Check",
+          "selector_path": "endpoints/SP66/Check.lean",
+          "associations": [
+            "M2.1"
+          ]
+        },
+        {
+          "id": "SP67",
+          "declaration": "AttackOnStokes.gghRegularReadout_surjective",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 189,
+          "selector_module": "SpineChecks.SP67.Check",
+          "selector_path": "endpoints/SP67/Check.lean",
+          "associations": [
+            "R02b"
+          ]
+        },
+        {
+          "id": "SP68",
+          "declaration": "AttackOnStokes.gghSmallOperatorInverse",
+          "module": "Spine.M07.RegularRepresentation",
+          "source_path": "Spine/M07/RegularRepresentation.lean",
+          "source_line": 230,
+          "selector_module": "SpineChecks.SP68.Check",
+          "selector_path": "endpoints/SP68/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP69",
+          "declaration": "AttackOnStokes.GGHRegularRetraction",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 18,
+          "selector_module": "SpineChecks.SP69.Check",
+          "selector_path": "endpoints/SP69/Check.lean",
+          "associations": [
+            "M2.2"
+          ]
+        },
+        {
+          "id": "SP70",
+          "declaration": "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 51,
+          "selector_module": "SpineChecks.SP70.Check",
+          "selector_path": "endpoints/SP70/Check.lean",
+          "associations": [
+            "M2.3",
+            "DU02",
+            "EH05",
+            "R10a"
+          ]
+        },
+        {
+          "id": "SP71",
+          "declaration": "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 94,
+          "selector_module": "SpineChecks.SP71.Check",
+          "selector_path": "endpoints/SP71/Check.lean",
+          "associations": [
+            "DU02",
+            "R13"
+          ]
+        },
+        {
+          "id": "SP72",
+          "declaration": "AttackOnStokes.GGH_REGULAR_RETRACTION",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 24,
+          "selector_module": "SpineChecks.SP72.Check",
+          "selector_path": "endpoints/SP72/Check.lean",
+          "associations": [
+            "M1.2",
+            "R08a"
+          ]
+        },
+        {
+          "id": "SP73",
+          "declaration": "AttackOnStokes.GGH_REGULAR_RETRACTION_CLOSED",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 117,
+          "selector_module": "SpineChecks.SP73.Check",
+          "selector_path": "endpoints/SP73/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP74",
+          "declaration": "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 41,
+          "selector_module": "SpineChecks.SP74.Check",
+          "selector_path": "endpoints/SP74/Check.lean",
+          "associations": [
+            "M2.2",
+            "R08c"
+          ]
+        },
+        {
+          "id": "SP75",
+          "declaration": "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 35,
+          "selector_module": "SpineChecks.SP75.Check",
+          "selector_path": "endpoints/SP75/Check.lean",
+          "associations": [
+            "M1.2",
+            "R08b"
+          ]
+        },
+        {
+          "id": "SP76",
+          "declaration": "AttackOnStokes.GGH_RETRACTION_COLLISION",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 74,
+          "selector_module": "SpineChecks.SP76.Check",
+          "selector_path": "endpoints/SP76/Check.lean",
+          "associations": [
+            "M2.3",
+            "DU02",
+            "R11"
+          ]
+        },
+        {
+          "id": "SP77",
+          "declaration": "AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 131,
+          "selector_module": "SpineChecks.SP77.Check",
+          "selector_path": "endpoints/SP77/Check.lean",
+          "associations": [
+            ""
+          ]
+        },
+        {
+          "id": "SP78",
+          "declaration": "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 64,
+          "selector_module": "SpineChecks.SP78.Check",
+          "selector_path": "endpoints/SP78/Check.lean",
+          "associations": [
+            "R10b"
+          ]
+        },
+        {
+          "id": "SP79",
+          "declaration": "AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT",
+          "module": "Spine.M09.RegularRetraction",
+          "source_path": "Spine/M09/RegularRetraction.lean",
+          "source_line": 84,
+          "selector_module": "SpineChecks.SP79.Check",
+          "selector_path": "endpoints/SP79/Check.lean",
+          "associations": [
+            "R12"
+          ]
+        }
+      ]
+    }
+  }
+}

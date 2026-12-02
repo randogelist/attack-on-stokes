@@ -1,0 +1,2938 @@
+{
+  "schema": "PINNED_PROJECT_ROOT_IMPORT_GRAPH_V1",
+  "repository": "randogelist/Methlib",
+  "revision": "f70d495e952c952ccc87a390194dd1621643a233",
+  "consumer_input_commit": "da24b9aaf776b65efd68286a02697b7b6e2fb09d",
+  "classification": "STATIC_PROJECT_IMPORT_CLOSURE",
+  "roots": {
+    "QuasiFeffermanB.Endpoints.Root": 256
+  },
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "lean_repository": "leanprover/lean4",
+    "lean_revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+    "mathlib_repository": "leanprover-community/mathlib4",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "lean_options": {},
+    "basis": "Quasi-Fefferman-B depends on the sibling Singular-Axiomatic-closure project. Its full lock agrees with the native lock for every package entry. Both source trees use their project defaults.",
+    "configuration": [
+      {
+        "upstream_path": "Quasi-Fefferman-B/lakefile.lean",
+        "upstream_blob": "e3da51ac008ca6ff2515e8da30b5836260ebf855"
+      },
+      {
+        "upstream_path": "Quasi-Fefferman-B/lean-toolchain",
+        "upstream_blob": "025e59548e48cf71f2744154e2890beefe30a258"
+      },
+      {
+        "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/lakefile.toml",
+        "upstream_blob": "c1bdfa5969bdad82a3c1053ee6376b4c442347a4"
+      },
+      {
+        "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/lake-manifest.json",
+        "upstream_blob": "5f6664136213061c7fba9bcbaddff77f8039629f"
+      },
+      {
+        "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/lean-toolchain",
+        "upstream_blob": "025e59548e48cf71f2744154e2890beefe30a258"
+      }
+    ]
+  },
+  "summary": {
+    "new_direct_copies": 0,
+    "existing_direct_copies": 256,
+    "new_lean_verifications": 0
+  },
+  "nodes": {
+    "QuasiFeffermanB.CaloricAdmission": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricAdmission.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricAdmission.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSerrinUniqueness"
+      ],
+      "upstream_blob": "318aa0ced774b3744ea2876669b54b7dec0bb441",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricBarrier": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricBarrier.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricBarrier.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "383fdbd01a0a663ffda6ead4d810beb7dfc284b8",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricBootstrap": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricBootstrap.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricBootstrap.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricFiniteNorm",
+        "QuasiFeffermanB.CaloricBarrier"
+      ],
+      "upstream_blob": "ef08ecdfc5027cfd3a473671e5d87c13174b6cd4",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricCompactness": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricCompactness.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricCompactness.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricH2",
+        "SingularClosure.CriticalTraceClosure",
+        "SingularClosure.CriticalUniformBounds"
+      ],
+      "upstream_blob": "7e8842d1a4755fd8d6874c2decad9eed7735a690",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricConstants": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricConstants.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricConstants.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricBarrier"
+      ],
+      "upstream_blob": "19cbbc0cc76ce2520777d661167822fcf888b66e",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricConvolution": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricConvolution.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricConvolution.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "4255210201d84d9241e9e2562ae349c5c65aa4e8",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricEnstrophy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricEnstrophy.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricEnstrophy.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeSeed",
+        "SingularClosure.HighOrderEstimate"
+      ],
+      "upstream_blob": "6e520d419aab4629a9c4c939d7279b9060c7229f",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricFiniteNorm": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricFiniteNorm.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricFiniteNorm.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricConvolution",
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.HighOrderProduct"
+      ],
+      "upstream_blob": "5a70911fd63126c1f35c5f116826640e236f9623",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricFlowControl": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricFlowControl.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricFlowControl.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricCompactness",
+        "QuasiFeffermanB.CaloricAdmission",
+        "SingularClosure.CriticalSerrinTime",
+        "SingularClosure.CriticalCubeL2"
+      ],
+      "upstream_blob": "0c22921d933624faf547f6e30d711658a1d5d118",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricFourierBridge": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricFourierBridge.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricFourierBridge.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricMultiplier",
+        "SingularClosure.FourierSobolevOperators",
+        "SingularClosure.GalerkinEnergy",
+        "SingularClosure.CriticalSpaces"
+      ],
+      "upstream_blob": "32577fadccb7f9c7386e4924a50cfee63807acab",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricFourierEstimate": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricFourierEstimate.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricFourierEstimate.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricFrequencyGeometry"
+      ],
+      "upstream_blob": "3c3460b9cb2634653cff328ae24aac027dc22eaf",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricFrequencyGeometry": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricFrequencyGeometry.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricFrequencyGeometry.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricFourierBridge"
+      ],
+      "upstream_blob": "09aba1cd1e04bc7c012156c4f6cb6e1102d1eba9",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricGalerkinBudget": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricGalerkinBudget.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricGalerkinBudget.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricMultiplier",
+        "QuasiFeffermanB.CaloricConvolution",
+        "SingularClosure.StrongAccumulation"
+      ],
+      "upstream_blob": "5b5a0706decd5b04d5dbaf2bcf8ad8f2c0d437bc",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricGalerkinMajorant": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricGalerkinMajorant.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricGalerkinMajorant.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricGalerkinBudget",
+        "QuasiFeffermanB.CaloricBootstrap",
+        "QuasiFeffermanB.CaloricKernel",
+        "QuasiFeffermanB.CaloricConstants",
+        "QuasiFeffermanB.CaloricPhysicalControl"
+      ],
+      "upstream_blob": "4a1572558a82dc9566d497aa301097603513bbef",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricH1Regularity": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricH1Regularity.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricH1Regularity.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricFlowControl"
+      ],
+      "upstream_blob": "70b0ca3faaa4483771a38b53651df9859908b307",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricH2": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricH2.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricH2.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricPhysicalControl",
+        "QuasiFeffermanB.CaloricSmoothing"
+      ],
+      "upstream_blob": "7a6093d88d57275077df5c535c38a5d1e5c73c63",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricKernel": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricKernel.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricKernel.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "2652e6c07dd169283f9a0b5fae1efd794ddfa259",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricMultiplier": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricMultiplier.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricMultiplier.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "acb4039e80e019e7ec532b61e7c2ad54659a3a44",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricNumericalAdmission": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricNumericalAdmission.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricNumericalAdmission.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricGalerkinMajorant",
+        "QuasiFeffermanB.CaloricFourierEstimate",
+        "QuasiFeffermanB.FiniteCaloricSchur",
+        "QuasiFeffermanB.ExactAdmission"
+      ],
+      "upstream_blob": "793d2a630713592d15d2b19aa950929dc8c881f1",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricPhysicalControl": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricPhysicalControl.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricPhysicalControl.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricMultiplier",
+        "QuasiFeffermanB.CaloricEnstrophy",
+        "SingularClosure.CriticalCubeL2",
+        "SingularClosure.EnstrophyAbsorption"
+      ],
+      "upstream_blob": "8778f40a4df7088e910cb46850369fd2014ad416",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CaloricSmoothing": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CaloricSmoothing.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CaloricSmoothing.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeHighOrder",
+        "SingularClosure.CriticalPositiveLimit"
+      ],
+      "upstream_blob": "ab23ebef05bcaa541826635e4915200a1e8518bf",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.CriticalTimeBudget": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/CriticalTimeBudget.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/CriticalTimeBudget.lean",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.Tactic",
+        "QuasiFeffermanB.FourierEnergy",
+        "QuasiFeffermanB.LHEnergy"
+      ],
+      "upstream_blob": "1d02c36c3f5743087687f50546c6e5829b26272e",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Cutoff": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Cutoff.lean",
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ],
+      "upstream_blob": "1bf67974a8766b9482e9f97a2439ce8378f618a4",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Endpoints.CaloricBudget": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/CaloricBudget.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/CaloricBudget.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricNumericalAdmission"
+      ],
+      "upstream_blob": "37e0c59871d3a9ec1e6afd6f793ad288a93b58e8",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Endpoints.FiniteTimeTest": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/FiniteTimeTest.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/FiniteTimeTest.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyFiniteWeakPairing",
+        "QuasiFeffermanB.SpatialAdmission",
+        "SingularClosure.CriticalGalerkin",
+        "SingularClosure.SmoothFourierLaplacian"
+      ],
+      "upstream_blob": "0db1b18b30f07c97a51ed3b1db1d22a64821a3a4",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Endpoints.InitialCoefficients": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/InitialCoefficients.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/InitialCoefficients.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyDatumApproximation",
+        "SingularClosure.SobolevLimitInitial"
+      ],
+      "upstream_blob": "81931e3cc6df7f4e5a8c83430169e567a4a82c21",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Endpoints.LerayHopfExistence": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/LerayHopfExistence.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/LerayHopfExistence.lean",
+      "imports": [
+        "QuasiFeffermanB.Endpoints.InitialCoefficients",
+        "QuasiFeffermanB.Endpoints.PhysicalMomentum",
+        "QuasiFeffermanB.Endpoints.LimitEnergy",
+        "QuasiFeffermanB.EnergyPhysicalContinuity",
+        "QuasiFeffermanB.EnergyPhysicalTrace",
+        "Mathlib.MeasureTheory.Measure.Restrict"
+      ],
+      "upstream_blob": "c7d23b2bafc8ee8b78b648565806b6c6797c0722",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Endpoints.LimitEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/LimitEnergy.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/LimitEnergy.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalLimit",
+        "QuasiFeffermanB.EnergyLimitEnergy",
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+        "Mathlib.MeasureTheory.Measure.Restrict"
+      ],
+      "upstream_blob": "2ffa967a0957c5bb64573187ca0381efa688ee47",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Endpoints.PhysicalMomentum": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/PhysicalMomentum.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/PhysicalMomentum.lean",
+      "imports": [
+        "QuasiFeffermanB.Endpoints.WeakH0Limit",
+        "QuasiFeffermanB.Endpoints.FiniteTimeTest",
+        "QuasiFeffermanB.Endpoints.TestProjection",
+        "QuasiFeffermanB.EnergyGlobalLimit",
+        "QuasiFeffermanB.EnergyTransportContinuity",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ],
+      "upstream_blob": "4701b7af36403dc9de3e0a70d2ce280120b83ebf",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Endpoints.Root": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+      "imports": [
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "QuasiFeffermanB.Endpoints.CaloricBudget",
+        "QuasiFeffermanB.TailChain"
+      ],
+      "upstream_blob": "8bf4efb677134ecf1fad0e8b23b55ea0df1ed4e2",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Endpoints.TestProjection": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/TestProjection.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/TestProjection.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyTestDecay",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.SobolevSmoothRealization",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries",
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic"
+      ],
+      "upstream_blob": "c7bda4c3d3cf1e81110990affff34035cf79c926",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Endpoints.WeakH0Limit": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/WeakH0Limit.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/WeakH0Limit.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyWeakContinuity",
+        "QuasiFeffermanB.EnergyPhysicalContinuity",
+        "QuasiFeffermanB.EnergyGalerkinCompactness",
+        "SingularClosure.CriticalLimitUniform",
+        "SingularClosure.CriticalWeakGradient"
+      ],
+      "upstream_blob": "3e05677701518a5aa72740c6f424d8c52af8c058",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyDatumApproximation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyDatumApproximation.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyDatumApproximation.lean",
+      "imports": [
+        "QuasiFeffermanB.SpatialAdmission",
+        "QuasiFeffermanB.PhysicalFourierL2",
+        "QuasiFeffermanB.EnergyLimitCompatibility",
+        "SingularClosure.CriticalInitialEnergy"
+      ],
+      "upstream_blob": "8d90b3c8eb8285106922242e9e581d786bb11af6",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyFiniteWeakPairing": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyFiniteWeakPairing.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyFiniteWeakPairing.lean",
+      "imports": [
+        "SingularClosure.CriticalClassicalWeakMomentum",
+        "SingularClosure.GalerkinTimeDerivative"
+      ],
+      "upstream_blob": "d83c02045b178883d843f40715a3145b902a5034",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyGalerkinCompactness": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyGalerkinCompactness.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyGalerkinCompactness.lean",
+      "imports": [
+        "SingularClosure.CriticalLimit",
+        "SingularClosure.FourierLimitEquation",
+        "SingularClosure.FourierSobolevOperators"
+      ],
+      "upstream_blob": "41b8b45fc56722942af99d899aa7d0e336a629d8",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyGlobalCoefficient": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyGlobalCoefficient.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyGlobalCoefficient.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGalerkinCompactness",
+        "SingularClosure.CountableCompactExtraction"
+      ],
+      "upstream_blob": "ad4d29df4d462fafcea549320dfd1e62ff6e4ce1",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyGlobalLimit": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyGlobalLimit.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyGlobalLimit.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalCoefficient",
+        "QuasiFeffermanB.EnergyLimitCompatibility",
+        "SingularClosure.CriticalLimitFatou",
+        "SingularClosure.CriticalUniformBounds"
+      ],
+      "upstream_blob": "b498338fcc1d68db56d1dda905cd1b9e5617b881",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyGlobalPhysical": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyGlobalPhysical.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyGlobalPhysical.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyH1Realization"
+      ],
+      "upstream_blob": "9f13203c8c04c05ab09dec7d6bda4be358ed0d25",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyH1Realization": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyH1Realization.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyH1Realization.lean",
+      "imports": [
+        "QuasiFeffermanB.PhysicalFourierL2",
+        "SingularClosure.CriticalSmoothParseval",
+        "SingularClosure.CriticalGradientEnergyBound"
+      ],
+      "upstream_blob": "29a6040d2197c324759f91d0106ba7195e77261c",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyLimitCompatibility": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyLimitCompatibility.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyLimitCompatibility.lean",
+      "imports": [
+        "QuasiFeffermanB.LHExistence",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure"
+      ],
+      "upstream_blob": "1caf4216d6d8f3d10faaf14a96c6d24138ad65a1",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyLimitEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyLimitEnergy.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyLimitEnergy.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalPhysical",
+        "SingularClosure.CriticalLimitFatou",
+        "SingularClosure.CriticalUniformBounds"
+      ],
+      "upstream_blob": "d3bc3203ca9279990e65b144d3b5faafed00d0f3",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyPeriodicRepresentative": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPeriodicRepresentative.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyPeriodicRepresentative.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalPhysical"
+      ],
+      "upstream_blob": "dd9e538376516ab0ab1e5e10c07172a4373cc336",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyPhysicalContinuity": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalContinuity.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalContinuity.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyWeakContinuity",
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "SingularClosure.CriticalWeakGradient",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint"
+      ],
+      "upstream_blob": "4c584fb67e308a379cbd0febd510913662d9bd52",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyPhysicalTrace": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "QuasiFeffermanB.EnergyWeakContinuity"
+      ],
+      "upstream_blob": "89d2f5ed419d9e8fb71ed14437b27e2b635f2631",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyTestDecay": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyTestDecay.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyTestDecay.lean",
+      "imports": [
+        "SingularClosure.CriticalClassicalWeakMomentum",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.HighOrderEstimate"
+      ],
+      "upstream_blob": "d754c05fa1378eb9596495631065e8644b259c39",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyTimeCompactness": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyTimeCompactness.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyTimeCompactness.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGalerkinCompactness",
+        "SingularClosure.CriticalLimitUniform",
+        "SingularClosure.SobolevTimeL2Compactness",
+        "SingularClosure.CriticalGalerkinTrajectory"
+      ],
+      "upstream_blob": "efacec008f6605607f9ab17e2d1aa8a96e2601c2",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyTransportContinuity": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyTransportContinuity.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyTransportContinuity.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "Mathlib.MeasureTheory.Function.Holder"
+      ],
+      "upstream_blob": "de6fcbc9885f3c35b6f0d41bceb3384163f3ad6a",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.EnergyWeakContinuity": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/EnergyWeakContinuity.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/EnergyWeakContinuity.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "Mathlib.Topology.UniformSpace.UniformConvergence",
+        "Mathlib.Analysis.InnerProductSpace.Basic"
+      ],
+      "upstream_blob": "642451fc1a79f59ad51272859414a858bdb09e11",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.ExactAdmission": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/ExactAdmission.lean",
+      "imports": [
+        "QuasiFeffermanB.RegularReference",
+        "QuasiFeffermanB.PhysicalH1Admission",
+        "QuasiFeffermanB.CaloricH1Regularity"
+      ],
+      "upstream_blob": "5f937a5b457b8cddef616a3b910d5a43fd2a79f3",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.FiniteCaloricSchur": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/FiniteCaloricSchur.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/FiniteCaloricSchur.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricKernel",
+        "QuasiFeffermanB.CaloricMultiplier",
+        "QuasiFeffermanB.ThetaSchur",
+        "QuasiFeffermanB.ThetaResolvent",
+        "SingularClosure.CriticalInitialEnergy"
+      ],
+      "upstream_blob": "2edacbcaee587cfca2a8cabe41cd5a24617eab53",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.FourierEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/FourierEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.CriticalLerayHopf",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ],
+      "upstream_blob": "9a7848c34b86757ddf0dd76e3fc8912121b61f07",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.GoodTime": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/GoodTime.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/GoodTime.lean",
+      "imports": [
+        "QuasiFeffermanB.CriticalTimeBudget"
+      ],
+      "upstream_blob": "628486116b7120e5e66cfcfcae08693b7516933b",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.LHEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/LHEnergy.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/LHEnergy.lean",
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ],
+      "upstream_blob": "032f2a56d9db268d6929999a80cbe7e731b888ef",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.LHExistence": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/LHExistence.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/LHExistence.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyTimeCompactness",
+        "QuasiFeffermanB.Semantics"
+      ],
+      "upstream_blob": "e0dbeb63038600156068887c79e68af2759f3005",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.LHRestart": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/LHRestart.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/LHRestart.lean",
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalWeakGradient",
+        "Mathlib.MeasureTheory.Measure.Restrict",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "QuasiFeffermanB.TimeTranslate"
+      ],
+      "upstream_blob": "6a378982ec50a92a7ea0208e0bc5fba69890e1a5",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.MeanPreservation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/MeanPreservation.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/MeanPreservation.lean",
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ],
+      "upstream_blob": "c24036ea0929b95f6a4dfe6624578232e05cba2d",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.PhysicalFourierL2": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/PhysicalFourierL2.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/PhysicalFourierL2.lean",
+      "imports": [
+        "QuasiFeffermanB.SpatialAdmission"
+      ],
+      "upstream_blob": "3028fe73774cfdf49738a14886dfb1e70531c1d0",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.PhysicalH1Admission": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/PhysicalH1Admission.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/PhysicalH1Admission.lean",
+      "imports": [
+        "QuasiFeffermanB.PhysicalFourierL2"
+      ],
+      "upstream_blob": "953e35a8f449c76c8a8e069c249fd845b9d8461b",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.RegularReference": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RegularReference.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/RegularReference.lean",
+      "imports": [
+        "QuasiFeffermanB.FourierEnergy",
+        "QuasiFeffermanB.Semantics",
+        "SingularClosure.CriticalSerrinUniqueness"
+      ],
+      "upstream_blob": "918fdf6ca8b7f8a1e7438b16042df6e162877ba4",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.RootAssembly": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootAssembly.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/RootAssembly.lean",
+      "imports": [
+        "QuasiFeffermanB.GoodTime",
+        "QuasiFeffermanB.MeanPreservation",
+        "QuasiFeffermanB.RegularReference",
+        "QuasiFeffermanB.CaloricAdmission",
+        "QuasiFeffermanB.SafeCutoff",
+        "QuasiFeffermanB.TailEnergy",
+        "QuasiFeffermanB.TailUniqueness"
+      ],
+      "upstream_blob": "d0eb352fedc3ac2e6acd288a34069cb9b9e08044",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.RootContract": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean",
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ],
+      "upstream_blob": "a5d49634bcb8466faaea307d62ff9a73056028ff",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.SafeCutoff": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/SafeCutoff.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/SafeCutoff.lean",
+      "imports": [
+        "QuasiFeffermanB.TailRegularity",
+        "QuasiFeffermanB.ZeroData"
+      ],
+      "upstream_blob": "3ff7382806924923e3e4ccf748ea2792b73fbc3d",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.Semantics": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalInitialPhysicalFourier"
+      ],
+      "upstream_blob": "166b85ab4a1f85273348ae599abfb219eae4381d",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.SpatialAdmission": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/SpatialAdmission.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/SpatialAdmission.lean",
+      "imports": [
+        "QuasiFeffermanB.FourierEnergy",
+        "QuasiFeffermanB.MeanPreservation",
+        "SingularClosure.CriticalRegularityContracts"
+      ],
+      "upstream_blob": "7bc3473b7fd4e061db7dd4bf4cd0cc62e0475206",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.TailChain": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/TailChain.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/TailChain.lean",
+      "imports": [
+        "QuasiFeffermanB.RootAssembly",
+        "QuasiFeffermanB.CaloricNumericalAdmission"
+      ],
+      "upstream_blob": "95c058429adcf81d81c932b72e66005f3c4fb757",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.TailEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/TailEnergy.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/TailEnergy.lean",
+      "imports": [
+        "QuasiFeffermanB.RootContract",
+        "QuasiFeffermanB.LHRestart",
+        "SingularClosure.CriticalClassicalWeakMomentum",
+        "SingularClosure.CriticalPositiveFlow"
+      ],
+      "upstream_blob": "5327e0fbe7c11d0626ce1a3a745d4b549bfdddae",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.TailRegularity": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/TailRegularity.lean",
+      "imports": [
+        "QuasiFeffermanB.RootContract",
+        "SingularClosure.CriticalPositiveFlow"
+      ],
+      "upstream_blob": "2dc3180937e474976b3616dc580a6caac3f5ebac",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.TailUniqueness": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/TailUniqueness.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/TailUniqueness.lean",
+      "imports": [
+        "QuasiFeffermanB.TailEnergy",
+        "QuasiFeffermanB.TailRegularity",
+        "SingularClosure.CriticalSerrinUniqueness"
+      ],
+      "upstream_blob": "e563982c6b2d6658646b91b49891d813f5eb7d4b",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.ThetaGaussian": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/ThetaGaussian.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/ThetaGaussian.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "0deca082f9f5599e82dd2943ad3031e400f82c07",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.ThetaLattice": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/ThetaLattice.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/ThetaLattice.lean",
+      "imports": [
+        "QuasiFeffermanB.ThetaGaussian",
+        "SingularClosure.LerayPressure"
+      ],
+      "upstream_blob": "a505c2487f030a5ea876aa980727d5e60e76f0ca",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.ThetaResolvent": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/ThetaResolvent.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/ThetaResolvent.lean",
+      "imports": [
+        "QuasiFeffermanB.ThetaLattice",
+        "SingularClosure.PeriodicPoincare"
+      ],
+      "upstream_blob": "6f047a21ef3e5fba6ba1e530a6a525ee38028dd1",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.ThetaSchur": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/ThetaSchur.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/ThetaSchur.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "cd82c09c7c31e247d74e2855c684be8c44682b0d",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.TimeTranslate": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/TimeTranslate.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/TimeTranslate.lean",
+      "imports": [
+        "SingularClosure.CriticalSmoothEnergy",
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+        "Mathlib.Dynamics.Ergodic.MeasurePreserving"
+      ],
+      "upstream_blob": "6417b89a2008f3af626819381a31d5c92fb58cd6",
+      "storage": "existing_direct_copy"
+    },
+    "QuasiFeffermanB.ZeroData": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/ZeroData.lean",
+      "upstream_path": "Quasi-Fefferman-B/QuasiFeffermanB/ZeroData.lean",
+      "imports": [
+        "QuasiFeffermanB.Cutoff",
+        "QuasiFeffermanB.LHRestart"
+      ],
+      "upstream_blob": "76164c187f4c79527b157b5fc79d3bb28b7e7c7b",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.Admission": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/Admission.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/Admission.lean",
+      "imports": [
+        "SingularClosure.Galerkin"
+      ],
+      "upstream_blob": "b28f8ae19042a947a1c46a7eaf6f9afc306844f7",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.Ax6ExactBudget": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/Ax6ExactBudget.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/Ax6ExactBudget.lean",
+      "imports": [
+        "SingularClosure.FiniteParseval",
+        "SingularClosure.GalerkinEnergyIntegral"
+      ],
+      "upstream_blob": "871b1da2c77a3afff79cf941d554994bbdd5b801",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CanonicalGalerkin": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CanonicalGalerkin.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CanonicalGalerkin.lean",
+      "imports": [
+        "SingularClosure.GalerkinGlobal",
+        "SingularClosure.Admission"
+      ],
+      "upstream_blob": "e13bfcd457edef7a93af8f3fdacf963795a6c58c",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CanonicalRhsSobolev": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CanonicalRhsSobolev.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CanonicalRhsSobolev.lean",
+      "imports": [
+        "SingularClosure.FourierLimitEquation",
+        "SingularClosure.HighOrderTimeModulus",
+        "SingularClosure.SobolevCoefficientCalculus"
+      ],
+      "upstream_blob": "155e4a77cf7093702db8bcefc5ed30aab607091e",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.Contracts": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/Contracts.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/Contracts.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "7d64a61a47bedb2bd7a2801641c5959178837f04",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.ConvectionBound": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/ConvectionBound.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/ConvectionBound.lean",
+      "imports": [
+        "SingularClosure.EnstrophyAbsorption"
+      ],
+      "upstream_blob": "4ee538d45b52152e5f5a7a77005b5b893ea2c65d",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CoordinateAverage": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CoordinateAverage.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CoordinateAverage.lean",
+      "imports": [
+        "SingularClosure.Contracts"
+      ],
+      "upstream_blob": "3dba0b8286fcc034907a6438c5a4c0417169c3fd",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CoordinateAverageCalculus": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CoordinateAverageCalculus.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CoordinateAverageCalculus.lean",
+      "imports": [
+        "SingularClosure.CoordinateAverage"
+      ],
+      "upstream_blob": "18ab8f12d74e59a79ac5c623de65462f8bd9fc78",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CoordinateAverageOrthogonal": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CoordinateAverageOrthogonal.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CoordinateAverageOrthogonal.lean",
+      "imports": [
+        "SingularClosure.CoordinateAverage",
+        "SingularClosure.PhysicalEnstrophy"
+      ],
+      "upstream_blob": "e5c0c5aeb8fa605712a252e0a8969c8d7b56600f",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CountableCompactExtraction": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CountableCompactExtraction.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CountableCompactExtraction.lean",
+      "imports": [
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Sequences"
+      ],
+      "upstream_blob": "df87b0c6de9fc4fbb11b0ae148296e69109334ae",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalAdmissibleTimes": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalAdmissibleTimes.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalAdmissibleTimes.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "5cfb88877679bec7fb112a07b59546eb6727cc0d",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalClassicalWeakMomentum": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalClassicalWeakMomentum.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalClassicalWeakMomentum.lean",
+      "imports": [
+        "SingularClosure.CriticalSmoothEnergy",
+        "SingularClosure.CriticalRoughTransport",
+        "SingularClosure.CriticalPhysicalLpZero"
+      ],
+      "upstream_blob": "ab5f953e6eb4974b0a66fcd7a3093d6fd3eb7549",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalComplexSobolev": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalComplexSobolev.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalComplexSobolev.lean",
+      "imports": [
+        "SingularClosure.PeriodicSobolev"
+      ],
+      "upstream_blob": "11ee66a86c1f2ffe43737887585b11c2d87c8127",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalCubeL2": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalCubeL2.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalCubeL2.lean",
+      "imports": [
+        "SingularClosure.CriticalRegularityContracts",
+        "SingularClosure.PeriodicFourierRealization",
+        "SingularClosure.CriticalSobolevDual",
+        "SingularClosure.PeriodicSobolev"
+      ],
+      "upstream_blob": "8440a32efc9537b7e4b3c450b60f0f4c9dd8c7b7",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalDissipation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalDissipation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalDissipation.lean",
+      "imports": [
+        "SingularClosure.CriticalInvariant"
+      ],
+      "upstream_blob": "f56a025ef31e10f1033813702e9ec7ed8c670972",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalEnergy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.PhysicalBilinear"
+      ],
+      "upstream_blob": "b0a5d52620c58c236479191dc0bf25bf816d8ed2",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalFourierInterpolation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalFourierInterpolation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalFourierInterpolation.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy",
+        "SingularClosure.CriticalSpaces",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+      ],
+      "upstream_blob": "4a1fc993f231930a3c6bf71b6e9a38b3e9e9fc4b",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalGalerkin": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalGalerkin.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalGalerkin.lean",
+      "imports": [
+        "SingularClosure.GalerkinInvariant",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.InitialFourier",
+        "SingularClosure.FiniteParseval"
+      ],
+      "upstream_blob": "b2aa366cdfaadeb48b369da21267f2d9f9d4351f",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalGalerkinTrajectory": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalGalerkinTrajectory.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalGalerkinTrajectory.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.CriticalLimit",
+        "SingularClosure.GalerkinExistence"
+      ],
+      "upstream_blob": "718d14fbb86f42a5e9c09d06944211f26ecd7dc8",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalGradientEnergyBound": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalGradientEnergyBound.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalGradientEnergyBound.lean",
+      "imports": [
+        "SingularClosure.CriticalH1Algebra",
+        "SingularClosure.PeriodicSobolev",
+        "SingularClosure.CriticalYoung",
+        "SingularClosure.CriticalSerrinEstimate",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ],
+      "upstream_blob": "7e551c81ee2d6322b6e60171b48daeed0131fe1e",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalH1Algebra": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalH1Algebra.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalH1Algebra.lean",
+      "imports": [
+        "SingularClosure.CriticalRoughTransport",
+        "SingularClosure.CriticalSmoothCancellation"
+      ],
+      "upstream_blob": "61f5144deaa634da88c7c7d6dde6213fc2e5eecf",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalHolder": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalHolder.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalHolder.lean",
+      "imports": [
+        "SingularClosure.CriticalEnergy",
+        "SingularClosure.PeriodicNonlinear"
+      ],
+      "upstream_blob": "c88a93535a082896a1e707766aceb97cc0d528c4",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalInitialEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalInitialEnergy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalInitialEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalEnergy",
+        "SingularClosure.CriticalGalerkin"
+      ],
+      "upstream_blob": "1e7f0a3b8bee7d59afaecc3bf102e0887c4e495c",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalInitialPhysicalFourier": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalInitialPhysicalFourier.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalInitialPhysicalFourier.lean",
+      "imports": [
+        "SingularClosure.CriticalCubeL2",
+        "SingularClosure.CriticalGalerkin"
+      ],
+      "upstream_blob": "5a7a73a118912de70a3f732484e27766570dd7b7",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalInvariant": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalInvariant.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalInvariant.lean",
+      "imports": [
+        "SingularClosure.LinearBudget"
+      ],
+      "upstream_blob": "af406054f59aad6d1567f048b9a6e66fe83c34f0",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLerayHopf": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLerayHopf.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLerayHopf.lean",
+      "imports": [
+        "SingularClosure.CriticalH1Algebra",
+        "SingularClosure.CriticalUniqueness"
+      ],
+      "upstream_blob": "d64e5ae5824c771bed9f6dcad8750a0fa53408c6",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLimit": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimit.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimit.lean",
+      "imports": [
+        "SingularClosure.CriticalSpaces",
+        "SingularClosure.CriticalGalerkin",
+        "SingularClosure.GalerkinCoefficientCompactness",
+        "SingularClosure.CountableCompactExtraction",
+        "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli"
+      ],
+      "upstream_blob": "7f3a9b5bee06caf8361da2bac79a3b3690efcbfd",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLimitEquation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitEquation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitEquation.lean",
+      "imports": [
+        "SingularClosure.FourierLimitEquation"
+      ],
+      "upstream_blob": "9d32a320d1106b793ce309e31a57118a09259c18",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLimitFatou": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitFatou.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitFatou.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitGlobal",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ],
+      "upstream_blob": "b34cdd8e83533e0f24a1a79083053b113e6e9f58",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLimitGlobal": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitGlobal.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitGlobal.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitTimeL2"
+      ],
+      "upstream_blob": "02a81c513659622eb808bfe38a9386e428f9036d",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLimitRepresentatives": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitRepresentatives.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitRepresentatives.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitFatou",
+        "SingularClosure.CriticalTraceGalerkin"
+      ],
+      "upstream_blob": "9afdccfece7ac7c7e5eeee5e2e5f5719f333a783",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLimitTail": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitTail.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitTail.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesEmbedding",
+        "SingularClosure.CriticalGalerkinTrajectory"
+      ],
+      "upstream_blob": "4643bc7ee2d060a64ae6fc70f3df1574834938f9",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLimitTimeL2": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitTimeL2.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitTimeL2.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitUniform",
+        "SingularClosure.SobolevTimeL2Compactness"
+      ],
+      "upstream_blob": "7c64d313c4f8307258f5185942f9bfca353d0262",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLimitUniform": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitUniform.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLimitUniform.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitTail",
+        "SingularClosure.SobolevFourierConstraints"
+      ],
+      "upstream_blob": "2cf6280d0594febb4980f65cd1ea91e12f3264a3",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalLocalUniqueness": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLocalUniqueness.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalLocalUniqueness.lean",
+      "imports": [
+        "SingularClosure.CriticalUniqueness"
+      ],
+      "upstream_blob": "4ebe95dc848cbff223e1016599925448c4441aee",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalNegativeEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalNegativeEnergy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalNegativeEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalEnergy",
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.LerayL2Contraction"
+      ],
+      "upstream_blob": "3f3812ec8b1c1c639a50f1a302c8d245d4d406dd",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalNegativeTransport": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalNegativeTransport.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalNegativeTransport.lean",
+      "imports": [
+        "SingularClosure.CriticalNegativeEnergy",
+        "SingularClosure.CriticalHolder",
+        "SingularClosure.CriticalSobolev"
+      ],
+      "upstream_blob": "c0f9a6d2c1abe926e6704d2b357c3c08dfae0191",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalNonlinear": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalNonlinear.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalNonlinear.lean",
+      "imports": [
+        "SingularClosure.CriticalHolder",
+        "SingularClosure.CriticalSobolev"
+      ],
+      "upstream_blob": "9d2c1d3804b3a56ef47676a14eded95f63a66cf3",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPeriodicIBP": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPeriodicIBP.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPeriodicIBP.lean",
+      "imports": [
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.SmoothFourierLaplacian",
+        "SingularClosure.PhysicalEnergy"
+      ],
+      "upstream_blob": "8fe444a1bc6b8720f7bdaea19a2efa15259fbf8e",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPhysicalH1": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPhysicalH1.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPhysicalH1.lean",
+      "imports": [
+        "SingularClosure.CriticalWeakGradient",
+        "SingularClosure.PeriodicSobolev",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure"
+      ],
+      "upstream_blob": "c93ba99c044fcb16667077932a35a327d6f2a6a6",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPhysicalLpZero": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPhysicalLpZero.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPhysicalLpZero.lean",
+      "imports": [
+        "SingularClosure.Contracts"
+      ],
+      "upstream_blob": "2276e441abb92a34afc6dbf4a72291e4735e86d4",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPhysicalQuantitative": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPhysicalQuantitative.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPhysicalQuantitative.lean",
+      "imports": [
+        "SingularClosure.CriticalQuantitative",
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSmoothParseval"
+      ],
+      "upstream_blob": "e6304ab94eb3c9d40549876df8ba119bf832544b",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositiveFlow": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveFlow.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveFlow.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeSmooth",
+        "SingularClosure.CriticalPositivePhysical",
+        "SingularClosure.PhysicalNSEIdentity",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.FourierSobolevRhs"
+      ],
+      "upstream_blob": "86610a36f504f0deb9aead60bfe36eb635bf6766",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositiveLimit": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveLimit.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveLimit.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalPositiveLimitCalculus",
+        "SingularClosure.CriticalPositiveTimeHighOrder"
+      ],
+      "upstream_blob": "3729545e808b5c4c418999cd73bf03ea89ff1405",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositiveLimitCalculus": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveLimitCalculus.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveLimitCalculus.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitEquation",
+        "SingularClosure.SobolevCoefficientCalculus"
+      ],
+      "upstream_blob": "5c959d3fc617964db5fddafa8830827d53a0defb",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositivePhysical": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositivePhysical.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositivePhysical.lean",
+      "imports": [
+        "SingularClosure.PhysicalTimeDerivative",
+        "SingularClosure.CriticalPositivePressure"
+      ],
+      "upstream_blob": "58d24f2ef173e96b69f209fb6ee6f1aafeabd701",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositivePressure": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositivePressure.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositivePressure.lean",
+      "imports": [
+        "SingularClosure.SobolevPressure",
+        "SingularClosure.CriticalPositiveSpacetime"
+      ],
+      "upstream_blob": "f05fcbd2b9c63313b418abc49bcc0f94c32719ad",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositiveSpacetime": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveSpacetime.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveSpacetime.lean",
+      "imports": [
+        "SingularClosure.SobolevSpacetimeSmooth"
+      ],
+      "upstream_blob": "541da770cfd9a9da391a267d180f1e9f70d89015",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositiveTimeEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeEnergy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeEnergy.lean",
+      "imports": [
+        "SingularClosure.LinearBudget"
+      ],
+      "upstream_blob": "8f96d80e9f7e102d6aed693e2eae77f6dab8056a",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositiveTimeHighOrder": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeHighOrder.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeHighOrder.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeEnergy",
+        "SingularClosure.HighOrderEstimate",
+        "SingularClosure.CriticalPositiveTimeSeed"
+      ],
+      "upstream_blob": "fb18c2f1dd47bb3cf30a93f2dba218670ecfeced",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositiveTimeScalar": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeScalar.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeScalar.lean",
+      "imports": [
+        "SingularClosure.CubicBudget"
+      ],
+      "upstream_blob": "226f08c662a4976466e9285892ba3ff075a32b60",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositiveTimeSeed": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeSeed.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeSeed.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeScalar",
+        "SingularClosure.SmallDataAX6Closure",
+        "SingularClosure.StrongAccumulation",
+        "SingularClosure.StrongSobolevRealization",
+        "SingularClosure.HighOrderGalerkin"
+      ],
+      "upstream_blob": "0e657400501c47141739d6767278062d95811da1",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalPositiveTimeSmooth": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeSmooth.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalPositiveTimeSmooth.lean",
+      "imports": [
+        "SingularClosure.SobolevScaleTimeSmooth",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Slope"
+      ],
+      "upstream_blob": "d9985e5210c278d24950c30cec9ea2e6ef4834e0",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalQuantitative": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalQuantitative.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalQuantitative.lean",
+      "imports": [
+        "SingularClosure.CriticalUniformBounds",
+        "SingularClosure.CriticalLimitRepresentatives"
+      ],
+      "upstream_blob": "6a3f158ecb30fb74848000cd1171f420cd98f77b",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalRegularityContracts": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRegularityContracts.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRegularityContracts.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSpacesEmbedding"
+      ],
+      "upstream_blob": "b683f90c6973d6a9f7142364add3f4193fdaec80",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalRelativeEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRelativeEnergy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRelativeEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalSmoothEnergy"
+      ],
+      "upstream_blob": "8d5a2084bb2e5781081a440b7e4a7611a5333193",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalRelativeEnergyIntegrable": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRelativeEnergyIntegrable.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRelativeEnergyIntegrable.lean",
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalSmoothEnergy"
+      ],
+      "upstream_blob": "b6439d16274a22192647822c16f2aef6ecc4af8f",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalRelativeEnergyTransport": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRelativeEnergyTransport.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRelativeEnergyTransport.lean",
+      "imports": [
+        "SingularClosure.CriticalRelativeEnergy",
+        "SingularClosure.CriticalRelativeNonlinear"
+      ],
+      "upstream_blob": "0f6376cdf90f4ae33cbd9da58c3ff4c6b5081429",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalRelativeNonlinear": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRelativeNonlinear.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRelativeNonlinear.lean",
+      "imports": [
+        "SingularClosure.CriticalH1Algebra"
+      ],
+      "upstream_blob": "0abedabc4140ea849c770af5fe55b2186c38a1cb",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalRoughHolder": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRoughHolder.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRoughHolder.lean",
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.CriticalRoughTransport",
+        "SingularClosure.PeriodicNonlinear"
+      ],
+      "upstream_blob": "8200d9544f3d36744b533a3c270ba107dbb612dc",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalRoughTransport": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRoughTransport.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalRoughTransport.lean",
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1"
+      ],
+      "upstream_blob": "6e02ae5dd4d5b254774b9ce834b07662a4d1f95d",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSerrinEstimate": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinEstimate.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinEstimate.lean",
+      "imports": [
+        "SingularClosure.CriticalRoughHolder"
+      ],
+      "upstream_blob": "2691f6af4acd122e151fb98e7c1f5dca25f51cb2",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSerrinTime": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinTime.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinTime.lean",
+      "imports": [
+        "SingularClosure.CriticalPhysicalQuantitative",
+        "SingularClosure.CriticalRegularityContracts",
+        "SingularClosure.CriticalSmoothEnergyNorm",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalSpatialNormMeasurable",
+        "SingularClosure.CriticalPhysicalLpZero"
+      ],
+      "upstream_blob": "217b8ac93f73721ff56398d887754012e5b7eb12",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSerrinUniqueness": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinUniqueness.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSerrinUniqueness.lean",
+      "imports": [
+        "SingularClosure.CriticalRelativeEnergyTransport",
+        "SingularClosure.CriticalRelativeEnergyIntegrable",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalSmoothLpContinuity",
+        "SingularClosure.CriticalAdmissibleTimes",
+        "SingularClosure.CriticalLocalUniqueness"
+      ],
+      "upstream_blob": "e3de222dc4c43fa6cfbf62a1dfd10cde70d5e4f9",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSmoothCancellation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothCancellation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothCancellation.lean",
+      "imports": [
+        "SingularClosure.CriticalPeriodicIBP"
+      ],
+      "upstream_blob": "c0d8f906e9cd49623ee7e96388c959a6d9d0dab2",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSmoothEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothEnergy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalWeakMomentum",
+        "SingularClosure.CriticalSmoothCancellation",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ],
+      "upstream_blob": "0c4a9ca63cace30e34e87b87f78676694779f729",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSmoothEnergyNorm": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothEnergyNorm.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothEnergyNorm.lean",
+      "imports": [
+        "SingularClosure.CriticalSmoothParseval"
+      ],
+      "upstream_blob": "a5b5bb08f4b114b7510ee52702245b7fe17644f2",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSmoothLpContinuity": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothLpContinuity.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothLpContinuity.lean",
+      "imports": [
+        "SingularClosure.CriticalSmoothEnergy",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+      ],
+      "upstream_blob": "e9f1887fee9ff216523e032a950e0b3a0dfa67d8",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSmoothParseval": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothParseval.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSmoothParseval.lean",
+      "imports": [
+        "SingularClosure.CriticalSpaces",
+        "SingularClosure.FourierProduct",
+        "SingularClosure.PhysicalEnergy"
+      ],
+      "upstream_blob": "652aecb480b731f0ce6d14f52a6836d555f42dc1",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSobolev": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolev.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolev.lean",
+      "imports": [
+        "SingularClosure.CriticalSobolevSpectral",
+        "SingularClosure.CriticalSobolevInterpolation",
+        "SingularClosure.CriticalSobolevMass",
+        "SingularClosure.CriticalComplexSobolev",
+        "SingularClosure.CriticalSobolevVector"
+      ],
+      "upstream_blob": "8362a85f3dc9e0a0a5d977f4530b647f6d285c1a",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSobolevAnalytic": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevAnalytic.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevAnalytic.lean",
+      "imports": [
+        "SingularClosure.PhysicalEnstrophy",
+        "Mathlib.Analysis.Complex.Hadamard",
+        "Mathlib.Analysis.Calculus.ParametricIntegral"
+      ],
+      "upstream_blob": "f0cea8f1f20c98298f1f4662e0026d7889504f77",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSobolevDual": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevDual.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevDual.lean",
+      "imports": [
+        "SingularClosure.CriticalSobolevAnalytic",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm"
+      ],
+      "upstream_blob": "971cd5f4acad2864c9912ba3ebc15b70cc3a9a18",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSobolevInterpolation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevInterpolation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevInterpolation.lean",
+      "imports": [
+        "SingularClosure.CriticalSobolevDual"
+      ],
+      "upstream_blob": "696e85a3d020656b078c9585eafaa107d14370a2",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSobolevMass": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevMass.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevMass.lean",
+      "imports": [
+        "SingularClosure.PeriodicSobolev"
+      ],
+      "upstream_blob": "6a985e7de263ae75e1bf963d616b667d9e06db4c",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSobolevSpectral": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevSpectral.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevSpectral.lean",
+      "imports": [
+        "SingularClosure.CriticalSobolevAnalytic",
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.FiniteParseval",
+        "SingularClosure.FourierDecay"
+      ],
+      "upstream_blob": "40b0ecf3fb827f20cb104df087ef5e32453fb8a1",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSobolevVector": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevVector.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSobolevVector.lean",
+      "imports": [
+        "SingularClosure.CriticalComplexSobolev",
+        "SingularClosure.CriticalFourierInterpolation"
+      ],
+      "upstream_blob": "3d050019cbcbd3d60f02a0198549daf9b51eb411",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSpaces": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpaces.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpaces.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.PeriodicPoincare"
+      ],
+      "upstream_blob": "80cc6cf7b45829279cb61a6a393583a29180212b",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSpacesCutoff": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpacesCutoff.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpacesCutoff.lean",
+      "imports": [
+        "SingularClosure.CriticalSpaces"
+      ],
+      "upstream_blob": "24fcb2ea43e9fa1ac92144d210963c38f8e18b44",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSpacesEmbedding": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpacesEmbedding.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpacesEmbedding.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.SobolevL2Realization"
+      ],
+      "upstream_blob": "f0f75684f205962c852a68e59bff59dad75c6b26",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalSpatialNormMeasurable": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpatialNormMeasurable.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalSpatialNormMeasurable.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSerrinEstimate",
+        "Mathlib.MeasureTheory.Measure.Prod"
+      ],
+      "upstream_blob": "cfd1241b7fcbdb3978434d7a5f073d593662ab9b",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTimeDerivative": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTimeDerivative.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTimeDerivative.lean",
+      "imports": [
+        "SingularClosure.CriticalNegativeTransport",
+        "SingularClosure.CriticalGalerkinTrajectory",
+        "SingularClosure.SmallDataAX6Closure"
+      ],
+      "upstream_blob": "7ada954076453b3591254f7248ab7f55a98af223",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTrace": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTrace.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTrace.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "e100bdd67a562b6bdf0c79406f65d9235d11caf7",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTraceAnnulus": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceAnnulus.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceAnnulus.lean",
+      "imports": [
+        "SingularClosure.CriticalTraceFourier",
+        "SingularClosure.CriticalTraceTail",
+        "SingularClosure.CriticalSpacesEmbedding"
+      ],
+      "upstream_blob": "f839424382f5f176463b20cbe4096d6e7d5bbe0b",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTraceBand": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceBand.lean",
+      "imports": [
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.CriticalSpaces"
+      ],
+      "upstream_blob": "a7662a2f6af869ae8b9764555c46e397778439e1",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTraceClosure": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceClosure.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceClosure.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitRepresentatives",
+        "SingularClosure.CriticalLimitGlobal"
+      ],
+      "upstream_blob": "5815ede4cd944c27d9a594c6dfa51998580a55f6",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTraceFourier": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceFourier.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceFourier.lean",
+      "imports": [
+        "SingularClosure.CriticalTraceBand",
+        "SingularClosure.CriticalSpacesCutoff"
+      ],
+      "upstream_blob": "1ff69a9755b6c553c74bf39a9127038bfc450664",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTraceGalerkin": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceGalerkin.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceGalerkin.lean",
+      "imports": [
+        "SingularClosure.CriticalTracePrimitive",
+        "SingularClosure.CriticalLimitEquation",
+        "SingularClosure.CriticalGalerkin",
+        "SingularClosure.CriticalGalerkinTrajectory"
+      ],
+      "upstream_blob": "ae611838f351f1b6e78c6ccda7cbceea1dd566ac",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTraceLimit": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceLimit.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceLimit.lean",
+      "imports": [
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.CriticalSpaces"
+      ],
+      "upstream_blob": "98689580d3914c7bf7119e24b9b373d6a16781c7",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTracePrimitive": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTracePrimitive.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTracePrimitive.lean",
+      "imports": [
+        "SingularClosure.CriticalTraceStrong"
+      ],
+      "upstream_blob": "1ff738dc1d396e2a395f8ce53fe0ab06ef459619",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTraceStrong": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceStrong.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceStrong.lean",
+      "imports": [
+        "SingularClosure.CriticalTraceAnnulus",
+        "SingularClosure.CriticalTraceLimit"
+      ],
+      "upstream_blob": "a943280946d780b3fb85afb699a04b871030fa00",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalTraceTail": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceTail.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalTraceTail.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.CriticalTrace"
+      ],
+      "upstream_blob": "57b6b612a2cf7607a3d0fe12dc5ec12c14d3d783",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalUniformBounds": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalUniformBounds.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalUniformBounds.lean",
+      "imports": [
+        "SingularClosure.CriticalTimeDerivative",
+        "SingularClosure.CriticalLimitGlobal"
+      ],
+      "upstream_blob": "b8fb5aaf4c91185cc845666c64b8aa5b0c432e7e",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalUniqueness": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalUniqueness.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalUniqueness.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "d71ef8ce484750c41bae8fd5530b5513e28f384d",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalWeakGradient": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalWeakGradient.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalWeakGradient.lean",
+      "imports": [
+        "SingularClosure.CriticalWeakMomentum",
+        "SingularClosure.CriticalPeriodicIBP",
+        "SingularClosure.CriticalSobolevDual"
+      ],
+      "upstream_blob": "560f34d6cdf1bc9b17690f1533fec582f86e6c9b",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalWeakMomentum": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalWeakMomentum.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalWeakMomentum.lean",
+      "imports": [
+        "SingularClosure.PhysicalBilinear",
+        "SingularClosure.SmoothFourierLaplacian"
+      ],
+      "upstream_blob": "3350c5e99bc291e331d42ba01d622299dae550ba",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CriticalYoung": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalYoung.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CriticalYoung.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.Tactic"
+      ],
+      "upstream_blob": "478eda96d2faf74f2090e1620a7ddb1d7b2822b3",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.CubicBudget": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CubicBudget.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/CubicBudget.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "7cc2dd0e9976dd08123b18aab76928f3fcbbe4d5",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.DissipativeODE": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/DissipativeODE.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/DissipativeODE.lean",
+      "imports": [
+        "Mathlib.Analysis.ODE.PicardLindelof",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.Analysis.ODE.ExistUnique",
+        "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ],
+      "upstream_blob": "8f95c8e11a98951def0e9126a7d180288fbe32e0",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.EnstrophyAbsorption": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/EnstrophyAbsorption.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/EnstrophyAbsorption.lean",
+      "imports": [
+        "SingularClosure.PeriodicNonlinear",
+        "SingularClosure.PhysicalBilinear"
+      ],
+      "upstream_blob": "5e4b39947981922b908be2d675b3790d339aa8fe",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.EnstrophyInequality": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/EnstrophyInequality.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/EnstrophyInequality.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy"
+      ],
+      "upstream_blob": "fdc12e4676295ea43d0e2f8d1f0592e0c545200e",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FiniteHessian": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FiniteHessian.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FiniteHessian.lean",
+      "imports": [
+        "SingularClosure.FiniteParseval"
+      ],
+      "upstream_blob": "d8ce599d5e40f4e40a372c179e428c73f2f970a4",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FiniteParseval": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FiniteParseval.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FiniteParseval.lean",
+      "imports": [
+        "SingularClosure.PhysicalParseval",
+        "SingularClosure.GalerkinEnergy"
+      ],
+      "upstream_blob": "d519f88b4af3e354c0af670e19db69bc3ec3724f",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierDecay": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierDecay.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierDecay.lean",
+      "imports": [
+        "SingularClosure.InitialCutoffBounds"
+      ],
+      "upstream_blob": "df80f021be4266f97f40045289f42203e1caabc2",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierIntegral": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierIntegral.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierIntegral.lean",
+      "imports": [
+        "SingularClosure.PhysicalEnstrophy"
+      ],
+      "upstream_blob": "7e5ee2ef060d2fc6530ddc64aac313342caa07ff",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierLimitEquation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierLimitEquation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierLimitEquation.lean",
+      "imports": [
+        "SingularClosure.StrongCoefficientContracts",
+        "SingularClosure.SobolevLimitInitial",
+        "SingularClosure.GalerkinCoefficientCompactness",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ],
+      "upstream_blob": "bc6f99a184f92e10cab8fbfc60395f76e0ecc6a5",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierPressure": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierPressure.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierPressure.lean",
+      "imports": [
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PhysicalProjection",
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.LerayPressure"
+      ],
+      "upstream_blob": "7d624acfec7e58d3f3719aeb14b9d310c2d5af73",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierProduct": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierProduct.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierProduct.lean",
+      "imports": [
+        "SingularClosure.FourierTransport",
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.SmoothDatumSobolev"
+      ],
+      "upstream_blob": "7a691a0c85bc7c1fb2fb8b76c1a1711b89e44155",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierSeriesCalculus": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierSeriesCalculus.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierSeriesCalculus.lean",
+      "imports": [
+        "SingularClosure.FourierPressure",
+        "SingularClosure.FourierDecay",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ],
+      "upstream_blob": "96486c8c4d9f7b3128bc69b74b2127a363acb372",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierSobolevOperators": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierSobolevOperators.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierSobolevOperators.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.LerayL2Contraction"
+      ],
+      "upstream_blob": "98bbd557c7014537ecb77d85475cd7b05c1cb1b5",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierSobolevProduct": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierSobolevProduct.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierSobolevProduct.lean",
+      "imports": [
+        "SingularClosure.InfiniteScalarProduct",
+        "SingularClosure.FourierTransport",
+        "SingularClosure.FourierSobolevOperators",
+        "SingularClosure.HighOrderEstimate"
+      ],
+      "upstream_blob": "0648e014e3ae54a267b9a2bd32b485d280adc0bb",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierSobolevRhs": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierSobolevRhs.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierSobolevRhs.lean",
+      "imports": [
+        "SingularClosure.FourierSobolevProduct",
+        "SingularClosure.StrongCoefficientContracts",
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ],
+      "upstream_blob": "d1744699f89f77177fb5cb598e67e04fbad28749",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.FourierTransport": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierTransport.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/FourierTransport.lean",
+      "imports": [
+        "SingularClosure.SobolevL2Realization",
+        "SingularClosure.PhysicalProjection"
+      ],
+      "upstream_blob": "20bb72957e2ba90af0bfedf5a951062ba6eb4684",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.Galerkin": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/Galerkin.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/Galerkin.lean",
+      "imports": [
+        "SingularClosure.Contracts",
+        "SingularClosure.SixChannels"
+      ],
+      "upstream_blob": "8ba283677fe19e33333b8169afbc39ba3ead1c54",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.GalerkinAlgebra": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinAlgebra.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinAlgebra.lean",
+      "imports": [
+        "SingularClosure.Galerkin"
+      ],
+      "upstream_blob": "2db76563813ace44d18df11d0092dd9dd7933ca3",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.GalerkinCoefficientCompactness": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinCoefficientCompactness.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinCoefficientCompactness.lean",
+      "imports": [
+        "SingularClosure.StrongTimeBounds"
+      ],
+      "upstream_blob": "43d874a7b404322f87a4dded4e6232b8ca2b8bf0",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.GalerkinEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinEnergy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinEnergy.lean",
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ],
+      "upstream_blob": "e6501bff17d1fa9aa48166e85a1ddfafc7c221ae",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.GalerkinEnergyIntegral": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinEnergyIntegral.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinEnergyIntegral.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy"
+      ],
+      "upstream_blob": "1710ba30f76683f9bbfe4d9c3e60eb7785259114",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.GalerkinExistence": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinExistence.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinExistence.lean",
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ],
+      "upstream_blob": "99a1d77891985e082e015e055cef7c3980c2e5fc",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.GalerkinGlobal": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinGlobal.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinGlobal.lean",
+      "imports": [
+        "SingularClosure.GalerkinInvariant",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.InitialFourier"
+      ],
+      "upstream_blob": "9f88a66094c86393f3f76260570c2bc52ee0ad40",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.GalerkinInvariant": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinInvariant.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinInvariant.lean",
+      "imports": [
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.LerayPressure",
+        "SingularClosure.DissipativeODE"
+      ],
+      "upstream_blob": "eeaf7acef88635864a09fa92ca07745c19a62912",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.GalerkinReality": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinReality.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinReality.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy"
+      ],
+      "upstream_blob": "3ae23263fad711565812a58bac4dd4f922fb06f5",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.GalerkinTimeDerivative": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinTimeDerivative.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/GalerkinTimeDerivative.lean",
+      "imports": [
+        "SingularClosure.LerayL2Contraction",
+        "SingularClosure.InitialCutoffBounds"
+      ],
+      "upstream_blob": "1397ab6ec55b1553e6b7336fca1e16713dcc3363",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.HighOrderAccumulation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderAccumulation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderAccumulation.lean",
+      "imports": [
+        "SingularClosure.HighOrderEstimate",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.StrongSobolevRealization",
+        "SingularClosure.LinearBudget"
+      ],
+      "upstream_blob": "9eae95d47532177904cd76c905e14edb777b3481",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.HighOrderEstimate": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderEstimate.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderEstimate.lean",
+      "imports": [
+        "SingularClosure.HighOrderProduct",
+        "SingularClosure.HighOrderGalerkin"
+      ],
+      "upstream_blob": "28a4bb0df0006c7d1f506fe51cefb517d41527de",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.HighOrderGalerkin": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderGalerkin.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderGalerkin.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev"
+      ],
+      "upstream_blob": "55931f221d825ac5041805200ef52d0533838e1d",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.HighOrderProduct": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderProduct.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderProduct.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.LatticeSobolevSummability"
+      ],
+      "upstream_blob": "7227cbdc2c8970c8ccd667387369e4b38ed76ca5",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.HighOrderRhs": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderRhs.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderRhs.lean",
+      "imports": [
+        "SingularClosure.HighOrderEstimate",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ],
+      "upstream_blob": "5ee4899e78a9ddf6daa922127ac7dfd89a8ba312",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.HighOrderTimeModulus": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderTimeModulus.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HighOrderTimeModulus.lean",
+      "imports": [
+        "SingularClosure.HighOrderAccumulation",
+        "SingularClosure.HighOrderRhs",
+        "SingularClosure.SobolevTimeModulus"
+      ],
+      "upstream_blob": "05b8a589a4cbd3af874e5f20cf82896fe731dd2e",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.HilbertChannels": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HilbertChannels.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/HilbertChannels.lean",
+      "imports": [
+        "SingularClosure.SixChannels",
+        "Mathlib.Analysis.Fourier.AddCircleMulti"
+      ],
+      "upstream_blob": "92538be4320e594b9b0473d1453a9a2afe9ac5e3",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.InfiniteFourierPressure": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InfiniteFourierPressure.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InfiniteFourierPressure.lean",
+      "imports": [
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.PeriodicPoincare",
+        "SingularClosure.FourierProduct"
+      ],
+      "upstream_blob": "b26b4c4e3277ca063365011c9e6ae6d7fc7aa768",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.InfiniteScalarProduct": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InfiniteScalarProduct.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InfiniteScalarProduct.lean",
+      "imports": [
+        "SingularClosure.HighOrderProduct"
+      ],
+      "upstream_blob": "164e73d54c61226d120a064d5c05893571770da2",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.InitialCutoffBounds": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InitialCutoffBounds.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InitialCutoffBounds.lean",
+      "imports": [
+        "SingularClosure.PhysicalBilinear",
+        "SingularClosure.InitialFourier"
+      ],
+      "upstream_blob": "dadf69927b1858ab267cd1d1c5c629abdcf1dd33",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.InitialFourier": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InitialFourier.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/InitialFourier.lean",
+      "imports": [
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PhysicalProjection"
+      ],
+      "upstream_blob": "c8f4073b788f8e055502c8e9b8574cbab9355402",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.LatticeSobolevSummability": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/LatticeSobolevSummability.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/LatticeSobolevSummability.lean",
+      "imports": [
+        "SingularClosure.TorusSobolev",
+        "Mathlib.Algebra.Module.ZLattice.Summable"
+      ],
+      "upstream_blob": "256ed4881539d214137116a01483050831dbd48f",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.LerayL2Contraction": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/LerayL2Contraction.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/LerayL2Contraction.lean",
+      "imports": [
+        "SingularClosure.LerayPressure",
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.FiniteParseval"
+      ],
+      "upstream_blob": "bd8772077bbc762e93919ca02097c05491604bf8",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.LerayPressure": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/LerayPressure.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/LerayPressure.lean",
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ],
+      "upstream_blob": "5bfcf093f2862b7490d7fef01792f5ab1499551b",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.LinearBudget": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/LinearBudget.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/LinearBudget.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "899acf68a64d67c8937360c43fc7c686fb88c1f6",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PeriodicCover": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicCover.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicCover.lean",
+      "imports": [
+        "SingularClosure.PhysicalEnstrophy"
+      ],
+      "upstream_blob": "a9425368b5a17e56bb469401b2fbae106e0ad1b1",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PeriodicFourierInjective": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicFourierInjective.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicFourierInjective.lean",
+      "imports": [
+        "SingularClosure.PeriodicFourierRealization",
+        "Mathlib.MeasureTheory.Measure.OpenPos",
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "upstream_blob": "66acbb7c899060320f7aaf1d481ed1d28d41d9e6",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PeriodicFourierRealization": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicFourierRealization.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicFourierRealization.lean",
+      "imports": [
+        "SingularClosure.HilbertChannels",
+        "SingularClosure.CoordinateAverageOrthogonal",
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PeriodicCover"
+      ],
+      "upstream_blob": "cb8f865f3531fe9d4239c2bcc074f06d148d9d60",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PeriodicNonlinear": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicNonlinear.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicNonlinear.lean",
+      "imports": [
+        "SingularClosure.PeriodicSobolev",
+        "SingularClosure.FiniteHessian"
+      ],
+      "upstream_blob": "3790859c922df07189c43ae3d3044e1e9a2a4fda",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PeriodicPoincare": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicPoincare.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicPoincare.lean",
+      "imports": [
+        "SingularClosure.PhysicalEnergy",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "upstream_blob": "4a24fc413939247ffcbca5471004f9ff3de953b3",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PeriodicSobolev": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicSobolev.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PeriodicSobolev.lean",
+      "imports": [
+        "SingularClosure.PeriodicPoincare",
+        "SingularClosure.PeriodicCover"
+      ],
+      "upstream_blob": "704b8970c312368c6e64cb1700c9a9402e1d9604",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PhysicalBilinear": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalBilinear.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalBilinear.lean",
+      "imports": [
+        "SingularClosure.FiniteHessian",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "upstream_blob": "97b76bf8e8964a03b3ea13f2099900dd75865cd6",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PhysicalChannels": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalChannels.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalChannels.lean",
+      "imports": [
+        "SingularClosure.Galerkin"
+      ],
+      "upstream_blob": "51143ae4f06ee8bb6f2d0a7886a83a92ee913de3",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PhysicalEnergy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalEnergy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalEnergy.lean",
+      "imports": [
+        "SingularClosure.FiniteParseval",
+        "SingularClosure.GalerkinEnergyIntegral"
+      ],
+      "upstream_blob": "399eded3a28a452ed4c41591d3fb4201f98edc30",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PhysicalEnstrophy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalEnstrophy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalEnstrophy.lean",
+      "imports": [
+        "SingularClosure.Admission",
+        "SingularClosure.PhysicalChannels"
+      ],
+      "upstream_blob": "23c2cf54b457b402952c1f70108807fdf49114f1",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PhysicalNSEIdentity": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalNSEIdentity.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalNSEIdentity.lean",
+      "imports": [
+        "SingularClosure.InfiniteFourierPressure",
+        "SingularClosure.SmoothFourierLaplacian",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.StrongCoefficientContracts"
+      ],
+      "upstream_blob": "cff96a69754f757c5b80a931bf201ea684fde52d",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PhysicalParseval": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalParseval.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalParseval.lean",
+      "imports": [
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PhysicalProjection"
+      ],
+      "upstream_blob": "4f1d24f4b206c7a988ebcd191a54e789826ea0f5",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PhysicalProjection": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalProjection.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalProjection.lean",
+      "imports": [
+        "SingularClosure.PhysicalChannels"
+      ],
+      "upstream_blob": "3e5946e86c86461f479900a33c4b69d3c65e32f0",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.PhysicalTimeDerivative": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalTimeDerivative.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/PhysicalTimeDerivative.lean",
+      "imports": [
+        "SingularClosure.SmoothEvaluation",
+        "SingularClosure.CanonicalRhsSobolev"
+      ],
+      "upstream_blob": "75dfbe2e116da51771fbdd642b0d4281c3def6bd",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SixChannels": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SixChannels.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SixChannels.lean",
+      "imports": [
+        "Mathlib"
+      ],
+      "upstream_blob": "d39d32cba53e57ab7a8bd458eff1725d1a810e6f",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SmallDataAX6": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmallDataAX6.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmallDataAX6.lean",
+      "imports": [
+        "SingularClosure.CriticalInitialEnergy",
+        "SingularClosure.CriticalInvariant",
+        "SingularClosure.CriticalDissipation",
+        "SingularClosure.Ax6ExactBudget"
+      ],
+      "upstream_blob": "332d9cac4a572bb9083b033f39a37cf410508f05",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SmallDataAX6Closure": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmallDataAX6Closure.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmallDataAX6Closure.lean",
+      "imports": [
+        "SingularClosure.SmallDataAX6",
+        "SingularClosure.CriticalNonlinear"
+      ],
+      "upstream_blob": "f9cb9dd6440ced05b9c2198c2c178c3dd5195cfa",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SmoothDatumSobolev": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothDatumSobolev.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothDatumSobolev.lean",
+      "imports": [
+        "SingularClosure.FourierDecay",
+        "SingularClosure.LatticeSobolevSummability"
+      ],
+      "upstream_blob": "c8e9c99280050ab80558cc2d05c491f5f9e400b9",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SmoothEvaluation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothEvaluation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothEvaluation.lean",
+      "imports": [
+        "SingularClosure.SobolevLimitBounds",
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ],
+      "upstream_blob": "d8df3ee740c5bbe91f04205bb6f93b7f9d746548",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SmoothFourierLaplacian": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothFourierLaplacian.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothFourierLaplacian.lean",
+      "imports": [
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.FiniteHessian",
+        "SingularClosure.SmoothSixEnstrophy"
+      ],
+      "upstream_blob": "b91594915513b3dcd316baee8bd62f81a670ea29",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SmoothSixChannels": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothSixChannels.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothSixChannels.lean",
+      "imports": [
+        "SingularClosure.CoordinateAverageCalculus",
+        "SingularClosure.CoordinateAverageOrthogonal"
+      ],
+      "upstream_blob": "78c4e2345e63111996e24f0e9d53f08098a254c2",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SmoothSixEnstrophy": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothSixEnstrophy.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothSixEnstrophy.lean",
+      "imports": [
+        "SingularClosure.SmoothSixOrthogonal",
+        "SingularClosure.PhysicalParseval"
+      ],
+      "upstream_blob": "5dc809af1136ade922f06b6a6d064454c03c700e",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SmoothSixOrthogonal": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothSixOrthogonal.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothSixOrthogonal.lean",
+      "imports": [
+        "SingularClosure.SmoothSixProjectionAlgebra"
+      ],
+      "upstream_blob": "cd18244b4f2fd27fb4b74d3dd062dce688218fbd",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SmoothSixProjectionAlgebra": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothSixProjectionAlgebra.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SmoothSixProjectionAlgebra.lean",
+      "imports": [
+        "SingularClosure.SmoothSixChannels"
+      ],
+      "upstream_blob": "094cc8c27247cdfa62a7389536893055f86f45ec",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevArzelaAscoli": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevArzelaAscoli.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevArzelaAscoli.lean",
+      "imports": [
+        "SingularClosure.SobolevTimeModulus",
+        "SingularClosure.StrongSobolevRealization",
+        "SingularClosure.CanonicalGalerkin",
+        "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli",
+        "Mathlib.Topology.Sequences"
+      ],
+      "upstream_blob": "6d9711d207e75f566fd8bfc61efd8603a44b3c74",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevCoefficientCalculus": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevCoefficientCalculus.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevCoefficientCalculus.lean",
+      "imports": [
+        "SingularClosure.SobolevLimitBounds",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ],
+      "upstream_blob": "ac36e6b2c5ee159c36808fca10be33409f43ec75",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevFourierConstraints": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevFourierConstraints.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevFourierConstraints.lean",
+      "imports": [
+        "SingularClosure.SobolevArzelaAscoli"
+      ],
+      "upstream_blob": "6a51660eb01c7a43d35541006595a671b04d0357",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevInterpolation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevInterpolation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevInterpolation.lean",
+      "imports": [
+        "SingularClosure.SobolevTimeModulus"
+      ],
+      "upstream_blob": "207b6495d537bd27a08f1b323be7af4ae901d879",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevL2Realization": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevL2Realization.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevL2Realization.lean",
+      "imports": [
+        "SingularClosure.HilbertChannels",
+        "SingularClosure.TorusSobolev"
+      ],
+      "upstream_blob": "9d02e54557b68b934e877823242801a8a6c3e514",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevLimitBounds": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevLimitBounds.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevLimitBounds.lean",
+      "imports": [
+        "SingularClosure.TorusSobolev"
+      ],
+      "upstream_blob": "9c9e579ab1d073c0efc25a8b9dcbd225642726f5",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevLimitInitial": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevLimitInitial.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevLimitInitial.lean",
+      "imports": [
+        "SingularClosure.SobolevFourierConstraints",
+        "SingularClosure.SobolevL2Realization",
+        "SingularClosure.PeriodicFourierRealization"
+      ],
+      "upstream_blob": "0ea8e0d8261ec7606f01b15dee49aad1643298db",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevPressure": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevPressure.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevPressure.lean",
+      "imports": [
+        "SingularClosure.InfiniteFourierPressure",
+        "SingularClosure.FourierSobolevOperators",
+        "SingularClosure.SobolevSpacetimeSmooth",
+        "SingularClosure.FourierSobolevRhs"
+      ],
+      "upstream_blob": "b277ceb27f4025cc872790a876e819a89cd8a991",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevScaleTimeSmooth": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevScaleTimeSmooth.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevScaleTimeSmooth.lean",
+      "imports": [
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Slope"
+      ],
+      "upstream_blob": "784cf8dc760d3145a67c0f863fcc384d57bb4e12",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevSmoothRealization": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevSmoothRealization.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevSmoothRealization.lean",
+      "imports": [
+        "SingularClosure.FourierSeriesCalculus",
+        "SingularClosure.LatticeSobolevSummability"
+      ],
+      "upstream_blob": "197414ab411a8c65a82b936e00e77322c33bf8a1",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevSpacetimeSmooth": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevSpacetimeSmooth.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevSpacetimeSmooth.lean",
+      "imports": [
+        "SingularClosure.SmoothEvaluation"
+      ],
+      "upstream_blob": "8d969e2f3392d9cdc4b51477ed522ed94c0fbe48",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevTimeL2Compactness": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevTimeL2Compactness.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevTimeL2Compactness.lean",
+      "imports": [
+        "SingularClosure.SobolevArzelaAscoli",
+        "SingularClosure.SobolevInterpolation",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ],
+      "upstream_blob": "d608ec066f1fe2714bec997146d5c20e569aa233",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevTimeModulus": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevTimeModulus.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevTimeModulus.lean",
+      "imports": [
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "SingularClosure.GalerkinCoefficientCompactness"
+      ],
+      "upstream_blob": "c0ac12a70ef656ec9ca64350adf95d6e854ee9cf",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.SobolevTrajectoryCalculus": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevTrajectoryCalculus.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/SobolevTrajectoryCalculus.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.GalerkinTimeDerivative"
+      ],
+      "upstream_blob": "379952c8cabdfec26485e8b8240df6e355998f23",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.StrongAccumulation": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/StrongAccumulation.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/StrongAccumulation.lean",
+      "imports": [
+        "SingularClosure.Ax6ExactBudget",
+        "SingularClosure.EnstrophyAbsorption",
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.CubicBudget"
+      ],
+      "upstream_blob": "ac2bc04f0c9b845b7017b947782fb3ac06d40061",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.StrongCoefficientContracts": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/StrongCoefficientContracts.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/StrongCoefficientContracts.lean",
+      "imports": [
+        "SingularClosure.FourierTransport",
+        "SingularClosure.SmoothDatumSobolev"
+      ],
+      "upstream_blob": "e2d52d4c9e978ac9a5ced7fce412ff889df8d55d",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.StrongSobolevRealization": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/StrongSobolevRealization.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/StrongSobolevRealization.lean",
+      "imports": [
+        "SingularClosure.UniformStrongBounds",
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ],
+      "upstream_blob": "ae2dda2b49530964d5208f1052fa33932b8a9702",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.StrongTimeBounds": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/StrongTimeBounds.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/StrongTimeBounds.lean",
+      "imports": [
+        "SingularClosure.GalerkinTimeDerivative",
+        "SingularClosure.ConvectionBound",
+        "SingularClosure.StrongAccumulation"
+      ],
+      "upstream_blob": "bc6ba90fd9b7d1e49f434c6ac3e643fb1f65c791",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.TorusGalerkinSobolev": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/TorusGalerkinSobolev.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/TorusGalerkinSobolev.lean",
+      "imports": [
+        "SingularClosure.TorusSobolev",
+        "SingularClosure.EnstrophyAbsorption"
+      ],
+      "upstream_blob": "2ee17b11e2417a19a05a14a6b170e68397ce26f2",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.TorusSobolev": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/TorusSobolev.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/TorusSobolev.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy",
+        "SingularClosure.LerayPressure",
+        "Mathlib.Analysis.InnerProductSpace.l2Space",
+        "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension"
+      ],
+      "upstream_blob": "694c3996939724b61bd096c4dbf7967fe61e33ac",
+      "storage": "existing_direct_copy"
+    },
+    "SingularClosure.UniformStrongBounds": {
+      "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/UniformStrongBounds.lean",
+      "upstream_path": "regularity-B-assembly/Singular-Axiomatic-closure/SingularClosure/UniformStrongBounds.lean",
+      "imports": [
+        "SingularClosure.StrongTimeBounds",
+        "SingularClosure.PhysicalEnergy"
+      ],
+      "upstream_blob": "0f0bde3d1fe85a2a40e2e5438fad7b1a83249ba5",
+      "storage": "existing_direct_copy"
+    }
+  },
+  "external_mathlib": [
+    "Mathlib",
+    "Mathlib.Algebra.Module.ZLattice.Summable",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+    "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Slope",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.Analysis.Calculus.SmoothSeries",
+    "Mathlib.Analysis.Complex.Hadamard",
+    "Mathlib.Analysis.Fourier.AddCircleMulti",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.l2Space",
+    "Mathlib.Analysis.Normed.Group.FunctionSeries",
+    "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension",
+    "Mathlib.Analysis.ODE.ExistUnique",
+    "Mathlib.Analysis.ODE.Gronwall",
+    "Mathlib.Analysis.ODE.PicardLindelof",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+    "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+    "Mathlib.Dynamics.Ergodic.MeasurePreserving",
+    "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+    "Mathlib.MeasureTheory.Function.Holder",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+    "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+    "Mathlib.MeasureTheory.Measure.OpenPos",
+    "Mathlib.MeasureTheory.Measure.Prod",
+    "Mathlib.MeasureTheory.Measure.Restrict",
+    "Mathlib.Tactic",
+    "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+    "Mathlib.Topology.Compactness.Compact",
+    "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli",
+    "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+    "Mathlib.Topology.Separation.Hausdorff",
+    "Mathlib.Topology.Sequences",
+    "Mathlib.Topology.UniformSpace.UniformConvergence"
+  ],
+  "external_lean": [],
+  "external_mathlib_sources": {
+    "Mathlib": {
+      "upstream_path": "Mathlib.lean",
+      "upstream_blob": "e5c0e22680d50c6bd8826b0b6bbb57e300473551"
+    },
+    "Mathlib.Algebra.Module.ZLattice.Summable": {
+      "upstream_path": "Mathlib/Algebra/Module/ZLattice/Summable.lean",
+      "upstream_blob": "50c5a3667ef1489b26307bffcdb702fe98e726d9"
+    },
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset": {
+      "upstream_path": "Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean",
+      "upstream_blob": "0d96d6a018402a6d38bf357a55b4e401e5232b98"
+    },
+    "Mathlib.Analysis.Calculus.ContDiff.Deriv": {
+      "upstream_path": "Mathlib/Analysis/Calculus/ContDiff/Deriv.lean",
+      "upstream_blob": "ede41b77d146105bee637d6db9b91a1a21a48547"
+    },
+    "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension": {
+      "upstream_path": "Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.lean",
+      "upstream_blob": "f7824739af0bdf328636757a4de67d358d1716d7"
+    },
+    "Mathlib.Analysis.Calculus.ContDiff.Operations": {
+      "upstream_path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "upstream_blob": "fcd9c1301e86029937280502aa02b3c13b07cd68"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Slope": {
+      "upstream_path": "Mathlib/Analysis/Calculus/Deriv/Slope.lean",
+      "upstream_blob": "e56c725fab8b850125cadac0b42e67a910dc55cf"
+    },
+    "Mathlib.Analysis.Calculus.ParametricIntegral": {
+      "upstream_path": "Mathlib/Analysis/Calculus/ParametricIntegral.lean",
+      "upstream_blob": "c7937b328d3ab054a967d37f82132612a3ce83e6"
+    },
+    "Mathlib.Analysis.Calculus.SmoothSeries": {
+      "upstream_path": "Mathlib/Analysis/Calculus/SmoothSeries.lean",
+      "upstream_blob": "73c763dade6705398671f20c5183b19045539bb5"
+    },
+    "Mathlib.Analysis.Complex.Hadamard": {
+      "upstream_path": "Mathlib/Analysis/Complex/Hadamard.lean",
+      "upstream_blob": "edd044f8b102af2798da5be63e04c3ecc2d72955"
+    },
+    "Mathlib.Analysis.Fourier.AddCircleMulti": {
+      "upstream_path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "upstream_blob": "08ab569e1977c455fdde0a67df2131ea1fc864c5"
+    },
+    "Mathlib.Analysis.InnerProductSpace.Adjoint": {
+      "upstream_path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "upstream_blob": "7fb5103bd57a79d9880b97d367dd7eef730a1d32"
+    },
+    "Mathlib.Analysis.InnerProductSpace.Basic": {
+      "upstream_path": "Mathlib/Analysis/InnerProductSpace/Basic.lean",
+      "upstream_blob": "df294ad3a9269545374b410a9f806932b4417025"
+    },
+    "Mathlib.Analysis.InnerProductSpace.Calculus": {
+      "upstream_path": "Mathlib/Analysis/InnerProductSpace/Calculus.lean",
+      "upstream_blob": "0cb732b074509d4aa9fccd3c3f83d30f9021eb90"
+    },
+    "Mathlib.Analysis.InnerProductSpace.l2Space": {
+      "upstream_path": "Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "upstream_blob": "e2bc31114865e19c04c8c6d9c720d32fa80624c5"
+    },
+    "Mathlib.Analysis.Normed.Group.FunctionSeries": {
+      "upstream_path": "Mathlib/Analysis/Normed/Group/FunctionSeries.lean",
+      "upstream_blob": "b9f9b140a7685f1a6db3249dfdd74370af184089"
+    },
+    "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension": {
+      "upstream_path": "Mathlib/Analysis/Normed/Operator/Compact/FiniteDimension.lean",
+      "upstream_blob": "6325f74da6aa1bde32801ceb27e10fc631e9b296"
+    },
+    "Mathlib.Analysis.ODE.ExistUnique": {
+      "upstream_path": "Mathlib/Analysis/ODE/ExistUnique.lean",
+      "upstream_blob": "62609142eb50b4420f651aa4b5e94e96908e331a"
+    },
+    "Mathlib.Analysis.ODE.Gronwall": {
+      "upstream_path": "Mathlib/Analysis/ODE/Gronwall.lean",
+      "upstream_blob": "bedc58a9ea540b856e264d1cc156b707579b8672"
+    },
+    "Mathlib.Analysis.ODE.PicardLindelof": {
+      "upstream_path": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+      "upstream_blob": "a692cd5696e93c9bc84c79499323faa0313baf4a"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Pow/Continuity.lean",
+      "upstream_blob": "b7d14ef68dde16011e380d012d4cf1e88fb42967"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Pow.NNReal": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Pow/NNReal.lean",
+      "upstream_blob": "6e98036e4a5139a0fb6b6091af3915765511a41e"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/Pow/Real.lean",
+      "upstream_blob": "4fa7722f332deb748b54c7b0bda553bb1b979ad0"
+    },
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition": {
+      "upstream_path": "Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean",
+      "upstream_blob": "cd24266ad8eb620150d7dd302ea1d6932745c14b"
+    },
+    "Mathlib.Dynamics.Ergodic.MeasurePreserving": {
+      "upstream_path": "Mathlib/Dynamics/Ergodic/MeasurePreserving.lean",
+      "upstream_blob": "f032f13e6b867ce1de2fd1ca1e6d1b62c5ab902f"
+    },
+    "Mathlib.MeasureTheory.Function.ConvergenceInMeasure": {
+      "upstream_path": "Mathlib/MeasureTheory/Function/ConvergenceInMeasure.lean",
+      "upstream_blob": "f606c2867f46c5b2e61ce731eb1f100c1548a194"
+    },
+    "Mathlib.MeasureTheory.Function.Holder": {
+      "upstream_path": "Mathlib/MeasureTheory/Function/Holder.lean",
+      "upstream_blob": "28a09ce608dfff93cf2006587836e591a9f7dff2"
+    },
+    "Mathlib.MeasureTheory.Function.L2Space": {
+      "upstream_path": "Mathlib/MeasureTheory/Function/L2Space.lean",
+      "upstream_blob": "8431ba00bd432c998aefff3f636714e55b3363df"
+    },
+    "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm": {
+      "upstream_path": "Mathlib/MeasureTheory/Function/LpSeminorm/LpNorm.lean",
+      "upstream_blob": "16e1c11f9695673355346e113e1b5ce1e0eb0cd9"
+    },
+    "Mathlib.MeasureTheory.Integral.Bochner.Set": {
+      "upstream_path": "Mathlib/MeasureTheory/Integral/Bochner/Set.lean",
+      "upstream_blob": "338ff3f267c912291cbf581e3cd3f2de78982a82"
+    },
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence": {
+      "upstream_path": "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+      "upstream_blob": "e01402b504d1b8f96ed88bdd18266da7def493aa"
+    },
+    "Mathlib.MeasureTheory.Integral.Lebesgue.Add": {
+      "upstream_path": "Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean",
+      "upstream_blob": "0fba96a44726e29b24d4fbac6506dd28f9fc5eca"
+    },
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": {
+      "upstream_path": "Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean",
+      "upstream_blob": "d6538e19f4368264267c876898b08d5453793ddb"
+    },
+    "Mathlib.MeasureTheory.Measure.OpenPos": {
+      "upstream_path": "Mathlib/MeasureTheory/Measure/OpenPos.lean",
+      "upstream_blob": "cf337d162b0566f1de788627e2cec8abacbdf921"
+    },
+    "Mathlib.MeasureTheory.Measure.Prod": {
+      "upstream_path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "upstream_blob": "25c0a0fb7a00de99b17f38d2dc45810e40745f06"
+    },
+    "Mathlib.MeasureTheory.Measure.Restrict": {
+      "upstream_path": "Mathlib/MeasureTheory/Measure/Restrict.lean",
+      "upstream_blob": "1c0d3412b2148bc91c4f4c0b2de56abcc502f975"
+    },
+    "Mathlib.Tactic": {
+      "upstream_path": "Mathlib/Tactic.lean",
+      "upstream_blob": "32e81e1659ee120f8e716c0e905e6683656e0a63"
+    },
+    "Mathlib.Topology.Algebra.InfiniteSum.ENNReal": {
+      "upstream_path": "Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean",
+      "upstream_blob": "4ec7ec8c950bd5a381fe2d9bf0a81f717bc88756"
+    },
+    "Mathlib.Topology.Compactness.Compact": {
+      "upstream_path": "Mathlib/Topology/Compactness/Compact.lean",
+      "upstream_blob": "aa698bfb12cd1fc31cbeb7efe61a8ed32b98a220"
+    },
+    "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli": {
+      "upstream_path": "Mathlib/Topology/ContinuousMap/Bounded/ArzelaAscoli.lean",
+      "upstream_blob": "82d7e1bd8e8524efbf24d14fd5a5d17a9138e932"
+    },
+    "Mathlib.Topology.MetricSpace.Pseudo.Basic": {
+      "upstream_path": "Mathlib/Topology/MetricSpace/Pseudo/Basic.lean",
+      "upstream_blob": "0d1a6668760ace9c5aaebca8615b76f911019e3f"
+    },
+    "Mathlib.Topology.Separation.Hausdorff": {
+      "upstream_path": "Mathlib/Topology/Separation/Hausdorff.lean",
+      "upstream_blob": "035464532dbc48a094702ce5046ec3a46ed23824"
+    },
+    "Mathlib.Topology.Sequences": {
+      "upstream_path": "Mathlib/Topology/Sequences.lean",
+      "upstream_blob": "2825cddf51a682c6035d5574de1ddb8e46f03afc"
+    },
+    "Mathlib.Topology.UniformSpace.UniformConvergence": {
+      "upstream_path": "Mathlib/Topology/UniformSpace/UniformConvergence.lean",
+      "upstream_blob": "0919a9842bfd935f037d9a8d67148213294063f2"
+    }
+  },
+  "external_lean_sources": {}
+}

@@ -1,0 +1,268 @@
+{
+  "schema": "attack-on-stokes.native-spine-owner-graph.v1",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_revision": "da24b9aaf776b65efd68286a02697b7b6e2fb09d",
+  "profile": {
+    "source_register": "Spine/ENDPOINTS.json",
+    "environment": "ci/environment.json",
+    "ordered_module_imports": "ci/archive/netcup/policy.json",
+    "worker_profile": "ci/archive/netcup/worker.py",
+    "repository_toolchain": "lean-toolchain",
+    "verification": "The retained sources and source order match the registered work-test import profile. Verification of the new declaration selectors requires a fresh worker receipt."
+  },
+  "roots": {
+    "Spine.M04.DualGP": 2,
+    "Spine.M06.ScalarDecay": 3,
+    "Spine.M06.NormalFlow": 4,
+    "Spine.M07.Closure": 5,
+    "Spine.M01.CriticalStokes": 2,
+    "Spine.M02.CriticalAdmission": 3,
+    "Spine.M02.HeatBudgetAdmission": 2,
+    "Spine.M03.FinitePacket": 3,
+    "Spine.M05.SpectralProvider": 4,
+    "Spine.M02.CriticalFixedPoint": 4,
+    "Spine.M07.ConditionalPackage": 12,
+    "Spine.M07.RegularRepresentation": 5,
+    "Spine.M09.RegularRetraction": 6
+  },
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "lean_revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+    "mathlib_repository": "leanprover-community/mathlib4",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "lean_options": {}
+  },
+  "external_mathlib": {
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset": {
+      "path": "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+      "source_blob": "3745e5cb7ff4b16ad6532357837698f4bf54c4a8"
+    },
+    "Mathlib.Analysis.Calculus.ContDiff.Defs": {
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "source_blob": "aac7759c6a9585e2f80d63f3349039a29261d0e3"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Basic": {
+      "path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+      "source_blob": "99b298181811591362a2467cfd825017ac9d0fef"
+    },
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue": {
+      "path": "Mathlib/Analysis/Calculus/Deriv/MeanValue.lean",
+      "source_blob": "06e0420d287d978fa56d45627ec52220688e16a6"
+    },
+    "Mathlib.Analysis.Calculus.MeanValue": {
+      "path": "Mathlib/Analysis/Calculus/MeanValue.lean",
+      "source_blob": "0cb69990a3dea0765ecded27124f1df538867f7a"
+    },
+    "Mathlib.Analysis.InnerProductSpace.Adjoint": {
+      "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "source_blob": "7fb5103bd57a79d9880b97d367dd7eef730a1d32"
+    },
+    "Mathlib.Analysis.InnerProductSpace.Calculus": {
+      "path": "Mathlib/Analysis/InnerProductSpace/Calculus.lean",
+      "source_blob": "0cb732b074509d4aa9fccd3c3f83d30f9021eb90"
+    },
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv": {
+      "path": "Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean",
+      "source_blob": "65e0c15f2921a9dfd6bea14c06d2b46699dccc2a"
+    },
+    "Mathlib.Tactic.Abel": {
+      "path": "Mathlib/Tactic/Abel.lean",
+      "source_blob": "32543310433274caa09b329f6962887d7aab5a47"
+    },
+    "Mathlib.Tactic.ByContra": {
+      "path": "Mathlib/Tactic/ByContra.lean",
+      "source_blob": "e47cd3d1b821e0d3c2f7be2345062dcf34d3ac1c"
+    },
+    "Mathlib.Tactic.FieldSimp": {
+      "path": "Mathlib/Tactic/FieldSimp.lean",
+      "source_blob": "9622a688c192e987bac24cf48545b909fdae00b2"
+    },
+    "Mathlib.Tactic.Linarith": {
+      "path": "Mathlib/Tactic/Linarith.lean",
+      "source_blob": "8cf3ec37fc80830c8af828638c75ff84f1282697"
+    },
+    "Mathlib.Tactic.NormNum": {
+      "path": "Mathlib/Tactic/NormNum.lean",
+      "source_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6"
+    },
+    "Mathlib.Tactic.Positivity": {
+      "path": "Mathlib/Tactic/Positivity.lean",
+      "source_blob": "eb572be5d1060a5a07072555a748da2692eb0a37"
+    },
+    "Mathlib.Tactic.Ring": {
+      "path": "Mathlib/Tactic/Ring.lean",
+      "source_blob": "a0dab621a2ef7cf31047a5144a31a5fcde10b1ee"
+    },
+    "Mathlib.Topology.MetricSpace.Cauchy": {
+      "path": "Mathlib/Topology/MetricSpace/Cauchy.lean",
+      "source_blob": "897bd81eec9f571453aa58a5533e12b1aab24cc1"
+    },
+    "Mathlib.Topology.MetricSpace.Contracting": {
+      "path": "Mathlib/Topology/MetricSpace/Contracting.lean",
+      "source_blob": "c4bd6fe2e61b904dfa1144ab1b7162550c99d1c3"
+    }
+  },
+  "summary": {
+    "selectable_declarations": 79,
+    "distinct_owner_modules": 13,
+    "project_modules": 14,
+    "project_import_edges": 16,
+    "foundation_import_edges": 23,
+    "distinct_mathlib_modules": 17,
+    "new_direct_source_copies": 0,
+    "unresolved_imports": 0
+  },
+  "nodes": {
+    "GGH": {
+      "path": "GGH.lean",
+      "upstream_path": "GGH.lean",
+      "upstream_blob": "25c04f973a4a85cdc9698b5eda12e355f39da0db",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.Calculus.ContDiff.Defs",
+        "Mathlib.Analysis.Calculus.Deriv.Basic"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M04.DualGP": {
+      "path": "Spine/M04/DualGP.lean",
+      "upstream_path": "Spine/M04/DualGP.lean",
+      "upstream_blob": "a830c29b31ae93f831d59f5aa7de6453d131fe10",
+      "imports": [
+        "GGH",
+        "Mathlib.Tactic.ByContra",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Ring"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M06.ScalarDecay": {
+      "path": "Spine/M06/ScalarDecay.lean",
+      "upstream_path": "Spine/M06/ScalarDecay.lean",
+      "upstream_blob": "062c8383a7c5bb01bce05ba313d8ae0339a88f03",
+      "imports": [
+        "Spine.M04.DualGP",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Topology.MetricSpace.Cauchy",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M06.NormalFlow": {
+      "path": "Spine/M06/NormalFlow.lean",
+      "upstream_path": "Spine/M06/NormalFlow.lean",
+      "upstream_blob": "d91278c18b6385ed3ee6d1c8c53496ad2befdb20",
+      "imports": [
+        "Spine.M06.ScalarDecay",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M07.Closure": {
+      "path": "Spine/M07/Closure.lean",
+      "upstream_path": "Spine/M07/Closure.lean",
+      "upstream_blob": "fbc2d221623b492d3d0b7e961eea417cb3a6199d",
+      "imports": [
+        "Spine.M06.NormalFlow"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M01.CriticalStokes": {
+      "path": "Spine/M01/CriticalStokes.lean",
+      "upstream_path": "Spine/M01/CriticalStokes.lean",
+      "upstream_blob": "c269d773ed54a206da0ef21473f0809f89c0cf30",
+      "imports": [
+        "GGH",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Ring"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M02.CriticalAdmission": {
+      "path": "Spine/M02/CriticalAdmission.lean",
+      "upstream_path": "Spine/M02/CriticalAdmission.lean",
+      "upstream_blob": "f77d666a2f46d5f48d5b2cbc50d6121b5a9d06bf",
+      "imports": [
+        "Spine.M01.CriticalStokes",
+        "Mathlib.Tactic.ByContra",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M02.HeatBudgetAdmission": {
+      "path": "Spine/M02/HeatBudgetAdmission.lean",
+      "upstream_path": "Spine/M02/HeatBudgetAdmission.lean",
+      "upstream_blob": "f092ece697b1686b30049e208ec071c468184cec",
+      "imports": [
+        "GGH",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M03.FinitePacket": {
+      "path": "Spine/M03/FinitePacket.lean",
+      "upstream_path": "Spine/M03/FinitePacket.lean",
+      "upstream_blob": "8889c3b37a5f66132cba57c111fbe48186aef5e1",
+      "imports": [
+        "Spine.M04.DualGP"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M05.SpectralProvider": {
+      "path": "Spine/M05/SpectralProvider.lean",
+      "upstream_path": "Spine/M05/SpectralProvider.lean",
+      "upstream_blob": "92e75fa174e9508e2cbe12a5c828f4dec2733ec6",
+      "imports": [
+        "Spine.M03.FinitePacket",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M02.CriticalFixedPoint": {
+      "path": "Spine/M02/CriticalFixedPoint.lean",
+      "upstream_path": "Spine/M02/CriticalFixedPoint.lean",
+      "upstream_blob": "a8aa99736090b4e191308cf812346303c301ba3e",
+      "imports": [
+        "Spine.M02.CriticalAdmission",
+        "Mathlib.Topology.MetricSpace.Contracting"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M07.ConditionalPackage": {
+      "path": "Spine/M07/ConditionalPackage.lean",
+      "upstream_path": "Spine/M07/ConditionalPackage.lean",
+      "upstream_blob": "f23607c5eeb2bab654c88295bed27e5f23555053",
+      "imports": [
+        "Spine.M07.Closure",
+        "Spine.M05.SpectralProvider",
+        "Spine.M02.CriticalFixedPoint",
+        "Spine.M02.HeatBudgetAdmission"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M07.RegularRepresentation": {
+      "path": "Spine/M07/RegularRepresentation.lean",
+      "upstream_path": "Spine/M07/RegularRepresentation.lean",
+      "upstream_blob": "c13659a136bc1547c9e52a83e2aa9c92ee24e9ed",
+      "imports": [
+        "Spine.M02.CriticalFixedPoint"
+      ],
+      "storage": "existing_direct_source"
+    },
+    "Spine.M09.RegularRetraction": {
+      "path": "Spine/M09/RegularRetraction.lean",
+      "upstream_path": "Spine/M09/RegularRetraction.lean",
+      "upstream_blob": "a968e287e7c24315de5d4f16d99e87ea05f42b06",
+      "imports": [
+        "Spine.M07.RegularRepresentation"
+      ],
+      "storage": "existing_direct_source"
+    }
+  }
+}
