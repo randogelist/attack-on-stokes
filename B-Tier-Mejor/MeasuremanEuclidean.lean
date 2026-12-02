@@ -1515,6 +1515,26 @@ theorem euclideanFourierDivergence_congr {V E : Type*}
   filter_upwards [hf, hshift] with y hy hy'
   rw [hy, hy']
 
+
+/-- Each Euclidean Fourier tensor divergence fiber is Bochner integrable for
+two L² inputs. -/
+theorem integrable_euclideanFourierDivergence_fiber {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    (frequency : V → E) {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
+    Integrable (fun y => inner ℂ (frequency x) (f y) • g (x - y)) μ := by
+  have hshift := hg.comp_measurePreserving (μ.measurePreserving_sub_left x)
+  have hi : AEStronglyMeasurable (fun y => inner ℂ (frequency x) (f y)) μ :=
+    aestronglyMeasurable_const.inner hf.aestronglyMeasurable
+  apply ((integrable_convolutionAmplitude μ hf hg x).const_mul ‖frequency x‖).mono'
+    (hi.smul hshift.aestronglyMeasurable)
+  filter_upwards with y
+  change ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ≤
+    ‖frequency x‖ * (‖f y‖ * ‖g (x - y)‖)
+  rw [norm_smul, ← mul_assoc]
+  exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
+
 /-- The positive-time projected convolution acts on weighted Fourier L²
 classes, represented as L² after multiplication by the weight. -/
 theorem existsUnique_heat_bilinear_L2 {V E : Type*}
@@ -1529,8 +1549,10 @@ theorem existsUnique_heat_bilinear_L2 {V E : Type*}
     let f (x : V) := (w x)⁻¹ • U x
     let g (x : V) := (w x)⁻¹ • W x
     ∃! Z : Lp E 2 (volume : Measure V),
-      (Z : V → E) =ᵐ[volume] fun x => Real.exp (-(a * ‖x‖ ^ 2)) •
-        euclideanLeray (frequency x) (w x • euclideanFourierDivergence volume frequency f g x) := by
+      ((Z : V → E) =ᵐ[volume] fun x => Real.exp (-(a * ‖x‖ ^ 2)) •
+        euclideanLeray (frequency x) (w x • euclideanFourierDivergence volume frequency f g x)) ∧
+      ‖Z‖ₑ ≤ ENNReal.ofReal ((Real.sqrt a)⁻¹) * (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) *
+        (2 * eLpNorm (fun x => (w x)⁻¹) 2 volume * ‖U‖ₑ * ‖W‖ₑ) := by
   dsimp only
   let w (x : V) := (1 + ‖x‖) ^ m
   let f (x : V) := (w x)⁻¹ • U x
@@ -1539,18 +1561,28 @@ theorem existsUnique_heat_bilinear_L2 {V E : Type*}
   have hwInv : Measurable (fun x => (w x)⁻¹) := by dsimp [w]; fun_prop
   have hf : Measurable f := hwInv.smul (Lp.stronglyMeasurable U).measurable
   have hg : Measurable g := hwInv.smul (Lp.stronglyMeasurable W).measurable
+  have hw_cancel (Y : Lp E 2 (volume : Measure V)) :
+      (fun x => w x • ((w x)⁻¹ • Y x)) = (Y : V → E) := by
+    funext x
+    rw [smul_smul, mul_inv_cancel₀ (hw x).ne', one_smul]
   have hweighted (Y : Lp E 2 (volume : Measure V)) :
       MemLp (fun x => w x • ((w x)⁻¹ • Y x)) 2 volume := by
-    have heq : (fun x => w x • ((w x)⁻¹ • Y x)) = (Y : V → E) := by
-      funext x
-      rw [smul_smul, mul_inv_cancel₀ (hw x).ne', one_smul]
-    rw [heq]
+    rw [hw_cancel]
     exact Lp.memLp Y
   have h := eLpNorm_heat_bilinear_of_weighted_L2 hfreq hnorm hf hg hm ha
     (hweighted U) (hweighted W)
-  refine ⟨h.1.toLp _, h.1.coeFn_toLp, ?_⟩
-  intro Z hZ
-  exact Lp.ext (hZ.trans h.1.coeFn_toLp.symm)
+  refine ⟨h.1.toLp _, ⟨h.1.coeFn_toLp, ?_⟩, ?_⟩
+  · rw [Lp.enorm_toLp]
+    have hn := h.2
+    change eLpNorm _ 2 volume ≤ ENNReal.ofReal ((Real.sqrt a)⁻¹) *
+      (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) *
+      (2 * eLpNorm (fun x => (w x)⁻¹) 2 volume *
+        eLpNorm (fun x => w x • ((w x)⁻¹ • U x)) 2 volume *
+        eLpNorm (fun x => w x • ((w x)⁻¹ • W x)) 2 volume) at hn
+    rw [hw_cancel U, hw_cancel W, ← Lp.enorm_def U, ← Lp.enorm_def W] at hn
+    exact hn
+  · intro Z hZ
+    exact Lp.ext (hZ.1.trans h.1.coeFn_toLp.symm)
 
 end Measureman
 
@@ -1602,3 +1634,4 @@ end Measureman
 #print axioms Measureman.eLpNorm_heat_projected_divergence_sub_le
 #print axioms Measureman.euclideanFourierDivergence_congr
 #print axioms Measureman.existsUnique_heat_bilinear_L2
+#print axioms Measureman.integrable_euclideanFourierDivergence_fiber
