@@ -163,7 +163,7 @@ theorem signedGraphAssembly (S : X ≃L[ℝ] A × F) (B : X →L[ℝ] X →L[ℝ
       rw [S.symm_apply_apply,left]
 /-- The positive forcing convention of the domain solver gives exactly
 the symmetric differential of the physical signed Stokes response. -/
-private theorem identifyDifferential (S : X ≃L[ℝ] A × F) (B : X →L[ℝ] X →L[ℝ] F)
+theorem identifyDifferential (S : X ≃L[ℝ] A × F) (B : X →L[ℝ] X →L[ℝ] F)
     (sym : ∀ u v, B u v = B v u) (D : X → X → X) (L : X → X →L[ℝ] X)
     (cal : ∀ u v, D u v = -S.symm (0,B u v)) (lin : ∀ u v, L u v = v - (2 : ℝ) • D u v) :
     ∀ u v, L u v = differential (signedDuhamel S B) u v := by

@@ -320,7 +320,11 @@
       "D2-EUCLID": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D2_EUCLID.lean — AttackOnStokes.Bridges.D2_EUCLID.nativeConclusion",
       "D2-TORUS": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D2_TORUS.lean — AttackOnStokes.Bridges.D2_TORUS.nativeConclusion",
       "M4.1R": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M4_1R_Native.lean — AttackOnStokes.Bridges.EuclideanGraph.native_conclusion",
-      "WR05C-L1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/PeriodicRealOrder.lean — AttackOnStokes.Bridges.PeriodicDistributions.periodicConclusion; LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EuclideanRealOrder.lean — AttackOnStokes.Bridges.EuclideanSobolev.euclideanRealOrder"
+      "WR05C-L1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/PeriodicRealOrder.lean — AttackOnStokes.Bridges.PeriodicDistributions.periodicConclusion; LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EuclideanRealOrder.lean — AttackOnStokes.Bridges.EuclideanSobolev.euclideanRealOrder",
+      "M4.2R": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalDuhamel.lean — AttackOnStokes.Bridges.CriticalDuhamel.Euclidean.native_conclusion",
+      "M4.2T": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalDuhamel.lean — AttackOnStokes.Bridges.CriticalDuhamel.Periodic.native_conclusion",
+      "M4.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalDuhamel.lean — AttackOnStokes.Bridges.CriticalDuhamel.Euclidean.aggregate and AttackOnStokes.Bridges.CriticalDuhamel.Periodic.aggregate",
+      "M4.5R": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M4_5R_Native.lean — AttackOnStokes.Bridges.EuclideanHeat.euclideanConclusion"
     },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {

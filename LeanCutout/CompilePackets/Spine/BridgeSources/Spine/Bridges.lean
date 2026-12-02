@@ -17,8 +17,8 @@ import Spine.Bridges.EuclideanRealOrder
 import Spine.Bridges.PeriodicRealOrder
 import Spine.Bridges.FourierWeight
 import Spine.Bridges.ProjectedDensity
-import Spine.Bridges.EuclideanHeatResponse
-import Spine.Bridges.PeriodicFlux
+import Spine.Bridges.M4_5R_Native
+import Spine.Bridges.SpatialTensor
 import Spine.Bridges.D2_EUCLID
 import Spine.Bridges.M11_2
 import Spine.Bridges.M11_2_Wired
@@ -29,6 +29,7 @@ import Spine.Bridges.M9_4
 import Spine.Bridges.M9_5
 import Spine.Bridges.M9_6
 import Spine.Bridges.M9_8
+import Spine.Bridges.M9_8_Collar
 import Spine.Bridges.WR05C_L2R
 import Spine.Bridges.WR05C_L2R_Native
 import Spine.Bridges.WR05C_L2T
@@ -49,6 +50,7 @@ import Spine.Bridges.M4_5T
 import Spine.Bridges.CH01
 import Spine.Bridges.D4_WIENER_READOUT
 import Spine.Bridges.M4_2
+import Spine.Bridges.CriticalDuhamel
 import Spine.Bridges.M4_5
 import Spine.Bridges.M10_1
 import Spine.Bridges.M4_3
