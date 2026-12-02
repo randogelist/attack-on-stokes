@@ -1437,3 +1437,38 @@ theorem wholeSpaceThree_project_momentum
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_project_momentum
+
+namespace Mejor.Fourierman
+open MeasureTheory FourierTransform MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped FourierTransform
+
+/-- A longitudinal L² field belongs to the kernel of the native Leray
+projection, including at the zero frequency. -/
+theorem wholeSpaceThree_realLeray_eq_zero_of_longitudinal
+    (pressure : SpatialL2)
+    (hp : ∀ᵐ ξ : Space ∂volume, ∃ c : ℂ,
+      (𝓕 (complexifyL2 pressure) : ComplexL2) ξ = c • complexifyVectorLI ξ) :
+    realLeray pressure = 0 := by
+  apply complexifyL2LI.injective
+  apply (Lp.fourierTransformₗᵢ Space ComplexVector).injective
+  change (𝓕 (complexifyL2 (realLeray pressure)) : ComplexL2) = 𝓕 (complexifyL2 0)
+  rw [show complexifyL2 0 = 0 from complexifyL2LI.map_zero, FourierTransform.fourier_zero]
+  apply Lp.ext
+  filter_upwards [realLeray_fourier_ae pressure, hp,
+    (Lp.coeFn_zero (E := ComplexVector) (p := 2) (μ := (volume : Measure Space)))]
+    with ξ hL hpξ hzero
+  obtain ⟨c, hc⟩ := hpξ
+  rw [hL, hc, hzero]
+  change leraySymbol ξ (c • complexifyVectorLI ξ) = 0
+  rw [map_smul]
+  have h := Submodule.starProjection_orthogonalComplement_singleton_eq_zero
+    (𝕜 := ℂ) (complexifyVectorLI ξ)
+  change leraySymbol ξ (complexifyVectorLI ξ) = 0 at h
+  rw [h, smul_zero]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_realLeray_eq_zero_of_longitudinal
