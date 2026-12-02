@@ -2723,3 +2723,45 @@ theorem wholeSpaceThree_fourier_heatCLM
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_fourier_heatCLM
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.RealFourier
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+/-- The real physical heat operator on the native velocity space. -/
+noncomputable def wholeSpaceThreeRealHeatCLM (t : ℝ) (ht : 0 ≤ t) :
+    SpatialL2 →L[ℝ] SpatialL2 :=
+  realPartL2CLM.comp (((wholeSpaceThreeHeatCLM t ht).restrictScalars ℝ).comp
+    complexifyL2LI.toContinuousLinearMap)
+
+theorem wholeSpaceThree_complexify_realHeatCLM
+    (t : ℝ) (ht : 0 ≤ t) (v : SpatialL2) :
+    complexifyL2 (wholeSpaceThreeRealHeatCLM t ht v) =
+      wholeSpaceThreeHeatCLM t ht (complexifyL2 v) := by
+  change complexifyL2 (realPartL2CLM (wholeSpaceThreeHeatCLM t ht (complexifyL2 v))) = _
+  apply complexify_realPartL2_of_conjugate_eq
+  apply (conjugate_eq_iff_hermitian_fourier_eq _).mpr
+  rw [wholeSpaceThree_fourier_heatCLM]
+  exact wholeSpaceThree_heat_frequency_hermitian t ht _ (hermitian_fourier_complexify v)
+
+theorem wholeSpaceThree_fourier_realHeatCLM
+    (t : ℝ) (ht : 0 ≤ t) (v : SpatialL2) :
+    𝓕 (complexifyL2 (wholeSpaceThreeRealHeatCLM t ht v)) =
+      wholeSpaceThreeHeatFrequency t ht (𝓕 (complexifyL2 v)) := by
+  rw [wholeSpaceThree_complexify_realHeatCLM, wholeSpaceThree_fourier_heatCLM]
+
+theorem wholeSpaceThree_realHeatCLM_norm_le (t : ℝ) (ht : 0 ≤ t) :
+    ‖wholeSpaceThreeRealHeatCLM t ht‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro v
+  rw [one_mul, ← complexifyL2_norm (wholeSpaceThreeRealHeatCLM t ht v),
+    ← Lp.norm_fourier_eq, wholeSpaceThree_fourier_realHeatCLM]
+  exact (wholeSpaceThree_heat_frequency_norm_le t ht _).trans_eq
+    (by rw [Lp.norm_fourier_eq, complexifyL2_norm])
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_realHeatCLM_norm_le
