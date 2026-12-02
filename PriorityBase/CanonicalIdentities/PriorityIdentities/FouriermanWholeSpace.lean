@@ -3093,3 +3093,78 @@ theorem wholeSpaceThree_heatH1_time_lipschitz
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heatH1_time_lipschitz
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+theorem wholeSpaceThree_heat_duhamel_continuousOn
+    (F : ℝ → SpatialL2) (T : ℝ) (hF : ContinuousOn F (Set.Ioo 0 T)) :
+    ContinuousOn (wholeSpaceThreeHeatDuhamelIntegrand F T) (Set.Ioo 0 T) := by
+  let G (r : ℝ) := F (T - r)
+  have hg : ContinuousOn G (Set.Ioo 0 T) :=
+    hF.comp (continuous_const.sub continuous_id).continuousOn
+      (fun r hr => ⟨sub_pos.mpr hr.2, sub_lt_self _ hr.1⟩)
+  rw [Metric.continuousOn_iff] at hg ⊢
+  intro t ht ε hε
+  let a := t / 4
+  have ha : 0 < a := by dsimp [a]; linarith [ht.1]
+  have hta : 2 * a ≤ t := by dsimp [a]; linarith [ht.1]
+  let K := ‖wholeSpaceThreeHeatH1CLM a ha‖ * a⁻¹ * ‖G t‖
+  let B := Real.sqrt (1 + (4 * Real.pi ^ 2) * (2 * a)⁻¹)
+  have hK : 0 ≤ K := by dsimp [K]; positivity
+  have hB : 0 ≤ B := Real.sqrt_nonneg _
+  obtain ⟨δ, hδ, hG⟩ := hg t ht (ε / (2 * (B + 1))) (by positivity)
+  refine ⟨min δ (min (t / 2) (ε / (2 * (K + 1)))),
+    lt_min hδ (lt_min (by linarith [ht.1]) (by positivity)), ?_⟩
+  intro s hs hdist
+  have habs : |s - t| = dist s t := (Real.dist_eq _ _).symm
+  have hnear : |s - t| < t / 2 := by
+    rw [habs]
+    exact hdist.trans_le ((min_le_right _ _).trans (min_le_left _ _))
+  have hsa : 2 * a ≤ s := by
+    have hh := (abs_lt.mp hnear).1
+    dsimp [a]
+    linarith
+  let S := wholeSpaceThreeHeatH1CLM s hs.1
+  let U := wholeSpaceThreeHeatH1CLM t ht.1
+  have hS : ‖S‖ ≤ B := by
+    refine (wholeSpaceThree_heatH1CLM_norm_le s hs.1).trans (Real.sqrt_le_sqrt ?_)
+    apply add_le_add_right
+    exact mul_le_mul_of_nonneg_left (inv_anti₀ (by positivity) (by linarith)) (by positivity)
+  have hdG := hG s hs (hdist.trans_le (min_le_left _ _))
+  rw [dist_eq_norm] at hdG
+  have hdK : |s - t| < ε / (2 * (K + 1)) := by
+    rw [habs]
+    exact hdist.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+  have hsmallG := (lt_div_iff₀ (show 0 < 2 * (B + 1) by positivity)).mp hdG
+  have hsmallK := (lt_div_iff₀ (show 0 < 2 * (K + 1) by positivity)).mp hdK
+  rw [dist_eq_norm, wholeSpaceThreeHeatDuhamelIntegrand, dif_pos hs.1,
+    wholeSpaceThreeHeatDuhamelIntegrand, dif_pos ht.1]
+  change ‖S (G s) - U (G t)‖ < ε
+  have hsplit : S (G s) - U (G t) = S (G s - G t) + (S (G t) - U (G t)) := by
+    rw [map_sub]
+    abel
+  rw [hsplit]
+  refine (norm_add_le _ _).trans_lt ?_
+  have hleft := (S.le_opNorm (G s - G t)).trans
+    (mul_le_mul_of_nonneg_right hS (norm_nonneg _))
+  have hright : ‖S (G t) - U (G t)‖ ≤ |s - t| * K := by
+    refine (wholeSpaceThree_heatH1_time_lipschitz ha hsa hta (G t)).trans_eq ?_
+    dsimp [K]
+    ring
+  exact (add_le_add hleft hright).trans_lt (by nlinarith [norm_nonneg (G s - G t), abs_nonneg (s - t)])
+
+theorem wholeSpaceThree_heat_duhamel_aestronglyMeasurable
+    (F : ℝ → SpatialL2) (T : ℝ) (hF : ContinuousOn F (Set.Ioo 0 T)) :
+    AEStronglyMeasurable (wholeSpaceThreeHeatDuhamelIntegrand F T)
+      (volume.restrict (Set.Ioo 0 T)) :=
+  (wholeSpaceThree_heat_duhamel_continuousOn F T hF).aestronglyMeasurable_of_isSeparable
+    measurableSet_Ioo (by
+      change TopologicalSpace.IsSeparable {r : ℝ | r ∈ Set.Ioo 0 T}
+      simpa only [Subtype.range_coe_subtype] using
+        (TopologicalSpace.isSeparable_range (continuous_subtype_val (p := fun r : ℝ => r ∈ Set.Ioo 0 T))))
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_duhamel_aestronglyMeasurable
