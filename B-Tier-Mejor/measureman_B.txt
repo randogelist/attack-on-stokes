@@ -664,9 +664,21 @@ derivatives of the fluxes v_j v. Finite mass and finite first moment
 of both inputs justify differentiating their convolution.
 Lean 4.33.0 checked exists_global_projected_physical_evolution and
 exists_global_euclidean_coordinate_flux with propext, Classical.choice
-and Quot.sound. The physical pressure gradient, real-valuedness,
-physical incompressibility, higher time regularity and the Gaussian
-event argument remain open.
+and Quot.sound.
+
+For each solenoidal complex-valued Schwartz datum in this small
+inverse-mass class, exists_global_complex_velocity_pressure gives a
+global velocity with the prescribed trace and a scalar pressure.
+Spatial divergence vanishes at every nonnegative time. At each positive
+time and each physical point they satisfy the unforced momentum equation
+in advective form. The longitudinal projection gives the pressure
+gradient. Finite mass and finite first moment of the pressure symbol
+give a continuously differentiable pressure in space. This uses the
+same velocity for incompressibility, advection, pressure and viscosity.
+Lean 4.33.0 checked the existence theorem and the pressure and divergence
+identities with propext, Classical.choice and Quot.sound. Recovery of
+real-valued fields from real data, higher spacetime regularity and the
+Gaussian event argument remain open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources

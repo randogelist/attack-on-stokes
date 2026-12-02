@@ -1505,15 +1505,14 @@ noncomputable def euclideanFourierDivergence {V E : Type*}
   ∫ y, inner ℂ (frequency x) (f y) • g (x - y) ∂μ
 
 
-/-- The Fourier divergence contributes one output-frequency factor. -/
-theorem norm_euclideanFourierDivergence_le_convolution {V E : Type*}
+private theorem norm_divergence_le_of_integrable_fiber {V E : Type*}
     [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
     (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
-    (frequency : V → E) {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
+    (frequency : V → E) {f g : V → E} (x : V)
+    (hi : Integrable (fun y => ‖f y‖ * ‖g (x-y)‖) μ) :
     ‖euclideanFourierDivergence μ frequency f g x‖ ≤
       ‖frequency x‖ * (∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ) := by
-  have hi := integrable_convolutionAmplitude μ hf hg x
   unfold euclideanFourierDivergence
   calc
     _ ≤ ∫ y, ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ∂μ :=
@@ -1525,6 +1524,16 @@ theorem norm_euclideanFourierDivergence_le_convolution {V E : Type*}
       rw [norm_smul, ← mul_assoc]
       exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
     _ = _ := integral_const_mul _ _
+
+/-- The Fourier divergence contributes one output-frequency factor. -/
+theorem norm_euclideanFourierDivergence_le_convolution {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    (frequency : V → E) {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
+    ‖euclideanFourierDivergence μ frequency f g x‖ ≤
+      ‖frequency x‖ * (∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ) := by
+  exact norm_divergence_le_of_integrable_fiber μ frequency x (integrable_convolutionAmplitude μ hf hg x)
 
 private theorem convolution_amplitude_le_L2 {V E : Type*}
     [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
@@ -4785,12 +4794,12 @@ theorem directional_inverse_fourier {V E : Type*}
 open scoped Convolution in
 /-- The first absolute moment of a bilinear convolution is finite if both
 inputs have finite mass and first absolute moment. -/
-theorem integrable_first_moment_convolution {V E F G : Type*}
+theorem integrable_first_moment_convolution {𝕜 V E F G : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [MeasurableSpace V] [BorelSpace V]
-    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
-    [NormedAddCommGroup G] [NormedSpace ℂ G]
-    (B : E →L[ℂ] F →L[ℂ] G) {f : V → E} {g : V → F} (hf : Integrable f volume)
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedSpace ℝ G]
+    (B : E →L[𝕜] F →L[𝕜] G) {f : V → E} {g : V → F} (hf : Integrable f volume)
     (hg : Integrable g volume) (hf₁ : Integrable (fun x => ‖x‖ * ‖f x‖) volume)
     (hg₁ : Integrable (fun x => ‖x‖ * ‖g x‖) volume) :
     Integrable (fun x => ‖x‖ * ‖(f ⋆[B] g) x‖) volume := by
@@ -5171,6 +5180,305 @@ theorem exists_global_euclidean_coordinate_flux {d : ℕ} (hd : 1 < d)
   simpa only [EuclideanSpace.basisFun_inner] using inverse_fourier_divergence_eq_flux_derivatives
     (EuclideanSpace.basisFun (Fin d) ℝ) (EuclideanSpace.basisFun (Fin d) ℂ) hcoord hi hi h₁ h₁ p
 
+/-- Scalar Fourier pressure for the unprojected tensor divergence. The value
+at zero frequency is fixed by the division convention. -/
+noncomputable def pressureMode {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (ξ D : E) : ℂ := -inner ℂ ξ D / ((‖ξ‖^2 : ℝ) : ℂ)
+
+open scoped Convolution in
+/-- The pressure multiplier preserves finite Fourier mass and first moment.
+Its apparent singularity at the origin cancels the output frequency in
+the tensor divergence. -/
+theorem integrable_pressure_mode {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {f : V → E} (hf : Integrable f volume) (h₁ : Integrable (fun x => ‖x‖ * ‖f x‖) volume) :
+    let D := euclideanFourierDivergence volume frequency f f
+    let P (x : V) := pressureMode (frequency x) (D x)
+    Integrable D volume ∧ Integrable P volume ∧ Integrable (fun x => ‖x‖ * ‖P x‖) volume := by
+  intro D P
+  let mul := ContinuousLinearMap.mul ℝ ℝ
+  let M := (fun x => ‖f x‖) ⋆[mul] (fun x => ‖f x‖)
+  have hM : Integrable M volume := hf.norm.integrable_convolution mul hf.norm
+  have hM₁ : Integrable (fun x => ‖x‖ * ‖M x‖) volume :=
+    integrable_first_moment_convolution mul hf.norm hf.norm
+      (by simpa only [Real.norm_of_nonneg (norm_nonneg _)] using h₁)
+      (by simpa only [Real.norm_of_nonneg (norm_nonneg _)] using h₁)
+  have hM₀ (x : V) : 0 ≤ M x := integral_nonneg (fun _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+  have hm : Measurable D := by
+    let f' := hf.aestronglyMeasurable.mk f
+    have hh : Measurable f' := hf.aestronglyMeasurable.stronglyMeasurable_mk.measurable
+    have hd := measurable_euclideanFourierDivergence_path (X := ℝ) volume hfreq
+      (hh.comp measurable_snd) (hh.comp measurable_snd)
+    unfold D
+    rw [euclideanFourierDivergence_congr volume frequency hf.aestronglyMeasurable.ae_eq_mk hf.aestronglyMeasurable.ae_eq_mk]
+    exact hd.comp ((measurable_const (a := (0 : ℝ))).prodMk (measurable_id (α := V)))
+  have hp : Measurable P := by
+    dsimp only [P, pressureMode]
+    exact ((continuous_inner (𝕜 := ℂ)).measurable.comp (hfreq.prodMk hm)).neg.div
+      (Complex.continuous_ofReal.measurable.comp (hfreq.norm.pow_const 2))
+  have hb : ∀ᵐ x ∂(volume : Measure V), ‖D x‖ ≤ ‖frequency x‖ * M x := by
+    filter_upwards [hf.norm.ae_convolution_exists mul hf.norm] with x hx
+    exact norm_divergence_le_of_integrable_fiber volume frequency x hx.integrable
+  have hbP : ∀ᵐ x ∂(volume : Measure V), ‖P x‖ ≤ M x := hb.mono fun x hx => by
+    by_cases hz : frequency x = 0
+    · simpa [P, pressureMode, hz] using hM₀ x
+    · simpa only [P, pressureMode, one_mul, norm_one, div_one] using
+        euclidean_pressure_norm_le _ _ hz (1 : ℂ) one_ne_zero hx
+  refine ⟨hM₁.mono' hm.aestronglyMeasurable ?_, hM.mono' hp.aestronglyMeasurable hbP,
+    hM₁.mono' (continuous_norm.aestronglyMeasurable.mul hp.aestronglyMeasurable.norm) ?_⟩
+  · filter_upwards [hb] with x hx
+    simpa only [hnorm, Real.norm_of_nonneg (hM₀ _)] using hx
+  · filter_upwards [hbP] with x hx
+    simpa only [Real.norm_of_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _)),
+      Real.norm_of_nonneg (hM₀ _)] using mul_le_mul_of_nonneg_left hx (norm_nonneg x)
+
+/-- In coordinates the longitudinal part of the tensor forcing is the
+physical gradient of the inverse Fourier pressure. -/
+theorem inverse_leray_pressure_gradient {d : ℕ}
+    {f : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℂ (Fin d)} (hf : Integrable f volume)
+    (h₁ : Integrable (fun x => ‖x‖ * ‖f x‖) volume) :
+    let V := EuclideanSpace ℝ (Fin d)
+    let D := euclideanFourierDivergence volume complexFrequency f f
+    let P (x : V) := pressureMode (complexFrequency x) (D x)
+    let c := 2 * (Real.pi : ℂ) * Complex.I
+    ContDiff ℝ 1 (𝓕⁻ P) ∧ ∀ (p : V) (i : Fin d),
+      (𝓕⁻ (fun x => -c • euclideanLeray (complexFrequency x) (D x)) p) i =
+        -(𝓕⁻ (fun x => c • D x) p) i - fderiv ℝ (𝓕⁻ P) p (EuclideanSpace.basisFun (Fin d) ℝ i) := by
+  intro V D P c
+  obtain ⟨hfreq, hnorm, _⟩ := complexFrequency_coordinates (d := d)
+  obtain ⟨hD, hP, hP₁⟩ := integrable_pressure_mode hfreq hnorm hf h₁
+  have hreg : ContDiff ℝ 1 (𝓕 P) := by
+    apply Real.contDiff_fourier (N := (1 : ℕ∞))
+    intro j hj
+    have hj' : j ≤ 1 := by exact_mod_cast hj
+    interval_cases j
+    · simpa only [pow_zero, one_mul] using hP.norm
+    · simpa only [pow_one] using hP₁
+  refine ⟨?_, ?_⟩
+  · have hh : 𝓕⁻ P = (𝓕 P) ∘ (fun x : V => -x) := funext (Real.fourierInv_eq_fourier_neg P)
+    rw [hh]
+    exact hreg.comp contDiff_id.neg
+  intro p i
+  let G (x : V) := c • P x • complexFrequency x
+  have hG : Integrable G volume := by
+    apply (hP₁.const_mul ‖c‖).mono' ((hP.aestronglyMeasurable.smul hfreq.aestronglyMeasurable).const_smul c)
+    filter_upwards with x
+    change ‖c • P x • complexFrequency x‖ ≤ ‖c‖ * (‖x‖ * ‖P x‖)
+    simp only [norm_smul, hnorm, mul_comm ‖P x‖, le_refl]
+  let k (x : V) := Complex.exp (((2 * Real.pi * inner ℝ x p : ℝ) : ℂ) * Complex.I)
+  have hk : Continuous k := by unfold k; fun_prop
+  have hn (x : V) : ‖k x‖ = 1 := by simp [k, Complex.norm_exp]
+  have hi {F : V → EuclideanSpace ℂ (Fin d)} (hF : Integrable F volume) :
+      Integrable (fun x => k x • F x) volume := by
+    refine hF.norm.mono' (hk.aestronglyMeasurable.smul hF.aestronglyMeasurable) ?_
+    filter_upwards with x
+    simp only [norm_smul, hn, one_mul, le_refl]
+  have hsplit : 𝓕⁻ (fun x => -c • euclideanLeray (complexFrequency x) (D x)) p =
+      -(𝓕⁻ (fun x => c • D x) p) - 𝓕⁻ G p := by
+    simp only [Real.fourierInv_eq']
+    change _ = -(∫ x, k x • c • D x) - ∫ x, k x • G x
+    have hcd : Integrable (fun x => c • D x) volume := hD.smul c
+    have hneg : Integrable (fun x => -(k x • c • D x)) volume := (hi hcd).neg
+    rw [← integral_neg, ← integral_sub hneg (hi hG)]
+    apply integral_congr_ae
+    filter_upwards with x
+    change k x • (-c) • euclideanLeray (complexFrequency x) (D x) =
+      -(k x • c • D x) - k x • c • P x • complexFrequency x
+    simp only [P, pressureMode, euclideanLeray, neg_div, neg_smul, smul_sub, smul_neg]
+  have hgrad : (𝓕⁻ G p) i = fderiv ℝ (𝓕⁻ P) p (EuclideanSpace.basisFun (Fin d) ℝ i) := by
+    let B := innerSL ℂ (EuclideanSpace.basisFun (Fin d) ℂ i)
+    rw [directional_inverse_fourier hP hP₁, Real.fourierInv_eq', Real.fourierInv_eq']
+    change (∫ x, k x • G x) i = ∫ x, k x • c • (inner ℝ x (EuclideanSpace.basisFun (Fin d) ℝ i)) • P x
+    rw [← EuclideanSpace.basisFun_inner (Fin d) ℂ (∫ x, k x • G x) i]
+    change B (∫ x, k x • G x) = _
+    rw [← B.integral_comp_comm (hi hG)]
+    apply integral_congr_ae
+    filter_upwards with x
+    change inner ℂ _ (k x • c • P x • complexFrequency x) = _
+    simp only [inner_smul_right, EuclideanSpace.basisFun_inner,
+      complexFrequency, smul_eq_mul, Complex.real_smul]
+    change k x * (c * (P x * ((x i : ℝ) : ℂ))) = k x * (c * (((inner ℝ x (EuclideanSpace.basisFun (Fin d) ℝ i)) : ℂ) * P x))
+    rw [EuclideanSpace.inner_basisFun_real]
+    ring
+  rw [hsplit, ← hgrad]
+  rfl
+
+theorem inner_complexFrequency_eq_sum {d : ℕ} (x : EuclideanSpace ℝ (Fin d)) (u : EuclideanSpace ℂ (Fin d)) :
+    inner ℂ (complexFrequency x) u = ∑ i, (x i : ℂ) * u i := by
+  rw [EuclideanSpace.inner_eq_star_dotProduct]
+  simp [complexFrequency, dotProduct, mul_comm]
+
+/-- Fourier transversality forces the physical divergence to vanish
+pointwise when the Fourier amplitude has finite first moment. -/
+theorem divergence_inverse_fourier_eq_zero {d : ℕ}
+    {f : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℂ (Fin d)} (hf : Integrable f volume)
+    (h₁ : Integrable (fun x => ‖x‖ * ‖f x‖) volume)
+    (hperp : ∀ x, inner ℂ (complexFrequency x) (f x) = 0)
+    (p : EuclideanSpace ℝ (Fin d)) :
+    ∑ i, (fderiv ℝ (𝓕⁻ f) p (EuclideanSpace.basisFun (Fin d) ℝ i)) i = 0 := by
+  let V := EuclideanSpace ℝ (Fin d)
+  let c := 2 * (Real.pi : ℂ) * Complex.I
+  let k (x : V) := Complex.exp (((2 * Real.pi * inner ℝ x p : ℝ) : ℂ) * Complex.I)
+  let e := EuclideanSpace.basisFun (Fin d) ℝ
+  let B (i : Fin d) := innerSL ℂ (EuclideanSpace.basisFun (Fin d) ℂ i)
+  let H (i : Fin d) (x : V) := k x • c • (inner ℝ x (e i)) • f x
+  have hk : Continuous k := by unfold k; fun_prop
+  have hn (x : V) : ‖k x‖ = 1 := by simp [k, Complex.norm_exp]
+  have hi (i : Fin d) : Integrable (H i) volume := by
+    have hm := (show Continuous (fun x : V => inner ℝ x (e i)) by fun_prop).aestronglyMeasurable.smul hf.aestronglyMeasurable
+    apply (h₁.const_mul (‖c‖*‖e i‖)).mono' (hk.aestronglyMeasurable.smul (hm.const_smul c))
+    filter_upwards with x
+    change ‖k x • c • inner ℝ x (e i) • f x‖ ≤ (‖c‖*‖e i‖)*(‖x‖*‖f x‖)
+    simp only [norm_smul, hn, one_mul]
+    calc
+      _ ≤ ‖c‖*((‖x‖*‖e i‖)*‖f x‖) := by gcongr; exact norm_inner_le_norm _ _
+      _ = _ := by ring
+  have he (i : Fin d) : (fderiv ℝ (𝓕⁻ f) p (e i)) i = ∫ x, B i (H i x) := by
+    rw [directional_inverse_fourier hf h₁, Real.fourierInv_eq']
+    change (∫ x, H i x) i = _
+    rw [← EuclideanSpace.basisFun_inner (Fin d) ℂ (∫ x, H i x) i]
+    exact ((B i).integral_comp_comm (hi i)).symm
+  change ∑ i, (fderiv ℝ (𝓕⁻ f) p (e i)) i = 0
+  simp_rw [he]
+  rw [← integral_finsetSum _ (fun i _ => (B i).integrable_comp (hi i))]
+  apply integral_eq_zero_of_ae
+  filter_upwards with x
+  change ∑ i, inner ℂ (EuclideanSpace.basisFun (Fin d) ℂ i) (k x • c • inner ℝ x (e i) • f x) = 0
+  have hcoord (i : Fin d) : inner ℝ x (e i) = x i := EuclideanSpace.inner_basisFun_real _ _ _
+  simp only [inner_smul_right, EuclideanSpace.basisFun_inner, hcoord, ← Finset.mul_sum]
+  change k x * (c * ∑ i, (x i : ℂ) * f x i) = 0
+  rw [← inner_complexFrequency_eq_sum x (f x), hperp, mul_zero, mul_zero]
+
+open LineDeriv in
+/-- A divergence-free physical Schwartz datum has transverse Fourier modes
+at every frequency. -/
+theorem transverse_fourier_of_divergence_free {d : ℕ}
+    (g : 𝓢(EuclideanSpace ℝ (Fin d), EuclideanSpace ℂ (Fin d)))
+    (hdiv : ∀ p, ∑ i, (fderiv ℝ g p (EuclideanSpace.basisFun (Fin d) ℝ i)) i = 0)
+    (x : EuclideanSpace ℝ (Fin d)) : inner ℂ (complexFrequency x) ((𝓕 g) x) = 0 := by
+  let V := EuclideanSpace ℝ (Fin d)
+  let e := EuclideanSpace.basisFun (Fin d) ℝ
+  let c := 2 * (Real.pi : ℂ) * Complex.I
+  let F (i : Fin d) := ∂_{e i} g
+  let k (y : V) := Complex.exp (((-2 * Real.pi * inner ℝ y x : ℝ) : ℂ) * Complex.I)
+  let B (i : Fin d) := innerSL ℂ (EuclideanSpace.basisFun (Fin d) ℂ i)
+  have hc : Continuous k := by unfold k; fun_prop
+  have hn (y : V) : ‖k y‖ = 1 := by simp [k, Complex.norm_exp]
+  have hi (i : Fin d) : Integrable (fun y => k y • F i y) volume := by
+    refine (F i).integrable.norm.mono' (hc.aestronglyMeasurable.smul (F i).integrable.aestronglyMeasurable) ?_
+    filter_upwards with y
+    simp only [norm_smul, hn, one_mul, le_refl]
+  have he (i : Fin d) : (𝓕 (F i) x) i = ∫ y, B i (k y • F i y) := by
+    rw [SchwartzMap.fourier_coe, Real.fourier_eq']
+    change (∫ y, k y • F i y) i = _
+    rw [← EuclideanSpace.basisFun_inner (Fin d) ℂ (∫ y, k y • F i y) i]
+    exact ((B i).integral_comp_comm (hi i)).symm
+  have hsum : ∑ i, (𝓕 (F i) x) i = 0 := by
+    simp_rw [he]
+    rw [← integral_finsetSum _ (fun i _ => (B i).integrable_comp (hi i))]
+    apply integral_eq_zero_of_ae
+    filter_upwards with y
+    change ∑ i, inner ℂ (EuclideanSpace.basisFun (Fin d) ℂ i) (k y • F i y) = 0
+    simp only [inner_smul_right, EuclideanSpace.basisFun_inner, ← Finset.mul_sum]
+    change k y * (∑ i, (fderiv ℝ g y (e i)) i) = 0
+    rw [hdiv, mul_zero]
+  have hsymbol (i : Fin d) : (𝓕 (F i) x) i = c * ((x i : ℂ) * (𝓕 g) x i) := by
+    unfold F
+    rw [SchwartzMap.fourier_lineDerivOp_eq]
+    change (c • (SchwartzMap.smulLeftCLM _ (inner ℝ · (e i)) (𝓕 g) x)) i = _
+    have ht : (inner ℝ · (e i)).HasTemperateGrowth := ((innerSL ℝ).flip (e i)).hasTemperateGrowth
+    rw [SchwartzMap.smulLeftCLM_apply_apply ht, EuclideanSpace.inner_basisFun_real]
+    rfl
+  simp_rw [hsymbol] at hsum
+  rw [← Finset.mul_sum, ← inner_complexFrequency_eq_sum] at hsum
+  have hne : c ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) (by exact_mod_cast Real.pi_ne_zero)) Complex.I_ne_zero
+  exact (mul_eq_zero.mp hsum).resolve_left hne
+
+/-- For a divergence-free field the physical tensor-flux divergence is
+the advective derivative in coordinates. -/
+theorem flux_eq_advection_of_divergence_free {d : ℕ}
+    {v : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℂ (Fin d)} {p : EuclideanSpace ℝ (Fin d)}
+    (hv : DifferentiableAt ℝ v p)
+    (hdiv : ∑ i, (fderiv ℝ v p (EuclideanSpace.basisFun (Fin d) ℝ i)) i = 0) :
+    ∑ i, fderiv ℝ (fun y => (v y i) • v y) p (EuclideanSpace.basisFun (Fin d) ℝ i) =
+      ∑ i, (v p i) • fderiv ℝ v p (EuclideanSpace.basisFun (Fin d) ℝ i) := by
+  let e := EuclideanSpace.basisFun (Fin d) ℝ
+  have he (i : Fin d) : fderiv ℝ (fun y => (v y i) • v y) p (e i) =
+      (v p i) • fderiv ℝ v p (e i) + (fderiv ℝ v p (e i)) i • v p := by
+    let B := (innerSL ℂ (EuclideanSpace.basisFun (Fin d) ℂ i)).restrictScalars ℝ
+    have hh := B.hasFDerivAt.comp p hv.hasFDerivAt
+    have hcomp (y : EuclideanSpace ℝ (Fin d)) : B (v y) = v y i :=
+      EuclideanSpace.basisFun_inner (Fin d) ℂ (v y) i
+    have h := hh.smul hv.hasFDerivAt
+    change HasFDerivAt (fun y => B (v y) • v y) _ p at h
+    simp_rw [hcomp] at h
+    rw [h.fderiv]
+    change _ + B (fderiv ℝ v p (e i)) • v p = _
+    rw [show B (fderiv ℝ v p (e i)) = (fderiv ℝ v p (e i)) i from EuclideanSpace.basisFun_inner (Fin d) ℂ (fderiv ℝ v p (e i)) i]
+    change B (v p) • fderiv ℝ v p (e i) + (fderiv ℝ v p (e i)) i • v p = _
+    rw [hcomp]
+  change ∑ i, fderiv ℝ (fun y => (v y i) • v y) p (e i) = _
+  simp_rw [he]
+  rw [Finset.sum_add_distrib, ← Finset.sum_smul, hdiv, zero_smul, add_zero]
+
+open scoped Laplacian in
+/-- Complex-valued Euclidean velocity and scalar pressure satisfy the
+unforced momentum and incompressibility equations for solenoidal Schwartz
+data with sufficiently small inverse Fourier mass. -/
+theorem exists_global_complex_velocity_pressure {d : ℕ} (hd : 1 < d)
+    {ν : ℝ} (hν : 0 < ν) (g : 𝓢(EuclideanSpace ℝ (Fin d), EuclideanSpace ℂ (Fin d)))
+    (hdiv : ∀ p, ∑ i, (fderiv ℝ g p (EuclideanSpace.basisFun (Fin d) ℝ i)) i = 0) :
+    let V := EuclideanSpace ℝ (Fin d)
+    let E := EuclideanSpace ℂ (Fin d)
+    let e := EuclideanSpace.basisFun (Fin d) ℝ
+    let a := ν * (2*Real.pi)^2
+    let c := 2 * (Real.pi : ℂ) * Complex.I
+    let A₀ := ∫⁻ x, ‖(𝓕 g) x‖ₑ / ‖x‖ₑ
+    ‖c‖ * A₀.toReal < a →
+    ∃ (v : ℝ → V → E) (P : ℝ → V → ℂ), v 0 = g ∧ Continuous (fun z : ℝ × V => v z.1 z.2) ∧
+      (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (v t) ∧ ContDiff ℝ 1 (P t) ∧
+        ∀ p, ∑ i, (fderiv ℝ (v t) p (e i)) i = 0) ∧
+      ∀ t > 0, ∀ p, DifferentiableAt ℝ (fun s => v s p) t ∧
+        ContinuousAt (fun z : ℝ × V => deriv (fun s => v s z.2) z.1) (t,p) ∧
+        ∀ i, (deriv (fun s => v s p) t) i +
+          (∑ j, (v t p j) • fderiv ℝ (v t) p (e j)) i =
+          (ν • (Δ (v t)) p) i - fderiv ℝ (P t) p (e i) := by
+  intro V E e a c A₀ hsmall
+  have : Nonempty (Fin d) := Fin.pos_iff_nonempty.mp (by omega)
+  obtain ⟨hfreq, hnorm, hcoord⟩ := complexFrequency_coordinates (d := d)
+  have hdim : 1 < Module.finrank ℝ V := by simpa [V] using hd
+  have hσ : (-(2 * Real.pi) * Complex.I : ℂ) = -c := by dsimp [c]; ring
+  obtain ⟨u, v, _, htrace, hc, hreg, hlong, htime, he, hmom, _⟩ :=
+    exists_global_projected_physical_evolution hfreq hnorm hν g hdim (by simpa only [hσ, norm_neg] using hsmall)
+  let D (t : ℝ) := euclideanFourierDivergence volume complexFrequency (u t) (u t)
+  let P (t : ℝ) := 𝓕⁻ (fun x => pressureMode (complexFrequency x) (D t x))
+  have hsplit (t : ℝ) (ht : 0 ≤ t) := inverse_leray_pressure_gradient (hmom t ht).1 (hmom t ht).2
+  have hperp (t : ℝ) (ht : 0 ≤ t) (x : V) : inner ℂ (complexFrequency x) (u t x) = 0 := by
+    rw [hlong t ht x, transverse_fourier_of_divergence_free g hdiv x, smul_zero]
+  have hinc (t : ℝ) (ht : 0 ≤ t) (p : V) : ∑ i, (fderiv ℝ (v t) p (e i)) i = 0 := by
+    rw [(hreg t ht).1]
+    exact divergence_inverse_fourier_eq_zero (hmom t ht).1 (hmom t ht).2 (hperp t ht) p
+  refine ⟨v, P, htrace, hc, fun t ht => ⟨(hreg t ht).2, (hsplit t ht).1, hinc t ht⟩, ?_⟩
+  intro t ht p
+  refine ⟨(htime t ht p).1.differentiableAt, (htime t ht p).2, ?_⟩
+  intro i
+  have hflux : 𝓕⁻ (fun x => c • D t x) p = ∑ j, (v t p j) • fderiv ℝ (v t) p (e j) := by
+    rw [← flux_eq_advection_of_divergence_free ((hreg t ht.le).2.differentiable (by simp) p) (hinc t ht.le p),
+      (hreg t ht.le).1]
+    simpa only [EuclideanSpace.basisFun_inner] using inverse_fourier_divergence_eq_flux_derivatives
+      e (EuclideanSpace.basisFun (Fin d) ℂ) hcoord (hmom t ht.le).1 (hmom t ht.le).1
+      (hmom t ht.le).2 (hmom t ht.le).2 p
+  rw [← hflux, he t ht p, hσ]
+  change (𝓕⁻ (fun x => -c • euclideanLeray (complexFrequency x) (D t x)) p) i +
+    (ν • (Δ (v t)) p) i + (𝓕⁻ (fun x => c • D t x) p) i = _
+  rw [(hsplit t ht.le).2 p i]
+  dsimp only [P, D]
+  abel
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -5295,3 +5603,7 @@ end Measureman
 #print axioms Measureman.directional_product_inverse_convolution
 #print axioms Measureman.inverse_fourier_divergence_eq_flux_derivatives
 #print axioms Measureman.exists_global_euclidean_coordinate_flux
+#print axioms Measureman.inverse_leray_pressure_gradient
+#print axioms Measureman.transverse_fourier_of_divergence_free
+#print axioms Measureman.divergence_inverse_fourier_eq_zero
+#print axioms Measureman.exists_global_complex_velocity_pressure
