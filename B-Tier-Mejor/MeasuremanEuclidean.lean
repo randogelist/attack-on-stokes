@@ -969,6 +969,44 @@ theorem exists_continuous_heat_L2 {V E : Type*}
     rw [Lp.enorm_toLp]
     exact (memLp_heat_multiplier hf (le_max_right t 0)).2
 
+/-- The Euclidean Leray symbol written as a measurable coefficient formula.
+At zero frequency it is the identity. -/
+noncomputable def euclideanLeray {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] (frequency v : E) : E :=
+  v - (inner ℂ frequency v / ((‖frequency‖ ^ 2 : ℝ) : ℂ)) • frequency
+
+theorem euclideanLeray_eq_starProjection {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] (frequency v : E) :
+    euclideanLeray frequency v = (Submodule.span ℂ {frequency})ᗮ.starProjection v := by
+  unfold euclideanLeray
+  have hp : (Submodule.span ℂ {frequency}).starProjection v =
+      (inner ℂ frequency v / ((‖frequency‖ ^ 2 : ℝ) : ℂ)) • frequency :=
+    Submodule.starProjection_singleton ℂ (v := frequency) v
+  rw [← hp, sub_eq_iff_eq_add, add_comm]
+  exact ((Submodule.span ℂ {frequency}).starProjection_add_starProjection_orthogonal v).symm
+
+/-- Applying the Leray symbol to an already weighted Fourier field preserves
+its weighted L² class and contracts its norm. -/
+theorem memLp_euclideanLeray {X E : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    {μ : Measure X} {frequency f : X → E}
+    (hfrequency : AEStronglyMeasurable frequency μ) (hf : MemLp f 2 μ) :
+    MemLp (fun x => euclideanLeray (frequency x) (f x)) 2 μ ∧
+      eLpNorm (fun x => euclideanLeray (frequency x) (f x)) 2 μ ≤ eLpNorm f 2 μ := by
+  have hd : AEStronglyMeasurable (fun x => ((‖frequency x‖ ^ 2 : ℝ) : ℂ)) μ :=
+    Complex.continuous_ofReal.comp_aestronglyMeasurable (hfrequency.norm.pow 2)
+  have hquot : AEStronglyMeasurable
+      (fun x => inner ℂ (frequency x) (f x) / ((‖frequency x‖ ^ 2 : ℝ) : ℂ)) μ :=
+    ((hfrequency.inner hf.aestronglyMeasurable).aemeasurable.div hd.aemeasurable).aestronglyMeasurable
+  have hc : AEStronglyMeasurable (fun x => euclideanLeray (frequency x) (f x)) μ :=
+    hf.aestronglyMeasurable.sub
+      (hquot.smul hfrequency)
+  have hb : ∀ᵐ x ∂μ, ‖euclideanLeray (frequency x) (f x)‖ ≤ ‖f x‖ := by
+    filter_upwards with x
+    rw [euclideanLeray_eq_starProjection]
+    exact (Submodule.span ℂ {frequency x})ᗮ.norm_starProjection_apply_le _
+  exact ⟨hf.of_le hc hb, eLpNorm_mono_ae hb⟩
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1004,3 +1042,4 @@ end Measureman
 #print axioms Measureman.tendsto_heat_L2
 #print axioms Measureman.memLp_heat_multiplier
 #print axioms Measureman.exists_continuous_heat_L2
+#print axioms Measureman.memLp_euclideanLeray
