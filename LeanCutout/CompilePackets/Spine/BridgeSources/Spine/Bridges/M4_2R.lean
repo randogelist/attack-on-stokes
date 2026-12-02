@@ -1,3 +1,5 @@
+import Spine.Bridges.GraphInterpolation
+import Spine.Bridges.CellHolder
 import Spine.Bridges.CriticalConvolution
 import Spine.Bridges.M4_1R
 

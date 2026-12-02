@@ -13,6 +13,9 @@ import Spine.Bridges.M9_1
 import Spine.Bridges.M9_4R
 import Spine.Bridges.M9_4T
 import Spine.Bridges.WR05C_L1
+import Spine.Bridges.EuclideanRealOrder
+import Spine.Bridges.FourierWeight
+import Spine.Bridges.ProjectedDensity
 import Spine.Bridges.D2_EUCLID
 import Spine.Bridges.M11_2
 import Spine.Bridges.M11_2_Wired
@@ -30,6 +33,7 @@ import Spine.Bridges.WR05C_L2T_Native
 import Spine.Bridges.WR05C_L5_TRACE
 import Spine.Bridges.WR05C_L5_TRACE_Native
 import Spine.Bridges.M4_1R
+import Spine.Bridges.M4_1R_Native
 import Spine.Bridges.M4_1T
 import Spine.Bridges.M4_1T_Native
 import Spine.Bridges.M6_6

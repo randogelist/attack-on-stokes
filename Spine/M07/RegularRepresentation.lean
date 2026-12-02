@@ -808,9 +808,9 @@ theorem gghCutDiagonal_energy_bound (K : X →L[ℝ] X)
 
 /-- WR05a: produce the exact compiled finite-cell inverse input from
 a nested causal cut calibration. -/
-theorem GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS
+def gghFiniteCellsOfOrthogonalCuts
     (K : X →L[ℝ] X) (c : GGHOrthogonalCausalCuts K) :
-    Nonempty (GGHFiniteCellDecomposition K) := by
+    GGHFiniteCellDecomposition K := by
   let D := gghCutDiagonal c.cut K c.count
   let V := K - D
   have hD : ‖D‖ ≤ 1 / 2 := by
@@ -830,7 +830,7 @@ theorem GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS
     have hh := gghCutDiagonal_restrict K c i hi x c.count le_rfl
     rw [min_eq_right hi] at hh
     exact hh
-  refine ⟨⟨c.count, D, V, c.cut, ?_, hD, c.zero_cut, c.full_cut, ?_, ?_⟩⟩
+  refine ⟨c.count, D, V, c.cut, ?_, hD, c.zero_cut, c.full_cut, ?_, ?_⟩
   · intro x
     change K x = D x + (K x - D x)
     abel
@@ -862,6 +862,11 @@ theorem GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS
         (gghCutDiagonal c.cut K i x +
           gghCutBlock c.cut i (K (gghCutBlock c.cut i x))) = 0
     rw [hd0, zero_add, sub_self]
+
+theorem GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS
+    (K : X →L[ℝ] X) (c : GGHOrthogonalCausalCuts K) :
+    Nonempty (GGHFiniteCellDecomposition K) :=
+  ⟨gghFiniteCellsOfOrthogonalCuts K c⟩
 
 theorem GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS
     (Q : X →L[ℝ] (X →L[ℝ] X)) (u : X)

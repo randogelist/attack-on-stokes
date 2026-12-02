@@ -1,3 +1,4 @@
+import Spine.Bridges.EuclideanSobolev
 import Spine.Bridges.WR05C_L1
 
 /-! # D2-EUCLID · ARITHMETICAL_CINF_SIGMA_DIMENSIONAL_EUCLIDEAN
@@ -71,4 +72,45 @@ def conclusion : Prop :=
 
 end
 
+end AttackOnStokes.Bridges.D2_EUCLID
+
+namespace AttackOnStokes.Bridges.D2_EUCLID
+
+open EuclideanSobolev MeasureTheory FourierTransform
+open scoped ENNReal Real Topology
+noncomputable section
+variable {d : ℕ}
+
+/-- The component selects only which angular-frequency evaluation is displayed.
+All admissibility conditions and energies concern the full vector field. -/
+def nativeContext (i : Fin d) : Context (Physical d) (Spectrum d) (Space d) where
+  fourier := transform
+  realSolenoidal := Solenoidal
+  schwartzData a := SchwartzSpectrum a.val
+  admissible := Admissible
+  rapidlyDecreasing b := SchwartzSpectrum b.val
+  sobolevSq := physicalEnergy
+  angular b q := b.val i ((2 * π)⁻¹ • q)
+  cycles b k := b.val i k
+  inverseFourier := inverse
+  coeffNormSq := coeffEnergy
+  freqMeasure := volume
+  freqSq k := ‖k‖ ^ 2
+
+theorem nativeConclusion (i : Fin d) : conclusion (nativeContext i) := by
+  refine ⟨?_,?_,?_⟩
+  · intro a ha
+    exact ⟨(admissible_iff a).mp ha,fun m => energy_identity m a⟩
+  · refine ⟨⟨fun a ha => (admissible_iff a).mp ha,?_,?_⟩,
+      transform_continuous.continuousOn,inverse_continuous.continuousOn,(fun u _ => inverse_transform u),?_⟩
+    · intro a _ a' _ h
+      simpa only [nativeContext,inverse_transform] using congrArg inverse h
+    · intro b hb
+      exact ⟨inverse b,(admissible_iff (inverse b)).mpr (by rw [transform_inverse]; exact hb),transform_inverse b⟩
+    · intro b hb
+      exact ⟨(admissible_iff (inverse b)).mpr (by rw [transform_inverse]; exact hb),transform_inverse b⟩
+  · exact ⟨fun a h => (fourier_schwartz_iff _).mp h,fun _ _ => rfl⟩
+
+#print axioms nativeConclusion
+end
 end AttackOnStokes.Bridges.D2_EUCLID

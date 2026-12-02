@@ -1,3 +1,5 @@
+import Spine.Bridges.PeriodicInterpolation
+import Spine.Bridges.CellHolder
 import Spine.Bridges.LatticeProduct
 import Spine.Bridges.M4_1T
 

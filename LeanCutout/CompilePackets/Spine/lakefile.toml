@@ -91,3 +91,10 @@ name = "SeedReceivingContracts"
 srcDir = "../../Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material"
 roots = []
 globs = ["MethbokeAddon.FDSNR3.Contracts", "MethbokeAddon.FDSNR3.CompactSchwartz", "MethbokeAddon.FDSN.Contracts", "MethbokeAddon.FeffermanFamily.LocalBlowup", "MethbokeAddon.FeffermanFamily.FamilyContracts"]
+
+
+[[lean_lib]]
+name = "PeriodicFourierInputs"
+srcDir = "../../Library/Modified-NSE-4330-v2.25/src"
+roots = []
+globs = ["ModifiedNSE.CutoffBounds", "ModifiedNSE.DimensionInitial", "ModifiedNSE.EnergyCancellation", "ModifiedNSE.InitialEnergy", "ModifiedNSE.Kinetic", "ModifiedNSE.KineticDerivative", "ModifiedNSE.LatticeMoments", "ModifiedNSE.Periodic", "ModifiedNSE.Physical", "ModifiedNSE.PhysicalFourierDerivatives", "ModifiedNSE.PhysicalFourierSynthesis", "ModifiedNSE.WindowComparison"]
