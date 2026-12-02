@@ -80,6 +80,10 @@ private theorem weights {φ : Field} (h : ContDiff ℝ ∞ φ) :
   exact ⟨((c.fderiv_right (by simp : ∞+1 ≤ ∞)).clm_apply (contDiff_const (c := Euclidean.basis j))).continuous,
     (tsupport_fderiv_apply_subset ℝ _).trans (tsupport_comp_subset (g := pr i) (map_zero _) φ)⟩
 
+theorem laplacian_test {φ : Field} (h : ContDiff ℝ ∞ φ) (k : HasCompactSupport φ) :
+    ContDiff ℝ ∞ (Euclidean.laplacian φ) ∧ HasCompactSupport (Euclidean.laplacian φ) :=
+  ⟨(weights h).1.1,k.of_isClosed_subset (isClosed_tsupport _) (weights h).1.2⟩
+
 /-- Testing the nonlinear momentum rate is a continuous scalar functional on spatial L². -/
 theorem continuous_rate (ν : ℝ) {φ : Field} (h : ContDiff ℝ ∞ φ) (k : HasCompactSupport φ) :
     Continuous (fun w : H => momentumRate ν (fun x => w x) φ) := by

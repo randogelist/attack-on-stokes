@@ -847,4 +847,253 @@ theorem square_physical_equation {ν R : ℝ} {a : Physical.Field 2} {u : Physic
     exact eq
 
 #print axioms square_physical_equation
+
+/-- Scalar vorticity in the physical plane. -/
+noncomputable def vorticity (v : X → X) (x : X) :=
+  spatialD 0 (fun y => v y 1) x - spatialD 1 (fun y => v y 0) x
+
+private noncomputable def torusCurl (v : Physical.Field 2) (q : Q) :=
+  Periodic.coordinateDerivative (fun w => v w 1) 0 q - Periodic.coordinateDerivative (fun w => v w 0) 1 q
+
+private theorem curl_lift (v : Physical.Field 2) (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
+    (fun x => torusCurl v (Periodic.quotientPoint x)) = vorticity (fun x => v (Periodic.quotientPoint x)) := by
+  funext x
+  unfold torusCurl vorticity
+  rw [planar_coordinateDerivative_eq_fderiv _ _ _ (((proj 1).contDiff.comp sm).differentiable (by simp) x),
+    planar_coordinateDerivative_eq_fderiv _ _ _ (((proj 0).contDiff.comp sm).differentiable (by simp) x)]
+
+private theorem curl_scaled (R : ℝ) (v : Physical.Field 2) (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
+    vorticity (squareSlice R v) = scalarLift (k*R)⁻¹ ((k*R)⁻¹^2) (torusCurl v) := by
+  let c := (k*R)⁻¹
+  have der (i j : Fin 2) := scalar_partial c c (fun q => v q i) ((proj i).contDiff.comp sm) j
+  funext x
+  change spatialD 0 (scalarLift c c (fun q => v q 1)) x - spatialD 1 (scalarLift c c (fun q => v q 0)) x = _
+  rw [der,der]
+  simp only [scalarLift,torusCurl,c,pow_two,mul_sub]
+
+private theorem laplacian_sq_curl (v : X → X) (sm : ContDiff ℝ ∞ v) (div : ∀ x, Euclidean.divergence v x = 0) (x : X) :
+    ‖Euclidean.laplacian v x‖^2 = (spatialD 0 (vorticity v) x)^2 + (spatialD 1 (vorticity v) x)^2 := by
+  let V (i : Fin 2) (x : X) := v x i
+  have sv (i : Fin 2) : ContDiff ℝ ∞ (V i) := (proj i).contDiff.comp sm
+  have d {g : X → X} (cg : ContDiff ℝ ∞ g) (i j : Fin 2) :
+      spatialD j (fun y => g y i) = fun y => Euclidean.spatialDerivative g j y i := by
+    funext y
+    exact congrArg (fun M : X →L[ℝ] ℝ => M (Euclidean.basis j))
+      (((proj i).hasFDerivAt.comp y ((cg.differentiable (by simp) y).hasFDerivAt)).fderiv)
+  have ds (i j : Fin 2) : ContDiff ℝ ∞ (spatialD j (V i)) :=
+    ((sv i).fderiv_right (by simp)).clm_apply contDiff_const
+  have symm (i j l : Fin 2) : spatialD l (spatialD j (V i)) x = spatialD j (spatialD l (V i)) x :=
+    directional_derivatives_commute (sv i).contDiffAt _ _
+  have divf : (fun y => spatialD 0 (V 0) y + spatialD 1 (V 1) y) = fun _ => 0 := by
+    funext y
+    change spatialD 0 (fun z => v z 0) y + spatialD 1 (fun z => v z 1) y = 0
+    rw [d sm 0 0,d sm 1 1]
+    simpa only [Euclidean.divergence,Fin.sum_univ_two] using div y
+  have dd (j : Fin 2) : spatialD j (spatialD 0 (V 0)) x + spatialD j (spatialD 1 (V 1)) x = 0 := by
+    have H := (((ds 0 0).differentiable (by simp) x).hasFDerivAt.add ((ds 1 1).differentiable (by simp) x).hasFDerivAt).fderiv
+    change fderiv ℝ (fun y => spatialD 0 (V 0) y + spatialD 1 (V 1) y) x = _ at H
+    rw [divf,show fderiv ℝ (fun _ : X => (0:ℝ)) x = 0 from (hasFDerivAt_const (0:ℝ) x).fderiv] at H
+    exact (congrArg (fun M : X →L[ℝ] ℝ => M (Euclidean.basis j)) H).symm
+  have dw (j : Fin 2) : spatialD j (vorticity v) x = spatialD j (spatialD 0 (V 1)) x - spatialD j (spatialD 1 (V 0)) x :=
+    congrArg (fun M : X →L[ℝ] ℝ => M (Euclidean.basis j))
+      (((ds 1 0).differentiable (by simp) x).hasFDerivAt.sub ((ds 0 1).differentiable (by simp) x).hasFDerivAt).fderiv
+  have component (i : Fin 2) : Euclidean.laplacian v x i =
+      spatialD 0 (spatialD 0 (V i)) x + spatialD 1 (spatialD 1 (V i)) x := by
+    have cs (j : Fin 2) : ContDiff ℝ ∞ (Euclidean.spatialDerivative v j) := (sm.fderiv_right (by simp)).clm_apply contDiff_const
+    dsimp only [V]
+    rw [d sm i 0,d sm i 1,d (cs 0) i 0,d (cs 1) i 1]
+    simp [Euclidean.laplacian,Fin.sum_univ_two,PiLp.add_apply,Euclidean.spatialDerivative]
+  have l0 : Euclidean.laplacian v x 0 = -spatialD 1 (vorticity v) x := by
+    rw [component,dw]; linarith only [dd 0,symm 1 1 0]
+  have l1 : Euclidean.laplacian v x 1 = spatialD 0 (vorticity v) x := by
+    rw [component,dw]; linarith only [dd 1,symm 0 0 1]
+  simp [EuclideanSpace.norm_sq_eq,Fin.sum_univ_two,l0,l1,Real.norm_eq_abs,add_comm]
+
+/-- One half of the integrated squared vorticity over a full physical period cell. -/
+noncomputable def squareEnstrophy (R : ℝ) (v : X → X) := ∫ x in cell R, vorticity v x ^ 2 / 2
+
+private noncomputable def torusEnstrophy (v : Physical.Field 2) := ∫ q, torusCurl v q ^ 2 / 2
+private noncomputable def torusPalinstrophy (v : Physical.Field 2) := ∫ q : Q,
+  (Periodic.coordinateDerivative (torusCurl v) 0 q)^2 + (Periodic.coordinateDerivative (torusCurl v) 1 q)^2
+
+private theorem torus_curl_smooth {v : Physical.Field 2} (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
+    ContDiff ℝ ∞ (fun x => torusCurl v (Periodic.quotientPoint x)) :=
+  (coordinate_smooth _ ((proj 1).contDiff.comp sm) 0).sub (coordinate_smooth _ ((proj 0).contDiff.comp sm) 1)
+
+private theorem torus_balance {ν T H : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
+    (front : Periodic.ClassicalOn ν a u p T) (hν : 0 < ν) (hH : 0 < H) (hHT : H < T) :
+    torusEnstrophy (u H) + ν * (∫ s in 0..H, torusPalinstrophy (u s)) = torusEnstrophy (u 0) := by
+  let V (t : ℝ) (x : X) := u t (Periodic.quotientPoint x)
+  let E (t : ℝ) := ∫ z : ℝ × ℝ, vorticity (V t) (vec z.1 z.2)^2/2 ∂unitInterval.prod unitInterval
+  let D (t : ℝ) := ∫ z : ℝ × ℝ, ((spatialD 0 (vorticity (V t)) (vec z.1 z.2))^2 +
+    (spatialD 1 (vorticity (V t)) (vec z.1 z.2))^2) ∂unitInterval.prod unitInterval
+  have bal : E H + ν*(∫ s in 0..H, D s) = E 0 :=
+    (planar_periodic_native_enstrophy_window front hν hH hHT H ⟨hH.le,le_rfl⟩).1
+  have sm {s : ℝ} (hs : s ∈ Icc 0 H) : ContDiff ℝ ∞ (V s) :=
+    contDiffOn_univ.mp (front.smooth_velocity.comp (contDiff_const.prodMk contDiff_id).contDiffOn
+      (fun _ _ => ⟨⟨hs.1,hs.2.trans_lt hHT⟩,trivial⟩))
+  have ee {s : ℝ} (hs : s ∈ Icc 0 H) : torusEnstrophy (u s) = E s := by
+    unfold torusEnstrophy
+    rw [← pair_integral]
+    exact integral_congr_ae (ae_of_all _ (fun z => congrArg (fun w : ℝ => w^2/2) (congrFun (curl_lift _ (sm hs)) (vec z.1 z.2))))
+  rw [ee ⟨hH.le,le_rfl⟩,ee ⟨le_rfl,hH.le⟩]
+  convert bal using 2
+  congr 1
+  apply intervalIntegral.integral_congr
+  intro s hs
+  rw [uIcc_of_le hH.le] at hs
+  have hs' := sm hs
+  change torusPalinstrophy (u s) = D s
+  unfold torusPalinstrophy
+  rw [← pair_integral]
+  have der (i : Fin 2) (x : X) : Periodic.coordinateDerivative (torusCurl (u s)) i (Periodic.quotientPoint x) =
+      spatialD i (vorticity (V s)) x := by
+    rw [planar_coordinateDerivative_eq_fderiv _ _ _ ((torus_curl_smooth hs').differentiable (by simp) _),curl_lift _ hs']
+  exact integral_congr_ae (ae_of_all _ (fun z => by dsimp only [D]; simp only [der]))
+
+private theorem rescaled_enstrophy {R : ℝ} (hR : 0 < R) (v : Physical.Field 2)
+    (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
+    squareEnstrophy R (squareSlice R v) = (k*R)⁻¹^2 * torusEnstrophy v := by
+  let c := (k*R)⁻¹
+  have eq (x : X) : vorticity (squareSlice R v) x ^2/2 = c^4 * (torusCurl v (Periodic.quotientPoint (c • x))^2/2) := by
+    rw [curl_scaled R v sm]; dsimp [scalarLift,c]; ring
+  unfold squareEnstrophy
+  simp_rw [eq]
+  rw [integral_const_mul,cell_integral hR (fun q => torusCurl v q^2/2)]
+  have hn : k*R ≠ 0 := by dsimp [k]; positivity
+  dsimp only [c,torusEnstrophy]; field_simp
+
+private theorem rescaled_palinstrophy {R : ℝ} (hR : 0 < R) (v : Physical.Field 2)
+    (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
+    (∫ x in cell R, (spatialD 0 (vorticity (squareSlice R v)) x)^2 + (spatialD 1 (vorticity (squareSlice R v)) x)^2) =
+      (k*R)⁻¹^4 * torusPalinstrophy v := by
+  let c := (k*R)⁻¹
+  let G (q : Q) := (Periodic.coordinateDerivative (torusCurl v) 0 q)^2 + (Periodic.coordinateDerivative (torusCurl v) 1 q)^2
+  have eq (x : X) : (spatialD 0 (vorticity (squareSlice R v)) x)^2 + (spatialD 1 (vorticity (squareSlice R v)) x)^2 =
+      c^6 * G (Periodic.quotientPoint (c • x)) := by
+    rw [curl_scaled R v sm,scalar_partial c (c^2) _ (torus_curl_smooth sm) 0,scalar_partial c (c^2) _ (torus_curl_smooth sm) 1]
+    dsimp [scalarLift,G,c]; ring
+  simp_rw [eq]
+  rw [integral_const_mul,cell_integral hR G]
+  have hn : k*R ≠ 0 := by dsimp [k]; positivity
+  dsimp only [c,torusPalinstrophy,G]; field_simp
+
+private theorem smooth_slice {ν : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
+    (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T) {t : ℝ} (ht : 0 ≤ t) :
+    ContDiff ℝ ∞ (fun x : X => u t (Periodic.quotientPoint x)) :=
+  contDiffOn_univ.mp ((front (t+1) (by linarith)).smooth_velocity.comp
+    (contDiff_const.prodMk contDiff_id).contDiffOn (fun _ _ => ⟨⟨ht,by linarith⟩,trivial⟩))
+
+/-- The enstrophy lost by a rescaled planar solution is the integral of the squared
+physical velocity Laplacian over the full cell and the elapsed physical time, times viscosity. -/
+theorem square_enstrophy_balance {ν R : ℝ} (hν : 0 < ν) (hR : 0 < R) {a : Physical.Field 2}
+    {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
+    (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T) {H : ℝ} (hH : 0 ≤ H) :
+    squareEnstrophy R (squareVelocity R u H) +
+      ν * (∫ t in 0..H, ∫ x in cell R, ‖Euclidean.laplacian (squareVelocity R u t) x‖^2) =
+      squareEnstrophy R (squareVelocity R u 0) := by
+  rcases hH.eq_or_lt with h|hp
+  · simp [← h]
+  let c := (k*R)⁻¹
+  have hc : 0 < c := by dsimp [c,k]; positivity
+  have hz : 0 < c^2*H := mul_pos (sq_pos_of_pos hc) hp
+  let V := squareVelocity R u
+  let D (t : ℝ) := torusPalinstrophy (u t)
+  have dissip {t : ℝ} (ht : 0 ≤ t) : (∫ x in cell R, ‖Euclidean.laplacian (V t) x‖^2) = c^4 * D (c^2*t) := by
+    have sm : ContDiff ℝ ∞ (V t) := contDiffOn_univ.mp
+      ((square_smooth_window (R := R) front (show 0 < t+1 by linarith)).1.comp
+        (contDiff_const.prodMk contDiff_id).contDiffOn (fun _ _ => ⟨⟨ht,by linarith⟩,trivial⟩))
+    simp_rw [fun x => laplacian_sq_curl _ sm (fun y => (square_physical_equation (R := R) front ht y).1) x]
+    exact rescaled_palinstrophy hR _ (smooth_slice front (mul_nonneg (sq_nonneg c) ht))
+  have T : (∫ t in 0..H, ∫ x in cell R, ‖Euclidean.laplacian (V t) x‖^2) = c^2 * ∫ s in 0..c^2*H, D s := by
+    rw [intervalIntegral.integral_congr (g := fun t => c^4 * D (c^2*t)) (fun t ht =>
+      dissip ((uIcc_of_le hp.le ▸ ht).1)),intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_comp_mul_left D (pow_ne_zero 2 hc.ne')]
+    simp only [mul_zero,smul_eq_mul]
+    field_simp
+  have E {t : ℝ} (ht : 0 ≤ t) : squareEnstrophy R (V t) = c^2 * torusEnstrophy (u (c^2*t)) :=
+    rescaled_enstrophy hR _ (smooth_slice front (mul_nonneg (sq_nonneg c) ht))
+  change squareEnstrophy R (V H) + _ = squareEnstrophy R (V 0)
+  rw [E hp.le,E le_rfl,T,mul_zero]
+  have bal := torus_balance (front (c^2*H+1) (by linarith)) hν hz (by linarith)
+  change torusEnstrophy (u (c^2*H)) + ν * (∫ s in 0..c^2*H, D s) = _ at bal
+  linear_combination c^2 * bal
+
+private theorem enstrophy_le_gradient {R : ℝ} {v : X → X} (sm : ContDiff ℝ ∞ v) :
+    squareEnstrophy R v ≤ ∫ x in cell R, gradientSquare v x := by
+  have c (i j : Fin 2) : Continuous (fun x => Euclidean.spatialDerivative v j x i) :=
+    (proj i).continuous.comp (((sm.fderiv_right (m := 0) (by simp)).clm_apply (contDiff_const (c := Euclidean.basis j))).continuous)
+  have der (i j : Fin 2) (x : X) : spatialD j (fun y => v y i) x = Euclidean.spatialDerivative v j x i :=
+    congrArg (fun M : X →L[ℝ] ℝ => M (Euclidean.basis j))
+      (((proj i).hasFDerivAt.comp x ((sm.differentiable (by simp) x).hasFDerivAt)).fderiv)
+  unfold squareEnstrophy
+  simp only [vorticity,der,gradientSquare,Fin.sum_univ_two]
+  apply setIntegral_mono_on (((((c 1 0).sub (c 0 1)).pow 2).div_const 2).continuousOn.integrableOn_compact (compact_cell R))
+    (((((c 0 0).pow 2).add ((c 0 1).pow 2)).add (((c 1 0).pow 2).add ((c 1 1).pow 2))).continuousOn.integrableOn_compact (compact_cell R))
+    (compact_cell R).measurableSet
+  intro x _
+  dsimp only
+  simp only [Pi.pow_apply,Pi.sub_apply,Pi.add_apply]
+  nlinarith only [sq_nonneg (Euclidean.spatialDerivative v 0 x 1 + Euclidean.spatialDerivative v 1 x 0),
+    sq_nonneg (Euclidean.spatialDerivative v 0 x 0),sq_nonneg (Euclidean.spatialDerivative v 1 x 1)]
+
+/-- Spatial Laplacian of a physical velocity slice, jointly smooth up to the ends of the time window. -/
+theorem square_laplacian_smooth_on {ν R : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2}
+    {p : Periodic.Pressure 2} (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T) {H : ℝ} (hh : 0 < H) :
+    ContDiffOn ℝ ∞ (fun z : ℝ × X => Euclidean.laplacian (squareVelocity R u z.1) z.2) (Icc 0 H ×ˢ univ) := by
+  let J := Icc (0:ℝ) H
+  let U := squareVelocity R u
+  have sm : ContDiffOn ℝ ∞ (fun z : ℝ × X => U z.1 z.2) (J ×ˢ univ) :=
+    (square_smooth_window (R := R) front (show 0 < H+1 by linarith)).1.mono
+      (fun z hz => ⟨⟨hz.1.1,by linarith [hz.1.2]⟩,trivial⟩)
+  have d2 (i : Fin 2) := planar_spatial_derivative_on_slab (uniqueDiffOn_Icc hh)
+    (planar_spatial_derivative_on_slab (uniqueDiffOn_Icc hh) sm i) i
+  exact ContDiffOn.sum (fun i _ => d2 i)
+
+/-- The spatial Laplacian energy is integrable over every finite nonnegative physical time window. -/
+theorem square_laplacian_intervalIntegrable {ν R : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2}
+    {p : Periodic.Pressure 2} (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T) {H : ℝ} (hH : 0 ≤ H) :
+    IntervalIntegrable (fun t => ∫ x in cell R, ‖Euclidean.laplacian (squareVelocity R u t) x‖^2) volume 0 H := by
+  rcases hH.eq_or_lt with h|hh
+  · rw [← h]
+  let J := Icc (0:ℝ) H
+  let U := squareVelocity R u
+  have lap := square_laplacian_smooth_on (R := R) front hh
+  let G (z : ℝ × X) := ‖Euclidean.laplacian (U z.1) z.2‖^2
+  have hi : IntegrableOn G (J ×ˢ cell R) ((volume : Measure ℝ).prod volume) :=
+    ((lap.continuousOn.norm.pow 2).mono (prod_mono_right (subset_univ _))).integrableOn_compact
+      (isCompact_Icc.prod (compact_cell R))
+  rw [IntegrableOn,← Measure.prod_restrict J (cell R)] at hi
+  apply (intervalIntegrable_iff_integrableOn_Ioc_of_le hh.le).mpr
+  exact (show IntegrableOn _ J _ from hi.integral_prod_left).mono_set Ioc_subset_Icc_self
+
+/-- A datum-dependent bound on the time-integrated physical velocity Laplacian,
+uniform in both the expanding square and the length of the time window. -/
+theorem square_laplacian_budget {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2) :
+    ∃ B : ℝ, ∀ R ≥ 1, ∀ {u : Physical.Velocity 2} {p : Periodic.Pressure 2},
+      (∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν (squareDatum R a) u p T) → ∀ H ≥ 0,
+        (∫ t in 0..H, ∫ x in cell R, ‖Euclidean.laplacian (squareVelocity R u t) x‖^2) ≤ B := by
+  obtain ⟨C,hC⟩ := initial_H1 a
+  refine ⟨C/ν,?_⟩
+  intro R hR u p front H hH
+  let V := squareVelocity R u
+  have eq : V 0 = squareSlice R (squareDatum R a) := by
+    simp only [V,squareVelocity,mul_zero,(front 1 one_pos).initial]
+  have sm : ContDiff ℝ ∞ (V 0) := contDiffOn_univ.mp
+    ((square_smooth_window (R := R) front one_pos).1.comp (contDiff_const.prodMk contDiff_id).contDiffOn
+      (fun _ _ => ⟨⟨le_rfl,one_pos⟩,trivial⟩))
+  have g := enstrophy_le_gradient (R := R) sm
+  rw [eq] at g
+  have eg := hC R hR
+  have enon : 0 ≤ ∫ x in cell R, ‖squareSlice R (squareDatum R a) x‖^2 := integral_nonneg (fun _ => sq_nonneg _)
+  have ef : 0 ≤ squareEnstrophy R (V H) := integral_nonneg (fun _ => div_nonneg (sq_nonneg _) (by norm_num))
+  have bal := square_enstrophy_balance hν (show 0 < R by linarith) front hH
+  change squareEnstrophy R (V H) + ν * _ = squareEnstrophy R (V 0) at bal
+  rw [eq] at bal
+  apply (le_div_iff₀ hν).mpr
+  linarith
+
+#print axioms square_enstrophy_balance
+#print axioms square_laplacian_budget
+
 end D1Transfer.PlanarSquares

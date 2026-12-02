@@ -1309,15 +1309,16 @@ theorem planar_periodic_native_enstrophy_hasDerivAt {ν T : ℝ} {a : Physical.F
 /-- Spatial slice derivatives stay smooth up to a time boundary. The
 spatial direction lies in the constant-time slice, so the derivative
 within the time slab restricts to the ordinary spatial derivative. -/
-private theorem planar_spatial_derivative_on_slab {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
-    {f : ℝ × Euclidean.Space 2 → ℝ}
+theorem planar_spatial_derivative_on_slab {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
+    {f : ℝ × Euclidean.Space 2 → F}
     (hf : ContDiffOn ℝ ∞ f (J ×ˢ Set.univ)) (i : Fin 2) :
     ContDiffOn ℝ ∞ (fun q : ℝ × Euclidean.Space 2 =>
-      planarD i (fun x => f (q.1,x)) q.2) (J ×ˢ Set.univ) := by
+      fderiv ℝ (fun x => f (q.1,x)) q.2 (Euclidean.basis i)) (J ×ˢ Set.univ) := by
   let S := J ×ˢ (Set.univ : Set (Euclidean.Space 2))
   have hs : UniqueDiffOn ℝ S := hJ.prod uniqueDiffOn_univ
   have he (q : ℝ × Euclidean.Space 2) (hq : q ∈ S) :
-      planarD i (fun x => f (q.1,x)) q.2 =
+      fderiv ℝ (fun x => f (q.1,x)) q.2 (Euclidean.basis i) =
         fderivWithin ℝ f S q (0, Euclidean.basis i) := by
     have H := (hf q hq).differentiableWithinAt (by simp)
     have hline := (hasFDerivAt_const (𝕜 := ℝ) q.1 q.2).prodMk (hasFDerivAt_id q.2)
@@ -1325,7 +1326,7 @@ private theorem planar_spatial_derivative_on_slab {J : Set ℝ} (hJ : UniqueDiff
       fun x _ => ⟨hq.1, Set.mem_univ _⟩
     have hc := H.hasFDerivWithinAt.comp q.2 hline.hasFDerivWithinAt hm
     have hd := hc.hasFDerivAt (Filter.univ_mem : Set.univ ∈ nhds q.2)
-    exact congrArg (fun L : Euclidean.Space 2 →L[ℝ] ℝ => L (Euclidean.basis i)) hd.fderiv
+    exact congrArg (fun L : Euclidean.Space 2 →L[ℝ] F => L (Euclidean.basis i)) hd.fderiv
   exact ((hf.fderivWithin hs (by simp)).clm_apply contDiffOn_const).congr he
 
 

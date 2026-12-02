@@ -1,6 +1,6 @@
 import PlanarLocalCompactness
 import PlanarTestSeparation
-import PlanarTimeIntegration
+import PlanarLaplacianLimit
 import WeakMomentum
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 
@@ -297,26 +297,6 @@ theorem expanding_square_test_subsequence {ν : ℝ} (hν : 0 < ν) (a : Euclide
 
 private noncomputable abbrev Hvel := Lp X 2 (volume : Measure X)
 
-private theorem weak_slice {ι : Type} {f : Ultrafilter ι} (v : ι → Hvel) (B : ℝ) (bound : ∀ n, ‖v n‖ ≤ B) :
-    ∃ w : Hvel, ‖w‖ ≤ B ∧ ∀ z : Hvel, Tendsto (fun n => inner ℝ (v n) z) f (𝓝 (inner ℝ w z)) := by
-  let D := InnerProductSpace.toDual ℝ Hvel
-  let F (n : ι) : WeakDual ℝ Hvel := StrongDual.toWeakDual (D (v n))
-  have hk := WeakDual.isCompact_closedBall (0 : StrongDual ℝ Hvel) B
-  have mem : WeakDual.toStrongDual ⁻¹' Metric.closedBall (0 : StrongDual ℝ Hvel) B ∈ f.map F := by
-    apply Filter.Eventually.of_forall (p := fun n => F n ∈ WeakDual.toStrongDual ⁻¹' Metric.closedBall 0 B)
-    intro n
-    change dist (D (v n)) 0 ≤ B
-    simpa [D] using bound n
-  obtain ⟨g,hg,hc⟩ := hk.ultrafilter_le_nhds' (f.map F) mem
-  refine ⟨D.symm (WeakDual.toStrongDual g),?_,?_⟩
-  · rw [D.symm.norm_map]
-    simpa only [Metric.mem_closedBall,dist_zero_right] using (show WeakDual.toStrongDual g ∈ Metric.closedBall 0 B from hg)
-  · intro z
-    have H : Tendsto F (f : Filter ι) (𝓝 g) := hc
-    have L := ((WeakDual.eval_continuous z).tendsto g).comp H
-    rw [show inner ℝ (D.symm (WeakDual.toStrongDual g)) z = g z from InnerProductSpace.toDual_symm_apply]
-    exact L
-
 private theorem mem_cell_slice {R : ℝ} {v : Field} (hv : Continuous v) :
     MemLp ((cell R).indicator v) 2 volume := by
   rw [memLp_indicator_iff_restrict (compact_cell R).measurableSet,
@@ -366,7 +346,7 @@ private theorem compact_gradient {ψ : X → ℝ} (hψ : ContDiff ℝ ∞ ψ) (k
 set_option maxHeartbeats 800000 in
 /-- A common filter of expanding radii gives a whole-space L² velocity at
 every nonnegative time, with local strong L² velocity and L¹ tensor convergence.
-It is distributionally solenoidal, has the prescribed
+Its spatial Laplacian belongs to L² on spacetime. It is distributionally solenoidal, has the prescribed
 initial trace, and its compact solenoidal measurements are Lipschitz in time. -/
 theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2) :
     ∃ (u : ℝ → Physical.Velocity 2) (p : ℝ → Periodic.Pressure 2) (U : Ici (0:ℝ) → Lp X 2 volume)
@@ -388,6 +368,12 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
         (∀ x, Euclidean.divergence φ x = 0) →
         (∫ x, inner ℝ (U t x) (φ x)) - (∫ x, inner ℝ (U s x) (φ x)) =
           ∫ r in s.val..t.val, momentumRate ν (fun x => U ⟨max r 0,le_max_right r 0⟩ x) φ) ∧
+      (∃ (B : ℝ) (W : Lp X 2 (volume : Measure (ℝ × X))), ‖W‖^2 ≤ B ∧
+        (∀ R ≥ 1, ∀ T ≥ 0, (∫ t in 0..T, ∫ x in cell R, ‖Euclidean.laplacian (squareVelocity R (u R) t) x‖^2) ≤ B) ∧
+        ∀ T ≥ 0, ∀ η : ℝ → ℝ, Continuous η → tsupport η ⊆ Icc 0 T →
+        ∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+        (∫ z : ℝ × X, η z.1 * inner ℝ (W z) (φ z.2)) =
+          ∫ t in 0..T, η t * ∫ x, inner ℝ (U ⟨max t 0,le_max_right t 0⟩ x) (Euclidean.laplacian φ x)) ∧
       (∀ (t : Ici (0:ℝ)) (ψ : X → ℝ), ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
         (∫ x, inner ℝ (U t x) (Euclidean.gradient ψ x)) = 0) ∧
       (∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -409,7 +395,7 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
     have H := (le_add_of_nonneg_right pos).trans h
     apply Real.le_sqrt_of_sq_le
     exact (norm_cell_slice (R := r n) (sm n t).continuous).le.trans H
-  choose U hU hlim using fun t => weak_slice (f := f) (cut t) _ (bound t)
+  choose U hU hlim using fun t => PlanarLaplacianLimit.weak_slice (f := f) (cut t) _ (bound t)
   have sliceTest {ι : Type} {q : Filter ι} (index : ι → ℕ) (time : ι → Ici (0:ℝ))
       (rr : Tendsto (fun k => r (index k)) q atTop) {W : Hvel}
       (wk : ∀ z : Hvel, Tendsto (fun k => inner ℝ (cut (time k) (index k)) z) q (𝓝 (inner ℝ W z))) (φ : Field) (hφ : ContDiff ℝ ∞ φ) (kφ : HasCompactSupport φ) :
@@ -443,7 +429,7 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
     have fst : Tendsto (Prod.fst : J → ℕ) q f := tendsto_fst.mono_left hq
     have snd : Tendsto (Prod.snd : J → Ici (0:ℝ)) q (𝓝 t) := tendsto_snd.mono_left hq
     have rr := rad.comp fst
-    obtain ⟨W,_,wk⟩ := weak_slice (f := q) flow _ (fun k => bound k.2 k.1)
+    obtain ⟨W,_,wk⟩ := PlanarLaplacianLimit.weak_slice (f := q) flow _ (fun k => bound k.2 k.1)
     have wt := sliceTest Prod.fst Prod.snd rr wk
     have eq : W = U t := by
       refine PlanarTests.eq_of_solenoidal_tests ?_ (divLimit t) ?_
@@ -502,7 +488,7 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
     obtain ⟨agree,loc⟩ := localized t K hK
     exact PlanarCompactness.local_errors_of_strong (l := q) (w := flow) (v := phys) (U := U t)
       hK.measurableSet loc agree
-  refine ⟨u,p,U,E,f,Ultrafilter.of_le _,front,hU,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨u,p,U,E,f,Ultrafilter.of_le _,front,hU,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · intro t z
     apply (hlim t z).congr
     intro n
@@ -549,6 +535,14 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
     have ends := (measurement t φ hφ kφ).sub (measurement s φ hφ kφ)
     apply tendsto_nhds_unique ends
     exact limInt.congr (fun n => (inc n).2.symm)
+  · obtain ⟨B,hB⟩ := PlanarLaplacianLimit.global_laplacian hν a
+    refine ⟨B,hB front (Ultrafilter.of_le _) ?_ ?_⟩
+    · intro K hK
+      obtain ⟨A,_,hA⟩ := contains_compact hK
+      filter_upwards [rad (eventually_ge_atTop A)] with n hn
+      exact hA (r n) hn
+    · intro t φ hφ kφ
+      exact sliceTest Prod.fst Prod.snd (rad.comp tendsto_fst) (joint t) φ hφ kφ
   · exact divLimit
   · intro φ hφ kφ
     apply tendsto_nhds_unique (measurement ⟨0,show (0:ℝ) ≤ 0 from le_rfl⟩ φ hφ kφ)
