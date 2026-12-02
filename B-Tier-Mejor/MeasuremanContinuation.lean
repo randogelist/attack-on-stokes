@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Function.L2Space
@@ -1444,6 +1445,82 @@ theorem weighted_heat_convolution_energy {F : Type*} [SeminormedAddCommGroup F]
   exact hh.trans (mul_le_mul le_rfl (add_le_add_right
     (mul_le_mul le_rfl (lintegral_mono bound) zero_le zero_le) _) zero_le zero_le)
 
+theorem le_initial_mul_exp_integral {T : ℝ} (hT : 0 ≤ T)
+    {E rate growth : ℝ → ℝ} (hE : ContinuousOn E (Icc 0 T))
+    (hg : ContinuousOn growth (Icc 0 T))
+    (hderiv : ∀ t ∈ Ioo 0 T, HasDerivAt E (rate t) t)
+    (hle : ∀ t ∈ Ioo 0 T, rate t ≤ growth t * E t) :
+    E T ≤ E 0 * Real.exp (∫ t in 0..T, growth t) := by
+  let G (t : ℝ) := ∫ s in 0..t, growth s
+  have hGi : IntegrableOn growth (uIcc 0 T) volume := by
+    rw [uIcc_of_le hT]
+    exact hg.integrableOn_Icc
+  have hG : ContinuousOn G (Icc 0 T) := by
+    simpa only [uIcc_of_le hT] using intervalIntegral.continuousOn_primitive_interval hGi
+  have hgAt (t : ℝ) (ht : t ∈ Ioo 0 T) : ContinuousAt growth t :=
+    hg.continuousAt (mem_interior_iff_mem_nhds.mp (by rwa [interior_Icc]))
+  have hanti : AntitoneOn (fun t => E t * Real.exp (-G t)) (Icc 0 T) := by
+    apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 T)
+      (hE.mul (Real.continuous_exp.comp_continuousOn hG.neg)) (f' := fun t => (rate t - growth t * E t) * Real.exp (-G t))
+    · intro t ht
+      rw [interior_Icc] at ht
+      have hGi : HasDerivAt G (growth t) t :=
+        intervalIntegral.integral_hasDerivAt_right
+          (ContinuousOn.intervalIntegrable_of_Icc ht.1.le
+            (hg.mono (fun _ hs => ⟨hs.1, hs.2.trans ht.2.le⟩)))
+          (ContinuousAt.stronglyMeasurableAtFilter isOpen_Ioo hgAt t ht) (hgAt t ht)
+      have hf := (hderiv t ht).mul hGi.neg.exp
+      have heq : rate t * Real.exp (-G t) + E t * (Real.exp (-G t) * -growth t) =
+          (rate t - growth t * E t) * Real.exp (-G t) := by ring
+      rw [← heq]
+      exact hf.hasDerivWithinAt
+    · intro t ht
+      rw [interior_Icc] at ht
+      exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (hle t ht)) (Real.exp_pos _).le
+  have h := hanti ⟨le_rfl, hT⟩ ⟨hT, le_rfl⟩ hT
+  change E T * Real.exp (-G T) ≤ E 0 * Real.exp (-G 0) at h
+  have hG0 : G 0 = 0 := intervalIntegral.integral_same
+  rw [hG0, neg_zero, Real.exp_zero, mul_one, Real.exp_neg, ← div_eq_mul_inv] at h
+  exact (div_le_iff₀ (Real.exp_pos _)).1 h
+
+/-- The integral energy inequality with an integrable squared Fourier
+mass coefficient bounds the energy uniformly in the length of the interval. -/
+theorem weighted_energy_le_exp_budget {T M K budget : ℝ} {E B : ℝ → ℝ}
+    (hT : 0 ≤ T) (hM : 0 ≤ M) (hK : 0 ≤ K)
+    (hE : ContinuousOn E (Icc 0 T)) (hB : ContinuousOn B (Icc 0 T))
+    (henergy : ∀ t ∈ Icc 0 T, E t ≤ M + K * (∫ s in 0..t, B s ^ 2 * E s))
+    (hbudget : (∫ s in 0..T, B s ^ 2) ≤ budget) :
+    E T ≤ M * Real.exp (K * budget) := by
+  let F (t : ℝ) := M + K * (∫ s in 0..t, B s ^ 2 * E s)
+  let growth (s : ℝ) := K * B s ^ 2
+  let rate (s : ℝ) := K * (B s ^ 2 * E s)
+  have hc : ContinuousOn (fun s => B s ^ 2 * E s) (Icc 0 T) := (hB.pow 2).mul hE
+  have hp : ContinuousOn (fun t => ∫ s in 0..t, B s ^ 2 * E s) (Icc 0 T) := by
+    simpa only [uIcc_of_le hT] using intervalIntegral.continuousOn_primitive_interval
+      (show IntegrableOn (fun s => B s ^ 2 * E s) (uIcc 0 T) volume by
+        simpa [uIcc_of_le hT] using hc.integrableOn_Icc)
+  have hF : ContinuousOn F (Icc 0 T) := continuousOn_const.add (hp.const_mul K)
+  have hat (s : ℝ) (hs : s ∈ Ioo 0 T) : ContinuousAt (fun z => B z ^ 2 * E z) s :=
+    hc.continuousAt (mem_interior_iff_mem_nhds.mp (by rwa [interior_Icc]))
+  have hderiv (t : ℝ) (ht : t ∈ Ioo 0 T) : HasDerivAt F (rate t) t := by
+    have h := intervalIntegral.integral_hasDerivAt_right
+      (ContinuousOn.intervalIntegrable_of_Icc ht.1.le
+        (hc.mono (fun _ hs => ⟨hs.1, hs.2.trans ht.2.le⟩)))
+      (ContinuousAt.stronglyMeasurableAtFilter isOpen_Ioo hat t ht) (hat t ht)
+    exact (h.const_mul K).const_add M
+  have hrate (t : ℝ) (ht : t ∈ Ioo 0 T) : rate t ≤ growth t * F t := by
+    unfold rate growth
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_left (henergy t ⟨ht.1.le, ht.2.le⟩)
+      (mul_nonneg hK (sq_nonneg _))
+  have hbound := le_initial_mul_exp_integral hT hF ((hB.pow 2).const_mul K) hderiv hrate
+  have hzero : F 0 = M := by simp [F]
+  rw [hzero] at hbound
+  change F T ≤ M * Real.exp (∫ s in 0..T, K * B s ^ 2) at hbound
+  rw [intervalIntegral.integral_const_mul] at hbound
+  exact ((henergy T ⟨hT, le_rfl⟩).trans hbound).trans (mul_le_mul_of_nonneg_left
+    (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hbudget hK)) hM)
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -1489,3 +1566,4 @@ end Measureman
 #print axioms Measureman.heatDivergence_duhamel_square_le
 #print axioms Measureman.heatDivergence_square_mass_le
 #print axioms Measureman.weighted_heat_convolution_energy
+#print axioms Measureman.weighted_energy_le_exp_budget

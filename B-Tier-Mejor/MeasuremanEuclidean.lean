@@ -3442,6 +3442,25 @@ theorem exists_euclidean_mild_budget_rep {V E : Type*}
   refine ⟨f, hf, hrep, ?_⟩
   simpa only [h₀] using budget
 
+/-- The weighted frequency energy in the Duhamel inequality is the squared
+norm of the state used by the local existence theorem. -/
+theorem weighted_energy_eq_state_norm {V E : Type*} [MeasurableSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
+    (U : Lp E 2 μ) {w : V → ℝ} (hw : ∀ x, 0 < w x) {f : V → E}
+    (hrep : (fun x => (w x)⁻¹ • U x) =ᵐ[μ] f) :
+    (∫⁻ x, (ENNReal.ofReal (w x) * ‖f x‖ₑ) ^ 2 ∂μ) = ENNReal.ofReal (‖U‖ ^ 2) := by
+  have he : (∫⁻ x, (ENNReal.ofReal (w x) * ‖f x‖ₑ) ^ 2 ∂μ) = ∫⁻ x, ‖U x‖ₑ ^ 2 ∂μ := by
+    apply lintegral_congr_ae
+    filter_upwards [hrep] with x hx
+    change (ENNReal.ofReal (w x) * ‖f x‖ₑ) ^ 2 = ‖U x‖ₑ ^ 2
+    rw [← hx, ← ofReal_norm, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (hw x).le),
+      ← ENNReal.ofReal_mul (hw x).le, ← mul_assoc, mul_inv_cancel₀ (hw x).ne', one_mul, ofReal_norm]
+  rw [he, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm, Lp.enorm_def,
+    eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+  simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
+  rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+  norm_num
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3533,3 +3552,4 @@ end Measureman
 #print axioms Measureman.exists_euclidean_mild_budget_rep
 #print axioms Measureman.euclidean_weighted_energy
 #print axioms Measureman.exists_euclidean_mild_energy_pair
+#print axioms Measureman.weighted_energy_eq_state_norm
