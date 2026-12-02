@@ -998,6 +998,78 @@ theorem memLp_weighted_convolution {F : Type*} [SeminormedAddCommGroup F]
   memLp_weighted_convolution_pair μ ha ha ha0 ha0 hL1 hL1 m hL2 hL2 hfiber
 
 
+/-- The weighted L² norm of a mixed convolution is bounded by the two
+products of an L¹ norm and a weighted L² norm. -/
+theorem eLpNorm_weighted_convolution_pair_sq_le {F : Type*} [SeminormedAddCommGroup F]
+    [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
+    (μ : Measure F) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    [μ.IsAddRightInvariant] {a b : F → ℝ} (ha : Measurable a) (hb : Measurable b)
+    (ha₀ : ∀ x, 0 ≤ a x) (hb₀ : ∀ x, 0 ≤ b x) (m : ℕ)
+    (hfiber : ∀ x, Integrable (fun y => a y * b (x - y)) μ) :
+    let w (x : F) : ℝ := (1 + ‖x‖) ^ m
+    eLpNorm (fun x => w x * (∫ y, a y * b (x - y) ∂μ)) 2 μ ^ 2 ≤
+      (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) ^ 2 *
+        (eLpNorm b 1 μ ^ 2 * eLpNorm (fun x => w x * a x) 2 μ ^ 2 +
+          eLpNorm a 1 μ ^ 2 * eLpNorm (fun x => w x * b x) 2 μ ^ 2) := by
+  dsimp only
+  let w (x : F) : ℝ := (1 + ‖x‖) ^ m
+  have hw (x : F) : 0 ≤ w x := by dsimp [w]; positivity
+  have hnorm₂ (g : F → ℝ) (hg : ∀ x, 0 ≤ g x) :
+      eLpNorm g 2 μ ^ 2 = ∫⁻ x, ENNReal.ofReal (g x) ^ 2 ∂μ := by
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+    simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two, Real.enorm_eq_ofReal (hg _)]
+    rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+    norm_num
+  have hnorm₁ (g : F → ℝ) (hg : ∀ x, 0 ≤ g x) :
+      eLpNorm g 1 μ = ∫⁻ x, ENNReal.ofReal (g x) ∂μ := by
+    rw [eLpNorm_one_eq_lintegral_enorm]
+    exact lintegral_congr fun x => Real.enorm_eq_ofReal (hg x)
+  rw [hnorm₂ _ (fun x => mul_nonneg (hw x)
+      (integral_nonneg fun y => mul_nonneg (ha₀ y) (hb₀ (x - y)))),
+    hnorm₁ _ hb₀, hnorm₁ _ ha₀,
+    hnorm₂ _ (fun x => mul_nonneg (hw x) (ha₀ x)),
+    hnorm₂ _ (fun x => mul_nonneg (hw x) (hb₀ x))]
+  have hconv (x : F) : ENNReal.ofReal (∫ y, a y * b (x - y) ∂μ) =
+      ∫⁻ y, ENNReal.ofReal (a y) * ENNReal.ofReal (b (x - y)) ∂μ := by
+    rw [ofReal_integral_eq_lintegral_ofReal (hfiber x)
+      (Filter.Eventually.of_forall fun y => mul_nonneg (ha₀ y) (hb₀ (x - y)))]
+    exact lintegral_congr fun y => ENNReal.ofReal_mul (ha₀ y)
+  simp_rw [ENNReal.ofReal_mul (hw _), hconv]
+  exact weighted_convolution_pair_square_mass_le μ ha.ennreal_ofReal hb.ennreal_ofReal m
+
+theorem eLpNorm_weighted_convolution_pair_le {F : Type*} [SeminormedAddCommGroup F]
+    [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
+    (μ : Measure F) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    [μ.IsAddRightInvariant] {a b : F → ℝ} (ha : Measurable a) (hb : Measurable b)
+    (ha₀ : ∀ x, 0 ≤ a x) (hb₀ : ∀ x, 0 ≤ b x) (m : ℕ)
+    (hfiber : ∀ x, Integrable (fun y => a y * b (x - y)) μ) :
+    let w (x : F) : ℝ := (1 + ‖x‖) ^ m
+    eLpNorm (fun x => w x * (∫ y, a y * b (x - y) ∂μ)) 2 μ ≤
+      (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) *
+        (eLpNorm b 1 μ * eLpNorm (fun x => w x * a x) 2 μ +
+          eLpNorm a 1 μ * eLpNorm (fun x => w x * b x) 2 μ) := by
+  dsimp only
+  let w (x : F) : ℝ := (1 + ‖x‖) ^ m
+  let C := ENNReal.ofReal ((2 : ℝ) ^ m) * 2
+  let L := eLpNorm b 1 μ * eLpNorm (fun x => w x * a x) 2 μ
+  let R := eLpNorm a 1 μ * eLpNorm (fun x => w x * b x) 2 μ
+  let N := eLpNorm (fun x => w x * (∫ y, a y * b (x - y) ∂μ)) 2 μ
+  change N ≤ C * (L + R)
+  have hs : N ^ 2 ≤ C ^ 2 * (L ^ 2 + R ^ 2) := by
+    simpa only [N, C, L, R, w, mul_pow] using
+      eLpNorm_weighted_convolution_pair_sq_le μ ha hb ha₀ hb₀ m hfiber
+  have hadd : L ^ 2 + R ^ 2 ≤ (L + R) ^ 2 := by
+    calc
+      _ ≤ L ^ 2 + R ^ 2 + (2 * L * R) := le_self_add
+      _ = _ := by ring
+  have hsq : N ^ 2 ≤ (C * (L + R)) ^ 2 := by
+    rw [mul_pow]
+    refine hs.trans ?_
+    gcongr
+  have h := ENNReal.rpow_le_rpow hsq (show 0 ≤ (1 / 2 : ℝ) by norm_num)
+  simpa only [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul,
+    show (↑(2 : ℕ) : ℝ) * (1 / 2) = 1 by norm_num, ENNReal.rpow_one] using h
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -1030,3 +1102,5 @@ end Measureman
 #print axioms Measureman.weighted_convolution_pair_le
 #print axioms Measureman.weighted_convolution_pair_square_mass_le
 #print axioms Measureman.memLp_weighted_convolution_pair
+#print axioms Measureman.eLpNorm_weighted_convolution_pair_sq_le
+#print axioms Measureman.eLpNorm_weighted_convolution_pair_le
