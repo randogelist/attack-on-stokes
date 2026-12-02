@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.Prod
+import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Order.IntermediateValue
@@ -255,6 +256,55 @@ theorem forcing_heat_balance {q start finish : ℝ} (hq : 0 ≤ q)
       (congrArg (· * forcing r) (lintegral_const_mul _ hresponse))
   rw [hfactor, ← add_mul, hbalance, one_mul]
 
+/-- The nonnegative convolution has the product of the two L¹ masses
+for any translation-invariant frequency measure. -/
+theorem convolution_mass {F : Type*} [MeasurableSpace F] [AddGroup F]
+    [MeasurableAdd₂ F] [MeasurableNeg F] (μ : Measure F)
+    [SFinite μ] [μ.IsAddRightInvariant] {f g : F → ℝ≥0∞}
+    (hf : Measurable f) (hg : Measurable g) :
+    (∫⁻ x, ∫⁻ y, f y * g (x - y) ∂μ ∂μ) =
+      (∫⁻ x, f x ∂μ) * (∫⁻ x, g x ∂μ) := by
+  have hjoint : Measurable (fun p : F × F => f p.2 * g (p.1 - p.2)) :=
+    (hf.comp measurable_snd).mul (hg.comp (measurable_fst.sub measurable_snd))
+  calc
+    (∫⁻ x, ∫⁻ y, f y * g (x - y) ∂μ ∂μ) =
+      ∫⁻ y, ∫⁻ x, f y * g (x - y) ∂μ ∂μ :=
+      lintegral_lintegral_swap hjoint.aemeasurable
+    _ = ∫⁻ y, f y * (∫⁻ x, g x ∂μ) ∂μ := by
+      apply lintegral_congr
+      intro y
+      have hy := measurePreserving_sub_right μ y
+      exact (lintegral_const_mul (f y) (hg.comp hy.measurable)).trans
+        (congrArg (f y * ·) (hy.lintegral_comp hg))
+    _ = (∫⁻ x, f x ∂μ) * (∫⁻ x, g x ∂μ) :=
+      lintegral_mul_const _ hf
+
+/-- An output-radius factor in the projected forcing cancels the inverse
+weight. The zero mode contributes zero under the same pointwise bound. -/
+theorem inverseNorm_forcing_bound {F : Type*} [MeasurableSpace F] [AddGroup F]
+    [MeasurableAdd₂ F] [MeasurableNeg F] (μ : Measure F)
+    [SFinite μ] [μ.IsAddRightInvariant] {amplitude radius forcing : F → ℝ≥0∞}
+    (ha : Measurable amplitude) (hr : ∀ x, radius x ≠ ⊤) (C : ℝ≥0∞)
+    (hpoint : ∀ x, forcing x ≤
+      (C * ∫⁻ y, amplitude y * amplitude (x - y) ∂μ) * radius x) :
+    (∫⁻ x, forcing x / radius x ∂μ) ≤ C * (∫⁻ x, amplitude x ∂μ) ^ 2 := by
+  let conv (x : F) := ∫⁻ y, amplitude y * amplitude (x - y) ∂μ
+  have hc : Measurable conv := by
+    exact Measurable.lintegral_prod_right'
+      ((ha.comp measurable_snd).mul (ha.comp (measurable_fst.sub measurable_snd)))
+  calc
+    (∫⁻ x, forcing x / radius x ∂μ) ≤ ∫⁻ x, C * conv x ∂μ := by
+      apply lintegral_mono
+      intro x
+      by_cases hz : radius x = 0
+      · have hfzero : forcing x = 0 := le_antisymm (by simpa [hz] using hpoint x) bot_le
+        simp [hz, hfzero]
+      · exact (ENNReal.div_le_iff hz (hr x)).mpr (hpoint x)
+    _ = C * (∫⁻ x, amplitude x ∂μ) ^ 2 := by
+      rw [lintegral_const_mul _ hc]
+      dsimp [conv]
+      rw [convolution_mass μ ha ha, pow_two]
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -264,3 +314,5 @@ end Measureman
 #print axioms Measureman.forcingTimeTriangle
 #print axioms Measureman.heatMode_lintegral_balance
 #print axioms Measureman.forcing_heat_balance
+#print axioms Measureman.convolution_mass
+#print axioms Measureman.inverseNorm_forcing_bound

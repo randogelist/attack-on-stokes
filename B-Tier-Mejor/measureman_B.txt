@@ -382,6 +382,11 @@ strict time triangle and the heat response indexed by elapsed time.
 Lean reports the same three axioms. The projected forcing bound and
 frequency integration still require domain-specific instantiation.
 
+The continuation file verifies the convolution mass identity on a
+translation-invariant frequency measure and the inverse-weight forcing
+bound, including the zero mode. The pointwise Leray-projected forcing
+bound is an explicit hypothesis of the native theorem.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
