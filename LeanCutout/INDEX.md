@@ -6,6 +6,7 @@
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
 - [Native FDSN gauged extension](../endpoints/FDSN_NATIVE_GAUGE.md)
 - [Native FDSN machine-readable register](../endpoints/FDSN_NATIVE_GAUGE.json)
+- [Complete native FDSN import graph](FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json)
 - [Native FDSN direct chain](FDSN_NATIVE_GAUGE_CUTOUTS.md)
 - [Native FDSN immediate support](FDSN_NATIVE_GAUGE_SUPPORT.md)
 - [Native FDSN deeper support](FDSN_NATIVE_GAUGE_DEEP_SUPPORT.md)

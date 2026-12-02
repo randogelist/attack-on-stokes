@@ -1,6 +1,6 @@
 # Pending endpoint cutouts
 
-**Current extraction queue:** [Remaining extraction packages and exact import paths](REMAINING_EXTRACTION.md) · [JSON](REMAINING_EXTRACTION.json)
+**Current extraction status:** [Import coverage and totals](CURRENT_EXTRACTION.md) · [JSON](CURRENT_EXTRACTION.json) · [Batch 48 queue](REMAINING_EXTRACTION.md)
 
 **Completion sign:** `!=!` = copied Lean source with exact text readback and registered native path, or source available through a verified exact pinned Git submodule with upstream source readback and registered native path. It is not a Lean proof or import-closure pass.
 

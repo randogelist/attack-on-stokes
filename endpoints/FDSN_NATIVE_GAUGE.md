@@ -1,6 +1,6 @@
 # Native FDSN gauged extension
 
-**Status:** B-Tier native source route. The construction chain and three support layers are source-available at the exact pinned revision. No Lean compilation or theorem-level audit is claimed.
+**Status:** B-Tier native source route. All seven periodic FDSN roots have complete static project imports at the pinned revision. Lean verification is pending.
 
 \[
 \boxed{
@@ -14,16 +14,9 @@ The native Lean definition is `MethbokeAddon.FDSN.residualForce` at `randogelist
 
 ## Source status
 
-```text
-construction chain       7/7   source available !=!
-immediate support       12/12  source available !=!
-deeper support          18/18  source available !=!
-third support           24/24  source available !=!
-fourth frontier         27 modules           OPEN
-Lean verification                               0
-```
+The cutout directly contains all 263 project modules reachable from the seven roots at `fb78468d9a9e3b6586b06b3461d485a4127a37e3`. The graph has 553 project import edges and ends at 66 distinct modules of the pinned Mathlib. All 263 direct copies match the upstream Git blob IDs. `!=!`
 
-Across the native route, 36 files are direct exact-revision copies and 25 supporting files are exact active references inside `LeanCutout/MethbokeFull/Material`.
+[Dependency-first import register](../LeanCutout/FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json) · [Extraction totals and fourth-layer correction](../LeanCutout/CURRENT_EXTRACTION.md)
 
 ## Endpoints
 

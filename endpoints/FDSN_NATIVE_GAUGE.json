@@ -4,14 +4,18 @@
   "project_goal": "GGH_REGULAR_REPRESENTATION",
   "forced_index": "M9",
   "name": "FDSN_NATIVE_GAUGE_EXTENSION",
-  "consumer_base_commit": "0c0c3016f7ee5e26f78f7309a0f5a73b5e26d649",
+  "consumer_base_commit": "a6fbc4bccbee68bab0d09be4d70152c4895b051f",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
   "source": {
     "repository": "randogelist/Methboke",
     "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-    "source_root": "LeanCutout/MethbokeFull/Material",
-    "verification": "NOT_RUN"
+    "source_root": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material",
+    "verification": "NOT_RUN",
+    "module_search_roots": [
+      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material",
+      "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor"
+    ]
   },
   "gauge_action": {
     "velocity": "U_h = U + h",
@@ -20,21 +24,55 @@
     "lean_definition": "MethbokeAddon.FDSN.residualForce",
     "meaning": "Exact pressure-fixed forced-NSE graph action; it changes the force and is not a symmetry of fixed-force NSE."
   },
-  "endpoint_order": ["FG01","FG02","FG03","FG04","FG05","FG06","FG07","FG08"],
+  "endpoint_order": [
+    "FG01",
+    "FG02",
+    "FG03",
+    "FG04",
+    "FG05",
+    "FG06",
+    "FG07",
+    "FG08"
+  ],
   "cutout": {
-    "chain": {"records":7,"direct":7,"status":"COMPLETE"},
-    "immediate_support": {"records":12,"direct":4,"submodule":8,"status":"COMPLETE"},
-    "deep_support": {"records":18,"direct":6,"submodule":12,"status":"COMPLETE"},
-    "third_support": {"records":24,"direct":19,"submodule":5,"status":"COMPLETE"},
-    "direct_native_route_file_count": 36,
-    "submodule_native_route_source_count": 25,
-    "total_native_route_source_records": 61,
-    "next_unique_non_mathlib_import_frontier": 27,
-    "latest_batch": 67,
-    "latest_batch_name": "FDSN_NATIVE_GAUGE_THIRD_SUPPORT_AVAILABLE",
+    "chain": {
+      "records": 7,
+      "direct": 7,
+      "status": "COMPLETE"
+    },
+    "immediate_support": {
+      "records": 12,
+      "direct": 12,
+      "submodule": 0,
+      "status": "COMPLETE"
+    },
+    "deep_support": {
+      "records": 18,
+      "direct": 18,
+      "submodule": 0,
+      "status": "COMPLETE"
+    },
+    "third_support": {
+      "records": 24,
+      "direct": 24,
+      "submodule": 0,
+      "status": "COMPLETE"
+    },
+    "direct_native_route_file_count": 263,
+    "submodule_native_route_source_count": 0,
+    "total_native_route_source_records": 263,
+    "next_unique_non_mathlib_import_frontier": 0,
+    "latest_batch": 68,
+    "latest_batch_name": "FDSN_NATIVE_GAUGE_TRANSITIVE_IMPORT_CLOSURE",
     "third_support_register": "LeanCutout/FDSN_NATIVE_GAUGE_THIRD_SUPPORT.json",
-    "transitive_direct_copy_closure": "OPEN",
-    "cutout_signal": "!=!"
+    "transitive_direct_copy_closure": "COMPLETE_RELATIVE_TO_PINNED_MATHLIB",
+    "cutout_signal": "!=!",
+    "fourth_support": {
+      "records": 28,
+      "direct": 28,
+      "status": "COMPLETE"
+    },
+    "import_closure_register": "LeanCutout/FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json"
   },
   "route_policy": {
     "primary": "Use the native FDSN residual-force gauge as the construction and extraction spine.",

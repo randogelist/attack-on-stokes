@@ -19739,48 +19739,70 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "cutout_signal": "!=!",
-      "direct_missing_non_mathlib_imports": [
-        "MethbokeAddon.FDSN.FamilyContracts",
-        "MethbokeAddon.FDSN.FamilySmallness",
-        "MethbokeAddon.FDSN.LocalizedResidual",
-        "MethbokeAddon.FDSN.LocalizedFront"
-      ],
-      "transitive_missing_non_mathlib_imports": [
-        "MethbokeAddon.FDSN.FamilyContracts",
-        "MethbokeAddon.FDSN.FamilySmallness",
-        "MethbokeAddon.FDSN.LocalizedFront",
-        "MethbokeAddon.FDSN.LocalizedResidual"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
         "module": "MethbokeAddon.FDSN.FamilyRealization",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
         {
           "module": "MethbokeAddon.FDSN.FamilyContracts",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyContracts.lean",
+            "module": "MethbokeAddon.FDSN.FamilyContracts",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "MethbokeAddon.FDSN.FamilySmallness",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilySmallness.lean",
+            "module": "MethbokeAddon.FDSN.FamilySmallness",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "MethbokeAddon.FDSN.LocalizedResidual",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedResidual.lean",
+            "module": "MethbokeAddon.FDSN.LocalizedResidual",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "MethbokeAddon.FDSN.LocalizedFront",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedFront.lean",
+            "module": "MethbokeAddon.FDSN.LocalizedFront",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
       ]
     },
@@ -19888,58 +19910,83 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "cutout_signal": "!=!",
-      "direct_missing_non_mathlib_imports": [
-        "MethbokeAddon.FDSN.ActiveTriad",
-        "MethbokeAddon.FDSN.LocalizedPairSeparation",
-        "MethbokeAddon.FDSN.LocalizedForceSeparation",
-        "MethbokeAddon.FDSN.TimeBump"
-      ],
-      "transitive_missing_non_mathlib_imports": [
-        "MethbokeAddon.FDSN.ActiveTriad",
-        "MethbokeAddon.FDSN.FamilyContracts",
-        "MethbokeAddon.FDSN.FamilySmallness",
-        "MethbokeAddon.FDSN.LocalizedForceSeparation",
-        "MethbokeAddon.FDSN.LocalizedFront",
-        "MethbokeAddon.FDSN.LocalizedPairSeparation",
-        "MethbokeAddon.FDSN.LocalizedResidual",
-        "MethbokeAddon.FDSN.TimeBump"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean",
         "module": "MethbokeAddon.FDSN.Main",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
         {
           "module": "MethbokeAddon.FDSN.ActiveTriad",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ActiveTriad.lean",
+            "module": "MethbokeAddon.FDSN.ActiveTriad",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "MethbokeAddon.FDSN.FamilyRealization",
-          "state": "NATIVE_LEAN_CUTOUT",
-          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+            "module": "MethbokeAddon.FDSN.FamilyRealization",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "MethbokeAddon.FDSN.LocalizedPairSeparation",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedPairSeparation.lean",
+            "module": "MethbokeAddon.FDSN.LocalizedPairSeparation",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "MethbokeAddon.FDSN.LocalizedForceSeparation",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedForceSeparation.lean",
+            "module": "MethbokeAddon.FDSN.LocalizedForceSeparation",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "MethbokeAddon.FDSN.TimeBump",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/TimeBump.lean",
+            "module": "MethbokeAddon.FDSN.TimeBump",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
       ]
     },
@@ -20077,34 +20124,44 @@
         "comparison": "Full retrieved source text equality; no hash computation."
       },
       "cutout_signal": "!=!",
-      "direct_missing_non_mathlib_imports": [
-        "MethbokeAddon.EhrenfestObstruction.CrossTransport",
-        "MethbokeAddon.FeffermanFamily.LocalDifferential"
-      ],
-      "transitive_missing_non_mathlib_imports": [
-        "MethbokeAddon.EhrenfestObstruction.CrossTransport",
-        "MethbokeAddon.FeffermanFamily.LocalDifferential"
-      ],
-      "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+      "direct_missing_non_mathlib_imports": [],
+      "transitive_missing_non_mathlib_imports": [],
+      "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
       "active_reference": {
         "kind": "NATIVE_LEAN_CUTOUT",
         "repository": "randogelist/attack-on-stokes",
         "ref_policy": "CONSUMER_CHECKOUT",
         "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
         "module": "MethbokeAddon.FDSN.ResidualForce",
-        "import_status": "PENDING_NON_MATHLIB_IMPORTS",
+        "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
         "verification": "NOT_RUN"
       },
       "import_resolution": [
         {
           "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
+            "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         },
         {
           "module": "MethbokeAddon.FeffermanFamily.LocalDifferential",
-          "state": "PENDING_NON_MATHLIB_IMPORT",
-          "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3"
+          "state": "NATIVE_SOURCE_PRESENT",
+          "active_reference": {
+            "kind": "NATIVE_LEAN_CUTOUT",
+            "repository": "randogelist/attack-on-stokes",
+            "ref_policy": "CONSUMER_CHECKOUT",
+            "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FeffermanFamily/LocalDifferential.lean",
+            "module": "MethbokeAddon.FeffermanFamily.LocalDifferential",
+            "import_status": "STATIC_CLOSED_RELATIVE_TO_PINNED_MATHLIB_NOT_VERIFIED",
+            "verification": "NOT_RUN"
+          }
         }
       ]
     },
@@ -70165,15 +70222,15 @@
     "historical_t3_source_modules_extracted": 30,
     "historical_t3_source_module_family_total": 30,
     "source_text_equal_aliases": 2,
-    "static_closed_relative_to_mathlib": 901,
-    "pending_dependency_closure": 144,
+    "static_closed_relative_to_mathlib": 904,
+    "pending_dependency_closure": 141,
     "new_lean_verified": 0,
     "readback_equal_files": 1045,
     "redirected_json_records": 520,
     "redirected_markdown_links": 646,
     "additional_t3_support_modules_extracted": 223,
     "root_current_missing_import_frontier_count": 0,
-    "native_direct_import_links": 2043,
+    "native_direct_import_links": 2054,
     "root_inventory_modules": 248,
     "root_inventory_extracted": 248,
     "root_inventory_remaining": 0,
@@ -73499,25 +73556,16 @@
       "source_root": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material",
       "scope": "Indexed source slice at exact revision; not a full upstream dependency inventory. No cross-revision import equivalence assumed.",
       "extracted_modules": 4,
-      "static_closed_modules": 0,
+      "static_closed_modules": 3,
       "missing_direct_non_mathlib_imports": [
-        "MethbokeAddon.EhrenfestObstruction.CrossTransport",
-        "MethbokeAddon.FDSN.ActiveTriad",
-        "MethbokeAddon.FDSN.FamilyContracts",
-        "MethbokeAddon.FDSN.FamilySmallness",
-        "MethbokeAddon.FDSN.LocalizedForceSeparation",
-        "MethbokeAddon.FDSN.LocalizedFront",
-        "MethbokeAddon.FDSN.LocalizedPairSeparation",
-        "MethbokeAddon.FDSN.LocalizedResidual",
-        "MethbokeAddon.FDSN.TimeBump",
         "MethbokeAddon.FDSNR3.CorrectionAdmission",
         "MethbokeAddon.FDSNR3.CrossingTimePhase",
         "MethbokeAddon.FDSNR3.FrequencyCutoff",
         "MethbokeAddon.FDSNR3.LocalizedSeed",
         "MethbokeAddon.FDSNR3.PhysicalFamily",
-        "MethbokeAddon.FDSNR3.TranslationRigidity",
-        "MethbokeAddon.FeffermanFamily.LocalDifferential"
-      ]
+        "MethbokeAddon.FDSNR3.TranslationRigidity"
+      ],
+      "native_gauge_import_register": "LeanCutout/FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json"
     },
     {
       "repository": "randogelist/Methboke",

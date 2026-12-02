@@ -1,38 +1,30 @@
-# Current extraction status — after Batch 67
-
-**Static source work only.** `!=!` records exact source availability; it is not Lean verification.
+# Current extraction status — Batch 68
 
 ## Native FDSN gauge
 
-| Layer | Status |
+All seven periodic FDSN roots now have complete transitive project imports at Methboke `fb78468d9a9e3b6586b06b3461d485a4127a37e3`. The cutout contains direct copies of all 263 reachable Lean modules. Of these, 36 already had direct paths and Batch 68 added 227. Each consumer file has the same Git blob ID as its pinned source. `!=!`
+
+| Import graph | Count |
 | --- | ---: |
-| Construction chain | **7/7 `!=!`** |
-| Immediate support | **12/12 `!=!`** |
-| Deeper support | **18/18 `!=!`** |
-| Third support | **24/24 `!=!`** |
-| Fourth-layer unique frontier | **27 open** |
-| New Lean verification | 0 |
+| Project modules | 263 |
+| Project-to-project import edges | 553 |
+| Distinct imports supplied by pinned Mathlib | 66 |
+| Unresolved project imports | 0 |
+| New Lean verifications | 0 |
 
-The native residual-force gauge remains the FDSN construction and extraction root. The external OpenAI package is retained only as an optional singular-seed provider.
+Batch 67 listed 27 fourth-layer modules. The pinned source of [PhysicalFourier.lean](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/PhysicalFourier.lean#L5) also imports `QuasiFeffermanB.PhysicalH1Admission`, bringing that layer to 28. Following every import through the leaves gave 14 layers including the roots.
 
-[Native endpoint register](../endpoints/FDSN_NATIVE_GAUGE.md) · [Third support](FDSN_NATIVE_GAUGE_THIRD_SUPPORT.md) · [Deeper support](FDSN_NATIVE_GAUGE_DEEP_SUPPORT.md) · [Immediate support](FDSN_NATIVE_GAUGE_SUPPORT.md)
+The [dependency register](FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json) lists the roots, exact source paths and blobs, direct imports, and the 66 external Mathlib modules. Records appear in dependency-first order. The source directories are [Material](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material) and its [_vendor](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor) subdirectory. The register covers static source resolution. A Lean build and theorem-level audit for this import are pending.
 
-## Source totals
+## All direct cutouts
 
-| Scope | Count |
-| --- | ---: |
-| Manifest-managed copied Lean files | 1045 |
-| Additional Library root copies | 5 |
-| Additional native-gauge direct copies | 33 |
-| **Total direct Lean copies in `LeanCutout`** | **1083** |
-| Manifest-managed sources statically closed | 901 |
-| Additional native-gauge files statically closed | 3 |
-| Total direct copies pending transitive closure | 179 |
-| Remaining provenance blockers | 0 |
-| Unresolved endpoint source records | 0 |
+| Scope | Direct copies | Statically closed | Pending closure |
+| --- | ---: | ---: | ---: |
+| Manifest-managed sources | 1,045 | 904 | 141 |
+| Additional Library endpoint roots | 5 | 0 | 5 |
+| Additional native FDSN gauge sources | 260 | 260 | 0 |
+| **Total** | **1,310** | **1,164** | **146** |
 
-`TimeBump`, exact-revision `SingularClosure.Contracts`, and `FDSN.ModalEnergy` are statically import-closed relative to pinned Mathlib. All other direct cuts and the 27-module fourth frontier remain separate static closure obligations.
+The manifest-managed row includes three of the 263 FDSN sources. The separate `MethbokeAddon.FDSNR3.Main` entry remains among the 141 pending manifest sources.
 
-No theorem statement, evidence classification, provider pin or Netcup request changed. No Lean, Lake, kernel audit or new content hash computation was performed.
-
-[Current machine status](CURRENT_EXTRACTION.json) · [Cutout index](INDEX.md)
+[Native endpoint register](../endpoints/FDSN_NATIVE_GAUGE.md) · [Current machine status](CURRENT_EXTRACTION.json) · [Cutout index](INDEX.md)

@@ -1,0 +1,3155 @@
+{
+  "schema": "FDSN_NATIVE_GAUGE_IMPORT_CLOSURE_V1",
+  "classification": "STATIC_EXACT_SOURCE_IMPORT_CLOSURE",
+  "batch": 68,
+  "consumer_input_commit": "a6fbc4bccbee68bab0d09be4d70152c4895b051f",
+  "source_repository": "randogelist/Methboke",
+  "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+  "source_directory": "Material",
+  "consumer_directory": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material",
+  "module_search_roots": [
+    "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material",
+    "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor"
+  ],
+  "mathlib_repository": "leanprover-community/mathlib4",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "roots": [
+    "MethbokeAddon.FDSN.ResidualForce",
+    "MethbokeAddon.FDSN.ResidualLocality",
+    "MethbokeAddon.FDSN.ResidualAdmission",
+    "MethbokeAddon.FDSN.JointResidual",
+    "MethbokeAddon.FDSN.LocalizedResidual",
+    "MethbokeAddon.FDSN.FamilyRealization",
+    "MethbokeAddon.FDSN.Main"
+  ],
+  "summary": {
+    "project_modules": 263,
+    "project_import_edges": 553,
+    "mathlib_import_edges": 101,
+    "distinct_mathlib_imports": 66,
+    "existing_direct_copies": 36,
+    "new_direct_copies": 227,
+    "unresolved_project_imports": [],
+    "cycles": 0,
+    "depth_counts_from_roots": [
+      7,
+      12,
+      18,
+      24,
+      28,
+      30,
+      30,
+      27,
+      22,
+      23,
+      18,
+      16,
+      6,
+      2
+    ]
+  },
+  "batch_67_correction": {
+    "importer": "MethbokeAddon.WeakFouriermanB.PhysicalFourier",
+    "omitted_project_import": "QuasiFeffermanB.PhysicalH1Admission",
+    "registered_fourth_layer_count": 27,
+    "corrected_fourth_layer_count": 28
+  },
+  "source_check": "Each direct copy has the upstream Git blob ID at the recorded revision. Paths are relative to the source and consumer directories. Module records are in dependency-first order. Depth is minimum import distance from the seven roots.",
+  "verification": {
+    "lean": "NOT_RUN",
+    "netcup_receipt": null
+  },
+  "modules": [
+    {
+      "module": "SingularClosure.Contracts",
+      "path": "_vendor/SingularClosure/Contracts.lean",
+      "source_blob": "7d64a61a47bedb2bd7a2801641c5959178837f04",
+      "depth": 2,
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SingularClosure.SixChannels",
+      "path": "_vendor/SingularClosure/SixChannels.lean",
+      "source_blob": "d39d32cba53e57ab7a8bd458eff1725d1a810e6f",
+      "depth": 5,
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SingularClosure.Galerkin",
+      "path": "_vendor/SingularClosure/Galerkin.lean",
+      "source_blob": "8ba283677fe19e33333b8169afbc39ba3ead1c54",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.Contracts",
+        "SingularClosure.SixChannels"
+      ]
+    },
+    {
+      "module": "SingularClosure.Admission",
+      "path": "_vendor/SingularClosure/Admission.lean",
+      "source_blob": "b28f8ae19042a947a1c46a7eaf6f9afc306844f7",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.Galerkin"
+      ]
+    },
+    {
+      "module": "SingularClosure.PhysicalChannels",
+      "path": "_vendor/SingularClosure/PhysicalChannels.lean",
+      "source_blob": "51143ae4f06ee8bb6f2d0a7886a83a92ee913de3",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.Galerkin"
+      ]
+    },
+    {
+      "module": "SingularClosure.PhysicalEnstrophy",
+      "path": "_vendor/SingularClosure/PhysicalEnstrophy.lean",
+      "source_blob": "23c2cf54b457b402952c1f70108807fdf49114f1",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.Admission",
+        "SingularClosure.PhysicalChannels"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierIntegral",
+      "path": "_vendor/SingularClosure/FourierIntegral.lean",
+      "source_blob": "7e5ee2ef060d2fc6530ddc64aac313342caa07ff",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.PhysicalEnstrophy"
+      ]
+    },
+    {
+      "module": "SingularClosure.PhysicalProjection",
+      "path": "_vendor/SingularClosure/PhysicalProjection.lean",
+      "source_blob": "3e5946e86c86461f479900a33c4b69d3c65e32f0",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.PhysicalChannels"
+      ]
+    },
+    {
+      "module": "SingularClosure.PhysicalParseval",
+      "path": "_vendor/SingularClosure/PhysicalParseval.lean",
+      "source_blob": "4f1d24f4b206c7a988ebcd191a54e789826ea0f5",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PhysicalProjection"
+      ]
+    },
+    {
+      "module": "SingularClosure.GalerkinAlgebra",
+      "path": "_vendor/SingularClosure/GalerkinAlgebra.lean",
+      "source_blob": "2db76563813ace44d18df11d0092dd9dd7933ca3",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.Galerkin"
+      ]
+    },
+    {
+      "module": "SingularClosure.GalerkinEnergy",
+      "path": "_vendor/SingularClosure/GalerkinEnergy.lean",
+      "source_blob": "e6501bff17d1fa9aa48166e85a1ddfafc7c221ae",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ]
+    },
+    {
+      "module": "SingularClosure.FiniteParseval",
+      "path": "_vendor/SingularClosure/FiniteParseval.lean",
+      "source_blob": "d519f88b4af3e354c0af670e19db69bc3ec3724f",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.PhysicalParseval",
+        "SingularClosure.GalerkinEnergy"
+      ]
+    },
+    {
+      "module": "SingularClosure.GalerkinEnergyIntegral",
+      "path": "_vendor/SingularClosure/GalerkinEnergyIntegral.lean",
+      "source_blob": "1710ba30f76683f9bbfe4d9c3e60eb7785259114",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.GalerkinEnergy"
+      ]
+    },
+    {
+      "module": "SingularClosure.PhysicalEnergy",
+      "path": "_vendor/SingularClosure/PhysicalEnergy.lean",
+      "source_blob": "399eded3a28a452ed4c41591d3fb4201f98edc30",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.FiniteParseval",
+        "SingularClosure.GalerkinEnergyIntegral"
+      ]
+    },
+    {
+      "module": "SingularClosure.EnstrophyInequality",
+      "path": "_vendor/SingularClosure/EnstrophyInequality.lean",
+      "source_blob": "fdc12e4676295ea43d0e2f8d1f0592e0c545200e",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.GalerkinEnergy"
+      ]
+    },
+    {
+      "module": "SingularClosure.PeriodicPoincare",
+      "path": "_vendor/SingularClosure/PeriodicPoincare.lean",
+      "source_blob": "4a24fc413939247ffcbca5471004f9ff3de953b3",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.PhysicalEnergy",
+        "SingularClosure.EnstrophyInequality"
+      ]
+    },
+    {
+      "module": "SingularClosure.PeriodicCover",
+      "path": "_vendor/SingularClosure/PeriodicCover.lean",
+      "source_blob": "a9425368b5a17e56bb469401b2fbae106e0ad1b1",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.PhysicalEnstrophy"
+      ]
+    },
+    {
+      "module": "SingularClosure.PeriodicSobolev",
+      "path": "_vendor/SingularClosure/PeriodicSobolev.lean",
+      "source_blob": "704b8970c312368c6e64cb1700c9a9402e1d9604",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.PeriodicPoincare",
+        "SingularClosure.PeriodicCover"
+      ]
+    },
+    {
+      "module": "SingularClosure.FiniteHessian",
+      "path": "_vendor/SingularClosure/FiniteHessian.lean",
+      "source_blob": "d8ce599d5e40f4e40a372c179e428c73f2f970a4",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.FiniteParseval"
+      ]
+    },
+    {
+      "module": "SingularClosure.PeriodicNonlinear",
+      "path": "_vendor/SingularClosure/PeriodicNonlinear.lean",
+      "source_blob": "3790859c922df07189c43ae3d3044e1e9a2a4fda",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.PeriodicSobolev",
+        "SingularClosure.FiniteHessian"
+      ]
+    },
+    {
+      "module": "SingularClosure.PhysicalBilinear",
+      "path": "_vendor/SingularClosure/PhysicalBilinear.lean",
+      "source_blob": "97b76bf8e8964a03b3ea13f2099900dd75865cd6",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.FiniteHessian",
+        "SingularClosure.EnstrophyInequality"
+      ]
+    },
+    {
+      "module": "SingularClosure.EnstrophyAbsorption",
+      "path": "_vendor/SingularClosure/EnstrophyAbsorption.lean",
+      "source_blob": "5e4b39947981922b908be2d675b3790d339aa8fe",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.PeriodicNonlinear",
+        "SingularClosure.PhysicalBilinear"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.EhrenfestObstruction.CoefficientError",
+      "path": "MethbokeAddon/EhrenfestObstruction/CoefficientError.lean",
+      "source_blob": "d5dd6d5a400228f16e9dd54b1373356970a8e722",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.EnstrophyAbsorption"
+      ]
+    },
+    {
+      "module": "SingularClosure.LerayPressure",
+      "path": "_vendor/SingularClosure/LerayPressure.lean",
+      "source_blob": "5bfcf093f2862b7490d7fef01792f5ab1499551b",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ]
+    },
+    {
+      "module": "SingularClosure.TorusSobolev",
+      "path": "_vendor/SingularClosure/TorusSobolev.lean",
+      "source_blob": "694c3996939724b61bd096c4dbf7967fe61e33ac",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.GalerkinEnergy",
+        "SingularClosure.LerayPressure",
+        "Mathlib.Analysis.InnerProductSpace.l2Space",
+        "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension"
+      ]
+    },
+    {
+      "module": "SingularClosure.TorusGalerkinSobolev",
+      "path": "_vendor/SingularClosure/TorusGalerkinSobolev.lean",
+      "source_blob": "2ee17b11e2417a19a05a14a6b170e68397ce26f2",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.TorusSobolev",
+        "SingularClosure.EnstrophyAbsorption"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSpaces",
+      "path": "_vendor/SingularClosure/CriticalSpaces.lean",
+      "source_blob": "80cc6cf7b45829279cb61a6a393583a29180212b",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.PeriodicPoincare"
+      ]
+    },
+    {
+      "module": "SingularClosure.HilbertChannels",
+      "path": "_vendor/SingularClosure/HilbertChannels.lean",
+      "source_blob": "92538be4320e594b9b0473d1453a9a2afe9ac5e3",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.SixChannels",
+        "Mathlib.Analysis.Fourier.AddCircleMulti"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevL2Realization",
+      "path": "_vendor/SingularClosure/SobolevL2Realization.lean",
+      "source_blob": "9d02e54557b68b934e877823242801a8a6c3e514",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.HilbertChannels",
+        "SingularClosure.TorusSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierTransport",
+      "path": "_vendor/SingularClosure/FourierTransport.lean",
+      "source_blob": "20bb72957e2ba90af0bfedf5a951062ba6eb4684",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.SobolevL2Realization",
+        "SingularClosure.PhysicalProjection"
+      ]
+    },
+    {
+      "module": "SingularClosure.GalerkinReality",
+      "path": "_vendor/SingularClosure/GalerkinReality.lean",
+      "source_blob": "3ae23263fad711565812a58bac4dd4f922fb06f5",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.GalerkinEnergy"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierPressure",
+      "path": "_vendor/SingularClosure/FourierPressure.lean",
+      "source_blob": "7d624acfec7e58d3f3719aeb14b9d310c2d5af73",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PhysicalProjection",
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.LerayPressure"
+      ]
+    },
+    {
+      "module": "SingularClosure.InitialFourier",
+      "path": "_vendor/SingularClosure/InitialFourier.lean",
+      "source_blob": "c8f4073b788f8e055502c8e9b8574cbab9355402",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PhysicalProjection"
+      ]
+    },
+    {
+      "module": "SingularClosure.InitialCutoffBounds",
+      "path": "_vendor/SingularClosure/InitialCutoffBounds.lean",
+      "source_blob": "dadf69927b1858ab267cd1d1c5c629abdcf1dd33",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.PhysicalBilinear",
+        "SingularClosure.InitialFourier"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierDecay",
+      "path": "_vendor/SingularClosure/FourierDecay.lean",
+      "source_blob": "df80f021be4266f97f40045289f42203e1caabc2",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.InitialCutoffBounds"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierSeriesCalculus",
+      "path": "_vendor/SingularClosure/FourierSeriesCalculus.lean",
+      "source_blob": "96486c8c4d9f7b3128bc69b74b2127a363acb372",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.FourierPressure",
+        "SingularClosure.FourierDecay",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ]
+    },
+    {
+      "module": "SingularClosure.LatticeSobolevSummability",
+      "path": "_vendor/SingularClosure/LatticeSobolevSummability.lean",
+      "source_blob": "256ed4881539d214137116a01483050831dbd48f",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.TorusSobolev",
+        "Mathlib.Algebra.Module.ZLattice.Summable"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevSmoothRealization",
+      "path": "_vendor/SingularClosure/SobolevSmoothRealization.lean",
+      "source_blob": "197414ab411a8c65a82b936e00e77322c33bf8a1",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.FourierSeriesCalculus",
+        "SingularClosure.LatticeSobolevSummability"
+      ]
+    },
+    {
+      "module": "SingularClosure.SmoothDatumSobolev",
+      "path": "_vendor/SingularClosure/SmoothDatumSobolev.lean",
+      "source_blob": "c8e9c99280050ab80558cc2d05c491f5f9e400b9",
+      "depth": 2,
+      "imports": [
+        "SingularClosure.FourierDecay",
+        "SingularClosure.LatticeSobolevSummability"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierProduct",
+      "path": "_vendor/SingularClosure/FourierProduct.lean",
+      "source_blob": "7a691a0c85bc7c1fb2fb8b76c1a1711b89e44155",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.FourierTransport",
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.SmoothDatumSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSmoothParseval",
+      "path": "_vendor/SingularClosure/CriticalSmoothParseval.lean",
+      "source_blob": "652aecb480b731f0ce6d14f52a6836d555f42dc1",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.CriticalSpaces",
+        "SingularClosure.FourierProduct",
+        "SingularClosure.PhysicalEnergy"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalFourierInterpolation",
+      "path": "_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+      "source_blob": "4a1fc993f231930a3c6bf71b6e9a38b3e9e9fc4b",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.GalerkinEnergy",
+        "SingularClosure.CriticalSpaces",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalEnergy",
+      "path": "_vendor/SingularClosure/CriticalEnergy.lean",
+      "source_blob": "b0a5d52620c58c236479191dc0bf25bf816d8ed2",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.PhysicalBilinear"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSpacesCutoff",
+      "path": "_vendor/SingularClosure/CriticalSpacesCutoff.lean",
+      "source_blob": "24fcb2ea43e9fa1ac92144d210963c38f8e18b44",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalSpaces"
+      ]
+    },
+    {
+      "module": "SingularClosure.LerayL2Contraction",
+      "path": "_vendor/SingularClosure/LerayL2Contraction.lean",
+      "source_blob": "bd8772077bbc762e93919ca02097c05491604bf8",
+      "depth": 2,
+      "imports": [
+        "SingularClosure.LerayPressure",
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.FiniteParseval"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalNegativeEnergy",
+      "path": "_vendor/SingularClosure/CriticalNegativeEnergy.lean",
+      "source_blob": "3f3812ec8b1c1c639a50f1a302c8d245d4d406dd",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.CriticalEnergy",
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.LerayL2Contraction"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalHolder",
+      "path": "_vendor/SingularClosure/CriticalHolder.lean",
+      "source_blob": "c88a93535a082896a1e707766aceb97cc0d528c4",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.CriticalEnergy",
+        "SingularClosure.PeriodicNonlinear"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSobolevAnalytic",
+      "path": "_vendor/SingularClosure/CriticalSobolevAnalytic.lean",
+      "source_blob": "f0cea8f1f20c98298f1f4662e0026d7889504f77",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.PhysicalEnstrophy",
+        "Mathlib.Analysis.Complex.Hadamard",
+        "Mathlib.Analysis.Calculus.ParametricIntegral"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSobolevSpectral",
+      "path": "_vendor/SingularClosure/CriticalSobolevSpectral.lean",
+      "source_blob": "40b0ecf3fb827f20cb104df087ef5e32453fb8a1",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.CriticalSobolevAnalytic",
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.FiniteParseval",
+        "SingularClosure.FourierDecay"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSobolevDual",
+      "path": "_vendor/SingularClosure/CriticalSobolevDual.lean",
+      "source_blob": "971cd5f4acad2864c9912ba3ebc15b70cc3a9a18",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalSobolevAnalytic",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSobolevInterpolation",
+      "path": "_vendor/SingularClosure/CriticalSobolevInterpolation.lean",
+      "source_blob": "696e85a3d020656b078c9585eafaa107d14370a2",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.CriticalSobolevDual"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSobolevMass",
+      "path": "_vendor/SingularClosure/CriticalSobolevMass.lean",
+      "source_blob": "6a985e7de263ae75e1bf963d616b667d9e06db4c",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.PeriodicSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalComplexSobolev",
+      "path": "_vendor/SingularClosure/CriticalComplexSobolev.lean",
+      "source_blob": "11ee66a86c1f2ffe43737887585b11c2d87c8127",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.PeriodicSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSobolevVector",
+      "path": "_vendor/SingularClosure/CriticalSobolevVector.lean",
+      "source_blob": "3d050019cbcbd3d60f02a0198549daf9b51eb411",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.CriticalComplexSobolev",
+        "SingularClosure.CriticalFourierInterpolation"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSobolev",
+      "path": "_vendor/SingularClosure/CriticalSobolev.lean",
+      "source_blob": "8362a85f3dc9e0a0a5d977f4530b647f6d285c1a",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.CriticalSobolevSpectral",
+        "SingularClosure.CriticalSobolevInterpolation",
+        "SingularClosure.CriticalSobolevMass",
+        "SingularClosure.CriticalComplexSobolev",
+        "SingularClosure.CriticalSobolevVector"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalNegativeTransport",
+      "path": "_vendor/SingularClosure/CriticalNegativeTransport.lean",
+      "source_blob": "c0f9a6d2c1abe926e6704d2b357c3c08dfae0191",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.CriticalNegativeEnergy",
+        "SingularClosure.CriticalHolder",
+        "SingularClosure.CriticalSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.DissipativeODE",
+      "path": "_vendor/SingularClosure/DissipativeODE.lean",
+      "source_blob": "8f95c8e11a98951def0e9126a7d180288fbe32e0",
+      "depth": 5,
+      "imports": [
+        "Mathlib.Analysis.ODE.PicardLindelof",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.Analysis.ODE.ExistUnique",
+        "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ]
+    },
+    {
+      "module": "SingularClosure.GalerkinInvariant",
+      "path": "_vendor/SingularClosure/GalerkinInvariant.lean",
+      "source_blob": "eeaf7acef88635864a09fa92ca07745c19a62912",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.LerayPressure",
+        "SingularClosure.DissipativeODE"
+      ]
+    },
+    {
+      "module": "SingularClosure.GalerkinExistence",
+      "path": "_vendor/SingularClosure/GalerkinExistence.lean",
+      "source_blob": "99a1d77891985e082e015e055cef7c3980c2e5fc",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalGalerkin",
+      "path": "_vendor/SingularClosure/CriticalGalerkin.lean",
+      "source_blob": "b2aa366cdfaadeb48b369da21267f2d9f9d4351f",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.GalerkinInvariant",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.InitialFourier",
+        "SingularClosure.FiniteParseval"
+      ]
+    },
+    {
+      "module": "SingularClosure.GalerkinTimeDerivative",
+      "path": "_vendor/SingularClosure/GalerkinTimeDerivative.lean",
+      "source_blob": "1397ab6ec55b1553e6b7336fca1e16713dcc3363",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.LerayL2Contraction",
+        "SingularClosure.InitialCutoffBounds"
+      ]
+    },
+    {
+      "module": "SingularClosure.ConvectionBound",
+      "path": "_vendor/SingularClosure/ConvectionBound.lean",
+      "source_blob": "4ee538d45b52152e5f5a7a77005b5b893ea2c65d",
+      "depth": 12,
+      "imports": [
+        "SingularClosure.EnstrophyAbsorption"
+      ]
+    },
+    {
+      "module": "SingularClosure.Ax6ExactBudget",
+      "path": "_vendor/SingularClosure/Ax6ExactBudget.lean",
+      "source_blob": "871b1da2c77a3afff79cf941d554994bbdd5b801",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.FiniteParseval",
+        "SingularClosure.GalerkinEnergyIntegral"
+      ]
+    },
+    {
+      "module": "SingularClosure.CubicBudget",
+      "path": "_vendor/SingularClosure/CubicBudget.lean",
+      "source_blob": "7cc2dd0e9976dd08123b18aab76928f3fcbbe4d5",
+      "depth": 13,
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SingularClosure.StrongAccumulation",
+      "path": "_vendor/SingularClosure/StrongAccumulation.lean",
+      "source_blob": "ac2bc04f0c9b845b7017b947782fb3ac06d40061",
+      "depth": 12,
+      "imports": [
+        "SingularClosure.Ax6ExactBudget",
+        "SingularClosure.EnstrophyAbsorption",
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.CubicBudget"
+      ]
+    },
+    {
+      "module": "SingularClosure.StrongTimeBounds",
+      "path": "_vendor/SingularClosure/StrongTimeBounds.lean",
+      "source_blob": "bc6ba90fd9b7d1e49f434c6ac3e643fb1f65c791",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.GalerkinTimeDerivative",
+        "SingularClosure.ConvectionBound",
+        "SingularClosure.StrongAccumulation"
+      ]
+    },
+    {
+      "module": "SingularClosure.GalerkinCoefficientCompactness",
+      "path": "_vendor/SingularClosure/GalerkinCoefficientCompactness.lean",
+      "source_blob": "43d874a7b404322f87a4dded4e6232b8ca2b8bf0",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.StrongTimeBounds"
+      ]
+    },
+    {
+      "module": "SingularClosure.CountableCompactExtraction",
+      "path": "_vendor/SingularClosure/CountableCompactExtraction.lean",
+      "source_blob": "df87b0c6de9fc4fbb11b0ae148296e69109334ae",
+      "depth": 9,
+      "imports": [
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Sequences"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLimit",
+      "path": "_vendor/SingularClosure/CriticalLimit.lean",
+      "source_blob": "7f3a9b5bee06caf8361da2bac79a3b3690efcbfd",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.CriticalSpaces",
+        "SingularClosure.CriticalGalerkin",
+        "SingularClosure.GalerkinCoefficientCompactness",
+        "SingularClosure.CountableCompactExtraction",
+        "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalGalerkinTrajectory",
+      "path": "_vendor/SingularClosure/CriticalGalerkinTrajectory.lean",
+      "source_blob": "718d14fbb86f42a5e9c09d06944211f26ecd7dc8",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.CriticalLimit",
+        "SingularClosure.GalerkinExistence"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalInitialEnergy",
+      "path": "_vendor/SingularClosure/CriticalInitialEnergy.lean",
+      "source_blob": "1e7f0a3b8bee7d59afaecc3bf102e0887c4e495c",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalEnergy",
+        "SingularClosure.CriticalGalerkin"
+      ]
+    },
+    {
+      "module": "SingularClosure.LinearBudget",
+      "path": "_vendor/SingularClosure/LinearBudget.lean",
+      "source_blob": "899acf68a64d67c8937360c43fc7c686fb88c1f6",
+      "depth": 12,
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalInvariant",
+      "path": "_vendor/SingularClosure/CriticalInvariant.lean",
+      "source_blob": "af406054f59aad6d1567f048b9a6e66fe83c34f0",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.LinearBudget"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalDissipation",
+      "path": "_vendor/SingularClosure/CriticalDissipation.lean",
+      "source_blob": "f56a025ef31e10f1033813702e9ec7ed8c670972",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.CriticalInvariant"
+      ]
+    },
+    {
+      "module": "SingularClosure.SmallDataAX6",
+      "path": "_vendor/SingularClosure/SmallDataAX6.lean",
+      "source_blob": "332d9cac4a572bb9083b033f39a37cf410508f05",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.CriticalInitialEnergy",
+        "SingularClosure.CriticalInvariant",
+        "SingularClosure.CriticalDissipation",
+        "SingularClosure.Ax6ExactBudget"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalNonlinear",
+      "path": "_vendor/SingularClosure/CriticalNonlinear.lean",
+      "source_blob": "9d2c1d3804b3a56ef47676a14eded95f63a66cf3",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.CriticalHolder",
+        "SingularClosure.CriticalSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.SmallDataAX6Closure",
+      "path": "_vendor/SingularClosure/SmallDataAX6Closure.lean",
+      "source_blob": "f9cb9dd6440ced05b9c2198c2c178c3dd5195cfa",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.SmallDataAX6",
+        "SingularClosure.CriticalNonlinear"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTimeDerivative",
+      "path": "_vendor/SingularClosure/CriticalTimeDerivative.lean",
+      "source_blob": "7ada954076453b3591254f7248ab7f55a98af223",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalNegativeTransport",
+        "SingularClosure.CriticalGalerkinTrajectory",
+        "SingularClosure.SmallDataAX6Closure"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSpacesEmbedding",
+      "path": "_vendor/SingularClosure/CriticalSpacesEmbedding.lean",
+      "source_blob": "f0f75684f205962c852a68e59bff59dad75c6b26",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.SobolevL2Realization"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLimitTail",
+      "path": "_vendor/SingularClosure/CriticalLimitTail.lean",
+      "source_blob": "4643bc7ee2d060a64ae6fc70f3df1574834938f9",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.CriticalSpacesEmbedding",
+        "SingularClosure.CriticalGalerkinTrajectory"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevTrajectoryCalculus",
+      "path": "_vendor/SingularClosure/SobolevTrajectoryCalculus.lean",
+      "source_blob": "379952c8cabdfec26485e8b8240df6e355998f23",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.GalerkinTimeDerivative"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevTimeModulus",
+      "path": "_vendor/SingularClosure/SobolevTimeModulus.lean",
+      "source_blob": "c0ac12a70ef656ec9ca64350adf95d6e854ee9cf",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "SingularClosure.GalerkinCoefficientCompactness"
+      ]
+    },
+    {
+      "module": "SingularClosure.UniformStrongBounds",
+      "path": "_vendor/SingularClosure/UniformStrongBounds.lean",
+      "source_blob": "0f0bde3d1fe85a2a40e2e5438fad7b1a83249ba5",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.StrongTimeBounds",
+        "SingularClosure.PhysicalEnergy"
+      ]
+    },
+    {
+      "module": "SingularClosure.StrongSobolevRealization",
+      "path": "_vendor/SingularClosure/StrongSobolevRealization.lean",
+      "source_blob": "ae2dda2b49530964d5208f1052fa33932b8a9702",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.UniformStrongBounds",
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ]
+    },
+    {
+      "module": "SingularClosure.GalerkinGlobal",
+      "path": "_vendor/SingularClosure/GalerkinGlobal.lean",
+      "source_blob": "9f88a66094c86393f3f76260570c2bc52ee0ad40",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.GalerkinInvariant",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.InitialFourier"
+      ]
+    },
+    {
+      "module": "SingularClosure.CanonicalGalerkin",
+      "path": "_vendor/SingularClosure/CanonicalGalerkin.lean",
+      "source_blob": "e13bfcd457edef7a93af8f3fdacf963795a6c58c",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.GalerkinGlobal",
+        "SingularClosure.Admission"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevArzelaAscoli",
+      "path": "_vendor/SingularClosure/SobolevArzelaAscoli.lean",
+      "source_blob": "6d9711d207e75f566fd8bfc61efd8603a44b3c74",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.SobolevTimeModulus",
+        "SingularClosure.StrongSobolevRealization",
+        "SingularClosure.CanonicalGalerkin",
+        "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli",
+        "Mathlib.Topology.Sequences"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevFourierConstraints",
+      "path": "_vendor/SingularClosure/SobolevFourierConstraints.lean",
+      "source_blob": "6a51660eb01c7a43d35541006595a671b04d0357",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.SobolevArzelaAscoli"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLimitUniform",
+      "path": "_vendor/SingularClosure/CriticalLimitUniform.lean",
+      "source_blob": "2cf6280d0594febb4980f65cd1ea91e12f3264a3",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalLimitTail",
+        "SingularClosure.SobolevFourierConstraints"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevInterpolation",
+      "path": "_vendor/SingularClosure/SobolevInterpolation.lean",
+      "source_blob": "207b6495d537bd27a08f1b323be7af4ae901d879",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.SobolevTimeModulus"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevTimeL2Compactness",
+      "path": "_vendor/SingularClosure/SobolevTimeL2Compactness.lean",
+      "source_blob": "d608ec066f1fe2714bec997146d5c20e569aa233",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.SobolevArzelaAscoli",
+        "SingularClosure.SobolevInterpolation",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLimitTimeL2",
+      "path": "_vendor/SingularClosure/CriticalLimitTimeL2.lean",
+      "source_blob": "7c64d313c4f8307258f5185942f9bfca353d0262",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.CriticalLimitUniform",
+        "SingularClosure.SobolevTimeL2Compactness"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLimitGlobal",
+      "path": "_vendor/SingularClosure/CriticalLimitGlobal.lean",
+      "source_blob": "02a81c513659622eb808bfe38a9386e428f9036d",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalLimitTimeL2"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalUniformBounds",
+      "path": "_vendor/SingularClosure/CriticalUniformBounds.lean",
+      "source_blob": "b8fb5aaf4c91185cc845666c64b8aa5b0c432e7e",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalTimeDerivative",
+        "SingularClosure.CriticalLimitGlobal"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLimitFatou",
+      "path": "_vendor/SingularClosure/CriticalLimitFatou.lean",
+      "source_blob": "b34cdd8e83533e0f24a1a79083053b113e6e9f58",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalLimitGlobal",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTrace",
+      "path": "_vendor/SingularClosure/CriticalTrace.lean",
+      "source_blob": "e100bdd67a562b6bdf0c79406f65d9235d11caf7",
+      "depth": 12,
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTraceBand",
+      "path": "_vendor/SingularClosure/CriticalTraceBand.lean",
+      "source_blob": "a7662a2f6af869ae8b9764555c46e397778439e1",
+      "depth": 13,
+      "imports": [
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.CriticalSpaces"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTraceFourier",
+      "path": "_vendor/SingularClosure/CriticalTraceFourier.lean",
+      "source_blob": "1ff69a9755b6c553c74bf39a9127038bfc450664",
+      "depth": 12,
+      "imports": [
+        "SingularClosure.CriticalTraceBand",
+        "SingularClosure.CriticalSpacesCutoff"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTraceTail",
+      "path": "_vendor/SingularClosure/CriticalTraceTail.lean",
+      "source_blob": "57b6b612a2cf7607a3d0fe12dc5ec12c14d3d783",
+      "depth": 12,
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.CriticalTrace"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTraceAnnulus",
+      "path": "_vendor/SingularClosure/CriticalTraceAnnulus.lean",
+      "source_blob": "f839424382f5f176463b20cbe4096d6e7d5bbe0b",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.CriticalTraceFourier",
+        "SingularClosure.CriticalTraceTail",
+        "SingularClosure.CriticalSpacesEmbedding"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTraceLimit",
+      "path": "_vendor/SingularClosure/CriticalTraceLimit.lean",
+      "source_blob": "98689580d3914c7bf7119e24b9b373d6a16781c7",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.CriticalSpaces"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTraceStrong",
+      "path": "_vendor/SingularClosure/CriticalTraceStrong.lean",
+      "source_blob": "a943280946d780b3fb85afb699a04b871030fa00",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.CriticalTraceAnnulus",
+        "SingularClosure.CriticalTraceLimit"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTracePrimitive",
+      "path": "_vendor/SingularClosure/CriticalTracePrimitive.lean",
+      "source_blob": "1ff738dc1d396e2a395f8ce53fe0ab06ef459619",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.CriticalTraceStrong"
+      ]
+    },
+    {
+      "module": "SingularClosure.StrongCoefficientContracts",
+      "path": "_vendor/SingularClosure/StrongCoefficientContracts.lean",
+      "source_blob": "e2d52d4c9e978ac9a5ced7fce412ff889df8d55d",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.FourierTransport",
+        "SingularClosure.SmoothDatumSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.CoordinateAverage",
+      "path": "_vendor/SingularClosure/CoordinateAverage.lean",
+      "source_blob": "3dba0b8286fcc034907a6438c5a4c0417169c3fd",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.Contracts"
+      ]
+    },
+    {
+      "module": "SingularClosure.CoordinateAverageOrthogonal",
+      "path": "_vendor/SingularClosure/CoordinateAverageOrthogonal.lean",
+      "source_blob": "e5c0c5aeb8fa605712a252e0a8969c8d7b56600f",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CoordinateAverage",
+        "SingularClosure.PhysicalEnstrophy"
+      ]
+    },
+    {
+      "module": "SingularClosure.PeriodicFourierRealization",
+      "path": "_vendor/SingularClosure/PeriodicFourierRealization.lean",
+      "source_blob": "cb8f865f3531fe9d4239c2bcc074f06d148d9d60",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.HilbertChannels",
+        "SingularClosure.CoordinateAverageOrthogonal",
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PeriodicCover"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevLimitInitial",
+      "path": "_vendor/SingularClosure/SobolevLimitInitial.lean",
+      "source_blob": "0ea8e0d8261ec7606f01b15dee49aad1643298db",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.SobolevFourierConstraints",
+        "SingularClosure.SobolevL2Realization",
+        "SingularClosure.PeriodicFourierRealization"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierLimitEquation",
+      "path": "_vendor/SingularClosure/FourierLimitEquation.lean",
+      "source_blob": "bc6f99a184f92e10cab8fbfc60395f76e0ecc6a5",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.StrongCoefficientContracts",
+        "SingularClosure.SobolevLimitInitial",
+        "SingularClosure.GalerkinCoefficientCompactness",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLimitEquation",
+      "path": "_vendor/SingularClosure/CriticalLimitEquation.lean",
+      "source_blob": "9d32a320d1106b793ce309e31a57118a09259c18",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.FourierLimitEquation"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalTraceGalerkin",
+      "path": "_vendor/SingularClosure/CriticalTraceGalerkin.lean",
+      "source_blob": "ae611838f351f1b6e78c6ccda7cbceea1dd566ac",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalTracePrimitive",
+        "SingularClosure.CriticalLimitEquation",
+        "SingularClosure.CriticalGalerkin",
+        "SingularClosure.CriticalGalerkinTrajectory"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLimitRepresentatives",
+      "path": "_vendor/SingularClosure/CriticalLimitRepresentatives.lean",
+      "source_blob": "9afdccfece7ac7c7e5eeee5e2e5f5719f333a783",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalLimitFatou",
+        "SingularClosure.CriticalTraceGalerkin"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalQuantitative",
+      "path": "_vendor/SingularClosure/CriticalQuantitative.lean",
+      "source_blob": "6a3f158ecb30fb74848000cd1171f420cd98f77b",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalUniformBounds",
+        "SingularClosure.CriticalLimitRepresentatives"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevScaleTimeSmooth",
+      "path": "_vendor/SingularClosure/SobolevScaleTimeSmooth.lean",
+      "source_blob": "784cf8dc760d3145a67c0f863fcc384d57bb4e12",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Slope"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalPositiveTimeSmooth",
+      "path": "_vendor/SingularClosure/CriticalPositiveTimeSmooth.lean",
+      "source_blob": "d9985e5210c278d24950c30cec9ea2e6ef4834e0",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.SobolevScaleTimeSmooth",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Slope"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevLimitBounds",
+      "path": "_vendor/SingularClosure/SobolevLimitBounds.lean",
+      "source_blob": "9c9e579ab1d073c0efc25a8b9dcbd225642726f5",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.TorusSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.SmoothEvaluation",
+      "path": "_vendor/SingularClosure/SmoothEvaluation.lean",
+      "source_blob": "d8df3ee740c5bbe91f04205bb6f93b7f9d746548",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.SobolevLimitBounds",
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ]
+    },
+    {
+      "module": "SingularClosure.HighOrderProduct",
+      "path": "_vendor/SingularClosure/HighOrderProduct.lean",
+      "source_blob": "7227cbdc2c8970c8ccd667387369e4b38ed76ca5",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.LatticeSobolevSummability"
+      ]
+    },
+    {
+      "module": "SingularClosure.HighOrderGalerkin",
+      "path": "_vendor/SingularClosure/HighOrderGalerkin.lean",
+      "source_blob": "55931f221d825ac5041805200ef52d0533838e1d",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.HighOrderEstimate",
+      "path": "_vendor/SingularClosure/HighOrderEstimate.lean",
+      "source_blob": "28a4bb0df0006c7d1f506fe51cefb517d41527de",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.HighOrderProduct",
+        "SingularClosure.HighOrderGalerkin"
+      ]
+    },
+    {
+      "module": "SingularClosure.HighOrderAccumulation",
+      "path": "_vendor/SingularClosure/HighOrderAccumulation.lean",
+      "source_blob": "9eae95d47532177904cd76c905e14edb777b3481",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.HighOrderEstimate",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.StrongSobolevRealization",
+        "SingularClosure.LinearBudget"
+      ]
+    },
+    {
+      "module": "SingularClosure.HighOrderRhs",
+      "path": "_vendor/SingularClosure/HighOrderRhs.lean",
+      "source_blob": "5ee4899e78a9ddf6daa922127ac7dfd89a8ba312",
+      "depth": 11,
+      "imports": [
+        "SingularClosure.HighOrderEstimate",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ]
+    },
+    {
+      "module": "SingularClosure.HighOrderTimeModulus",
+      "path": "_vendor/SingularClosure/HighOrderTimeModulus.lean",
+      "source_blob": "05b8a589a4cbd3af874e5f20cf82896fe731dd2e",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.HighOrderAccumulation",
+        "SingularClosure.HighOrderRhs",
+        "SingularClosure.SobolevTimeModulus"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevCoefficientCalculus",
+      "path": "_vendor/SingularClosure/SobolevCoefficientCalculus.lean",
+      "source_blob": "ac36e6b2c5ee159c36808fca10be33409f43ec75",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.SobolevLimitBounds",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ]
+    },
+    {
+      "module": "SingularClosure.CanonicalRhsSobolev",
+      "path": "_vendor/SingularClosure/CanonicalRhsSobolev.lean",
+      "source_blob": "155e4a77cf7093702db8bcefc5ed30aab607091e",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.FourierLimitEquation",
+        "SingularClosure.HighOrderTimeModulus",
+        "SingularClosure.SobolevCoefficientCalculus"
+      ]
+    },
+    {
+      "module": "SingularClosure.PhysicalTimeDerivative",
+      "path": "_vendor/SingularClosure/PhysicalTimeDerivative.lean",
+      "source_blob": "75dfbe2e116da51771fbdd642b0d4281c3def6bd",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.SmoothEvaluation",
+        "SingularClosure.CanonicalRhsSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.InfiniteFourierPressure",
+      "path": "_vendor/SingularClosure/InfiniteFourierPressure.lean",
+      "source_blob": "b26b4c4e3277ca063365011c9e6ae6d7fc7aa768",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.PeriodicPoincare",
+        "SingularClosure.FourierProduct"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierSobolevOperators",
+      "path": "_vendor/SingularClosure/FourierSobolevOperators.lean",
+      "source_blob": "98bbd557c7014537ecb77d85475cd7b05c1cb1b5",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.LerayL2Contraction"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevSpacetimeSmooth",
+      "path": "_vendor/SingularClosure/SobolevSpacetimeSmooth.lean",
+      "source_blob": "8d969e2f3392d9cdc4b51477ed522ed94c0fbe48",
+      "depth": 10,
+      "imports": [
+        "SingularClosure.SmoothEvaluation"
+      ]
+    },
+    {
+      "module": "SingularClosure.InfiniteScalarProduct",
+      "path": "_vendor/SingularClosure/InfiniteScalarProduct.lean",
+      "source_blob": "164e73d54c61226d120a064d5c05893571770da2",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.HighOrderProduct"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierSobolevProduct",
+      "path": "_vendor/SingularClosure/FourierSobolevProduct.lean",
+      "source_blob": "0648e014e3ae54a267b9a2bd32b485d280adc0bb",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.InfiniteScalarProduct",
+        "SingularClosure.FourierTransport",
+        "SingularClosure.FourierSobolevOperators",
+        "SingularClosure.HighOrderEstimate"
+      ]
+    },
+    {
+      "module": "SingularClosure.FourierSobolevRhs",
+      "path": "_vendor/SingularClosure/FourierSobolevRhs.lean",
+      "source_blob": "d1744699f89f77177fb5cb598e67e04fbad28749",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.FourierSobolevProduct",
+        "SingularClosure.StrongCoefficientContracts",
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    },
+    {
+      "module": "SingularClosure.SobolevPressure",
+      "path": "_vendor/SingularClosure/SobolevPressure.lean",
+      "source_blob": "b277ceb27f4025cc872790a876e819a89cd8a991",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.InfiniteFourierPressure",
+        "SingularClosure.FourierSobolevOperators",
+        "SingularClosure.SobolevSpacetimeSmooth",
+        "SingularClosure.FourierSobolevRhs"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalPositiveSpacetime",
+      "path": "_vendor/SingularClosure/CriticalPositiveSpacetime.lean",
+      "source_blob": "541da770cfd9a9da391a267d180f1e9f70d89015",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.SobolevSpacetimeSmooth"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalPositivePressure",
+      "path": "_vendor/SingularClosure/CriticalPositivePressure.lean",
+      "source_blob": "f05fcbd2b9c63313b418abc49bcc0f94c32719ad",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.SobolevPressure",
+        "SingularClosure.CriticalPositiveSpacetime"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalPositivePhysical",
+      "path": "_vendor/SingularClosure/CriticalPositivePhysical.lean",
+      "source_blob": "58d24f2ef173e96b69f209fb6ee6f1aafeabd701",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.PhysicalTimeDerivative",
+        "SingularClosure.CriticalPositivePressure"
+      ]
+    },
+    {
+      "module": "SingularClosure.CoordinateAverageCalculus",
+      "path": "_vendor/SingularClosure/CoordinateAverageCalculus.lean",
+      "source_blob": "18ab8f12d74e59a79ac5c623de65462f8bd9fc78",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CoordinateAverage"
+      ]
+    },
+    {
+      "module": "SingularClosure.SmoothSixChannels",
+      "path": "_vendor/SingularClosure/SmoothSixChannels.lean",
+      "source_blob": "78c4e2345e63111996e24f0e9d53f08098a254c2",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CoordinateAverageCalculus",
+        "SingularClosure.CoordinateAverageOrthogonal"
+      ]
+    },
+    {
+      "module": "SingularClosure.SmoothSixProjectionAlgebra",
+      "path": "_vendor/SingularClosure/SmoothSixProjectionAlgebra.lean",
+      "source_blob": "094cc8c27247cdfa62a7389536893055f86f45ec",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.SmoothSixChannels"
+      ]
+    },
+    {
+      "module": "SingularClosure.SmoothSixOrthogonal",
+      "path": "_vendor/SingularClosure/SmoothSixOrthogonal.lean",
+      "source_blob": "cd18244b4f2fd27fb4b74d3dd062dce688218fbd",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.SmoothSixProjectionAlgebra"
+      ]
+    },
+    {
+      "module": "SingularClosure.SmoothSixEnstrophy",
+      "path": "_vendor/SingularClosure/SmoothSixEnstrophy.lean",
+      "source_blob": "5dc809af1136ade922f06b6a6d064454c03c700e",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.SmoothSixOrthogonal",
+        "SingularClosure.PhysicalParseval"
+      ]
+    },
+    {
+      "module": "SingularClosure.SmoothFourierLaplacian",
+      "path": "_vendor/SingularClosure/SmoothFourierLaplacian.lean",
+      "source_blob": "b91594915513b3dcd316baee8bd62f81a670ea29",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.FiniteHessian",
+        "SingularClosure.SmoothSixEnstrophy"
+      ]
+    },
+    {
+      "module": "SingularClosure.PeriodicFourierInjective",
+      "path": "_vendor/SingularClosure/PeriodicFourierInjective.lean",
+      "source_blob": "66acbb7c899060320f7aaf1d481ed1d28d41d9e6",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.PeriodicFourierRealization",
+        "Mathlib.MeasureTheory.Measure.OpenPos",
+        "Mathlib.Topology.Separation.Hausdorff"
+      ]
+    },
+    {
+      "module": "SingularClosure.PhysicalNSEIdentity",
+      "path": "_vendor/SingularClosure/PhysicalNSEIdentity.lean",
+      "source_blob": "cff96a69754f757c5b80a931bf201ea684fde52d",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.InfiniteFourierPressure",
+        "SingularClosure.SmoothFourierLaplacian",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.StrongCoefficientContracts"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalPositiveFlow",
+      "path": "_vendor/SingularClosure/CriticalPositiveFlow.lean",
+      "source_blob": "86610a36f504f0deb9aead60bfe36eb635bf6766",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeSmooth",
+        "SingularClosure.CriticalPositivePhysical",
+        "SingularClosure.PhysicalNSEIdentity",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.FourierSobolevRhs"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalPhysicalQuantitative",
+      "path": "_vendor/SingularClosure/CriticalPhysicalQuantitative.lean",
+      "source_blob": "e6304ab94eb3c9d40549876df8ba119bf832544b",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalQuantitative",
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSmoothParseval"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalRegularityContracts",
+      "path": "_vendor/SingularClosure/CriticalRegularityContracts.lean",
+      "source_blob": "b683f90c6973d6a9f7142364add3f4193fdaec80",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSpacesEmbedding"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSmoothEnergyNorm",
+      "path": "_vendor/SingularClosure/CriticalSmoothEnergyNorm.lean",
+      "source_blob": "a5b5bb08f4b114b7510ee52702245b7fe17644f2",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalSmoothParseval"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalWeakMomentum",
+      "path": "_vendor/SingularClosure/CriticalWeakMomentum.lean",
+      "source_blob": "3350c5e99bc291e331d42ba01d622299dae550ba",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.PhysicalBilinear",
+        "SingularClosure.SmoothFourierLaplacian"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalPeriodicIBP",
+      "path": "_vendor/SingularClosure/CriticalPeriodicIBP.lean",
+      "source_blob": "8fe444a1bc6b8720f7bdaea19a2efa15259fbf8e",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.SmoothFourierLaplacian",
+        "SingularClosure.PhysicalEnergy"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalWeakGradient",
+      "path": "_vendor/SingularClosure/CriticalWeakGradient.lean",
+      "source_blob": "560f34d6cdf1bc9b17690f1533fec582f86e6c9b",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalWeakMomentum",
+        "SingularClosure.CriticalPeriodicIBP",
+        "SingularClosure.CriticalSobolevDual"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalPhysicalH1",
+      "path": "_vendor/SingularClosure/CriticalPhysicalH1.lean",
+      "source_blob": "c93ba99c044fcb16667077932a35a327d6f2a6a6",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalWeakGradient",
+        "SingularClosure.PeriodicSobolev",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalRoughTransport",
+      "path": "_vendor/SingularClosure/CriticalRoughTransport.lean",
+      "source_blob": "6e02ae5dd4d5b254774b9ce834b07662a4d1f95d",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSmoothCancellation",
+      "path": "_vendor/SingularClosure/CriticalSmoothCancellation.lean",
+      "source_blob": "c0d8f906e9cd49623ee7e96388c959a6d9d0dab2",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalPeriodicIBP"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalH1Algebra",
+      "path": "_vendor/SingularClosure/CriticalH1Algebra.lean",
+      "source_blob": "61f5144deaa634da88c7c7d6dde6213fc2e5eecf",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalRoughTransport",
+        "SingularClosure.CriticalSmoothCancellation"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalYoung",
+      "path": "_vendor/SingularClosure/CriticalYoung.lean",
+      "source_blob": "478eda96d2faf74f2090e1620a7ddb1d7b2822b3",
+      "depth": 6,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalRoughHolder",
+      "path": "_vendor/SingularClosure/CriticalRoughHolder.lean",
+      "source_blob": "8200d9544f3d36744b533a3c270ba107dbb612dc",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.CriticalRoughTransport",
+        "SingularClosure.PeriodicNonlinear"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSerrinEstimate",
+      "path": "_vendor/SingularClosure/CriticalSerrinEstimate.lean",
+      "source_blob": "2691f6af4acd122e151fb98e7c1f5dca25f51cb2",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalRoughHolder"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalGradientEnergyBound",
+      "path": "_vendor/SingularClosure/CriticalGradientEnergyBound.lean",
+      "source_blob": "7e551c81ee2d6322b6e60171b48daeed0131fe1e",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalH1Algebra",
+        "SingularClosure.PeriodicSobolev",
+        "SingularClosure.CriticalYoung",
+        "SingularClosure.CriticalSerrinEstimate",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSpatialNormMeasurable",
+      "path": "_vendor/SingularClosure/CriticalSpatialNormMeasurable.lean",
+      "source_blob": "cfd1241b7fcbdb3978434d7a5f073d593662ab9b",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSerrinEstimate",
+        "Mathlib.MeasureTheory.Measure.Prod"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalPhysicalLpZero",
+      "path": "_vendor/SingularClosure/CriticalPhysicalLpZero.lean",
+      "source_blob": "2276e441abb92a34afc6dbf4a72291e4735e86d4",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.Contracts"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSerrinTime",
+      "path": "_vendor/SingularClosure/CriticalSerrinTime.lean",
+      "source_blob": "217b8ac93f73721ff56398d887754012e5b7eb12",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.CriticalPhysicalQuantitative",
+        "SingularClosure.CriticalRegularityContracts",
+        "SingularClosure.CriticalSmoothEnergyNorm",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalSpatialNormMeasurable",
+        "SingularClosure.CriticalPhysicalLpZero"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalCubeL2",
+      "path": "_vendor/SingularClosure/CriticalCubeL2.lean",
+      "source_blob": "8440a32efc9537b7e4b3c450b60f0f4c9dd8c7b7",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalRegularityContracts",
+        "SingularClosure.PeriodicFourierRealization",
+        "SingularClosure.CriticalSobolevDual",
+        "SingularClosure.PeriodicSobolev"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalInitialPhysicalFourier",
+      "path": "_vendor/SingularClosure/CriticalInitialPhysicalFourier.lean",
+      "source_blob": "5a7a73a118912de70a3f732484e27766570dd7b7",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalCubeL2",
+        "SingularClosure.CriticalGalerkin"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalUniqueness",
+      "path": "_vendor/SingularClosure/CriticalUniqueness.lean",
+      "source_blob": "d71ef8ce484750c41bae8fd5530b5513e28f384d",
+      "depth": 6,
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLerayHopf",
+      "path": "_vendor/SingularClosure/CriticalLerayHopf.lean",
+      "source_blob": "d64e5ae5824c771bed9f6dcad8750a0fa53408c6",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalH1Algebra",
+        "SingularClosure.CriticalUniqueness"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.FourierEnergy",
+      "path": "_vendor/QuasiFeffermanB/FourierEnergy.lean",
+      "source_blob": "9a7848c34b86757ddf0dd76e3fc8912121b61f07",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.CriticalLerayHopf",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.Semantics",
+      "path": "_vendor/QuasiFeffermanB/Semantics.lean",
+      "source_blob": "166b85ab4a1f85273348ae599abfb219eae4381d",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalInitialPhysicalFourier"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.MeanPreservation",
+      "path": "_vendor/QuasiFeffermanB/MeanPreservation.lean",
+      "source_blob": "c24036ea0929b95f6a4dfe6624578232e05cba2d",
+      "depth": 6,
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.SpatialAdmission",
+      "path": "_vendor/QuasiFeffermanB/SpatialAdmission.lean",
+      "source_blob": "7bc3473b7fd4e061db7dd4bf4cd0cc62e0475206",
+      "depth": 5,
+      "imports": [
+        "QuasiFeffermanB.FourierEnergy",
+        "QuasiFeffermanB.MeanPreservation",
+        "SingularClosure.CriticalRegularityContracts"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.PhysicalFourierL2",
+      "path": "_vendor/QuasiFeffermanB/PhysicalFourierL2.lean",
+      "source_blob": "3028fe73774cfdf49738a14886dfb1e70531c1d0",
+      "depth": 5,
+      "imports": [
+        "QuasiFeffermanB.SpatialAdmission"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.PhysicalH1Admission",
+      "path": "_vendor/QuasiFeffermanB/PhysicalH1Admission.lean",
+      "source_blob": "953e35a8f449c76c8a8e069c249fd845b9d8461b",
+      "depth": 4,
+      "imports": [
+        "QuasiFeffermanB.PhysicalFourierL2"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.PhysicalFourier",
+      "path": "MethbokeAddon/WeakFouriermanB/PhysicalFourier.lean",
+      "source_blob": "dad0cc49980e67c2769768151a1b93370ec0f87f",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.CriticalSmoothParseval",
+        "SingularClosure.CriticalSerrinTime",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.PeriodicFourierInjective",
+        "QuasiFeffermanB.PhysicalH1Admission",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.FourierBudget",
+      "path": "MethbokeAddon/WeakFouriermanB/FourierBudget.lean",
+      "source_blob": "cde2f77e4c6bd46dd705bb927e07019e5f0f5253",
+      "depth": 4,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.PhysicalFourier",
+        "SingularClosure.CriticalSerrinTime",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSmoothEnergy",
+      "path": "_vendor/SingularClosure/CriticalSmoothEnergy.lean",
+      "source_blob": "0c4a9ca63cace30e34e87b87f78676694779f729",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalWeakMomentum",
+        "SingularClosure.CriticalSmoothCancellation",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.LocalFront",
+      "path": "MethbokeAddon/WeakFouriermanB/LocalFront.lean",
+      "source_blob": "0932b9520fe72813863d4e9f39ff9aa19522197e",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.CriticalSpatialNormMeasurable",
+        "SingularClosure.CriticalSerrinTime",
+        "SingularClosure.CriticalSmoothEnergy",
+        "Mathlib.Topology.Order.LeftRightNhds",
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "MethbokeAddon.WeakFouriermanB.FourierBudget"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.HomogeneousBudget",
+      "path": "MethbokeAddon/WeakFouriermanB/HomogeneousBudget.lean",
+      "source_blob": "7fc5008ac79a79bf1249217cb22eb3906dbf555b",
+      "depth": 3,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FourierBudget",
+        "MethbokeAddon.WeakFouriermanB.LocalFront"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+      "path": "MethbokeAddon/WeakFouriermanB/PhysicalNonlinear.lean",
+      "source_blob": "1b3ecaf2897c9a22610d4d328e08337e5402528a",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.HomogeneousBudget",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.EnstrophyAbsorption"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.EhrenfestObstruction.PhysicalForcing",
+      "path": "MethbokeAddon/EhrenfestObstruction/PhysicalForcing.lean",
+      "source_blob": "d3944d71cc66752b4a7ff8901e41c171818b36c3",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.CoefficientError",
+        "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+        "SingularClosure.CriticalGalerkin"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+      "path": "MethbokeAddon/EhrenfestObstruction/CrossTransport.lean",
+      "source_blob": "679365399153528e5fbc7701c003c1b9a7af2d46",
+      "depth": 1,
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.PhysicalForcing"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FeffermanFamily.LocalDifferential",
+      "path": "MethbokeAddon/FeffermanFamily/LocalDifferential.lean",
+      "source_blob": "ceb559372553d210d681119e9d93f8c3d71b23c2",
+      "depth": 1,
+      "imports": [
+        "SingularClosure.Contracts"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ResidualForce",
+      "path": "MethbokeAddon/FDSN/ResidualForce.lean",
+      "source_blob": "bb5d4a0f76849febee6d3502639736fd434339f2",
+      "depth": 0,
+      "imports": [
+        "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+        "MethbokeAddon.FeffermanFamily.LocalDifferential"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ResidualLocality",
+      "path": "MethbokeAddon/FDSN/ResidualLocality.lean",
+      "source_blob": "9309f862ee7eb6a45850af2988478e1514113158",
+      "depth": 0,
+      "imports": [
+        "MethbokeAddon.FDSN.ResidualForce"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.RootContract",
+      "path": "_vendor/QuasiFeffermanB/RootContract.lean",
+      "source_blob": "a5d49634bcb8466faaea307d62ff9a73056028ff",
+      "depth": 4,
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+      "path": "MethbokeAddon/WeakFouriermanB/FiniteCapGluing.lean",
+      "source_blob": "23466bccf1f811c786b3385cb967af965bcf0d2c",
+      "depth": 3,
+      "imports": [
+        "QuasiFeffermanB.RootContract",
+        "Mathlib.Analysis.Calculus.Deriv.Basic"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin",
+      "path": "MethbokeAddon/WeakFouriermanB/CompactCylinderSerrin.lean",
+      "source_blob": "4d46285bebe8bcbbe3696650c6c3e1ee0777ce99",
+      "depth": 3,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalFront",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Basic"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyGalerkinCompactness",
+      "path": "_vendor/QuasiFeffermanB/EnergyGalerkinCompactness.lean",
+      "source_blob": "41b8b45fc56722942af99d899aa7d0e336a629d8",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalLimit",
+        "SingularClosure.FourierLimitEquation",
+        "SingularClosure.FourierSobolevOperators"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyTimeCompactness",
+      "path": "_vendor/QuasiFeffermanB/EnergyTimeCompactness.lean",
+      "source_blob": "efacec008f6605607f9ab17e2d1aa8a96e2601c2",
+      "depth": 10,
+      "imports": [
+        "QuasiFeffermanB.EnergyGalerkinCompactness",
+        "SingularClosure.CriticalLimitUniform",
+        "SingularClosure.SobolevTimeL2Compactness",
+        "SingularClosure.CriticalGalerkinTrajectory"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.LHExistence",
+      "path": "_vendor/QuasiFeffermanB/LHExistence.lean",
+      "source_blob": "e0dbeb63038600156068887c79e68af2759f3005",
+      "depth": 9,
+      "imports": [
+        "QuasiFeffermanB.EnergyTimeCompactness",
+        "QuasiFeffermanB.Semantics"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyLimitCompatibility",
+      "path": "_vendor/QuasiFeffermanB/EnergyLimitCompatibility.lean",
+      "source_blob": "1caf4216d6d8f3d10faaf14a96c6d24138ad65a1",
+      "depth": 8,
+      "imports": [
+        "QuasiFeffermanB.LHExistence",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyDatumApproximation",
+      "path": "_vendor/QuasiFeffermanB/EnergyDatumApproximation.lean",
+      "source_blob": "8d90b3c8eb8285106922242e9e581d786bb11af6",
+      "depth": 7,
+      "imports": [
+        "QuasiFeffermanB.SpatialAdmission",
+        "QuasiFeffermanB.PhysicalFourierL2",
+        "QuasiFeffermanB.EnergyLimitCompatibility",
+        "SingularClosure.CriticalInitialEnergy"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.Endpoints.InitialCoefficients",
+      "path": "_vendor/QuasiFeffermanB/Endpoints/InitialCoefficients.lean",
+      "source_blob": "81931e3cc6df7f4e5a8c83430169e567a4a82c21",
+      "depth": 6,
+      "imports": [
+        "QuasiFeffermanB.EnergyDatumApproximation",
+        "SingularClosure.SobolevLimitInitial"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyWeakContinuity",
+      "path": "_vendor/QuasiFeffermanB/EnergyWeakContinuity.lean",
+      "source_blob": "642451fc1a79f59ad51272859414a858bdb09e11",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "Mathlib.Topology.UniformSpace.UniformConvergence",
+        "Mathlib.Analysis.InnerProductSpace.Basic"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyH1Realization",
+      "path": "_vendor/QuasiFeffermanB/EnergyH1Realization.lean",
+      "source_blob": "29a6040d2197c324759f91d0106ba7195e77261c",
+      "depth": 9,
+      "imports": [
+        "QuasiFeffermanB.PhysicalFourierL2",
+        "SingularClosure.CriticalSmoothParseval",
+        "SingularClosure.CriticalGradientEnergyBound"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyGlobalPhysical",
+      "path": "_vendor/QuasiFeffermanB/EnergyGlobalPhysical.lean",
+      "source_blob": "9f13203c8c04c05ab09dec7d6bda4be358ed0d25",
+      "depth": 8,
+      "imports": [
+        "QuasiFeffermanB.EnergyH1Realization"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyPeriodicRepresentative",
+      "path": "_vendor/QuasiFeffermanB/EnergyPeriodicRepresentative.lean",
+      "source_blob": "dd9e538376516ab0ab1e5e10c07172a4373cc336",
+      "depth": 7,
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalPhysical"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyPhysicalContinuity",
+      "path": "_vendor/QuasiFeffermanB/EnergyPhysicalContinuity.lean",
+      "source_blob": "4c584fb67e308a379cbd0febd510913662d9bd52",
+      "depth": 6,
+      "imports": [
+        "QuasiFeffermanB.EnergyWeakContinuity",
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "SingularClosure.CriticalWeakGradient",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.Endpoints.WeakH0Limit",
+      "path": "_vendor/QuasiFeffermanB/Endpoints/WeakH0Limit.lean",
+      "source_blob": "3e05677701518a5aa72740c6f424d8c52af8c058",
+      "depth": 7,
+      "imports": [
+        "QuasiFeffermanB.EnergyWeakContinuity",
+        "QuasiFeffermanB.EnergyPhysicalContinuity",
+        "QuasiFeffermanB.EnergyGalerkinCompactness",
+        "SingularClosure.CriticalLimitUniform",
+        "SingularClosure.CriticalWeakGradient"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalClassicalWeakMomentum",
+      "path": "_vendor/SingularClosure/CriticalClassicalWeakMomentum.lean",
+      "source_blob": "ab5f953e6eb4974b0a66fcd7a3093d6fd3eb7549",
+      "depth": 9,
+      "imports": [
+        "SingularClosure.CriticalSmoothEnergy",
+        "SingularClosure.CriticalRoughTransport",
+        "SingularClosure.CriticalPhysicalLpZero"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyFiniteWeakPairing",
+      "path": "_vendor/QuasiFeffermanB/EnergyFiniteWeakPairing.lean",
+      "source_blob": "d83c02045b178883d843f40715a3145b902a5034",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalClassicalWeakMomentum",
+        "SingularClosure.GalerkinTimeDerivative"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.Endpoints.FiniteTimeTest",
+      "path": "_vendor/QuasiFeffermanB/Endpoints/FiniteTimeTest.lean",
+      "source_blob": "0db1b18b30f07c97a51ed3b1db1d22a64821a3a4",
+      "depth": 7,
+      "imports": [
+        "QuasiFeffermanB.EnergyFiniteWeakPairing",
+        "QuasiFeffermanB.SpatialAdmission",
+        "SingularClosure.CriticalGalerkin",
+        "SingularClosure.SmoothFourierLaplacian"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyTestDecay",
+      "path": "_vendor/QuasiFeffermanB/EnergyTestDecay.lean",
+      "source_blob": "d754c05fa1378eb9596495631065e8644b259c39",
+      "depth": 8,
+      "imports": [
+        "SingularClosure.CriticalClassicalWeakMomentum",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.HighOrderEstimate"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.Endpoints.TestProjection",
+      "path": "_vendor/QuasiFeffermanB/Endpoints/TestProjection.lean",
+      "source_blob": "c7bda4c3d3cf1e81110990affff34035cf79c926",
+      "depth": 7,
+      "imports": [
+        "QuasiFeffermanB.EnergyTestDecay",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.SobolevSmoothRealization",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries",
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyGlobalCoefficient",
+      "path": "_vendor/QuasiFeffermanB/EnergyGlobalCoefficient.lean",
+      "source_blob": "ad4d29df4d462fafcea549320dfd1e62ff6e4ce1",
+      "depth": 8,
+      "imports": [
+        "QuasiFeffermanB.EnergyGalerkinCompactness",
+        "SingularClosure.CountableCompactExtraction"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyGlobalLimit",
+      "path": "_vendor/QuasiFeffermanB/EnergyGlobalLimit.lean",
+      "source_blob": "b498338fcc1d68db56d1dda905cd1b9e5617b881",
+      "depth": 7,
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalCoefficient",
+        "QuasiFeffermanB.EnergyLimitCompatibility",
+        "SingularClosure.CriticalLimitFatou",
+        "SingularClosure.CriticalUniformBounds"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyTransportContinuity",
+      "path": "_vendor/QuasiFeffermanB/EnergyTransportContinuity.lean",
+      "source_blob": "de6fcbc9885f3c35b6f0d41bceb3384163f3ad6a",
+      "depth": 7,
+      "imports": [
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "Mathlib.MeasureTheory.Function.Holder"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.Endpoints.PhysicalMomentum",
+      "path": "_vendor/QuasiFeffermanB/Endpoints/PhysicalMomentum.lean",
+      "source_blob": "4701b7af36403dc9de3e0a70d2ce280120b83ebf",
+      "depth": 6,
+      "imports": [
+        "QuasiFeffermanB.Endpoints.WeakH0Limit",
+        "QuasiFeffermanB.Endpoints.FiniteTimeTest",
+        "QuasiFeffermanB.Endpoints.TestProjection",
+        "QuasiFeffermanB.EnergyGlobalLimit",
+        "QuasiFeffermanB.EnergyTransportContinuity",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyLimitEnergy",
+      "path": "_vendor/QuasiFeffermanB/EnergyLimitEnergy.lean",
+      "source_blob": "d3bc3203ca9279990e65b144d3b5faafed00d0f3",
+      "depth": 7,
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalPhysical",
+        "SingularClosure.CriticalLimitFatou",
+        "SingularClosure.CriticalUniformBounds"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.Endpoints.LimitEnergy",
+      "path": "_vendor/QuasiFeffermanB/Endpoints/LimitEnergy.lean",
+      "source_blob": "2ffa967a0957c5bb64573187ca0381efa688ee47",
+      "depth": 6,
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalLimit",
+        "QuasiFeffermanB.EnergyLimitEnergy",
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+        "Mathlib.MeasureTheory.Measure.Restrict"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.EnergyPhysicalTrace",
+      "path": "_vendor/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+      "source_blob": "89d2f5ed419d9e8fb71ed14437b27e2b635f2631",
+      "depth": 6,
+      "imports": [
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "QuasiFeffermanB.EnergyWeakContinuity"
+      ]
+    },
+    {
+      "module": "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+      "path": "_vendor/QuasiFeffermanB/Endpoints/LerayHopfExistence.lean",
+      "source_blob": "c7d23b2bafc8ee8b78b648565806b6c6797c0722",
+      "depth": 5,
+      "imports": [
+        "QuasiFeffermanB.Endpoints.InitialCoefficients",
+        "QuasiFeffermanB.Endpoints.PhysicalMomentum",
+        "QuasiFeffermanB.Endpoints.LimitEnergy",
+        "QuasiFeffermanB.EnergyPhysicalContinuity",
+        "QuasiFeffermanB.EnergyPhysicalTrace",
+        "Mathlib.MeasureTheory.Measure.Restrict"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalRelativeEnergyIntegrable",
+      "path": "_vendor/SingularClosure/CriticalRelativeEnergyIntegrable.lean",
+      "source_blob": "b6439d16274a22192647822c16f2aef6ecc4af8f",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalSmoothEnergy"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.SmoothDatum",
+      "path": "MethbokeAddon/WeakFouriermanB/SmoothDatum.lean",
+      "source_blob": "85245e6b9f37c63a6bb317487e2a4c57566dfc92",
+      "depth": 4,
+      "imports": [
+        "QuasiFeffermanB.SpatialAdmission",
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "SingularClosure.CriticalSmoothCancellation",
+        "SingularClosure.CriticalRelativeEnergyIntegrable"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.FiniteFrontTest",
+      "path": "MethbokeAddon/WeakFouriermanB/FiniteFrontTest.lean",
+      "source_blob": "9155cd4dbd3005a69b8aa4cd8186db6e93dd2629",
+      "depth": 4,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalFront",
+        "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalRelativeEnergy",
+      "path": "_vendor/SingularClosure/CriticalRelativeEnergy.lean",
+      "source_blob": "8d5a2084bb2e5781081a440b7e4a7611a5333193",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalSmoothEnergy"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalRelativeNonlinear",
+      "path": "_vendor/SingularClosure/CriticalRelativeNonlinear.lean",
+      "source_blob": "0abedabc4140ea849c770af5fe55b2186c38a1cb",
+      "depth": 7,
+      "imports": [
+        "SingularClosure.CriticalH1Algebra"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalRelativeEnergyTransport",
+      "path": "_vendor/SingularClosure/CriticalRelativeEnergyTransport.lean",
+      "source_blob": "0f6376cdf90f4ae33cbd9da58c3ff4c6b5081429",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalRelativeEnergy",
+        "SingularClosure.CriticalRelativeNonlinear"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSmoothLpContinuity",
+      "path": "_vendor/SingularClosure/CriticalSmoothLpContinuity.lean",
+      "source_blob": "e9f1887fee9ff216523e032a950e0b3a0dfa67d8",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalSmoothEnergy",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalAdmissibleTimes",
+      "path": "_vendor/SingularClosure/CriticalAdmissibleTimes.lean",
+      "source_blob": "5cfb88877679bec7fb112a07b59546eb6727cc0d",
+      "depth": 6,
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalLocalUniqueness",
+      "path": "_vendor/SingularClosure/CriticalLocalUniqueness.lean",
+      "source_blob": "4ebe95dc848cbff223e1016599925448c4441aee",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalUniqueness"
+      ]
+    },
+    {
+      "module": "SingularClosure.CriticalSerrinUniqueness",
+      "path": "_vendor/SingularClosure/CriticalSerrinUniqueness.lean",
+      "source_blob": "e3de222dc4c43fa6cfbf62a1dfd10cde70d5e4f9",
+      "depth": 5,
+      "imports": [
+        "SingularClosure.CriticalRelativeEnergyTransport",
+        "SingularClosure.CriticalRelativeEnergyIntegrable",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalSmoothLpContinuity",
+        "SingularClosure.CriticalAdmissibleTimes",
+        "SingularClosure.CriticalLocalUniqueness"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.FiniteWindowCrossIdentity",
+      "path": "MethbokeAddon/WeakFouriermanB/FiniteWindowCrossIdentity.lean",
+      "source_blob": "6dc8dfa0e409ba247156185017e1399c0476d240",
+      "depth": 6,
+      "imports": [
+        "SingularClosure.CriticalWeakMomentum"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.FiniteWindowRelativeEnergy",
+      "path": "MethbokeAddon/WeakFouriermanB/FiniteWindowRelativeEnergy.lean",
+      "source_blob": "3dc96c4bc2ed8609622faf30fcc163c81fd5a8fd",
+      "depth": 5,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FiniteWindowCrossIdentity",
+        "SingularClosure.CriticalRelativeEnergyTransport"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.FiniteWindowSerrinComparison",
+      "path": "MethbokeAddon/WeakFouriermanB/FiniteWindowSerrinComparison.lean",
+      "source_blob": "54ab1615a6eaf181c98f107f699cdd8536e0642f",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.CriticalSerrinUniqueness",
+        "MethbokeAddon.WeakFouriermanB.FiniteWindowRelativeEnergy"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification",
+      "path": "MethbokeAddon/WeakFouriermanB/LocalFrontIdentification.lean",
+      "source_blob": "9a5ed6aa2c1363af72ce560fe38d1e391f272445",
+      "depth": 3,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.SmoothDatum",
+        "MethbokeAddon.WeakFouriermanB.FiniteFrontTest",
+        "MethbokeAddon.WeakFouriermanB.FiniteWindowSerrinComparison"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+      "path": "MethbokeAddon/WeakFouriermanB/InitialFrontAdmission.lean",
+      "source_blob": "3781bb2d75d55564de8ff01874862e4409cff497",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+        "MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin",
+        "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification",
+        "Mathlib.Topology.Instances.ENNReal.Lemmas"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+      "path": "MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean",
+      "source_blob": "2335a18ccbb0ee6dda235abf5bc1b6bab4df2024",
+      "depth": 1,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+        "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+        "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+        "Mathlib.Analysis.Calculus.TangentCone.Prod",
+        "Mathlib.Analysis.Calculus.TangentCone.Real"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FeffermanFamily.LocalBlowup",
+      "path": "MethbokeAddon/FeffermanFamily/LocalBlowup.lean",
+      "source_blob": "90eb25ff6e1b05dae2d27c11a62a5302e8b3a42d",
+      "depth": 2,
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Basic",
+        "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+        "Mathlib.Topology.Sequences",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FeffermanFamily.FamilyContracts",
+      "path": "MethbokeAddon/FeffermanFamily/FamilyContracts.lean",
+      "source_blob": "b722c19f160cf625e3c659accf8d3cd28ab01dc7",
+      "depth": 1,
+      "imports": [
+        "SingularClosure.Contracts",
+        "MethbokeAddon.FeffermanFamily.LocalBlowup"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ResidualAdmission",
+      "path": "MethbokeAddon/FDSN/ResidualAdmission.lean",
+      "source_blob": "2945e4f1c255493e8a8fad717eb3b4cc495827f8",
+      "depth": 0,
+      "imports": [
+        "MethbokeAddon.FDSN.ResidualLocality",
+        "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+        "MethbokeAddon.FeffermanFamily.FamilyContracts"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.JointResidual",
+      "path": "MethbokeAddon/FDSN/JointResidual.lean",
+      "source_blob": "daefbc3240280fcaa4fa2d103aeb1a8548e3bd91",
+      "depth": 0,
+      "imports": [
+        "MethbokeAddon.FDSN.ResidualAdmission"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FourierPair",
+      "path": "MethbokeAddon/FDSN/FourierPair.lean",
+      "source_blob": "7020d22e2db9df4796440153cce97c01e90e9cdf",
+      "depth": 4,
+      "imports": [
+        "SingularClosure.SixChannels"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.PhysicalPair",
+      "path": "MethbokeAddon/FDSN/PhysicalPair.lean",
+      "source_blob": "4b187314a1a76aef7be54f4467c4802a15c6b12e",
+      "depth": 3,
+      "imports": [
+        "MethbokeAddon.FDSN.FourierPair",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.PeriodicFourierInjective"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FiniteCorrection",
+      "path": "MethbokeAddon/FDSN/FiniteCorrection.lean",
+      "source_blob": "1abe0d41f6ab12a3913ab6f8a9e34247978baa2c",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FDSN.PhysicalPair"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.Contracts",
+      "path": "MethbokeAddon/FDSN/Contracts.lean",
+      "source_blob": "d7f9d371510081a973967866114b8e157b80ba29",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FeffermanFamily.FamilyContracts"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+      "path": "MethbokeAddon/EhrenfestObstruction/ReferenceCoefficientEvolution.lean",
+      "source_blob": "facb7c7b641371b71dae01466e0c649da7acbca8",
+      "depth": 3,
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+        "SingularClosure.InitialFourier"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.CoefficientSmooth",
+      "path": "MethbokeAddon/FDSN/CoefficientSmooth.lean",
+      "source_blob": "f137d0f86547404c34a497d781b424a3e76a66a3",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FDSN.Contracts",
+        "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.Phase",
+      "path": "MethbokeAddon/FDSN/Phase.lean",
+      "source_blob": "7254f9dd0a15789034e5cbd6d8c9fe616ff6d9b6",
+      "depth": 4,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Complex.Log",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.TimeBump",
+      "path": "MethbokeAddon/FDSN/TimeBump.lean",
+      "source_blob": "72cf8b363efa5e1fde5a9ef5edc7bb3992028f58",
+      "depth": 1,
+      "imports": [
+        "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.TimePhase",
+      "path": "MethbokeAddon/FDSN/TimePhase.lean",
+      "source_blob": "10766ee482af2f6e7dc208d0b54f8ce2c7458e84",
+      "depth": 3,
+      "imports": [
+        "MethbokeAddon.FDSN.Phase",
+        "MethbokeAddon.FDSN.TimeBump",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.Calculus.Deriv.Support"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedCoefficient",
+      "path": "MethbokeAddon/FDSN/LocalizedCoefficient.lean",
+      "source_blob": "e8be7453f4655f05c31ce95b3270bac514ab7f1a",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FDSN.TimePhase",
+        "Mathlib.Analysis.Normed.Group.Bounded"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedPair",
+      "path": "MethbokeAddon/FDSN/LocalizedPair.lean",
+      "source_blob": "9dd729f77f10184c3550e0403cf4c021a55b9490",
+      "depth": 1,
+      "imports": [
+        "MethbokeAddon.FDSN.FiniteCorrection",
+        "MethbokeAddon.FDSN.CoefficientSmooth",
+        "MethbokeAddon.FDSN.LocalizedCoefficient"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedResidual",
+      "path": "MethbokeAddon/FDSN/LocalizedResidual.lean",
+      "source_blob": "1fac5aec2d78a88a1f54c5a5033f6b6f832fc803",
+      "depth": 0,
+      "imports": [
+        "MethbokeAddon.FDSN.JointResidual",
+        "MethbokeAddon.FDSN.LocalizedPair"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FamilyContracts",
+      "path": "MethbokeAddon/FDSN/FamilyContracts.lean",
+      "source_blob": "9d5d7a56cb88a1f0d23618bb693b47803775e8de",
+      "depth": 1,
+      "imports": [
+        "MethbokeAddon.FDSN.Contracts",
+        "SingularClosure.LerayL2Contraction",
+        "SingularClosure.SmoothDatumSobolev",
+        "Mathlib.LinearAlgebra.CrossProduct"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.SmoothSmallness",
+      "path": "MethbokeAddon/FDSN/SmoothSmallness.lean",
+      "source_blob": "218d308ad3098ce3c3c29a0999018e4566db1394",
+      "depth": 2,
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Comp",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Normed.Group.Bounded",
+        "Mathlib.Tactic.Choose"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FamilySmallness",
+      "path": "MethbokeAddon/FDSN/FamilySmallness.lean",
+      "source_blob": "3d10ba11d617953fa81859010bf757d583884ebd",
+      "depth": 1,
+      "imports": [
+        "MethbokeAddon.FDSN.FamilyContracts",
+        "MethbokeAddon.FDSN.SmoothSmallness"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedFront",
+      "path": "MethbokeAddon/FDSN/LocalizedFront.lean",
+      "source_blob": "c2d395b26f10f26c4f589e242f504715f155b05d",
+      "depth": 1,
+      "imports": [
+        "MethbokeAddon.FDSN.LocalizedResidual"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FamilyRealization",
+      "path": "MethbokeAddon/FDSN/FamilyRealization.lean",
+      "source_blob": "6e0d8a6b2957f729bddee21d51f5665234f7b684",
+      "depth": 0,
+      "imports": [
+        "MethbokeAddon.FDSN.FamilyContracts",
+        "MethbokeAddon.FDSN.FamilySmallness",
+        "MethbokeAddon.FDSN.LocalizedResidual",
+        "MethbokeAddon.FDSN.LocalizedFront"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.TriadCancellation",
+      "path": "MethbokeAddon/FDSN/TriadCancellation.lean",
+      "source_blob": "546c1e3513cc2f6d6d052d082403ceb8baff45c5",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.FourierProduct",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ModalEnergy",
+      "path": "MethbokeAddon/FDSN/ModalEnergy.lean",
+      "source_blob": "967c12383ad822765cb4d72cb9e846dbdaa8896a",
+      "depth": 3,
+      "imports": [
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.EhrenfestObstruction.PressureFourier",
+      "path": "MethbokeAddon/EhrenfestObstruction/PressureFourier.lean",
+      "source_blob": "c2372c6c490b79b6e761ebebb1e05bb91f0bc6d5",
+      "depth": 3,
+      "imports": [
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.LerayPressure",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ForcedFourierEvolution",
+      "path": "MethbokeAddon/FDSN/ForcedFourierEvolution.lean",
+      "source_blob": "428c121cf4e23726eb4795d46458748e16d8d159",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FDSN.Contracts",
+        "MethbokeAddon.FDSN.PhysicalPair",
+        "MethbokeAddon.FDSN.TriadCancellation",
+        "MethbokeAddon.FDSN.ModalEnergy",
+        "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+        "MethbokeAddon.EhrenfestObstruction.PressureFourier",
+        "SingularClosure.SmoothFourierLaplacian",
+        "SingularClosure.FourierSobolevOperators",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ModeEnvelope",
+      "path": "MethbokeAddon/FDSN/ModeEnvelope.lean",
+      "source_blob": "5d097e6723a8cc8b568aa60dc507cd4226d848ac",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FDSN.ModalEnergy",
+        "SingularClosure.LerayL2Contraction",
+        "SingularClosure.SmoothDatumSobolev",
+        "Mathlib.Analysis.ODE.Gronwall"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.UniformForceDecay",
+      "path": "MethbokeAddon/FDSN/UniformForceDecay.lean",
+      "source_blob": "b35070e7c268329c7e420c3bb6e82b7ba4c47b69",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FDSN.Contracts",
+        "SingularClosure.SmoothDatumSobolev",
+        "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.PointwiseEnvelope",
+      "path": "MethbokeAddon/FDSN/PointwiseEnvelope.lean",
+      "source_blob": "408cd5748bf6d8ba46c44a5af535a29b44685d00",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FDSN.PhysicalPair",
+        "MethbokeAddon.FDSN.Contracts"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.ActiveTriad",
+      "path": "MethbokeAddon/FDSN/ActiveTriad.lean",
+      "source_blob": "9d1a8d2b7a537ca43f746fb0062a2b587643203d",
+      "depth": 1,
+      "imports": [
+        "MethbokeAddon.FDSN.ForcedFourierEvolution",
+        "MethbokeAddon.FDSN.ModeEnvelope",
+        "MethbokeAddon.FDSN.UniformForceDecay",
+        "MethbokeAddon.FDSN.PointwiseEnvelope"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.PairTransport",
+      "path": "MethbokeAddon/FDSN/PairTransport.lean",
+      "source_blob": "7a1f136cc3c11ca7f5f63ef6e6c6e12566d356a5",
+      "depth": 3,
+      "imports": [
+        "MethbokeAddon.FDSN.TriadCancellation"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.PairForceUniqueness",
+      "path": "MethbokeAddon/FDSN/PairForceUniqueness.lean",
+      "source_blob": "2ca52354f011e0be75cccde343fd62701fc4228f",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FDSN.PairTransport",
+        "MethbokeAddon.FDSN.ForcedFourierEvolution"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.CharacterTriad",
+      "path": "MethbokeAddon/FDSN/CharacterTriad.lean",
+      "source_blob": "1803aaf5f03396e41b1f2fccdaa837560aca87f3",
+      "depth": 3,
+      "imports": [
+        "MethbokeAddon.FDSN.Phase",
+        "SingularClosure.Galerkin"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.FourierTranslation",
+      "path": "MethbokeAddon/FDSN/FourierTranslation.lean",
+      "source_blob": "fb6c925194cb7b9e5c4a4b4e79480776be77c875",
+      "depth": 2,
+      "imports": [
+        "MethbokeAddon.FDSN.CharacterTriad",
+        "MethbokeAddon.WeakFouriermanB.PhysicalFourier"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedPairSeparation",
+      "path": "MethbokeAddon/FDSN/LocalizedPairSeparation.lean",
+      "source_blob": "b5167926934bc98742688daab8b7fdb44e2805ac",
+      "depth": 1,
+      "imports": [
+        "MethbokeAddon.FDSN.LocalizedPair",
+        "MethbokeAddon.FDSN.PairForceUniqueness",
+        "MethbokeAddon.FDSN.FourierTranslation"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.LocalizedForceSeparation",
+      "path": "MethbokeAddon/FDSN/LocalizedForceSeparation.lean",
+      "source_blob": "6ef6ac46e67a299b3b2949cc17cb426e5e2cfe31",
+      "depth": 1,
+      "imports": [
+        "MethbokeAddon.FDSN.LocalizedFront",
+        "MethbokeAddon.FDSN.LocalizedPairSeparation",
+        "MethbokeAddon.FDSN.FamilyContracts"
+      ]
+    },
+    {
+      "module": "MethbokeAddon.FDSN.Main",
+      "path": "MethbokeAddon/FDSN/Main.lean",
+      "source_blob": "459eac82ffd50a93a3d5172eac88447e15c2f43f",
+      "depth": 0,
+      "imports": [
+        "MethbokeAddon.FDSN.ActiveTriad",
+        "MethbokeAddon.FDSN.FamilyRealization",
+        "MethbokeAddon.FDSN.LocalizedPairSeparation",
+        "MethbokeAddon.FDSN.LocalizedForceSeparation",
+        "MethbokeAddon.FDSN.TimeBump"
+      ]
+    }
+  ],
+  "mathlib_boundary": [
+    {
+      "module": "Mathlib",
+      "path": "Mathlib.lean",
+      "source_blob": "e5c0e22680d50c6bd8826b0b6bbb57e300473551"
+    },
+    {
+      "module": "Mathlib.Algebra.Module.ZLattice.Summable",
+      "path": "Mathlib/Algebra/Module/ZLattice/Summable.lean",
+      "source_blob": "50c5a3667ef1489b26307bffcdb702fe98e726d9"
+    },
+    {
+      "module": "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+      "path": "Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean",
+      "source_blob": "0d96d6a018402a6d38bf357a55b4e401e5232b98"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+      "path": "Mathlib/Analysis/Calculus/BumpFunction/InnerProduct.lean",
+      "source_blob": "6506fdd39a9983eb1fbfdcd55663ce28eb0aa254"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.Comp",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Comp.lean",
+      "source_blob": "067d19883550ab5637d02f038d451c42ab16e4b7"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Deriv.lean",
+      "source_blob": "ede41b77d146105bee637d6db9b91a1a21a48547"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.lean",
+      "source_blob": "f7824739af0bdf328636757a4de67d358d1716d7"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.Operations",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "source_blob": "fcd9c1301e86029937280502aa02b3c13b07cd68"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+      "source_blob": "99b298181811591362a2467cfd825017ac9d0fef"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "path": "Mathlib/Analysis/Calculus/Deriv/MeanValue.lean",
+      "source_blob": "06e0420d287d978fa56d45627ec52220688e16a6"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.Deriv.Slope",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Slope.lean",
+      "source_blob": "e56c725fab8b850125cadac0b42e67a910dc55cf"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.Deriv.Support",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Support.lean",
+      "source_blob": "2e0f13e2809671ab3f7a797c8e33d1da18e45f2b"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+      "path": "Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean",
+      "source_blob": "513adb09ee91aa564bb9250d9e32086d9e8bfe58"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.MeanValue",
+      "path": "Mathlib/Analysis/Calculus/MeanValue.lean",
+      "source_blob": "0cb69990a3dea0765ecded27124f1df538867f7a"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ParametricIntegral",
+      "path": "Mathlib/Analysis/Calculus/ParametricIntegral.lean",
+      "source_blob": "c7937b328d3ab054a967d37f82132612a3ce83e6"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.SmoothSeries",
+      "path": "Mathlib/Analysis/Calculus/SmoothSeries.lean",
+      "source_blob": "73c763dade6705398671f20c5183b19045539bb5"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.TangentCone.Prod",
+      "path": "Mathlib/Analysis/Calculus/TangentCone/Prod.lean",
+      "source_blob": "40db340c888114f2bcf592e45a827ecf21128c1e"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.TangentCone.Real",
+      "path": "Mathlib/Analysis/Calculus/TangentCone/Real.lean",
+      "source_blob": "cae58175fd1a14a9715310280d1cc9ab67bcb49e"
+    },
+    {
+      "module": "Mathlib.Analysis.Complex.Hadamard",
+      "path": "Mathlib/Analysis/Complex/Hadamard.lean",
+      "source_blob": "edd044f8b102af2798da5be63e04c3ecc2d72955"
+    },
+    {
+      "module": "Mathlib.Analysis.Complex.RealDeriv",
+      "path": "Mathlib/Analysis/Complex/RealDeriv.lean",
+      "source_blob": "dbf10e546853b9445331d48263c6e3d73f506393"
+    },
+    {
+      "module": "Mathlib.Analysis.Fourier.AddCircleMulti",
+      "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "source_blob": "08ab569e1977c455fdde0a67df2131ea1fc864c5"
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "source_blob": "7fb5103bd57a79d9880b97d367dd7eef730a1d32"
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Basic",
+      "path": "Mathlib/Analysis/InnerProductSpace/Basic.lean",
+      "source_blob": "df294ad3a9269545374b410a9f806932b4417025"
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Calculus",
+      "path": "Mathlib/Analysis/InnerProductSpace/Calculus.lean",
+      "source_blob": "0cb732b074509d4aa9fccd3c3f83d30f9021eb90"
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.l2Space",
+      "path": "Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "source_blob": "e2bc31114865e19c04c8c6d9c720d32fa80624c5"
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.Basic",
+      "path": "Mathlib/Analysis/Normed/Group/Basic.lean",
+      "source_blob": "0e3933a6fd8ffc6e7cf8860831cb2ad22eab459e"
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.Bounded",
+      "path": "Mathlib/Analysis/Normed/Group/Bounded.lean",
+      "source_blob": "9ab9432c3735d6454d593869f850ef2e3a52d813"
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.FunctionSeries",
+      "path": "Mathlib/Analysis/Normed/Group/FunctionSeries.lean",
+      "source_blob": "b9f9b140a7685f1a6db3249dfdd74370af184089"
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension",
+      "path": "Mathlib/Analysis/Normed/Operator/Compact/FiniteDimension.lean",
+      "source_blob": "6325f74da6aa1bde32801ceb27e10fc631e9b296"
+    },
+    {
+      "module": "Mathlib.Analysis.ODE.ExistUnique",
+      "path": "Mathlib/Analysis/ODE/ExistUnique.lean",
+      "source_blob": "62609142eb50b4420f651aa4b5e94e96908e331a"
+    },
+    {
+      "module": "Mathlib.Analysis.ODE.Gronwall",
+      "path": "Mathlib/Analysis/ODE/Gronwall.lean",
+      "source_blob": "bedc58a9ea540b856e264d1cc156b707579b8672"
+    },
+    {
+      "module": "Mathlib.Analysis.ODE.PicardLindelof",
+      "path": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+      "source_blob": "a692cd5696e93c9bc84c79499323faa0313baf4a"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Complex.Log",
+      "path": "Mathlib/Analysis/SpecialFunctions/Complex/Log.lean",
+      "source_blob": "ad59ce75e0c50855cebaf13acc75e9211ed18e35"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "path": "Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean",
+      "source_blob": "65e0c15f2921a9dfd6bea14c06d2b46699dccc2a"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+      "path": "Mathlib/Analysis/SpecialFunctions/Pow/Continuity.lean",
+      "source_blob": "b7d14ef68dde16011e380d012d4cf1e88fb42967"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+      "path": "Mathlib/Analysis/SpecialFunctions/Pow/NNReal.lean",
+      "source_blob": "6e98036e4a5139a0fb6b6091af3915765511a41e"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "path": "Mathlib/Analysis/SpecialFunctions/Pow/Real.lean",
+      "source_blob": "4fa7722f332deb748b54c7b0bda553bb1b979ad0"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+      "path": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Bounds.lean",
+      "source_blob": "660b110661726dd7fa50c4b3118bde5e4c71a423"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.CrossProduct",
+      "path": "Mathlib/LinearAlgebra/CrossProduct.lean",
+      "source_blob": "c66be92dbb904e2de15e84160506c224960a4c53"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+      "path": "Mathlib/MeasureTheory/Function/ConvergenceInMeasure.lean",
+      "source_blob": "f606c2867f46c5b2e61ce731eb1f100c1548a194"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.Holder",
+      "path": "Mathlib/MeasureTheory/Function/Holder.lean",
+      "source_blob": "28a09ce608dfff93cf2006587836e591a9f7dff2"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.L2Space",
+      "path": "Mathlib/MeasureTheory/Function/L2Space.lean",
+      "source_blob": "8431ba00bd432c998aefff3f636714e55b3363df"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSeminorm.Basic",
+      "path": "Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean",
+      "source_blob": "4d153c2f0274921c63b04eccd3899bb5ebd7e71a"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm",
+      "path": "Mathlib/MeasureTheory/Function/LpSeminorm/LpNorm.lean",
+      "source_blob": "16e1c11f9695673355346e113e1b5ce1e0eb0cd9"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "path": "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+      "source_blob": "e01402b504d1b8f96ed88bdd18266da7def493aa"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+      "path": "Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean",
+      "source_blob": "0fba96a44726e29b24d4fbac6506dd28f9fc5eca"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.OpenPos",
+      "path": "Mathlib/MeasureTheory/Measure/OpenPos.lean",
+      "source_blob": "cf337d162b0566f1de788627e2cec8abacbdf921"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Prod",
+      "path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "source_blob": "25c0a0fb7a00de99b17f38d2dc45810e40745f06"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Restrict",
+      "path": "Mathlib/MeasureTheory/Measure/Restrict.lean",
+      "source_blob": "1c0d3412b2148bc91c4f4c0b2de56abcc502f975"
+    },
+    {
+      "module": "Mathlib.Tactic",
+      "path": "Mathlib/Tactic.lean",
+      "source_blob": "32e81e1659ee120f8e716c0e905e6683656e0a63"
+    },
+    {
+      "module": "Mathlib.Tactic.Choose",
+      "path": "Mathlib/Tactic/Choose.lean",
+      "source_blob": "7575ea37b1f770044340c8a6ecfd3672d160ed9f"
+    },
+    {
+      "module": "Mathlib.Tactic.FieldSimp",
+      "path": "Mathlib/Tactic/FieldSimp.lean",
+      "source_blob": "9622a688c192e987bac24cf48545b909fdae00b2"
+    },
+    {
+      "module": "Mathlib.Tactic.Linarith",
+      "path": "Mathlib/Tactic/Linarith.lean",
+      "source_blob": "8cf3ec37fc80830c8af828638c75ff84f1282697"
+    },
+    {
+      "module": "Mathlib.Tactic.LinearCombination",
+      "path": "Mathlib/Tactic/LinearCombination.lean",
+      "source_blob": "f6d218b9c8661e1b815ce47ae0bd0b28754d5887"
+    },
+    {
+      "module": "Mathlib.Tactic.Positivity",
+      "path": "Mathlib/Tactic/Positivity.lean",
+      "source_blob": "eb572be5d1060a5a07072555a748da2692eb0a37"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "Mathlib/Tactic/Ring.lean",
+      "source_blob": "a0dab621a2ef7cf31047a5144a31a5fcde10b1ee"
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+      "path": "Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean",
+      "source_blob": "4ec7ec8c950bd5a381fe2d9bf0a81f717bc88756"
+    },
+    {
+      "module": "Mathlib.Topology.Compactness.Compact",
+      "path": "Mathlib/Topology/Compactness/Compact.lean",
+      "source_blob": "aa698bfb12cd1fc31cbeb7efe61a8ed32b98a220"
+    },
+    {
+      "module": "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli",
+      "path": "Mathlib/Topology/ContinuousMap/Bounded/ArzelaAscoli.lean",
+      "source_blob": "82d7e1bd8e8524efbf24d14fd5a5d17a9138e932"
+    },
+    {
+      "module": "Mathlib.Topology.Instances.ENNReal.Lemmas",
+      "path": "Mathlib/Topology/Instances/ENNReal/Lemmas.lean",
+      "source_blob": "21abe387b6a04a87a115c205a4446593a87e1f53"
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+      "path": "Mathlib/Topology/MetricSpace/Pseudo/Basic.lean",
+      "source_blob": "0d1a6668760ace9c5aaebca8615b76f911019e3f"
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "path": "Mathlib/Topology/MetricSpace/Pseudo/Lemmas.lean",
+      "source_blob": "bd5e7cc7d3820491f99e382c0f3240ee6b99ff03"
+    },
+    {
+      "module": "Mathlib.Topology.Order.LeftRightNhds",
+      "path": "Mathlib/Topology/Order/LeftRightNhds.lean",
+      "source_blob": "d9f3fa22d3613b9574ae74888d2eeacba112e800"
+    },
+    {
+      "module": "Mathlib.Topology.Separation.Hausdorff",
+      "path": "Mathlib/Topology/Separation/Hausdorff.lean",
+      "source_blob": "035464532dbc48a094702ce5046ec3a46ed23824"
+    },
+    {
+      "module": "Mathlib.Topology.Sequences",
+      "path": "Mathlib/Topology/Sequences.lean",
+      "source_blob": "2825cddf51a682c6035d5574de1ddb8e46f03afc"
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.UniformConvergence",
+      "path": "Mathlib/Topology/UniformSpace/UniformConvergence.lean",
+      "source_blob": "0919a9842bfd935f037d9a8d67148213294063f2"
+    }
+  ]
+}
