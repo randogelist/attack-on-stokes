@@ -651,9 +651,22 @@ The proof bounds the quadratic forcing by a decaying frequency weight
 uniformly on compact time intervals, then uses the heat equation and
 the Schwartz initial datum to dominate the mode derivatives in L1.
 Lean 4.33.0 checked exists_global_schwartz_physical_time_derivative with
-propext, Classical.choice and Quot.sound. Identifying the physical
-Laplacian, advection and pressure gradient, proving the real solenoidal
-specialization and completing the Gaussian event argument remain open.
+propext, Classical.choice and Quot.sound.
+
+For d >= 2 the coordinate solution now uses the standard embedding of
+real frequencies into complex velocity space. The second spatial
+derivatives of Fourier inversion trace to the multiplier
+-(2*pi)^2 |xi|^2. The positive-time velocity derivative therefore equals
+nu times its physical Laplacian plus the inverse projected forcing.
+For this same field v the unprojected tensor divergence, including
+the positive factor 2*pi*i, inverts to the sum of the coordinate
+derivatives of the fluxes v_j v. Finite mass and finite first moment
+of both inputs justify differentiating their convolution.
+Lean 4.33.0 checked exists_global_projected_physical_evolution and
+exists_global_euclidean_coordinate_flux with propext, Classical.choice
+and Quot.sound. The physical pressure gradient, real-valuedness,
+physical incompressibility, higher time regularity and the Gaussian
+event argument remain open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources
