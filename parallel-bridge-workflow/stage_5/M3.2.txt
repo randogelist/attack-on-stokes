@@ -1,0 +1,52 @@
+M3.2   |   GGH_REGULARITY_HORIZON_COMPATIBILITY
+Stage 5   |   Required
+
+Assignment
+Glue cofinal same-datum traces and solutions by native uniqueness. State exactly when a justified
+prefix and tail can replace cofinal coverage.
+
+Earlier bridge inputs
+M3.1 (stage 4), M4.4 (stage 4)
+
+Hypotheses for this derivation
+At fixed a,ν obtain actual M3.1 graph hits on a cofinal sequence Tₙ→∞, with native restriction and
+uniqueness. Alternatively obtain a prefix and an independently matching smooth tail in the periodic 3D
+contract.
+
+B-Tier argument to reproduce and check
+For t<Tₙ,Tₘ restrict both solutions to the shorter interval. They solve the same equation at a, so
+uniqueness identifies the velocities and a fixed gauge identifies pressures. Define u(t)=uₙ(t) using
+any Tₙ>t. On every compact interval it is the restriction of one native solution. All local PDE, trace
+and regularity statements therefore pass to u. On the prefix–tail route equality on an overlap
+identifies both germs across the join. The imported gluing theorem requires the same Leray–Hopf path
+and its strict cutoff/lifetime hypotheses.
+
+Source declaration anchors
+  initial_front_restrict
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean  (line 29)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean#L29
+  initial_classical_front_unique
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean  (line 135)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean#L135
+  maximal_front_tail_gluing_of_leray_hopf
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean  (line 66)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean#L66
+
+Remaining native work
+Provide cofinal same-datum availability or the independently calibrated tail and overlap. Prove native
+restriction in each domain. The imported front theorems use their own periodic 3D predicates.
+
+Native mathematical acceptance
+A global regular solution with the exact initial datum; regularity on every required compact finite
+interval follows from actual matched witnesses.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_5/M3.2/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M3.2

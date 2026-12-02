@@ -400,6 +400,7 @@ The native construction order differs from the public presentation: M4 → M3 �
 | [endpoints/STATE.json](endpoints/STATE.json) | Source-bound state and active obligations |
 | [endpoints/GGH_CHARACTERISATION.json](endpoints/GGH_CHARACTERISATION.json) | CH01: small critical exact-readout inclusion |
 | [B-Tier bridge derivations](endpoints/BRIDGE_IMPORT_DERIVATIONS.md) | Pinned declarations, conditional arguments and remaining native obligations for all 48 construction targets |
+| [Parallel bridge workflow](parallel-bridge-workflow/README.md) | Local runner and 12 stages of independent job briefs for the 48 bridges |
 | [endpoints/CONSTRUCTIVE_ENTRYPOINTS.json](endpoints/CONSTRUCTIVE_ENTRYPOINTS.json) | Constructive inputs, dimensional adapters and CE01–CE08 |
 | [GGH.lean](GGH.lean) · [GGH_ENDPOINT.txt](GGH_ENDPOINT.txt) | Frozen native root and conditional Candidate 1 |
 | [Spine/](Spine/) | Lean implementation and supporting conditional proofs |

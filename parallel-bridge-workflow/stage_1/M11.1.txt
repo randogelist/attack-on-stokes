@@ -1,0 +1,50 @@
+M11.1   |   PC_FINITE_FK_UNIT_ROOT
+Stage 1   |   Optional
+
+Assignment
+Construct a finite-volume FK unit-root criterion with the stated boundary and probability conventions.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+On a finite wired FK box of radius R≥1 the edge-probability observable θ_R=C_R/Z_R is continuous on
+[0,1], with endpoints 0,1 and positive partition Z_R. For uniqueness add strict increase.
+
+B-Tier argument to reproduce and check
+Set n=R−1 to match the imported rootLevel n=1/(n+2). The intermediate value theorem supplies p_R∈(0,1)
+with θ_R(p_R)=1/(R+1). Since Z_R>0, (R+1)C_R=Z_R. The explicit imported spin identity for integer q>1
+is (R+1)q Z_center=(R+q)Z. Rearranging gives (R+1)(q Z_center−Z)/(q−1)=Z. A wired spin/FK coupling
+identifying the left numerator divided by q−1 with C_R connects the two formulas in matching
+normalization.
+
+Source declaration anchors
+  finiteRoot_exists
+    LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean  (line 105)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L105
+  wiredMagnetization_root_iff
+    LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean  (line 248)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L248
+
+Remaining native work
+Identify the physical FK connectivity and partition ratios with the imported spin observable at
+integer q>1. A direct random-cluster adapter must handle q=1 and noninteger q≥1 in the general
+formulation.
+
+Scope boundary
+This optional FK comparison has its own normalization and assumptions. Its status cannot delay a
+required GGH result or certify PDE coverage.
+
+Native mathematical acceptance
+Existence of finite root p_R and exact identity (R+1)C_R=Z_R; preserve source parameter constraints.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/M11.1/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M11.1

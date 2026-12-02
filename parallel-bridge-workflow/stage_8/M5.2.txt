@@ -1,0 +1,57 @@
+M5.2   |   GGH_NATIVE_SMOOTH_ATLAS_RESPONSE
+Stage 8   |   Required
+
+Assignment
+Assemble compatible smooth solution charts along the regular set from the two-sided response and
+Sobolev-scale maps.
+
+Earlier bridge inputs
+M4.2 (stage 2), M4.3 (stage 3), M2.1 (stage 7), M5.1 (stage 1)
+
+Hypotheses for this derivation
+On every safe level Fᵣ is the same quadratic equation under the distributional inclusions. Lᵣ,u has
+bounded inverse, Eᵣ lifts the exact trace, and native uniqueness and persistence give Dʳ=Dˢ∩Hʳ.
+
+B-Tier argument to reproduce and check
+For an admitted solution u=U(a), the exact expansion gives Lᵤw=Eh+Q(w,w). The levelwise inverse
+theorem gives a smooth local branch and Jₐ=DU(a)=Lᵤ⁻¹E. Since tr Q=0 and tr E=I, tr Jₐ=I. Uniqueness
+identifies the branches on D∞=Dˢ∩S and the inclusion maps identify their iterated derivatives.
+Difference quotients converge in each defining seminorm. The levelwise jointly continuous iterated
+derivatives then give Bastiani smoothness in the projective limit. Trace is the inverse on Jₐ(S), and
+the critical inverse supplies its bounded Hilbert extension.
+
+Source declaration anchors
+  criticalDuhamelGraph_add
+    Spine/M01/CriticalStokes.lean  (line 84)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M01/CriticalStokes.lean#L84
+  GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS
+    Spine/M07/RegularRepresentation.lean  (line 866)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L866
+  smoothField_realization
+    LeanCutout/NavierStokesAndEulerFull/Euler/OrdinarySobolevTower.lean  (line 61)
+    https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/Euler/OrdinarySobolevTower.lean#L61
+
+Remaining native work
+Construct the actual all-level Stokes cuts, open charts and their commuting inclusions. The imported
+Sobolev tower realizes compatible fields once supplied. It does not prove differentiable dependence on
+the datum.
+
+Scope boundary
+Batch 69 records 601 NavierStokesAndEuler files on the optional upstream foundation, Lean 4.34.0-rc2
+with Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0. Supply a source-level adapter compatible with
+the consumer foundation before using these declarations in a consumer binary.
+
+Native mathematical acceptance
+Smooth-data solution chart in the declared Fréchet sense; J_a=R_u E, trace∘J_a=Id, continuous tangent
+isomorphism onto g_a=J_a(S), and bounded critical extension on H_c.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_8/M5.2/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M5.2

@@ -1,0 +1,50 @@
+M9.3   |   FDSN_EXPLICIT_REGULAR_WITNESSES
+Stage 2   |   Required
+
+Assignment
+Construct the periodic shear and Euclidean curl-bump examples explicitly and compute the compensating
+forces.
+
+Earlier bridge inputs
+M9.1 (stage 1)
+
+Hypotheses for this derivation
+Take n≥2 and a smooth bump β supported in (a,b)⊂(0,∞) with β(t₀)=1. Use zero pressure and the zero
+initial state.
+
+B-Tier argument to reproduce and check
+On the unit torus set u=β sin(2πx₂)e₁. Its convection vanishes because the first component is
+independent of x₁ and all other velocity components vanish, and its Laplacian is −4π²u. The force is
+(β′+4π²νβ)sin(2πx₂)e₁. On ℝⁿ choose a scalar bump χ with ∂₁χ nonzero somewhere and let
+w=(∂₂χ,−∂₁χ,0,…). Mixed partials give div w=0. Taking u=βw gives f=β′w−νβΔw+β²B(w,w). The spatial bump
+and the time support give finite energy, compactly supported Euclidean forcing and a nonzero global
+smooth solution from rest.
+
+Source declaration anchors
+  exists_normalized_time_bump
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/TimeBump.lean  (line 24)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/TimeBump.lean#L24
+  residualForce
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean  (line 24)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L24
+
+Remaining native work
+Realize the two explicit fields in the periodic and Euclidean dimension-indexed namespaces. The pinned
+bump is genuinely scalar and can be reused. The available residual theorem itself uses
+three-dimensional operators.
+
+Native mathematical acceptance
+Explicit nonzero globally regular periodic shear u=β sin(2πx₂)e₁ with f=(β'+4π²νβ)sin(2πx₂)e₁;
+Euclidean curl-bump velocity and manufactured pressure-form f. Verify PDE, trace, divergence, support
+and finite energy.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_2/M9.3/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M9.3

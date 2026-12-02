@@ -1,0 +1,61 @@
+CH01   |   GGH_H12_SIGMA_ZERO_SMALL_INCLUSION
+Stage 3   |   Required
+
+Assignment
+Construct strict periodic GGH representatives of the same SmallH12 solution at every finite horizon
+and recover its original critical initial datum.
+
+Earlier bridge inputs
+M4.1 (stage 1), M4.2 (stage 2), M4.5 (stage 2)
+
+Hypotheses for this derivation
+On the unit three-torus let a be real, mean-zero and solenoidal with C_NL‖a‖_Ḣ¹ᐟ²<ν. Use the same
+global SmallH12 solution U at every finite T. Invoke only the periodic critical instances of M4.1,
+M4.2 and M4.5.
+
+B-Tier argument to reproduce and check
+Write B_D and B_∂ for the two source dissipation and derivative budgets. On nonzero modes A maps Ḣ³ᐟ²
+to Ḣ⁻¹ᐟ² isometrically, so ‖U‖²_X_T≤‖a‖²+ν⁻¹(√B_∂+ν√B_D)². With the projected equation and trace this
+yields F(U)=heat(a). Inverse stability and density give a smooth center v with β_v‖U−v‖<1/8. The
+quadratic remainder therefore gives strict chart admission. Choosing ξ=a−tr(v) makes readout exactly
+a. Restricting this same U to each T proves the conditional inclusion into ⋂_{T>0}G_{ν,T} at the
+original smallness radius.
+
+Source declaration anchors
+  NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL
+    LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean  (line 18)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean#L18
+  GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY
+    Spine/M07/RegularRepresentation.lean  (line 372)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L372
+  GGH_REGULAR_REPRESENTATION_APPROX
+    Spine/M07/RegularRepresentation.lean  (line 87)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L87
+
+Remaining native work
+Identify the source coefficients, strong trace, weak derivative and projected equation with this
+precise periodic graph. Realize the two-sided inverse and dense smooth centers at that graph. A rough
+initial a belongs to the critical readout class. Smoothness is asserted only at positive times.
+
+Scope boundary
+CH01 uses only the T³ realizations of M4.1, M4.2 and M4.5. Retain the source condition C_NL‖a‖Ḣ¹ᐟ²<ν,
+the same source solution and its potentially rough initial trace. Every finite horizon must have a
+strict representative. Universal coverage and QFB play no role.
+
+Native mathematical acceptance
+For every ν>0 and every real divergence-free zero-mean a∈Ḣ^(1/2)(T³) satisfying the original strict
+source condition C_NL||a||_{Ḣ^(1/2)}<ν, there exists one global ordinary unforced NSE solution with
+exact strong critical initial trace and positive-time smoothness; for every finite T>0, the
+restriction admits an actual strict GGH critical representative w with readout exactly a and
+calibrated graph hit at that trace. Hence H12_sigma_0_small(ν)⊆G_ν.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_3/CH01/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge CH01

@@ -1,0 +1,49 @@
+M9.1   |   FDSN_FORCED_GRAPH_IDENTITY
+Stage 1   |   Required
+
+Assignment
+Expand the pressure-fixed forced residual and prove trace, divergence and support of the correction.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Fix ν>0, a classical pressure-form forced trajectory (u,p,f), and a smooth solenoidal correction h
+with h(0)=0. Use the same time derivative and viscosity convention on both sides.
+
+B-Tier argument to reproduce and check
+Write B(v,w)=(v·∇)w and Dₚ(v)=∂ₜv−νΔv+B(v,v)+∇p. Expanding Dₚ(u+h)−Dₚ(u) gives
+∂ₜh−νΔh+B(u,h)+B(h,u)+B(h,h). Adding this difference to f makes the new equation exact. Linearity
+preserves divergence and initial trace. Off the closed support of h its germ and every derivative
+vanish, so the force increment vanishes there.
+
+Source declaration anchors
+  native_residual_momentum_on_open_slab
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean  (line 117)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L117
+  native_divergence_add_zero
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean  (line 107)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean#L107
+  tsupport_residualForce_sub_subset
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean  (line 76)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean#L76
+
+Remaining native work
+The copied lemmas use periodic 3D operators. The support anchor bounds time support. Transfer their
+derivatives and the local germ argument to the all-dimensional pressure-form contract, including any
+spatial support claim.
+
+Native mathematical acceptance
+f_h=f+h_t−νΔh+(u·∇)h+(h·∇)u+(h·∇)h gives exact residual identity for u+h and fixed p, with preserved
+trace and support of force increment.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/M9.1/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M9.1

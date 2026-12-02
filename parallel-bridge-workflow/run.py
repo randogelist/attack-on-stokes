@@ -1,0 +1,470 @@
+#!/usr/bin/env python3
+"""Prepare bridge work packets from local source text. Requires only Python 3.8+."""
+
+import argparse
+from collections import Counter
+from concurrent.futures import Future, ThreadPoolExecutor
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import sys
+import tempfile
+from threading import Lock
+
+
+WORKFLOW = Path(__file__).resolve().parent
+REPO = WORKFLOW.parent
+SCOPE = "LOCAL_STATIC_PREPARATION"
+HEADER = re.compile(
+    r"(?<![\w.])(?:theorem|lemma|def|abbrev|structure|class|axiom|inductive|opaque|instance)"
+    r"\s+([^\s:({\[⦃]+)"
+)
+
+
+def read_json(path):
+    with path.open(encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def relative_source(raw):
+    if not isinstance(raw, str) or not raw or "\\" in raw or ":" in raw:
+        raise ValueError(f"invalid repository-relative source path: {raw!r}")
+    path = PurePosixPath(raw)
+    if path.is_absolute() or ".." in path.parts or not path.parts:
+        raise ValueError(f"invalid repository-relative source path: {raw!r}")
+    return Path(*path.parts)
+
+
+def load_plan():
+    plan = read_json(WORKFLOW / "plan.json")
+    register = read_json(REPO / relative_source(plan["source_register"]))
+    rows = {}
+    for row in register["rows"]:
+        key = row["id"]
+        if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9.]*", key) or key in rows:
+            raise ValueError(f"invalid or duplicate register ID: {key!r}")
+        for field in ("name", "group", "registered_output", "hypotheses", "derivation", "remaining"):
+            if not isinstance(row.get(field), str) or not row[field].strip():
+                raise ValueError(f"{key}: missing text for {field}")
+        if (not isinstance(row.get("required"), bool) or not isinstance(row.get("prerequisites"), list)
+                or not isinstance(row.get("anchors"), list) or not row["anchors"]):
+            raise ValueError(f"{key}: invalid required flag, prerequisites or source anchors")
+        for anchor in row["anchors"]:
+            relative_source(anchor["path"])
+            if type(anchor["line"]) is not int or anchor["line"] < 1:
+                raise ValueError(f"{key}: invalid source line {anchor['line']!r}")
+            for field in ("declaration", "url", "attachment"):
+                if not isinstance(anchor.get(field), str) or not anchor[field].strip():
+                    raise ValueError(f"{key}: missing anchor {field}")
+        rows[key] = row
+    if not rows:
+        raise ValueError("the bridge register has no rows")
+    stages = {}
+    for number, stage in enumerate(plan["stages"], 1):
+        if type(stage["stage"]) is not int or stage["stage"] != number:
+            raise ValueError("stage numbers must be consecutive, starting at 1")
+        jobs = stage["jobs"]
+        if not isinstance(jobs, list) or not jobs:
+            raise ValueError(f"stage {number} has no job list")
+        for key in jobs:
+            if key not in rows or key in stages:
+                raise ValueError(f"stage {number}: unknown or repeated job {key!r}")
+            stages[key] = number
+    if set(rows) != set(stages):
+        raise ValueError(f"unscheduled register IDs: {', '.join(sorted(set(rows) - set(stages)))}")
+    for key, row in rows.items():
+        for dep in row["prerequisites"]:
+            if dep not in stages or stages[dep] >= stages[key]:
+                raise ValueError(f"{key}: prerequisite {dep!r} must occur in an earlier stage")
+    return plan, rows, stages
+
+
+def visible_source_lines(text):
+    """Mask Lean comments (including nested blocks) and strings; retain line numbers."""
+    depth = 0
+    in_string = False
+    for line in text.splitlines():
+        chars = []
+        i = 0
+        while i < len(line):
+            pair = line[i:i + 2]
+            char = line[i]
+            if depth:
+                if pair == "/-":
+                    depth += 1
+                    i += 2
+                elif pair == "-/":
+                    depth -= 1
+                    i += 2
+                else:
+                    i += 1
+            elif in_string:
+                if char == '"':
+                    in_string = False
+                i += 2 if char == "\\" else 1
+            elif pair == "--":
+                break
+            elif pair == "/-":
+                depth = 1
+                chars.append(" ")
+                i += 2
+            elif char == '"':
+                in_string = True
+                chars.append(" ")
+                i += 1
+            else:
+                chars.append(char)
+                i += 1
+        yield "".join(chars)
+
+
+class SourceCache:
+    def __init__(self):
+        self.lock = Lock()
+        self.files = {}
+
+    def get(self, path):
+        # One reader per path, including when several jobs first encounter it together.
+        with self.lock:
+            future = self.files.get(path)
+            if future is None:
+                future = Future()
+                self.files[path] = future
+                first = True
+            else:
+                first = False
+        if first:
+            try:
+                source = path.read_text(encoding="utf-8-sig")
+                headers = {n: tuple(HEADER.findall(line))
+                           for n, line in enumerate(visible_source_lines(source), 1)
+                           if HEADER.search(line)}
+                future.set_result((source.splitlines(), headers))
+            except FileNotFoundError:
+                future.set_result(None)
+            except Exception as exc:
+                future.set_exception(exc)
+        return future.result()
+
+
+def check_anchor(anchor, cache, mathlib):
+    relative = relative_source(anchor["path"])
+    root = mathlib if anchor["attachment"] == "pinned_mathlib" else REPO
+    local = root / relative
+    check = dict(anchor, local_path=str(local))
+    try:
+        source = cache.get(local)
+    except (OSError, UnicodeError) as exc:
+        return dict(check, status="io_error", detail=str(exc))
+    if source is None:
+        return dict(check, status="unavailable", detail="Source file is absent in this local checkout.")
+    lines, headers = source
+    number, name = anchor["line"], anchor["declaration"]
+    if name in headers.get(number, ()):
+        return dict(check, status="checked", header=lines[number - 1].strip())
+    other = [n for n, names in headers.items() if name in names]
+    return dict(check, status="mismatch", actual_line=lines[number - 1].strip() if number <= len(lines) else None,
+                found_at_lines=other, detail="Expected declaration header is absent at the registered line.")
+
+
+def write_atomic(path, contents):
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=path.parent,
+                                         delete=False) as stream:
+            tmp = Path(stream.name)
+            stream.write(contents)
+        tmp.replace(path)
+    finally:
+        if tmp is not None and tmp.exists():
+            tmp.unlink()
+
+
+def write_json(path, data):
+    write_atomic(path, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+def file_link(path, directory):
+    try:
+        return Path(os.path.relpath(path, directory)).as_posix()
+    except ValueError:  # Windows drive roots differ.
+        return path.resolve().as_uri()
+
+
+def markdown(packet):
+    parts = [f"# {packet['id']} · {packet['name']}", "", f"Scope: {SCOPE}.",
+             "Header checks compare local text at the cited lines. Mathematical and compiler verification are pending.",
+             "", f"[Job sheet](<{packet['job_sheet']}>) · [Working notes](notes.md)"]
+    for title, field in (("Target", "registered_output"), ("Hypotheses", "hypotheses"),
+                         ("Derivation to work through", "derivation"), ("Outstanding mathematical work", "remaining")):
+        parts.extend(["", "## " + title, "", packet[field]])
+    parts.extend(["", "## Prerequisite packets", ""])
+    if packet["blocked_by"]:
+        parts.append("Unresolved earlier jobs: " + ", ".join(packet["blocked_by"]) + ".")
+    if not packet["prerequisite_packets"]:
+        parts.append("No registered prerequisites.")
+    for dep in packet["prerequisite_packets"]:
+        availability = "packet present" if dep["present_at_preparation"] else "packet not found"
+        parts.append(f"- [{dep['id']}](<{dep['packet']}>) ({availability}); [job sheet](<{dep['job_sheet']}>).")
+        for field in ("worker", "notes"):
+            label = f"{field} available" if dep[field + "_present"] else f"{field} absent"
+            parts.append(f"  [{label}](<{dep[field]}>)")
+    parts.extend(["", "## Local source readback", ""])
+    for anchor in packet["anchor_readback"]:
+        parts.append(f"- **{anchor['status']}** · `{anchor['declaration']}` at "
+                     f"[`{anchor['path']}:{anchor['line']}`]({anchor['url']})")
+        if "header" in anchor:
+            parts.append("  " + anchor["header"].replace("\n", " "))
+        else:
+            parts.append("  " + anchor["detail"])
+        if anchor.get("found_at_lines"):
+            parts.append("  Other local declaration lines: " + ", ".join(map(str, anchor["found_at_lines"])))
+    return "\n".join(parts) + "\n"
+
+
+def prepare(key, rows, stages, out, mathlib, cache, plan, states, blocked_by):
+    row = rows[key]
+    stage = stages[key]
+    stage_dir = f"stage_{stage}"
+    job_sheet = WORKFLOW / stage_dir / (key + ".txt")
+    if not job_sheet.read_text(encoding="utf-8").strip():
+        raise ValueError(f"empty job sheet: {job_sheet}")
+    directory = out / stage_dir / key
+    directory.mkdir(parents=True, exist_ok=True)
+    links = []
+    for dep in row["prerequisites"]:
+        prefix = f"stage_{stages[dep]}"
+        packet = out / prefix / dep / "packet.md"
+        worker = packet.with_name("worker.md")
+        notes = packet.with_name("notes.md")
+        usable = states[dep].get("worker_output_valid") is True
+        links.append(dict(id=dep, stage=stages[dep], packet=file_link(packet, directory),
+                          present_at_preparation=packet.is_file(),
+                          worker=file_link(worker, directory), worker_present=worker.is_file() and usable,
+                          notes=file_link(notes, directory), notes_present=notes.is_file(),
+                          job_sheet=file_link(WORKFLOW / prefix / (dep + ".txt"), directory)))
+    checks = [check_anchor(anchor, cache, mathlib) for anchor in row["anchors"]]
+    totals = dict(Counter(anchor["status"] for anchor in checks))
+    fields = ("id", "name", "group", "required", "registered_output", "hypotheses", "derivation", "remaining")
+    packet = {field: row[field] for field in fields}
+    packet.update(stage=stage, scope=SCOPE, verification="NOT_RUN",
+                  plan_source_snapshot=plan.get("source_snapshot"), source_register=plan["source_register"],
+                  job_sheet=file_link(job_sheet, directory), prerequisite_packets=links, blocked_by=blocked_by,
+                  anchor_readback=checks, readback_counts=totals)
+    same = False
+    if states[key].get("worker_output_valid"):
+        try:
+            previous = read_json(directory / "packet.json")
+        except FileNotFoundError:
+            previous = {}
+        stable_fields = fields + ("plan_source_snapshot", "source_register", "anchor_readback")
+        same = (all(packet[k] == previous.get(k) for k in stable_fields)
+                and [item["id"] for item in previous.get("prerequisite_packets", [])] == row["prerequisites"])
+    write_json(directory / "packet.json", packet)
+    write_atomic(directory / "packet.md", markdown(packet))
+    try:
+        with (directory / "notes.md").open("x", encoding="utf-8") as notes:
+            notes.write(f"# {key} · Working notes\n\n[Preparation packet](packet.md)\n\n"
+                        "## Mathematical work\n\n## Remaining hypotheses\n\n## Evidence references\n")
+    except FileExistsError:
+        pass
+    return totals, same
+
+
+def run_worker(key, command, out, rows, stages):
+    from text_worker import run_text_worker
+    prefix = f"stage_{stages[key]}"
+    directory = out / prefix / key
+    upstream = [out / f"stage_{stages[dep]}" / dep for dep in rows[key]["prerequisites"]]
+    return run_text_worker(command, directory, WORKFLOW / prefix / (key + ".txt"), upstream)
+
+
+def load_states(out, stages):
+    states = {}
+    for key, stage in stages.items():
+        path = out / f"stage_{stage}" / key / "status.json"
+        try:
+            status = read_json(path)
+            if (not isinstance(status, dict) or status.get("id") != key
+                    or status.get("worker_state") not in {"not_run", "succeeded", "failed", "blocked",
+                                                         "stale", "running", "readback_failed", "status_error"}):
+                raise ValueError(f"invalid status for {key}")
+            if status.get("worker_state") == "succeeded":
+                if status.get("worker_output_valid") is not True or not path.with_name("worker.md").is_file():
+                    status = {"worker_state": "stale", "worker_output_valid": False}
+            states[key] = status
+        except FileNotFoundError:
+            states[key] = {"worker_state": "not_run", "worker_output_valid": False}
+        except (ValueError, OSError) as exc:
+            states[key] = {"worker_state": "status_error", "worker_output_valid": False, "error": str(exc)}
+    return states
+
+
+def upstream_blockers(key, rows, states):
+    """Scan all ancestors, including unscheduled ones on a standalone invocation."""
+    pending = list(rows[key]["prerequisites"])
+    seen = set()
+    blockers = set()
+    while pending:
+        dep = pending.pop()
+        if dep in seen:
+            continue
+        seen.add(dep)
+        if states[dep]["worker_state"] not in ("not_run", "succeeded"):
+            blockers.add(dep)
+        pending.extend(rows[dep]["prerequisites"])
+    return sorted(blockers)
+
+
+def save_state(key, state, result, states, out, stages):
+    status = dict(id=key, scope=SCOPE, verification="NOT_RUN", worker_state=state,
+                  worker_output_valid=state == "succeeded", action=result["action"],
+                  blocked_by=result.get("blocked_by", []))
+    for field in ("error", "worker_error"):
+        if field in result:
+            status[field] = result[field]
+    directory = out / f"stage_{stages[key]}" / key
+    try:
+        directory.mkdir(parents=True, exist_ok=True)
+        write_json(directory / "status.json", status)
+    except OSError as exc:
+        result["error"] = f"could not persist job status: {exc}"
+        status.update(worker_state="status_error", worker_output_valid=False)
+    states[key] = status
+    result["worker_state"] = status["worker_state"]
+    result["worker_output_valid"] = status["worker_output_valid"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list", action="store_true", help="validate and list the plan without writing")
+    parser.add_argument("--stage", type=int, help="prepare this stage alone, without replaying prerequisites")
+    parser.add_argument("--bridge", help="prepare only this bridge, without replaying prerequisites")
+    parser.add_argument("--jobs", type=int, default=16, help="maximum concurrent jobs per stage (default 16)")
+    parser.add_argument("--out", type=Path, default=WORKFLOW / "workspace", help="output workspace")
+    parser.add_argument("--mathlib-src", type=Path, help="local mathlib checkout containing Mathlib/")
+    parser.add_argument("--worker", nargs=argparse.REMAINDER, metavar="ARGV",
+                        help="run this local text worker after stage readback; pass its argv last")
+    argv = sys.argv[1:]
+    if "--worker" in argv:
+        start = argv.index("--worker") + 1
+        if argv[start:start + 1] == ["--"]:
+            del argv[start]
+    args = parser.parse_args(argv)
+    if args.worker is not None and not args.worker:
+        parser.error("--worker requires an executable and optional arguments")
+    if args.list and args.worker:
+        parser.error("use --list for planning or --worker for execution")
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    plan, rows, stages = load_plan()
+    if args.stage is not None and args.stage not in stages.values():
+        parser.error(f"unknown stage {args.stage}")
+    if args.bridge is not None and args.bridge not in stages:
+        parser.error(f"unknown bridge {args.bridge}")
+    if args.stage is not None and args.bridge and stages[args.bridge] != args.stage:
+        parser.error(f"{args.bridge} belongs to stage {stages[args.bridge]}")
+    selected = [(s["stage"], [k for k in s["jobs"] if not args.bridge or k == args.bridge])
+                for s in plan["stages"] if args.stage is None or s["stage"] == args.stage]
+    selected = [(n, jobs) for n, jobs in selected if jobs]
+    if args.list:
+        for n, jobs in selected:
+            print(f"Stage {n}: {', '.join(jobs)}")
+        print(f"Validated {len(rows)} registered bridges across {len(plan['stages'])} stages.")
+        return 0
+    out = args.out.resolve()
+    mathlib = (args.mathlib_src or REPO / ".lake" / "packages" / "mathlib").resolve()
+    print(f"{SCOPE} · {out}")
+    if args.stage is not None or args.bridge:
+        print("Only the selected jobs run. Earlier prerequisite packets are linked if available;"
+              " missing packets or worker notes do not prevent independent preparation.")
+    cache = SourceCache()
+    states = load_states(out, stages)
+    failed = False
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        for n, jobs in selected:
+            blockers = {key: upstream_blockers(key, rows, states) for key in jobs}
+            pending = {key: pool.submit(prepare, key, rows, stages, out, mathlib, cache, plan,
+                                        states, blockers[key]) for key in jobs}
+            # Complete static readback for the whole stage before dispatching its eligible workers.
+            results = {}
+            totals = Counter()
+            eligible = []
+            for key, future in pending.items():
+                result = {"blocked_by": blockers[key], "action": "text_worker" if args.worker else "preparation"}
+                results[key] = result
+                try:
+                    counts, same = future.result()
+                    totals.update(counts)
+                    result["readback_counts"] = counts
+                    if counts.get("mismatch") or counts.get("io_error"):
+                        raise ValueError(f"{key}: see packet.json for failed source readback")
+                except (OSError, ValueError) as exc:
+                    result["error"] = str(exc)
+                    save_state(key, "readback_failed", result, states, out, stages)
+                    continue
+                if blockers[key]:
+                    save_state(key, "blocked", result, states, out, stages)
+                elif args.worker:
+                    save_state(key, "running", result, states, out, stages)
+                    if "error" not in result:
+                        eligible.append(key)
+                else:
+                    previous = states[key]["worker_state"]
+                    if previous == "succeeded" and not same:
+                        previous = "stale"
+                    if previous == "readback_failed":
+                        old_output = out / f"stage_{n}" / key / "worker.md"
+                        previous = "stale" if old_output.is_file() else "not_run"
+                    if previous == "blocked":
+                        previous = "stale"  # Earlier blocked output still needs a new worker attempt.
+                    if previous == "status_error":
+                        result["error"] = states[key].get("error", "earlier job status could not be read")
+                    if "worker_error" in states[key]:
+                        result["worker_error"] = states[key]["worker_error"]
+                    save_state(key, previous, result, states, out, stages)
+            work = {key: pool.submit(run_worker, key, args.worker, out, rows, stages) for key in eligible}
+            for key, future in work.items():
+                result = results[key]
+                try:
+                    future.result()
+                    save_state(key, "succeeded", result, states, out, stages)
+                except (OSError, ValueError, RuntimeError, ImportError) as exc:
+                    result["worker_error"] = str(exc)
+                    save_state(key, "failed", result, states, out, stages)
+            for key, result in results.items():
+                problem = result.get("error")
+                if args.worker and result["worker_state"] == "failed":
+                    problem = result.get("worker_error", "text worker failed")
+                if args.worker and result["worker_state"] == "blocked":
+                    problem = "worker blocked by " + ", ".join(result["blocked_by"])
+                if problem:
+                    print(f"{key}: {problem}", file=sys.stderr)
+                    failed = True
+            folder = out / f"stage_{n}"
+            filename = f"summary.{args.bridge}.json" if args.bridge else "summary.json"
+            try:
+                folder.mkdir(parents=True, exist_ok=True)
+                write_json(folder / filename, dict(stage=n, scope=SCOPE, verification="NOT_RUN",
+                                                   text_worker_requested=bool(args.worker),
+                                                   jobs=results, readback_counts=dict(totals)))
+            except OSError as exc:
+                print(f"Stage {n}: could not write summary: {exc}", file=sys.stderr)
+                failed = True
+            print(f"Stage {n}: {len(jobs)} job(s); " +
+                  ", ".join(f"{k}={totals[k]}" for k in ("checked", "unavailable", "mismatch", "io_error")) +
+                  f"; job errors={sum('error' in entry for entry in results.values())}" +
+                  (f"; worker outputs={sum(states[k]['worker_state'] == 'succeeded' for k in eligible)}"
+                   f"; blocked={sum(states[k]['worker_state'] == 'blocked' for k in jobs)}"
+                   if args.worker else ""))
+
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"Preparation error: {exc}", file=sys.stderr)
+        sys.exit(1)

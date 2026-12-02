@@ -1,0 +1,55 @@
+M9.5   |   FDSN_PERIODIC_ALL_DIMENSIONAL_SUSPENSION
+Stage 2   |   Required
+
+Assignment
+Suspend an admissible three-torus seed across compact transverse directions and identify when
+competitor exclusion survives the lift.
+
+Earlier bridge inputs
+M9.4 (stage 1), M9.1 (stage 1)
+
+Hypotheses for this derivation
+Take a matched periodic 3D seed and n≥3. Give the transverse unit torus its Haar volume V and the
+product its native pressure-form operators.
+
+B-Tier argument to reproduce and check
+Lift u to (u(t,x),0), f to (f(t,x),0), and p to p(t,x) on T³×Tⁿ⁻³. All derivatives in the extra
+coordinates vanish. The first three component equations are the seed equations and every other
+equation is 0=0. Fubini multiplies kinetic energy and dissipation by V. Unbounded-speed witnesses
+persist at any fixed transverse point. A global n-dimensional competitor must agree with the lift on
+each preterminal compact time slab if the appropriate classical uniqueness estimate holds there,
+contradicting smoothness at the compact blowup core.
+
+Source declaration anchors
+  periodic_corollary
+    LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean  (line 155)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L155
+  CofinalVelocityBlowup
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean  (line 70)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean#L70
+
+Remaining native work
+Implement the product-domain operators and finite-volume integrals. Establish uniqueness for the
+chosen n-dimensional competitor class or restrict the exclusion to competitors for which equality with
+the lift has been proved.
+
+Scope boundary
+Batch 69 records 601 NavierStokesAndEuler files on the optional upstream foundation, Lean 4.34.0-rc2
+with Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0. Supply a source-level adapter compatible with
+the consumer foundation before using these declarations in a consumer binary.
+
+Native mathematical acceptance
+Constant transverse extension on T^n with unchanged source singularity/nonextendibility criterion,
+exact PDE, trace and force support. Competitor exclusion only after the appropriate n-D uniqueness
+adapter.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_2/M9.5/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M9.5

@@ -1,0 +1,51 @@
+M11.3   |   PC_GGH_STRUCTURAL_UNIT_GATE
+Stage 6   |   Optional
+
+Assignment
+Compare the normalized unit conditions on their own domains and record exactly which graph or physical
+correspondence would need a further proof.
+
+Earlier bridge inputs
+M11.1 (stage 1), M10.4 (stage 5)
+
+Hypotheses for this derivation
+Fix separately the positive FK finite-volume sums of M11.1 and either the realized forced mass of
+M10.4 or the positive-radius closed budget of M10.6.
+
+B-Tier argument to reproduce and check
+Normalize the FK ratio as g_FK=(R+1)C_R/Z_R, so its root gives g_FK=1. On a divergent forced-action
+tail M10.4 gives g_tail=Tr Π=1. In the finite forced budget M10.6 gives g_budget=D/r²≤1 with equality
+allowed. The two equality certificates can each be mapped to the scalar value 1, while the full
+closed-budget condition maps to [0,1].
+
+Source declaration anchors
+  finiteRoot_exists
+    LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean  (line 105)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Identification.lean#L105
+  heatBudget_unit_iff
+    Spine/M02/HeatBudgetAdmission.lean  (line 16)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M02/HeatBudgetAdmission.lean#L16
+
+Remaining native work
+Prove each source normalization and package these as separate predicates. The comparison supplies no
+map between the FK and NSE parameter spaces, and no implication from an FK root to a singular or
+regular trajectory.
+
+Scope boundary
+This optional FK comparison has its own normalization and assumptions. Its status cannot delay a
+required GGH result or certify PDE coverage.
+
+Native mathematical acceptance
+Structural comparison of unit-balance architecture only, keeping observables and thresholds distinct;
+optional package not a dependency of core.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_6/M11.3/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M11.3

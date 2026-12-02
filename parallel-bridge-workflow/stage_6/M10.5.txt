@@ -1,0 +1,49 @@
+M10.5   |   FORCED_FDSN_TERMINAL_HERGLOTZ_INVARIANCE
+Stage 6   |   Required
+
+Assignment
+Use exact tail agreement to identify the terminal measures and resolvents for permitted restart times.
+
+Earlier bridge inputs
+M9.7 (stage 2), M10.4 (stage 5)
+
+Hypotheses for this derivation
+A seed and its prefix perturbation have identical velocity and force on [s,T), where 0≤s<T<∞. Use the
+same ν, native operator J, clock origin s and complexification of H.
+
+B-Tier argument to reproduce and check
+Equality on the tail gives equal λ,ρ,q and P, hence equal Π_s and all its moments. For Im ζ>0 the
+imaginary part of (t−ζ)⁻¹ is (Im ζ)/|t−ζ|²>0, giving a positive-semidefinite imaginary part after
+integration. If ∫ₛᵀρ=∞ then Tr Π_s((b,T))=q(b)>0 for every s<b<T. Thus the scalar trace measure has
+support supremum T and (∫tᵐ dTr Π_s)^(1/m)→T, by sandwiching between b·q(b)^(1/m) and T.
+
+Source declaration anchors
+  localizedPairVelocity_eq_seed_off_support
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedPair.lean  (line 101)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedPair.lean#L101
+  localizedPairForceCorrection_tsupport_subset
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedResidual.lean  (line 54)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/LocalizedResidual.lean#L54
+  resolvent_im_nonpos
+    LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean  (line 88)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean#L88
+
+Remaining native work
+The periodic localized pair supplies exact tail equality. The scalar HVR resolvent uses a different
+kernel with nonpositive imaginary part. Construct the time-domain operator integral directly and
+specialize the moment result to the common terminal measure.
+
+Native mathematical acceptance
+Equality of Π_s, resolvent and moments on matched restarts; for Im ζ>0 scalar quadratic-form Herglotz
+positivity of (t−ζ)⁻¹. Infinite action gives support supremum T* and moment-root limit T*.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_6/M10.5/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M10.5

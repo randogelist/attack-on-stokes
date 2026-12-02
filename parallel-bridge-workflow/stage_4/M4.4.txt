@@ -1,0 +1,53 @@
+M4.4   |   GGH_NATIVE_HORIZON_ADAPTER
+Stage 4   |   Required
+
+Assignment
+Construct restriction maps between the physical horizon spaces and identify the same trajectory on
+overlaps.
+
+Earlier bridge inputs
+M4.3 (stage 3)
+
+Hypotheses for this derivation
+For a fixed datum a, take a cofinal family of finite horizons with native trajectories, restriction
+preserving the equation and trace, and uniqueness on common intervals. The imported physical gluing
+sources concern smooth periodic 3D data with normalized pressure.
+
+B-Tier argument to reproduce and check
+Choose T_j increasing to infinity. For each t choose j with t<T_j and set U(t)=u_j(t). Restriction
+uniqueness at min(T_i,T_j) makes this independent of j and identifies U on every compact subinterval,
+so the equation, trace and local regularity pass to U. The periodic 3D alternative fixes one original
+Leray–Hopf path v and a maximal smooth front with τ_Q(a)<T_max. Choose τ_Q(a)<δ<η<T_max. Equality of
+both normalized classical pairs on their overlap gives a single smooth splice at η with the original
+trace.
+
+Source declaration anchors
+  initial_front_restrict
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean  (line 29)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean#L29
+  initial_classical_front_unique
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean  (line 135)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean#L135
+  maximal_front_tail_gluing_of_leray_hopf
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean  (line 66)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean#L66
+
+Remaining native work
+Construct compatible restriction and native uniqueness in each dimension and domain. Globalization
+uses a cofinal family for that datum, or a separately established strict cutoff overlap for the 3D
+alternative.
+
+Native mathematical acceptance
+A compatible restriction family, and a single global trajectory when the family is cofinal; for the
+QFB alternative prove exact overlap and global gluing at that same datum.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_4/M4.4/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M4.4

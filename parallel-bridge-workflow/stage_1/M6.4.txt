@@ -1,0 +1,55 @@
+M6.4   |   GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE
+Stage 1   |   Required
+
+Assignment
+For an explicitly open radial preimage, enumerate its interval components with rational anchors.
+Include infinite endpoints and repeated endpoints.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Let D be the open exact admitted set in the stated data topology. Fix a smooth unit direction θ and
+define Oθ={t∈ℝ : exp(t)θ∈D}. Radial composition is continuous.
+
+B-Tier argument to reproduce and check
+Oθ is open. Each connected component is an open interval, allowing infinite ends. Enumerate the
+rationals once and attach to each component the least index of a rational in it. Disjointness makes
+this assignment injective, including the two possible unbounded intervals. Taking the two finite
+endpoints of each interval gives a countable radial endpoint set. Isolated holes may be endpoints of
+two intervals and need only be counted once.
+
+Source declaration anchors
+  isPreconnected_connectedComponentIn
+    Mathlib/Topology/Connected/Basic.lean  (line 538)
+    https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Connected/Basic.lean#L538
+  Set.PairwiseDisjoint.countable_of_Ioo
+    Mathlib/Topology/Order/Basic.lean  (line 631)
+    https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Order/Basic.lean#L631
+  GGHGraphRegular
+    Spine/M07/RegularRepresentation.lean  (line 50)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L50
+
+Remaining native work
+Instantiate native openness and the interval-component description. The finite-interval countability
+lemma supports the bounded case. Rational indexing handles unbounded endpoints uniformly.
+
+Scope boundary
+The abstract radial sequence M6.4 → M6.5 → M6.6 can run under stated openness. Its native application
+needs openness of the actual admission domain. The measure conclusion only concerns accessible
+endpoints.
+
+Native mathematical acceptance
+Open radial preimage A_θ has at most countably many interval components; their finite endpoints form a
+countable set, hence Lebesgue-null in ℝ.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/M6.4/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M6.4

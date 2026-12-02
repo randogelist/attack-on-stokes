@@ -1,0 +1,57 @@
+M3.1   |   GGH_EXACT_GRAPH_REGULARITY
+Stage 4   |   Required
+
+Assignment
+Turn a graph hit with its given trace into an ordinary NSE solution. Construct the pressure and
+justify uniqueness, smooth-data readout and positive-time smoothing.
+
+Earlier bridge inputs
+M4.2 (stage 2), M4.3 (stage 3), M4.5 (stage 2)
+
+Hypotheses for this derivation
+M4.1 identifies Stokes coordinates S_Tu=(tr u,u_t+νAu). M4.2 gives the native signed Duhamel product
+and invertible L_z on the graph. Use actual translation-equivariant operators and native interval
+restriction. D≥2, s=d/2−1.
+
+B-Tier argument to reproduce and check
+Soundness gives F(u)=Ea. Applying S_T gives tr u=a and u_t+νAu+P div(u⊗u)=0. Recover pressure from the
+spatial multiplier −ξᵢξⱼ/|ξ|² on uᵢuⱼ, with zero mode fixed. The critical product gives p∈L²Hˢ. If v
+is a second graph hit then 0=F(u)−F(v)=L_{(u+v)/2}(u−v), proving uniqueness in that class. For spatial
+shifts τ_h, τ_hu is the same local inverse branch applied to Eτ_h a. Differentiating for smooth a
+gives all spatial derivatives and then time derivatives by the PDE. For rough a, iterate this argument
+from positive good Hˢ⁺¹ time slices for smoothing away from zero.
+
+Source declaration anchors
+  GGH_REGULAR_REPRESENTATION_SOUND
+    Spine/M07/RegularRepresentation.lean  (line 73)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L73
+  criticalDuhamelGraph_add
+    Spine/M01/CriticalStokes.lean  (line 84)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M01/CriticalStokes.lean#L84
+  LocalSobolevFlow.physical_equation
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean  (line 250)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean#L250
+
+Remaining native work
+Prove the actual Stokes/trace identification, critical product, translation inverse, positive-time
+restriction and compatible pressure gauge on each domain. The imported physical equation is scoped to
+its supplied periodic LocalSobolevFlow.
+
+Scope boundary
+Dependency boundary: consume the graph estimates from M4.3 only. Derive the projected PDE, pressure,
+trace and smoothness here; do not assume the identification this bridge is assigned to prove.
+
+Native mathematical acceptance
+Actual ordinary NSE trajectory at the same initial trace, with native projected equation, compatible
+pressure and the declared strong/classical regularity through T.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_4/M3.1/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M3.1

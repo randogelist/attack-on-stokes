@@ -1,0 +1,58 @@
+DU03   |   GGH_GLOBAL_BRANCH_ASSEMBLY
+Stage 6   |   Required
+
+Assignment
+Assemble the fixed-horizon result using a family of compatible same-datum solutions or a separately
+justified matching tail.
+
+Earlier bridge inputs
+M3.2 (stage 5)
+
+Hypotheses for this derivation
+For the all-horizon route take exact finite-horizon solutions of the same ordinary equation and datum
+on a cofinal family, with restriction and native uniqueness on overlaps. The displayed source anchors
+implement periodic-classical interfaces. A QFB shortcut additionally requires an independently
+supplied tail and compatible prefix at the fixed target horizon.
+
+B-Tier argument to reproduce and check
+Select an increasing sequence of available horizons T_n→∞ and set u(t)=u_n(t) for any T_n>t.
+Restriction plus uniqueness shows independence of n and recovers each local representative on every
+shorter interval. Every compact time interval is inside a longer member, so local strong regularity,
+the equation and initial trace pass to the assembled global trajectory. Alternatively, in the scoped
+periodic QFB interface take a prefix that strictly crosses the target cutoff, identify prefix and tail
+on a common overlap via the same Leray–Hopf path, then glue there.
+
+Source declaration anchors
+  initial_front_restrict
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean  (line 29)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean#L29
+  initial_classical_front_unique
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean  (line 135)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean#L135
+  maximal_front_tail_gluing_of_leray_hopf
+    LeanCutout/MethbokeFull/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean  (line 66)
+    https://github.com/randogelist/Methboke/blob/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean#L66
+
+Remaining native work
+Construct the restriction and uniqueness identifications for each all-domain native trajectory class,
+including pressure normalization where needed. For the QFB alternative discharge the same-solution and
+strict crossover hypotheses at the fixed datum. A moving cutoff along a ray gives no substitute.
+
+Scope boundary
+This is shared terminal-branch support. M7 and M8 are alternative outcomes of the same exact-data
+coverage problem. An implication conditional on an endpoint or a majorant supplies neither an actual
+missing datum nor universal coverage.
+
+Native mathematical acceptance
+Global exact-datum regularity by compatible horizon gluing or the exact matched tail alternative.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_6/DU03/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge DU03

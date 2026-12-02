@@ -1,0 +1,52 @@
+EH04   |   GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION
+Stage 11   |   Required
+
+Assignment
+Integrate the oriented flux with the fixed Osgood primitive at a hypothesized actual accessible
+endpoint.
+
+Earlier bridge inputs
+EH02 (stage 10), EH03 (stage 5)
+
+Hypotheses for this derivation
+At an actual finite accessible endpoint, EH03 and bounded-layer closure give q=q_W→0. Orient τ toward
+the endpoint. Use q locally absolutely continuous and positive, and the prescribed tower weight φ with
+a positive charge c_j on each band [1/b_(j+1),1/b_j], ∑c_j=∞.
+
+B-Tier argument to reproduce and check
+Write x=log(1/q) and ℓ_j=log(b_(j+1)/b_j). The Osgood primitive is explicitly Θ(q)=∑_j c_j
+clamp((x−log b_j)/ℓ_j,0,1). Only finitely many terms matter on each compact subinterval of the
+admitted path. The a.e. chain rule on these clipped terms gives (Θ∘q)′=−q′/φ(q), since q′=0 a.e. on
+each junction level. Thus the proper integral of −⟨ψ,[W,K]ψ⟩/φ(q) equals Θ(q(b))−Θ(q(start)). It tends
+to +∞ toward the endpoint, as does the integral of the positive part. Reverse the generator sign on a
+left endpoint.
+
+Source declaration anchors
+  terminal_le_of_rate_le
+    LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean  (line 17)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/SlabDescent.lean#L17
+
+Remaining native work
+Transfer interval comparison from the imported smooth scalar slab setting to the absolutely continuous
+clipped primitive and limits of proper integrals. This necessity theorem takes endpoint existence as a
+hypothesis.
+
+Scope boundary
+This is shared terminal-branch support. M7 and M8 are alternative outcomes of the same exact-data
+coverage problem. An implication conditional on an endpoint or a majorant supplies neither an actual
+missing datum nor universal coverage.
+
+Native mathematical acceptance
+Oriented signed renormalized flux tends to +∞ toward endpoint. For left endpoints reverse orientation;
+use limits of proper integrals, not formal subtraction at infinity.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_11/EH04/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge EH04

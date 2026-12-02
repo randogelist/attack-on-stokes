@@ -1,0 +1,33 @@
+STAGE 1   |   6 bridge jobs
+
+Work order
+The six jobs have no registered bridge prerequisites. Stokes geometry, the smooth Lie algebra,
+abstract radial topology, residual algebra, external seed typing and the optional FK model admit
+independent preparation.
+
+Jobs and required prior handoffs
+  M4.1   GGH_NATIVE_STOKES_HILBERT
+    Inputs: Independent entrypoint
+  M5.1   GGH_SMOOTH_SOLENOIDAL_FRECHET_LIE
+    Inputs: Independent entrypoint
+  M6.4   GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE
+    Inputs: Independent entrypoint
+  M9.1   FDSN_FORCED_GRAPH_IDENTITY
+    Inputs: Independent entrypoint
+  M9.4   FDSN_PINNED_R3_T3_SINGULAR_SEEDS
+    Inputs: Independent entrypoint
+  M11.1   PC_FINITE_FK_UNIT_ROOT   [optional]
+    Inputs: Independent entrypoint
+
+Using earlier work
+Use the named earlier job handoffs for the native interfaces they actually establish. If an input
+still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
+preparation and does not upgrade evidence.
+
+Prepare the stage packets from the repository root
+  python parallel-bridge-workflow/run.py --stage 1 --jobs 16
+
+Stage handoff
+Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_1/<ID>/. Return each
+mathematical result, remaining obligation and evidence scope separately.
+

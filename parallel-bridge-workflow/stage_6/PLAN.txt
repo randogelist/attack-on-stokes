@@ -1,0 +1,28 @@
+STAGE 6   |   4 bridge jobs
+
+Work order
+Quotient surjectivity, compatible-horizon branch assembly, terminal-tail invariance and the optional
+unit-gate comparison have no job-to-job dependency in this stage.
+
+Jobs and required prior handoffs
+  M1.2   GGH_QUOTIENT_RETRACTION_SURJECTION
+    Inputs: M1.1 (stage 5)
+  DU03   GGH_GLOBAL_BRANCH_ASSEMBLY
+    Inputs: M3.2 (stage 5)
+  M10.5   FORCED_FDSN_TERMINAL_HERGLOTZ_INVARIANCE
+    Inputs: M9.7 (stage 2), M10.4 (stage 5)
+  M11.3   PC_GGH_STRUCTURAL_UNIT_GATE   [optional]
+    Inputs: M11.1 (stage 1), M10.4 (stage 5)
+
+Using earlier work
+Use the named earlier job handoffs for the native interfaces they actually establish. If an input
+still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
+preparation and does not upgrade evidence.
+
+Prepare the stage packets from the repository root
+  python parallel-bridge-workflow/run.py --stage 6 --jobs 16
+
+Stage handoff
+Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_6/<ID>/. Return each
+mathematical result, remaining obligation and evidence scope separately.
+

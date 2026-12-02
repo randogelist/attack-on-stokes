@@ -1,0 +1,22 @@
+STAGE 11   |   1 bridge job
+
+Work order
+One job combines the expectation identity with the earlier native escape comparison to infer a
+necessary oriented-flux condition at an endpoint.
+
+Jobs and required prior handoffs
+  EH04   GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION
+    Inputs: EH02 (stage 10), EH03 (stage 5)
+
+Using earlier work
+Use the named earlier job handoffs for the native interfaces they actually establish. If an input
+still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
+preparation and does not upgrade evidence.
+
+Prepare the stage packets from the repository root
+  python parallel-bridge-workflow/run.py --stage 11 --jobs 16
+
+Stage handoff
+Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_11/<ID>/. Return each
+mathematical result, remaining obligation and evidence scope separately.
+

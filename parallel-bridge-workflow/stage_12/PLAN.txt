@@ -1,0 +1,23 @@
+STAGE 12   |   1 bridge job
+
+Work order
+One job combines the flux and radial-equivalence arguments. The output is a conditional branch
+criterion, leaving the universal majorant or an actual obstructive witness to be supplied
+independently.
+
+Jobs and required prior handoffs
+  EH05   GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE
+    Inputs: EH04 (stage 11), DU02 (stage 10)
+
+Using earlier work
+Use the named earlier job handoffs for the native interfaces they actually establish. If an input
+still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
+preparation and does not upgrade evidence.
+
+Prepare the stage packets from the repository root
+  python parallel-bridge-workflow/run.py --stage 12 --jobs 16
+
+Stage handoff
+Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_12/<ID>/. Return each
+mathematical result, remaining obligation and evidence scope separately.
+

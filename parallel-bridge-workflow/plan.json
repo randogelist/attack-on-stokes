@@ -1,0 +1,115 @@
+{
+  "source_register": "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
+  "source_snapshot": "000e526e8161fc1d29127b5dddf715ad8ab3bb72",
+  "evidence_scope": "LOCAL_STATIC_PREPARATION",
+  "stages": [
+    {
+      "stage": 1,
+      "jobs": [
+        "M4.1",
+        "M5.1",
+        "M6.4",
+        "M9.1",
+        "M9.4",
+        "M11.1"
+      ]
+    },
+    {
+      "stage": 2,
+      "jobs": [
+        "M4.2",
+        "M4.5",
+        "M6.5",
+        "M9.2",
+        "M9.3",
+        "M9.5",
+        "M9.6",
+        "M9.7",
+        "M9.8",
+        "M11.2"
+      ]
+    },
+    {
+      "stage": 3,
+      "jobs": [
+        "M4.3",
+        "M6.1",
+        "M6.6",
+        "M10.1",
+        "CH01"
+      ]
+    },
+    {
+      "stage": 4,
+      "jobs": [
+        "M4.4",
+        "M3.1",
+        "M6.7",
+        "DU01",
+        "M10.2",
+        "M10.3",
+        "M10.6"
+      ]
+    },
+    {
+      "stage": 5,
+      "jobs": [
+        "M3.2",
+        "M1.1",
+        "M6.3",
+        "EH03",
+        "M10.4"
+      ]
+    },
+    {
+      "stage": 6,
+      "jobs": [
+        "M1.2",
+        "DU03",
+        "M10.5",
+        "M11.3"
+      ]
+    },
+    {
+      "stage": 7,
+      "jobs": [
+        "M2.1"
+      ]
+    },
+    {
+      "stage": 8,
+      "jobs": [
+        "M2.2",
+        "M5.2"
+      ]
+    },
+    {
+      "stage": 9,
+      "jobs": [
+        "M2.3",
+        "M5.3",
+        "M6.2",
+        "EH01"
+      ]
+    },
+    {
+      "stage": 10,
+      "jobs": [
+        "DU02",
+        "EH02"
+      ]
+    },
+    {
+      "stage": 11,
+      "jobs": [
+        "EH04"
+      ]
+    },
+    {
+      "stage": 12,
+      "jobs": [
+        "EH05"
+      ]
+    }
+  ]
+}

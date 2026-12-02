@@ -1,0 +1,50 @@
+M10.3   |   FORCED_UNIT_COMPENSATION_IDENTITY
+Stage 4   |   Required
+
+Assignment
+Derive the scalar integrating-factor unit identity and transport it to the calibrated
+weighted-velocity identity.
+
+Earlier bridge inputs
+M10.1 (stage 3)
+
+Hypotheses for this derivation
+ρ=λ₊ is locally integrable on [s,T), σ=(−λ)₊. The weighted velocity identity uses the exact M10.1
+balance and absolutely continuous scalar energy.
+
+B-Tier argument to reproduce and check
+A(t)=∫ₛᵗρ is absolutely continuous on compact subintervals. Thus q=exp(−A) satisfies q(s)=1 and q′=−ρq
+a.e., giving q(t)+∫ₛᵗqρ=1. For v=q^(1/4)u differentiate ‖v‖²_H=q^(1/2)Y. The product rule replaces λ−ρ
+by −σ, giving (‖v‖²_H)′+ν‖v‖²_V+(σ/2)‖v‖²_H=2q^(1/4) Re⟨f,v⟩.
+
+Source declaration anchors
+  criticalTracePrimitive_ae_hasDerivAt
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean  (line 68)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean#L68
+  scalarDecay_of_deriv_le
+    Spine/M06/ScalarDecay.lean  (line 17)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M06/ScalarDecay.lean#L17
+
+Remaining native work
+The primitive lemma treats individual Sobolev Fourier coordinates and the comparison lemma a constant
+scalar rate. Instantiate the a.e. chain and product rules for the measurable native rate, including
+possible zeros of u.
+
+Scope boundary
+The scalar ODE identity can be derived under its explicit hypotheses before the complete M10.1 native
+force adapter is available.
+
+Native mathematical acceptance
+q_s(s)=1, q'=-ρq a.e., q+∫qρ=1. For v=q^(1/4)u the declared weighted identity with
+ν||v||²_V+(σ/2)||v||²_H and forcing term 2q^(1/4)Re⟨f,v⟩.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_4/M10.3/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M10.3

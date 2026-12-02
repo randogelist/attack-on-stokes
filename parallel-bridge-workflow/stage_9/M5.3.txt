@@ -1,0 +1,46 @@
+M5.3   |   GGH_TRANSPORTED_TANGENT_LIE_METRIC
+Stage 9   |   Required
+
+Assignment
+Transport the smooth bracket to one tangent fibre and identify its positive weak Hilbert metric.
+
+Earlier bridge inputs
+M5.1 (stage 1), M5.2 (stage 8)
+
+Hypotheses for this derivation
+M5.1 gives the continuous smooth-core bracket. M5.2 gives Jₐ:S→gₐ with inverse trace and a bounded
+critical extension, in the calibrated graph inner product.
+
+B-Tier argument to reproduce and check
+For x,y∈gₐ set [x,y]ₐ=Jₐ[tr x,tr y]. Then adₐ(Jₐh)=Jₐ ad(h) tr, so conjugation transfers Jacobi and
+the adjoint representation identity, and continuity follows in the smooth fibre topology. For the
+metric set gₐ(h,k)=⟨Jₐh,Jₐk⟩_X. The heat/zero-trace norm split gives gₐ(h,h)=‖h‖²+‖Jₐh−Eh‖²≥‖h‖², and
+boundedness of Jₐ supplies the upper bound. Thus the metric is positive definite and induces the
+critical Hilbert norm up to equivalence while remaining weak on the smooth Fréchet core.
+
+Source declaration anchors
+  criticalHeat_normSq_split
+    Spine/M01/CriticalStokes.lean  (line 54)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M01/CriticalStokes.lean#L54
+  GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS
+    Spine/M07/RegularRepresentation.lean  (line 866)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L866
+
+Remaining native work
+Realize the native tangent chart, its trace inverse and the smooth bracket. Continuity of the
+transported bracket is claimed only in the smooth tangent topology.
+
+Native mathematical acceptance
+Transport the bracket and Lie adjoint representation via J_a; pull back graph inner product to a
+continuous positive-definite weak Hilbert metric on the smooth tangent fibre.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_9/M5.3/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M5.3
