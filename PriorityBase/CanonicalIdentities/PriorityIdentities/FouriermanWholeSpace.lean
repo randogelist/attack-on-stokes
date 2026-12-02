@@ -300,8 +300,9 @@ theorem wholeSpaceThree_serrin_of_fourier_budget
 
 /-- The operator norm is bounded by the square sum of the coordinate
 derivatives in an orthonormal frame. -/
-theorem wholeSpaceThree_opNorm_sq_le_columns
-    (b : OrthonormalBasis (Fin 3) ℝ Space) (D : Space →L[ℝ] Space) :
+theorem wholeSpaceThree_opNorm_sq_le_columns {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (b : OrthonormalBasis (Fin 3) ℝ Space) (D : Space →L[ℝ] F) :
     ‖D‖ ^ 2 ≤ ∑ j : Fin 3, ‖D (b j)‖ ^ 2 := by
   let S : ℝ := ∑ j : Fin 3, ‖D (b j)‖ ^ 2
   have hS : 0 ≤ S := Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -337,8 +338,9 @@ private theorem eLpNorm_two_sq_eq_lintegral_norm_sq {F : Type*}
 
 /-- Integrating the orthonormal-column inequality bounds the square of the
 classical derivative L² norm by the sum of column L² norms squared. -/
-theorem wholeSpaceThree_fderiv_L2_sq_le_columns
-    (b : OrthonormalBasis (Fin 3) ℝ Space) (v : Space → Space) (hv : ContDiff ℝ 1 v) :
+theorem wholeSpaceThree_fderiv_L2_sq_le_columns {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (b : OrthonormalBasis (Fin 3) ℝ Space) (v : Space → F) (hv : ContDiff ℝ 1 v) :
     eLpNorm (fderiv ℝ v) 2 volume ^ 2 ≤
       ∑ j : Fin 3, eLpNorm (fun x => fderiv ℝ v x (b j)) 2 volume ^ 2 := by
   have hc : Continuous (fderiv ℝ v) := hv.continuous_fderiv (by norm_num)
@@ -811,3 +813,37 @@ theorem wholeSpaceThree_derivative_L3 :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_derivative_L3
+
+namespace Mejor.Fourierman
+open MeasureTheory MethbokeAddon.QuasiFeffermanA
+open scoped ENNReal BigOperators
+
+/-- The L² Hessian operator norm is controlled by the sum of L² norms of
+its coordinate entries. This isolates the mixed-derivative identity
+needed to replace the sum by the Laplacian norm. -/
+theorem wholeSpaceThree_hessian_L2_sq_le_entries
+    (b : OrthonormalBasis (Fin 3) ℝ Space) (v : Space → Space)
+    (hv : ContDiff ℝ 1 (fderiv ℝ v)) :
+    eLpNorm (fderiv ℝ (fderiv ℝ v)) 2 volume ^ 2 ≤
+      ∑ i : Fin 3, ∑ j : Fin 3,
+        eLpNorm (fun x => fderiv ℝ (fderiv ℝ v) x (b i) (b j)) 2 volume ^ 2 := by
+  let H := fderiv ℝ (fderiv ℝ v)
+  have hc : Continuous H := hv.continuous_fderiv (by norm_num)
+  refine (wholeSpaceThree_fderiv_L2_sq_le_columns b (fderiv ℝ v) hv).trans ?_
+  apply Finset.sum_le_sum
+  intro i _
+  simp_rw [eLpNorm_two_sq_eq_lintegral_norm_sq]
+  rw [← lintegral_finsetSum]
+  · apply lintegral_mono
+    intro x
+    change ENNReal.ofReal (‖H x (b i)‖ ^ 2) ≤
+      ∑ j : Fin 3, ENNReal.ofReal (‖H x (b i) (b j)‖ ^ 2)
+    rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ => sq_nonneg _)]
+    exact ENNReal.ofReal_le_ofReal (wholeSpaceThree_opNorm_sq_le_columns b (H x (b i)))
+  · intro j _
+    exact (ENNReal.continuous_ofReal.comp
+      ((((hc.clm_apply continuous_const).clm_apply continuous_const).norm).pow 2)).measurable
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_hessian_L2_sq_le_entries
