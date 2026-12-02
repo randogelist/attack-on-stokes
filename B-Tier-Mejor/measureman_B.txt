@@ -763,9 +763,58 @@ MeasuremanPackets, MeasuremanEuclideanData and MeasuremanEuclideanPackets.
 The joint solution, open-set inclusion and robust packet family checked
 with propext, Classical.choice and Quot.sound.
 
-These are deterministic results. Construction of a fixed Gaussian law
-with the required finite variance changes and verification of the
-historical T³ law against original evidence are still open.
+For any prescribed countable list of real divergence-free Schwartz
+directions, MeasuremanGaussianSeries constructs strictly positive weights
+and a measurable synthesis map from countably many independent standard
+real normals. Partial sums converge in the solenoidal Schwartz topology
+on a single measurable set of full product measure. The weights and law
+are fixed before choosing viscosity or the size threshold. Every continuous
+real linear observable has mean zero and variance equal to the sum of its
+squared weighted coefficients. A bounded positive coordinate rescaling
+preserves Gaussianity. The projected variance is positive whenever the
+observable sees at least one of the directions.
+
+MeasuremanGaussianChanges proves mutual absolute continuity of the actual
+synthesized laws under every finite positive coordinate rescaling. The
+proof checks the single-coordinate replacement on finite cylinders of
+the countable product, iterates it over the changed coordinates, and
+pushes both measures through the same measurable synthesis map. Native
+Lean 4.33.0 checked exists_solenoidal_gaussian_law,
+gaussian_rescaled_synthesis_law and finite_rescaled_synthesis_equivalent
+with propext, Classical.choice and Quot.sound.
+
+The same finite variance changes can approximate the law supported on
+any single retained direction. Keep that coordinate at fixed scale and
+multiply the other first n standard deviations by 1/(n+1). The reference
+series converges, its unchanged tail tends to zero, and the shrunken
+prefix tends to zero after removing the selected coordinate. Almost sure
+convergence and the open-set inequality for weak convergence give a
+finite change attaining any strict lower bound on the one-coordinate
+probability of an open event. This also proves full support of the
+reference whenever the list of directions is dense.
+
+MeasuremanSchwartzTopology proves second countability by realizing every
+Schwartz seminorm distance as a uniform distance between the corresponding
+weighted derivatives on the one-point compactification. These countably
+many continuous-function coordinates induce the Schwartz topology. Its
+solenoidal subspace therefore has a countable dense sequence. Interleaving
+that sequence with the packets fixes a centered full-support Euclidean
+reference for every d ≥ 2. Every nonzero continuous linear observable
+has strictly positive variance, both before and after the changes.
+
+MeasuremanEuclideanProbability proves exists_euclidean_gaussian_family.
+For each positive viscosity there is a family, indexed by real R, of finite
+strictly positive diagonal variance changes equivalent to that reference.
+The probabilities of the open interiors of the joint regularity and size
+events tend to one as R tends to infinity. By monotonicity the outer
+probabilities of the entire events also tend to one. Measurability of the
+entire joint event remains to be verified for the Euclidean bridge.
+Native Lean 4.33.0 rechecked the eight preceding Measureman modules
+together with MeasuremanGaussianSeries, MeasuremanGaussianChanges,
+MeasuremanSchwartzTopology and MeasuremanEuclideanProbability in one
+fresh build. The final Euclidean family theorem uses propext,
+Classical.choice and Quot.sound.
+The original T³ Gaussian and permitted variance choices also remain open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources
