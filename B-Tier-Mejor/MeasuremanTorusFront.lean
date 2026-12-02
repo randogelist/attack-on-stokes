@@ -155,9 +155,60 @@ theorem finiteFront_physical_inverseNorm_energy {ν T finish : ℝ} {a : Field}
   simpa only [hvel finish ⟨hfinish, le_rfl⟩, hvel 0 ⟨le_rfl, hfinish⟩, H.initial, hD, hB]
     using hfinal
 
+/-- A compact preterminal interval admits a summable envelope for the weighted
+physical Fourier amplitudes and a continuous total mass. -/
+theorem finiteFront_weightedAmplitude {ν T finish : ℝ} {a : Field} {u : Velocity} {p : Pressure}
+    (H : InitialClassicalFront ν T a u p) (hinside : finish < T)
+    (w : Frequency → ℝ) (hw₀ : ∀ k, 0 ≤ w k) (hw : ∀ k, w k ≤ torusSobolevWeight k) :
+    let mass (t : ℝ) (k : Frequency) :=
+      w k * ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖
+    (∀ t ∈ Icc 0 finish, Summable (mass t)) ∧ ContinuousOn (fun t => ∑' k, mass t k) (Icc 0 finish) := by
+  dsimp only
+  have hdecay := initial_smoothDatumDecayConstant_continuousOn_Icc 3 u T H.velocity_smooth finish hinside
+  obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn hdecay
+  let envelope (k : Frequency) : ℝ := (3 * max B 0) * (torusSobolevWeight k)⁻¹ ^ 4
+  have hsum : Summable envelope := summable_torusSobolevWeight_inv_four.mul_left _
+  have hbound (k : Frequency) (t : ℝ) (ht : t ∈ Icc 0 finish) :
+      ‖w k * ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖‖ ≤ envelope k := by
+    let W := torusSobolevWeight k
+    let M := max B 0 / W ^ 5
+    have hW : 0 < W := torusSobolevWeight_pos k
+    have hM : 0 ≤ M := by dsimp [M]; positivity
+    have htT : t ∈ Ico 0 T := ⟨ht.1, ht.2.trans_lt hinside⟩
+    have hm (i : Fin 3) : ‖datumFourierCoeff (u t) k i‖ ≤ M := by
+      apply (le_div_iff₀ (pow_pos hW 5)).2
+      rw [mul_comm]
+      exact (smooth_datum_sobolev_decay 3 (u t)
+        (initial_front_smooth_slices ν T a u p H t htT).smooth (H.velocity_periodic t htT) k i).trans
+        ((le_abs_self _).trans ((hB t ht).trans (le_max_left _ _)))
+    have hv : ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖ ≤ 3 * M := by
+      apply le_of_pow_le_pow_left₀ two_ne_zero (by positivity)
+      rw [EuclideanSpace.norm_sq_eq]
+      calc
+        _ ≤ ∑ _i : Fin 3, M ^ 2 :=
+          Finset.sum_le_sum (fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hm i) 2)
+        _ ≤ _ := by simp; nlinarith [sq_nonneg M]
+    rw [Real.norm_of_nonneg (mul_nonneg (hw₀ k) (norm_nonneg _))]
+    calc
+      _ ≤ W * (3 * M) := mul_le_mul (hw k) hv (norm_nonneg _) hW.le
+      _ = envelope k := by
+        change W * (3 * (max B 0 / W ^ 5)) = (3 * max B 0) * W⁻¹ ^ 4
+        field_simp
+  refine ⟨fun t ht => hsum.of_nonneg_of_le (fun k => mul_nonneg (hw₀ k) (norm_nonneg _))
+    (fun k => (Real.le_norm_self _).trans (hbound k t ht)), ?_⟩
+  apply continuousOn_tsum ?_ hsum hbound
+  intro k
+  apply ContinuousOn.const_mul _ _
+  apply ContinuousOn.norm
+  apply (PiLp.continuous_toLp 2 (fun _ : Fin 3 => ℂ)).comp_continuousOn
+  exact continuousOn_pi.mpr fun i =>
+    MethbokeAddon.EhrenfestObstruction.initial_front_datumFourierCoeff_continuousOn_Icc
+      ν T a u p H k i finish hinside
+
 end Measureman
 
 #print axioms Measureman.finiteFront_projected_hasDerivAt
 #print axioms Measureman.finiteFront_inverseNorm_energy
 #print axioms Measureman.finiteFront_continuous_sobolevPath
 #print axioms Measureman.finiteFront_physical_inverseNorm_energy
+#print axioms Measureman.finiteFront_weightedAmplitude
