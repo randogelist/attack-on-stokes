@@ -1114,3 +1114,57 @@ theorem wholeSpaceThree_convection_integral_bound :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_convection_integral_bound
+
+namespace Mejor.Fourierman
+open MeasureTheory MethbokeAddon.QuasiFeffermanA
+open scoped ENNReal BigOperators
+
+/-- The native enstrophy balance and the physical convection estimate imply
+the cubic differential inequality, with a constant uniform over slices. -/
+theorem wholeSpaceThree_cubic_of_enstrophy_balance (ν : ℝ) (hν : 0 < ν) :
+    ∃ k : ℝ, 0 ≤ k ∧ ∀ (v : Space → Space) (u : PhysicalH1) (d : ℝ),
+      ContDiff ℝ 1 v → ContDiff ℝ 1 (fderiv ℝ v) →
+      v =ᵐ[volume] (physicalH1Velocity u : Space → Space) →
+      (∀ i : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector i)) 2 volume) →
+      (∀ i j : Fin 3, MemLp (fun x =>
+        fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)) 2 volume) →
+      let D := fderiv ℝ v
+      let lap := fun x => ∑ i : Fin 3, fderiv ℝ D x (coordinateVector i) (coordinateVector i)
+      let B := (eLpNorm lap 2 volume).toReal
+      d + 2 * ν * B ^ 2 = 2 * (∫ x, inner ℝ (D x (v x)) (lap x)) →
+      d ≤ k * physicalH1Enstrophy u ^ 3 := by
+  obtain ⟨C, hC, hconv⟩ := wholeSpaceThree_convection_integral_bound
+  refine ⟨2 * (C ^ 4 / ν ^ 3), by positivity, ?_⟩
+  intro v u d hv hD hvu h₁ h₂ D lap B hbal
+  have hv₂ : MemLp v 2 volume := (Lp.memLp (physicalH1Velocity u)).ae_eq hvu.symm
+  let A := (eLpNorm D 2 volume).toReal
+  let Y := physicalH1Enstrophy u
+  have hY : 0 ≤ Y := physicalH1Enstrophy_nonneg u
+  have hnorm := wholeSpaceThree_fderiv_L2_sq_le_enstrophy
+    (EuclideanSpace.basisFun (Fin 3) ℝ) v u hv
+    (fun j => by simpa only [EuclideanSpace.basisFun_apply, coordinateVector] using
+      wholeSpaceThree_native_gradient_of_classical_velocity v u hv hvu h₁ j)
+  have hAY : A ^ 2 ≤ Y := by
+    have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hnorm
+    simpa only [A, D, Y, ENNReal.toReal_pow, ENNReal.toReal_ofReal hY] using h
+  have hN := hconv v hv hD hv₂ h₁ h₂
+  have hYoung := wholeSpaceThree_cubic_viscous_absorption
+    (C := C) (a := Real.sqrt A) (b := Real.sqrt B)
+    (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hC hν
+  have hB : 0 ≤ B := ENNReal.toReal_nonneg
+  have hA : 0 ≤ A := ENNReal.toReal_nonneg
+  have hBpow : Real.sqrt B ^ 4 = B ^ 2 := by
+    rw [show (4 : ℕ) = 2 * 2 by decide, pow_mul, Real.sq_sqrt hB]
+  have hApow : Real.sqrt A ^ 12 = (A ^ 2) ^ 3 := by
+    rw [show (12 : ℕ) = 2 * 6 by decide, pow_mul, Real.sq_sqrt hA]
+    ring
+  rw [hBpow, hApow] at hYoung
+  have hbound := hN.trans (hYoung.trans
+    (add_le_add le_rfl (mul_le_mul_of_nonneg_left
+      (pow_le_pow_left₀ (sq_nonneg A) hAY 3) (by positivity : 0 ≤ C ^ 4 / ν ^ 3))))
+  have hsigned := (le_abs_self (∫ x, inner ℝ (D x (v x)) (lap x))).trans hbound
+  linarith
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_cubic_of_enstrophy_balance
