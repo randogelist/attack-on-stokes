@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 open MeasureTheory FourierTransform
 open scoped FourierTransform ENNReal NNReal Topology BigOperators
@@ -383,6 +384,54 @@ theorem wholeSpaceThree_serrin_of_native_fourier_budget
   rw [eLpNorm_congr_ae ht.2.1]
   exact Lp.eLpNorm_ne_top (physicalH1Velocity (u t))
 
+/-- A classical finite-energy slice with L² coordinate derivatives
+determines a native H¹ state with exactly those weak derivatives. -/
+theorem wholeSpaceThree_exists_nativeH1
+    (v : Space → Space) (hv : ContDiff ℝ 1 v) (hvL2 : MemLp v 2 volume)
+    (hdL2 : ∀ j : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector j)) 2 volume) :
+    ∃ u : PhysicalH1, v =ᵐ[volume] (physicalH1Velocity u : Space → Space) ∧
+      ∀ j : Fin 3, (fun x => fderiv ℝ v x (coordinateVector j)) =ᵐ[volume]
+        (physicalH1Gradient j u : Space → Space) := by
+  let V := hvL2.toLp v
+  let G (j : Fin 3) := (hdL2 j).toLp (fun x => fderiv ℝ v x (coordinateVector j))
+  have hV : (V : Space → Space) =ᵐ[volume] v := hvL2.coeFn_toLp
+  have hG (j : Fin 3) : (G j : Space → Space) =ᵐ[volume]
+      (fun x => fderiv ℝ v x (coordinateVector j)) := (hdL2 j).coeFn_toLp
+  have hweak : SpatialWeakGradient V G := by
+    intro j ψ hψ hcompact
+    let e := coordinateVector j
+    have hcψ : Continuous (fun x => fderiv ℝ ψ x e) :=
+      (hψ.continuous_fderiv (by simp)).clm_apply continuous_const
+    have hcv : Continuous (fun x => fderiv ℝ v x e) :=
+      (hv.continuous_fderiv (by norm_num)).clm_apply continuous_const
+    have hdc : HasCompactSupport (fun x => fderiv ℝ ψ x e) :=
+      hcompact.fderiv_apply ℝ e
+    have hleft : Integrable (fun x => fderiv ℝ ψ x e • v x) volume :=
+      (hcψ.smul hv.continuous).integrable_of_hasCompactSupport hdc.smul_right
+    have hright : Integrable (fun x => ψ x • fderiv ℝ v x e) volume :=
+      (hψ.continuous.smul hcv).integrable_of_hasCompactSupport hcompact.smul_right
+    have hprod : Integrable (fun x => ψ x • v x) volume :=
+      (hψ.continuous.smul hv.continuous).integrable_of_hasCompactSupport hcompact.smul_right
+    have hparts := integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable hleft hright hprod
+      (fun x _ => hψ.differentiable (by simp) x)
+      (fun x _ => hv.differentiable one_ne_zero x)
+    change (∫ x, fderiv ℝ ψ x e • V x) = -(∫ x, ψ x • G j x)
+    calc
+      _ = ∫ x, fderiv ℝ ψ x e • v x := by
+        apply integral_congr_ae
+        filter_upwards [hV] with x hx
+        rw [hx]
+      _ = -(∫ x, ψ x • fderiv ℝ v x e) := by
+        simpa only [neg_neg] using congrArg Neg.neg hparts.symm
+      _ = _ := by
+        congr 1
+        apply integral_congr_ae
+        filter_upwards [hG j] with x hx
+        rw [hx]
+  refine ⟨physicalH1OfWeakGradient V G hweak, hV.symm, ?_⟩
+  intro j
+  exact (hG j).symm
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -399,3 +448,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_fderiv_L2_sq_le_columns
 #print axioms Mejor.Fourierman.wholeSpaceThree_fderiv_L2_sq_le_enstrophy
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_native_fourier_budget
+#print axioms Mejor.Fourierman.wholeSpaceThree_exists_nativeH1
