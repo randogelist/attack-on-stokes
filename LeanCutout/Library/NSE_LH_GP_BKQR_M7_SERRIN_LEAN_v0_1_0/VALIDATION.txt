@@ -1,0 +1,42 @@
+VALIDATION COMPLETED 2026-09-20
+
+Native compiler: Lean 4.33.0, x86_64-unknown-linux-gnu, Release
+Compiler commit: d8b18978322de05a8f3dba51ef03cf5461676c17
+Mathlib commit: db584cd6d46c92f209a44c0f1c829460d327499d (v4.33.0)
+Custom source modules: 11
+Custom declarations checked transitively for axioms: 508
+
+COMMANDS ACTUALLY EXECUTED SUCCESSFULLY
+  lake build
+  lake env lean NSE/Audit.lean
+  lake env leanchecker NSE
+  lake env leanchecker --fresh NSE.Audit
+Each completed with process exit code 0. Both kernel checks are silent on
+success, so their captured stdout/stderr log files are empty.
+
+SOURCE_BUILD=PASS
+ALL_CUSTOM_AXIOMS=PASS
+KERNEL_CUSTOM=PASS
+KERNEL_FULL_RECURSIVE=PASS
+SOURCE_ESCAPE_SCAN=PASS
+CUSTOM_IMPORT_CLOSURE=PASS
+CANONICAL_PROFILE_AND_TERMINAL_SEMANTIC_REVIEW=PASS
+WINDOWS_RUNNER_STATIC_REVIEW=PASS
+WINDOWS_EXECUTION=NOT_RUN_HERE
+ROCQ_DONOR_ARCHIVE_UNCHANGED=PASS
+
+The axiom audit checks every custom declaration, including generated
+constructors and recursors, and rejects project axioms, unsafe custom
+declarations, and any transitive axiom outside:
+  propext
+  Classical.choice
+  Quot.sound
+
+The Lean bundled checker replays custom declarations; its --fresh mode
+also checks the kernel-relevant transitive import declarations in a fresh
+environment. Unsafe/partial runtime constants are excluded by the tool's
+standard implementation. This is a replay through Lean's kernel, not a
+claim to use a separately implemented independent proof checker.
+
+Windows execution must produce its own RUN=PASS. The supplied runner
+re-elaborates all custom files before repeating these checks locally.

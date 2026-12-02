@@ -1,0 +1,39 @@
+ℹ [2182/2510] Replayed NSE.Injection
+info: NSE/Injection.lean:221:0: 'NSE.CriticalRealization.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Injection.lean:222:0: 'NSE.CriticalRealization.dissipation_cutoff_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Injection.lean:223:0: 'NSE.criticalRealization_injects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Injection.lean:224:0: 'NSE.criticalRealization_of_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Injection.lean:225:0: 'NSE.operator_injects' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2184/2510] Replayed NSE.LHLedger
+info: NSE/LHLedger.lean:102:0: 'NSE.realized_physicalEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/LHLedger.lean:103:0: 'NSE.lhDissipationLedger_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/LHLedger.lean:104:0: 'NSE.lhLedger_prefixPayment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/LHLedger.lean:105:0: 'NSE.lhLedger_action_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/LHLedger.lean:106:0: 'NSE.lhLedger_m7' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2612/2621] Replayed NSE.Serrin
+info: NSE/Serrin.lean:175:0: 'NSE.squaredNormInterpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Serrin.lean:176:0: 'NSE.fourthPowerIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Serrin.lean:177:0: 'NSE.integratedSerrinBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Serrin.lean:178:0: 'NSE.samePathSerrinContinuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2614/2621] Replayed NSE.NSEAnchor
+info: NSE/NSEAnchor.lean:172:0: 'NSE.nseFullSource_modal_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/NSEAnchor.lean:173:0: 'NSE.criticalRealization_of_nse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/NSEAnchor.lean:174:0: 'NSE.nse_lh_gp_bkqr_m7_serrin_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/NSEAnchor.lean:175:0: 'NSE.nse_lh_ledger_gp_bkqr_m7_serrin_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2620/2621] Built NSE.Audit (3.1s)
+info: NSE/Audit.lean:11:0: CUSTOM_DECLARATIONS_CHECKED=508
+info: NSE/Audit.lean:11:0: ALL_CUSTOM_AXIOMS=PASS
+info: NSE/Audit.lean:31:0: 'NSE.HilbertEntrance.orthonormal_lh_nse_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:32:0: 'NSE.Representation.canonicalBKQR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:33:0: 'NSE.Representation.exact_bkqr_state_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:34:0: 'NSE.critical_balance_of_modal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:35:0: 'NSE.prefixPayment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:36:0: 'NSE.strict_margin_cannot_be_dropped' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:37:0: 'NSE.criticalRealization_injects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:38:0: 'NSE.operator_injects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:39:0: 'NSE.weightedVector_memℓp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:40:0: 'NSE.integratedSerrinBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:41:0: 'NSE.lh_encoding_m7_serrin_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:42:0: 'NSE.nse_lh_gp_bkqr_m7_serrin_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NSE/Audit.lean:43:0: 'NSE.nse_lh_ledger_gp_bkqr_m7_serrin_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2621 jobs).

@@ -1,0 +1,11 @@
+FRONTIER_A PHYSICAL REALITY BRIDGES — FIX1 A-TIER CANDIDATE
+
+The previous native run reported a rewrite failure in real_imag_decomposition
+because application of a sum had not been simplified before rewriting the
+second term. FIX1 rewrites the same equalities in stages, exposing Pi.add_apply
+and Pi.smul_apply as needed. The theorem statement and all assumptions are
+unchanged. Other compiler issues remain possible; no local Lean run was made.
+
+The package preserves all 389 audit targets and the existing cached build
+workflow. The external Lean 4.34.0-rc1 compile and theorem-level axiom audit
+are required for the new results. Stokes and Leray–Hopf realization remain open.

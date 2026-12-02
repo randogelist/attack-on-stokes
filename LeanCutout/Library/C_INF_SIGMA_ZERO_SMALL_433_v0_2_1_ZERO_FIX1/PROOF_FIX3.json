@@ -1,0 +1,51 @@
+{
+  "status": "A_TIER_CANDIDATE",
+  "base_package": "C_INF_SIGMA_ZERO_SMALL_433_v0_1_2_STARTUP_FIX2",
+  "base_archive_sha256": "a88f937a98a3d5bcf7226ef9270462edbf184e6208e83dd7458973fe88d1f9ca",
+  "prior_external_evidence": "PRIOR_EXTERNAL_RUN.txt",
+  "prior_external_evidence_sha256": "37b8884d409f9836201ada7af8554c062264d761aab3fd7b43560e2eaf62d25e",
+  "prior_module_compile_exit_zero": [
+    "CInfSmall.Contracts",
+    "H12_FOURIER_FOUNDATIONS",
+    "H12_SPECTRAL_ENERGY_BRIDGE",
+    "H12_CRITICAL_ABSORPTION"
+  ],
+  "prior_failure": "CInfSmall.TimeCalculus:92,94; square-continuity proof terms",
+  "prior_fresh_theorem_axiom_audit": "NOT_REACHED",
+  "source_path": "CInfSmall/TimeCalculus.lean",
+  "source_sha256_before": "d34520b1928b9ffd51e988f143a4991bec4ce5c16735bc9a6d575961ccdd433e",
+  "source_sha256_after": "f1f6cf4b1f2852f31cbecb406fc00f93fbb67d22c363e95d4b8901a7f4a0a788",
+  "proof_replacements": [
+    {
+      "before": "simpa only [pow_two] using hD.mul hD",
+      "after": "exact hD.pow 2"
+    },
+    {
+      "before": "simpa only [pow_two] using hE.mul hE",
+      "after": "exact hE.pow 2"
+    }
+  ],
+  "changed_theorem": "CInfSmall.TimeCalculus.prefix_integrated_dissipation",
+  "theorem_statement_changes": 0,
+  "theorem_body_changes": 1,
+  "local_proof_term_changes": 2,
+  "other_lean_files_byte_identical": true,
+  "audit_lean_byte_identical": true,
+  "runner_change": "Display complete module and theorem-audit output",
+  "cache_and_audit_policy_changes": 0,
+  "mathlib_reference": "v4.33.0",
+  "api_sources": [
+    {
+      "path": "Mathlib/Topology/Algebra/Monoid.lean",
+      "declaration": "ContinuousOn.pow",
+      "git_blob_sha1": "0dac831950493b3a8af9373f5f9c6cd99b6f4538"
+    },
+    {
+      "path": "Mathlib/Algebra/Group/Pi/Basic.lean",
+      "declaration": "Pi.monoid.npow",
+      "git_blob_sha1": "1b4e34b84ed51f92016c6075397dd86ec05b663f"
+    }
+  ],
+  "local_lean_executions": 0,
+  "current_external_compilation": "PENDING"
+}

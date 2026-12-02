@@ -1,0 +1,58 @@
+PROVENANCE
+
+Mathematical donor: the Windows-verified Rocq package
+  NSE_LH_GP_BKQR_M7_SERRIN_v0_1_0.zip
+SHA256:
+  5fba06fc3d2c55ca0518d050280b5723fa9137ef2930063a8e235845d4700fbb
+The donor archive is unchanged. This Lean package independently elaborates
+the compact conditional chain; it neither imports nor trusts Rocq binaries.
+
+TOOLCHAIN
+  leanprover/lean4:v4.33.0
+  compiler commit d8b18978322de05a8f3dba51ef03cf5461676c17
+  mathlib v4.33.0
+  mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d
+  https://github.com/leanprover/lean4
+  https://github.com/leanprover-community/mathlib4
+All transitive package revisions are recorded in lake-manifest.json.
+Toolchain and mathlib binaries are downloaded by standard Lean/Lake tooling;
+they are not bundled in this source archive.
+
+SOURCE MAP
+NSE/Representation.lean
+  Exact countable state classification, arbitrary GP gauge, adjacent BKQR
+  equations, actual product-index energy, literal canonical q-profile, and
+  transport of independently stated abstract weak/energy/LH conditions.
+NSE/HilbertEntrance.lean
+  Dense ONB -> analysis/synthesis, coordinate equivalence, Parseval, metric,
+  and exact abstract LH transport, using mathlib HilbertBasis.
+NSE/CriticalBalance.lean
+  Finite modal differential law -> critical balance, including zero capacity
+  and the full nonspectral viscous remainder.
+NSE/PrefixPayment.lean
+  Exact renewal invariant, subcritical prefix payment, sharp budget,
+  canonical cofinal grid, actual action cells, and threshold counterexample.
+NSE/Completion.lean
+  Actual real suprema, cutoff limits, primitive monotonicity, weighted
+  series and native Mem-lp completion.
+NSE/Injection.lean
+  Modal realization -> M7 and all actual critical cutoff/total bounds.
+NSE/LHLedger.lean
+  Same-LH energy budget -> common paid constant, under explicit charge.
+NSE/Serrin.lean
+  Scalar interpolation, measurable domination, actual Lebesgue bound,
+  and the explicit same-u exit contract.
+NSE/Continuation.lean
+  Same-path completed norm binding and generic conditional composition.
+NSE/NSEAnchor.lean
+  Exact same weak-operator readouts and both canonical end-to-end theorems.
+NSE/Audit.lean
+  All-custom-declaration axiom audit and public endpoint assumption output.
+
+Differences from a literal source-by-source Rocq translation:
+  - mathlib supplies real completeness, differentiation, Hilbert analysis,
+    series and Lebesgue integration directly.
+  - old auxiliary Fourier/R3 donor branches are not translated individually;
+    their physical instantiation remains an explicit application condition.
+  - local fourth-power integrability is derived by domination.
+  - continuation is required only for the exact supplied trajectory.

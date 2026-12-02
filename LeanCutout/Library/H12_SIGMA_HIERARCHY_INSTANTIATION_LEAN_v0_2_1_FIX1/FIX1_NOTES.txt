@@ -1,0 +1,36 @@
+H12_SIGMA_HIERARCHY_INSTANTIATION v0_2_1_FIX1
+================================================
+
+FAILURE_CLASS=DEPENDENT_SUBTYPE_REWRITE_MOTIVE
+SOURCE_MODULE=H12_SIGMA_HIERARCHY_INSTANTIATION.lean
+FAILED_DECLARATION=sigma0Small_initialSmall
+FAILED_LINE_v0_2_0=124
+
+v0_2_0 proof:
+
+  have h := u.1.2
+  rw [smallRadius_eq] at h
+  exact h
+
+Lean rejected the rewrite motive because
+
+  u.1 : H12SigmaSmall nu C3
+
+has a type that depends on the radius expression being rewritten.
+
+v0_2_1_FIX1 proof:
+
+  change hhalfNorm u.1.1 < smallRadius nu C3
+  exact u.1.2
+
+The new proof is the stored subtype field under definitional equality.
+
+THEOREM_STATEMENT=UNCHANGED
+TYPE_HIERARCHY=UNCHANGED
+SMALL_RADIUS=UNCHANGED
+BOOTSTRAP_RADIUS=UNCHANGED
+LEGACY_CERTIFICATE_TRANSFER=UNCHANGED
+ROOT_ENDPOINT=UNCHANGED
+AXIOM_POLICY=UNCHANGED
+LOCAL_LEAN_EXECUTION=NOT_PERFORMED
+STATUS=A_TIER_CANDIDATE

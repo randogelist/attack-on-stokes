@@ -1,0 +1,34 @@
+FRONTIER_A ENERGY SLICING AND GRAPH SQUARE — A-TIER CANDIDATE
+
+This package builds on the ZERO_COMPONENT run that passed 445 named theorem
+audits, and incorporates the subsequent unverified smooth interior-test
+correction and separated-test slicing bridge. This changed source and the
+new theorems have not passed the external compiler or axiom audit.
+
+The independent new modules state:
+
+1. FrontierGraphSquareMaximal: relative to the existing first-order graph
+   domain, its composite domain is equivalent to existence of an L2 Fourier
+   representative of the squared multiplier. It does not prove the squared
+   symbol alone implies first-order membership, self-adjointness, or an
+   independent variational Stokes-operator identification.
+2. FrontierSlicingEnergyClass: locally finite time measure and separate
+   Bochner Lp bounds, p,q >= 1, yield the local integrability hypothesis of
+   the existing slicing theorem. Graph membership of the smooth averages
+   remains a premise; this does not construct the trajectories from standard
+   spacetime fields or derive the spatial weak-gradient equations.
+3. FrontierGradientOnlyFinalEnergy: finite final-energy and positive
+   half-line bounds for the project's gradient-derived fields from matrix
+   dissipation budgets without velocity, gradient-identity, or divergence
+   premises. The external physical field realization remains to be proved.
+
+The earlier smooth-test correction changes analytic-order compactly supported
+tests to C-infinity compactly supported tests and strengthens the universally
+quantified interior weak-equation premise. The earlier separated-test bridge
+still assumes separated Schwartz identities. Neither has a matching pass
+receipt here. Physical Leray-Hopf spacetime realization and identification of
+the independently defined Stokes square root remain unresolved in Lean.
+
+The native Windows Lean 4.34.0-rc1 cached run will audit 457 named theorems.
+No Lean compiler has been executed locally. Prior candidate status reports
+included in the package are historical.

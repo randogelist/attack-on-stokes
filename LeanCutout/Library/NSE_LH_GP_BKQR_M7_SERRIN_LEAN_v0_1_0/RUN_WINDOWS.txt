@@ -1,0 +1,31 @@
+WINDOWS
+
+Prerequisites: Git and Lean/elan (lake.exe available in PATH or in
+%USERPROFILE%\.elan\bin). The existing Lean 4.33.0 setup is suitable.
+
+Extract this ZIP, then double-click RUN.cmd or execute it from Command Prompt.
+The first run downloads the pinned compiler/dependencies as necessary and
+mathlib's compiled cache. Allow several GB of free space and network access.
+No Python, WSL, Rocq or Linux tools are needed on Windows.
+
+RUN.ps1 uses Windows PowerShell 5.1 syntax, selects 16 Lean threads unless
+LEAN_NUM_THREADS is already set, verifies source hashes and dependency pins,
+rebuilds every custom source, rejects unapproved proof constructs, audits
+all custom axiom dependencies, and invokes Lean's bundled kernel checker.
+Full recursive replay may take substantially longer than the source build.
+The runner prints RUN=PASS only after all checks succeed.
+
+The shipped validation logs were produced on Linux with native Lean 4.33.0.
+Execution of RUN.cmd on Windows is left to the local Windows run; no Windows
+execution result is claimed in advance.
+
+To work interactively: open this directory in VS Code with the Lean extension.
+  lake build
+  lake env lean NSE/Audit.lean
+  lake env leanchecker NSE
+  lake env leanchecker --fresh NSE.Audit
+
+Main source: NSE/NSEAnchor.lean
+Hilbert entrance: NSE/HilbertEntrance.lean
+Mathematical summary: SUMMARY.txt
+Exact analytic boundary: SCOPE.txt

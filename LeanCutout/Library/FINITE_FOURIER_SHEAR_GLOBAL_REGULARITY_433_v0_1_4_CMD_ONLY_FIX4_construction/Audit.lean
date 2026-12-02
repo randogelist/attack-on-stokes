@@ -1,0 +1,14 @@
+import FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY
+
+#print axioms FiniteFourierShear.profile_hasDerivAt_space
+#print axioms FiniteFourierShear.slope_hasDerivAt_space
+#print axioms FiniteFourierShear.profile_hasDerivAt_time
+#print axioms FiniteFourierShear.velocity_smooth
+#print axioms FiniteFourierShear.convection_zero
+#print axioms FiniteFourierShear.divergence_zero
+#print axioms FiniteFourierShear.momentum
+#print axioms FiniteFourierShear.datum_admissible
+#print axioms FiniteFourierShear.global_solution
+#print axioms FiniteFourierShear.has_global_solution
+#print axioms FiniteFourierShear.FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY
+#print axioms FiniteFourierShear.datum_mem_class

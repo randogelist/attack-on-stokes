@@ -1,0 +1,42 @@
+{
+  "status": "A_TIER_CANDIDATE",
+  "local_lean_executed": false,
+  "external_compilation_pending": true,
+  "runtime_improvement_measured": false,
+  "mathlib_ref": "v4.33.0",
+  "files": [
+    {
+      "path": "vendor/H12_FOURIER_FOUNDATIONS.lean",
+      "original_import_block": "import Mathlib\nimport Mathlib.Analysis.Fourier.AddCircleMulti\nimport Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional\n",
+      "replacement_import_block": "import Mathlib.Analysis.Fourier.AddCircleMulti\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Topology.Algebra.InfiniteSum.ENNReal\nimport Mathlib.Tactic.Ext\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\n",
+      "source_sha256_before": "d04afa9b093655921572a17828a71798131e1394b3950d88bf4411881f1b1438",
+      "source_sha256_after": "36726a3c5edcc2d8ec4b13ec8600ffebca239f08d8b613f611dc2a112529e782",
+      "post_import_body_sha256": "fa7757b0680c9d77d03c357a1617d2ca2ec9586c372228d79128e0121b9379e6",
+      "post_import_body_byte_identical": true
+    },
+    {
+      "path": "CInfSmall/Contracts.lean",
+      "original_import_block": "import Mathlib\n",
+      "replacement_import_block": "import Mathlib.Analysis.Fourier.AddCircleMulti\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.Calculus.ContDiff.Basic\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Analysis.SpecialFunctions.Sqrt\nimport Mathlib.MeasureTheory.Function.LpSpace.Basic\nimport Mathlib.MeasureTheory.Integral.Bochner.Basic\nimport Mathlib.MeasureTheory.Measure.Prod\n",
+      "source_sha256_before": "792282ffb38588f6cfbe2d9862333dca4856d30d03cf5884d7d26d61042aaae3",
+      "source_sha256_after": "8fc7b6e4a673d4a8561b4d81a8fb594bdf6c5f4ada599b23001e197f6950b75a",
+      "post_import_body_sha256": "20a5d4571127ad51dcbfb4625c68a9d86d2d4be8504e908a1cdb5c50f6387481",
+      "post_import_body_byte_identical": true
+    },
+    {
+      "path": "CInfSmall/TimeCalculus.lean",
+      "original_import_block": "import H12_CRITICAL_ABSORPTION\nimport Mathlib.Topology.Order.Compact\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus\nimport Mathlib.Tactic\n",
+      "replacement_import_block": "import H12_CRITICAL_ABSORPTION\nimport Mathlib.Topology.Order.Compact\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\n",
+      "source_sha256_before": "627e45e4f20fae6fc74f5d32ae85ccbbab3e5d570e932901122f5f5a3306ec2d",
+      "source_sha256_after": "d34520b1928b9ffd51e988f143a4991bec4ce5c16735bc9a6d575961ccdd433e",
+      "post_import_body_sha256": "0a166e320ec7bef49aaadce0d4b9e3af9d990486ba293c00678412358a0156b0",
+      "post_import_body_byte_identical": true
+    }
+  ],
+  "scope": "historical v0_1_2 import-only transformation, before identifier repair",
+  "fix2_packaged_sha256": {
+    "vendor/H12_FOURIER_FOUNDATIONS.lean": "36726a3c5edcc2d8ec4b13ec8600ffebca239f08d8b613f611dc2a112529e782",
+    "CInfSmall/Contracts.lean": "ff07bf3c16f331aa5468da4e86e5b6a6afe9e1663f6170144de8a393c26dbff2",
+    "CInfSmall/TimeCalculus.lean": "d34520b1928b9ffd51e988f143a4991bec4ce5c16735bc9a6d575961ccdd433e"
+  }
+}

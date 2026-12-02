@@ -1,0 +1,113 @@
+C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY
+EXTERNAL_COMPILATION_AND_AXIOM_AUDIT_RECEIPT
+DATE = 2026-11-10
+
+PACKAGE = C_INF_SIGMA_ZERO_SMALL_433_v0_1_4_ASSEMBLY_FIX4
+STATUS = A_TIER_FOR_EXACT_AUDITED_THEOREMS
+MARKER = !!
+CLOSURE_STATUS = CONDITIONAL_FORMAL_CLOSURE_FOR_ANALYTIC_CONTRACTS
+CLOSURE_MARKER = !!!
+UNCONDITIONAL_CLOSURE = NOT_ESTABLISHED
+UNCONDITIONAL_MARKER_!!!! = NOT_ASSIGNED
+
+EVIDENCE_SOURCE = user-supplied external native Windows console output
+EXTERNAL_RUN = r-20261110-204834-e8c08048
+COMPILER = Lean 4.33.0; x86_64-w64-windows-gnu; Release
+COMPILER_COMMIT = d8b18978322de05a8f3dba51ef03cf5461676c17
+PROJECT_BUILD = PASS
+THEOREM_AXIOM_AUDITS = 112
+AXIOMS = STANDARD_ONLY
+ALLOWED_AXIOMS = propext; Classical.choice; Quot.sound
+ROOT_EXACT_TYPE = PASS
+AUDIT_RECEIPT = C_INF_SIGMA_ZERO_SMALL::AUDIT=PASS_STANDARD_ONLY
+FRESH_THEOREM_AUDIT_EXIT_CODE = 0
+FRESH_THEOREM_AUDIT_SECONDS = 8.1
+CONDITIONAL_ROOT_ASSEMBLY = PASS
+RUN = PASS
+
+SOURCE_MANIFEST_SHA256 = ff61d3f95fdb8cf4c12f49896b07331feec8295cb929384fd57be1e3bc1a6459
+DEPENDENCY_SHA256_REPORTED = 402bc635aa8c32148d6e9449dc53af3b2e6223266c54d1d5c6866002e3170e51
+PACKAGE_ZIP_SHA256 = 0e16c8e27d85f237b537f2db60865808c140333c6a6555271dd90bd5d438a7fe
+LOCAL_SOURCE_MANIFEST_MATCH = PASS
+LOCAL_ALL_PAYLOAD_HASHES_MATCH = PASS
+LOCAL_LEAN_EXECUTIONS = 0
+WINDOWS_EVIDENCE_DIRECTORY = C:\Users\Simon\Downloads\C_INF_SIGMA_ZERO_SMALL_433_v0_1_4_ASSEMBLY_FIX4\evidence\r-20261110-204834-e8c08048
+
+EXACT_AUDITED_ROOT:
+
+CInfSmall.C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_OF_ENDPOINTS
+    (C3 C6 : Real)
+    (A : CInfSmall.AnalyticEndpoints C3 C6)
+    (nu : Real) (hnu : 0 < nu)
+    (u0 : CInfSmall.Field)
+    (hsmall : CInfSmall.SmallDatum nu C3 u0) :
+    CInfSmall.GlobalConclusion nu u0.
+
+CInfSmall.frozen_root_of_analytic_endpoints
+    (C3 C6 : Real)
+    (A : CInfSmall.AnalyticEndpoints C3 C6) :
+    CInfSmall.FrozenRoot C3.
+
+EXACT_PHYSICAL_SCOPE:
+
+DOMAIN = normalized unit T^3
+DATUM = spatially analytic (outer ContDiff top); divergence-free; mean-zero
+SMALLNESS = criticalNorm(u0) < nu/(8*C3^3)
+CONCLUSION = exists velocity u and pressure p:
+  GlobalEvolution nu u0 u p
+  AND StrongSobolevTrace u u0
+  AND LHUnique nu u0 u.
+
+GlobalEvolution = actual unforced periodic NSE on every positive finite
+time slab, requiring analyticity through zero and the stated initial condition.
+StrongSobolevTrace = initial equality and continuity/membership in every
+natural-order Sobolev space on nonnegative times.
+LHUnique = uniqueness against every competitor satisfying the exact
+concrete LerayHopf definition in CInfSmall/Contracts.lean.
+
+UNRESOLVED_EXPLICIT_ARGUMENT:
+
+AnalyticEndpoints C3 C6
+INHABITANT = NOT_CONSTRUCTED
+
+REMAINING_FIELDS:
+  C3_pos; C6_pos
+  localExistence
+  physical
+  sobolev
+  serrinContinuation
+  smoothTrace
+  weakStrong
+
+physical includes normalized measure compatibility, physical Sobolev
+membership, Fourier synthesis convergence, slice identification, time
+continuity, the critical derivative identity and PDE energy pairing.
+sobolev includes uniform scalar certificates, constant matching, L6
+membership, pointwise interpolation and finite-slab integral existence.
+serrinContinuation consumes the finite Serrin control derived by the chain.
+smoothTrace and weakStrong supply the declared trace and uniqueness endpoints.
+
+EXPLICIT_PARAMETERS_ARE_NOT_AXIOM_DECLARATIONS.
+STANDARD_ONLY_AUDIT_DOES_NOT_CONSTRUCT_ANALYTIC_ENDPOINTS.
+SEMANTIC_EQUIVALENCE_TO_ALTERNATIVE_LERAY_HOPF_DEFINITIONS = OPEN
+ROOT_UNCONDITIONAL_PHYSICAL_THEOREM = NOT_PROVED
+
+AUDITED_SOURCE_POLICY:
+  FIX4 archive and payload remain byte-identical to the matched run.
+  Preparation-time A_TIER_CANDIDATE comments remain historical source text.
+  This receipt records promotion of the exact audited scopes.
+  No theorem statement, premise, definition, proof, import, runner or cache
+  policy is modified by this receipt.
+
+SEMANTIC_SCOPE_CORRECTION_20261110
+
+ACTUAL_FIX4_ORDER = outer top = omega
+INTENDED_ORDER = infty
+The FIX4 kernel and axiom evidence remains valid for the exact audited source.
+Its smoothness predicates actually express analyticity, including at t=0.
+The earlier C-infinity interpretation of this receipt is withdrawn.
+The analytic local-existence premise is not justified by ordinary smooth theory.
+CORRECTED_C_INFINITY_SOURCE = v0_2_0_CINF_SCOPE_CANDIDATE
+CORRECTED_C_INFINITY_A_TIER = PENDING_EXTERNAL_COMPILER_AND_AUDIT
+PRIMARY_SOURCE = Mathlib v4.33.0 Analysis/Calculus/ContDiff/Defs.lean
+PRIMARY_BLOB = aac7759c6a9585e2f80d63f3349039a29261d0e3

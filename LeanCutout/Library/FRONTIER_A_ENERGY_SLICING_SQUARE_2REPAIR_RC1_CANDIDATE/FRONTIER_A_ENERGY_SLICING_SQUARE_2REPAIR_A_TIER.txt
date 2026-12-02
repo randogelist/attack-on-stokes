@@ -1,0 +1,21 @@
+FRONTIER A ENERGY SLICING SQUARE TWO-MODULE REPAIR — A-TIER CANDIDATE
+
+The external run of FRONTIER_A_ENERGY_SLICING_SQUARE_RC1_CANDIDATE at
+evidence r2-32618-14691-27388 failed in FrontierSeparatedWeakSlicing and
+FrontierSlicingEnergyClass. Root and axiom audits were skipped. No newly
+introduced theorem is promoted on the basis of that failed run.
+
+The separated-test proof takes the symmetry of integral_comp_comm to match
+the goal. In the slicing proof, two occurrences of Function.comp_apply are
+replaced by Function.comp_def so the simplifier can expose the composition
+as a function. The statements, premises, graph, targets, and root source are
+unchanged. The compiler also displayed two presentations of the product
+topology. Their compatibility is not established by static inspection; if
+the external run still rejects the slicing module, its complete log is needed.
+
+This candidate includes the previous smooth-test correction and new graph,
+half-line, and separated-test modules. The Leray-Hopf spacetime realization
+and independent Stokes square-root identification remain unproved in Lean.
+The 457-target cached native Windows Lean 4.34.0-rc1 build and theorem-level
+standard-axiom audit must pass before promotion. No local Lean run was made.
+Earlier A_TIER reports included here describe historical source versions.

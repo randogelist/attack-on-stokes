@@ -1,0 +1,8 @@
+FRONTIER A ZERO COMPONENT REPAIR — A-TIER CANDIDATE
+
+The prior external run compiled the other independent modules but skipped the
+root/audit because the Laplacian module retained the scalar goal
+0 = (0 xi).ofLp i. This candidate adds Pi.zero_apply and PiLp.zero_apply to
+the existing pointwise simplification. Theorem statements and premises are
+unchanged. No local Lean run. Root/theorem audit is pending. Standard Leray–Hopf
+and independent Stokes operator realizations remain open.

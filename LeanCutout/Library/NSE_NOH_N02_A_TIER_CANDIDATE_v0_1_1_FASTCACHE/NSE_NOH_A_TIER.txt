@@ -1,0 +1,55 @@
+NSE_NOH N02 SPECTRAL SPLIT v0.1.1 — A_TIER_CANDIDATE
+=======================================================
+ORIGINAL UNCHANGED ROOT
+NSE_NOH.NSE_NOH : Prop
+  ∀ ν>0, ∀ a:L2Vector 3, WeakDivergenceFree 3 a →
+  WeakX1Invariant a → Nonempty (NOHSolution ν a).
+
+CONFIRMED PREVIOUS EXTERNAL NATIVE WINDOWS EVIDENCE
+Package: NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_0_FIX1_FASTCACHE
+Compiler: Lean 4.33.0
+MODULE_BUILD=PASS; AXIOM_AUDIT=19_DECLARATIONS_STANDARD_ONLY;
+RUN=PASS_CONDITIONAL.
+Only the previous module and its individual theorems have this evidence.
+
+NEW MODULE (UNCOMPILED)
+NSE_NOH_N02_Split.lean imports NSE_NOH_N02; 12 declarations:
+  n02_lift_support
+  n02_lift_derivative_zero
+  n02_extract_lift
+  n02_lift_extract
+  n02_lift_injective
+  n02_lift_range_iff
+  n02_extract_join_exact
+  n02_full_spectral_split
+  n02_planar_solenoidal_join
+  n02_full_solenoidal_join
+  n02_energy_join_at
+  n02_energy_join_finset
+
+EXACT MATHEMATICAL SCOPE
+- N02LiftField provides zero-first-coordinate support.
+- Extract followed by lift is the identity on that supported space.
+- Lift followed by extract is the identity on all planar coefficient fields.
+- Scalar and planar vector components are unique.
+- Full Fourier divergence-free iff planar vector divergence-free.
+- Finite planar frequency-window complex-norm-square energy splits exactly.
+
+KNOWN UNRESOLVED STEPS
+- No Fourier coefficient map or Parseval identification for physical L2Vector
+  3 is formalized in the new module.
+- WeakX1Invariant (distributional L2) -> Fourier support is NOT proved.
+- Abstract spectral decomposition -> physical L2 SplitData (AE equality,
+  divergence-free planar trace, mass identity) is NOT proved.
+- Hence AnalyticPorts.invariantSplit remains an assumption.
+- AnalyticPorts.planarGlobalSmooth, passiveGlobalSmooth, reconstruct3D
+  remain unresolved. Full physical PDE semantics are not discharged.
+- No unconditional NSE_NOH theorem has been produced.
+
+ENVIRONMENT AND EXTERNAL VERIFICATION
+- Native Lean 4.33.0, existing offline Mathlib olean, 16 threads.
+- Reuse original NSE_NOH_CACHED_FIX16 source folder in Downloads.
+- CMD-only run.cmd; explicit lean -o .olean; TEMP build directory.
+- No local Lean execution performed.
+- Promotion requires native Windows BUILD=PASS plus 31 theorem-level
+  STANDARD_ONLY axioms without sorryAx/unapproved axioms.

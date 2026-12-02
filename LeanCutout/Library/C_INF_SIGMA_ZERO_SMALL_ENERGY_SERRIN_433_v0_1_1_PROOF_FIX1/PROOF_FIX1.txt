@@ -1,0 +1,74 @@
+C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN -- PROOF_FIX1
+PACKAGE = C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1
+STATUS = A_TIER_CANDIDATE
+LOCAL_LEAN_EXECUTIONS = 0
+EXTERNAL_FIX1_COMPILATION = PENDING
+EXTERNAL_FIX1_AXIOM_AUDIT = PENDING
+
+PREDECESSOR = C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_0_CANDIDATE
+PREDECESSOR_EXTERNAL_RESULT = FAIL
+FAILURE_STAGE = MODULE:C_INF_SMALL_TIME_ENERGY
+PREDECESSOR_ROOT_PROMOTION = NONE
+
+1. hasDerivAt_fourth_of_square
+
+Observed: unrestricted `convert h.mul h using 1` generated equality goals
+between Real.instAddCommGroup and Real.normedCommRing.toAddCommGroup before
+the intended function/scalar equalities. Subsequent funext/ring tactics
+therefore addressed the wrong goals.
+
+Correction: construct an expected-typed product derivative; separately prove
+  (fun r => E(r)^2*E(r)^2) = (fun r => E(r)^4),
+  (2L)*E(s)^2+E(s)^2*(2L) = 4*(E(s)^2*L);
+rewrite those equalities within the typed derivative proof. No conversion
+across implicit normed/algebraic structure arguments remains.
+
+2. integrated_dissipation
+
+Observed: the failed module's diagnostic axiom list included sorryAx in
+this theorem. The provided terminal excerpt did not contain its earlier
+error message. The same inferred function-power FTC pattern occurred here.
+
+Correction: explicitly fix the FTC function to (fun r => E(r)^2), its
+derivative to (fun s => 2L(s)), and the endpoint equality to E(t)^2-E(0)^2.
+After integral_const_mul, use nlinarith only [hmono,hFTC] to normalize
+the polynomial expressions, including 2*(a*I) versus (2*a)*I.
+
+3. integrated_quartic
+
+Observed: inferred FTC output retained (E^4)(t)-(E^4)(0), while the target
+used E(t)^4-E(0)^4. The concluding linarith failed; product associations also
+require polynomial normalization.
+
+Correction: explicitly fix the FTC function to (fun r => E(r)^4), its
+derivative to (fun s => 4*(E(s)^2*L(s))), and the endpoint equality to
+E(t)^4-E(0)^4. Finish with nlinarith only [hmono,hFTC].
+
+4. SCOPE AND VALIDATION
+
+THEOREM_SIGNATURES = unchanged
+ADDED_PREMISES = 0
+ADDED_AXIOMS = 0
+SOURCE_SORRY_OR_ADMIT = 0
+THEOREM_INVENTORY = 44, unchanged
+CLASS_MODULE_BYTES = unchanged
+PHYSICAL_ROOT_MODULE_BYTES = unchanged
+AUDIT_PROGRAM_BYTES = unchanged
+RUNNER_BYTES = unchanged
+CLASS_CACHE_NAMESPACE = preserved
+TIME_MODULE_CACHE_KEY = changed by corrected source
+ROOT_CACHE_KEY = recomputed from corrected dependency artifact
+
+The predecessor's sorryAx entries were failed-elaboration diagnostics,
+not accepted proof evidence. The failed package establishes no promotion
+of the new time/path theorems. The previous 28 audited class theorems retain
+their independently matched A_TIER status.
+
+Static scope review and exact public-signature comparison are complete.
+The fixed package requires a new native Windows Lean 4.33.0 compile and
+fresh theorem-level standard-only axiom audit.
+
+Official API checks: Mathlib v4.33.0
+  Mathlib/Analysis/Calculus/Deriv/Mul.lean
+  Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean
+

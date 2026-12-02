@@ -1,0 +1,26 @@
+{
+  "status": "A_TIER_CANDIDATE",
+  "base_package": "C_INF_SIGMA_ZERO_SMALL_433_v0_1_4_ASSEMBLY_FIX4",
+  "prior_audit_scope": "Analytic-contract conditional implication (outer ContDiff top)",
+  "new_scope": "C-infinity conditional implication + endpoint-free zero-datum calibration",
+  "changed_definitions": [
+    "SmoothField",
+    "SmoothScalar",
+    "ClassicalOn",
+    "SmoothTest"
+  ],
+  "smooth_order_replacements": 5,
+  "smooth_order_before": "omega (outer top)",
+  "smooth_order_after": "infty (coerced inner top)",
+  "source": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+  "source_blob_sha1": "aac7759c6a9585e2f80d63f3349039a29261d0e3",
+  "old_contracts_sha256": "ff07bf3c16f331aa5468da4e86e5b6a6afe9e1663f6170144de8a393c26dbff2",
+  "new_contracts_sha256": "ec5d359805ecd910c8f59a41cbeefcb6f4fd8b3100c84589eb7a7a88381d12b3",
+  "proof_body_changes_in_existing_theorems": 0,
+  "new_zero_calibration_theorems": 20,
+  "required_audited_theorems": 132,
+  "new_analytic_endpoint_inhabitants": 0,
+  "nonzero_regularity_class_discharged": false,
+  "local_lean_executions": 0,
+  "external_compilation": "PENDING"
+}

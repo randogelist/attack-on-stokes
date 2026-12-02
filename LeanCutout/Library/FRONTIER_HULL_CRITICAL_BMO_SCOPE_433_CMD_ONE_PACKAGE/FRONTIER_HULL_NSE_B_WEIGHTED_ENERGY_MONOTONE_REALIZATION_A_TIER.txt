@@ -1,0 +1,36 @@
+FRONTIER_HULL_NSE_B_WEIGHTED_ENERGY_MONOTONE_REALIZATION_433_FIX1_TYPED_ORDER
+MODE=A_TIER_DERIVATION
+STATE=A_TIER_CANDIDATE_FIX1_TYPED_ORDER
+TOOLCHAIN=Native Windows Lean 4.33.0; cached Mathlib
+NO_LOCAL_LEAN=HONORED
+
+ROOT
+SmoothFrontierWeightedEnergyRealization Hull
+  -> SmoothFrontierEventualCellEnergyRealization Hull
+  -> adjusted periodic NSE-B global-solution endpoints.
+
+NEW ANALYTIC INTERFACE
+The certificate replaces the explicit estimate
+  cubeL2Mass(t) <= E0 * exp (-(kappa*t))
+by the canonical weighted monotonicity statement
+  AntitoneOn (fun t => exp (kappa*t) * cubeL2Mass(t)) (Ici 0),
+together with cubeL2Mass(0) <= E0 and kappa>0.
+Lean derives the exponential estimate and invokes the fully audited downstream chain.
+
+AUDIT TARGETS
+1. SmoothFrontierWeightedEnergyCertificate.cubeL2Mass_le_exp
+2. SmoothFrontierWeightedEnergyCertificate.certifiedEventualCell
+3. certified_smooth_frontier_weighted_energy_hull_eventual_realization
+4. CERTIFIED_SMOOTH_FRONTIER_WEIGHTED_ENERGY_HULL_NSE_B
+5. realization_of_smooth_frontier_weighted_energy_realization
+6. SMOOTH_FRONTIER_HULL_NSE_B_OF_WEIGHTED_ENERGY_REALIZATION
+
+PROMOTION
+Matching native compile PASS plus theorem-level STANDARD_ONLY audit promotes the six exact endpoints to A_TIER and the certificate-defined class to FORMAL_CLOSURE.
+The literal SmoothConcreteFrontierHull remains conditional until its concrete global solution, eventual cell bound, and weighted-energy monotonicity are constructed in Methlib.
+
+PATCH FIX1_TYPED_ORDER
+The native compiler reported an unresolved `Preorder` metavariable at the proof of
+`0 ∈ Set.Ici 0`.  The patch gives the membership proofs and the output of
+`weightedEnergyAntitone` explicit real-valued types.  No theorem statement,
+certificate field, analytic premise, dependency, or audit target changed.

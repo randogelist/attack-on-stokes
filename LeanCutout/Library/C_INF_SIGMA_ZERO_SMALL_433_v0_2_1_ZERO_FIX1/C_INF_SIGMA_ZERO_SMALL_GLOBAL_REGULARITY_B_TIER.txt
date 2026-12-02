@@ -1,0 +1,469 @@
+C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY
+MODE = B_TIER_DERIVATION
+STATUS = ! B_TIER
+DATE = 2026-11-10
+DOMAIN = T^3 = (R/Z)^3; normalized Haar measure
+EQUATION = unforced incompressible Navier-Stokes; viscosity nu > 0
+LEAN_ROOT_STATUS = NOT_A_TIER
+LOCAL_LEAN_EXECUTION = NONE
+
+0. DEFINITIONS AND EXACT SCOPE
+
+Lambda = (-Delta)^(1/2), lambda_k = 2 pi |k|.
+||f||_{dot H^s}^2 = sum_{k != 0} lambda_k^(2s) |fhat(k)|^2.
+
+C^infty_{sigma,0}(T^3)
+  = {f : T^3 -> R^3 : f smooth, div f = 0, integral f = 0}.
+
+Fix constants C3,C6 > 0 satisfying the periodic homogeneous embeddings
+  ||f||_3 <= C3 ||Lambda^(1/2) f||_2,
+  ||f||_6 <= C6 ||Lambda f||_2,
+for the mean-zero scalar/vector/matrix fields occurring below. Finite
+component factors are included in these constants. Set C = C3^3.
+
+Define the critical admission class
+  K_nu = {u0 in C^infty_{sigma,0} :
+           ||u0||_{dot H^(1/2)} < nu/(8 C3^3)}.
+
+In this theorem, C^infty_{sigma,0,small}(T^3;nu) := K_nu.
+"small" is an explicit critical-norm condition; smoothness, mean zero,
+and solenoidality alone do not supply that condition.
+
+For prescribed u0 and nu, Global_nu(u0) denotes existence of a velocity u
+and the mean-zero pressure p satisfying
+  partial_t u + (u . nabla)u + nabla p = nu Delta u,
+  div u = 0, integral u(t) = 0, integral p(t) = 0,
+  u(0) = u0,
+  u,p in C^infty([0,infinity) x T^3),
+  u in C([0,infinity);H^m(T^3)) for every integer m >= 0,
+  forall T < infinity, forall U in LH_nu([0,T];u0), U = u a.e.
+C^infty at t=0 means all right time derivatives and spatial derivatives
+extend continuously to t=0. LH denotes the standard periodic unforced
+Leray-Hopf class with the specified initial datum and energy inequality.
+Pressure uniqueness is understood with the displayed normalization.
+
+ROOT THEOREM:
+  forall nu > 0, forall u0 in K_nu, Global_nu(u0).
+
+Additional estimates, with E(t)=||u(t)||_{dot H^(1/2)},
+D(t)=||u(t)||_{dot H^(3/2)}, E0=E(0):
+  E(t)^2 + (3nu/2) integral_0^t D(s)^2 ds <= E0^2,          (0.1)
+  E(t)^2 <= exp(-6 pi^2 nu t) E0^2,                        (0.2)
+  integral_0^infinity ||u(t)||_6^4 dt
+       <= Q := (2 C6^4/(3nu)) E0^4.                       (0.3)
+
+1. PERIODIC ANALYTIC INPUTS
+
+1.1. Sobolev inequalities.
+For alpha=1/2 and alpha=1, the mean-zero periodic inverse multiplier
+Lambda^(-alpha) has a local Riesz singularity |x|^(alpha-3).
+After a smooth localization near zero its remainder is a smooth periodic
+kernel. The Euclidean Hardy-Littlewood-Sobolev inequality applied to the
+localized singular kernel gives
+  L^2 -> L^q, 1/q = 1/2 - alpha/3.
+The regular kernel maps L^2 to L^infinity by Cauchy-Schwarz. A finite
+coordinate cover and normalized finite measure give the periodic bounds
+with q=3 and q=6. Applying the scalar bound to finitely many components
+gives the C3 and C6 above. No numerical optimum is needed.
+
+1.2. Local periodic H^1 theorem.
+For every mean-zero divergence-free datum in H^1 and nu>0, there exists
+a unique local strong solution in C_t H^1 intersect L^2_t H^2. Its local
+lifespan has a positive lower bound depending only on nu and an H^1 bound.
+It smooths for positive time; smooth initial data have smooth persistence
+through t=0. Consequently a finite maximal smooth lifespan T_* implies
+  sup_{0 <= t < T_*} ||u(t)||_{H^1} = infinity.
+Reference: Tao [R1], Proposition 2.2 and its local fixed-point proof.
+For viscosity normalization, v(s,x)=nu^(-1)u(s/nu,x) has viscosity one.
+
+1.3. Mean zero and pressure.
+Integration of NSE over T^3 preserves the mean. Divergence gives
+  -Delta p = sum_{i,j} partial_i partial_j (u_i u_j).
+The inverse on mean-zero Fourier modes constructs p. This also supplies
+smooth pressure whenever u is smooth.
+
+2. ACTUAL CRITICAL ENERGY IDENTITY
+
+Let u be the maximal smooth solution with u(0)=u0 in K_nu.
+Every computation in this section is on 0 <= t < T_*.
+
+Lambda is self-adjoint; it commutes with spatial derivatives. Therefore
+  div(Lambda u)=0,
+  <nabla p,Lambda u>_2=0,
+  <Delta u,Lambda u>_2=-||Lambda^(3/2)u||_2^2.
+Differentiation of the Fourier quadratic norm gives
+  (1/2)(E^2)' + nu D^2 = -integral ((u.nabla)u).Lambda u. (2.1)
+
+The physical integrand obeys
+  |((u.nabla)u).Lambda u| <= |u| |nabla u| |Lambda u|.
+Holder with exponents (3,3,3) and the Sobolev inequalities give
+  |integral ((u.nabla)u).Lambda u|
+    <= ||u||_3 ||nabla u||_3 ||Lambda u||_3
+    <= C3^3 E D^2.                                      (2.2)
+Here Parseval identifies
+  ||Lambda^(1/2)nabla u||_2 = D,
+  ||Lambda^(1/2)Lambda u||_2 = D.
+These are physical identities, not independent abstract scalar premises.
+
+Thus
+  (1/2)(E^2)' + (nu-C E)D^2 <= 0.                       (2.3)
+
+3. INVARIANT SMALLNESS AND DISSIPATION
+
+Initial radius R0=nu/(8C); bootstrap radius R=nu/(4C).
+On every interval where E <= R, (2.3) implies
+  (E^2)' + (3nu/2)D^2 <= 0.                             (3.1)
+If a first exit E(t)=R existed, integration up to that time would give
+  E(t) <= E0 < R0 < R,
+a contradiction. Hence E(t)<=E0 and (3.1) holds throughout [0,T_*).
+Integration proves (0.1) for every t<T_*.
+
+Since lambda_k >= 2pi for k != 0,
+  D^2 >= (2pi)^2 E^2.
+Therefore (3.1) implies (0.2).
+
+4. SERRIN INTEGRABILITY BEFORE GLOBAL CONTINUATION
+
+Fourier Cauchy-Schwarz gives
+  ||Lambda u||_2^2 <= E D.
+Consequently
+  ||u||_6^4 <= C6^4 ||Lambda u||_2^4 <= C6^4 E^2 D^2.
+For every T<T_*:
+  integral_0^T ||u||_6^4
+    <= C6^4 E0^2 integral_0^T D^2
+    <= (2 C6^4/(3nu)) E0^4 = Q.                        (4.1)
+The bound is uniform in T<T_*.
+
+The pair (p,q)=(4,6) satisfies 2/p+3/q=1, q>3.
+This estimate is established before invoking continuation.
+
+5. COMPLETE H^1 CONTINUATION ARGUMENT
+
+Set G=||nabla u||_2, Z=||Delta u||_2, Y=G^2.
+The ordinary H^1 energy identity and integration by parts imply
+  (1/2)Y' + nu Z^2
+    <= ||u||_6 ||nabla u||_3 Z.
+Interpolation and the matrix H^1->L^6 inequality imply
+  ||nabla u||_3
+    <= ||nabla u||_2^(1/2)||nabla u||_6^(1/2)
+    <= C6^(1/2) G^(1/2) Z^(1/2).
+Young's inequality therefore supplies a fixed K>0, depending only on
+the torus Sobolev constants, such that
+  Y' + nu Z^2 <= K nu^(-3) ||u||_6^4 Y.                (5.1)
+
+By (4.1) and Gronwall, for all T<T_*:
+  Y(T) + nu integral_0^T Z^2
+    <= Y(0) exp(K nu^(-3) integral_0^T ||u||_6^4)
+    <= Y(0) exp(K nu^(-3) Q).                          (5.2)
+For the integrated version, first use Y(t)<=Y(0)exp(A(t)),
+A(t)=K nu^(-3)integral_0^t||u||_6^4, in the integrated form of (5.1).
+
+Mean-zero Poincare now gives a uniform H^1 bound on [0,T_*).
+If T_*<infinity, the local H^1 theorem supplies a common positive
+lifespan at times approaching T_*, extending the solution past T_*.
+Contradiction. Hence T_*=infinity.
+
+Local smooth persistence and uniqueness give the global smooth solution,
+with the strong H^m initial trace for every m. Monotone convergence in T
+extends (0.1)-(0.3) and (5.2) to the indicated infinite time integrals.
+No Galerkin limit or rough-initial-trace theorem is required for this
+smooth-data root.
+
+6. UNRESTRICTED LERAY-HOPF UNIQUENESS
+
+Fix T<infinity and any U in LH_nu([0,T];u0). Put d=U-u.
+The weak formulation tested against the smooth u, combined with the
+energy inequality for U and energy equality for u, yields relative energy:
+  (1/2)||d(t)||_2^2 + nu integral_0^t||nabla d||_2^2
+    <= |integral_0^t integral (d.nabla)u.d|.
+The standard time-cutoff approximation is permissible because u is
+smooth on every finite closed time interval and attains u0 strongly.
+Both velocities preserve mean zero, so d has mean zero.
+
+Spatial integration by parts, div d=0, gives
+  |integral (d.nabla)u.d|
+    = |integral (d.nabla)d.u|
+    <= ||u||_6 ||d||_3 ||nabla d||_2
+    <= C6^(1/2)||u||_6 ||d||_2^(1/2)||nabla d||_2^(3/2)
+    <= (nu/2)||nabla d||_2^2
+       + K_U nu^(-3)||u||_6^4||d||_2^2.
+The coefficient is integrable by (0.3). Integral Gronwall and d(0)=0
+give d=0. No smallness or Serrin assumption is imposed on U.
+
+Sections 1-6 prove the exact root theorem.                         QED
+
+7. SECOND PHYSICAL ENDPOINT: L^2_t L^infinity_x
+
+For mean-zero periodic f in H^2, the Agmon inequality is
+  ||f||_infinity^2 <= C_A^2 ||f||_{dot H^1}||f||_{dot H^2}.
+A Fourier proof splits the absolute series at radius R. The low-frequency
+sum is bounded by const*R^(1/2)||f||_{dot H^1}; the high-frequency sum
+by const*R^(-1/2)||f||_{dot H^2}. Optimizing R proves the inequality;
+the spectral gap handles the lowest admissible radius.
+
+Ordinary energy gives integral_0^infinity G^2 <= ||u0||_2^2/(2nu).
+Equation (5.2) gives integral_0^infinity Z^2 <= G(0)^2 exp(A_*)/nu,
+where A_*=K nu^(-3)Q. Therefore
+  integral_0^infinity ||u||_infinity^2
+    <= C_A^2 ||u0||_2 ||nabla u0||_2 exp(A_*/2)/(sqrt(2)nu).
+
+Thus the same solution also satisfies L^2_t L^infinity_x. This reaches
+the physical uniqueness interface sought in REGULARITY_FRONT. The bound
+here depends on the smooth datum's H^1 norm; it is not the directional
+heat estimate with a constant times ||u0||_2^2/nu.
+
+8. FROZEN DECOMPOSITION ADMISSION: PRESERVED ROOT
+
+Pi_j f = average of f in coordinate x_j, j in {1,2,3}.
+a_j=Pi_j u0; r_j=(I-Pi_j)u0.
+D_j=||partial_j u0||_2; G0=||nabla u0||_2; B_j=||a_j||_2.
+
+NSE_DECOMP_SMOOTH_SMALL remains exactly:
+  exists c,Cd>0, forall nu>0, forall u0 in C^infty_{sigma,0},
+  [exists j: sqrt(D_j G0) exp(Cd B_j^2/nu^2)<c nu]
+  => Global_nu(u0).
+Constants are fixed for the normalized unit torus. No numerical values
+or executable checker thresholds are asserted.
+
+8.1. Admission reduction.
+The Fourier multiplier of Pi_j is 1_{k_j=0}. It preserves divergence,
+commutes with derivatives, and is an orthogonal projection. Thus
+  ||r_j||_2 <= (2pi)^(-1)D_j,
+  ||nabla r_j||_2 <= G0,
+  ||r_j||_{dot H^(1/2)}^2 <= ||r_j||_2||nabla r_j||_2.
+Hence
+  ||r_j||_{dot H^(1/2)} <= (2pi)^(-1/2)sqrt(D_j G0).  (8.1)
+
+For delta=1/3 define the inhomogeneous anisotropic norm by squared weight
+  (1+|2pi k_perp|^2)^(1/3)(1+|2pi k_j|^2)^(1/6).
+Its weight is bounded by (1+|2pi k|^2)^(1/2). On nonzero modes this
+is bounded by a fixed multiple of 2pi|k|. Consequently
+  ||r_j||_{H_j^(1/3,1/6)}
+    <= K_ani ||r_j||_{dot H^(1/2)}
+    <= K_ani(2pi)^(-1/2)sqrt(D_j G0).                (8.2)
+Changing between T^3 and the 2pi-periodic torus changes only fixed
+geometric constants.
+
+8.2. Independent base evolution.
+Let V solve the autonomous 2D3C system with V(0)=a_j and partial_j V=0.
+For j=3 this is 2D NSE for (V1,V2), and passive advection-diffusion
+  partial_t V3 + (V1,V2).nabla_h V3 = nu Delta_h V3.
+Smooth initial data yield a global smooth V, by 2D vorticity energy,
+parabolic regularity, and the linear passive equation. In particular
+  V in L^4(0,T;L^6(T^3)) for every finite T.
+
+The full remainder z=u-V obeys
+  partial_t z - nu Delta z
+    + P(V.nabla z + z.nabla V + z.nabla z)=0,
+  z(0)=r_j.
+Iftimie [R2], Theorem 2.2, supplies a global solution with
+  z in L^4_t H_j^(2/3,1/3) intersect L^infinity_t H_j^(1/3,1/6)
+under its anisotropic exponential smallness admission. Since
+Pi_j r_j=0 initially, its additional projected-remainder term vanishes.
+Equation (8.2), with c decreased and Cd increased if necessary, implies
+that admission from the unchanged frozen hypothesis.
+
+8.3. Isotropic Serrin realization.
+The embedding
+  H_j^(2/3,1/3)(T^3) -> L^6(T^3)
+follows by applying H^(2/3)(T^2)->L^6(T^2) in the transverse variables
+and Hilbert-valued H^(1/3)(T)->L^6(T) in the distinguished variable.
+More explicitly:
+  ||f||_{L6_j L6_perp}
+    <= K ||(1-Delta_perp)^(1/3) f||_{L6_j L2_perp}
+    <= K' ||(1-partial_j^2)^(1/6)(1-Delta_perp)^(1/3) f||_2.
+Equivalently, apply the commuting Bessel potentials in the two variable
+groups, then Minkowski. Therefore z in L^4_t L^6_x, and
+  u=V+z in L^4(0,T;L^6_x) for every finite T.
+
+The local smooth solution belongs to Iftimie's uniqueness class on every
+compact subinterval of its lifespan and thus agrees with this global
+solution there. If its maximal lifespan were finite, the global solution's
+L^4 L^6 bound would, by (5.1), bound its H^1 norm up to that lifespan.
+Local H^1 continuation excludes that case. Section 6 then proves uniqueness
+against all Leray-Hopf competitors. Strong trace follows from smooth local
+persistence. This proves the frozen root without changing its hypothesis.
+
+8.4. Required correction to the earlier decomposition argument.
+The autonomous V above is NOT asserted to equal Pi_j u(t).
+For v=Pi_j u and w=(I-Pi_j)u, the exact projected equation is
+  partial_t v - nu Delta_h v + P(v.nabla v)
+    = -P Pi_j(w.nabla w).
+In general the right side does not vanish. Likewise Pi_j z(0)=0 does not
+imply Pi_j z(t)=0. The earlier use of an autonomous evolution for Pi_j u
+is replaced here by Theorem 2.2 and the independent V. The theorem statement
+NSE_DECOMP_SMOOTH_SMALL is preserved.
+
+9. CROSS-BRANCH CLASS RELATIONS
+
+Let D_nu denote the smooth frozen derivative-admission class from section 8.
+Then
+  K_nu subset {u0 : Global_nu(u0)},
+  D_nu subset {u0 : Global_nu(u0)},
+  K_nu union D_nu subset {u0 : Global_nu(u0)}.          (9.1)
+
+These are two distinct admission mechanisms.
+
+Noninclusion K_nu not-subset D_nu:
+  u_n = epsilon/sqrt(n) *
+        (sin(2pi n x2),sin(2pi n x3),sin(2pi n x1)).
+Then u_n is smooth, mean-zero, divergence-free, and
+  ||u_n||_{dot H^(1/2)}^2=3pi epsilon^2,
+  D_j^2=2pi^2 epsilon^2 n,
+  G0^2=6pi^2 epsilon^2 n,
+  B_j^2=epsilon^2/n.
+For small fixed nonzero epsilon all u_n belong to K_nu, while every
+directional derivative admission grows as
+  12^(1/4)pi |epsilon| sqrt(n) exp(Cd epsilon^2/(n nu^2)).
+
+Noninclusion D_nu not-subset K_nu:
+  u_A=(A sin(2pi x2),0,0).
+For j=3, D_j=0, so u_A belongs to D_nu for every A.
+Its critical norm is unbounded as |A| tends to infinity.
+
+Genuinely three-dimensional members of D_nu:
+  u_(A,epsilon)=(A sin(2pi x2),epsilon sin(2pi x3),
+                 epsilon sin(2pi x1)).
+For j=3 its frozen admission is
+  sqrt(2)pi sqrt(|epsilon| sqrt(A^2+2epsilon^2))
+     * exp(Cd(A^2+epsilon^2)/(2nu^2)) < c nu.
+For every fixed A and nu>0 this holds for sufficiently small |epsilon|>0.
+
+Coordinate-independent 2D3C data enter D_nu with zero directional factor.
+Coordinate shear data are a subfamily. General integer-direction shears
+from REGULARITY_FRONT retain their own directional geometry; no inclusion
+of every such field in a coordinate-axis class is used.
+
+10. EXACT PROOF CHAIN FOR THE SMOOTH CRITICAL ROOT
+
+E0. Actual torus Fourier/Sobolev semantics; mean-zero solenoidal fields.
+E1. PERIODIC_RIESZ_HALF_L2_L3 -> scalar periodic H^(1/2)->L^3.
+E2. Component reconstruction -> common C3 for u,nabla u,Lambda u.
+E3. Local periodic H^1 solution + smooth persistence.
+E4. Actual PDE pairing identity (2.1) + certified Holder composition (2.2).
+E5. First-exit absorption -> (0.1), (0.2).
+E6. Fourier interpolation + H^1->L^6 -> (0.3).
+E7. H^1 differential inequality (5.1) + Gronwall + local continuation.
+E8. Relative energy + (0.3) -> unrestricted Leray-Hopf uniqueness.
+E9. Strong initial trace + normalized pressure -> exact Global_nu endpoint.
+
+DEPENDENCY ORDER:
+  (E0,E1,E2,E3) -> E4 -> E5 -> E6 -> E7 -> (E8,E9) -> ROOT.
+
+The small smooth theorem does not require the full rough L^2 construction,
+an infinite directional Schur theorem, M7, RH, HVR, or a time-zero limit of
+a solution defined only away from t=0.
+
+11. CURRENT FORMAL REUSE AND UNRESOLVED ENDPOINTS
+
+Source snapshot: randogelist/Methlib, regularity-B-assembly, 2026-11-10.
+
+pkg1/LEAN_PASSED_STACK.txt records matching native Windows Lean 4.33.0
+compilation and theorem-level standard-only audits for these ten modules:
+  H12_FOURIER_FOUNDATIONS
+  H12_SPECTRAL_ENERGY_BRIDGE
+  H12_CRITICAL_ABSORPTION
+  H12_CRITICAL_TRILINEAR_COMPILER
+  H12_HOLDER_LP_ADAPTER
+  NSE_POINTWISE_PAIRING_IDENTIFICATION
+  NSE_PAIRING_POINTWISE_LP_LIFT
+  NSE_PHYSICAL_LP_DATA_CONSTRUCTION
+  PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS
+  PERIODIC_HHALF_L3_COMPONENT_COMPILER
+
+The last compiler constructs C3=9 C_scalar under its scalar certificates.
+The scalar HLS compiler remains a candidate in the retrieved current ledger.
+The stated remaining seams are
+  PERIODIC_RIESZ_HALF_L2_L3;
+  H12_LOCAL_CONTINUATION.
+
+Exact semantic requirement:
+PeriodicStrongSlice stores arbitrary J,u,w in L^3. Its type alone does not
+assert J=nabla u or w=Lambda u. Its scalar E,D parameters alone do not assert
+E=||Lambda^(1/2)u||_2 or D=||Lambda^(3/2)u||_2.
+An actual-solution adapter must prove those four identities, preserve the
+physical torus measure, and prove the actual time-differentiated PDE energy
+law. A successful abstract compiler does not discharge these identities.
+
+For the smooth root, H12_LOCAL_CONTINUATION must be expanded into E3 and
+E7-E9, with E4's physical solution identities explicitly connected. These
+are substantive analytic proof obligations, although complete at B-tier
+by the derivation above and established local analysis.
+
+Cross-branch roles:
+  pkg1: direct critical absorption and Holder/component proof spine.
+  NSE_DECOMP: independent 2D3C base; root conditional on AnalyticEndpoints.
+  NSE_NOH: torus/projection/Fourier adapters; rough planar PDE, passive
+           smoothing and energy/trace lifting remain separate endpoints.
+  NSE_DECOMP_EXT: frozen mathematical perturbation criterion, retrieved
+                  from NSE_DECOMP_SMOOTH_SMALL_B_TIER.txt; no directory
+                  of this exact name found in the current repository tree.
+  REGULARITY_FRONT: directional heat/Schur/Serrin branch; retrieved register
+                    retains physical synthesis and LH uniqueness obligations.
+
+ARCHITECTURAL CONCLUSION:
+  first physical smooth-small root := pkg1 + E1 + E3-E9;
+  large-2D3C extension := independent base + Iftimie stability + E7-E9.
+This is a proof-dependency conclusion, not a numerical completion estimate.
+
+12. SOURCE RECONCILIATION
+
+The earlier H12 B-tier file places positive-time smoothing before the
+Serrin continuation estimate. Local smoothing alone does not imply global
+smoothing. Sections 4-5 above supply the needed continuation in the valid
+order while retaining its threshold nu/(8C3^3).
+
+The earlier frozen decomposition file identifies the instantaneous average
+with an autonomous 2D3C solution. Section 8.4 gives the corrected equation;
+sections 8.2-8.3 repair the implication using the independent base and
+Iftimie Theorem 2.2. No enlargement of the frozen hypothesis is made.
+
+13. REFERENCES AND SOURCE IDENTIFIERS
+
+[R1] T. Tao, A quantitative formulation of the global regularity problem
+     for the periodic Navier-Stokes equation, arXiv:0710.1604v5,
+     Proposition 2.2 and Section 2.
+     https://arxiv.org/pdf/0710.1604
+
+[R2] D. Iftimie, The 3D Navier-Stokes equations seen as a perturbation
+     of the 2D Navier-Stokes equations, Bull. Soc. Math. France 127 (1999),
+     473-517; Theorem 2.2, printed pp.497-498; equations (1.22)-(1.25).
+     https://www.numdam.org/article/BSMF_1999__127_4_473_0.pdf
+     DOI: 10.24033/bsmf.2358
+
+[P1] Existing critical B-tier derivation:
+https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/H12_SIGMA_SMALL_GLOBAL_REGULARITY_B_TIER.txt
+     Retrieved Git blob: 8465589b28e2b5d16a05bc711515acd7ee776d5e
+
+[P2] Current native-passed ledger:
+https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/LEAN_PASSED_STACK.txt
+     Retrieved Git blob: 1e2fc0b35f6ecd19d4448aeb5162e909e74c47a4
+
+[P3] Actual strong-slice interface:
+https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS.lean
+     Retrieved Git blob: e7d37028507b3e858e4742f977b4a007fd092d73
+
+[P4] Current pkg1 README:
+https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/README.md
+     Retrieved Git blob: 03c43a5db9ea5f6edb1dfa6f3e0cd75e51b1a4e7
+
+[P5] Frozen mathematical statement, current version 2:
+     NSE_DECOMP_SMOOTH_SMALL_B_TIER.txt
+https://chatgpt.com/library?file_id=libfile_b972b35920288191965727d77cf8a9d5&account_id=personal
+
+14. STATUS
+
+! C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY = B_TIER.
+! NSE_DECOMP_SMOOTH_SMALL = B_TIER via corrected section 8.
+! (K_nu union D_nu) -> Global_nu = B_TIER.
+ROOT_A_TIER = NOT_ESTABLISHED.
+ROOT_FORMAL_CLOSURE = NOT_ESTABLISHED.
+ROOT_UNCONDITIONAL_CLOSURE = NOT_ESTABLISHED.
+NEW_LEAN_COMPILATION = NONE.
+NEW_THEOREM_LEVEL_AXIOM_AUDIT = NONE.
+
+The mathematical admissions are explicit sufficient hypotheses.
+No unresolved conjectural premise remains for the stated B-tier results.
+No claim is made that every smooth divergence-free mean-zero datum meets
+either admission. Numerical constant extraction and an executable finite
+admission checker are not established here.

@@ -1,0 +1,19 @@
+FRONTIER_A_PHYSICAL_ENERGY_TRANSFER — A_TIER CANDIDATE
+
+The new theorem transfers the project Fourier-pullback gradient-budget bound
+to supplied fields plus and minus that agree almost everywhere with those
+pullbacks. Given nu > 0, g in L2(eta), finalEnergy + 2 nu integral ||g||²
+<= initialEnergy, and those two field identities, it proves integrability and
+the bound integral sqrt(det Gram) <= (initialEnergy - finalEnergy)/(4 nu).
+
+No Leray-Hopf realization or physical Stokes/helical identification is
+proved. The exact transfer premises, measurable/Borel instances, and types
+are in FrontierPhysicalTransferWithEnergy.lean. The meaning of the energies
+is not fixed by the theorem. Neither this theorem nor physical Navier-Stokes
+regularity has been externally compiled or audited by this package.
+
+The 380 prior targets are retained; the new theorem is the 381st audit target.
+The runner uses the prior cached scheduler and Mathlib cache, enforcing Lean
+4.34.0-rc1. Set MATHLIB_OLEAN_ROOT to the compatible cached Mathlib project.
+No Lean compiler has been executed locally. A successful matching external
+build and theorem-level audit are required for A_TIER promotion.

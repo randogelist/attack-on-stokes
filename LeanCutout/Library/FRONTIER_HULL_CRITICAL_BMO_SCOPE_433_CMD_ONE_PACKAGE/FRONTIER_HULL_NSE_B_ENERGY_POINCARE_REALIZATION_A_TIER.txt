@@ -1,0 +1,63 @@
+FRONTIER_HULL_NSE_B_ENERGY_POINCARE_REALIZATION_433_FIX1_NORMALIZE
+MODE=A_TIER_DERIVATION
+TOOLCHAIN=Native Windows Lean 4.33.0; cached Mathlib
+STATE=A_TIER_CANDIDATE
+NO_LOCAL_LEAN=HONORED
+
+ROOT
+----
+The new module reduces the weighted-energy derivative-sign premise to the
+standard periodic energy identity plus a Poincare damping estimate.
+
+CERTIFICATE
+-----------
+SmoothFrontierEnergyPoincareCertificate stores:
+* one concrete global periodic unforced Methlib solution;
+* one eventual positive period-cell velocity bound;
+* an initial cell-energy majorant E0;
+* a positive decay rate kappa;
+* continuity of the cell L2 energy on [0,infinity);
+* an exact HasDerivAt identity
+      E'(t) = -2 nu D(t)
+  for t>0, encoded by the dissipation carrier;
+* the Poincare estimate
+      kappa E(t) <= 2 nu D(t).
+
+LEAN-DERIVED CHAIN
+------------------
+The module proves by the product rule:
+  d/dt [exp(kappa t) E(t)]
+    = exp(kappa t) [kappa E(t)-2 nu D(t)] <= 0.
+It then invokes the externally passed weighted-derivative, monotonicity,
+energy-decay, compact-integrability, eventual-cell, small-seed,
+positive-time and adjusted NSE-B modules.
+
+AUDIT TARGETS
+-------------
+1. SmoothFrontierEnergyPoincareCertificate.weightedEnergyHasDerivAt
+2. SmoothFrontierEnergyPoincareCertificate.weightedEnergyContinuous
+3. SmoothFrontierEnergyPoincareCertificate.weightedEnergyDifferentiable
+4. SmoothFrontierEnergyPoincareCertificate.weightedEnergyDerivativeNonpositive
+5. SmoothFrontierEnergyPoincareCertificate.certifiedDerivative
+6. certified_smooth_frontier_energy_poincare_hull_derivative_realization
+7. CERTIFIED_SMOOTH_FRONTIER_ENERGY_POINCARE_HULL_NSE_B
+8. realization_of_smooth_frontier_energy_poincare_realization
+9. SMOOTH_FRONTIER_HULL_NSE_B_OF_ENERGY_POINCARE_REALIZATION
+
+PROMOTION
+---------
+A matching native compiler PASS and theorem-level audit with only
+propext, Classical.choice and Quot.sound promotes all nine exact endpoints
+to A_TIER and gives FORMAL_CLOSURE for the certificate-defined class.
+
+The literal SmoothConcreteFrontierHull remains conditional on:
+  SmoothFrontierEnergyPoincareRealization SmoothConcreteFrontierHull.
+Its remaining analytic content is the construction of the concrete global
+frontier solution, an eventual cellwise bound, continuity and exact
+differentiability of the cell energy, the periodic energy identity, and the
+Poincare estimate. No unconditional analytic-hull closure is claimed here.
+
+FIX1_NORMALIZE_PATCH:
+- Replaced convert/ring proof by an explicit derivative coefficient identity.
+- Added Set.mem_Ioi normalization for interior(Ici 0) membership.
+- Theorem statements, premises, and audit targets are unchanged.

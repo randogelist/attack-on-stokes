@@ -1,0 +1,86 @@
+[
+  {
+    "module": "H12_FOURIER_FOUNDATIONS",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/H12_FOURIER_FOUNDATIONS.lean",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": true,
+    "originalGitBlobSHA1": "1c2dd8057835f3a46d37183ee3d4502547444fba",
+    "originalSHA256": "d04afa9b093655921572a17828a71798131e1394b3950d88bf4411881f1b1438",
+    "packagedGitBlobSHA1": "12692ad9dd769b3a88997e53d7cc71343285a793",
+    "packagedSHA256": "36726a3c5edcc2d8ec4b13ec8600ffebca239f08d8b613f611dc2a112529e782",
+    "modification": "import_block_only; theorem bodies unchanged",
+    "currentSourceStatus": "A_TIER_CANDIDATE; external compilation pending"
+  },
+  {
+    "module": "H12_SPECTRAL_ENERGY_BRIDGE",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/H12_SPECTRAL_ENERGY_BRIDGE.lean",
+    "gitBlobSHA1": "8e38a00e398020cbb85f112d057c1902f88f23f5",
+    "sha256": "f7d36176dd377f17cfe5a5766ca4332061d464c811abdd4696ef7fb025b62a61",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": false
+  },
+  {
+    "module": "H12_CRITICAL_ABSORPTION",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/H12_CRITICAL_ABSORPTION.lean",
+    "gitBlobSHA1": "4c94fe9b19fc73422bccdee914bf5e8cd7042061",
+    "sha256": "99ee3a18a658a43b76025a07721dd0f208fdf752626476a6b85060a2a91cb05a",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": false
+  },
+  {
+    "module": "H12_CRITICAL_TRILINEAR_COMPILER",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/H12_CRITICAL_TRILINEAR_COMPILER.lean",
+    "gitBlobSHA1": "677bca7648ad1991fc387df2e8f029eaef24f030",
+    "sha256": "4913d23eb13a4e0a1f3c1474235bd48a1e8a8aa1ef8f0cc8c80b36fb2621e206",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": false
+  },
+  {
+    "module": "H12_HOLDER_LP_ADAPTER",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/H12_HOLDER_LP_ADAPTER.lean",
+    "gitBlobSHA1": "eeddf5784490d08f0240a3c4c5edb2cb2faf73f9",
+    "sha256": "85320626fb4f35e8ca3dc076c4bcb98313ccfd56256dac530e2f0052bf11eb41",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": false
+  },
+  {
+    "module": "NSE_POINTWISE_PAIRING_IDENTIFICATION",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/NSE_POINTWISE_PAIRING_IDENTIFICATION.lean",
+    "gitBlobSHA1": "9cedae3b6c7724e07380d5013f5ed9e364cb1985",
+    "sha256": "b70798977a06d6aad2b1e2e3929e459d80630d4fcd7d5f0ff36fe91003366870",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": false
+  },
+  {
+    "module": "NSE_PAIRING_POINTWISE_LP_LIFT",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/NSE_PAIRING_POINTWISE_LP_LIFT.lean",
+    "gitBlobSHA1": "b62f4ec0a54519f668730dc2c75551705aaa1c58",
+    "sha256": "665338772361956f936a7e5cc001e33471bbcdd3b715b1965070d2ad56bf1026",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": false
+  },
+  {
+    "module": "NSE_PHYSICAL_LP_DATA_CONSTRUCTION",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/NSE_PHYSICAL_LP_DATA_CONSTRUCTION.lean",
+    "gitBlobSHA1": "c884e878028acfa0aaad808a938e87cb944fc64a",
+    "sha256": "f020029e53f75c3fbd2f11957122617e7756f22eacfe3f7cec0163607615003d",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": false
+  },
+  {
+    "module": "PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS.lean",
+    "gitBlobSHA1": "e7d37028507b3e858e4742f977b4a007fd092d73",
+    "sha256": "6674831d0560dcf5f7790196b8f99eaae880376ce953e43af830a5c2242227b0",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": false
+  },
+  {
+    "module": "PERIODIC_HHALF_L3_COMPONENT_COMPILER",
+    "source": "https://github.com/randogelist/Methlib/blob/main/regularity-B-assembly/pkg1/PERIODIC_HHALF_L3_COMPONENT_COMPILER.lean",
+    "gitBlobSHA1": "5a3788b8afd5d4bd165dffafecb5035b8248bc09",
+    "sha256": "83f76d6e9524e5b28958ae67b8a71a1f829290af7c5b433da699cf19104edc41",
+    "priorStatus": "RECORDED_EXTERNAL_PASS_STANDARD_ONLY",
+    "modified": false
+  }
+]

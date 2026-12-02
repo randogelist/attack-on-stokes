@@ -1,0 +1,231 @@
+C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN
+MODE = A_TIER_DERIVATION
+STATUS = A_TIER_CANDIDATE
+PACKAGE = C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1
+REVISION = PROOF_FIX1
+DATE = 2026-11-10
+COMPILER_TARGET = native Windows Lean 4.33.0
+DEPENDENCIES = matching existing Mathlib cache
+LOCAL_LEAN_EXECUTIONS = 0
+PREDECESSOR_EXTERNAL_COMPILATION = FAIL_TIME_MODULE
+EXTERNAL_FIX1_COMPILATION = PENDING
+EXTERNAL_FIX1_THEOREM_AUDIT = PENDING
+PREVIOUS_CLASS_THEOREMS = 28_A_TIER
+NEW_TIME_THEOREMS = 10_A_TIER_CANDIDATE
+NEW_PATH_THEOREMS = 6_A_TIER_CANDIDATE
+TOTAL_AUDIT_INVENTORY = 44
+NSE_GLOBAL_REGULARITY = OUT_OF_SCOPE
+
+1. EXACT ROOT
+
+Namespace: CInfSigmaZeroSmallEnergy.
+
+C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN
+  (nu C3 C6 T : R)
+  (hC3 : 0<C3) (hT : 0<=T)
+  (u0 : Field) (hu0 : u0 in CInfSigmaZeroSmall.K nu C3)
+  (u : Path) (hinit : u(0)=u0)
+  (H : CriticalSlabData nu C3 C6 T u) :
+  EnergySerrinBudget nu C3 C6 T u0 u.
+
+Field = UnitAddTorus(Fin 3) -> EuclideanSpace R (Fin 3).
+Path = R -> Field.
+The original concrete C-infinity datum class is imported unchanged.
+
+Notation:
+  E(t) := ||u(t)||_{dot H^(1/2)};
+  D(t) := ||u(t)||_{dot H^(3/2)};
+  P(t) := ||u(t)||_{L^6}^4;
+  E0 := ||u0||_{dot H^(1/2)};
+  c := C3^3;
+  mu := nu-c*E0.
+
+EnergySerrinBudget expands to:
+  7*nu/8 < mu;
+  forall t in [0,T],
+    E(t)<=E0;
+    E(t)^2+2*mu*integral_0^t D(s)^2 ds <= E0^2;
+    E(t)^4+4*mu*integral_0^t E(s)^2*D(s)^2 ds <= E0^4;
+  Serrin46On(u,T);
+  integral_0^T P(t) dt <= C6^4*E0^4/(4*mu).
+
+The right-hand budget depends on nu,C3,C6,u0, independently of T.
+Each finite slab still requires its explicitly supplied local analytic data.
+
+2. ACTUAL SPATIAL QUANTITIES
+
+E is the previously audited extended-Fourier H^(1/2) norm.
+
+H^(3/2) density:
+  d3(u,k) = (2*pi*|k|)^3 * sum_i |uhat_i(k)|^2.
+D(u) = [ (sum'_k ENNReal.ofReal(d3(u,k)))^(1/2) ].toReal.
+
+The slab data require both extended Fourier norms to be finite.
+Fourier sums are formed in ENNReal before conversion to R.
+
+The L^6 norm is the actual Mathlib spatial norm:
+  l6Norm(u) = (eLpNorm u 6 torusMeasure).toReal.
+The slab data require MemLp(u(t),6,torusMeasure) for every t in [0,T].
+The spatial measure is normalized product Haar measure on T^3.
+No arbitrary scalar profile is substituted for an actual spatial norm.
+
+3. EXPLICIT LOCAL ANALYTIC PREMISES
+
+CriticalSlabData(nu,C3,C6,T,u) contains exactly:
+
+  production: L : R -> R;
+  criticalFinite: finite extended H^(1/2) norm on [0,T];
+  dissipationFinite: finite extended H^(3/2) norm on [0,T];
+  criticalContinuous: E continuous on [0,T];
+  dissipationContinuous: D continuous on [0,T];
+  productionContinuous: L continuous on [0,T];
+  criticalDerivative: (E^2)'(t)=2L(t), t in (0,T);
+  criticalEnergy: L(t)+nu*D(t)^2 <= c*E(t)*D(t)^2;
+  spacetimeMeasurable: actual u is jointly AE strongly measurable;
+  l6Mem: actual u(t) belongs to spatial L^6;
+  densityMeasurable: P is AE strongly measurable on [0,T];
+  interpolation: P(t)<=C6^4*E(t)^2*D(t)^2.
+
+Not assumed:
+  E(t)<=E0;
+  any integrated dissipation estimate;
+  any quartic integral estimate;
+  time integrability of P;
+  a Serrin integral budget;
+  a continuation conclusion;
+  global existence.
+
+The derivative premise is restricted to (0,T). Continuity is imposed on
+[0,T]. No two-sided derivative at the initial time is required.
+
+CriticalSlabData is an explicit argument, not an added axiom.
+No instance of this data is constructed from the full NSE in this package.
+The actual NSE equation, local solution construction, energy identity,
+Sobolev calibration and continuation remain separate analytic obligations.
+
+4. INDEPENDENT PROOF EDGES
+
+first_exit_invariant:
+  compact first-hit construction + prefix nonincrease -> global nonincrease
+  on the supplied finite interval.
+
+critical_nonincrease:
+  E0<nu/(8c);
+  larger bootstrap radius R=nu/(4c);
+  E<=R -> L+(3nu/4)D^2<=0;
+  FTC -> E(t)^2+(3nu/2)*integral_0^t D^2<=E0^2;
+  first exit -> E(t)<=E0.
+
+gap_absorption:
+  E(t)<=E0 -> L(t)+(nu-cE0)D(t)^2<=0.
+
+integrated_dissipation:
+  (E^2)'=2L -> E(t)^2+2mu*integral_0^t D^2<=E0^2.
+
+hasDerivAt_fourth_of_square:
+  derivative of E^2 -> derivative of E^4=4E^2L;
+  no derivative of E itself is needed at a possible zero.
+
+integrated_quartic:
+  E^2*(L+mu D^2)<=0;
+  FTC -> E(t)^4+4mu*integral_0^t E^2D^2<=E0^4.
+
+serrin_density_integrable:
+  G(t)=C6^4 E(t)^2 D(t)^2 is continuous on [0,T];
+  G is integrable;
+  P is measurable and 0<=P<=G;
+  domination -> P is integrable.
+
+serrin_budget_from_quartic:
+  integral P <= C6^4*integral E^2D^2
+             <= C6^4*E0^4/(4mu).
+
+The deterministic root binds these independent opaque theorem declarations
+to the same concrete field path, using the imported class admission theorem.
+Native Lean asynchronous theorem elaboration is enabled in proof modules.
+Completed module imports form the dependency barriers.
+
+5. SERRIN SCOPE
+
+Serrin46On(u,T) is defined concretely as:
+  joint spacetime AE strong measurability;
+  forall t in [0,T], MemLp(u(t),6,torusMeasure);
+  IntervalIntegrable(P,volume,0,T).
+
+The time integrability is derived. The uniform numerical budget uses the
+small initial norm, the first-exit argument and the quartic identity.
+No PDE solution or extension beyond the supplied interval is constructed.
+
+6. QUANTITATIVE RELATION TO THE B_TIER CHAIN
+
+This candidate formalizes the rigorous quartic upper budget
+  C6^4 E0^4 / [4(nu-cE0)].
+The sharper logarithmic-potential budget from the previous B_TIER derivation
+is not asserted as a theorem by this package.
+The datum radius remains exactly 8*C3^3*E0<nu.
+
+7. PREVIOUS EXTERNAL EVIDENCE AND SOURCE IDENTITY
+
+Imported class module:
+  C_INF_SIGMA_ZERO_SMALL_CLASS.lean
+SHA256:
+  78ef6a4f2b413143f794cef6598c8f997bc747e789c8ce4b0c14aac5fbfb47f5
+
+Matched prior external package:
+  C_INF_SIGMA_ZERO_SMALL_CLASS_433_v0_1_0_CANDIDATE
+Prior source-manifest SHA256:
+  83711599895d5ea473746969fcf0a7cded31ebdd6a8515ef800e15f8958edecb
+Prior external result:
+  native Windows Lean4.33.0; build PASS; class theorem audits28;
+  standard axioms only; exact class signature PASS; exit0.
+
+Class source bytes are unchanged. Its historical candidate comment is
+preserved to retain compiled-source/cache identity.
+The predecessor failed in the time module. The 16 additional theorem
+declarations have no matching successful external compiler/audit result.
+The FIX1 package corrects three proof bodies; signatures are unchanged.
+
+8. EXTERNAL CACHED EXECUTION
+
+Entry point: run.cmd from the fully extracted ZIP.
+Default Mathlib project:
+  %USERPROFILE%\lean-native\awpi_phi_rh_lean_sieved_v0_1_1
+Default native compiler:
+  %USERPROFILE%\.elan\toolchains\leanprover--lean4---v4.33.0\bin\lean.exe
+Alternative cached project:
+  run.cmd "C:\absolute\path\to\cached-project"
+
+Existing class cache namespace and content-key scheme are retained:
+  %LOCALAPPDATA%\Methlib\C_INF_SIGMA_ZERO_SMALL_CLASS_433
+The class module can be reused when compiler and dependency fingerprints
+match. New time/root modules are compiled only when their matching artifacts
+are absent. Cached dependency builds are reused; Lake/download/rebuild are absent.
+
+Fresh audit on every run:
+  44 public theorem declarations;
+  completed checked kernel declarations;
+  exact root signature;
+  expanded EnergySerrinBudget signature;
+  imported class signature and C-infinity convention;
+  transitive axioms subset {propext, Classical.choice, Quot.sound}.
+
+PROMOTION = matching external compiler and theorem-level audit only.
+NEW_ROOT_STATUS = A_TIER_CANDIDATE.
+FUTURE_PROMOTION_SCOPE = exact implication from CriticalSlabData to budget.
+UNCONDITIONAL_NSE_GLOBAL_REGULARITY = NOT_ESTABLISHED.
+
+9. PROOF_FIX1
+
+Affected proof bodies:
+  hasDerivAt_fourth_of_square; integrated_dissipation; integrated_quartic.
+
+Typed derivative identities replace broad proof conversion. Explicit
+pointwise FTC functions and endpoint equalities replace inferred function
+powers. Polynomial normalization closes the final integral inequalities.
+
+Full correction ledger: PROOF_FIX1.txt.
+Previous failed package is retained as historical evidence.
+NEW_PROMOTIONS = 0.
+THEOREM_SIGNATURES = UNCHANGED.
+LOCAL_LEAN_EXECUTIONS = 0.
+FIX1_EXTERNAL_VALIDATION = PENDING.

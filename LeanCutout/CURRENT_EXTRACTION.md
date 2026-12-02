@@ -1,6 +1,10 @@
-# Current extraction status — Batch 69
+# Current extraction status — Batch 70
 
-All 146 files on the Batch 68 pending list now have complete transitive project imports at their recorded package foundations. The source walk reached 2,396 distinct paths and added 2,002 direct Lean copies. The cutout now contains 3,312 direct Lean files. The pending direct-import count is zero. `!=!`
+The cutout contains **3,626 direct Lean files**. Batch 69 established static import closure for 3,312. The [ten unpacked historical packages](HISTORICAL_PACKAGES.md) add 314 Lean files whose transitive imports await assessment. [Package provenance and member paths](HISTORICAL_PACKAGES.json)
+
+## Batch 69 import closure
+
+All 146 files on the Batch 68 pending list now have complete transitive project imports at their recorded package foundations. The source walk reached 2,396 distinct paths and added 2,002 direct Lean copies. At Batch 69 the cutout contained 3,312 direct Lean files and the selected roots had zero pending direct imports. `!=!`
 
 | Root group | Selected files | Reachable project modules |
 | --- | ---: | ---: |

@@ -1,0 +1,14 @@
+FRONTIER_A CANONICAL FINAL ENERGY — A-TIER CANDIDATE
+
+The new theorem gram_canonical_with_final_energy gives the bound
+(‖u0‖² − ‖u(T)‖²)/(4ν), for project-defined canonical operator fields,
+from an explicit real gradient time-L² condition, energy inequality, weak
+gradient and zero trace. It derives the almost-everywhere field equalities
+using the canonical interface and the existing weak-gradient/trace bridges.
+The independently defined physical Stokes/helical operator and standard
+Leray–Hopf solution realization are NOT formalized.
+
+This is uncompiled candidate code. An external Windows Lean 4.34.0-rc1
+build and complete standard-only theorem-level axiom audit are required.
+The runner reuses the existing RC1_CanonicalGradient cache and audits all
+381 inherited theorem targets and the one new target. No Lean was run locally.

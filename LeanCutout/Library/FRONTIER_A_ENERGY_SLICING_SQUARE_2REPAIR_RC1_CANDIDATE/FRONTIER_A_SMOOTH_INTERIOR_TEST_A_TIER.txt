@@ -1,0 +1,22 @@
+FRONTIER A: SMOOTH INTERIOR TEST CORRECTION — A-TIER CANDIDATE
+
+This package is based on the externally passed ZERO_COMPONENT candidate,
+whose payload SHA-256 is dcc5725853e79b68904a7d456b27041dbc6b0f8b16a204e23f3ce34489e80991
+and whose reported audit covered 445 named theorems. That earlier receipt does
+not certify this changed package.
+
+The sole Lean source change is in FrontierInteriorWeakNSE.InteriorTest.smooth:
+ContDiff ℝ ⊤ is replaced by ContDiff ℝ (⊤ : ℕ∞). In this Mathlib notation,
+the former is analytic order and the latter requests all finite derivatives.
+This expands the test class and strengthens the universally quantified interior
+weak-equation premise. The previous combination of an analytic global test and
+compact support does not provide the intended general C-infinity test class.
+
+The existing Gram implication depends on separately supplied energy, weak-
+gradient, and trace premises; it does not use the interior equation. This
+correction does not establish the spacetime-to-slice weak-gradient bridge,
+physical Stokes square-root identification, or the standard Leray-Hopf
+realization. The corrected predicate and its dependent theorems await a new
+native Windows Lean 4.34.0-rc1 compile and theorem-level axiom audit. No local
+Lean run was performed. Older *_A_TIER.txt files describe earlier candidates
+and their references to pending runs are historical.

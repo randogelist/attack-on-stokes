@@ -1,0 +1,20 @@
+FRONTIER A SEPARATED-TEST SLICING — A-TIER CANDIDATE
+
+This candidate builds on the externally passed ZERO_COMPONENT package and
+includes the unverified smooth interior test correction from the subsequent
+SMOOTH_INTERIOR_TEST candidate. Its new results have not been compiled.
+
+The new theorem assumes locally Bochner-integrable L2 velocity and gradient
+trajectories and vanishing time integrals of their weak-derivative residuals
+against each smooth compactly supported time test and each spatial Schwartz
+test. Under these explicit assumptions, it derives graph membership of the
+weighted time averages, then the slice-wise weak-gradient identities a.e.
+The spatial testing map takes values in the complex velocity fiber.
+
+The separated-test premise is not derived here from a standard Leray-Hopf
+spacetime formulation, nor is equality proved with double integrals of an
+independent jointly measurable representative. Independent physical Stokes
+square-root and solution realization questions remain open.
+
+The candidate awaits the external cached native Windows Lean 4.34.0-rc1 build
+and matching named-theorem axiom audit. No local Lean run was performed.

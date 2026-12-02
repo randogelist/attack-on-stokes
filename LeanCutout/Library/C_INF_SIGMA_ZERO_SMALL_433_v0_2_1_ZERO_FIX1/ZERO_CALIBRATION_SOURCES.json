@@ -1,0 +1,39 @@
+{
+  "file": "CInfSmall/ZeroUniqueness.lean",
+  "sha256": "1e58afb9b791ac8d6c8c573ed8941acaf05b22e503f0703258fa2e831dab9924",
+  "theorem_count": 20,
+  "theorems": [
+    "CInfSmall.ZeroMilestone.kineticEnergy_nonneg",
+    "CInfSmall.ZeroMilestone.gradientEnergy_nonneg",
+    "CInfSmall.ZeroMilestone.kineticEnergy_zero",
+    "CInfSmall.ZeroMilestone.ae_zero_of_kineticEnergy_zero",
+    "CInfSmall.ZeroMilestone.lerayHopf_zero_every_time",
+    "CInfSmall.ZeroMilestone.zero_lhUnique",
+    "CInfSmall.ZeroMilestone.fourierCoeff_zero",
+    "CInfSmall.ZeroMilestone.sobolevTerm_zero",
+    "CInfSmall.ZeroMilestone.hNorm_zero",
+    "CInfSmall.ZeroMilestone.criticalNorm_zero",
+    "CInfSmall.ZeroMilestone.zero_hasSobolevNorm",
+    "CInfSmall.ZeroMilestone.zero_smoothDatum",
+    "CInfSmall.ZeroMilestone.zero_smallDatum",
+    "CInfSmall.ZeroMilestone.zero_nseAt",
+    "CInfSmall.ZeroMilestone.zero_classicalOn",
+    "CInfSmall.ZeroMilestone.zero_globalEvolution",
+    "CInfSmall.ZeroMilestone.zero_strongSobolevTrace",
+    "CInfSmall.ZeroMilestone.ZERO_DATUM_GLOBAL_REGULARITY",
+    "CInfSmall.ZeroMilestone.ZERO_CLASS_NONEMPTY",
+    "CInfSmall.ZeroMilestone.ZERO_SMALL_DATUM_CALIBRATION"
+  ],
+  "local_lean_executions": 0,
+  "scope": "zero singleton calibration, not the full critical small-data class",
+  "mathlib_reference": "v4.33.0",
+  "primary_sources": [
+    "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/MeasureTheory/Function/L2Space.lean",
+    "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+    "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean",
+    "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+    "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/Calculus/ContDiff/Basic.lean"
+  ],
+  "previous_sha256": "f6f307a3e789eec8afa1bf40bf08258284db3dea25ed578b0c56c6825c1c7296",
+  "proof_repair": "Explicit function equality for the zero Sobolev sequence"
+}

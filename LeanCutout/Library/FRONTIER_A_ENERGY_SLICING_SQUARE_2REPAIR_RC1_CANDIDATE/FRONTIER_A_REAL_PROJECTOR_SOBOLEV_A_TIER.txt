@@ -1,0 +1,13 @@
+FRONTIER_A REAL PROJECTOR AND FORWARD SOBOLEV — A-TIER CANDIDATE
+
+The forward-Sobolev candidate assembles existing project-domain and Fourier
+symbol results and proves the Riesz reconstruction norm bound by the supplied
+real matrix L² norm. Its graph application assumes the displayed weak-gradient
+identities. The reverse domain inclusion, norm equality, independent Stokes
+square-root identification, standard Leray–Hopf realization and Navier–Stokes
+regularity remain open. New Lean sources have not been compiled or audited.
+The runner retains the existing cached native Windows Lean 4.34.0-rc1 workflow
+and all prior audit targets, with new theorem-level audits appended.
+
+FIX1 repairs the real-inner-product instance mismatch in the orthogonality
+proof. The original candidate failed before root/audit; FIX1 is uncompiled.

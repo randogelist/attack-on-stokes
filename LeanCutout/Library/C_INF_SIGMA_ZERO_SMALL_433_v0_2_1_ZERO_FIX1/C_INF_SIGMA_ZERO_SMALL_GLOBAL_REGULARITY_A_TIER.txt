@@ -1,0 +1,102 @@
+C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY
+PACKAGE = C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1
+MODE = A_TIER_DERIVATION
+STATUS = A_TIER_CANDIDATE
+COMPILER_TARGET = native Windows Lean 4.33.0
+LOCAL_LEAN_EXECUTIONS = 0
+DEPENDENCIES = existing matching Mathlib cache
+EXTERNAL_COMPILATION = PENDING
+THEOREM_AXIOM_AUDITS = PENDING; 132 REQUIRED
+
+SPECIFICATION_CORRECTION
+
+Mathlib v4.33 differentiability order has two distinct infinite values:
+  ContDiff Real top = C-omega (analytic)
+  ContDiff Real infty = C-infinity (all finite differentiability orders)
+The audited FIX4 Contracts accidentally used the first value at five sites.
+FIX4 remains a kernel-verified implication for its exact analytic definitions.
+It did not certify the intended C-infinity formulation.
+The analytic-through-t=0 local-existence premise exceeds ordinary smooth theory.
+This package corrects the five sites and adds fresh order-specific audit guards.
+No old audit is treated as a proof of the corrected definitions.
+
+EXACT_CONDITIONAL_ROOT
+
+CInfSmall.C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_OF_ENDPOINTS :
+  forall C3 C6, AnalyticEndpoints C3 C6 ->
+  forall nu>0 u0, SmallDatum nu C3 u0 -> GlobalConclusion nu u0.
+
+SMOOTH_ORDER = C_INFINITY
+DATUM = smooth; mean-zero; divergence-free on normalized T^3
+SMALLNESS = criticalNorm(u0) < nu/(8*C3^3)
+CONCLUSION = actual global smooth unforced NSE evolution,
+  strong all-H^m trace and uniqueness against every concrete LH competitor.
+UNRESOLVED_ARGUMENT = AnalyticEndpoints C3 C6
+UNRESOLVED_FIELDS = positive constants; localExistence; physical;
+  sobolev; serrinContinuation; smoothTrace; weakStrong
+ANALYTIC_ENDPOINT_INHABITANT = NOT_CONSTRUCTED
+FULL_SMALL_CLASS_UNCONDITIONAL_CLOSURE = NOT_ESTABLISHED
+
+ENDPOINT_INDEPENDENT_CALIBRATION
+
+CInfSmall.ZeroMilestone.ZERO_DATUM_GLOBAL_REGULARITY :
+  forall nu>0, GlobalConclusion nu 0.
+
+CInfSmall.ZeroMilestone.ZERO_SMALL_DATUM_CALIBRATION :
+  forall nu>0 C3>0, exists u0,
+    u0=0 AND SmallDatum nu C3 u0 AND GlobalConclusion nu u0.
+
+ZERO_VELOCITY = 0
+ZERO_PRESSURE = 0
+CALIBRATION_DATUM_CLASS = {0}
+ANALYTIC_ENDPOINT_PARAMETERS_OF_CALIBRATION = NONE
+LITERATURE_AXIOMS_ADDED = 0
+SORRY_OR_ADMIT = 0
+NEW_THEOREMS = 20
+
+Uniqueness proof: every-time MemLp 2 supplies integrability of squared norm;
+zero-start LH energy inequality and nonnegative dissipation force energy zero;
+the integrable squared norm vanishes almost everywhere at every time.
+The proof uses the actual LH definition, not an admitted uniqueness endpoint.
+This singleton calibration does not establish a nonzero-data regularity class.
+
+NONZERO_TARGET
+
+u0(x)=a*cos(2*pi*x2)*e1; a != 0.
+u(t,x)=a*exp(-4*pi^2*nu*t)*cos(2*pi*x2)*e1; p=0.
+Target obligations: current-torus realization; normalized mean zero;
+physical Fourier norm; all-H^m trace; unrestricted LH uniqueness.
+NONZERO_TARGET_IMPLEMENTATION = OPEN
+NONZERO_MILESTONE_MARKER = NOT_ISSUED
+
+AUDIT
+
+Completed kernel theorem declarations: 132.
+Permitted transitive axioms: propext; Classical.choice; Quot.sound.
+Exact conditional root type; exact zero root and zero-small-class types.
+Five smooth-order guards; fresh audit required on every run.
+Cache key algorithm and dependency hash memoization remain unchanged.
+Ten vendor modules and TimeCalculus retain their previously audited source bytes.
+Contracts and its downstream imports require the new matching external run.
+Prepared code establishes no new A_TIER or closure marker.
+
+ZERO_FIX1
+
+EXTERNAL_RUN = r-20261110-210451-2d871d06
+OBSERVED_C_INFINITY_CONTRACTS_COMPILATION = EXIT_ZERO
+OBSERVED_FAILURE = ZeroUniqueness.lean:96; Summable sequence mismatch
+REPAIR = funext proves sobolevTerm s 0 = zero sequence; rewrite the whole function
+CHANGED_THEOREM_BODY = zero_hasSobolevNorm
+THEOREM_STATEMENT_CHANGES = 0
+THEOREM_PREMISE_CHANGES = 0
+DEFINITION_CHANGES = 0
+AUDIT_CHANGES = 0
+RUNNER_CHANGES = 0
+CACHE_REUSE = RETAINED
+REQUIRED_THEOREM_AUDITS = 132
+CALIBRATION_CLASS = {0}
+NONZERO_REGULAR_CLASS = OPEN
+LOCAL_LEAN_EXECUTIONS = 0
+STATUS = A_TIER_CANDIDATE
+CURRENT_EXTERNAL_COMPILATION = PENDING
+CURRENT_FRESH_THEOREM_AXIOM_AUDIT = PENDING

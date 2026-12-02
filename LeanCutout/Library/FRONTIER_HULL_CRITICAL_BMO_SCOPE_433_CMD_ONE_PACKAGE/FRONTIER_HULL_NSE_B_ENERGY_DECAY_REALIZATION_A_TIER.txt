@@ -1,0 +1,56 @@
+FRONTIER_HULL_NSE_B_ENERGY_DECAY_REALIZATION_433
+MODE=A_TIER_DERIVATION
+DATE=2026-11-09
+TOOLCHAIN_TARGET=Native Windows Lean 4.33.0; cached Mathlib and previously verified Methlib modules
+STATUS=A_TIER_CANDIDATE
+NO_LOCAL_LEAN=No local Lean execution was performed.
+
+EXACT PURPOSE
+This layer reduces the remaining smooth-frontier analytic realization premise
+to an explicit periodic energy-decay certificate.  It assumes:
+1. one concrete periodic unforced global Methlib solution;
+2. unit-cell square/cube integrability for all nonnegative times;
+3. one positive uniform pointwise velocity bound;
+4. constants E0>=0 and kappa>0 with
+     cubeL2Mass(t) <= E0 * exp(-kappa*t),  t>=0.
+
+DERIVED INSIDE LEAN
+- Tendsto f atTop (nhds 0) -> VanishesAtInfinity f.
+- C*exp(-kappa*t) vanishes at positive infinity for kappa>0.
+- The explicit exponential energy estimate implies cubeL2Mass -> 0.
+- The resulting certificate supplies SmoothFrontierAnalyticCertificate.
+- The complete already audited chain then supplies SmallPeriodicSeed,
+  PositiveTimeState, FEF_B_POSITIVE_TIME and hasGlobalSolution.
+
+AUDIT TARGETS
+1. vanishesAtInfinity_of_tendsto_zero
+2. vanishesAtInfinity_const_mul_exp_neg
+3. SmoothFrontierEnergyDecayCertificate.cubeL2MassVanishes
+4. SmoothFrontierEnergyDecayCertificate.certifiedSmooth
+5. certified_smooth_frontier_energy_decay_hull_smooth_realization
+6. CERTIFIED_SMOOTH_FRONTIER_ENERGY_DECAY_HULL_NSE_B
+7. realization_of_smooth_frontier_energy_decay_realization
+8. SMOOTH_FRONTIER_HULL_NSE_B_OF_ENERGY_DECAY_REALIZATION
+
+FORMAL STATUS AFTER A MATCHING PASS
+- The eight exact endpoints may be promoted to A_TIER only after native
+  compilation and theorem-level standard-only axiom audit.
+- The certificate-defined class obtains FORMAL_CLOSURE.
+- An externally defined hull obtains CONDITIONAL_FORMAL_CLOSURE under
+  SmoothFrontierEnergyDecayRealization Hull.
+
+REMAINING LITERAL PDE ENDPOINT
+  SmoothFrontierEnergyDecayRealization SmoothConcreteFrontierHull
+
+This final analytic endpoint must construct the concrete periodic frontier
+solution and prove the uniform pointwise bound and the explicit exponential
+unit-cell L2 estimate.  In the B-tier analysis these follow from the smooth
+frontier stability theorem, periodic energy identity and Poincare inequality.
+They are not yet encoded in the concrete Methlib model.
+
+UNCONDITIONAL_CLOSURE is not claimed before that literal PDE endpoint is
+formalized, compiled and theorem-level audited.
+
+FIX1_FUNCNORM_PATCH
+- Replaced the failed Tendsto composition normalization with an explicit hcomp and simpa [Function.comp_def].
+- No theorem statement, premise, audit target, or cache dependency was changed.

@@ -1,0 +1,79 @@
+FRONTIER_HULL_CRITICAL_BMO_SCOPE_433
+MODE=A_TIER_DERIVATION
+DATE=2026-11-09
+STATE=A_TIER_CANDIDATE
+TOOLCHAIN_TARGET=Native Windows Lean 4.33.0 with cached Mathlib and Methlib NSE-B modules
+NO_LOCAL_LEAN=HONORED
+
+FROZEN SCOPE
+============
+The module formalizes the corrected project interpretation:
+
+  SmoothFrontierHull_{1/2}(nu)
+      subset H^(1/2)_sigma(T^3)
+      subset BMO^(-1)_sigma(T^3),
+
+and the hull is a structured global-regularity subclass containing data of
+arbitrarily large BMO^(-1) gauge.  The unified class additionally contains the
+classical small H^(1/2)_sigma class.
+
+EXACT FORMAL INTERFACES
+=======================
+The source is parameterized by explicit predicates:
+
+  H12Sigma       : RInitial -> Prop
+  BMOInvSigma    : RInitial -> Prop
+  SmallH12Sigma  : RInitial -> Prop
+  bmoInvGauge    : RInitial -> Real
+  Hull           : FrontierPredicate
+
+CriticalBMOScope records:
+
+1. Hull -> H12Sigma;
+2. H12Sigma -> BMOInvSigma;
+3. SmallH12Sigma -> H12Sigma;
+4. the classical small-data global-solution endpoint;
+5. arbitrary-large frontier centers in the selected BMO^(-1) gauge.
+
+The existing explicit premise
+
+  SmoothFrontierEnergyPoincareRealization Hull
+
+supplies the already audited global NSE-B conclusion for the frontier branch.
+
+THEOREM TARGETS
+===============
+frontier_hull_subset_h12
+frontier_hull_subset_bmoInv
+frontier_hull_regular_bmoInv
+small_h12_mem_unified_frontier
+unified_frontier_subset_h12
+unified_frontier_subset_bmoInv
+unified_frontier_regular_bmoInv
+arbitrarily_large_regular_bmoInv
+FRONTIER_HULL_CRITICAL_BMO_SCOPE
+
+CLAIM BOUNDARY
+==============
+A successful native compiler and standard-only axiom audit promotes the exact
+logical scope theorems to A_TIER.  It does NOT by itself instantiate periodic
+H^(1/2), BMO^(-1), their norm embedding, the Fujita-Kato theorem, or the
+literal SmoothConcreteFrontierHull realization.
+
+The concrete analytic completion still requires:
+
+  CriticalBMOScope SmoothConcreteFrontierHull
+    PeriodicH12Sigma PeriodicBMOInvSigma PeriodicSmallH12Sigma
+    periodicBMOInvNorm
+
+and
+
+  SmoothFrontierEnergyPoincareRealization SmoothConcreteFrontierHull.
+
+PROMOTION
+=========
+Prepared source: A_TIER_CANDIDATE.
+Matching native compile + standard-only theorem audit: !! A_TIER.
+Exact implication from both named semantic premises: !!! CONDITIONAL_FORMAL_CLOSURE.
+Unconditional concrete H^(1/2)/BMO^(-1) theorem: not claimed until the two
+semantic premises are kernel-proved and audited.

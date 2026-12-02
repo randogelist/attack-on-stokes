@@ -1,0 +1,10 @@
+FRONTIER A SLICING LAPLACIAN INFINITY — FIX1 CANDIDATE
+
+Repairs the four external run module failures. Slicing statements now require
+smooth compactly supported tests (ContDiff at the ENat infinity order), rather
+than only analytic tests. This necessarily strengthens the test-average premise
+in both generic and weak-gradient slicing theorems. The original test premise
+was insufficient for the proposed conclusion and never passed the Lean kernel.
+Other named theorem statements are unchanged. No Lean has been run locally.
+The root audit remains pending. Physical Leray–Hopf realization, Stokes square
+root identification, and deriving smooth-average inputs remain open.

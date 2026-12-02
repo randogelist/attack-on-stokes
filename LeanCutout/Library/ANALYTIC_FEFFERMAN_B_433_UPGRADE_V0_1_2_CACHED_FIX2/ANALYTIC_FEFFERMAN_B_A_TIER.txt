@@ -1,0 +1,25 @@
+ANALYTIC_FEFFERMAN_B_433_UPGRADE_V0_1_2_CACHED_FIX2
+STATUS=A_TIER_CANDIDATE
+
+Frozen theorem
+  AnalyticFeffermanB.ANALYTIC_FEFFERMAN_B_OBSTRUCT :
+    ¬ AnalyticFeffermanB.ANALYTIC_FEFFERMAN_B
+
+Frozen witness
+  CondFeffB.shearDatum
+
+Compilation plan
+  The established native Windows Lean 4.33.0 evidence for
+  CondFeffB.COND_FEFF_B_OBSTRUCT is treated as a cached, kernel-compiled base.
+  Only ANALYTIC_FEFFERMAN_B.lean and the exact signature/audit modules compile.
+
+Required base evidence
+  RUN=PASS
+  THEOREM=CondFeffB.COND_FEFF_B_OBSTRUCT
+  THEOREM_AXIOM_AUDIT=STANDARD_ONLY
+  lib\COND_FEFF_B_OBSTRUCT.olean
+  native-paths.txt
+
+Promotion condition
+  A_TIER requires the new native compiler output to report RUN=PASS and all six
+  theorem-level axiom audits as STANDARD_ONLY. Prepared source is not promotion.

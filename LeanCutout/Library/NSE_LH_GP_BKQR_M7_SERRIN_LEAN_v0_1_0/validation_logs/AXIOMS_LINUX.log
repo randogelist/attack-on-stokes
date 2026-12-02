@@ -1,0 +1,15 @@
+CUSTOM_DECLARATIONS_CHECKED=508
+ALL_CUSTOM_AXIOMS=PASS
+'NSE.HilbertEntrance.orthonormal_lh_nse_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.Representation.canonicalBKQR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.Representation.exact_bkqr_state_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.critical_balance_of_modal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.prefixPayment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.strict_margin_cannot_be_dropped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.criticalRealization_injects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.operator_injects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.weightedVector_memℓp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.integratedSerrinBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.lh_encoding_m7_serrin_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.nse_lh_gp_bkqr_m7_serrin_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSE.nse_lh_ledger_gp_bkqr_m7_serrin_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]

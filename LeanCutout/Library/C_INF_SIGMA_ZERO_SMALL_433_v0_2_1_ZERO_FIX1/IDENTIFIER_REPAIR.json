@@ -1,0 +1,14 @@
+{
+  "path": "CInfSmall/Contracts.lean",
+  "external_failure": "unexpected token 'partial'; expected identifier",
+  "old_identifier": "partial",
+  "new_identifier": "spatialPartial",
+  "replaced_tokens": 12,
+  "intermediate_sha256": "8fc7b6e4a673d4a8561b4d81a8fb594bdf6c5f4ada599b23001e197f6950b75a",
+  "final_sha256": "ff07bf3c16f331aa5468da4e86e5b6a6afe9e1663f6170144de8a393c26dbff2",
+  "inverse_rename_byte_equality": true,
+  "theorem_statements_changed": false,
+  "theorem_bodies_changed": false,
+  "status": "A_TIER_CANDIDATE",
+  "external_compilation": "PENDING"
+}

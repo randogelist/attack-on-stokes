@@ -1,0 +1,152 @@
+H12_SIGMA_HIERARCHY_INSTANTIATION
+================================
+
+MODE=A_TIER_DERIVATION
+VERSION=v0_2_1_FIX1
+TOOLCHAIN=Lean 4.33.0 native Windows
+STATUS=A_TIER_CANDIDATE
+NO_LOCAL_LEAN=ENFORCED
+
+======================================================================
+1. EXACT FOUR-SPACE HIERARCHY
+======================================================================
+
+Let Mode3 = Z^3 and CVec3 = C^3.  Let
+
+  lambda_k = 2*pi*|k|,
+
+  q(u,k) = lambda_k * ||u_hat(k)||^2.
+
+Define the complex Fourier carrier
+
+  H12SigmaCarrier
+    = {u_hat : Z^3 -> C^3 |
+         forall k, k dot u_hat(k) = 0,
+         Summable(k |-> q(u,k))}.
+
+Define the Fourier reality predicate
+
+  FourierReal(u)
+    <-> forall k,i,
+          u_hat(-k)_i = conjugate(u_hat(k)_i).
+
+Then
+
+  H12Sigma
+    = {u : H12SigmaCarrier | FourierReal(u)}.
+
+  H12Sigma0
+    = {u : H12Sigma | u_hat(0)=0}.
+
+Define
+
+  ||u||_(H12dot)
+    = sqrt(sum_k lambda_k ||u_hat(k)||^2),
+
+  r_small(nu,C3) = nu/(8*C3^3),
+  r_boot(nu,C3)  = nu/(4*C3^3).
+
+Then
+
+  H12SigmaSmall(nu,C3)
+    = {u : H12Sigma | ||u||_(H12dot) < r_small(nu,C3)}.
+
+  H12Sigma0Small(nu,C3)
+    = {u : H12SigmaSmall(nu,C3) | u_hat(0)=0}.
+
+Thus, definitionally,
+
+  H12Sigma0Small
+    subset H12SigmaSmall
+    subset H12Sigma,
+
+and canonically,
+
+  H12Sigma0Small
+    subset H12Sigma0
+    subset H12Sigma.
+
+The zero Fourier mode is unrestricted in H12Sigma and H12SigmaSmall.
+The homogeneous norm does not charge that mode.
+
+======================================================================
+2. ROOT LEAN THEOREM
+======================================================================
+
+H12SigmaHierarchyInstantiation.H12_SIGMA_HIERARCHY_INSTANTIATION
+  {nu C3 : R}
+  (hnu : 0 < nu)
+  (hC3 : 0 < C3)
+  (u : H12Sigma0Small nu C3) :
+  Sigma0SmallCertificate nu C3 u
+
+The certificate contains:
+
+  FourierReal(u),
+  u_hat(0)=0,
+  forall k, SolenoidalAt(k,u_hat(k)),
+  Summable(k |-> lambda_k ||u_hat(k)||^2),
+  ||u||_(H12dot) < nu/(8*C3^3),
+  ||u||_(H12dot) <= nu/(4*C3^3).
+
+======================================================================
+3. PRIOR A-TIER REUSE
+======================================================================
+
+The exact conversion
+
+  H12Sigma0Small(nu,C3)
+    -> H12SigmaSmallInstantiation.H12SigmaSmall(nu,C3)
+
+is defined by forgetting Fourier reality while preserving coefficients,
+mean-zero, solenoidality, summability, and the critical norm.
+
+The bootstrap certificate is obtained from the already externally certified
+root theorem
+
+  H12_SIGMA_SMALL_INSTANTIATION.
+
+No analytic existence, Sobolev embedding, NSE evolution, or continuation
+premise is introduced.
+
+======================================================================
+4. PROMOTION CONDITION
+======================================================================
+
+A_TIER requires a matching external native Windows Lean 4.33.0 transcript:
+
+  PROOF_ESCAPE_SCAN=PASS
+  COMPILE_H12_FOURIER_FOUNDATIONS=PASS
+  COMPILE_H12_SPECTRAL_ENERGY_BRIDGE=PASS
+  COMPILE_H12_CRITICAL_ABSORPTION=PASS
+  COMPILE_H12_SIGMA_SMALL_INSTANTIATION=PASS
+  COMPILE_H12_SIGMA_HIERARCHY_INSTANTIATION=PASS
+  THEOREM_SIGNATURE_CHECK=PASS
+  THEOREM_AXIOM_AUDIT=PASS_NO_SORRYAX_OR_OFREDUCEBOOL
+  GOODWORKFLOWFRONTIER::H12_SIGMA_HIERARCHY_INSTANTIATION::RUN=PASS
+
+Until that transcript exists:
+
+  STATUS=A_TIER_CANDIDATE.
+
+
+======================================================================
+5. FIX1 CORRECTION
+======================================================================
+
+The v0_2_0 source attempted to rewrite
+
+  smallRadius nu C3 = nu/(8*C3^3)
+
+inside the type of a nested dependent subtype certificate.  Lean correctly
+rejected the generated motive because the outer subtype itself depends on the
+radius expression.
+
+The replacement proof uses definitional reduction only:
+
+  change hhalfNorm u.1.1 < smallRadius nu C3
+  exact u.1.2
+
+The proof is therefore the exact smallness field stored in
+H12Sigma0Small.  No theorem statement, hierarchy definition, radius,
+coefficient function, premise, endpoint, or axiom policy changes.

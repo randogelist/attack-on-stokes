@@ -1,0 +1,92 @@
+{
+  "repository": "leanprover-community/mathlib4",
+  "ref": "v4.33.0",
+  "verification": "Exact tagged primary source retrieved via GitHub connector; existence/import declarations and defining symbols inspected. No Lean compiler executed. Import adequacy remains a candidate until external compilation.",
+  "modules": [
+    {
+      "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "git_blob_sha": "08ab569e1977c455fdde0a67df2131ea1fc864c5",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/Fourier/AddCircleMulti.lean"
+    },
+    {
+      "path": "Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "git_blob_sha": "a938a909f274d3e80ab0fdb44aa490022fd40d2d",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/InnerProductSpace/PiL2.lean"
+    },
+    {
+      "path": "Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+      "git_blob_sha": "ea6dcd1f2fa6d0faf661a2024b3ab5edfa952928",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean"
+    },
+    {
+      "path": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+      "git_blob_sha": "86ee5817a80feccb86eb9e6fae7b0730007c54c4",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean"
+    },
+    {
+      "path": "Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean",
+      "git_blob_sha": "4ec7ec8c950bd5a381fe2d9bf0a81f717bc88756",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean"
+    },
+    {
+      "path": "Mathlib/Tactic/Ext.lean",
+      "git_blob_sha": "6ca0251ecdb3247bcc5d19471993b8ef50f77a59",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Tactic/Ext.lean"
+    },
+    {
+      "path": "Mathlib/Tactic/Linarith.lean",
+      "git_blob_sha": "8cf3ec37fc80830c8af828638c75ff84f1282697",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Tactic/Linarith.lean"
+    },
+    {
+      "path": "Mathlib/Tactic/NormNum.lean",
+      "git_blob_sha": "7a839bb5977144ed76659766bc6df8ca25d27ba6",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Tactic/NormNum.lean"
+    },
+    {
+      "path": "Mathlib/Tactic/Positivity.lean",
+      "git_blob_sha": "eb572be5d1060a5a07072555a748da2692eb0a37",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Tactic/Positivity.lean"
+    },
+    {
+      "path": "Mathlib/Tactic/Ring.lean",
+      "git_blob_sha": "a0dab621a2ef7cf31047a5144a31a5fcde10b1ee",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Tactic/Ring.lean"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Basic.lean",
+      "git_blob_sha": "fdc4223dfb61b4cf3a3ba2bf8b33589e3feb336b",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/Calculus/ContDiff/Basic.lean"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+      "git_blob_sha": "99b298181811591362a2467cfd825017ac9d0fef",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/Calculus/Deriv/Basic.lean"
+    },
+    {
+      "path": "Mathlib/Analysis/SpecialFunctions/Pow/Real.lean",
+      "git_blob_sha": "4fa7722f332deb748b54c7b0bda553bb1b979ad0",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean"
+    },
+    {
+      "path": "Mathlib/Analysis/SpecialFunctions/Sqrt.lean",
+      "git_blob_sha": "97eb457d12cd8d572257fca6f330c5b3788f7dd9",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/SpecialFunctions/Sqrt.lean"
+    },
+    {
+      "path": "Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+      "git_blob_sha": "f771df1cab54c03c2feb5ea2a42a4578104d5feb",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean"
+    },
+    {
+      "path": "Mathlib/MeasureTheory/Integral/Bochner/Basic.lean",
+      "git_blob_sha": "5aab70490dd61ebcfaf9c50ef26dcb612c25091b",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean"
+    },
+    {
+      "path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "git_blob_sha": "25c0a0fb7a00de99b17f38d2dc45810e40745f06",
+      "source_url": "https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/MeasureTheory/Measure/Prod.lean"
+    }
+  ]
+}

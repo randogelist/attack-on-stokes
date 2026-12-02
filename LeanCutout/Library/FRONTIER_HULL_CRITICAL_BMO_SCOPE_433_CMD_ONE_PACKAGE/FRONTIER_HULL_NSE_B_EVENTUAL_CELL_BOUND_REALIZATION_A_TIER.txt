@@ -1,0 +1,19 @@
+PATCH=FIX2_CHANGE
+PATCH_SCOPE=remove non-progressing dsimp; change goal to scalar r^3 <= M*r^2; prove by monotone multiplication
+COMPILER_STATUS=A_TIER_CANDIDATE; native Lean 4.33.0 run required
+
+FRONTIER_HULL_NSE_B_EVENTUAL_CELL_BOUND_REALIZATION_433
+MODE=A_TIER_DERIVATION
+STATE=A_TIER_CANDIDATE
+TOOLCHAIN=Native Windows Lean 4.33.0; cached Mathlib
+NO_LOCAL_LEAN=Lean was not executed in the assembly environment.
+
+ROOT
+The certificate stores one concrete periodic global unforced solution, an eventual positive pointwise bound on the unit period cell, and an exponential unit-cell L2 estimate. Smoothness and compactness derive the missing finite-slab bound. Lean then obtains one positive cell bound for all nonnegative times, cell L3 decay, exact SmallPeriodicSeed witnesses, PositiveTimeState, and the adjusted NSE-B global-solution endpoints.
+
+PROMOTION
+Matching native compilation plus theorem-level standard-only axiom audit promotes the fourteen exact endpoints to A_TIER and the certificate-defined class to FORMAL_CLOSURE.
+
+REMAINING ANALYTIC PREMISE
+SmoothFrontierEventualCellEnergyRealization SmoothConcreteFrontierHull.
+It requires construction of the concrete global frontier solution, an eventual pointwise bound on the unit cell, and an exponential unit-cell L2 estimate.

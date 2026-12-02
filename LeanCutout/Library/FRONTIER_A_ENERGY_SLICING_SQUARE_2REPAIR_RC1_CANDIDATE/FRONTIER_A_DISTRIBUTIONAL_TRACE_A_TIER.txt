@@ -1,0 +1,8 @@
+FRONTIER_A DISTRIBUTIONAL TRACE — A-TIER CANDIDATE
+
+The proposed bridge establishes equivalence between zero real trace a.e. and
+zero repeated column divergence distribution for a supplied real L2 gradient.
+It derives real helical splitting and the canonical final-energy Gram bound
+with this divergence condition and the other displayed hypotheses. A standard
+Leray-Hopf realization and independent Stokes identification remain open.
+New code is uncompiled. Cached native Windows Lean 4.34.0-rc1 runner.

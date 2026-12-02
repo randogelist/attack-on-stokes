@@ -1,0 +1,45 @@
+{
+  "status": "A_TIER_CANDIDATE",
+  "base_package": "C_INF_SIGMA_ZERO_SMALL_433_v0_1_3_PROOF_FIX3",
+  "base_archive_sha256": "8e822fb8672ec31dc051ec9510ad967be6352100e3fa9b18c4a7c09c50a6f040",
+  "source_path": "CInfSmall/Assembly.lean",
+  "source_sha256_before": "b6bffd0684770226e8e7bc2f0963391ba6f4d43616d8c48ccada6cba32d8f441",
+  "source_sha256_after": "64026d34695e51b75952aba1cfd149fe3307f64b4e4f47379d6ba08c798a7793",
+  "external_evidence_source": "user-provided FIX3 console excerpt",
+  "external_run": "r-20261110-204418-6cd16f48",
+  "observed_compile_exit_zero": [
+    "PERIODIC_HHALF_L3_COMPONENT_COMPILER",
+    "CInfSmall.Endpoints"
+  ],
+  "observed_failure": {
+    "module": "CInfSmall.Assembly",
+    "line_42": "rewrite did not match criticalConstant with a hidden state parameter",
+    "line_76": "ContinuousOn pointwise multiplication type mismatch"
+  },
+  "proof_replacements": [
+    {
+      "before": "  rw [hc] at htri\n  exact (P.energy_pairing t ht).trans htri",
+      "after": "  calc\n    P.L t + \u03bd * F.D t ^ 2\n        \u2264 criticalConstant (toPeriodicHhalfL3 (S.scalar t ht)) *\n            F.E t * F.D t ^ 2 :=\n      (P.energy_pairing t ht).trans htri\n    _ = C3 ^ 3 * F.E t * F.D t ^ 2 :=\n      congrArg (fun c : \u211d => c * F.E t * F.D t ^ 2) hc"
+    },
+    {
+      "before": "    simpa only [pow_two] using (P.D_continuous T hT).mul (P.D_continuous T hT)",
+      "after": "    exact (P.D_continuous T hT).pow 2"
+    }
+  ],
+  "changed_theorems": [
+    "CInfSmall.physical_critical_energy_bound",
+    "CInfSmall.flow_serrin46_bound"
+  ],
+  "theorem_statement_changes": 0,
+  "premise_changes": 0,
+  "definition_changes": 0,
+  "import_changes": 0,
+  "other_lean_files_byte_identical": true,
+  "audit_lean_byte_identical": true,
+  "runner_byte_identical": true,
+  "cache_key_changes": 0,
+  "local_lean_executions": 0,
+  "current_external_compilation": "PENDING",
+  "current_theorem_axiom_audit": "PENDING",
+  "promotion": "NONE"
+}

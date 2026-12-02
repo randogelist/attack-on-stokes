@@ -1,0 +1,78 @@
+NSE / LERAY-HOPF -> Enc <-> GP <-> BKQR -> M7 -> SERRIN -> CONTINUATION
+Compact native Lean port, version 0.1.0
+
+The same trajectory u is used at every stage. NSE is present in the LH
+entrance; its weak equation is transported through the encoding. The final
+operator anchor uses that same weak data's viscous and nonlinear readouts.
+
+MAIN THEOREMS (NSE/NSEAnchor.lean)
+  NSE.nse_lh_gp_bkqr_m7_serrin_continuation
+  NSE.nse_lh_ledger_gp_bkqr_m7_serrin_continuation
+
+DERIVED IN LEAN
+1. Analysis/synthesis, Parseval and squared distance from a complete real
+   Hilbert space with a dense countable orthonormal family.
+2. Exact countable Enc <-> GP <-> BKQR state equivalences. GP permits any
+   nonzero diagonal gauge. The literal infinite BKQR q-profile is constructed:
+   its coefficient series converges, its normalizer is >=1, its squared
+   weights sum to one, and its adjacent raising equation holds.
+3. Exact same-path transport of the supplied abstract LH weak equation,
+   weak observation continuity, energy bounds and energy ledger.
+4. Critical balance from ordinary modal derivatives and ordinary primitives:
+      X_N(t) + nu*D_N(t) <= X_N(0) + C_N(t).
+   The full effective source includes the viscous remainder of a general
+   basis. No diagonalization of the physical viscous operator is assumed.
+5. Actual time cells at t_n=T*(1-1/(n+1)):
+      m(N,n)=C_N(t_(n+1))-C_N(t_n),
+      debt(N,n)=max(0,m(N,n+1)-(509/605)*m(N,n)).
+   Assume m(N,0)<=S and every debt prefix <= P+theta*mass_prefix,
+   with S,P>=0 and 0<=theta<96/605. Then
+      Astar=(S+P)/(96/605-theta),
+      every mass prefix <= Astar, every C_N(t)<=Astar for 0<=t<T.
+   The endpoint theta=96/605 fails for this scalar criterion; a counterexample
+   is proved. It is not an NSE counterexample.
+6. With X_N(0)<=X0, put M=X0+Astar. Then
+      X_N(t)<=M, D_N(t)<=M/nu.
+   Their actual supremum totals are constructed and both cutoff sequences
+   converge to these totals. Dissipation cutoff monotonicity is derived
+   from the same density primitives. Weighted coefficients enter mathlib's
+   genuine l2 space; their series sums are identified.
+7. Under explicit same-path norm and time-integral identifications, the
+   ACTUAL Lebesgue time integral of the squared L6-squared readout satisfies
+      integral_(0,t] l(u(s))^2 ds <= Csq^2*M^2/nu, for every 0<=t<T.
+   Here Csq is the square of the ordinary Sobolev constant, so this is
+   CS^4*M^2/nu in ordinary norm notation. Local integrability of this
+   fourth-power readout is derived from measurability and domination by
+   integrable dissipation; it is not separately assumed.
+8. The supplied same-u Serrin exit yields ActualSerrin46(u) and Continues(u).
+
+SAME-LH PAYMENT SPECIALIZATION
+  E0 = physicalEnergy(u(0)), equal to ||u(0)||^2 for the Hilbert entrance.
+  L(t) = 2*nu*the supplied LH time integral of kinetic dissipation.
+  The same LH energy law gives L(t)<=E0.
+  If debt_prefix <= P0+kappa*L(t_k)+theta*mass_prefix, then
+  P=P0+kappa*E0 is derived. P0=0 is permitted when that charge is proved.
+  No fixed positive additive constant is forced by the formalization.
+
+EXPLICIT ANALYTIC CONDITIONS
+The concrete physical Hilbert/PDE instance, the ordinary modal law for the
+chosen test readouts, action/dissipation primitives, uniform critical and
+first-cell seeds, the cumulative prefix charge, physical norm/time binding,
+and the same-solution Serrin continuation theorem remain explicit inputs.
+The code does not infer them for every physical LH solution. The abstract
+weak time integral is supplied; the Serrin integral is mathlib Lebesgue.
+See SCOPE.txt for exact distinctions.
+
+All caps are uniform in N and t<T for the fixed T. Constants may depend on
+T. No smallness is imposed on finite S,P,X0,E0,Csq; any nu>0 is allowed.
+The feedback coefficient theta retains its strict margin. A formula in
+B,E0,nu alone is not asserted without proving the remaining conditions.
+
+TOOLS
+Lean 4.33.0 and matching mathlib v4.33.0, pinned by exact git revision.
+RUN.cmd rebuilds all custom sources, audits all custom axiom dependencies,
+and runs both custom and full imported-dependency kernel replay.
+
+This is an independent compact port of the conditional chain, not a
+file-by-file translation of all 116 Rocq modules. The verified Rocq baseline
+has not been modified. No Rocq binaries or proofs are trusted by Lean.

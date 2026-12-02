@@ -1,0 +1,14 @@
+import FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY
+
+#check FiniteFourierShear.profile_hasDerivAt_space
+#check FiniteFourierShear.slope_hasDerivAt_space
+#check FiniteFourierShear.profile_hasDerivAt_time
+#check FiniteFourierShear.velocity_smooth
+#check FiniteFourierShear.convection_zero
+#check FiniteFourierShear.divergence_zero
+#check FiniteFourierShear.momentum
+#check FiniteFourierShear.datum_admissible
+#check FiniteFourierShear.global_solution
+#check FiniteFourierShear.has_global_solution
+#check FiniteFourierShear.FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY
+#check FiniteFourierShear.datum_mem_class

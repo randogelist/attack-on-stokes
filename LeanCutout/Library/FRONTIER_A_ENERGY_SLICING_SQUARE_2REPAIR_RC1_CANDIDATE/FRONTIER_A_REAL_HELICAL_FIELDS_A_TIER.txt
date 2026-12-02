@@ -1,0 +1,14 @@
+FRONTIER_A REAL HELICAL FIELDS — FIX2 A-TIER CANDIDATE
+
+The prior native run reported that rewriting dissipation_ofWeakGradient
+failed inside RealAE despite unfolding the local v. FIX2 instantiates the
+existing equality using the exact velocity, gradient and weak-gradient proof,
+then transports the RealAE hypothesis via congrArg and equality elimination.
+The ring repair from FIX1 is retained. No theorem signature, assumption,
+audit target, or other Lean source is changed.
+
+The candidate retains 401 theorem-level audit targets and the existing cached
+native Windows Lean 4.34.0-rc1 workflow. No Lean was run locally. External
+compilation and complete standard-only theorem-level audits remain required.
+Stokes square-root and standard Leray–Hopf realization remain open; no
+Navier–Stokes regularity conclusion is asserted.

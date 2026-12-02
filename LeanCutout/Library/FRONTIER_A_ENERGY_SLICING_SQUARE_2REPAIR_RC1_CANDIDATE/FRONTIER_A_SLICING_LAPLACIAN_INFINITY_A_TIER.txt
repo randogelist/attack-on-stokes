@@ -1,0 +1,11 @@
+FRONTIER_A SLICING, LAPLACIAN, AND HALF-LINE — A-TIER CANDIDATE
+
+Proposed steps: closed weak-gradient subspace and uniqueness; time slicing from
+explicit smooth time-average membership; graph symmetry and graph-square
+identification with negative distributional Laplacian on supplied first and
+second weak-derivative data; half-line Gram bound from finite-interval bounds.
+All new code is uncompiled, no local Lean run. The graph-square computation
+retains the composite-domain and derivative hypotheses. The slicing premise
+has not been derived from a standard Leray-Hopf spacetime formulation.
+Self-adjoint Stokes square-root identification remains open. The half-line
+conclusion concerns project-defined fields and assumes finite-time inputs.

@@ -1,0 +1,75 @@
+{
+  "package": "C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1",
+  "leanVersion": "4.33.0",
+  "rootModule": "C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN",
+  "modules": [
+    {
+      "name": "C_INF_SIGMA_ZERO_SMALL_CLASS",
+      "path": "C_INF_SIGMA_ZERO_SMALL_CLASS.lean",
+      "imports": []
+    },
+    {
+      "name": "C_INF_SMALL_TIME_ENERGY",
+      "path": "C_INF_SMALL_TIME_ENERGY.lean",
+      "imports": []
+    },
+    {
+      "name": "C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN",
+      "path": "C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN.lean",
+      "imports": [
+        "C_INF_SIGMA_ZERO_SMALL_CLASS",
+        "C_INF_SMALL_TIME_ENERGY"
+      ]
+    }
+  ],
+  "audit": {
+    "path": "Audit.lean",
+    "receipt": "C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN::AUDIT=PASS_STANDARD_ONLY",
+    "theoremNames": [
+      "CInfSigmaZeroSmall.frequency_nonneg",
+      "CInfSigmaZeroSmall.criticalDensity_nonneg",
+      "CInfSigmaZeroSmall.criticalNorm_nonneg",
+      "CInfSigmaZeroSmall.criticalMass_toReal",
+      "CInfSigmaZeroSmall.criticalNorm_eq_sqrt_tsum",
+      "CInfSigmaZeroSmall.criticalMass_ne_top_of_finite",
+      "CInfSigmaZeroSmall.summable_criticalDensity_of_finite",
+      "CInfSigmaZeroSmall.finite_of_summable_criticalDensity",
+      "CInfSigmaZeroSmall.finiteCriticalNorm_iff_summable",
+      "CInfSigmaZeroSmall.mem_K_iff",
+      "CInfSigmaZeroSmall.C_INF_SIGMA_ZERO_SMALL_CLASS_EXACT",
+      "CInfSigmaZeroSmall.smooth_of_mem_K",
+      "CInfSigmaZeroSmall.finite_of_mem_K",
+      "CInfSigmaZeroSmall.summable_of_mem_K",
+      "CInfSigmaZeroSmall.criticalNorm_lt_of_mem_K",
+      "CInfSigmaZeroSmall.smallness_of_mem_K",
+      "CInfSigmaZeroSmall.viscosity_pos_of_mem_K",
+      "CInfSigmaZeroSmall.coercivity_of_mem_K",
+      "CInfSigmaZeroSmall.K_mono_viscosity",
+      "CInfSigmaZeroSmall.fourierCoeff_zero",
+      "CInfSigmaZeroSmall.criticalDensity_zero",
+      "CInfSigmaZeroSmall.criticalMass_zero",
+      "CInfSigmaZeroSmall.criticalSize_zero",
+      "CInfSigmaZeroSmall.criticalNorm_zero",
+      "CInfSigmaZeroSmall.smoothDatum_zero",
+      "CInfSigmaZeroSmall.zero_mem_K",
+      "CInfSigmaZeroSmall.K_nonempty",
+      "CInfSigmaZeroSmall.datum_nonempty",
+      "CInfSmallTimeEnergy.first_exit_invariant",
+      "CInfSmallTimeEnergy.integrated_dissipation",
+      "CInfSmallTimeEnergy.bootstrap_absorption",
+      "CInfSmallTimeEnergy.critical_nonincrease",
+      "CInfSmallTimeEnergy.gap_strict",
+      "CInfSmallTimeEnergy.gap_absorption",
+      "CInfSmallTimeEnergy.hasDerivAt_fourth_of_square",
+      "CInfSmallTimeEnergy.integrated_quartic",
+      "CInfSmallTimeEnergy.critical_energy_quartic",
+      "CInfSmallTimeEnergy.serrin_budget_from_quartic",
+      "CInfSigmaZeroSmallEnergy.dissipationNorm_nonneg",
+      "CInfSigmaZeroSmallEnergy.serrinDensity_nonneg",
+      "CInfSigmaZeroSmallEnergy.serrin_density_integrable",
+      "CInfSigmaZeroSmallEnergy.serrin46_of_slab_data",
+      "CInfSigmaZeroSmallEnergy.initialGap_pos",
+      "CInfSigmaZeroSmallEnergy.C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN"
+    ]
+  }
+}

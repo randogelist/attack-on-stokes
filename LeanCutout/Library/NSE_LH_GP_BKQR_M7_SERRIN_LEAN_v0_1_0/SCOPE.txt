@@ -1,0 +1,49 @@
+FORMAL CLAIM BOUNDARY
+
+1. HilbertEntrance constructs the representation from actual mathlib Hilbert
+   structure and a dense orthonormal family. A concrete solenoidal L2 space
+   over R3 or the torus is not instantiated in this package.
+2. LHNSE is an explicitly supplied abstract model: weak test readouts,
+   temporal integration, observations, energy and dissipation data.
+   Encoding preserves its conditions exactly. It is not, by its name alone,
+   the complete physical Leray-Hopf class.
+3. NSEAnchor binds the modal viscous and nonlinear coefficients to the same
+   WeakNSEData and same u. The viscous field denotes the positive weak
+   viscous operator; a raw Laplacian readout requires the appropriate sign
+   conversion when creating a physical instance. The modal derivative law
+   is an explicit condition, not a conclusion from the abstract weak form.
+4. Ordinary HasDerivAt assumptions are used on 0<=t<T, including at zero.
+   The primitive conditions for the normalized source action are explicit.
+   Algebra at zero capacity does not assert continuity of that quotient.
+5. The prefix payment condition is not derived from LH energy alone. LH
+   bounds its ledger by E0; the proposed cumulative charge remains a premise.
+   Uniform X0 and first-cell seed S also remain premises. P0 may be zero.
+6. Completed quantities are actual suprema of the given finite quantities.
+   Their cutoff limits do not, without a physical identification, prove
+   interchange of an infinite sum with a spatial or temporal integral.
+7. SamePathNormRealization binds the mass and dissipation totals to the
+   same path's measurements. Sobolev/interpolation statements are supplied.
+   Local fourth-power integrability is derived. Actual Lebesgue integration
+   and the quantitative bound are proved using mathlib integration theorems.
+8. ActualSerrin46 and Continues are parameter predicates. SerrinExitContract
+   identifies this actual observable with the intended physical condition,
+   and supplies its continuation implication FOR THIS SAME u. The physical
+   Prodi-Serrin theorem is not proved internally in this package.
+9. For arbitrary finite positive T the theorem can be instantiated when
+   its conditions hold uniformly up to that T. Establishing the conditions
+   for every such T would yield the corresponding continuation conclusions.
+   Finiteness separately at each earlier time is not substituted for a
+   common bound through the endpoint.
+
+The result is the requested conditional same-path composition.
+Unconditional global regularity is not claimed.
+
+LEAN FOUNDATIONS
+Allowed transitive axioms: propext, Classical.choice, Quot.sound.
+No project axiom declarations or admitted proofs are permitted.
+NSE/Audit.lean checks all custom declarations, not just selected endpoints.
+Lean's bundled leanchecker replays declarations through its kernel;
+--fresh additionally replays kernel-relevant declarations from all transitive
+imports into a fresh environment. As designed by Lean, runtime constants
+marked unsafe or partial are excluded by this checker. This is not a separate
+independently implemented verifier.

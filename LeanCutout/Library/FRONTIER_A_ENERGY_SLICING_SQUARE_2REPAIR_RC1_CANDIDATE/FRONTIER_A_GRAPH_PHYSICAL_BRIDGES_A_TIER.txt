@@ -1,0 +1,8 @@
+FRONTIER_A GRAPH AND PHYSICAL BRIDGES — A-TIER CANDIDATE
+
+Two candidate steps: the squared project Fourier graph has symbol
+(2 pi)^2 (xi_0^2 + xi_1^2 + xi_2^2) on its composite domain, and the
+real L2 weak-gradient relation is closed in the product topology.
+The project graph is not yet identified with an independent Stokes operator,
+and no standard Leray-Hopf slicing or half-line limit is proved here.
+New code is uncompiled. Cached native Windows Lean 4.34.0-rc1 required.

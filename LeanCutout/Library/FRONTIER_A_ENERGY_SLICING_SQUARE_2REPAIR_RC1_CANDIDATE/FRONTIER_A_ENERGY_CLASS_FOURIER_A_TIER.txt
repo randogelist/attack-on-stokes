@@ -1,0 +1,10 @@
+FRONTIER_A ENERGY CLASS FOURIER — A-TIER CANDIDATE
+
+A single proposed theorem combines prior audited results: for any time measure,
+a supplied real velocity and weak gradient with explicit L2 and energy-budget
+premises give real Fourier helical fields, their published symbols, and the
+sharp Gram bound with final energy. No divergence or NSE equation is assumed.
+The global measure case requires global L2 and energy-budget inputs.
+Standard Leray–Hopf realization and independent Stokes square-root identification
+remain open. This is a composition, not a proof of those physical premises.
+New code has not been run locally; native cached Lean 4.34.0-rc1 is required.

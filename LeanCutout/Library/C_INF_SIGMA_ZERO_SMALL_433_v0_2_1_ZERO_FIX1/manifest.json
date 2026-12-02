@@ -1,0 +1,260 @@
+{
+  "package": "C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1",
+  "leanVersion": "4.33.0",
+  "rootModule": "C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY",
+  "modules": [
+    {
+      "name": "H12_FOURIER_FOUNDATIONS",
+      "path": "vendor/H12_FOURIER_FOUNDATIONS.lean",
+      "imports": []
+    },
+    {
+      "name": "H12_SPECTRAL_ENERGY_BRIDGE",
+      "path": "vendor/H12_SPECTRAL_ENERGY_BRIDGE.lean",
+      "imports": [
+        "H12_FOURIER_FOUNDATIONS"
+      ]
+    },
+    {
+      "name": "H12_CRITICAL_ABSORPTION",
+      "path": "vendor/H12_CRITICAL_ABSORPTION.lean",
+      "imports": [
+        "H12_SPECTRAL_ENERGY_BRIDGE"
+      ]
+    },
+    {
+      "name": "H12_CRITICAL_TRILINEAR_COMPILER",
+      "path": "vendor/H12_CRITICAL_TRILINEAR_COMPILER.lean",
+      "imports": [
+        "H12_CRITICAL_ABSORPTION"
+      ]
+    },
+    {
+      "name": "H12_HOLDER_LP_ADAPTER",
+      "path": "vendor/H12_HOLDER_LP_ADAPTER.lean",
+      "imports": [
+        "H12_CRITICAL_TRILINEAR_COMPILER"
+      ]
+    },
+    {
+      "name": "NSE_POINTWISE_PAIRING_IDENTIFICATION",
+      "path": "vendor/NSE_POINTWISE_PAIRING_IDENTIFICATION.lean",
+      "imports": [
+        "H12_HOLDER_LP_ADAPTER"
+      ]
+    },
+    {
+      "name": "NSE_PAIRING_POINTWISE_LP_LIFT",
+      "path": "vendor/NSE_PAIRING_POINTWISE_LP_LIFT.lean",
+      "imports": [
+        "NSE_POINTWISE_PAIRING_IDENTIFICATION"
+      ]
+    },
+    {
+      "name": "NSE_PHYSICAL_LP_DATA_CONSTRUCTION",
+      "path": "vendor/NSE_PHYSICAL_LP_DATA_CONSTRUCTION.lean",
+      "imports": [
+        "NSE_PAIRING_POINTWISE_LP_LIFT"
+      ]
+    },
+    {
+      "name": "PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS",
+      "path": "vendor/PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS.lean",
+      "imports": [
+        "NSE_PHYSICAL_LP_DATA_CONSTRUCTION"
+      ]
+    },
+    {
+      "name": "PERIODIC_HHALF_L3_COMPONENT_COMPILER",
+      "path": "vendor/PERIODIC_HHALF_L3_COMPONENT_COMPILER.lean",
+      "imports": [
+        "PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS"
+      ]
+    },
+    {
+      "name": "CInfSmall.Assembly",
+      "path": "CInfSmall/Assembly.lean",
+      "imports": [
+        "CInfSmall.Endpoints",
+        "CInfSmall.TimeCalculus"
+      ]
+    },
+    {
+      "name": "CInfSmall.Contracts",
+      "path": "CInfSmall/Contracts.lean",
+      "imports": []
+    },
+    {
+      "name": "CInfSmall.Endpoints",
+      "path": "CInfSmall/Endpoints.lean",
+      "imports": [
+        "CInfSmall.Contracts",
+        "PERIODIC_HHALF_L3_COMPONENT_COMPILER"
+      ]
+    },
+    {
+      "name": "CInfSmall.TimeCalculus",
+      "path": "CInfSmall/TimeCalculus.lean",
+      "imports": [
+        "H12_CRITICAL_ABSORPTION"
+      ]
+    },
+    {
+      "name": "C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY",
+      "path": "C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY.lean",
+      "imports": [
+        "CInfSmall.Assembly"
+      ]
+    },
+    {
+      "name": "CInfSmall.ZeroUniqueness",
+      "path": "CInfSmall/ZeroUniqueness.lean",
+      "imports": [
+        "CInfSmall.Contracts"
+      ]
+    }
+  ],
+  "audit": {
+    "path": "Audit.lean",
+    "receipt": "C_INF_SIGMA_ZERO_SMALL::AUDIT=PASS_STANDARD_ONLY",
+    "theoremNames": [
+      "H12FourierFoundations.modeReal_zero",
+      "H12FourierFoundations.modeReal_add",
+      "H12FourierFoundations.modeReal_neg",
+      "H12FourierFoundations.freq_nonneg",
+      "H12FourierFoundations.freq_zero",
+      "H12FourierFoundations.freq_neg",
+      "H12FourierFoundations.freq_add_le",
+      "H12FourierFoundations.leray_solenoidal",
+      "H12FourierFoundations.leray_norm_le",
+      "H12FourierFoundations.hhalfTerm_nonneg",
+      "H12FourierFoundations.hthreeHalfTerm_nonneg",
+      "H12FourierFoundations.heatFactor_pos",
+      "H12FourierFoundations.heatFactor_le_one",
+      "H12FourierFoundations.heatCoeff_zero_time",
+      "H12FourierFoundations.heatCoeff_solenoidal",
+      "H12FourierFoundations.hhalfTerm_heat_le",
+      "H12FourierFoundations.heatDatum_coeff",
+      "H12FourierFoundations.rawTransport_zero_left",
+      "H12FourierFoundations.rawTransport_zero_right",
+      "H12FourierFoundations.projectedTransport_solenoidal",
+      "H12FourierFoundations.projectedTransport_norm_le",
+      "H12FourierFoundations.torus_fourier_add",
+      "H12FourierFoundations.H12_FOURIER_FOUNDATIONS",
+      "H12SpectralEnergyBridge.honeTerm_nonneg",
+      "H12SpectralEnergyBridge.honeTerm_sq_eq_hhalf_mul_hthreeHalf",
+      "H12SpectralEnergyBridge.finite_critical_interpolation",
+      "H12SpectralEnergyBridge.hhalfSq_nonneg",
+      "H12SpectralEnergyBridge.heat_hhalfSq_le",
+      "H12SpectralEnergyBridge.torus_character_product",
+      "H12SpectralEnergyBridge.H12_SPECTRAL_ENERGY_BRIDGE",
+      "H12CriticalAbsorption.criticalRadius_pos",
+      "H12CriticalAbsorption.initialRadius_pos",
+      "H12CriticalAbsorption.initialRadius_lt_criticalRadius",
+      "H12CriticalAbsorption.initialSmall_implies_bootstrapSmall",
+      "H12CriticalAbsorption.critical_nonlinearity_absorbed",
+      "H12CriticalAbsorption.absorbed_energy_inequality",
+      "H12CriticalAbsorption.energy_term_nonpositive",
+      "H12CriticalAbsorption.H12_CRITICAL_ABSORPTION",
+      "H12CriticalTrilinearCompiler.criticalConstant_pos",
+      "H12CriticalTrilinearCompiler.critical_trilinear",
+      "H12CriticalTrilinearCompiler.critical_trilinear_absorbed",
+      "H12CriticalTrilinearCompiler.critical_energy_absorbed",
+      "H12CriticalTrilinearCompiler.critical_energy_term_nonpositive",
+      "H12CriticalTrilinearCompiler.H12_CRITICAL_TRILINEAR_COMPILER",
+      "H12HolderLpAdapter.real_holder_33",
+      "H12HolderLpAdapter.real_holder_32_3",
+      "H12HolderLpAdapter.pFinal_eq_one",
+      "H12HolderLpAdapter.tripleProduct_norm_le",
+      "H12HolderLpAdapter.criticalHolder_of_realization",
+      "H12HolderLpAdapter.critical_trilinear_of_realization",
+      "H12HolderLpAdapter.critical_trilinear_absorbed_of_realization",
+      "H12HolderLpAdapter.H12_HOLDER_LP_ADAPTER",
+      "NSEPointwisePairingIdentification.advection_norm_le",
+      "NSEPointwisePairingIdentification.abs_pointwisePairing_le",
+      "NSEPointwisePairingIdentification.abs_pointwisePairing_ae",
+      "NSEPointwisePairingIdentification.integral_pairing_dominated",
+      "NSEPointwisePairingIdentification.criticalHolder_of_nsePairing",
+      "NSEPointwisePairingIdentification.critical_trilinear_of_nsePairing",
+      "NSEPointwisePairingIdentification.critical_trilinear_absorbed_of_nsePairing",
+      "NSEPointwisePairingIdentification.NSE_POINTWISE_PAIRING_IDENTIFICATION",
+      "NSEPairingPointwiseLpLift.tripleProduct_norm_ae",
+      "NSEPairingPointwiseLpLift.pointwiseLift_of_ae",
+      "NSEPairingPointwiseLpLift.physical_pointwise_bound",
+      "NSEPairingPointwiseLpLift.criticalHolder_of_physicalLpData",
+      "NSEPairingPointwiseLpLift.critical_trilinear_of_physicalLpData",
+      "NSEPairingPointwiseLpLift.critical_trilinear_absorbed_of_physicalLpData",
+      "NSEPairingPointwiseLpLift.NSE_PAIRING_POINTWISE_LP_LIFT",
+      "NSEPhysicalLpDataConstruction.tripleMagnitude_memLp_one",
+      "NSEPhysicalLpDataConstruction.pairing_norm_ae_le",
+      "NSEPhysicalLpDataConstruction.pairing_memLp_one",
+      "NSEPhysicalLpDataConstruction.velocityLp_ae",
+      "NSEPhysicalLpDataConstruction.jacobianLp_ae",
+      "NSEPhysicalLpDataConstruction.testLp_ae",
+      "NSEPhysicalLpDataConstruction.pairingLp_ae",
+      "NSEPhysicalLpDataConstruction.criticalHolder_of_rawPhysicalFields",
+      "NSEPhysicalLpDataConstruction.critical_trilinear_of_rawPhysicalFields",
+      "NSEPhysicalLpDataConstruction.critical_trilinear_absorbed_of_rawPhysicalFields",
+      "NSEPhysicalLpDataConstruction.NSE_PHYSICAL_LP_DATA_CONSTRUCTION",
+      "PeriodicStrongSliceToRawPhysicalFields.advection_aestronglyMeasurable",
+      "PeriodicStrongSliceToRawPhysicalFields.pairing_aestronglyMeasurable",
+      "PeriodicStrongSliceToRawPhysicalFields.periodicStrongSlice_has_rawPhysicalFields",
+      "PeriodicStrongSliceToRawPhysicalFields.criticalHolder_of_periodicStrongSlice",
+      "PeriodicStrongSliceToRawPhysicalFields.critical_trilinear_of_periodicStrongSlice",
+      "PeriodicStrongSliceToRawPhysicalFields.critical_trilinear_absorbed_of_periodicStrongSlice",
+      "PeriodicStrongSliceToRawPhysicalFields.PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS",
+      "PeriodicHhalfL3ComponentCompiler.sum3_le_of_forall_le",
+      "PeriodicHhalfL3ComponentCompiler.sum9_le_of_forall_le",
+      "PeriodicHhalfL3ComponentCompiler.compiledConstant_pos",
+      "PeriodicHhalfL3ComponentCompiler.velocity_compiled",
+      "PeriodicHhalfL3ComponentCompiler.gradient_compiled",
+      "PeriodicHhalfL3ComponentCompiler.lambda_compiled",
+      "PeriodicHhalfL3ComponentCompiler.critical_trilinear_of_scalarEndpoint",
+      "PeriodicHhalfL3ComponentCompiler.critical_trilinear_absorbed_of_scalarEndpoint",
+      "PeriodicHhalfL3ComponentCompiler.PERIODIC_HHALF_L3_COMPONENT_COMPILER",
+      "CInfSmall.global_evolution_of_infinite_horizon",
+      "CInfSmall.physical_critical_energy_bound",
+      "CInfSmall.flow_first_exit_integrated",
+      "CInfSmall.flow_serrin46_bound",
+      "CInfSmall.flow_finite_serrin_control",
+      "CInfSmall.hNorm_nonneg",
+      "CInfSmall.criticalNorm_nonneg",
+      "CInfSmall.dissipationNorm_nonneg",
+      "CInfSmall.MaximalFlow.active_of_mem_Icc",
+      "CInfSmall.MaximalFlow.E_nonneg",
+      "CInfSmall.MaximalFlow.D_nonneg",
+      "CInfSmall.TimeCalculus.first_exit_invariant",
+      "CInfSmall.TimeCalculus.prefix_integrated_dissipation",
+      "CInfSmall.TimeCalculus.critical_first_exit_integrated",
+      "CInfSmall.TimeCalculus.serrin_budget_of_dissipation",
+      "CInfSmall.TimeCalculus.dissipation_to_serrin46",
+      "CInfSmall.C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_OF_ENDPOINTS",
+      "CInfSmall.frozen_root_of_analytic_endpoints",
+      "CInfSmall.ZeroMilestone.kineticEnergy_nonneg",
+      "CInfSmall.ZeroMilestone.gradientEnergy_nonneg",
+      "CInfSmall.ZeroMilestone.kineticEnergy_zero",
+      "CInfSmall.ZeroMilestone.ae_zero_of_kineticEnergy_zero",
+      "CInfSmall.ZeroMilestone.lerayHopf_zero_every_time",
+      "CInfSmall.ZeroMilestone.zero_lhUnique",
+      "CInfSmall.ZeroMilestone.fourierCoeff_zero",
+      "CInfSmall.ZeroMilestone.sobolevTerm_zero",
+      "CInfSmall.ZeroMilestone.hNorm_zero",
+      "CInfSmall.ZeroMilestone.criticalNorm_zero",
+      "CInfSmall.ZeroMilestone.zero_hasSobolevNorm",
+      "CInfSmall.ZeroMilestone.zero_smoothDatum",
+      "CInfSmall.ZeroMilestone.zero_smallDatum",
+      "CInfSmall.ZeroMilestone.zero_nseAt",
+      "CInfSmall.ZeroMilestone.zero_classicalOn",
+      "CInfSmall.ZeroMilestone.zero_globalEvolution",
+      "CInfSmall.ZeroMilestone.zero_strongSobolevTrace",
+      "CInfSmall.ZeroMilestone.ZERO_DATUM_GLOBAL_REGULARITY",
+      "CInfSmall.ZeroMilestone.ZERO_CLASS_NONEMPTY",
+      "CInfSmall.ZeroMilestone.ZERO_SMALL_DATUM_CALIBRATION"
+    ],
+    "additionalReceipts": [
+      "SMOOTH_SCOPE=PASS_C_INFINITY",
+      "ZERO_ROOT_EXACT_TYPE=PASS",
+      "ZERO_SMALL_CLASS_EXACT_TYPE=PASS"
+    ]
+  }
+}
