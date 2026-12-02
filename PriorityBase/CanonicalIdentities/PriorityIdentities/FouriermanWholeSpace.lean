@@ -1620,3 +1620,33 @@ theorem wholeSpaceThree_scalarGradient_mul
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_scalarGradient_mul
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+theorem wholeSpaceThree_cutoff_scalarGradient_eventually_eq
+    (ψ : Space → ℝ) (x : Space) :
+    (fun n => scalarGradient (fun y => wholeSpaceThreeCutoff n y * ψ y) x)
+      =ᶠ[Filter.atTop] fun _ => scalarGradient ψ x := by
+  obtain ⟨N, hN⟩ := exists_nat_gt ‖x‖
+  filter_upwards [Filter.eventually_ge_atTop N] with n hn
+  have hNn : (N : ℝ) ≤ n := by exact_mod_cast hn
+  have hxn : ‖x‖ < (n : ℝ) + 1 := by linarith
+  have heq : (fun y => wholeSpaceThreeCutoff n y * ψ y) =ᶠ[𝓝 x] ψ := by
+    filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hxn] with y hy
+    let b : ContDiffBump (0 : Space) := ⟨1, 2, by norm_num, by norm_num⟩
+    have hr : 0 < (n : ℝ) + 1 := by positivity
+    have hball : ((n : ℝ) + 1)⁻¹ • y ∈ Metric.closedBall (0 : Space) b.rIn := by
+      rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
+        abs_of_pos (inv_pos.mpr hr)]
+      change ((n : ℝ) + 1)⁻¹ * ‖y‖ ≤ 1
+      rw [← div_eq_inv_mul]
+      exact (div_le_iff₀ hr).mpr (by simpa using hy.le)
+    change b (((n : ℝ) + 1)⁻¹ • y) * ψ y = ψ y
+    rw [b.one_of_mem_closedBall hball, one_mul]
+  simp only [scalarGradient, heq.fderiv_eq]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_scalarGradient_eventually_eq
