@@ -1,6 +1,6 @@
 import AHVRPrimitiveGRH
 import AHVRPrimeWindowCount
-import AHVRPrimeContinuation
+import AHVRPrimeRawEstimate
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi
 
