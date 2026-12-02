@@ -732,9 +732,40 @@ orders after taking spatial derivatives and applies up to the initial
 trace. Native Lean 4.33.0 checked MeasuremanContinuation, MeasuremanTorus,
 MeasuremanTorusFront and MeasuremanEuclidean. The theorem
 exists_global_real_velocity_pressure_with_smooth_derivative_paths uses
-propext, Classical.choice and Quot.sound. The remaining deterministic
-formalization is the joint spacetime smoothness statement on the product
-domain. The Gaussian event and historical T³ source checks are open.
+propext, Classical.choice and Quot.sound.
+
+For d ≥ 2 and positive viscosity, exists_global_smooth_euclidean_solution
+gives a real velocity and pressure jointly smooth on the product of the
+closed time half-line and Euclidean space for solenoidal Schwartz data
+satisfying the inverse Fourier mass bound. The velocity attains the datum
+at time zero, is divergence free, and solves the unforced momentum
+equation with that pressure at positive times.
+
+MeasuremanEuclideanData proves continuity of the inverse Fourier mass,
+physical L² norm and homogeneous critical norm in the Schwartz topology
+on the closed subspace of real divergence-free data. The open set given
+by the mass bound and both strict size bounds lies in the interior of
+the global regularity and large-data event.
+
+MeasuremanEuclideanPackets constructs one sequence of unit physical L²
+packets in that subspace for each d ≥ 2. A real, even transverse Fourier
+spectrum supported in opposite unit balls gives each packet. Its inverse
+mass decays at least as fast as the reciprocal distance of the support
+from the origin, while its homogeneous critical norm is at least one.
+For any viscosity ν > 0, size threshold R > 1 and finite cap B ≥ 2R,
+the family contains a packet whose signed multiples with 2R ≤ |t| ≤ B
+remain in the event interior after addition of any two perturbations
+from one common open neighborhood of zero in the Schwartz topology.
+
+Native Lean 4.33.0 checked MeasuremanContinuation, MeasuremanTorus,
+MeasuremanTorusFront, MeasuremanEuclidean, MeasuremanGaussian,
+MeasuremanPackets, MeasuremanEuclideanData and MeasuremanEuclideanPackets.
+The joint solution, open-set inclusion and robust packet family checked
+with propext, Classical.choice and Quot.sound.
+
+These are deterministic results. Construction of a fixed Gaussian law
+with the required finite variance changes and verification of the
+historical T³ law against original evidence are still open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources
