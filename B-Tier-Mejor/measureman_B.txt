@@ -403,6 +403,11 @@ gradient against the existing SingularClosure Leray-projected full
 convolution on smooth T³ states. Lean 4.33.0 reports propext,
 Classical.choice and Quot.sound using the PO07 native dependencies.
 
+MeasuremanEuclidean.lean checks the product-to-convolution identity
+and its directional derivative multiplier on the Euclidean Schwartz
+core. Lean 4.33.0 reports propext, Classical.choice and Quot.sound.
+The full Sobolev extension and physical pressure realization remain.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
