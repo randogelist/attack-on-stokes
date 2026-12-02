@@ -43,15 +43,19 @@ Fourierman follows the finite Fourier-square budget of the same maximal solution
 
 To update the checklist, record the accepted proof in the goal register and run `python3 parallel-bridge-workflow/checkpoint_table.py --write`.
 
-## Priority theorems
+<a id="priority-theorems"></a>
+
+## Priority-Base
 
 | Priority | What it supplies | Native check |
 |---|---|---|
 | NSE_A ↔ NSE_B | Reduces the whole-space/periodic equivalence to two open obstruction transfers at fixed viscosity. | [H0108](LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0108/Check.lean) |
 | $C^\infty_{\sigma,0}$ representation | Encodes smooth periodic three-dimensional data by admissible arithmetic Fourier coefficients and reconstructs the field uniquely. | [PR01](LeanCutout/CompilePackets/PlannedRoots/endpoints/PR01/Check.lean) |
-| QFB | Gives a smooth tail for every periodic three-dimensional Leray–Hopf solution with mean-zero solenoidal energy data. | [PO07](LeanCutout/CompilePackets/ProjectOwners/endpoints/PO07/Check.lean) |
+| QFB | Gives a smooth tail for every periodic three-dimensional Leray–Hopf solution with mean-zero solenoidal energy data. Continuation from zero also requires a matching regular prefix. | [PO07](LeanCutout/CompilePackets/ProjectOwners/endpoints/PO07/Check.lean) |
 
-[Priority statements, source declarations and hypotheses](endpoints/CONSTRUCTIVE_ENTRYPOINTS.md#priority-theorems)
+**AHVRPNT unconditional amendment (conductor one).** The principal-character endpoints A21 and A28 give reconstruction from continued prime powers and convergence of prime-power moments against compactly supported tests. The general A01 statement retains its AHVR hypothesis. [Amendment assembly](LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/PriorityBase.lean)
+
+[Priority-Base statements and hypotheses](endpoints/CONSTRUCTIVE_ENTRYPOINTS.md#priority-base)
 
 ## The theorem structure
 
