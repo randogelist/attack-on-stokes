@@ -466,6 +466,7 @@ globs = [
   "Spine.Bridges.GraphReadout",
   "Spine.Bridges.GraphTranslation",
   "Spine.Bridges.PhysicalGraph",
+  "Spine.Bridges.HorizonRestart",
   "Spine.Bridges.DU03",
   "Spine.Bridges.M3_1",
   "Spine.Bridges.M3_2",
@@ -482,7 +483,7 @@ globs = [
 [[lean_lib]]
 name = "HorizonAssembly"
 roots = []
-globs = ["PriorityBase.HorizonAssembly"]
+globs = ["PriorityBase.HorizonAssembly", "PriorityBase.NativeHorizons"]
 
 [[lean_lib]]
 name = "PeriodicStokesDensity"

@@ -50,6 +50,7 @@ import Spine.Bridges.M10_3
 import Spine.Bridges.M10_6
 import Spine.Bridges.M3_1
 import Spine.Bridges.M4_4
+import Spine.Bridges.HorizonRestart
 import Spine.Bridges.M6_7
 import Spine.Bridges.D4_CRITICAL
 import Spine.Bridges.EH03
