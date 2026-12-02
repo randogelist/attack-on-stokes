@@ -560,6 +560,10 @@ The frequency-integrated dissipation theorem exchanges time and
 frequency integrals and converts the inverse-weighted heat rate to
 the first-order dissipation, including the zero mode.
 
+The combined inverse-norm energy estimate replaces the weighted
+forcing integral by the time integral of the squared Fourier L¹ mass
+under the stated pointwise projected convolution bound.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

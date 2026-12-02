@@ -573,6 +573,47 @@ theorem inverseNorm_forcing_bound {F : Type*} [MeasurableSpace F] [AddGroup F]
       dsimp [conv]
       rw [convolution_mass μ ha ha, pow_two]
 
+/-- The frequency-integrated heat inequality and the projected
+convolution estimate give the inverse-norm energy inequality. -/
+theorem inverseNorm_energy_of_convolution {F : Type*} [MeasurableSpace F] [AddGroup F]
+    [MeasurableAdd₂ F] [MeasurableNeg F] (μ : Measure F)
+    [SFinite μ] [μ.IsAddRightInvariant] (time : Measure ℝ) [SFinite time]
+    (ν C : ℝ≥0∞) {radius : F → ℝ≥0∞}
+    (hr : Measurable radius) (hfinite : ∀ x, radius x ≠ ⊤)
+    (amplitude forcing : ℝ × F → ℝ≥0∞)
+    (ha : Measurable amplitude) (hf : Measurable forcing) (start finish : ℝ)
+    (hmode : ∀ x, amplitude (finish, x) +
+        (∫⁻ t, (ν * radius x ^ 2) * amplitude (t, x) ∂time) ≤
+          amplitude (start, x) + ∫⁻ t, forcing (t, x) ∂time)
+    (hprojected : ∀ t x, forcing (t, x) ≤
+      (C * ∫⁻ y, amplitude (t, y) * amplitude (t, x - y) ∂μ) * radius x) :
+    (∫⁻ x, amplitude (finish, x) / radius x ∂μ) +
+        ν * (∫⁻ t, ∫⁻ x, radius x * amplitude (t, x) ∂μ ∂time) ≤
+      (∫⁻ x, amplitude (start, x) / radius x ∂μ) +
+        C * (∫⁻ t, (∫⁻ x, amplitude (t, x) ∂μ) ^ 2 ∂time) := by
+  let D (t : ℝ) := ∫⁻ x, radius x * amplitude (t, x) ∂μ
+  let Q (t : ℝ) := (∫⁻ x, amplitude (t, x) ∂μ) ^ (2 : ℕ)
+  have hD : Measurable D :=
+    Measurable.lintegral_prod_right' ((hr.comp measurable_snd).mul ha)
+  have hQ : Measurable Q := (Measurable.lintegral_prod_right' ha).pow_const _
+  have hforce :
+      (∫⁻ t, ∫⁻ x, forcing (t, x) / radius x ∂μ ∂time) ≤ C * ∫⁻ t, Q t ∂time := by
+    rw [← lintegral_const_mul C hQ]
+    apply lintegral_mono
+    intro t
+    exact inverseNorm_forcing_bound μ
+      (ha.comp (measurable_const.prodMk measurable_id)) hfinite C (hprojected t)
+  have hheat := inverseNorm_integrated_dissipation μ time ν hr hfinite
+    amplitude forcing ha hf start finish hmode
+  have hpull : (∫⁻ t, ∫⁻ x, ν * (radius x * amplitude (t, x)) ∂μ ∂time) =
+      ν * ∫⁻ t, D t ∂time := by
+    rw [← lintegral_const_mul ν hD]
+    apply lintegral_congr
+    intro t
+    exact lintegral_const_mul ν (hr.mul (ha.comp (measurable_const.prodMk measurable_id)))
+  rw [hpull] at hheat
+  exact hheat.trans (add_le_add_right hforce _)
+
 /-- Square-integrable Fourier amplitudes give an integrable product
 at each output frequency. Reflection and translation preserve the
 frequency measure. -/
@@ -821,3 +862,4 @@ end Measureman
 #print axioms Measureman.heatMode_dissipation_le
 #print axioms Measureman.heatMode_dissipation_of_ode
 #print axioms Measureman.inverseNorm_integrated_dissipation
+#print axioms Measureman.inverseNorm_energy_of_convolution
