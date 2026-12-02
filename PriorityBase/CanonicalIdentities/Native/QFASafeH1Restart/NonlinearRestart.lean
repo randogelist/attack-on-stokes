@@ -88,7 +88,7 @@ noncomputable def freeHeatRestartPath {ν : ℝ} (hν : 0 < ν) (T : ℝ)
   have hu : U t₀ = wholeSpaceHeatH1Sigma hν.le t.property.1.le v := by
     simp only [U, t₀, max_eq_left t.property.1.le]
   rw [hu]
-  dsimp only [G, projectedHeatGradientKernel, dif_pos t.property.1]
+  simp only [G, projectedHeatGradientKernel, dif_pos t.property.1]
   exact (Lp.coeFn_smul _ _).trans ((he.symm.const_smul _).trans (Lp.coeFn_smul _ _).symm)
 
 theorem freeHeatRestartPath_initial {ν T : ℝ} (hν : 0 < ν) (hT : 0 ≤ T)
@@ -97,6 +97,7 @@ theorem freeHeatRestartPath_initial {ν T : ℝ} (hν : 0 < ν) (hT : 0 ≤ T)
   change wholeSpaceHeatH1Sigma hν.le (le_max_right (0 : ℝ) 0) v = v
   simpa only [max_self] using wholeSpaceHeatH1Sigma_zero hν.le v
 
+set_option maxHeartbeats 800000 in
 /-- A radius for the linear part independent of the chosen restart horizon. -/
 theorem norm_freeHeatRestartPath_le {ν : ℝ} (hν : 0 < ν) (T : ℝ) (v : PhysicalH1Sigma) :
     ‖freeHeatRestartPath hν T v‖ ≤
@@ -259,6 +260,7 @@ theorem norm_restartConvection_le {T : ℝ} (x y : PhysicalRestartPath T)
   exact mul_le_mul_of_nonneg_left (norm_weightedRestartConvection_le x y ⟨s, hs⟩)
     (Real.rpow_nonneg hs.1.le _)
 
+set_option maxHeartbeats 800000 in
 /-- The physical convection is square integrable in time with values in
 spatial L². Its squared forcing integral tends to zero with the horizon. -/
 theorem restartConvection_time_L2 {T t : ℝ} (ht : 0 ≤ t) (htT : t ≤ T)
@@ -280,8 +282,9 @@ theorem restartConvection_time_L2 {T t : ℝ} (ht : 0 ≤ t) (htT : t ≤ T)
     apply (ae_restrict_iff' measurableSet_Ioc).mpr
     filter_upwards with s h
     apply (pow_le_pow_left₀ (norm_nonneg _) (norm_restartConvection_le x y (hs h)) 2).trans_eq
-    rw [mul_pow, ← Real.rpow_mul_natCast h.1.le]
-    norm_num [b, M]
+    change (M * s^(-(1/4) : ℝ))^2 = M^2 * s^(-(1/2) : ℝ)
+    rw [mul_pow, ← Real.rpow_mul_natCast h.1.le (-(1/4) : ℝ) 2]
+    norm_num
   have hi : Integrable (fun s => ‖f s‖^2) (volume.restrict (Set.Ioc 0 t)) := by
     apply hb.1.mono' (hm.norm.pow 2)
     simpa only [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)] using bound
@@ -307,8 +310,9 @@ theorem restartDuhamel_zero_path {ν T : ℝ} (hν : 0 < ν) (t : ℝ) :
   have hf (s : ℝ) : restartConvection (0 : PhysicalRestartPath T) 0 s = 0 := by
     by_cases hs : s ∈ Set.Ioc 0 T
     · apply norm_le_zero_iff.mp
-      simpa only [norm_zero, mul_zero, zero_mul] using
-        norm_restartConvection_le (0 : PhysicalRestartPath T) 0 hs
+      have hz : ‖(0 : PhysicalRestartPath T)‖ = 0 := norm_zero
+      have hb := norm_restartConvection_le (0 : PhysicalRestartPath T) 0 hs
+      simpa only [hz, mul_zero, zero_mul] using hb
     · simp only [restartConvection, dif_neg hs]
   simp only [restartDuhamel, hf, map_zero, intervalIntegral.integral_zero]
 
