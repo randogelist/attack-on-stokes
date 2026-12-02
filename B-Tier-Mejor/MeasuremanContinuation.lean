@@ -348,10 +348,13 @@ theorem forcing_heat_balance {q start finish : ℝ} (hq : 0 ≤ q)
 
 /-- A nonnegative Duhamel majorant gives final amplitude plus
 dissipation bounded by initial amplitude plus accumulated forcing. -/
-theorem heatMode_dissipation_le {q start finish : ℝ} (hq : 0 ≤ q)
+theorem heatMode_dissipation_le_ae {q start finish : ℝ} (hq : 0 ≤ q)
     (htime : start ≤ finish) (initial : ℝ≥0∞) (u forcing : ℝ → ℝ≥0∞)
     (hf : Measurable forcing)
-    (hdom : ∀ τ ∈ Icc start finish, u τ ≤
+    (hfinish : u finish ≤
+      ENNReal.ofReal (Real.exp (q * (start - finish))) * initial +
+        ∫⁻ r in Ioc start finish, ENNReal.ofReal (Real.exp (q * (r - finish))) * forcing r)
+    (hdom : ∀ᵐ τ ∂(volume.restrict (Ioc start finish)), u τ ≤
       ENNReal.ofReal (Real.exp (q * (start - τ))) * initial +
         ∫⁻ r in Ioc start τ, ENNReal.ofReal (Real.exp (q * (r - τ))) * forcing r) :
     u finish + (∫⁻ τ in Ioc start finish, ENNReal.ofReal q * u τ) ≤
@@ -398,25 +401,34 @@ theorem heatMode_dissipation_le {q start finish : ℝ} (hq : 0 ≤ q)
       simpa only [load, kernel, mul_assoc] using hh.symm
     rw [hchange]
     exact forcing_heat_balance hq forcing hf
-  have hdom' (τ : ℝ) (hτ : τ ∈ Icc start finish) : u τ ≤ heat τ + load τ :=
-    hdom τ hτ
   have hD : (∫⁻ τ, rate * u τ ∂time) ≤
       (∫⁻ τ, rate * heat τ ∂time) + (∫⁻ τ, rate * load τ ∂time) := by
     rw [← lintegral_add_left hheat]
     apply lintegral_mono_ae
-    filter_upwards [ae_restrict_mem (μ := volume) (s := Ioc start finish) measurableSet_Ioc]
-      with τ hτ
-    have hh := hdom' τ ⟨hτ.1.le, hτ.2⟩
+    filter_upwards [hdom] with τ hh
     rw [← mul_add]
     gcongr
   change u finish + (∫⁻ τ, rate * u τ ∂time) ≤ initial + ∫⁻ r, forcing r ∂time
   calc
     _ ≤ (heat finish + load finish) +
         ((∫⁻ τ, rate * heat τ ∂time) + (∫⁻ τ, rate * load τ ∂time)) :=
-      add_le_add (hdom' finish ⟨htime, le_rfl⟩) hD
+      add_le_add hfinish hD
     _ = _ := by
       rw [← hI, ← hF]
       ac_rfl
+
+theorem heatMode_dissipation_le {q start finish : ℝ} (hq : 0 ≤ q)
+    (htime : start ≤ finish) (initial : ℝ≥0∞) (u forcing : ℝ → ℝ≥0∞)
+    (hf : Measurable forcing)
+    (hdom : ∀ τ ∈ Icc start finish, u τ ≤
+      ENNReal.ofReal (Real.exp (q * (start - τ))) * initial +
+        ∫⁻ r in Ioc start τ, ENNReal.ofReal (Real.exp (q * (r - τ))) * forcing r) :
+    u finish + (∫⁻ τ in Ioc start finish, ENNReal.ofReal q * u τ) ≤
+      initial + ∫⁻ r in Ioc start finish, forcing r := by
+  apply heatMode_dissipation_le_ae hq htime initial u forcing hf (hdom finish ⟨htime, le_rfl⟩)
+  filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+  exact hdom t (Ioc_subset_Icc_self ht)
+
 /-- The dissipative estimate for the actual norm of a forced
 coefficient trajectory, obtained directly from its heat ODE. -/
 theorem heatMode_dissipation_of_ode {E : Type*} [NormedAddCommGroup E]
@@ -458,12 +470,12 @@ theorem heatMode_dissipation_of_ode {E : Type*} [NormedAddCommGroup E]
 
 /-- Integrating the heat-mode estimate against the inverse frequency
 weight yields the total inverse norm and first-order dissipation. -/
-theorem inverseNorm_integrated_dissipation {F : Type*} [MeasurableSpace F]
+theorem inverseNorm_integrated_dissipation_ae {F : Type*} [MeasurableSpace F]
     (μ : Measure F) [SFinite μ] (time : Measure ℝ) [SFinite time]
     (ν : ℝ≥0∞) {radius : F → ℝ≥0∞} (hr : Measurable radius) (hfinite : ∀ x, radius x ≠ ⊤)
     (amplitude forcing : ℝ × F → ℝ≥0∞)
     (ha : Measurable amplitude) (hf : Measurable forcing) (start finish : ℝ)
-    (hmode : ∀ x, amplitude (finish, x) +
+    (hmode : ∀ᵐ x ∂μ, amplitude (finish, x) +
         (∫⁻ t, (ν * radius x ^ 2) * amplitude (t, x) ∂time) ≤
           amplitude (start, x) + ∫⁻ t, forcing (t, x) ∂time) :
     (∫⁻ x, amplitude (finish, x) / radius x ∂μ) +
@@ -483,8 +495,8 @@ theorem inverseNorm_integrated_dissipation {F : Type*} [MeasurableSpace F]
         (∫⁻ t, ∫⁻ x, N t x ∂μ ∂time)
   rw [lintegral_lintegral_swap hD.aemeasurable, lintegral_lintegral_swap hN.aemeasurable,
     ← lintegral_add_left (hendpoint finish), ← lintegral_add_left (hendpoint start)]
-  apply lintegral_mono
-  intro x
+  apply lintegral_mono_ae
+  filter_upwards [hmode] with x hx
   have hsliceA : Measurable (fun t => (ν * radius x ^ 2) * amplitude (t, x)) :=
     measurable_const.mul (ha.comp (measurable_id.prodMk measurable_const))
   have hsliceF : Measurable (fun t => forcing (t, x)) :=
@@ -512,9 +524,24 @@ theorem inverseNorm_integrated_dissipation {F : Type*} [MeasurableSpace F]
       (radius x)⁻¹ * (amplitude (finish, x) +
         (∫⁻ t, (ν * radius x ^ 2) * amplitude (t, x) ∂time)) ≤
       (radius x)⁻¹ * (amplitude (start, x) + ∫⁻ t, forcing (t, x) ∂time) := by
-    exact mul_le_mul_of_nonneg_left (hmode x) bot_le
+    exact mul_le_mul_of_nonneg_left hx bot_le
   rw [mul_add, mul_add, heqD, heqN] at hscaled
   simpa only [div_eq_mul_inv, mul_comm ((radius x)⁻¹)] using hscaled
+
+theorem inverseNorm_integrated_dissipation {F : Type*} [MeasurableSpace F]
+    (μ : Measure F) [SFinite μ] (time : Measure ℝ) [SFinite time]
+    (ν : ℝ≥0∞) {radius : F → ℝ≥0∞} (hr : Measurable radius) (hfinite : ∀ x, radius x ≠ ⊤)
+    (amplitude forcing : ℝ × F → ℝ≥0∞)
+    (ha : Measurable amplitude) (hf : Measurable forcing) (start finish : ℝ)
+    (hmode : ∀ x, amplitude (finish, x) +
+        (∫⁻ t, (ν * radius x ^ 2) * amplitude (t, x) ∂time) ≤
+          amplitude (start, x) + ∫⁻ t, forcing (t, x) ∂time) :
+    (∫⁻ x, amplitude (finish, x) / radius x ∂μ) +
+        (∫⁻ t, ∫⁻ x, ν * (radius x * amplitude (t, x)) ∂μ ∂time) ≤
+      (∫⁻ x, amplitude (start, x) / radius x ∂μ) +
+        (∫⁻ t, ∫⁻ x, forcing (t, x) / radius x ∂μ ∂time) :=
+  inverseNorm_integrated_dissipation_ae μ time ν hr hfinite amplitude forcing ha hf start finish
+    (Filter.Eventually.of_forall hmode)
 
 /-- The nonnegative convolution has the product of the two L¹ masses
 for any translation-invariant frequency measure. -/
@@ -1070,6 +1097,68 @@ theorem eLpNorm_weighted_convolution_pair_le {F : Type*} [SeminormedAddCommGroup
   simpa only [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul,
     show (↑(2 : ℕ) : ℝ) * (1 / 2) = 1 by norm_num, ENNReal.rpow_one] using h
 
+/-- A Duhamel majorant valid at almost every frequency for each time gives
+the integrated inverse-norm inequality without selecting a common pointwise
+continuous representative. -/
+theorem inverseNorm_energy_of_ae_duhamel {F : Type*} [MeasurableSpace F]
+    (μ : Measure F) [SFinite μ] {a finish : ℝ} (ha : 0 ≤ a) (ht : 0 ≤ finish)
+    {radius : F → ℝ} (hr : Measurable radius) (hr₀ : ∀ x, 0 ≤ radius x)
+    (u forcing : ℝ × F → ℝ≥0∞) (hu : Measurable u) (hf : Measurable forcing)
+    (hdom : ∀ t ∈ Icc 0 finish, ∀ᵐ x ∂μ, u (t, x) ≤
+      ENNReal.ofReal (Real.exp (-(a * radius x ^ 2 * t))) * u (0, x) +
+        ∫⁻ s in Ioc 0 t, ENNReal.ofReal (Real.exp (a * radius x ^ 2 * (s - t))) * forcing (s, x)) :
+    (∫⁻ x, u (finish, x) / ENNReal.ofReal (radius x) ∂μ) +
+      (∫⁻ t in Ioc 0 finish, ∫⁻ x, ENNReal.ofReal a * (ENNReal.ofReal (radius x) * u (t, x)) ∂μ) ≤
+    (∫⁻ x, u (0, x) / ENNReal.ofReal (radius x) ∂μ) +
+      (∫⁻ t in Ioc 0 finish, ∫⁻ x, forcing (t, x) / ENNReal.ofReal (radius x) ∂μ) := by
+  let response (z : ℝ × F) (s : ℝ) :=
+    ENNReal.ofReal (Real.exp (a * radius z.2 ^ 2 * (s - z.1))) * forcing (s, z.2)
+  let load (z : ℝ × F) := ∫⁻ s in Ioc 0 z.1, response z s
+  have hr' : Measurable (fun z : (ℝ × F) × ℝ => radius z.1.2) :=
+    hr.comp (measurable_snd.comp measurable_fst)
+  have he : Measurable (Function.uncurry response) := by
+    have hc : Measurable (fun z : (ℝ × F) × ℝ =>
+        a * radius z.1.2 ^ 2 * (z.2 - z.1.1)) :=
+      (measurable_const.mul (hr'.pow_const 2)).mul
+        (measurable_snd.sub (measurable_fst.comp measurable_fst))
+    exact hc.exp.ennreal_ofReal.mul
+      (hf.comp (measurable_snd.prodMk (measurable_snd.comp measurable_fst)))
+  have hload : Measurable load := by
+    classical
+    have hs : MeasurableSet {z : (ℝ × F) × ℝ | z.2 ∈ Ioc (0 : ℝ) z.1.1} :=
+      (measurableSet_lt measurable_const measurable_snd).inter
+        (measurableSet_le measurable_snd (measurable_fst.comp measurable_fst))
+    have hm := (he.indicator hs).lintegral_prod_right' (ν := (volume : Measure ℝ))
+    convert hm using 1
+    funext z
+    unfold load
+    rw [← lintegral_indicator measurableSet_Ioc]
+    rfl
+  let heat (z : ℝ × F) := ENNReal.ofReal (Real.exp (-(a * radius z.2 ^ 2 * z.1))) * u (0, z.2)
+  have harg : Measurable (fun z : ℝ × F => -(a * radius z.2 ^ 2 * z.1)) :=
+    ((measurable_const.mul ((hr.comp measurable_snd).pow_const 2)).mul measurable_fst).neg
+  have hheat : Measurable heat :=
+    harg.exp.ennreal_ofReal.mul (hu.comp (measurable_const.prodMk measurable_snd))
+  have hmeas : MeasurableSet {z : ℝ × F | u z ≤ heat z + load z} :=
+    measurableSet_le hu (hheat.add hload)
+  have hswap : ∀ᵐ x ∂μ, ∀ᵐ t ∂(volume.restrict (Ioc (0 : ℝ) finish)),
+      u (t, x) ≤ heat (t, x) + load (t, x) := by
+    have hforward : ∀ᵐ t ∂(volume.restrict (Ioc (0 : ℝ) finish)), ∀ᵐ x ∂μ,
+        u (t, x) ≤ heat (t, x) + load (t, x) := by
+      filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht'
+      exact hdom t (Ioc_subset_Icc_self ht')
+    exact (Measure.ae_ae_comm hmeas).mp hforward
+  refine inverseNorm_integrated_dissipation_ae μ (volume.restrict (Ioc 0 finish))
+    (ENNReal.ofReal a) hr.ennreal_ofReal (fun _ => ENNReal.ofReal_ne_top) u forcing hu hf
+    0 finish ?_
+  filter_upwards [hswap, hdom finish ⟨ht, le_rfl⟩] with x hx hxe
+  have hq : 0 ≤ a * radius x ^ 2 := mul_nonneg ha (sq_nonneg _)
+  have hh := heatMode_dissipation_le_ae hq ht (u (0, x)) (fun t => u (t, x))
+    (fun t => forcing (t, x)) (hf.comp (measurable_id.prodMk measurable_const))
+  have hreduce (t : ℝ) : a * radius x ^ 2 * (0 - t) = -(a * radius x ^ 2 * t) := by ring
+  simp only [hreduce, ENNReal.ofReal_mul ha, ENNReal.ofReal_pow (hr₀ x)] at hh
+  exact hh hxe hx
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -1104,3 +1193,6 @@ end Measureman
 #print axioms Measureman.memLp_weighted_convolution_pair
 #print axioms Measureman.eLpNorm_weighted_convolution_pair_sq_le
 #print axioms Measureman.eLpNorm_weighted_convolution_pair_le
+#print axioms Measureman.heatMode_dissipation_le_ae
+#print axioms Measureman.inverseNorm_integrated_dissipation_ae
+#print axioms Measureman.inverseNorm_energy_of_ae_duhamel
