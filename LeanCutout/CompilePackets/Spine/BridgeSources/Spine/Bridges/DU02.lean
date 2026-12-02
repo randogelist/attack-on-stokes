@@ -52,45 +52,49 @@ def conclusion : Prop :=
 
 open Set in
 /-- Points represented by finite component endpoints on a nonzero exponential ray. -/
-def accessibleEnds {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+def accessibleEnds {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
     (D : Set E) : Set E :=
   {v | ∃ a : E, a ≠ 0 ∧ ∃ t b : ℝ, Real.exp t • a ∈ D ∧
     b ∈ frontier (connectedComponentIn {s : ℝ | Real.exp s • a ∈ D} t) ∧ v = Real.exp b • a}
 
 open Set in
+/-- A missing datum in an open domain containing zero has an accessible radial endpoint. -/
+theorem coverage_iff_empty {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
+    (D : Set E) (ho : IsOpen D) (hz : 0 ∈ D) : D = univ ↔ accessibleEnds D = ∅ := by
+  constructor
+  · intro h
+    rw [h]
+    apply Set.eq_empty_iff_forall_notMem.mpr
+    rintro v ⟨a, _, t, b, _, hb, _⟩
+    simp [connectedComponentIn_univ, PreconnectedSpace.connectedComponent_eq_univ] at hb
+  · intro empty
+    apply Set.eq_univ_of_forall
+    intro a
+    by_contra ha
+    have hn : a ≠ 0 := fun h => ha (h ▸ hz)
+    obtain ⟨r, hr, _, hmiss, hend⟩ := DU01.firstMissingOnRay D ho hz a hn ha
+    let b := Real.log r
+    let t := b - 1
+    have ht : t < b := by dsimp [t]; linarith
+    have comp := hend t ht
+    have htmem : Real.exp t • a ∈ D := by
+      have h : t ∈ connectedComponentIn {s : ℝ | Real.exp s • a ∈ D} t := by rw [comp]; exact ht
+      exact connectedComponentIn_subset {s : ℝ | Real.exp s • a ∈ D} t h
+    have hb : b ∈ frontier (connectedComponentIn {s : ℝ | Real.exp s • a ∈ D} t) := by
+      rw [comp, frontier_Iio]
+      exact mem_singleton _
+    have mem : Real.exp b • a ∈ accessibleEnds D := ⟨a, hn, t, b, htmem, hb, rfl⟩
+    rw [empty] at mem
+    exact mem
+
+open Set in
 /-- Use the same admitted set for radial access, the quotient readout,
 and its total retraction. The result characterizes coverage at a fixed horizon. -/
-theorem ofOpenDomainRetraction {E Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem ofOpenDomainRetraction {E Q : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
     (D : Set E) (ho : IsOpen D) (hz : 0 ∈ D) (e : Q ≃ D)
     (P : GGHRegularRetraction E (· ∈ D)) :
     conclusion (⟨D, accessibleEnds D, fun a => e.symm (P.project a), e⟩ : Context E Q) := by
-  constructor
-  · change D = univ ↔ accessibleEnds D = ∅
-    constructor
-    · intro h
-      rw [h]
-      apply Set.eq_empty_iff_forall_notMem.mpr
-      rintro v ⟨a, _, t, b, _, hb, _⟩
-      simp [connectedComponentIn_univ, PreconnectedSpace.connectedComponent_eq_univ] at hb
-    · intro empty
-      apply Set.eq_univ_of_forall
-      intro a
-      by_contra ha
-      have hn : a ≠ 0 := fun h => ha (h ▸ hz)
-      obtain ⟨r, hr, _, hmiss, hend⟩ := DU01.firstMissingOnRay D ho hz a hn ha
-      let b := Real.log r
-      let t := b - 1
-      have ht : t < b := by dsimp [t]; linarith
-      have comp := hend t ht
-      have htmem : Real.exp t • a ∈ D := by
-        have h : t ∈ connectedComponentIn {s : ℝ | Real.exp s • a ∈ D} t := by rw [comp]; exact ht
-        exact connectedComponentIn_subset {s : ℝ | Real.exp s • a ∈ D} t h
-      have hb : b ∈ frontier (connectedComponentIn {s : ℝ | Real.exp s • a ∈ D} t) := by
-        rw [comp, frontier_Iio]
-        exact mem_singleton _
-      have mem : Real.exp b • a ∈ accessibleEnds D := ⟨a, hn, t, b, htmem, hb, rfl⟩
-      rw [empty] at mem
-      exact mem
+  refine ⟨coverage_iff_empty D ho hz, ?_⟩
   constructor
   · change Function.Injective (fun a => e.symm (P.project a)) ↔ D = univ
     rw [Set.eq_univ_iff_forall]

@@ -292,7 +292,13 @@
       "M10.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M10_2.lean — AttackOnStokes.Bridges.M10_2.forcedContinuation",
       "M6.5": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_5.lean — AttackOnStokes.Bridges.M6_5.ofOpenSection",
       "FDSN-PRODUCT": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/FDSN_PRODUCT.lean — AttackOnStokes.Bridges.FDSN_PRODUCT.periodicCellConclusion",
-      "M5.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M5_3.lean — AttackOnStokes.Bridges.M5_3.calibratedConclusion"
+      "M5.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M5_3.lean — AttackOnStokes.Bridges.M5_3.calibratedConclusion",
+      "WR05C-L2T": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/WR05C_L2T_Native.lean — AttackOnStokes.Bridges.WR05C_L2T.finite_cutoff_conclusion",
+      "M10.4": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M10_4.lean — AttackOnStokes.Bridges.M10_4.nativeTerminalTrace",
+      "M3.2": "PriorityBase/H0108/PriorityBase/HorizonAssembly.lean — AttackOnStokes.Bridges.M3_2.periodicConclusion",
+      "DU03": "PriorityBase/H0108/PriorityBase/HorizonAssembly.lean — AttackOnStokes.Bridges.DU03.periodicConclusion",
+      "EH05": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EH05.lean — AttackOnStokes.Bridges.EH05.ofEndpointFlux",
+      "M10.5": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M10_5.lean — AttackOnStokes.Bridges.M10_5.matchedTerminalHerglotz"
     },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {

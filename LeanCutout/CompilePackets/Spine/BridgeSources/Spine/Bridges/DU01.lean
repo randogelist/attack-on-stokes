@@ -59,7 +59,7 @@ theorem ofFirstMissing (firstPoint : step1 ctx) (endpoint : step2 ctx) : conclus
 open Set in
 /-- The excluded log-amplitude bounds the whole initial connected component.
 Log-amplitudes here are relative to the given datum as direction. -/
-theorem firstMissingOnRay {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem firstMissingOnRay {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
     (D : Set E) (ho : IsOpen D) (hz : 0 ∈ D) :
     let ctx : Context E := ⟨D, (· • ·), 0, fun a b =>
       ∀ t < b, connectedComponentIn {s : ℝ | Real.exp s • a ∈ D} t = Iio b⟩

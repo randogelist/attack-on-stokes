@@ -455,3 +455,26 @@ name = "PeriodicReadoutSpine"
 srcDir = "../../LeanCutout/CompilePackets/Spine"
 roots = []
 globs = ["GGH", "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", "Spine.M02.CriticalFixedPoint", "Spine.M07.RegularRepresentation"]
+
+[[lean_lib]]
+name = "HorizonContracts"
+srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
+roots = []
+globs = [
+  "Spine.Bridges.DU03",
+  "Spine.Bridges.M3_1",
+  "Spine.Bridges.M3_2",
+  "Spine.Bridges.M4_1R",
+  "Spine.Bridges.M4_2",
+  "Spine.Bridges.M4_2R",
+  "Spine.Bridges.M4_3",
+  "Spine.Bridges.M4_4",
+  "Spine.Bridges.M4_5",
+  "Spine.Bridges.M4_5R",
+  "Spine.Bridges.WR05C_L2R",
+]
+
+[[lean_lib]]
+name = "HorizonAssembly"
+roots = []
+globs = ["PriorityBase.HorizonAssembly"]
