@@ -1,3 +1,4 @@
+import AHVRPrimeExactResponse
 import AHVRPrimeArithmetic
 import AHVRPrimeCutoffRate
 import AHVRPrimeEulerIdentity
@@ -17,9 +18,6 @@ theorem correctedResponse_tendsto_euler {q : ℕ} [NeZero q] (χ : DirichletChar
     (correctedPrimeSum_tendsto_right χ hs)
   rw [characterResponse_euler χ hp hs]
   convert h using 2 <;> ring
-
-def exactResponse {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (X : ℕ) (t : ℝ) : ℝ :=
-  (characterResponse χ (responsePoint X t)).re
 
 /-- The quantitative arithmetic input. This bound is on the actual finite twisted
 von Mangoldt sum, uniformly over compact sets of heights. The exponent 5 gives

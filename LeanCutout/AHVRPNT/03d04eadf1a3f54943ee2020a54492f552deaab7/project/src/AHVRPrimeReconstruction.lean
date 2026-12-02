@@ -24,47 +24,16 @@ theorem weighted_prime_error_tendsto_zero (χ : DirichletCharacter ℂ q)
     Tendsto (fun X : ℕ => primeStatistic χ X f -
       weightedStatistic (exactResponse χ X) f) atTop (𝓝 0) := by
   obtain ⟨C, _, hK⟩ := h (tsupport (f : ℝ → ℝ)) f.hasCompactSupport
-  let b (X : ℕ) := C * primeTailRate 5 X
-  let err (X : ℕ) (t : ℝ) := f t * (approxResponse χ X t - exactResponse χ X t)
-  have hbase : Integrable (fun t : ℝ => ‖f t‖) := (f.continuous.integrable_of_hasCompactSupport f.hasCompactSupport (μ := volume)).norm
-  have hev : ∀ᶠ X : ℕ in atTop,
-      ‖primeStatistic χ X f - weightedStatistic (exactResponse χ X) f‖ ≤
-        ‖Real.pi⁻¹‖ * ((∫ t : ℝ, ‖f t‖) * b X) := by
-    filter_upwards [hK, eventually_ge_atTop (2 : ℕ)] with X hKX hX
-    have hbound : ∀ᵐ t : ℝ ∂volume, ‖err X t‖ ≤ ‖f t‖ * b X := by
-      apply Filter.Eventually.of_forall
-      intro t
-      by_cases ht : f t = 0
-      · simp [err, ht]
-      · have hh := hKX t (subset_tsupport (f : ℝ → ℝ) ht)
-        simpa only [err, norm_mul, Real.norm_eq_abs] using
-          mul_le_mul_of_nonneg_left hh (abs_nonneg (f t))
-    have hp := (responsePoint_continuous X).measurable
-    have hF := Character.completion_differentiable χ
-    have htrue : Measurable (exactResponse χ X) :=
-      Complex.continuous_re.measurable.comp
-        ((hF.deriv.continuous.measurable.comp hp).div (hF.continuous.measurable.comp hp))
-    have hmeas : AEStronglyMeasurable (err X) volume :=
-      f.continuous.aestronglyMeasurable.mul
-        ((approxResponse_aestronglyMeasurable χ X).sub htrue.aestronglyMeasurable)
-    have hdiff : Integrable (err X) volume :=
-      (hbase.mul_const (b X)).mono' hmeas hbound
-    have ha : Integrable (fun t : ℝ => f t * approxResponse χ X t) volume :=
-      (f.continuous.mul (approxResponse_continuous χ hX)).integrable_of_hasCompactSupport
-        f.hasCompactSupport.mul_right (μ := volume)
-    have hi : Integrable (fun t : ℝ => f t * exactResponse χ X t) volume := by
-      simpa only [err, Pi.sub_def, mul_sub, sub_sub_cancel] using ha.sub hdiff
-    have he : primeStatistic χ X f - weightedStatistic (exactResponse χ X) f =
-        Real.pi⁻¹ * ∫ t, err X t := by
-      simp only [primeStatistic, weightedStatistic, err, mul_sub, integral_sub ha hi]
-    have hnorm := norm_integral_le_of_norm_le (hbase.mul_const (b X)) hbound
-    rw [integral_mul_const] at hnorm
-    rw [he, norm_mul]
-    exact mul_le_mul_of_nonneg_left hnorm (norm_nonneg _)
-  apply tendsto_zero_iff_norm_tendsto_zero.mpr
-  apply squeeze_zero' (Filter.Eventually.of_forall fun _ => norm_nonneg _) hev
-  simpa only [mul_zero] using
-    (((scaled_primeTailRate_tendsto_zero C 5).const_mul (∫ t : ℝ, ‖f t‖)).const_mul ‖Real.pi⁻¹‖)
+  have lim := weightedStatistic_sub_tendsto_zero f
+    (fun X => (exactResponse_measurable χ X).aestronglyMeasurable)
+    ((eventually_ge_atTop (2 : ℕ)).mono fun X hX => approxResponse_continuous χ hX)
+  have hopen (ε : ℝ) (hε : 0 < ε) := (scaled_primeTailRate_tendsto_zero C 5).eventually_lt_const hε
+  have herr := lim (fun ε hε => by
+    filter_upwards [hK, hopen ε hε] with X hKX hX
+    intro t ht
+    rw [abs_sub_comm]
+    exact (hKX t ht).trans hX.le)
+  simpa only [neg_sub, neg_zero, primeStatistic] using herr.neg
 
 end AHVR.PrimeReconstruction
 

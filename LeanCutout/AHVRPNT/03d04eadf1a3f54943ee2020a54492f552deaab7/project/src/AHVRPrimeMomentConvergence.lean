@@ -1,4 +1,4 @@
-import AHVRPrimeMomentWitness
+import AHVRPrimeMomentSeries
 import AHVRCharacterZeroFree
 
 noncomputable section

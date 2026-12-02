@@ -1,5 +1,5 @@
-import AHVRPrimeEuler
-import AHVRPrimeArithmetic
+import AHVRPrimeExactResponse
+import AHVRPrimeWeightedStatistic
 import AHVRPrimeIdentification
 import AHVRPrimeSpectral
 
@@ -11,9 +11,6 @@ open scoped Topology CompactlySupported
 namespace AHVR.PrimeReconstruction
 
 variable {q : ℕ} [NeZero q]
-
-def weightedStatistic (r : ℝ → ℝ) (f : C_c(ℝ, ℝ)) : ℝ :=
-  Real.pi⁻¹ * ∫ t, f t * r t
 
 /-- The pure spectral reconstruction already follows from the AHVR witness. -/
 theorem zeroStatistic_from_logDerivative (χ : DirichletCharacter ℂ q)

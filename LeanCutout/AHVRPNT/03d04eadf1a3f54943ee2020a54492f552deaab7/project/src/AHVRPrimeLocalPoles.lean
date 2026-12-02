@@ -1,6 +1,8 @@
 import AHVRPrimeZeroSupport
 import AHVRPrimeZeroResidue
-import AHVRPrimeSpectralResponse
+import AHVRPrimeWeightedStatistic
+import AHVRPrimeExactResponse
+import AHVRPrimeSpectral
 
 /-! On a compact set of ordinates, subtract the principal parts of the finitely many
 critical-line zeros. The remaining analytic germs have zero real boundary values
@@ -147,7 +149,7 @@ private theorem poleSum_limit (Z : Finset ℝ) (f : C_c(ℝ, ℝ)) :
 /-- Local boundary reconstruction from finitely many principal parts on the support of the test. -/
 theorem zeroStatistic_from_symmetric_logDerivative
     (haxis : ∀ t, Character.completion χ (criticalPoint t) ≠ 0 → (characterResponse χ (criticalPoint t)).re = 0)
-    (hcont : ∀ X : ℕ, 2 ≤ X → Continuous (exactResponse χ X)) (f : C_c(ℝ, ℝ)) :
+    (f : C_c(ℝ, ℝ)) :
     Tendsto (fun X : ℕ => weightedStatistic (exactResponse χ X) f) atTop (𝓝 (zeroStatistic χ f)) := by
   classical
   let K := tsupport (f : ℝ → ℝ)
@@ -165,31 +167,6 @@ theorem zeroStatistic_from_symmetric_logDerivative
         exact ht (hz t (subset_tsupport (f : ℝ → ℝ) h) ((multiplicity_pos_iff χ t).mp (Nat.pos_of_ne_zero hn)))
       simp [hzero]
   let P (X : ℕ) (t : ℝ) := (poleSum χ Z (responsePoint X t)).re
-  let rem (X : ℕ) (t : ℝ) := exactResponse χ X t - P X t
-  have hbase := (f.continuous.integrable_of_hasCompactSupport f.hasCompactSupport (μ := volume)).norm
-  let M := ∫ t : ℝ, ‖f t‖
-  have hM : 0 ≤ M := integral_nonneg (fun _ => norm_nonneg _)
-  have hrem : Tendsto (fun X : ℕ => ∫ t : ℝ, f t * rem X t) atTop (𝓝 0) := by
-    rw [Metric.tendsto_nhds]
-    intro ε hε
-    let δ := ε / (M + 1)
-    have hden : 0 < M + 1 := by linarith
-    have hδ : 0 < δ := div_pos hε hden
-    filter_upwards [regular_uniform χ haxis hc Z hz hδ] with X hX
-    rw [Real.dist_eq, sub_zero, ← Real.norm_eq_abs]
-    calc
-      _ ≤ ∫ t : ℝ, ‖f t‖ * δ := by
-        apply norm_integral_le_of_norm_le (hbase.mul_const δ)
-        filter_upwards with t
-        by_cases ht : f t = 0
-        · simp [ht]
-        · rw [norm_mul]
-          apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
-          exact (hX t (subset_tsupport (f : ℝ → ℝ) ht)).le
-      _ = M * δ := integral_mul_const δ _
-      _ < ε := by
-        rw [show M * δ = (M * ε) / (M+1) by simp [δ, mul_div_assoc], div_lt_iff₀ hden]
-        linarith
   have hP (X : ℕ) (hX : 2 ≤ X) : Continuous (P X) := by
     have hw := width_pos hX
     change Continuous (fun t => (poleSum χ Z (chart (width X) t)).re)
@@ -197,18 +174,11 @@ theorem zeroStatistic_from_symmetric_logDerivative
     apply continuous_finsetSum
     intro r _
     exact continuous_const.mul (continuous_const.div (by fun_prop) (fun t => by positivity))
+  have hrem := weightedStatistic_sub_tendsto_zero f
+    (fun X => (exactResponse_measurable χ X).aestronglyMeasurable)
+    ((eventually_ge_atTop (2 : ℕ)).mono hP) (fun ε hε =>
+      (regular_uniform χ haxis hc Z hz hε).mono fun _ hX t ht => (hX t ht).le)
   rw [hzsum]
-  have h := (hrem.const_mul Real.pi⁻¹).add (poleSum_limit χ Z f)
-  simp only [mul_zero, zero_add] at h
-  apply h.congr'
-  filter_upwards [eventually_ge_atTop (2 : ℕ)] with X hX
-  have htrue : Integrable (fun t : ℝ => f t * exactResponse χ X t) volume :=
-    (f.continuous.mul (hcont X hX)).integrable_of_hasCompactSupport f.hasCompactSupport.mul_right
-  have hpole : Integrable (fun t : ℝ => f t * P X t) volume :=
-    (f.continuous.mul (hP X hX)).integrable_of_hasCompactSupport f.hasCompactSupport.mul_right
-  change Real.pi⁻¹ * (∫ t, f t * (exactResponse χ X t - P X t)) +
-    Real.pi⁻¹ * (∫ t, f t * P X t) = Real.pi⁻¹ * ∫ t, f t * exactResponse χ X t
-  simp only [mul_sub, integral_sub htrue hpole]
-  ring
+  simpa only [P, sub_add_cancel, zero_add] using hrem.add (poleSum_limit χ Z f)
 
 end AHVR.PrimeReconstruction

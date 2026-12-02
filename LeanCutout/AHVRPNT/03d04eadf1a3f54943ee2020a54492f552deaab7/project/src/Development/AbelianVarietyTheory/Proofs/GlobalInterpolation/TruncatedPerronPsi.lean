@@ -12,62 +12,38 @@ lemma kernel_bound : ∃ C : ℝ, 0 < C ∧ ∀ y c T : ℝ, 0 < y → 0 < c →
     ‖(1 / (2 * Real.pi) : ℂ) * (∫ t in (-T)..T, (y : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I))
       - (if 1 ≤ y then 1 else 0)‖ * (T * |Real.log y|) ≤ C * y ^ c := by
   obtain ⟨C, hC, hK⟩ := GlobalTheory.PerronKernel.truncated_perron_kernel
-  refine ⟨max C 1, lt_max_of_lt_right one_pos, ?_⟩
+  refine ⟨max C 2, lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) (le_max_right _ _), ?_⟩
   intro y c T hy hc hT
   have hyc : 0 < y ^ c := Real.rpow_pos_of_pos hy c
   by_cases hy1 : y = 1
-  · subst hy1
-    have hI : ∫ t in (-T)..T, ((1 : ℝ) : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I)
-        = ((2 * Real.arctan (T / c) : ℝ) : ℂ) := by
-      rw [← GlobalTheory.PerronKernel.vinv hc.ne' T]
-      congr 1
-      ext t
-      rw [Complex.ofReal_one, Complex.one_cpow, one_div]
-    have ha0 : 0 < Real.arctan (T / c) := Real.arctan_pos.2 (by positivity)
-    have ha1 : Real.arctan (T / c) < Real.pi / 2 := Real.arctan_lt_pi_div_two _
-    have hpi := Real.pi_pos
-    have hE : ‖(1 / (2 * Real.pi) : ℂ) * ((2 * Real.arctan (T / c) : ℝ) : ℂ)
-        - (if (1 : ℝ) ≤ 1 then 1 else 0)‖ ≤ 1 := by
-      rw [if_pos le_rfl]
-      have hre : (1 / (2 * Real.pi) : ℂ) * ((2 * Real.arctan (T / c) : ℝ) : ℂ) - 1
-          = ((Real.arctan (T / c) / Real.pi - 1 : ℝ) : ℂ) := by
-        push_cast
-        field_simp
-      rw [hre, Complex.norm_real, Real.norm_eq_abs, abs_le]
-      have h1 : 0 ≤ Real.arctan (T / c) / Real.pi := div_nonneg ha0.le hpi.le
-      have h2 : Real.arctan (T / c) / Real.pi ≤ 1 := by
-        rw [div_le_one hpi]
-        linarith
-      constructor <;> linarith
-    rw [hI]
-    refine ⟨?_, ?_⟩
-    · calc _ ≤ (1 : ℝ) := hE
-        _ ≤ max C 1 * (1 : ℝ) ^ c := by
-          rw [Real.one_rpow, mul_one]
-          exact le_max_right _ _
-    · rw [Real.log_one, abs_zero, mul_zero, mul_zero]
-      positivity
-  · have hif : (if 1 ≤ y then (1 : ℂ) else 0) = (if 1 < y then 1 else 0) := by
-      by_cases h : 1 < y
-      · simp [h, h.le]
-      · have h' : ¬ 1 ≤ y := fun h' => h (lt_of_le_of_ne h' (Ne.symm hy1))
-        simp [h, h']
-    have hK' := hK y c T hy hy1 hc hT
-    rw [hif]
+  · subst y
+    have hI := GlobalTheory.PerronKernel.near 0 hc (zero_lt_one.trans_le hT)
+    simp only [ofReal_zero, zero_mul, Complex.exp_zero, Real.exp_zero, abs_zero, mul_zero,
+      add_zero, one_mul] at hI
+    simp only [ofReal_one, Complex.one_cpow, if_pos le_rfl, Real.one_rpow, mul_one,
+      Real.log_one, abs_zero, mul_zero]
+    refine ⟨(norm_sub_le _ _).trans (le_trans ?_ (le_max_right C 2)), by positivity⟩
+    rw [norm_one, norm_mul, norm_div, norm_one, norm_mul, Complex.norm_ofNat,
+      Complex.norm_real, Real.norm_eq_abs, abs_of_pos Real.pi_pos]
+    have hhalf := mul_le_mul_of_nonneg_left hI (by positivity : 0 ≤ 1 / (2 * Real.pi))
+    have he : 1 / (2 * Real.pi) * Real.pi = 1 / 2 := by field_simp
+    linarith only [hhalf, he]
+  · have hK' := hK y c T hy hy1 hc hT
+    simp only [show (1 ≤ y) ↔ 1 < y from ⟨fun h => h.lt_of_ne (Ne.symm hy1), le_of_lt⟩]
     have hL : 0 < T * |Real.log y| :=
       mul_pos (by linarith) (abs_pos.2 (Real.log_ne_zero_of_pos_of_ne_one hy hy1))
-    have hC' : C ≤ max C 1 := le_max_left _ _
+    have hC' : C ≤ max C 2 := le_max_left _ _
     refine ⟨?_, ?_⟩
     · calc _ ≤ C * y ^ c * min 1 (1 / (T * |Real.log y|)) := hK'
         _ ≤ C * y ^ c * 1 := by gcongr; exact min_le_left _ _
-        _ ≤ max C 1 * y ^ c := by rw [mul_one]; gcongr
+        _ ≤ max C 2 * y ^ c := by rw [mul_one]; gcongr
     · calc _ ≤ C * y ^ c * min 1 (1 / (T * |Real.log y|)) * (T * |Real.log y|) :=
             mul_le_mul_of_nonneg_right hK' hL.le
         _ ≤ C * y ^ c * (1 / (T * |Real.log y|)) * (T * |Real.log y|) := by
           gcongr
           exact min_le_right _ _
         _ = C * y ^ c := by rw [mul_assoc, one_div_mul_cancel hL.ne', mul_one]
-        _ ≤ max C 1 * y ^ c := by gcongr
+        _ ≤ max C 2 * y ^ c := by gcongr
 
 lemma interchange (a : ℕ → ℂ) (ha0 : a 0 = 0) {c u : ℝ} (T : ℝ) (hc : 0 < c) (hu : 0 < u)
     (hs : LSeriesSummable a c) :
@@ -91,14 +67,9 @@ lemma interchange (a : ℕ → ℂ) (ha0 : a 0 = 0) {c u : ℝ} (T : ℝ) (hc : 
     · simp [ha0]
     · rw [LSeries.term_of_ne_zero hn]
       have hn0 : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
-      have harg : ((n : ℝ) : ℂ).arg ≠ Real.pi := by
-        rw [Complex.arg_ofReal_of_nonneg hn0.le]
-        exact Real.pi_ne_zero.symm
-      have hdiv : (u / n : ℝ) = u * (n : ℝ)⁻¹ := div_eq_mul_inv _ _
       have hcp : ((u / n : ℝ) : ℂ) ^ ((c : ℂ) + t * I)
           = (u : ℂ) ^ ((c : ℂ) + t * I) / (n : ℂ) ^ ((c : ℂ) + t * I) := by
-        rw [hdiv, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg hu.le (inv_nonneg.2 hn0.le),
-          Complex.ofReal_inv, Complex.inv_cpow _ _ harg, ← div_eq_mul_inv, Complex.ofReal_natCast]
+        simpa using Complex.div_cpow_ofReal_nonneg hu.le hn0.le ((c : ℂ) + t * I)
       rw [hcp]
       ring
   have hS : ∀ t : ℝ, LSeriesSummable a ((c : ℂ) + t * I) :=
@@ -136,17 +107,7 @@ lemma interchange (a : ℕ → ℂ) (ha0 : a 0 = 0) {c u : ℝ} (T : ℝ) (hc : 
     (Filter.Eventually.of_forall (fun _ _ => (summable_norm_iff.2 hs).mul_right _))
     intervalIntegrable_const
     (Filter.Eventually.of_forall (fun t _ => hlim t))
-  have e1 : (fun n : ℕ => a n * ∫ t in (-T)..T,
-      ((u / n : ℝ) : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I))
-      = fun n => ∫ t in (-T)..T, F n t := funext hsum_eq
-  have e2 : ∫ t in (-T)..T, LSeries a ((c : ℂ) + t * I) * (u : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I)
-      = ∫ t in (-T)..T, LSeries a ((c : ℂ) + t * I) * ((u : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I)) := by
-    apply intervalIntegral.integral_congr
-    intro t _
-    simp only
-    rw [mul_div_assoc]
-  rw [e1, e2]
-  exact key
+  simpa only [hsum_eq, mul_div_assoc] using key
 
 lemma zeta_bound {s : ℝ} (hs : 1 < s) : ∑' n : ℕ, 1 / (n : ℝ) ^ s ≤ 1 + 1 / (s - 1) := by
   rw [(Real.summable_one_div_nat_rpow.mpr hs).tsum_eq_zero_add]
@@ -376,28 +337,19 @@ theorem truncated_perron_psi : ∃ C : ℝ, 0 < C ∧ ∀ (q : ℕ) [NeZero q] (
   set a : ℕ → ℂ := fun n => (Λ n : ℂ) * χ (n : ZMod q) with ha
   have ha0 : a 0 = 0 := by simp [ha]
   have hre : ∀ t : ℝ, 1 < ((σ : ℂ) + t * I).re := fun t => by simpa using hσ1
+  have haχ : a = fun n : ℕ => χ (n : ZMod q) * (Λ n : ℂ) := funext fun _ => mul_comm _ _
   have hsum : LSeriesSummable a σ := by
-    have h1 := LSeriesSummable_twist_vonMangoldt χ (s := (σ : ℂ)) (by simpa using hσ1)
-    convert h1 using 1
-    funext n
-    simp only [ha, Pi.mul_apply]
-    ring
-  have hLS : ∀ t : ℝ, -(deriv (LFunction χ) ((σ : ℂ) + t * I) / LFunction χ ((σ : ℂ) + t * I))
+    rw [haχ]
+    exact LSeriesSummable_twist_vonMangoldt χ (s := (σ : ℂ)) (by simpa using hσ1)
+  have hLS (t : ℝ) : -(deriv (LFunction χ) ((σ : ℂ) + t * I) / LFunction χ ((σ : ℂ) + t * I))
       = LSeries a ((σ : ℂ) + t * I) := by
-    intro t
     rw [LFunction_eq_LSeries χ (hre t), deriv_LFunction_eq_deriv_LSeries χ (hre t), ← neg_div,
-      ← LSeries_twist_vonMangoldt_eq χ (hre t)]
-    congr 1
-    funext n
-    simp only [ha, Pi.mul_apply]
-    ring
+      ← LSeries_twist_vonMangoldt_eq χ (hre t), haχ]
+    rfl
   have hJ : ∫ t in (-T)..T, -(deriv (LFunction χ) ((σ : ℂ) + t * I) / LFunction χ ((σ : ℂ) + t * I))
         * (u : ℂ) ^ ((σ : ℂ) + t * I) / ((σ : ℂ) + t * I)
-      = ∫ t in (-T)..T, LSeries a ((σ : ℂ) + t * I) * (u : ℂ) ^ ((σ : ℂ) + t * I) / ((σ : ℂ) + t * I) := by
-    apply intervalIntegral.integral_congr
-    intro t _
-    simp only
-    rw [hLS t]
+      = ∫ t in (-T)..T, LSeries a ((σ : ℂ) + t * I) * (u : ℂ) ^ ((σ : ℂ) + t * I) / ((σ : ℂ) + t * I) :=
+    intervalIntegral.integral_congr fun t _ => by rw [hLS t]
   have hI := interchange a ha0 T (one_pos.trans hσ1) hu0 hsum
   have hfin : HasSum (fun n => a n * (if 1 ≤ u / n then (1 : ℂ) else 0)) (∑ n ∈ Finset.Icc 1 N, a n) := by
     have h : HasSum (fun n => a n * (if 1 ≤ u / n then (1 : ℂ) else 0))
