@@ -2404,3 +2404,54 @@ theorem wholeSpaceThree_heat_weighted_lintegral_le (a : ℝ) (ha : 0 < a)
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_weighted_lintegral_le
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2)
+
+private theorem wholeSpaceThree_heat_memLp (t : ℝ) (ht : 0 ≤ t) (f : ComplexL2) :
+    MemLp (fun ξ : Space => Real.exp (-(t * ‖ξ‖ ^ 2)) • f ξ) 2 volume := by
+  refine (Lp.memLp f).of_le
+    ((Real.continuous_exp.comp (continuous_const.mul (continuous_norm.pow 2)).neg).aestronglyMeasurable.smul
+      (Lp.aestronglyMeasurable f)) (Filter.Eventually.of_forall fun ξ => ?_)
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+  exact mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg ht (sq_nonneg _))))
+
+/-- The heat multiplier acts on actual continuous-frequency L² classes. -/
+noncomputable def wholeSpaceThreeHeatFrequency (t : ℝ) (ht : 0 ≤ t) (f : ComplexL2) : ComplexL2 :=
+  (wholeSpaceThree_heat_memLp t ht f).toLp _
+
+theorem wholeSpaceThree_heat_frequency_ae (t : ℝ) (ht : 0 ≤ t) (f : ComplexL2) :
+    (fun ξ : Space => wholeSpaceThreeHeatFrequency t ht f ξ) =ᵐ[volume]
+      fun ξ => Real.exp (-(t * ‖ξ‖ ^ 2)) • f ξ :=
+  MemLp.coeFn_toLp _
+
+theorem wholeSpaceThree_heat_frequency_norm_le (t : ℝ) (ht : 0 ≤ t) (f : ComplexL2) :
+    ‖wholeSpaceThreeHeatFrequency t ht f‖ ≤ ‖f‖ := by
+  apply Lp.norm_le_norm_of_ae_le
+  filter_upwards [wholeSpaceThree_heat_frequency_ae t ht f] with ξ h
+  rw [h, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+  exact mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg ht (sq_nonneg _))))
+
+theorem wholeSpaceThree_heat_frequency_zero (f : ComplexL2) :
+    wholeSpaceThreeHeatFrequency 0 le_rfl f = f := by
+  apply Lp.ext
+  filter_upwards [wholeSpaceThree_heat_frequency_ae 0 le_rfl f] with ξ h
+  simpa using h
+
+theorem wholeSpaceThree_heat_frequency_add
+    (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t) (f : ComplexL2) :
+    wholeSpaceThreeHeatFrequency (s + t) (add_nonneg hs ht) f =
+      wholeSpaceThreeHeatFrequency s hs (wholeSpaceThreeHeatFrequency t ht f) := by
+  apply Lp.ext
+  filter_upwards [wholeSpaceThree_heat_frequency_ae (s + t) (add_nonneg hs ht) f,
+    wholeSpaceThree_heat_frequency_ae s hs (wholeSpaceThreeHeatFrequency t ht f),
+    wholeSpaceThree_heat_frequency_ae t ht f] with ξ ha hb hc
+  rw [ha, hb, hc, smul_smul, ← Real.exp_add]
+  congr 2
+  ring
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_add
