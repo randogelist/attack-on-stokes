@@ -129,6 +129,7 @@ globs = [
   "QFASafeH1Restart.NonlinearRestart",
   "QFASafeH1Restart.DuhamelContinuity",
   "QFASafeH1Restart.RelativeTransport",
+  "QFASafeH1Restart.WeakMomentumWindow",
 ]
 
 [[lean_lib]]

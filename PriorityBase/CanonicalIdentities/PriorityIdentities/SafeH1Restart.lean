@@ -1,4 +1,4 @@
-import QFASafeH1Restart.RelativeTransport
+import QFASafeH1Restart.WeakMomentumWindow
 
 open MeasureTheory Set Filter
 open scoped BigOperators Interval Topology
@@ -30,3 +30,8 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.eq_zero_of_restart_relative_energy
 #print axioms MethbokeAddon.QuasiFeffermanA.eq_zero_of_restart_relative_balance
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.eq_restart_on_Icc_of_relative_balance
+#print axioms MethbokeAddon.QuasiFeffermanA.WeakMomentum.tested_time_derivative
+#print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.continuousOn_test_pairing
+#print axioms MethbokeAddon.QuasiFeffermanA.WeakMomentum.locallyIntegrableOn_test_flux
+#print axioms MethbokeAddon.QuasiFeffermanA.WeakMomentum.tested_zero_mean
+#print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.test_pairing_increment
