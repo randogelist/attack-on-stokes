@@ -635,9 +635,18 @@ The resulting physical field takes the prescribed initial value, is
 jointly continuous in time and space, and is spatially smooth at every
 nonnegative time. Lean 4.33.0 checked
 exists_continuous_spatially_smooth_global_mild_solution with propext,
-Classical.choice and Quot.sound. The Euclidean bridge still needs the
-physical unforced velocity and pressure equations, time regularity,
-the real solenoidal specialization, and the Gaussian event argument.
+Classical.choice and Quot.sound.
+
+Lean 4.33.0 also checked exists_global_schwartz_fourier_mode_solution
+with the same three axioms. A single representative has exactly the
+Schwartz Fourier transform at time zero. At each nonnegative time and
+each frequency it satisfies the projected Fourier differential equation
+with its own quadratic convolution. Its longitudinal component evolves
+by the free heat factor, so Fourier orthogonality at time zero persists.
+Inverting this representative gives the spatially smooth physical field.
+Recovering the time derivative after inversion, the physical unforced
+velocity and pressure equations, the real solenoidal specialization
+and the Gaussian event argument remain open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources
