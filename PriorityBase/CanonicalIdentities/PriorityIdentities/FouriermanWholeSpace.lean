@@ -1650,3 +1650,40 @@ theorem wholeSpaceThree_cutoff_scalarGradient_eventually_eq
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_scalarGradient_eventually_eq
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+theorem wholeSpaceThree_scalarGradient_eq_gradient (ψ : Space → ℝ) (x : Space) :
+    scalarGradient ψ x = gradient ψ x := by
+  ext j
+  change fderiv ℝ ψ x (coordinateVector j) = gradient ψ x j
+  rw [← inner_gradient_left, ← EuclideanSpace.inner_basisFun_real]
+  congr 1
+  simp [coordinateVector, EuclideanSpace.basisFun_apply]
+
+theorem wholeSpaceThree_norm_scalarGradient (ψ : Space → ℝ) (x : Space) :
+    ‖scalarGradient ψ x‖ = ‖fderiv ℝ ψ x‖ := by
+  rw [wholeSpaceThree_scalarGradient_eq_gradient, ← toDual_gradient]
+  exact ((InnerProductSpace.toDual ℝ Space).norm_map _).symm
+
+theorem wholeSpaceThree_cutoff_scalarGradient_bound :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (ψ : Space → ℝ), ContDiff ℝ 1 ψ →
+      ∀ (n : ℕ) (x : Space),
+      ‖scalarGradient (fun y => wholeSpaceThreeCutoff n y * ψ y) x‖ ≤
+        ‖scalarGradient ψ x‖ + C * ‖ψ x‖ := by
+  obtain ⟨C, hC, hbound⟩ := wholeSpaceThree_cutoff_velocity_fderiv_bound (F := ℝ)
+  refine ⟨C, hC, fun ψ hψ n x => ?_⟩
+  simp only [wholeSpaceThree_norm_scalarGradient]
+  refine (hbound ψ hψ n x).trans (add_le_add_right ?_ _)
+  have hn : (1 : ℝ) ≤ (n : ℝ) + 1 := by
+    have hnonneg : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    linarith
+  exact mul_le_mul_of_nonneg_right
+    ((div_le_iff₀ (by positivity)).mpr (by simpa using mul_le_mul_of_nonneg_left hn hC))
+    (norm_nonneg _)
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_scalarGradient_bound
