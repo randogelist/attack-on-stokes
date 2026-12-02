@@ -69,13 +69,56 @@ the entire pair of segments.
 If the domain admits ordinary global regularity throughout
 ‖a‖_{X⁻¹} < c_d ν, choose K with C_d B/K < c_d ν. Continuity of the
 two size norms and X⁻¹ in the data topology puts both segments inside
-the required open set. On the torus a normalized shear e₂ sin(2πKx₁)
+the required open set. The Fourier X⁻¹ norm is continuous on the
+torus smooth core: since the zero mode is absent and |k|≥1 on the
+other modes, the sum is bounded by the Fourier ℓ¹ norm and hence by
+Hᵐ. For the Euclidean Schwartz core, split the integral at |ξ|=1.
+The high-frequency part is bounded by the Fourier L¹ norm and hence
+by Hᵐ. For the low-frequency part use ‖û‖∞ ≤ ‖u‖₁ and the finite
+integral of |ξ|⁻¹ over the unit ball when d≥2. The L¹ and Hᵐ norms
+are both bounded by Schwartz seminorms. This handles d=2 without
+assuming an Hᵐ bound for the inverse weight at low frequencies.
+On the torus a normalized shear e₂ sin(2πKx₁)
 has the stated frequency estimates and evolves exactly by heat at every
 amplitude. On ℝᵈ take paired compactly supported smooth Fourier bumps
 near ±K e₁, conjugate-symmetric and projected transversely from e₂.
 For K large the projection preserves a lower L² bound. After L²
 normalization, fixed-width support gives the X⁻¹ bound by Cauchy–Schwarz
 and gives ‖h_K‖_{Ḣˢ} ≥ (K−1)ˢ for bumps of radius one.
+
+Local Sobolev solution on both domains
+
+Fix an integer m > d/2+1. Use the Fourier Leray multiplier P with symbol
+I − ξ⊗ξ/|ξ|² off zero, and retain the torus mean-zero constraint. In the
+Euclidean case the value at zero is irrelevant in Hᵐ. The multiplier
+has operator norm at most one. For F a tensor and τ>0, the bound
+sup_ξ 2π|ξ| exp(−4π²ντ|ξ|²) ≤ C(ντ)⁻¹ᐟ² gives
+
+  ‖e^(ντΔ) P div F‖_{Hᵐ} ≤ C_d (ντ)⁻¹ᐟ² ‖F‖_{Hᵐ}.
+
+The Hᵐ product estimate follows by splitting the output weight between
+the two input frequencies, using Young's convolution inequality and
+‖û‖₁ ≤ C_{d,m}‖u‖_{Hᵐ}. It holds with the lattice sum or the integral.
+The Duhamel bilinear map on C([0,T];Hᵐ) therefore has norm at most
+C_{d,m}√(T/ν). On the ball of radius 2M, for initial norm at most M>0,
+choose T so that 4M C_{d,m}√(T/ν) ≤ 1/2. Heat contraction and this
+bound give an invariant ball and contraction with constant at most
+1/2. Time continuity follows by strong continuity of heat and
+integrability of the τ⁻¹ᐟ² bound. The fixed point preserves reality,
+solenoidality and, on the torus, zero mean. The same estimate for two
+fixed points gives local Lipschitz dependence on the datum. Uniqueness
+among continuous Hᵐ mild solutions follows by applying the difference
+estimate on short subintervals with a common bound for both solutions.
+
+Restarting at any positive time proves the Hᵐ continuation alternative,
+since the time step depends only on the norm bound. The pressure
+multiplier specified below makes the projected equation the physical
+velocity–pressure equation. For either smooth data class, the same
+local construction at each higher Sobolev order agrees by uniqueness
+on the common interval. The higher-order estimate below prevents loss
+of those orders during the Hᵐ lifespan. These are analytic constructions
+in the two indicated Fourier settings. Their native Lean counterparts
+still require a formalization.
 
 A global regularity neighborhood from the actual local solution
 
@@ -100,7 +143,11 @@ On the torus the zero mode stays zero. On ℝᵈ the output factor |ξ|
 cancels the inverse weight before integration. Thus the forcing belongs
 locally to L¹ in time with values in X⁻¹ even in d = 2. Strong continuity
 of the heat multiplier in X⁻¹ followed by Duhamel gives continuity of A.
-Since B² ≤ A D, a continuity bootstrap for δ = κν − C_d A(0) > 0 gives
+Since B² ≤ A D, choose a threshold a* strictly between A(0) and κν/C_d.
+Until the first hitting time of a*, the integral inequality with s=0
+gives A(t) ≤ A(0), since κν − C_d a* > 0. Continuity excludes that
+hitting time. Inserting A(t) ≤ A(0) in the inequality then gives, with
+δ = κν − C_d A(0) > 0,
 
   A(t) + δ ∫₀ᵗ D ≤ A(0),       ∫₀ᵗ B² ≤ A(0)²/δ.
 
@@ -163,7 +210,20 @@ annulus with A_R/σ_R → 0 and B_R/σ_R → ∞ has probability tending to
 one even when the block shapes vary. The radial construction respects
 conjugacy and needs no off-diagonal covariance change. The historical
 reference must provide the required independent Fourier blocks and
-permitted positive block rescalings.
+permitted positive block rescalings. Under a diagonal Fourier-series
+representation, full support forces every real coordinate variance to
+be positive: otherwise the continuous corresponding Fourier coefficient
+vanishes on a closed proper hyperplane of full measure. Independence
+comes from the representation; it does not follow from full support.
+Consequently any unbounded sequence of lattice frequencies along e₁
+is available if the original law is diagonal in the corresponding real
+solenoidal Fourier blocks. At each R, rescale the selected positive
+block by σ_R² divided by its original covariance trace. Shrink the
+other finitely many retained variances by positive factors and keep the
+tail unchanged. No uniform lower bound on the original variances is
+needed. The extension register identifies the historical endpoint by
+name. The original covariance specification is still needed to check
+diagonality and which blocks admit these rescalings.
 
 The mass shift has a quantitative consequence. In the convention
 d_TV(μ,γ) = sup_F |μ(F)−γ(F)|, write ε'_R = 1−μ_{ν,R}(E_{ν,R}).
@@ -231,7 +291,13 @@ The historical T³ diagonal case needs the permitted independent modes. For
 measurability, one sufficient input is a native maximal lifetime T_max(a)
 lower semicontinuous in X. If infinite lifetime gives the native global
 solution, the regular set is then the Borel set ⋂_{n≥1}{a | T_max(a) > n}.
-Both size conditions are open in the stated data spaces.
+Finite-window existence and continuous dependence in Hᵐ give this
+lower semicontinuity: when T_max(a) > n, cover a compact solution
+interval extending past n by finitely many local existence intervals.
+Composing their continuous solution maps gives an Hᵐ neighborhood of
+a with lifetime exceeding n. The inclusions X → Hᵐ are continuous on
+both domains, so these neighborhoods pull back to X. Both size
+conditions are open because s ≥ 0 and Hᵐ controls L² and Ḣˢ.
 Equivalently, if D_n is the ordinary smooth data set regular through
 time n, global regularity is membership in every D_n under compatible
 continuation. The proposed M1–M3 GGH readout identifies D_n on the smooth
@@ -245,6 +311,33 @@ fixed-direction construction. The all-dimensional analytic estimate still
 needs its native local solution and continuation contracts. The limit varies the
 law at fixed d, Ω and ν. It leaves the reference probability of Reg_ν
 undetermined. Both domain bridges remain open in the project register.
+
+Native Gaussian check
+
+MeasuremanGaussian.lean proves mutual absolute continuity after changing
+positive variances of a finite independent real Gaussian block, with
+an unchanged probability tail and a measurable assembly map
+(Measureman.gaussianBlockChange). It also proves the one-coordinate
+version for an s-finite tail (Measureman.gaussianCoordinateChange) and
+the complement union bound (Measureman.compactSegmentFailureBound).
+Measureman.tendsto_measure_of_compactSegment verifies that vanishing
+failure probabilities imply convergence of the success probability to
+one for the varying laws. The annulus checks
+Measureman.tendsto_measure_radialAnnuli and
+Measureman.tendsto_gaussian_radialAnnuli prove that a fixed radial law
+with no atom at zero, including any nondegenerate scalar Gaussian
+after taking absolute values, assigns mass tending to one to
+1/(n+1) ≤ |x| ≤ n+1. For a lower amplitude bound A, scaling by
+σ=(n+1)A gives the segment annulus with upper bound B=(n+1)²A.
+The historical varying block shapes still use the uniform bounds above.
+Lean also checks compactness of the signed amplitude image
+(Measureman.isCompact_signedAmplitude), a common open neighborhood for
+both independent perturbations (Measureman.exists_compactSegmentPerturbation),
+and Borel measurability from finite-time openness and continuous size
+functions (Measureman.measurableSet_jointRegularity). All nine checks ran
+on Lean 4.33.0 with axioms propext, Classical.choice and Quot.sound. The formalized results start with the abstract product
+law and do not supply the historical T³ covariance or the domain-specific
+regularity and Gaussian realization.
 
 Repository sources
 
