@@ -3034,3 +3034,62 @@ theorem wholeSpaceThree_heat_frequency_lipschitz
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_lipschitz
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+theorem wholeSpaceThree_realHeat_lipschitz
+    {a s t : ℝ} (ha : 0 < a) (hs : a ≤ s) (ht : a ≤ t) (v : SpatialL2) :
+    ‖wholeSpaceThreeRealHeatCLM s (ha.le.trans hs) v -
+      wholeSpaceThreeRealHeatCLM t (ha.le.trans ht) v‖ ≤ |s - t| * a⁻¹ * ‖v‖ := by
+  let S := wholeSpaceThreeRealHeatCLM s (ha.le.trans hs) v
+  let T := wholeSpaceThreeRealHeatCLM t (ha.le.trans ht) v
+  change ‖S - T‖ ≤ _
+  rw [← complexifyL2_norm (S - T)]
+  change ‖complexifyL2LI (S - T)‖ ≤ _
+  rw [map_sub]
+  let F := Lp.fourierTransformₗᵢ Space ComplexVector
+  rw [← F.norm_map (complexifyL2LI S - complexifyL2LI T), map_sub]
+  change ‖𝓕 (complexifyL2 S) - 𝓕 (complexifyL2 T)‖ ≤ _
+  dsimp [S, T]
+  rw [wholeSpaceThree_fourier_realHeatCLM, wholeSpaceThree_fourier_realHeatCLM]
+  simpa only [Lp.norm_fourier_eq, complexifyL2_norm] using
+    wholeSpaceThree_heat_frequency_lipschitz ha hs ht (𝓕 (complexifyL2 v))
+
+theorem wholeSpaceThree_heatH1_add
+    (a t : ℝ) (ha : 0 < a) (ht : 0 ≤ t) (v : SpatialL2) :
+    wholeSpaceThreeHeatH1CLM (a + t) (add_pos_of_pos_of_nonneg ha ht) v =
+      wholeSpaceThreeHeatH1CLM a ha (wholeSpaceThreeRealHeatCLM t ht v) := by
+  apply physicalH1Velocity_injective
+  simp only [wholeSpaceThree_heatH1CLM_velocity]
+  apply complexifyL2LI.injective
+  apply (Lp.fourierTransformₗᵢ Space ComplexVector).injective
+  change 𝓕 (complexifyL2 (wholeSpaceThreeRealHeatCLM (a + t) _ v)) =
+    𝓕 (complexifyL2 (wholeSpaceThreeRealHeatCLM a ha.le (wholeSpaceThreeRealHeatCLM t ht v)))
+  rw [wholeSpaceThree_fourier_realHeatCLM, wholeSpaceThree_fourier_realHeatCLM,
+    wholeSpaceThree_fourier_realHeatCLM]
+  exact wholeSpaceThree_heat_frequency_add a t ha.le ht _
+
+theorem wholeSpaceThree_heatH1_time_lipschitz
+    {a s t : ℝ} (ha : 0 < a) (hs : 2 * a ≤ s) (ht : 2 * a ≤ t) (v : SpatialL2) :
+    ‖wholeSpaceThreeHeatH1CLM s (by linarith) v -
+      wholeSpaceThreeHeatH1CLM t (by linarith) v‖ ≤
+      ‖wholeSpaceThreeHeatH1CLM a ha‖ * (|s - t| * a⁻¹ * ‖v‖) := by
+  have hs' : a ≤ s - a := by linarith
+  have ht' : a ≤ t - a := by linarith
+  have split (r : ℝ) (hr : 2 * a ≤ r) :
+      wholeSpaceThreeHeatH1CLM r (by linarith) v =
+        wholeSpaceThreeHeatH1CLM a ha (wholeSpaceThreeRealHeatCLM (r - a) (by linarith) v) := by
+    simpa only [add_sub_cancel] using wholeSpaceThree_heatH1_add a (r - a) ha (by linarith) v
+  rw [split s hs, split t ht, ← map_sub]
+  refine ((wholeSpaceThreeHeatH1CLM a ha).le_opNorm _).trans
+    (mul_le_mul_of_nonneg_left ?_ (norm_nonneg (wholeSpaceThreeHeatH1CLM a ha)))
+  rw [← show (s - a) - (t - a) = s - t by ring]
+  exact wholeSpaceThree_realHeat_lipschitz ha hs' ht' v
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heatH1_time_lipschitz
