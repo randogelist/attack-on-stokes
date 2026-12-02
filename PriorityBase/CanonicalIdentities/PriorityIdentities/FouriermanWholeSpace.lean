@@ -3532,3 +3532,56 @@ theorem wholeSpaceThree_young_convolution_lintegral
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_young_convolution_lintegral
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- Young's bound for the actual vector-valued Bochner convolution. -/
+theorem wholeSpaceThree_young_vector_convolution
+    (k : Space → ℝ) (f : Space → Space) (hk : Measurable k) (hf : Measurable f)
+    (hkLp : MemLp k (6 / 5) volume) (hfLp : MemLp f (3 / 2) volume) :
+    MemLp (fun x => ∫ y, k (x - y) • f y) 2 volume ∧
+      eLpNorm (fun x => ∫ y, k (x - y) • f y) 2 volume ≤
+        eLpNorm k (6 / 5) volume * eLpNorm f (3 / 2) volume := by
+  let g (x : Space) := ∫ y, k (x - y) • f y
+  have hk6 : ((6 / 5 : ℝ≥0∞)).toReal = (6 / 5 : ℝ) := by norm_num [ENNReal.toReal_div]
+  have hf3 : ((3 / 2 : ℝ≥0∞)).toReal = (3 / 2 : ℝ) := by norm_num [ENNReal.toReal_div]
+  have hkform := eLpNorm_eq_lintegral_rpow_enorm_toReal (f := k) (μ := volume)
+    (p := 6 / 5) (by norm_num) (by finiteness)
+  have hfform := eLpNorm_eq_lintegral_rpow_enorm_toReal (f := f) (μ := volume)
+    (p := 3 / 2) (by norm_num) (by finiteness)
+  rw [hk6] at hkform
+  rw [hf3] at hfform
+  have hkfin := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (by norm_num : (6 / 5 : ℝ≥0∞) ≠ 0)
+    (by finiteness) hkLp.eLpNorm_lt_top
+  have hffin := lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (by norm_num : (3 / 2 : ℝ≥0∞) ≠ 0)
+    (by finiteness) hfLp.eLpNorm_lt_top
+  rw [hk6] at hkfin
+  rw [hf3] at hffin
+  have hY := wholeSpaceThree_young_convolution_lintegral
+    (fun x => ‖k x‖ₑ) (fun x => ‖f x‖ₑ) hk.enorm hf.enorm hkfin.ne hffin.ne
+  have hsq : eLpNorm g 2 volume ^ 2 ≤
+      (eLpNorm k (6 / 5) volume * eLpNorm f (3 / 2) volume) ^ 2 := by
+    rw [eLpNorm_two_sq_eq_lintegral_norm_sq, hkform, hfform, mul_pow]
+    simp_rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+    norm_num
+    refine le_trans ?_ hY
+    apply lintegral_mono
+    intro x
+    have hn := enorm_integral_le_lintegral_enorm (μ := (volume : Measure Space))
+      (fun y => k (x - y) • f y)
+    simp only [enorm_smul] at hn
+    simpa only [ENNReal.rpow_two] using ENNReal.rpow_le_rpow hn (by norm_num : (0 : ℝ) ≤ 2)
+  have hbound : eLpNorm g 2 volume ≤ eLpNorm k (6 / 5) volume * eLpNorm f (3 / 2) volume := by
+    rw [← ENNReal.rpow_le_rpow_iff (by norm_num : (0 : ℝ) < 2)]
+    simp only [ENNReal.rpow_two]
+    exact hsq
+  have hm : StronglyMeasurable (fun z : Space × Space => k (z.1 - z.2) • f z.2) :=
+    ((hk.comp (measurable_fst.sub measurable_snd)).smul (hf.comp measurable_snd)).stronglyMeasurable
+  exact ⟨⟨hm.integral_prod_right'.aestronglyMeasurable,
+    hbound.trans_lt (ENNReal.mul_lt_top hkLp.eLpNorm_lt_top hfLp.eLpNorm_lt_top)⟩, hbound⟩
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_young_vector_convolution
