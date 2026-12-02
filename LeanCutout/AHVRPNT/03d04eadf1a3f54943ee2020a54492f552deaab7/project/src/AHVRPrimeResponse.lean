@@ -1,3 +1,4 @@
+import AHVRPrimeEuler
 import AHVRPrimeArithmetic
 import AHVRPrimeIdentification
 import AHVRPrimeSpectral
@@ -10,9 +11,6 @@ open scoped Topology CompactlySupported
 namespace AHVR.PrimeReconstruction
 
 variable {q : ℕ} [NeZero q]
-
-def exactResponse (χ : DirichletCharacter ℂ q) (X : ℕ) (t : ℝ) : ℝ :=
-  (characterResponse χ (responsePoint X t)).re
 
 def weightedStatistic (r : ℝ → ℝ) (f : C_c(ℝ, ℝ)) : ℝ :=
   Real.pi⁻¹ * ∫ t, f t * r t

@@ -1,3 +1,4 @@
+import AHVRHadamard
 import AHVRPrimeEuler
 import AHVRPrimeRealDigamma
 

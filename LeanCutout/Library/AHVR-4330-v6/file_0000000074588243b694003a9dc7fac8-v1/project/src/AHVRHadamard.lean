@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic.Ring
 
 /-! Subtraction of the two regularized logarithmic-derivative expansions of a
 single character. An index represents one zero occurrence, so repeated

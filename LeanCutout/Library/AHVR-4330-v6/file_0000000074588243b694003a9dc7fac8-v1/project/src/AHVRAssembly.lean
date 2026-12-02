@@ -12,9 +12,6 @@ namespace AHVR
 
 variable {N : ℕ} [NeZero N]
 
-def characterResponse (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ :=
-  deriv (Character.completion χ) s / Character.completion χ s
-
 /-- A character-specific arithmetic identity with its convergence assertion. -/
 def PoissonIdentity {ι : Type*} (χ : DirichletCharacter ℂ N) (γ : ι → ℝ) : Prop :=
   ∀ (τ a : ℝ), 0 < a →

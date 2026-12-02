@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.SpecialFunctions.Log.Summable
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! Shifted diagonal resolvents and their relative products. Every index is an
 occurrence, so multiplicities are retained by the sums and products. -/

@@ -1,4 +1,6 @@
-import AHVRAssembly
+import AHVRCharacterCompletion
+import AHVRHadamard
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 
@@ -38,7 +40,7 @@ private theorem completion_analyticOn (χ : DirichletCharacter ℂ q) :
 private theorem completion_not_eqOn_zero (χ : DirichletCharacter ℂ q) :
     ¬ EqOn (Character.completion χ) 0 univ := by
   intro h
-  exact Character.completion_ne_zero_right χ (s := 1) (by norm_num) (h (mem_univ 1))
+  exact Character.completion_one_ne_zero χ (h (mem_univ 1))
 
 theorem completion_order_finite (χ : DirichletCharacter ℂ q) (z : ℂ) :
     analyticOrderAt (Character.completion χ) z ≠ ⊤ := by

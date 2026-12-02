@@ -17,14 +17,6 @@ variable {q : ℕ} [NeZero q]
 def primeStatistic (χ : DirichletCharacter ℂ q) (X : ℕ) (f : C_c(ℝ, ℝ)) : ℝ :=
   weightedStatistic (approxResponse χ X) f
 
-/-- The quantitative arithmetic input. This bound is on the actual finite twisted
-von Mangoldt sum, uniformly over compact sets of heights. The exponent 5 gives
-(log X)^(5/2) * exp(-√log X). The constant may depend on the character and K. -/
-def BoundaryPrimeEstimate (χ : DirichletCharacter ℂ q) : Prop :=
-  ∀ K : Set ℝ, IsCompact K → ∃ C : ℝ, 0 ≤ C ∧
-    ∀ᶠ X : ℕ in atTop, ∀ t ∈ K,
-      |approxResponse χ X t - exactResponse χ X t| ≤ C * primeTailRate 5 X
-
 /-- The weighted truncation discrepancy tends to zero, independently of any
 enumeration of the zeros. Compact support reduces the estimate to its stated domain. -/
 theorem weighted_prime_error_tendsto_zero (χ : DirichletCharacter ℂ q)

@@ -1,3 +1,4 @@
+import AHVRCharacterCompletion
 import Main
 import RiemannHypothesis.Xi.UnconditionalLagariasEquivalence
 import RiemannHypothesis.Xi.RiemannHypothesisBridge
@@ -14,35 +15,11 @@ namespace AHVR.Character
 
 variable {N : ℕ} [NeZero N]
 
-/-- Normalization intended for primitive characters. -/
-def completion (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ := by
-  classical
-  exact if χ = 1 then OverflowResidueRH.entireRiemannXi s
-    else (N : ℂ) ^ (s / 2) * DirichletCharacter.completedLFunction χ s
-
 def point (τ a : ℝ) : ℂ := ⟨1 / 2 + a, τ⟩
 
 def amplitude (χ : DirichletCharacter ℂ N) (τ a : ℝ) : ℝ :=
   Complex.normSq (completion χ (point τ a)) /
     Complex.normSq (completion χ (point τ 1))
-
-theorem completion_differentiable (χ : DirichletCharacter ℂ N) :
-    Differentiable ℂ (completion χ) := by
-  classical
-  by_cases hχ : χ = 1
-  · have hbranch : completion χ = OverflowResidueRH.entireRiemannXi := by
-      funext s
-      simp only [completion, if_pos hχ]
-    rw [hbranch]
-    exact OverflowResidueRH.entireRiemannXi_differentiable
-  · have hbranch : completion χ =
-        fun s : ℂ => (N : ℂ) ^ (s / 2) * DirichletCharacter.completedLFunction χ s := by
-      funext s
-      simp only [completion, if_neg hχ]
-    have hpow : Differentiable ℂ (fun z : ℂ => (N : ℂ) ^ (z / 2)) :=
-      (differentiable_id.div_const (2 : ℂ)).const_cpow (.inl (NeZero.ne (N : ℂ)))
-    rw [hbranch]
-    exact hpow.mul (DirichletCharacter.differentiable_completedLFunction hχ)
 
 /-- The nonprincipal functional equation after conductor normalization. -/
 theorem completion_one_sub_nonprincipal {χ : DirichletCharacter ℂ N}

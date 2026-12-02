@@ -1,4 +1,8 @@
-import AHVRPrimeZeros
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-! Dyadic estimates for the zero sum in a truncated explicit formula. A finite
 set may index either distinct zeros with their analytic multiplicities or all

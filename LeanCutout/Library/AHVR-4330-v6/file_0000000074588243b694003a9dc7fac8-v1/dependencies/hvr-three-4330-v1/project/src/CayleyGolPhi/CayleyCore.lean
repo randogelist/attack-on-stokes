@@ -1,4 +1,3 @@
-import Mathlib
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Analysis.Complex.SqrtDeriv
 

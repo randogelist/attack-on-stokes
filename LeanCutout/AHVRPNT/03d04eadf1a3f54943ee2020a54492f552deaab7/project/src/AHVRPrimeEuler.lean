@@ -1,5 +1,7 @@
 import AHVRPrimeArithmetic
-import AHVRAssembly
+import AHVRPrimeRate
+import AHVRCharacterCompletion
+import RiemannHypothesis.Xi.RiemannHypothesisBridge
 
 /-! Identification of the absolutely convergent initial Euler formula for the
 normalized character response, including the regularization of the principal pole. -/
@@ -59,6 +61,26 @@ private theorem completion_euler_factorization {q : ℕ} [NeZero q]
     rw [gammaFactor_eq_shift] at hh
     simp only [Character.completion, if_neg hc, poleFactor, if_neg hq, one_mul, ← hh]
     ring
+
+/-- The absolutely convergent Euler half-plane gives nonvanishing of every
+factor in the completed L-function, including the principal pole correction. -/
+theorem completion_ne_zero_of_one_lt_re {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) {s : ℂ} (hs : 1 < s.re) :
+    Character.completion χ s ≠ 0 := by
+  have hs₀ : s ≠ 0 := by rintro rfl; norm_num at hs
+  have hs₁ : s ≠ 1 := by rintro rfl; norm_num at hs
+  have hP : poleFactor q s ≠ 0 := by
+    unfold poleFactor
+    split
+    · exact mul_ne_zero (mul_ne_zero (by norm_num) hs₀) (sub_ne_zero.mpr hs₁)
+    · exact one_ne_zero
+  have hΓ : 0 < (s + archShift χ).re := by
+    rw [Complex.add_re]
+    linarith [archShift_re_nonneg χ]
+  rw [completion_euler_factorization χ hp hs]
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero hP
+    (Complex.cpow_ne_zero_iff.mpr (.inl (NeZero.ne (q : ℂ))))) (Gammaℝ_ne_zero_of_re_pos hΓ))
+    (χ.LFunction_ne_zero_of_one_le_re (.inr hs₁) hs.le)
 
 /-- Product rule written so logarithmic derivatives add while accumulating factors. -/
 private theorem product_response {f g : ℂ → ℂ} {s u v : ℂ}
@@ -144,7 +166,7 @@ theorem characterResponse_euler {q : ℕ} [NeZero q] (χ : DirichletCharacter �
   have hd' := (hd.congr_of_eventuallyEq hlocal).deriv
   change deriv (Character.completion χ) s / Character.completion χ s = _
   rw [hd', completion_euler_factorization χ hp hs]
-  have hnot := Character.completion_ne_zero_right χ (show (1/2 : ℝ) < s.re by linarith)
+  have hnot := completion_ne_zero_of_one_lt_re χ hp hs
   rw [completion_euler_factorization χ hp hs] at hnot
   rw [mul_div_cancel_left₀ _ hnot]
   simp only [completionCorrection, archShift, Real.log_div hq.ne' Real.pi_ne_zero, Complex.ofReal_sub]
@@ -160,5 +182,16 @@ theorem correctedResponse_tendsto_euler {q : ℕ} [NeZero q] (χ : DirichletChar
     (correctedPrimeSum_tendsto_right χ hs)
   rw [characterResponse_euler χ hp hs]
   convert h using 2 <;> ring
+
+def exactResponse {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (X : ℕ) (t : ℝ) : ℝ :=
+  (characterResponse χ (responsePoint X t)).re
+
+/-- The quantitative arithmetic input. This bound is on the actual finite twisted
+von Mangoldt sum, uniformly over compact sets of heights. The exponent 5 gives
+(log X)^(5/2) * exp(-√log X). The constant may depend on the character and K. -/
+def BoundaryPrimeEstimate {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) : Prop :=
+  ∀ K : Set ℝ, IsCompact K → ∃ C : ℝ, 0 ≤ C ∧
+    ∀ᶠ X : ℕ in atTop, ∀ t ∈ K,
+      |approxResponse χ X t - exactResponse χ X t| ≤ C * primeTailRate 5 X
 
 end AHVR.PrimeReconstruction

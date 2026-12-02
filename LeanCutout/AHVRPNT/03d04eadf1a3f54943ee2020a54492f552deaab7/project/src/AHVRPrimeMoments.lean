@@ -15,56 +15,6 @@ namespace AHVR.PrimeReconstruction
 def eulerCorrection {q : ℕ} (χ : DirichletCharacter ℂ q) (s : ℂ) : ℂ :=
   completionCorrection χ s + (if q = 1 then 1 / (s - 1) else 0)
 
-def logWeightedCoeff {q : ℕ} (χ : DirichletCharacter ℂ q) (k n : ℕ) : ℂ :=
-  Complex.log (n : ℂ) ^ k * twistCoeff χ n
-
-theorem logWeightedCoeff_eq_zero_of_not_isPrimePow {q n : ℕ}
-    (χ : DirichletCharacter ℂ q) (k : ℕ) (hn : ¬ IsPrimePow n) :
-    logWeightedCoeff χ k n = 0 := by
-  rw [logWeightedCoeff, twistCoeff_eq_zero_of_not_isPrimePow χ hn, mul_zero]
-
-/-- This is the sum of χ(n)Λ(n)(log n)^k n^(-s) with the standard
-L-series convention that its term at zero vanishes. -/
-def primePowerMoment {q : ℕ} (χ : DirichletCharacter ℂ q) (k : ℕ) (s : ℂ) : ℂ :=
-  ∑' n : ℕ, LSeries.term (logWeightedCoeff χ k) s n
-
-private theorem logMul_iterate (a : ℕ → ℂ) (k n : ℕ) :
-    (LSeries.logMul^[k] a) n = Complex.log (n : ℂ) ^ k * a n := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [Function.iterate_succ_apply']
-    change Complex.log (n : ℂ) * (LSeries.logMul^[k] a) n = _
-    rw [ih, pow_succ]
-    ring
-
-private theorem weighted_eq_iterate {q : ℕ} (χ : DirichletCharacter ℂ q) (k : ℕ) :
-    logWeightedCoeff χ k = LSeries.logMul^[k] (twistCoeff χ) :=
-  funext fun n => (logMul_iterate (twistCoeff χ) k n).symm
-
-private theorem twist_abscissa_lt {q : ℕ} (χ : DirichletCharacter ℂ q) {s : ℂ} (hs : 1 < s.re) :
-    LSeries.abscissaOfAbsConv (twistCoeff χ) < s.re := by
-  have h : LSeries.abscissaOfAbsConv (twistCoeff χ) ≤ ((1 : ℝ) : EReal) := by
-    apply LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable
-    intro y hy
-    exact DirichletCharacter.LSeriesSummable_twist_vonMangoldt χ (s := (y : ℂ)) hy
-  exact h.trans_lt (by exact_mod_cast hs)
-
-/-- Each arithmetic moment converges absolutely before the Taylor expansion
-and the boundary limit are taken. -/
-theorem primePowerMoment_summable_norm {q : ℕ} (χ : DirichletCharacter ℂ q)
-    (k : ℕ) {s : ℂ} (hs : 1 < s.re) :
-    Summable (fun n : ℕ => ‖LSeries.term (logWeightedCoeff χ k) s n‖) := by
-  apply summable_norm_iff.mpr
-  change LSeriesSummable (logWeightedCoeff χ k) s
-  rw [weighted_eq_iterate]
-  exact LSeriesSummable_of_abscissaOfAbsConv_lt_re (by simpa using twist_abscissa_lt χ hs)
-
-theorem hasSum_primePowerMoment {q : ℕ} (χ : DirichletCharacter ℂ q)
-    (k : ℕ) {s : ℂ} (hs : 1 < s.re) :
-    HasSum (LSeries.term (logWeightedCoeff χ k) s) (primePowerMoment χ k s) :=
-  (summable_norm_iff.mp (primePowerMoment_summable_norm χ k hs)).hasSum
-
 private theorem response_eq_arithmetic {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hp : χ.IsPrimitive) {s : ℂ} (hs : 1 < s.re) :
     characterResponse χ s = eulerCorrection χ s - LSeries (twistCoeff χ) s := by
@@ -82,7 +32,7 @@ theorem eulerGerm_iteratedDeriv_eq_primePowerMoment {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) (k : ℕ) {s : ℂ} (hs : 1 < s.re) :
     iteratedDeriv k (eulerGermValue χ) s =
       iteratedDeriv k (eulerCorrection χ) s - (-1 : ℂ) ^ k * primePowerMoment χ k s := by
-  have hab := twist_abscissa_lt χ hs
+  have hab := twistCoeff_abscissaOfAbsConv_lt χ hs
   have hL := LSeries_analyticOnNhd (twistCoeff χ) s hab
   have hcomp := (Character.completion_differentiable χ).analyticAt s
   have hResp : AnalyticAt ℂ (characterResponse χ) s :=
@@ -98,7 +48,7 @@ theorem eulerGerm_iteratedDeriv_eq_primePowerMoment {q : ℕ} [NeZero q]
     filter_upwards [hopen] with z hz
     exact (eulerGermValue_eq_response χ hp hz).trans (response_eq_arithmetic χ hp hz)
   rw [hlocal.iteratedDeriv_eq k, iteratedDeriv_sub hc.contDiffAt hL.contDiffAt,
-    LSeries_iteratedDeriv k hab, primePowerMoment, weighted_eq_iterate] <;> rfl
+    LSeries_iteratedDeriv k hab, primePowerMoment, logWeightedCoeff_eq_iterate_logMul] <;> rfl
 
 /-- The Taylor term expressed entirely in terms of the explicit correction
 and one absolutely convergent prime-power moment at 2+it. -/
