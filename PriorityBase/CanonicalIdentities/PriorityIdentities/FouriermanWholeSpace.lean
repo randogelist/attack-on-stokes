@@ -626,3 +626,44 @@ theorem enstrophy_bounded_on_front_of_cubic
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.enstrophy_bounded_on_front_of_cubic
+
+namespace Mejor.Fourierman
+open MeasureTheory FourierTransform
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped FourierTransform ENNReal
+
+/-- Finite native Fourier budget supplies the integrable squared enstrophy
+needed by the cubic estimate on a finite positive-time front. -/
+theorem wholeSpaceThree_enstrophy_bounded_of_fourier_cubic
+    (u : ℝ → PhysicalH1) (D : ℝ → ℝ) {a T k : ℝ}
+    (ha : 0 ≤ a) (hk : 0 ≤ k)
+    (hy : ContinuousOn (fun t => physicalH1Enstrophy (u t)) (Set.Ico a T))
+    (hd : ContinuousOn D (Set.Ico a T))
+    (hderiv : ∀ t ∈ Set.Ioo a T, HasDerivAt (fun s => physicalH1Enstrophy (u s)) (D t) t)
+    (hcubic : ∀ t ∈ Set.Ioo a T, D t ≤ k * physicalH1Enstrophy (u t) ^ 3)
+    (hbudget : (∫⁻ t in Set.Ioo 0 T,
+      (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
+        ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2) < ∞) :
+    ∃ B : ℝ, ∀ b ∈ Set.Ico a T, physicalH1Enstrophy (u b) ≤ B := by
+  let Y := fun t => physicalH1Enstrophy (u t)
+  have he : (∫⁻ t in Set.Ioo 0 T, ENNReal.ofReal (Y t) ^ 2) < ∞ := by
+    change (∫⁻ t in Set.Ioo 0 T, ENNReal.ofReal (physicalH1Enstrophy (u t)) ^ 2) < ∞
+    rw [wholeSpaceThree_enstrophy_time_budget]
+    exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.ofReal_lt_top) hbudget
+  have hsub : Set.Ioo a T ⊆ Set.Ioo 0 T := fun _ h => ⟨ha.trans_lt h.1, h.2⟩
+  have hm : AEStronglyMeasurable (fun t => Y t ^ 2) (volume.restrict (Set.Ioo a T)) :=
+    ((hy.pow 2).mono Set.Ioo_subset_Ico_self).aestronglyMeasurable measurableSet_Ioo
+  have hi : IntegrableOn (fun t => Y t ^ 2) (Set.Ioo a T) volume := by
+    apply (lintegral_ofReal_ne_top_iff_integrable hm
+      (Filter.Eventually.of_forall fun _ => sq_nonneg _)).mp
+    change (∫⁻ t in Set.Ioo a T, ENNReal.ofReal (physicalH1Enstrophy (u t) ^ 2)) ≠ ∞
+    simp_rw [ENNReal.ofReal_pow (physicalH1Enstrophy_nonneg _)]
+    exact ((lintegral_mono' (Measure.restrict_mono hsub le_rfl) le_rfl).trans_lt he).ne
+  exact ⟨_, enstrophy_bounded_on_front_of_cubic hk hy hd
+    (fun t _ => physicalH1Enstrophy_nonneg (u t)) hderiv hcubic hi⟩
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_bounded_of_fourier_cubic
