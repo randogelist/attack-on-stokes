@@ -1,4 +1,5 @@
 import MeasuremanContinuation
+import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Analysis.Fourier.Convolution
@@ -1870,6 +1871,95 @@ theorem exists_continuous_heat_bilinearCLM {V E : Type*}
     rw [show B t = (he t ht).choose from dif_pos ht]
     exact h.trans_eq (by ring)
 
+/-- The Duhamel integral is a bounded bilinear map on continuous paths over
+a compact interval, with the same short-time smoothing constant. -/
+theorem exists_heatDuhamelCLM {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {a T C : ℝ} (ha : 0 < a) (hT : 0 ≤ T) (hC : 0 ≤ C)
+    (K : ℝ → E →L[ℝ] E →L[ℝ] E) (hK : ContinuousOn K (Set.Ioi 0))
+    (hKnorm : ∀ s > 0, ∀ x y, ‖K s x y‖ ≤ C * ‖x‖ * ‖y‖ * (Real.sqrt (a * s))⁻¹) :
+    let P := C(Set.Icc (0 : ℝ) T, E)
+    ∃ B : P →L[ℝ] P →L[ℝ] P, ∀ u v,
+      (∀ t : Set.Icc (0 : ℝ) T, B u v t =
+        ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT u s) (Set.IccExtend hT v s)) ∧
+      ‖B u v‖ ≤ (C * (2 * Real.sqrt T / Real.sqrt a)) * ‖u‖ * ‖v‖ := by
+  dsimp only
+  let P := C(Set.Icc (0 : ℝ) T, E)
+  let ext (u : P) := Set.IccExtend hT u
+  have hext (u : P) : Continuous (ext u) := continuous_IccExtend_iff.mpr u.continuous
+  have hext_norm (u : P) (s : ℝ) (hs : s ∈ Set.Icc 0 T) : ‖ext u s‖ ≤ ‖u‖ := by
+    change ‖Set.IccExtend hT u s‖ ≤ ‖u‖
+    rw [Set.IccExtend_of_mem hT u hs]
+    exact ContinuousMap.norm_coe_le_norm u ⟨s, hs⟩
+  let integrand (u v : P) (t s : ℝ) := K (t - s) (ext u s) (ext v s)
+  have hdata (u v : P) := continuousOn_bilinear_heatDuhamel ha hC
+    (norm_nonneg u) (norm_nonneg v) K hK hKnorm (hext u) (hext v) (hext_norm u) (hext_norm v)
+  let D (u v : P) : P :=
+    ⟨fun t => ∫ s in 0..(t : ℝ), integrand u v t s,
+      continuousOn_iff_continuous_domRestrict.mp (hdata u v).1⟩
+  have hbound (u v : P) : ‖D u v‖ ≤ (C * (2 * Real.sqrt T / Real.sqrt a)) * ‖u‖ * ‖v‖ := by
+    apply (ContinuousMap.norm_le _ (by positivity)).2
+    intro t
+    change ‖∫ s in 0..(t : ℝ), integrand u v t s‖ ≤ _
+    calc
+      _ ≤ (C * ‖u‖ * ‖v‖) * (2 * Real.sqrt (t : ℝ) / Real.sqrt a) := (hdata u v).2 t t.property
+      _ ≤ (C * ‖u‖ * ‖v‖) * (2 * Real.sqrt T / Real.sqrt a) := by
+        gcongr
+        exact t.property.2
+      _ = _ := by ring
+  have hi (u v : P) (t : Set.Icc (0 : ℝ) T) :
+      IntervalIntegrable (integrand u v t) volume 0 t := by
+    have hm : AEStronglyMeasurable (integrand u v t) (volume.restrict (Set.Ioc 0 t)) := by
+      rw [← restrict_Ioo_eq_restrict_Ioc]
+      have hKt : ContinuousOn (fun s => K ((t : ℝ) - s)) (Set.Ioo 0 t) :=
+        hK.comp (continuous_const.sub continuous_id).continuousOn (fun _ hs => sub_pos.mpr hs.2)
+      have hc := (hKt.clm_apply (hext u).continuousOn).clm_apply (hext v).continuousOn
+      exact hc.aestronglyMeasurable measurableSet_Ioo
+    refine (heatDuhamel_norm_le (M := C * ‖u‖ * ‖v‖) ha t.property.1 (by positivity) hm ?_).1
+    intro s hs
+    have hs' : s ∈ Set.Icc 0 T := ⟨hs.1.le, hs.2.le.trans t.property.2⟩
+    exact (hKnorm _ (sub_pos.mpr hs.2) _ _).trans (by
+      gcongr
+      · exact hext_norm u s hs'
+      · exact hext_norm v s hs')
+  have addL (u u' v : P) : D (u + u') v = D u v + D u' v := by
+    ext t
+    change (∫ s in 0..(t : ℝ), integrand (u + u') v t s) =
+      (∫ s in 0..(t : ℝ), integrand u v t s) + ∫ s in 0..(t : ℝ), integrand u' v t s
+    rw [← intervalIntegral.integral_add (hi u v t) (hi u' v t)]
+    apply intervalIntegral.integral_congr
+    intro s _
+    have he : ext (u + u') s = ext u s + ext u' s := rfl
+    simp only [integrand, he, map_add, add_apply]
+  have addR (u v v' : P) : D u (v + v') = D u v + D u v' := by
+    ext t
+    change (∫ s in 0..(t : ℝ), integrand u (v + v') t s) =
+      (∫ s in 0..(t : ℝ), integrand u v t s) + ∫ s in 0..(t : ℝ), integrand u v' t s
+    rw [← intervalIntegral.integral_add (hi u v t) (hi u v' t)]
+    apply intervalIntegral.integral_congr
+    intro s _
+    have he : ext (v + v') s = ext v s + ext v' s := rfl
+    simp only [integrand, he, map_add]
+  have smulL (r : ℝ) (u v : P) : D (r • u) v = r • D u v := by
+    ext t
+    change (∫ s in 0..(t : ℝ), integrand (r • u) v t s) =
+      r • ∫ s in 0..(t : ℝ), integrand u v t s
+    rw [← intervalIntegral.integral_smul]
+    apply intervalIntegral.integral_congr
+    intro s _
+    have he : ext (r • u) s = r • ext u s := rfl
+    simp only [integrand, he, map_smul, smul_apply]
+  have smulR (r : ℝ) (u v : P) : D u (r • v) = r • D u v := by
+    ext t
+    change (∫ s in 0..(t : ℝ), integrand u (r • v) t s) =
+      r • ∫ s in 0..(t : ℝ), integrand u v t s
+    rw [← intervalIntegral.integral_smul]
+    apply intervalIntegral.integral_congr
+    intro s _
+    have he : ext (r • v) s = r • ext v s := rfl
+    simp only [integrand, he, map_smul]
+  let L : P →ₗ[ℝ] P →ₗ[ℝ] P := LinearMap.mk₂ ℝ D addL smulL addR smulR
+  exact ⟨L.mkContinuous₂ _ hbound, fun u v => ⟨fun _ => rfl, hbound u v⟩⟩
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1927,3 +2017,4 @@ end Measureman
 #print axioms Measureman.euclideanFourierDivergence_smul_left
 #print axioms Measureman.exists_heat_bilinearCLM
 #print axioms Measureman.exists_continuous_heat_bilinearCLM
+#print axioms Measureman.exists_heatDuhamelCLM
