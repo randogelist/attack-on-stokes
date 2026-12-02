@@ -568,6 +568,11 @@ The ODE-to-energy theorem now composes single-frequency heat evolution,
 frequency integration, and the projected convolution forcing bound
 on the same time interval. The mode estimates are derived internally.
 
+The T³ check instantiates coefficient Duhamel with the native
+SingularClosure Fourier right-hand side. Continuity of the projected
+forcing follows on H⁰ from the native bilinear convolution and a
+finite-dimensional projection at each frequency.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
