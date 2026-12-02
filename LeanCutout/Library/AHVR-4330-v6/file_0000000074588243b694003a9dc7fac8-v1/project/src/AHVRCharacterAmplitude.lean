@@ -26,7 +26,7 @@ private theorem point_eq_add (τ a : ℝ) :
 
 /-- The horizontal derivative of the normalized squared modulus is its actual
 arithmetic logarithmic response times the amplitude. -/
-theorem amplitude_hasDerivAt_of_ne_zero (χ : DirichletCharacter ℂ N) (τ : ℝ) {a : ℝ} 
+theorem amplitude_hasDerivAt_of_ne_zero (χ : DirichletCharacter ℂ N) (τ : ℝ) {a : ℝ}
     (hamp : amplitude χ τ a ≠ 0) :
     HasDerivAt (amplitude χ τ)
       (2 * (deriv (completion χ) (point τ a) / completion χ (point τ a)).re *

@@ -1,7 +1,8 @@
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive
 import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 open Complex MeasureTheory
 
 namespace GlobalTheory.PerronKernel
@@ -22,58 +23,50 @@ lemma cont_vinv {σ : ℝ} (h : σ ≠ 0) : Continuous fun t : ℝ => ((σ : ℂ
 lemma cont_hinv {t : ℝ} (h : t ≠ 0) : Continuous fun σ : ℝ => ((σ : ℂ) + t * I)⁻¹ := by
   exact (by fun_prop : Continuous fun σ : ℝ => (σ : ℂ) + t * I).inv₀ fun σ => ne_zero_of_im h
 
-private lemma hasDerivAt_half_log_sub_I_mul_arctan_eq_inv {s : ℝ} (hs : s ≠ 0) (x : ℝ) :
-    HasDerivAt (fun x : ℝ => ((Real.log (x ^ 2 + s ^ 2) / 2 : ℝ) : ℂ) - I * (Real.arctan (x / s) : ℂ))
-      ((x : ℂ) + s * I)⁻¹ x := by
-  have hpos : 0 < x ^ 2 + s ^ 2 := by positivity
-  have h1 : HasDerivAt (fun x : ℝ => Real.log (x ^ 2 + s ^ 2) / 2) (x / (x ^ 2 + s ^ 2)) x :=
-    ((((hasDerivAt_pow 2 x).add_const (s ^ 2)).log hpos.ne').div_const 2).congr_deriv
-      (by field_simp; ring)
-  have h2a : HasDerivAt (fun y : ℝ => y / s) (1 / s) x := (hasDerivAt_id' x).div_const s
-  have h2b := (Real.hasDerivAt_arctan (x / s)).comp x h2a
-  have h2 : HasDerivAt (fun x : ℝ => Real.arctan (x / s)) (s / (x ^ 2 + s ^ 2)) x :=
-    h2b.congr_deriv (by field_simp; ring)
-  refine (h1.ofReal_comp.sub (h2.ofReal_comp.const_mul I)).congr_deriv ?_
-  have hz : (x : ℂ) + s * I ≠ 0 := ne_zero_of_im hs
-  have hc : (x : ℂ) ^ 2 + (s : ℂ) ^ 2 ≠ 0 := by exact_mod_cast hpos.ne'
-  symm
-  apply inv_eq_of_mul_eq_one_right
-  push_cast
-  field_simp
-  ring_nf
-  rw [I_sq]
-  ring
+private lemma integral_arctan_kernel {s : ℝ} (hs : s ≠ 0) (a b : ℝ) :
+    (∫ x in a..b, ((s / (x ^ 2 + s ^ 2) : ℝ) : ℂ)) =
+      (Real.arctan (b / s) - Real.arctan (a / s) : ℝ) := by
+  rw [Complex.ofReal_sub]
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+  · intro x _
+    apply HasDerivAt.ofReal_comp
+    apply ((Real.hasDerivAt_arctan (x/s)).comp x ((hasDerivAt_id' x).div_const s)).congr_deriv
+    field_simp
+    ring
+  · apply Continuous.intervalIntegrable
+    apply Complex.continuous_ofReal.comp
+    exact continuous_const.div (by fun_prop) (fun x => by positivity)
+
+private lemma inv_pair (u v : ℝ) :
+    (((u : ℂ) - v * I)⁻¹ + ((u : ℂ) + v * I)⁻¹ = 2 * (u / (u^2+v^2) : ℝ)) ∧
+      (((u : ℂ) - v * I)⁻¹ - ((u : ℂ) + v * I)⁻¹ = 2 * I * (v / (u^2+v^2) : ℝ)) := by
+  constructor <;> apply Complex.ext <;>
+    simp only [Complex.inv_re, Complex.inv_im, Complex.normSq_apply, Complex.add_re, Complex.add_im,
+      Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
+      Complex.ofReal_re, Complex.ofReal_im, show (2 : ℂ).re = 2 by rfl, show (2 : ℂ).im = 0 by rfl, zero_mul,
+      mul_zero, mul_one, sub_zero, add_zero, zero_add, zero_sub, mul_neg, div_eq_mul_inv, add_comm] <;> ring
 
 lemma vinv {σ : ℝ} (h : σ ≠ 0) (T : ℝ) :
     ∫ t in (-T)..T, ((σ : ℂ) + t * I)⁻¹ = ((2 * Real.arctan (T / σ) : ℝ) : ℂ) := by
-  have hs : -σ ≠ 0 := neg_ne_zero.mpr h
-  have hd : ∀ t ∈ Set.uIcc (-T) T, HasDerivAt
-      (fun t : ℝ => -I * (((Real.log (t ^ 2 + (-σ) ^ 2) / 2 : ℝ) : ℂ) -
-        I * (Real.arctan (t / -σ) : ℂ))) ((σ : ℂ) + t * I)⁻¹ t := by
-    intro t _
-    refine ((hasDerivAt_half_log_sub_I_mul_arctan_eq_inv hs t).const_mul (-I)).congr_deriv ?_
-    rw [show (t : ℂ) + ((-σ : ℝ) : ℂ) * I = -I * ((σ : ℂ) + t * I) by
-      push_cast; ring_nf; rw [I_sq]; ring]
-    rw [mul_inv, ← mul_assoc]
-    rw [show -I * (-I)⁻¹ = 1 from mul_inv_cancel₀ (neg_ne_zero.mpr I_ne_zero), one_mul]
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd ((cont_vinv h).intervalIntegrable _ _)]
-  simp only [neg_sq, neg_div, div_neg, neg_neg, Real.arctan_neg]
-  push_cast
-  ring_nf
-  rw [I_sq]
-  ring
+  let f (t : ℝ) := ((σ : ℂ) + t * I)⁻¹
+  have hc : Continuous f := cont_vinv h
+  have hn : (∫ t in (-T)..T, f (-t)) = ∫ t in (-T)..T, f t := by
+    rw [intervalIntegral.integral_comp_neg, neg_neg]
+  have hp := intervalIntegral.integral_congr (μ := volume) (a := -T) (b := T) (fun t _ =>
+    show f (-t) + f t = 2 * (σ / (t^2+σ^2) : ℝ) by simpa [f, sub_eq_add_neg, add_comm] using (inv_pair σ t).1)
+  rw [intervalIntegral.integral_add (show IntervalIntegrable (fun t => f (-t)) volume (-T) T from (hc.comp continuous_neg).intervalIntegrable _ _) (hc.intervalIntegrable _ _), hn,
+    intervalIntegral.integral_const_mul, integral_arctan_kernel h, neg_div, Real.arctan_neg] at hp
+  change (∫ t in (-T)..T, f t) = _
+  push_cast at *
+  linear_combination hp / 2
 
 lemma hinv {T : ℝ} (h : T ≠ 0) (a b : ℝ) :
     (∫ x in a..b, ((x : ℂ) + ((-T : ℝ) : ℂ) * I)⁻¹) - ∫ x in a..b, ((x : ℂ) + T * I)⁻¹
       = 2 * I * ((Real.arctan (b / T) - Real.arctan (a / T) : ℝ) : ℂ) := by
-  have hs : -T ≠ 0 := neg_ne_zero.mpr h
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hasDerivAt_half_log_sub_I_mul_arctan_eq_inv hs x)
-      ((cont_hinv hs).intervalIntegrable _ _),
-    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hasDerivAt_half_log_sub_I_mul_arctan_eq_inv h x)
-      ((cont_hinv h).intervalIntegrable _ _)]
-  simp only [neg_sq, div_neg, Real.arctan_neg]
-  push_cast
-  ring
+  rw [← intervalIntegral.integral_sub ((cont_hinv (neg_ne_zero.mpr h)).intervalIntegrable _ _)
+    ((cont_hinv h).intervalIntegrable _ _)]
+  simp_rw [Complex.ofReal_neg, neg_mul, ← sub_eq_add_neg, (inv_pair _ _).2]
+  rw [intervalIntegral.integral_const_mul, integral_arctan_kernel h]
 
 lemma norm_exp (L σ t : ℝ) : ‖cexp (L * ((σ : ℂ) + t * I))‖ = Real.exp (L * σ) := by
   rw [Complex.norm_exp]
@@ -100,19 +93,13 @@ lemma hbound {L : ℝ} (hL : L ≠ 0) {t a b : ℝ} (h : t ≠ 0) (hab : a ≤ b
     rw [norm_div, norm_exp]
     apply div_le_div_of_nonneg_left (Real.exp_pos _).le (abs_pos.mpr h)
     simpa using Complex.abs_im_le_norm ((x : ℂ) + t * I)
-  have hF : ∀ x ∈ Set.uIcc a b, HasDerivAt (fun x => Real.exp (L * x) / (L * |t|))
-      (Real.exp (L * x) / |t|) x := by
-    intro x _
-    refine (((hasDerivAt_id' x).const_mul L).exp.div_const (L * |t|)).congr_deriv ?_
-    have ht : |t| ≠ 0 := abs_ne_zero.mpr h
-    field_simp
   calc _ ≤ ∫ x in a..b, Real.exp (L * x) / |t| :=
         intervalIntegral.norm_integral_le_of_norm_le hab hb
           ((by fun_prop : Continuous fun x : ℝ => Real.exp (L * x) / |t|).intervalIntegrable _ _)
     _ = _ := by
-        rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hF
-          ((by fun_prop : Continuous fun x : ℝ => Real.exp (L * x) / |t|).intervalIntegrable _ _)]
-        ring
+      rw [intervalIntegral.integral_div, intervalIntegral.integral_comp_mul_left Real.exp hL, integral_exp]
+      simp only [smul_eq_mul]
+      ring
 
 lemma rect_right (L : ℝ) {a b : ℝ} (T : ℝ) (ha : 0 < a) (hab : a ≤ b) :
     (∫ x in a..b, cexp (L * ((x : ℂ) + ((-T : ℝ) : ℂ) * I)) / ((x : ℂ) + ((-T : ℝ) : ℂ) * I))
@@ -166,15 +153,21 @@ lemma le_of_forall_large {x B K c : ℝ} (hc : 0 < c) (hK : 0 ≤ K)
 
 lemma norm_le_three {x p q r : ℂ} (h : I * x = p - q + I * r ∨ I * x = q - p + I * r) :
     ‖x‖ ≤ ‖p‖ + ‖q‖ + ‖r‖ := by
-  have hx : ‖x‖ = ‖I * x‖ := by rw [norm_mul, Complex.norm_I, one_mul]
-  have hr : ‖I * r‖ = ‖r‖ := by rw [norm_mul, Complex.norm_I, one_mul]
+  have main (u v : ℂ) : ‖u - v + I * r‖ ≤ ‖u‖ + ‖v‖ + ‖r‖ :=
+    (norm_add_le (u-v) (I*r)).trans (add_le_add (norm_sub_le u v) (by simp))
+  have hx : ‖I * x‖ = ‖x‖ := by simp
+  rw [← hx]
   rcases h with h | h
-  · rw [hx, h]
-    calc ‖p - q + I * r‖ ≤ ‖p - q‖ + ‖I * r‖ := norm_add_le _ _
-      _ ≤ ‖p‖ + ‖q‖ + ‖r‖ := by rw [hr]; linarith [norm_sub_le p q]
-  · rw [hx, h]
-    calc ‖q - p + I * r‖ ≤ ‖q - p‖ + ‖I * r‖ := norm_add_le _ _
-      _ ≤ ‖p‖ + ‖q‖ + ‖r‖ := by rw [hr]; linarith [norm_sub_le q p]
+  · simpa only [h] using main p q
+  · simpa only [h, add_comm ‖p‖] using main q p
+
+private lemma norm_rect_right {p q r x : ℂ} (h : p - q + I*r - I*x = 0) :
+    ‖x‖ ≤ ‖p‖ + ‖q‖ + ‖r‖ :=
+  norm_le_three (Or.inl (by linear_combination -h))
+
+private lemma norm_rect_left {p q r x : ℂ} (h : p - q + I*x - I*r = 2 * Real.pi * I) :
+    ‖x - 2*Real.pi‖ ≤ ‖p‖ + ‖q‖ + ‖r‖ :=
+  norm_le_three (Or.inr (by linear_combination h))
 
 lemma far_neg {L c T : ℝ} (hL : L < 0) (hc : 0 < c) (hT : 0 < T) :
     ‖∫ t in (-T)..T, cexp (L * ((c : ℂ) + t * I)) / ((c : ℂ) + t * I)‖
@@ -182,12 +175,7 @@ lemma far_neg {L c T : ℝ} (hL : L < 0) (hc : 0 < c) (hT : 0 < T) :
   apply le_of_forall_large (c := c) hc (K := 2 * T * Real.exp (L * c)) (by positivity)
   intro U hU
   have hU0 : 0 < U := lt_of_lt_of_le hc hU
-  have hR := rect_right L T hc hU
-  have h3 := norm_le_three
-    (x := ∫ t in (-T)..T, cexp (L * ((c : ℂ) + t * I)) / ((c : ℂ) + t * I))
-    (p := ∫ x in c..U, cexp (L * ((x : ℂ) + ((-T : ℝ) : ℂ) * I)) / ((x : ℂ) + ((-T : ℝ) : ℂ) * I))
-    (q := ∫ x in c..U, cexp (L * ((x : ℂ) + T * I)) / ((x : ℂ) + T * I))
-    (r := ∫ t in (-T)..T, cexp (L * ((U : ℂ) + t * I)) / ((U : ℂ) + t * I)) (Or.inl (by linear_combination -hR))
+  have h3 := norm_rect_right (rect_right L T hc hU)
   have hLT : 0 < T * -L := mul_pos hT (neg_pos.mpr hL)
   have key : ∀ s : ℝ, |s| = T → (Real.exp (L * U) - Real.exp (L * c)) / (L * |s|)
       ≤ Real.exp (L * c) / (T * |L|) := by
@@ -202,9 +190,7 @@ lemma far_neg {L c T : ℝ} (hL : L < 0) (hc : 0 < c) (hT : 0 < T) :
     rw [abs_of_pos hU0, div_mul_eq_mul_div]
     exact div_le_div_of_nonneg_right (by nlinarith) hU0.le
   have hr' := (vbound L (σ := U) hU0.ne' hT.le).trans hr
-  have h2 : 2 * Real.exp (L * c) / (T * |L|) =
-      Real.exp (L * c) / (T * |L|) + Real.exp (L * c) / (T * |L|) := by ring
-  rw [h2]
+  rw [mul_div_assoc (2 : ℝ) (Real.exp (L * c)), two_mul (Real.exp (L * c) / (T * |L|))]
   linarith
 
 lemma far_pos {L c T : ℝ} (hL : 0 < L) (hc : 0 < c) (hT : 0 < T) :
@@ -213,12 +199,7 @@ lemma far_pos {L c T : ℝ} (hL : 0 < L) (hc : 0 < c) (hT : 0 < T) :
   apply le_of_forall_large (c := c) hc (K := 2 * T) (by positivity)
   intro U hU
   have hU0 : 0 < U := lt_of_lt_of_le hc hU
-  have hR := rect_left L (a := -U) (b := c) (T := T) (by linarith) hc hT
-  have h3 := norm_le_three
-    (x := (∫ t in (-T)..T, cexp (L * ((c : ℂ) + t * I)) / ((c : ℂ) + t * I)) - 2 * Real.pi)
-    (p := ∫ x in (-U)..c, cexp (L * ((x : ℂ) + ((-T : ℝ) : ℂ) * I)) / ((x : ℂ) + ((-T : ℝ) : ℂ) * I))
-    (q := ∫ x in (-U)..c, cexp (L * ((x : ℂ) + T * I)) / ((x : ℂ) + T * I))
-    (r := ∫ t in (-T)..T, cexp (L * (((-U : ℝ) : ℂ) + t * I)) / (((-U : ℝ) : ℂ) + t * I)) (Or.inr (by linear_combination hR))
+  have h3 := norm_rect_left (rect_left L (a := -U) (b := c) (by linarith) hc hT)
   have hLT : 0 < L * T := mul_pos hL hT
   have key : ∀ s : ℝ, |s| = T → (Real.exp (L * c) - Real.exp (L * -U)) / (L * |s|)
       ≤ Real.exp (L * c) / (T * |L|) := by
@@ -234,9 +215,7 @@ lemma far_pos {L c T : ℝ} (hL : 0 < L) (hc : 0 < c) (hT : 0 < T) :
     rw [abs_neg, abs_of_pos hU0, div_mul_eq_mul_div]
     exact div_le_div_of_nonneg_right (by nlinarith) hU0.le
   have hr' := (vbound L (σ := -U) (by linarith) hT.le).trans hr
-  have h2 : 2 * Real.exp (L * c) / (T * |L|) =
-      Real.exp (L * c) / (T * |L|) + Real.exp (L * c) / (T * |L|) := by ring
-  rw [h2]
+  rw [mul_div_assoc (2 : ℝ) (Real.exp (L * c)), two_mul (Real.exp (L * c) / (T * |L|))]
   linarith
 
 lemma near (L : ℝ) {c T : ℝ} (hc : 0 < c) (hT : 0 < T) :
@@ -295,7 +274,10 @@ lemma near (L : ℝ) {c T : ℝ} (hc : 0 < c) (hT : 0 < T) :
     _ = Real.pi + 2 * (T * |L|) := by ring
 
 theorem truncated_perron_kernel : ∃ C : ℝ, 0 < C ∧ ∀ y c T : ℝ, 0 < y → y ≠ 1 → 0 < c → 1 ≤ T → ‖(1 / (2 * Real.pi) : ℂ) * (∫ t in (-T)..T, (y : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I)) - (if 1 < y then 1 else 0)‖ ≤ C * y ^ c * min 1 (1 / (T * |Real.log y|)) := by
-  refine ⟨3, by norm_num, fun y c T hy hy1 hc hT => ?_⟩
+  let B : ℝ := 1 / (2 * Real.pi)
+  have hB : 0 < B := by dsimp [B]; positivity
+  refine ⟨max (B * (Real.pi + 2) + 1) (2 * B), lt_of_lt_of_le (by positivity) (le_max_right _ _),
+    fun y c T hy hy1 hc hT => ?_⟩
   have hint : (∫ t in (-T)..T, (y : ℂ) ^ ((c : ℂ) + t * I) / ((c : ℂ) + t * I))
       = ∫ t in (-T)..T, cexp ((Real.log y : ℝ) * ((c : ℂ) + t * I)) / ((c : ℂ) + t * I) := by
     refine intervalIntegral.integral_congr fun t _ => ?_
@@ -338,18 +320,13 @@ theorem truncated_perron_kernel : ∃ C : ℝ, 0 < C ∧ ∀ y c T : ℝ, 0 < y 
   rcases le_or_gt (T * |L|) 1 with hs | hs
   · rw [min_eq_left (by rw [le_div_iff₀ hTL]; linarith)]
     refine hnr.trans ?_
-    have h2 : 1 / (2 * Real.pi) * (Real.exp (L * c) * (Real.pi + 2 * (T * |L|)))
-        ≤ Real.exp (L * c) * 2 := by
-      rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
-      nlinarith [mul_le_mul_of_nonneg_left hs hE.le, Real.pi_gt_three]
-    linarith
+    calc _ ≤ B * (Real.exp (L*c) * (Real.pi + 2)) + Real.exp (L*c) := by
+            dsimp [B]; gcongr; linarith
+      _ = (B * (Real.pi + 2) + 1) * Real.exp (L*c) := by ring
+      _ ≤ _ := by rw [mul_one]; gcongr; exact le_max_left _ _
   · rw [min_eq_right (by rw [div_le_iff₀ hTL]; linarith)]
     refine hfar.trans ?_
-    rw [show 1 / (2 * Real.pi) * (2 * Real.exp (L * c) / (T * |L|))
-        = 1 / Real.pi * (Real.exp (L * c) / (T * |L|)) by field_simp,
-      show 3 * Real.exp (L * c) * (1 / (T * |L|)) = 3 * (Real.exp (L * c) / (T * |L|)) by ring]
-    apply mul_le_mul_of_nonneg_right _ (by positivity)
-    rw [div_le_iff₀ hpi]
-    nlinarith [Real.pi_gt_three]
+    calc _ = (2 * B) * Real.exp (L*c) * (1 / (T * |L|)) := by dsimp [B]; ring
+      _ ≤ _ := by gcongr; exact le_max_right _ _
 
 end GlobalTheory.PerronKernel
