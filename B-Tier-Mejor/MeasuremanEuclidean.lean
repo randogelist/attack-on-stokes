@@ -750,6 +750,28 @@ theorem euclidean_fourier_product_of_bessel
   filter_upwards [hf.coeFn_toLp, hshift.ae hG] with y hy hy'
   rw [hy, hy']
 
+/-- The derivative of the positive-time heat multiplier gains one spatial
+order with the integrable time singularity needed by the mild equation. -/
+theorem heat_derivative_multiplier_le {a r : ℝ} (ha : 0 < a) :
+    r * Real.exp (-(a * r ^ 2)) ≤ (Real.sqrt a)⁻¹ := by
+  let x := Real.sqrt a * r
+  have hs : 0 < Real.sqrt a := Real.sqrt_pos.2 ha
+  have hx : x ^ 2 = a * r ^ 2 := by
+    dsimp [x]
+    rw [mul_pow, Real.sq_sqrt ha.le]
+  have hlin : x ≤ Real.exp (x ^ 2) := by
+    have hexp := Real.add_one_le_exp (x ^ 2)
+    nlinarith [sq_nonneg (x - 1 / 2)]
+  have he : x * Real.exp (-(x ^ 2)) ≤ 1 := by
+    rw [Real.exp_neg, ← div_eq_mul_inv]
+    exact (div_le_one (Real.exp_pos _)).2 hlin
+  rw [hx] at he
+  rw [inv_eq_one_div]
+  apply (le_div_iff₀ hs).2
+  calc
+    _ = x * Real.exp (-(a * r ^ 2)) := by dsimp [x]; ring
+    _ ≤ 1 := he
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -777,3 +799,5 @@ end Measureman
 #print axioms Measureman.inverseFourier_weighted_schwartz_limits
 #print axioms Measureman.exists_physical_schwartz_approximation
 #print axioms Measureman.euclidean_fourier_product_of_bessel
+
+#print axioms Measureman.heat_derivative_multiplier_le
