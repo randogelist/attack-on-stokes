@@ -759,7 +759,7 @@ open scoped ENNReal BigOperators Topology ContDiff
 open Filter MeasureTheory UnitAddTorus ModifiedNSE
 variable {d : ℕ}
 
-private theorem haarCoefficient_bound (F : C(Torus d,ℂ)) (k : Frequency d) :
+theorem haarCoefficient_bound (F : C(Torus d,ℂ)) (k : Frequency d) :
     ‖mFourierCoeff F k‖ ≤ ‖F‖ := by
   let μ : Measure (Torus d) := Measure.pi (fun _ : Fin d => (AddCircle.haarAddCircle : Measure UnitAddCircle))
   have : IsProbabilityMeasure μ := by dsimp [μ]; infer_instance
@@ -783,7 +783,7 @@ def jetBudget (v : physicalSpace d) (i : Fin d) : ℕ → List (Fin d) → ℝ
   | 0,w => ‖jetMap v w i‖
   | n+1,w => jetBudget v i n w + ∑ j : Fin d, jetBudget v i n (j::w)
 
-private theorem norm_symbol (j : Fin d) (k : Frequency d) :
+theorem norm_symbol (j : Fin d) (k : Frequency d) :
     ‖PhysicalFourierSynthesis.derivativeSymbol j k‖ = 2*Real.pi*|(k j : ℝ)| := by
   simp [PhysicalFourierSynthesis.derivativeSymbol,norm_mul,Complex.norm_intCast,Real.norm_eq_abs,abs_of_pos Real.pi_pos]
 
@@ -814,7 +814,7 @@ theorem weight_coefficient_le_jets (v : physicalSpace d) (i : Fin d) (n : ℕ) (
     simp only [Primes.weight,pow_succ,←Finset.mul_sum,←Finset.sum_mul]
     ring
 
-private theorem inverse_weight_summable (d : ℕ) : Summable (fun k : Frequency d => (Primes.weight (d+1) k)⁻¹) := by
+theorem inverse_weight_summable (d : ℕ) : Summable (fun k : Frequency d => (Primes.weight (d+1) k)⁻¹) := by
   let w := fun k : Frequency d => Primes.weight (d+1) k
   have hw (k : Frequency d) : 1 ≤ w k := by
     change 1 ≤ (1+∑ j : Fin d, |(k j : ℝ)|)^(d+1)

@@ -14,8 +14,11 @@ import Spine.Bridges.M9_4R
 import Spine.Bridges.M9_4T
 import Spine.Bridges.WR05C_L1
 import Spine.Bridges.EuclideanRealOrder
+import Spine.Bridges.PeriodicRealOrder
 import Spine.Bridges.FourierWeight
 import Spine.Bridges.ProjectedDensity
+import Spine.Bridges.EuclideanHeatResponse
+import Spine.Bridges.PeriodicFlux
 import Spine.Bridges.D2_EUCLID
 import Spine.Bridges.M11_2
 import Spine.Bridges.M11_2_Wired
