@@ -432,6 +432,38 @@ theorem wholeSpaceThree_exists_nativeH1
   intro j
   exact (hG j).symm
 
+/-- A native H¹ representative of a classical velocity has the classical
+directional derivatives whenever those derivatives lie in L². -/
+theorem wholeSpaceThree_native_gradient_of_classical_velocity
+    (v : Space → Space) (u : PhysicalH1) (hv : ContDiff ℝ 1 v)
+    (hvel : v =ᵐ[volume] (physicalH1Velocity u : Space → Space))
+    (hdL2 : ∀ j : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector j)) 2 volume) :
+    ∀ j : Fin 3, (fun x => fderiv ℝ v x (coordinateVector j)) =ᵐ[volume]
+      (physicalH1Gradient j u : Space → Space) := by
+  have hvL2 : MemLp v 2 volume := (Lp.memLp (physicalH1Velocity u)).ae_eq hvel.symm
+  obtain ⟨w, hw, hd⟩ := wholeSpaceThree_exists_nativeH1 v hv hvL2 hdL2
+  have heq : w = u := physicalH1Velocity_injective (Lp.ext (hw.symm.trans hvel))
+  simpa only [heq] using hd
+
+/-- On a classical time window, the spatial L² derivative assumptions
+identify the native Fourier budget with the Serrin comparison input. -/
+theorem wholeSpaceThree_serrin_of_classical_native_budget
+    (v : ℝ → Space → Space) (u : ℝ → PhysicalH1) (T : ℝ)
+    (hslice : ∀ᵐ t ∂((volume : Measure ℝ).restrict (Set.Ioo 0 T)),
+      ContDiff ℝ 1 (v t) ∧ v t =ᵐ[volume] (physicalH1Velocity (u t) : Space → Space) ∧
+        ∀ j : Fin 3, MemLp (fun x => fderiv ℝ (v t) x (coordinateVector j)) 2 volume)
+    (hbudget : (∫⁻ t in Set.Ioo 0 T,
+      (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
+        ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2) < ∞) :
+    (∫⁻ t in Set.Ioo 0 T, eLpNorm (v t) 6 volume ^ 4) < ∞ := by
+  apply wholeSpaceThree_serrin_of_native_fourier_budget (EuclideanSpace.basisFun (Fin 3) ℝ)
+    v u T _ hbudget
+  filter_upwards [hslice] with t ht
+  refine ⟨ht.1, ht.2.1, ?_⟩
+  intro j
+  simpa only [EuclideanSpace.basisFun_apply, coordinateVector] using
+    wholeSpaceThree_native_gradient_of_classical_velocity (v t) (u t) ht.1 ht.2.1 ht.2.2 j
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -449,3 +481,5 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_fderiv_L2_sq_le_enstrophy
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_native_fourier_budget
 #print axioms Mejor.Fourierman.wholeSpaceThree_exists_nativeH1
+#print axioms Mejor.Fourierman.wholeSpaceThree_native_gradient_of_classical_velocity
+#print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_classical_native_budget
