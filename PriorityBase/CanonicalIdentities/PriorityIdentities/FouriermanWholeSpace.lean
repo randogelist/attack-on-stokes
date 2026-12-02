@@ -3875,3 +3875,70 @@ theorem wholeSpaceThree_fourier_L2_ae_eq_integral
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_fourier_L2_ae_eq_integral
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+/-- On integrable forcing that also lies in the native L² domain, the
+Gaussian convolution realizes exactly the real physical heat operator. -/
+theorem wholeSpaceThree_gaussian_convolution_eq_realHeat
+    (t : ℝ) (ht : 0 < t) (f : Space → Space) (hfM : Measurable f)
+    (hf₁ : Integrable f volume) (hf₂ : MemLp f 2 volume) (hf₃ : MemLp f (3 / 2) volume) :
+    (fun x : Space => wholeSpaceThreeRealHeatCLM t ht.le (hf₂.toLp f) x)
+      =ᵐ[volume] fun x => ∫ y, wholeSpaceThreeGaussian t (x - y) • f y := by
+  let G (x : Space) := ∫ y, wholeSpaceThreeGaussian t (x - y) • f y
+  have hk : Integrable (wholeSpaceThreeGaussian t) volume := by
+    unfold wholeSpaceThreeGaussian
+    exact (wholeSpaceThree_gaussian_integrable (Real.pi ^ 2 / t) (by positivity)).const_mul _
+  have hG₁ : Integrable G volume := by
+    have hh := hk.integrable_convolution (L := ContinuousLinearMap.lsmul ℝ ℝ) hf₁
+    have he : G = convolution (wholeSpaceThreeGaussian t) f (ContinuousLinearMap.lsmul ℝ ℝ) volume :=
+      funext fun _ => Eq.symm (convolution_eq_swap (ContinuousLinearMap.lsmul ℝ ℝ))
+    rw [he]
+    exact hh
+  have hG₂ : MemLp G 2 volume :=
+    (wholeSpaceThree_gaussian_convolution_memLp t ht f hfM hf₃).1
+  let v : SpatialL2 := hf₂.toLp f
+  let w : SpatialL2 := hG₂.toLp G
+  let lift (a : Space → Space) (x : Space) := complexifyVectorLI (a x)
+  have liftLp (a : Space → Space) (h : MemLp a 2 volume) : MemLp (lift a) 2 volume :=
+    complexifyVectorLI.toContinuousLinearMap.comp_memLp' h
+  have repr (a : Space → Space) (h : MemLp a 2 volume) :
+      complexifyL2 (h.toLp a) = (liftLp a h).toLp (lift a) := by
+    apply Lp.ext
+    filter_upwards [complexifyL2_ae (h.toLp a), h.coeFn_toLp, (liftLp a h).coeFn_toLp]
+      with x ha hb hc
+    rw [ha, hb, hc]
+  have hLift (x : Space) : lift G x = ∫ y, wholeSpaceThreeGaussian t (x - y) • lift f y := by
+    change complexifyVectorLI (∫ y, wholeSpaceThreeGaussian t (x - y) • f y) = _
+    rw [← complexifyVectorLI.integral_comp_comm]
+    simp only [map_smul]
+    rfl
+  have hv := wholeSpaceThree_fourier_L2_ae_eq_integral (lift f)
+    (complexifyVectorLI.toContinuousLinearMap.integrable_comp hf₁) (liftLp f hf₂)
+  have hw := wholeSpaceThree_fourier_L2_ae_eq_integral (lift G)
+    (complexifyVectorLI.toContinuousLinearMap.integrable_comp hG₁) (liftLp G hG₂)
+  rw [← repr f hf₂] at hv
+  rw [← repr G hG₂] at hw
+  have he : wholeSpaceThreeRealHeatCLM t ht.le v = w := by
+    apply complexifyL2LI.injective
+    apply (Lp.fourierTransformₗᵢ Space ComplexVector).injective
+    change 𝓕 (complexifyL2 (wholeSpaceThreeRealHeatCLM t ht.le v)) = 𝓕 (complexifyL2 w)
+    rw [wholeSpaceThree_fourier_realHeatCLM]
+    apply Lp.ext
+    filter_upwards [hv, hw, wholeSpaceThree_heat_frequency_ae t ht.le (𝓕 (complexifyL2 v))]
+      with ξ h₁ h₂ h₃
+    rw [h₃, show (𝓕 (complexifyL2 v) : ComplexL2) ξ = _ from h₁,
+      show (𝓕 (complexifyL2 w) : ComplexL2) ξ = _ from h₂]
+    rw [show lift G = _ from funext hLift, wholeSpaceThree_fourier_gaussian_convolution t ht
+      (lift f) (complexifyVectorLI.toContinuousLinearMap.integrable_comp hf₁)]
+  rw [show (fun x : Space => wholeSpaceThreeRealHeatCLM t ht.le (hf₂.toLp f) x) =
+    (w : Space → Space) from congrArg (fun z : SpatialL2 => (z : Space → Space)) he]
+  exact hG₂.coeFn_toLp
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_gaussian_convolution_eq_realHeat
