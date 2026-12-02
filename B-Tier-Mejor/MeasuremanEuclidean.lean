@@ -556,6 +556,61 @@ theorem norm_fourierInv_sub_le_besselWeight {V : Type*} [NormedAddCommGroup V]
   rw [heq]
   exact norm_fourierInv_le_besselWeight hr hdiff x
 
+/-- A convergent sequence of weighted amplitudes converges in L²
+without the weight and has a vanishing uniform inverse Fourier error. -/
+theorem besselWeight_approximation_controls
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {r : ℝ} (hr : (Module.finrank ℝ V : ℝ) < 4 * r)
+    {f : V → ℂ} {fs : ℕ → V → ℂ}
+    (hf : MemLp f 2 volume) (hfs : ∀ n, MemLp (fs n) 2 volume)
+    (hfW : MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * f x) 2 volume)
+    (hfsW : ∀ n, MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * fs n x) 2 volume)
+    (hlimit : Tendsto (fun n => (hfsW n).toLp _) atTop (𝓝 (hfW.toLp _))) :
+    Tendsto (fun n => (hfs n).toLp _) atTop (𝓝 (hf.toLp _)) ∧
+      ∃ ε : ℕ → ℝ, (∀ n, 0 ≤ ε n) ∧ Tendsto ε atTop (𝓝 0) ∧
+        ∀ n x, ‖(𝓕⁻ (fs n) : V → ℂ) x - (𝓕⁻ f : V → ℂ) x‖ ≤ ε n := by
+  let w (x : V) : ℝ := (1 + ‖x‖ ^ 2) ^ r
+  let weighted (n : ℕ) (x : V) := (w x : ℂ) * fs n x - (w x : ℂ) * f x
+  have hw (x : V) : 1 ≤ w x := by
+    have hr0 : 0 ≤ r := by
+      have hd : 0 ≤ (Module.finrank ℝ V : ℝ) := by positivity
+      linarith
+    exact Real.one_le_rpow (le_add_of_nonneg_right (sq_nonneg _)) hr0
+  have hweighted (n : ℕ) : MemLp (weighted n) 2 volume := (hfsW n).sub hfW
+  have hweightLp (n : ℕ) : (hweighted n).toLp (weighted n) =
+      (hfsW n).toLp _ - hfW.toLp _ := (hfsW n).toLp_sub hfW
+  have hsmall : Tendsto (fun n => ‖(hweighted n).toLp (weighted n)‖) atTop (𝓝 0) := by
+    simpa only [hweightLp] using tendsto_iff_norm_sub_tendsto_zero.mp hlimit
+  constructor
+  · apply tendsto_iff_norm_sub_tendsto_zero.mpr
+    refine squeeze_zero (fun _ => norm_nonneg _)
+      (fun n => ?_) hsmall
+    rw [← (hfs n).toLp_sub hf, Lp.norm_toLp, Lp.norm_toLp]
+    apply ENNReal.toReal_mono (hweighted n).2.ne (eLpNorm_mono_ae ?_)
+    apply Eventually.of_forall
+    intro x
+    change ‖fs n x - f x‖ ≤ ‖weighted n x‖
+    rw [show weighted n x = (w x : ℂ) * (fs n x - f x) from (mul_sub _ _ _).symm,
+      norm_mul, Complex.norm_real, Real.norm_of_nonneg ((zero_le_one : (0 : ℝ) ≤ 1).trans (hw x))]
+    exact le_mul_of_one_le_left (norm_nonneg _) (hw x)
+  · let scale := Real.sqrt (∫ y : V, ((w y)⁻¹) ^ 2)
+    refine ⟨fun n => scale * ‖(hweighted n).toLp (weighted n)‖,
+      fun n => mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _), ?_, ?_⟩
+    · simpa only [mul_zero] using (tendsto_const_nhds (x := scale)).mul hsmall
+    · intro n x
+      have h := norm_fourierInv_sub_le_besselWeight hr (hfs n).1 hf.1 (hfsW n) hfW x
+      have hnorm : ‖(hweighted n).toLp (weighted n)‖ =
+          Real.sqrt (∫ y : V, ‖weighted n y‖ ^ 2) := by
+        rw [l2_norm_eq_sqrt]
+        congr 1
+        apply integral_congr_ae
+        filter_upwards [(hweighted n).coeFn_toLp] with y hy
+        rw [hy]
+      change _ ≤ scale * ‖(hweighted n).toLp (weighted n)‖
+      rw [hnorm]
+      simpa only [scale, weighted, w, mul_sub] using h
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -579,3 +634,4 @@ end Measureman
 #print axioms Measureman.tendsto_L2_products
 #print axioms Measureman.integrable_of_reciprocalWeight
 #print axioms Measureman.norm_fourierInv_sub_le_besselWeight
+#print axioms Measureman.besselWeight_approximation_controls

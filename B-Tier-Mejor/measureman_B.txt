@@ -526,6 +526,10 @@ The weighted inverse Fourier estimate now applies to differences of
 amplitudes. The reciprocal-weight argument also proves Bochner
 integrability of those amplitudes before using Fourier linearity.
 
+Weighted L² convergence now implies ordinary L² convergence of the
+same amplitudes and a uniform inverse Fourier error tending to zero.
+The latter estimate uses the actual Bessel dimension threshold.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
