@@ -80,11 +80,24 @@ are both bounded by Schwartz seminorms. This handles d=2 without
 assuming an Hᵐ bound for the inverse weight at low frequencies.
 On the torus a normalized shear e₂ sin(2πKx₁)
 has the stated frequency estimates and evolves exactly by heat at every
-amplitude. On ℝᵈ take paired compactly supported smooth Fourier bumps
-near ±K e₁, conjugate-symmetric and projected transversely from e₂.
-For K large the projection preserves a lower L² bound. After L²
-normalization, fixed-width support gives the X⁻¹ bound by Cauchy–Schwarz
-and gives ‖h_K‖_{Ḣˢ} ≥ (K−1)ˢ for bumps of radius one.
+amplitude. On ℝᵈ choose a nonzero real even bump φ supported in the
+unit ball and set
+
+  ĝ_K(ξ) = [φ(ξ−K e₁) + φ(ξ+K e₁)] P(ξ)e₂,       K ≥ 3.
+
+The supports are disjoint and avoid zero, so ĝ_K is smooth with compact
+support. The real even symbol gives a real Schwartz inverse transform
+g_K. Since ξ·P(ξ)e₂=0, g_K is solenoidal. On either support,
+|ξ₂|≤1 and |ξ|≥K−1, hence |P(ξ)e₂|²=1−ξ₂²/|ξ|²≥3/4.
+Plancherel bounds ‖g_K‖₂² between (3/2)‖φ‖₂² and 2‖φ‖₂². For the
+normalized h_K=g_K/‖g_K‖₂ the Fourier transform has unit L² norm.
+Cauchy–Schwarz on the union of the two unit balls gives
+
+  ‖h_K‖_{X⁻¹} ≤ √(2 vol B(0,1))/(K−1),
+  ‖h_K‖_{Ḣˢ} ≥ (K−1)ˢ.
+
+Here the homogeneous norm uses |ξ|ˢ. Using (2π|ξ|)ˢ increases the
+displayed lower bound for s≥0. In d=2 the latter norm is exactly L².
 
 Local Sobolev solution on both domains
 
@@ -338,6 +351,10 @@ functions (Measureman.measurableSet_jointRegularity). All eleven checks ran (inc
 on Lean 4.33.0 with axioms propext, Classical.choice and Quot.sound. The formalized results start with the abstract product
 law and do not supply the historical T³ covariance or the domain-specific
 regularity and Gaussian realization.
+
+MeasuremanPackets.lean checks the frequency choice and both amplitude
+size inequalities used in the domain constructions. Lean 4.33.0 reports
+propext, Classical.choice and Quot.sound for these two statements.
 
 Repository sources
 
