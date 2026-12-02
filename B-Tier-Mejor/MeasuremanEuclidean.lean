@@ -3922,7 +3922,7 @@ theorem exists_weighted_schwartz_initial {V E : Type*}
 
 /-- For Schwartz initial data with small inverse mass, at each prescribed spatial order
 the global mild evolution recovers the physical trace and has that spatial regularity. -/
-theorem exists_global_schwartz_mild_solution {V E : Type*}
+private theorem global_schwartz_mild_with_trace {V E : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
     [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E]
@@ -3936,7 +3936,7 @@ theorem exists_global_schwartz_mild_solution {V E : Type*}
     let σ : ℂ := -(2 * Real.pi) * Complex.I
     let A₀ := ∫⁻ x, ‖(𝓕 g) x‖ₑ / ‖x‖ₑ
     1 < Module.finrank ℝ V → ‖σ‖ * A₀.toReal < a →
-    ∃ (initial : H) (K : ℝ → H →L[ℝ] H →L[ℝ] H) (C : ℝ), 0 ≤ C ∧ ContinuousOn K (Set.Ioi 0) ∧
+    ∃ (initial : H) (K : ℝ → H →L[ℝ] H →L[ℝ] H) (C : ℝ), unweight initial =ᵐ[volume] ((𝓕 g : 𝓢(V,E)) : V → E) ∧ 0 ≤ C ∧ ContinuousOn K (Set.Ioi 0) ∧
       (∀ s > 0, ∀ Y Z : H, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹) ∧
       (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
         σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
@@ -3968,10 +3968,37 @@ theorem exists_global_schwartz_mild_solution {V E : Type*}
   simp only [hwexp] at h
   obtain ⟨K, C, hC, hc, hKn, hKrep, z, hz, hz₀, he⟩ := h (hmass.trans_ne hfin)
     (by change ‖σ‖ * (∫⁻ x, ‖unweight initial x‖ₑ / ‖x‖ₑ).toReal < a; rwa [hmass])
-  refine ⟨initial, K, C, hC, hc, hKn, hKrep, z, hz, hz₀, ?_, ?_, he⟩
+  refine ⟨initial, K, C, hrep, hC, hc, hKn, hKrep, z, hz, hz₀, ?_, ?_, he⟩
   · rw [hz₀]
     exact htrace
   · exact fun t => contDiff_inverse_weighted_state hm (k+1) (z t)
+
+theorem exists_global_schwartz_mild_solution {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν) (g : 𝓢(V, E)) (k : ℕ) :
+    let H := Lp E 2 (volume : Measure V)
+    let w (x : V) := (1 + ‖x‖) ^ (m + (k+1))
+    let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+    let a := ν * (2 * Real.pi) ^ 2
+    let σ : ℂ := -(2 * Real.pi) * Complex.I
+    let A₀ := ∫⁻ x, ‖(𝓕 g) x‖ₑ / ‖x‖ₑ
+    1 < Module.finrank ℝ V → ‖σ‖ * A₀.toReal < a →
+    ∃ (initial : H) (K : ℝ → H →L[ℝ] H →L[ℝ] H) (C : ℝ), 0 ≤ C ∧ ContinuousOn K (Set.Ioi 0) ∧
+      (∀ s > 0, ∀ Y Z : H, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹) ∧
+      (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+        σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
+      ∃ z : ℝ → H, Continuous z ∧ z 0 = initial ∧
+        𝓕⁻ (unweight (z 0)) = (g : V → E) ∧
+        (∀ t, ContDiff ℝ (k+1 : ℕ) (𝓕⁻ (unweight (z t)))) ∧
+        ∀ t ≥ 0, z t = heatL2 (a*t) initial + ∫ s in 0..t, K (t-s) (z s) (z s) := by
+  intro H w unweight a σ A₀ hd hsmall
+  obtain ⟨initial, K, C, _, rest⟩ := global_schwartz_mild_with_trace hfreq hnorm hm hν g k hd hsmall
+  exact ⟨initial, K, C, rest⟩
 
 /-- Lower a polynomial Fourier weight by an integer number of orders.
 This bounded multiplier commutes with the free heat evolution. -/
@@ -4073,6 +4100,123 @@ theorem map_global_mild_path {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   apply integral_congr_ae
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
   exact hK (t-s) (sub_pos.mpr hs.2) (z s) (z s)
+
+/-- Two continuous global mild paths with the same initial value and
+heat and Duhamel operators agree on the nonnegative time axis. -/
+theorem eqOn_global_mild_paths {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {a C : ℝ} (ha : 0 < a) (hC : 0 ≤ C)
+    (S : ℝ → E →L[ℝ] E) (K : ℝ → E →L[ℝ] E →L[ℝ] E)
+    (hc : ContinuousOn K (Set.Ioi 0))
+    (hKn : ∀ s > 0, ∀ y z, ‖K s y z‖ ≤ C * ‖y‖ * ‖z‖ * (Real.sqrt (a*s))⁻¹)
+    (hS : ∀ d ≥ 0, ∀ b ≥ 0, ∀ y, S d (S b y) = S (d+b) y)
+    (hK : ∀ d ≥ 0, ∀ b > 0, ∀ y, S d (K b y y) = K (d+b) y y)
+    (u v : ℝ → E) (hu : Continuous u) (hv : Continuous v) (initial : E)
+    (hue : ∀ t ≥ 0, u t = S t initial + ∫ s in 0..t, K (t-s) (u s) (u s))
+    (hve : ∀ t ≥ 0, v t = S t initial + ∫ s in 0..t, K (t-s) (v s) (v s)) :
+    Set.EqOn u v (Set.Ici 0) := by
+  intro T hT
+  let U : C(Set.Icc (0 : ℝ) T, E) := ⟨fun s => u s, hu.comp continuous_subtype_val⟩
+  let V : C(Set.Icc (0 : ℝ) T, E) := ⟨fun s => v s, hv.comp continuous_subtype_val⟩
+  let M := max ‖U‖ ‖V‖
+  have hM : 0 ≤ M := (norm_nonneg U).trans (le_max_left ..)
+  let d := Real.sqrt a / (16 * (C + 1) * (M + 1))
+  have hd : 0 < d := by dsimp [d]; positivity
+  have hs : 2 * (C * (2 * Real.sqrt (d^2) / Real.sqrt a)) * M < 1 := by
+    rw [Real.sqrt_sq hd.le]
+    have heq : 2 * (C * (2 * d / Real.sqrt a)) * M = C*M / (4*(C+1)*(M+1)) := by
+      dsimp [d]
+      field_simp [ne_of_gt (Real.sqrt_pos.mpr ha), show C+1 ≠ 0 by positivity,
+        show M+1 ≠ 0 by positivity]
+      <;> ring
+    rw [heq, div_lt_one (by positivity)]
+    nlinarith [mul_nonneg hC hM]
+  have restart (z : ℝ → E) (hz : Continuous z)
+      (he : ∀ t ≥ 0, z t = S t initial + ∫ s in 0..t, K (t-s) (z s) (z s))
+      (r : ℝ) (hr : r ∈ Set.Icc 0 T) (t : ℝ) (ht : t ∈ Set.Icc r T) :
+      z t = S (t-r) (z r) + ∫ s in r..t, K (t-s) (z s) (z s) := by
+    have hi := intervalIntegrable_heatDuhamel_path ha hC K hc hKn z hz
+    exact mild_restart_identity hr.1 ht.1 S K z initial
+      (by simpa using hS (t-r) (sub_nonneg.mpr ht.1) r hr.1 initial)
+      (fun s hs => by
+        simpa only [sub_add_sub_cancel] using hK (t-r) (sub_nonneg.mpr ht.1) (r-s) (sub_pos.mpr hs.2) (z s))
+      (hi 0 r r le_rfl hr.1 le_rfl) (hi 0 t t le_rfl (hr.1.trans ht.1) le_rfl)
+      (he r hr.1) (he t (hr.1.trans ht.1))
+  have hinit : u 0 = v 0 := by simpa using (hue 0 le_rfl).trans (by simpa using (hve 0 le_rfl).symm)
+  exact eqOn_restart_mild_paths ha hC hM (sq_pos_of_pos hd) hs S K hc hKn hu hv hinit
+    (fun s h => (ContinuousMap.norm_coe_le_norm U ⟨s,h⟩).trans (le_max_left ..))
+    (fun s h => (ContinuousMap.norm_coe_le_norm V ⟨s,h⟩).trans (le_max_right ..))
+    (restart u hu hue) (restart v hv hve) ⟨hT, le_rfl⟩
+
+/-- One global physical inverse Fourier path has all spatial derivatives at every nonnegative time. -/
+theorem exists_spatially_smooth_global_mild_solution {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν) (g : 𝓢(V, E)) :
+    let H := Lp E 2 (volume : Measure V)
+    let w (x : V) := (1 + ‖x‖) ^ (m + 1)
+    let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+    let a := ν * (2 * Real.pi) ^ 2
+    let σ : ℂ := -(2 * Real.pi) * Complex.I
+    let A₀ := ∫⁻ x, ‖(𝓕 g) x‖ₑ / ‖x‖ₑ
+    1 < Module.finrank ℝ V → ‖σ‖ * A₀.toReal < a →
+    ∃ (initial : H) (K : ℝ → H →L[ℝ] H →L[ℝ] H) (C : ℝ), 0 ≤ C ∧ ContinuousOn K (Set.Ioi 0) ∧
+      (∀ s > 0, ∀ Y Z : H, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹) ∧
+      (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+        σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
+      ∃ z : ℝ → H, Continuous z ∧ z 0 = initial ∧
+        𝓕⁻ (unweight (z 0)) = (g : V → E) ∧
+        (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (𝓕⁻ (unweight (z t)))) ∧
+        ∀ t ≥ 0, z t = heatL2 (a*t) initial + ∫ s in 0..t, K (t-s) (z s) (z s) := by
+  intro H w unweight a σ A₀ hd hsmall
+  obtain ⟨i, K, C, hi, hC, hc, hKn, hKr, z, hz, hz₀, htrace, _, he⟩ :=
+    global_schwartz_mild_with_trace hfreq hnorm hm hν g 0 hd hsmall
+  refine ⟨i, K, C, hC, hc, hKn, hKr, z, hz, hz₀, htrace, ?_, he⟩
+  have ha : 0 < a := by dsimp [a]; positivity
+  let S (d : ℝ) : H →L[ℝ] H := heatL2CLM (a*d)
+  have hS (d : ℝ) (hd : 0 ≤ d) (b : ℝ) (hb : 0 ≤ b) (y : H) :
+      S d (S b y) = S (d+b) y := by
+    change heatL2 (a*d) (heatL2 (a*b) y) = heatL2 (a*(d+b)) y
+    rw [mul_add, heatL2_add_time (mul_nonneg ha.le hd) (mul_nonneg ha.le hb)]
+  have hK (d : ℝ) (hd : 0 ≤ d) (b : ℝ) (hb : 0 < b) (y : H) :
+      S d (K b y y) = K (d+b) y y := by
+    apply heatL2_comp_of_fourierSymbol ha.le (fun t => K t y y)
+      (fun x => σ • euclideanLeray (frequency x)
+        (w x • euclideanFourierDivergence volume frequency (unweight y) (unweight y) x)) _ hd hb
+    intro t ht
+    filter_upwards [hKr t ht y y] with x hx
+    exact hx.trans (smul_comm _ _ _)
+  intro t ht
+  apply contDiff_infty.mpr
+  intro n
+  obtain ⟨j, J, D, hj, hD, hJc, hJn, hJr, v, hv, _, _, hreg, hvEq⟩ :=
+    global_schwartz_mild_with_trace hfreq hnorm hm hν g n hd hsmall
+  have hexp : m + (n+1) = m+1+n := by omega
+  simp only [hexp] at hj hJr hreg
+  obtain ⟨L, hL, hheat⟩ := exists_lower_fourier_weight (E := E) (volume : Measure V) n
+  have hkmap := lower_fourier_weight_kernel volume frequency σ a (m+1) n L hL K J hKr hJr
+  have hinit : L j = i := by
+    have hh := ((lower_fourier_weight_unweight L hL (m+1) j).trans hj).trans hi.symm
+    apply Lp.ext
+    filter_upwards [hh] with x hx
+    have hw : w x ≠ 0 := by dsimp [w]; positivity
+    change (w x)⁻¹ • L j x = (w x)⁻¹ • i x at hx
+    simpa only [smul_smul, mul_inv_cancel₀ hw, one_smul] using congrArg (fun y : E => w x • y) hx
+  have hmapped := map_global_mild_path S L K J (fun d _ y => hheat (a*d) y) hkmap v j
+    (fun d hd => intervalIntegrable_heatDuhamel_path ha hD J hJc hJn v hv 0 d d le_rfl hd le_rfl) hvEq
+  rw [hinit] at hmapped
+  have hag := eqOn_global_mild_paths ha hC S K hc hKn hS hK z (fun d => L (v d))
+    hz (L.continuous.comp hv) i he hmapped ht
+  have hp := lower_fourier_weight_unweight L hL (m+1) (v t)
+  change z t = L (v t) at hag
+  rw [hag]
+  have hphys := funext (Real.fourierInv_congr_ae hp)
+  change ContDiff ℝ n (𝓕⁻ (fun x => (((1 + ‖x‖) ^ (m+1) : ℝ))⁻¹ • (L (v t)) x))
+  rw [hphys]
+  exact (hreg t).of_le (by exact_mod_cast Nat.le_succ n)
 
 end Measureman
 
@@ -4180,3 +4324,5 @@ end Measureman
 #print axioms Measureman.lower_fourier_weight_unweight
 #print axioms Measureman.lower_fourier_weight_kernel
 #print axioms Measureman.map_global_mild_path
+#print axioms Measureman.eqOn_global_mild_paths
+#print axioms Measureman.exists_spatially_smooth_global_mild_solution
