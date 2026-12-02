@@ -2,6 +2,7 @@ import MeasuremanContinuation
 import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
@@ -400,6 +401,35 @@ theorem norm_fourierInv_le_reciprocalWeight {V : Type*} [NormedAddCommGroup V]
   simpa only [Circle.smul_def, norm_smul, Circle.norm_coe, one_mul] using
     integral_norm_le_reciprocalWeight volume hw hinv hweighted
 
+/-- For the Bessel weight of Sobolev order 2r, the reciprocal is in
+L² as soon as the Sobolev order exceeds half the dimension. -/
+theorem memLp_besselWeight_inv {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {r : ℝ} (hr : (Module.finrank ℝ V : ℝ) < 4 * r) :
+    MemLp (fun x : V => ((1 + ‖x‖ ^ 2) ^ r)⁻¹) 2 volume := by
+  let reciprocal (x : V) := ((1 + ‖x‖ ^ 2) ^ r)⁻¹
+  have hm : Measurable reciprocal := by dsimp [reciprocal]; fun_prop
+  apply (memLp_two_iff_integrable_sq hm.aestronglyMeasurable).mpr
+  have hi := integrable_rpow_neg_one_add_norm_sq (μ := (volume : Measure V)) hr
+  have heq (x : V) : reciprocal x ^ (2 : ℕ) = ((1 : ℝ) + ‖x‖ ^ 2) ^ (-(4 * r) / 2) := by
+    have hpos : 0 ≤ (1 : ℝ) + ‖x‖ ^ 2 := by positivity
+    dsimp [reciprocal]
+    rw [← Real.rpow_neg hpos, ← Real.rpow_two, ← Real.rpow_mul hpos]
+    congr 1
+    ring
+  simpa only [heq] using hi
+
+/-- Uniform physical-space control with the actual Bessel weight
+of Sobolev order 2r. -/
+theorem norm_fourierInv_le_besselWeight {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {r : ℝ} (hr : (Module.finrank ℝ V : ℝ) < 4 * r) {f : V → ℂ}
+    (hf : MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * f x) 2 volume) (x : V) :
+    ‖(𝓕⁻ f : V → ℂ) x‖ ≤
+      Real.sqrt (∫ y : V, (((1 + ‖y‖ ^ 2) ^ r)⁻¹) ^ 2) *
+        Real.sqrt (∫ y : V, ‖(((1 + ‖y‖ ^ 2) ^ r : ℝ) : ℂ) * f y‖ ^ 2) :=
+  norm_fourierInv_le_reciprocalWeight (fun _ => by positivity) (memLp_besselWeight_inv hr) hf x
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -417,3 +447,5 @@ end Measureman
 #print axioms Measureman.exists_schwartz_weighted_approximation
 #print axioms Measureman.integral_norm_le_reciprocalWeight
 #print axioms Measureman.norm_fourierInv_le_reciprocalWeight
+#print axioms Measureman.memLp_besselWeight_inv
+#print axioms Measureman.norm_fourierInv_le_besselWeight
