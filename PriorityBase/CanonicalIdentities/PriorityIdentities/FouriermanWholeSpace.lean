@@ -56,10 +56,11 @@ theorem wholeSpaceThree_enstrophy_time_budget (u : ℝ → PhysicalH1) (T : ℝ)
 
 /-- The spatial Sobolev estimate for smooth compactly supported velocities in
 whole-space dimension three, with the exponents used by Fourierman. -/
-theorem wholeSpaceThree_compactSupport_L6 :
-    ∃ C : ℝ≥0, ∀ v : Space → Space, ContDiff ℝ 1 v → HasCompactSupport v →
+theorem wholeSpaceThree_compactSupport_L6 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] :
+    ∃ C : ℝ≥0, ∀ v : Space → F, ContDiff ℝ 1 v → HasCompactSupport v →
       eLpNorm v 6 volume ≤ C * eLpNorm (fderiv ℝ v) 2 volume := by
-  refine ⟨SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2, ?_⟩
+  refine ⟨SNormLESNormFDerivOfEqConst F (volume : Measure Space) 2, ?_⟩
   intro v hv hcompact
   have hdim : Module.finrank ℝ Space = 3 := by simp [Space]
   have hpos : 0 < Module.finrank ℝ Space := by rw [hdim]; decide
@@ -72,8 +73,9 @@ theorem wholeSpaceThree_compactSupport_L6 :
 
 /-- The compact-support Sobolev bound passes to an a.e. limit whenever the
 approximating derivative norms converge to the physical derivative norm. -/
-theorem wholeSpaceThree_L6_of_compact_approximation :
-    ∃ C : ℝ≥0, ∀ (v : Space → Space) (vₙ : ℕ → Space → Space) (D : ℝ≥0∞),
+theorem wholeSpaceThree_L6_of_compact_approximation {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] :
+    ∃ C : ℝ≥0, ∀ (v : Space → F) (vₙ : ℕ → Space → F) (D : ℝ≥0∞),
       (∀ n, ContDiff ℝ 1 (vₙ n)) →
       (∀ n, HasCompactSupport (vₙ n)) →
       (∀ᵐ x ∂(volume : Measure Space), Filter.Tendsto (fun n => vₙ n x)
@@ -81,7 +83,7 @@ theorem wholeSpaceThree_L6_of_compact_approximation :
       Filter.Tendsto (fun n => eLpNorm (fderiv ℝ (vₙ n)) 2 volume)
         Filter.atTop (𝓝 D) →
       eLpNorm v 6 volume ≤ C * D := by
-  obtain ⟨C, hC⟩ := wholeSpaceThree_compactSupport_L6
+  obtain ⟨C, hC⟩ := wholeSpaceThree_compactSupport_L6 (F := F)
   refine ⟨C, ?_⟩
   intro v vₙ D hs hc hv hD
   have hscaled : Filter.Tendsto
@@ -104,7 +106,7 @@ noncomputable def wholeSpaceThreeCutoff (n : ℕ) (x : Space) : ℝ :=
   b (((n : ℝ) + 1)⁻¹ • x)
 
 set_option maxHeartbeats 1000000 in
-theorem wholeSpaceThree_cutoff_approximation (v : Space → Space) (hv : ContDiff ℝ 1 v) :
+theorem wholeSpaceThree_cutoff_approximation {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (v : Space → F) (hv : ContDiff ℝ 1 v) :
     (∀ n, ContDiff ℝ 1 (fun x => wholeSpaceThreeCutoff n x • v x)) ∧
     (∀ n, HasCompactSupport (fun x => wholeSpaceThreeCutoff n x • v x)) ∧
     ∀ x, (fun n => wholeSpaceThreeCutoff n x • v x) =ᶠ[Filter.atTop] fun _ => v x := by
@@ -170,8 +172,8 @@ theorem wholeSpaceThree_cutoff_fderiv_bound :
 
 /-- The derivative of the truncated velocity is controlled by the original
 derivative and an inverse-radius multiple of the original velocity. -/
-theorem wholeSpaceThree_cutoff_velocity_fderiv_bound :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (v : Space → Space), ContDiff ℝ 1 v →
+theorem wholeSpaceThree_cutoff_velocity_fderiv_bound {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (v : Space → F), ContDiff ℝ 1 v →
       ∀ (n : ℕ) (x : Space),
       ‖fderiv ℝ (fun y => wholeSpaceThreeCutoff n y • v y) x‖ ≤
         ‖fderiv ℝ v x‖ + (C / ((n : ℝ) + 1)) * ‖v x‖ := by
@@ -196,12 +198,12 @@ theorem wholeSpaceThree_cutoff_velocity_fderiv_bound :
 
 /-- Minkowski's inequality bounds the derivative seminorm of the truncated
 velocity by that of the original field plus an inverse-radius L² error. -/
-theorem wholeSpaceThree_cutoff_velocity_eLpNorm_bound :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (v : Space → Space), ContDiff ℝ 1 v → ∀ n : ℕ,
+theorem wholeSpaceThree_cutoff_velocity_eLpNorm_bound {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (v : Space → F), ContDiff ℝ 1 v → ∀ n : ℕ,
       eLpNorm (fderiv ℝ (fun x => wholeSpaceThreeCutoff n x • v x)) 2 volume ≤
         eLpNorm (fderiv ℝ v) 2 volume +
           ENNReal.ofReal (C / ((n : ℝ) + 1)) * eLpNorm v 2 volume := by
-  obtain ⟨C, hC, hcut⟩ := wholeSpaceThree_cutoff_velocity_fderiv_bound
+  obtain ⟨C, hC, hcut⟩ := wholeSpaceThree_cutoff_velocity_fderiv_bound (F := F)
   refine ⟨C, hC, ?_⟩
   intro v hv n
   let a := C / ((n : ℝ) + 1)
@@ -224,12 +226,13 @@ theorem wholeSpaceThree_cutoff_velocity_eLpNorm_bound :
 
 /-- The homogeneous L⁶ estimate for classical whole-space 3D velocity
 slices with finite kinetic energy. The cutoff error vanishes in L². -/
-theorem wholeSpaceThree_L6_of_finite_energy :
-    ∃ K : ℝ≥0, ∀ v : Space → Space, ContDiff ℝ 1 v →
+theorem wholeSpaceThree_L6_of_finite_energy {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] :
+    ∃ K : ℝ≥0, ∀ v : Space → F, ContDiff ℝ 1 v →
       eLpNorm v 2 volume ≠ ∞ →
       eLpNorm v 6 volume ≤ K * eLpNorm (fderiv ℝ v) 2 volume := by
-  obtain ⟨K, hK⟩ := wholeSpaceThree_compactSupport_L6
-  obtain ⟨C, _, hC⟩ := wholeSpaceThree_cutoff_velocity_eLpNorm_bound
+  obtain ⟨K, hK⟩ := wholeSpaceThree_compactSupport_L6 (F := F)
+  obtain ⟨C, _, hC⟩ := wholeSpaceThree_cutoff_velocity_eLpNorm_bound (F := F)
   refine ⟨K, ?_⟩
   intro v hv hfinite
   let vₙ (n : ℕ) (x : Space) := wholeSpaceThreeCutoff n x • v x
@@ -275,7 +278,7 @@ theorem wholeSpaceThree_serrin_of_fourier_budget
       (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
         ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2) < ∞) :
     (∫⁻ t in Set.Ioo 0 T, eLpNorm (v t) 6 volume ^ 4) < ∞ := by
-  obtain ⟨K, hK⟩ := wholeSpaceThree_L6_of_finite_energy
+  obtain ⟨K, hK⟩ := wholeSpaceThree_L6_of_finite_energy (F := Space)
   have henne : (∫⁻ t in Set.Ioo 0 T, ENNReal.ofReal (physicalH1Enstrophy (u t)) ^ 2) < ∞ := by
     rw [wholeSpaceThree_enstrophy_time_budget]
     exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.ofReal_lt_top) hbudget
@@ -784,3 +787,27 @@ theorem wholeSpaceThree_eLpNorm_three_interpolate
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_eLpNorm_three_interpolate
+
+namespace Mejor.Fourierman
+open MeasureTheory MethbokeAddon.QuasiFeffermanA
+open scoped ENNReal NNReal
+
+/-- A square-integrable classical derivative has the L³ estimate needed
+for convection, with its second derivative measured in L². -/
+theorem wholeSpaceThree_derivative_L3 :
+    ∃ K : ℝ≥0, ∀ v : Space → Space,
+      ContDiff ℝ 1 (fderiv ℝ v) → eLpNorm (fderiv ℝ v) 2 volume ≠ ∞ →
+      eLpNorm (fderiv ℝ v) 3 volume ≤
+        eLpNorm (fderiv ℝ v) 2 volume ^ (1 / 2 : ℝ) *
+          ((K : ℝ≥0∞) * eLpNorm (fderiv ℝ (fderiv ℝ v)) 2 volume) ^ (1 / 2 : ℝ) := by
+  obtain ⟨K, hK⟩ := wholeSpaceThree_L6_of_finite_energy (F := Space →L[ℝ] Space)
+  refine ⟨K, ?_⟩
+  intro v hv hfinite
+  refine (wholeSpaceThree_eLpNorm_three_interpolate (fderiv ℝ v)
+    hv.continuous.aestronglyMeasurable).trans ?_
+  exact mul_le_mul_of_nonneg_left
+    (ENNReal.rpow_le_rpow (hK (fderiv ℝ v) hv hfinite) (by norm_num)) bot_le
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_derivative_L3
