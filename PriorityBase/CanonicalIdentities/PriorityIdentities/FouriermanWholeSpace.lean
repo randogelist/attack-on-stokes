@@ -1168,3 +1168,22 @@ theorem wholeSpaceThree_cubic_of_enstrophy_balance (ν : ℝ) (hν : 0 < ν) :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_cubic_of_enstrophy_balance
+
+namespace Mejor.Fourierman
+open MethbokeAddon.QuasiFeffermanA
+open scoped BigOperators
+
+/-- Differentiate native enstrophy along a differentiable H¹ trajectory. -/
+theorem wholeSpaceThree_enstrophy_hasDerivAt
+    (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t : ℝ) (hu : HasDerivAt u uₜ t) :
+    HasDerivAt (fun s => physicalH1Enstrophy (u s))
+      (2 * ∑ j : Fin 3, inner ℝ (physicalH1Gradient j (u t)) (physicalH1Gradient j uₜ)) t := by
+  unfold physicalH1Enstrophy
+  rw [Finset.mul_sum]
+  apply HasDerivAt.fun_sum
+  intro j _
+  exact ((physicalH1Gradient j).hasFDerivAt.comp_hasDerivAt t hu).norm_sq
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_hasDerivAt
