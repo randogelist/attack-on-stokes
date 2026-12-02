@@ -48,6 +48,12 @@ NonlinearComparison.lean compares the velocity products in the first Picard iter
 
 The native theorem localized_first_nonlinear_comparison_of_A uses the actual initial slices of global comparison evolutions. The proof covers one quadratic iterate. Convergence of the full nonlinear trajectories, and a sufficient near-endpoint estimate, remain open.
 
+## Initial acceleration of the actual solutions
+
+Fix a smooth compactly supported divergence-free field φ on ℝ³. WeakMomentum.lean pairs the physical momentum equation with φ. Integration by parts eliminates pressure, moves the two derivatives in the viscosity term onto φ, and writes transport as the integral of the products uᵢuⱼ against ∂ⱼφᵢ. These integrals depend only on the velocity on the closed support of φ. Both native formulations give this identity at each active time, including the right derivative at zero.
+
+Under dimensional whole-space regularity at the same viscosity, localized_initial_acceleration_of_A constructs a single family of global Euclidean evolutions for the initial datum of a given periodic front. For each φ the initial velocities agree on its support for all sufficiently large localization radii. The tested physical accelerations at time zero are then exactly equal. The radius threshold may depend on φ. Positive-time identification of the two velocities and uniform local control near a proposed periodic endpoint remain open.
+
 ## Three-dimensional restart from one comparison slice
 
 Let t be strictly before a finite periodic maximal time T at viscosity ν > 0. Suppose smooth whole-space comparison fields at t converge to the native lifted velocity against compactly supported smooth scalar tests, component by component. Use the fixed native unitCubeSobolevBump χ, equal to one on the unit cube and supported in the radius-three ball. Suppose each of the nine integrals of χ times the squared directional derivative of a velocity component is eventually bounded by M along the spatial approximation. Testing the velocities against the derivative of χ times a derivative of the smooth limit and integrating by parts transfers each bound to the limit. The sum controls native physicalDissipation by 9M.

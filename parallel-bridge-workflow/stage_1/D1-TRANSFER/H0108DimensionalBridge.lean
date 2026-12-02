@@ -1,3 +1,4 @@
+import WeakMomentum
 import NonlinearComparison
 import EuclideanContract3D
 import PeriodicContract3D
@@ -369,4 +370,46 @@ theorem localized_first_nonlinear_comparison_of_A {ν : ℝ} (hA : AllDimensions
     exact hN.trans ((Nat.cast_le.mpr hn).trans (by linarith))
 
 #print axioms localized_first_nonlinear_comparison_of_A
+/-- Pressure-free momentum balance on the lifted native periodic front. -/
+theorem periodic_front_weak_momentum {ν T : ℝ} {a : Field} {u : Velocity} {p : Pressure}
+    (front : InitialClassicalFront ν T a u p) {s : ℝ} (hs : s ∈ Set.Ico 0 T)
+    (φ : Field) (hφ : ContDiff ℝ ∞ φ) (kφ : HasCompactSupport φ)
+    (divφ : ∀ x, Euclidean.divergence φ x = 0) :
+    WeakMomentum.velocityPair (timeDerivative u s) φ =
+      WeakMomentum.transportPair (u s) φ + ν * WeakMomentum.velocityPair (u s) (Euclidean.laplacian φ) := by
+  have slice {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : ℝ × Vec → F}
+      (hf : ContDiffOn ℝ ∞ f (initialFrontSpacetime T)) :
+      ContDiff ℝ ∞ (fun x => f (s,x)) := contDiffOn_univ.mp
+    (hf.comp (contDiff_const.prodMk contDiff_id).contDiffOn (fun _ _ => hs))
+  exact WeakMomentum.weak_momentum_of_equation (slice front.velocity_smooth) (slice front.pressure_smooth)
+    hφ kφ (front.divergence_free s hs) divφ (front.equation s hs)
+
+/-- For each compact solenoidal test the actual initial accelerations of
+global localized evolutions eventually have exactly the periodic pairing. -/
+theorem localized_initial_acceleration_of_A {ν T : ℝ} (hA : AllDimensions.NSE_A 3 ν)
+    {b : Field} {u : Velocity} {p : Pressure} (hT : 0 < T)
+    (front : InitialClassicalFront ν T b u p) :
+    ∃ (a : ℕ → Euclidean.Datum 3) (v : ℕ → Euclidean.Velocity 3) (q : ℕ → Euclidean.Pressure 3),
+      (∀ n, Euclidean.Evolution ν (a n) (v n) (q n) ⊤) ∧
+      (∀ n, tsupport (a n).value ⊆ Metric.closedBall 0 (3*((n:ℝ)+1))) ∧
+      ∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ → (∀ x, Euclidean.divergence φ x = 0) →
+        ∀ᶠ n in atTop, WeakMomentum.velocityPair (timeDerivative (v n) 0) φ =
+          WeakMomentum.velocityPair (timeDerivative u 0) φ := by
+  have h0 : (0 : ℝ) ∈ Set.Ico 0 T := ⟨le_rfl, hT⟩
+  have hb := initial_front_smooth_slices ν T b u p front 0 h0
+  rw [front.initial] at hb
+  obtain ⟨a,v,q,hs,ks,eq⟩ := localized_wholeSpace_comparison_of_A hA b hb
+  refine ⟨a,v,q,hs,ks,?_⟩
+  intro φ hφ kφ dφ
+  filter_upwards [eq (tsupport φ) kφ] with n hn
+  have he := WeakMomentum.euclidean_weak_momentum (hs n) (s := 0)
+    ⟨le_rfl, ENNReal.ofReal_lt_top⟩ φ hφ kφ dφ
+  have hp := periodic_front_weak_momentum front h0 φ hφ kφ dφ
+  rw [front.initial] at hp
+  obtain ⟨ht,hl⟩ := WeakMomentum.tested_terms_congr hφ hn
+  exact he.trans ((congrArg₂ (fun r s : ℝ => r + ν * s) ht hl).trans hp.symm)
+
+#print axioms periodic_front_weak_momentum
+#print axioms localized_initial_acceleration_of_A
+
 end D1Transfer
