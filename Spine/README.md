@@ -5,6 +5,8 @@ scalar decay, finite-length convergence and the exact existing conditional
 proposition in GGH.lean. It does not redefine the permanent root or invent an
 NSE instance of the abstract Hilbert interface. All source is unelaborated.
 
+[Lean preparation for implementation bridges B01–B17](bridges/README.md) lists the target, imports, and acceptance check for each bridge.
+
 The new suffixes in ENDPOINTS.json refine the frozen indexes. A suffix is not
 evidence that its parent edge is complete. In particular P13/P14 dual
 pseudoinverse, M02, native M03 libraries, and M05 spectral provider remain

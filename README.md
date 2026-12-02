@@ -455,6 +455,7 @@ The native construction order differs from the public presentation: M4 → M3 �
 | [Parallel bridge workflow](parallel-bridge-workflow/README.md) | Python runner for 69 assignments in 15 stages |
 | [endpoints/CONSTRUCTIVE_ENTRYPOINTS.json](endpoints/CONSTRUCTIVE_ENTRYPOINTS.json) | Constructive inputs, dimensional adapters and CE01–CE08 |
 | [GGH.lean](GGH.lean) · [GGH_ENDPOINT.txt](GGH_ENDPOINT.txt) | Frozen native root and conditional Candidate 1 |
+| [M01–M09 implementation bridges](Spine/bridges/README.md) | B01–B17 theorem targets, source declarations, and remaining native proof obligations |
 | [Spine/](Spine/) | Lean implementation and supporting conditional proofs |
 | [evidence/](evidence/) · [Netcup archive](ci/archive/netcup/README.md) | Historical GGH spine runs and the retired runner configuration |
 
