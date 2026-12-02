@@ -2336,3 +2336,41 @@ theorem wholeSpaceThree_enstrophy_bounded_of_classical_momentum
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_bounded_of_classical_momentum
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+/-- Uniform kinetic energy and a finite Fourier budget bound the full
+native H¹ norm on the classical front. -/
+theorem wholeSpaceThree_H1_norm_bounded_of_classical_momentum
+    (ν : ℝ) (hν : 0 < ν) (u U : ℝ → PhysicalH1)
+    (v : ℝ → Space → Space) (ψ : ℝ → Space → ℝ)
+    {a T : ℝ} (ha : 0 ≤ a)
+    (hu : ContinuousOn u (Set.Ico a T)) (hU : ContinuousOn U (Set.Ico a T))
+    (hderiv : ∀ t ∈ Set.Ioo a T, HasDerivAt u (U t) t)
+    (hslice : ∀ t ∈ Set.Ioo a T,
+      Solenoidal (physicalH1Velocity (u t)) ∧
+      ContDiff ℝ 1 (v t) ∧ ContDiff ℝ 1 (fderiv ℝ (v t)) ∧
+      v t =ᵐ[volume] (physicalH1Velocity (u t) : Space → Space) ∧
+      (∀ i : Fin 3, MemLp (fun x => fderiv ℝ (v t) x (coordinateVector i)) 2 volume) ∧
+      (∀ i j : Fin 3, MemLp (fun x =>
+        fderiv ℝ (fderiv ℝ (v t)) x (coordinateVector i) (coordinateVector j)) 2 volume) ∧
+      ContDiff ℝ 2 (ψ t) ∧
+      (∀ᵐ x ∂volume,
+        physicalH1Velocity (U t) x + fderiv ℝ (v t) x (v t x) + scalarGradient (ψ t) x =
+          ν • ∑ i : Fin 3, fderiv ℝ (fderiv ℝ (v t)) x (coordinateVector i) (coordinateVector i)))
+    (E : ℝ) (henergy : ∀ t ∈ Set.Ico a T, physicalH1Energy (u t) ≤ E)
+    (hbudget : (∫⁻ t in Set.Ioo 0 T,
+      (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
+        ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2) < ∞) :
+    ∃ B : ℝ, ∀ b ∈ Set.Ico a T, ‖u b‖ ^ 2 ≤ B := by
+  obtain ⟨B, hB⟩ := wholeSpaceThree_enstrophy_bounded_of_classical_momentum
+    ν hν u U v ψ ha hu hU hderiv hslice hbudget
+  exact ⟨E + B, fun t ht => physicalH1_norm_sq_le_of_energy_enstrophy (u t) (henergy t ht) (hB t ht)⟩
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_H1_norm_bounded_of_classical_momentum
