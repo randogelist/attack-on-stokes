@@ -622,8 +622,11 @@ The Bochner Duhamel integral gives a continuous path and a uniform
 square-root time bound. Lean 4.33.0 checked local mild existence and
 uniqueness in the constructed norm ball, with the original initial
 datum and Navier-Stokes viscosity and divergence factors. The axiom
-audit reported only propext, Classical.choice, and Quot.sound. Restart
-compatibility, global continuation, and smooth physical recovery remain
+audit reported only propext, Classical.choice, and Quot.sound. The
+concrete solution satisfies the restarted equation at every intermediate
+time. Lean also checked uniqueness across common intervals for restarted
+paths and the Duhamel identity across a join. An a priori bound that
+prevents finite maximal lifetime and smooth physical recovery remain
 to be checked for the Euclidean bridge.
 
 Repository sources

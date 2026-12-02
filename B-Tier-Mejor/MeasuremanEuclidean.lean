@@ -2077,6 +2077,31 @@ theorem mild_restart_identity {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   rw [hut, hur, map_add, hS, ← ContinuousLinearMap.intervalIntegral_comp_comm _ hri, he,
     add_assoc, intervalIntegral.integral_add_adjacent_intervals hti₁ hti₂]
 
+
+/-- Compatible mild pieces compose across a join. This is the converse
+calculation to the restart identity, with the adjacently integrated
+nonlinear terms recovered after applying the heat step. -/
+theorem mild_join_identity {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {b r t : ℝ} (hbr : b ≤ r)
+    (S : ℝ → E →L[ℝ] E) (K : ℝ → E →L[ℝ] E →L[ℝ] E) (u : ℝ → E)
+    (hS : S (t - r) (S (r - b) (u b)) = S (t - b) (u b))
+    (hK : ∀ s ∈ Set.Ioo b r, S (t - r) (K (r - s) (u s) (u s)) = K (t - s) (u s) (u s))
+    (hri : IntervalIntegrable (fun s => K (r - s) (u s) (u s)) volume b r)
+    (hti₁ : IntervalIntegrable (fun s => K (t - s) (u s) (u s)) volume b r)
+    (hti₂ : IntervalIntegrable (fun s => K (t - s) (u s) (u s)) volume r t)
+    (hur : u r = S (r - b) (u b) + ∫ s in b..r, K (r - s) (u s) (u s))
+    (hut : u t = S (t - r) (u r) + ∫ s in r..t, K (t - s) (u s) (u s)) :
+    u t = S (t - b) (u b) + ∫ s in b..t, K (t - s) (u s) (u s) := by
+  have he : (∫ s in b..r, S (t - r) (K (r - s) (u s) (u s))) =
+      ∫ s in b..r, K (t - s) (u s) (u s) := by
+    simp only [intervalIntegral.integral_of_le hbr]
+    rw [← restrict_Ioo_eq_restrict_Ioc]
+    apply integral_congr_ae
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    exact hK s hs
+  rw [hut, hur, map_add, hS, ← ContinuousLinearMap.intervalIntegral_comp_comm _ hri, he,
+    add_assoc, intervalIntegral.integral_add_adjacent_intervals hti₁ hti₂]
+
 /-- Local Euclidean mild evolution in the weighted Fourier Sobolev space.
 The chosen time interval depends only on the norm bound and viscosity. -/
 theorem exists_euclidean_mild_solution {V E : Type*}
@@ -2432,3 +2457,4 @@ end Measureman
 #print axioms Measureman.mild_restart_identity
 #print axioms Measureman.eq_mild_paths_of_short_interval
 #print axioms Measureman.eqOn_restart_mild_paths
+#print axioms Measureman.mild_join_identity
