@@ -1,0 +1,37 @@
+WR05C-L5-TRACE   |   Strong trace for the native Hilbert triple
+Stage 2   |   Required
+
+Mathematical target
+Every trajectory with u in L²H^(s+1) and weak u′ in L²H^(s−1) has a unique C([0,T];H^s)
+representative, for either concrete realization of the scale.
+
+Earlier bridge inputs
+WR05C-L1 (stage 1)
+
+Hypotheses for this derivation
+Use the common spectral triple with m≥1 and ν,T>0. The input trajectory and derivative are given
+without a PDE solution.
+
+B-Tier argument to reproduce and check
+On differences of bounded cutoffs differentiate the H^s norm, average the base time and use
+Cauchy–Schwarz. The spectral-tail bound makes the sequence uniformly Cauchy in time.
+
+Source declaration anchors
+  integral_comp_comm
+    Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean  (line 69)
+    https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean#L69
+  tendsto_integral_of_dominated_convergence
+    Mathlib/MeasureTheory/Integral/DominatedConvergence.lean  (line 57)
+    https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/DominatedConvergence.lean#L57
+
+Remaining native work
+Prove the estimate for arbitrary trajectories and identify the limit almost everywhere. Stokes
+surjectivity is proved downstream.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_2/WR05C-L5-TRACE/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge WR05C-L5-TRACE

@@ -1,0 +1,17 @@
+STAGE 15   |   1 bridge job
+
+Work order
+Give each job its listed upstream handoffs. Jobs in this stage can run in parallel.
+
+Jobs and required prior handoffs
+  EH05   GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE
+    Inputs: EH04 (stage 14), DU02 (stage 13)
+
+Using earlier work
+Carry forward the hypotheses, domain and status recorded by each predecessor.
+
+Prepare the stage packets from the repository root
+  python parallel-bridge-workflow/run.py --stage 15 --jobs 16
+
+Stage handoff
+Each worker records its result in parallel-bridge-workflow/workspace/stage_15/<ID>/notes.md.

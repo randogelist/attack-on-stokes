@@ -1,0 +1,57 @@
+D4-WIENER   |   PERIODIC_ALL_DIMENSIONAL_WIENER_REGULARITY_INPUT
+Stage 1   |   Optional
+
+Mathematical target
+Supply the established sufficient periodic Wiener class in every finite d≥2: Θ_d(a)<ν implies a
+physical global classical solution of the unforced equation. For admissible a, union over positive
+viscosities is the whole smooth datum class. This row provides an independent input to dimensional
+admission.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Use the unit-torus ModifiedNSE.Periodic.Admissible contract. The source defines
+Θ_d(a)=(d+1)∑ᵢ∑ₖ(1+‖k‖₁)^d|âᵢ(k)|. This is a strong Fourier moment, with a different scale and
+constant from CH01 and the D4 critical seminorm.
+
+B-Tier argument to reproduce and check
+At the source level, select regular_at_witness at 1+Θ_d(a), regular_above_fourier_threshold for a
+prescribed ν, and monster_theorem_regular_all_dimensions for the viscosity union. Verify the unit
+amplitude rescaling Θ_d(ca)=|c|Θ_d(a). Retain the same periodic physical velocity and pressure when
+subsequently constructing graph coordinates. At fixed ν, every smooth ray contains a guaranteed
+initial segment.
+
+Source declaration anchors
+  viscosityThreshold
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ViscosityUnion.lean  (line 85)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ViscosityUnion.lean#L85
+  C
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/WienerConvolution.lean  (line 25)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/WienerConvolution.lean#L25
+  regular_at_witness
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean  (line 28)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L28
+  regular_above_fourier_threshold
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean  (line 38)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L38
+  monster_theorem_regular_all_dimensions
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean  (line 45)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L45
+  viscosityThreshold_scale
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalThresholdRay.lean  (line 12)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalThresholdRay.lean#L12
+
+Remaining native work
+Reconcile native physical spatial periods, smoothness and equality of initial traces with the GGH
+graphs before reporting an exact GGH representative. There is no independent whole-space conclusion
+from this source. Record this as auxiliary to D4, rather than a proof of the larger critical
+smallness ball.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/D4-WIENER/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge D4-WIENER

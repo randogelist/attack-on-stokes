@@ -1,41 +1,39 @@
-STAGE 2   |   10 bridge jobs
+STAGE 2   |   12 bridge jobs
 
 Work order
-Stokes response and smooth reference density both use M4.1. Radial measurability, force algebra, seed
-transfers and the optional FK limit have different outputs. The cylinder and pure Euclidean jobs treat
-different measures and may proceed independently.
+Give each job its listed upstream handoffs. Jobs in this stage can run in parallel.
 
 Jobs and required prior handoffs
-  M4.2   GGH_NATIVE_DUHAMEL_RESPONSE
-    Inputs: M4.1 (stage 1)
-  M4.5   GGH_SMOOTH_CORE_CALIBRATION
-    Inputs: M4.1 (stage 1)
   M6.5   GGH_ACCESSIBLE_ENDPOINTS_BOREL
     Inputs: M6.4 (stage 1)
   M9.2   FDSN_ADDITIVE_ACTION_AND_FIBRES
     Inputs: M9.1 (stage 1)
   M9.3   FDSN_EXPLICIT_REGULAR_WITNESSES
     Inputs: M9.1 (stage 1)
+  M9.4   FDSN_PINNED_R3_T3_SINGULAR_SEEDS
+    Inputs: M9.4T (stage 1), M9.4R (stage 1)
   M9.5   FDSN_PERIODIC_ALL_DIMENSIONAL_SUSPENSION
-    Inputs: M9.4 (stage 1), M9.1 (stage 1)
+    Inputs: M9.1 (stage 1), M9.4T (stage 1), FDSN-PRODUCT (stage 1)
   M9.6   FDSN_R3_CYLINDRICAL_TRANSFER
-    Inputs: M9.4 (stage 1), M9.1 (stage 1)
-  M9.7   FDSN_PREFIX_SINGULAR_FAMILIES
-    Inputs: M9.1 (stage 1), M9.4 (stage 1)
+    Inputs: M9.1 (stage 1), M9.4R (stage 1), FDSN-PRODUCT (stage 1)
   M9.8   FDSN_TRANSVERSE_FLAT_RESIDUAL_LIFT
-    Inputs: M9.4 (stage 1)
+    Inputs: M9.4R (stage 1)
   M11.2   PC_SHARPNESS_LIMIT   [optional]
     Inputs: M11.1 (stage 1)
+  WR05C-L5-TRACE   Strong trace for the native Hilbert triple
+    Inputs: WR05C-L1 (stage 1)
+  WR05C-L2T   Periodic Stokes on finite Fourier cutoffs
+    Inputs: WR05C-L1 (stage 1)
+  WR05C-L2R   Euclidean Stokes on bounded frequency bands
+    Inputs: WR05C-L1 (stage 1)
+  D2-EUCLID   ARITHMETICAL_CINF_SIGMA_DIMENSIONAL_EUCLIDEAN   [optional]
+    Inputs: WR05C-L1 (stage 1)
 
 Using earlier work
-Use the named earlier job handoffs for the native interfaces they actually establish. If an input
-still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
-preparation and does not upgrade evidence.
+Carry forward the hypotheses, domain and status recorded by each predecessor.
 
 Prepare the stage packets from the repository root
   python parallel-bridge-workflow/run.py --stage 2 --jobs 16
 
 Stage handoff
-Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_2/<ID>/. Return each
-mathematical result, remaining obligation and evidence scope separately.
-
+Each worker records its result in parallel-bridge-workflow/workspace/stage_2/<ID>/notes.md.

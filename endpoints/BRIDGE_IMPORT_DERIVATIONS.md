@@ -1,5 +1,7 @@
 # B-Tier bridge derivations from the pinned imports
 
+The [active dimensional schedule](DIMENSIONAL_BRIDGE_GRAPH.md) gives the current execution prerequisites. The 48 target statements and the original direct links below provide the contract baseline.
+
 At [Batch 68](https://github.com/randogelist/attack-on-stokes/tree/9b6ec709e19b2aa56b9166269a58d09647e65f1d), all seven periodic FDSN roots have their 263 project modules available against the pinned Mathlib revision. This register follows 47 canonical bridges and the required CH01 characterisation through their source declarations to their mathematical conclusions. The 45 required and three optional targets carry open native proof status.
 
 [Machine-readable rows and source catalog](BRIDGE_IMPORT_DERIVATIONS.json) · [Canonical target list](MAIN_FRONTIER.json) · [Import closure](../LeanCutout/FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json) · [Netcup evidence](../docs/FORMALIZATION.md)

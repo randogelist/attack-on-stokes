@@ -1,0 +1,34 @@
+CH01-DATA   |   Import the periodic three-dimensional critical solution
+Stage 1   |   Required
+
+Mathematical target
+Expose the single SmallH12 solution and the precise trace, derivative, dissipation and projected
+equation needed for the periodic GGH adapter.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+At ν>0 take a real mean-zero solenoidal T³ datum with C_NL‖a‖Ḣ^(1/2)<ν, in the source normalization.
+
+B-Tier argument to reproduce and check
+Unpack the cited theorem at the same initial datum. Restrict its one solution to any finite T and
+identify the energy terms required for the Stokes graph. Retain the source constant and all
+conditional fields.
+
+Source declaration anchors
+  NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL
+    LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean  (line 18)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean#L18
+
+Remaining native work
+Verify the adapter against the source type. CH01 itself still needs the calibration to the periodic
+graph and a strict representative.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/CH01-DATA/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge CH01-DATA

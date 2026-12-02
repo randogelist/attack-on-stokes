@@ -16,6 +16,7 @@ from threading import Lock
 WORKFLOW = Path(__file__).resolve().parent
 REPO = WORKFLOW.parent
 SCOPE = "LOCAL_STATIC_PREPARATION"
+JOB_FIELDS = ("id", "name", "group", "required", "registered_output", "hypotheses", "derivation", "remaining")
 HEADER = re.compile(
     r"(?<![\w.])(?:theorem|lemma|def|abbrev|structure|class|axiom|inductive|opaque|instance)"
     r"\s+([^\s:({\[⦃]+)"
@@ -36,30 +37,76 @@ def relative_source(raw):
     return Path(*path.parts)
 
 
+def validate_prerequisites(key, dependencies):
+    if not isinstance(dependencies, list) or not all(isinstance(dep, str) for dep in dependencies):
+        raise ValueError(f"{key}: prerequisites must be a list of IDs")
+    if len(dependencies) != len(set(dependencies)):
+        raise ValueError(f"{key}: duplicate prerequisite")
+
+
 def load_plan():
     plan = read_json(WORKFLOW / "plan.json")
-    register = read_json(REPO / relative_source(plan["source_register"]))
+    canonical = plan["source_register"]
+    register = read_json(REPO / relative_source(canonical))
+    sources = [(canonical, register["rows"])]
+    overrides = {}
+    join_notes = {}
+    previous_stages = {}
+    if "subbridge_register" in plan:
+        source = plan["subbridge_register"]
+        graph = read_json(REPO / relative_source(source))
+        if (not isinstance(graph, dict) or not isinstance(graph.get("jobs"), list)
+                or not isinstance(graph.get("dependencies"), dict)):
+            raise ValueError("the subbridge register needs a jobs list and dependencies object")
+        sources.append((source, graph["jobs"]))
+        overrides = graph["dependencies"]
+        join_notes = graph.get("join_notes", {})
+        if not isinstance(join_notes, dict):
+            raise ValueError("the subbridge register join_notes must be an object")
+        previous_stages = graph.get("previous_stages", {})
+        if not isinstance(previous_stages, dict):
+            raise ValueError("the subbridge register previous_stages must be an object")
+
     rows = {}
-    for row in register["rows"]:
-        key = row["id"]
-        if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9.]*", key) or key in rows:
-            raise ValueError(f"invalid or duplicate register ID: {key!r}")
-        for field in ("name", "group", "registered_output", "hypotheses", "derivation", "remaining"):
-            if not isinstance(row.get(field), str) or not row[field].strip():
-                raise ValueError(f"{key}: missing text for {field}")
-        if (not isinstance(row.get("required"), bool) or not isinstance(row.get("prerequisites"), list)
-                or not isinstance(row.get("anchors"), list) or not row["anchors"]):
-            raise ValueError(f"{key}: invalid required flag, prerequisites or source anchors")
-        for anchor in row["anchors"]:
-            relative_source(anchor["path"])
-            if type(anchor["line"]) is not int or anchor["line"] < 1:
-                raise ValueError(f"{key}: invalid source line {anchor['line']!r}")
-            for field in ("declaration", "url", "attachment"):
-                if not isinstance(anchor.get(field), str) or not anchor[field].strip():
-                    raise ValueError(f"{key}: missing anchor {field}")
-        rows[key] = row
+    for source, entries in sources:
+        for row in entries:
+            key = row["id"]
+            if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9.-]*", key) or key in rows:
+                raise ValueError(f"invalid or duplicate register ID: {key!r}")
+            for field in ("name", "group", "registered_output", "hypotheses", "derivation", "remaining"):
+                if not isinstance(row.get(field), str) or not row[field].strip():
+                    raise ValueError(f"{key}: missing text for {field}")
+            validate_prerequisites(key, row.get("prerequisites"))
+            if not isinstance(row.get("required"), bool) or not isinstance(row.get("anchors"), list) or not row["anchors"]:
+                raise ValueError(f"{key}: invalid required flag or source anchors")
+            for anchor in row["anchors"]:
+                relative_source(anchor["path"])
+                if type(anchor["line"]) is not int or anchor["line"] < 1:
+                    raise ValueError(f"{key}: invalid source line {anchor['line']!r}")
+                for field in ("declaration", "url", "attachment"):
+                    if not isinstance(anchor.get(field), str) or not anchor[field].strip():
+                        raise ValueError(f"{key}: missing anchor {field}")
+            rows[key] = dict(row, job_register=source, previous_stage=None)
     if not rows:
         raise ValueError("the bridge register has no rows")
+    for key, dependencies in overrides.items():
+        if key not in rows or rows[key]["job_register"] != canonical:
+            raise ValueError(f"unknown canonical prerequisite override: {key!r}")
+        validate_prerequisites(key, dependencies)
+        rows[key]["prerequisites"] = dependencies
+    for key, note in join_notes.items():
+        if key not in rows or rows[key]["job_register"] != canonical:
+            raise ValueError(f"unknown canonical join note: {key!r}")
+        if not isinstance(note, str) or not note.strip():
+            raise ValueError(f"{key}: expected a nonempty join note")
+        rows[key]["join_note"] = note
+    for key, old_stage in previous_stages.items():
+        if key not in rows or rows[key]["job_register"] != canonical:
+            raise ValueError(f"unknown canonical previous stage: {key!r}")
+        if type(old_stage) is not int or old_stage < 1:
+            raise ValueError(f"{key}: previous stage must be a positive integer")
+        rows[key]["previous_stage"] = old_stage
+
     stages = {}
     for number, stage in enumerate(plan["stages"], 1):
         if type(stage["stage"]) is not int or stage["stage"] != number:
@@ -77,6 +124,14 @@ def load_plan():
         for dep in row["prerequisites"]:
             if dep not in stages or stages[dep] >= stages[key]:
                 raise ValueError(f"{key}: prerequisite {dep!r} must occur in an earlier stage")
+    # Record the effective upstream graph so that even a later standalone invocation
+    # can detect a changed ancestral join after that ancestor has already rerun.
+    for key in stages:
+        dependencies = rows[key]["prerequisites"]
+        graph = {key: dependencies}
+        for dep in dependencies:
+            graph.update(rows[dep]["prerequisite_graph"])
+        rows[key]["prerequisite_graph"] = graph
     return plan, rows, stages
 
 
@@ -199,6 +254,8 @@ def markdown(packet):
     for title, field in (("Target", "registered_output"), ("Hypotheses", "hypotheses"),
                          ("Derivation to work through", "derivation"), ("Outstanding mathematical work", "remaining")):
         parts.extend(["", "## " + title, "", packet[field]])
+    if packet.get("join_note"):
+        parts.extend(["", "## Effective assembly", "", packet["join_note"]])
     parts.extend(["", "## Prerequisite packets", ""])
     if packet["blocked_by"]:
         parts.append("Unresolved earlier jobs: " + ", ".join(packet["blocked_by"]) + ".")
@@ -223,12 +280,60 @@ def markdown(packet):
     return "\n".join(parts) + "\n"
 
 
+def current_assignment(previous, row, plan, stages, sheet_text):
+    if not isinstance(previous, dict):
+        return False
+    links = previous.get("prerequisite_packets")
+    if not isinstance(links, list) or not all(isinstance(link, dict) for link in links):
+        return False
+    anchors = previous.get("anchor_readback")
+    if not isinstance(anchors, list) or len(anchors) != len(row["anchors"]):
+        return False
+    if not all(isinstance(old, dict) and all(old.get(k) == v for k, v in anchor.items())
+               for old, anchor in zip(anchors, row["anchors"])):
+        return False
+    expected = [(dep, stages[dep]) for dep in row["prerequisites"]]
+    return ([(link.get("id"), link.get("stage")) for link in links] == expected
+            and all(previous.get(field) == row[field] for field in JOB_FIELDS)
+            and previous.get("plan_source_snapshot") == plan.get("source_snapshot")
+            and previous.get("source_register") == plan["source_register"]
+            and previous.get("job_register") == row["job_register"]
+            and previous.get("prerequisite_graph") == row["prerequisite_graph"]
+            and previous.get("join_note") == row.get("join_note")
+            and previous.get("subbridge_register") == plan.get("subbridge_register")
+            and previous.get("job_sheet_text") == sheet_text)
+
+
+def initialize_notes(directory, key, out, stage, previous_stage):
+    destination = directory / "notes.md"
+    if destination.exists():
+        return
+    contents = (f"# {key} · Working notes\n\n[Preparation packet](packet.md)\n\n"
+                "## Mathematical work\n\n## Remaining hypotheses\n\n## Evidence references\n").encode("utf-8")
+    if previous_stage is not None and previous_stage != stage:
+        try:
+            contents = (out / f"stage_{previous_stage}" / key / "notes.md").read_bytes()
+        except FileNotFoundError:
+            pass
+    try:
+        notes = destination.open("xb")
+    except FileExistsError:
+        return
+    try:
+        with notes:
+            notes.write(contents)
+    except OSError:
+        destination.unlink(missing_ok=True)
+        raise
+
+
 def prepare(key, rows, stages, out, mathlib, cache, plan, states, blocked_by):
     row = rows[key]
     stage = stages[key]
     stage_dir = f"stage_{stage}"
     job_sheet = WORKFLOW / stage_dir / (key + ".txt")
-    if not job_sheet.read_text(encoding="utf-8").strip():
+    sheet_text = job_sheet.read_text(encoding="utf-8")
+    if not sheet_text.strip():
         raise ValueError(f"empty job sheet: {job_sheet}")
     directory = out / stage_dir / key
     directory.mkdir(parents=True, exist_ok=True)
@@ -246,11 +351,13 @@ def prepare(key, rows, stages, out, mathlib, cache, plan, states, blocked_by):
                           job_sheet=file_link(WORKFLOW / prefix / (dep + ".txt"), directory)))
     checks = [check_anchor(anchor, cache, mathlib) for anchor in row["anchors"]]
     totals = dict(Counter(anchor["status"] for anchor in checks))
-    fields = ("id", "name", "group", "required", "registered_output", "hypotheses", "derivation", "remaining")
-    packet = {field: row[field] for field in fields}
+    packet = {field: row[field] for field in JOB_FIELDS}
     packet.update(stage=stage, scope=SCOPE, verification="NOT_RUN",
                   plan_source_snapshot=plan.get("source_snapshot"), source_register=plan["source_register"],
-                  job_sheet=file_link(job_sheet, directory), prerequisite_packets=links, blocked_by=blocked_by,
+                  job_register=row["job_register"], subbridge_register=plan.get("subbridge_register"),
+                  job_sheet=file_link(job_sheet, directory), job_sheet_text=sheet_text,
+                  prerequisite_packets=links, prerequisite_graph=row["prerequisite_graph"],
+                  join_note=row.get("join_note"), blocked_by=blocked_by,
                   anchor_readback=checks, readback_counts=totals)
     same = False
     if states[key].get("worker_output_valid"):
@@ -258,17 +365,11 @@ def prepare(key, rows, stages, out, mathlib, cache, plan, states, blocked_by):
             previous = read_json(directory / "packet.json")
         except FileNotFoundError:
             previous = {}
-        stable_fields = fields + ("plan_source_snapshot", "source_register", "anchor_readback")
-        same = (all(packet[k] == previous.get(k) for k in stable_fields)
-                and [item["id"] for item in previous.get("prerequisite_packets", [])] == row["prerequisites"])
+        same = (current_assignment(previous, row, plan, stages, sheet_text)
+                and packet["anchor_readback"] == previous.get("anchor_readback"))
     write_json(directory / "packet.json", packet)
     write_atomic(directory / "packet.md", markdown(packet))
-    try:
-        with (directory / "notes.md").open("x", encoding="utf-8") as notes:
-            notes.write(f"# {key} · Working notes\n\n[Preparation packet](packet.md)\n\n"
-                        "## Mathematical work\n\n## Remaining hypotheses\n\n## Evidence references\n")
-    except FileExistsError:
-        pass
+    initialize_notes(directory, key, out, stage, row["previous_stage"])
     return totals, same
 
 
@@ -280,7 +381,7 @@ def run_worker(key, command, out, rows, stages):
     return run_text_worker(command, directory, WORKFLOW / prefix / (key + ".txt"), upstream)
 
 
-def load_states(out, stages):
+def load_states(out, stages, rows, plan):
     states = {}
     for key, stage in stages.items():
         path = out / f"stage_{stage}" / key / "status.json"
@@ -291,7 +392,11 @@ def load_states(out, stages):
                                                          "stale", "running", "readback_failed", "status_error"}):
                 raise ValueError(f"invalid status for {key}")
             if status.get("worker_state") == "succeeded":
-                if status.get("worker_output_valid") is not True or not path.with_name("worker.md").is_file():
+                previous = read_json(path.with_name("packet.json")) if path.with_name("packet.json").is_file() else {}
+                sheet = WORKFLOW / f"stage_{stage}" / (key + ".txt")
+                if (status.get("worker_output_valid") is not True or not path.with_name("worker.md").is_file()
+                        or not sheet.is_file()
+                        or not current_assignment(previous, rows[key], plan, stages, sheet.read_text(encoding="utf-8"))):
                     status = {"worker_state": "stale", "worker_output_valid": False}
             states[key] = status
         except FileNotFoundError:
@@ -371,7 +476,12 @@ def main():
     if args.list:
         for n, jobs in selected:
             print(f"Stage {n}: {', '.join(jobs)}")
-        print(f"Validated {len(rows)} registered bridges across {len(plan['stages'])} stages.")
+        if "subbridge_register" in plan:
+            canonical_count = sum(row["job_register"] == plan["source_register"] for row in rows.values())
+            print(f"Validated {len(rows)} jobs ({canonical_count} canonical, {len(rows) - canonical_count} "
+                  f"dimensional) across {len(plan['stages'])} stages.")
+        else:
+            print(f"Validated {len(rows)} registered bridges across {len(plan['stages'])} stages.")
         return 0
     out = args.out.resolve()
     mathlib = (args.mathlib_src or REPO / ".lake" / "packages" / "mathlib").resolve()
@@ -380,7 +490,7 @@ def main():
         print("Only the selected jobs run. Earlier prerequisite packets are linked if available;"
               " missing packets or worker notes do not prevent independent preparation.")
     cache = SourceCache()
-    states = load_states(out, stages)
+    states = load_states(out, stages, rows, plan)
     failed = False
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         for n, jobs in selected:

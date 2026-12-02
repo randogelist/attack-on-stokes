@@ -1,0 +1,47 @@
+M6.2   |   GGH_LOCAL_TANGENT_HILBERT_DENSITY
+Stage 12   |   Required
+
+Assignment
+Use the actual tangent derivative and its inverse trace to determine the closure of the transported
+smooth tangent fibre.
+
+Earlier bridge inputs
+M4.5 (stage 5), M5.2 (stage 11)
+
+Hypotheses for this derivation
+At an exact hit u assume the bounded native trace, tr E=I, tr Q(v,w)=0, and a bounded two-sided
+inverse R_u for L_u=I−Q(u,·)−Q(·,u). S is dense in H_c.
+
+B-Tier argument to reproduce and check
+Since tr L_u=tr, composition with R_u gives tr R_u=tr. Put J=R_u E. Then tr J=I and P=J tr satisfies
+P²=P with range J(H_c)=ker(I−P). The range is closed. For any h_j∈S tending to h,
+‖Jh_j−Jh‖≤‖J‖‖h_j−h‖. Hence closure J(S)=J(H_c), with the inverse bound ‖h‖≤‖tr‖‖Jh‖.
+
+Source declaration anchors
+  CriticalStokesData
+    Spine/M01/CriticalStokes.lean  (line 25)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M01/CriticalStokes.lean#L25
+  gghLinearized
+    Spine/M07/RegularRepresentation.lean  (line 29)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L29
+  GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS
+    Spine/M07/RegularRepresentation.lean  (line 866)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L866
+
+Remaining native work
+Identify J with the derivative of the actual solution chart and its image with the stated tangent
+fibre. The finite-cut inverse anchor requires physical causal cuts at u.
+
+Native mathematical acceptance
+||h||≤||trace||||J_a h||; J_a(H_c) closed and closure_X J_a(S)=J_a(H_c).
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_12/M6.2/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M6.2

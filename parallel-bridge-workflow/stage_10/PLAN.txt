@@ -1,24 +1,17 @@
-STAGE 10   |   2 bridge jobs
+STAGE 10   |   1 bridge job
 
 Work order
-The radial equivalence uses injectivity and the first obstruction. The expectation identity
-differentiates the stage 9 generator. Neither result consumes the other.
+Give each job its listed upstream handoffs. Jobs in this stage can run in parallel.
 
 Jobs and required prior handoffs
-  DU02   GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE
-    Inputs: DU01 (stage 4), M2.3 (stage 9)
-  EH02   GGH_EHRENFEST_EXPECTATION_IDENTITY
-    Inputs: EH01 (stage 9)
+  M2.1   GGH_SMOOTH_QUOTIENT_READOUT
+    Inputs: M1.2 (stage 9), M3.1 (stage 7)
 
 Using earlier work
-Use the named earlier job handoffs for the native interfaces they actually establish. If an input
-still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
-preparation and does not upgrade evidence.
+Carry forward the hypotheses, domain and status recorded by each predecessor.
 
 Prepare the stage packets from the repository root
   python parallel-bridge-workflow/run.py --stage 10 --jobs 16
 
 Stage handoff
-Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_10/<ID>/. Return each
-mathematical result, remaining obligation and evidence scope separately.
-
+Each worker records its result in parallel-bridge-workflow/workspace/stage_10/<ID>/notes.md.

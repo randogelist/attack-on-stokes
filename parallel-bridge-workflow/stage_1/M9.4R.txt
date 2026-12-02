@@ -1,0 +1,51 @@
+M9.4R   |   FDSN_WHOLE_SPACE_THREE_DIMENSIONAL_SEED_ADAPTER
+Stage 1   |   Required
+
+Mathematical target
+For each ν>0, a native FDSNR3.Seed at terminal time one for the pinned zero-datum ℝ³ fields, with
+the original exclusion of a global smooth competitor whose kinetic energy is uniformly bounded in
+time.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Use the accepted theorem_1_1_with_dissipation at upstream f9e8bc5. Its CandidateProperties, energy
+inequality, integrated dissipation and exclusion of GlobalFiniteEnergySolution concern the same
+fields and force. Match Methboke’s FDSNR3.Seed at fb78468.
+
+B-Tier argument to reproduce and check
+Transfer the pressure-form PDE and trace, explicit preterminal spatial compact support, and
+smoothness on compact spacetime slabs. These bounds give local Schwartz estimates for the velocity
+on each such slab, including within-domain jets at time zero. Compact smooth positive-time forcing
+gives its native support and all weighted derivative bounds. Convert the source kinetic-energy and
+dissipation estimates and compact-core speed witnesses to the native integral and cofinal
+predicates, retaining the original class of competitors.
+
+Source declaration anchors
+  theorem_1_1_with_dissipation
+    LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean  (line 66)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean#L66
+  GlobalFiniteEnergySolution
+    LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/ProblemStatement.lean  (line 125)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/ProblemStatement.lean#L125
+  Seed
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Contracts.lean  (line 101)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Contracts.lean#L101
+  CompactLocalBlowup
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Contracts.lean  (line 96)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Contracts.lean#L96
+
+Remaining native work
+The source seed does not verify its consumer adapter, a cylinder competitor theorem or a
+finite-energy extension to pure ℝⁿ. Establish the typed jet, measure, derivative and
+competitor-class identifications, then verify the exact receiving declaration on a compatible
+authorized foundation. Upstream and consumer toolchain pins differ.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/M9.4R/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M9.4R

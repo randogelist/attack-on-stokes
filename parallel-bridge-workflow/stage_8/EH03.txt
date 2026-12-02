@@ -1,0 +1,54 @@
+EH03   |   GGH_ARITHMETIC_ESCAPE_EQUIVALENCE
+Stage 8   |   Required
+
+Assignment
+Relate the normalized observable to native graph-energy escape using the trace lower bound. State the
+extra data needed for an arithmetic interpretation.
+
+Earlier bridge inputs
+M4.1 (stage 4), M4.3 (stage 6), M6.7 (stage 7)
+
+Hypotheses for this derivation
+Use actual finite-energy unforced graph hits in dimension n≥2, s=n/2−1, the inhomogeneous Stokes norm
+and physical λ=4π²|ξ|². Along the admitted data approaching a nonzero endpoint a*, assume strong L²
+convergence and the ordinary energy inequality from the initial trace.
+
+B-Tier argument to reproduce and check
+In initial/forcing coordinates W=(1+λ)^(−(n−1)) changes the squared Sobolev weights to (1+λ)^(−n/2)
+and (1+λ)^(−(n+2)/2). The forcing weight is integrable (summable on the torus). Fourier Cauchy–Schwarz
+bounds |B̂(u,u)| by C‖u‖₂‖∇u‖₂. Integrating with the energy inequality bounds E_W=⟨u,Wu⟩ by
+‖a‖₂²+C‖a‖₂⁴/ν². The weighted initial norm is continuous on L² and positive at a*, so E_W≥c>0 near a*.
+Thus c/‖u‖²≤q_W≤C′/‖u‖², and q_W→0 exactly when the graph norm tends to infinity.
+
+Source declaration anchors
+  CRITICAL_SMOOTH_NSE_ENERGY_IDENTITY
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean  (line 216)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean#L216
+  ENERGY_PHYSICAL_STRONG_INITIAL_TRACE
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyPhysicalTrace.lean  (line 38)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyPhysicalTrace.lean#L38
+
+Remaining native work
+Match the newly imported periodic positive-time energy law and its trace hypotheses to each graph
+witness. Formalize the Leray/Fourier convolution estimate and real multiplier across the stated torus
+and Euclidean domains. The constants here are local near a nonzero endpoint.
+
+Scope boundary
+This is shared terminal-branch support. M7 and M8 are alternative outcomes of the same exact-data
+coverage problem. An implication conditional on an endpoint or a majorant supplies neither an actual
+missing datum nor universal coverage.
+
+Native mathematical acceptance
+Positive bounded numerator E_W=⟨u,Wu⟩≤C and E_W≥c>0 near a_*; q_W=E_W/||u||² is comparable to ||u||⁻².
+Derive upper bound from native Fourier convolution and energy, not an arithmetic analogy.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_8/EH03/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge EH03

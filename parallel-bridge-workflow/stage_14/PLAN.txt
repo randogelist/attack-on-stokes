@@ -1,0 +1,17 @@
+STAGE 14   |   1 bridge job
+
+Work order
+Give each job its listed upstream handoffs. Jobs in this stage can run in parallel.
+
+Jobs and required prior handoffs
+  EH04   GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION
+    Inputs: EH02 (stage 13), EH03 (stage 8)
+
+Using earlier work
+Carry forward the hypotheses, domain and status recorded by each predecessor.
+
+Prepare the stage packets from the repository root
+  python parallel-bridge-workflow/run.py --stage 14 --jobs 16
+
+Stage handoff
+Each worker records its result in parallel-bridge-workflow/workspace/stage_14/<ID>/notes.md.

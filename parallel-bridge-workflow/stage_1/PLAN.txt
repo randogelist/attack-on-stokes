@@ -1,33 +1,41 @@
-STAGE 1   |   6 bridge jobs
+STAGE 1   |   13 bridge jobs
 
 Work order
-The six jobs have no registered bridge prerequisites. Stokes geometry, the smooth Lie algebra,
-abstract radial topology, residual algebra, external seed typing and the optional FK model admit
-independent preparation.
+Each job can start from its listed sources independently.
 
 Jobs and required prior handoffs
-  M4.1   GGH_NATIVE_STOKES_HILBERT
-    Inputs: Independent entrypoint
   M5.1   GGH_SMOOTH_SOLENOIDAL_FRECHET_LIE
     Inputs: Independent entrypoint
   M6.4   GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE
     Inputs: Independent entrypoint
   M9.1   FDSN_FORCED_GRAPH_IDENTITY
     Inputs: Independent entrypoint
-  M9.4   FDSN_PINNED_R3_T3_SINGULAR_SEEDS
-    Inputs: Independent entrypoint
   M11.1   PC_FINITE_FK_UNIT_ROOT   [optional]
+    Inputs: Independent entrypoint
+  WR05C-L1   Weighted real solenoidal Fourier spaces
+    Inputs: Independent entrypoint
+  CH01-DATA   Import the periodic three-dimensional critical solution
+    Inputs: Independent entrypoint
+  M9.4T   FDSN_PERIODIC_THREE_DIMENSIONAL_SEED_ADAPTER
+    Inputs: Independent entrypoint
+  M9.4R   FDSN_WHOLE_SPACE_THREE_DIMENSIONAL_SEED_ADAPTER
+    Inputs: Independent entrypoint
+  FDSN-PRODUCT   FDSN_COMPACT_TRANSVERSE_PRODUCT_OPERATORS_AND_ENERGY
+    Inputs: Independent entrypoint
+  D1-TRANSFER   NSE_AB_DIMENSIONAL_EXTENSION   [optional]
+    Inputs: Independent entrypoint
+  D2-TORUS   ARITHMETICAL_CINF_SIGMA_DIMENSIONAL_PERIODIC   [optional]
+    Inputs: Independent entrypoint
+  D3-QFB   QFB_DIMENSIONAL_EXTENSION   [optional]
+    Inputs: Independent entrypoint
+  D4-WIENER   PERIODIC_ALL_DIMENSIONAL_WIENER_REGULARITY_INPUT   [optional]
     Inputs: Independent entrypoint
 
 Using earlier work
-Use the named earlier job handoffs for the native interfaces they actually establish. If an input
-still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
-preparation and does not upgrade evidence.
+Carry forward the hypotheses, domain and status recorded by each predecessor.
 
 Prepare the stage packets from the repository root
   python parallel-bridge-workflow/run.py --stage 1 --jobs 16
 
 Stage handoff
-Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_1/<ID>/. Return each
-mathematical result, remaining obligation and evidence scope separately.
-
+Each worker records its result in parallel-bridge-workflow/workspace/stage_1/<ID>/notes.md.

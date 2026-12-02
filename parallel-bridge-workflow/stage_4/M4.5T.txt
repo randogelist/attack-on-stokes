@@ -1,0 +1,38 @@
+M4.5T   |   Periodic smooth data and trajectory density
+Stage 4   |   Required
+
+Mathematical target
+Prove density of smooth solenoidal data and smooth Stokes reference paths in the periodic graph,
+with exact trace compatibility for smooth prescribed data.
+
+Earlier bridge inputs
+M4.1T (stage 3)
+
+Hypotheses for this derivation
+Fix the periodic Stokes graph and both its data and forcing coordinates. Record the homogeneous
+critical metric on the mean-zero torus for CH01, preserving its original data radius.
+
+B-Tier argument to reproduce and check
+Truncate on symmetric lattice bands. Use physical Fourier synthesis and time smoothing of the finite
+forcing coordinates. Apply the Stokes inverse to the approximating coordinate pairs and use its
+isometry.
+
+Source declaration anchors
+  field_coeff
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean  (line 46)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean#L46
+  GGHSmoothReferenceDense
+    Spine/M07/RegularRepresentation.lean  (line 364)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L364
+
+Remaining native work
+Establish physical regularity through both time endpoints and graph convergence. Keeping the initial
+coordinate fixed gives the prescribed smooth trace.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_4/M4.5T/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M4.5T

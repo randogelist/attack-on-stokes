@@ -411,7 +411,8 @@ The native construction order differs from the public presentation: M4 → M3 �
 | [endpoints/GGH_CHARACTERISATION.json](endpoints/GGH_CHARACTERISATION.json) | CH01: small critical exact-readout inclusion |
 | [B-Tier bridge derivations](endpoints/BRIDGE_IMPORT_DERIVATIONS.md) | Pinned declarations, conditional arguments and remaining native obligations for all 48 construction targets |
 | [CI on WSL-Leaner](ci/README.md) | Project runner target on E:, private Actions pool, cache reuse and project integration status |
-| [Parallel bridge workflow](parallel-bridge-workflow/README.md) | Python runner and 12 stages of independent job briefs for the 48 bridges |
+| [Dimensional bridge graph](endpoints/DIMENSIONAL_BRIDGE_GRAPH.md) | Subbridges, source theorem evidence and domain-specific prerequisites beneath the 48 theorem contracts |
+| [Parallel bridge workflow](parallel-bridge-workflow/README.md) | Python runner for 69 assignments in 15 stages |
 | [endpoints/CONSTRUCTIVE_ENTRYPOINTS.json](endpoints/CONSTRUCTIVE_ENTRYPOINTS.json) | Constructive inputs, dimensional adapters and CE01–CE08 |
 | [GGH.lean](GGH.lean) · [GGH_ENDPOINT.txt](GGH_ENDPOINT.txt) | Frozen native root and conditional Candidate 1 |
 | [Spine/](Spine/) | Lean implementation and supporting conditional proofs |

@@ -1,46 +1,82 @@
 {
   "source_register": "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
-  "source_snapshot": "000e526e8161fc1d29127b5dddf715ad8ab3bb72",
+  "subbridge_register": "endpoints/DIMENSIONAL_BRIDGE_GRAPH.json",
+  "source_snapshot": "3ae4999d4d8ed28578532b64fe35872c38a90812",
   "evidence_scope": "LOCAL_STATIC_PREPARATION",
   "stages": [
     {
       "stage": 1,
       "jobs": [
-        "M4.1",
         "M5.1",
         "M6.4",
         "M9.1",
-        "M9.4",
-        "M11.1"
+        "M11.1",
+        "WR05C-L1",
+        "CH01-DATA",
+        "M9.4T",
+        "M9.4R",
+        "FDSN-PRODUCT",
+        "D1-TRANSFER",
+        "D2-TORUS",
+        "D3-QFB",
+        "D4-WIENER"
       ]
     },
     {
       "stage": 2,
       "jobs": [
-        "M4.2",
-        "M4.5",
         "M6.5",
         "M9.2",
         "M9.3",
+        "M9.4",
         "M9.5",
         "M9.6",
-        "M9.7",
         "M9.8",
-        "M11.2"
+        "M11.2",
+        "WR05C-L5-TRACE",
+        "WR05C-L2T",
+        "WR05C-L2R",
+        "D2-EUCLID"
       ]
     },
     {
       "stage": 3,
       "jobs": [
-        "M4.3",
-        "M6.1",
         "M6.6",
-        "M10.1",
-        "CH01"
+        "M9.7",
+        "M4.1T",
+        "M4.1R"
       ]
     },
     {
       "stage": 4,
+      "jobs": [
+        "M4.1",
+        "M4.2T",
+        "M4.5T",
+        "M4.2R",
+        "M4.5R"
+      ]
+    },
+    {
+      "stage": 5,
+      "jobs": [
+        "M4.2",
+        "M4.5",
+        "CH01",
+        "D4-WIENER-READOUT"
+      ]
+    },
+    {
+      "stage": 6,
+      "jobs": [
+        "M4.3",
+        "M6.1",
+        "M10.1"
+      ]
+    },
+    {
+      "stage": 7,
       "jobs": [
         "M4.4",
         "M3.1",
@@ -52,17 +88,18 @@
       ]
     },
     {
-      "stage": 5,
+      "stage": 8,
       "jobs": [
         "M3.2",
         "M1.1",
         "M6.3",
         "EH03",
-        "M10.4"
+        "M10.4",
+        "D4-CRITICAL"
       ]
     },
     {
-      "stage": 6,
+      "stage": 9,
       "jobs": [
         "M1.2",
         "DU03",
@@ -71,20 +108,20 @@
       ]
     },
     {
-      "stage": 7,
+      "stage": 10,
       "jobs": [
         "M2.1"
       ]
     },
     {
-      "stage": 8,
+      "stage": 11,
       "jobs": [
         "M2.2",
         "M5.2"
       ]
     },
     {
-      "stage": 9,
+      "stage": 12,
       "jobs": [
         "M2.3",
         "M5.3",
@@ -93,20 +130,20 @@
       ]
     },
     {
-      "stage": 10,
+      "stage": 13,
       "jobs": [
         "DU02",
         "EH02"
       ]
     },
     {
-      "stage": 11,
+      "stage": 14,
       "jobs": [
         "EH04"
       ]
     },
     {
-      "stage": 12,
+      "stage": 15,
       "jobs": [
         "EH05"
       ]

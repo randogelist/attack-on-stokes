@@ -6,7 +6,11 @@ Suspend an admissible three-torus seed across compact transverse directions and 
 competitor exclusion survives the lift.
 
 Earlier bridge inputs
-M9.4 (stage 1), M9.1 (stage 1)
+M9.1 (stage 1), M9.4T (stage 1), FDSN-PRODUCT (stage 1)
+
+Dimensional handoff
+Use the periodic seed and compact transverse product calculation. Establish preterminal uniqueness
+for competitors on the higher torus.
 
 Hypotheses for this derivation
 Take a matched periodic 3D seed and n≥3. Give the transverse unit torus its Haar volume V and the

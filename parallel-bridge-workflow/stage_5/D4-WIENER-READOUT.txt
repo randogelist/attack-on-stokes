@@ -1,0 +1,39 @@
+D4-WIENER-READOUT   |   GGH readout of the periodic Wiener solution
+Stage 5   |   Optional
+
+Mathematical target
+For each smooth admissible periodic datum with ν above its Fourier threshold, lift the imported
+ordinary global solution to a strict GGH representative with readout exactly a at every finite T.
+
+Earlier bridge inputs
+D4-WIENER (stage 1), M4.1T (stage 3), M4.2T (stage 4), M4.5T (stage 4)
+
+Hypotheses for this derivation
+Use the native unit Tⁿ theorem at the same datum, fixed viscosity, normalization and finite horizon.
+Assume the completed periodic graph, response and reference density in the chosen metric.
+
+B-Tier argument to reproduce and check
+Prove the sourced smooth solution lies in the periodic graph with its actual initial trace and
+signed projected equation. Approximate it by a smooth chart center and use the exact quadratic
+remainder and bounded inverse to obtain strict admission.
+
+Source declaration anchors
+  regular_above_fourier_threshold
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean  (line 38)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L38
+  GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY
+    Spine/M07/RegularRepresentation.lean  (line 372)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L372
+
+Remaining native work
+Realize these graph identities and the admission inequality for this source path. The sufficiency
+criterion depends on a strong Fourier moment, and gives a different class from critical Sobolev
+smallness.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_5/D4-WIENER-READOUT/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge D4-WIENER-READOUT

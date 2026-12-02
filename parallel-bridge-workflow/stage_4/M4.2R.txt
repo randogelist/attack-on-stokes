@@ -1,0 +1,41 @@
+M4.2R   |   Euclidean critical Duhamel response
+Stage 4   |   Required
+
+Mathematical target
+Prove the full signed Duhamel response in the Euclidean graph, including both inverse laws and a
+uniform bound for inverse response on bounded graph balls.
+
+Earlier bridge inputs
+M4.1R (stage 3)
+
+Hypotheses for this derivation
+Fix n≥2, s=n/2−1, ν,T>0 in the indicated domain. Retain the inhomogeneous low block and Lebesgue
+shell bounds.
+
+B-Tier argument to reproduce and check
+Prove the domain-specific spatial product estimate at order (n−1)/2. Interpolate the actual graph
+trajectory in time, form the retarded symmetric product, then establish causal diagonal smallness on
+orthogonal time cells and apply the finite-cell inverse theorem.
+
+Source declaration anchors
+  GGHOrthogonalCausalCuts
+    Spine/M07/RegularRepresentation.lean  (line 672)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L672
+  GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS
+    Spine/M07/RegularRepresentation.lean  (line 625)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L625
+  norm_fourier_eq
+    Mathlib/Analysis/Fourier/LpSpace.lean  (line 89)
+    https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/LpSpace.lean#L89
+
+Remaining native work
+Prove the product and retarded local estimates in this precise metric and calibrate the forcing
+cuts. The abstract finite-cell source takes these estimates as hypotheses.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_4/M4.2R/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M4.2R

@@ -1,0 +1,36 @@
+M4.1T   |   Periodic Stokes graph and its inverse
+Stage 3   |   Required
+
+Mathematical target
+Prove the M4.1 onto isometry in each mean-zero periodic dimension. Include the homogeneous critical
+metric and the inhomogeneous metric as separately specified graph norms.
+
+Earlier bridge inputs
+WR05C-L2T (stage 2), WR05C-L5-TRACE (stage 2)
+
+Hypotheses for this derivation
+Use the common trace, the finite periodic construction and the Hilbert sum with forcing weight ν⁻¹.
+
+B-Tier argument to reproduce and check
+Apply the unshifted energy identity to differences. Pass the cutoff to the limit in C H^s, L²
+H^(s+1) and the weak derivative. Recover Duhamel, uniqueness and the exact coordinates.
+
+Source declaration anchors
+  gghFiniteStokes_homogeneous_balance
+    Spine/M04/PeriodicStokesCutoff.lean  (line 38)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M04/PeriodicStokesCutoff.lean#L38
+  GGH_STOKES_FORCED_MODE_CONSTRUCTION
+    Spine/M06/ScalarDecay.lean  (line 295)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M06/ScalarDecay.lean#L295
+
+Remaining native work
+Realize the physical limit. In the 3D homogeneous instance identify the norm used by SmallH12,
+including the zero mode. A norm equivalence alone cannot identify its constant or a metric adjoint.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_3/M4.1T/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M4.1T

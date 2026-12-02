@@ -1,0 +1,55 @@
+M10.6   |   FORCED_CLOSED_CRITICAL_ADMISSION_BUDGET
+Stage 7   |   Required
+
+Assignment
+Construct the closed forced admission budget including its equality case and justify the actual
+modified-flow continuation.
+
+Earlier bridge inputs
+M4.1 (stage 4), M4.2 (stage 5), M10.1 (stage 6)
+
+Hypotheses for this derivation
+An actual forced Stokes reference U and modified correction w exist on [0,T]. Use cutoff θ=1 on
+[0,r²], r>0, κ=ν−K supₓ√x θ(x)>0 for x≥0, the native trilinear bounds and integrable budget terms.
+
+B-Tier argument to reproduce and check
+Testing the modified equation yields y′+κ‖w‖²_V≤β_U y+2‖B(U,U)‖²_V′/κ for y=‖w‖²_H and
+β_U=2K²‖U‖²_V/κ. Set Θ(t)=∫ₜᵀβ_U, D(t)=e^Θy+(2/κ)∫ₜᵀ e^Θ‖B(U,U)‖²_V′. Differentiation cancels both
+positive terms, so D(t)+κ∫₀ᵗe^Θ‖w‖²_V≤D(0). If D(0)≤r² then y≤D(t)≤r², even at equality. Thus θ=1 and
+the residual (1−θ)B(w,w) vanishes.
+
+Source declaration anchors
+  heatBudget_unit_iff
+    Spine/M02/HeatBudgetAdmission.lean  (line 16)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M02/HeatBudgetAdmission.lean#L16
+  heatBudget_forwardInvariant
+    Spine/M02/HeatBudgetAdmission.lean  (line 27)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M02/HeatBudgetAdmission.lean#L27
+  heatBudget_error_inside
+    Spine/M02/HeatBudgetAdmission.lean  (line 53)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M02/HeatBudgetAdmission.lean#L53
+
+Remaining native work
+The imported scalar budget theorems consume the integrated dissipation inequality. Prove it for the
+actual forced reference and justify existence and continuation of the modified trajectory on every
+horizon claimed.
+
+Scope boundary
+The equality case concerns the closed forced cutoff budget. The terminal mass-one test in M10.4 is a
+different observable.
+
+Native mathematical acceptance
+D'≤−κe^Θ||w||²_V and closed budget D(0)≤r² gives forward invariance, θ=1 and exact forced readout
+through the constructed horizon. All-time requires corresponding modified-flow existence/continuation
+and integrability.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_7/M10.6/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M10.6

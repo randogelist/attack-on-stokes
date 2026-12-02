@@ -1,0 +1,843 @@
+{
+  "schema": "dimension-first-bridge-graph-v1",
+  "source_snapshot": "3ae4999d4d8ed28578532b64fe35872c38a90812",
+  "canonical_register": "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
+  "jobs": [
+    {
+      "id": "WR05C-L1",
+      "name": "Weighted real solenoidal Fourier spaces",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "Construct the real Hilbert scale in Fourier coordinates for physical multiplier λ=4π²|ξ|², with bounded real and transverse constraints and compatible cutoffs.",
+      "hypotheses": "Use a symmetric frequency measure and even scalar weight m=δ+λ bounded below on retained frequencies. Count nonzero lattice modes on the unit torus and use Lebesgue measure on Euclidean space.",
+      "derivation": "Transport the norm by multiplication by m^(s/2). Conjugate reflection and the transverse projections commute with the weight and cutoffs. The periodic 3D coefficient isometry and the general Euclidean Plancherel theorem supply separate source inputs.",
+      "remaining": "Construct the common weighted-space lemma. Identify each physical domain in its own Stokes branch, including distributional divergence and the calibration to its Fourier convention.",
+      "prerequisites": [],
+      "anchors": [
+        {
+          "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean",
+          "line": 194,
+          "declaration": "criticalSobolevRepr",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean#L194"
+        },
+        {
+          "path": "Mathlib/Analysis/Fourier/LpSpace.lean",
+          "line": 89,
+          "declaration": "norm_fourier_eq",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/LpSpace.lean#L89"
+        }
+      ]
+    },
+    {
+      "id": "WR05C-L5-TRACE",
+      "name": "Strong trace for the native Hilbert triple",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "Every trajectory with u in L²H^(s+1) and weak u′ in L²H^(s−1) has a unique C([0,T];H^s) representative, for either concrete realization of the scale.",
+      "hypotheses": "Use the common spectral triple with m≥1 and ν,T>0. The input trajectory and derivative are given without a PDE solution.",
+      "derivation": "On differences of bounded cutoffs differentiate the H^s norm, average the base time and use Cauchy–Schwarz. The spectral-tail bound makes the sequence uniformly Cauchy in time.",
+      "remaining": "Prove the estimate for arbitrary trajectories and identify the limit almost everywhere. Stokes surjectivity is proved downstream.",
+      "prerequisites": [
+        "WR05C-L1"
+      ],
+      "anchors": [
+        {
+          "path": "Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean",
+          "line": 69,
+          "declaration": "integral_comp_comm",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean#L69"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+          "line": 57,
+          "declaration": "tendsto_integral_of_dominated_convergence",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/DominatedConvergence.lean#L57"
+        }
+      ]
+    },
+    {
+      "id": "WR05C-L2T",
+      "name": "Periodic Stokes on finite Fourier cutoffs",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "For n≥2 solve the real solenoidal Stokes system on each symmetric mean-zero unit-torus cutoff. Obtain the exact finite square identity and a cutoff-independent estimate.",
+      "hypotheses": "Use the unit-period physical eigenvalue, n velocity components, conjugate mode pairs, transverse initial data and forcing. Distinguish the continuous-time forcing core from L² forcing.",
+      "derivation": "Use the finite periodic candidate and integrate each scalar equation. Conjugate reflection and transversal projection commute with its integrating factor. Reconstruct the physical finite sum and pass to square-integrable forcing by density.",
+      "remaining": "Elaborate the finite candidate and verify conjugacy, transversality, physical normalization and the two Sobolev weights. The full graph also requires completion.",
+      "prerequisites": [
+        "WR05C-L1"
+      ],
+      "anchors": [
+        {
+          "path": "Spine/M04/PeriodicStokesCutoff.lean",
+          "line": 78,
+          "declaration": "GGH_PERIODIC_STOKES_CUTOFF_ASSEMBLY",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M04/PeriodicStokesCutoff.lean#L78"
+        },
+        {
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean",
+          "line": 46,
+          "declaration": "field_coeff",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean#L46"
+        }
+      ]
+    },
+    {
+      "id": "WR05C-L2R",
+      "name": "Euclidean Stokes on bounded frequency bands",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "For n≥2 solve the bounded-band Euclidean Stokes problem and establish the unshifted energy identity for the inhomogeneous scale with estimates independent of the band.",
+      "hypotheses": "Use Lebesgue frequencies and m=1+4π²|ξ|², real solenoidal data and L²-time forcing. Each retained band is an infinite-dimensional Hilbert space.",
+      "derivation": "Use the bounded Stokes multiplier on the band to form the Bochner integrating-factor primitive. Expand the forcing square and control the low-order component by the time primitive; the trace budget has factor 1+νT.",
+      "remaining": "Identify the weak time derivative for L² forcing. Show all operations preserve the closed physical constraints and establish uniform bounds at frequencies tending to zero.",
+      "prerequisites": [
+        "WR05C-L1"
+      ],
+      "anchors": [
+        {
+          "path": "Mathlib/Analysis/Fourier/LpSpace.lean",
+          "line": 89,
+          "declaration": "norm_fourier_eq",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/LpSpace.lean#L89"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean",
+          "line": 656,
+          "declaration": "_root_.Continuous.integral_hasStrictDerivAt",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean#L656"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean",
+          "line": 69,
+          "declaration": "integral_comp_comm",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean#L69"
+        }
+      ]
+    },
+    {
+      "id": "M4.1T",
+      "name": "Periodic Stokes graph and its inverse",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "Prove the M4.1 onto isometry in each mean-zero periodic dimension. Include the homogeneous critical metric and the inhomogeneous metric as separately specified graph norms.",
+      "hypotheses": "Use the common trace, the finite periodic construction and the Hilbert sum with forcing weight ν⁻¹.",
+      "derivation": "Apply the unshifted energy identity to differences. Pass the cutoff to the limit in C H^s, L² H^(s+1) and the weak derivative. Recover Duhamel, uniqueness and the exact coordinates.",
+      "remaining": "Realize the physical limit. In the 3D homogeneous instance identify the norm used by SmallH12, including the zero mode. A norm equivalence alone cannot identify its constant or a metric adjoint.",
+      "prerequisites": [
+        "WR05C-L2T",
+        "WR05C-L5-TRACE"
+      ],
+      "anchors": [
+        {
+          "path": "Spine/M04/PeriodicStokesCutoff.lean",
+          "line": 38,
+          "declaration": "gghFiniteStokes_homogeneous_balance",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M04/PeriodicStokesCutoff.lean#L38"
+        },
+        {
+          "path": "Spine/M06/ScalarDecay.lean",
+          "line": 295,
+          "declaration": "GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M06/ScalarDecay.lean#L295"
+        }
+      ]
+    },
+    {
+      "id": "M4.1R",
+      "name": "Euclidean Stokes graph and its inverse",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "Prove M4.1 in the inhomogeneous physical Sobolev scale on each ℝⁿ for n≥2. The trace and forcing determine one actual solenoidal solution.",
+      "hypotheses": "Use Euclidean band solutions, their uniform estimates and the independent trace theorem.",
+      "derivation": "Take limits of differences in the three native norms. Test in time for the weak derivative and pass A as a bounded map across two Sobolev orders. Uniqueness follows by projecting back to every band.",
+      "remaining": "Verify native Bochner completion, onto isometry and the physical operator. Near-zero frequency uses positive-measure annuli; a torus spectral gap is unavailable.",
+      "prerequisites": [
+        "WR05C-L2R",
+        "WR05C-L5-TRACE"
+      ],
+      "anchors": [
+        {
+          "path": "Mathlib/Analysis/Fourier/LpSpace.lean",
+          "line": 89,
+          "declaration": "norm_fourier_eq",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/LpSpace.lean#L89"
+        },
+        {
+          "path": "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+          "line": 57,
+          "declaration": "tendsto_integral_of_dominated_convergence",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Integral/DominatedConvergence.lean#L57"
+        }
+      ]
+    },
+    {
+      "id": "M4.2T",
+      "name": "Periodic critical Duhamel response",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "Prove the full signed Duhamel response in the periodic graph, including both inverse laws and a uniform bound for inverse response on bounded graph balls.",
+      "hypotheses": "Fix n≥2, s=n/2−1, ν,T>0 in the indicated domain. Record the homogeneous critical metric on the mean-zero torus for CH01, preserving its original data radius.",
+      "derivation": "Prove the domain-specific spatial product estimate at order (n−1)/2. Interpolate the actual graph trajectory in time, form the retarded symmetric product, then establish causal diagonal smallness on orthogonal time cells and apply the finite-cell inverse theorem.",
+      "remaining": "Prove the product and retarded local estimates in this precise metric and calibrate the forcing cuts. The abstract finite-cell source takes these estimates as hypotheses.",
+      "prerequisites": [
+        "M4.1T"
+      ],
+      "anchors": [
+        {
+          "path": "Spine/M07/RegularRepresentation.lean",
+          "line": 672,
+          "declaration": "GGHOrthogonalCausalCuts",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L672"
+        },
+        {
+          "path": "Spine/M07/RegularRepresentation.lean",
+          "line": 625,
+          "declaration": "GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L625"
+        },
+        {
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean",
+          "line": 46,
+          "declaration": "field_coeff",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean#L46"
+        }
+      ]
+    },
+    {
+      "id": "M4.5T",
+      "name": "Periodic smooth data and trajectory density",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "Prove density of smooth solenoidal data and smooth Stokes reference paths in the periodic graph, with exact trace compatibility for smooth prescribed data.",
+      "hypotheses": "Fix the periodic Stokes graph and both its data and forcing coordinates. Record the homogeneous critical metric on the mean-zero torus for CH01, preserving its original data radius.",
+      "derivation": "Truncate on symmetric lattice bands. Use physical Fourier synthesis and time smoothing of the finite forcing coordinates. Apply the Stokes inverse to the approximating coordinate pairs and use its isometry.",
+      "remaining": "Establish physical regularity through both time endpoints and graph convergence. Keeping the initial coordinate fixed gives the prescribed smooth trace.",
+      "prerequisites": [
+        "M4.1T"
+      ],
+      "anchors": [
+        {
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean",
+          "line": 46,
+          "declaration": "field_coeff",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean#L46"
+        },
+        {
+          "path": "Spine/M07/RegularRepresentation.lean",
+          "line": 364,
+          "declaration": "GGHSmoothReferenceDense",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L364"
+        }
+      ]
+    },
+    {
+      "id": "M4.2R",
+      "name": "Euclidean critical Duhamel response",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "Prove the full signed Duhamel response in the Euclidean graph, including both inverse laws and a uniform bound for inverse response on bounded graph balls.",
+      "hypotheses": "Fix n≥2, s=n/2−1, ν,T>0 in the indicated domain. Retain the inhomogeneous low block and Lebesgue shell bounds.",
+      "derivation": "Prove the domain-specific spatial product estimate at order (n−1)/2. Interpolate the actual graph trajectory in time, form the retarded symmetric product, then establish causal diagonal smallness on orthogonal time cells and apply the finite-cell inverse theorem.",
+      "remaining": "Prove the product and retarded local estimates in this precise metric and calibrate the forcing cuts. The abstract finite-cell source takes these estimates as hypotheses.",
+      "prerequisites": [
+        "M4.1R"
+      ],
+      "anchors": [
+        {
+          "path": "Spine/M07/RegularRepresentation.lean",
+          "line": 672,
+          "declaration": "GGHOrthogonalCausalCuts",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L672"
+        },
+        {
+          "path": "Spine/M07/RegularRepresentation.lean",
+          "line": 625,
+          "declaration": "GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L625"
+        },
+        {
+          "path": "Mathlib/Analysis/Fourier/LpSpace.lean",
+          "line": 89,
+          "declaration": "norm_fourier_eq",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/LpSpace.lean#L89"
+        }
+      ]
+    },
+    {
+      "id": "M4.5R",
+      "name": "Euclidean smooth data and trajectory density",
+      "group": "dimensional_unforced",
+      "required": true,
+      "registered_output": "Prove density of smooth solenoidal data and smooth Stokes reference paths in the Euclidean graph, with exact trace compatibility for smooth prescribed data.",
+      "hypotheses": "Fix the Euclidean Stokes graph and both its data and forcing coordinates. Retain the inhomogeneous low block and Lebesgue shell bounds.",
+      "derivation": "Cut to Euclidean annuli away from zero. Smooth in frequency, apply the Leray projection there, restore real symmetry and smooth in time. Apply the Stokes inverse to the approximating coordinate pairs and use its isometry.",
+      "remaining": "Establish physical regularity through both time endpoints and graph convergence. Keeping the initial coordinate fixed gives the prescribed smooth trace.",
+      "prerequisites": [
+        "M4.1R"
+      ],
+      "anchors": [
+        {
+          "path": "Mathlib/Analysis/Fourier/LpSpace.lean",
+          "line": 89,
+          "declaration": "norm_fourier_eq",
+          "attachment": "pinned_mathlib",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Fourier/LpSpace.lean#L89"
+        },
+        {
+          "path": "Spine/M07/RegularRepresentation.lean",
+          "line": 364,
+          "declaration": "GGHSmoothReferenceDense",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L364"
+        }
+      ]
+    },
+    {
+      "id": "CH01-DATA",
+      "name": "Import the periodic three-dimensional critical solution",
+      "group": "periodic_small_data",
+      "required": true,
+      "registered_output": "Expose the single SmallH12 solution and the precise trace, derivative, dissipation and projected equation needed for the periodic GGH adapter.",
+      "hypotheses": "At ν>0 take a real mean-zero solenoidal T³ datum with C_NL‖a‖Ḣ^(1/2)<ν, in the source normalization.",
+      "derivation": "Unpack the cited theorem at the same initial datum. Restrict its one solution to any finite T and identify the energy terms required for the Stokes graph. Retain the source constant and all conditional fields.",
+      "remaining": "Verify the adapter against the source type. CH01 itself still needs the calibration to the periodic graph and a strict representative.",
+      "prerequisites": [],
+      "anchors": [
+        {
+          "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+          "line": 18,
+          "declaration": "NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean#L18"
+        }
+      ]
+    },
+    {
+      "id": "D4-WIENER-READOUT",
+      "name": "GGH readout of the periodic Wiener solution",
+      "group": "constructive_extension",
+      "required": false,
+      "registered_output": "For each smooth admissible periodic datum with ν above its Fourier threshold, lift the imported ordinary global solution to a strict GGH representative with readout exactly a at every finite T.",
+      "hypotheses": "Use the native unit Tⁿ theorem at the same datum, fixed viscosity, normalization and finite horizon. Assume the completed periodic graph, response and reference density in the chosen metric.",
+      "derivation": "Prove the sourced smooth solution lies in the periodic graph with its actual initial trace and signed projected equation. Approximate it by a smooth chart center and use the exact quadratic remainder and bounded inverse to obtain strict admission.",
+      "remaining": "Realize these graph identities and the admission inequality for this source path. The sufficiency criterion depends on a strong Fourier moment, and gives a different class from critical Sobolev smallness.",
+      "prerequisites": [
+        "D4-WIENER",
+        "M4.1T",
+        "M4.2T",
+        "M4.5T"
+      ],
+      "anchors": [
+        {
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean",
+          "line": 38,
+          "declaration": "regular_above_fourier_threshold",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L38"
+        },
+        {
+          "path": "Spine/M07/RegularRepresentation.lean",
+          "line": 372,
+          "declaration": "GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY",
+          "attachment": "repository",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L372"
+        }
+      ]
+    },
+    {
+      "id": "M9.4T",
+      "name": "FDSN_PERIODIC_THREE_DIMENSIONAL_SEED_ADAPTER",
+      "group": "forced",
+      "required": true,
+      "registered_output": "For each ν>0, a native unit-T³ FDSN.Seed at terminal time one for the same zero-datum velocity, pressure and admissible force furnished by the pinned construction, with its exclusion of global smooth periodic competitors.",
+      "hypotheses": "Use the accepted periodic_corollary at upstream f9e8bc5, including its compressed-candidate periodization when the support gap at time zero is needed. Match the receiving FDSN.Seed contract at fb78468. Both source declarations are specific to three physical dimensions.",
+      "derivation": "Translate periodic fields, spatial derivatives, divergence, fixed viscosity, pressure and initial time into the native preterminal equations. The compressed whole-space force has compact support strictly in t>0. Its spatial periodization preserves each zero time slice, yielding the positive time gap that the periodic corollary’s upper time bound alone does not provide. For each preterminal time use the smooth zero-data periodic energy law and the finite time-integral of the force norm to bound the cell kinetic energy and the integrated dissipation uniformly up to one. Periodicity puts terminal speed witnesses in the unit cell. Retain the source competitor exclusion for this same force.",
+      "remaining": "The upstream theorem is a source input. The consumer still needs the actual one-sided derivative/trace identifications, force-support transfer, native energy and dissipation integrals, cofinal witnesses and exact-type readback. The upstream 4.34.0-rc2 and consumer 4.33.0 sources do not constitute a verified common build.",
+      "prerequisites": [],
+      "anchors": [
+        {
+          "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+          "line": 155,
+          "declaration": "periodic_corollary",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L155",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+          "line": 92,
+          "declaration": "of_compact_candidate",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L92",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+          "line": 65,
+          "declaration": "CandidateProperties.no_global_solution",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L65",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean",
+          "line": 76,
+          "declaration": "Seed",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean#L76",
+          "attachment": "repository"
+        }
+      ]
+    },
+    {
+      "id": "M9.4R",
+      "name": "FDSN_WHOLE_SPACE_THREE_DIMENSIONAL_SEED_ADAPTER",
+      "group": "forced",
+      "required": true,
+      "registered_output": "For each ν>0, a native FDSNR3.Seed at terminal time one for the pinned zero-datum ℝ³ fields, with the original exclusion of a global smooth competitor whose kinetic energy is uniformly bounded in time.",
+      "hypotheses": "Use the accepted theorem_1_1_with_dissipation at upstream f9e8bc5. Its CandidateProperties, energy inequality, integrated dissipation and exclusion of GlobalFiniteEnergySolution concern the same fields and force. Match Methboke’s FDSNR3.Seed at fb78468.",
+      "derivation": "Transfer the pressure-form PDE and trace, explicit preterminal spatial compact support, and smoothness on compact spacetime slabs. These bounds give local Schwartz estimates for the velocity on each such slab, including within-domain jets at time zero. Compact smooth positive-time forcing gives its native support and all weighted derivative bounds. Convert the source kinetic-energy and dissipation estimates and compact-core speed witnesses to the native integral and cofinal predicates, retaining the original class of competitors.",
+      "remaining": "The source seed does not verify its consumer adapter, a cylinder competitor theorem or a finite-energy extension to pure ℝⁿ. Establish the typed jet, measure, derivative and competitor-class identifications, then verify the exact receiving declaration on a compatible authorized foundation. Upstream and consumer toolchain pins differ.",
+      "prerequisites": [],
+      "anchors": [
+        {
+          "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+          "line": 66,
+          "declaration": "theorem_1_1_with_dissipation",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean#L66",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/ProblemStatement.lean",
+          "line": 125,
+          "declaration": "GlobalFiniteEnergySolution",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/ProblemStatement.lean#L125",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Contracts.lean",
+          "line": 101,
+          "declaration": "Seed",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Contracts.lean#L101",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Contracts.lean",
+          "line": 96,
+          "declaration": "CompactLocalBlowup",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Contracts.lean#L96",
+          "attachment": "repository"
+        }
+      ]
+    },
+    {
+      "id": "FDSN-PRODUCT",
+      "name": "FDSN_COMPACT_TRANSVERSE_PRODUCT_OPERATORS_AND_ENERGY",
+      "group": "forced",
+      "required": true,
+      "registered_output": "A product-domain lemma for D×Tᵐ, with D the unit T³ or ℝ³, m≥0 and transverse Haar mass 0<V<∞. Pullback and zero extension of velocity components commute with the pressure-form residual, divergence and trace, and multiply total kinetic energy and integrated dissipation by V.",
+      "hypotheses": "Use a smooth pressure-form base solution with its own integrability, physical operators and viscosity, product metric and product measure. Lift U(t,x,y)=(u(t,x),0), P(t,x,y)=p(t,x), F(t,x,y)=(f(t,x),0). No singular seed, family theorem or dimension-dependent uniqueness is needed.",
+      "derivation": "In base directions the derivatives are the pullbacks of the base derivatives. In transverse directions the new derivatives and velocity components vanish. Therefore the horizontal momentum residual is the lifted base residual and its vertical components vanish. Zero initial data, smooth force, time support and any fixed-point cofinal speed witness pull back. The two nonnegative squared integrands are functions of (t,x) alone. Tonelli and Haar mass V give the asserted factors, also when m=0. When m>0 the analogous nonzero constant lift to a transverse ℝᵐ has infinite total energy.",
+      "remaining": "Construct the actual product charts, derivatives, operator and measure identifications for each domain. The anchors supply native three-dimensional definitions and a finite-dimensional unit-cube probability model. Competitor exclusion still requires the separate target-class uniqueness proof in M9.5 or M9.6. Force/support requirements for product domains must use the product geometry.",
+      "prerequisites": [],
+      "anchors": [
+        {
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean",
+          "line": 60,
+          "declaration": "divergence",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean#L60",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean",
+          "line": 68,
+          "declaration": "laplacian",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean#L68",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean",
+          "line": 72,
+          "declaration": "convection",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean#L72",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean",
+          "line": 65,
+          "declaration": "unitProductMeasure_probability",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean#L65",
+          "attachment": "repository"
+        },
+        {
+          "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean",
+          "line": 85,
+          "declaration": "integral_unitCube_productMeasure",
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean#L85",
+          "attachment": "repository"
+        }
+      ]
+    },
+    {
+      "id": "D1-TRANSFER",
+      "name": "NSE_AB_DIMENSIONAL_EXTENSION",
+      "group": "constructive_dimensional",
+      "required": false,
+      "registered_output": "For each stated dimension and fixed positive viscosity, relate the universal whole-space and periodic propositions to the two corresponding Fourier tests. Accept physical transfer only after both domain-to-domain implications are independently supplied. An equivalence of the two transfer questions is a valid intermediate output.",
+      "hypotheses": "Use the actual native datum, regularity, maximal-front and obstruction contracts on each domain. The arbitrary-dimensional import takes WholeSpaceInputs for every whole-space datum and PeriodicInputs for every periodic datum. Its Euclidean datum is divergence-free Schwartz. A statement on the larger H∞ core needs its own domain argument.",
+      "derivation": "Start with the exact three-dimensional C1 obstruction reduction. In arbitrary dimension instantiate modified_nse_dimension with the specified fronts, approximants, estimates and periodic comparison, then use fourier_transfer_iff. Record the two missing implications with direction and quantifiers. Neither a shared Fourier label nor a forced singular witness transports an unforced obstruction.",
+      "remaining": "Construct the missing per-domain analytic packages where unavailable and prove both transfers or a separately scoped direct result. Keep this optional transfer route independent of same-domain M1–M6.",
+      "prerequisites": [],
+      "anchors": [
+        {
+          "declaration": "equivalence_iff_obstruction_transfer",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+          "line": 98,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L98"
+        },
+        {
+          "declaration": "modified_nse_dimension",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean",
+          "line": 49,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L49"
+        },
+        {
+          "declaration": "fourier_transfer_iff",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean",
+          "line": 61,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L61"
+        },
+        {
+          "declaration": "Datum",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean",
+          "line": 77,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean#L77"
+        }
+      ]
+    },
+    {
+      "id": "D2-TORUS",
+      "name": "ARITHMETICAL_CINF_SIGMA_DIMENSIONAL_PERIODIC",
+      "group": "constructive_dimensional",
+      "required": false,
+      "registered_output": "For every finite d≥2 on the unit torus, construct a real Fréchet-linear equivalence between smooth mean-zero solenoidal fields and rapidly decreasing constrained prime-index coefficients, with Fourier synthesis as inverse and the signed convection convolution transported by the same map.",
+      "hypotheses": "Use Haar probability and the character exp(2πi k·x). Fix d distinct primes. Set G_d to their multiplicative subgroup in the positive rationals. Coefficients vanish at 1, satisfy b(g⁻¹)=conj b(g), and valuation(g)·b(g)=0, with all polynomially weighted ℓ¹ moments finite.",
+      "derivation": "Use valuations to identify Z^d with G_d. Reuse physical_moment_summable, physical_coeff_solenoidal and field_coeff on the data side and field_contDiff for synthesis. For an admissible sequence, recover each coefficient by Haar orthogonality and absolute convergence. Bound every differentiated synthesis series and every coefficient seminorm to prove continuity both ways. Transport Parseval and the convolution sign separately. Use the existing three-dimensional Emperor identity as the normalization check.",
+      "remaining": "Supply the dimension-generic inverse coefficient equality, Hermitian/zero-mean realization, continuity of seminorms and signed Leray-convection normalization. This coordinate route serves unforced references; the coordinate equivalence alone supplies no admission.",
+      "prerequisites": [],
+      "anchors": [
+        {
+          "declaration": "ANALYTICAL_EMPORER_IDENTITY",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean",
+          "line": 22,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean#L22"
+        },
+        {
+          "declaration": "physical_moment_summable",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/LatticeMoments.lean",
+          "line": 209,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/LatticeMoments.lean#L209"
+        },
+        {
+          "declaration": "physical_coeff_solenoidal",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/DimensionInitial.lean",
+          "line": 312,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/DimensionInitial.lean#L312"
+        },
+        {
+          "declaration": "field_coeff",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean",
+          "line": 46,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean#L46"
+        },
+        {
+          "declaration": "field_contDiff",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean",
+          "line": 275,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean#L275"
+        }
+      ]
+    },
+    {
+      "id": "D2-EUCLID",
+      "name": "ARITHMETICAL_CINF_SIGMA_DIMENSIONAL_EUCLIDEAN",
+      "group": "constructive_dimensional",
+      "required": false,
+      "registered_output": "For finite d≥2, identify the real H∞ solenoidal core on R^d with the projective intersection of transverse, Hermitian weighted L² spaces over Lebesgue frequency space, with equality of the calibrated Sobolev norms at each order. State the distinct Schwartz-space version when using the native Euclidean datum.",
+      "hypotheses": "Use Lebesgue frequency measure, the unitary Fourier transform with phase 2πx·ξ and physical weight 1+4π²|ξ|². All frequency conditions hold almost everywhere. Reality is conjugate reflection, transversality is ξ·b(ξ)=0. Negative-order conclusions use the corresponding distribution space.",
+      "derivation": "Use the dimension-generic weighted Fourier model from WR05C-L1, check the conjugacy convention against the pinned R³ identity, and take the projective limit over all integer orders. Show divergence corresponds to the Fourier multiplier in distributions. On annuli away from zero the Leray projection preserves weighted estimates. Weighted L² at all orders gives all weighted L¹ moments by Cauchy–Schwarz, so inversion is smooth. Distinguish the continuum-frequency, a.e. coefficient realization from a countable dense reference dictionary.",
+      "remaining": "Construct the dimension-generic real/vector Fourier equivalence with this topology, inverse and a.e. constraints. WholeSpaceInputs are only needed if this space is subsequently attached to the Fourier regularity test. Euclidean realization remains independent of prime indexing.",
+      "prerequisites": [
+        "WR05C-L1"
+      ],
+      "anchors": [
+        {
+          "declaration": "hermitian_fourier_complexify",
+          "attachment": "repository",
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/RealFourier.lean",
+          "line": 238,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/RealFourier.lean#L238"
+        },
+        {
+          "declaration": "exists_fourier_complexify_iff_hermitian_eq",
+          "attachment": "repository",
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/RealFourier.lean",
+          "line": 261,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/RealFourier.lean#L261"
+        },
+        {
+          "declaration": "Datum",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean",
+          "line": 77,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean#L77"
+        }
+      ]
+    },
+    {
+      "id": "D3-QFB",
+      "name": "QFB_DIMENSIONAL_EXTENSION",
+      "group": "constructive_dimensional",
+      "required": false,
+      "registered_output": "Give a dimension- and domain-specific matched-tail theorem with a documented cutoff, explicit weak-solution scope, restart trace, energy identity and future uniqueness. A global certificate needs a regular prefix through a compatible restart on the same trajectory.",
+      "hypotheses": "Begin with the source’s unit T³, ν>0 and solenoidal mean-zero L² datum. For each distinct target domain/dimension, state its energy class, LH existence and the estimates entering that target’s tail. At τ_Q=0 choose a strictly positive restart when invoking the strict restart statement.",
+      "derivation": "Read the source quantifiers: existence of a Leray–Hopf path, then a tail for every such path at 2τ_Q and smoothness, energy equality and unique future for each δ>τ_Q, with τ_Q=‖a‖₂⁴/(8π²ν⁵). A chosen prefix must agree on overlap and attain the same trace. A fresh δ-bound and proof are needed on another domain or in another dimension. Record tail, prefix and gluing as three distinct outputs.",
+      "remaining": "Beyond periodic dimension three, prove the stated tail estimates or mark the target unresolved. Periodic 2D action and previously derived survival estimates alone do not realize a quantified QFB tail for every LH path. Compatible cofinal horizons remain an independent globalization route.",
+      "prerequisites": [],
+      "anchors": [
+        {
+          "declaration": "QUASI_FEFFERMAN_B_COMPOSED",
+          "attachment": "repository",
+          "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean",
+          "line": 15,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15"
+        },
+        {
+          "declaration": "QuasiFeffermanBStatement",
+          "attachment": "repository",
+          "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean",
+          "line": 52,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52"
+        },
+        {
+          "declaration": "cutoff",
+          "attachment": "repository",
+          "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+          "line": 42,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42"
+        },
+        {
+          "declaration": "safeCutoff",
+          "attachment": "repository",
+          "path": "LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean",
+          "line": 45,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L45"
+        }
+      ]
+    },
+    {
+      "id": "D4-WIENER",
+      "name": "PERIODIC_ALL_DIMENSIONAL_WIENER_REGULARITY_INPUT",
+      "group": "constructive_dimensional",
+      "required": false,
+      "registered_output": "Supply the established sufficient periodic Wiener class in every finite d≥2: Θ_d(a)<ν implies a physical global classical solution of the unforced equation. For admissible a, union over positive viscosities is the whole smooth datum class. This row provides an independent input to dimensional admission.",
+      "hypotheses": "Use the unit-torus ModifiedNSE.Periodic.Admissible contract. The source defines Θ_d(a)=(d+1)∑ᵢ∑ₖ(1+‖k‖₁)^d|âᵢ(k)|. This is a strong Fourier moment, with a different scale and constant from CH01 and the D4 critical seminorm.",
+      "derivation": "At the source level, select regular_at_witness at 1+Θ_d(a), regular_above_fourier_threshold for a prescribed ν, and monster_theorem_regular_all_dimensions for the viscosity union. Verify the unit amplitude rescaling Θ_d(ca)=|c|Θ_d(a). Retain the same periodic physical velocity and pressure when subsequently constructing graph coordinates. At fixed ν, every smooth ray contains a guaranteed initial segment.",
+      "remaining": "Reconcile native physical spatial periods, smoothness and equality of initial traces with the GGH graphs before reporting an exact GGH representative. There is no independent whole-space conclusion from this source. Record this as auxiliary to D4, rather than a proof of the larger critical smallness ball.",
+      "prerequisites": [],
+      "anchors": [
+        {
+          "declaration": "viscosityThreshold",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ViscosityUnion.lean",
+          "line": 85,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ViscosityUnion.lean#L85"
+        },
+        {
+          "declaration": "C",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/WienerConvolution.lean",
+          "line": 25,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/WienerConvolution.lean#L25"
+        },
+        {
+          "declaration": "regular_at_witness",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean",
+          "line": 28,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L28"
+        },
+        {
+          "declaration": "regular_above_fourier_threshold",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean",
+          "line": 38,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L38"
+        },
+        {
+          "declaration": "monster_theorem_regular_all_dimensions",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean",
+          "line": 45,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L45"
+        },
+        {
+          "declaration": "viscosityThreshold_scale",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalThresholdRay.lean",
+          "line": 12,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalThresholdRay.lean#L12"
+        }
+      ]
+    },
+    {
+      "id": "D4-CRITICAL",
+      "name": "CRITICAL_SMALL_DIMENSIONAL_EXTENSION",
+      "group": "constructive_dimensional",
+      "required": false,
+      "registered_output": "For d≥2, s=d/2−1 and each chosen domain, prove global physical regularity and a finite critical-action bound for finite-energy solenoidal data satisfying D_d‖a‖Ḣˢ<ν. Report the constant, normalization and data class separately for each domain. The original periodic d=3 ball stays governed by CH01 and its source C_NL.",
+      "hypotheses": "Work in inhomogeneous H^s for finite-energy data, with homogeneous physical derivative norms in the absorption estimate. Set the mean to zero on T^d and retain the independent L² control at Euclidean low frequency. Establish a dimension/domain-specific calibrated homogeneous convection bound; the source estimate at s=1/2 is a three-dimensional anchor.",
+      "derivation": "Prove |⟨B(u,u),u⟩Ḣˢ|≤D_d‖u‖Ḣˢ‖u‖²Ḣˢ⁺¹ for the admissible approximants. First exit under a strict initial margin gives sup_t‖u(t)‖Ḣˢ≤‖a‖Ḣˢ and 2(ν−D_d‖a‖Ḣˢ)∫‖u‖²Ḣˢ⁺¹≤‖a‖²Ḣˢ. Interpolation yields the finite L⁴_tḢˢ⁺¹ᐟ² action. Use native critical local existence, strong trace, physical weak equation and bounded-action continuation to realize one global solution. In d=2 the energy cancellation offers a stronger same-domain route. Positive-time smoothing and smooth-core persistence are separate from regularity at time zero for rough data.",
+      "remaining": "Construct or specialize the homogeneous product estimate, pass to the physical equation and provide the uniqueness/continuation interface and exact-datum chart calibration where GGH admission is claimed. The Wiener radius cannot replace this step; keep the two constants distinct even on T³ unless their equality is proved.",
+      "prerequisites": [
+        "M4.2",
+        "M3.1"
+      ],
+      "anchors": [
+        {
+          "declaration": "NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+          "attachment": "repository",
+          "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+          "line": 18,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean#L18"
+        },
+        {
+          "declaration": "periodicGalerkinTower_nonempty",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/GalerkinExistence.lean",
+          "line": 412,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/GalerkinExistence.lean#L412"
+        },
+        {
+          "declaration": "weighted_action_le_initial_energy",
+          "attachment": "repository",
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/TwoDimensionalCoverage.lean",
+          "line": 18,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/TwoDimensionalCoverage.lean#L18"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "M4.1": [
+      "M4.1T",
+      "M4.1R"
+    ],
+    "M4.2": [
+      "M4.2T",
+      "M4.2R"
+    ],
+    "M4.5": [
+      "M4.5T",
+      "M4.5R"
+    ],
+    "CH01": [
+      "CH01-DATA",
+      "M4.1T",
+      "M4.2T",
+      "M4.5T"
+    ],
+    "M9.4": [
+      "M9.4T",
+      "M9.4R"
+    ],
+    "M9.5": [
+      "M9.1",
+      "M9.4T",
+      "FDSN-PRODUCT"
+    ],
+    "M9.6": [
+      "M9.1",
+      "M9.4R",
+      "FDSN-PRODUCT"
+    ],
+    "M9.8": [
+      "M9.4R"
+    ]
+  },
+  "join_notes": {
+    "M4.1": "Assemble the periodic and Euclidean Stokes isometries by cases on the domain. The common spectral and trace arguments are shared.",
+    "M4.2": "Assemble the two domain-specific product estimates and native inverse responses. Use the same physical graph norm as the matching Stokes construction.",
+    "M4.5": "Combine the periodic and Euclidean approximation theorems with their exact trace conventions.",
+    "CH01": "Specialize the periodic subbridges to n=3 in the homogeneous critical metric and import the actual SmallH12 solution. No Euclidean result is needed.",
+    "M9.4": "Combine the separately typed periodic and whole-space seed records, retaining each source foundation.",
+    "M9.5": "Use the periodic seed and compact transverse product calculation. Establish preterminal uniqueness for competitors on the higher torus.",
+    "M9.6": "Use the whole-space seed and compact transverse product calculation on the cylinder. Prove uniqueness in the cylinder competitor class.",
+    "M9.8": "Start from the whole-space seed. A pure Euclidean lift still requires finite energy and an exact collar or residual repair."
+  },
+  "previous_stages": {
+    "M4.1": 1,
+    "M9.4": 1,
+    "M4.2": 2,
+    "M4.5": 2,
+    "M9.7": 2,
+    "M4.3": 3,
+    "M6.1": 3,
+    "M10.1": 3,
+    "CH01": 3,
+    "M4.4": 4,
+    "M3.1": 4,
+    "M6.7": 4,
+    "DU01": 4,
+    "M10.2": 4,
+    "M10.3": 4,
+    "M10.6": 4,
+    "M3.2": 5,
+    "M1.1": 5,
+    "M6.3": 5,
+    "EH03": 5,
+    "M10.4": 5,
+    "M1.2": 6,
+    "DU03": 6,
+    "M10.5": 6,
+    "M11.3": 6,
+    "M2.1": 7,
+    "M2.2": 8,
+    "M5.2": 8,
+    "M2.3": 9,
+    "M5.3": 9,
+    "M6.2": 9,
+    "EH01": 9,
+    "DU02": 10,
+    "EH02": 10,
+    "EH04": 11,
+    "EH05": 12
+  }
+}

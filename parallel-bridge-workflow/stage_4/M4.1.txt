@@ -1,0 +1,63 @@
+M4.1   |   GGH_NATIVE_STOKES_HILBERT
+Stage 4   |   Required
+
+Assignment
+Construct the trace/forcing coordinate isometry and its native Stokes inverse. Start from controlled
+modes and identify the physical limit.
+
+Dimensional derivation
+  endpoints/M4_1_DIMENSIONAL_ASSEMBLY.md
+  Spine/M04/PeriodicStokesCutoff.lean  (static finite periodic candidate)
+
+Earlier bridge inputs
+M4.1T (stage 3), M4.1R (stage 3)
+
+Dimensional handoff
+Assemble the periodic and Euclidean Stokes isometries by cases on the domain. The common spectral
+and trace arguments are shared.
+
+Hypotheses for this derivation
+Fix ν,T>0, s=n/2−1 and real solenoidal data (a,f) in H^s × L²_t H^(s−1). Use the physical multiplier λ
+of −Δ. Start with smooth Fourier cutoffs and smooth time forcing. The scalar source requires a
+differentiable primitive.
+
+B-Tier argument to reproduce and check
+For a frequency ξ, set y(t)=exp(−νλt)[â+∫₀ᵗ exp(νλr)f̂(r)dr]. Apply the energy inequality to
+differences and integrate with weight (1+λ)^s to bound sup_t‖z‖²_H^s + ν∫‖z‖²_H^(s+1) by 2
+exp(2νT)(‖Δa‖²_H^s+ν⁻¹‖Δf‖²_L²H^(s−1)). Here z is the trajectory difference and Δa, Δf are the input
+differences. The equation gives Cauchy time derivatives. Completeness and testing against smooth
+functions preserve the weak equation and strong trace. Zero inputs give uniqueness. Thus
+u↦(u(0),u_t+νAu) is onto and isometric in the graph norm ‖u‖²_X=‖u(0)‖²_H^s+ν⁻¹‖u_t+νAu‖²_L²H^(s−1),
+which transports the Hilbert structure from the product.
+
+Source declaration anchors
+  GGH_STOKES_FORCED_MODE_CONSTRUCTION
+    Spine/M06/ScalarDecay.lean  (line 295)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M06/ScalarDecay.lean#L295
+  GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL
+    Spine/M06/ScalarDecay.lean  (line 183)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M06/ScalarDecay.lean#L183
+  GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET
+    Spine/M06/ScalarDecay.lean  (line 234)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M06/ScalarDecay.lean#L234
+
+Remaining native work
+Implement the Fourier/Bochner limit and weak derivative, separate real and imaginary parts, respect
+solenoidality and torus zero mean, and prove the Euclidean integral version of the finite-sum estimate
+with low frequencies retained. No inverse for the nonlinear graph is used.
+
+Native mathematical acceptance
+An actual trajectory u∈C([0,T];H^s_σ)∩L²(0,T;H^(s+1)_σ), weak u_t∈L² H^(s−1)_σ with u(0)=a and
+u_t+νAu=f. The coordinate map u↦(a,f) is a linear onto isometry in the graph norm
+||u||²=||a||²+ν⁻¹||f||²_L². Prove completeness and uniqueness in this realized space.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_4/M4.1/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M4.1

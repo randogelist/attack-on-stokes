@@ -1,0 +1,53 @@
+D2-TORUS   |   ARITHMETICAL_CINF_SIGMA_DIMENSIONAL_PERIODIC
+Stage 1   |   Optional
+
+Mathematical target
+For every finite d≥2 on the unit torus, construct a real Fréchet-linear equivalence between smooth
+mean-zero solenoidal fields and rapidly decreasing constrained prime-index coefficients, with
+Fourier synthesis as inverse and the signed convection convolution transported by the same map.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Use Haar probability and the character exp(2πi k·x). Fix d distinct primes. Set G_d to their
+multiplicative subgroup in the positive rationals. Coefficients vanish at 1, satisfy b(g⁻¹)=conj
+b(g), and valuation(g)·b(g)=0, with all polynomially weighted ℓ¹ moments finite.
+
+B-Tier argument to reproduce and check
+Use valuations to identify Z^d with G_d. Reuse physical_moment_summable, physical_coeff_solenoidal
+and field_coeff on the data side and field_contDiff for synthesis. For an admissible sequence,
+recover each coefficient by Haar orthogonality and absolute convergence. Bound every differentiated
+synthesis series and every coefficient seminorm to prove continuity both ways. Transport Parseval
+and the convolution sign separately. Use the existing three-dimensional Emperor identity as the
+normalization check.
+
+Source declaration anchors
+  ANALYTICAL_EMPORER_IDENTITY
+    LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean  (line 22)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean#L22
+  physical_moment_summable
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/LatticeMoments.lean  (line 209)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/LatticeMoments.lean#L209
+  physical_coeff_solenoidal
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/DimensionInitial.lean  (line 312)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/DimensionInitial.lean#L312
+  field_coeff
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean  (line 46)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean#L46
+  field_contDiff
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean  (line 275)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean#L275
+
+Remaining native work
+Supply the dimension-generic inverse coefficient equality, Hermitian/zero-mean realization,
+continuity of seminorms and signed Leray-convection normalization. This coordinate route serves
+unforced references; the coordinate equivalence alone supplies no admission.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/D2-TORUS/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge D2-TORUS

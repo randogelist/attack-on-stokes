@@ -6,7 +6,11 @@ Test the pure Euclidean transverse lift. Compute the full trial residual and ide
 smooth finite-energy repair must cancel.
 
 Earlier bridge inputs
-M9.4 (stage 1)
+M9.4R (stage 1)
+
+Dimensional handoff
+Start from the whole-space seed. A pure Euclidean lift still requires finite energy and an exact
+collar or residual repair.
 
 Hypotheses for this derivation
 For a pure Euclidean lift in n=3+m, m>0, take a finite-energy R³ seed (u,p,f) and a smooth compact

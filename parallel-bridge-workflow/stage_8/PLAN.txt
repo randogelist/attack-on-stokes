@@ -1,24 +1,27 @@
-STAGE 8   |   2 bridge jobs
+STAGE 8   |   6 bridge jobs
 
 Work order
-Readout fidelity and the local smooth atlas share M2.1. Their results are respectively set-theoretic
-and differential, with no dependency between these two jobs.
+Give each job its listed upstream handoffs. Jobs in this stage can run in parallel.
 
 Jobs and required prior handoffs
-  M2.2   GGH_EXACT_ADMITTED_READOUT
-    Inputs: M2.1 (stage 7)
-  M5.2   GGH_NATIVE_SMOOTH_ATLAS_RESPONSE
-    Inputs: M4.2 (stage 2), M4.3 (stage 3), M2.1 (stage 7), M5.1 (stage 1)
+  M3.2   GGH_REGULARITY_HORIZON_COMPATIBILITY
+    Inputs: M3.1 (stage 7), M4.4 (stage 7)
+  M1.1   GGH_SMOOTH_READOUT_RESTRICTION
+    Inputs: M3.1 (stage 7), M4.5 (stage 5)
+  M6.3   GGH_ADMITTED_SMOOTH_DATA_DENSITY
+    Inputs: M4.3 (stage 6), M4.5 (stage 5), M3.1 (stage 7)
+  EH03   GGH_ARITHMETIC_ESCAPE_EQUIVALENCE
+    Inputs: M4.1 (stage 4), M4.3 (stage 6), M6.7 (stage 7)
+  M10.4   FORCED_TERMINAL_TRACE_ONE
+    Inputs: M10.3 (stage 7)
+  D4-CRITICAL   CRITICAL_SMALL_DIMENSIONAL_EXTENSION   [optional]
+    Inputs: M4.2 (stage 5), M3.1 (stage 7)
 
 Using earlier work
-Use the named earlier job handoffs for the native interfaces they actually establish. If an input
-still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
-preparation and does not upgrade evidence.
+Carry forward the hypotheses, domain and status recorded by each predecessor.
 
 Prepare the stage packets from the repository root
   python parallel-bridge-workflow/run.py --stage 8 --jobs 16
 
 Stage handoff
-Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_8/<ID>/. Return each
-mathematical result, remaining obligation and evidence scope separately.
-
+Each worker records its result in parallel-bridge-workflow/workspace/stage_8/<ID>/notes.md.

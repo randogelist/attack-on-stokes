@@ -1,6 +1,6 @@
 # Parallel bridge workflow
 
-Run the 48 bridge assignments from a full local checkout of `attack-on-stokes` using Python 3.8 or later. The runner reads the bridge register from the adjacent `endpoints/` directory. Each `stage_N` contains a `PLAN.txt` and one plain-text assignment per bridge. The plan follows the [bridge derivations](../endpoints/BRIDGE_IMPORT_DERIVATIONS.md) and their 73 direct prerequisite links. Of the 48 jobs, 45 are required and three belong to the optional M11 threshold comparison.
+The active plan schedules 69 jobs in 15 stages. It combines the 48 existing construction targets with 21 dimensional subbridges and has 100 direct prerequisite links. Seven of the subbridges are auxiliary constructive routes. The runner reads the [original theorem contracts](../endpoints/BRIDGE_IMPORT_DERIVATIONS.json) together with the [effective subbridges and prerequisites](../endpoints/DIMENSIONAL_BRIDGE_GRAPH.json). Each stage contains a plan and one plain-text assignment per job. [Mathematical rationale and source evidence](../endpoints/DIMENSIONAL_BRIDGE_GRAPH.md)
 
 For project CI, use a checkout in WSL-Leaner on E:. The Python job count controls parallel work inside that checkout. GitHub Actions runner slots are scheduled separately. [WSL-Leaner CI and routing](../ci/README.md)
 
@@ -10,7 +10,7 @@ For project CI, use a checkout in WSL-Leaner on E:. The Python job count control
 python parallel-bridge-workflow/run.py --jobs 16
 ```
 
-On Windows, use `py -3` as the launcher if preferred. On Debian or WSL use `python3` if that is the installed command. The runner reads the source files in the local checkout, checks each named declaration at its registered line, and prepares one work packet per job. It completes each stage before opening the next. Six jobs can run together in stage 1 and ten in stage 2, the widest stage. The concurrency setting is a ceiling.
+On Windows, use `py -3` as the launcher if preferred. On Debian or WSL use `python3` if that is the installed command. The runner reads the source files in the local checkout, checks each named declaration at its registered line, and prepares one work packet per job. It completes each stage before opening the next. Stage 1 has 13 independent assignments, and stage 2 has 12. The configured worker count limits how many run simultaneously.
 
 | What to run | Arguments to `run.py` |
 |---|---|
@@ -32,26 +32,29 @@ The default command performs the static preparation itself. An authored derivati
 
 ## Stage directory
 
-| Stage | Parallel jobs | Work |
-|---:|---:|---|
-| [1](stage_1/PLAN.txt) | 6 | Native Stokes coordinates, smooth Lie core, radial topology, forced residual and seed contracts, optional finite root |
-| [2](stage_2/PLAN.txt) | 10 | Duhamel response, smooth reference density, Borel endpoints, forced actions and dimension transfers, optional threshold limit |
-| [3](stage_3/PLAN.txt) | 5 | Bounded-layer closure, density, section nullity, forced energy balance, periodic small-data characterisation CH01 |
-| [4](stage_4/PLAN.txt) | 7 | Physical graph readout, horizon adapters, norm escape, first missing datum, forced continuation and budgets |
-| [5](stage_5/PLAN.txt) | 5 | Readout on admitted smooth data, horizon compatibility, density of admitted data, Ehrenfest escape, terminal trace |
-| [6](stage_6/PLAN.txt) | 4 | Representation surjection, global branch assembly, common forced tails, optional threshold comparison |
-| [7](stage_7/PLAN.txt) | 1 | Smooth quotient readout |
-| [8](stage_8/PLAN.txt) | 2 | Readout fidelity and smooth solution charts |
-| [9](stage_9/PLAN.txt) | 4 | Admitted injectivity, tangent Lie structure, tangent density and the Ehrenfest generator |
-| [10](stage_10/PLAN.txt) | 2 | Constructive–obstructive duality and the expectation identity |
-| [11](stage_11/PLAN.txt) | 1 | Infinite flux at an accessible endpoint |
-| [12](stage_12/PLAN.txt) | 1 | Conditional Ehrenfest/Osgood coverage equivalence |
+| Stage | Parallel jobs | Assignments |
+| ---: | ---: | --- |
+| [1](stage_1/PLAN.txt) | 13 | M5.1, M6.4, M9.1, M11.1, WR05C-L1, CH01-DATA, M9.4T, M9.4R, FDSN-PRODUCT, D1-TRANSFER, D2-TORUS, D3-QFB, D4-WIENER |
+| [2](stage_2/PLAN.txt) | 12 | M6.5, M9.2, M9.3, M9.4, M9.5, M9.6, M9.8, M11.2, WR05C-L5-TRACE, WR05C-L2T, WR05C-L2R, D2-EUCLID |
+| [3](stage_3/PLAN.txt) | 4 | M6.6, M9.7, M4.1T, M4.1R |
+| [4](stage_4/PLAN.txt) | 5 | M4.1, M4.2T, M4.5T, M4.2R, M4.5R |
+| [5](stage_5/PLAN.txt) | 4 | M4.2, M4.5, CH01, D4-WIENER-READOUT |
+| [6](stage_6/PLAN.txt) | 3 | M4.3, M6.1, M10.1 |
+| [7](stage_7/PLAN.txt) | 7 | M4.4, M3.1, M6.7, DU01, M10.2, M10.3, M10.6 |
+| [8](stage_8/PLAN.txt) | 6 | M3.2, M1.1, M6.3, EH03, M10.4, D4-CRITICAL |
+| [9](stage_9/PLAN.txt) | 4 | M1.2, DU03, M10.5, M11.3 |
+| [10](stage_10/PLAN.txt) | 1 | M2.1 |
+| [11](stage_11/PLAN.txt) | 2 | M2.2, M5.2 |
+| [12](stage_12/PLAN.txt) | 4 | M2.3, M5.3, M6.2, EH01 |
+| [13](stage_13/PLAN.txt) | 2 | DU02, EH02 |
+| [14](stage_14/PLAN.txt) | 1 | EH04 |
+| [15](stage_15/PLAN.txt) | 1 | EH05 |
 
-M4.1 is the native priority. Its periodic instance feeds M4.2 and M4.5, which together supply the prerequisites for CH01. Stage 2 can expose the outstanding pure Euclidean lift in M9.8 while unrelated bridges proceed. Stage 12 hands off the still-open alternatives M7 and M8: proving the independent AB63 estimate or exhibiting an actual accessible endpoint requires further mathematics.
+M4.1 starts with the shared Fourier scale. Its periodic and Euclidean realizations occupy separate jobs. CH01 consumes the periodic realizations and its three-dimensional SmallH12 source packet. The all-dimensional Wiener readout uses the same periodic graph tools with a different ordinary solution and source threshold. [Dependency map](../endpoints/DIMENSIONAL_BRIDGE_GRAPH.md)
 
 ## Outputs and source scope
 
-The default output is `parallel-bridge-workflow/workspace/stage_N/<ID>/`. The stage summary records the selected jobs. The per-job files have distinct owners.
+The default output is `parallel-bridge-workflow/workspace/stage_N/<ID>/`. The stage summary records the selected jobs. The per-job files have distinct owners. When a canonical job moves, its first preparation copies any handwritten notes from the recorded previous stage. Existing notes at the new location take precedence. Worker results are evaluated against the current assignment and prerequisites.
 
 | File | Contents | On a rerun |
 |---|---|---|

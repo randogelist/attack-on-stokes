@@ -1,35 +1,25 @@
-STAGE 4   |   7 bridge jobs
+STAGE 4   |   5 bridge jobs
 
 Work order
-Horizon restriction, physical graph readout, escaping-witness bounds and first radial obstruction
-consume separate consequences of the graph foundation. The forced action, scalar compensation and
-closed budget can be assigned independently.
+Give each job its listed upstream handoffs. Jobs in this stage can run in parallel.
 
 Jobs and required prior handoffs
-  M4.4   GGH_NATIVE_HORIZON_ADAPTER
-    Inputs: M4.3 (stage 3)
-  M3.1   GGH_EXACT_GRAPH_REGULARITY
-    Inputs: M4.2 (stage 2), M4.3 (stage 3), M4.5 (stage 2)
-  M6.7   GGH_NULL_FRONTIER_UNBOUNDED_WITNESSES
-    Inputs: M6.6 (stage 3), M4.3 (stage 3)
-  DU01   GGH_MISSING_DATUM_FIRST_OBSTRUCTION
-    Inputs: M4.3 (stage 3), M6.4 (stage 1)
-  M10.2   FORCED_INTRINSIC_ACTION_CONTINUATION
-    Inputs: M10.1 (stage 3), M4.3 (stage 3)
-  M10.3   FORCED_UNIT_COMPENSATION_IDENTITY
-    Inputs: M10.1 (stage 3)
-  M10.6   FORCED_CLOSED_CRITICAL_ADMISSION_BUDGET
-    Inputs: M4.1 (stage 1), M4.2 (stage 2), M10.1 (stage 3)
+  M4.1   GGH_NATIVE_STOKES_HILBERT
+    Inputs: M4.1T (stage 3), M4.1R (stage 3)
+  M4.2T   Periodic critical Duhamel response
+    Inputs: M4.1T (stage 3)
+  M4.5T   Periodic smooth data and trajectory density
+    Inputs: M4.1T (stage 3)
+  M4.2R   Euclidean critical Duhamel response
+    Inputs: M4.1R (stage 3)
+  M4.5R   Euclidean smooth data and trajectory density
+    Inputs: M4.1R (stage 3)
 
 Using earlier work
-Use the named earlier job handoffs for the native interfaces they actually establish. If an input
-still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
-preparation and does not upgrade evidence.
+Carry forward the hypotheses, domain and status recorded by each predecessor.
 
 Prepare the stage packets from the repository root
   python parallel-bridge-workflow/run.py --stage 4 --jobs 16
 
 Stage handoff
-Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_4/<ID>/. Return each
-mathematical result, remaining obligation and evidence scope separately.
-
+Each worker records its result in parallel-bridge-workflow/workspace/stage_4/<ID>/notes.md.

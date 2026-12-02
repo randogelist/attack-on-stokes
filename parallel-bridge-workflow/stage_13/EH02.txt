@@ -1,0 +1,52 @@
+EH02   |   GGH_EHRENFEST_EXPECTATION_IDENTITY
+Stage 13   |   Required
+
+Assignment
+Differentiate the expectation of a bounded observable in the native graph metric and determine the
+commutator and covariance signs.
+
+Earlier bridge inputs
+EH01 (stage 12)
+
+Hypotheses for this derivation
+Use EH01 on an admitted radial interval, take W fixed bounded self-adjoint in the graph metric and set
+q=⟨ψ,Wψ⟩. The two sources exhibit inner-product differentiation and a separately scoped pointwise
+transport commutator.
+
+B-Tier argument to reproduce and check
+By the product rule q′=⟨Kψ,Wψ⟩+⟨ψ,WKψ⟩=⟨ψ,(WK−KW)ψ⟩. Substituting ψ′=(I−P)Gψ instead gives
+q′=2⟨(W−qI)ψ,Gψ⟩. As a sign check, W=I gives zero in both formulas. This calculation needs no
+derivative of K.
+
+Source declaration anchors
+  normalFlow_pointwise
+    Spine/M06/NormalFlow.lean  (line 17)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M06/NormalFlow.lean#L17
+  normalized_hamiltonian_commutator
+    LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean  (line 57)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/CoreAlgebra.lean#L57
+
+Remaining native work
+Formalize the bounded-operator commutator and the normalized expectation in the native inhomogeneous
+graph metric. The imported transport identity is pointwise in its own observable and supplies no
+radial flux estimate.
+
+Scope boundary
+This is shared terminal-branch support. M7 and M8 are alternative outcomes of the same exact-data
+coverage problem. An implication conditional on an endpoint or a majorant supplies neither an actual
+missing datum nor universal coverage.
+
+Native mathematical acceptance
+q'=⟨ψ,[W,Acal]ψ⟩ in the real graph Hilbert space; equivalently the centered covariance with G.
+Identity observable gives derivative zero.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_13/EH02/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge EH02

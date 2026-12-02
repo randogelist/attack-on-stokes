@@ -1,0 +1,48 @@
+M1.2   |   GGH_QUOTIENT_RETRACTION_SURJECTION
+Stage 9   |   Required
+
+Assignment
+Define the equivalence classes and a total seed retraction. Prove surjectivity onto the smooth
+representative quotient.
+
+Earlier bridge inputs
+M1.1 (stage 8)
+
+Hypotheses for this derivation
+M1.1 gives a surjective readout π:W∞→D, where D=Dᶜ∩S, and a certified seed d₀∈D is fixed.
+
+B-Tier argument to reproduce and check
+Declare w∼w′ when their readouts agree. Each d∈D determines a single class independently of the chosen
+preimage, so e:W∞/∼→D is bijective. Let P(a)=a on D and P(a)=d₀ off D, taking values in D. Define
+Γ=e⁻¹∘P. For q∈W∞/∼ the ambient datum a=e(q) lies in D and Γ(a)=q. In fact Γ⁻¹(q) is the singleton
+{e(q)} away from the seed class, while the seed class has fibre {d₀}∪(S∖D).
+
+Source declaration anchors
+  GGH_REGULAR_REPRESENTATION_QUOTIENT
+    Spine/M07/RegularRepresentation.lean  (line 210)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L210
+  GGH_REGULAR_RETRACTION
+    Spine/M09/RegularRetraction.lean  (line 24)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M09/RegularRetraction.lean#L24
+  GGH_REGULAR_RETRACTION_SURJ
+    Spine/M09/RegularRetraction.lean  (line 35)
+    https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M09/RegularRetraction.lean#L35
+
+Remaining native work
+Construct the native smooth-readout subtype, seed and quotient. The total retraction is set-theoretic
+and its definition does not provide a decision procedure for membership in D.
+
+Native mathematical acceptance
+Qrep_T≃D_T by induced readout; define P_T(a)=a on D_T and a₀ otherwise, Γ_T=π̄⁻¹P_T. Then
+Γ_T:S↠Qrep_T.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_9/M1.2/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M1.2

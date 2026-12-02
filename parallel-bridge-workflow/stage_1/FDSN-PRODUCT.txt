@@ -1,0 +1,54 @@
+FDSN-PRODUCT   |   FDSN_COMPACT_TRANSVERSE_PRODUCT_OPERATORS_AND_ENERGY
+Stage 1   |   Required
+
+Mathematical target
+A product-domain lemma for D×Tᵐ, with D the unit T³ or ℝ³, m≥0 and transverse Haar mass 0<V<∞.
+Pullback and zero extension of velocity components commute with the pressure-form residual,
+divergence and trace, and multiply total kinetic energy and integrated dissipation by V.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Use a smooth pressure-form base solution with its own integrability, physical operators and
+viscosity, product metric and product measure. Lift U(t,x,y)=(u(t,x),0), P(t,x,y)=p(t,x),
+F(t,x,y)=(f(t,x),0). No singular seed, family theorem or dimension-dependent uniqueness is needed.
+
+B-Tier argument to reproduce and check
+In base directions the derivatives are the pullbacks of the base derivatives. In transverse
+directions the new derivatives and velocity components vanish. Therefore the horizontal momentum
+residual is the lifted base residual and its vertical components vanish. Zero initial data, smooth
+force, time support and any fixed-point cofinal speed witness pull back. The two nonnegative squared
+integrands are functions of (t,x) alone. Tonelli and Haar mass V give the asserted factors, also
+when m=0. When m>0 the analogous nonzero constant lift to a transverse ℝᵐ has infinite total energy.
+
+Source declaration anchors
+  divergence
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean  (line 60)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean#L60
+  laplacian
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean  (line 68)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean#L68
+  convection
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean  (line 72)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean#L72
+  unitProductMeasure_probability
+    LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean  (line 65)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean#L65
+  integral_unitCube_productMeasure
+    LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean  (line 85)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean#L85
+
+Remaining native work
+Construct the actual product charts, derivatives, operator and measure identifications for each
+domain. The anchors supply native three-dimensional definitions and a finite-dimensional unit-cube
+probability model. Competitor exclusion still requires the separate target-class uniqueness proof in
+M9.5 or M9.6. Force/support requirements for product domains must use the product geometry.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/FDSN-PRODUCT/notes.md
+Record the result, its domain, the exact hypotheses used and the obligations that remain.
+Include the declaration references used and any matching verification receipt.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge FDSN-PRODUCT

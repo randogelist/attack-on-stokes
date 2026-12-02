@@ -1,0 +1,19 @@
+STAGE 13   |   2 bridge jobs
+
+Work order
+Give each job its listed upstream handoffs. Jobs in this stage can run in parallel.
+
+Jobs and required prior handoffs
+  DU02   GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE
+    Inputs: DU01 (stage 7), M2.3 (stage 12)
+  EH02   GGH_EHRENFEST_EXPECTATION_IDENTITY
+    Inputs: EH01 (stage 12)
+
+Using earlier work
+Carry forward the hypotheses, domain and status recorded by each predecessor.
+
+Prepare the stage packets from the repository root
+  python parallel-bridge-workflow/run.py --stage 13 --jobs 16
+
+Stage handoff
+Each worker records its result in parallel-bridge-workflow/workspace/stage_13/<ID>/notes.md.

@@ -1,30 +1,23 @@
-STAGE 5   |   5 bridge jobs
+STAGE 5   |   4 bridge jobs
 
 Work order
-Global compatibility and smooth readout take distinct conclusions from physical graph soundness.
-Relative density, native energy escape and terminal trace have independent outputs.
+Give each job its listed upstream handoffs. Jobs in this stage can run in parallel.
 
 Jobs and required prior handoffs
-  M3.2   GGH_REGULARITY_HORIZON_COMPATIBILITY
-    Inputs: M3.1 (stage 4), M4.4 (stage 4)
-  M1.1   GGH_SMOOTH_READOUT_RESTRICTION
-    Inputs: M3.1 (stage 4), M4.5 (stage 2)
-  M6.3   GGH_ADMITTED_SMOOTH_DATA_DENSITY
-    Inputs: M4.3 (stage 3), M4.5 (stage 2), M3.1 (stage 4)
-  EH03   GGH_ARITHMETIC_ESCAPE_EQUIVALENCE
-    Inputs: M4.1 (stage 1), M4.3 (stage 3), M6.7 (stage 4)
-  M10.4   FORCED_TERMINAL_TRACE_ONE
-    Inputs: M10.3 (stage 4)
+  M4.2   GGH_NATIVE_DUHAMEL_RESPONSE
+    Inputs: M4.2T (stage 4), M4.2R (stage 4)
+  M4.5   GGH_SMOOTH_CORE_CALIBRATION
+    Inputs: M4.5T (stage 4), M4.5R (stage 4)
+  CH01   GGH_H12_SIGMA_ZERO_SMALL_INCLUSION
+    Inputs: CH01-DATA (stage 1), M4.1T (stage 3), M4.2T (stage 4), M4.5T (stage 4)
+  D4-WIENER-READOUT   GGH readout of the periodic Wiener solution   [optional]
+    Inputs: D4-WIENER (stage 1), M4.1T (stage 3), M4.2T (stage 4), M4.5T (stage 4)
 
 Using earlier work
-Use the named earlier job handoffs for the native interfaces they actually establish. If an input
-still has hypotheses, retain those explicitly in the current result. The stage ordering schedules
-preparation and does not upgrade evidence.
+Carry forward the hypotheses, domain and status recorded by each predecessor.
 
 Prepare the stage packets from the repository root
   python parallel-bridge-workflow/run.py --stage 5 --jobs 16
 
 Stage handoff
-Each worker owns the notes.md under parallel-bridge-workflow/workspace/stage_5/<ID>/. Return each
-mathematical result, remaining obligation and evidence scope separately.
-
+Each worker records its result in parallel-bridge-workflow/workspace/stage_5/<ID>/notes.md.
