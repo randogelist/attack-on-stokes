@@ -448,4 +448,56 @@ theorem LerayHopf.test_pairing_from_initial {ν : ℝ} {a : SpatialL2} {u : Velo
     (show (0 : ℝ) ∈ Icc 0 T from ⟨le_rfl, hT.le⟩)
   simpa only [SpatialMomentumTest.pairing, h.initial, F] using h0
 
+private theorem LerayHopf.weighted_test_work {ν T : ℝ} {a : SpatialL2}
+    {u : Velocity} {G : WeakGradient} (h : LerayHopf ν a u G) (hν : 0 ≤ ν)
+    (hT : 0 < T) (f : SpatialMomentumTest) (η : ℝ → ℝ)
+    (hη : AbsolutelyContinuousOnInterval η 0 T) :
+    let F := fun s => f.convection u s - ν * f.dissipation G s
+    let rate := fun s => deriv η s * f.pairing u s + η s * F s
+    IntervalIntegrable rate volume 0 T ∧
+      (∫ s in (0 : ℝ)..T, rate s) = η T * f.pairing u T - η 0 * f.pairing u 0 := by
+  let F := fun s => f.convection u s - ν * f.dissipation G s
+  let q := f.pairing u
+  let P := fun s => q 0 + ∫ r in (0 : ℝ)..s, F r
+  obtain ⟨hc, hd⟩ := h.integrableOn_test_flux hν f hT
+  have hi : IntervalIntegrable F volume 0 T :=
+    (intervalIntegrable_iff_integrableOn_Icc_of_le hT.le).2 (hc.sub (hd.const_mul ν))
+  have hP : AbsolutelyContinuousOnInterval P 0 T :=
+    (show ContDiffOn ℝ 1 (fun _ : ℝ => q 0) (uIcc 0 T) from contDiffOn_const).absolutelyContinuousOnInterval.add
+      (hi.absolutelyContinuousOnInterval_intervalIntegral (c := 0) (by simp))
+  have matchP (s : ℝ) (hs : s ∈ uIcc 0 T) : P s = q s := by
+    rw [uIcc_of_le hT.le] at hs
+    have e := h.test_pairing_from_initial hν f hs.1
+    have e0 : q 0 = ∫ x : Space, inner ℝ (a x) (f.value x) := by
+      simp only [q, SpatialMomentumTest.pairing, h.initial]
+    rw [← e0] at e
+    change q s - q 0 = ∫ r in (0 : ℝ)..s, F r at e
+    dsimp only [P]
+    linarith
+  have cq : ContinuousOn q (uIcc 0 T) := by
+    rw [uIcc_of_le hT.le]
+    exact (h.continuousOn_test_pairing f).mono fun _ hs => hs.1
+  refine ⟨(hη.intervalIntegrable_deriv.mul_continuousOn cq).add (hi.continuousOn_mul hη.continuousOn), ?_⟩
+  have e := hη.integral_deriv_mul_eq_sub hP
+  rw [matchP T right_mem_uIcc, matchP 0 left_mem_uIcc] at e
+  refine Eq.trans (intervalIntegral.integral_congr_ae ?_) e
+  filter_upwards [hi.ae_hasDerivAt_integral] with t ht ht'
+  have hm := uIoc_subset_uIcc ht'
+  have dp : deriv P t = F t := ((ht hm 0 left_mem_uIcc).const_add (q 0)).deriv
+  rw [dp, matchP t hm]
+
+/-- Work identity for a finite sum of solenoidal spatial tests with absolutely
+continuous time coefficients. The coefficient derivatives account for the moving
+test and both physical fluxes are integrated on the full time interval. -/
+theorem LerayHopf.finite_sum_test_work {ν T : ℝ} {a : SpatialL2} {u : Velocity}
+    {G : WeakGradient} (h : LerayHopf ν a u G) (hν : 0 ≤ ν) (hT : 0 < T)
+    {n : ℕ} (f : Fin n → SpatialMomentumTest) (η : Fin n → ℝ → ℝ)
+    (hη : ∀ i, AbsolutelyContinuousOnInterval (η i) 0 T) :
+    (∑ i, η i T * (f i).pairing u T) - (∑ i, η i 0 * (f i).pairing u 0) =
+      ∫ s in (0 : ℝ)..T, ∑ i, (deriv (η i) s * (f i).pairing u s +
+        η i s * ((f i).convection u s - ν * (f i).dissipation G s)) := by
+  have hw (i : Fin n) := h.weighted_test_work hν hT (f i) (η i) (hη i)
+  rw [intervalIntegral.integral_finsetSum (fun i _ => (hw i).1), ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun i _ => (hw i).2.symm
+
 end MethbokeAddon.QuasiFeffermanA
