@@ -62,5 +62,4 @@ Current open native obligations include Fourier/Bochner completion, Stokes trace
 
 The frozen implementation M01–M07, AB01–AB64 and R/E/P indices are distinct from the public presentation order and remain unchanged. The original safe-Sobolev GGH root and finite-Gram Candidate 1 remain supporting infrastructure, not established native universal regularity.
 
-The work passes above used Lean 4.33.0 and the recorded Mathlib revision on Netcup. New project CI targets WSL-Leaner on E:. Its private cache test used a separate fixture. A project proof result requires an authorized execution and a receipt for the exact target and revision. Production registration is unarmed. [Current runner scope](../ci/README.md)
-
+The archived spine audits apply to their recorded source revisions. Current PriorityBase builds run locally on WSL Leaner. Repository CI replays each completed build and records the exact endpoint and source revision. [Current certification workflow](../ci/README.md#prioritybase-certification)
