@@ -1472,3 +1472,46 @@ theorem wholeSpaceThree_realLeray_eq_zero_of_longitudinal
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_realLeray_eq_zero_of_longitudinal
+
+namespace Mejor.Fourierman
+open MeasureTheory FourierTransform MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped FourierTransform
+
+/-- The pressure term recovered from projected momentum is longitudinal.
+The sign here is for momentum written as time derivative plus convection
+plus pressure gradient equals viscosity times Laplacian. -/
+theorem wholeSpaceThree_recovered_pressure_longitudinal (conv : SpatialL2) :
+    ∀ᵐ ξ : Space ∂volume, ∃ c : ℂ,
+      (𝓕 (complexifyL2 (realLeray conv - conv)) : ComplexL2) ξ =
+        c • complexifyVectorLI ξ := by
+  let F (v : SpatialL2) := (𝓕 (complexifyL2 v) : ComplexL2)
+  have heq : F (realLeray conv - conv) = F (realLeray conv) - F conv := by
+    change 𝓕 (complexifyL2LI (realLeray conv - conv)) =
+      𝓕 (complexifyL2LI (realLeray conv)) - 𝓕 (complexifyL2LI conv)
+    rw [map_sub]
+    exact map_sub (Lp.fourierTransformₗᵢ Space ComplexVector) _ _
+  filter_upwards [realLeray_fourier_ae conv, Lp.coeFn_sub (F (realLeray conv)) (F conv)]
+    with ξ hL hsub
+  change ∃ c : ℂ, F (realLeray conv - conv) ξ = c • complexifyVectorLI ξ
+  rw [heq, hsub]
+  change F (realLeray conv) ξ = leraySymbol ξ (F conv ξ) at hL
+  change ∃ c : ℂ, F (realLeray conv) ξ - F conv ξ = c • complexifyVectorLI ξ
+  rw [hL, leraySymbol_formula]
+  let c := inner ℂ (complexifyVectorLI ξ) (F conv ξ) / ((‖ξ‖ ^ 2 : ℝ) : ℂ)
+  refine ⟨-c, ?_⟩
+  change F conv ξ - c • complexifyVectorLI ξ - F conv ξ = _
+  rw [neg_smul]
+  abel
+
+theorem wholeSpaceThree_recovered_pressure_leray_zero (conv : SpatialL2) :
+    realLeray (realLeray conv - conv) = 0 :=
+  wholeSpaceThree_realLeray_eq_zero_of_longitudinal _
+    (wholeSpaceThree_recovered_pressure_longitudinal conv)
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_recovered_pressure_longitudinal
+#print axioms Mejor.Fourierman.wholeSpaceThree_recovered_pressure_leray_zero
