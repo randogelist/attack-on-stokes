@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 
 open MeasureTheory FourierTransform
 open scoped FourierTransform ENNReal NNReal Topology BigOperators
@@ -464,6 +465,44 @@ theorem wholeSpaceThree_serrin_of_classical_native_budget
   simpa only [EuclideanSpace.basisFun_apply, coordinateVector] using
     wholeSpaceThree_native_gradient_of_classical_velocity (v t) (u t) ht.1 ht.2.1 ht.2.2 j
 
+/-- A reciprocal lower bound at a right endpoint forces infinite
+Serrin budget. A quantitative PDE restart estimate can supply this
+lower bound on a finite maximal front. -/
+theorem wholeSpaceThree_serrin_diverges_of_reciprocal
+    (T : ℝ) (hT : 0 < T) (c : ℝ≥0∞) (hc : c ≠ 0)
+    (density : ℝ → ℝ≥0∞)
+    (hbound : ∀ᵐ t ∂((volume : Measure ℝ).restrict (Set.Ioo 0 T)),
+      c * ENNReal.ofReal ((T - t)⁻¹) ≤ density t) :
+    (∫⁻ t in Set.Ioo 0 T, density t) = ∞ := by
+  let μ := (volume : Measure ℝ).restrict (Set.Ioo 0 T)
+  have hsing : (∫⁻ t, ENNReal.ofReal ((T - t)⁻¹) ∂μ) = ∞ := by
+    by_contra hfin
+    have hm : AEStronglyMeasurable (fun t : ℝ => (T - t)⁻¹) μ :=
+      ((continuous_const.sub continuous_id).measurable.inv).aestronglyMeasurable
+    have hn : ∀ᵐ t ∂μ, 0 ≤ (T - t)⁻¹ := by
+      filter_upwards [ae_restrict_mem (μ := volume) (measurableSet_Ioo (a := 0) (b := T))]
+        with t ht
+      exact inv_nonneg.mpr (sub_nonneg.mpr ht.2.le)
+    have hi := (lintegral_ofReal_ne_top_iff_integrable hm hn).mp hfin
+    have hneg : IntegrableOn (fun t : ℝ => (t - T)⁻¹) (Set.Ioo 0 T) volume := by
+      have h := hi.neg
+      change Integrable (fun t : ℝ => -((T-t)⁻¹)) μ at h
+      change Integrable (fun t : ℝ => (t - T)⁻¹) μ
+      convert h using 1
+      funext t
+      rw [← neg_sub T t, inv_neg]
+    have hioc : IntegrableOn (fun t : ℝ => (t - T)⁻¹) (Set.Ioc 0 T) volume := by
+      simpa only [IntegrableOn, restrict_Ioo_eq_restrict_Ioc] using hneg
+    have hI := (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).mpr hioc
+    rcases intervalIntegrable_sub_inv_iff.mp hI with h | h
+    · exact hT.ne h
+    · exact h (by simp [hT.le])
+  have hmul : (∫⁻ t, c * ENNReal.ofReal ((T - t)⁻¹) ∂μ) = ∞ := by
+    have hm : Measurable (fun t : ℝ => ENNReal.ofReal ((T - t)⁻¹)) :=
+      ((continuous_const.sub continuous_id).measurable.inv).ennreal_ofReal
+    rw [lintegral_const_mul c hm, hsing, ENNReal.mul_top hc]
+  exact top_unique (hmul.symm.trans_le (lintegral_mono_ae hbound))
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -483,3 +522,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_exists_nativeH1
 #print axioms Mejor.Fourierman.wholeSpaceThree_native_gradient_of_classical_velocity
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_classical_native_budget
+#print axioms Mejor.Fourierman.wholeSpaceThree_serrin_diverges_of_reciprocal
