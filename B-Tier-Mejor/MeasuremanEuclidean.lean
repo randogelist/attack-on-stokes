@@ -2985,15 +2985,13 @@ theorem exists_euclidean_mild_frequency_rep {V E : Type*}
   simp_rw [smul_smul, hcancel, one_smul]
   rw [intervalIntegral.integral_of_le t.property.1]
 
-/-- The Euclidean Fourier Duhamel equation controls inverse mass and
-dissipation through the squared Fourier L¹ mass. -/
-theorem euclidean_inverseNorm_energy {V E : Type*}
+private theorem euclidean_duhamel_majorants {V E : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
     {frequency : V → E} (hfreq : Measurable frequency) (hr : ∀ x, ‖frequency x‖ = ‖x‖)
-    {a T : ℝ} (ha : 0 ≤ a) (hT : 0 ≤ T) (σ : ℂ)
+    {a T : ℝ} (σ : ℂ)
     (f : ℝ × V → E) (hf : Measurable f)
     (h₂ : ∀ t, MemLp (fun x => f (t, x)) 2 (volume : Measure V))
     (hD : ∀ t ∈ Set.Icc 0 T, ∀ᵐ x ∂(volume : Measure V),
@@ -3001,10 +2999,11 @@ theorem euclidean_inverseNorm_energy {V E : Type*}
         ∫ s in 0..t, Real.exp (a * ‖x‖ ^ 2 * (s - t)) •
           (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency
             (fun y => f (s, y)) (fun y => f (s, y)) x))) :
-    (∫⁻ x, ‖f (T, x)‖ₑ / ‖x‖ₑ) +
-      ENNReal.ofReal a * (∫⁻ t in Set.Ioc 0 T, ∫⁻ x, ‖x‖ₑ * ‖f (t, x)‖ₑ) ≤
-    (∫⁻ x, ‖f (0, x)‖ₑ / ‖x‖ₑ) +
-      ‖σ‖ₑ * (∫⁻ t in Set.Ioc 0 T, (∫⁻ x, ‖f (t, x)‖ₑ) ^ 2) := by
+    ∃ G : ℝ × V → ℝ≥0∞, Measurable G ∧
+      (∀ t ∈ Set.Icc 0 T, ∀ᵐ x ∂(volume : Measure V), ‖f (t, x)‖ₑ ≤
+        ENNReal.ofReal (Real.exp (-(a * ‖x‖ ^ 2 * t))) * ‖f (0, x)‖ₑ +
+        ∫⁻ s in Set.Ioc 0 t, ENNReal.ofReal (Real.exp (a * ‖x‖ ^ 2 * (s - t))) * G (s, x)) ∧
+      ∀ t x, G (t, x) ≤ (‖σ‖ₑ * ∫⁻ y, ‖f (t, y)‖ₑ * ‖f (t, x - y)‖ₑ) * ‖x‖ₑ := by
   let P (z : ℝ × V) := σ • euclideanLeray (frequency z.2)
     (euclideanFourierDivergence volume frequency
       (fun y => f (z.1, y)) (fun y => f (z.1, y)) z.2)
@@ -3012,9 +3011,7 @@ theorem euclidean_inverseNorm_energy {V E : Type*}
     (measurable_euclideanLeray (hfreq.comp measurable_snd)
       (measurable_euclideanFourierDivergence_path volume hfreq hf hf))
   simp only [← ofReal_norm]
-  refine inverseNorm_energy_of_ae_duhamel_convolution volume ha hT measurable_norm norm_nonneg
-    (fun z => ENNReal.ofReal ‖f z‖) (fun z => ENNReal.ofReal ‖P z‖)
-    hf.norm.ennreal_ofReal hP.norm.ennreal_ofReal _ ?_ ?_
+  refine ⟨fun z => ENNReal.ofReal ‖P z‖, hP.norm.ennreal_ofReal, ?_, ?_⟩
   · intro t ht
     filter_upwards [hD t ht] with x hx
     let k (s : ℝ) := Real.exp (a * ‖x‖ ^ 2 * (s - t))
@@ -3048,13 +3045,146 @@ theorem euclidean_inverseNorm_energy {V E : Type*}
     rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun _ =>
         mul_nonneg (norm_nonneg _) (norm_nonneg _))] at he
     simp_rw [ENNReal.ofReal_mul (norm_nonneg _)] at he
-    unfold P
+    dsimp only [P]
     rw [norm_smul, ENNReal.ofReal_mul (norm_nonneg σ)]
     exact he.trans_eq (by simpa only [← mul_assoc] using
       (mul_right_comm (ENNReal.ofReal ‖σ‖) (ENNReal.ofReal ‖x‖)
         (∫⁻ y, ENNReal.ofReal ‖f (t, y)‖ * ENNReal.ofReal ‖f (t, x - y)‖)))
 
+/-- The Euclidean Fourier Duhamel equation controls inverse mass and
+dissipation through the squared Fourier L¹ mass. -/
+theorem euclidean_inverseNorm_energy {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hr : ∀ x, ‖frequency x‖ = ‖x‖)
+    {a T : ℝ} (ha : 0 ≤ a) (hT : 0 ≤ T) (σ : ℂ)
+    (f : ℝ × V → E) (hf : Measurable f)
+    (h₂ : ∀ t, MemLp (fun x => f (t, x)) 2 (volume : Measure V))
+    (hD : ∀ t ∈ Set.Icc 0 T, ∀ᵐ x ∂(volume : Measure V),
+      f (t, x) = Real.exp (-(a * ‖x‖ ^ 2 * t)) • f (0, x) +
+        ∫ s in 0..t, Real.exp (a * ‖x‖ ^ 2 * (s - t)) •
+          (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency
+            (fun y => f (s, y)) (fun y => f (s, y)) x))) :
+    (∫⁻ x, ‖f (T, x)‖ₑ / ‖x‖ₑ) +
+      ENNReal.ofReal a * (∫⁻ t in Set.Ioc 0 T, ∫⁻ x, ‖x‖ₑ * ‖f (t, x)‖ₑ) ≤
+    (∫⁻ x, ‖f (0, x)‖ₑ / ‖x‖ₑ) +
+      ‖σ‖ₑ * (∫⁻ t in Set.Ioc 0 T, (∫⁻ x, ‖f (t, x)‖ₑ) ^ 2) := by
+  obtain ⟨G, hG, hmode, hforce⟩ := euclidean_duhamel_majorants hfreq hr σ f hf h₂ hD
+  simpa only [ofReal_norm] using inverseNorm_energy_of_ae_duhamel_convolution volume ha hT
+    measurable_norm norm_nonneg (fun z => ‖f z‖ₑ) G hf.enorm hG ‖σ‖ₑ hmode
+    (by simpa only [ofReal_norm] using hforce)
+
+/-- The projected Euclidean Duhamel equation satisfies the weighted energy inequality. -/
+theorem euclidean_weighted_energy {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hr : ∀ x, ‖frequency x‖ = ‖x‖)
+    {a T : ℝ} (ha : 0 < a) (hT : 0 ≤ T) (σ : ℂ) (m : ℕ)
+    (f : ℝ × V → E) (hf : Measurable f)
+    (h₂ : ∀ t, MemLp (fun x => f (t, x)) 2 (volume : Measure V))
+    (hD : ∀ t ∈ Set.Icc 0 T, ∀ᵐ x ∂(volume : Measure V),
+      f (t, x) = Real.exp (-(a * ‖x‖ ^ 2 * t)) • f (0, x) +
+        ∫ s in 0..t, Real.exp (a * ‖x‖ ^ 2 * (s - t)) •
+          (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency
+            (fun y => f (s, y)) (fun y => f (s, y)) x))) :
+    let w (x : V) := ENNReal.ofReal ((1 + ‖x‖) ^ m)
+    let energy (t : ℝ) := ∫⁻ x, (w x * ‖f (t, x)‖ₑ) ^ 2
+    energy T ≤ 4 * (energy 0 + ENNReal.ofReal ((2 * a)⁻¹) *
+      ((‖σ‖ₑ * (ENNReal.ofReal ((2 : ℝ) ^ m) * 2)) ^ 2 *
+        ∫⁻ s in Set.Ioc 0 T, (∫⁻ x, ‖f (s, x)‖ₑ) ^ 2 * energy s)) := by
+  obtain ⟨G, _, hmode, hforce⟩ := euclidean_duhamel_majorants hfreq hr σ f hf h₂ hD
+  apply weighted_heat_convolution_energy volume ha hT m ‖σ‖ₑ (fun z => ‖f z‖ₑ) hf.enorm
+  filter_upwards [hmode T ⟨hT, le_rfl⟩] with x hx
+  let w := ENNReal.ofReal ((1 + ‖x‖) ^ m)
+  let k (s : ℝ) := ENNReal.ofReal (Real.exp (a * ‖x‖ ^ 2 * (s - T)))
+  have hheat : ENNReal.ofReal (Real.exp (-(a * ‖x‖ ^ 2 * T))) ≤ 1 := by
+    rw [← ENNReal.ofReal_one]
+    exact ENNReal.ofReal_le_ofReal (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg (mul_nonneg ha.le (sq_nonneg _)) hT)))
+  have hinit := mul_le_mul hheat (le_refl ‖f (0, x)‖ₑ) zero_le zero_le
+  rw [one_mul] at hinit
+  have h := mul_le_mul (le_refl w) (hx.trans (add_le_add_left hinit _)) zero_le zero_le
+  rw [mul_add] at h
+  refine h.trans (add_le_add_right ((lintegral_const_mul_le w _).trans ?_) _)
+  apply lintegral_mono
+  intro s
+  dsimp only
+  rw [ENNReal.ofReal_mul (norm_nonneg x), ofReal_norm]
+  calc
+    w * (k s * G (s, x)) ≤ w * (k s * ((‖σ‖ₑ * ∫⁻ y, ‖f (s, y)‖ₑ * ‖f (s, x - y)‖ₑ) * ‖x‖ₑ)) := by
+      gcongr
+      exact hforce s x
+    _ = _ := by change _ = (‖x‖ₑ * k s) * (‖σ‖ₑ * (w * _)); ac_rfl
+
 /-- The constructed local weighted solution satisfies the inverse-norm energy inequality at every time. -/
+theorem exists_euclidean_mild_energy_pair {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hr : ∀ x, ‖frequency x‖ = ‖x‖) {m : ℕ} {a T : ℝ} (ha : 0 < a)
+    (hT : 0 ≤ T) (σ : ℂ) {C : ℝ} (hC : 0 ≤ C)
+    (initial : Lp E 2 (volume : Measure V))
+    (U : C(Set.Icc (0 : ℝ) T, Lp E 2 (volume : Measure V)))
+    (K : ℝ → Lp E 2 (volume : Measure V) →L[ℝ] Lp E 2 (volume : Measure V) →L[ℝ]
+      Lp E 2 (volume : Measure V))
+    (hK : ContinuousOn K (Set.Ioi 0))
+    (hKn : ∀ s > 0, ∀ Y Z, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹)
+    (hKrep : ∀ t > 0, ∀ Y Z, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+      Real.exp (-(a * t * ‖x‖ ^ 2)) • (σ • euclideanLeray (frequency x)
+        (((1 + ‖x‖) ^ m : ℝ) • euclideanFourierDivergence volume frequency
+          (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Y y)
+          (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Z y) x)))
+    (hU : ∀ t : Set.Icc (0 : ℝ) T, U t = heatL2 (a * t) initial +
+      ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT U s) (Set.IccExtend hT U s)) :
+    let w (x : V) := (1 + ‖x‖) ^ m
+    ∃ f : ℝ × V → E, Measurable f ∧
+      (∀ s : ℝ, (fun x => (w x)⁻¹ • Set.IccExtend hT U s x) =ᵐ[volume] fun x => f (s, x)) ∧
+      (∀ᵐ x ∂(volume : Measure V), f (0, x) = (w x)⁻¹ • initial x) ∧
+      ∀ t ∈ Set.Icc 0 T,
+        let energy (s : ℝ) := ∫⁻ x, (ENNReal.ofReal (w x) * ‖f (s, x)‖ₑ) ^ 2
+        ((∫⁻ x, ‖f (t, x)‖ₑ / ‖x‖ₑ) +
+          ENNReal.ofReal a * (∫⁻ s in Set.Ioc 0 t, ∫⁻ x, ‖x‖ₑ * ‖f (s, x)‖ₑ) ≤
+        (∫⁻ x, ‖f (0, x)‖ₑ / ‖x‖ₑ) +
+          ‖σ‖ₑ * (∫⁻ s in Set.Ioc 0 t, (∫⁻ x, ‖f (s, x)‖ₑ) ^ 2)) ∧
+        energy t ≤ 4 * (energy 0 + ENNReal.ofReal ((2 * a)⁻¹) *
+          ((‖σ‖ₑ * (ENNReal.ofReal ((2 : ℝ) ^ m) * 2)) ^ 2 *
+            ∫⁻ s in Set.Ioc 0 t, (∫⁻ x, ‖f (s, x)‖ₑ) ^ 2 * energy s)) := by
+  dsimp only
+  obtain ⟨f, hf, hrep, hD⟩ :=
+    exists_euclidean_mild_frequency_rep hfreq ha hT σ hC initial U K hK hKn hKrep hU
+  have hzero := hD ⟨0, le_rfl, hT⟩
+  have hinit : ∀ᵐ x ∂(volume : Measure V), f (0, x) = (((1 + ‖x‖) ^ m : ℝ))⁻¹ • initial x := by
+    simpa using hzero
+  refine ⟨f, hf, hrep, hinit, ?_⟩
+  have h₂ (t : ℝ) : MemLp (fun x => f (t, x)) 2 (volume : Measure V) := by
+    apply (Lp.memLp (Set.IccExtend hT U t)).of_le (hf.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
+    filter_upwards [hrep t] with x hx
+    change ‖f (t, x)‖ ≤ ‖Set.IccExtend hT U t x‖
+    rw [← hx, norm_smul, Real.norm_of_nonneg (by positivity)]
+    exact mul_le_of_le_one_left (norm_nonneg _) (inv_le_one_of_one_le₀
+      (one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg x))))
+  intro t ht
+  have heq : ∀ t' ∈ Set.Icc 0 t, ∀ᵐ x ∂(volume : Measure V),
+      f (t', x) = Real.exp (-(a * ‖x‖ ^ 2 * t')) • f (0, x) +
+        ∫ s in 0..t', Real.exp (a * ‖x‖ ^ 2 * (s - t')) •
+          (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency
+            (fun y => f (s, y)) (fun y => f (s, y)) x)) := by
+    intro s hs
+    have hsT : s ∈ Set.Icc 0 T := ⟨hs.1, hs.2.trans ht.2⟩
+    have hidentity := hD ⟨s, hsT⟩
+    filter_upwards [hidentity, hinit] with x hx hx₀
+    change f (s, x) = _ at hx
+    rw [← hx₀] at hx
+    have hheat : -(a * s * ‖x‖ ^ 2) = -(a * ‖x‖ ^ 2 * s) := by ring
+    have hkernel (r : ℝ) : -(a * (s - r) * ‖x‖ ^ 2) = a * ‖x‖ ^ 2 * (r - s) := by ring
+    simpa only [hheat, hkernel] using hx
+  exact ⟨euclidean_inverseNorm_energy hfreq hr ha.le ht.1 σ f hf h₂ heq,
+    euclidean_weighted_energy hfreq hr ha ht.1 σ m f hf h₂ heq⟩
+
 theorem exists_euclidean_mild_energy_rep {V E : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
@@ -3084,31 +3214,10 @@ theorem exists_euclidean_mild_energy_rep {V E : Type*}
           ENNReal.ofReal a * (∫⁻ s in Set.Ioc 0 t, ∫⁻ x, ‖x‖ₑ * ‖f (s, x)‖ₑ) ≤
         (∫⁻ x, ‖f (0, x)‖ₑ / ‖x‖ₑ) +
           ‖σ‖ₑ * (∫⁻ s in Set.Ioc 0 t, (∫⁻ x, ‖f (s, x)‖ₑ) ^ 2) := by
-  dsimp only
-  obtain ⟨f, hf, hrep, hD⟩ :=
-    exists_euclidean_mild_frequency_rep hfreq ha hT σ hC initial U K hK hKn hKrep hU
-  have hzero := hD ⟨0, le_rfl, hT⟩
-  have hinit : ∀ᵐ x ∂(volume : Measure V), f (0, x) = (((1 + ‖x‖) ^ m : ℝ))⁻¹ • initial x := by
-    simpa using hzero
-  refine ⟨f, hf, hrep, hinit, ?_⟩
-  have h₂ (t : ℝ) : MemLp (fun x => f (t, x)) 2 (volume : Measure V) := by
-    apply (Lp.memLp (Set.IccExtend hT U t)).of_le (hf.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
-    filter_upwards [hrep t] with x hx
-    change ‖f (t, x)‖ ≤ ‖Set.IccExtend hT U t x‖
-    rw [← hx, norm_smul, Real.norm_of_nonneg (by positivity)]
-    exact mul_le_of_le_one_left (norm_nonneg _) (inv_le_one_of_one_le₀
-      (one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg x))))
-  intro t ht
-  apply euclidean_inverseNorm_energy hfreq hr ha.le ht.1 σ f hf h₂
-  intro s hs
-  have hsT : s ∈ Set.Icc 0 T := ⟨hs.1, hs.2.trans ht.2⟩
-  have hidentity := hD ⟨s, hsT⟩
-  filter_upwards [hidentity, hinit] with x hx hx₀
-  change f (s, x) = _ at hx
-  rw [← hx₀] at hx
-  have hheat : -(a * s * ‖x‖ ^ 2) = -(a * ‖x‖ ^ 2 * s) := by ring
-  have hkernel (r : ℝ) : -(a * (s - r) * ‖x‖ ^ 2) = a * ‖x‖ ^ 2 * (r - s) := by ring
-  simpa only [hheat, hkernel] using hx
+
+  obtain ⟨f, hf, hrep, hinit, he⟩ := exists_euclidean_mild_energy_pair hfreq hr ha hT σ hC
+    initial U K hK hKn hKrep hU
+  exact ⟨f, hf, hrep, hinit, fun t ht => (he t ht).1⟩
 
 /-- Multiplication by a square-integrable scalar multiplier is Lipschitz
 from Fourier L² into Fourier L¹. -/
@@ -3422,3 +3531,5 @@ end Measureman
 #print axioms Measureman.euclidean_inverseMass_interpolation
 #print axioms Measureman.euclidean_fourier_mass_budget
 #print axioms Measureman.exists_euclidean_mild_budget_rep
+#print axioms Measureman.euclidean_weighted_energy
+#print axioms Measureman.exists_euclidean_mild_energy_pair
