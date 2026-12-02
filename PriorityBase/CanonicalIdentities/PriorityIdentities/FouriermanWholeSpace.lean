@@ -2136,3 +2136,54 @@ theorem wholeSpaceThree_cubic_of_ae_momentum (ν : ℝ) (hν : 0 < ν) :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_cubic_of_ae_momentum
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- Classical square-integrable second derivatives give the native weak
+Hessian of the existing H¹ slice and represent its Laplacian. -/
+theorem wholeSpaceThree_native_hessian_of_classical_velocity
+    (v : Space → Space) (u : PhysicalH1)
+    (hv : ContDiff ℝ 1 v) (hv' : ContDiff ℝ 1 (fderiv ℝ v))
+    (hvu : v =ᵐ[volume] (physicalH1Velocity u : Space → Space))
+    (h₁ : ∀ i : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector i)) 2 volume)
+    (h₂ : ∀ i j : Fin 3, MemLp (fun x =>
+      fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)) 2 volume) :
+    ∃ H : Fin 3 → Fin 3 → SpatialL2,
+      (∀ i, SpatialWeakGradient (physicalH1Gradient i u) (H i)) ∧
+      (∀ i j, (H i j : Space → Space) =ᵐ[volume] fun x =>
+        fderiv ℝ (fderiv ℝ v) x (coordinateVector j) (coordinateVector i)) ∧
+      (((∑ i : Fin 3, H i i) : SpatialL2) : Space → Space) =ᵐ[volume]
+        fun x => ∑ i : Fin 3, fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector i) := by
+  let V (i : Fin 3) (x : Space) := fderiv ℝ v x (coordinateVector i)
+  let D (i j : Fin 3) (x : Space) :=
+    fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)
+  have hc (i : Fin 3) : ContDiff ℝ 1 (V i) := hv'.clm_apply contDiff_const
+  have hd (i j : Fin 3) (x : Space) : fderiv ℝ (V i) x (coordinateVector j) = D j i x := by
+    change fderiv ℝ (fun y => fderiv ℝ v y (coordinateVector i)) x (coordinateVector j) = _
+    rw [fderiv_clm_apply (hv'.differentiable one_ne_zero x)
+      (differentiableAt_const (coordinateVector i))]
+    simp [D, ContinuousLinearMap.flip_apply]
+  have hL2 (i j : Fin 3) : MemLp (fun x => fderiv ℝ (V i) x (coordinateVector j)) 2 volume := by
+    simpa only [hd] using h₂ j i
+  choose W hW hDW using fun i : Fin 3 =>
+    wholeSpaceThree_exists_nativeH1 (V i) (hc i) (h₁ i) (hL2 i)
+  let H (i j : Fin 3) := physicalH1Gradient j (W i)
+  have hG (i : Fin 3) : physicalH1Velocity (W i) = physicalH1Gradient i u :=
+    Lp.ext ((hW i).symm.trans (wholeSpaceThree_native_gradient_of_classical_velocity v u hv hvu h₁ i))
+  have hweak (i : Fin 3) : SpatialWeakGradient (physicalH1Gradient i u) (H i) := by
+    rw [← hG]
+    exact physicalH1_weakGradient (W i)
+  have hAE (i j : Fin 3) : (H i j : Space → Space) =ᵐ[volume] D j i := by
+    simpa only [hd] using (hDW i j).symm
+  refine ⟨H, hweak, hAE, ?_⟩
+  filter_upwards [ae_all_iff.mpr (fun i => hAE i i),
+    Lp.coeFn_finsetSum Finset.univ (fun i : Fin 3 => H i i)] with x heq hsum
+  change (∑ i : Fin 3, H i i) x = ∑ i : Fin 3, D i i x
+  rw [show (∑ i : Fin 3, H i i) x = ∑ i : Fin 3, H i i x from hsum]
+  exact Finset.sum_congr rfl fun i _ => heq i
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_native_hessian_of_classical_velocity
