@@ -1007,6 +1007,38 @@ theorem memLp_euclideanLeray {X E : Type*} [MeasurableSpace X]
     exact (Submodule.span ℂ {frequency x})ᗮ.norm_starProjection_apply_le _
   exact ⟨hf.of_le hc hb, eLpNorm_mono_ae hb⟩
 
+/-- Projection and multiplication by a scalar heat symbol commute. -/
+theorem euclideanLeray_real_smul {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] (frequency v : E) (r : ℝ) :
+    euclideanLeray frequency ((r : ℂ) • v) = (r : ℂ) • euclideanLeray frequency v := by
+  simp only [euclideanLeray_eq_starProjection, map_smul]
+
+/-- The projected heat-divergence term in the Euclidean mild equation is
+square integrable. The Leray projection does not enlarge the heat estimate. -/
+theorem memLp_heat_of_projected_fourier_divergence {V E F : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F]
+    {μ : Measure V} {a : ℝ} (ha : 0 < a) {f : V → E} {divergence frequency : V → F}
+    (hf : MemLp f 2 μ) (hd : AEStronglyMeasurable divergence μ)
+    (hfrequency : AEStronglyMeasurable frequency μ)
+    (hdiv : ∀ᵐ x ∂μ, ‖divergence x‖ ≤ ‖x‖ * ‖f x‖) :
+    let evolved (x : V) := Real.exp (-(a * ‖x‖ ^ 2)) • euclideanLeray (frequency x) (divergence x)
+    MemLp evolved 2 μ ∧
+      eLpNorm evolved 2 μ ≤ ENNReal.ofReal ((Real.sqrt a)⁻¹) * eLpNorm f 2 μ := by
+  dsimp only
+  have hheat := memLp_heat_of_fourier_divergence ha hf hd hdiv
+  have hproj := memLp_euclideanLeray hfrequency hheat.1
+  have heq : (fun x => euclideanLeray (frequency x)
+      (Real.exp (-(a * ‖x‖ ^ 2)) • divergence x)) = fun x =>
+        Real.exp (-(a * ‖x‖ ^ 2)) • euclideanLeray (frequency x) (divergence x) := by
+    funext x
+    rw [RCLike.real_smul_eq_coe_smul (K := ℂ), RCLike.real_smul_eq_coe_smul (K := ℂ)]
+    exact
+      euclideanLeray_real_smul (frequency x) (divergence x) (Real.exp (-(a * ‖x‖ ^ 2)))
+  rw [heq] at hproj
+  exact ⟨hproj.1, hproj.2.trans hheat.2⟩
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1043,3 +1075,4 @@ end Measureman
 #print axioms Measureman.memLp_heat_multiplier
 #print axioms Measureman.exists_continuous_heat_L2
 #print axioms Measureman.memLp_euclideanLeray
+#print axioms Measureman.memLp_heat_of_projected_fourier_divergence
