@@ -1,3 +1,4 @@
+import MeasuremanContinuation
 import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.MeasureTheory.Function.L2Space
@@ -114,6 +115,35 @@ theorem memLp_euclidean_pressure {X E : Type*} [MeasurableSpace X]
       mul_le_mul_of_nonneg_left (hb x) (hw0 x)
     _ = ‖σ‖⁻¹ * (weight x * majorant x) := by rw [div_eq_mul_inv]; ring
 
+/-- The weighted pressure follows from L¹ and weighted L² of the
+velocity amplitude and the pointwise Fourier divergence estimate. -/
+theorem memLp_euclidean_pressure_of_amplitude {F E : Type*}
+    [NormedAddCommGroup F] [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [MeasurableSpace E]
+    [BorelSpace E] [SecondCountableTopology E]
+    (μ : Measure F) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    [μ.IsAddRightInvariant] {frequency forcing : F → E}
+    (hfreq : Measurable frequency) (hforce : Measurable forcing)
+    (σ : ℂ) (hσ : σ ≠ 0) {amplitude : F → ℝ} (ha : Measurable amplitude)
+    (ha0 : ∀ x, 0 ≤ amplitude x) (hL1 : Integrable amplitude μ)
+    (hL2 : MemLp amplitude 2 μ) (m : ℕ)
+    (hweighted : MemLp (fun x => (1 + ‖x‖) ^ m * amplitude x) 2 μ)
+    (hforcing : ∀ x, ‖forcing x‖ ≤ ‖frequency x‖ *
+      (∫ y, amplitude y * amplitude (x - y) ∂μ)) :
+    MemLp (fun x => (((1 + ‖x‖) ^ m : ℝ) : ℂ) *
+      (-inner ℂ (frequency x) (forcing x) / (σ * ((‖frequency x‖ ^ 2 : ℝ) : ℂ)))) 2 μ := by
+  have hfiber (x : F) : Integrable (fun y => amplitude y * amplitude (x - y)) μ := by
+    have habs : (fun y => ‖amplitude y‖ * ‖amplitude (x - y)‖) =
+        (fun y => amplitude y * amplitude (x - y)) := by
+      funext y
+      rw [Real.norm_of_nonneg (ha0 y), Real.norm_of_nonneg (ha0 (x - y))]
+    rw [← habs]
+    exact integrable_convolutionAmplitude μ hL2 hL2 x
+  exact memLp_euclidean_pressure μ hfreq hforce σ hσ
+    (by fun_prop) (by intro x; positivity)
+    (fun x => integral_nonneg fun y => mul_nonneg (ha0 y) (ha0 (x - y)))
+    (memLp_weighted_convolution μ ha ha0 hL1 m hweighted hfiber) hforcing
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -121,3 +151,4 @@ end Measureman
 #print axioms Measureman.euclidean_pressure_projection
 #print axioms Measureman.euclidean_pressure_norm_le
 #print axioms Measureman.memLp_euclidean_pressure
+#print axioms Measureman.memLp_euclidean_pressure_of_amplitude
