@@ -5,7 +5,7 @@ Authors: Tristen Harr
 -/
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import RiemannHypothesis.ComplexAnalysis.LogDerivative
+import RiemannHypothesis.ComplexAnalysis.AntiHerglotz
 import RiemannHypothesis.Xi.Definitions
 import RiemannHypothesis.Xi.FunctionalEquation
 

@@ -17,6 +17,7 @@ roots = [
   "RiemannHypothesis.ComplexAnalysis.FactorialDyadicGrowth",
   "RiemannHypothesis.ComplexAnalysis.GrowthRigidity",
   "RiemannHypothesis.ComplexAnalysis.LogDerivative",
+  "RiemannHypothesis.ComplexAnalysis.FiberSummability",
   "RiemannHypothesis.ComplexAnalysis.MellinGrowth",
   "RiemannHypothesis.ComplexAnalysis.PoleProbe",
   "RiemannHypothesis.ComplexAnalysis.ProximityGrowth",

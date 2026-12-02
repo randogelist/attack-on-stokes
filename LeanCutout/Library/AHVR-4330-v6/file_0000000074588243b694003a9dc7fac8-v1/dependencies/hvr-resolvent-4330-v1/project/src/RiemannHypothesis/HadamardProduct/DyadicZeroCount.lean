@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tristen Harr
 -/
 import Mathlib.Data.Nat.Log
+import RiemannHypothesis.ComplexAnalysis.FiberSummability
 import RiemannHypothesis.HadamardProduct.LogDerivative
 
 /-!

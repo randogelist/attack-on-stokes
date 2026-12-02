@@ -3,6 +3,7 @@ Copyright (c) 2026 Tristen Harr. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tristen Harr
 -/
+import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Order.Basic
@@ -184,5 +185,11 @@ theorem AntiHerglotzUHP.of_eventual_pointwise_tendsto_UHP
     filter_upwards [hF] with X hFX
     exact hFX z hz
   exact le_of_tendsto him_tendsto hF_im_le
+
+/-- The **overflow field** / logarithmic derivative
+  Λ[f](z) := f'(z) / f(z).
+A signed residue cloud for any factored object. -/
+noncomputable def logDerivativeResponse (f : ℂ → ℂ) : ℂ → ℂ :=
+  fun z => deriv f z / f z
 
 end OverflowResidueRH

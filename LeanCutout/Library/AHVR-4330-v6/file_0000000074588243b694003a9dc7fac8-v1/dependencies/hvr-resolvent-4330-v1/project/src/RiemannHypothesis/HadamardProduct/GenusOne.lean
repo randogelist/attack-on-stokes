@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.Calculus.LogDeriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
-import RiemannHypothesis.ComplexAnalysis.LogDerivative
+import RiemannHypothesis.ComplexAnalysis.AntiHerglotz
 
 /-!
 # HadamardProduct.GenusOne

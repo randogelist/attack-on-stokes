@@ -5,7 +5,6 @@ Authors: Tristen Harr
 -/
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.NumberTheory.LSeries.Nonvanishing
-import RiemannHypothesis.GammaCancellation.PoleSet
 import RiemannHypothesis.Xi.FunctionalEquation
 
 /-!
@@ -46,50 +45,18 @@ theorem entireRiemannXi_one_ne :
     entireRiemannXi 1 ≠ 0 := by
   norm_num [entireRiemannXi]
 
-/-- A nontrivial zeta zero is not a pullback of a Gamma pole. -/
-theorem half_not_mem_gammaPoleSet_of_nontrivial_zeta_zero
-    {s : ℂ} (hzeta : riemannZeta s = 0)
-    (hnot_trivial : ¬ ∃ n : ℕ, s = -2 * (n + 1)) :
-    s / 2 ∉ gammaPoleSet := by
-  rintro ⟨n, hn⟩
-  by_cases hn0 : n = 0
-  · subst n
-    have hs0 : s = 0 := by
-      linear_combination 2 * hn
-    subst s
-    norm_num [riemannZeta_zero] at hzeta
-  · obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn0
-    apply hnot_trivial
-    refine ⟨m, ?_⟩
-    have hn' : s / 2 = -((m : ℂ) + 1) := by
-      simpa using hn
-    linear_combination 2 * hn'
-
-private theorem xi_zero_iff_zeta_zero_off_poles {s : ℂ}
-    (hs : s / 2 ∉ gammaPoleSet) (hs1 : s ≠ 1) :
-    entireRiemannXi s = 0 ↔ riemannZeta s = 0 :=
-  entireRiemannXi_eq_zero_iff_riemannZeta_eq_zero (ne_zero_of_half_not_gammaPole hs) hs1
-    (mt Complex.Gammaℝ_eq_zero_iff.mp (mt half_mem_gammaPoleSet_iff.mpr hs))
-
-/-- Every Mathlib-nontrivial zeta zero is a zero of the entire xi function. -/
-theorem entireRiemannXi_eq_zero_of_nontrivial_zeta_zero
-    {s : ℂ} (hzeta : riemannZeta s = 0)
-    (hnot_trivial : ¬ ∃ n : ℕ, s = -2 * (n + 1))
-    (hs1 : s ≠ 1) :
-    entireRiemannXi s = 0 :=
-  (xi_zero_iff_zeta_zero_off_poles
-    (half_not_mem_gammaPoleSet_of_nontrivial_zeta_zero hzeta hnot_trivial) hs1).mpr hzeta
-
+private theorem xi_ne_zero_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) : entireRiemannXi s ≠ 0 := by
+  by_cases hs1 : s = 1
+  · simpa only [hs1] using entireRiemannXi_one_ne
+  have hpos := zero_lt_one.trans_le hs
+  exact mt (entireRiemannXi_eq_zero_iff_riemannZeta_eq_zero (Complex.ne_zero_of_re_pos hpos)
+    hs1 (Complex.Gammaℝ_ne_zero_of_re_pos hpos)).mp (riemannZeta_ne_zero_of_one_le_re hs)
 
 /-- The entire xi function has no zeros in the half-plane `1 < re s`. -/
 theorem entireRiemannXi_ne_zero_of_one_lt_re
     {s : ℂ} (hs : 1 < s.re) :
-    entireRiemannXi s ≠ 0 := by
-  have hs0 := zero_lt_one.trans hs
-  have hs1 : s ≠ 1 := by rintro rfl; simp at hs
-  exact mt (entireRiemannXi_eq_zero_iff_riemannZeta_eq_zero (Complex.ne_zero_of_re_pos hs0)
-    hs1 (Complex.Gammaℝ_ne_zero_of_re_pos hs0)).mp (riemannZeta_ne_zero_of_one_lt_re hs)
-
+    entireRiemannXi s ≠ 0 :=
+  xi_ne_zero_of_one_le_re hs.le
 
 /-- Negative-even trivial zeta zeros are not zeros of the entire xi function.
 The functional equation moves them to the zero-free half-plane. -/
@@ -100,61 +67,56 @@ theorem entireRiemannXi_neg_two_mul_nat_add_one_ne_zero (n : ℕ) :
   norm_num [Complex.sub_re, Complex.mul_re, Complex.add_re]
   exact_mod_cast Nat.zero_lt_succ n
 
-/-- A zero of the entire xi function cannot occur at a pullback of a Gamma
-pole.  Negative even points are moved by the functional equation to
-`re s > 1`; the remaining pole-pullback point is `s = 0`, where xi is
-`1 / 2`. -/
-theorem half_not_mem_gammaPoleSet_of_entireRiemannXi_zero
+/-- Every zero of the entire xi function lies strictly inside the critical
+strip.  The right boundary follows from zeta nonvanishing on `re s ≥ 1`; the
+left boundary follows by reflecting with the xi functional equation. -/
+theorem entireRiemannXi_zero_re_mem_Ioo
     {s : ℂ} (hxi : entireRiemannXi s = 0) :
-    s / 2 ∉ gammaPoleSet := by
-  rintro ⟨n, hn⟩
-  by_cases hn0 : n = 0
-  · subst n
-    have hs0 : s = 0 := by
-      linear_combination 2 * hn
-    subst s
-    norm_num [entireRiemannXi] at hxi
-  · have hnpos : (0 : ℝ) < n := by
-      exact_mod_cast Nat.pos_of_ne_zero hn0
-    have hre := congrArg Complex.re hn
-    simp at hre
-    have hright : 1 < (1 - s).re := by
-      rw [Complex.sub_re]
-      norm_num
-      nlinarith
-    apply entireRiemannXi_ne_zero_of_one_lt_re hright
-    rw [entireRiemannXi_one_sub]
-    exact hxi
+    s.re ∈ Set.Ioo (0 : ℝ) 1 := by
+  have right {z : ℂ} (hz : entireRiemannXi z = 0) : z.re < 1 :=
+    lt_of_not_ge (fun h => xi_ne_zero_of_one_le_re h hz)
+  have href : (1 - s).re < 1 := right (by rwa [entireRiemannXi_one_sub])
+  rw [Complex.sub_re, Complex.one_re] at href
+  exact ⟨by linarith, right hxi⟩
 
 /-- A zero of the entire xi function is not the totalized point `s = 1`. -/
 theorem ne_one_of_entireRiemannXi_zero
     {s : ℂ} (hxi : entireRiemannXi s = 0) :
     s ≠ 1 := by
-  intro hs
-  subst s
-  norm_num [entireRiemannXi] at hxi
+  rintro rfl
+  exact entireRiemannXi_one_ne hxi
 
 /-- Every zero of the entire xi function is a zero of Mathlib's Riemann zeta
 function. -/
 theorem riemannZeta_eq_zero_of_entireRiemannXi_zero
     {s : ℂ} (hxi : entireRiemannXi s = 0) :
-    riemannZeta s = 0 :=
-  (xi_zero_iff_zeta_zero_off_poles (half_not_mem_gammaPoleSet_of_entireRiemannXi_zero hxi)
-    (ne_one_of_entireRiemannXi_zero hxi)).mp hxi
-
+    riemannZeta s = 0 := by
+  have hs := (entireRiemannXi_zero_re_mem_Ioo hxi).1
+  exact (entireRiemannXi_eq_zero_iff_riemannZeta_eq_zero (Complex.ne_zero_of_re_pos hs)
+    (ne_one_of_entireRiemannXi_zero hxi) (Complex.Gammaℝ_ne_zero_of_re_pos hs)).mp hxi
 
 /-- A zero of the entire xi function is not a trivial negative-even zeta
 zero. -/
 theorem not_trivial_of_entireRiemannXi_zero
     {s : ℂ} (hxi : entireRiemannXi s = 0) :
     ¬ ∃ n : ℕ, s = -2 * (n + 1) := by
-  intro htrivial
-  obtain ⟨n, hn⟩ := htrivial
-  apply half_not_mem_gammaPoleSet_of_entireRiemannXi_zero hxi
-  refine ⟨n + 1, ?_⟩
-  rw [hn]
-  push_cast
-  ring
+  rintro ⟨n, rfl⟩
+  exact entireRiemannXi_neg_two_mul_nat_add_one_ne_zero n hxi
+
+/-- Every Mathlib-nontrivial zeta zero is a zero of the entire xi function. -/
+theorem entireRiemannXi_eq_zero_of_nontrivial_zeta_zero
+    {s : ℂ} (hzeta : riemannZeta s = 0)
+    (hnot_trivial : ¬ ∃ n : ℕ, s = -2 * (n + 1))
+    (hs1 : s ≠ 1) :
+    entireRiemannXi s = 0 := by
+  have hs0 : s ≠ 0 := by rintro rfl; norm_num [riemannZeta_zero] at hzeta
+  have hG : Complex.Gammaℝ s ≠ 0 := by
+    intro h
+    obtain ⟨n, hn⟩ := Complex.Gammaℝ_eq_zero_iff.mp h
+    cases n with
+    | zero => exact hs0 (by simpa using hn)
+    | succ n => exact hnot_trivial ⟨n, by simpa [Nat.cast_succ, neg_mul] using hn⟩
+  exact (entireRiemannXi_eq_zero_iff_riemannZeta_eq_zero hs0 hs1 hG).mpr hzeta
 
 /-- The zeros of the entire xi function are exactly the nontrivial zeros in
 Mathlib's formulation of the Riemann hypothesis. -/
@@ -168,33 +130,6 @@ theorem entireRiemannXi_eq_zero_iff_mathlib_nontrivial_zeta_zero
       ne_one_of_entireRiemannXi_zero hxi⟩
   · rintro ⟨hzeta, hnot_trivial, hs1⟩
     exact entireRiemannXi_eq_zero_of_nontrivial_zeta_zero hzeta hnot_trivial hs1
-
-/-- Every zero of the entire xi function lies strictly inside the critical
-strip.  The right boundary follows from zeta nonvanishing on `re s ≥ 1`; the
-left boundary follows by reflecting with the xi functional equation. -/
-theorem entireRiemannXi_zero_re_mem_Ioo
-    {s : ℂ} (hxi : entireRiemannXi s = 0) :
-    s.re ∈ Set.Ioo (0 : ℝ) 1 := by
-  have hzeta : riemannZeta s = 0 :=
-    riemannZeta_eq_zero_of_entireRiemannXi_zero hxi
-  have hre_lt_one : s.re < 1 := by
-    apply lt_of_not_ge
-    intro hre
-    exact (riemannZeta_ne_zero_of_one_le_re hre) hzeta
-  have hreflected : entireRiemannXi (1 - s) = 0 := by
-    rw [entireRiemannXi_one_sub]
-    exact hxi
-  have hzeta_reflected : riemannZeta (1 - s) = 0 :=
-    riemannZeta_eq_zero_of_entireRiemannXi_zero hreflected
-  have hreflected_lt_one : (1 - s).re < 1 := by
-    apply lt_of_not_ge
-    intro hre
-    exact (riemannZeta_ne_zero_of_one_le_re hre) hzeta_reflected
-  have hre_pos : 0 < s.re := by
-    rw [Complex.sub_re] at hreflected_lt_one
-    norm_num at hreflected_lt_one ⊢
-    linarith
-  exact ⟨hre_pos, hre_lt_one⟩
 
 /-- Consequently, the imaginary coordinate of every centered-pullback zero
 lies strictly between `-1/2` and `1/2`.  This is the geometric input that

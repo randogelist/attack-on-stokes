@@ -11,6 +11,25 @@ namespace AHVR.PrimeReconstruction
 
 variable {q : ℕ} [NeZero q]
 
+/-- The zero sum which is subtracted in the explicit formula for the
+centered Chebyshev function. -/
+def truncatedLZeroSum (χ : DirichletCharacter ℂ q) (Z : Finset ℂ) (x : ℝ) : ℂ :=
+  ∑ ρ ∈ Z, (analyticOrderNatAt χ.LFunction ρ : ℂ) * (x : ℂ) ^ ρ / ρ
+
+theorem norm_truncatedLZeroSum_le_of_re
+    (χ : DirichletCharacter ℂ q) {x : ℝ} {Z : Finset ℂ}
+    (hline : ∀ ρ ∈ Z, ρ.re = 1 / 2) (hx : 0 < x) :
+    ‖truncatedLZeroSum χ Z x‖ ≤ x ^ (1 / 2 : ℝ) *
+      ∑ ρ ∈ Z, (analyticOrderNatAt χ.LFunction ρ : ℝ) / ‖ρ‖ := by
+  classical
+  unfold truncatedLZeroSum
+  refine (norm_sum_le _ _).trans ?_
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro ρ hρ
+  rw [norm_div, norm_mul, Complex.norm_natCast, Complex.norm_cpow_eq_rpow_re_of_pos hx, hline ρ hρ]
+  exact le_of_eq (by ring)
+
 /-- All distinct nontrivial zeros up to the indicated absolute height. -/
 def IsTruncatedLZeroSet (χ : DirichletCharacter ℂ q) (T : ℝ) (Z : Finset ℂ) : Prop :=
   ∀ ρ, ρ ∈ Z ↔ CayleyGRHClosure.DirichletNontrivialZero χ ρ ∧ |ρ.im| ≤ T
