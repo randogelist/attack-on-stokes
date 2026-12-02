@@ -252,4 +252,29 @@ theorem corrected_force_periodic (ν : ℝ) {u h f : Field d}
 
 end
 
+noncomputable section
+open scoped ContDiff
+variable {d : ℕ}
+
+def shiftPressure (a : Spatial d) (p : Pressure d) : Pressure d :=
+  ⟨fun z => p.val (z + (0, a)), p.property.comp (contDiff_id.add contDiff_const)⟩
+
+theorem shift_pressureGradient (a : Spatial d) (p : Pressure d) :
+    spatialShift a (spatialPressureGradient p) = spatialPressureGradient (shiftPressure a p) := by
+  apply Subtype.ext
+  funext z i
+  change fderiv ℝ p.val (z + (0, a)) (spaceAxis i) =
+    fderiv ℝ (fun x => p.val (x + (0, a))) z (spaceAxis i)
+  rw [fderiv_comp_add_right]
+
+theorem fixedPressure_residual_periodic (ν : ℝ) (u f : Field d) (p : Pressure d)
+    (hu : PeriodicLift u) (hf : PeriodicLift f)
+    (hp : ∀ k : Fin d → ℤ, shiftPressure (fun i => (k i : ℝ)) p = p) :
+    PeriodicLift (differential ν u + spatialPressureGradient p - f) := by
+  intro k
+  simp only [differential, map_add, map_sub, map_smul, shift_directional, shift_laplacian,
+    shift_transport, shift_pressureGradient, hu k, hf k, hp k]
+
+end
+
 end AttackOnStokes.Bridges.M9_1

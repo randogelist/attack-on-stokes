@@ -282,7 +282,17 @@
       "M10.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M10_3.lean — AttackOnStokes.Bridges.M10_3.quarterPowerCompensation",
       "M6.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_3.lean — AttackOnStokes.Bridges.M6_3.ofContinuousAdmittedSolution",
       "M6.7": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_7.lean — AttackOnStokes.Bridges.M6_7.ofBoundedResponses",
-      "EH02": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EH02.lean — AttackOnStokes.Bridges.EH02.ofNormalizedEvolution"
+      "EH02": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EH02.lean — AttackOnStokes.Bridges.EH02.ofNormalizedEvolution",
+      "M10.6": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M10_6.lean — AttackOnStokes.Bridges.M10_6.closedCorrectionBudget",
+      "EH01": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EH01.lean — AttackOnStokes.Bridges.EH01.ofRadialGraph",
+      "D4-WIENER": "PriorityBase/H0108/PriorityBase/D4Wiener.lean — AttackOnStokes.Bridges.D4_WIENER.native_conclusion",
+      "M9.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M9_3.lean — AttackOnStokes.Bridges.M9_3.manufacturedConclusion",
+      "CH01": "PriorityBase/H12Small/PriorityBase/CH01Readout.lean — AttackOnStokes.Bridges.CH01.native_conclusion",
+      "D4-WIENER-READOUT": "PriorityBase/H0108/PriorityBase/D4WienerReadout.lean — AttackOnStokes.Bridges.D4_WIENER_READOUT.native_conclusion",
+      "M10.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M10_2.lean — AttackOnStokes.Bridges.M10_2.forcedContinuation",
+      "M6.5": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_5.lean — AttackOnStokes.Bridges.M6_5.ofOpenSection",
+      "FDSN-PRODUCT": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/FDSN_PRODUCT.lean — AttackOnStokes.Bridges.FDSN_PRODUCT.periodicCellConclusion",
+      "M5.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M5_3.lean — AttackOnStokes.Bridges.M5_3.calibratedConclusion"
     },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {

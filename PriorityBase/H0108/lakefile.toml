@@ -344,3 +344,114 @@ globs = [
   "NSEABReduction",
 ]
 leanOptions = [["linter.all",false],["linter.extra",false],["linter.unusedSimpArgs",false],["linter.deprecated",false],["linter.deprecated.options",false]]
+
+[[lean_lib]]
+name = "PeriodicWienerInputs"
+srcDir = "../../LeanCutout/Library/Modified-NSE-4330-v2.25/src"
+roots = []
+globs = [
+  "CInfSmall.Admission",
+  "CInfSmall.Assembly",
+  "CInfSmall.Contracts",
+  "CInfSmall.Endpoints",
+  "CInfSmall.TimeCalculus",
+  "C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY",
+  "Emperor.Forward",
+  "Emperor.FourierEquiv",
+  "Emperor.Index",
+  "Emperor.Inverse",
+  "Emperor.Linear",
+  "H12_CRITICAL_ABSORPTION",
+  "H12_CRITICAL_TRILINEAR_COMPILER",
+  "H12_FOURIER_FOUNDATIONS",
+  "H12_HOLDER_LP_ADAPTER",
+  "H12_SPECTRAL_ENERGY_BRIDGE",
+  "ModifiedNSE.AllDimensions",
+  "ModifiedNSE.AllOrderMoments",
+  "ModifiedNSE.Assembly",
+  "ModifiedNSE.Boxes",
+  "ModifiedNSE.Canonical",
+  "ModifiedNSE.ClassEquality",
+  "ModifiedNSE.CoefficientCriterion",
+  "ModifiedNSE.CoefficientTimeControl",
+  "ModifiedNSE.CofinalAdmission",
+  "ModifiedNSE.CofinalEnergy",
+  "ModifiedNSE.CofinalEstimates",
+  "ModifiedNSE.CofinalLimit",
+  "ModifiedNSE.CriticalCoverage",
+  "ModifiedNSE.CutoffBounds",
+  "ModifiedNSE.DimensionCoverage",
+  "ModifiedNSE.DimensionInitial",
+  "ModifiedNSE.DimensionOne",
+  "ModifiedNSE.Dynamics",
+  "ModifiedNSE.EnergyCancellation",
+  "ModifiedNSE.Euclidean",
+  "ModifiedNSE.ForwardTimeSeries",
+  "ModifiedNSE.Fourier",
+  "ModifiedNSE.FourierEvolutionLimit",
+  "ModifiedNSE.FourierJetEvolution",
+  "ModifiedNSE.FourierJetMultipliers",
+  "ModifiedNSE.FourierRapid",
+  "ModifiedNSE.FourierTimeJets",
+  "ModifiedNSE.FourierTimeLimit",
+  "ModifiedNSE.FourierWindowEvolution",
+  "ModifiedNSE.GalerkinCoefficientLimit",
+  "ModifiedNSE.GalerkinExistence",
+  "ModifiedNSE.HighModes",
+  "ModifiedNSE.InitialEnergy",
+  "ModifiedNSE.JointFourierSynthesis",
+  "ModifiedNSE.Kinetic",
+  "ModifiedNSE.KineticDerivative",
+  "ModifiedNSE.LatticeMoments",
+  "ModifiedNSE.MonsterEuclidean",
+  "ModifiedNSE.MonsterTheorem",
+  "ModifiedNSE.Native",
+  "ModifiedNSE.NativeAssembly",
+  "ModifiedNSE.NativeCoverage",
+  "ModifiedNSE.ParallelCoverage",
+  "ModifiedNSE.Periodic",
+  "ModifiedNSE.Physical",
+  "ModifiedNSE.PhysicalClassicalLimit",
+  "ModifiedNSE.PhysicalFourierDerivatives",
+  "ModifiedNSE.PhysicalFourierSynthesis",
+  "ModifiedNSE.PhysicalLimitMean",
+  "ModifiedNSE.PhysicalLimitTransport",
+  "ModifiedNSE.PhysicalLimitVelocity",
+  "ModifiedNSE.PhysicalLowDimensions",
+  "ModifiedNSE.PhysicalPressure",
+  "ModifiedNSE.PhysicalScaling",
+  "ModifiedNSE.PhysicalThresholdRay",
+  "ModifiedNSE.PhysicalTimeDerivative",
+  "ModifiedNSE.PhysicalViscosityMonster",
+  "ModifiedNSE.PhysicalViscosityUnion",
+  "ModifiedNSE.ShearGeneral",
+  "ModifiedNSE.SingleWindow",
+  "ModifiedNSE.SmallDataAB",
+  "ModifiedNSE.SpacetimeDirectional",
+  "ModifiedNSE.ViscosityUnion",
+  "ModifiedNSE.WienerBootstrap",
+  "ModifiedNSE.WienerConvolution",
+  "ModifiedNSE.WindowComparison",
+  "NSE_PAIRING_POINTWISE_LP_LIFT",
+  "NSE_PHYSICAL_LP_DATA_CONSTRUCTION",
+  "NSE_POINTWISE_PAIRING_IDENTIFICATION",
+  "PERIODIC_HHALF_L3_COMPONENT_COMPILER",
+  "PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS",
+]
+
+[[lean_lib]]
+name = "WienerBridgeContract"
+srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
+roots = []
+globs = ["Spine.Bridges.Prelude", "Spine.Bridges.D4_WIENER", "Spine.Bridges.D4_WIENER_READOUT", "Spine.Bridges.M4_1T", "Spine.Bridges.M4_2T", "Spine.Bridges.M4_5T", "Spine.Bridges.WR05C_L1", "Spine.Bridges.WR05C_L2T", "Spine.Bridges.WR05C_L5_TRACE"]
+
+[[lean_lib]]
+name = "PeriodicWienerBridge"
+roots = []
+globs = ["PriorityBase.D4Wiener", "PriorityBase.D4WienerReadout"]
+
+[[lean_lib]]
+name = "PeriodicReadoutSpine"
+srcDir = "../../LeanCutout/CompilePackets/Spine"
+roots = []
+globs = ["GGH", "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", "Spine.M02.CriticalFixedPoint", "Spine.M07.RegularRepresentation"]

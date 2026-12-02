@@ -1,3 +1,4 @@
+import Spine.Bridges.ClockCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
@@ -68,32 +69,10 @@ open scoped ENNReal Interval
 noncomputable def action (ρ : ℝ → ℝ) (s t : ℝ) : ℝ := ∫ r in s..t, ρ r
 noncomputable def clock (ρ : ℝ → ℝ) (s t : ℝ) : ℝ := Real.exp (- action ρ s t)
 
-/-- Composition with exp preserves absolute continuity on each compact prefix. -/
-private theorem exp_ac {a b : ℝ} {f : ℝ → ℝ} (hf : AbsolutelyContinuousOnInterval f a b) :
-    AbsolutelyContinuousOnInterval (fun t => Real.exp (f t)) a b := by
-  obtain ⟨C, hC⟩ := hf.exists_bound
-  have maps (x : ℝ) (hx : x ∈ uIcc a b) : f x ∈ Icc (-C) C := by
-    simpa [Real.norm_eq_abs, abs_le] using hC x hx
-  obtain ⟨K, hK⟩ := (Real.contDiff_exp.contDiffOn (n := 1) (s := Icc (-C) C)).exists_lipschitzOnWith
-    (by decide) (convex_Icc _ _) isCompact_Icc
-  rw [absolutelyContinuousOnInterval_iff] at hf ⊢
-  intro ε hε
-  obtain ⟨δ, hδ, h⟩ := hf (ε / (K + 1)) (by positivity)
-  refine ⟨δ, hδ, fun E hE hdist => ?_⟩
-  have hh := h E hE hdist
-  calc
-    _ ≤ ∑ i ∈ Finset.range E.1, K * dist (f (E.2 i).1) (f (E.2 i).2) := by
-      exact Finset.sum_le_sum fun i hi => hK.dist_le_mul _ (maps _ (hE.1 i hi).1)
-        _ (maps _ (hE.1 i hi).2)
-    _ = K * ∑ i ∈ Finset.range E.1, dist (f (E.2 i).1) (f (E.2 i).2) := (Finset.mul_sum ..).symm
-    _ ≤ K * (ε / (K + 1)) := mul_le_mul_of_nonneg_left hh.le (by positivity)
-    _ < (K + 1) * (ε / (K + 1)) := by gcongr; linarith
-    _ = ε := by field_simp
-
 theorem clock_unit_on_prefix (ρ : ℝ → ℝ) {s t : ℝ} (h : IntervalIntegrable ρ volume s t) :
     clock ρ s t + (∫ r in s..t, clock ρ s r * ρ r) = 1 := by
   have ac : AbsolutelyContinuousOnInterval (clock ρ s) s t :=
-    exp_ac (h.absolutelyContinuousOnInterval_intervalIntegral left_mem_uIcc).neg
+    ClockCalculus.exp_ac (h.absolutelyContinuousOnInterval_intervalIntegral left_mem_uIcc).neg
   have hint : (∫ x in s..t, deriv (clock ρ s) x) = -(∫ x in s..t, clock ρ s x * ρ x) := by
     rw [← intervalIntegral.integral_neg]
     apply intervalIntegral.integral_congr_ae

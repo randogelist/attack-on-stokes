@@ -131,4 +131,12 @@ theorem orbit_iff_same_residual (ν : ℝ) (H : AddSubgroup (Field d)) (p : Pres
     obtain ⟨h, hh, hv, hf⟩ := fibre.mpr heq
     exact ⟨⟨h, hh⟩, Prod.ext hv.symm hf.symm⟩
 
+open M9_1
+
+theorem periodicOrbit (ν : ℝ) {d : ℕ} (H : AddSubgroup (Field d))
+    (hH : ∀ h ∈ H, PeriodicLift h) (h : H) (s : Field d × Field d)
+    (hu : PeriodicLift s.1) (hf : PeriodicLift s.2) :
+    PeriodicLift ((correctionAction ν H).vadd h s).1 ∧ PeriodicLift ((correctionAction ν H).vadd h s).2 :=
+  corrected_force_periodic ν hu (hH _ h.property) hf
+
 end AttackOnStokes.Bridges.M9_2
