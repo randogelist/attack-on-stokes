@@ -334,7 +334,7 @@ Lean also checks compactness of the signed amplitude image
 (Measureman.isCompact_signedAmplitude), a common open neighborhood for
 both independent perturbations (Measureman.exists_compactSegmentPerturbation),
 and Borel measurability from finite-time openness and continuous size
-functions (Measureman.measurableSet_jointRegularity). All nine checks ran
+functions (Measureman.measurableSet_jointRegularity). All eleven checks ran (including tendsto_tailFailure and tendsto_scaledBlockFailure)
 on Lean 4.33.0 with axioms propext, Classical.choice and Quot.sound. The formalized results start with the abstract product
 law and do not supply the historical T³ covariance or the domain-specific
 regularity and Gaussian realization.

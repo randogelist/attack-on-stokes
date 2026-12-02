@@ -217,6 +217,52 @@ theorem measurableSet_jointRegularity {X : Type*} [TopologicalSpace X]
     (isOpen_lt continuous_const henergy).measurableSet).inter
     (isOpen_lt continuous_const hcritical).measurableSet
 
+/-- An almost surely converging tail leaves any open neighborhood of
+its limit with vanishing probability. -/
+theorem tendsto_tailFailure {Ω X : Type*} [MeasurableSpace Ω] [TopologicalSpace X]
+    [MeasurableSpace X] [OpensMeasurableSpace X] (law : Measure Ω)
+    [IsProbabilityMeasure law] (tail : ℕ → Ω → X) (hmap : ∀ n, Measurable (tail n))
+    {a : X} (hconv : ∀ᵐ ω ∂law, Tendsto (fun n => tail n ω) atTop (𝓝 a))
+    {W : Set X} (hW : IsOpen W) (ha : a ∈ W) :
+    Tendsto (fun n => law ((tail n) ⁻¹' W)ᶜ) atTop (𝓝 0) := by
+  let good (n : ℕ) : Set Ω := {ω | ∀ k ≥ n, tail k ω ∈ W}
+  let bad (n : ℕ) : Set Ω := (good n)ᶜ
+  have hgood (n : ℕ) : MeasurableSet (good n) := by
+    change MeasurableSet {ω | ∀ k, n ≤ k → tail k ω ∈ W}
+    rw [show {ω | ∀ k, n ≤ k → tail k ω ∈ W} =
+      ⋂ k : {k : ℕ // n ≤ k}, (tail k) ⁻¹' W by ext; simp]
+    exact MeasurableSet.iInter fun k => hmap k hW.measurableSet
+  have hanti : Antitone bad := fun _ _ hnm =>
+    Set.compl_subset_compl.mpr (fun _ hx k hk => hx k (hnm.trans hk))
+  have hnull : law (⋂ n, bad n) = 0 := by
+    apply measure_eq_zero_iff_ae_notMem.mpr
+    filter_upwards [hconv] with ω hω
+    obtain ⟨n, hn⟩ := eventually_atTop.1 (hω.eventually (hW.mem_nhds ha))
+    intro hbad
+    exact (Set.mem_iInter.mp hbad n) hn
+  have hlim : Tendsto (fun n => law (bad n)) atTop (𝓝 0) := by
+    rw [← hnull]
+    exact tendsto_measure_iInter_atTop (μ := law) (s := bad)
+      (fun n => (hgood n).compl.nullMeasurableSet) hanti ⟨0, measure_ne_top _ _⟩
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
+    (fun _ => zero_le) fun n => measure_mono
+      (Set.compl_subset_compl.mpr (fun _ hω => hω n le_rfl))
+
+/-- Shrinking a retained block by a common scalar sends its failure
+probability in every open zero-neighborhood to zero. -/
+theorem tendsto_scaledBlockFailure {Ω X : Type*} [MeasurableSpace Ω]
+    [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
+    [AddCommMonoid X] [Module ℝ X] [ContinuousSMul ℝ X]
+    (law : Measure Ω) [IsProbabilityMeasure law] (block : Ω → X)
+    (hblock : Measurable block) (scale : ℕ → ℝ)
+    (hscale : Tendsto scale atTop (𝓝 0)) {W : Set X} (hW : IsOpen W) (h0 : 0 ∈ W) :
+    Tendsto (fun n => law ((fun ω => scale n • block ω) ⁻¹' W)ᶜ) atTop (𝓝 0) := by
+  apply tendsto_tailFailure law (fun n ω => scale n • block ω) _ _ hW h0
+  · intro n
+    exact ((continuous_const.smul continuous_id).measurable).comp hblock
+  · exact Eventually.of_forall fun ω => by
+      simpa only [zero_smul] using hscale.smul (tendsto_const_nhds (x := block ω))
+
 end Measureman
 
 #print axioms Measureman.gaussianCoordinateChange
@@ -228,3 +274,5 @@ end Measureman
 #print axioms Measureman.exists_compactSegmentPerturbation
 #print axioms Measureman.isCompact_signedAmplitude
 #print axioms Measureman.measurableSet_jointRegularity
+#print axioms Measureman.tendsto_tailFailure
+#print axioms Measureman.tendsto_scaledBlockFailure
