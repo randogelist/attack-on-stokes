@@ -17,4 +17,4 @@ path = "../HVRResolvent"
 
 [[lean_lib]]
 name = "AHVRLib"
-roots = ["AHVRAssembly", "AHVRBuild", "AHVRCharacter", "AHVRCharacterCompletion", "AHVRCharacterReflection", "AHVRDiagonal", "AHVRForward", "AHVRHadamard", "AHVRODE", "AHVRPrincipal", "AHVRReverse", "AHVRSelfAdjoint", "AHVRUniqueness"]
+roots = ["AHVRAssembly", "AHVRBuild", "AHVRCharacter", "AHVRCharacterCompletion", "AHVRCharacterReflection", "AHVRDiagonal", "AHVRDiagonalGRH", "AHVRForward", "AHVRHadamard", "AHVRODE", "AHVRPoisson", "AHVRPrincipal", "AHVRReverse", "AHVRSelfAdjoint", "AHVRUniqueness", "AHVRWitness"]

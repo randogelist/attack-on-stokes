@@ -21,6 +21,7 @@ roots = [
   "CompletedPairCayleyCoverage",
   "CompletedPairLogDerivativeTotality",
   "CompletedPairSquareSlitGeometry",
+  "DirichletGRHArithmetic",
   "GeneralizedCharacter",
   "HausdorffKernel",
   "PrimitiveCompletedPair",

@@ -1,3 +1,4 @@
+import DirichletGRHArithmetic
 import CayleyRHClosure
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 
@@ -68,21 +69,6 @@ theorem ZERO_EQUIV_TRANSPORTS_CAYLEY_ZERO_LOSS
   · intro h s hs
     exact h s ((hZero s).1 hs)
 
-/-- A nontrivial zero of the analytically continued Dirichlet L-function. -/
-def DirichletNontrivialZero
-    {N : ℕ} [NeZero N]
-    (χ : DirichletCharacter ℂ N)
-    (s : ℂ) : Prop :=
-  DirichletCharacter.LFunction χ s = 0 ∧
-    0 < s.re ∧
-    s.re < 1
-
-/-- The Riemann hypothesis for one Dirichlet character. -/
-def DirichletRiemannHypothesis
-    {N : ℕ} [NeZero N]
-    (χ : DirichletCharacter ℂ N) : Prop :=
-  ∀ s : ℂ, DirichletNontrivialZero χ s → s.re = (1 / 2 : ℝ)
-
 /-- Cayley zero loss for all nontrivial zeros of one Dirichlet L-function. -/
 def DirichletCayleyZeroLoss
     {N : ℕ} [NeZero N]
@@ -135,11 +121,6 @@ theorem DIRICHLET_CAYLEY_UNIT_ENERGY_PRESERVATION_IFF_RH
     CriticalLineZeroHypothesis (DirichletNontrivialZero χ)
   exact CAYLEY_UNIT_ENERGY_PRESERVATION_FOR_IFF_CRITICAL_LINE_ZERO_HYPOTHESIS
     (DirichletNontrivialZero χ)
-
-/-- Standard GRH for primitive Dirichlet characters. -/
-def GeneralizedRiemannHypothesis : Prop :=
-  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
-    χ.IsPrimitive → DirichletRiemannHypothesis χ
 
 /-- Family-level Cayley zero loss over all primitive Dirichlet characters. -/
 def GeneralizedDirichletCayleyZeroLoss : Prop :=

@@ -1,65 +1,9 @@
+import DirichletGRHArithmetic
 import CompletedDirichletBridge
 
 namespace CayleyGRHStrong
 
 open CayleyGRHClosure
-
-/-- Primitive characters remain primitive under inversion. -/
-theorem primitive_inv
-    {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
-    (hχ : χ.IsPrimitive) : (χ⁻¹).IsPrimitive := by
-  change DirichletCharacter.conductor χ⁻¹ = N
-  rw [DirichletCharacter.conductor_inv]
-  change DirichletCharacter.conductor χ = N at hχ
-  exact hχ
-
-/-- Mathlib's genuine primitive completed-L functional equation, re-exported
-as an explicit project theorem. -/
-theorem PRIMITIVE_COMPLETED_LFUNCTION_FUNCTIONAL_EQUATION
-    {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
-    (hχ : χ.IsPrimitive) (s : ℂ) :
-    DirichletCharacter.completedLFunction χ (1 - s) =
-      N ^ (s - 1 / 2) * DirichletCharacter.rootNumber χ *
-        DirichletCharacter.completedLFunction χ⁻¹ s := by
-  exact hχ.completedLFunction_one_sub s
-
-/-- Exact zero reflection from the genuine primitive functional equation.
-No nonvanishing claim for the root number is needed: the reverse implication
-is obtained by applying the functional equation to the inverse character. -/
-theorem PRIMITIVE_COMPLETED_ZERO_REFLECTION_IFF
-    {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
-    (hχ : χ.IsPrimitive) (s : ℂ) :
-    DirichletCharacter.completedLFunction χ (1 - s) = 0 ↔
-      DirichletCharacter.completedLFunction χ⁻¹ s = 0 := by
-  constructor
-  · intro h
-    have hfe := (primitive_inv hχ).completedLFunction_one_sub (1 - s)
-    simpa [h] using hfe
-  · intro h
-    have hfe := hχ.completedLFunction_one_sub s
-    simpa [h] using hfe
-
-/-- Equivalent reflected-zero orientation. -/
-theorem PRIMITIVE_COMPLETED_ZERO_AT_S_IFF_INVERSE_AT_ONE_SUB
-    {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
-    (hχ : χ.IsPrimitive) (s : ℂ) :
-    DirichletCharacter.completedLFunction χ s = 0 ↔
-      DirichletCharacter.completedLFunction χ⁻¹ (1 - s) = 0 := by
-  simpa using PRIMITIVE_COMPLETED_ZERO_REFLECTION_IFF hχ (1 - s)
-
-/-- The completed nontrivial zero set is carried to the inverse character by
-reflection across `s ↦ 1 - s`. -/
-theorem PRIMITIVE_COMPLETED_NONTRIVIAL_ZERO_REFLECT
-    {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
-    (hχ : χ.IsPrimitive) {s : ℂ}
-    (hs : CompletedDirichletNontrivialZero χ s) :
-    CompletedDirichletNontrivialZero χ⁻¹ (1 - s) := by
-  rcases hs with ⟨hz, h0, h1⟩
-  refine ⟨(PRIMITIVE_COMPLETED_ZERO_AT_S_IFF_INVERSE_AT_ONE_SUB hχ s).1 hz, ?_, ?_⟩
-  · simp only [Complex.sub_re, Complex.one_re]
-    linarith
-  · simp only [Complex.sub_re, Complex.one_re]
-    linarith
 
 /-- Exact reflection equivalence of completed nontrivial zero predicates. -/
 theorem PRIMITIVE_COMPLETED_NONTRIVIAL_ZERO_REFLECTION_IFF
