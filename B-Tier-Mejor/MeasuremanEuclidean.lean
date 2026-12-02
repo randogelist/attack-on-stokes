@@ -144,6 +144,58 @@ theorem memLp_euclidean_pressure_of_amplitude {F E : Type*}
     (fun x => integral_nonneg fun y => mul_nonneg (ha0 y) (ha0 (x - y)))
     (memLp_weighted_convolution μ ha ha0 hL1 m hweighted hfiber) hforcing
 
+private theorem norm_scalarConvolution_le {F : Type*} [MeasurableSpace F] [AddGroup F]
+    [MeasurableAdd₂ F] [MeasurableNeg F] (μ : Measure F)
+    [μ.IsNegInvariant] [μ.IsAddLeftInvariant] {f g : F → ℂ}
+    (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : F) :
+    ‖∫ y, f y * g (x - y) ∂μ‖ ≤
+      Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ) := by
+  have hshift := μ.measurePreserving_sub_left x
+  have hc : (2 : ℝ).HolderConjugate 2 := by constructor <;> norm_num
+  have hholder := integral_mul_norm_le_Lp_mul_Lq (μ := μ) (f := f)
+    (g := fun y => g (x - y)) hc (by simpa using hf)
+    (by simpa [Function.comp_def] using hg.comp_measurePreserving hshift)
+  have heq : (∫ y, ‖g (x - y)‖ ^ (2 : ℕ) ∂μ) = ∫ y, ‖g y‖ ^ (2 : ℕ) ∂μ :=
+    hshift.integral_comp (MeasurableEquiv.subLeft x).measurableEmbedding (fun y => ‖g y‖ ^ 2)
+  calc
+    ‖∫ y, f y * g (x - y) ∂μ‖ ≤ ∫ y, ‖f y * g (x - y)‖ ∂μ :=
+      norm_integral_le_integral_norm _
+    _ ≤ _ := by
+      simp only [Real.rpow_two, heq] at hholder
+      simpa only [norm_mul, Real.sqrt_eq_rpow] using hholder
+
+/-- Componentwise Fourier convolutions converge uniformly under L²
+approximation, via a bound independent of the output frequency. -/
+theorem norm_scalarConvolution_sub_le {F : Type*}
+    [MeasurableSpace F] [AddGroup F] [MeasurableAdd₂ F] [MeasurableNeg F]
+    (μ : Measure F) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    {f g : F → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : F) :
+    ‖(∫ y, f y * f (x - y) ∂μ) - (∫ y, g y * g (x - y) ∂μ)‖ ≤
+      Real.sqrt (∫ y, ‖f y - g y‖ ^ 2 ∂μ) *
+        (Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) + Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ)) := by
+  have hshift := μ.measurePreserving_sub_left x
+  have intProd {a b : F → ℂ} (ha : MemLp a 2 μ) (hb : MemLp b 2 μ) :
+      Integrable (fun y => a y * b (x - y)) μ :=
+    ha.integrable_mul (hb.comp_measurePreserving hshift)
+  let A (y : F) := (f y - g y) * f (x - y)
+  let B (y : F) := g y * (f (x - y) - g (x - y))
+  have hA : Integrable A μ := intProd (hf.sub hg) hf
+  have hB : Integrable B μ := intProd hg (hf.sub hg)
+  have hin : (∫ y, f y * f (x - y) ∂μ) - (∫ y, g y * g (x - y) ∂μ) =
+      (∫ y, A y ∂μ) + (∫ y, B y ∂μ) := by
+    rw [← integral_sub (intProd hf hf) (intProd hg hg),
+      ← integral_add hA hB]
+    apply integral_congr_ae
+    filter_upwards with y
+    dsimp [A, B]
+    ring
+  rw [hin, mul_add]
+  apply (norm_add_le _ _).trans
+  apply add_le_add
+  · exact norm_scalarConvolution_le μ (hf.sub hg) hf x
+  · rw [mul_comm]
+    exact norm_scalarConvolution_le μ hg (hf.sub hg) x
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -152,3 +204,4 @@ end Measureman
 #print axioms Measureman.euclidean_pressure_norm_le
 #print axioms Measureman.memLp_euclidean_pressure
 #print axioms Measureman.memLp_euclidean_pressure_of_amplitude
+#print axioms Measureman.norm_scalarConvolution_sub_le

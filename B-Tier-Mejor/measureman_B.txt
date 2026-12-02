@@ -465,6 +465,10 @@ pressure directly from L¹, L² and weighted L² of the Fourier amplitude
 and the pointwise forcing estimate. Its Lean check builds
 MeasuremanContinuation.lean before importing it in MeasuremanEuclidean.lean.
 
+The scalar convolution stability bound controls the difference of two
+self-convolutions by the L² error times the sum of input L² norms,
+uniformly in the output frequency. Lean verifies this estimate.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
