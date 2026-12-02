@@ -1458,6 +1458,41 @@ theorem heat_derivative_multiplier_time_lipschitz {r a s t : ℝ} (hr : 0 ≤ r)
         ring
       _ ≤ C := mul_le_mul hsq (heat_derivative_multiplier_le ha₂) (by positivity) (by positivity)
 
+/-- The spatial smoothing operator varies Lipschitz-continuously in the
+weighted L² norm on every interval bounded away from zero. -/
+theorem eLpNorm_heat_projected_divergence_sub_le {V E F : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V]
+    [NormedAddCommGroup E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [NormedSpace ℝ F]
+    {μ : Measure V} {frequency divergence : V → F} {f : V → E}
+    (hdiv : ∀ᵐ x ∂μ, ‖divergence x‖ ≤ ‖x‖ * ‖f x‖)
+    {a s t : ℝ} (ha : 0 < a) (hs : a ≤ s) (ht : a ≤ t) :
+    let evolved (τ : ℝ) (x : V) :=
+      Real.exp (-(τ * ‖x‖ ^ 2)) • euclideanLeray (frequency x) (divergence x)
+    eLpNorm (fun x => evolved s x - evolved t x) 2 μ ≤
+      ENNReal.ofReal (((a / 2)⁻¹ * (Real.sqrt (a / 2))⁻¹) * ‖s - t‖) * eLpNorm f 2 μ := by
+  dsimp only
+  apply eLpNorm_le_mul_eLpNorm_of_ae_le_mul _ 2
+  filter_upwards [hdiv] with x hx
+  let z := euclideanLeray (frequency x) (divergence x)
+  let d := Real.exp (-(s * ‖x‖ ^ 2)) - Real.exp (-(t * ‖x‖ ^ 2))
+  have hz : ‖z‖ ≤ ‖divergence x‖ := by
+    unfold z
+    rw [euclideanLeray_eq_starProjection]
+    exact (Submodule.span ℂ {frequency x})ᗮ.norm_starProjection_apply_le _
+  change ‖Real.exp (-(s * ‖x‖ ^ 2)) • z - Real.exp (-(t * ‖x‖ ^ 2)) • z‖ ≤ _
+  rw [← sub_smul, norm_smul]
+  change ‖d‖ * ‖z‖ ≤ _
+  calc
+    _ ≤ ‖d‖ * (‖x‖ * ‖f x‖) := mul_le_mul_of_nonneg_left (hz.trans hx) (norm_nonneg _)
+    _ = ‖‖x‖ * d‖ * ‖f x‖ := by
+      rw [norm_mul, Real.norm_of_nonneg (norm_nonneg x)]
+      ring
+    _ ≤ _ := by
+      apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+      unfold d
+      rw [mul_sub]
+      exact heat_derivative_multiplier_time_lipschitz (norm_nonneg x) ha hs ht
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1505,3 +1540,4 @@ end Measureman
 #print axioms Measureman.continuousOn_duhamel_timeIntegral
 #print axioms Measureman.continuousOn_bilinear_heatDuhamel
 #print axioms Measureman.heat_derivative_multiplier_time_lipschitz
+#print axioms Measureman.eLpNorm_heat_projected_divergence_sub_le
