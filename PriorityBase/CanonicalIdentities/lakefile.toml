@@ -55,6 +55,9 @@ globs = [
   "MethbokeAddon.QuasiFeffermanA.FourierMultipliers",
   "MethbokeAddon.QuasiFeffermanA.H1Fourier",
   "MethbokeAddon.QuasiFeffermanA.H1FourierReverse",
+  "MethbokeAddon.QuasiFeffermanA.LerayMultiplier",
+  "MethbokeAddon.QuasiFeffermanA.LerayH1",
+  "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal",
   "MethbokeAddon.QuasiFeffermanA.H1Spectral",
   "MethbokeAddon.QuasiFeffermanA.PhysicalH1",
   "MethbokeAddon.QuasiFeffermanA.PhysicalH1Budget",
@@ -122,6 +125,7 @@ globs = [
   "QFA.Endpoints.Restart.HilbertTrace",
   "QFA.Endpoints.Restart.TimeTranslate",
   "QFASafeH1Restart.Endpoint",
+  "QFASafeH1Restart.ConditionalTail",
 ]
 
 [[lean_lib]]

@@ -1,4 +1,4 @@
-import QFASafeH1Restart.Endpoint
+import QFASafeH1Restart.ConditionalTail
 
 open MeasureTheory Set Filter
 open scoped BigOperators Interval Topology
