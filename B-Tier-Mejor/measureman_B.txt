@@ -605,9 +605,16 @@ one bound on physicalH1Square (u t) for every pre-endpoint t, including
 zero. MeasuremanTorusFront.lean now proves the inverse-norm energy
 inequality for the physical Fourier coefficients on every closed
 interval strictly inside the lifetime. The initial term is the original
-datum. The Lean 4.33.0 axiom audit reported only propext, Classical.choice,
-and Quot.sound. Deriving the uniform H1 bound up to the maximal lifetime
-from the Fourier estimates remains open.
+datum. Fourier interpolation gives an interval-independent bound on the
+time integral of the squared unweighted Fourier mass. Fourier synthesis
+bounds the pointwise velocity by three times this mass. Young's inequality
+and the physical enstrophy identity then give a uniform enstrophy bound by
+an integrating factor. Mean-zero Poincare supplies the uniform physical H1
+bound, which excludes finite maximal lifetime. Lean 4.33.0 checked
+torus_global_front_of_small_inverseNorm with only propext, Classical.choice,
+and Quot.sound. The theorem covers the native T^3 deterministic criterion.
+The original T^3 Gaussian and its permitted variance changes still require
+source evidence.
 
 Repository sources
 
