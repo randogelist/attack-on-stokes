@@ -1910,3 +1910,49 @@ theorem wholeSpaceThree_pressure_mixed_partials
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_pressure_mixed_partials
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- The classical pressure gradient is curl-free in compact smooth tests
+without a global integrability requirement on the scalar pressure. -/
+theorem wholeSpaceThree_pressure_curl_compact_test
+    (ψ : Space → ℝ) (hψ : ContDiff ℝ 2 ψ)
+    (φ : CompactSmoothScalarTest) (i j : Fin 3) :
+    (∫ x, fderiv ℝ φ.value x (coordinateVector j) * scalarGradient ψ x i) =
+      ∫ x, fderiv ℝ φ.value x (coordinateVector i) * scalarGradient ψ x j := by
+  let p (k : Fin 3) (x : Space) := fderiv ℝ ψ x (coordinateVector k)
+  have hc (k : Fin 3) : ContDiff ℝ 1 (p k) :=
+    (hψ.fderiv_right (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).clm_apply contDiff_const
+  have parts (k l : Fin 3) :
+      (∫ x, fderiv ℝ φ.value x (coordinateVector l) * p k x) =
+        -(∫ x, φ.value x * fderiv ℝ (p k) x (coordinateVector l)) := by
+    let e := coordinateVector l
+    have hφ' : Continuous (fun x => fderiv ℝ φ.value x e) :=
+      (φ.smooth.continuous_fderiv (by simp)).clm_apply continuous_const
+    have hp' : Continuous (fun x => fderiv ℝ (p k) x e) :=
+      ((hc k).continuous_fderiv (by norm_num)).clm_apply continuous_const
+    have h₁ : Integrable (fun x => fderiv ℝ φ.value x e • p k x) volume :=
+      (hφ'.smul (hc k).continuous).integrable_of_hasCompactSupport
+        (φ.compact_support.fderiv_apply ℝ e).smul_right
+    have h₂ : Integrable (fun x => φ.value x • fderiv ℝ (p k) x e) volume :=
+      (φ.smooth.continuous.smul hp').integrable_of_hasCompactSupport φ.compact_support.smul_right
+    have h₃ : Integrable (fun x => φ.value x • p k x) volume :=
+      (φ.smooth.continuous.smul (hc k).continuous).integrable_of_hasCompactSupport
+        φ.compact_support.smul_right
+    have h := integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable h₁ h₂ h₃
+      (fun x _ => φ.smooth.differentiable (by simp) x)
+      (fun x _ => (hc k).differentiable one_ne_zero x)
+    simpa only [smul_eq_mul, neg_neg] using congrArg Neg.neg h.symm
+  change (∫ x, fderiv ℝ φ.value x (coordinateVector j) * p i x) =
+    ∫ x, fderiv ℝ φ.value x (coordinateVector i) * p j x
+  rw [parts i j, parts j i]
+  congr 1
+  apply integral_congr_ae
+  exact Filter.Eventually.of_forall fun x => congrArg (φ.value x * ·)
+    (wholeSpaceThree_pressure_mixed_partials ψ hψ x i j)
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_pressure_curl_compact_test
