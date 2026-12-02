@@ -482,6 +482,10 @@ The Lp-limit formulation derives convergence of both Fourier input
 errors directly from the native L² norm. The remaining Euclidean
 inputs are the Sobolev approximations and transformed product formulas.
 
+The Schwartz tensor product formula also holds almost everywhere for
+its native L² Fourier representatives. The integration uses that
+frequency reflection and translation preserve Lebesgue null sets.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

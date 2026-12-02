@@ -1,5 +1,6 @@
 import MeasuremanContinuation
 import Mathlib.Analysis.Fourier.Convolution
+import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
@@ -279,6 +280,30 @@ theorem ae_eq_scalarConvolution_of_Lp_limits {F : Type*}
   · simpa only [← l2_sub_norm_eq_sqrt] using tendsto_iff_norm_sub_tendsto_zero.mp h₁
   · simpa only [← l2_sub_norm_eq_sqrt] using tendsto_iff_norm_sub_tendsto_zero.mp h₂
 
+/-- The Schwartz product identity also holds for the L² Fourier
+representatives, with the convolution evaluated by the same integral. -/
+theorem ae_euclidean_L2_fourier_pairing
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    (f g : 𝓢(V, ℂ)) :
+    ∀ᵐ x ∂(volume : Measure V),
+      (𝓕 ((SchwartzMap.pairing (ContinuousLinearMap.mul ℂ ℂ) f g).toLp 2 volume) :
+        Lp ℂ 2 (volume : Measure V)) x =
+        ∫ y, (𝓕 (f.toLp 2 volume) : Lp ℂ 2 (volume : Measure V)) y *
+          (𝓕 (g.toLp 2 volume) : Lp ℂ 2 (volume : Measure V)) (x - y) := by
+  rw [SchwartzMap.toLp_fourier_eq, SchwartzMap.toLp_fourier_eq, SchwartzMap.toLp_fourier_eq]
+  filter_upwards [(𝓕 (SchwartzMap.pairing (ContinuousLinearMap.mul ℂ ℂ) f g)).coeFn_toLp 2]
+    with x hx
+  rw [hx, euclidean_fourier_pairing, SchwartzMap.convolution_apply]
+  change (∫ y, (𝓕 f) y * (𝓕 g) (x - y)) =
+    ∫ y, ((𝓕 f).toLp 2) y * ((𝓕 g).toLp 2) (x - y)
+  apply integral_congr_ae
+  have hshift := ((volume : Measure V).measurePreserving_sub_left x).quasiMeasurePreserving
+  have hG : ∀ᵐ z ∂(volume : Measure V), ((𝓕 g).toLp 2 volume) z = (𝓕 g) z :=
+    (𝓕 g).coeFn_toLp 2 volume
+  filter_upwards [(𝓕 f).coeFn_toLp 2, hshift.ae hG] with y hy hy'
+  rw [hy, hy']
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -291,3 +316,4 @@ end Measureman
 #print axioms Measureman.ae_eq_scalarConvolution_of_approximation
 #print axioms Measureman.ae_eq_scalarConvolution_of_L2_approximation
 #print axioms Measureman.ae_eq_scalarConvolution_of_Lp_limits
+#print axioms Measureman.ae_euclidean_L2_fourier_pairing
