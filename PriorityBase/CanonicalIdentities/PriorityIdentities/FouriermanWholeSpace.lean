@@ -1227,3 +1227,54 @@ theorem wholeSpaceThree_weakGradient_inner_by_parts
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_weakGradient_inner_by_parts
+
+namespace Mejor.Fourierman
+open MethbokeAddon.QuasiFeffermanA
+open scoped BigOperators
+
+/-- Move the spatial derivatives in the native enstrophy derivative to
+the Laplacian of the original velocity. -/
+theorem wholeSpaceThree_enstrophy_hasDerivAt_laplacian
+    (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t : ℝ) (hu : HasDerivAt u uₜ t)
+    (H : Fin 3 → Fin 3 → SpatialL2)
+    (hH : ∀ i, SpatialWeakGradient (physicalH1Gradient i (u t)) (H i)) :
+    HasDerivAt (fun s => physicalH1Enstrophy (u s))
+      (-2 * inner ℝ (∑ i : Fin 3, H i i) (physicalH1Velocity uₜ)) t := by
+  have h := wholeSpaceThree_enstrophy_hasDerivAt u uₜ t hu
+  have hpair (i : Fin 3) :
+      inner ℝ (physicalH1Gradient i (u t)) (physicalH1Gradient i uₜ) =
+        -inner ℝ (H i i) (physicalH1Velocity uₜ) := by
+    have hparts := wholeSpaceThree_weakGradient_inner_by_parts
+      (physicalH1Gradient i (u t)) (physicalH1Velocity uₜ) (H i)
+      (fun j => physicalH1Gradient j uₜ) (hH i) (physicalH1_weakGradient uₜ) i
+    linarith
+  simp_rw [hpair] at h
+  rw [Finset.sum_neg_distrib, ← sum_inner, mul_neg, ← neg_mul] at h
+  exact h
+
+/-- Test the native L² momentum equation against the Laplacian. Pressure
+orthogonality is the spatial input to this identity. -/
+theorem wholeSpaceThree_enstrophy_balance_of_momentum
+    (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t ν : ℝ) (hu : HasDerivAt u uₜ t)
+    (H : Fin 3 → Fin 3 → SpatialL2)
+    (hH : ∀ i, SpatialWeakGradient (physicalH1Gradient i (u t)) (H i))
+    (conv pressure : SpatialL2)
+    (hMomentum : physicalH1Velocity uₜ + conv + pressure = ν • (∑ i : Fin 3, H i i))
+    (hPressure : inner ℝ (∑ i : Fin 3, H i i) pressure = 0) :
+    HasDerivAt (fun s => physicalH1Enstrophy (u s))
+      (2 * inner ℝ (∑ i : Fin 3, H i i) conv - 2 * ν * ‖∑ i : Fin 3, H i i‖ ^ 2) t := by
+  have h := wholeSpaceThree_enstrophy_hasDerivAt_laplacian u uₜ t hu H hH
+  let L : SpatialL2 := ∑ i : Fin 3, H i i
+  have htest := congrArg (inner ℝ L) hMomentum
+  change inner ℝ L (physicalH1Velocity uₜ + conv + pressure) = inner ℝ L (ν • L) at htest
+  change inner ℝ L pressure = 0 at hPressure
+  rw [inner_add_right, inner_add_right, hPressure, add_zero, real_inner_smul_right,
+    real_inner_self_eq_norm_sq] at htest
+  have heq : -2 * inner ℝ L (physicalH1Velocity uₜ) =
+      2 * inner ℝ L conv - 2 * ν * ‖L‖ ^ 2 := by linarith
+  exact heq ▸ h
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_hasDerivAt_laplacian
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_momentum
