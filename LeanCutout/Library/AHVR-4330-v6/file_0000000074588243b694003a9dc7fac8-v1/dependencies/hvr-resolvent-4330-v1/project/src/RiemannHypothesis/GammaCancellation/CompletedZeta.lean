@@ -42,23 +42,11 @@ structure CompletedRiemannZetaRawOffPoleFormula : Prop where
         = Complex.exp (-(s / 2) * (Real.log Real.pi : ℂ))
           * Complex.Gamma (s / 2) * riemannZeta s
 
-/-- ⭐ **PROVED — off Γ-poles implies `s ≠ 0`.** -/
-theorem ne_zero_of_half_not_gammaPole
-    {s : ℂ} (hsPole : s / 2 ∉ gammaPoleSet) :
-    s ≠ 0 := by
-  intro hs
-  apply hsPole
-  rw [hs]
-  exact ⟨0, by simp⟩
-
 /-- ⭐ **PROVED — off Γ-poles implies the Deligne Γ-factor is nonzero.** -/
 theorem GammaReal_ne_zero_of_half_not_gammaPole
     {s : ℂ} (hsPole : s / 2 ∉ gammaPoleSet) :
-    Gammaℝ s ≠ 0 := by
-  intro hG
-  rcases Complex.Gammaℝ_eq_zero_iff.mp hG with ⟨n, hn⟩
-  apply hsPole
-  exact ⟨n, by rw [hn]; ring⟩
+    Gammaℝ s ≠ 0 :=
+  mt Complex.Gammaℝ_eq_zero_iff.mp (mt half_mem_gammaPoleSet_iff.mpr hsPole)
 
 /-- ⭐ **PROVED — `Gammaℝ` as the explicit exponential Γ-factor.** -/
 theorem GammaReal_eq_exp_gamma (s : ℂ) :

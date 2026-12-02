@@ -66,7 +66,7 @@
       "declaration": "AHVR.PrimeReconstruction.correctedResponse_tendsto_euler",
       "owner_module": "AHVRPrimeEuler",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
-      "owner_line": 177,
+      "owner_line": 171,
       "check_module": "AHVRPNTChecks.A05",
       "check_file": "AHVRPNTChecks/A05.lean",
       "module_target": "+AHVRPNTChecks.A05"
@@ -99,7 +99,7 @@
       "declaration": "AHVR.PrimeReconstruction.fullMellin_eq_correctedResponse",
       "owner_module": "AHVRPrimeContinuation",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
-      "owner_line": 243,
+      "owner_line": 204,
       "check_module": "AHVRPNTChecks.A08",
       "check_file": "AHVRPNTChecks/A08.lean",
       "module_target": "+AHVRPNTChecks.A08"
@@ -253,7 +253,7 @@
       "declaration": "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
       "owner_module": "AHVRPrimeContinuation",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
-      "owner_line": 268,
+      "owner_line": 229,
       "check_module": "AHVRPNTChecks.A22",
       "check_file": "AHVRPNTChecks/A22.lean",
       "module_target": "+AHVRPNTChecks.A22"

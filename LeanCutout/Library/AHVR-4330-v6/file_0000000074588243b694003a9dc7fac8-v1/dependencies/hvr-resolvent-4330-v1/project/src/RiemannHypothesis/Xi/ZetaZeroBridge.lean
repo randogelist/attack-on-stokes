@@ -5,7 +5,7 @@ Authors: Tristen Harr
 -/
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.NumberTheory.LSeries.Nonvanishing
-import RiemannHypothesis.GammaCancellation.TextbookXi
+import RiemannHypothesis.GammaCancellation.PoleSet
 import RiemannHypothesis.Xi.FunctionalEquation
 
 /-!
@@ -65,52 +65,31 @@ theorem half_not_mem_gammaPoleSet_of_nontrivial_zeta_zero
       simpa using hn
     linear_combination 2 * hn'
 
+private theorem xi_zero_iff_zeta_zero_off_poles {s : ℂ}
+    (hs : s / 2 ∉ gammaPoleSet) (hs1 : s ≠ 1) :
+    entireRiemannXi s = 0 ↔ riemannZeta s = 0 :=
+  entireRiemannXi_eq_zero_iff_riemannZeta_eq_zero (ne_zero_of_half_not_gammaPole hs) hs1
+    (mt Complex.Gammaℝ_eq_zero_iff.mp (mt half_mem_gammaPoleSet_iff.mpr hs))
+
 /-- Every Mathlib-nontrivial zeta zero is a zero of the entire xi function. -/
 theorem entireRiemannXi_eq_zero_of_nontrivial_zeta_zero
     {s : ℂ} (hzeta : riemannZeta s = 0)
     (hnot_trivial : ¬ ∃ n : ℕ, s = -2 * (n + 1))
     (hs1 : s ≠ 1) :
-    entireRiemannXi s = 0 := by
-  have hsPole : s / 2 ∉ gammaPoleSet :=
-    half_not_mem_gammaPoleSet_of_nontrivial_zeta_zero hzeta hnot_trivial
-  rw [← completedXiRawEntireXiOffPolePointwiseFormula.pointwise_eq s hs1 hsPole]
-  simp [completedXiFunction, hzeta]
+    entireRiemannXi s = 0 :=
+  (xi_zero_iff_zeta_zero_off_poles
+    (half_not_mem_gammaPoleSet_of_nontrivial_zeta_zero hzeta hnot_trivial) hs1).mpr hzeta
+
 
 /-- The entire xi function has no zeros in the half-plane `1 < re s`. -/
 theorem entireRiemannXi_ne_zero_of_one_lt_re
     {s : ℂ} (hs : 1 < s.re) :
     entireRiemannXi s ≠ 0 := by
-  have hs0 : s ≠ 0 := by
-    intro h
-    subst s
-    norm_num at hs
-  have hs1 : s ≠ 1 := by
-    intro h
-    subst s
-    norm_num at hs
-  have hsPole : s / 2 ∉ gammaPoleSet := by
-    rintro ⟨n, hn⟩
-    have hre := congrArg Complex.re hn
-    simp at hre
-    have hn_nonneg : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    nlinarith
-  have hgamma : Complex.Gamma (s / 2) ≠ 0 := by
-    apply Complex.Gamma_ne_zero
-    intro n hn
-    exact hsPole ⟨n, hn⟩
-  have hraw : completedXiFunction s ≠ 0 := by
-    unfold completedXiFunction
-    exact mul_ne_zero
-      (mul_ne_zero
-        (mul_ne_zero
-          (mul_ne_zero
-            (mul_ne_zero (by norm_num) hs0)
-            (sub_ne_zero.mpr hs1))
-          (Complex.exp_ne_zero _))
-        hgamma)
-      (riemannZeta_ne_zero_of_one_lt_re hs)
-  rw [completedXiRawEntireXiOffPolePointwiseFormula.pointwise_eq s hs1 hsPole] at hraw
-  exact hraw
+  have hs0 := zero_lt_one.trans hs
+  have hs1 : s ≠ 1 := by rintro rfl; simp at hs
+  exact mt (entireRiemannXi_eq_zero_iff_riemannZeta_eq_zero (Complex.ne_zero_of_re_pos hs0)
+    hs1 (Complex.Gammaℝ_ne_zero_of_re_pos hs0)).mp (riemannZeta_ne_zero_of_one_lt_re hs)
+
 
 /-- Negative-even trivial zeta zeros are not zeros of the entire xi function.
 The functional equation moves them to the zero-free half-plane. -/
@@ -159,31 +138,10 @@ theorem ne_one_of_entireRiemannXi_zero
 function. -/
 theorem riemannZeta_eq_zero_of_entireRiemannXi_zero
     {s : ℂ} (hxi : entireRiemannXi s = 0) :
-    riemannZeta s = 0 := by
-  have hsPole : s / 2 ∉ gammaPoleSet :=
-    half_not_mem_gammaPoleSet_of_entireRiemannXi_zero hxi
-  have hs0 : s ≠ 0 := ne_zero_of_half_not_gammaPole hsPole
-  have hs1 : s ≠ 1 := ne_one_of_entireRiemannXi_zero hxi
-  have hgamma : Complex.Gamma (s / 2) ≠ 0 := by
-    apply Complex.Gamma_ne_zero
-    intro n hn
-    exact hsPole ⟨n, hn⟩
-  have hraw : completedXiFunction s = 0 := by
-    rw [completedXiRawEntireXiOffPolePointwiseFormula.pointwise_eq s hs1 hsPole]
-    exact hxi
-  rw [completedXiFunction] at hraw
-  have hcoefficient :
-      (1 / 2 : ℂ) * s * (s - 1)
-          * Complex.exp (-(s / 2) * (Real.log Real.pi : ℂ))
-          * Complex.Gamma (s / 2) ≠ 0 := by
-    exact mul_ne_zero
-      (mul_ne_zero
-        (mul_ne_zero
-          (mul_ne_zero (by norm_num) hs0)
-          (sub_ne_zero.mpr hs1))
-        (Complex.exp_ne_zero _))
-      hgamma
-  exact (mul_eq_zero.mp hraw).resolve_left hcoefficient
+    riemannZeta s = 0 :=
+  (xi_zero_iff_zeta_zero_off_poles (half_not_mem_gammaPoleSet_of_entireRiemannXi_zero hxi)
+    (ne_one_of_entireRiemannXi_zero hxi)).mp hxi
+
 
 /-- A zero of the entire xi function is not a trivial negative-even zeta
 zero. -/

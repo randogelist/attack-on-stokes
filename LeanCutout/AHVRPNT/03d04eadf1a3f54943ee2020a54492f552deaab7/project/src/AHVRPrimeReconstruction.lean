@@ -39,10 +39,7 @@ theorem weighted_prime_error_tendsto_zero (χ : DirichletCharacter ℂ q)
       · have hh := hKX t (subset_tsupport (f : ℝ → ℝ) ht)
         simpa only [err, norm_mul, Real.norm_eq_abs] using
           mul_le_mul_of_nonneg_left hh (abs_nonneg (f t))
-    have hp : Measurable (responsePoint X) := by
-      change Measurable (fun t : ℝ => Complex.mk (1 / 2 + width X) t)
-      simp only [Complex.mk_eq_add_mul_I]
-      exact measurable_const.add (Complex.continuous_ofReal.measurable.mul measurable_const)
+    have hp := (responsePoint_continuous X).measurable
     have hF := Character.completion_differentiable χ
     have htrue : Measurable (exactResponse χ X) :=
       Complex.continuous_re.measurable.comp
@@ -52,23 +49,14 @@ theorem weighted_prime_error_tendsto_zero (χ : DirichletCharacter ℂ q)
         ((approxResponse_aestronglyMeasurable χ X).sub htrue.aestronglyMeasurable)
     have hdiff : Integrable (err X) volume :=
       (hbase.mul_const (b X)).mono' hmeas hbound
-    have hi : Integrable (fun t : ℝ => f t * exactResponse χ X t) volume := by
-      have ha := (f.continuous.mul (approxResponse_continuous χ hX)).integrable_of_hasCompactSupport
+    have ha : Integrable (fun t : ℝ => f t * approxResponse χ X t) volume :=
+      (f.continuous.mul (approxResponse_continuous χ hX)).integrable_of_hasCompactSupport
         f.hasCompactSupport.mul_right (μ := volume)
-      apply (ha.sub hdiff).congr
-      filter_upwards with t
-      change f t * approxResponse χ X t - f t * (approxResponse χ X t - exactResponse χ X t) = _
-      ring
-    have hsum : (fun t : ℝ => f t * approxResponse χ X t) =
-        (fun t : ℝ => f t * exactResponse χ X t) + err X := by
-      funext t
-      change _ = f t * exactResponse χ X t + f t * (_ - _)
-      ring
+    have hi : Integrable (fun t : ℝ => f t * exactResponse χ X t) volume := by
+      simpa only [err, Pi.sub_def, mul_sub, sub_sub_cancel] using ha.sub hdiff
     have he : primeStatistic χ X f - weightedStatistic (exactResponse χ X) f =
         Real.pi⁻¹ * ∫ t, err X t := by
-      unfold primeStatistic weightedStatistic
-      rw [hsum, integral_add' hi hdiff]
-      ring
+      simp only [primeStatistic, weightedStatistic, err, mul_sub, integral_sub ha hi]
     have hnorm := norm_integral_le_of_norm_le (hbase.mul_const (b X)) hbound
     rw [integral_mul_const] at hnorm
     rw [he, norm_mul]

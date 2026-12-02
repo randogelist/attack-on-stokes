@@ -88,15 +88,19 @@ private theorem product_response {f g : ℂ → ℂ} {s u v : ℂ}
     HasDerivAt (fun z => f z * g z) ((f s * g s) * (u + v)) s := by
   exact (hf.mul hg).congr_deriv (by ring)
 
+theorem gamma_analyticAt_of_re_pos {z : ℂ} (hz : 0 < z.re) : AnalyticAt ℂ Complex.Gamma z := by
+  apply DifferentiableOn.analyticOnNhd (s := {w : ℂ | 0 < w.re}) _
+    (isOpen_lt continuous_const Complex.continuous_re) z hz
+  intro w hw
+  exact (Complex.differentiableAt_Gamma w fun m hm =>
+    Complex.Gamma_ne_zero_of_re_pos hw ((Complex.Gamma_eq_zero_iff w).mpr ⟨m, hm⟩)).differentiableWithinAt
+
 private theorem gammaR_response {s k : ℂ} (hs : 0 < (s + k).re) :
     HasDerivAt (fun z : ℂ => Gammaℝ (z + k))
       (Gammaℝ (s + k) * (-(Real.log Real.pi : ℂ) / 2 + Complex.digamma ((s + k) / 2) / 2)) s := by
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   have hpos : 0 < ((s + k) / 2).re := by rw [Complex.div_ofNat_re]; positivity
-  have hgD := Complex.differentiableAt_Gamma ((s + k) / 2) (by
-    intro m heq
-    rw [heq, Complex.neg_re, Complex.natCast_re] at hpos
-    linarith [Nat.cast_nonneg (α := ℝ) m])
+  have hgD := (gamma_analyticAt_of_re_pos hpos).differentiableAt
   have harg : HasDerivAt (fun z : ℂ => (z + k) / 2) (1 / 2) s :=
     ((hasDerivAt_id s).add_const k).div_const 2
   have hneg : HasDerivAt (fun z : ℂ => -(z + k) / 2) (-1 / 2) s :=
@@ -116,22 +120,12 @@ private theorem gammaR_response {s k : ℂ} (hs : 0 < (s + k).re) :
 private theorem poleFactor_response (q : ℕ) {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
     HasDerivAt (poleFactor q)
       (poleFactor q s * (if q = 1 then s⁻¹ + 1 / (s - 1) else 0)) s := by
+  change HasDerivAt (fun z => poleFactor q z) _ s
   by_cases hq : q = 1
-  · have hbranch : poleFactor q = fun z : ℂ => (1 / 2) * z * (z - 1) := by
-      funext z
-      simp only [poleFactor, if_pos hq]
-    rw [hbranch, if_pos hq]
-    have hd := ((hasDerivAt_id' s).const_mul (1 / 2 : ℂ)).mul ((hasDerivAt_id' s).sub_const 1)
-    have hpoly : HasDerivAt (fun z : ℂ => (1 / 2) * z * (z - 1))
-        ((1 / 2) * (s - 1) + (1 / 2) * s) s := by
-      simpa only [Pi.mul_def, mul_one] using hd
-    apply hpoly.congr_deriv
+  · simp only [poleFactor, if_pos hq]
+    apply (((hasDerivAt_id' s).const_mul (1 / 2 : ℂ)).mul ((hasDerivAt_id' s).sub_const 1)).congr_deriv
     field_simp [hs0, sub_ne_zero.mpr hs1] <;> ring
-  · have hbranch : poleFactor q = fun _ : ℂ => 1 := by
-      funext z
-      simp only [poleFactor, if_neg hq]
-    rw [hbranch, if_neg hq, mul_zero]
-    exact hasDerivAt_const s (1 : ℂ)
+  · simpa only [poleFactor, if_neg hq, mul_zero] using hasDerivAt_const s (1 : ℂ)
 
 /-- On the initial half-plane the logarithmic derivative of the entire completion
 splits into the ordinary logarithmic derivative, the conductor/Gamma correction,

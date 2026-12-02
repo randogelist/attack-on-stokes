@@ -37,6 +37,11 @@ theorem width_tendsto_zero : Tendsto width atTop (𝓝 0) :=
 
 def responsePoint (X : ℕ) (t : ℝ) : ℂ := ⟨1 / 2 + width X, t⟩
 
+theorem responsePoint_continuous (X : ℕ) : Continuous (responsePoint X) := by
+  change Continuous (fun t : ℝ => Complex.mk (1 / 2 + width X) t)
+  simp only [Complex.mk_eq_add_mul_I]
+  fun_prop
+
 def completionCorrection {q : ℕ} (χ : DirichletCharacter ℂ q) (s : ℂ) : ℂ := by
   classical
   let parity : ℂ := if χ.Even then 0 else 1
@@ -48,16 +53,17 @@ def approxResponse {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (t : ℝ)
   (completionCorrection χ (responsePoint X t) -
     correctedPrimeSum χ X (responsePoint X t)).re
 
-private theorem primeSum_measurable {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) :
-    Measurable (primeSum χ X) := by
-  change Measurable (fun s : ℂ => ∑ n ∈ Finset.range (X + 1), LSeries.term (twistCoeff χ) s n)
-  apply Finset.measurable_sum
+theorem primeSum_continuous {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) :
+    Continuous (primeSum χ X) := by
+  change Continuous (fun s : ℂ => ∑ n ∈ Finset.range (X + 1), LSeries.term (twistCoeff χ) s n)
+  apply continuous_finsetSum
   intro n _
   by_cases hn : n = 0
-  · subst n
-    simpa only [LSeries.term_zero] using (measurable_const : Measurable (fun _ : ℂ => (0 : ℂ)))
-  · simp only [LSeries.term_of_ne_zero hn]
-    exact measurable_const.div (measurable_const.pow measurable_id)
+  · simpa only [hn, LSeries.term_zero] using (continuous_const : Continuous fun _ : ℂ => (0 : ℂ))
+  · have hbase : (n : ℂ) ≠ 0 := by exact_mod_cast hn
+    simp only [LSeries.term_of_ne_zero hn]
+    exact continuous_const.div (continuous_iff_continuousAt.mpr fun _ => continuousAt_const_cpow hbase)
+      (fun z => Complex.cpow_ne_zero_iff.mpr (.inl hbase))
 
 private theorem primeIntegral_measurable (X : ℕ) :
     Measurable (fun z : ℂ => ∫ u in (1 : ℝ)..(X : ℝ), (u : ℂ) ^ (-z)) := by
@@ -70,12 +76,10 @@ private theorem primeIntegral_measurable (X : ℕ) :
 
 private theorem correctedPrimeSum_measurable {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) :
     Measurable (correctedPrimeSum χ X) := by
-  change Measurable (fun z : ℂ => primeSum χ X z -
-    (if q = 1 then (∫ u in (1 : ℝ)..(X : ℝ), (u : ℂ) ^ (-z)) else 0))
-  by_cases hq : q = 1
-  · simpa only [if_pos hq, Pi.sub_def] using
-      (primeSum_measurable χ X).sub (primeIntegral_measurable X)
-  · simpa only [if_neg hq, sub_zero] using primeSum_measurable χ X
+  unfold correctedPrimeSum
+  split
+  · exact (primeSum_continuous χ X).measurable.sub (primeIntegral_measurable X)
+  · exact (primeSum_continuous χ X).measurable.sub measurable_const
 
 private theorem completionCorrection_measurable {q : ℕ} (χ : DirichletCharacter ℂ q) :
     Measurable (completionCorrection χ) := by
@@ -86,22 +90,12 @@ private theorem completionCorrection_measurable {q : ℕ} (χ : DirichletCharact
   have hd : Measurable Complex.digamma := by
     change Measurable (fun s : ℂ => deriv Complex.Gamma s / Complex.Gamma s)
     exact (measurable_deriv Complex.Gamma).div hGamma
-  let κ : ℂ := if χ.Even then 0 else 1
-  have harg : Measurable (fun z : ℂ => (z + κ) / 2) := by fun_prop
-  have hp : Measurable (fun z : ℂ => if q = 1 then z⁻¹ else 0) := by
-    by_cases hq : q = 1
-    · simpa only [if_pos hq] using (measurable_inv : Measurable (fun z : ℂ => z⁻¹))
-    · simpa only [if_neg hq] using (measurable_const : Measurable (fun _ : ℂ => (0 : ℂ)))
-  change Measurable (fun z : ℂ => (if q = 1 then z⁻¹ else 0) +
-    (Real.log ((q : ℝ) / Real.pi) : ℂ) / 2 + Complex.digamma ((z + κ) / 2) / 2)
-  exact (hp.add measurable_const).add ((hd.comp harg).div measurable_const)
+  unfold completionCorrection
+  split_ifs <;> fun_prop
 
 theorem approxResponse_aestronglyMeasurable {q : ℕ} (χ : DirichletCharacter ℂ q)
     (X : ℕ) : AEStronglyMeasurable (approxResponse χ X) (volume : Measure ℝ) := by
-  have hs : Measurable (responsePoint X) := by
-    change Measurable (fun t : ℝ => Complex.mk (1 / 2 + width X) t)
-    simp only [responsePoint, Complex.mk_eq_add_mul_I]
-    exact measurable_const.add (Complex.continuous_ofReal.measurable.mul measurable_const)
+  have hs := (responsePoint_continuous X).measurable
   exact (Complex.continuous_re.measurable.comp
     (((completionCorrection_measurable χ).comp hs).sub
       ((correctedPrimeSum_measurable χ X).comp hs))).aestronglyMeasurable

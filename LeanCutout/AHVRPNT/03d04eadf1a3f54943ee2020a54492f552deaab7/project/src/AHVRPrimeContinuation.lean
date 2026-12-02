@@ -30,22 +30,17 @@ private theorem indicator_growth {E : ℝ → ℂ} (L C : ℝ) (hC : 0 ≤ C)
     (hE : ∀ t ∈ Ioi (1 : ℝ), ‖E t‖ ≤ C * (L + Real.log t) ^ 2 * t ^ (1 / 2 : ℝ))
     (r : ℝ) (hr : 1 / 2 < r) :
     (Ioi (1 : ℝ)).indicator E =O[atTop] (fun t : ℝ => t ^ r) := by
-  have hraw : (Ioi (1 : ℝ)).indicator E =O[atTop]
-      (fun t : ℝ => (Real.log t) ^ 2 * t ^ (1 / 2 : ℝ)) := by
-    apply IsBigO.of_bound (4 * C)
-    filter_upwards [eventually_gt_atTop (1 : ℝ),
-      Real.tendsto_log_atTop.eventually_ge_atTop |L|] with t ht hlog
-    have ht0 := zero_lt_one.trans ht
-    have hw := Real.rpow_nonneg ht0.le (1 / 2 : ℝ)
-    have hlog' := abs_le.mp hlog
-    have hsq : (L + Real.log t) ^ 2 ≤ (2 * Real.log t) ^ 2 :=
-      sq_le_sq' (by linarith [hlog'.1, abs_nonneg L]) (by linarith [hlog'.2])
-    rw [indicator_of_mem (show t ∈ Ioi (1 : ℝ) from ht), Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (sq_nonneg _) hw)]
-    calc
-      _ ≤ C * (L + Real.log t) ^ 2 * t ^ (1 / 2 : ℝ) := hE t ht
-      _ ≤ C * (2 * Real.log t) ^ 2 * t ^ (1 / 2 : ℝ) :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsq hC) hw
-      _ = _ := by ring
+  have hmajor : (Ioi (1 : ℝ)).indicator E =O[atTop]
+      (fun t : ℝ => (L + Real.log t) ^ 2 * t ^ (1 / 2 : ℝ)) := by
+    apply IsBigO.of_bound ‖C‖
+    filter_upwards [eventually_gt_atTop (1 : ℝ)] with t ht
+    rw [indicator_of_mem (show t ∈ Ioi (1 : ℝ) from ht), Real.norm_of_nonneg hC,
+      Real.norm_of_nonneg (by positivity)]
+    simpa only [mul_assoc] using hE t ht
+  have hc : (fun _ : ℝ => L) =O[atTop] Real.log :=
+    ((isLittleO_const_id_atTop L).comp_tendsto Real.tendsto_log_atTop).isBigO
+  have hraw := hmajor.trans (((hc.add (isBigO_refl Real.log atTop)).pow 2).mul
+    (isBigO_refl (fun t : ℝ => t ^ (1 / 2 : ℝ)) atTop))
   have hlog : (fun t : ℝ => (Real.log t) ^ 2) =O[atTop] (fun t : ℝ => t ^ (r - 1 / 2)) := by
     simpa only [Real.rpow_two] using
       (isLittleO_log_rpow_rpow_atTop (2 : ℝ) (sub_pos.mpr hr)).isBigO
@@ -105,30 +100,15 @@ private theorem correction_analyticAt {q : ℕ} [NeZero q] (χ : DirichletCharac
   have hpos : 0 < ((s + κ) / 2).re := by
     rw [Complex.div_ofNat_re, Complex.add_re]
     linarith
-  have hGamma : AnalyticOnNhd ℂ Complex.Gamma {z : ℂ | 0 < z.re} := by
-    apply DifferentiableOn.analyticOnNhd _ (isOpen_lt continuous_const Complex.continuous_re)
-    intro z hz
-    refine (Complex.differentiableAt_Gamma z (fun n he => ?_)).differentiableWithinAt
-    have hn := congrArg Complex.re he
-    simp only [Complex.neg_re, Complex.natCast_re] at hn
-    change 0 < z.re at hz
-    linarith [show (0 : ℝ) ≤ n from Nat.cast_nonneg n]
-  have hG := hGamma ((s + κ) / 2) hpos
+  have hG := gamma_analyticAt_of_re_pos hpos
   have hd : AnalyticAt ℂ Complex.digamma ((s + κ) / 2) :=
     hG.deriv.div hG (Complex.Gamma_ne_zero_of_re_pos hpos)
-  have harg : AnalyticAt ℂ (fun z : ℂ => (z + κ) / 2) s :=
-    (analyticAt_id.add analyticAt_const).div_const
   have hdarg : AnalyticAt ℂ (fun z : ℂ => Complex.digamma ((z + κ) / 2)) s :=
-    hd.comp (f := fun z : ℂ => (z + κ) / 2) (x := s) harg
-  have hpole : AnalyticAt ℂ (fun z : ℂ => if q = 1 then z⁻¹ else 0) s := by
-    by_cases hq : q = 1
-    · simp only [if_pos hq]
-      exact analyticAt_inv (𝕜 := ℂ) (Complex.ne_zero_of_re_pos (by linarith : 0 < s.re))
-    · simpa only [if_neg hq] using
-        (analyticAt_const : AnalyticAt ℂ (fun _ : ℂ => (0 : ℂ)) s)
+    hd.comp (f := fun z : ℂ => (z + κ) / 2) (x := s) ((analyticAt_id.add analyticAt_const).div_const)
+  have hs0 := Complex.ne_zero_of_re_pos (by linarith : 0 < s.re)
   change AnalyticAt ℂ (fun z : ℂ => (if q = 1 then z⁻¹ else 0) +
     (Real.log ((q : ℝ) / Real.pi) : ℂ) / 2 + Complex.digamma ((z + κ) / 2) / 2) s
-  exact (hpole.add analyticAt_const).add hdarg.div_const
+  split_ifs <;> fun_prop
 
 /-- A nonzero analytic germ solving a scalar linear ODE cannot vanish at the
 base point. At a zero differentiation lowers the order, while multiplication
@@ -137,29 +117,19 @@ private theorem ne_zero_of_deriv_eq_mul {F G : ℂ → ℂ} {s : ℂ}
     (hF : AnalyticAt ℂ F s) (hG : AnalyticAt ℂ G s)
     (hfinite : analyticOrderAt F s ≠ ⊤) (hODE : deriv F =ᶠ[𝓝 s] F * G) : F s ≠ 0 := by
   intro hz
-  have hn := hF.analyticOrderAt_ne_zero.mpr hz
-  have hcast := (Nat.cast_analyticOrderNatAt hfinite).symm
-  cases h : analyticOrderNatAt F s with
-  | zero => exact hn (by simpa [h] using hcast)
-  | succ n =>
-    have ho : analyticOrderAt F s = (n : ℕ∞) + 1 := by simpa [h] using hcast
-    have hd := analyticOrderAt_deriv_of_pos hF ho
-    have he := analyticOrderAt_congr hODE
-    rw [analyticOrderAt_mul hF hG] at he
-    have hle : analyticOrderAt F s ≤ analyticOrderAt (deriv F) s := by
-      rw [he]; exact le_self_add
-    rw [ho, hd] at hle
-    exact (not_lt_of_ge hle) (by exact_mod_cast Nat.lt_succ_self n)
+  have he := analyticOrderAt_congr hODE
+  rw [analyticOrderAt_mul hF hG] at he
+  have hle : analyticOrderAt F s ≤ analyticOrderAt (deriv F) s := he ▸ le_self_add
+  have hd : analyticOrderAt (deriv F) s + 1 = analyticOrderAt F s := by
+    simpa only [hz, sub_zero] using hF.analyticOrderAt_deriv_add_one
+  exact (lt_irrefl _) ((ENat.add_one_le_iff hfinite).mp ((add_le_add hle (le_refl (1 : ℕ∞))).trans_eq hd))
 
 /-- On a positive-width vertical line the finite arithmetic approximant varies
 continuously with height. In the pole subtraction the integration variable
 ranges over [1, X], where the base of the complex power is strictly positive. -/
 theorem approxResponse_continuous {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     {X : ℕ} (hX : 2 ≤ X) : Continuous (approxResponse χ X) := by
-  have hp : Continuous (responsePoint X) := by
-    change Continuous (fun t : ℝ => Complex.mk (1 / 2 + width X) t)
-    simp only [Complex.mk_eq_add_mul_I]
-    exact continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
+  have hp := responsePoint_continuous X
   have hc : Continuous (fun t => completionCorrection χ (responsePoint X t)) := by
     apply continuous_iff_continuousAt.mpr
     intro t
@@ -167,16 +137,7 @@ theorem approxResponse_continuous {q : ℕ} [NeZero q] (χ : DirichletCharacter 
       change 1 / 2 < 1 / 2 + width X
       linarith [width_pos hX]
     exact (correction_analyticAt χ hre).continuousAt.comp hp.continuousAt
-  have hs : Continuous (primeSum χ X) := by
-    change Continuous (fun s : ℂ => ∑ n ∈ Finset.range (X + 1), LSeries.term (twistCoeff χ) s n)
-    apply continuous_finsetSum
-    intro n _
-    by_cases hn : n = 0
-    · simpa only [hn, LSeries.term_zero] using (continuous_const : Continuous fun _ : ℂ => (0 : ℂ))
-    · simp only [LSeries.term_of_ne_zero hn]
-      have hbase : (n : ℂ) ≠ 0 := by exact_mod_cast hn
-      exact continuous_const.div (continuous_iff_continuousAt.mpr
-        (fun _ => continuousAt_const_cpow hbase)) (fun z => Complex.cpow_ne_zero_iff.mpr (.inl hbase))
+  have hs := primeSum_continuous χ X
   let g (z : ℂ) (u : ℝ) : ℂ := ((max 1 u : ℝ) : ℂ) ^ (-z)
   have hg : Continuous g.uncurry := by
     apply (Complex.continuous_ofReal.comp (continuous_const.max continuous_snd)).cpow continuous_fst.neg

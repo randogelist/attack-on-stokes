@@ -33,6 +33,23 @@ namespace OverflowResidueRH
 def gammaPoleSet : Set ℂ :=
   {z : ℂ | ∃ n : ℕ, z = -((n : ℂ))}
 
+theorem half_mem_gammaPoleSet_iff {s : ℂ} :
+    s / 2 ∈ gammaPoleSet ↔ ∃ n : ℕ, s = -(2 * n) := by
+  constructor
+  · rintro ⟨n, hn⟩
+    exact ⟨n, by rw [← div_left_inj' (show (2 : ℂ) ≠ 0 by norm_num), hn]; ring⟩
+  · rintro ⟨n, rfl⟩
+    exact ⟨n, by ring⟩
+
+/-- ⭐ **PROVED — off Γ-poles implies `s ≠ 0`.** -/
+theorem ne_zero_of_half_not_gammaPole
+    {s : ℂ} (hsPole : s / 2 ∉ gammaPoleSet) :
+    s ≠ 0 := by
+  intro hs
+  apply hsPole
+  rw [hs]
+  exact ⟨0, by simp⟩
+
 /-- **Completed-ξ Γ-pole pullback**: `s` such that `Γ(s/2)` is at a pole. -/
 def completedXiGammaPolePullbackSet : Set ℂ :=
   {s : ℂ | s / 2 ∈ gammaPoleSet}
