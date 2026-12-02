@@ -738,3 +738,49 @@ theorem wholeSpaceThree_convection_pairing_L1
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_convection_pairing_L1
+
+namespace Mejor.Fourierman
+open MeasureTheory MethbokeAddon.QuasiFeffermanA
+open scoped ENNReal NNReal
+
+/-- Interpolation between L² and L⁶ at L³, with the exact exponents
+used for the whole-space convection estimate. -/
+theorem wholeSpaceThree_eLpNorm_three_interpolate
+    {F : Type*} [NormedAddCommGroup F] (f : Space → F)
+    (hf : AEStronglyMeasurable f volume) :
+    eLpNorm f 3 volume ≤
+      eLpNorm f 2 volume ^ (1 / 2 : ℝ) * eLpNorm f 6 volume ^ (1 / 2 : ℝ) := by
+  let g : Space → ℝ := fun x => Real.sqrt ‖f x‖
+  have hg : AEStronglyMeasurable g volume :=
+    Real.continuous_sqrt.comp_aestronglyMeasurable hf.norm
+  have h₄₁₂ : ENNReal.HolderTriple (4 : ℝ≥0∞) 12 3 := ⟨by
+    apply (ENNReal.toReal_eq_toReal_iff'
+      (by simp [ENNReal.add_eq_top, ENNReal.inv_eq_top]) (by simp [ENNReal.inv_eq_top])).mp
+    rw [ENNReal.toReal_add (by simp [ENNReal.inv_eq_top]) (by simp [ENNReal.inv_eq_top])]
+    norm_num⟩
+  have hp := eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm
+    (μ := volume) (p := 4) (q := 12) (r := 3) (hpqr := h₄₁₂)
+    hg hg (fun x y : ℝ => x * y) 1
+    (Filter.Eventually.of_forall fun x => by simp [norm_mul])
+  simp only [ENNReal.coe_one, one_mul] at hp
+  have hprod : (fun x => g x * g x) = fun x => ‖f x‖ := by
+    funext x
+    exact Real.mul_self_sqrt (norm_nonneg _)
+  rw [hprod, eLpNorm_norm] at hp
+  have h4 : eLpNorm g 4 volume = eLpNorm f 2 volume ^ (1 / 2 : ℝ) := by
+    have hc : (4 : ℝ≥0∞) * ENNReal.ofReal (1 / 2 : ℝ) = 2 := by
+      apply (ENNReal.toReal_eq_toReal_iff' (by finiteness) (by simp)).mp
+      norm_num [ENNReal.toReal_mul, ENNReal.toReal_ofReal]
+    simpa only [g, Real.sqrt_eq_rpow, hc] using
+      (eLpNorm_norm_rpow (μ := volume) (p := 4) f (q := (1 / 2 : ℝ)) (by norm_num))
+  have h12 : eLpNorm g 12 volume = eLpNorm f 6 volume ^ (1 / 2 : ℝ) := by
+    have hc : (12 : ℝ≥0∞) * ENNReal.ofReal (1 / 2 : ℝ) = 6 := by
+      apply (ENNReal.toReal_eq_toReal_iff' (by finiteness) (by simp)).mp
+      norm_num [ENNReal.toReal_mul, ENNReal.toReal_ofReal]
+    simpa only [g, Real.sqrt_eq_rpow, hc] using
+      (eLpNorm_norm_rpow (μ := volume) (p := 12) f (q := (1 / 2 : ℝ)) (by norm_num))
+  exact h4 ▸ h12 ▸ hp
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_eLpNorm_three_interpolate
