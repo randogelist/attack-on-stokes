@@ -1956,3 +1956,49 @@ theorem wholeSpaceThree_pressure_curl_compact_test
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_pressure_curl_compact_test
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LeraySolenoidal
+open scoped InnerProductSpace
+
+/-- Each skew coordinate pair of a classical pressure gradient is
+solenoidal whenever it is represented in the native L² space. -/
+theorem wholeSpaceThree_pressure_skew_solenoidal
+    (ψ : Space → ℝ) (hψ : ContDiff ℝ 2 ψ) (i j : Fin 3)
+    (w : SpatialL2)
+    (hw : (w : Space → Space) =ᵐ[volume] fun x =>
+      scalarGradient ψ x i • EuclideanSpace.basisFun (Fin 3) ℝ j -
+        scalarGradient ψ x j • EuclideanSpace.basisFun (Fin 3) ℝ i) :
+    Solenoidal w := by
+  apply (solenoidal_iff_testCLM w).mpr
+  intro φ
+  rw [solenoidalTestCLM_apply]
+  have hc : Continuous (scalarGradient ψ) := by
+    change Continuous (fun x => scalarGradient ψ x)
+    simp only [wholeSpaceThree_scalarGradient_eq_gradient]
+    exact (InnerProductSpace.toDual ℝ Space).symm.continuous.comp
+      (hψ.continuous_fderiv (by norm_num))
+  have hint (k l : Fin 3) :
+      Integrable (fun x => fderiv ℝ φ.value x (coordinateVector l) * scalarGradient ψ x k)
+        volume := by
+    apply Continuous.integrable_of_hasCompactSupport
+    · exact ((φ.smooth.continuous_fderiv (by simp)).clm_apply continuous_const).mul
+        (Continuous.comp (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) k) hc)
+    · exact (φ.compact_support.fderiv_apply ℝ (coordinateVector l)).mul_right
+  calc
+    _ = ∫ x, fderiv ℝ φ.value x (coordinateVector j) * scalarGradient ψ x i -
+        fderiv ℝ φ.value x (coordinateVector i) * scalarGradient ψ x j := by
+      apply integral_congr_ae
+      filter_upwards [hw] with x hx
+      rw [hx, inner_sub_left, real_inner_smul_left, real_inner_smul_left,
+        EuclideanSpace.basisFun_inner, EuclideanSpace.basisFun_inner]
+      exact congrArg₂ Sub.sub (mul_comm _ _) (mul_comm _ _)
+    _ = 0 := by
+      rw [integral_sub (hint i j) (hint j i),
+        wholeSpaceThree_pressure_curl_compact_test ψ hψ φ i j, sub_self]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_pressure_skew_solenoidal
