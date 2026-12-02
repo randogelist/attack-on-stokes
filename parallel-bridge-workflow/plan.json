@@ -1,5 +1,7 @@
 {
   "source_register": "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
+  "cutout_endpoint_register": "endpoints/SUBSPINE_CUTOUT_ENDPOINTS.json",
+  "cutout_endpoint_index": "endpoints/SUBSPINE_CUTOUT_ENDPOINTS.md",
   "subspine_directory": "endpoints/subspines",
   "subbridge_register": "endpoints/DIMENSIONAL_BRIDGE_GRAPH.json",
   "source_snapshot": "3ae4999d4d8ed28578532b64fe35872c38a90812",

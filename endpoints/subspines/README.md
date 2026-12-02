@@ -4,6 +4,8 @@ Each of the 69 bridge assignments now has its own mathematical construction. Acr
 
 **Paper status.** 65 bridge conclusions follow on their registered inputs. 1 needs an additional hypothesis for the full target, and 3 have an open mathematical step. Status applies to the stated implication. Using it for a particular solution requires its hypotheses on that solution. Compiler evidence belongs to the exact declaration and revision recorded in the source register.
 
+Each dossier also has a **Local Lean endpoint chain**. It names the cutout declaration used at each step, the identity reached, and the hypotheses or adapters still needed for closure. The reverse register lets you start from a Lean declaration and find every numbered step that uses it. [Lean cutout endpoint register](../SUBSPINE_CUTOUT_ENDPOINTS.md)
+
 ## Where to start
 
 1. [WR05C-L1](WR05C-L1.md) constructs the real transverse Fourier scale and proves norm convergence of spectral cutoffs. The [periodic](M4.1T.md) and [Euclidean](M4.1R.md) constructions give the two physical Stokes inverses.

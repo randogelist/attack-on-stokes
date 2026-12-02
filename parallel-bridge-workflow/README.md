@@ -4,6 +4,10 @@ The active plan schedules 69 jobs in 15 stages. It combines the 48 existing cons
 
 Each packet includes its [B-Tier subspine](../endpoints/subspines/README.md). The numbered statements give the argument, direct local dependencies and the scope of the conclusion. Packet preparation reads the project-authored derivation even when no text worker is selected. The source and compiler checks retain their own evidence fields.
 
+Each assignment includes the local Lean bindings, a deduction for each numbered step, the target identity and the precise closure claim. The runner reads the registered declarations from the checkout. A missing required cutout or a declaration mismatch fails that assignment. Packet selectors link to an existing check where the path, line and name match. [Local endpoint register](../endpoints/SUBSPINE_CUTOUT_ENDPOINTS.md)
+
+When adding or removing entries, update the totals in the [register](../endpoints/SUBSPINE_CUTOUT_ENDPOINTS.json). After editing it, run `python3 parallel-bridge-workflow/cutout_endpoints.py --write` to refresh the dossier sections and the reverse index. Run the same command without `--write` to check that both agree with the register. To check source lines and prepare a single chain, run `python3 parallel-bridge-workflow/run.py --bridge CH01`.
+
 For project CI, use a checkout in WSL-Leaner on E:. The Python job count controls parallel work inside that checkout. GitHub Actions runner slots are scheduled separately. [WSL-Leaner CI and routing](../ci/README.md)
 
 ## Run from the repository root
@@ -56,7 +60,7 @@ M4.1 starts with the shared Fourier scale. Its periodic and Euclidean realizatio
 
 ## Outputs and source scope
 
-The default output is `parallel-bridge-workflow/workspace/stage_N/<ID>/`. The stage summary records the selected jobs. The per-job files have distinct owners. When a canonical job moves, its first preparation copies any handwritten notes from the recorded previous stage. Existing notes at the new location take precedence. Worker results are evaluated against the current assignment and prerequisites.
+The default output is `parallel-bridge-workflow/workspace/stage_N/<ID>/`. The stage summary records the selected jobs. The per-job files have distinct owners. When a canonical job moves, its first preparation copies any handwritten notes from the recorded previous stage. Existing notes at the new location take precedence. Worker results are evaluated against the current assignment and prerequisites. When a selected text worker uses a cached prerequisite result, the runner rechecks its required cutout declarations before passing the text downstream. A packet-only run reads the selected jobs’ sources.
 
 | File | Contents | On a rerun |
 |---|---|---|
@@ -67,6 +71,6 @@ The default output is `parallel-bridge-workflow/workspace/stage_N/<ID>/`. The st
 
 After an error the runner reports the affected bridge and returns a nonzero exit code. Independent jobs continue. Dependent text workers wait for the failed prerequisite to be repaired. The previous answer and human notes stay on disk; the status record controls which worker answer is passed downstream.
 
-The runner reads direct copies and initialized submodule paths at their registered locations. Mathlib defaults to `.lake/packages/mathlib`. Use `--mathlib-src` to point to a source checkout containing `Mathlib/` at the [referenced Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d). An absent source is recorded as `unavailable` with its pinned link. A present source with a different declaration at the registered line produces a mismatch and a nonzero exit. Repeated references share one file read within a run.
+The runner reads direct copies and initialized submodule paths at their registered locations. Mathlib defaults to `.lake/packages/mathlib`. Use `--mathlib-src` to point to a source checkout containing `Mathlib/` at the [referenced Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d). If a required local cutout is absent, its packet records `missing_cutout` and the run exits with an error. An absent optional source is recorded as `unavailable` with its pinned link. A present source with a different declaration at the registered line produces a mismatch and a nonzero exit. Repeated references share one file read within a run.
 
 The periodic FDSN closure and the optional NavierStokesAndEuler seeds retain their separate source foundations. The seed snapshots use Lean 4.34.0-rc2 and a different Mathlib revision from the consumer's Lean 4.33.0 foundation. A local declaration match establishes source availability at that line. A native proof closure requires separate evidence for the exact target. [Source inventory](../LeanCutout/CURRENT_EXTRACTION.json) · [Verification record](../docs/FORMALIZATION.md)

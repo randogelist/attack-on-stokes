@@ -37,3 +37,22 @@ Uses [S2](#s2).
 **Scope of the conclusion.** Paper consequence on the registered periodic graph, normalization, two-sided response and allowed reference class. Native identifications between ClassicalOn, the graph and the strict chart remain to be implemented. Union over viscosities cannot serve as fixed-viscosity admission.
 
 [Registered assignment](https://github.com/randogelist/attack-on-stokes/blob/057d76e9dd64511f79dba0885e917434f01d892b/parallel-bridge-workflow/stage_5/D4-WIENER-READOUT.txt) · [regular_above_fourier_threshold](https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L38) · [GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY](https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/Spine/M07/RegularRepresentation.lean#L372)
+
+<!-- begin: local Lean endpoint chain -->
+## Local Lean endpoint chain
+
+- [`regular_above_fourier_threshold`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean#L38) (theorem). For each admissible periodic datum, gives global physical regularity at any prescribed viscosity strictly above Θ_d(a).
+- [`Regular`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Periodic.lean#L53) (def). Requires a single physical velocity and pressure solving ClassicalOn at every positive horizon.
+- [`ClassicalOn`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Periodic.lean#L41) (structure). Gives exact initial trace, joint smoothness on [0,T), equation, solenoidality and zero velocity/pressure means.
+- [`mode_balance`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalPressure.lean#L148) (theorem). Physical Laplacian, pressure-gradient and convection terms balance the signed projected Fourier RHS for solenoidal spectra.
+
+1. [S1](#s1). *Cutout input:* `regular_above_fourier_threshold`, `Regular`, `ClassicalOn`. Choose the one physical pair before T. Apply ClassicalOn to T+1 in order to bound derivatives on the entire compact cylinder [0,T]×Tᵈ, recover U(0)=a and obtain membership in the registered critical graph.
+
+2. [S2](#s2). *Cutout input:* `ClassicalOn`, `mode_balance`. Project the ordinary physical momentum equation to obtain trace a and residual −P div(U⊗U); the native Fourier balance fixes the sign. Through M4.1T/M4.2T/M4.5T, expand the quadratic at a close smooth center v to bound the strict gauge by 4(t+t²)<1. If U itself is an allowed center, v=U gives zero defect.
+
+3. [S3](#s3). *Cutout input:* `Regular`. Take the trace correction a−tr(v). S2 then gives the strict representative with exact readout; repeat at every finite T for the same source solution and the same ν.
+
+**Target identity.** On Tᵈ, ν>Θ_d(a) ⇒ ∀T>0 ∃ a strict chart w_T with π(w_T)=a, on the registered periodic graph and reference inputs.
+
+**Closure.** Local declarations give the physical data and sign. The strict chart identity uses the separately registered periodic graph, response and reference dossier; the local viscosity theorem alone has ordinary physical Regular as its conclusion.
+<!-- end: local Lean endpoint chain -->

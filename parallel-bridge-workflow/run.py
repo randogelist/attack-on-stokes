@@ -133,6 +133,13 @@ def load_plan():
                 raise ValueError(f"{key}: missing title or derivation in {source}")
             row["subspine"] = body.strip()
 
+    if "cutout_endpoint_register" in plan:
+        from cutout_endpoints import register_subspines
+
+        directory = REPO / relative_source(plan["subspine_directory"])
+        register = read_json(REPO / relative_source(plan["cutout_endpoint_register"]))
+        register_subspines(register, rows, directory)
+
     # Record the effective upstream graph so that even a later standalone invocation
     # can detect a changed ancestral join after that ancestor has already rerun.
     for key in stages:
@@ -224,7 +231,8 @@ def check_anchor(anchor, cache, mathlib):
     except (OSError, UnicodeError) as exc:
         return dict(check, status="io_error", detail=str(exc))
     if source is None:
-        return dict(check, status="unavailable", detail="Source file is absent in this local checkout.")
+        status = "missing_cutout" if anchor.get("required_cutout") else "unavailable"
+        return dict(check, status=status, detail="Source file is absent in this local checkout.")
     lines, headers = source
     number, name = anchor["line"], anchor["declaration"]
     if name in headers.get(number, ()):
@@ -232,6 +240,13 @@ def check_anchor(anchor, cache, mathlib):
     other = [n for n, names in headers.items() if name in names]
     return dict(check, status="mismatch", actual_line=lines[number - 1].strip() if number <= len(lines) else None,
                 found_at_lines=other, detail="Expected declaration header is absent at the registered line.")
+
+
+def readback_problem(checks):
+    for anchor in checks:
+        if anchor["status"] in ("missing_cutout", "mismatch", "io_error"):
+            return f"{anchor['status']}: {anchor['path']}:{anchor['line']} ({anchor['declaration']})"
+    return None
 
 
 def write_atomic(path, contents):
@@ -373,6 +388,9 @@ def prepare(key, rows, stages, out, mathlib, cache, plan, states, blocked_by):
                   prerequisite_packets=links, prerequisite_graph=row["prerequisite_graph"],
                   join_note=row.get("join_note"), blocked_by=blocked_by,
                   anchor_readback=checks, readback_counts=totals)
+    if "cutout_endpoint_chain" in row:
+        packet["cutout_endpoint_register"] = plan["cutout_endpoint_register"]
+        packet["cutout_endpoint_chain"] = row["cutout_endpoint_chain"]
     if "construction_inputs" in row:
         packet["construction_inputs"] = row["construction_inputs"]
     same = False
@@ -386,7 +404,7 @@ def prepare(key, rows, stages, out, mathlib, cache, plan, states, blocked_by):
     write_json(directory / "packet.json", packet)
     write_atomic(directory / "packet.md", markdown(packet))
     initialize_notes(directory, key, out, stage, row["previous_stage"])
-    return totals, same
+    return totals, same, readback_problem(checks)
 
 
 def run_worker(key, command, out, rows, stages):
@@ -420,6 +438,35 @@ def load_states(out, stages, rows, plan):
         except (ValueError, OSError) as exc:
             states[key] = {"worker_state": "status_error", "worker_output_valid": False, "error": str(exc)}
     return states
+
+
+def preflight_cached_cutouts(selected, rows, states, stages, out, cache, mathlib):
+    # A standalone worker can consume a saved prerequisite without rerunning its stage.
+    selected_ids = {key for _, jobs in selected for key in jobs}
+    handed_off = {dep for key in selected_ids for dep in rows[key]["prerequisites"]
+                  if dep not in selected_ids and states[dep]["worker_state"] == "succeeded"}
+    ancestors = {dep for key in handed_off for dep in rows[key]["prerequisite_graph"]}
+    for key in sorted(ancestors - selected_ids):
+        if states[key]["worker_state"] != "succeeded":
+            continue
+        path = out / f"stage_{stages[key]}" / key / "packet.json"
+        problem = None
+        try:
+            previous = read_json(path)["anchor_readback"]
+            for i, anchor in enumerate(rows[key]["anchors"]):
+                if not anchor.get("required_cutout"):
+                    continue
+                current = check_anchor(anchor, cache, mathlib)
+                problem = readback_problem([current])
+                if not problem and current.get("header") != previous[i].get("header"):
+                    problem = f"changed cutout header: {anchor['path']}:{anchor['line']} ({anchor['declaration']})"
+                if problem:
+                    break
+        except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
+            problem = f"unreadable cached packet {path}: {exc}"
+        if problem:
+            states[key] = dict(worker_state="stale", worker_output_valid=False,
+                               cutout_handoff_error=problem)
 
 
 def upstream_blockers(key, rows, states):
@@ -507,6 +554,8 @@ def main():
               " missing packets or worker notes do not prevent independent preparation.")
     cache = SourceCache()
     states = load_states(out, stages, rows, plan)
+    if args.worker and "cutout_endpoint_register" in plan:
+        preflight_cached_cutouts(selected, rows, states, stages, out, cache, mathlib)
     failed = False
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         for n, jobs in selected:
@@ -521,16 +570,20 @@ def main():
                 result = {"blocked_by": blockers[key], "action": "text_worker" if args.worker else "preparation"}
                 results[key] = result
                 try:
-                    counts, same = future.result()
+                    counts, same, readback_error = future.result()
                     totals.update(counts)
                     result["readback_counts"] = counts
-                    if counts.get("mismatch") or counts.get("io_error"):
-                        raise ValueError(f"{key}: see packet.json for failed source readback")
+                    if readback_error:
+                        raise ValueError(readback_error)
                 except (OSError, ValueError) as exc:
                     result["error"] = str(exc)
                     save_state(key, "readback_failed", result, states, out, stages)
                     continue
                 if blockers[key]:
+                    details = {dep: states[dep]["cutout_handoff_error"] for dep in blockers[key]
+                               if "cutout_handoff_error" in states[dep]}
+                    if details:
+                        result["cutout_handoff_errors"] = details
                     save_state(key, "blocked", result, states, out, stages)
                 elif args.worker:
                     save_state(key, "running", result, states, out, stages)
@@ -564,7 +617,9 @@ def main():
                 if args.worker and result["worker_state"] == "failed":
                     problem = result.get("worker_error", "text worker failed")
                 if args.worker and result["worker_state"] == "blocked":
-                    problem = "worker blocked by " + ", ".join(result["blocked_by"])
+                    details = result.get("cutout_handoff_errors", {})
+                    problem = "worker blocked by " + ", ".join(
+                        f"{dep} ({details[dep]})" if dep in details else dep for dep in result["blocked_by"])
                 if problem:
                     print(f"{key}: {problem}", file=sys.stderr)
                     failed = True
@@ -580,6 +635,7 @@ def main():
                 failed = True
             print(f"Stage {n}: {len(jobs)} job(s); " +
                   ", ".join(f"{k}={totals[k]}" for k in ("checked", "unavailable", "mismatch", "io_error")) +
+                  (f", missing_cutout={totals['missing_cutout']}" if "cutout_endpoint_register" in plan else "") +
                   f"; job errors={sum('error' in entry for entry in results.values())}" +
                   (f"; worker outputs={sum(states[k]['worker_state'] == 'succeeded' for k in eligible)}"
                    f"; blocked={sum(states[k]['worker_state'] == 'blocked' for k in jobs)}"
