@@ -461,6 +461,11 @@ name = "HorizonContracts"
 srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
 roots = []
 globs = [
+  "Spine.Bridges.FourierPressure",
+  "Spine.Bridges.GraphFourierOrbits",
+  "Spine.Bridges.GraphReadout",
+  "Spine.Bridges.GraphTranslation",
+  "Spine.Bridges.PhysicalGraph",
   "Spine.Bridges.DU03",
   "Spine.Bridges.M3_1",
   "Spine.Bridges.M3_2",
@@ -478,3 +483,8 @@ globs = [
 name = "HorizonAssembly"
 roots = []
 globs = ["PriorityBase.HorizonAssembly"]
+
+[[lean_lib]]
+name = "PeriodicStokesDensity"
+roots = []
+globs = ["PriorityBase.PeriodicStokesDensity"]
