@@ -54,6 +54,16 @@ Fix a smooth compactly supported divergence-free field φ on ℝ³. WeakMomentum
 
 Under dimensional whole-space regularity at the same viscosity, localized_initial_acceleration_of_A constructs a single family of global Euclidean evolutions for the initial datum of a given periodic front. For each φ the initial velocities agree on its support for all sufficiently large localization radii. The tested physical accelerations at time zero are then exactly equal. The radius threshold may depend on φ. Positive-time identification of the two velocities and uniform local control near a proposed periodic endpoint remain open.
 
+## Tested velocity on a finite interval
+
+Write Mν(w,φ) for the integral of the products wᵢwⱼ against ∂ⱼφᵢ plus ν times the velocity paired with Δφ. For a smooth compact solenoidal test φ, both native solution contracts give an integrable scalar rate on every closed subinterval of their lifetimes. Integrating this rate from s to t gives the change in the velocity paired with φ. The proof in WeakMomentum.lean uses the fundamental theorem of calculus on each spatial line and Fubini on the compact time interval times the closed support of φ.
+
+The theorem localized_velocity_difference_of_A selects global localized solutions vₙ under whole-space regularity at viscosity ν. For every fixed φ there is a localization index N such that for every n ≥ N and every t before the end of the periodic front u,
+
+    ⟨vₙ(t) − u(t), φ⟩ = ∫₀ᵗ [Mν(vₙ(r), φ) − Mν(u(r), φ)] dr.
+
+The radius threshold is uniform in t because it comes entirely from equality of the initial velocities on the support of φ. Proving that the integral tends to zero at a positive time still requires control of the actual transport and diffusion terms. The restart theorem below also takes general scalar component tests, so deriving its hypotheses from solenoidal testing requires an additional argument.
+
 ## Three-dimensional restart from one comparison slice
 
 Let t be strictly before a finite periodic maximal time T at viscosity ν > 0. Suppose smooth whole-space comparison fields at t converge to the native lifted velocity against compactly supported smooth scalar tests, component by component. Use the fixed native unitCubeSobolevBump χ, equal to one on the unit cube and supported in the radius-three ball. Suppose each of the nine integrals of χ times the squared directional derivative of a velocity component is eventually bounded by M along the spatial approximation. Testing the velocities against the derivative of χ times a derivative of the smooth limit and integrating by parts transfers each bound to the limit. The sum controls native physicalDissipation by 9M.

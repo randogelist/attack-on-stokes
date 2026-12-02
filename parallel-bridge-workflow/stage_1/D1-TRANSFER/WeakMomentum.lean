@@ -267,4 +267,134 @@ theorem tested_terms_congr {u v φ : Field} (hφ : ContDiff ℝ ∞ φ)
 #print axioms weak_momentum_of_equation
 #print axioms euclidean_weak_momentum
 
+private noncomputable def testAt (φ : Field) (x : X) : X →L[ℝ] ℝ :=
+  ∑ i : Fin 3, (φ x i) • PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
+
+private theorem testAt_apply (φ : Field) (x y : X) :
+    testAt φ x y = ∑ i : Fin 3, y i * φ x i := by
+  simp [testAt, Fin.sum_univ_three, mul_comm]
+
+private theorem testAt_cont {S : Set (ℝ × X)} {U : ℝ × X → X} {φ : Field}
+    (hu : ContinuousOn U S) (hφ : Continuous φ) :
+    ContinuousOn (fun z : ℝ × X => testAt φ z.2 (U z)) S := by
+  simp only [testAt_apply, Fin.sum_univ_three]
+  have component (i : Fin 3) : ContinuousOn (fun z : ℝ × X => U z i * φ z.2 i) S := by
+    let L : X →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
+    exact (L.continuous.comp_continuousOn hu).mul (L.continuous.comp (hφ.comp continuous_snd)).continuousOn
+  exact ((component 0).add (component 1)).add (component 2)
+
+private theorem velocityPair_eq_integral {u φ : Field} (hu : Continuous u) (hφ : ContDiff ℝ ∞ φ)
+    (kφ : HasCompactSupport φ) :
+    velocityPair u φ = ∫ x, testAt φ x (u x) := by
+  simp only [testAt_apply, velocityPair, pair]
+  rw [integral_finsetSum]
+  intro i _
+  let L : X →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
+  exact ((L.continuous.comp hu).mul
+    (cs hφ i).continuous).integrable_of_hasCompactSupport (ks kφ i).mul_left
+
+/-- Integrating the actual spatial acceleration against a fixed compact test
+recovers its entire velocity increment on a closed time interval. -/
+theorem velocityPair_increment {a b : ℝ} (ha : 0 ≤ a) (hab : a < b)
+    {u : ℝ → Field} (φ : Field) (hφ : ContDiff ℝ ∞ φ) (kφ : HasCompactSupport φ)
+    (hu : ContDiffOn ℝ ∞ (fun z : ℝ × X => u z.1 z.2) (Set.Icc a b ×ˢ Set.univ)) :
+    ∀ rate : ℝ → ℝ, (∀ s ∈ Set.Ioo a b,
+      velocityPair (fun x => derivWithin (fun t => u t x) (Set.Ici 0) s) φ = rate s) →
+      IntervalIntegrable rate volume a b ∧
+        velocityPair (u b) φ - velocityPair (u a) φ = ∫ s in a..b, rate s := by
+  intro rate hrate
+  let J := Set.Icc a b
+  let S := J ×ˢ (Set.univ : Set X)
+  let K := tsupport φ
+  let U (z : ℝ × X) := u z.1 z.2
+  let V (z : ℝ × X) := fderivWithin ℝ U S z (1,0)
+  let F (z : ℝ × X) := testAt φ z.2 (U z)
+  let G (z : ℝ × X) := testAt φ z.2 (V z)
+  have ud : UniqueDiffOn ℝ S := (uniqueDiffOn_Icc hab).prod uniqueDiffOn_univ
+  have cv' : ContDiffOn ℝ ∞ V S := (hu.fderivWithin ud (by simp)).clm_apply contDiffOn_const
+  have cv := cv'.continuousOn
+  have cf : ContinuousOn F S := testAt_cont hu.continuousOn hφ.continuous
+  have cg : ContinuousOn G S := testAt_cont cv hφ.continuous
+  have sub : J ×ˢ K ⊆ S := fun _ hz => ⟨hz.1, Set.mem_univ _⟩
+  let m := (volume : Measure ℝ).restrict (Set.Ioc a b)
+  let μ := (volume : Measure X).restrict K
+  have ig : Integrable G (m.prod μ) := by
+    change Integrable G ((volume.restrict (Set.Ioc a b)).prod (volume.restrict K))
+    rw [Measure.prod_restrict]
+    exact ((cg.mono sub).integrableOn_compact (isCompact_Icc.prod kφ)).mono_set
+      (Set.prod_mono Set.Ioc_subset_Icc_self (Set.Subset.rfl))
+  have sl {E : Type} [NormedAddCommGroup E] {W : ℝ × X → E}
+      (hw : ContinuousOn W S) {s : ℝ} (hs : s ∈ J) : Continuous (fun x => W (s,x)) :=
+    continuousOn_univ.mp (hw.comp (continuous_const.prodMk continuous_id).continuousOn (fun _ _ => ⟨hs,trivial⟩))
+  have der (s : ℝ) (hs : s ∈ Set.Ioo a b) (x : X) :
+      HasDerivAt (fun r => u r x) (V (s,x)) s := by
+    have hn : S ∈ 𝓝 (s,x) := prod_mem_nhds (Icc_mem_nhds hs.1 hs.2) Filter.univ_mem
+    have hd := (hu.contDiffAt hn).differentiableAt (by simp)
+    dsimp only [V]
+    rw [fderivWithin_of_mem_nhds hn]
+    exact hd.hasFDerivAt.comp_hasDerivAt s ((hasDerivAt_id s).prodMk (hasDerivAt_const s x))
+  have hFTC (x : X) : (∫ s, G (s,x) ∂m) = F (b,x) - F (a,x) := by
+    have c {W : ℝ × X → ℝ} (hw : ContinuousOn W S) :
+        ContinuousOn (fun r => W (r,x)) J :=
+      hw.comp (continuous_id.prodMk continuous_const).continuousOn (fun _ hs => ⟨hs,trivial⟩)
+    rw [show (∫ s, G (s,x) ∂m) = ∫ s in a..b, G (s,x) from (intervalIntegral.integral_of_le hab.le).symm]
+    apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab.le (c cf)
+    · intro s hs
+      exact (testAt φ x).hasFDerivAt.comp_hasDerivAt s (der s hs x)
+    · exact (c cg).intervalIntegrable_of_Icc hab.le
+  have outside {W : X → X} : ∫ x, testAt φ x (W x) ∂μ = ∫ x, testAt φ x (W x) :=
+    setIntegral_eq_integral_of_forall_compl_eq_zero (fun x hx => by
+      simp [testAt_apply, image_eq_zero_of_notMem_tsupport (show x ∉ tsupport φ from hx)])
+  have atTime {s : ℝ} (hs : s ∈ J) : velocityPair (u s) φ = ∫ x, F (s,x) ∂μ :=
+    (velocityPair_eq_integral (sl hu.continuousOn hs) hφ kφ).trans outside.symm
+  have agree : (fun s => ∫ x, G (s,x) ∂μ) =ᵐ[m] rate := by
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc,
+      (volume.restrict (Set.Ioc a b)).ae_ne b] with s hs hsb
+    have hi : s ∈ Set.Ioo a b := ⟨hs.1, lt_of_le_of_ne hs.2 hsb⟩
+    have he (x : X) : derivWithin (fun t => u t x) (Set.Ici 0) s = V (s,x) :=
+      (der s hi x).hasDerivWithinAt.derivWithin (uniqueDiffOn_Ici _ _ (ha.trans hs.1.le))
+    rw [← hrate s hi]
+    simp_rw [he]
+    exact outside.trans (velocityPair_eq_integral (sl cv ⟨hi.1.le,hi.2.le⟩) hφ kφ).symm
+  refine ⟨(intervalIntegrable_iff_integrableOn_Ioc_of_le hab.le).2 (ig.integral_prod_left.congr agree), ?_⟩
+  rw [atTime (Set.right_mem_Icc.mpr hab.le), atTime (Set.left_mem_Icc.mpr hab.le)]
+  have fi {s : ℝ} (hs : s ∈ J) : Integrable (fun x => F (s,x)) μ :=
+    (sl cf hs).continuousOn.integrableOn_compact kφ
+  rw [← integral_sub (fi (Set.right_mem_Icc.mpr hab.le)) (fi (Set.left_mem_Icc.mpr hab.le))]
+  simp_rw [← hFTC]
+  rw [← integral_prod_symm G ig, integral_prod G ig, intervalIntegral.integral_of_le hab.le]
+  exact integral_congr_ae agree
+
+
+#print axioms velocityPair_increment
+/-- Pair the actual transport and viscosity terms with a compact solenoidal test. -/
+noncomputable def momentumRate (ν : ℝ) (u φ : Field) : ℝ :=
+  transportPair u φ + ν * velocityPair u (Euclidean.laplacian φ)
+
+theorem euclidean_momentum_increment {ν : ℝ} {a : Euclidean.Datum 3}
+    {u : Euclidean.Velocity 3} {p : Euclidean.Pressure 3} {τ : ENNReal}
+    (e : Euclidean.Evolution ν a u p τ) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t)
+    (ht : ENNReal.ofReal t < τ) (φ : Field) (hφ : ContDiff ℝ ∞ φ) (kφ : HasCompactSupport φ)
+    (dφ : ∀ x, Euclidean.divergence φ x = 0) :
+    IntervalIntegrable (fun r => momentumRate ν (u r) φ) volume s t ∧
+    velocityPair (u t) φ - velocityPair (u s) φ = ∫ r in s..t, momentumRate ν (u r) φ := by
+  have act {r : ℝ} (hr : r ∈ Set.Icc s t) : Euclidean.Active τ r :=
+    ⟨hs.trans hr.1, (ENNReal.ofReal_le_ofReal hr.2).trans_lt ht⟩
+  apply velocityPair_increment hs hst φ hφ kφ (e.velocity_smooth.mono (fun _ hz => act hz.1))
+  intro r hr
+  exact euclidean_weak_momentum e (act ⟨hr.1.le,hr.2.le⟩) φ hφ kφ dφ
+
+theorem velocityPair_congr {u v φ : Field} (eq : Set.EqOn u v (tsupport φ)) :
+    velocityPair u φ = velocityPair v φ := by
+  apply Finset.sum_congr rfl
+  intro i _
+  apply integral_congr_ae
+  apply Filter.Eventually.of_forall
+  intro x
+  by_cases hx : x ∈ tsupport φ
+  · simp [comp, eq hx]
+  · simp [comp, image_eq_zero_of_notMem_tsupport hx]
+
+#print axioms euclidean_momentum_increment
+
 end D1Transfer.WeakMomentum

@@ -412,4 +412,55 @@ theorem localized_initial_acceleration_of_A {ν T : ℝ} (hA : AllDimensions.NSE
 #print axioms periodic_front_weak_momentum
 #print axioms localized_initial_acceleration_of_A
 
+/-- Along a finite periodic front the native nonlinear momentum rate
+integrates to the tested velocity increment on any closed prefix. -/
+theorem periodic_front_momentum_increment {ν T : ℝ} {a : Field} {u : Velocity} {p : Pressure}
+    (front : InitialClassicalFront ν T a u p) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t < T)
+    (φ : Field) (hφ : ContDiff ℝ ∞ φ) (kφ : HasCompactSupport φ)
+    (dφ : ∀ x, Euclidean.divergence φ x = 0) :
+    IntervalIntegrable (fun r => WeakMomentum.momentumRate ν (u r) φ) volume s t ∧
+    WeakMomentum.velocityPair (u t) φ - WeakMomentum.velocityPair (u s) φ =
+      ∫ r in s..t, WeakMomentum.momentumRate ν (u r) φ := by
+  have act {r : ℝ} (hr : r ∈ Set.Icc s t) : r ∈ Set.Ico 0 T := ⟨hs.trans hr.1, hr.2.trans_lt ht⟩
+  apply WeakMomentum.velocityPair_increment hs hst φ hφ kφ
+    (front.velocity_smooth.mono (fun _ hz => act hz.1))
+  intro r hr
+  exact periodic_front_weak_momentum front (act ⟨hr.1.le,hr.2.le⟩) φ hφ kφ dφ
+
+/-- For each compact solenoidal test, a single radius threshold works
+throughout the smooth periodic lifetime. The tested difference at time t
+is exactly the integrated difference of the two physical momentum rates. -/
+theorem localized_velocity_difference_of_A {ν T : ℝ} (hA : AllDimensions.NSE_A 3 ν)
+    {b : Field} {u : Velocity} {p : Pressure} (hT : 0 < T)
+    (front : InitialClassicalFront ν T b u p) :
+    ∃ (a : ℕ → Euclidean.Datum 3) (v : ℕ → Euclidean.Velocity 3) (q : ℕ → Euclidean.Pressure 3),
+      (∀ n, Euclidean.Evolution ν (a n) (v n) (q n) ⊤) ∧
+      (∀ n, tsupport (a n).value ⊆ Metric.closedBall 0 (3*((n:ℝ)+1))) ∧
+      ∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ → (∀ x, Euclidean.divergence φ x = 0) →
+        ∀ᶠ n in atTop, ∀ t ∈ Set.Ico (0:ℝ) T,
+          WeakMomentum.velocityPair (v n t) φ - WeakMomentum.velocityPair (u t) φ =
+            ∫ r in 0..t, WeakMomentum.momentumRate ν (v n r) φ - WeakMomentum.momentumRate ν (u r) φ := by
+  have h0 : (0 : ℝ) ∈ Set.Ico 0 T := ⟨le_rfl, hT⟩
+  have hb := initial_front_smooth_slices ν T b u p front 0 h0
+  rw [front.initial] at hb
+  obtain ⟨a,v,q,hs,ks,eq⟩ := localized_wholeSpace_comparison_of_A hA b hb
+  refine ⟨a,v,q,hs,ks,?_⟩
+  intro φ hφ kφ dφ
+  filter_upwards [eq (tsupport φ) kφ] with n hn
+  have hi : WeakMomentum.velocityPair (v n 0) φ = WeakMomentum.velocityPair (u 0) φ := by
+    rw [front.initial]
+    exact WeakMomentum.velocityPair_congr hn
+  intro t ht
+  rcases ht.1.eq_or_lt with he | hp
+  · subst t
+    simp [hi]
+  · obtain ⟨hv,ev⟩ := WeakMomentum.euclidean_momentum_increment (hs n) le_rfl hp
+      ENNReal.ofReal_lt_top φ hφ kφ dφ
+    obtain ⟨hu,eu⟩ := periodic_front_momentum_increment front le_rfl hp ht.2 φ hφ kφ dφ
+    rw [intervalIntegral.integral_sub hv hu, ← ev, ← eu, hi]
+    ring
+
+#print axioms periodic_front_momentum_increment
+#print axioms localized_velocity_difference_of_A
+
 end D1Transfer
