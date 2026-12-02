@@ -430,6 +430,10 @@ The resulting square-mass estimate controls the Sobolev-weighted
 convolution by the product of the squared L¹ mass and the weighted
 L² mass. The proof uses invariance under translation and reflection.
 
+Measureman.memLp_weighted_convolution converts the square-mass estimate
+to weighted L² for the nonnegative Bochner convolution. It uses L¹ and
+weighted L² of the amplitude and integrability of each convolution fiber.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

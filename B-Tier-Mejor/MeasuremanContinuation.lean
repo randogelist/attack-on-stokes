@@ -513,6 +513,66 @@ theorem weighted_convolution_square_mass_le {F : Type*} [SeminormedAddCommGroup 
       gcongr
       exact convolution_square_mass_le μ ha hv
 
+/-- The nonnegative Bochner convolution of an L¹ amplitude lies in
+weighted L² when the amplitude does and each convolution fiber is integrable. -/
+theorem memLp_weighted_convolution {F : Type*} [SeminormedAddCommGroup F]
+    [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
+    (μ : Measure F) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    [μ.IsAddRightInvariant] {a : F → ℝ} (ha : Measurable a) (ha0 : ∀ x, 0 ≤ a x)
+    (hL1 : Integrable a μ) (m : ℕ)
+    (hL2 : MemLp (fun x => (1 + ‖x‖) ^ m * a x) 2 μ)
+    (hfiber : ∀ x, Integrable (fun y => a y * a (x - y)) μ) :
+    MemLp (fun x => (1 + ‖x‖) ^ m * (∫ y, a y * a (x - y) ∂μ)) 2 μ := by
+  let w (x : F) : ℝ := (1 + ‖x‖) ^ m
+  let aNN (x : F) := ENNReal.ofReal (a x)
+  let c (x : F) := ∫⁻ y, aNN y * aNN (x - y) ∂μ
+  have hw0 (x : F) : 0 ≤ w x := by dsimp [w]; positivity
+  have hw : Measurable w := by dsimp [w]; fun_prop
+  have haNN : Measurable aNN := ha.ennreal_ofReal
+  have hc : Measurable c := Measurable.lintegral_prod_right'
+    ((haNN.comp measurable_snd).mul (haNN.comp (measurable_fst.sub measurable_snd)))
+  have hconv (x : F) : ENNReal.ofReal (∫ y, a y * a (x - y) ∂μ) = c x := by
+    rw [ofReal_integral_eq_lintegral_ofReal (hfiber x)
+      (Filter.Eventually.of_forall fun y => mul_nonneg (ha0 y) (ha0 (x - y)))]
+    exact lintegral_congr fun y => ENNReal.ofReal_mul (ha0 y)
+  have hcReal (x : F) : (c x).toReal = ∫ y, a y * a (x - y) ∂μ := by
+    rw [← hconv, ENNReal.toReal_ofReal (integral_nonneg fun y => mul_nonneg (ha0 y) (ha0 (x - y)))]
+  have hmass₁ : (∫⁻ x, aNN x ∂μ) < ⊤ := by
+    change (∫⁻ x, ENNReal.ofReal (a x) ∂μ) < ⊤
+    rw [← ofReal_integral_eq_lintegral_ofReal hL1 (Filter.Eventually.of_forall ha0)]
+    exact ENNReal.ofReal_lt_top
+  have hmass₂ : (∫⁻ x, (ENNReal.ofReal (w x) * aNN x) ^ 2 ∂μ) < ⊤ := by
+    have hh := (eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by simp)).mp hL2.2
+    rw [ENNReal.toReal_ofNat] at hh
+    simp only [ENNReal.rpow_two] at hh
+    convert hh using 1
+    apply lintegral_congr
+    intro x
+    change (ENNReal.ofReal (w x) * ENNReal.ofReal (a x)) ^ (2 : ℕ) = ‖w x * a x‖ₑ ^ (2 : ℕ)
+    rw [Real.enorm_eq_ofReal (mul_nonneg (hw0 x) (ha0 x)), ENNReal.ofReal_mul (hw0 x)]
+  refine ⟨?_, ?_⟩
+  · have hm : Measurable (fun x => w x * (c x).toReal) := hw.mul hc.ennreal_toReal
+    simpa only [hcReal] using hm.aestronglyMeasurable (μ := μ)
+  · apply (eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by simp)).mpr
+    have hbound := weighted_convolution_square_mass_le μ haNN m
+    have hconstant : (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) ^ (2 : ℕ) < ⊤ :=
+      ENNReal.pow_lt_top (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (by simp))
+    have hfinite := ENNReal.mul_lt_top hconstant
+      (ENNReal.mul_lt_top (ENNReal.pow_lt_top (n := 2) hmass₁) hmass₂)
+    refine lt_of_le_of_lt ?_ hfinite
+    have heq : (∫⁻ x, ‖(1 + ‖x‖) ^ m * (∫ y, a y * a (x - y) ∂μ)‖ₑ ^ (2 : ℝ) ∂μ) =
+        ∫⁻ x, (ENNReal.ofReal (w x) * c x) ^ 2 ∂μ := by
+      apply lintegral_congr
+      intro x
+      change ‖w x * (∫ y, a y * a (x - y) ∂μ)‖ₑ ^ (2 : ℝ) =
+        (ENNReal.ofReal (w x) * c x) ^ (2 : ℕ)
+      rw [ENNReal.rpow_two,
+        Real.enorm_eq_ofReal (mul_nonneg (hw0 x)
+          (integral_nonneg fun y => mul_nonneg (ha0 y) (ha0 (x - y)))),
+        ENNReal.ofReal_mul (hw0 x), hconv]
+    rw [ENNReal.toReal_ofNat, heq]
+    exact hbound
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -532,3 +592,4 @@ end Measureman
 #print axioms Measureman.sobolevWeight_split
 #print axioms Measureman.weighted_convolution_le
 #print axioms Measureman.weighted_convolution_square_mass_le
+#print axioms Measureman.memLp_weighted_convolution
