@@ -2598,6 +2598,48 @@ theorem integral_L2_ae_eq_integral_fiber {X Y E : Type*}
   · intro s hs hν
     exact integral_congr_ae (hlocal s hs hν)
 
+/-- Evaluating a simple function of L² classes gives a jointly measurable
+representative, because each time fiber selects one of finitely many classes. -/
+theorem measurable_uncurry_simple_L2 {X Y E : Type*}
+    [MeasurableSpace X] [MeasurableSpace Y]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
+    {ν : Measure Y} (F : SimpleFunc X (Lp E 2 ν)) :
+    Measurable (fun z : X × Y => F z.1 z.2) := by
+  classical
+  intro s hs
+  have heq : (fun z : X × Y => F z.1 z.2) ⁻¹' s =
+      ⋃ u : Set.range F, (F ⁻¹' {(u : Lp E 2 ν)}).prod ((u : Lp E 2 ν) ⁻¹' s) := by
+    ext z
+    constructor
+    · intro hz
+      exact Set.mem_iUnion.mpr ⟨⟨F z.1, ⟨z.1, rfl⟩⟩, ⟨rfl, hz⟩⟩
+    · intro hz
+      obtain ⟨u, h₁, h₂⟩ := Set.mem_iUnion.mp hz
+      change F z.1 = (u : Lp E 2 ν) at h₁
+      change F z.1 z.2 ∈ s
+      rw [h₁]
+      exact h₂
+  rw [heq]
+  haveI : Finite (Set.range F) := F.finite_range
+  exact MeasurableSet.iUnion fun u =>
+    (F.measurableSet_fiber u).prod ((Lp.stronglyMeasurable (u : Lp E 2 ν)).measurable hs)
+
+/-- The joint L² square mass of a lifted simple function is exactly the
+time integral of the squares of the norms of its frequency classes. -/
+theorem lintegral_uncurry_simple_L2_sq {X Y E : Type*}
+    [MeasurableSpace X] [MeasurableSpace Y]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
+    (μ : Measure X) (ν : Measure Y) [SFinite ν] (F : SimpleFunc X (Lp E 2 ν)) :
+    (∫⁻ z : X × Y, ‖F z.1 z.2‖ₑ ^ (2 : ℕ) ∂(μ.prod ν)) =
+      ∫⁻ x, ‖F x‖ₑ ^ (2 : ℕ) ∂μ := by
+  rw [lintegral_prod _ ((measurable_uncurry_simple_L2 F).enorm.pow_const _).aemeasurable]
+  apply lintegral_congr
+  intro x
+  rw [Lp.enorm_def, eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+  simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
+  rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+  norm_num
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2670,3 +2712,4 @@ end Measureman
 #print axioms Measureman.integral_L1_ae_eq_integral_fiber
 #print axioms Measureman.finiteMeasure_L2_to_L1_ae_eq
 #print axioms Measureman.integral_L2_ae_eq_integral_fiber
+#print axioms Measureman.lintegral_uncurry_simple_L2_sq
