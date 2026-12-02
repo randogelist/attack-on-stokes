@@ -74,6 +74,41 @@ theorem fourierman_pressure_L1 (μ : Measure G) [SFinite μ] [μ.IsAddRightInvar
   rw [L1.norm_eq_integral_norm F,L1.norm_eq_integral_norm H]
   exact integral_convolution L hf hg
 
+/-- Every nonnegative submultiplicative frequency weight passes through the
+order-zero pressure contraction. Both inputs can be different velocities. -/
+theorem fourierman_pressure_weighted (μ : Measure G) [SFinite μ] [μ.IsAddRightInvariant]
+    (wave : G → EuclideanSpace ℂ (Fin d)) (hw : Measurable wave) (F H : Lp V 1 μ)
+    (w : G → ℝ) (hm : Measurable w) (hn : ∀ x, 0 ≤ w x)
+    (hs : ∀ x y, w x ≤ w y * w (x-y))
+    (hf : Integrable (fun y => w y * ‖F y‖) μ)
+    (hg : Integrable (fun y => w y * ‖H y‖) μ) :
+    Integrable (fun x => w x * ‖fouriermanPressureAmplitude μ wave F H x‖) μ ∧
+      (∫ x, w x * ‖fouriermanPressureAmplitude μ wave F H x‖ ∂μ) ≤
+        (∫ y, w y * ‖F y‖ ∂μ) * ∫ y, w y * ‖H y‖ ∂μ := by
+  let L := ContinuousLinearMap.mul ℝ ℝ
+  let B := convolution (fun y => w y * ‖F y‖) (fun y => w y * ‖H y‖) L μ
+  have hb : Integrable B μ := hf.integrable_convolution L hg
+  have hP := (fourierman_pressure_L1 μ wave hw F H).1
+  have he : ∀ᵐ x ∂μ, w x * ‖fouriermanPressureAmplitude μ wave F H x‖ ≤ B x := by
+    filter_upwards [hf.ae_convolution_exists L hg] with x hi
+    calc
+      _ ≤ w x * ∫ y, ‖pressureSymbol (wave x) (F y) (H (x-y))‖ ∂μ :=
+        mul_le_mul_of_nonneg_left (norm_integral_le_integral_norm _) (hn x)
+      _ = ∫ y, w x * ‖pressureSymbol (wave x) (F y) (H (x-y))‖ ∂μ := (integral_const_mul _ _).symm
+      _ ≤ B x := by
+        apply integral_mono_of_nonneg (Eventually.of_forall (fun _ => mul_nonneg (hn _) (norm_nonneg _))) hi
+        apply Eventually.of_forall
+        intro y
+        calc
+          _ ≤ (w y * w (x-y)) * (‖F y‖ * ‖H (x-y)‖) :=
+            mul_le_mul (hs x y) (pressureSymbol_bound _ _ _) (norm_nonneg _) (mul_nonneg (hn _) (hn _))
+          _ = _ := by change _ = (w y * ‖F y‖) * (w (x-y) * ‖H (x-y)‖); ring
+  have ht : Integrable (fun x => w x * ‖fouriermanPressureAmplitude μ wave F H x‖) μ := by
+    apply hb.mono' (hm.aestronglyMeasurable.mul hP.norm.aestronglyMeasurable)
+    filter_upwards [he] with x hx
+    simpa only [Pi.mul_apply,Real.norm_of_nonneg (mul_nonneg (hn x) (norm_nonneg _))] using hx
+  exact ⟨ht,(integral_mono_ae ht hb he).trans_eq (integral_convolution L hf hg)⟩
+
 /-- At every positive heat lag the projected convection is the conservative
 unprojected convection plus the Fourier gradient of this scalar pressure.
 The identity also covers the zero frequency. -/
@@ -207,3 +242,5 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.fourierman_euclidean_pressure_readout
 #print axioms Mejor.Fourierman.fourierman_periodic_pressure_readout
 #print axioms Mejor.Fourierman.fourierman_restart_pressure_momentum
+
+#print axioms Mejor.Fourierman.fourierman_pressure_weighted
