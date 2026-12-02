@@ -2861,6 +2861,110 @@ theorem measurable_euclideanLeray {X E : Type*} [MeasurableSpace X]
     Complex.continuous_ofReal.measurable.comp (hfreq.norm.pow_const _)
   exact hf.sub ((hi.div hd).smul hfreq)
 
+/-- The Euclidean mild equation holds on almost every Fourier frequency at
+each prescribed time, with a jointly measurable velocity representative. -/
+theorem exists_euclidean_mild_frequency_rep {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) {m : ℕ} {a T : ℝ} (ha : 0 < a)
+    (hT : 0 ≤ T) (σ : ℂ) {C : ℝ} (hC : 0 ≤ C)
+    (initial : Lp E 2 (volume : Measure V))
+    (U : C(Set.Icc (0 : ℝ) T, Lp E 2 (volume : Measure V)))
+    (K : ℝ → Lp E 2 (volume : Measure V) →L[ℝ] Lp E 2 (volume : Measure V) →L[ℝ]
+      Lp E 2 (volume : Measure V))
+    (hK : ContinuousOn K (Set.Ioi 0))
+    (hKn : ∀ s > 0, ∀ Y Z, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹)
+    (hKrep : ∀ t > 0, ∀ Y Z, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+      Real.exp (-(a * t * ‖x‖ ^ 2)) • (σ • euclideanLeray (frequency x)
+        (((1 + ‖x‖) ^ m : ℝ) • euclideanFourierDivergence volume frequency
+          (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Y y)
+          (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Z y) x)))
+    (hU : ∀ t : Set.Icc (0 : ℝ) T, U t = heatL2 (a * t) initial +
+      ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT U s) (Set.IccExtend hT U s)) :
+    let w (x : V) := (1 + ‖x‖) ^ m
+    ∃ f : ℝ × V → E, Measurable f ∧
+      (∀ s : ℝ, (fun x => (w x)⁻¹ • Set.IccExtend hT U s x) =ᵐ[volume] fun x => f (s, x)) ∧
+      ∀ t : Set.Icc (0 : ℝ) T, ∀ᵐ x ∂(volume : Measure V),
+        f (t, x) = Real.exp (-(a * (t : ℝ) * ‖x‖ ^ 2)) • ((w x)⁻¹ • initial x) +
+          ∫ s in 0..(t : ℝ), Real.exp (-(a * ((t : ℝ) - s) * ‖x‖ ^ 2)) •
+            (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency
+              (fun y => f (s, y)) (fun y => f (s, y)) x)) := by
+  dsimp only
+  let w (x : V) := (1 + ‖x‖) ^ m
+  let u := Set.IccExtend hT U
+  have hu : Continuous u := continuous_IccExtend_iff.mpr U.continuous
+  obtain ⟨G, hG, hGrep⟩ := exists_measurable_L2_path_rep U.continuous
+  let clamp (s : ℝ) : Set.Icc (0 : ℝ) T := Set.projIcc 0 T hT s
+  have hclamp : Measurable clamp := (continuous_projIcc : Continuous clamp).measurable
+  let f (z : ℝ × V) := (w z.2)⁻¹ • G (clamp z.1, z.2)
+  have hw : Measurable w := by dsimp [w]; fun_prop
+  have hf : Measurable f :=
+    (hw.inv.comp measurable_snd).smul (hG.comp ((hclamp.comp measurable_fst).prodMk measurable_snd))
+  have hrep (s : ℝ) : (fun x => (w x)⁻¹ • u s x) =ᵐ[volume] fun x => f (s, x) := by
+    filter_upwards [hGrep (clamp s)] with x hx
+    change (w x)⁻¹ • U (clamp s) x = (w x)⁻¹ • G (clamp s, x)
+    rw [hx]
+  refine ⟨f, hf, hrep, ?_⟩
+  intro t
+  let P (z : ℝ × V) := euclideanLeray (frequency z.2)
+    (euclideanFourierDivergence volume frequency (fun y => f (z.1, y)) (fun y => f (z.1, y)) z.2)
+  have hP : Measurable P := measurable_euclideanLeray (hfreq.comp measurable_snd)
+    (measurable_euclideanFourierDivergence_path volume hfreq hf hf)
+  let μ := volume.restrict (Set.Ioc 0 (t : ℝ))
+  let F (s : ℝ) := K ((t : ℝ) - s) (u s) (u s)
+  let k (s : ℝ) (x : V) := Real.exp (-(a * ((t : ℝ) - s) * ‖x‖ ^ 2))
+  let N (s : ℝ) (x : V) := k s x • (σ • P (s, x))
+  have hk : Measurable (Function.uncurry k) := by dsimp [Function.uncurry, k]; fun_prop
+  have hN : Measurable (Function.uncurry N) := hk.smul (measurable_const.smul hP)
+  have hW : Measurable (Function.uncurry (fun s x => w x • N s x)) :=
+    (hw.comp measurable_snd).smul hN
+  have hm : AEStronglyMeasurable F μ := by
+    unfold μ
+    rw [← restrict_Ioo_eq_restrict_Ioc]
+    have hc : ContinuousOn (fun s => K ((t : ℝ) - s)) (Set.Ioo 0 t) :=
+      hK.comp (continuous_const.sub continuous_id).continuousOn (fun _ hs => sub_pos.mpr hs.2)
+    exact ((hc.clm_apply hu.continuousOn).clm_apply hu.continuousOn).aestronglyMeasurable
+      measurableSet_Ioo
+  have hi : Integrable F μ := by
+    apply (heatDuhamel_norm_le (M := C * ‖U‖ * ‖U‖) ha t.property.1 (by positivity) hm ?_).1.1
+    intro s hs
+    have hs' : s ∈ Set.Icc 0 T := ⟨hs.1.le, hs.2.le.trans t.property.2⟩
+    have hb : ‖u s‖ ≤ ‖U‖ := by
+      change ‖Set.IccExtend hT U s‖ ≤ ‖U‖
+      rw [Set.IccExtend_of_mem hT U hs']
+      exact ContinuousMap.norm_coe_le_norm U ⟨s, hs'⟩
+    exact (hKn _ (sub_pos.mpr hs.2) _ _).trans (by gcongr)
+  have hF : ∀ᵐ s ∂μ, (F s : V → E) =ᵐ[volume] fun x => w x • N s x := by
+    unfold μ
+    rw [← restrict_Ioo_eq_restrict_Ioc]
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    filter_upwards [hKrep ((t : ℝ) - s) (sub_pos.mpr hs.2) (u s) (u s)] with x hx
+    change (F s : V → E) x = _
+    rw [hx, euclideanFourierDivergence_congr volume frequency (hrep s) (hrep s)]
+    have hleray (z : E) :
+        euclideanLeray (frequency x) (w x • z) = w x • euclideanLeray (frequency x) z := by
+      rw [RCLike.real_smul_eq_coe_smul (K := ℂ) (w x) z,
+        RCLike.real_smul_eq_coe_smul (K := ℂ) (w x) (euclideanLeray (frequency x) z)]
+      exact euclideanLeray_real_smul (frequency x) z (w x)
+    unfold N P
+    change k s x • (σ • euclideanLeray (frequency x) (w x • _)) = _
+    rw [hleray, smul_comm σ (w x), smul_comm (k s x) (w x)]
+  have he := integral_L2_ae_eq_integral_fiber_of_stronglyMeasurable hi hW.stronglyMeasurable hF
+  have hUeq : U t = heatL2 (a * t) initial + ∫ s, F s ∂μ := by
+    rw [hU t, intervalIntegral.integral_of_le t.property.1]
+  have hUrep (x : V) : u t x = U t x := by
+    change Set.IccExtend hT U (t : ℝ) x = U t x
+    rw [Set.IccExtend_of_mem hT U t.property]
+  filter_upwards [(hrep (t : ℝ)).symm, he, heatL2_ae_eq (a * t) initial,
+    Lp.coeFn_add (heatL2 (a * t) initial) (∫ s, F s ∂μ)] with x hx hI hheat hsum
+  rw [hx, hUrep, hUeq, hsum, Pi.add_apply, hheat, hI, max_eq_left (mul_nonneg ha.le t.property.1),
+    smul_add, smul_comm ((w x)⁻¹) (Real.exp (-(a * (t : ℝ) * ‖x‖ ^ 2))), integral_smul]
+  have hcancel : (w x)⁻¹ * w x = 1 := inv_mul_cancel₀ (by dsimp [w]; positivity)
+  simp_rw [smul_smul, hcancel, one_smul]
+  rw [intervalIntegral.integral_of_le t.property.1]
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2940,3 +3044,4 @@ end Measureman
 #print axioms Measureman.integral_L2_ae_eq_integral_fiber_of_stronglyMeasurable
 #print axioms Measureman.measurable_euclideanFourierDivergence_path
 #print axioms Measureman.measurable_euclideanLeray
+#print axioms Measureman.exists_euclidean_mild_frequency_rep
