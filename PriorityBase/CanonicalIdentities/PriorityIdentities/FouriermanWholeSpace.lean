@@ -1,5 +1,6 @@
 import MethbokeAddon.QuasiFeffermanA.H1Spectral
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
 open MeasureTheory FourierTransform
 open scoped FourierTransform ENNReal
@@ -32,6 +33,24 @@ theorem wholeSpaceThree_enstrophy_eq_fourier_lintegral (u : PhysicalH1) :
   intro ξ
   exact ENNReal.ofReal_mul (sq_nonneg _)
 
+/-- Squaring the slice identity and integrating over the open time window
+preserves the exact Fourier-to-enstrophy normalization. -/
+theorem wholeSpaceThree_enstrophy_time_budget (u : ℝ → PhysicalH1) (T : ℝ) :
+    (∫⁻ t in Set.Ioo 0 T, ENNReal.ofReal (physicalH1Enstrophy (u t)) ^ 2) =
+      ENNReal.ofReal (4 * Real.pi ^ 2) ^ 2 *
+        (∫⁻ t in Set.Ioo 0 T,
+          (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
+            ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2) := by
+  calc
+    _ = ∫⁻ t in Set.Ioo 0 T, ENNReal.ofReal (4 * Real.pi ^ 2) ^ 2 *
+        (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
+          ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2 := by
+      apply lintegral_congr
+      intro t
+      rw [wholeSpaceThree_enstrophy_eq_fourier_lintegral, mul_pow]
+    _ = _ := lintegral_const_mul' _ _ (ENNReal.pow_lt_top ENNReal.ofReal_lt_top).ne
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_time_budget
