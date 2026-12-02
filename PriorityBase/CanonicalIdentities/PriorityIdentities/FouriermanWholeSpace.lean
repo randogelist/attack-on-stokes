@@ -592,3 +592,37 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_no_finite_serrin_of_restart_bound
 #print axioms Mejor.Fourierman.wholeSpaceThree_no_finite_fourier_of_enstrophy_restart
 #print axioms Mejor.Fourierman.log_enstrophy_le_integral_of_cubic
+
+namespace Mejor.Fourierman
+
+open MeasureTheory
+
+/-- Finite squared enstrophy and the cubic differential inequality give
+one bound on the entire preterminal interval. -/
+theorem enstrophy_bounded_on_front_of_cubic
+    {Y D : ℝ → ℝ} {a T k : ℝ} (hk : 0 ≤ k)
+    (hy : ContinuousOn Y (Set.Ico a T)) (hd : ContinuousOn D (Set.Ico a T))
+    (hn : ∀ t ∈ Set.Ico a T, 0 ≤ Y t)
+    (hderiv : ∀ t ∈ Set.Ioo a T, HasDerivAt Y (D t) t)
+    (hcubic : ∀ t ∈ Set.Ioo a T, D t ≤ k * Y t ^ 3)
+    (hbudget : IntegrableOn (fun t => Y t ^ 2) (Set.Ioo a T) volume) :
+    ∀ b ∈ Set.Ico a T, Y b ≤
+      Real.exp (Real.log (Y a + 1) + k * (∫ t in Set.Ioo a T, Y t ^ 2)) - 1 := by
+  intro b hb
+  have hsub : Set.Icc a b ⊆ Set.Ico a T := fun _ h => ⟨h.1, h.2.trans_lt hb.2⟩
+  have hoo : Set.Ioo a b ⊆ Set.Ioo a T := fun _ h => ⟨h.1, h.2.trans hb.2⟩
+  have hlog := log_enstrophy_le_integral_of_cubic hb.1 hk (hy.mono hsub) (hd.mono hsub)
+    (fun t ht => hn t (hsub ht)) (fun t ht => hderiv t (hoo ht)) (fun t ht => hcubic t (hoo ht))
+  have hmono : (∫ t in a..b, Y t ^ 2) ≤ ∫ t in Set.Ioo a T, Y t ^ 2 := by
+    rw [intervalIntegral.integral_of_le hb.1, integral_Ioc_eq_integral_Ioo]
+    exact setIntegral_mono_set hbudget (Filter.Eventually.of_forall fun _ => sq_nonneg _)
+      (Filter.Eventually.of_forall fun _ h => hoo h)
+  have he := Real.exp_le_exp.mpr (show Real.log (Y b + 1) ≤
+      Real.log (Y a + 1) + k * (∫ t in Set.Ioo a T, Y t ^ 2) by
+    linarith [mul_le_mul_of_nonneg_left hmono hk])
+  rw [Real.exp_log (by linarith [hn b hb])] at he
+  linarith
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.enstrophy_bounded_on_front_of_cubic
