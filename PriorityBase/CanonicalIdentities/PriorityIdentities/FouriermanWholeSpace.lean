@@ -133,6 +133,39 @@ theorem wholeSpaceThree_cutoff_approximation (v : Space → Space) (hv : ContDif
     change b (((n : ℝ) + 1)⁻¹ • x) • v x = v x
     rw [b.one_of_mem_closedBall hball, one_smul]
 
+set_option maxHeartbeats 1000000 in
+/-- The spatial derivative of the rescaled cutoff has a uniform inverse-radius bound. -/
+theorem wholeSpaceThree_cutoff_fderiv_bound :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (x : Space),
+      ‖fderiv ℝ (wholeSpaceThreeCutoff n) x‖ ≤ C / ((n : ℝ) + 1) := by
+  let b : ContDiffBump (0 : Space) := ⟨1, 2, by norm_num, by norm_num⟩
+  let db := fderiv ℝ (b : Space → ℝ)
+  have hb : ContDiff ℝ 1 (b : Space → ℝ) := b.contDiff
+  have hc : Continuous db := hb.continuous_fderiv (by norm_num)
+  have hcomp : HasCompactSupport db := b.hasCompactSupport.fderiv (𝕜 := ℝ)
+  obtain ⟨C, hC⟩ := hcomp.exists_bound_of_continuousOn hc.continuousOn
+  have hbound (y : Space) : ‖db y‖ ≤ max C 0 := by
+    by_cases hy : y ∈ tsupport db
+    · exact (hC y hy).trans (le_max_left _ _)
+    · have hzero : db y = 0 := by
+        by_contra hn
+        exact hy (subset_closure hn)
+      simp [hzero]
+  refine ⟨max C 0, le_max_right _ _, ?_⟩
+  intro n x
+  let a : ℝ := ((n : ℝ) + 1)⁻¹
+  have ha : 0 < a := by dsimp [a]; positivity
+  let S : Space →L[ℝ] Space := a • ContinuousLinearMap.id ℝ Space
+  have hderiv : fderiv ℝ (wholeSpaceThreeCutoff n) x = a • db (a • x) := by
+    change fderiv ℝ ((b : Space → ℝ) ∘ S) x = _
+    rw [fderiv_comp x (hb.differentiable one_ne_zero (S x))
+      S.differentiableAt, S.fderiv]
+    ext y
+    simp [S, db]
+  rw [hderiv, norm_smul, Real.norm_eq_abs, abs_of_pos ha]
+  simpa [a, div_eq_mul_inv, mul_comm] using
+    mul_le_mul_of_nonneg_left (hbound (a • x)) ha.le
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -140,3 +173,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_compactSupport_L6
 #print axioms Mejor.Fourierman.wholeSpaceThree_L6_of_compact_approximation
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_approximation
+#print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_fderiv_bound
