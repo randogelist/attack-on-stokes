@@ -1960,6 +1960,78 @@ theorem exists_heatDuhamelCLM {E : Type*} [NormedAddCommGroup E]
   let L : P →ₗ[ℝ] P →ₗ[ℝ] P := LinearMap.mk₂ ℝ D addL smulL addR smulR
   exact ⟨L.mkContinuous₂ _ hbound, fun u v => ⟨fun _ => rfl, hbound u v⟩⟩
 
+
+/-- Heat evolution of the weighted Fourier representative. -/
+noncomputable def heatL2 {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
+    (t : ℝ) (U : Lp E 2 μ) : Lp E 2 μ :=
+  (memLp_heat_multiplier (Lp.memLp U) (le_max_right t 0)).1.toLp
+    (fun x => Real.exp (-(max t 0 * ‖x‖ ^ 2)) • U x)
+
+theorem heatL2_ae_eq {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
+    (t : ℝ) (U : Lp E 2 μ) :
+    (heatL2 t U : V → E) =ᵐ[μ] fun x => Real.exp (-(max t 0 * ‖x‖ ^ 2)) • U x :=
+  (memLp_heat_multiplier (Lp.memLp U) (le_max_right t 0)).1.coeFn_toLp
+
+theorem heatL2_zero {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V} (U : Lp E 2 μ) :
+    heatL2 0 U = U := by
+  apply Lp.ext
+  simpa using heatL2_ae_eq 0 U
+
+/-- The nonnegative-time heat semigroup law holds on weighted L² classes. -/
+theorem heatL2_add_time {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
+    {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (U : Lp E 2 μ) :
+    heatL2 (s + t) U = heatL2 s (heatL2 t U) := by
+  apply Lp.ext
+  filter_upwards [heatL2_ae_eq (s + t) U, heatL2_ae_eq s (heatL2 t U), heatL2_ae_eq t U]
+    with x hst h₁ h₂
+  rw [hst, h₁, h₂, smul_smul, ← Real.exp_add, max_eq_left hs, max_eq_left ht,
+    max_eq_left (add_nonneg hs ht)]
+  congr 2
+  ring
+
+
+/-- The free heat step is a continuous linear contraction on Fourier L². -/
+noncomputable def heatL2CLM {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V} (t : ℝ) :
+    Lp E 2 μ →L[ℝ] Lp E 2 μ := by
+  let L : Lp E 2 μ →ₗ[ℝ] Lp E 2 μ :=
+    { toFun := heatL2 t
+      map_add' := by
+        intro U W
+        apply Lp.ext
+        filter_upwards [heatL2_ae_eq t (U + W), heatL2_ae_eq t U, heatL2_ae_eq t W,
+          Lp.coeFn_add U W, Lp.coeFn_add (heatL2 t U) (heatL2 t W)] with x h hU hW hu ho
+        rw [h, hu, ho, Pi.add_apply, Pi.add_apply, hU, hW, smul_add]
+      map_smul' := by
+        intro r U
+        apply Lp.ext
+        filter_upwards [heatL2_ae_eq t (r • U), heatL2_ae_eq t U, Lp.coeFn_smul r U,
+          Lp.coeFn_smul r (heatL2 t U)] with x h hU hu ho
+        rw [RingHom.id_apply, h, hu, ho, Pi.smul_apply, Pi.smul_apply, hU, smul_comm] }
+  refine L.mkContinuous 1 (fun U => ?_)
+  change ‖heatL2 t U‖ ≤ 1 * ‖U‖
+  rw [one_mul]
+  have h := (memLp_heat_multiplier (Lp.memLp U) (le_max_right t 0)).2
+  have hn : ‖heatL2 t U‖ₑ ≤ ‖U‖ₑ := by
+    unfold heatL2
+    rw [Lp.enorm_toLp, Lp.enorm_def U]
+    exact h
+  simpa only [toReal_enorm] using ENNReal.toReal_mono (by finiteness : ‖U‖ₑ ≠ ⊤) hn
+
+@[simp] theorem heatL2CLM_apply {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
+    (t : ℝ) (U : Lp E 2 μ) : heatL2CLM t U = heatL2 t U := rfl
+
 /-- Local Euclidean mild evolution in the weighted Fourier Sobolev space.
 The chosen time interval depends only on the norm bound and viscosity. -/
 theorem exists_euclidean_mild_solution {V E : Type*}
@@ -2130,3 +2202,5 @@ end Measureman
 #print axioms Measureman.exists_continuous_heat_bilinearCLM
 #print axioms Measureman.exists_heatDuhamelCLM
 #print axioms Measureman.exists_euclidean_mild_solution
+#print axioms Measureman.heatL2_add_time
+#print axioms Measureman.heatL2CLM_apply
