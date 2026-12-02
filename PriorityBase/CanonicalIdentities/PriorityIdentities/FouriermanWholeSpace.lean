@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -3634,3 +3635,34 @@ theorem wholeSpaceThree_fourier_gaussian (t : ℝ) (ht : 0 < t) (ξ : Space) :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_fourier_gaussian
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexVector)
+
+/-- On integrable vector fields, the Gaussian Bochner convolution has the
+native heat multiplier as its Fourier transform. -/
+theorem wholeSpaceThree_fourier_gaussian_convolution
+    (t : ℝ) (ht : 0 < t) (f : Space → ComplexVector) (hf : Integrable f volume)
+    (ξ : Space) :
+    𝓕 (fun x : Space => ∫ y, wholeSpaceThreeGaussian t (x - y) • f y) ξ =
+      Real.exp (-(t * ‖ξ‖ ^ 2)) • (𝓕 f) ξ := by
+  let k (x : Space) : ℂ := wholeSpaceThreeGaussian t x
+  have hk : Integrable (wholeSpaceThreeGaussian t) volume := by
+    unfold wholeSpaceThreeGaussian
+    exact (wholeSpaceThree_gaussian_integrable (Real.pi ^ 2 / t) (by positivity)).const_mul _
+  have hk' : Integrable k volume := Complex.ofRealCLM.integrable_comp hk
+  have h := Real.fourier_smul_convolution_eq hk' hf ξ
+  rw [wholeSpaceThree_fourier_gaussian t ht ξ] at h
+  have hc : convolution k f (ContinuousLinearMap.lsmul ℂ ℂ) volume =
+      fun x : Space => ∫ y, wholeSpaceThreeGaussian t (x - y) • f y := by
+    funext x
+    rw [convolution_eq_swap]
+    rfl
+  rw [hc] at h
+  exact h
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_fourier_gaussian_convolution
