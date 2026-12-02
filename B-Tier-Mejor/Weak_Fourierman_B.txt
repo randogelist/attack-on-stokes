@@ -1,0 +1,91 @@
+Checkpoint_Mejor · Weak_Fourierman_B
+B-Tier derivation of the same-trajectory Fourier continuation criterion
+
+Endpoint and normalization
+
+Fix finite d ≥ 2, Ω = Tᵈ or ℝᵈ and ν > 0. Take a smooth solenoidal datum
+a in the native ordinary class, mean-zero on the torus and of finite energy
+on the whole space. Let (u,p) be its unforced physical maximal classical
+front with 0 < T_* ≤ ∞, in the chosen pressure gauge. On this same domain
+let τ = τ_Q(d,Ω,ν,a) be a finite cutoff from the every-path QFB statement.
+Put L = min(T_*,τ). With phase exp(−2πi x·ξ), integrate against counting
+measure on the nonzero lattice or Lebesgue measure on ℝᵈ. Define
+
+  Q(t) = ∫ |ξ|^(d−1) |û(t,ξ)|² dρ(ξ),
+  B(L) = ∫_(0,L) Q(t)² dt.
+
+Both are nonnegative extended integrals. The budget squares the full
+spatial integral before time integration. The goal is that B(L) < ∞
+implies T_* = ∞ and gives a global smooth pair (U,P) satisfying U(t)=u(t)
+and P(t)=p(t) on the entire original front. The pressure equality refers
+to compatible normalized representatives. Finiteness of B is a hypothesis.
+
+1. Calibrate the critical trajectory budget
+
+The critical data order is s_d = d/2 − 1. The trajectory order is
+s = s_d + 1/2 = (d−1)/2. With the physical derivative weight 2π|ξ|,
+
+  ‖u(t)‖²_{Ḣˢ} = (2π)^(d−1) Q(t),
+  ∫_(0,L) ‖u(t)‖⁴_{Ḣˢ} dt = (2π)^(2d−2) B(L).
+
+In ℝᵈ the scaling u_b(t,x) = b u(b²t,bx) gives
+û_b(t,ξ) = b^(1−d) û(b²t,ξ/b), so Q_b(t) = b Q(b²t) and
+B_b(L/b²) = B(L). On the unit torus use the native mean-zero embedding.
+On ℝᵈ use the finite-energy representative to fix the homogeneous space
+at low frequency. With the native Sobolev estimate for s < d/2,
+
+  ‖u(t)‖_{2d} ≤ C(d,Ω) ‖u(t)‖_{Ḣˢ},
+  ∫_(0,L) ‖u(t)‖⁴_{2d} dt ≤ C(d,Ω)⁴ (2π)^(2d−2) B(L).
+
+Indeed 1/(2d) = 1/2 − s/d. The resulting Serrin exponents (4,2d) obey
+2/4 + d/(2d) = 1 and 2d > d. The dimension-specific trajectory orders
+are 1/2 in d=2, 1 in d=3, 3/2 in d=4, and (d−1)/2 in each d≥5.
+
+2. Exclude an endpoint at or before the cutoff
+
+Suppose T_* ≤ τ, so the finite budget controls the whole interval (0,T_*).
+Apply the physical Serrin continuation theorem for this domain and this
+maximal solution. It extends the classical front through a finite T_*,
+contradicting maximality. This includes T_* = τ. Hence T_* > τ.
+
+The native T³ theorem takes τ = ‖a‖₂⁴/(8π²ν⁵). Its FourierBudgetFinite is
+the extended integral over Ioo(0,L), with full lattice weight |k|².
+Physical dissipation equals 4π² Q(t). The periodic source uses this
+Parseval identity with the finite-energy bound to control L⁴_t L⁶_x.
+Priority-Base supplies maximal-front existence at every smooth periodic
+3D datum. Across dimensions the domain bridges must supply the correct
+front, Fourier conventions, embedding and continuation theorem.
+
+3. Glue beyond the cutoff on the original solution
+
+If T_* is already infinite, take its global pair. Otherwise take
+τ < δ < η < T_*. Existence in QFB gives a Leray–Hopf path from a.
+Weak–strong agreement from time zero identifies it with u on each compact
+interval of the original front. Apply QFB to that very path. Its representative
+is smooth from δ and equals the weak velocity at every later time. Hence
+it and u coincide on (δ,η). On an open overlap their pressure gradients
+agree by the momentum equation. Fix the time-dependent additive constant
+in the domain's pressure gauge, then splice on the overlap. Smooth
+uniqueness extends agreement to every original time before T_*.
+The resulting global front contradicts finite maximality. If τ = 0,
+choose a strictly positive overlap using T_* > 0.
+
+The registered dependencies are WEAK-FOURIERMAN-TORUS and
+WEAK-FOURIERMAN-EUCLID, both consuming D3-QFB. The WFB cutout is a
+periodic d=3 baseline. For d=2 a native zero cutoff makes the initial
+window empty and places all the work in the immediate regular tail and
+gluing. For d=4 the critical restart needs its native Ḣ¹ small-data
+and comparison estimates. For d≥5 the Serrin algebra above still applies,
+while the finite every-path QFB cutoff requires additional high-frequency
+control. A compact-interval Galerkin bound or a budget on a different
+solution cannot give the required estimate through this front's own L.
+
+Repository sources
+
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md
+endpoints/MAIN_FRONTIER.json
+endpoints/subspines/D3-QFB.md
+PriorityBase/PO07/PriorityBasePO07.lean
+PriorityBase/CanonicalIdentities/PriorityIdentities/MaximalClassicalFront.lean
+LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/WeakFouriermanB.lean
+LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FourierBudget.lean

@@ -1,0 +1,126 @@
+Checkpoint_Mejor · Unforced domain equivalence
+B-tier derivation for NSE_AB_DIMENSIONAL_EXTENSION · D1-TRANSFER
+
+Claim and quantifiers
+
+Fix a finite integer d ≥ 2 and a real viscosity ν > 0. Write
+
+    A = ∀ a ∈ D_R, Reg_R(a),       B = ∀ b ∈ D_T, Reg_T(b).
+
+D_R consists of divergence-free Schwartz fields on R^d. D_T consists of smooth,
+divergence-free, mean-zero fields on the unit torus T^d. Reg_R(a) requires a
+single global smooth velocity and pressure solving the physical unforced NSE
+from a, with the native finite-slice, compact-window Sobolev and uniform
+energy bounds. Reg_T(b) requires one periodic velocity and mean-zero pressure
+pair classical on [0,T) for every finite T > 0, with initial velocity b.
+
+The registered conclusion is A ↔ B. It compares universal statements. A
+correspondence between individual data, pressures or lifetimes is unnecessary.
+A comparison for selected pairs of data proves the universal statement only
+if the argument covers the required native classes in each direction.
+
+Reduction to the two physical transfers
+
+Supply a native positive-lifetime maximal front for every datum on each side.
+For a front from datum c with lifetime τ, the same-domain lifetime theorem
+gives Reg(c) ↔ τ = ∞. In the whole space, maximality applied to any global
+evolution forces τ = ∞. Conversely a front at ∞ is a global evolution.
+On the torus a global pair supplies a classical restriction on every finite
+window, so a finite maximal lifetime is impossible. With τ = ∞ the given
+front supplies all those restrictions for the same pair.
+
+Let O_R and O_T each mean that some datum of the corresponding class admits
+a native maximal front with 0 < τ < ∞. If A fails, classical negation gives
+a specific Euclidean datum with no global evolution. Its supplied maximal
+front has finite lifetime. Conversely such a front rules out every global
+evolution from its datum by maximality. Thus ¬A ↔ O_R. The identical
+quantifier argument with the periodic lifetime theorem gives ¬B ↔ O_T.
+
+    O_R → O_T     ⇒     ¬A → ¬B     ⇒     B → A
+    O_T → O_R     ⇒     ¬B → ¬A     ⇒     A → B
+
+For example, assuming B and ¬A, the first transfer produces O_T, contradicting
+B. Assuming A and ¬B, the second produces O_R, contradicting A. Conversely
+A ↔ B gives both transfers by contraposition and the identifications above.
+Each physical transfer must produce existence of a target witness at the same
+d and ν. Its datum and lifetime may depend on the source witness.
+
+The literal three-dimensional H0108 reduction
+
+At fixed ν > 0, H0108 already identifies the equivalence for its own native
+3D contracts with the conjunction of two obstruction implications. Its
+Euclidean obstruction is a solenoidal Schwartz datum with no global physical
+smooth finite-energy pair. Its periodic witness includes a particular datum,
+maximal velocity, pressure and finite lifetime τ. On that same trajectory
+the squared physical H¹ quantity exceeds every natural bound before τ, and
+its Fourier budget on its own endpoint window fails to be finite.
+
+For a finite periodic front, a uniform H¹ bound would force infinite lifetime.
+A finite endpoint budget would force τ to strictly exceed itself. Conversely
+any global pair for that datum restricts beyond τ, contradicting maximality.
+For a datum with no global pair the native maximal-front existence theorem
+supplies a front, and the infinite-lifetime case would produce a global pair.
+The Priority-Base maximal-classical-front endpoint supplies the periodic
+existence input for every smooth, solenoidal, mean-zero datum at positive viscosity. The
+Ehrenfest enstrophy bound on compact intervals strictly inside that front
+is consistent with arbitrarily large values as its endpoint is approached.
+These are same-domain conclusions. Each cross-domain transfer still needs
+its own witness construction. To reuse H0108 for the dimensional contract
+at d = 3, identify the two sets of native solution predicates.
+
+Conditional Fourier form in every registered dimension
+
+Give WholeSpaceInputs(ν,a) for every Euclidean datum a, including its maximal
+front, Friedrichs family and estimates. Give PeriodicInputs(ν,b) for every
+periodic datum b, including its maximal front, Galerkin tower, estimates and
+approximation to that front. Let F_R(a) and F_T(b) assert that the respective
+family's viscosity-normalized peak is finite on every horizon n+1, n natural.
+The same-domain theorems give Reg_R(a) ↔ F_R(a) and Reg_T(b) ↔ F_T(b).
+Applying each equivalence to every datum in its own class gives
+
+    A ↔ (∀a, F_R(a)),             B ↔ (∀b, F_T(b)).
+
+Composing these equivalences in either order gives
+
+    ((∀a, F_R(a)) ↔ (∀b, F_T(b))) ↔ (A ↔ B).
+
+The universal Fourier equivalence still requires an argument relating the two
+domains. Both input families are hypotheses of this reduction.
+If the GGH smooth readout realizes the ordinary regular data at each
+finite horizon, this argument can use those readouts on each native
+smooth core. A representation of the regular subset on each domain
+still leaves the two cross-domain witness implications to prove.
+
+Dimension cases and outstanding proof
+
+For d = 2, two independent global regularity proofs satisfying these exact native
+contracts would give A and B directly and hence A ↔ B. This dossier supplies
+the reduction and does not identify such a pair of project proofs.
+For d = 3, H0108 supplies the literal fixed-viscosity reduction above. Both
+physical witness transfers and the comparison of contracts remain to supply.
+For d = 4, establish both transfers at the same d = 4 and ν, or prove both native
+universal regularity propositions independently.
+For each fixed d ≥ 5, the same obligations apply separately for that dimension
+and ν. A conclusion for one d gives no transfer at another d.
+
+D1-TRANSFER is open. The dimension-independent reduction requires the stated
+native front existence, and its Fourier form additionally requires the full
+analytic packages. Enlarging D_R to the solenoidal H∞ core requires a separate
+data-class comparison. A forced singular witness does not meet the unforced
+source contract. The checkpoint awaits both native transfers or independent proofs of A and B
+at every required context.
+
+Repository sources
+
+PriorityBase/CanonicalIdentities/PriorityIdentities/MaximalClassicalFront.lean
+PriorityBase/CanonicalIdentities/PriorityIdentities/CanonicalEnstrophy.lean
+endpoints/MAIN_FRONTIER.json — Mejor goal NSE_AB_DIMENSIONAL_EXTENSION
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md — Domain equivalence
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.json — both directions in all strata
+endpoints/subspines/D1-TRANSFER.md — physical and Fourier reductions
+parallel-bridge-workflow/stage_1/D1-TRANSFER.txt — registered bridge
+PriorityBase/H0108/PriorityBase/H0108.lean — nseAB_iff_two_obstruction_transfers
+LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean — obstruction definitions and H0108
+LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean — Datum, Evolution, regular_iff_top
+LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Periodic.lean — Admissible, ClassicalOn, regular_iff_lifetime_top
+LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean — modified_nse_dimension, fourier_transfer_iff

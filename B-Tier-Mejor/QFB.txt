@@ -1,0 +1,147 @@
+Checkpoint_Mejor · Unforced Quasi-Fefferman B
+B-Tier derivation of D3-QFB
+
+Statement
+
+Fix a finite integer d ≥ 2, Ω = T^d (unit torus) or R^d, viscosity ν > 0,
+and divergence-free a ∈ L²(Ω), with mean zero on the torus. Construct a
+Leray–Hopf pair (u,G) from a and give an explicit finite cutoff τ(d,Ω,ν,a)
+shared by every such pair. Here G is the weak spatial gradient, and its
+squared L² norm sums the squares of all its components. For every pair and
+every δ > τ, the required conclusions are
+
+  1. A classical velocity and pressure solve the same unforced equations on
+     [δ,∞), in the native pressure gauge. At each t ≥ δ the velocity equals
+     u(t) almost everywhere in space.
+  2. For every t ≥ δ,
+       ‖u(t)‖₂² + 2ν ∫_δ^t ‖G(r)‖₂² dr = ‖u(δ)‖₂².
+  3. The translated original pair is Leray–Hopf from the L² trace u(δ).
+     Every Leray–Hopf future from that trace has the same velocity almost
+     everywhere in space at each nonnegative elapsed time.
+
+The cutoff is chosen before the path. A good intermediate time s used to
+reach δ may depend on the path. For a = 0 the energy inequality forces the
+zero velocity, so τ = 0 works in each native class once existence is supplied.
+
+Periodic dimension three · sourced conclusion
+
+PriorityBase.PO07 gives existence and the every-path assertion on T³. Its
+cutoff is τ_Q = ‖a‖₂⁴/(8π²ν⁵). It gives a smooth closed tail from 2τ_Q
+and all three conclusions at every δ > τ_Q. PO07_every_path specializes the
+universal assertion to the given u and G. The energy and trace therefore
+belong to the same trajectory. With τ_Q = 0, choose δ > 0 for the strict
+restart. This is the native dimension and normalization of the coefficient.
+
+Dimension two · either domain
+
+Use the native energy-class existence theorem. Given an arbitrary path and
+δ > 0, finite dissipation supplies a good H¹ trace at some 0 < s < δ. For
+the two-dimensional strong solution from this trace, the scalar vorticity
+equation has zero transport contribution to its L² energy. Its enstrophy
+stays bounded on every finite interval. The native H¹ continuation and
+positive-time smoothing estimates give a global smooth continuation after s.
+For a Leray–Hopf competitor the relative energy estimate uses
+‖w‖₄² ≤ C_Ω ‖w‖₂ ‖∇w‖₂ for the difference w. After Young's inequality the
+Gronwall coefficient is C'_Ω ‖∇v‖₂²/ν for the strong velocity v, integrable
+on each finite interval. Zero initial difference identifies the two paths.
+At δ the classical equation gives energy equality and the same comparison
+gives future uniqueness. This yields τ = 0 from the native existence,
+restart, continuation and comparison theorems. Their two domain-specific
+Lean realizations remain to be supplied for D3-QFB.
+
+Dimensions three and four · selecting a small trace from energy
+
+Set E = ‖a‖₂² and θ = d/2 − 1. Use the homogeneous norm defined by the
+physical wavenumber (2π times frequency for the unit-torus convention).
+Suppose the domain admits Leray–Hopf existence and almost-everywhere
+admissible restart times. Supply a constant ε = ε(d,Ω) > 0 for which a
+trace of norm strictly below εν in Ḣ^θ starts a global critical solution
+that smooths and admits weak–strong comparison with Leray–Hopf futures.
+These are local or small-data inputs, independent of the every-path tail.
+
+For E > 0 set τ_adm = (√E/(εν))^(2/θ)/(2ν). Fix any δ > τ_adm, take
+τ_adm < t < δ and apply the energy inequality on (0,t). Some good s < t
+satisfies ‖G(s)‖₂² ≤ E/(2νt). Since 0 < θ ≤ 1, spectral interpolation gives
+
+  ‖u(s)‖_{Ḣ^θ} ≤ ‖u(s)‖₂^(1−θ) ‖G(s)‖₂^θ
+                 ≤ √E (2νt)^(−θ/2) < εν.
+
+Thus the supplied small-data theorem starts from the actual trace and
+comparison identifies the translated weak path with that continuation.
+At δ > s the continuation is already smooth. Integration there gives the
+identity with the original G, by uniqueness of the weak gradient. Apply
+the native restart and comparison results at this smooth trace to obtain
+the third conclusion. The sufficient cutoffs are E²/(2ε⁴ν⁵) in d = 3 and
+E/(2ε²ν³) in d = 4. On T³ the native statement gives the exact coefficient
+and closed-tail time recorded above.
+
+The periodic PR06 assembly supplies a concrete T³ small-data comparison
+input. Match its native critical norm to this Fourier convention, then use
+its strict hypothesis C_NL ‖u(s)‖_{Ḣ^{1/2}} < ν on the selected trace.
+For C_NL > 0 in that same norm this gives ε = 1/C_NL. PO07 already gives
+the stated T³ cutoff directly. The interpolation argument explains which
+piece of that assembly must be replaced on a new domain or in dimension 4.
+
+On R³, the Priority-Base safe H¹ restart gives an additional concrete
+derivation of the selection step. For S > 0 and a ≠ 0 it yields the original
+shifted Leray–Hopf pair and strong right trace at
+
+  0 < s < S⁶E²/(2ν⁵),    ‖u(s)‖₂² ‖G(s)‖₂² < ν⁴/S⁶.
+
+Interpolation at θ = 1/2 bounds the fourth power of the critical norm by
+this product. Taking S = ε^(−2/3) gives the strict threshold εν and the same
+sufficient cutoff. The Euclidean existence and critical continuation with
+comparison still need matching native inputs. On both T⁴ and R⁴, θ = 1,
+so the small-gradient good time is already a critical trace. Supply the
+domain's Ḣ¹ continuation and comparison with the full weak class. Any
+inhomogeneous whole-space adapter also needs low-frequency control.
+
+Dimensions five and above · high frequencies
+
+Here θ > 1. Split physical wavenumbers at K > 0. For every admissible path,
+energy bounds the low-frequency time average by
+
+  (1/t) ∫₀ᵗ ‖P_{≤K}u‖²_{Ḣ^θ} dr ≤ K^{2(θ−1)} E/(2νt).
+
+On the torus this follows by summing lattice modes, on R^d by integrating
+their Fourier density. At frequencies of size N, unit gradient norm permits
+critical norm of order N^(θ−1). Thus the first-gradient estimate alone
+cannot bound the complementary spectral contribution. An explicit sufficient
+new input would bound the high-frequency average for every path so that its
+sum with the displayed bound is strictly below (εν)² at times before every
+δ > τ(d,Ω,ν,a), with a finite cutoff uniform over the paths. Averaging at
+admissible restarts then yields a small trace, conditional on the native
+critical continuation and comparison theorem. The needed high-frequency
+bound or an independent every-path tail theorem remains open on each domain.
+
+Assembly and remaining bridge
+
+D3-QFB is the single immediate checkpoint bridge. Its proved periodic T³
+root, the two-dimensional argument and the conditional estimates above have
+different scopes. The unresolved higher-dimensional inputs prevent assembly
+of the universal checkpoint. A global classical solution from time zero
+would additionally require a regular prefix reaching this very trajectory.
+Identify both representatives on an open overlap, align pressures in the
+native gauge and splice. A finite prefix with the displayed duration alone
+does not establish the overlap. Fourierman's continuation argument can then
+consume the tail in its domain.
+For a smooth datum in the GGH core, a matched regular prefix and tail
+would also put the datum in the ordinary regular set D_T at every finite
+horizon T. Identifying that solution with a GGH readout uses M1–M3.
+The QFB tail alone gives those conclusions only from its restart trace.
+
+Repository sources at a536c726d49194dc65873244858506c824be9ca5
+
+endpoints/MAIN_FRONTIER.json
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.json
+endpoints/subspines/D3-QFB.md
+parallel-bridge-workflow/stage_1/D3-QFB.txt
+PriorityBase/PO07/PriorityBasePO07.lean
+PriorityBase/H12Small/PriorityBase/H12Small.lean
+LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean
+LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean
+LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean
+PriorityBase/CanonicalIdentities/PriorityIdentities/SafeH1Restart.lean
+PriorityBase/CanonicalIdentities/Native/QFASafeH1Restart/Endpoint.lean
+PriorityBase/CanonicalIdentities/Native/MethbokeAddon/QuasiFeffermanA/Cutoff.lean

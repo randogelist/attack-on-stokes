@@ -43,6 +43,8 @@ Fourierman follows the finite Fourier-square budget of the same maximal solution
 
 The proposed endpoints specify the shared inputs and the domain-specific hypotheses in dimensions $2$, $3$, $4$ and every $d\ge5$. The checklist command also checks that all eight goals cover both domains in each of these four cases. [Dimensional statements and assembly](endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md) · [Coverage register](endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.json)
 
+Individual B-Tier derivations cover [QFB](B-Tier-Mejor/QFB.txt), [domain equivalence](B-Tier-Mejor/Domain-Equivalence.txt), [Weak Fourierman](B-Tier-Mejor/Weak_Fourierman_B.txt), and [Measureman](B-Tier-Mejor/measureman_B.txt).
+
 To update the checklist, record the accepted proof in the goal register and run `python3 parallel-bridge-workflow/checkpoint_table.py --write`.
 
 <a id="priority-theorems"></a>

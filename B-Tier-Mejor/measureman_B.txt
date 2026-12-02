@@ -1,0 +1,144 @@
+measureman_B
+B-tier derivation for MEASUREMAN-TORUS and MEASUREMAN-EUCLID
+
+Statement
+
+Fix a finite integer d ≥ 2, viscosity ν > 0 and Ω equal to Tᵈ or ℝᵈ.
+Use X = C∞_{σ,0}(Tᵈ) with its smooth topology, or X = S_σ(ℝᵈ) with its
+Schwartz topology. Put s = d/2 − 1. Fix a centered, nondegenerate Gaussian
+probability γ with full support on X before choosing R. In periodic d = 3
+use the historical reference of measureman_B.
+
+Write Reg_ν(a) for global smooth ordinary unforced regularity from a. For
+R > 1 set
+
+  E_{ν,R} = {a ∈ X | Reg_ν(a), ‖a‖₂² > R and ‖a‖_{Ḣˢ} > R}.
+
+Seek a family (μ_{ν,R})_{R>1} of centered nondegenerate Gaussians of full
+support, each equivalent to γ, for which lim_{R→∞} μ_{ν,R}(E_{ν,R}) = 1.
+The three conditions refer to the same draw a. Regularity everywhere on one line alone gives no mass bound.
+In d = 2 the strict size
+conditions reduce to ‖a‖₂ > R. In d = 3 the critical norm is Ḣ^{1/2}.
+The family may depend on the fixed dimension, domain and viscosity.
+
+Reduction to a compact segment in a Gaussian coordinate
+
+Represent γ by an independent Gaussian series converging in X. For each
+R suppose a nonzero coordinate h and numbers 0 < A < B, σ > 0 satisfy
+
+  {t h | A ≤ |t| ≤ B} ⊂ int_X E_{ν,R},
+  Pr(A ≤ |σg| ≤ B) > 1 − ε_R,         g ∼ N(0,1),  ε_R → 0.
+
+Compactness of the two segments gives a zero-neighborhood V whose sum
+with either segment stays in E_{ν,R}. Choose a zero-neighborhood W with
+W + W ⊂ V. Truncate the series beyond the chosen coordinate far enough
+that its unchanged tail lies in W with probability > 1 − ε_R. Give
+the chosen coordinate coefficient standard deviation σ. Shrink the
+other finitely many retained standard deviations by positive factors
+until their sum lies in W with probability > 1 − ε_R. The union bound
+now gives μ_{ν,R}(E_{ν,R}) ≥ 1 − 3ε_R. Equivalence follows because the
+changed finite-dimensional Gaussian vector has everywhere positive
+density relative to the old one and the tail law is unchanged. Pushing
+the two equivalent laws forward to X preserves equivalence and support.
+
+Choosing a reference once on a new domain
+
+When the reference is free to choose, take a countable dense set of real
+solenoidal data and interleave it with the packet directions h_K below
+for K increasing to infinity. Call this list (v_j) and choose positive
+weights b_j = 2^(−j)/(1 + max_{m≤j} p_m(v_j)), where (p_m) generates
+the Fréchet topology of X. Let γ be the law of Σ_j b_j g_j v_j with
+independent standard real normal g_j. For each fixed seminorm the sum
+of expected seminorms is finite, so the series converges almost surely
+in every seminorm. Completeness gives an X-valued centered Gaussian.
+Every open neighborhood of a finite linear combination has positive
+probability by finite-dimensional Gaussian support, independence, and
+convergence of the tail. Density gives full support. This constructs a
+single law with adjustable packet coefficients for all R. Where the T³
+reference has already been fixed, its own coordinates must be used.
+
+Concrete amplitude and frequency choices
+
+Take unit L² directions h_K at unbounded frequencies K with
+‖h_K‖_{Ḣˢ} ≥ 1 and ‖h_K‖_{X⁻¹} ≤ C_d/K. Here X⁻¹ is the Fourier L¹
+norm weighted by |ξ|⁻¹, using a sum over nonzero lattice frequencies on
+the torus and an integral on ℝᵈ. Take ε = 1/(R+2), A = 2R, σ = A/ε²
+and B = σ/ε. The probability that |σg| falls below A is at most
+√(2/π) ε². The probability it exceeds B is at most ε² by Chebyshev.
+Thus the excluded mass tends to zero, while both size bounds hold along
+the entire pair of segments.
+
+If the domain admits ordinary global regularity throughout
+‖a‖_{X⁻¹} < c_d ν, choose K with C_d B/K < c_d ν. Continuity of the
+two size norms and X⁻¹ in the data topology puts both segments inside
+the required open set. On the torus a normalized shear e₂ sin(2πKx₁)
+has the stated frequency estimates and evolves exactly by heat at every
+amplitude. On ℝᵈ take paired compactly supported smooth Fourier bumps
+near ±K e₁, conjugate-symmetric and projected transversely from e₂.
+For K large the projection preserves a lower L² bound. After L²
+normalization, fixed-width support gives the X⁻¹ bound by Cauchy–Schwarz
+and gives ‖h_K‖_{Ḣˢ} ≥ (K−1)ˢ for bumps of radius one.
+
+A Fourier estimate behind the regularity neighborhood
+
+Let Xʳ(u) = ∫ |ξ|ʳ |û(ξ)| dρ(ξ) for r = −1, 0, 1, using the frequency
+measure above. On a smooth projected Fourier approximation, the output
+derivative in div(u⊗u) cancels the inverse-frequency weight. The Leray
+projector is bounded at nonzero frequencies. Convolution and then weighted
+Cauchy–Schwarz give the scalar inequality
+
+  dX⁻¹(u)/dt + 4π²ν X¹(u) ≤ C(d,Ω) X⁰(u)²
+                           ≤ C(d,Ω) X⁻¹(u) X¹(u).
+
+The derivative may be read in its integrated form, by regularizing the
+modulus at a zero Fourier coefficient. Thus C(d,Ω) X⁻¹(a) < 4π²ν gives
+a positive dissipation margin. With the estimate passed to the actual
+solution, continuity and absorption give
+
+  X⁻¹(u(t)) + (4π²ν − C(d,Ω) X⁻¹(a)) ∫₀ᵗ X¹(u(r)) dr ≤ X⁻¹(a).
+
+The bound ‖∇u‖∞ ≤ 2π X¹(u) then supplies the time integral in the smooth
+Sobolev continuation estimate. This explains why the strict X⁻¹ ball is a
+candidate open regular set for the packet construction. Passing the estimate
+to the native smooth front requires control at ξ = 0 on ℝᵈ, approximation,
+and local continuation with the same pressure and energy contract. Lei and
+Lin give a whole-space d = 3 mild-solution precedent in their convention.
+https://arxiv.org/abs/1203.2699
+
+Open obligations
+
+In periodic d = 3, PR01 gives Fourier coordinates for the smooth datum.
+The Gaussian construction still needs independently adjustable coordinates
+for its fixed reference law. PR06 gives global regularity in a small
+critical ball. At fixed ν its smallness premise cannot certify the segment
+where the same critical norm exceeds arbitrarily large R. The high-frequency
+X⁻¹ estimate addresses precisely this difference in size requirements.
+
+On each domain realize the reference series above, or identify the packet
+directions in the prescribed reference, and derive open regularity
+neighborhoods in the native topology. For
+measurability, one sufficient input is a native maximal lifetime T_max(a)
+lower semicontinuous in X. If infinite lifetime gives the native global
+solution, the regular set is then the Borel set ⋂_{n≥1}{a | T_max(a) > n}.
+Both size conditions are open in the stated data spaces.
+Equivalently, if D_n is the ordinary smooth data set regular through
+time n, global regularity is membership in every D_n under compatible
+continuation. The proposed M1–M3 GGH readout identifies D_n on the smooth
+core. Its use on ℝᵈ here is restricted to the Schwartz data drawn by γ.
+
+In d = 2 a native global regularity theorem for the whole data class
+supplies the regularity neighborhood directly. In d = 3 the torus keeps
+the historical reference, and the Euclidean branch needs finite-energy
+Schwartz packets. In d = 4 and each d ≥ 5 the argument needs the respective
+native front, continuation and packet construction. The limit varies the
+law at fixed d, Ω and ν. It leaves the reference probability of Reg_ν
+undetermined. Both domain bridges remain open in the project register.
+
+Repository sources
+
+endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.json (Unforced Measureman cases)
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md (Measureman and Matching the endpoints)
+PriorityBase/PR01/PriorityBase/PR01.lean (periodic T³ datum coordinates)
+PriorityBase/H12Small/PriorityBase/H12Small.lean (regularity in the small critical ball)
+README.md (Checkpoint_Major and Checkpoint_Mejor)
