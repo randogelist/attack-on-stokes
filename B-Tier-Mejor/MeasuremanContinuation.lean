@@ -421,6 +421,67 @@ theorem heatMode_dissipation_of_ode {E : Type*} [NormedAddCommGroup E]
     ENNReal.ofReal_mul (Real.exp_pos _).le, hconvert] at hh
   exact hh
 
+/-- Integrating the heat-mode estimate against the inverse frequency
+weight yields the total inverse norm and first-order dissipation. -/
+theorem inverseNorm_integrated_dissipation {F : Type*} [MeasurableSpace F]
+    (μ : Measure F) [SFinite μ] (time : Measure ℝ) [SFinite time]
+    (ν : ℝ≥0∞) {radius : F → ℝ≥0∞} (hr : Measurable radius) (hfinite : ∀ x, radius x ≠ ⊤)
+    (amplitude forcing : ℝ × F → ℝ≥0∞)
+    (ha : Measurable amplitude) (hf : Measurable forcing) (start finish : ℝ)
+    (hmode : ∀ x, amplitude (finish, x) +
+        (∫⁻ t, (ν * radius x ^ 2) * amplitude (t, x) ∂time) ≤
+          amplitude (start, x) + ∫⁻ t, forcing (t, x) ∂time) :
+    (∫⁻ x, amplitude (finish, x) / radius x ∂μ) +
+        (∫⁻ t, ∫⁻ x, ν * (radius x * amplitude (t, x)) ∂μ ∂time) ≤
+      (∫⁻ x, amplitude (start, x) / radius x ∂μ) +
+        (∫⁻ t, ∫⁻ x, forcing (t, x) / radius x ∂μ ∂time) := by
+  let D (t : ℝ) (x : F) := ν * (radius x * amplitude (t, x))
+  let N (t : ℝ) (x : F) := forcing (t, x) / radius x
+  have hD : Measurable (Function.uncurry D) :=
+    measurable_const.mul ((hr.comp measurable_snd).mul ha)
+  have hN : Measurable (Function.uncurry N) := hf.div (hr.comp measurable_snd)
+  have hendpoint (t : ℝ) : Measurable (fun x => amplitude (t, x) / radius x) :=
+    (ha.comp (measurable_const.prodMk measurable_id)).div hr
+  change (∫⁻ x, amplitude (finish, x) / radius x ∂μ) +
+        (∫⁻ t, ∫⁻ x, D t x ∂μ ∂time) ≤
+      (∫⁻ x, amplitude (start, x) / radius x ∂μ) +
+        (∫⁻ t, ∫⁻ x, N t x ∂μ ∂time)
+  rw [lintegral_lintegral_swap hD.aemeasurable, lintegral_lintegral_swap hN.aemeasurable,
+    ← lintegral_add_left (hendpoint finish), ← lintegral_add_left (hendpoint start)]
+  apply lintegral_mono
+  intro x
+  have hsliceA : Measurable (fun t => (ν * radius x ^ 2) * amplitude (t, x)) :=
+    measurable_const.mul (ha.comp (measurable_id.prodMk measurable_const))
+  have hsliceF : Measurable (fun t => forcing (t, x)) :=
+    hf.comp (measurable_id.prodMk measurable_const)
+  have heqD :
+      (radius x)⁻¹ * (∫⁻ t, (ν * radius x ^ 2) * amplitude (t, x) ∂time) =
+        ∫⁻ t, D t x ∂time := by
+    rw [← lintegral_const_mul _ hsliceA]
+    apply lintegral_congr
+    intro t
+    change (radius x)⁻¹ * ((ν * radius x ^ 2) * amplitude (t, x)) = _
+    by_cases hz : radius x = 0
+    · simp [D, hz]
+    · have hcancel := ENNReal.inv_mul_cancel hz (hfinite x)
+      calc
+        _ = ((radius x)⁻¹ * radius x) * (ν * (radius x * amplitude (t, x))) := by
+          rw [pow_two]
+          ac_rfl
+        _ = _ := by rw [hcancel, one_mul]
+  have heqN : (radius x)⁻¹ * (∫⁻ t, forcing (t, x) ∂time) = ∫⁻ t, N t x ∂time := by
+    rw [← lintegral_const_mul _ hsliceF]
+    apply lintegral_congr
+    intro t
+    simp [N, div_eq_mul_inv, mul_comm]
+  have hscaled :
+      (radius x)⁻¹ * (amplitude (finish, x) +
+        (∫⁻ t, (ν * radius x ^ 2) * amplitude (t, x) ∂time)) ≤
+      (radius x)⁻¹ * (amplitude (start, x) + ∫⁻ t, forcing (t, x) ∂time) := by
+    exact mul_le_mul_of_nonneg_left (hmode x) bot_le
+  rw [mul_add, mul_add, heqD, heqN] at hscaled
+  simpa only [div_eq_mul_inv, mul_comm ((radius x)⁻¹)] using hscaled
+
 /-- The nonnegative convolution has the product of the two L¹ masses
 for any translation-invariant frequency measure. -/
 theorem convolution_mass {F : Type*} [MeasurableSpace F] [AddGroup F]
@@ -759,3 +820,4 @@ end Measureman
 #print axioms Measureman.heatMode_duhamel_norm_le
 #print axioms Measureman.heatMode_dissipation_le
 #print axioms Measureman.heatMode_dissipation_of_ode
+#print axioms Measureman.inverseNorm_integrated_dissipation

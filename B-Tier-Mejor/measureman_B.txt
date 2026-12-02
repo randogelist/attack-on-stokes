@@ -556,6 +556,10 @@ with Duhamel and the heat response balance. It bounds the final
 coefficient norm plus integrated dissipation by the initial norm
 plus the time integral of the forcing norm.
 
+The frequency-integrated dissipation theorem exchanges time and
+frequency integrals and converts the inverse-weighted heat rate to
+the first-order dissipation, including the zero mode.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
