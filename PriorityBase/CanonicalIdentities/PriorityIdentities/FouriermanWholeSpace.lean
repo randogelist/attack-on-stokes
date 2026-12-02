@@ -3365,3 +3365,56 @@ theorem wholeSpaceThree_gaussian_sixth_power (b : ℝ) (hb : 0 < b) :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_gaussian_sixth_power
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- The spatial Gaussian with Fourier symbol exp(-t |ξ|²). -/
+noncomputable def wholeSpaceThreeGaussian (t : ℝ) (x : Space) : ℝ :=
+  (Real.pi / t) ^ (3 / 2 : ℝ) * Real.exp (-(Real.pi ^ 2 / t) * ‖x‖ ^ 2)
+
+theorem wholeSpaceThree_gaussian_eLpNorm_sixFifths (b : ℝ) (hb : 0 < b) :
+    eLpNorm (fun x : Space => Real.exp (-b * ‖x‖ ^ 2)) (6 / 5) volume =
+      ENNReal.ofReal ((Real.pi / ((6 / 5) * b)) ^ (5 / 4 : ℝ)) := by
+  let c : ℝ := (6 / 5) * b
+  have hc : 0 < c := by dsimp [c]; positivity
+  have he (x : Space) : ‖Real.exp (-b * ‖x‖ ^ 2)‖ₑ ^ (6 / 5 : ℝ) =
+      ENNReal.ofReal (Real.exp (-c * ‖x‖ ^ 2)) := by
+    rw [← ofReal_norm, Real.norm_of_nonneg (Real.exp_pos _).le,
+      ENNReal.ofReal_rpow_of_pos (Real.exp_pos _), ← Real.exp_mul]
+    congr 2
+    dsimp [c]
+    ring
+  have hI : (∫ x : Space, Real.exp (-c * ‖x‖ ^ 2)) =
+      (Real.pi / c) ^ (3 / 2 : ℝ) := by
+    simpa [Space, finrank_euclideanSpace] using
+      (GaussianFourier.integral_rexp_neg_mul_sq_norm (V := Space) hc)
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by finiteness)]
+  have hp : ((6 / 5 : ℝ≥0∞)).toReal = (6 / 5 : ℝ) := by norm_num [ENNReal.toReal_div]
+  rw [hp]
+  simp_rw [he]
+  rw [← ofReal_integral_eq_lintegral_ofReal (wholeSpaceThree_gaussian_integrable c hc)
+    (Filter.Eventually.of_forall fun x => (Real.exp_pos (-c * ‖x‖ ^ 2)).le), hI,
+    ENNReal.ofReal_rpow_of_nonneg (by positivity) (by norm_num), ← Real.rpow_mul (by positivity)]
+  norm_num [c]
+
+theorem wholeSpaceThree_normalized_gaussian_eLpNorm_sixFifths (t : ℝ) (ht : 0 < t) :
+    eLpNorm (wholeSpaceThreeGaussian t) (6 / 5) volume =
+      ENNReal.ofReal ((Real.pi / t) ^ (3 / 2 : ℝ) *
+        (t / ((6 / 5) * Real.pi)) ^ (5 / 4 : ℝ)) := by
+  let c := (Real.pi / t) ^ (3 / 2 : ℝ)
+  let b := Real.pi ^ 2 / t
+  have hc : 0 ≤ c := by dsimp [c]; positivity
+  have hb : 0 < b := by dsimp [b]; positivity
+  change eLpNorm (c • fun x : Space => Real.exp (-b * ‖x‖ ^ 2)) (6 / 5) volume = _
+  rw [eLpNorm_const_smul, wholeSpaceThree_gaussian_eLpNorm_sixFifths b hb, ← ofReal_norm,
+    Real.norm_of_nonneg hc, ← ENNReal.ofReal_mul hc]
+  have he : Real.pi / ((6 / 5) * b) = t / ((6 / 5) * Real.pi) := by
+    dsimp [b]
+    field_simp [Real.pi_ne_zero, ht.ne']
+  rw [he]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_normalized_gaussian_eLpNorm_sixFifths
