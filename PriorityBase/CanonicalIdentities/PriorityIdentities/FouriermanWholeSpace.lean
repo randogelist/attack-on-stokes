@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 
 open MeasureTheory FourierTransform
-open scoped FourierTransform ENNReal NNReal
+open scoped FourierTransform ENNReal NNReal Topology
 
 namespace Mejor.Fourierman
 
@@ -67,8 +67,36 @@ theorem wholeSpaceThree_compactSupport_L6 :
   simpa using eLpNorm_le_eLpNorm_fderiv_of_eq (volume : Measure Space)
     hv hcompact (p := 2) (p' := 6) (by norm_num) hpos hexp
 
+/-- The compact-support Sobolev bound passes to an a.e. limit whenever the
+approximating derivative norms converge to the physical derivative norm. -/
+theorem wholeSpaceThree_L6_of_compact_approximation :
+    ∃ C : ℝ≥0, ∀ (v : Space → Space) (vₙ : ℕ → Space → Space) (D : ℝ≥0∞),
+      (∀ n, ContDiff ℝ 1 (vₙ n)) →
+      (∀ n, HasCompactSupport (vₙ n)) →
+      (∀ᵐ x ∂(volume : Measure Space), Filter.Tendsto (fun n => vₙ n x)
+        Filter.atTop (𝓝 (v x))) →
+      Filter.Tendsto (fun n => eLpNorm (fderiv ℝ (vₙ n)) 2 volume)
+        Filter.atTop (𝓝 D) →
+      eLpNorm v 6 volume ≤ C * D := by
+  obtain ⟨C, hC⟩ := wholeSpaceThree_compactSupport_L6
+  refine ⟨C, ?_⟩
+  intro v vₙ D hs hc hv hD
+  have hscaled : Filter.Tendsto
+      (fun n => (C : ℝ≥0∞) * eLpNorm (fderiv ℝ (vₙ n)) 2 volume)
+      Filter.atTop (𝓝 ((C : ℝ≥0∞) * D)) :=
+    (ENNReal.continuous_const_mul ENNReal.coe_ne_top).continuousAt.tendsto.comp hD
+  calc
+    _ ≤ Filter.atTop.liminf (fun n => eLpNorm (vₙ n) 6 volume) :=
+      Lp.eLpNorm_lim_le_liminf_eLpNorm
+        (fun n => (hs n).continuous.aestronglyMeasurable) v hv
+    _ ≤ Filter.atTop.liminf
+        (fun n => (C : ℝ≥0∞) * eLpNorm (fderiv ℝ (vₙ n)) 2 volume) :=
+      Filter.liminf_le_liminf (Filter.Eventually.of_forall fun n => hC _ (hs n) (hc n))
+    _ = _ := hscaled.liminf_eq
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_time_budget
 #print axioms Mejor.Fourierman.wholeSpaceThree_compactSupport_L6
+#print axioms Mejor.Fourierman.wholeSpaceThree_L6_of_compact_approximation
