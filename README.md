@@ -32,10 +32,12 @@ All eight goals cover every finite $d\ge 2$ on the periodic torus $\mathbb T^d$ 
 | ☐ | Major | Unforced Ehrenfest obstruction | EH / M8 | 40 |
 | ☐ | Major | Unforced constructive conjecture | M7 | 40 |
 | ☐ | Mejor | QFB | [D3-QFB](endpoints/subspines/D3-QFB.md) | 1 |
-| ☐ | Mejor | Domain equivalence | [D1-TRANSFER](endpoints/subspines/D1-TRANSFER.md). [H0108 3D reduction passed](https://github.com/randogelist/attack-on-stokes/actions/runs/46923960498). Both transfers remain open. | 1 |
+| ☐ | Mejor | Domain equivalence | [D1-TRANSFER](endpoints/subspines/D1-TRANSFER.md) | 1 |
 | ☐ | Mejor | Fourierman | `Weak_Fourierman_B` extension | 3 |
 | ☐ | Mejor | Measureman | `measureman_B` extension | 2 |
 <!-- checkpoint-table:end -->
+
+The D1-TRANSFER checkpoint has a certified 3D reduction. Both cross-domain transfer proofs remain open. [H0108 native pass](https://github.com/randogelist/attack-on-stokes/actions/runs/46923960498)
 
 **Bridges to close** counts distinct bridge targets on that row’s route that still lack an accepted native proof in the tracker. A checked goal (☑) also has evidence for the assembled theorem at its stated scope. The two terminal rows share all 40 bridges. M8 also needs one actual obstruction witness, and M7 needs exact coverage for every datum in every required context.
 
