@@ -5,6 +5,10 @@ Assignment
 Construct the trace/forcing coordinate isometry and its native Stokes inverse. Start from controlled
 modes and identify the physical limit.
 
+Dimensional derivation
+  endpoints/M4_1_DIMENSIONAL_ASSEMBLY.md
+  Spine/M04/PeriodicStokesCutoff.lean  (static finite periodic candidate)
+
 Earlier bridge inputs
 Independent entrypoint
 

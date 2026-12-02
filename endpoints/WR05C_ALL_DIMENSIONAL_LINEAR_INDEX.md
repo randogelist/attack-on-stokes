@@ -7,6 +7,8 @@
 
 Base `b6a429bf78d7830f8a85bad29f22ded654ee6426`; provider observed `b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555` (not adopted).
 
+The [M4.1 dimensional assembly](M4_1_DIMENSIONAL_ASSEMBLY.md) gives the unshifted physical coordinate isometry, proves the sharp Euclidean trace bound, and includes a Lean candidate for the finite periodic construction.
+
 ## Common low-frequency-safe identity
 
 Set A=−PΔ, W=I+A, v=e^(−νt)u and g=e^(−νt)f. Then v′+νWv=g. With weights (1+λ)^s and λ=4π²|ξ|², the exact shifted identity is
