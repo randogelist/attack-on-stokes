@@ -861,7 +861,8 @@ no sorryAx. The native regularity and Gaussian family theorems use
 propext, Classical.choice and Quot.sound.
 
 MEASUREMAN-EUCLID passes locally for every finite d ≥ 2 and ν > 0.
-MeasuremanEuclideanNativeEvent proves Measureman.measureman_euclid for the full native regularity event,
+MeasuremanEuclideanNativeEvent proves Measureman.measureman_euclid for
+the full native regularity event,
 squared physical L² norm greater than R, and the continuous-frequency
 critical norm of order d/2 − 1 greater than R. Each equivalent law
 differs from the fixed full-support reference by finitely many strictly
@@ -882,10 +883,28 @@ and all 19 Measureman modules, including EuclideanWeakBounds and
 EuclideanNativeEvent. The terminal theorem Measureman.measureman_euclid
 reported only propext, Classical.choice and Quot.sound.
 
-MEASUREMAN-TORUS remains open. The local small-inverse-norm result is
-three-dimensional. The dimension-general bridge and verification of the
-historical T³ reference Gaussian and permitted variance changes against
-the original source are outstanding.
+MEASUREMAN-TORUS remains open. MeasuremanPeriodicEnergy proves the
+inverse-frequency estimate for the native periodic Galerkin towers in
+all finite dimensions. For a smooth admissible datum let A be its full
+inverse angular-frequency mass, let C = d + 1 and suppose C A < ν.
+At every cutoff N and time t ≥ 0, the inverse mass is at most A. The
+time integral up to t of the squared unweighted Fourier mass is at most
+A²/(ν − C A), uniformly in N and t. The proof uses solenoidality to
+move the transport derivative to the output frequency before summing.
+
+Native Lean 4.33.0 checked MeasuremanPeriodicEnergy in the same fresh
+build tree as the 19 modules above. All 20 Measureman modules passed.
+The eight torus estimates, including periodic_uniform_mass_budget,
+reported only propext, Classical.choice and Quot.sound.
+
+This cutoff estimate still needs to give a global ordinary smooth
+torus solution in all dimensions and a joint probability limit for the
+native event. The existing native three-dimensional deterministic front
+and the dimension-general Galerkin estimate are separate verified results.
+The original T³ Gaussian and its permitted variance changes remain
+unverified against the historical source. The extension register names
+NSE_B_ASYMPTOTIC_ALMOST_EVERYWHERE. The current source search has not
+recovered its covariance specification.
 
 Repository sources
 
