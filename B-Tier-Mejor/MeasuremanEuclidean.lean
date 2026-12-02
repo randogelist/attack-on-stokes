@@ -772,6 +772,38 @@ theorem heat_derivative_multiplier_le {a r : ℝ} (ha : 0 < a) :
     _ = x * Real.exp (-(a * r ^ 2)) := by dsimp [x]; ring
     _ ≤ 1 := he
 
+/-- Heat evolution of a Fourier divergence maps weighted L² back into
+weighted L². The input and divergence are already multiplied by the same
+Sobolev weight, which commutes with the heat multiplier. -/
+theorem memLp_heat_of_fourier_divergence {V E F : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {μ : Measure V} {a : ℝ} (ha : 0 < a) {f : V → E} {divergence : V → F}
+    (hf : MemLp f 2 μ) (hd : AEStronglyMeasurable divergence μ)
+    (hdiv : ∀ᵐ x ∂μ, ‖divergence x‖ ≤ ‖x‖ * ‖f x‖) :
+    let evolved (x : V) := Real.exp (-(a * ‖x‖ ^ 2)) • divergence x
+    MemLp evolved 2 μ ∧
+      eLpNorm evolved 2 μ ≤ ENNReal.ofReal ((Real.sqrt a)⁻¹) * eLpNorm f 2 μ := by
+  dsimp only
+  let c := (Real.sqrt a)⁻¹
+  have hc : 0 ≤ c := inv_nonneg.mpr (Real.sqrt_nonneg _)
+  have he : Continuous (fun x : V => Real.exp (-(a * ‖x‖ ^ 2))) :=
+    Real.continuous_exp.comp ((continuous_const.mul (continuous_norm.pow 2)).neg)
+  have hbound : ∀ᵐ x ∂μ,
+      ‖Real.exp (-(a * ‖x‖ ^ 2)) • divergence x‖ ≤ c * ‖f x‖ := by
+    filter_upwards [hdiv] with x hx
+    rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
+    calc
+      _ ≤ Real.exp (-(a * ‖x‖ ^ 2)) * (‖x‖ * ‖f x‖) :=
+        mul_le_mul_of_nonneg_left hx (Real.exp_pos _).le
+      _ = (‖x‖ * Real.exp (-(a * ‖x‖ ^ 2))) * ‖f x‖ := by ring
+      _ ≤ c * ‖f x‖ := mul_le_mul_of_nonneg_right (heat_derivative_multiplier_le ha) (norm_nonneg _)
+  refine ⟨?_, eLpNorm_le_mul_eLpNorm_of_ae_le_mul hbound 2⟩
+  apply (hf.const_smul c).of_le (he.aestronglyMeasurable.smul hd)
+  filter_upwards [hbound] with x hx
+  change _ ≤ ‖c • f x‖
+  rwa [norm_smul, Real.norm_of_nonneg hc]
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -801,3 +833,4 @@ end Measureman
 #print axioms Measureman.euclidean_fourier_product_of_bessel
 
 #print axioms Measureman.heat_derivative_multiplier_le
+#print axioms Measureman.memLp_heat_of_fourier_divergence
