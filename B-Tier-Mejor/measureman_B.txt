@@ -501,6 +501,11 @@ and the verified Schwartz convolution identity. Supplying physical
 Sobolev convergence from frequency truncation and mollification
 remains to be formalized.
 
+Lean now constructs a Schwartz sequence for any weighted Euclidean
+L² target using density and the reciprocal Bessel multiplier. This
+provides the weighted frequency approximants without a separate
+mollification formalization.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

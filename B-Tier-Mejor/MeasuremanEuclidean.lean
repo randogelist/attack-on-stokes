@@ -325,6 +325,42 @@ theorem ae_euclidean_fourier_pairing_of_physical_limits
     ((hc.tendsto u).comp hf) ((hc.tendsto v).comp hg) ((hc.tendsto tensor).comp hproduct)
     (fun n => ae_euclidean_L2_fourier_pairing (f n) (g n))
 
+/-- Schwartz amplitudes approximate any L² target after applying a
+Bessel weight. Approximate the weighted target first and then apply
+the reciprocal Bessel weight on Schwartz space. -/
+theorem exists_schwartz_weighted_approximation
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    (r : ℝ) (target : Lp ℂ 2 (volume : Measure V)) :
+    ∃ seq : ℕ → 𝓢(V, ℂ), Tendsto (fun n =>
+      (SchwartzMap.smulLeftCLM ℂ (fun x : V => (1 + ‖x‖ ^ 2) ^ r) (seq n)).toLp 2 volume)
+      atTop (𝓝 target) := by
+  let : Fact (1 ≤ (2 : ENNReal)) := ⟨by norm_num⟩
+  let embed : 𝓢(V, ℂ) → Lp ℂ 2 (volume : Measure V) :=
+    SchwartzMap.toLpCLM ℝ ℂ 2 volume
+  have hdense : DenseRange embed := SchwartzMap.denseRange_toLpCLM (by simp)
+  obtain ⟨values, hvalues, hlimit⟩ := mem_closure_iff_seq_limit.mp (hdense target)
+  choose approx happ using hvalues
+  let unweight := SchwartzMap.smulLeftCLM ℂ (fun x : V => (1 + ‖x‖ ^ 2) ^ (-r))
+  refine ⟨fun n => unweight (approx n), ?_⟩
+  have hcancel (n : ℕ) :
+      SchwartzMap.smulLeftCLM ℂ (fun x : V => (1 + ‖x‖ ^ 2) ^ r) (unweight (approx n)) =
+        approx n := by
+    ext x
+    rw [SchwartzMap.smulLeftCLM_apply_apply (Function.hasTemperateGrowth_one_add_norm_sq_rpow V r)]
+    dsimp [unweight]
+    rw [SchwartzMap.smulLeftCLM_apply_apply (Function.hasTemperateGrowth_one_add_norm_sq_rpow V (-r))]
+    change (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) *
+      ((((1 + ‖x‖ ^ 2) ^ (-r) : ℝ) : ℂ) * (approx n) x) = _
+    rw [← mul_assoc, ← Complex.ofReal_mul, ← Real.rpow_add (by positivity),
+      add_neg_cancel, Real.rpow_zero, Complex.ofReal_one, one_mul]
+  have heq (n : ℕ) :
+      (SchwartzMap.smulLeftCLM ℂ (fun x : V => (1 + ‖x‖ ^ 2) ^ r)
+        (unweight (approx n))).toLp 2 volume = values n := by
+    rw [hcancel]
+    exact happ n
+  simpa only [heq] using hlimit
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -339,3 +375,4 @@ end Measureman
 #print axioms Measureman.ae_eq_scalarConvolution_of_Lp_limits
 #print axioms Measureman.ae_euclidean_L2_fourier_pairing
 #print axioms Measureman.ae_euclidean_fourier_pairing_of_physical_limits
+#print axioms Measureman.exists_schwartz_weighted_approximation
