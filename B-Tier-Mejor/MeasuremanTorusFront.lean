@@ -1,6 +1,8 @@
 import MeasuremanTorus
 import MethbokeAddon.FDSN.UniformForceDecay
 import SingularClosure.SobolevCoefficientCalculus
+import SingularClosure.PeriodicPoincare
+import SingularClosure.TorusGalerkinSobolev
 import MethbokeAddon.FDSN.ForcedFourierEvolution
 import MethbokeAddon.WeakFouriermanB.FiniteCapGluing
 
@@ -205,6 +207,34 @@ theorem finiteFront_weightedAmplitude {ν T finish : ℝ} {a : Field} {u : Veloc
     MethbokeAddon.EhrenfestObstruction.initial_front_datumFourierCoeff_continuousOn_Icc
       ν T a u p H k i finish hinside
 
+theorem torusFrequencyNorm_one_le {k : Frequency} (hk : k ≠ 0) :
+    1 ≤ torusFrequencyNorm k := by
+  apply le_of_pow_le_pow_left₀ two_ne_zero (norm_nonneg _)
+  change 1 ^ 2 ≤ torusFrequencyNorm k ^ 2
+  rw [torusFrequencyNorm_sq, one_pow]
+  exact_mod_cast galerkinFreqSq_ge_one_of_ne_zero k hk
+
+theorem torusFrequencyNorm_le_weight (k : Frequency) :
+    torusFrequencyNorm k ≤ torusSobolevWeight k := by
+  apply le_of_pow_le_pow_left₀ two_ne_zero (torusSobolevWeight_pos k).le
+  rw [torusFrequencyNorm_sq, torusSobolevWeight_sq]
+  have hpi : 1 ≤ (2 * Real.pi) ^ 2 := by nlinarith [Real.pi_gt_three]
+  have hk : 0 ≤ (galerkinFreqSq k : ℝ) := by
+    rw [← torusFrequencyNorm_sq]
+    positivity
+  nlinarith [mul_nonneg (sub_nonneg.mpr hpi) hk]
+
+theorem torusFrequencyNorm_inv_le_weight (k : Frequency) :
+    (torusFrequencyNorm k)⁻¹ ≤ torusSobolevWeight k := by
+  by_cases hk : k = 0
+  · subst k
+    have hz : torusFrequencyNorm 0 = 0 := by
+      unfold torusFrequencyNorm
+      simp [Pi.zero_def]
+    rw [hz, inv_zero]
+    exact (torusSobolevWeight_pos 0).le
+  · exact (inv_le_one_of_one_le₀ (torusFrequencyNorm_one_le hk)).trans (torusSobolevWeight_one_le k)
+
 end Measureman
 
 #print axioms Measureman.finiteFront_projected_hasDerivAt
@@ -212,3 +242,4 @@ end Measureman
 #print axioms Measureman.finiteFront_continuous_sobolevPath
 #print axioms Measureman.finiteFront_physical_inverseNorm_energy
 #print axioms Measureman.finiteFront_weightedAmplitude
+#print axioms Measureman.torusFrequencyNorm_inv_le_weight
