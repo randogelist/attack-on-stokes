@@ -38,3 +38,4 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.integrableOn_test_flux
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.test_pairing_from_initial
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.finite_sum_test_work
+#print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.testGradientWork_L1_bound

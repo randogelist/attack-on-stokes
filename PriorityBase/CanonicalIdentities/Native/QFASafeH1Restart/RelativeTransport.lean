@@ -508,4 +508,63 @@ theorem LerayHopf.eq_restart_on_Icc_of_relative_balance
   · have h := sub_eq_zero.mp (hz s ⟨hp, hs.2⟩)
     simpa only [restartWindowState, dif_pos hs] using h
 
+/-- Convection work against a spatial test gradient. The columns are spatial
+L² representatives, as for both smooth compact tests and the restart path. -/
+noncomputable def testGradientWork (u : Velocity) (D : ℝ → Fin 3 → SpatialL2) (s : ℝ) : ℝ :=
+  ∫ x : Space, inner ℝ (∑ j : Fin 3, inner ℝ (u s x) (coordinateVector j) • D s j x) (u s x)
+
+/-- A time-L² bound on the spatial L³ gradient error controls the time-L¹
+convection work error. The constant is uniform over test gradients on a fixed
+Leray–Hopf window, including windows starting at the initial trace. -/
+theorem LerayHopf.testGradientWork_L1_bound {ν T : ℝ} {a : SpatialL2}
+    {u : Velocity} {G : WeakGradient} (h : LerayHopf ν a u G) (hν : 0 ≤ ν) (hT : 0 < T) :
+    let μ := (volume : Measure ℝ).restrict (Set.Ioo 0 T)
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (D : ℝ → Fin 3 → SpatialL2) (B : Lp ℝ 2 μ),
+      AEStronglyMeasurable (testGradientWork u D) μ →
+      (∀ᵐ s ∂μ, 0 ≤ B s ∧ ∀ j, eLpNorm (D s j) 3 volume ≤ ENNReal.ofReal (B s)) →
+      Integrable (testGradientWork u D) μ ∧ (∫ s, ‖testGradientWork u D s‖ ∂μ) ≤ C * ‖B‖ := by
+  let μ := (volume : Measure ℝ).restrict (Set.Ioo 0 T)
+  let N := fun s => Real.sqrt (3 * gradientEnergy (G s))
+  let S : ℝ := SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2
+  let K := 3 * S * ‖a‖
+  have hK : 0 ≤ K := mul_nonneg (mul_nonneg (by norm_num) (NNReal.coe_nonneg _)) (norm_nonneg _)
+  have hZ : Integrable (fun s => gradientEnergy (G s)) μ :=
+    integrable_finsetSum Finset.univ (fun j _ => (h.gradient_memLp T hT j).integrable_norm_pow
+      (p := 2) (by decide))
+  have h3 := hZ.const_mul 3
+  have hN : MemLp N 2 μ := by
+    apply (memLp_two_iff_integrable_sq (Real.continuous_sqrt.comp_aestronglyMeasurable
+      h3.aestronglyMeasurable)).2
+    simpa only [N, Real.sq_sqrt (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) (gradientEnergy_nonneg _))]
+      using h3
+  let n := hN.toLp N
+  refine ⟨K * ‖n‖, mul_nonneg hK (norm_nonneg _), ?_⟩
+  intro D B hm hD
+  have bound : ∀ᵐ s ∂μ, ‖testGradientWork u D s‖ ≤ K * (N s * B s) := by
+    filter_upwards [hD, h.spatial_weak_gradient T hT,
+      ae_restrict_mem (μ := (volume : Measure ℝ)) (measurableSet_Ioo (a := 0) (b := T))]
+      with s hs hg ht
+    have hu := (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (h.velocity_energy_le_initial hν ht.1.le)
+    have hS : 0 ≤ S := NNReal.coe_nonneg _
+    rw [Real.norm_eq_abs]
+    calc
+      _ ≤ S * N s * (3 * B s) * ‖u s‖ := physical_relative_pairing_bound hg (D s) hs.1 hs.2
+      _ ≤ S * N s * (3 * B s) * ‖a‖ := mul_le_mul_of_nonneg_left hu
+        (mul_nonneg (mul_nonneg hS (Real.sqrt_nonneg _)) (mul_nonneg (by norm_num) hs.1))
+      _ = _ := by dsimp only [K]; ring
+  have hi : Integrable (fun s => N s * B s) μ := hN.integrable_mul (Lp.memLp B)
+  have hw := (hi.const_mul K).mono' hm bound
+  refine ⟨hw, ?_⟩
+  have he : (∫ s, N s * B s ∂μ) = inner ℝ n B := by
+    rw [L2.inner_def]
+    apply integral_congr_ae
+    filter_upwards [hN.coeFn_toLp] with s hs
+    change N s * B s = inner ℝ (hN.toLp N s) (B s)
+    rw [hs, Real.inner_apply]
+  calc
+    _ ≤ ∫ s, K * (N s * B s) ∂μ := integral_mono_ae hw.norm (hi.const_mul K) bound
+    _ = K * inner ℝ n B := by rw [integral_const_mul, he]
+    _ ≤ K * (‖n‖ * ‖B‖) := mul_le_mul_of_nonneg_left (real_inner_le_norm n B) hK
+    _ = _ := (mul_assoc _ _ _).symm
+
 end MethbokeAddon.QuasiFeffermanA
