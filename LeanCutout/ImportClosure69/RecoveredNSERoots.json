@@ -1,0 +1,525 @@
+{
+  "schema": "EXACT_SOURCE_IMPORT_GRAPH_V1",
+  "batch": 69,
+  "verification": "All 19 newly staged file bodies retrieved and compared with archive originals. Both preexisting root blobs compared in full with original Library sources. Static inputs only.",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "source_count": 19,
+  "route_resolutions": {
+    "NSEABReduction": {
+      "declaration": "MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer",
+      "module_to_path": {
+        "NSEABReduction": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+        "MethbokeAddon.R3Ehrenfest.Contracts": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/Contracts.lean",
+        "MethbokeAddon.EhrenfestObstruction.Definitions": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+        "MethbokeAddon.WeakFouriermanB.WeakFouriermanB": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/WeakFouriermanB.lean"
+      },
+      "recursive_base_directory": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/",
+      "dependency_repository": "randogelist/Methboke",
+      "dependency_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "base_semantics": "The standalone source explicitly names fb78468 and Lean 4.33.0. All three of its imports resolve on that original Git revision. Its bytes also equal the packaged v5 NSEABReduction.lean; a separately selected v5 installation reuses the C2 package override."
+    },
+    "AnalyticalEmporerIdentity": {
+      "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY",
+      "module_to_path": {
+        "AnalyticalEmporerIdentity": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean",
+        "Emperor.Series": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Series.lean",
+        "SingularClosure.SobolevSmoothRealization": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevSmoothRealization.lean",
+        "SingularClosure.LatticeSobolevSummability": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/LatticeSobolevSummability.lean",
+        "SingularClosure.TorusSobolev": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/TorusSobolev.lean",
+        "SingularClosure.LerayPressure": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/LerayPressure.lean",
+        "SingularClosure.GalerkinAlgebra": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinAlgebra.lean",
+        "SingularClosure.Galerkin": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Galerkin.lean",
+        "SingularClosure.SixChannels": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SixChannels.lean",
+        "SingularClosure.Contracts": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean",
+        "SingularClosure.GalerkinEnergy": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinEnergy.lean",
+        "SingularClosure.FourierSeriesCalculus": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierSeriesCalculus.lean",
+        "SingularClosure.FourierDecay": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierDecay.lean",
+        "SingularClosure.InitialCutoffBounds": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/InitialCutoffBounds.lean",
+        "SingularClosure.InitialFourier": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/InitialFourier.lean",
+        "SingularClosure.PhysicalProjection": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalProjection.lean",
+        "SingularClosure.PhysicalChannels": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalChannels.lean",
+        "SingularClosure.FourierIntegral": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierIntegral.lean",
+        "SingularClosure.PhysicalEnstrophy": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalEnstrophy.lean",
+        "SingularClosure.Admission": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Admission.lean",
+        "SingularClosure.PhysicalBilinear": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalBilinear.lean",
+        "SingularClosure.EnstrophyInequality": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/EnstrophyInequality.lean",
+        "SingularClosure.FiniteHessian": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FiniteHessian.lean",
+        "SingularClosure.FiniteParseval": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FiniteParseval.lean",
+        "SingularClosure.PhysicalParseval": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalParseval.lean",
+        "SingularClosure.FourierPressure": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierPressure.lean",
+        "SingularClosure.GalerkinReality": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinReality.lean",
+        "Emperor.Index": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Index.lean",
+        "Emperor.EuclideanMoments": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/EuclideanMoments.lean",
+        "Emperor.MomentTopology": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/MomentTopology.lean",
+        "Emperor.Topology": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Topology.lean",
+        "SingularClosure.SmoothEvaluation": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothEvaluation.lean",
+        "SingularClosure.SobolevTrajectoryCalculus": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevTrajectoryCalculus.lean",
+        "SingularClosure.GalerkinTimeDerivative": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinTimeDerivative.lean",
+        "SingularClosure.LerayL2Contraction": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/LerayL2Contraction.lean",
+        "SingularClosure.GalerkinExistence": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinExistence.lean",
+        "SingularClosure.TorusGalerkinSobolev": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/TorusGalerkinSobolev.lean",
+        "SingularClosure.EnstrophyAbsorption": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/EnstrophyAbsorption.lean",
+        "SingularClosure.PeriodicNonlinear": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicNonlinear.lean",
+        "SingularClosure.PeriodicSobolev": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicSobolev.lean",
+        "SingularClosure.PeriodicCover": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicCover.lean",
+        "SingularClosure.PeriodicPoincare": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/_vendor/SingularClosure/PeriodicPoincare.lean",
+        "SingularClosure.PhysicalEnergy": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalEnergy.lean",
+        "SingularClosure.GalerkinEnergyIntegral": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinEnergyIntegral.lean",
+        "SingularClosure.SobolevLimitBounds": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevLimitBounds.lean",
+        "Emperor.Homeo": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Homeo.lean",
+        "Emperor.FourierEquiv": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/FourierEquiv.lean",
+        "SingularClosure.PeriodicFourierInjective": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicFourierInjective.lean",
+        "SingularClosure.PeriodicFourierRealization": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicFourierRealization.lean",
+        "SingularClosure.CoordinateAverageOrthogonal": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean",
+        "SingularClosure.CoordinateAverage": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CoordinateAverage.lean",
+        "SingularClosure.HilbertChannels": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/HilbertChannels.lean",
+        "Emperor.Inverse": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Inverse.lean",
+        "Emperor.Forward": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Forward.lean",
+        "SingularClosure.SmoothDatumSobolev": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothDatumSobolev.lean",
+        "Emperor.Weight": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Weight.lean",
+        "Emperor.LocallyConvex": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/LocallyConvex.lean",
+        "Emperor.Completeness": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Completeness.lean",
+        "Emperor.Frechet": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Frechet.lean",
+        "Emperor.Linear": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Linear.lean",
+        "SingularClosure.SmoothFourierLaplacian": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothFourierLaplacian.lean",
+        "SingularClosure.SmoothSixEnstrophy": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothSixEnstrophy.lean",
+        "SingularClosure.SmoothSixOrthogonal": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothSixOrthogonal.lean",
+        "SingularClosure.SmoothSixProjectionAlgebra": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothSixProjectionAlgebra.lean",
+        "SingularClosure.SmoothSixChannels": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothSixChannels.lean",
+        "SingularClosure.CoordinateAverageCalculus": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CoordinateAverageCalculus.lean",
+        "Emperor.JetEquiv": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/JetEquiv.lean",
+        "Emperor.Classification": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Classification.lean"
+      },
+      "project_modules": 68,
+      "internal_modules": 17,
+      "bundled_base_modules": 51,
+      "base_modules_byte_equal_to_methboke": 50,
+      "selected_base_archive": {
+        "name": "NSEAB-Reduction-4330-v5.zip",
+        "file_id": "file_00000000da788210b3451d7929a020ca",
+        "library_file_id": "libfile_dad20032375c819188767e1169ddae2f",
+        "consumer_readme": "Modified-NSE-4330-v2/README.md",
+        "consumer_launcher": "Modified-NSE-4330-v2/Run.ps1",
+        "base_readme": "NSEAB-Reduction-4330-v5/README.md",
+        "base_manifest": "NSEAB-Reduction-4330-v5/project/lake-manifest.json",
+        "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "lean_toolchain": "leanprover/lean4:v4.33.0"
+      },
+      "override_modules": [
+        "SingularClosure.PeriodicPoincare"
+      ],
+      "override_semantics": "The v2 launcher requests the completed NSEAB v5 project and its mathlib checkout. The v5 package has fb78468 as its upstream and supplies a distinct PeriodicPoincare source. This route selects that exact archived member for every import of the module. All other 50 reached project dependencies match fb78468 in full-byte comparisons."
+    }
+  },
+  "additional_files": [
+    {
+      "path": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+      "source_blob": "6061c2e9f61f4b47cc4a230fa6d4564e70d23e16",
+      "archive_member": "NSEAB-Reduction-4330-v5/project/lake-manifest.json"
+    },
+    {
+      "path": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lean-toolchain",
+      "source_blob": "025e59548e48cf71f2744154e2890beefe30a258",
+      "archive_member": "NSEAB-Reduction-4330-v5/project/lean-toolchain"
+    }
+  ],
+  "roots": [
+    "NSEABReduction",
+    "AnalyticalEmporerIdentity"
+  ],
+  "external_mathlib": [
+    {
+      "module": "Mathlib",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib.lean",
+      "source_blob": "e5c0e22680d50c6bd8826b0b6bbb57e300473551"
+    },
+    {
+      "module": "Mathlib.Algebra.Module.ZLattice.Summable",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Algebra/Module/ZLattice/Summable.lean",
+      "source_blob": "50c5a3667ef1489b26307bffcdb702fe98e726d9"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Analysis/Calculus/ContDiff/Bounds.lean",
+      "source_blob": "fa113ea69a5af75604104e1ca6b018103f1c1548"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.lean",
+      "source_blob": "f7824739af0bdf328636757a4de67d358d1716d7"
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.SmoothSeries",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Analysis/Calculus/SmoothSeries.lean",
+      "source_blob": "73c763dade6705398671f20c5183b19045539bb5"
+    },
+    {
+      "module": "Mathlib.Analysis.Fourier.AddCircleMulti",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean",
+      "source_blob": "08ab569e1977c455fdde0a67df2131ea1fc864c5"
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.l2Space",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Analysis/InnerProductSpace/l2Space.lean",
+      "source_blob": "e2bc31114865e19c04c8c6d9c720d32fa80624c5"
+    },
+    {
+      "module": "Mathlib.Analysis.LocallyConvex.WithSeminorms",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Analysis/LocallyConvex/WithSeminorms.lean",
+      "source_blob": "1c6541d4bf0b9a162d001e6d4b89acc2b1483b42"
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Analysis/Normed/Operator/Compact/FiniteDimension.lean",
+      "source_blob": "6325f74da6aa1bde32801ceb27e10fc631e9b296"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+      "source_blob": "e01402b504d1b8f96ed88bdd18266da7def493aa"
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.OpenPos",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/MeasureTheory/Measure/OpenPos.lean",
+      "source_blob": "cf337d162b0566f1de788627e2cec8abacbdf921"
+    },
+    {
+      "module": "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/NumberTheory/Padics/PadicVal/Basic.lean",
+      "source_blob": "5d99ec1a0fe21e86e1ff1e60ab9bffcffbe10cfb"
+    },
+    {
+      "module": "Mathlib.Tactic",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Tactic.lean",
+      "source_blob": "32e81e1659ee120f8e716c0e905e6683656e0a63"
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.InfiniteSum.Real",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Topology/Algebra/InfiniteSum/Real.lean",
+      "source_blob": "32b87fa4ac3121786c310fa7b31ef263de567d13"
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Equiv",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Topology/Algebra/Module/Equiv.lean",
+      "source_blob": "41e0872183e6e0fc0fb90395e57e5ecd2e6257b7"
+    },
+    {
+      "module": "Mathlib.Topology.ContinuousMap.Compact",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Topology/ContinuousMap/Compact.lean",
+      "source_blob": "5565d1fb17d209a5b7c459253d50edd7d3ba7b47"
+    },
+    {
+      "module": "Mathlib.Topology.Homeomorph.Defs",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Topology/Homeomorph/Defs.lean",
+      "source_blob": "1a6cece2085aa57d65800673b3894eabf644957d"
+    },
+    {
+      "module": "Mathlib.Topology.Metrizable.CompletelyMetrizable",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Topology/Metrizable/CompletelyMetrizable.lean",
+      "source_blob": "cfa453081a70f2ccf87a5929e4a29568b0782497"
+    },
+    {
+      "module": "Mathlib.Topology.Order",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Topology/Order.lean",
+      "source_blob": "4476de9fddcb5caada61257963098bf19e9dea76"
+    },
+    {
+      "module": "Mathlib.Topology.Separation.Hausdorff",
+      "source_repository": "leanprover-community/mathlib4",
+      "source_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_path": "Mathlib/Topology/Separation/Hausdorff.lean",
+      "source_blob": "035464532dbc48a094702ce5046ec3a46ed23824"
+    }
+  ],
+  "sources": [
+    {
+      "module": "NSEABReduction",
+      "path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "source_repository": "Library/NSEABReduction.lean",
+      "source_revision": "file_0000000039f88210bb5e4ca0cb74beba",
+      "source_path": "NSEABReduction.lean",
+      "source_blob": "cae4a2705048df53895e549866682b81130c3564",
+      "imports": [
+        "MethbokeAddon.R3Ehrenfest.Contracts",
+        "MethbokeAddon.EhrenfestObstruction.Definitions",
+        "MethbokeAddon.WeakFouriermanB.WeakFouriermanB"
+      ]
+    },
+    {
+      "module": "AnalyticalEmporerIdentity",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/AnalyticalEmporerIdentity.lean",
+      "source_blob": "2c2039961e70393e83e3880abcd93c568021ed20",
+      "imports": [
+        "Emperor.Classification",
+        "Emperor.Completeness",
+        "Emperor.Frechet",
+        "Emperor.JetEquiv",
+        "Emperor.LocallyConvex",
+        "Emperor.EuclideanMoments",
+        "Emperor.Series"
+      ]
+    },
+    {
+      "module": "Emperor.Series",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Series.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Series.lean",
+      "source_blob": "82186d1f29a28106e2267e3665632ecc62f5fa3f",
+      "imports": [
+        "Emperor.Index",
+        "SingularClosure.SobolevSmoothRealization"
+      ]
+    },
+    {
+      "module": "Emperor.Index",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Index.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Index.lean",
+      "source_blob": "0a92a69e6cbe4065fb488cfed581f83c14e057ca",
+      "imports": [
+        "SingularClosure.TorusSobolev",
+        "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "Emperor.EuclideanMoments",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/EuclideanMoments.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/EuclideanMoments.lean",
+      "source_blob": "b88b57ea913219499814e73c9ef240a018bc24a5",
+      "imports": [
+        "Emperor.Weight",
+        "Emperor.MomentTopology"
+      ]
+    },
+    {
+      "module": "Emperor.MomentTopology",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/MomentTopology.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/MomentTopology.lean",
+      "source_blob": "27ab8e03e5e404fffbf95334af2f413d1f933319",
+      "imports": [
+        "Emperor.Homeo",
+        "Emperor.Topology"
+      ]
+    },
+    {
+      "module": "Emperor.Topology",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Topology.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Topology.lean",
+      "source_blob": "97ea075b3894f3c3828ce38a8525032f0258cf1b",
+      "imports": [
+        "SingularClosure.SmoothEvaluation",
+        "SingularClosure.PhysicalEnstrophy",
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+        "Mathlib.Topology.ContinuousMap.Compact",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real"
+      ]
+    },
+    {
+      "module": "SingularClosure.PeriodicPoincare",
+      "path": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/_vendor/SingularClosure/PeriodicPoincare.lean",
+      "source_repository": "Library/NSEAB-Reduction-4330-v5.zip",
+      "source_revision": "file_00000000da788210b3451d7929a020ca",
+      "source_path": "NSEAB-Reduction-4330-v5/project/_vendor/SingularClosure/PeriodicPoincare.lean",
+      "source_blob": "f56ae679c429233bc4c7c896185b592928a32f4a",
+      "imports": [
+        "SingularClosure.PhysicalEnergy",
+        "SingularClosure.EnstrophyInequality"
+      ],
+      "original_upstream_blob": "4a24fc413939247ffcbca5471004f9ff3de953b3"
+    },
+    {
+      "module": "Emperor.Homeo",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Homeo.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Homeo.lean",
+      "source_blob": "f69a150aeaa8b19081a512566a619fe0e2cc0943",
+      "imports": [
+        "Emperor.FourierEquiv",
+        "Mathlib.Topology.Homeomorph.Defs",
+        "Mathlib.Topology.Order"
+      ]
+    },
+    {
+      "module": "Emperor.FourierEquiv",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/FourierEquiv.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/FourierEquiv.lean",
+      "source_blob": "a13acfdf97f2c559939d614358533bbe7ffa73f4",
+      "imports": [
+        "Emperor.Forward",
+        "Emperor.Inverse",
+        "SingularClosure.InitialFourier",
+        "SingularClosure.PeriodicFourierInjective"
+      ]
+    },
+    {
+      "module": "Emperor.Inverse",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Inverse.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Inverse.lean",
+      "source_blob": "76e961844716d05d132ff737c5e9d65ccf264d98",
+      "imports": [
+        "Emperor.Forward",
+        "SingularClosure.SobolevSmoothRealization",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real"
+      ]
+    },
+    {
+      "module": "Emperor.Forward",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Forward.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Forward.lean",
+      "source_blob": "86ccf538c1dbc490bcc5c6058c685cd23c3e5729",
+      "imports": [
+        "Emperor.Index",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.SobolevSmoothRealization"
+      ]
+    },
+    {
+      "module": "Emperor.Weight",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Weight.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Weight.lean",
+      "source_blob": "ce0a09ec69e818c19c40aded8ed0ed76db3a897b",
+      "imports": [
+        "Emperor.Index",
+        "SingularClosure.TorusGalerkinSobolev"
+      ]
+    },
+    {
+      "module": "Emperor.LocallyConvex",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/LocallyConvex.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/LocallyConvex.lean",
+      "source_blob": "4340ad867ed6855bd44c74ca8d9256653cb16c6e",
+      "imports": [
+        "Emperor.Frechet",
+        "Emperor.Completeness",
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "Mathlib.Analysis.LocallyConvex.WithSeminorms"
+      ]
+    },
+    {
+      "module": "Emperor.Completeness",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Completeness.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Completeness.lean",
+      "source_blob": "f566c456aa60b42b7de70c5dc9f65b58cf68dee5",
+      "imports": [
+        "Emperor.Homeo",
+        "Mathlib.Topology.Metrizable.CompletelyMetrizable"
+      ]
+    },
+    {
+      "module": "Emperor.Frechet",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Frechet.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Frechet.lean",
+      "source_blob": "2d064a1e8aaffd8a05fd1745c524a9202110a340",
+      "imports": [
+        "Emperor.Homeo",
+        "Emperor.Linear",
+        "Emperor.Weight",
+        "Mathlib.Topology.Algebra.Module.Equiv"
+      ]
+    },
+    {
+      "module": "Emperor.Linear",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Linear.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Linear.lean",
+      "source_blob": "1cb4efef5fb5990f250ab92eb322f8d197be533b",
+      "imports": [
+        "Emperor.FourierEquiv",
+        "SingularClosure.SmoothFourierLaplacian"
+      ]
+    },
+    {
+      "module": "Emperor.JetEquiv",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/JetEquiv.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/JetEquiv.lean",
+      "source_blob": "e41e715b897a0994d3877d1c58a673abe9744e37",
+      "imports": [
+        "Emperor.Homeo",
+        "Emperor.Topology",
+        "Emperor.Forward",
+        "SingularClosure.SmoothFourierLaplacian"
+      ]
+    },
+    {
+      "module": "Emperor.Classification",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/Emperor/Classification.lean",
+      "source_repository": "Library/Modified-NSE-4330-v2.zip",
+      "source_revision": "file_000000005dd881f4a0f1e42ed9fb77e0-v1",
+      "source_path": "Modified-NSE-4330-v2/src/Emperor/Classification.lean",
+      "source_blob": "b3c3055598809c9efcba18ddca27e3bd7769b6ce",
+      "imports": [
+        "Emperor.Homeo",
+        "Emperor.Weight"
+      ]
+    }
+  ]
+}

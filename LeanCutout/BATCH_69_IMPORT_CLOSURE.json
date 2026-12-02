@@ -1,0 +1,1104 @@
+{
+  "schema": "BATCH69_PENDING_IMPORT_CLOSURE_V1",
+  "batch": 69,
+  "consumer_input_commit": "9b6ec709e19b2aa56b9166269a58d09647e65f1d",
+  "classification": "STATIC_SOURCE_IMPORT_CLOSURE",
+  "summary": {
+    "selected_files": 146,
+    "selected_files_closed": 146,
+    "selected_files_pending": 0,
+    "unresolved_project_imports": 0,
+    "reachable_source_paths": 2396,
+    "new_direct_lean_paths": 2002,
+    "previous_direct_lean_paths": 1310,
+    "total_direct_lean_paths": 3312,
+    "selected_files_on_consumer_foundation": 144,
+    "selected_files_on_optional_seed_foundation": 2,
+    "new_lean_verifications": 0
+  },
+  "new_direct_copies_by_register": {
+    "Methboke572.json": 147,
+    "Methboke87AndFb.json": 360,
+    "AHVR.json": 879,
+    "OptionalSeeds.json": 599,
+    "RecoveredNSERoots.json": 17
+  },
+  "scopes": {
+    "historical_h12_r3": {
+      "selected_files": 123,
+      "reachable_project_modules": 278,
+      "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_register": "ImportClosure69/Methboke572.json"
+    },
+    "historical_fdsn": {
+      "selected_files": 3,
+      "reachable_project_modules": 263,
+      "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_register": "ImportClosure69/Methboke87AndFb.json"
+    },
+    "current_fdsn_r3": {
+      "selected_files": 1,
+      "reachable_project_modules": 259,
+      "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_register": "ImportClosure69/Methboke87AndFb.json"
+    },
+    "ahvr": {
+      "selected_files": 15,
+      "reachable_project_modules": 898,
+      "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_register": "ImportClosure69/AHVR.json"
+    },
+    "seeds": {
+      "selected_files": 2,
+      "reachable_project_modules": 601,
+      "mathlib_revision": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+      "source_register": "ImportClosure69/OptionalSeeds.json"
+    },
+    "nseab": {
+      "selected_files": 1,
+      "reachable_project_modules": 300,
+      "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_register": "ImportClosure69/RecoveredNSERoots.json",
+      "base_register": "ImportClosure69/Methboke87AndFb.json"
+    },
+    "emperor": {
+      "selected_files": 1,
+      "reachable_project_modules": 68,
+      "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_register": "ImportClosure69/RecoveredNSERoots.json",
+      "base_register": "ImportClosure69/Methboke87AndFb.json"
+    }
+  },
+  "resolution_rules": [
+    "Each path identifies an individual direct copy at its own revision or archive version. The scope selects the local module namespace and the exact external Mathlib revision.",
+    "For the standalone NSEABReduction root, resolve its three imports in the original fb78468 tree. For AnalyticalEmporerIdentity, apply its v2 source directory and the v5 base override before the fb78468 sources. The recovered-roots register specifies paths for both.",
+    "For AHVR, use the recorded package mapping for the v6 archive and its three bundled path dependencies. For the optional singular seeds use the independent upstream foundation.",
+    "Scope reachability counts overlap. The summary counts unique consumer paths. Source closure was checked by tracing import headers, checking paths and their source identities, and resolving the Mathlib boundary."
+  ],
+  "roots": [
+    {
+      "scope": "ahvr",
+      "module": "AHVRAssembly",
+      "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRAssembly.lean",
+      "reachable_project_modules": 877,
+      "distinct_mathlib_imports": 76
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRBuild",
+      "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean",
+      "reachable_project_modules": 882,
+      "distinct_mathlib_imports": 80
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRCharacter",
+      "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacter.lean",
+      "reachable_project_modules": 850,
+      "distinct_mathlib_imports": 69
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeArithmetic",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+      "reachable_project_modules": 851,
+      "distinct_mathlib_imports": 78
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeBoundary",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean",
+      "reachable_project_modules": 895,
+      "distinct_mathlib_imports": 97
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeContinuation",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
+      "reachable_project_modules": 884,
+      "distinct_mathlib_imports": 86
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeEuler",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
+      "reachable_project_modules": 879,
+      "distinct_mathlib_imports": 85
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeGerm",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
+      "reachable_project_modules": 889,
+      "distinct_mathlib_imports": 97
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeIdentification",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+      "reachable_project_modules": 884,
+      "distinct_mathlib_imports": 83
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeMellin",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean",
+      "reachable_project_modules": 853,
+      "distinct_mathlib_imports": 78
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeMoments",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "reachable_project_modules": 891,
+      "distinct_mathlib_imports": 100
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeReconstruction",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeReconstruction.lean",
+      "reachable_project_modules": 889,
+      "distinct_mathlib_imports": 96
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeResponse",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean",
+      "reachable_project_modules": 887,
+      "distinct_mathlib_imports": 96
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeTaylor",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTaylor.lean",
+      "reachable_project_modules": 890,
+      "distinct_mathlib_imports": 99
+    },
+    {
+      "scope": "ahvr",
+      "module": "AHVRPrimeZeros",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+      "reachable_project_modules": 878,
+      "distinct_mathlib_imports": 77
+    },
+    {
+      "scope": "current_fdsn_r3",
+      "module": "MethbokeAddon.FDSNR3.Main",
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Main.lean",
+      "reachable_project_modules": 259,
+      "distinct_mathlib_imports": 75
+    },
+    {
+      "scope": "emperor",
+      "module": "AnalyticalEmporerIdentity",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean",
+      "reachable_project_modules": 68,
+      "distinct_mathlib_imports": 20,
+      "declaration": "Emperor.ANALYTICAL_EMPORER_IDENTITY"
+    },
+    {
+      "scope": "historical_fdsn",
+      "module": "MethbokeAddon.FDSN.FamilyRealization",
+      "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+      "reachable_project_modules": 248,
+      "distinct_mathlib_imports": 62
+    },
+    {
+      "scope": "historical_fdsn",
+      "module": "MethbokeAddon.FDSN.Main",
+      "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/Main.lean",
+      "reachable_project_modules": 263,
+      "distinct_mathlib_imports": 66
+    },
+    {
+      "scope": "historical_fdsn",
+      "module": "MethbokeAddon.FDSN.ResidualForce",
+      "path": "LeanCutout/Methboke/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "reachable_project_modules": 182,
+      "distinct_mathlib_imports": 33
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.CompactFrequencyInverse",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/CompactFrequencyInverse.lean",
+      "reachable_project_modules": 9,
+      "distinct_mathlib_imports": 16
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.CorrectionAdmission",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/CorrectionAdmission.lean",
+      "reachable_project_modules": 241,
+      "distinct_mathlib_imports": 62
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.CrossingDerivative",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/CrossingDerivative.lean",
+      "reachable_project_modules": 200,
+      "distinct_mathlib_imports": 55
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.Fourier",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Fourier.lean",
+      "reachable_project_modules": 4,
+      "distinct_mathlib_imports": 8
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.JointPacket",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/JointPacket.lean",
+      "reachable_project_modules": 13,
+      "distinct_mathlib_imports": 20
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.Main",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Main.lean",
+      "reachable_project_modules": 259,
+      "distinct_mathlib_imports": 75
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.Phase",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/Phase.lean",
+      "reachable_project_modules": 4,
+      "distinct_mathlib_imports": 9
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.PhysicalFamily",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/PhysicalFamily.lean",
+      "reachable_project_modules": 203,
+      "distinct_mathlib_imports": 56
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.ResidualSchwartz",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/ResidualSchwartz.lean",
+      "reachable_project_modules": 240,
+      "distinct_mathlib_imports": 62
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "MethbokeAddon.FDSNR3.TranslationRigidity",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/MethbokeAddon/FDSNR3/TranslationRigidity.lean",
+      "reachable_project_modules": 8,
+      "distinct_mathlib_imports": 13
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.Admission",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/Admission.lean",
+      "reachable_project_modules": 4,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CanonicalGalerkin",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CanonicalGalerkin.lean",
+      "reachable_project_modules": 18,
+      "distinct_mathlib_imports": 6
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalClassicalWeakMomentum",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalClassicalWeakMomentum.lean",
+      "reachable_project_modules": 49,
+      "distinct_mathlib_imports": 12
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalComplexSobolev",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalComplexSobolev.lean",
+      "reachable_project_modules": 19,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalCubeL2",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalCubeL2.lean",
+      "reachable_project_modules": 103,
+      "distinct_mathlib_imports": 22
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalEnergy",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalEnergy.lean",
+      "reachable_project_modules": 28,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalFourierInterpolation",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+      "reachable_project_modules": 27,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalGalerkin",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGalerkin.lean",
+      "reachable_project_modules": 19,
+      "distinct_mathlib_imports": 6
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalGalerkinTrajectory",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGalerkinTrajectory.lean",
+      "reachable_project_modules": 45,
+      "distinct_mathlib_imports": 11
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalGlobalEnergyClass",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGlobalEnergyClass.lean",
+      "reachable_project_modules": 155,
+      "distinct_mathlib_imports": 26
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalGlobalSerrin",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalGlobalSerrin.lean",
+      "reachable_project_modules": 163,
+      "distinct_mathlib_imports": 31
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalHolder",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalHolder.lean",
+      "reachable_project_modules": 29,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalHomogeneousL6",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalHomogeneousL6.lean",
+      "reachable_project_modules": 162,
+      "distinct_mathlib_imports": 31
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalInitialPhysicalFourier",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalInitialPhysicalFourier.lean",
+      "reachable_project_modules": 105,
+      "distinct_mathlib_imports": 22
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalLimit",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalLimit.lean",
+      "reachable_project_modules": 43,
+      "distinct_mathlib_imports": 11
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalLimitFatou",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalLimitFatou.lean",
+      "reachable_project_modules": 63,
+      "distinct_mathlib_imports": 14
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalLimitGlobal",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalLimitGlobal.lean",
+      "reachable_project_modules": 62,
+      "distinct_mathlib_imports": 13
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalLimitRepresentatives",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalLimitRepresentatives.lean",
+      "reachable_project_modules": 84,
+      "distinct_mathlib_imports": 16
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalLimitTimeL2",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalLimitTimeL2.lean",
+      "reachable_project_modules": 61,
+      "distinct_mathlib_imports": 13
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalNegativeEnergy",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeEnergy.lean",
+      "reachable_project_modules": 32,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalNegativeTransport",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNegativeTransport.lean",
+      "reachable_project_modules": 45,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalNonlinear",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalNonlinear.lean",
+      "reachable_project_modules": 41,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPeriodicIBP",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean",
+      "reachable_project_modules": 36,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPhysicalQuantitative",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPhysicalQuantitative.lean",
+      "reachable_project_modules": 145,
+      "distinct_mathlib_imports": 26
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPositiveFlow",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveFlow.lean",
+      "reachable_project_modules": 96,
+      "distinct_mathlib_imports": 19
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPositiveLimit",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveLimit.lean",
+      "reachable_project_modules": 122,
+      "distinct_mathlib_imports": 23
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPositiveLimitCalculus",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveLimitCalculus.lean",
+      "reachable_project_modules": 63,
+      "distinct_mathlib_imports": 13
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPositivePhysical",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositivePhysical.lean",
+      "reachable_project_modules": 85,
+      "distinct_mathlib_imports": 15
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPositivePressure",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositivePressure.lean",
+      "reachable_project_modules": 57,
+      "distinct_mathlib_imports": 9
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPositiveSpacetime",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveSpacetime.lean",
+      "reachable_project_modules": 41,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPositiveTimeHighOrder",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveTimeHighOrder.lean",
+      "reachable_project_modules": 70,
+      "distinct_mathlib_imports": 13
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalPositiveTimeSmooth",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalPositiveTimeSmooth.lean",
+      "reachable_project_modules": 34,
+      "distinct_mathlib_imports": 5
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalRegularityContracts",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalRegularityContracts.lean",
+      "reachable_project_modules": 100,
+      "distinct_mathlib_imports": 19
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSerrinUniqueness",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSerrinUniqueness.lean",
+      "reachable_project_modules": 63,
+      "distinct_mathlib_imports": 17
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSmoothCancellation",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothCancellation.lean",
+      "reachable_project_modules": 37,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSmoothEnergy",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean",
+      "reachable_project_modules": 39,
+      "distinct_mathlib_imports": 9
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSobolev",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolev.lean",
+      "reachable_project_modules": 38,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSobolevAnalytic",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevAnalytic.lean",
+      "reachable_project_modules": 7,
+      "distinct_mathlib_imports": 3
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSobolevDual",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevDual.lean",
+      "reachable_project_modules": 8,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSobolevInterpolation",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevInterpolation.lean",
+      "reachable_project_modules": 9,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSobolevMass",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevMass.lean",
+      "reachable_project_modules": 19,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSobolevSpectral",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevSpectral.lean",
+      "reachable_project_modules": 32,
+      "distinct_mathlib_imports": 6
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSobolevVector",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSobolevVector.lean",
+      "reachable_project_modules": 29,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSpaces",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpaces.lean",
+      "reachable_project_modules": 26,
+      "distinct_mathlib_imports": 3
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSpacesCutoff",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesCutoff.lean",
+      "reachable_project_modules": 27,
+      "distinct_mathlib_imports": 3
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalSpacesEmbedding",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalSpacesEmbedding.lean",
+      "reachable_project_modules": 30,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalStrongLerayHopf",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalStrongLerayHopf.lean",
+      "reachable_project_modules": 170,
+      "distinct_mathlib_imports": 32
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalStrongLerayHopfGradient",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalStrongLerayHopfGradient.lean",
+      "reachable_project_modules": 168,
+      "distinct_mathlib_imports": 32
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalTimeDerivative",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTimeDerivative.lean",
+      "reachable_project_modules": 67,
+      "distinct_mathlib_imports": 15
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalTraceAnnulus",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTraceAnnulus.lean",
+      "reachable_project_modules": 35,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalTraceGalerkin",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTraceGalerkin.lean",
+      "reachable_project_modules": 76,
+      "distinct_mathlib_imports": 14
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalTraceLimit",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTraceLimit.lean",
+      "reachable_project_modules": 28,
+      "distinct_mathlib_imports": 3
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalTracePrimitive",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean",
+      "reachable_project_modules": 38,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalTraceStrong",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalTraceStrong.lean",
+      "reachable_project_modules": 37,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalUniformBounds",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalUniformBounds.lean",
+      "reachable_project_modules": 85,
+      "distinct_mathlib_imports": 17
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.CriticalWeakMomentum",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CriticalWeakMomentum.lean",
+      "reachable_project_modules": 34,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.EnstrophyAbsorption",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/EnstrophyAbsorption.lean",
+      "reachable_project_modules": 22,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.EnstrophyInequality",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/EnstrophyInequality.lean",
+      "reachable_project_modules": 6,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.FiniteHessian",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FiniteHessian.lean",
+      "reachable_project_modules": 13,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.FiniteParseval",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FiniteParseval.lean",
+      "reachable_project_modules": 12,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.FourierDecay",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierDecay.lean",
+      "reachable_project_modules": 18,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.FourierProduct",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierProduct.lean",
+      "reachable_project_modules": 30,
+      "distinct_mathlib_imports": 8
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.FourierSeriesCalculus",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierSeriesCalculus.lean",
+      "reachable_project_modules": 22,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.FourierSobolevProduct",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierSobolevProduct.lean",
+      "reachable_project_modules": 37,
+      "distinct_mathlib_imports": 5
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.FourierSobolevRhs",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierSobolevRhs.lean",
+      "reachable_project_modules": 46,
+      "distinct_mathlib_imports": 6
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.FourierTransport",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/FourierTransport.lean",
+      "reachable_project_modules": 12,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.Galerkin",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/Galerkin.lean",
+      "reachable_project_modules": 3,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.GalerkinAlgebra",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/GalerkinAlgebra.lean",
+      "reachable_project_modules": 4,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.GalerkinEnergy",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/GalerkinEnergy.lean",
+      "reachable_project_modules": 5,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.GalerkinEnergyIntegral",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/GalerkinEnergyIntegral.lean",
+      "reachable_project_modules": 6,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.GalerkinExistence",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/GalerkinExistence.lean",
+      "reachable_project_modules": 5,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.GalerkinReality",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/GalerkinReality.lean",
+      "reachable_project_modules": 6,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.HilbertChannels",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/HilbertChannels.lean",
+      "reachable_project_modules": 2,
+      "distinct_mathlib_imports": 2
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.InfiniteFourierPressure",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/InfiniteFourierPressure.lean",
+      "reachable_project_modules": 34,
+      "distinct_mathlib_imports": 8
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.InitialCutoffBounds",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/InitialCutoffBounds.lean",
+      "reachable_project_modules": 17,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.InitialFourier",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/InitialFourier.lean",
+      "reachable_project_modules": 9,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.LatticeSobolevSummability",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/LatticeSobolevSummability.lean",
+      "reachable_project_modules": 8,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.LerayL2Contraction",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/LerayL2Contraction.lean",
+      "reachable_project_modules": 15,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.LerayPressure",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/LerayPressure.lean",
+      "reachable_project_modules": 5,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean",
+      "reachable_project_modules": 193,
+      "distinct_mathlib_imports": 32
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PeriodicFourierInjective",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PeriodicFourierInjective.lean",
+      "reachable_project_modules": 13,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PeriodicFourierRealization",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PeriodicFourierRealization.lean",
+      "reachable_project_modules": 12,
+      "distinct_mathlib_imports": 2
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PeriodicNonlinear",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PeriodicNonlinear.lean",
+      "reachable_project_modules": 20,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PeriodicPoincare",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PeriodicPoincare.lean",
+      "reachable_project_modules": 16,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PeriodicSobolev",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PeriodicSobolev.lean",
+      "reachable_project_modules": 18,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PhysicalBilinear",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalBilinear.lean",
+      "reachable_project_modules": 15,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PhysicalChannels",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalChannels.lean",
+      "reachable_project_modules": 4,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PhysicalEnergy",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalEnergy.lean",
+      "reachable_project_modules": 14,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PhysicalNSEIdentity",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalNSEIdentity.lean",
+      "reachable_project_modules": 47,
+      "distinct_mathlib_imports": 10
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PhysicalProjection",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalProjection.lean",
+      "reachable_project_modules": 5,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.PhysicalTimeDerivative",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/PhysicalTimeDerivative.lean",
+      "reachable_project_modules": 74,
+      "distinct_mathlib_imports": 14
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmallDataAX6",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataAX6.lean",
+      "reachable_project_modules": 40,
+      "distinct_mathlib_imports": 9
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmallDataAX6Closure",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataAX6Closure.lean",
+      "reachable_project_modules": 53,
+      "distinct_mathlib_imports": 12
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmallDataQuantitative",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataQuantitative.lean",
+      "reachable_project_modules": 153,
+      "distinct_mathlib_imports": 26
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmallDataRoot",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataRoot.lean",
+      "reachable_project_modules": 150,
+      "distinct_mathlib_imports": 26
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmallDataSerrin",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataSerrin.lean",
+      "reachable_project_modules": 169,
+      "distinct_mathlib_imports": 31
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmallDataUniqueness",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmallDataUniqueness.lean",
+      "reachable_project_modules": 182,
+      "distinct_mathlib_imports": 32
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmoothDatumSobolev",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmoothDatumSobolev.lean",
+      "reachable_project_modules": 22,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmoothEvaluation",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmoothEvaluation.lean",
+      "reachable_project_modules": 39,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmoothFourierLaplacian",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmoothFourierLaplacian.lean",
+      "reachable_project_modules": 33,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SmoothSixEnstrophy",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SmoothSixEnstrophy.lean",
+      "reachable_project_modules": 16,
+      "distinct_mathlib_imports": 1
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SobolevArzelaAscoli",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevArzelaAscoli.lean",
+      "reachable_project_modules": 46,
+      "distinct_mathlib_imports": 10
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SobolevFourierConstraints",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevFourierConstraints.lean",
+      "reachable_project_modules": 47,
+      "distinct_mathlib_imports": 10
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SobolevL2Realization",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevL2Realization.lean",
+      "reachable_project_modules": 9,
+      "distinct_mathlib_imports": 4
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SobolevScaleTimeSmooth",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevScaleTimeSmooth.lean",
+      "reachable_project_modules": 33,
+      "distinct_mathlib_imports": 5
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SobolevSmoothRealization",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevSmoothRealization.lean",
+      "reachable_project_modules": 25,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SobolevSpacetimeSmooth",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevSpacetimeSmooth.lean",
+      "reachable_project_modules": 40,
+      "distinct_mathlib_imports": 7
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SobolevTimeModulus",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevTimeModulus.lean",
+      "reachable_project_modules": 39,
+      "distinct_mathlib_imports": 3
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.SobolevTrajectoryCalculus",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/SobolevTrajectoryCalculus.lean",
+      "reachable_project_modules": 32,
+      "distinct_mathlib_imports": 3
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.StrongCoefficientContracts",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/StrongCoefficientContracts.lean",
+      "reachable_project_modules": 26,
+      "distinct_mathlib_imports": 5
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.StrongSobolevRealization",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/StrongSobolevRealization.lean",
+      "reachable_project_modules": 39,
+      "distinct_mathlib_imports": 3
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.TorusGalerkinSobolev",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/TorusGalerkinSobolev.lean",
+      "reachable_project_modules": 25,
+      "distinct_mathlib_imports": 3
+    },
+    {
+      "scope": "historical_h12_r3",
+      "module": "SingularClosure.TorusSobolev",
+      "path": "LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/TorusSobolev.lean",
+      "reachable_project_modules": 7,
+      "distinct_mathlib_imports": 3
+    },
+    {
+      "scope": "nseab",
+      "module": "NSEABReduction",
+      "path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "reachable_project_modules": 300,
+      "distinct_mathlib_imports": 65,
+      "declaration": "MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer"
+    },
+    {
+      "scope": "seeds",
+      "module": "NavierStokes.PeriodicPaperTheorem",
+      "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean",
+      "reachable_project_modules": 601,
+      "distinct_mathlib_imports": 210
+    },
+    {
+      "scope": "seeds",
+      "module": "NavierStokes.R3.Theorem",
+      "path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/Theorem.lean",
+      "reachable_project_modules": 588,
+      "distinct_mathlib_imports": 209
+    }
+  ]
+}

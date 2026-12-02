@@ -4,6 +4,7 @@
 
 - [Current extraction status](CURRENT_EXTRACTION.md)
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
+- [All 146 previously pending direct imports](BATCH_69_IMPORT_CLOSURE.json)
 - [Native FDSN gauged extension](../endpoints/FDSN_NATIVE_GAUGE.md)
 - [Native FDSN machine-readable register](../endpoints/FDSN_NATIVE_GAUGE.json)
 - [Complete native FDSN import graph](FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json)

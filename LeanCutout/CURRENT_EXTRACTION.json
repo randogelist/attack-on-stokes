@@ -2,22 +2,22 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_commit": "a6fbc4bccbee68bab0d09be4d70152c4895b051f",
+  "consumer_input_commit": "9b6ec709e19b2aa56b9166269a58d09647e65f1d",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 68,
-  "latest_batch_name": "FDSN_NATIVE_GAUGE_TRANSITIVE_IMPORT_CLOSURE",
+  "latest_batch": 69,
+  "latest_batch_name": "ALL_146_PENDING_DIRECT_SOURCE_IMPORTS_CLOSED",
   "summary": {
     "manifest_managed_copied_source_files": 1045,
     "additional_library_endpoint_root_copies": 5,
     "additional_native_gauge_direct_copies": 260,
-    "total_direct_lean_copies_in_cutout": 1310,
-    "statically_closed_manifest_sources": 904,
+    "total_direct_lean_copies_in_cutout": 3312,
+    "statically_closed_manifest_sources": 1045,
     "additional_native_gauge_statically_closed": 260,
-    "manifest_sources_pending_transitive_closure": 141,
-    "additional_library_roots_pending_transitive_closure": 5,
+    "manifest_sources_pending_transitive_closure": 0,
+    "additional_library_roots_pending_transitive_closure": 0,
     "additional_native_gauge_copies_pending_transitive_closure": 0,
-    "total_direct_copies_pending_transitive_closure": 146,
+    "total_direct_copies_pending_transitive_closure": 0,
     "remaining_provenance_blockers": 0,
     "unresolved_endpoint_source_records": 0,
     "native_fdsn_gauge_endpoints_indexed": 8,
@@ -28,7 +28,13 @@
     "native_fdsn_next_unique_frontier": 0,
     "new_lean_verified": 0,
     "native_fdsn_fourth_support_records": 28,
-    "native_fdsn_reachable_project_modules": 263
+    "native_fdsn_reachable_project_modules": 263,
+    "additional_batch_69_direct_copies": 2002,
+    "statically_closed_additional_library_roots": 5,
+    "statically_closed_additional_batch_69_copies": 2002,
+    "total_statically_closed_direct_copies": 3312,
+    "closed_at_consumer_foundation": 2711,
+    "closed_at_optional_seed_foundation": 601
   },
   "completed_lanes": [
     {
@@ -64,19 +70,23 @@
       "direct": 263,
       "register": "LeanCutout/FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json",
       "cutout_signal": "!=!"
+    },
+    {
+      "id": "ALL_146_PENDING_DIRECT_SOURCE_IMPORTS_CLOSED",
+      "status": "STATIC_CLOSED_AT_RECORDED_PACKAGE_FOUNDATIONS",
+      "selected_records": 146,
+      "register": "LeanCutout/BATCH_69_IMPORT_CLOSURE.json",
+      "cutout_signal": "!=!"
     }
   ],
   "active_lane": {
-    "id": "FDSN_NATIVE_GAUGE_TRANSITIVE_IMPORT_CLOSURE",
+    "id": "ALL_146_PENDING_DIRECT_SOURCE_IMPORTS_CLOSED",
     "status": "COMPLETE_STATIC_SOURCE_CLOSURE",
-    "source_repository": "randogelist/Methboke",
-    "source_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
-    "register": "LeanCutout/FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json",
-    "next_unique_non_mathlib_import_frontier": 0,
-    "transitive_direct_copy_closure": "COMPLETE_RELATIVE_TO_PINNED_MATHLIB"
+    "register": "LeanCutout/BATCH_69_IMPORT_CLOSURE.json",
+    "next_unique_non_mathlib_import_frontier": 0
   },
   "policy": {
-    "next_action": "The native periodic FDSN gauge has no remaining project source imports. See the pending endpoint registers for other lanes.",
+    "next_action": "The selected direct source import queue is empty. The theorem construction and Netcup evidence registers carry the remaining mathematical and verification obligations.",
     "seed_policy": "The pinned OpenAI declarations remain optional singular-seed providers, not the FDSN construction root.",
     "proof_boundary": "No extraction or indexing status implies Lean compilation, theorem audit, proof closure or binary publication.",
     "execution": "No local Lean, Lake or kernel audit."

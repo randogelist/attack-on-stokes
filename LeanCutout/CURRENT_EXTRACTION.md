@@ -1,30 +1,33 @@
-# Current extraction status — Batch 68
+# Current extraction status — Batch 69
 
-## Native FDSN gauge
+All 146 files on the Batch 68 pending list now have complete transitive project imports at their recorded package foundations. The source walk reached 2,396 distinct paths and added 2,002 direct Lean copies. The cutout now contains 3,312 direct Lean files. The pending direct-import count is zero. `!=!`
 
-All seven periodic FDSN roots now have complete transitive project imports at Methboke `fb78468d9a9e3b6586b06b3461d485a4127a37e3`. The cutout contains direct copies of all 263 reachable Lean modules. Of these, 36 already had direct paths and Batch 68 added 227. Each consumer file has the same Git blob ID as its pinned source. `!=!`
+| Root group | Selected files | Reachable project modules |
+| --- | ---: | ---: |
+| Historical Methboke `572fd9e`, H½ and Euclidean FDSN | 123 | 278 |
+| AHVRPNT with recovered AHVR v6 | 12 AHVRPNT + 3 recovered | 898 |
+| Historical periodic FDSN, Methboke `87ab6b4` | 3 | 263 |
+| Optional OpenAI periodic and Euclidean sources | 2 | 601 |
+| Current Euclidean FDSN, Methboke `fb78468` | 1 | 259 |
+| Recovered NSE-A / NSE-B obstruction reduction | 1 | 300 |
+| Recovered Emperor identity | 1 | 68 |
 
-| Import graph | Count |
-| --- | ---: |
-| Project modules | 263 |
-| Project-to-project import edges | 553 |
-| Distinct imports supplied by pinned Mathlib | 66 |
-| Unresolved project imports | 0 |
-| New Lean verifications | 0 |
+Rows can share a dependency. The [root-by-root register](BATCH_69_IMPORT_CLOSURE.json) counts each exact consumer path once in its overall total and links the source graphs. Those graphs record the module imports, source paths or archive members, and Git blob identities. Direct copies include the declared non-Mathlib package dependencies. The external Mathlib boundary is recorded by exact revision.
 
-Batch 67 listed 27 fourth-layer modules. The pinned source of [PhysicalFourier.lean](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/PhysicalFourier.lean#L5) also imports `QuasiFeffermanB.PhysicalH1Admission`, bringing that layer to 28. Following every import through the leaves gave 14 layers including the roots.
+## Package foundations
 
-The [dependency register](FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json) lists the roots, exact source paths and blobs, direct imports, and the 66 external Mathlib modules. Records appear in dependency-first order. The source directories are [Material](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material) and its [_vendor](Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor) subdirectory. The register covers static source resolution. A Lean build and theorem-level audit for this import are pending.
+| Foundation | Selected files | All direct files with static closure |
+| --- | ---: | ---: |
+| Lean 4.33.0, Mathlib `db584cd6` | 144 | 2,711 |
+| Optional OpenAI package, Lean 4.34.0-rc2, Mathlib `85e3a25e` | 2 | 601 |
+| **Total** | **146** | **3,312** |
 
-## All direct cutouts
+AHVRPNT uses the AHVR v6 package and its bundled compact GRH, HVR Three and HVR Resolvent projects. The pinned release's 15 recorded prerequisite identities agree with the archived package metadata. [AHVR sources and package bindings](ImportClosure69/AHVR.json)
 
-| Scope | Direct copies | Statically closed | Pending closure |
-| --- | ---: | ---: | ---: |
-| Manifest-managed sources | 1,045 | 904 | 141 |
-| Additional Library endpoint roots | 5 | 0 | 5 |
-| Additional native FDSN gauge sources | 260 | 260 | 0 |
-| **Total** | **1,310** | **1,164** | **146** |
+The standalone NSEAB reduction uses its declared Methboke `fb78468` sources. The Emperor endpoint uses the exact Modified NSE v2 sources and its documented NSEAB v5 base, including that package’s variant of `SingularClosure.PeriodicPoincare`. Both versions of the module have separate native paths. [Recovered root bindings](ImportClosure69/RecoveredNSERoots.json)
 
-The manifest-managed row includes three of the 263 FDSN sources. The separate `MethbokeAddon.FDSNR3.Main` entry remains among the 141 pending manifest sources.
+The two optional singular-seed roots use their upstream release environment. Compatibility with the project’s Lean 4.33.0 environment remains untested. This batch records source closure. Lean compilation, theorem audit and binary certification have separate evidence requirements. [Optional seed graph](ImportClosure69/OptionalSeeds.json) · [Formalization and evidence](../docs/FORMALIZATION.md)
 
-[Native endpoint register](../endpoints/FDSN_NATIVE_GAUGE.md) · [Current machine status](CURRENT_EXTRACTION.json) · [Cutout index](INDEX.md)
+## Periodic FDSN gauge
+
+Batch 68 closed the static project imports of all seven periodic FDSN roots. Its 263-source graph remains available independently. [Periodic FDSN register](FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json) · [Native gauge endpoints](../endpoints/FDSN_NATIVE_GAUGE.md) · [Current machine status](CURRENT_EXTRACTION.json)
