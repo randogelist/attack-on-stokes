@@ -168,6 +168,24 @@ theorem heatMode_duhamel {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [hint]
   abel
 
+/-- The coefficient Duhamel formula bounds the final amplitude by
+the heat-damped initial amplitude and the nonnegative forcing response. -/
+theorem heatMode_duhamel_norm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {u forcing : ℝ → E} {q start finish : ℝ}
+    (htime : start ≤ finish) (hu : ContinuousOn u (Icc start finish))
+    (hf : ContinuousOn forcing (Icc start finish))
+    (hode : ∀ τ ∈ Ioo start finish, HasDerivAt u (forcing τ - q • u τ) τ) :
+    ‖u finish‖ ≤ Real.exp (q * (start - finish)) * ‖u start‖ +
+      ∫ τ in start..finish, Real.exp (q * (τ - finish)) * ‖forcing τ‖ := by
+  let response (τ : ℝ) := Real.exp (q * (τ - finish))
+  rw [heatMode_duhamel htime hu hf hode]
+  apply (norm_add_le _ _).trans
+  apply add_le_add
+  · rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
+  · have hh := intervalIntegral.norm_integral_le_integral_norm (μ := volume)
+      (f := fun τ => response τ • forcing τ) htime
+    simpa only [response, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le] using hh
+
 /-- The dissipated fraction of a heat mode plus its final-time fraction
 is one, including a forcing contribution started at any intermediate time. -/
 theorem heatMode_remaining_add_dissipated (q start finish : ℝ) :
@@ -627,3 +645,4 @@ end Measureman
 #print axioms Measureman.weighted_convolution_square_mass_le
 #print axioms Measureman.memLp_weighted_convolution
 #print axioms Measureman.heatMode_duhamel
+#print axioms Measureman.heatMode_duhamel_norm_le
