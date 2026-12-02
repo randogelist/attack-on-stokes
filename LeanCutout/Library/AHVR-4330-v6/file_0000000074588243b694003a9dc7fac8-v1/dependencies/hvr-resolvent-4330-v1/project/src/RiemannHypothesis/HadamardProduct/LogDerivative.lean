@@ -1139,4 +1139,23 @@ noncomputable def HadamardLogDerivLimitData.of_productLUC_and_invSq
       Hinv.summable_regularized (HnonzeroRegion s hs)
     logDeriv_eq_tsum_at := Hluc.logDeriv_eq_tsum }
 
+/-- The derivative of an even entire function is odd. -/
+theorem deriv_neg_of_even
+    {F : ℂ → ℂ} (hF : Differentiable ℂ F)
+    (heven : ∀ z : ℂ, F (-z) = F z) (z : ℂ) :
+    deriv F (-z) = -deriv F z := by
+  have hd : HasDerivAt F (-deriv F (-z)) z := by
+    simpa [Function.comp_def, heven] using
+      (hF (-z)).hasDerivAt.comp z (hasDerivAt_id z).neg
+  simpa only [neg_neg] using congrArg Neg.neg hd.deriv.symm
+
+/-- The totalized logarithmic derivative of an even entire function is odd. -/
+theorem logDerivativeResponse_neg_of_even
+    {F : ℂ → ℂ} (hF : Differentiable ℂ F)
+    (heven : ∀ z : ℂ, F (-z) = F z) (z : ℂ) :
+    logDerivativeResponse F (-z) = -logDerivativeResponse F z := by
+  unfold logDerivativeResponse
+  rw [deriv_neg_of_even hF heven, heven]
+  ring
+
 end OverflowResidueRH

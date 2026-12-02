@@ -100,35 +100,6 @@ theorem canonicalProductWithOrigin_hasSubquadraticCharacteristicGrowthAtInfinity
     |>.toCharacteristicGrowthAtInfinity_of_analytic
       (DifferentiableOn.analyticOnNhd hdiff.differentiableOn isOpen_univ)
 
-/-- The derivative of an even entire function is odd. -/
-theorem deriv_neg_of_even
-    {F : ℂ → ℂ} (hF : Differentiable ℂ F)
-    (heven : ∀ z : ℂ, F (-z) = F z) (z : ℂ) :
-    deriv F (-z) = -deriv F z := by
-  have hinner : HasDerivAt (fun w : ℂ ↦ -w) (-1) z :=
-    (hasDerivAt_id z).neg
-  have houter : HasDerivAt F (deriv F (-z)) (-z) :=
-    (hF (-z)).hasDerivAt
-  have hcomp : HasDerivAt (fun w : ℂ ↦ F (-w))
-      (deriv F (-z) * (-1)) z := by
-    simpa [Function.comp_def] using houter.comp z hinner
-  have hfun : (fun w : ℂ ↦ F (-w)) = F := funext heven
-  have hderiv_fun := congrArg (fun f : ℂ → ℂ ↦ deriv f z) hfun
-  have hderiv : deriv F z = deriv F (-z) * (-1) := by
-    rw [← hderiv_fun]
-    exact hcomp.deriv
-  have hneg := congrArg Neg.neg hderiv
-  simpa using hneg.symm
-
-/-- The totalized logarithmic derivative of an even entire function is odd. -/
-theorem logDerivativeResponse_neg_of_even
-    {F : ℂ → ℂ} (hF : Differentiable ℂ F)
-    (heven : ∀ z : ℂ, F (-z) = F z) (z : ℂ) :
-    logDerivativeResponse F (-z) = -logDerivativeResponse F z := by
-  unfold logDerivativeResponse
-  rw [deriv_neg_of_even hF heven, heven]
-  ring
-
 /-- `F` has only real zeros. -/
 def HasOnlyRealZeros (F : ℂ → ℂ) : Prop :=
   ∀ z : ℂ, F z = 0 → z.im = 0
@@ -207,36 +178,6 @@ theorem CompletedLFunctionHadamardData.canonicalProduct_characteristicGrowth
     HasSubquadraticCharacteristicGrowthAtInfinity H.canonicalProduct :=
   canonicalProductWithOrigin_hasSubquadraticCharacteristicGrowthAtInfinity
     H.originMultiplicity H.zeroData H.dyadicZeros.normProper
-
-/-- The origin contribution is nonpositive in the upper half-plane. -/
-private theorem originMultiplicityResponse_im_nonpos
-    (m : ℕ) (z : ℂ) (hz : 0 < z.im) :
-    (((m : ℂ) / z).im) ≤ 0 := by
-  rw [Complex.div_im]
-  have hm_im : ((m : ℂ).im) = 0 := by simp
-  have hm_re : ((m : ℂ).re) = (m : ℝ) := by simp
-  rw [hm_im, hm_re]
-  simp only [zero_mul, zero_div, zero_sub]
-  exact neg_nonpos.mpr <| div_nonneg
-    (mul_nonneg (Nat.cast_nonneg m) hz.le)
-    (Complex.normSq_nonneg z)
-
-/-- A nonzero origin multiplicity contributes strictly negatively. -/
-private theorem originMultiplicityResponse_im_neg
-    (m : ℕ) (hm : m ≠ 0) (z : ℂ) (hz : 0 < z.im) :
-    (((m : ℂ) / z).im) < 0 := by
-  rw [Complex.div_im]
-  have hm_im : ((m : ℂ).im) = 0 := by simp
-  have hm_re : ((m : ℂ).re) = (m : ℝ) := by simp
-  rw [hm_im, hm_re]
-  simp only [zero_mul, zero_div, zero_sub]
-  apply neg_neg_of_pos
-  apply div_pos
-  · exact mul_pos (by exact_mod_cast Nat.pos_of_ne_zero hm) hz
-  · exact Complex.normSq_pos.mpr (by
-      intro hzero
-      subst z
-      simp at hz)
 
 /-- If all zeros are real, the divisor expansion gives the strict
 anti-Herglotz logarithmic-derivative sign. -/

@@ -144,20 +144,6 @@ private theorem exists_point_away_from_origin_and_zero_sequence
     left
     exact ⟨i, hzi.symm⟩
 
-/-- The origin contribution `m / z` has nonpositive imaginary part in the
-open upper half-plane. -/
-private theorem originMultiplicityResponse_im_nonpos
-    (m : ℕ) (z : ℂ) (hz : 0 < z.im) :
-    (((m : ℂ) / z).im) ≤ 0 := by
-  rw [Complex.div_im]
-  have hm_im : ((m : ℂ).im) = 0 := by simp
-  have hm_re : ((m : ℂ).re) = (m : ℝ) := by simp
-  rw [hm_im, hm_re]
-  simp only [zero_mul, zero_div, zero_sub]
-  exact neg_nonpos.mpr <| div_nonneg
-    (mul_nonneg (Nat.cast_nonneg m) (le_of_lt hz))
-    (Complex.normSq_nonneg z)
-
 /-- Schwarz reflection of the product with an origin factor implies Schwarz
 reflection of the underlying affine genus-one product.  Away from the origin
 this is cancellation of `(star z) ^ m`; continuity fills the puncture. -/

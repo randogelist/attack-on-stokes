@@ -36,35 +36,14 @@ theorem EntireXiPullback_neg (z : ℂ) :
 
 /-- The derivative of the even xi pullback is odd. -/
 theorem EntireXiPullback_deriv_neg (z : ℂ) :
-    deriv EntireXiPullback (-z) = -deriv EntireXiPullback z := by
-  have hinner : HasDerivAt (fun w : ℂ => -w) (-1) z :=
-    (hasDerivAt_id z).neg
-  have houter : HasDerivAt EntireXiPullback
-      (deriv EntireXiPullback (-z)) (-z) :=
-    (EntireXiPullback_differentiable (-z)).hasDerivAt
-  have hcomp : HasDerivAt (fun w : ℂ => EntireXiPullback (-w))
-      (deriv EntireXiPullback (-z) * (-1)) z := by
-    simpa [Function.comp_def] using houter.comp z hinner
-  have hfun : (fun w : ℂ => EntireXiPullback (-w)) = EntireXiPullback :=
-    funext EntireXiPullback_neg
-  have hderiv_fun :
-      deriv (fun w : ℂ => EntireXiPullback (-w)) z =
-        deriv EntireXiPullback z :=
-    congrArg (fun f : ℂ → ℂ => deriv f z) hfun
-  have hderiv :
-      deriv EntireXiPullback z = deriv EntireXiPullback (-z) * (-1) := by
-    rw [← hderiv_fun]
-    exact hcomp.deriv
-  have hneg := congrArg Neg.neg hderiv
-  simpa using hneg.symm
+    deriv EntireXiPullback (-z) = -deriv EntireXiPullback z :=
+  deriv_neg_of_even EntireXiPullback_differentiable EntireXiPullback_neg z
 
 /-- The totalized logarithmic derivative of the even xi pullback is odd. -/
 theorem EntireXiPullback_logDerivativeResponse_neg (z : ℂ) :
     logDerivativeResponse EntireXiPullback (-z) =
-      -logDerivativeResponse EntireXiPullback z := by
-  unfold logDerivativeResponse
-  rw [EntireXiPullback_deriv_neg, EntireXiPullback_neg]
-  ring
+      -logDerivativeResponse EntireXiPullback z :=
+  logDerivativeResponse_neg_of_even EntireXiPullback_differentiable EntireXiPullback_neg z
 
 /-- The derivative of the even xi pullback vanishes at its center. -/
 theorem EntireXiPullback_deriv_zero : deriv EntireXiPullback 0 = 0 := by
@@ -142,38 +121,6 @@ structure EntireXiPullbackHadamardLogDerivativeData
         (originMultiplicity : ℂ) / z + b +
           hadamardRegularizedLogDerivSeries zeroLoc z
   support_nonempty : originMultiplicity ≠ 0 ∨ Nonempty ι
-
-/-- The origin contribution has nonpositive imaginary part in the open upper
-half-plane. -/
-private theorem originMultiplicityResponse_im_nonpos
-    (m : ℕ) (z : ℂ) (hz : 0 < z.im) :
-    (((m : ℂ) / z).im) ≤ 0 := by
-  rw [Complex.div_im]
-  have hm_im : ((m : ℂ).im) = 0 := by simp
-  have hm_re : ((m : ℂ).re) = (m : ℝ) := by simp
-  rw [hm_im, hm_re]
-  simp only [zero_mul, zero_div, zero_sub]
-  exact neg_nonpos.mpr <| div_nonneg
-    (mul_nonneg (Nat.cast_nonneg m) (le_of_lt hz))
-    (Complex.normSq_nonneg z)
-
-/-- A nonzero origin multiplicity contributes strictly negatively in the open
-upper half-plane. -/
-private theorem originMultiplicityResponse_im_neg
-    (m : ℕ) (hm : m ≠ 0) (z : ℂ) (hz : 0 < z.im) :
-    (((m : ℂ) / z).im) < 0 := by
-  rw [Complex.div_im]
-  have hm_im : ((m : ℂ).im) = 0 := by simp
-  have hm_re : ((m : ℂ).re) = (m : ℝ) := by simp
-  rw [hm_im, hm_re]
-  simp only [zero_mul, zero_div, zero_sub]
-  apply neg_neg_of_pos
-  apply div_pos
-  · exact mul_pos (by exact_mod_cast Nat.pos_of_ne_zero hm) hz
-  · apply Complex.normSq_pos.mpr
-    intro hzero
-    subst z
-    simp at hz
 
 /-- Under RH, the supplied logarithmic-derivative expansion is strictly
 anti-Herglotz.  Strictness comes from the origin term or from one indexed zero

@@ -192,4 +192,17 @@ A signed residue cloud for any factored object. -/
 noncomputable def logDerivativeResponse (f : ℂ → ℂ) : ℂ → ℂ :=
   fun z => deriv f z / f z
 
+/-- The residue of an origin zero has nonpositive imaginary part in the upper half-plane. -/
+theorem originMultiplicityResponse_im_nonpos (m : ℕ) (z : ℂ) (hz : 0 < z.im) :
+    (((m : ℂ) / z).im) ≤ 0 := by
+  simpa [Complex.div_im] using
+    neg_nonpos.mpr (div_nonneg (mul_nonneg (Nat.cast_nonneg m) hz.le) (Complex.normSq_nonneg z))
+
+theorem originMultiplicityResponse_im_neg (m : ℕ) (hm : m ≠ 0) (z : ℂ) (hz : 0 < z.im) :
+    (((m : ℂ) / z).im) < 0 := by
+  have hm' : (0 : ℝ) < m := by exact_mod_cast Nat.pos_of_ne_zero hm
+  have hz' : z ≠ 0 := by rintro rfl; simp at hz
+  simpa [Complex.div_im] using
+    neg_lt_zero.mpr (div_pos (mul_pos hm' hz) (Complex.normSq_pos.mpr hz'))
+
 end OverflowResidueRH
