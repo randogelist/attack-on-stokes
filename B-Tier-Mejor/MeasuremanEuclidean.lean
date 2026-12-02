@@ -10,6 +10,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 
 open Filter FourierTransform LineDeriv MeasureTheory
 open scoped SchwartzMap Topology
@@ -2486,6 +2487,37 @@ theorem integrable_schwartz_inverse_fourier_mass {V E : Type*}
   integrable_norm_div_frequency hd (SchwartzMap.fourierTransformCLM ℝ a).integrable
     (fun x _ => SchwartzMap.norm_le_seminorm ℝ (SchwartzMap.fourierTransformCLM ℝ a) x)
 
+/-- A Bochner integral of L¹ classes has the pointwise Fubini representative
+when the chosen representatives are jointly integrable. -/
+theorem integral_L1_ae_eq_integral_fiber {X Y E : Type*}
+    [MeasurableSpace X] [MeasurableSpace Y]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {μ : Measure X} {ν : Measure Y} [SigmaFinite μ] [SigmaFinite ν]
+    {F : X → Lp E 1 ν} {f : X → Y → E} (hF : Integrable F μ)
+    (hf : Integrable (Function.uncurry f) (μ.prod ν))
+    (hrep : ∀ᵐ x ∂μ, (F x : Y → E) =ᵐ[ν] f x) :
+    (((∫ x, F x ∂μ) : Lp E 1 ν) : Y → E) =ᵐ[ν] fun y => ∫ x, f x y ∂μ := by
+  let Z := ∫ x, F x ∂μ
+  apply Integrable.ae_eq_of_forall_setIntegral_eq (f := (Z : Y → E))
+    (g := fun y => ∫ x, f x y ∂μ)
+  · exact L1.integrable_coeFn Z
+  · exact hf.integral_prod_right
+  · intro s hs _
+    let R : Lp E 1 ν →L[ℝ] E :=
+      L1.integralCLM.comp (LpToLpRestrictCLM Y E ℝ ν 1 s)
+    have hR (v : Lp E 1 ν) : R v = ∫ y in s, v y ∂ν := by
+      change L1.integralCLM (LpToLpRestrictCLM Y E ℝ ν 1 s v) = _
+      rw [← L1.integral_eq, L1.integral_eq_integral]
+      exact integral_congr_ae (LpToLpRestrictCLM_coeFn ℝ s v)
+    rw [← hR Z, show Z = ∫ x, F x ∂μ from rfl, ← R.integral_comp_comm hF]
+    have hrestr : Integrable (Function.uncurry f) (μ.prod (ν.restrict s)) :=
+      hf.mono_measure (Measure.prod_mono le_rfl Measure.restrict_le_self)
+    rw [← integral_integral_swap hrestr]
+    apply integral_congr_ae
+    filter_upwards [hrep] with x hx
+    rw [hR]
+    exact integral_congr_ae (ae_restrict_of_ae hx)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2555,3 +2587,4 @@ end Measureman
 #print axioms Measureman.norm_euclideanFourierDivergence_le_L2
 #print axioms Measureman.norm_projectedFourierDivergence_div_frequency_le
 #print axioms Measureman.integrable_schwartz_inverse_fourier_mass
+#print axioms Measureman.integral_L1_ae_eq_integral_fiber
