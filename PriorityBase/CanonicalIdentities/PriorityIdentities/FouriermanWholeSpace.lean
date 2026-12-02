@@ -1395,3 +1395,45 @@ theorem wholeSpaceThree_enstrophy_balance_of_projected_momentum
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_projected_momentum
+
+namespace Mejor.Fourierman
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LeraySolenoidal MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open scoped Topology BigOperators
+
+/-- A differentiable L² trajectory that is locally solenoidal has a
+solenoidal time derivative. -/
+theorem wholeSpaceThree_timeDerivative_solenoidal
+    {v : ℝ → SpatialL2} {vₜ : SpatialL2} {t : ℝ}
+    (hd : HasDerivAt v vₜ t) (hsol : ∀ᶠ s in 𝓝 t, Solenoidal (v s)) :
+    Solenoidal vₜ := by
+  apply (realLeray_eq_self_iff_solenoidal vₜ).mp
+  have hp := realLerayCLM.hasFDerivAt.comp_hasDerivAt t hd
+  have heq : v =ᶠ[𝓝 t] realLerayCLM ∘ v := hsol.mono fun s hs =>
+    ((realLeray_eq_self_iff_solenoidal (v s)).mpr hs).symm
+  exact (hp.congr_of_eventuallyEq heq).unique hd
+
+/-- Project native L² momentum when the pressure belongs to the kernel
+of Leray. The time derivative and the Laplacian stay fixed. -/
+theorem wholeSpaceThree_project_momentum
+    (v : ℝ → SpatialL2) (vₜ : SpatialL2) (t ν : ℝ)
+    (hd : HasDerivAt v vₜ t) (hsol : ∀ᶠ s in 𝓝 t, Solenoidal (v s))
+    (hsolAt : Solenoidal (v t))
+    (G : Fin 3 → SpatialL2) (H : Fin 3 → Fin 3 → SpatialL2)
+    (hG : SpatialWeakGradient (v t) G)
+    (hH : ∀ i, SpatialWeakGradient (G i) (H i))
+    (conv pressure : SpatialL2) (hp : realLeray pressure = 0)
+    (hm : vₜ + conv + pressure = ν • (∑ i : Fin 3, H i i)) :
+    vₜ + realLeray conv = ν • (∑ i : Fin 3, H i i) := by
+  have hdt := (realLeray_eq_self_iff_solenoidal vₜ).mpr
+    (wholeSpaceThree_timeDerivative_solenoidal hd hsol)
+  have hlap := wholeSpaceThree_laplacian_leray_fixed (v t) G H hsolAt hG hH
+  have h := congrArg realLerayCLM hm
+  simp only [map_add, map_smul] at h
+  change realLeray vₜ + realLeray conv + realLeray pressure =
+    ν • realLeray (∑ i : Fin 3, H i i) at h
+  simpa only [hdt, hp, add_zero, hlap] using h
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_project_momentum
