@@ -96,6 +96,42 @@ theorem inverseNorm_dissipation {A B D : ℝ → ℝ} {T viscosity C : ℝ}
     linarith [mul_nonneg (sub_nonneg.mpr hcThreshold) hnonneg]
   exact fun t ht => bound t ht (A 0) fun s hs => hA0 s ⟨hs.1, hs.2.trans ht.2⟩
 
+/-- The dissipative estimate controls the time integral of the squared
+unweighted Fourier mass on the same interval. -/
+theorem inverseNorm_squaredMass_budget {A B D : ℝ → ℝ} {T viscosity C : ℝ}
+    (hA : ContinuousOn A (Icc 0 T)) (hC : 0 ≤ C)
+    (hsmall : C * A 0 < viscosity)
+    (hnonneg : ∀ s ∈ Icc 0 T, 0 ≤ A s ∧ 0 ≤ D s)
+    (hinterp : ∀ s ∈ Icc 0 T, B s ^ 2 ≤ A s * D s)
+    (hDint : ∀ t ∈ Icc 0 T, IntervalIntegrable D volume 0 t)
+    (hBint : ∀ t ∈ Icc 0 T, IntervalIntegrable (fun s => B s ^ 2) volume 0 t)
+    (henergy : ∀ t ∈ Icc 0 T,
+      A t + viscosity * (∫ s in 0..t, D s) ≤ A 0 + C * (∫ s in 0..t, B s ^ 2)) :
+    ∀ t ∈ Icc 0 T, (∫ s in 0..t, B s ^ 2) ≤ A 0 ^ 2 / (viscosity - C * A 0) := by
+  have hδ := sub_pos.mpr hsmall
+  have hdiss := inverseNorm_dissipation hA hC hsmall (fun s hs => (hnonneg s hs).2)
+    hinterp hDint hBint henergy
+  have hD_nonneg (t : ℝ) (ht : t ∈ Icc 0 T) : 0 ≤ ∫ s in 0..t, D s :=
+    intervalIntegral.integral_nonneg ht.1
+      (fun s hs => (hnonneg s ⟨hs.1, hs.2.trans ht.2⟩).2)
+  have hA_le (t : ℝ) (ht : t ∈ Icc 0 T) : A t ≤ A 0 :=
+    (le_add_of_nonneg_right (mul_nonneg hδ.le (hD_nonneg t ht))).trans (hdiss t ht)
+  intro t ht
+  have hmass : (∫ s in 0..t, B s ^ 2) ≤ A 0 * (∫ s in 0..t, D s) := by
+    rw [← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_mono_on ht.1 (hBint t ht) ((hDint t ht).const_mul _) ?_
+    intro s hs
+    have hsT : s ∈ Icc 0 T := ⟨hs.1, hs.2.trans ht.2⟩
+    exact (hinterp s hsT).trans (mul_le_mul_of_nonneg_right (hA_le s hsT) (hnonneg s hsT).2)
+  have hD_le : (∫ s in 0..t, D s) ≤ A 0 / (viscosity - C * A 0) := by
+    apply (le_div_iff₀ hδ).2
+    rw [mul_comm]
+    linarith [hdiss t ht, (hnonneg t ht).1]
+  calc
+    _ ≤ A 0 * (∫ s in 0..t, D s) := hmass
+    _ ≤ A 0 * (A 0 / (viscosity - C * A 0)) := mul_le_mul_of_nonneg_left hD_le (hnonneg 0 ⟨le_rfl, ht.1.trans ht.2⟩).1
+    _ = _ := by rw [← mul_div_assoc, pow_two]
+
 /-- Cauchy–Schwarz with reciprocal frequency weights. Counting measure
 gives the lattice estimate and Lebesgue measure the Euclidean estimate. -/
 theorem inverseNorm_interpolation {F : Type*} [MeasurableSpace F] (μ : Measure F)
@@ -381,7 +417,6 @@ theorem heatMode_dissipation_le {q start finish : ℝ} (hq : 0 ≤ q)
     _ = _ := by
       rw [← hI, ← hF]
       ac_rfl
-
 /-- The dissipative estimate for the actual norm of a forced
 coefficient trajectory, obtained directly from its heat ODE. -/
 theorem heatMode_dissipation_of_ode {E : Type*} [NormedAddCommGroup E]
@@ -897,3 +932,5 @@ end Measureman
 #print axioms Measureman.inverseNorm_integrated_dissipation
 #print axioms Measureman.inverseNorm_energy_of_convolution
 #print axioms Measureman.inverseNorm_energy_of_fourier_ode
+
+#print axioms Measureman.inverseNorm_squaredMass_budget
