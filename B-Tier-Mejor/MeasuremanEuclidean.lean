@@ -2255,6 +2255,52 @@ theorem exists_joined_mild_path {E : Type*} [NormedAddCommGroup E] [NormedSpace 
     (hi z hc T t t hT hTt le_rfl) (by simpa using hleft T ⟨hT, le_rfl⟩) hright
   simpa using hj
 
+/-- Iterate compatible extensions of fixed positive length. Every bounded
+time interval of the resulting continuous path agrees with a verified prefix. -/
+theorem exists_global_path_of_uniform_extension {E : Type*} [TopologicalSpace E]
+    {δ : ℝ} (hδ : 0 < δ) (P : ℝ → (ℝ → E) → Prop)
+    (hstart : ∃ u, Continuous u ∧ P δ u)
+    (hext : ∀ T ≥ δ, ∀ u, Continuous u → P T u →
+      ∃ v, Continuous v ∧ P (T + δ) v ∧ ∀ t ≤ T, v t = u t) :
+    ∃ z : ℝ → E, Continuous z ∧ ∀ t : ℝ, ∃ T > t, ∃ u, P T u ∧ ∀ s ≤ T, z s = u s := by
+  classical
+  let L (n : ℕ) := (n : ℝ) * δ + δ
+  have hL (n : ℕ) : δ ≤ L n := le_add_of_nonneg_left (mul_nonneg (Nat.cast_nonneg _) hδ.le)
+  have hsucc (n : ℕ) : L (n+1) = L n + δ := by dsimp [L]; push_cast; ring
+  have hmono : Monotone L := fun i j hij =>
+    add_le_add_left (mul_le_mul_of_nonneg_right (by exact_mod_cast hij) hδ.le) _
+  let Prefix (n : ℕ) := {u : ℝ → E // Continuous u ∧ P (L n) u}
+  obtain ⟨u₀, hc₀, hp₀⟩ := hstart
+  let first : Prefix 0 := ⟨u₀, hc₀, by simpa [L] using hp₀⟩
+  have step (n : ℕ) (u : Prefix n) :
+      ∃ v : Prefix (n+1), ∀ s ≤ L n, v.val s = u.val s := by
+    obtain ⟨v, hc, hp, hagree⟩ := hext (L n) (hL n) u.val u.property.1 u.property.2
+    exact ⟨⟨v, hc, hsucc n ▸ hp⟩, hagree⟩
+  let paths (n : ℕ) : Prefix n := Nat.rec first (fun i u => (step i u).choose) n
+  have agree (n m : ℕ) (hnm : n ≤ m) (s : ℝ) (hs : s ≤ L n) :
+      (paths m).val s = (paths n).val s := by
+    induction m, hnm using Nat.le_induction with
+    | base => rfl
+    | succ m hnm ih =>
+      exact ((step m (paths m)).choose_spec s (hs.trans (hmono hnm))).trans ih
+  have cover (t : ℝ) : ∃ n : ℕ, t < L n := by
+    obtain ⟨n, hn⟩ := exists_nat_gt (t / δ)
+    exact ⟨n, ((div_lt_iff₀ hδ).mp hn).trans_le (le_add_of_nonneg_right hδ.le)⟩
+  let z (t : ℝ) := (paths (cover t).choose).val t
+  have restrictPath (n : ℕ) (s : ℝ) (hs : s ≤ L n) : z s = (paths n).val s := by
+    let j := (cover s).choose
+    have hj : s ≤ L j := (cover s).choose_spec.le
+    rcases le_total j n with h | h
+    · exact (agree j n h s hj).symm
+    · exact agree n j h s hs
+  refine ⟨z, continuous_iff_continuousAt.mpr (fun t => ?_), fun t => ?_⟩
+  · obtain ⟨n, hn⟩ := cover t
+    have heq : z =ᶠ[𝓝 t] (paths n).val :=
+      (gt_mem_nhds hn).mono fun s hs => restrictPath n s hs.le
+    exact (paths n).property.1.continuousAt.congr_of_eventuallyEq heq
+  · obtain ⟨n, hn⟩ := cover t
+    exact ⟨L n, hn, (paths n).val, (paths n).property.2, restrictPath n⟩
+
 /-- Local Euclidean mild evolution in the weighted Fourier Sobolev space.
 The chosen time interval depends only on the norm bound and viscosity. -/
 theorem exists_uniform_euclidean_mild_solution {V E : Type*}
@@ -3706,6 +3752,98 @@ theorem euclidean_mild_uniform_restart {V E : Type*}
   rw [Set.IccExtend_of_mem hT U (show T ∈ Set.Icc 0 T from ⟨hT, le_rfl⟩)] at hsq
   exact localPath _ ((Real.le_sqrt_of_sq_le hsq).trans (le_max_right ..))
 
+/-- Global Euclidean weighted Fourier mild evolution for small inverse-frequency initial mass. -/
+theorem exists_global_euclidean_mild_solution {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν) (initial : Lp E 2 (volume : Measure V)) :
+    let H := Lp E 2 (volume : Measure V)
+    let w (x : V) := (1 + ‖x‖) ^ (m + 1)
+    let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+    let a := ν * (2 * Real.pi) ^ 2
+    let σ : ℂ := -(2 * Real.pi) * Complex.I
+    let A₀ := ∫⁻ x, ‖unweight initial x‖ₑ / ‖x‖ₑ
+    A₀ ≠ ⊤ → ‖σ‖ * A₀.toReal < a →
+    ∃ (K : ℝ → H →L[ℝ] H →L[ℝ] H) (C : ℝ), 0 ≤ C ∧ ContinuousOn K (Set.Ioi 0) ∧
+      (∀ s > 0, ∀ Y Z : H, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹) ∧
+      (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+        σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
+      ∃ z : ℝ → H, Continuous z ∧ z 0 = initial ∧
+        ∀ t ≥ 0, z t = heatL2 (a*t) initial + ∫ s in 0..t, K (t-s) (z s) (z s) := by
+  intro H w unweight a σ A₀ hfin hsmall
+  have ha : 0 < a := by dsimp [a]; positivity
+  obtain ⟨K, C, hC, hc, hKn, hKrep, δ, hδ, hstart, hrestart⟩ :=
+    euclidean_mild_uniform_restart hfreq hnorm hm hν initial hfin hsmall
+  let S (d : ℝ) : H →L[ℝ] H := heatL2CLM (a*d)
+  have hS (d : ℝ) (hd : 0 ≤ d) (b : ℝ) (hb : 0 ≤ b) (y : H) :
+      S d (S b y) = S (d+b) y := by
+    change heatL2 (a*d) (heatL2 (a*b) y) = heatL2 (a*(d+b)) y
+    rw [mul_add, heatL2_add_time (mul_nonneg ha.le hd) (mul_nonneg ha.le hb)]
+  have hK (d : ℝ) (hd : 0 ≤ d) (b : ℝ) (hb : 0 < b) (y : H) :
+      S d (K b y y) = K (d+b) y y := by
+    apply heatL2_comp_of_fourierSymbol ha.le (fun t => K t y y)
+      (fun x => σ • euclideanLeray (frequency x)
+        (w x • euclideanFourierDivergence volume frequency (unweight y) (unweight y) x)) _ hd hb
+    intro t ht
+    filter_upwards [hKrep t ht y y] with x hx
+    exact hx.trans (smul_comm _ _ _)
+  let eqn (t : ℝ) (y : H) (u : ℝ → H) := u t = S t y + ∫ s in 0..t, K (t-s) (u s) (u s)
+  let P (T : ℝ) (u : ℝ → H) := ∀ t ∈ Set.Icc 0 T, eqn t initial u
+  have transfer {t : ℝ} (ht : 0 ≤ t) (y : H) {u v : ℝ → H}
+      (he : eqn t y u) (hag : ∀ s ∈ Set.Icc 0 t, u s = v s) : eqn t y v := by
+    unfold eqn at *
+    rw [← hag t ⟨ht, le_rfl⟩, he]
+    congr 1
+    apply intervalIntegral.integral_congr
+    rw [Set.uIcc_of_le ht]
+    intro s hs
+    simp only [hag s hs]
+  have atZero {T : ℝ} (hT : 0 ≤ T) (y : H) {u : ℝ → H}
+      (h : ∀ t ∈ Set.Icc 0 T, eqn t y u) : u 0 = y := by
+    have hz := h 0 ⟨le_rfl, hT⟩
+    change u 0 = heatL2 (a * 0) y + ∫ s in (0 : ℝ)..0, K (0-s) (u s) (u s) at hz
+    simpa [heatL2_zero] using hz
+  obtain ⟨U, hU⟩ := hstart
+  have first : ∃ u, Continuous u ∧ P δ u := by
+    refine ⟨Set.IccExtend hδ.le U, continuous_IccExtend_iff.mpr U.continuous, ?_⟩
+    intro t ht
+    unfold eqn
+    rw [Set.IccExtend_of_mem hδ.le U ht]
+    exact hU ⟨t, ht⟩
+  have step (T : ℝ) (hTδ : δ ≤ T) (u : ℝ → H) (hu : Continuous u) (hp : P T u) :
+      ∃ z, Continuous z ∧ P (T+δ) z ∧ ∀ t ≤ T, z t = u t := by
+    have hT := hδ.le.trans hTδ
+    let V : C(Set.Icc (0 : ℝ) T, H) := ⟨fun s => u s, hu.comp continuous_subtype_val⟩
+    have hag (s : ℝ) (hs : s ∈ Set.Icc 0 T) : Set.IccExtend hT V s = u s :=
+      Set.IccExtend_of_mem hT V hs
+    obtain ⟨W, hW⟩ := hrestart T hT V (by
+      intro t
+      have hh := transfer t.property.1 initial (hp t t.property)
+        (v := Set.IccExtend hT V) (fun s hs => (hag s ⟨hs.1, hs.2.trans t.property.2⟩).symm)
+      unfold eqn at hh
+      rwa [hag t t.property] at hh)
+    let v := Set.IccExtend hδ.le W
+    have hv : Continuous v := continuous_IccExtend_iff.mpr W.continuous
+    have hvEq (t : ℝ) (ht : t ∈ Set.Icc 0 δ) : eqn t (u T) v := by
+      unfold eqn
+      change Set.IccExtend hδ.le W t = _
+      rw [Set.IccExtend_of_mem hδ.le W ht]
+      exact hW ⟨t, ht⟩
+    have hu₀ := atZero hT initial hp
+    obtain ⟨z, hz, hl, _, he⟩ := exists_joined_mild_path hT hδ.le S K hS hK
+      (intervalIntegrable_heatDuhamel_path ha hC K hc hKn) u v hu hv (atZero hδ.le _ hvEq)
+      (fun t ht => hu₀.symm ▸ hp t ht) hvEq
+    exact ⟨z, hz, fun t ht => by simpa only [hl 0 hT, hu₀, eqn] using he t ht, hl⟩
+  obtain ⟨z, hz, hprefix⟩ := exists_global_path_of_uniform_extension hδ P first step
+  have he (t : ℝ) (ht : 0 ≤ t) : eqn t initial z := by
+    obtain ⟨T, hT, u, hp, hag⟩ := hprefix t
+    exact transfer ht initial (hp t ⟨ht, hT.le⟩) (fun s hs => (hag s (hs.2.trans hT.le)).symm)
+  exact ⟨K, C, hC, hc, hKn, hKrep, z, hz, atZero (T := 0) le_rfl initial (fun t ht => he t ht.1), he⟩
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3803,3 +3941,5 @@ end Measureman
 #print axioms Measureman.euclidean_mild_uniform_restart
 #print axioms Measureman.exists_joined_mild_path
 #print axioms Measureman.intervalIntegrable_heatDuhamel_path
+#print axioms Measureman.exists_global_path_of_uniform_extension
+#print axioms Measureman.exists_global_euclidean_mild_solution
