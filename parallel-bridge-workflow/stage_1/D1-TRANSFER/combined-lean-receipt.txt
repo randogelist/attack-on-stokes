@@ -4,11 +4,11 @@ Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51e
 38200b67b5e115822854f7068d3ad8deeabe375aac7662cfe8882b7c6df81527 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/VorticityComparison.lean
 a586e133b6d7dc2ecd2672f8db4e4220db8a813e688350d5a9648195b44a1b8a /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/NonlinearComparison.lean
 2f519309f9ade2de10f0a4af8653363f98c5d0880e1c5eddc49822ddeb1d7309 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/FourierMomentBounds.lean
-02e8c2dbc40380d6e0b2a6aa69cde788372be27563c5b2965ce36a4c2088b7ae /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarEnstrophy.lean
+26445cce479ac566e10e15fb23d18a937dc5508fa03ecd0bf984fd76b32684f9 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarEnstrophy.lean
 522fd0e83db7e9570e97008cb5e432e3a3a0203443665ae1870c984dcd0a1222 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/EuclideanContract3D.lean
 5a521ad0eb9e70a55f65b11e1f32b5e4492cd506555ae329d52039c3012b9d1c /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PeriodicContract3D.lean
 c8d2ae5f7ad612ae555b3f2dfe5ba252b7d8a730856d27dbe6e7b635d35c6595 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarPeriodicRestart.lean
-9a12fefbba23ef2c4e5c21e7f788a378e1d78c8e2cd37b57e12f92544746d53e /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarExpandingSquares.lean
+38e3d39a108e6e5f3ad90c84acf73791506db8e932210948c0c2ce76e9862fd9 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarExpandingSquares.lean
 fe8e8378b0e08920deeb8ae419a256e5a324abdff9fb08c38913cf70591096ae /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/H0108DimensionalBridge.lean
 ead3fdf66cb22c3f3678abfad17c8f87a56f010d4b408f092e8aee969fded272 /var/tmp/mejor-native-4a8238d/dimensional-source/PriorityBase/H0108/.lake/build/lib/lean/ModifiedNSE/AllDimensions.olean
 365458cf9d0a493f739135709e775bafc873340be82afef76537ff9b7d9e342f /var/tmp/mejor-native-4a8238d/dimensional-source/PriorityBase/H0108/.lake/build/lib/lean/PriorityBase/H0108.olean
@@ -125,10 +125,10 @@ ead3fdf66cb22c3f3678abfad17c8f87a56f010d4b408f092e8aee969fded272 /var/tmp/mejor-
 'D1Transfer.periodic_extend_of_local_restart_and_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_difference_energy_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_slice_ae_eq_of_difference_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-/tmp/d1-contract-check-w_toy82h/PlanarEnstrophy.lean:2629:59: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+/tmp/d1-contract-check-q_ih49w4/PlanarEnstrophy.lean:2643:59: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
 
 Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
-/tmp/d1-contract-check-w_toy82h/PlanarEnstrophy.lean:2640:2: warning: Try this: 
+/tmp/d1-contract-check-q_ih49w4/PlanarEnstrophy.lean:2654:2: warning: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -151,8 +151,16 @@ Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 'D1Transfer.planar_periodic_difference_cancellations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_periodic_difference_work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_periodic_gradient_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/d1-contract-check-q_ih49w4/PlanarEnstrophy.lean:3353:43: warning: This simp argument is unused:
+  derivWithin_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Periodic.coordinateDerivative]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'D1Transfer.planar_periodic_kinetic_le_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_periodic_difference_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-/tmp/d1-contract-check-w_toy82h/PlanarEnstrophy.lean:3349:4: warning: Unused tactic linter: `change f (V (Prod.map c c z)) = 0` does nothing
+/tmp/d1-contract-check-q_ih49w4/PlanarEnstrophy.lean:3402:4: warning: Unused tactic linter: `change f (V (Prod.map c c z)) = 0` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'D1Transfer.planar_periodic_classical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -190,6 +198,9 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'D1Transfer.PlanarSquares.expanding_square_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.PlanarSquares.square_initial_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.PlanarSquares.square_initial_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_gradient_le_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.expanding_square_uniform_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_physical_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.dimensional_three_iff_obstruction_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.dimensional_three_A_implies_B_of_periodic_obstruction_transfer' depends on axioms: [propext,
  Classical.choice,

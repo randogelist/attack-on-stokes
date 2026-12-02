@@ -440,4 +440,411 @@ theorem square_initial_gradient (a : Euclidean.Datum 2) (j i : Fin 2) :
   exact ⟨B,hB,fun R hR => H R (by linarith) hR⟩
 
 #print axioms square_initial_gradient
+
+private def unitBox (c : ℝ) : Set X := {x | ∀ i, c ≤ x i ∧ x i ≤ c+1}
+
+private theorem unitBox_integral (c : ℝ) (f : Q → ℝ) :
+    (∫ x in unitBox c, f (Periodic.quotientPoint x)) = ∫ y, f y := by
+  let G (x : Fin 2 → ℝ) := f (fun i => x i)
+  let a : Fin 2 → ℝ := fun _ => c
+  let b : Fin 2 → ℝ := fun _ => c+1
+  let box := Icc a b
+  have he : (WithLp.ofLp (p := 2)) ⁻¹' box = unitBox c := by
+    ext x
+    exact ⟨fun h i => ⟨h.1 i,h.2 i⟩,fun h => ⟨fun i => (h i).1,fun i => (h i).2⟩⟩
+  have ae : {x : Fin 2 → ℝ | ∀ i, x i ∈ Ioc (a i) (a i+1)} =ᵐ[volume] box := by
+    rw [volume_pi]
+    simpa [box, a, b, Set.pi] using (Measure.univ_pi_Ioc_ae_eq_Icc
+      (μ := fun _ : Fin 2 => (volume : Measure ℝ)) (f := a) (g := b))
+  calc
+    _ = ∫ x in box, G x := by
+      rw [← he]
+      exact (PiLp.volume_preserving_ofLp (Fin 2)).setIntegral_preimage_emb
+        (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).symm.measurableEmbedding G box
+    _ = ∫ x in {x : Fin 2 → ℝ | ∀ i, x i ∈ Ioc (a i) (a i+1)}, G x := setIntegral_congr_set ae.symm
+    _ = _ := by
+      have h := UnitAddTorus.integral_preimage f a
+      change (∫ x, f x ∂Measure.pi (fun _ : Fin 2 => AddCircle.haarAddCircle)) = _ at h
+      simpa [G,volume_pi,AddCircle.volume_eq_smul_haarAddCircle] using h.symm
+
+private theorem cell_integral {R : ℝ} (hR : 0 < R) (f : Q → ℝ) :
+    (∫ x in cell R, f (Periodic.quotientPoint ((k*R)⁻¹ • x))) = (k*R)^2 * ∫ y, f y := by
+  open scoped Pointwise in
+  have eq : (k*R)⁻¹ • cell R = unitBox (-1/4) := by
+    ext x
+    have pos : 0 < k*R := mul_pos (by dsimp [k]; positivity) hR
+    rw [mem_smul_set_iff_inv_smul_mem₀ (inv_ne_zero pos.ne'), inv_inv]
+    change (∀ i, -(Real.pi*R/2) ≤ ((k*R) • x) i ∧ ((k*R) • x) i ≤ 3*Real.pi*R/2) ↔ _
+    have lo : -(Real.pi*R/2) = (k*R)*(-1/4) := by dsimp [k]; ring
+    have hi : 3*Real.pi*R/2 = (k*R)*(-1/4+1) := by dsimp [k]; ring
+    simp only [lo,hi,PiLp.smul_apply,smul_eq_mul,mul_le_mul_iff_right₀ pos,unitBox,mem_ofPred_eq]
+  have h := Measure.setIntegral_comp_smul_of_pos (volume : Measure X)
+    (fun x => f (Periodic.quotientPoint x)) (cell R)
+    (show 0 < (k*R)⁻¹ by dsimp [k]; positivity)
+  rw [eq,unitBox_integral] at h
+  simpa only [show Module.finrank ℝ X = 2 by simp, inv_pow, inv_inv, smul_eq_mul] using h
+
+private noncomputable abbrev unitInterval := (volume : Measure ℝ).restrict (Ioc 0 1)
+
+private theorem pair_integral (f : Q → ℝ) :
+    (∫ z : ℝ × ℝ, f (Periodic.quotientPoint (vec z.1 z.2)) ∂unitInterval.prod unitInterval) = ∫ y, f y := by
+  let G (y : Fin 2 → ℝ) := f (fun i => y i)
+  have he := (measurePreserving_finTwoArrow unitInterval).integral_comp'
+    (fun z : ℝ × ℝ => f (Periodic.quotientPoint (vec z.1 z.2)))
+  have hp (y : Fin 2 → ℝ) : vec (MeasurableEquiv.finTwoArrow y).1 (MeasurableEquiv.finTwoArrow y).2 = WithLp.toLp 2 y := by
+    ext i
+    fin_cases i <;> rfl
+  have H (y : Fin 2 → ℝ) : f (Periodic.quotientPoint (vec (MeasurableEquiv.finTwoArrow y).1 (MeasurableEquiv.finTwoArrow y).2)) = G y := by
+    rw [hp]
+    rfl
+  calc
+    _ = ∫ x, G x ∂Measure.pi (fun _ : Fin 2 => unitInterval) := by simpa only [Function.comp_def,H] using he.symm
+    _ = ∫ x in {x : Fin 2 → ℝ | ∀ i, x i ∈ Ioc (0:ℝ) 1}, G x := by
+      have hs : {x : Fin 2 → ℝ | ∀ i, x i ∈ Ioc (0:ℝ) 1} = univ.pi (fun _ => Ioc (0:ℝ) 1) := by ext; simp [Set.pi]
+      rw [hs,volume_pi,Measure.restrict_pi_pi]
+    _ = _ := by
+      have h := UnitAddTorus.integral_preimage f (0:Fin 2 → ℝ)
+      change (∫ x, f x ∂Measure.pi (fun _ : Fin 2 => AddCircle.haarAddCircle)) = _ at h
+      simpa [G,volume_pi,AddCircle.volume_eq_smul_haarAddCircle] using h.symm
+
+
+/-- Physical velocity slice on a square of side 2πR. -/
+noncomputable def squareSlice (R : ℝ) (v : Physical.Field 2) (x : X) : X :=
+  (k*R)⁻¹ • v (Periodic.quotientPoint ((k*R)⁻¹ • x))
+
+noncomputable def gradientSquare (v : X → X) (x : X) : ℝ :=
+  ∑ i : Fin 2, ∑ j : Fin 2, (Euclidean.spatialDerivative v j x i)^2
+
+private noncomputable def torusGradient (v : Physical.Field 2) (q : Q) : ℝ :=
+  ∑ i : Fin 2, ∑ j : Fin 2, (Periodic.coordinateDerivative (fun y => v y i) j q)^2
+
+private theorem gradient_scaled (R : ℝ) (v : Physical.Field 2)
+    (hv : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) (x : X) :
+    gradientSquare (squareSlice R v) x = (k*R)⁻¹^4 * torusGradient v (Periodic.quotientPoint ((k*R)⁻¹ • x)) := by
+  let c := (k*R)⁻¹
+  let V (y : X) := v (Periodic.quotientPoint y)
+  let A : X →L[ℝ] X := c • ContinuousLinearMap.id ℝ X
+  have hd := (hv.differentiable (by simp) (c • x)).hasFDerivAt
+  have H := (A.hasFDerivAt.comp x (hd.comp x A.hasFDerivAt)).fderiv
+  change fderiv ℝ (squareSlice R v) x = _ at H
+  have component (i j : Fin 2) : Euclidean.spatialDerivative (squareSlice R v) j x i =
+      c^2 * Periodic.coordinateDerivative (fun y => v y i) j (Periodic.quotientPoint (c • x)) := by
+    have d := (proj i).hasFDerivAt.comp (c • x) hd
+    rw [planar_coordinateDerivative_eq_fderiv _ _ _ d.differentiableAt]
+    unfold Euclidean.spatialDerivative
+    rw [H]
+    change _ = c^2 * fderiv ℝ (proj i ∘ V) (c • x) (Euclidean.basis j)
+    rw [d.fderiv]
+    simp [A, ContinuousLinearMap.comp_apply, PiLp.smul_apply, smul_eq_mul, proj]
+    ring
+  simp only [gradientSquare,torusGradient,component, Fin.sum_univ_two,c]
+  ring
+
+private theorem grad_integral {R : ℝ} (hR : 0 < R) (v : Physical.Field 2)
+    (hv : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
+    (∫ x in cell R, gradientSquare (squareSlice R v) x) = (k*R)⁻¹^2 * ∫ q, torusGradient v q := by
+  simp_rw [gradient_scaled R v hv]
+  rw [integral_const_mul,cell_integral hR]
+  have hk : k*R ≠ 0 := by dsimp [k]; positivity
+  field_simp
+
+private theorem torus_gradient_le {ν T : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2}
+    {p : Periodic.Pressure 2} (hν : 0 < ν) (front : Periodic.ClassicalOn ν a u p T)
+    {s : ℝ} (hs : s ∈ Ico 0 T) : (∫ q, torusGradient (u s) q) ≤ ∫ q, torusGradient (u 0) q := by
+  have sm (r : ℝ) (hr : r ∈ Ico 0 T) : ContDiff ℝ ∞ (fun x : X => u r (Periodic.quotientPoint x)) :=
+    contDiffOn_univ.mp (front.smooth_velocity.comp (contDiff_const.prodMk contDiff_id).contDiffOn
+      (fun _ _ => ⟨hr,trivial⟩))
+  let D (t : ℝ) (i j : Fin 2) (x : X) := fderiv ℝ (fun y : X => u t (Periodic.quotientPoint y) i) x (Euclidean.basis j)
+  have he (r : ℝ) (hr : r ∈ Ico 0 T) (x : X) :
+      torusGradient (u r) (Periodic.quotientPoint x) =
+        D r 0 0 x ^ 2 + D r 0 1 x ^ 2 + D r 1 0 x ^ 2 + D r 1 1 x ^ 2 := by
+    have e (i j : Fin 2) := planar_coordinateDerivative_eq_fderiv (fun y => u r y i) x j
+      (((proj i).contDiff.comp (sm r hr)).differentiable (by simp) x)
+    simp only [torusGradient,Fin.sum_univ_two,e,D]
+    ring
+  rw [← pair_integral, ← pair_integral]
+  simp_rw [he s hs, he 0 ⟨le_rfl,hs.1.trans_lt hs.2⟩]
+  exact planar_periodic_native_gradient_sq_le_initial front hν hs
+
+/-- At physical time t, the ordinary-volume gradient integral on one full
+period cell is bounded by the initial physical gradient integral. -/
+theorem square_gradient_le_initial {ν R : ℝ} (hν : 0 < ν) (hR : 0 < R) {a : Physical.Field 2}
+    {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
+    (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T) {t : ℝ} (ht : 0 ≤ t) :
+    (∫ x in cell R, gradientSquare (squareSlice R (u ((k*R)⁻¹^2*t))) x) ≤
+      ∫ x in cell R, gradientSquare (squareSlice R a) x := by
+  let s := (k*R)⁻¹^2*t
+  have hs : 0 ≤ s := mul_nonneg (sq_nonneg _) ht
+  have f := front (s+1) (by linarith)
+  have sm (r : ℝ) (hr : r ∈ Ico 0 (s+1)) : ContDiff ℝ ∞ (fun x : X => u r (Periodic.quotientPoint x)) :=
+    contDiffOn_univ.mp (f.smooth_velocity.comp (contDiff_const.prodMk contDiff_id).contDiffOn
+      (fun _ _ => ⟨hr,trivial⟩))
+  have hm : s ∈ Ico 0 (s+1) := ⟨hs, by linarith⟩
+  rw [← f.initial, grad_integral hR _ (sm s hm), grad_integral hR _ (sm 0 ⟨le_rfl,by linarith⟩)]
+  exact mul_le_mul_of_nonneg_left (torus_gradient_le hν f hm) (sq_nonneg _)
+
+#print axioms square_gradient_le_initial
+private theorem energy_integral {R : ℝ} (hR : 0 < R) (v : Physical.Field 2) :
+    (∫ x in cell R, ‖squareSlice R v x‖^2) = ∫ y, ‖v y‖^2 := by
+  let c := (k*R)⁻¹
+  have hc : 0 < c := by dsimp [c,k]; positivity
+  have h (x : X) : ‖squareSlice R v x‖^2 = c^2 * ‖v (Periodic.quotientPoint (c • x))‖^2 := by
+    simp only [squareSlice,norm_smul,Real.norm_eq_abs,abs_of_pos hc,mul_pow,c]
+  simp_rw [h]
+  rw [integral_const_mul,cell_integral hR (fun y => ‖v y‖^2)]
+  dsimp only [c]
+  have hk : k*R ≠ 0 := by dsimp [k]; positivity
+  field_simp
+
+theorem square_energy_le_initial {ν R : ℝ} (hν : 0 < ν) (hR : 0 < R) {a : Physical.Field 2}
+    {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
+    (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T) {t : ℝ} (ht : 0 ≤ t) :
+    (∫ x in cell R, ‖squareSlice R (u ((k*R)⁻¹^2*t)) x‖^2) ≤ ∫ x in cell R, ‖squareSlice R a x‖^2 := by
+  let s := (k*R)⁻¹^2*t
+  have hs : 0 ≤ s := mul_nonneg (sq_nonneg _) ht
+  have f := front (s+1) (by linarith)
+  rw [energy_integral hR, energy_integral hR, ← pair_integral, ← pair_integral]
+  exact planar_periodic_kinetic_le_initial f hν.le (show s ∈ Ico 0 (s+1) from ⟨hs, by linarith⟩)
+
+private theorem compact_cell (R : ℝ) : IsCompact (cell R) := by
+  let box : Set (Fin 2 → ℝ) := Set.univ.pi (fun _ => Icc (-(Real.pi*R/2)) (3*Real.pi*R/2))
+  have h : (WithLp.toLp 2) '' box = cell R := by
+    ext x
+    exact ⟨fun ⟨y,hy,eq⟩ => eq ▸ fun i => hy i (mem_univ i), fun hx => ⟨WithLp.ofLp x,fun i _ => hx i,rfl⟩⟩
+  rw [← h]
+  exact (isCompact_univ_pi (fun _ : Fin 2 => isCompact_Icc)).image (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ))
+
+private theorem integral_of_envelope {R : ℝ} {f : X → ℝ} (hf : Continuous f)
+    (hn : ∀ x, 0 ≤ f x) {B : ℝ≥0∞} (hB : B < ⊤)
+    (H : (∫⁻ x in cell R, ENNReal.ofReal (f x)) ≤ B) :
+    (∫ x in cell R, f x) ≤ B.toReal := by
+  rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ hn) hf.aestronglyMeasurable]
+  exact ENNReal.toReal_mono hB.ne H
+
+private theorem initial_H1 (a : Euclidean.Datum 2) : ∃ C : ℝ, ∀ R, 1 ≤ R →
+    (∫ x in cell R, ‖squareSlice R (squareDatum R a) x‖^2) +
+      (∫ x in cell R, gradientSquare (squareSlice R (squareDatum R a)) x) ≤ C := by
+  obtain ⟨B,hB,energy⟩ := square_initial_energy a
+  choose D hD grad using fun (i j : Fin 2) => square_initial_gradient a j i
+  refine ⟨B.toReal + ∑ i, ∑ j, (D i j).toReal, ?_⟩
+  intro R hR
+  let V := squareSlice R (squareDatum R a)
+  have sm : ContDiff ℝ ∞ V := (contDiff_const (c := (k*R)⁻¹)).smul
+    ((datum_smooth R a).comp ((contDiff_const (c := (k*R)⁻¹)).smul contDiff_id))
+  have c (i j : Fin 2) : Continuous (fun x => (Euclidean.spatialDerivative V j x i)^2) :=
+    ((proj i).continuous.comp (((sm.fderiv_right (m := 0) (by simp)).clm_apply (contDiff_const (c := Euclidean.basis j))).continuous)).pow 2
+  apply add_le_add
+  · exact integral_of_envelope (sm.continuous.norm.pow 2) (fun _ => sq_nonneg _) hB (energy R (by linarith))
+  · have int (i j : Fin 2) := (c i j).continuousOn.integrableOn_compact (μ := volume) (compact_cell R)
+    unfold gradientSquare
+    rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ fun j _ => int i j)]
+    apply Finset.sum_le_sum
+    intro i _
+    rw [integral_finsetSum _ (fun j _ => int i j)]
+    apply Finset.sum_le_sum
+    intro j _
+    apply integral_of_envelope (c i j) (fun _ => sq_nonneg _) (hD i j)
+    have eq : V = physicalDatum R a := rfl
+    rw [eq]
+    exact (by simpa only [sq_abs] using grad i j R hR : (∫⁻ x in cell R, ENNReal.ofReal
+      ((Euclidean.spatialDerivative (physicalDatum R a) j x i)^2)) ≤ D i j)
+
+/-- Global periodic approximants with a radius- and time-independent physical
+H¹ bound over an entire expanding period cell, and the prescribed local initial limit. -/
+theorem expanding_square_uniform_H1 {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2) :
+    ∃ (u : ℝ → Physical.Velocity 2) (p : ℝ → Periodic.Pressure 2) (C : ℝ),
+      (∀ R T : ℝ, 0 < T → Periodic.ClassicalOn ν (squareDatum R a) (u R) (p R) T) ∧
+      TendstoLocallyUniformly (fun R => squareSlice R (u R 0)) a.value atTop ∧
+      ∀ R ≥ 1, ∀ t ≥ 0, let v := squareSlice R (u R ((k*R)⁻¹^2*t))
+        (∫ x in cell R, ‖v x‖^2) + (∫ x in cell R, gradientSquare v x) ≤ C := by
+  obtain ⟨u,p,front,lim⟩ := expanding_square_solutions hν a
+  obtain ⟨C,hC⟩ := initial_H1 a
+  refine ⟨u,p,C,front,lim,?_⟩
+  intro R hR t ht
+  have pos : 0 < R := by linarith
+  exact (add_le_add (square_energy_le_initial hν pos (front R) ht)
+    (square_gradient_le_initial hν pos (front R) ht)).trans (hC R hR)
+
+#print axioms expanding_square_uniform_H1
+noncomputable def squareVelocity (R : ℝ) (u : Physical.Velocity 2) (t : ℝ) :=
+  squareSlice R (u ((k*R)⁻¹^2*t))
+
+noncomputable def squarePressure (R : ℝ) (p : Periodic.Pressure 2) (t : ℝ) (x : X) :=
+  (k*R)⁻¹^2 * p ((k*R)⁻¹^2*t) (Periodic.quotientPoint ((k*R)⁻¹ • x))
+
+private noncomputable abbrev spatialD (j : Fin 2) (f : X → ℝ) (x : X) := fderiv ℝ f x (Euclidean.basis j)
+private noncomputable def scalarLift (c b : ℝ) (f : Q → ℝ) (x : X) :=
+  b * f (Periodic.quotientPoint (c • x))
+
+private theorem scalar_partial (c b : ℝ) (f : Q → ℝ)
+    (hf : ContDiff ℝ ∞ (fun x : X => f (Periodic.quotientPoint x))) (j : Fin 2) :
+    spatialD j (scalarLift c b f) = scalarLift c (b*c) (fun q => Periodic.coordinateDerivative f j q) := by
+  funext x
+  let A := c • ContinuousLinearMap.id ℝ X
+  have H := (hf.differentiable (by simp) (c • x)).hasFDerivAt
+  have D := ((H.comp x A.hasFDerivAt).const_mul b).fderiv
+  unfold spatialD scalarLift
+  dsimp only
+  rw [planar_coordinateDerivative_eq_fderiv f (c • x) j (hf.differentiable (by simp) _)]
+  change fderiv ℝ (fun x => b * f (Periodic.quotientPoint (A x))) x (Euclidean.basis j) = _
+  change fderiv ℝ (fun x => b * f (Periodic.quotientPoint (A x))) x = _ at D
+  rw [D]
+  simp [A,smul_eq_mul,mul_assoc]
+
+private theorem coordinate_smooth (f : Q → ℝ)
+    (hf : ContDiff ℝ ∞ (fun x : X => f (Periodic.quotientPoint x))) (j : Fin 2) :
+    ContDiff ℝ ∞ (fun x : X => Periodic.coordinateDerivative f j (Periodic.quotientPoint x)) := by
+  simp_rw [fun x => planar_coordinateDerivative_eq_fderiv f x j (hf.differentiable (by simp) x)]
+  exact (hf.fderiv_right (by simp)).clm_apply contDiff_const
+
+private theorem scale_time {v : ℝ → ℝ} {c t : ℝ} (ht : 0 ≤ t)
+    (hv : DifferentiableWithinAt ℝ v (Ici 0) (c^2*t)) :
+    derivWithin (fun r : ℝ => c*v (c^2*r)) (Ici 0) t = c^3 * derivWithin v (Ici 0) (c^2*t) := by
+  have H := hv.hasDerivWithinAt.comp t (((hasDerivAt_id t).const_mul (c^2)).hasDerivWithinAt)
+    (show MapsTo (fun r : ℝ => c^2*r) (Ici 0) (Ici 0) from fun r hr => show 0 ≤ c^2*r from mul_nonneg (sq_nonneg c) hr)
+  have D := (H.const_mul c).derivWithin (uniqueDiffOn_Ici 0 t ht)
+  change derivWithin (fun r : ℝ => c*v (c^2*r)) (Ici 0) t = _ at D
+  rw [D]
+  ring
+
+private theorem square_component_momentum {ν R : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2}
+    {p : Periodic.Pressure 2} (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T)
+    {t : ℝ} (ht : 0 ≤ t) (x : X) :
+    let U := squareVelocity R u
+    let P := squarePressure R p
+    (∑ j, spatialD j (fun y => U t y j) x) = 0 ∧
+    ∀ i, derivWithin (fun r => U r x i) (Ici 0) t +
+      (∑ j, U t x j * spatialD j (fun y => U t y i) x) + spatialD i (P t) x =
+      ν * ∑ j, spatialD j (spatialD j (fun y => U t y i)) x := by
+  let c := (k*R)⁻¹
+  let s := c^2*t
+  let z := c • x
+  let q := Periodic.quotientPoint z
+  have hs : 0 ≤ s := mul_nonneg (sq_nonneg _) ht
+  have f := front (s+1) (by linarith)
+  have hm : s ∈ Ico 0 (s+1) := ⟨hs, by linarith⟩
+  let v (i : Fin 2) (y : Q) := u s y i
+  have slice {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ℝ × X → E}
+      (h : ContDiffOn ℝ ∞ g (Ico 0 (s+1) ×ˢ univ)) : ContDiff ℝ ∞ (fun y => g (s,y)) :=
+    contDiffOn_univ.mp (h.comp (contDiff_const.prodMk contDiff_id).contDiffOn (fun _ _ => ⟨hm,trivial⟩))
+  have sv (i : Fin 2) : ContDiff ℝ ∞ (fun y : X => v i (Periodic.quotientPoint y)) :=
+    (proj i).contDiff.comp (slice f.smooth_velocity)
+  have sp : ContDiff ℝ ∞ (fun y : X => p s (Periodic.quotientPoint y)) := slice f.smooth_pressure
+  have coord (i : Fin 2) : (fun y => squareVelocity R u t y i) = scalarLift c c (v i) := rfl
+  have pressure : squarePressure R p t = scalarLift c (c^2) (p s) := rfl
+  have d (i j : Fin 2) := scalar_partial c c (v i) (sv i) j
+  have dd (i j : Fin 2) := scalar_partial c (c*c) (fun y => Periodic.coordinateDerivative (v i) j y)
+    (coordinate_smooth _ (sv i) j) j
+  have first (i j : Fin 2) : spatialD j (fun y => squareVelocity R u t y i) x =
+      (c*c) * Periodic.coordinateDerivative (v i) j q := by
+    rw [coord i]
+    exact congrFun (d i j) x
+  have second (i j : Fin 2) : spatialD j (spatialD j (fun y => squareVelocity R u t y i)) x =
+      ((c*c)*c) * Periodic.coordinateDerivative (fun w => Periodic.coordinateDerivative (v i) j w) j q := by
+    rw [coord i,d i j]
+    exact congrFun (dd i j) x
+  constructor
+  · simp only [first,← Finset.mul_sum]
+    change c*c * Periodic.divergence (u s) q = 0
+    rw [f.solenoidal s hm, mul_zero]
+  · intro i
+    have hc := (proj i).contDiff.comp_contDiffOn f.smooth_velocity
+    have st := hc.comp (contDiff_id.prodMk (contDiff_const (c := z))).contDiffOn
+      (show MapsTo (fun r : ℝ => (r,z)) (Ico 0 (s+1)) (Ico 0 (s+1) ×ˢ univ) from fun r hr => ⟨hr,trivial⟩)
+    have ht' : DifferentiableWithinAt ℝ (fun r => u r q i) (Ici 0) s :=
+      ((st.differentiableOn (by simp)) s hm).mono_of_mem_nhdsWithin
+        (Filter.inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hm.2)))
+    have time : derivWithin (fun r => squareVelocity R u r x i) (Ici 0) t =
+        c^3 * derivWithin (fun r => u r q i) (Ici 0) s := scale_time ht ht'
+    rw [time,pressure,scalar_partial c (c^2) _ sp i]
+    simp only [second,first,scalarLift,Fin.sum_univ_two]
+    have native := f.equation s hm q i
+    simp only [Fin.sum_univ_two] at native
+    change c^3 * _ + (c * u s q 0 * (c*c * Periodic.coordinateDerivative (v i) 0 q) +
+      c * u s q 1 * (c*c * Periodic.coordinateDerivative (v i) 1 q)) +
+      c^2*c * Periodic.coordinateDerivative (p s) i q = _
+    change c^3 * _ + _ + _ = ν * (((c*c)*c) * _ + ((c*c)*c) * _)
+    dsimp only [v]
+    linear_combination c^3 * native
+
+
+/-- The rescaled velocity and pressure are smooth up to the initial time on
+every finite physical time window. -/
+theorem square_smooth_window {ν R : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2}
+    {p : Periodic.Pressure 2} (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T)
+    {T : ℝ} (hT : 0 < T) :
+    ContDiffOn ℝ ∞ (fun z : ℝ × X => squareVelocity R u z.1 z.2) (Ico 0 T ×ˢ univ) ∧
+    ContDiffOn ℝ ∞ (fun z : ℝ × X => squarePressure R p z.1 z.2) (Ico 0 T ×ˢ univ) := by
+  let c := (k*R)⁻¹
+  let scale (z : ℝ × X) := (c^2*z.1,c • z.2)
+  have f := front (c^2*T+1) (by nlinarith [mul_nonneg (sq_nonneg c) hT.le])
+  have hs : ContDiff ℝ ∞ scale := ((contDiff_const (c := c^2)).mul contDiff_fst).prodMk ((contDiff_const (c := c)).smul contDiff_snd)
+  have maps : MapsTo scale (Ico 0 T ×ˢ univ) (Ico 0 (c^2*T+1) ×ˢ univ) := by
+    intro z hz
+    exact ⟨⟨mul_nonneg (sq_nonneg _) hz.1.1, by dsimp [scale]; linarith [mul_le_mul_of_nonneg_left hz.1.2.le (sq_nonneg c)]⟩,trivial⟩
+  exact ⟨(contDiffOn_const (c := c)).smul (f.smooth_velocity.comp hs.contDiffOn maps),
+    (contDiffOn_const (c := c^2)).mul (f.smooth_pressure.comp hs.contDiffOn maps)⟩
+
+/-- At every physical time, including zero, the periodic approximants solve
+the unforced physical equation in Euclidean coordinates at the original viscosity. -/
+theorem square_physical_equation {ν R : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2}
+    {p : Periodic.Pressure 2} (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T)
+    {t : ℝ} (ht : 0 ≤ t) (x : X) :
+    let U := squareVelocity R u
+    let P := squarePressure R p
+    Euclidean.divergence (U t) x = 0 ∧
+    derivWithin (fun s => U s x) (Ici 0) t + fderiv ℝ (U t) x (U t x) + Euclidean.gradient (P t) x =
+      ν • Euclidean.laplacian (U t) x := by
+  let U := squareVelocity R u
+  let P := squarePressure R p
+  have hm : t ∈ Ico 0 (t+1) := ⟨ht,by linarith⟩
+  have fr := (square_smooth_window (R := R) front (show 0 < t+1 by linarith)).1
+  have sm : ContDiff ℝ ∞ (U t) :=
+    contDiffOn_univ.mp (fr.comp (contDiff_const.prodMk contDiff_id).contDiffOn (fun _ _ => ⟨hm,trivial⟩))
+  have hd {V : X → X} (hV : Differentiable ℝ V) (i j : Fin 2) :
+      spatialD j (fun y => V y i) = fun y => Euclidean.spatialDerivative V j y i := by
+    funext y
+    exact congrArg (fun L : X →L[ℝ] ℝ => L (Euclidean.basis j))
+      ((proj i).hasFDerivAt.comp y (hV y).hasFDerivAt).fderiv
+  have d := hd (sm.differentiable (by simp))
+  have d2 (j i : Fin 2) := hd (V := Euclidean.spatialDerivative (U t) j)
+    (((sm.fderiv_right (m := ∞) (by simp)).clm_apply (contDiff_const (c := Euclidean.basis j))).differentiable (by simp)) i j
+  obtain ⟨div,mom⟩ := square_component_momentum (R := R) front ht x
+  constructor
+  · change (∑ j, spatialD j (fun y => U t y j) x) = 0 at div
+    change (∑ j, Euclidean.spatialDerivative (U t) j x j) = 0
+    rw [← div]
+    exact Finset.sum_congr rfl fun j _ => (congrFun (d j j) x).symm
+  · have st := fr.comp (contDiff_id.prodMk (contDiff_const (c := x))).contDiffOn
+      (show MapsTo (fun s : ℝ => (s,x)) (Ico 0 (t+1)) (Ico 0 (t+1) ×ˢ univ) from fun s hs => ⟨hs,trivial⟩)
+    have time : DifferentiableWithinAt ℝ (fun r => U r x) (Ici 0) t :=
+      ((st.differentiableOn (by simp)) t hm).mono_of_mem_nhdsWithin
+        (Filter.inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hm.2)))
+    have expand (v : X) : v 0 • Euclidean.basis 0 + v 1 • Euclidean.basis 1 = v := by
+      ext j
+      fin_cases j <;> simp [Euclidean.basis,PiLp.add_apply,PiLp.smul_apply]
+    have adv (i : Fin 2) : (fderiv ℝ (U t) x (U t x)) i =
+        ∑ j : Fin 2, U t x j * Euclidean.spatialDerivative (U t) j x i := by
+      conv_lhs => arg 1; arg 2; rw [← expand (U t x)]
+      simp [Fin.sum_univ_two,map_add,map_smul,PiLp.add_apply,PiLp.smul_apply,Euclidean.spatialDerivative]
+    ext i
+    have eq := mom i
+    change derivWithin (fun s => U s x i) (Ici 0) t +
+      (∑ j, U t x j * spatialD j (fun y => U t y i) x) + spatialD i (P t) x =
+      ν * ∑ j, spatialD j (spatialD j (fun y => U t y i)) x at eq
+    have dt := ((proj i).hasFDerivAt.comp_hasDerivWithinAt t time.hasDerivWithinAt).derivWithin (uniqueDiffOn_Ici 0 t ht)
+    change derivWithin (fun s => U s x i) (Ici 0) t = _ at dt
+    rw [dt] at eq
+    have c1 (j : Fin 2) := congrFun (d i j) x
+    have c2 (j : Fin 2) : spatialD j (spatialD j (fun y => U t y i)) x =
+        Euclidean.spatialDerivative (Euclidean.spatialDerivative (U t) j) j x i := by
+      rw [d i j]
+      exact congrFun (d2 j i) x
+    simp only [c2,c1] at eq
+    change ((derivWithin (fun r => U r x) (Ici 0) t + fderiv ℝ (U t) x (U t x) + Euclidean.gradient (P t) x) i) = _
+    simp only [PiLp.add_apply,adv,Euclidean.laplacian,Fin.sum_univ_two,PiLp.smul_apply,smul_eq_mul]
+    simp only [Fin.sum_univ_two,Euclidean.spatialDerivative] at eq
+    exact eq
+
+#print axioms square_physical_equation
 end D1Transfer.PlanarSquares
