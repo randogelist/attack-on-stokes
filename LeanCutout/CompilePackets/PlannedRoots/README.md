@@ -17,8 +17,8 @@ python3 LeanCutout/CompilePackets/PlannedRoots/packet.py plan PR03 PR04
 python3 LeanCutout/CompilePackets/PlannedRoots/packet.py stage OpenAI /tmp/planned-openai
 ```
 
-Staging requires a new destination directory. Each logical module links to one tracked source. The generated Lake package uses the original dependency lock, including Comparator for OpenAI. Each wrapper imports its owner and issues one qualified `#check`. The selection file records its module name for individual Netcup builds.
+Staging requires a new destination directory. Each logical module links to one tracked source. The generated Lake package uses the original dependency lock, including Comparator for OpenAI. Each wrapper imports its owner and issues one qualified `#check`. The selection file records the module name for a build of that selector on the native WSL-Leaner E: runner.
 
 The Emperor check uses the Modified NSE v2 archive and the v5 material base selected by its launcher. The archived `SingularClosure.PeriodicPoincare` supplies the base variant. Seventeen overlay modules receive the v2 weak linter arguments and 51 base modules receive the v5 material linter options. The native workspace stages those sources and options for a fresh build. The other Methboke contexts keep their original Git revisions, and the historical small-data check uses the selected 572fd9e sources.
 
-The packets have been checked for source identity, ordered imports and staging. Compilation and proof verification require Netcup receipts.
+The packets have been checked for source identity, ordered imports and staging. Compilation and proof verification each require a matching receipt from an authorized run. Route new runs through the private `randogelist/test` repository. [Project CI routing](../../../ci/README.md)

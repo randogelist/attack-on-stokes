@@ -33,7 +33,7 @@ All 36 AHVRPNT v12 release-designated declarations now have native source paths 
 
 The import graphs of `AHVRPNT` and `AHVRPrimeMoments` together cover all 20 owners. Each declaration also has an individually addressable source check. The release resolves against Lean 4.33.0 and Mathlib `db584cd6`. [AHVRPNT public checks](CompilePackets/AHVRPNT/endpoints.json)
 
-At Batch 72, `LeanCutout` contained **3,678 imported Lean source files** with registered static closure. The check packets added **69 generated Lean files** covering eight periodic FDSN declaration checks, 36 AHVRPNT declaration checks, one AHVRPNT aggregate and 24 historical declaration checks. This gave **3,747 direct Lean paths** in total. Compilation, declaration checking and axiom auditing require separate Netcup evidence. [Historical source checks](CompilePackets/Historical/endpoints.json)
+At Batch 72, `LeanCutout` contained **3,678 imported Lean source files** with registered static closure. The check packets added **69 generated Lean files** covering eight periodic FDSN declaration checks, 36 AHVRPNT declaration checks, one AHVRPNT aggregate and 24 historical declaration checks. This gave **3,747 direct Lean paths** in total. Compilation, declaration checking and axiom auditing each require separate evidence for the exact revision and target. [Current CI route](../ci/README.md) [Historical source checks](CompilePackets/Historical/endpoints.json)
 
 ## Batch 71 historical package import closure
 
