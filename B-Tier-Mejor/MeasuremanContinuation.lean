@@ -310,6 +310,117 @@ theorem forcing_heat_balance {q start finish : ℝ} (hq : 0 ≤ q)
       (congrArg (· * forcing r) (lintegral_const_mul _ hresponse))
   rw [hfactor, ← add_mul, hbalance, one_mul]
 
+/-- A nonnegative Duhamel majorant gives final amplitude plus
+dissipation bounded by initial amplitude plus accumulated forcing. -/
+theorem heatMode_dissipation_le {q start finish : ℝ} (hq : 0 ≤ q)
+    (htime : start ≤ finish) (initial : ℝ≥0∞) (u forcing : ℝ → ℝ≥0∞)
+    (hf : Measurable forcing)
+    (hdom : ∀ τ ∈ Icc start finish, u τ ≤
+      ENNReal.ofReal (Real.exp (q * (start - τ))) * initial +
+        ∫⁻ r in Ioc start τ, ENNReal.ofReal (Real.exp (q * (r - τ))) * forcing r) :
+    u finish + (∫⁻ τ in Ioc start finish, ENNReal.ofReal q * u τ) ≤
+      initial + ∫⁻ r in Ioc start finish, forcing r := by
+  let time := volume.restrict (Ioc start finish)
+  let rate := ENNReal.ofReal q
+  let response (τ r : ℝ) := ENNReal.ofReal (Real.exp (q * (r - τ)))
+  let heat (τ : ℝ) := response τ start * initial
+  let load (τ : ℝ) := ∫⁻ r in Ioc start τ, response τ r * forcing r
+  let kernel (τ r : ℝ) := rate * response τ r * forcing r
+  have hheat : Measurable (fun τ => rate * heat τ) := by
+    exact measurable_const.mul ((show Measurable (fun τ => response τ start) by
+      dsimp [response]; fun_prop).mul_const _)
+  have hI : heat finish + (∫⁻ τ, rate * heat τ ∂time) = initial := by
+    have hresponse : Measurable (fun τ => response τ start) := by dsimp [response]; fun_prop
+    have hscaled : Measurable (fun τ => rate * response τ start) :=
+      measurable_const.mul hresponse
+    have hfactor :
+        (∫⁻ τ, rate * heat τ ∂time) =
+          (rate * (∫⁻ τ, response τ start ∂time)) * initial := by
+      simp only [heat, ← mul_assoc]
+      exact (lintegral_mul_const initial hscaled).trans
+        (congrArg (· * initial) (lintegral_const_mul rate hresponse))
+    rw [hfactor]
+    change response finish start * initial + _ = _
+    rw [← add_mul]
+    exact (congrArg (· * initial) (heatMode_lintegral_balance hq htime)).trans (one_mul _)
+  have hF : load finish + (∫⁻ τ, rate * load τ ∂time) = ∫⁻ r, forcing r ∂time := by
+    have hchange : (∫⁻ τ, rate * load τ ∂time) =
+        ∫⁻ τ, ∫⁻ r in Iio τ, kernel τ r ∂time ∂time := by
+      apply lintegral_congr_ae
+      filter_upwards [ae_restrict_mem (μ := volume) (s := Ioc start finish) measurableSet_Ioc]
+        with τ hτ
+      have hset : Iio τ ∩ Ioc start finish = Ioo start τ := by
+        ext r
+        exact ⟨fun h => ⟨h.2.1, h.1⟩, fun h => ⟨h.2, h.1, h.2.le.trans hτ.2⟩⟩
+      have hrestrict : time.restrict (Iio τ) = volume.restrict (Ioc start τ) := by
+        rw [Measure.restrict_restrict measurableSet_Iio, hset]
+        exact Measure.restrict_congr_set Ioo_ae_eq_Ioc
+      rw [hrestrict]
+      have hmeas : Measurable (fun r => response τ r * forcing r) :=
+        (show Measurable (response τ) by dsimp [response]; fun_prop).mul hf
+      have hh := lintegral_const_mul (μ := volume.restrict (Ioc start τ)) rate hmeas
+      simpa only [load, kernel, mul_assoc] using hh.symm
+    rw [hchange]
+    exact forcing_heat_balance hq forcing hf
+  have hdom' (τ : ℝ) (hτ : τ ∈ Icc start finish) : u τ ≤ heat τ + load τ :=
+    hdom τ hτ
+  have hD : (∫⁻ τ, rate * u τ ∂time) ≤
+      (∫⁻ τ, rate * heat τ ∂time) + (∫⁻ τ, rate * load τ ∂time) := by
+    rw [← lintegral_add_left hheat]
+    apply lintegral_mono_ae
+    filter_upwards [ae_restrict_mem (μ := volume) (s := Ioc start finish) measurableSet_Ioc]
+      with τ hτ
+    have hh := hdom' τ ⟨hτ.1.le, hτ.2⟩
+    rw [← mul_add]
+    gcongr
+  change u finish + (∫⁻ τ, rate * u τ ∂time) ≤ initial + ∫⁻ r, forcing r ∂time
+  calc
+    _ ≤ (heat finish + load finish) +
+        ((∫⁻ τ, rate * heat τ ∂time) + (∫⁻ τ, rate * load τ ∂time)) :=
+      add_le_add (hdom' finish ⟨htime, le_rfl⟩) hD
+    _ = _ := by
+      rw [← hI, ← hF]
+      ac_rfl
+
+/-- The dissipative estimate for the actual norm of a forced
+coefficient trajectory, obtained directly from its heat ODE. -/
+theorem heatMode_dissipation_of_ode {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
+    [SecondCountableTopology E] {u forcing : ℝ → E} {q start finish : ℝ}
+    (hq : 0 ≤ q) (htime : start ≤ finish)
+    (hu : ContinuousOn u (Icc start finish))
+    (hf : ContinuousOn forcing (Icc start finish)) (hm : Measurable forcing)
+    (hode : ∀ τ ∈ Ioo start finish, HasDerivAt u (forcing τ - q • u τ) τ) :
+    ENNReal.ofReal ‖u finish‖ +
+      (∫⁻ τ in Ioc start finish, ENNReal.ofReal q * ENNReal.ofReal ‖u τ‖) ≤
+      ENNReal.ofReal ‖u start‖ + ∫⁻ r in Ioc start finish, ENNReal.ofReal ‖forcing r‖ := by
+  apply heatMode_dissipation_le hq htime _ _ _ hm.norm.ennreal_ofReal
+  intro τ hτ
+  have hsub : Icc start τ ⊆ Icc start finish := fun _ h => ⟨h.1, h.2.trans hτ.2⟩
+  have hsub' : Ioo start τ ⊆ Ioo start finish := fun _ h => ⟨h.1, h.2.trans_le hτ.2⟩
+  have hnorm := heatMode_duhamel_norm_le hτ.1 (hu.mono hsub) (hf.mono hsub)
+    (fun s hs => hode s (hsub' hs))
+  let response (r : ℝ) : ℝ := Real.exp (q * (r - τ)) * ‖forcing r‖
+  have hresp : ContinuousOn response (Icc start τ) :=
+    (show Continuous (fun r : ℝ => Real.exp (q * (r - τ))) by fun_prop).continuousOn.mul
+      (hf.mono hsub).norm
+  have hpos (r : ℝ) : 0 ≤ response r := mul_nonneg (Real.exp_pos _).le (norm_nonneg _)
+  have hint : Integrable response (volume.restrict (Ioc start τ)) := by
+    have hh : IntervalIntegrable response volume start τ :=
+      ContinuousOn.intervalIntegrable (by rwa [uIcc_of_le hτ.1])
+    exact hh.1
+  have hconvert : ENNReal.ofReal (∫ r in start..τ, response r) =
+      ∫⁻ r in Ioc start τ, ENNReal.ofReal (Real.exp (q * (r - τ))) * ENNReal.ofReal ‖forcing r‖ := by
+    rw [intervalIntegral.integral_of_le hτ.1,
+      ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall hpos)]
+    exact lintegral_congr fun r => ENNReal.ofReal_mul (Real.exp_pos _).le
+  have hnonneg : 0 ≤ ∫ r in start..τ, response r :=
+    intervalIntegral.integral_nonneg_of_forall hτ.1 hpos
+  have hh := ENNReal.ofReal_le_ofReal hnorm
+  rw [ENNReal.ofReal_add (mul_nonneg (Real.exp_pos _).le (norm_nonneg _)) hnonneg,
+    ENNReal.ofReal_mul (Real.exp_pos _).le, hconvert] at hh
+  exact hh
+
 /-- The nonnegative convolution has the product of the two L¹ masses
 for any translation-invariant frequency measure. -/
 theorem convolution_mass {F : Type*} [MeasurableSpace F] [AddGroup F]
@@ -646,3 +757,5 @@ end Measureman
 #print axioms Measureman.memLp_weighted_convolution
 #print axioms Measureman.heatMode_duhamel
 #print axioms Measureman.heatMode_duhamel_norm_le
+#print axioms Measureman.heatMode_dissipation_le
+#print axioms Measureman.heatMode_dissipation_of_ode

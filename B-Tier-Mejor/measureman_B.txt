@@ -551,6 +551,11 @@ The norm form of the coefficient Duhamel formula bounds the final
 amplitude by the damped initial amplitude and the positive heat
 response applied to the forcing magnitude.
 
+The single-frequency dissipation theorem combines the forced heat ODE
+with Duhamel and the heat response balance. It bounds the final
+coefficient norm plus integrated dissipation by the initial norm
+plus the time integral of the forcing norm.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
