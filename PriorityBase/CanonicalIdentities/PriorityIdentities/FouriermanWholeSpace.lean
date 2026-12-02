@@ -2530,3 +2530,43 @@ theorem wholeSpaceThree_heat_frequency_direction_memLp
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_direction_memLp
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.RealFourier
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped InnerProductSpace
+
+theorem wholeSpaceThree_heat_frequency_hermitian
+    (t : ℝ) (ht : 0 ≤ t) (f : ComplexL2) (hf : hermitianL2CLM f = f) :
+    hermitianL2CLM (wholeSpaceThreeHeatFrequency t ht f) =
+      wholeSpaceThreeHeatFrequency t ht f := by
+  let g := wholeSpaceThreeHeatFrequency t ht f
+  apply Lp.ext
+  filter_upwards [hermitianL2_ae g, hermitianL2_ae f,
+    wholeSpaceThree_heat_frequency_ae t ht f,
+    ae_neg_of_ae (wholeSpaceThree_heat_frequency_ae t ht f)] with ξ h₁ h₂ h₃ h₄
+  rw [hf] at h₂
+  rw [h₁, h₄, h₃, norm_neg, map_smul, ← h₂]
+
+theorem wholeSpaceThree_direction_frequency_hermitian
+    (f g : ComplexL2) (e : Space) (hf : hermitianL2CLM f = f)
+    (hg : (g : Space → ComplexVector) =ᵐ[volume] fun ξ =>
+      ((2 * Real.pi * Complex.I) * (inner ℝ ξ e : ℂ)) • f ξ) :
+    hermitianL2CLM g = g := by
+  apply Lp.ext
+  filter_upwards [hermitianL2_ae g, hermitianL2_ae f, hg, ae_neg_of_ae hg]
+    with ξ h₁ h₂ h₃ h₄
+  rw [hf] at h₂
+  rw [h₁, h₄, h₃, conjugateVectorLI_smul, ← h₂]
+  congr 1
+  have htwo : (starRingEnd ℂ) 2 = 2 := by
+    simpa only [Nat.cast_ofNat] using map_natCast (starRingEnd ℂ) 2
+  simp [inner_neg_left, htwo]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_hermitian
+#print axioms Mejor.Fourierman.wholeSpaceThree_direction_frequency_hermitian
