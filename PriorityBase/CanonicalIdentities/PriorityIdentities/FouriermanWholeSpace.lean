@@ -1807,3 +1807,49 @@ theorem wholeSpaceThree_enstrophy_balance_of_scalar_pressure
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_scalar_pressure
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open scoped ContDiff InnerProductSpace
+
+/-- An almost-everywhere momentum identity determines an L² pressure
+gradient from the other L² terms. -/
+theorem wholeSpaceThree_pressure_gradient_toLp_of_momentum
+    (vₜ conv diffusion : SpatialL2) (ψ : Space → ℝ)
+    (hm : ∀ᵐ x ∂volume, vₜ x + conv x + scalarGradient ψ x = diffusion x) :
+    ∃ hg : MemLp (scalarGradient ψ) 2 volume,
+      vₜ + conv + hg.toLp (scalarGradient ψ) = diffusion := by
+  let g : SpatialL2 := diffusion - (vₜ + conv)
+  have heq : g =ᵐ[volume] scalarGradient ψ := by
+    filter_upwards [Lp.coeFn_sub diffusion (vₜ + conv), Lp.coeFn_add vₜ conv, hm]
+      with x hsub hadd hx
+    change g x = diffusion x - (vₜ + conv) x at hsub
+    change (vₜ + conv) x = vₜ x + conv x at hadd
+    rw [hsub, hadd, ← hx, add_sub_cancel_left]
+  have hg : MemLp (scalarGradient ψ) 2 volume := (memLp_congr_ae heq).mp (Lp.memLp g)
+  refine ⟨hg, ?_⟩
+  have hrep : hg.toLp (scalarGradient ψ) = g := Lp.ext (hg.coeFn_toLp.trans heq.symm)
+  rw [hrep]
+  dsimp [g]
+  abel
+
+theorem wholeSpaceThree_enstrophy_balance_of_ae_momentum
+    (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t ν : ℝ) (hu : HasDerivAt u uₜ t)
+    (hsol : Solenoidal (physicalH1Velocity (u t)))
+    (H : Fin 3 → Fin 3 → SpatialL2)
+    (hH : ∀ i, SpatialWeakGradient (physicalH1Gradient i (u t)) (H i))
+    (conv : SpatialL2) (ψ : Space → ℝ) (hψ : ContDiff ℝ (∞ : WithTop ℕ∞) ψ)
+    (hp : MemLp ψ 2 volume)
+    (hm : ∀ᵐ x ∂volume, physicalH1Velocity uₜ x + conv x + scalarGradient ψ x =
+      (ν • (∑ i : Fin 3, H i i) : SpatialL2) x) :
+    HasDerivAt (fun s => physicalH1Enstrophy (u s))
+      (2 * inner ℝ (∑ i : Fin 3, H i i) conv - 2 * ν * ‖∑ i : Fin 3, H i i‖ ^ 2) t := by
+  obtain ⟨hg, hmomentum⟩ := wholeSpaceThree_pressure_gradient_toLp_of_momentum
+    (physicalH1Velocity uₜ) conv (ν • (∑ i : Fin 3, H i i)) ψ hm
+  exact wholeSpaceThree_enstrophy_balance_of_scalar_pressure
+    u uₜ t ν hu hsol H hH conv ψ hψ hp hg hmomentum
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_ae_momentum
