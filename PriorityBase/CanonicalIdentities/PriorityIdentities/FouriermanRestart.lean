@@ -467,3 +467,247 @@ end PhysicalPath
 
 end Mejor.Fourierman
 #print axioms Mejor.Fourierman.fourierman_mild_path_existsUnique
+
+namespace Mejor.Fourierman
+open MeasureTheory Filter
+open scoped Topology
+
+/-- Turn the linear heat bound on Fourier amplitudes into a continuous
+weighted L¹ path, with its pointwise Fourier representative at each time. -/
+theorem fourierman_linear_path_of_heat_bound {G V : Type*} [MeasurableSpace G]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    (μ : Measure G) (f : G → V) (hf : Measurable f) (radius : G → ℝ) (hr : Measurable radius)
+    {ν h M : ℝ} (hν : 0 < ν) (hM : 0 ≤ M)
+    (hfree : ∀ t : ℝ, 0 < t →
+      Integrable (fun x => Real.exp (-(ν * t * radius x ^ 2)) * ‖f x‖) μ ∧
+        t ^ (1 / 4 : ℝ) * (∫ x, Real.exp (-(ν * t * radius x ^ 2)) * ‖f x‖ ∂μ) ≤ M) :
+    ∃ A : FouriermanPath h (Lp V 1 μ), ‖A‖ ≤ M ∧ ∀ t : Set.Ioc (0 : ℝ) h,
+      (A t : G → V) =ᵐ[μ] fun x => t.val ^ (1 / 4 : ℝ) • (Real.exp (-(ν * t.val * radius x ^ 2)) • f x) := by
+  let v (t : ℝ) (x : G) := Real.exp (-(ν * t * radius x ^ 2)) • f x
+  have hm (t : ℝ) : Measurable (v t) := by dsimp [v]; fun_prop
+  have hn (t : ℝ) (x : G) : ‖v t x‖ = Real.exp (-(ν * t * radius x ^ 2)) * ‖f x‖ := by
+    dsimp only [v]
+    rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
+  have hi (t : ℝ) (ht : 0 < t) : Integrable (v t) μ :=
+    ((hfree t ht).1).mono' (hm t).aestronglyMeasurable (Eventually.of_forall fun x => (hn t x).le)
+  let L (t : Set.Ioc (0 : ℝ) h) : Lp V 1 μ := (hi t.val t.property.1).toL1 _
+  have repr (t : Set.Ioc (0 : ℝ) h) : (L t : G → V) =ᵐ[μ] v t.val :=
+    (hi t.val t.property.1).coeFn_toL1
+  have hc : Continuous L := by
+    rw [continuous_iff_continuousAt]
+    intro t
+    let a := t.val / 2
+    have hpos : 0 < t.val := t.property.1
+    have ha : 0 < a := by dsimp [a]; positivity
+    have hat : a < t.val := by dsimp [a]; linarith
+    let diff (s : Set.Ioc (0 : ℝ) h) (x : G) := ‖v s.val x - v t.val x‖
+    have bound (s : ℝ) (hs : a ≤ s) (x : G) : ‖v s x‖ ≤ ‖v a x‖ := by
+      rw [hn, hn]
+      gcongr
+    have hcont : ContinuousAt (fun s => ∫ x, diff s x ∂μ) t := by
+      apply continuousAt_of_dominated (bound := fun x => 2 * ‖v a x‖)
+      · exact Eventually.of_forall fun s => ((hm s.val).sub (hm t.val)).norm.aestronglyMeasurable
+      · filter_upwards [continuous_subtype_val.continuousAt (lt_mem_nhds hat)] with s hs
+        exact Eventually.of_forall fun x => by
+          rw [Real.norm_of_nonneg (norm_nonneg _)]
+          exact (norm_sub_le _ _).trans (by linarith [bound s.val (le_of_lt hs) x, bound t.val hat.le x])
+      · exact (hi a ha).norm.const_mul 2
+      · exact Eventually.of_forall fun x => by dsimp [diff, v]; fun_prop
+    have hlim : Tendsto (fun s => ∫ x, diff s x ∂μ) (𝓝 t) (𝓝 0) := by
+      simpa only [ContinuousAt, diff, sub_self, norm_zero, integral_zero] using hcont
+    apply tendsto_iff_norm_sub_tendsto_zero.mpr
+    apply hlim.congr
+    intro s
+    rw [L1.norm_eq_integral_norm]
+    apply integral_congr_ae
+    filter_upwards [repr s, repr t, Lp.coeFn_sub (L s) (L t)] with x hs ht hx
+    rw [hx, Pi.sub_apply, hs, ht]
+  let W (t : Set.Ioc (0 : ℝ) h) := t.val ^ (1 / 4 : ℝ) • L t
+  have hW : Continuous W := (continuous_subtype_val.rpow_const (fun _ => Or.inr (by norm_num))).smul hc
+  have hb (t : Set.Ioc (0 : ℝ) h) : ‖W t‖ ≤ M := by
+    dsimp only [W]
+    rw [norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg t.property.1.le _)]
+    change t.val ^ _ * ‖(hi t.val t.property.1).toL1 _‖ ≤ M
+    rw [L1.norm_of_fun_eq_integral_norm]
+    simpa only [hn] using (hfree t.val t.property.1).2
+  let A := BoundedContinuousFunction.ofNormedAddCommGroup W hW M hb
+  refine ⟨A, (BoundedContinuousFunction.norm_le hM).mpr hb, ?_⟩
+  intro t
+  filter_upwards [Lp.coeFn_smul (t.val ^ (1 / 4 : ℝ)) (L t), repr t] with x hx hx'
+  change (t.val ^ (1 / 4 : ℝ) • L t) x = _
+  rw [hx, Pi.smul_apply, hx']
+
+end Mejor.Fourierman
+#print axioms Mejor.Fourierman.fourierman_linear_path_of_heat_bound
+namespace Mejor.Fourierman
+open MeasureTheory
+
+/-- Uniform weighted free heat norm supplied by a slice of budget Q.
+C is the constant in the Gaussian mass bound on the frequency domain. -/
+noncomputable def fouriermanSliceSize (C ν Q : ℝ) : ℝ :=
+  Real.sqrt (C * (Real.sqrt (Real.pi / (2 * (ν * (2 * Real.pi) ^ 2))) / 2)) * Real.sqrt Q
+
+/-- A positive horizon for the weighted path contraction. Any finite
+horizon is available for the zero slice. -/
+noncomputable def fouriermanRestartTime (ν M : ℝ) : ℝ :=
+  if M = 0 then 1 else (Real.sqrt ν / (8 * Real.pi * M)) ^ 4
+
+theorem fourierman_restart_time_pos {ν M : ℝ} (hν : 0 < ν) (hM : 0 ≤ M) :
+    0 < fouriermanRestartTime ν M := by
+  unfold fouriermanRestartTime
+  split
+  · exact zero_lt_one
+  · have : 0 < M := lt_of_le_of_ne hM (Ne.symm (by assumption))
+    positivity
+
+private theorem restart_time_small {ν M : ℝ} (hν : 0 < ν) (hM : 0 ≤ M) :
+    (fouriermanRestartTime ν M ^ (1 / 4 : ℝ) / Real.sqrt ν * Real.pi) * M ≤ 1 / 8 := by
+  by_cases hm : M = 0
+  · simp [hm]
+  have hp := lt_of_le_of_ne hM (Ne.symm hm)
+  rw [fouriermanRestartTime, if_neg hm, ← Real.rpow_natCast_mul (by positivity)]
+  norm_num
+  apply le_of_eq
+  field_simp [Real.pi_ne_zero, (Real.sqrt_pos.mpr hν).ne', hm]
+
+private theorem weighted_slice_factor (C D t : ℝ) (hD : 0 < D) (ht : 0 < t) :
+    t ^ (1 / 4 : ℝ) * Real.sqrt (C * (Real.sqrt (Real.pi / (2 * (D * t))) / 2)) =
+      Real.sqrt (C * (Real.sqrt (Real.pi / (2 * D)) / 2)) := by
+  have he : Real.pi / (2 * (D * t)) = (Real.pi / (2 * D)) / t := by ring
+  have h : t ^ (1 / 4 : ℝ) = Real.sqrt (Real.sqrt t) := by
+    rw [Real.sqrt_eq_rpow, Real.sqrt_eq_rpow, ← Real.rpow_mul ht.le]
+    norm_num
+  rw [h, ← Real.sqrt_mul (Real.sqrt_nonneg _), he, Real.sqrt_div (by positivity)]
+  congr 1
+  field_simp [(Real.sqrt_pos.mpr ht).ne']
+
+
+/-- For nonzero Fourier budget and positive domain constant, the constructed
+restart length has the exact reciprocal squared-budget dependence. -/
+theorem fourierman_restart_time_eq {C ν Q : ℝ} (hC : 0 < C) (hν : 0 < ν) (hQ : 0 < Q) :
+    fouriermanRestartTime ν (fouriermanSliceSize C ν Q) =
+      ν ^ 3 / (128 * Real.pi ^ 3 * C ^ 2 * Q ^ 2) := by
+  let D := ν * (2 * Real.pi) ^ 2
+  have hD : 0 < D := by dsimp [D]; positivity
+  let A := C * (Real.sqrt (Real.pi / (2 * D)) / 2)
+  have hA : 0 < A := by dsimp [A]; positivity
+  have hM : 0 < fouriermanSliceSize C ν Q := mul_pos (Real.sqrt_pos.mpr hA) (Real.sqrt_pos.mpr hQ)
+  rw [fouriermanRestartTime, if_neg hM.ne']
+  change (Real.sqrt ν / (8 * Real.pi * (Real.sqrt A * Real.sqrt Q))) ^ 4 = _
+  have fourth {x : ℝ} (hx : 0 ≤ x) : Real.sqrt x ^ 4 = x ^ 2 := by
+    rw [show (4 : ℕ) = 2 * 2 by decide, pow_mul, Real.sq_sqrt hx]
+  simp only [div_pow, mul_pow, fourth hν.le, fourth hA.le, fourth hQ.le]
+  dsimp only [A]
+  rw [mul_pow, div_pow, Real.sq_sqrt (by positivity)]
+  dsimp [D]
+  field_simp [Real.pi_ne_zero, hν.ne', hC.ne', hQ.ne']
+  ring
+
+section Slices
+
+variable {G : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd₂ G] [MeasurableNeg G]
+    {d : ℕ}
+local notation "Vec" n => EuclideanSpace ℂ (Fin n)
+variable [MeasurableSpace (Vec d)] [BorelSpace (Vec d)]
+
+/-- A local Fourier restart consists of the actual free heat path and the
+unique solution of its projected quadratic equation inside the contraction ball. -/
+def FouriermanRestarts (μ : Measure G) [SFinite μ] [μ.IsAddRightInvariant]
+    (wave : G → Vec d) (hw : Measurable wave) (f : G → Vec d)
+    {ν : ℝ} (hν : 0 < ν) (M h : ℝ) (hh : 0 ≤ h) : Prop :=
+  ∃ A : FouriermanPath h (Lp (Vec d) 1 μ), ‖A‖ ≤ M ∧
+    (∀ t : Set.Ioc (0 : ℝ) h, (A t : G → Vec d) =ᵐ[μ] fun x =>
+      t.val ^ (1 / 4 : ℝ) • (Real.exp (-(ν * t.val * ‖wave x‖ ^ 2)) • f x)) ∧
+    ∃! u, ‖u‖ ≤ 2 * M ∧ u = A - fouriermanPathDuhamel μ wave hw hν hh u u
+
+private theorem restart_of_slice_bound (μ : Measure G) [SFinite μ] [μ.IsAddRightInvariant]
+    (wave : G → Vec d) (hw : Measurable wave) (f : G → Vec d) (hf : Measurable f)
+    (radius : G → ℝ) (hwave : ∀ x, ‖wave x‖ = 2 * Real.pi * radius x)
+    {ν C Q : ℝ} (hν : 0 < ν)
+    (hs : ∀ b : ℝ, 0 < b → Integrable (fun x => Real.exp (-b * radius x ^ 2) * ‖f x‖) μ ∧
+      (∫ x, Real.exp (-b * radius x ^ 2) * ‖f x‖ ∂μ) ≤
+        Real.sqrt (C * (Real.sqrt (Real.pi / (2 * b)) / 2)) * Real.sqrt Q) :
+    let M := fouriermanSliceSize C ν Q
+    FouriermanRestarts μ wave hw f hν M (fouriermanRestartTime ν M)
+      (fourierman_restart_time_pos hν (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).le := by
+  let M := fouriermanSliceSize C ν Q
+  have hM : 0 ≤ M := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  let D := ν * (2 * Real.pi) ^ 2
+  have hD : 0 < D := by dsimp [D]; positivity
+  have hfree (t : ℝ) (ht : 0 < t) := hs (D * t) (mul_pos hD ht)
+  obtain ⟨A, hA, ha⟩ := fourierman_linear_path_of_heat_bound (h := fouriermanRestartTime ν M)
+    μ f hf (fun x => ‖wave x‖) hw.norm hν hM (by
+      intro t ht
+      have he (x : G) : -(ν * t * ‖wave x‖ ^ 2) = -(D * t) * radius x ^ 2 := by rw [hwave]; dsimp [D]; ring
+      simp_rw [he]
+      refine ⟨(hfree t ht).1, (mul_le_mul_of_nonneg_left (hfree t ht).2 (Real.rpow_nonneg ht.le _)).trans_eq ?_⟩
+      rw [← mul_assoc, weighted_slice_factor C D t hD ht]
+      rfl)
+  exact ⟨A, hA, ha, fourierman_mild_path_existsUnique μ wave hw hν
+    (fourierman_restart_time_pos hν hM).le A hA (restart_time_small hν hM)⟩
+
+end Slices
+
+/-- Complex Fourier wavevector for phase exp(-2πi x·ξ). -/
+noncomputable def fouriermanWave {d : ℕ} (k : Fin d → ℝ) : EuclideanSpace ℂ (Fin d) :=
+  (2 * Real.pi : ℝ) • WithLp.toLp 2 (fun i => (k i : ℂ))
+
+theorem fourierman_wave_norm {d : ℕ} (k : Fin d → ℝ) :
+    ‖fouriermanWave k‖ = 2 * Real.pi * Real.sqrt (∑ i, k i ^ 2) := by
+  rw [fouriermanWave, norm_smul, Real.norm_of_nonneg (by positivity), EuclideanSpace.norm_eq]
+  simp [Complex.norm_real, Real.norm_eq_abs, sq_abs]
+
+private theorem continuous_fouriermanWave {d : ℕ} : Continuous (fouriermanWave (d := d)) :=
+  (continuous_const (y := (2 * Real.pi : ℝ))).smul ((PiLp.continuous_toLp 2 _).comp
+    (continuous_pi fun i => Complex.continuous_ofReal.comp (continuous_apply i)))
+
+/-- The measured local Fourier restart in every positive Euclidean dimension
+for a measurable vector amplitude of finite Fourierman slice budget. -/
+theorem fourierman_euclidean_restart {d : ℕ} [NeZero d] {ν : ℝ} (hν : 0 < ν)
+    (f : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℂ (Fin d)) (hf : Measurable f)
+    (hQ : Integrable (fun ξ => ‖ξ‖ ^ (d - 1) * ‖f ξ‖ ^ 2) volume) :
+    let wave := fun ξ : EuclideanSpace ℝ (Fin d) => fouriermanWave ξ.ofLp
+    let C := (d : ℝ) * volume.real (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)
+    let Q := ∫ ξ, ‖ξ‖ ^ (d - 1) * ‖f ξ‖ ^ 2
+    let M := fouriermanSliceSize C ν Q
+    FouriermanRestarts volume wave (continuous_fouriermanWave.comp (PiLp.continuous_ofLp 2 _)).measurable f hν M
+      (fouriermanRestartTime ν M) (fourierman_restart_time_pos hν (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).le := by
+  refine restart_of_slice_bound (volume : Measure (EuclideanSpace ℝ (Fin d)))
+    (fun ξ => fouriermanWave ξ.ofLp) (continuous_fouriermanWave.comp (PiLp.continuous_ofLp 2 _)).measurable
+    f hf (fun ξ => ‖ξ‖) ?_ hν ?_
+  · intro ξ
+    rw [fourierman_wave_norm, EuclideanSpace.norm_eq]
+    simp [Real.norm_eq_abs, sq_abs]
+  · intro b hb
+    simpa only [finrank_euclideanSpace_fin] using fourierman_euclidean_heat_fourierL1 volume hb f
+      (by simpa only [finrank_euclideanSpace_fin] using hQ)
+
+/-- The corresponding restart on the periodic lattice uses counting measure
+and the native mean-zero condition. -/
+theorem fourierman_periodic_restart {d : ℕ} {ν : ℝ} (hν : 0 < ν)
+    (f : (Fin d → ℤ) → EuclideanSpace ℂ (Fin d)) (hzero : f 0 = 0)
+    (hQ : Summable (fun k => fouriermanLatticeLength k ^ (d - 1) * ‖f k‖ ^ 2)) :
+    let wave := fun k : Fin d → ℤ => fouriermanWave (fun i => (k i : ℝ))
+    let Q := ∑' k, fouriermanLatticeLength k ^ (d - 1) * ‖f k‖ ^ 2
+    let M := fouriermanSliceSize (2 * d * (3 : ℝ) ^ (d - 1)) ν Q
+    FouriermanRestarts Measure.count wave (measurable_of_countable _) f hν M
+      (fouriermanRestartTime ν M) (fourierman_restart_time_pos hν (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).le := by
+  refine restart_of_slice_bound (Measure.count : Measure (Fin d → ℤ))
+    (fun k => fouriermanWave (fun i => (k i : ℝ))) (measurable_of_countable _)
+    f (measurable_of_countable _) fouriermanLatticeLength ?_ hν ?_
+  · intro k
+    exact fourierman_wave_norm _
+  · intro b hb
+    obtain ⟨hs, he⟩ := fourierman_periodic_heat_fourierL1 f hzero hb hQ
+    have hn (k : Fin d → ℤ) : 0 ≤ Real.exp (-b * fouriermanLatticeLength k ^ 2) * ‖f k‖ :=
+      mul_nonneg (Real.exp_pos _).le (norm_nonneg _)
+    have hi := integrable_count_iff.mpr (by simpa only [Real.norm_of_nonneg (hn _)] using hs :
+      Summable (fun k => ‖Real.exp (-b * fouriermanLatticeLength k ^ 2) * ‖f k‖‖))
+    refine ⟨hi, ?_⟩
+    rw [integral_countable hi]
+    simpa only [Measure.real_def, Measure.count_singleton, ENNReal.toReal_one, one_smul] using he
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.fourierman_periodic_restart
+#print axioms Mejor.Fourierman.fourierman_euclidean_restart
