@@ -3418,3 +3418,57 @@ theorem wholeSpaceThree_normalized_gaussian_eLpNorm_sixFifths (t : ℝ) (ht : 0 
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_normalized_gaussian_eLpNorm_sixFifths
+
+namespace Mejor.Fourierman
+
+/-- Two Hölder steps give the pointwise squared bound used in Young's
+L⁶ᐟ⁵ * L³ᐟ² to L² inequality. The first factor can then be integrated
+in the convolution output variable by Tonelli. -/
+theorem wholeSpaceThree_young_convolution_pointwise
+    {α : Type*} [MeasurableSpace α] (μ : Measure α)
+    (k f : α → ℝ≥0∞) (hk : AEMeasurable k μ) (hf : AEMeasurable f μ) :
+    (∫⁻ y, k y * f y ∂μ) ^ 2 ≤
+      (∫⁻ y, k y ^ (6 / 5 : ℝ) * f y ^ (3 / 2 : ℝ) ∂μ) *
+        ((∫⁻ y, k y ^ (6 / 5 : ℝ) ∂μ) ^ (2 / 3 : ℝ) *
+          (∫⁻ y, f y ^ (3 / 2 : ℝ) ∂μ) ^ (1 / 3 : ℝ)) := by
+  let A (y : α) := k y ^ (3 / 5 : ℝ) * f y ^ (3 / 4 : ℝ)
+  let B (y : α) := k y ^ (2 / 5 : ℝ) * f y ^ (1 / 4 : ℝ)
+  have hc : (2 : ℝ).HolderConjugate 2 := Real.holderConjugate_iff.mpr (by norm_num)
+  have hq : (3 / 2 : ℝ).HolderConjugate 3 := Real.holderConjugate_iff.mpr (by norm_num)
+  have hA : AEMeasurable A μ := (hk.pow_const _).mul (hf.pow_const _)
+  have hB : AEMeasurable B μ := (hk.pow_const _).mul (hf.pow_const _)
+  have hAB : A * B = fun y => k y * f y := by
+    funext y
+    change (k y ^ (3 / 5 : ℝ) * f y ^ (3 / 4 : ℝ)) *
+      (k y ^ (2 / 5 : ℝ) * f y ^ (1 / 4 : ℝ)) = _
+    rw [mul_mul_mul_comm, ← ENNReal.rpow_add_of_nonneg _ _ (by norm_num) (by norm_num),
+      ← ENNReal.rpow_add_of_nonneg _ _ (by norm_num) (by norm_num)]
+    norm_num
+  have ha (y : α) : A y ^ (2 : ℝ) = k y ^ (6 / 5 : ℝ) * f y ^ (3 / 2 : ℝ) := by
+    dsimp [A]
+    rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num), ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
+    norm_num
+  have hb (y : α) : B y ^ (2 : ℝ) = k y ^ (4 / 5 : ℝ) * f y ^ (1 / 2 : ℝ) := by
+    dsimp [B]
+    rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num), ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
+    norm_num
+  have hfirst := ENNReal.lintegral_mul_le_Lp_mul_Lq μ hc hA hB
+  rw [hAB] at hfirst
+  simp_rw [ha, hb] at hfirst
+  have hsecond := ENNReal.lintegral_mul_le_Lp_mul_Lq μ hq
+    (hk.pow_const (4 / 5 : ℝ)) (hf.pow_const (1 / 2 : ℝ))
+  simp only [Pi.mul_apply, ← ENNReal.rpow_mul] at hsecond
+  have hsecond' :
+      (∫⁻ y, k y ^ (4 / 5 : ℝ) * f y ^ (1 / 2 : ℝ) ∂μ) ≤
+        (∫⁻ y, k y ^ (6 / 5 : ℝ) ∂μ) ^ (2 / 3 : ℝ) *
+          (∫⁻ y, f y ^ (3 / 2 : ℝ) ∂μ) ^ (1 / 3 : ℝ) := by
+    norm_num at hsecond ⊢
+    exact hsecond
+  have hsq := ENNReal.rpow_le_rpow hfirst (by norm_num : (0 : ℝ) ≤ 2)
+  rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num), ← ENNReal.rpow_mul, ← ENNReal.rpow_mul] at hsq
+  norm_num at hsq
+  exact hsq.trans (mul_le_mul_of_nonneg_left hsecond' bot_le)
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_young_convolution_pointwise
