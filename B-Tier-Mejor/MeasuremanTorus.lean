@@ -1,4 +1,5 @@
 import MeasuremanContinuation
+import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import SingularClosure.PhysicalNSEIdentity
@@ -227,7 +228,7 @@ theorem torusFrequencyNorm_sq (k : Frequency) :
 
 /-- The native pointwise coefficient equation gives the integrated
 inverse-norm energy estimate on T³. -/
-theorem torus_inverseNorm_energy {ν start finish : ℝ} (htime : start ≤ finish)
+private theorem torus_inverseNorm_energy_of_measurable {ν start finish : ℝ} (htime : start ≤ finish)
     (hν : 0 ≤ ν) {c : ℝ → TorusSobolev 0} (hc : ContinuousOn c (Icc start finish))
     (hu : Measurable (fun p : ℝ × Frequency => torusVelocityCoeff (c p.1) p.2))
     (hf : Measurable (fun p : ℝ × Frequency => torusTransportForcing (c p.1) p.2))
@@ -282,6 +283,62 @@ theorem torus_inverseNorm_energy {ν start finish : ℝ} (htime : start ≤ fini
     rw [← hsum]
     rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
     exact hbound.trans_eq (congrArg ENNReal.ofReal (by ring))
+
+/-- A continuous native T³ path on the interval needs no global
+measurability hypotheses. Extend it constantly at the endpoints and
+use countability of the lattice for joint measurability. -/
+theorem torus_inverseNorm_energy {ν start finish : ℝ} (htime : start ≤ finish)
+    (hν : 0 ≤ ν) {c : ℝ → TorusSobolev 0} (hc : ContinuousOn c (Icc start finish))
+    (hode : ∀ t ∈ Ioo start finish, ∀ k i,
+      HasDerivAt (fun τ => (c τ).val k i) (fullFourierRhs ν (c t) k i) t) :
+    (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c finish) k‖ / ENNReal.ofReal (torusFrequencyNorm k)
+      ∂Measure.count) +
+      ENNReal.ofReal (ν * (2 * Real.pi) ^ 2) * (∫⁻ t in Ioc start finish,
+        ∫⁻ k, ENNReal.ofReal (torusFrequencyNorm k) * ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖
+          ∂Measure.count) ≤
+    (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c start) k‖ / ENNReal.ofReal (torusFrequencyNorm k)
+      ∂Measure.count) +
+      ENNReal.ofReal (18 * Real.pi) * (∫⁻ t in Ioc start finish,
+        (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖ ∂Measure.count) ^ 2) := by
+  let extended := IccExtend htime ((Icc start finish).domRestrict c)
+  have hext : Continuous extended :=
+    continuous_IccExtend_iff.mpr (continuousOn_iff_continuous_domRestrict.mp hc)
+  have heq : EqOn extended c (Icc start finish) :=
+    fun _ ht => IccExtend_of_mem htime _ ht
+  have hv : Measurable (fun p : ℝ × Frequency => torusVelocityCoeff (extended p.1) p.2) := by
+    apply measurable_from_prod_countable_left
+    intro k
+    apply ((PiLp.continuous_toLp 2 (fun _ : Fin 3 => ℂ)).comp ?_).measurable
+    exact continuous_pi fun i => (torusSobolevH0Coeff_continuous k i).comp hext
+  have hf : Measurable (fun p : ℝ × Frequency => torusTransportForcing (extended p.1) p.2) := by
+    apply measurable_from_prod_countable_left
+    intro k
+    apply ((PiLp.continuous_toLp 2 (fun _ : Fin 3 => ℂ)).comp ?_).neg.measurable
+    exact continuous_pi fun i => (continuous_torus_projectedTransport k i).comp hext
+  have hode' (t : ℝ) (ht : t ∈ Ioo start finish) (k : Frequency) (i : Fin 3) :
+      HasDerivAt (fun τ => (extended τ).val k i) (fullFourierRhs ν (extended t) k i) t := by
+    rw [heq (Ioo_subset_Icc_self ht)]
+    apply (hode t ht k i).congr_of_eventuallyEq
+    filter_upwards [isOpen_Ioo.mem_nhds ht] with τ hτ
+    rw [heq (Ioo_subset_Icc_self hτ)]
+  have h := torus_inverseNorm_energy_of_measurable htime hν hext.continuousOn hv hf hode'
+  have hD : (∫⁻ t in Ioc start finish,
+        ∫⁻ k, ENNReal.ofReal (torusFrequencyNorm k) *
+          ENNReal.ofReal ‖torusVelocityCoeff (extended t) k‖ ∂Measure.count) =
+      (∫⁻ t in Ioc start finish,
+        ∫⁻ k, ENNReal.ofReal (torusFrequencyNorm k) *
+          ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖ ∂Measure.count) := by
+    apply setLIntegral_congr_fun measurableSet_Ioc
+    intro t ht
+    simp only [heq (Ioc_subset_Icc_self ht)]
+  have hB : (∫⁻ t in Ioc start finish,
+        (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (extended t) k‖ ∂Measure.count) ^ 2) =
+      (∫⁻ t in Ioc start finish,
+        (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖ ∂Measure.count) ^ 2) := by
+    apply setLIntegral_congr_fun measurableSet_Ioc
+    intro t ht
+    simp only [heq (Ioc_subset_Icc_self ht)]
+  simpa only [heq ⟨htime, le_rfl⟩, heq ⟨le_rfl, htime⟩, hD, hB] using h
 
 end Measureman
 

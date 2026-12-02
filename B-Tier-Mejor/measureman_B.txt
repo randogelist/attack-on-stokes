@@ -584,8 +584,8 @@ coefficients gives summability of every convolution fiber.
 
 The native T³ energy theorem uses counting measure, the native
 coefficient derivative, and the checked projected forcing estimate
-to obtain the integrated inverse-norm inequality. It assumes the
-coefficient path and forcing are jointly measurable.
+to obtain the integrated inverse-norm inequality. The interval theorem
+derives joint measurability by continuous endpoint extension and lattice countability.
 
 Repository sources
 
