@@ -4147,8 +4147,29 @@ theorem eqOn_global_mild_paths {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     (fun s h => (ContinuousMap.norm_coe_le_norm V ⟨s,h⟩).trans (le_max_right ..))
     (restart u hu hue) (restart v hv hve) ⟨hT, le_rfl⟩
 
+open scoped BoundedContinuousFunction in
+/-- Removing a square-integrable frequency weight and inverting Fourier
+gives a path continuous in the uniform norm and jointly in time and space. -/
+theorem continuous_inverse_weighted_path {T V E : Type*}
+    [TopologicalSpace T] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℂ E] {b : V → ℝ} (hb : MemLp b 2 volume)
+    {z : T → Lp E 2 (volume : Measure V)} (hz : Continuous z) :
+    (∃ u : T → V →ᵇ E, Continuous u ∧ ∀ t x,
+      u t x = 𝓕⁻ (fun y => b y • z t y) x) ∧
+    Continuous (fun p : T × V => 𝓕⁻ (fun y => b y • z p.1 y) p.2) := by
+  obtain ⟨B, hc, hrep⟩ := exists_lipschitz_L2_to_L1_multiplier (E := E) hb
+  let u (t : T) := Real.Lp.fourierTransformInvCLM V E (B (z t))
+  have hu : Continuous u := (Real.Lp.fourierTransformInvCLM V E).continuous.comp
+    (hc.continuous.comp hz)
+  have heq (t : T) (x : V) : u t x = 𝓕⁻ (fun y => b y • z t y) x := by
+    simpa only [u, Real.Lp.fourierTransformInvCLM_apply, Real.Lp.fourierTransformInv_apply] using
+      Real.fourierInv_congr_ae (hrep (z t)) x
+  refine ⟨⟨u, hu, heq⟩, ?_⟩
+  exact ((hu.comp continuous_fst).eval continuous_snd).congr (fun p => heq p.1 p.2)
+
 /-- One global physical inverse Fourier path has all spatial derivatives at every nonnegative time. -/
-theorem exists_spatially_smooth_global_mild_solution {V E : Type*}
+theorem exists_continuous_spatially_smooth_global_mild_solution {V E : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
     [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E]
@@ -4169,12 +4190,14 @@ theorem exists_spatially_smooth_global_mild_solution {V E : Type*}
           (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
       ∃ z : ℝ → H, Continuous z ∧ z 0 = initial ∧
         𝓕⁻ (unweight (z 0)) = (g : V → E) ∧
+        Continuous (fun p : ℝ × V => 𝓕⁻ (unweight (z p.1)) p.2) ∧
         (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (𝓕⁻ (unweight (z t)))) ∧
         ∀ t ≥ 0, z t = heatL2 (a*t) initial + ∫ s in 0..t, K (t-s) (z s) (z s) := by
   intro H w unweight a σ A₀ hd hsmall
   obtain ⟨i, K, C, hi, hC, hc, hKn, hKr, z, hz, hz₀, htrace, _, he⟩ :=
     global_schwartz_mild_with_trace hfreq hnorm hm hν g 0 hd hsmall
-  refine ⟨i, K, C, hC, hc, hKn, hKr, z, hz, hz₀, htrace, ?_, he⟩
+  have hb : MemLp (fun x : V => (w x)⁻¹) 2 volume := memLp_polynomialWeight_inv (by omega)
+  refine ⟨i, K, C, hC, hc, hKn, hKr, z, hz, hz₀, htrace, (continuous_inverse_weighted_path hb hz).2, ?_, he⟩
   have ha : 0 < a := by dsimp [a]; positivity
   let S (d : ℝ) : H →L[ℝ] H := heatL2CLM (a*d)
   have hS (d : ℝ) (hd : 0 ≤ d) (b : ℝ) (hb : 0 ≤ b) (y : H) :
@@ -4217,6 +4240,35 @@ theorem exists_spatially_smooth_global_mild_solution {V E : Type*}
   change ContDiff ℝ n (𝓕⁻ (fun x => (((1 + ‖x‖) ^ (m+1) : ℝ))⁻¹ • (L (v t)) x))
   rw [hphys]
   exact (hreg t).of_le (by exact_mod_cast Nat.le_succ n)
+
+/-- One global physical inverse Fourier path has all spatial derivatives at every nonnegative time. -/
+theorem exists_spatially_smooth_global_mild_solution {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν) (g : 𝓢(V, E)) :
+    let H := Lp E 2 (volume : Measure V)
+    let w (x : V) := (1 + ‖x‖) ^ (m + 1)
+    let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+    let a := ν * (2 * Real.pi) ^ 2
+    let σ : ℂ := -(2 * Real.pi) * Complex.I
+    let A₀ := ∫⁻ x, ‖(𝓕 g) x‖ₑ / ‖x‖ₑ
+    1 < Module.finrank ℝ V → ‖σ‖ * A₀.toReal < a →
+    ∃ (initial : H) (K : ℝ → H →L[ℝ] H →L[ℝ] H) (C : ℝ), 0 ≤ C ∧ ContinuousOn K (Set.Ioi 0) ∧
+      (∀ s > 0, ∀ Y Z : H, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹) ∧
+      (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+        σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
+      ∃ z : ℝ → H, Continuous z ∧ z 0 = initial ∧
+        𝓕⁻ (unweight (z 0)) = (g : V → E) ∧
+        (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (𝓕⁻ (unweight (z t)))) ∧
+        ∀ t ≥ 0, z t = heatL2 (a*t) initial + ∫ s in 0..t, K (t-s) (z s) (z s) := by
+  intro H w unweight a σ A₀ hd hsmall
+  obtain ⟨i, K, C, hC, hc, hn, hr, z, hz, hz₀, htrace, _, hreg, he⟩ :=
+    exists_continuous_spatially_smooth_global_mild_solution hfreq hnorm hm hν g hd hsmall
+  exact ⟨i, K, C, hC, hc, hn, hr, z, hz, hz₀, htrace, hreg, he⟩
 
 end Measureman
 
@@ -4326,3 +4378,5 @@ end Measureman
 #print axioms Measureman.map_global_mild_path
 #print axioms Measureman.eqOn_global_mild_paths
 #print axioms Measureman.exists_spatially_smooth_global_mild_solution
+#print axioms Measureman.continuous_inverse_weighted_path
+#print axioms Measureman.exists_continuous_spatially_smooth_global_mild_solution
