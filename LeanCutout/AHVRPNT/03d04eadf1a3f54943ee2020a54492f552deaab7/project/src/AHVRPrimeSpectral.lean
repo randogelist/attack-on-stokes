@@ -21,23 +21,16 @@ private lemma kernel_nonneg {a : ℝ} (ha : 0 < a) (t c : ℝ) :
 private lemma rescale_kernel_integral (f : ℝ → ℝ) (c : ℝ) {a : ℝ} (ha : 0 < a) :
     (∫ t, f t * kernel a t c) =
       ∫ u : ℝ, f (a*u+c) * (1+u^2)⁻¹ := by
-  let G (t : ℝ) := f t * kernel a t c
-  have h := Measure.integral_comp_mul_left (fun y : ℝ => G (y+c)) a
-  change (∫ u : ℝ, G (a*u+c)) = |a⁻¹| • ∫ y : ℝ, G (y+c) at h
-  rw [integral_add_right_eq_self G c, abs_of_pos (inv_pos.mpr ha), smul_eq_mul] at h
-  calc
-    (∫ t, f t * kernel a t c) = a * (∫ u : ℝ, G (a*u+c)) := by
-      rw [h, ← mul_assoc, mul_inv_cancel₀ ha.ne', one_mul]
-    _ = _ := by
-      rw [← integral_const_mul]
-      apply integral_congr_ae
-      filter_upwards with u
-      dsimp [G, kernel]
-      rw [add_sub_cancel_right]
-      have hu : (1 : ℝ)+u^2 ≠ 0 := by positivity
-      have had : (a*u)^2+a^2 ≠ 0 := by positivity
-      field_simp [hu, had]
-      <;> ring
+  let G := fun t => f t * kernel a t c
+  have he (u : ℝ) : f (a*u+c) * (1+u^2)⁻¹ = a * G (a*u+c) := by
+    dsimp [G, kernel]
+    rw [add_sub_cancel_right]
+    field_simp [show (1 : ℝ)+u^2 ≠ 0 by positivity, show (a*u)^2+a^2 ≠ 0 by positivity]
+    <;> ring
+  simp_rw [he, integral_const_mul]
+  change ∫ t, G t = a * ∫ u, (fun y => G (y+c)) (a*u)
+  rw [Measure.integral_comp_mul_left (fun y : ℝ => G (y+c)) a, integral_add_right_eq_self, abs_of_pos (inv_pos.mpr ha),
+    smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ ha.ne', one_mul]
 
 private lemma kernel_mass (c : ℝ) {a : ℝ} (ha : 0 < a) :
     (∫ t, kernel a t c) = Real.pi := by
@@ -117,9 +110,7 @@ private lemma weighted_kernel_bound (f : ℝ → ℝ) (hf : Continuous f)
         mul_le_mul_of_nonneg_left ht (mul_nonneg (norm_nonneg _) hk0)
       _ = 2*((1+t^2)*‖f t‖)*kernel a t c + (2*‖f t‖)*(kernel a t c*(t-c)^2) := by ring
       _ ≤ 2*M*kernel a t c + (2*‖f t‖)*1 :=
-        add_le_add (mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left hgM (by norm_num : (0 : ℝ) ≤ 2)) hk0)
-          (mul_le_mul_of_nonneg_left hb (by positivity))
+        by gcongr
       _ = _ := by ring
   apply (le_div_iff₀ (by positivity : 0 < 1+c^2)).2
   have h := integral_mono (hfk.mul_const (1+c^2))
@@ -136,14 +127,9 @@ theorem poisson_spectrum_weak_limit {ι : Type*} (γ : ι → ℝ)
     Tendsto (fun n => Real.pi⁻¹ * ∫ t, f t * ∑' i, w n / ((t-γ i)^2+(w n)^2))
       atTop (𝓝 (∑' i, f (γ i))) := by
   classical
-  have hsup : Function.support (fun i => (1 : ℝ)/(1+(γ i)^2)) = Set.univ := by
-    apply Set.eq_univ_of_forall
-    intro i
+  let : Countable ι := Set.countable_univ_iff.mp (hγ.countable_support.mono (fun i _ => by
     change (1 : ℝ)/(1+(γ i)^2) ≠ 0
-    positivity
-  have hsuppCount := hγ.countable_support
-  rw [hsup] at hsuppCount
-  letI : Countable ι := Set.countable_univ_iff.mp hsuppCount
+    positivity))
   obtain ⟨D,hD⟩ := weighted_kernel_bound f hf hc
   let B (i : ι) := D/(1+(γ i)^2)
   have hB : Summable B := by simpa [B, div_eq_mul_inv] using hγ.mul_left D
@@ -167,9 +153,6 @@ theorem poisson_spectrum_weak_limit {ι : Type*} (γ : ι → ℝ)
     simpa only [tsum_mul_left] using he
   have h := (hT.congr' hi).const_mul Real.pi⁻¹
   rw [tsum_mul_right (a := Real.pi) (f := fun i => f (γ i))] at h
-  have hnormalize : Real.pi⁻¹ * ((∑' i, f (γ i)) * Real.pi) = ∑' i, f (γ i) := by
-    rw [mul_comm (∑' i, f (γ i)) Real.pi, ← mul_assoc, inv_mul_cancel₀ Real.pi_ne_zero, one_mul]
-  rw [hnormalize] at h
-  exact h
+  simpa only [kernel, mul_left_comm Real.pi⁻¹, inv_mul_cancel₀ Real.pi_ne_zero, mul_one] using h
 
 end AHVR.PrimeReconstruction

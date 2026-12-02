@@ -1,7 +1,7 @@
 import AHVRCharacterCompletion
 import AHVRChart
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.Analytic.Order
+import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic
 import Mathlib.Topology.ContinuousMap.CompactlySupported
 
 /-! The statistic on the zero side uses zeros of the specified entire
@@ -108,33 +108,15 @@ private theorem scaled_logDeriv_tendsto
     (F : ℂ → ℂ) (z : ℂ) (hF : AnalyticAt ℂ F z) (hfinite : analyticOrderAt F z ≠ ⊤) :
     Tendsto (fun w : ℂ => (w - z) * logDeriv F w) (𝓝[≠] z)
       (𝓝 (analyticOrderNatAt F z : ℂ)) := by
-  let m := analyticOrderNatAt F z
-  obtain ⟨g, hg, hg0, heq⟩ := hF.analyticOrderAt_ne_top.mp hfinite
-  have hfac : F =ᶠ[𝓝 z] fun w : ℂ => (w - z) ^ m * g w := by
-    simpa only [smul_eq_mul, m] using heq
-  have hgcont : ContinuousAt (logDeriv g) z := hg.deriv.continuousAt.div hg.continuousAt hg0
-  have hcont : ContinuousAt
-      (fun w : ℂ => (m : ℂ) + (w - z) * logDeriv g w) z :=
-    continuousAt_const.add ((continuousAt_id.sub continuousAt_const).mul hgcont)
-  have hlim : Tendsto (fun w : ℂ => (m : ℂ) + (w - z) * logDeriv g w)
-      (𝓝[≠] z) (𝓝 (m : ℂ)) := by
-    simpa only [sub_self, zero_mul, add_zero] using hcont.tendsto.mono_left
-      (nhdsWithin_le_nhds : 𝓝[≠] z ≤ 𝓝 z)
-  apply hlim.congr'
-  filter_upwards [(logDeriv_congr_nhds hfac).filter_mono nhdsWithin_le_nhds,
-      hg.eventually_analyticAt.filter_mono nhdsWithin_le_nhds,
-      (hg.continuousAt.eventually_ne hg0).filter_mono nhdsWithin_le_nhds,
-      eventually_mem_nhdsWithin (a := z) (s := {z}ᶜ)] with w hw hgw hgwn hne
-  have hwz : w - z ≠ 0 := sub_ne_zero.mpr (show w ≠ z from hne)
-  have hbase : HasDerivAt (fun u : ℂ => u - z) 1 w := (hasDerivAt_id w).sub_const z
-  have hpow : DifferentiableAt ℂ (fun u : ℂ => (u - z) ^ m) w :=
-    hbase.differentiableAt.pow m
-  have hlogbase : logDeriv (fun u : ℂ => u - z) w = 1 / (w - z) := by
-    rw [logDeriv_apply, hbase.deriv]
-  rw [hw, logDeriv_mul (f := fun u : ℂ => (u - z) ^ m) (g := g) w
-    (pow_ne_zero m hwz) hgwn hpow hgw.differentiableAt,
-    logDeriv_fun_pow hbase.differentiableAt m, hlogbase]
-  field_simp [hwz] <;> ring
+  obtain ⟨g, hg, hlocal⟩ := GlobalTheory.logDeriv_eq_order_div_add_analytic F z hF
+    (fun h => hfinite (analyticOrderAt_eq_top.mpr h))
+  have hcont : ContinuousAt (fun w : ℂ => (analyticOrderNatAt F z : ℂ) + (w - z) * g w) z :=
+    continuousAt_const.add ((continuousAt_id.sub continuousAt_const).mul hg.continuousAt)
+  apply (show Tendsto _ (𝓝[≠] z) (𝓝 (analyticOrderNatAt F z : ℂ)) from by
+    simpa using hcont.tendsto.mono_left (nhdsWithin_le_nhds : 𝓝[≠] z ≤ 𝓝 z)).congr'
+  filter_upwards [hlocal, self_mem_nhdsWithin] with w hw hne
+  rw [logDeriv_apply, hw.2]
+  field_simp [sub_ne_zero.mpr (show w ≠ z from hne)] <;> ring
 
 theorem chart_eq_criticalPoint_add (a t : ℝ) :
     chart a t = criticalPoint t + (a : ℂ) := by

@@ -21,24 +21,6 @@ theorem norm_sub_le {ρ : ℂ} {t : ℝ} (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (h2 :
   have : |ρ.re - 2| ≤ 2 := by rw [abs_le]; constructor <;> linarith
   linarith
 
-open Complex DirichletCharacter ArithmeticFunction MeasureTheory Filter Topology in
-private lemma norm_sub_two_add_le_of_mem_strip {ρ : ℂ} {t : ℝ} (h0 : 0 < ρ.re) (h1 : ρ.re < 1)
-    (ht : |ρ.im - t| ≤ 1) : ‖ρ - (2 + (t : ℂ) * I)‖ ≤ 7 / 2 := by
-  refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
-  have hre : (ρ - (2 + (t : ℂ) * I)).re = ρ.re - 2 := by simp
-  have him : (ρ - (2 + (t : ℂ) * I)).im = ρ.im - t := by simp
-  rw [hre, him, abs_of_neg (by linarith)]
-  linarith
-
-open Complex DirichletCharacter ArithmeticFunction MeasureTheory Filter Topology in
-private lemma finsum_mem_le_of_subset_of_nonneg {S D : Set ℂ} (f : ℂ → ℝ)
-    (hf : ∀ x, 0 ≤ f x) (hD : D.Finite) (hSD : S ⊆ D) :
-    ∑ᶠ x ∈ S, f x ≤ ∑ᶠ x ∈ D, f x := by
-  rw [finsum_mem_eq_finite_toFinset_sum f (hD.subset hSD), finsum_mem_eq_finite_toFinset_sum f hD]
-  exact Finset.sum_le_sum_of_subset_of_nonneg (by simpa using hSD) (fun x _ _ => hf x)
-
-open Complex DirichletCharacter ArithmeticFunction MeasureTheory Filter Topology in
-
 theorem _root_.GlobalTheory.ZeroWindow.count_zeros_window : ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZero N]
     (χ : DirichletCharacter ℂ N), χ.IsPrimitive → ∀ t : ℝ,
     {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0}.Finite ∧
@@ -70,7 +52,7 @@ theorem _root_.GlobalTheory.ZeroWindow.count_zeros_window : ∃ C : ℝ, 0 < C �
     have hsub : {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0} ⊆
         {w : ℂ | ‖w - (2 + (t : ℂ) * I)‖ ≤ 7 / 2 ∧ w ≠ 1 ∧ riemannZeta w = 0} := by
       rintro ρ ⟨h0, h1, h2, h3⟩
-      refine ⟨norm_sub_two_add_le_of_mem_strip h0 h1 h2, ?_, by rwa [hLz] at h3⟩
+      refine ⟨norm_sub_le h0 h1 h2, ?_, by rwa [hLz] at h3⟩
       rintro rfl
       simp at h1
     refine ⟨hfin.subset hsub, ?_⟩
@@ -79,8 +61,7 @@ theorem _root_.GlobalTheory.ZeroWindow.count_zeros_window : ∃ C : ℝ, 0 < C �
         ≤ ∑ᶠ ρ ∈ {w : ℂ | ‖w - (2 + (t : ℂ) * I)‖ ≤ 7 / 2 ∧ w ≠ 1 ∧ riemannZeta w = 0},
           ((analyticOrderNatAt riemannZeta ρ : ℕ) : ℝ) := by
           rw [hLz]
-          exact finsum_mem_le_of_subset_of_nonneg _ (fun _ => Nat.cast_nonneg _) hfin
-            (by rw [hLz] at hsub; exact hsub)
+          exact finsum_mem_le_of_subset hfin (by rwa [hLz] at hsub) _ (fun _ => Nat.cast_nonneg _)
       _ ≤ C2 * Real.log (|t| + 2) := hsum
       _ ≤ max C1 C2 * Real.log (((1 : ℕ) : ℝ) * (|t| + 2)) := by
           rw [Nat.cast_one, one_mul]
@@ -92,13 +73,13 @@ theorem _root_.GlobalTheory.ZeroWindow.count_zeros_window : ∃ C : ℝ, 0 < C �
     have hsub : {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0} ⊆
         {w : ℂ | ‖w - (2 + (t : ℂ) * I)‖ ≤ 7 / 2 ∧ LFunction χ w = 0} := by
       rintro ρ ⟨h0, h1, h2, h3⟩
-      exact ⟨norm_sub_two_add_le_of_mem_strip h0 h1 h2, h3⟩
+      exact ⟨norm_sub_le h0 h1 h2, h3⟩
     refine ⟨hfin.subset hsub, ?_⟩
     calc ∑ᶠ ρ ∈ {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0},
           ((analyticOrderNatAt (LFunction χ) ρ : ℕ) : ℝ)
         ≤ ∑ᶠ ρ ∈ {w : ℂ | ‖w - (2 + (t : ℂ) * I)‖ ≤ 7 / 2 ∧ LFunction χ w = 0},
           ((analyticOrderNatAt (LFunction χ) ρ : ℕ) : ℝ) :=
-          finsum_mem_le_of_subset_of_nonneg _ (fun _ => Nat.cast_nonneg _) hfin hsub
+          finsum_mem_le_of_subset hfin hsub _ (fun _ => Nat.cast_nonneg _)
       _ ≤ C1 * Real.log (N * (|t| + 2)) := hsum
       _ ≤ max C1 C2 * Real.log (N * (|t| + 2)) :=
           mul_le_mul_of_nonneg_right (le_max_left _ _)

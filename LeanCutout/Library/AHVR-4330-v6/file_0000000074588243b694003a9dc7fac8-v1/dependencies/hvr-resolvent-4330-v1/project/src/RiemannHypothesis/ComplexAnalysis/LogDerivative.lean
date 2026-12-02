@@ -14,6 +14,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Tactic.Linarith
@@ -183,13 +184,7 @@ lemma intervalIntegrable_ofReal
       MeasureTheory.volume a b :=
   ⟨hf.1.ofReal, hf.2.ofReal⟩
 
-/-- 🌟🌟🌟 **PROVED — complex improper convergence from a real
-norm-majorant.** Mirrors §CCV's real-side comparison theorem. Proof:
-Cauchy criterion via `Metric.cauchy_iff`, with the key step
-`‖∫_{Y1}^{Y2} f‖ ≤ ∫_{Y1}^{Y2} ‖f u‖ du ≤ ∫_{Y1}^{Y2} M u du`
-(combining `MeasureTheory.norm_integral_le_integral_norm` and
-`intervalIntegral.integral_mono_on`) plus the M-tail smallness from
-the M-partial Cauchy structure. -/
+/-- A convergent real majorant on a tail gives convergence of the complex improper integral. -/
 theorem improperComplexIntegralConverges_of_normMajorant
     {f : ℝ → ℂ} {M : ℝ → ℝ} {T LM : ℝ}
     (hf_int : ∀ X, T ≤ X → IntervalIntegrable f MeasureTheory.volume T X)
@@ -198,101 +193,28 @@ theorem improperComplexIntegralConverges_of_normMajorant
                     Filter.atTop (𝓝 LM))
     (hbound : ∀ᶠ u in Filter.atTop, ‖f u‖ ≤ M u) :
     ∃ L : ℂ, Filter.Tendsto (fun X => ∫ u in T..X, f u) Filter.atTop (𝓝 L) := by
-  have h_cauchy :
-      Cauchy (Filter.map (fun X => ∫ u in T..X, f u) Filter.atTop) := by
-    rw [Metric.cauchy_iff]
-    refine ⟨Filter.map_neBot, ?_⟩
-    intro ε hε
-    have hε2 : 0 < ε / 2 := by linarith
-    have h_M_close : ∀ᶠ A in Filter.atTop,
-        |(∫ u in T..A, M u) - LM| < ε / 2 := by
-      have h := (Metric.tendsto_nhds.mp hM_tendsto) (ε / 2) hε2
-      filter_upwards [h] with A hdist
-      rwa [Real.dist_eq] at hdist
-    obtain ⟨N_M, hN_M⟩ := Filter.eventually_atTop.mp h_M_close
-    obtain ⟨N0, hN0⟩ := Filter.eventually_atTop.mp hbound
-    let N : ℝ := max T (max N0 N_M)
-    refine ⟨(fun X => ∫ u in T..X, f u) '' {X | N ≤ X}, ?_, ?_⟩
-    · exact Filter.image_mem_map (Filter.eventually_ge_atTop N)
-    suffices key :
-        ∀ Y1 Y2 : ℝ, N ≤ Y1 → N ≤ Y2 → Y1 ≤ Y2 →
-          ‖(∫ u in T..Y2, f u) - (∫ u in T..Y1, f u)‖ < ε by
-      rintro _ ⟨X1, hX1, rfl⟩ _ ⟨X2, hX2, rfl⟩
-      rw [dist_eq_norm]
-      rcases le_total X1 X2 with hX12 | hX21
-      · rw [norm_sub_rev]; exact key X1 X2 hX1 hX2 hX12
-      · exact key X2 X1 hX2 hX1 hX21
-    intro Y1 Y2 hY1 hY2 hY12
-    have hT_Y1 : T ≤ Y1 := le_trans (le_max_left T _) hY1
-    have hT_Y2 : T ≤ Y2 := le_trans (le_max_left T _) hY2
-    have hN0_Y1 : N0 ≤ Y1 :=
-      le_trans (le_trans (le_max_left N0 N_M) (le_max_right T _)) hY1
-    have hN_M_Y1 : N_M ≤ Y1 :=
-      le_trans (le_trans (le_max_right N0 N_M) (le_max_right T _)) hY1
-    have hN_M_Y2 : N_M ≤ Y2 :=
-      le_trans (le_trans (le_max_right N0 N_M) (le_max_right T _)) hY2
-    have hf_int_TY2 := hf_int Y2 hT_Y2
-    have hf_int_TY1 : IntervalIntegrable f MeasureTheory.volume T Y1 :=
-      hf_int_TY2.mono_set (by
-        rw [Set.uIcc_of_le hT_Y1, Set.uIcc_of_le hT_Y2]
-        exact Set.Icc_subset_Icc_right hY12)
-    have hf_int_Y1Y2 : IntervalIntegrable f MeasureTheory.volume Y1 Y2 :=
-      hf_int_TY2.mono_set (by
-        rw [Set.uIcc_of_le hY12, Set.uIcc_of_le hT_Y2]
-        exact Set.Icc_subset_Icc_left hT_Y1)
-    have hM_int_TY2 := hM_int Y2 hT_Y2
-    have hM_int_TY1 : IntervalIntegrable M MeasureTheory.volume T Y1 :=
-      hM_int_TY2.mono_set (by
-        rw [Set.uIcc_of_le hT_Y1, Set.uIcc_of_le hT_Y2]
-        exact Set.Icc_subset_Icc_right hY12)
-    have hM_int_Y1Y2 : IntervalIntegrable M MeasureTheory.volume Y1 Y2 :=
-      hM_int_TY2.mono_set (by
-        rw [Set.uIcc_of_le hY12, Set.uIcc_of_le hT_Y2]
-        exact Set.Icc_subset_Icc_left hT_Y1)
-    have h_split_f : (∫ u in T..Y2, f u) =
-        (∫ u in T..Y1, f u) + ∫ u in Y1..Y2, f u :=
-      (intervalIntegral.integral_add_adjacent_intervals
-        hf_int_TY1 hf_int_Y1Y2).symm
-    have h_tail_f :
-        (∫ u in T..Y2, f u) - (∫ u in T..Y1, f u) = ∫ u in Y1..Y2, f u := by
-      rw [h_split_f]; ring
-    rw [h_tail_f]
-    have hbound_Y1Y2 : ∀ u ∈ Set.Icc Y1 Y2, ‖f u‖ ≤ M u := by
-      intro u hu
-      exact hN0 u (le_trans hN0_Y1 hu.1)
-    have h_norm_int : ‖∫ u in Y1..Y2, f u‖ ≤ ∫ u in Y1..Y2, ‖f u‖ := by
-      rw [intervalIntegral.integral_of_le hY12,
-          intervalIntegral.integral_of_le hY12]
-      exact MeasureTheory.norm_integral_le_integral_norm _
-    have h_mono : ∫ u in Y1..Y2, ‖f u‖ ≤ ∫ u in Y1..Y2, M u :=
-      intervalIntegral.integral_mono_on hY12 hf_int_Y1Y2.norm hM_int_Y1Y2
-        hbound_Y1Y2
-    have h_comp : ‖∫ u in Y1..Y2, f u‖ ≤ ∫ u in Y1..Y2, M u :=
-      le_trans h_norm_int h_mono
-    have h_split_M : (∫ u in T..Y2, M u) =
-        (∫ u in T..Y1, M u) + ∫ u in Y1..Y2, M u :=
-      (intervalIntegral.integral_add_adjacent_intervals
-        hM_int_TY1 hM_int_Y1Y2).symm
-    have h_M_tail_eq : ∫ u in Y1..Y2, M u =
-        (∫ u in T..Y2, M u) - (∫ u in T..Y1, M u) := by linarith
-    have h_M_close_Y1 := hN_M Y1 hN_M_Y1
-    have h_M_close_Y2 := hN_M Y2 hN_M_Y2
-    have h_M_diff_lt :
-        |(∫ u in T..Y2, M u) - (∫ u in T..Y1, M u)| < ε := by
-      calc |(∫ u in T..Y2, M u) - (∫ u in T..Y1, M u)|
-          ≤ |(∫ u in T..Y2, M u) - LM| + |LM - (∫ u in T..Y1, M u)| :=
-              abs_sub_le _ _ _
-        _ = |(∫ u in T..Y2, M u) - LM| + |(∫ u in T..Y1, M u) - LM| := by
-              rw [abs_sub_comm LM]
-        _ < ε / 2 + ε / 2 := add_lt_add h_M_close_Y2 h_M_close_Y1
-        _ = ε := by ring
-    rw [h_M_tail_eq] at h_comp
-    have h_le_abs :
-        (∫ u in T..Y2, M u) - (∫ u in T..Y1, M u)
-          ≤ |(∫ u in T..Y2, M u) - (∫ u in T..Y1, M u)| := le_abs_self _
+  obtain ⟨N, hN⟩ := eventually_atTop.mp hbound
+  let a := max T N
+  have ha : T ≤ a := le_max_left _ _
+  obtain ⟨C, hC⟩ := hM_tendsto.isBoundedUnder_le
+  change ∀ᶠ x in atTop, (∫ u in T..x, M u) ≤ C at hC
+  refine ⟨_, MeasureTheory.intervalIntegral_tendsto_integral_Ioi T ?_ tendsto_id⟩
+  refine MeasureTheory.integrableOn_Ioi_of_intervalIntegral_norm_bounded
+    ((∫ u in T..a, ‖f u‖) - (∫ u in T..a, M u) + C) T ?_ tendsto_id ?_
+  · intro x
+    by_cases hx : T ≤ x
+    · exact (hf_int x hx).1
+    · simp [Set.Ioc_eq_empty (not_lt.mpr (le_of_not_ge hx))]
+  · filter_upwards [eventually_ge_atTop a, hC] with x hx hMx
+    have hf := (hf_int a ha).symm.trans (hf_int x (ha.trans hx))
+    have hM := (hM_int a ha).symm.trans (hM_int x (ha.trans hx))
+    have hle := intervalIntegral.integral_mono_on hx hf.norm hM
+      (fun u hu => hN u ((le_max_right T N).trans hu.1))
+    have hfAdd := intervalIntegral.integral_add_adjacent_intervals (hf_int a ha).norm hf.norm
+    have hMAdd := intervalIntegral.integral_add_adjacent_intervals (hM_int a ha) hM
+    change (∫ u in T..x, M u) ≤ C at hMx
+    simp only [id_eq]
     linarith
-  obtain ⟨L, hL⟩ := CompleteSpace.complete h_cauchy
-  exact ⟨L, hL⟩
 
 /-- ⭐ **PROVED — reciprocal-square norm bound.** If `‖w‖ ≥ u/2 > 0`,
 then `‖1/w²‖ ≤ 4/u²`. -/

@@ -22,18 +22,17 @@ theorem logPow_rpowNeg_tendsto {a : ℝ} (ha : 0 < a) (k : ℕ) : Tendsto
   simp only [Function.comp_apply, Real.rpow_natCast, Real.rpow_def_of_pos hx,
     mul_comm (Real.log x) (-a)]
 
-private theorem logSquareTail_tendsto (L : ℝ) {a : ℝ} (ha : 0 < a) :
-    Tendsto (logSquareTail L a) atTop (𝓝 0) := by
+theorem quadraticLog_rpowNeg_tendsto (A B C : ℝ) {a : ℝ} (ha : 0 < a) :
+    Tendsto (fun x : ℝ => (A * Real.log x ^ 2 + B * Real.log x + C) * x ^ (-a)) atTop (𝓝 0) := by
   have h := logPow_rpowNeg_tendsto ha
-  have hsum : Tendsto (fun x : ℝ =>
-      ((Real.log x) ^ 2 * x ^ (-a)) * (1 / a) +
-      ((Real.log x) ^ 1 * x ^ (-a)) * (2 * L / a + 2 / a ^ 2) +
-      ((Real.log x) ^ 0 * x ^ (-a)) * (L ^ 2 / a + 2 * L / a ^ 2 + 2 / a ^ 3))
-      atTop (𝓝 0) := by
-    simpa only [zero_mul, zero_add] using
-      ((((h 2).mul_const (1 / a)).add ((h 1).mul_const (2 * L / a + 2 / a ^ 2))).add
-        ((h 0).mul_const (L ^ 2 / a + 2 * L / a ^ 2 + 2 / a ^ 3)))
-  exact hsum.congr (fun x => by dsimp [logSquareTail]; ring)
+  have ht := (((h 2).const_mul A).add ((h 1).const_mul B)).add ((h 0).const_mul C)
+  simp only [mul_zero, add_zero] at ht
+  exact ht.congr (fun x => by ring)
+
+private theorem logSquareTail_tendsto (L : ℝ) {a : ℝ} (ha : 0 < a) :
+    Tendsto (logSquareTail L a) atTop (𝓝 0) :=
+  (quadraticLog_rpowNeg_tendsto (1/a) (2*L/a + 2/a^2)
+    (L^2/a + 2*L/a^2 + 2/a^3) ha).congr (fun x => by dsimp [logSquareTail]; ring)
 
 private theorem neg_logSquareTail_hasDerivAt (L : ℝ) {a x : ℝ} (ha : 0 < a) (hx : 0 < x) :
     HasDerivAt (fun t => -logSquareTail L a t)
@@ -63,6 +62,17 @@ theorem logSquareTail_integral (L : ℝ) {X a : ℝ} (hX : 0 < X) (ha : 0 < a) :
   refine ⟨integrableOn_Ioi_deriv_of_nonneg' hd hpos hlim, ?_⟩
   simpa only [zero_sub, neg_neg] using integral_Ioi_of_hasDerivAt_of_nonneg' hd hpos hlim
 
+theorem mellinIntegrand_norm_le {z : ℂ} {t C L : ℝ} (s : ℂ) (ht : 0 < t)
+    (h : ‖z‖ ≤ C * (L + Real.log t)^2 * t^(1 / 2 : ℝ)) :
+    ‖z * (t : ℂ)^(-(s + 1))‖ ≤ C * ((L + Real.log t)^2 * t^(-(s.re - 1 / 2) - 1)) := by
+  rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos ht]
+  calc
+    _ ≤ (C * (L + Real.log t)^2 * t^(1 / 2 : ℝ)) * t^(-(s + 1)).re := by gcongr
+    _ = _ := by
+      rw [mul_assoc, mul_assoc, ← Real.rpow_add ht]
+      congr 3
+      simp only [Complex.neg_re, Complex.add_re, Complex.one_re]; ring
+
 /-- A square-root times log-squared bound on the character prime-counting
 error gives the quantitative centred Mellin-tail bound on Re(s) > 1/2. -/
 theorem mellin_tail_le_of_sqrt_logSquared {E : ℝ → ℂ} (L C : ℝ) {s : ℂ}
@@ -76,15 +86,7 @@ theorem mellin_tail_le_of_sqrt_logSquared {E : ℝ → ℂ} (L C : ℝ) {s : ℂ
       apply norm_integral_le_of_norm_le (hi.const_mul C)
       refine (ae_restrict_iff' measurableSet_Ioi).mpr <| .of_forall ?_
       intro t ht
-      have ht0 := hX.trans ht
-      rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos ht0]
-      calc
-        _ ≤ (C * (L + Real.log t) ^ 2 * t ^ (1 / 2 : ℝ)) * t ^ (-(s + 1)).re :=
-          mul_le_mul_of_nonneg_right (hE t ht) (Real.rpow_nonneg ht0.le _)
-        _ = C * ((L + Real.log t) ^ 2 * (t ^ (1 / 2 : ℝ) * t ^ (-(s + 1)).re)) := by ring
-        _ = _ := by
-          rw [← Real.rpow_add ht0, show (1 / 2 : ℝ) + (-(s + 1)).re =
-            -(s.re - 1 / 2) - 1 by simp only [Complex.neg_re, Complex.add_re, Complex.one_re]; ring]
+      exact mellinIntegrand_norm_le s (hX.trans ht) (hE t ht)
     _ = _ := by rw [integral_const_mul, hv]
 
 /-- On the shrinking line the Mellin-tail majorant is at most an explicit
@@ -107,17 +109,12 @@ theorem eventually_logSquareTail_le_primeTailRate (L : ℝ) (hL : 0 ≤ L) :
     simp only [div_eq_mul_inv, ← inv_pow, inv_inv]
     ring
   rw [hpoly]
-  have hp (k : ℕ) (hk : k ≤ 5) : u ^ k ≤ u ^ 5 := pow_le_pow_right₀ hroot hk
   calc
     _ ≤ Real.exp (-u) * ((L ^ 2 + 4 * L + 5) * u ^ 5) := by
       apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
       calc
         _ ≤ L ^ 2 * u ^ 5 + (2 * L) * u ^ 5 + (2 * L + 2) * u ^ 5 + 2 * u ^ 5 + u ^ 5 :=
-          add_le_add (add_le_add (add_le_add (add_le_add
-            (mul_le_mul_of_nonneg_left (hp 1 (by decide)) (sq_nonneg L))
-            (mul_le_mul_of_nonneg_left (hp 2 (by decide)) (by positivity)))
-            (mul_le_mul_of_nonneg_left (hp 3 (by decide)) (by positivity)))
-            (mul_le_mul_of_nonneg_left (hp 4 (by decide)) (by norm_num))) le_rfl
+          by gcongr <;> decide
         _ = _ := by ring
     _ = _ := by ring
 

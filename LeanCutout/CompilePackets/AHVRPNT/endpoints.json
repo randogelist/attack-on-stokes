@@ -121,7 +121,7 @@
       "declaration": "AHVR.PrimeReconstruction.eventually_scaled_mellin_tail_bound",
       "owner_module": "AHVRPrimeTail",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean",
-      "owner_line": 126,
+      "owner_line": 123,
       "check_module": "AHVRPNTChecks.A10",
       "check_file": "AHVRPNTChecks/A10.lean",
       "module_target": "+AHVRPNTChecks.A10"
@@ -165,7 +165,7 @@
       "declaration": "AHVR.PrimeReconstruction.characterResponse_scaled_tendsto",
       "owner_module": "AHVRPrimeZeros",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
-      "owner_line": 145,
+      "owner_line": 127,
       "check_module": "AHVRPNTChecks.A14",
       "check_file": "AHVRPNTChecks/A14.lean",
       "module_target": "+AHVRPNTChecks.A14"
@@ -209,7 +209,7 @@
       "declaration": "AHVR.PrimeReconstruction.poisson_spectrum_weak_limit",
       "owner_module": "AHVRPrimeSpectral",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean",
-      "owner_line": 132,
+      "owner_line": 123,
       "check_module": "AHVRPNTChecks.A18",
       "check_file": "AHVRPNTChecks/A18.lean",
       "module_target": "+AHVRPNTChecks.A18"

@@ -1,3 +1,4 @@
+import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
@@ -118,27 +119,15 @@ lemma rect_right (L : ℝ) {a b : ℝ} (T : ℝ) (ha : 0 < a) (hab : a ≤ b) :
     - (∫ x in a..b, cexp (L * ((x : ℂ) + T * I)) / ((x : ℂ) + T * I))
     + I * (∫ t in (-T)..T, cexp (L * ((b : ℂ) + t * I)) / ((b : ℂ) + t * I))
     - I * (∫ t in (-T)..T, cexp (L * ((a : ℂ) + t * I)) / ((a : ℂ) + t * I)) = 0 := by
-  have hd : DifferentiableOn ℂ (fun z : ℂ => cexp (L * z) / z)
-      (Set.uIcc ((a : ℂ) + ((-T : ℝ) : ℂ) * I).re ((b : ℂ) + T * I).re ×ℂ
-        Set.uIcc ((a : ℂ) + ((-T : ℝ) : ℂ) * I).im ((b : ℂ) + T * I).im) := by
-    rintro z ⟨hzr, -⟩
-    have hre : a ≤ z.re := by
-      simp only [add_re, ofReal_re, mul_re, I_re, I_im, ofReal_im, mul_zero, mul_one, sub_zero,
-        add_zero] at hzr
-      rcases Set.mem_uIcc.mp hzr with h | h <;> linarith [h.1, h.2]
-    apply DifferentiableAt.differentiableWithinAt
-    apply DifferentiableAt.div (by fun_prop) differentiableAt_id
-    intro h0
-    rw [h0, zero_re] at hre
-    linarith
-  have h1 : ((a : ℂ) + ((-T : ℝ) : ℂ) * I).re = a := by simp
-  have h2 : ((a : ℂ) + ((-T : ℝ) : ℂ) * I).im = -T := by simp
-  have h3 : ((b : ℂ) + (T : ℂ) * I).re = b := by simp
-  have h4 : ((b : ℂ) + (T : ℂ) * I).im = T := by simp
-  have := Complex.integral_boundary_rect_eq_zero_of_differentiableOn
-    (fun z : ℂ => cexp (L * z) / z) ((a : ℂ) + ((-T : ℝ) : ℂ) * I) ((b : ℂ) + T * I) hd
-  rw [h1, h2, h3, h4] at this
-  simpa only [smul_eq_mul] using this
+  let f (z : ℂ) := cexp (L * z) / z
+  have hd : DifferentiableOn ℂ f (Set.uIcc a b ×ℂ Set.uIcc (-T) T) := by
+    rintro z ⟨hre, _⟩
+    rw [Set.uIcc_of_le hab] at hre
+    have hz : z ≠ 0 := fun h => (ha.trans_le hre.1).ne' (congrArg Complex.re h)
+    exact ((by fun_prop : Differentiable ℂ (fun z : ℂ => cexp (L * z))).differentiableAt.div
+      differentiableAt_id hz).differentiableWithinAt
+  simpa only [smul_eq_mul] using
+    Complex.integral_boundary_rect_eq_zero_of_differentiableOn f ⟨a, -T⟩ ⟨b, T⟩ hd
 
 lemma rect_left (L : ℝ) {a b T : ℝ} (ha : a < 0) (hb : 0 < b) (hT : 0 < T) :
     (∫ x in a..b, cexp (L * ((x : ℂ) + ((-T : ℝ) : ℂ) * I)) / ((x : ℂ) + ((-T : ℝ) : ℂ) * I))
@@ -146,66 +135,26 @@ lemma rect_left (L : ℝ) {a b T : ℝ} (ha : a < 0) (hb : 0 < b) (hT : 0 < T) :
     + I * (∫ t in (-T)..T, cexp (L * ((b : ℂ) + t * I)) / ((b : ℂ) + t * I))
     - I * (∫ t in (-T)..T, cexp (L * ((a : ℂ) + t * I)) / ((a : ℂ) + t * I))
       = 2 * Real.pi * I := by
-  set D : ℂ → ℂ := dslope (fun z : ℂ => cexp (L * z)) 0 with hD
-  have hDd : Differentiable ℂ D := by
-    have : DifferentiableOn ℂ D Set.univ :=
+  let f (z : ℂ) := cexp (L * z) / z
+  apply (GlobalTheory.ResRect.residue_rectangle f ⟨a, -T⟩ ⟨b, T⟩ {0} (fun _ => 1)
+    (lt_trans ha hb) (neg_lt_self hT) ?_ ?_ ?_).trans (by simp)
+  · simpa using And.intro ha (And.intro hb (And.intro (neg_lt_zero.mpr hT) hT))
+  · intro z hz
+    have hz0 : z ≠ 0 := by simpa using hz.2
+    exact ((by fun_prop : Differentiable ℂ (fun z : ℂ => cexp (L * z))).differentiableAt.div
+      differentiableAt_id hz0).differentiableWithinAt
+  · intro p hp
+    obtain rfl : p = 0 := by simpa using hp
+    let D := dslope (fun z : ℂ => cexp (L * z)) 0
+    have hd : DifferentiableOn ℂ D Set.univ :=
       (differentiableOn_dslope Filter.univ_mem).2 (by fun_prop)
-    exact fun z => (this z trivial).differentiableAt Filter.univ_mem
-  have hsplit : ∀ z : ℂ, z ≠ 0 → cexp (L * z) / z = D z + z⁻¹ := by
-    intro z hz
-    rw [hD, dslope_of_ne _ hz, slope_def_field]
-    simp only [mul_zero, Complex.exp_zero, sub_zero]
+    refine ⟨0, D, (differentiableOn_univ.mp hd).analyticAt 0, ?_⟩
+    filter_upwards [self_mem_nhdsWithin] with z hz
+    have hz0 : z ≠ 0 := hz
+    simp only [f, D, dslope_of_ne _ hz0, slope_def_field, sub_zero, mul_zero, Complex.exp_zero,
+      zero_div, zero_add]
     field_simp
     ring
-  have hTn : -T ≠ 0 := by linarith
-  have ha0 : a ≠ 0 := ha.ne
-  have hb0 : b ≠ 0 := hb.ne'
-  have hDc : Continuous D := hDd.continuous
-  have sb : (∫ x in a..b, cexp (L * ((x : ℂ) + ((-T : ℝ) : ℂ) * I)) / ((x : ℂ) + ((-T : ℝ) : ℂ) * I))
-      = (∫ x in a..b, D ((x : ℂ) + ((-T : ℝ) : ℂ) * I)) + ∫ x in a..b, ((x : ℂ) + ((-T : ℝ) : ℂ) * I)⁻¹ := by
-    have i1 : IntervalIntegrable (fun x : ℝ => D ((x : ℂ) + ((-T : ℝ) : ℂ) * I)) MeasureTheory.volume a b :=
-      (hDc.comp (by fun_prop : Continuous fun x : ℝ => ((x : ℂ) + ((-T : ℝ) : ℂ) * I))).intervalIntegrable _ _
-    rw [← intervalIntegral.integral_add i1 ((cont_hinv hTn).intervalIntegrable _ _)]
-    exact intervalIntegral.integral_congr fun x _ => hsplit _ (ne_zero_of_im hTn)
-  have st : (∫ x in a..b, cexp (L * ((x : ℂ) + T * I)) / ((x : ℂ) + T * I))
-      = (∫ x in a..b, D ((x : ℂ) + T * I)) + ∫ x in a..b, ((x : ℂ) + T * I)⁻¹ := by
-    have i1 : IntervalIntegrable (fun x : ℝ => D ((x : ℂ) + T * I)) MeasureTheory.volume a b :=
-      (hDc.comp (by fun_prop : Continuous fun x : ℝ => ((x : ℂ) + T * I))).intervalIntegrable _ _
-    rw [← intervalIntegral.integral_add i1 ((cont_hinv hT.ne').intervalIntegrable _ _)]
-    exact intervalIntegral.integral_congr fun x _ => hsplit _ (ne_zero_of_im hT.ne')
-  have sr : (∫ t in (-T)..T, cexp (L * ((b : ℂ) + t * I)) / ((b : ℂ) + t * I))
-      = (∫ t in (-T)..T, D ((b : ℂ) + t * I)) + ∫ t in (-T)..T, ((b : ℂ) + t * I)⁻¹ := by
-    have i1 : IntervalIntegrable (fun t : ℝ => D ((b : ℂ) + t * I)) MeasureTheory.volume (-T) T :=
-      (hDc.comp (by fun_prop : Continuous fun t : ℝ => ((b : ℂ) + t * I))).intervalIntegrable _ _
-    rw [← intervalIntegral.integral_add i1 ((cont_vinv hb0).intervalIntegrable _ _)]
-    exact intervalIntegral.integral_congr fun t _ => hsplit _ (ne_zero_of_re hb0)
-  have sl : (∫ t in (-T)..T, cexp (L * ((a : ℂ) + t * I)) / ((a : ℂ) + t * I))
-      = (∫ t in (-T)..T, D ((a : ℂ) + t * I)) + ∫ t in (-T)..T, ((a : ℂ) + t * I)⁻¹ := by
-    have i1 : IntervalIntegrable (fun t : ℝ => D ((a : ℂ) + t * I)) MeasureTheory.volume (-T) T :=
-      (hDc.comp (by fun_prop : Continuous fun t : ℝ => ((a : ℂ) + t * I))).intervalIntegrable _ _
-    rw [← intervalIntegral.integral_add i1 ((cont_vinv ha0).intervalIntegrable _ _)]
-    exact intervalIntegral.integral_congr fun t _ => hsplit _ (ne_zero_of_re ha0)
-  have h1 : ((a : ℂ) + ((-T : ℝ) : ℂ) * I).re = a := by simp
-  have h2 : ((a : ℂ) + ((-T : ℝ) : ℂ) * I).im = -T := by simp
-  have h3 : ((b : ℂ) + (T : ℂ) * I).re = b := by simp
-  have h4 : ((b : ℂ) + (T : ℂ) * I).im = T := by simp
-  have hrect := Complex.integral_boundary_rect_eq_zero_of_differentiableOn
-    D ((a : ℂ) + ((-T : ℝ) : ℂ) * I) ((b : ℂ) + T * I) hDd.differentiableOn
-  rw [h1, h2, h3, h4] at hrect
-  simp only [smul_eq_mul] at hrect
-  have e1 := hinv hT.ne' a b
-  have e2 := vinv hb0 T
-  have e3 := vinv ha0 T
-  have r2 : Real.arctan (T / b) = Real.pi / 2 - Real.arctan (b / T) := by
-    rw [← inv_div, Real.arctan_inv_of_pos (div_pos hb hT)]
-  have r3 : Real.arctan (T / a) = -(Real.pi / 2) - Real.arctan (a / T) := by
-    rw [← inv_div, Real.arctan_inv_of_neg (div_neg_of_neg_of_pos ha hT)]
-  rw [r2] at e2
-  rw [r3] at e3
-  rw [sb, st, sr, sl]
-  linear_combination (norm := skip) hrect + e1 + I * e2 - I * e3
-  push_cast
-  ring
 
 lemma le_of_forall_large {x B K c : ℝ} (hc : 0 < c) (hK : 0 ≤ K)
     (h : ∀ U : ℝ, c ≤ U → x ≤ B + K / U) : x ≤ B := by
