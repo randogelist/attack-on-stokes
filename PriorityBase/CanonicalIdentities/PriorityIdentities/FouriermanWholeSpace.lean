@@ -3297,3 +3297,36 @@ theorem wholeSpaceThree_heatH1_tendsto_initial (u : PhysicalH1) :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heatH1_tendsto_initial
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- The nonlinearity maps L² derivative and L⁶ velocity into L³ᐟ²,
+the forcing space dictated by the H¹ scalings in three dimensions. -/
+theorem wholeSpaceThree_convection_LthreeHalves
+    (D : Space → Space →L[ℝ] Space) (v : Space → Space)
+    (hD : MemLp D 2 volume) (hv : MemLp v 6 volume) :
+    MemLp (fun x => D x (v x)) (3 / 2) volume ∧
+      eLpNorm (fun x => D x (v x)) (3 / 2) volume ≤
+        eLpNorm D 2 volume * eLpNorm v 6 volume := by
+  have hp : ENNReal.HolderTriple (2 : ℝ≥0∞) 6 (3 / 2) := ⟨by
+    apply (ENNReal.toReal_eq_toReal_iff' (by simp [ENNReal.add_eq_top, ENNReal.inv_eq_top])
+      (by simp [ENNReal.inv_eq_top])).mp
+    rw [ENNReal.toReal_add (by simp [ENNReal.inv_eq_top]) (by simp [ENNReal.inv_eq_top])]
+    norm_num [ENNReal.toReal_div]⟩
+  have hb := eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm
+    (μ := volume) (p := 2) (q := 6) (r := 3 / 2) (hpqr := hp)
+    hD.aestronglyMeasurable hv.aestronglyMeasurable
+    (fun (A : Space →L[ℝ] Space) (y : Space) => A y) 1
+    (Filter.Eventually.of_forall fun x => by
+      simpa only [NNReal.coe_one, one_mul] using (D x).le_opNorm (v x))
+  simp only [ENNReal.coe_one, one_mul] at hb
+  have hc : Continuous (fun z : (Space →L[ℝ] Space) × Space => z.1 z.2) :=
+    continuous_fst.clm_apply continuous_snd
+  exact ⟨⟨hc.comp_aestronglyMeasurable (hD.aestronglyMeasurable.prodMk hv.aestronglyMeasurable),
+    hb.trans_lt (ENNReal.mul_lt_top hD.eLpNorm_lt_top hv.eLpNorm_lt_top)⟩, hb⟩
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_convection_LthreeHalves
