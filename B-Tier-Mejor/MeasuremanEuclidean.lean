@@ -2985,6 +2985,75 @@ theorem exists_euclidean_mild_frequency_rep {V E : Type*}
   simp_rw [smul_smul, hcancel, one_smul]
   rw [intervalIntegral.integral_of_le t.property.1]
 
+/-- The Euclidean Fourier Duhamel equation controls inverse mass and
+dissipation through the squared Fourier L¹ mass. -/
+theorem euclidean_inverseNorm_energy {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hr : ∀ x, ‖frequency x‖ = ‖x‖)
+    {a T : ℝ} (ha : 0 ≤ a) (hT : 0 ≤ T) (σ : ℂ)
+    (f : ℝ × V → E) (hf : Measurable f)
+    (h₂ : ∀ t, MemLp (fun x => f (t, x)) 2 (volume : Measure V))
+    (hD : ∀ t ∈ Set.Icc 0 T, ∀ᵐ x ∂(volume : Measure V),
+      f (t, x) = Real.exp (-(a * ‖x‖ ^ 2 * t)) • f (0, x) +
+        ∫ s in 0..t, Real.exp (a * ‖x‖ ^ 2 * (s - t)) •
+          (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency
+            (fun y => f (s, y)) (fun y => f (s, y)) x))) :
+    (∫⁻ x, ‖f (T, x)‖ₑ / ‖x‖ₑ) +
+      ENNReal.ofReal a * (∫⁻ t in Set.Ioc 0 T, ∫⁻ x, ‖x‖ₑ * ‖f (t, x)‖ₑ) ≤
+    (∫⁻ x, ‖f (0, x)‖ₑ / ‖x‖ₑ) +
+      ‖σ‖ₑ * (∫⁻ t in Set.Ioc 0 T, (∫⁻ x, ‖f (t, x)‖ₑ) ^ 2) := by
+  let P (z : ℝ × V) := σ • euclideanLeray (frequency z.2)
+    (euclideanFourierDivergence volume frequency
+      (fun y => f (z.1, y)) (fun y => f (z.1, y)) z.2)
+  have hP : Measurable P := measurable_const.smul
+    (measurable_euclideanLeray (hfreq.comp measurable_snd)
+      (measurable_euclideanFourierDivergence_path volume hfreq hf hf))
+  simp only [← ofReal_norm]
+  refine inverseNorm_energy_of_ae_duhamel_convolution volume ha hT measurable_norm norm_nonneg
+    (fun z => ENNReal.ofReal ‖f z‖) (fun z => ENNReal.ofReal ‖P z‖)
+    hf.norm.ennreal_ofReal hP.norm.ennreal_ofReal _ ?_ ?_
+  · intro t ht
+    filter_upwards [hD t ht] with x hx
+    let k (s : ℝ) := Real.exp (a * ‖x‖ ^ 2 * (s - t))
+    have hb : ‖∫ s in 0..t, k s • P (s, x)‖ ≤ ∫ s in 0..t, k s * ‖P (s, x)‖ := by
+      simpa only [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le, k] using
+        (intervalIntegral.norm_integral_le_integral_norm
+          (f := fun s => k s • P (s, x)) ht.1)
+    have hnonneg : ∀ s, 0 ≤ k s * ‖P (s, x)‖ :=
+      fun s => mul_nonneg (Real.exp_pos _).le (norm_nonneg _)
+    have hI : ENNReal.ofReal (∫ s in 0..t, k s * ‖P (s, x)‖) ≤
+        ∫⁻ s in Set.Ioc 0 t, ENNReal.ofReal (k s) * ENNReal.ofReal ‖P (s, x)‖ := by
+      rw [intervalIntegral.integral_of_le ht.1]
+      by_cases hi : IntegrableOn (fun s => k s * ‖P (s, x)‖) (Set.Ioc 0 t)
+      · rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall hnonneg)]
+        exact le_of_eq (lintegral_congr fun s => ENNReal.ofReal_mul (Real.exp_pos _).le)
+      · simp [integral_undef hi]
+    rw [hx]
+    have hn := ENNReal.ofReal_le_ofReal (norm_add_le
+      (Real.exp (-(a * ‖x‖ ^ 2 * t)) • f (0, x)) (∫ s in 0..t, k s • P (s, x)))
+    refine hn.trans ?_
+    rw [ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _), norm_smul,
+      Real.norm_of_nonneg (Real.exp_pos _).le, ENNReal.ofReal_mul (Real.exp_pos _).le]
+    exact add_le_add_right ((ENNReal.ofReal_le_ofReal hb).trans hI) _
+  · intro t x
+    have hc := norm_projectedFourierDivergence_le_convolution volume frequency (h₂ t) (h₂ t) x
+    rw [hr x] at hc
+    have hi := integrable_convolutionAmplitude volume (h₂ t) (h₂ t) x
+    have he := ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hc (norm_nonneg σ))
+    change ENNReal.ofReal (‖σ‖ * _) ≤ _ at he
+    simp only [ENNReal.ofReal_mul (norm_nonneg σ), ENNReal.ofReal_mul (norm_nonneg x)] at he
+    rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun _ =>
+        mul_nonneg (norm_nonneg _) (norm_nonneg _))] at he
+    simp_rw [ENNReal.ofReal_mul (norm_nonneg _)] at he
+    unfold P
+    rw [norm_smul, ENNReal.ofReal_mul (norm_nonneg σ)]
+    exact he.trans_eq (by simpa only [← mul_assoc] using
+      (mul_right_comm (ENNReal.ofReal ‖σ‖) (ENNReal.ofReal ‖x‖)
+        (∫⁻ y, ENNReal.ofReal ‖f (t, y)‖ * ENNReal.ofReal ‖f (t, x - y)‖)))
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3067,3 +3136,4 @@ end Measureman
 #print axioms Measureman.exists_euclidean_mild_frequency_rep
 
 #print axioms Measureman.norm_projectedFourierDivergence_le_convolution
+#print axioms Measureman.euclidean_inverseNorm_energy
