@@ -301,7 +301,11 @@
       "M10.5": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M10_5.lean — AttackOnStokes.Bridges.M10_5.matchedTerminalHerglotz",
       "EH04": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EH04.lean — AttackOnStokes.Bridges.EH04.ofLogarithmicBands",
       "M9.5": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M9_5.lean — AttackOnStokes.Bridges.M9_5.periodicSuspensionConclusion",
-      "WR05C-L2R": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/WR05C_L2R_Native.lean — AttackOnStokes.Bridges.WR05C_L2R.finite_band_conclusion"
+      "WR05C-L2R": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/WR05C_L2R_Native.lean — AttackOnStokes.Bridges.WR05C_L2R.finite_band_conclusion",
+      "M4.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M4_3.lean — AttackOnStokes.Bridges.M4_3.physicalContinuation",
+      "M9.7": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M9_7.lean — AttackOnStokes.Bridges.M9_7.periodicPrefixConclusion and AttackOnStokes.Bridges.M9_7.wholePrefixConclusion",
+      "WR05C-L5-TRACE": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/WR05C_L5_TRACE_Native.lean — AttackOnStokes.Bridges.FourierTrace.euclidean_trace and AttackOnStokes.Bridges.FourierTrace.periodic_trace",
+      "M3.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M3_1.lean — AttackOnStokes.Bridges.M3_1.nativeGraphRegularity"
     },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {

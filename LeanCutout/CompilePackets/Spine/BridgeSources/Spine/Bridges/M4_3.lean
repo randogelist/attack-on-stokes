@@ -1,3 +1,4 @@
+import Spine.Bridges.PhysicalGraph
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Tactic.Module
@@ -190,3 +191,68 @@ theorem conclusionOfQuadraticResponse [CompleteSpace X]
 end
 
 end AttackOnStokes.Bridges.M4_3
+
+namespace AttackOnStokes.Bridges.M4_3
+
+open PhysicalGraph FourierPressure MeasureTheory Set
+open scoped ENNReal ContDiff Topology
+noncomputable section
+
+variable {A F X K : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [CompleteSpace X] [NormedAddCommGroup K] [NormedSpace ℂ K]
+    {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {μ : Measure Ω} {μ' : Measure Ω'} {d : ℕ}
+
+def physicalContext (S : X ≃L[ℝ] A × F) (B : X →L[ℝ] X →L[ℝ] F) (T : ℝ)
+    (k : Fin d → Ω → ℂ) (C : X →L[ℝ] Lp K 2 μ) (translations : Translation k C S B)
+    (velocity : X → ℝ → Vec d → Vec d) (pressure : PressureReadout d μ' S B velocity)
+    (gamma : ℝ → ℝ) : Context A X where
+  graph u := u-M4_2.signedDuhamel S B u u
+  heat := PhysicalGraph.heat S
+  gamma := gamma
+  smoothData a := ∀ j, translations.dataOrder a j
+  smoothPath u := ContDiffOn ℝ ∞ (fun z : ℝ × Vec d => velocity u z.1 z.2) (Icc 0 T ×ˢ univ)
+  normalizedPressure := pressure.equation
+  trace u := (S u).1
+
+/-- Bounded-layer convergence and local openness for the physical Fourier
+graph, with joint spacetime smoothness, the same native trace and the
+normalized pressure-form equation at the actual limiting datum. -/
+theorem physicalContinuation {E : ℕ → Type*} [∀ j, NormedAddCommGroup (E j)] [∀ j, NormedSpace ℝ (E j)]
+    [∀ j, CompleteSpace (E j)] (S : X ≃L[ℝ] A × F) (B : X →L[ℝ] X →L[ℝ] F)
+    (T : ℝ) (hT : 0 < T) (k : Fin d → Ω → ℂ) (C : X →L[ℝ] Lp K 2 μ)
+    (tr : Translation k C S B) (velocity : X → ℝ → Vec d → Vec d)
+    (pr : PressureReadout d μ' S B velocity) (cal : Scale E (Vec d) (Vec d) S B 0 T k C velocity)
+    (L : X → X ≃L[ℝ] X) (linear : ∀ u v, L u v = M4_2.differential (M4_2.signedDuhamel S B) u v)
+    (Γ : ℝ → ℝ) (bound : ∀ R u, ‖u‖ ≤ R → ‖((L u).symm : X →L[ℝ] X)‖ ≤ Γ R)
+    (isometry : Isometry (PhysicalGraph.heat S)) :
+    let c := physicalContext S B T k C tr velocity pr Γ
+    conclusion c ∧ (∀ u a, c.graph u = c.heat a → c.trace u = a ∧ pr.equation u) ∧
+      (∀ a u, c.graph u = c.heat a → ∃ r s : ℝ, 0 < r ∧ 0 < s ∧ ∀ b, dist b a < r →
+        ∃! v, (dist v u < s ∧ c.graph v = c.heat b) ∧ c.trace v = b ∧ pr.equation v) := by
+  let c := physicalContext S B T k C tr velocity pr Γ
+  let Q := M4_2.signedDuhamel S B
+  have pressure u a (h : c.graph u = c.heat a) : c.trace u = a ∧ pr.equation u :=
+    ⟨(PhysicalGraph.exactHit S B h).1,pr.atHit h⟩
+  have result : conclusion c := by
+    apply conclusionOfQuadraticResponse c Q L (fun _ => rfl) linear bound isometry
+    · intro u
+      change (S (u-M4_2.signedDuhamel S B u u)).1 = (S u).1
+      rw [map_sub,M4_2.signedDuhamel_forcing]; simp
+    · intro a
+      change (S (S.symm (a,0))).1 = _
+      rw [S.apply_symm_apply]
+    · intro u a hit hs
+      exact ⟨cal.smoothOfOrders hT hit (fun j => tr.gain hit (L u) (linear u) j (hs j)),pr.atHit hit⟩
+  refine ⟨result,pressure,?_⟩
+  intro a u hit
+  obtain ⟨r,s,hr,hs,openBall⟩ := result.2.1 a u hit
+  refine ⟨r,s,hr,hs,?_⟩
+  intro b hb
+  obtain ⟨v,hv,unique⟩ := openBall b hb
+  exact ⟨v,⟨hv,pressure _ _ hv.2⟩,fun w hw => unique _ hw.1⟩
+
+end
+end AttackOnStokes.Bridges.M4_3
+
+#print axioms AttackOnStokes.Bridges.M4_3.physicalContinuation

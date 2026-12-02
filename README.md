@@ -27,10 +27,10 @@ All eight goals cover every finite $d\ge 2$ on the periodic torus $\mathbb T^d$ 
 <!-- checkpoint-table:start -->
 | Done | Checkpoint | Goal | Registered target | Bridges to close |
 | --- | --- | --- | --- | ---: |
-| ☐ | Major | Forced FDSN | M9 | 6 |
-| ☐ | Major | Unforced GGH | M1–M6 | 16 |
-| ☐ | Major | Unforced Ehrenfest obstruction | EH / M8 | 17 |
-| ☐ | Major | Unforced constructive conjecture | M7 | 17 |
+| ☐ | Major | Forced FDSN | M9 | 5 |
+| ☐ | Major | Unforced GGH | M1–M6 | 13 |
+| ☐ | Major | Unforced Ehrenfest obstruction | EH / M8 | 14 |
+| ☐ | Major | Unforced constructive conjecture | M7 | 14 |
 | ☐ | Mejor | QFB | [D3-QFB](endpoints/subspines/D3-QFB.md) | 1 |
 | ☐ | Mejor | Domain equivalence | [D1-TRANSFER](endpoints/subspines/D1-TRANSFER.md) | 1 |
 | ☐ | Mejor | Fourierman | `Weak_Fourierman_B` extension | 3 |
@@ -45,7 +45,7 @@ Fourierman follows the finite Fourier-square budget of the same maximal solution
 
 The proposed endpoints specify the shared inputs and the domain-specific hypotheses in dimensions $2$, $3$, $4$ and every $d\ge5$. The checklist command also checks that all eight goals cover both domains in each of these four cases. [Dimensional statements and assembly](endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md) · [Coverage register](endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.json)
 
-Run `python3 parallel-bridge-workflow/checkpoint_table.py --meter` to see the verified count for the 69 public subbridges and the proof recorded for each closure.
+Run `python3 parallel-bridge-workflow/checkpoint_table.py --meter` to see the verified count for the 69 public subbridges and the proof recorded for each closure. Each entry counts the named Lean theorem under its registered hypotheses. A downstream theorem can appear while a physical input it requires is still open.
 
 To update the checklist, record the accepted proof in the goal register and run `python3 parallel-bridge-workflow/checkpoint_table.py --write`.
 
