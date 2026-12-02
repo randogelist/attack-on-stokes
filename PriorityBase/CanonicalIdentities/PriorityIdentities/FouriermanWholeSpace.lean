@@ -1,3 +1,4 @@
+import MethbokeAddon.QuasiFeffermanA.LeraySolenoidal
 import MethbokeAddon.QuasiFeffermanA.H1Spectral
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
@@ -1338,3 +1339,59 @@ theorem wholeSpaceThree_pressure_orthogonal_to_laplacian
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_pressure_orthogonal_to_laplacian
+
+namespace Mejor.Fourierman
+open MeasureTheory FourierTransform MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LeraySolenoidal MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open QFA.Endpoints.Agmon (ComplexL2)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped FourierTransform BigOperators
+
+/-- Weak spatial differentiation preserves the native solenoidal condition. -/
+theorem wholeSpaceThree_weakGradient_preserves_solenoidal
+    (v : SpatialL2) (G : Fin 3 → SpatialL2)
+    (hv : Solenoidal v) (hG : SpatialWeakGradient v G) (i : Fin 3) :
+    Solenoidal (G i) := by
+  apply (solenoidal_iff_fourier_transverse (G i)).mpr
+  exact wholeSpaceThree_weakGradient_preserves_fourier_transverse v G hG
+    ((solenoidal_iff_fourier_transverse v).mp hv) i
+
+/-- The native Laplacian of a solenoidal slice is fixed by Leray projection. -/
+theorem wholeSpaceThree_laplacian_leray_fixed
+    (v : SpatialL2) (G : Fin 3 → SpatialL2) (H : Fin 3 → Fin 3 → SpatialL2)
+    (hv : Solenoidal v) (hG : SpatialWeakGradient v G)
+    (hH : ∀ i, SpatialWeakGradient (G i) (H i)) :
+    realLeray (∑ i : Fin 3, H i i) = ∑ i : Fin 3, H i i := by
+  change realLerayCLM (∑ i : Fin 3, H i i) = _
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact (realLeray_eq_self_iff_solenoidal (H i i)).mpr
+    (wholeSpaceThree_weakGradient_preserves_solenoidal (G i) (H i)
+      (wholeSpaceThree_weakGradient_preserves_solenoidal v G hv hG i) (hH i) i)
+
+/-- Projected momentum gives the enstrophy balance for a solenoidal H¹
+trajectory, with the original convection pairing restored by orthogonality. -/
+theorem wholeSpaceThree_enstrophy_balance_of_projected_momentum
+    (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t ν : ℝ) (hu : HasDerivAt u uₜ t)
+    (hsol : Solenoidal (physicalH1Velocity (u t)))
+    (H : Fin 3 → Fin 3 → SpatialL2)
+    (hH : ∀ i, SpatialWeakGradient (physicalH1Gradient i (u t)) (H i))
+    (conv : SpatialL2)
+    (hm : physicalH1Velocity uₜ + realLeray conv = ν • (∑ i : Fin 3, H i i)) :
+    HasDerivAt (fun s => physicalH1Enstrophy (u s))
+      (2 * inner ℝ (∑ i : Fin 3, H i i) conv - 2 * ν * ‖∑ i : Fin 3, H i i‖ ^ 2) t := by
+  let L : SpatialL2 := ∑ i : Fin 3, H i i
+  have hL : realLeray L = L := wholeSpaceThree_laplacian_leray_fixed _
+    (fun i => physicalH1Gradient i (u t)) H hsol (physicalH1_weakGradient (u t)) hH
+  apply wholeSpaceThree_enstrophy_balance_of_momentum u uₜ t ν hu H hH conv
+    (realLeray conv - conv)
+  · calc
+      _ = physicalH1Velocity uₜ + realLeray conv := by abel
+      _ = _ := hm
+  · change inner ℝ L (realLeray conv - conv) = 0
+    rw [inner_sub_right, ← inner_realLeray_left, hL, sub_self]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_projected_momentum
