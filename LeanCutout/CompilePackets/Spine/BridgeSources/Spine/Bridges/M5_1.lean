@@ -39,7 +39,7 @@ solenoidal_iff_fourier_transverse. -/
 def step1 : Prop :=
   CompleteSpace S ∧ (∀ n h k, 0 ≤ ctx.seminorm n h ∧ ctx.seminorm n (h + k) ≤ ctx.seminorm n h +
     ctx.seminorm n k) ∧ (∀ n (r : ℝ) h, ctx.seminorm n (r • h) = |r| * ctx.seminorm n h) ∧ ∀ U : Set
-    S, IsOpen U ↔ ∀ h ∈ U, ∃ n (r : ℝ), 0 < r ∧ ∀ k, ctx.seminorm n (k - h) < r → k ∈ U
+    S, IsOpen U ↔ ∀ h ∈ U, ∃ (n : ℕ) (r : ℝ), 0 < r ∧ ∀ k, ctx.seminorm n (k - h) < r → k ∈ U
 
 /-- The vector-field bracket takes values in S and is jointly continuous. Inputs: S1,
 productHq_norm, productHq_ae, advectionField_field. -/

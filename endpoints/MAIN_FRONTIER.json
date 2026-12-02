@@ -260,7 +260,16 @@
     "scheduled_plan": "parallel-bridge-workflow/plan.json",
     "counting_rule": "Count distinct native bridge contracts reachable from the goal roots, including the roots themselves, that have no accepted bridge evidence in this tracker. Shared bridges count once per row. Planned checkpoint contracts are included alongside the scheduled contracts. Parent obligations inside a contract and final theorem assembly are not extra bridges.",
     "checkoff_rule": "Record evidence for each exact bridge and the exact theorem at the required dimensions, domains and hypotheses. Accept a terminal goal only with its own coverage proof or obstruction witness. Counts from different goals overlap.",
-    "accepted_bridge_evidence": {},
+    "accepted_bridge_evidence": {
+      "CH01-DATA": "PriorityBase/H12Small/PriorityBase/CH01Data.lean — AttackOnStokes.Bridges.CH01_DATA.native_conclusion; unit T³, original strict radius, one solution and both finite-window budgets.",
+      "M6.4": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_4.lean — AttackOnStokes.Bridges.M6_4.ofOpenAdmitted; every exponential ray of an open admitted set.",
+      "M1.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRepresentation.lean — AttackOnStokes.Bridges.NativeRepresentation.smoothRepresentativeImage",
+      "M1.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRepresentation.lean — AttackOnStokes.Bridges.NativeRepresentation.fixedHorizonQuotient",
+      "M2.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRetraction.lean — AttackOnStokes.Bridges.NativeRetraction.smoothQuotientReadout",
+      "M2.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRetraction.lean — AttackOnStokes.Bridges.NativeRetraction.smoothQuotientProjection",
+      "M2.3": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRetraction.lean — AttackOnStokes.Bridges.NativeRetraction.smoothQuotientInjection",
+      "M6.6": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_6.lean — AttackOnStokes.Bridges.M6_6.ofCountableRadialSections"
+    },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {
         "domain": "T^d",

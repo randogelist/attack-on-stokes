@@ -5,6 +5,7 @@ import Spine.Bridges.D3_QFB
 import Spine.Bridges.D4_WIENER
 import Spine.Bridges.FDSN_PRODUCT
 import Spine.Bridges.M11_1
+import Spine.Bridges.M11_1_Wired
 import Spine.Bridges.M5_1
 import Spine.Bridges.M6_4
 import Spine.Bridges.M9_1
@@ -68,6 +69,7 @@ import Spine.Bridges.EH02
 import Spine.Bridges.EH04
 import Spine.Bridges.EH05
 import Spine.Bridges.NativeRetraction
+import Spine.Bridges.NativeRepresentation
 import Spine.Bridges.B01
 import Spine.Bridges.B02
 import Spine.Bridges.B03

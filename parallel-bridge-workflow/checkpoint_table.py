@@ -105,13 +105,22 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="check the table (default)")
     mode.add_argument("--write", action="store_true", help="refresh the marked README table")
+    mode.add_argument("--meter", action="store_true", help="show accepted proofs for the scheduled public bridges")
     args = parser.parse_args()
     _, scheduled, _ = load_plan()
     frontier = read_json(REPO / "endpoints" / "MAIN_FRONTIER.json")
     matrix = read_json(REPO / frontier["checkpoint_bridge_tracking"]["dimensional_endpoint_register"])
     validate_dimensions(matrix, frontier)
     check_documents(matrix, REPO)
-    refresh(REPO / "README.md", render_table(frontier, scheduled), args.write)
+    table = render_table(frontier, scheduled)
+    if args.meter:
+        accepted = frontier["checkpoint_bridge_tracking"]["accepted_bridge_evidence"]
+        closed = [key for key in scheduled if key in accepted]
+        print(f"Public bridge meter: {len(closed)}/{len(scheduled)} closed")
+        for key in closed:
+            print(f"  {key}  {accepted[key]}")
+    else:
+        refresh(REPO / "README.md", table, args.write)
 
 
 if __name__ == "__main__":
