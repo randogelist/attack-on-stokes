@@ -8,7 +8,7 @@ set_option autoImplicit false
 namespace MethbokeAddon.QuasiFeffermanA
 
 open Set MeasureTheory QFA.Representation
-open scoped Topology
+open scoped ContDiff Topology
 
 /-- Smooth compactly supported solenoidal spatial tests on the physical space. -/
 structure SpatialMomentumTest where
