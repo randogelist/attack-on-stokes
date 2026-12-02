@@ -1984,8 +1984,12 @@ theorem exists_euclidean_mild_solution {V E : Type*}
       (∀ t ≥ 0, (free t : V → E) =ᵐ[volume] fun x =>
         Real.exp (-(a * t * ‖x‖ ^ 2)) • initial x) ∧
       U ⟨0, le_rfl, hT.le⟩ = initial ∧ ‖U‖ ≤ 2 * M ∧
-      ∀ t : Set.Icc (0 : ℝ) T, U t = free t +
-        ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le U s) (Set.IccExtend hT.le U s) := by
+      (∀ t : Set.Icc (0 : ℝ) T, U t = free t +
+        ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le U s) (Set.IccExtend hT.le U s)) ∧
+      ∀ W : C(Set.Icc (0 : ℝ) T, H), ‖W‖ ≤ 2 * M →
+        (∀ t : Set.Icc (0 : ℝ) T, W t = free t +
+          ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le W s) (Set.IccExtend hT.le W s)) →
+        W = U := by
   dsimp only
   let H := Lp E 2 (volume : Measure V)
   let a := ν * (2 * Real.pi) ^ 2
@@ -2042,14 +2046,14 @@ theorem exists_euclidean_mild_solution {V E : Type*}
     have hn := ENNReal.toReal_mono (by finiteness : ‖initial‖ₑ ≠ ⊤) h
     simp only [toReal_enorm] at hn
     exact hn.trans hM
-  obtain ⟨U, hU, _⟩ := existsUnique_mild_fixedPoint D freePath hM₀ hc₀ hfreeM
+  obtain ⟨U, hU, huniq⟩ := existsUnique_mild_fixedPoint D freePath hM₀ hc₀ hfreeM
     (fun u v => (hD u v).2) hsmall
   have hUeq (t : Set.Icc (0 : ℝ) T) : U t = free t +
       ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le U s) (Set.IccExtend hT.le U s) := by
     have he := congrArg (fun u : C(Set.Icc (0 : ℝ) T, H) => u t) hU.2
     change U t = free t + D U U t at he
     rwa [(hD U U).1 t] at he
-  refine ⟨T, hT, K, free, U, hc, hfreec, ?_, ?_, ?_, hU.1, hUeq⟩
+  refine ⟨T, hT, K, free, U, hc, hfreec, ?_, ?_, ?_, hU.1, hUeq, ?_⟩
   · intro t ht Y Z
     filter_upwards [Lp.coeFn_smul σ (B (a * t) Y Z), (hB (a * t) (mul_pos ha ht) Y Z).1]
       with x hx hBx
@@ -2058,6 +2062,14 @@ theorem exists_euclidean_mild_solution {V E : Type*}
   · intro t ht
     simpa [free, max_eq_left (mul_nonneg ha.le ht)] using (hheatrep (a * t)).2
   · simpa only [intervalIntegral.integral_same, add_zero, hfree₀] using hUeq ⟨0, le_rfl, hT.le⟩
+  · intro W hW hWeq
+    apply huniq W
+    refine ⟨hW, ?_⟩
+    apply ContinuousMap.ext
+    intro t
+    change W t = free t + D W W t
+    rw [(hD W W).1 t]
+    exact hWeq t
 
 end Measureman
 

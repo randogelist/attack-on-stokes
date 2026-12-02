@@ -616,6 +616,16 @@ and Quot.sound. The theorem covers the native T^3 deterministic criterion.
 The original T^3 Gaussian and its permitted variance changes still require
 source evidence.
 
+The Euclidean projected heat operator is now a bounded bilinear map on
+weighted Fourier L2, continuous in operator norm for positive times.
+The Bochner Duhamel integral gives a continuous path and a uniform
+square-root time bound. Lean 4.33.0 checked local mild existence and
+uniqueness in the constructed norm ball, with the original initial
+datum and Navier-Stokes viscosity and divergence factors. The axiom
+audit reported only propext, Classical.choice, and Quot.sound. Restart
+compatibility, global continuation, and smooth physical recovery remain
+to be checked for the Euclidean bridge.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
