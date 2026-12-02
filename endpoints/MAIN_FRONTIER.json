@@ -2,6 +2,74 @@
   "schema": "ggh-main-frontier-v5",
   "classification": "B_TIER_MAIN_ARCHITECTURE_NOT_LEAN_AUDIT_MANIFEST",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
+  "checkpoints": {
+    "Checkpoint_Major": {
+      "kind": "named_research_goals",
+      "scope": {
+        "dimension": "every finite integer d >= 2",
+        "domains": [
+          "T^d",
+          "R^d"
+        ],
+        "viscosity": "nu > 0",
+        "unforced_horizon": "each finite T > 0 in a calibrated native context"
+      },
+      "goals": [
+        {
+          "name": "Forced FDSN",
+          "equation": "forced",
+          "endpoint": "FDSN_ALL_DIMENSIONAL_EXTENSION",
+          "main_edges": [
+            "M9"
+          ],
+          "target": "Realize the forced graph and its additive action on both domains, with smooth regular witnesses in every dimension. Extend singular seed-to-family results to the stated higher-dimensional domains with the required data, transfer and uniqueness hypotheses.",
+          "open_scope": "M9.6 requires full-class comparison on the cylinder. M9.8 requires a finite-energy singular lift on pure R^d for d > 3."
+        },
+        {
+          "name": "Unforced GGH",
+          "equation": "unforced",
+          "endpoint": "GGH_MAIN",
+          "main_edges": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6"
+          ],
+          "target": "At each fixed context, construct the complete ambient Stokes Hilbert space and represent the admitted smooth regular domain D_T by the smooth-readout quotient, with exact ordinary NSE readout. Use compatible horizons for a global-in-time conclusion."
+        },
+        {
+          "name": "Unforced Ehrenfest obstruction",
+          "equation": "unforced",
+          "endpoint": "GGH_O",
+          "main_edges": [
+            "M8"
+          ],
+          "support": [
+            "DU",
+            "EH"
+          ],
+          "obstruction_law": "GGH_EHRENFEST_OBSTRUCTION",
+          "target": "In every required context, an accessible finite radial endpoint implies graph-norm escape and divergent oriented Ehrenfest flux. The M8 witness goal is existence of such an endpoint in at least one required context."
+        },
+        {
+          "name": "Unforced constructive conjecture",
+          "equation": "unforced",
+          "endpoint": "GGH_C",
+          "main_edges": [
+            "M7"
+          ],
+          "support": [
+            "DU",
+            "EH"
+          ],
+          "target": "For every required context and every admissible smooth datum, construct an exact ordinary NSE GGH witness through T with that same readout. Equivalently, D_T is the entire smooth data space in every required context."
+        }
+      ],
+      "terminal_relation": "Under native calibration and the registered duality, GGH_O is equivalent to the negation of GGH_C. These are alternative outcomes of one coverage question."
+    }
+  },
   "supporting_root": "GGH",
   "main_endpoint": "GGH_MAIN",
   "main_edge_count": 11,

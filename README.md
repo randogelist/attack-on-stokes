@@ -17,6 +17,19 @@ The objective is to represent ordinary NSE regularity through a geometric Hilber
 
 [Project goal](PROJECT_GOAL.txt) · [Unforced statements](docs/UNFORCED.md) · [Forced statements](docs/FORCED.md) · [CI on WSL-Leaner](ci/README.md) · [Formalization and evidence](docs/FORMALIZATION.md) · [Bridge source index](endpoints/BRIDGE_SOURCE_INDEX.md) · [Detailed bridge dossiers](endpoints/BRIDGE_DETAIL_INDEX.md) · [Local Lean endpoints by bridge step](endpoints/SUBSPINE_CUTOUT_ENDPOINTS.md) · [Native source refinements](endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md) · [Bridge interface and acceptance index](endpoints/BRIDGE_INTERFACE_INDEX.md) · [GGH characterisation](docs/CHARACTERISATION.md)
 
+## Checkpoint_Major
+
+The four goals range over every finite dimension $d\ge 2$ on both the periodic torus $\mathbb T^d$ and the whole space $\mathbb R^d$, at positive viscosity. For the unforced goals, fix a finite horizon $T>0$ and let $D_T$ denote the smooth data admitting an exact ordinary NSE readout through $T$.
+
+| Goal | Registered endpoint | Target |
+| --- | --- | --- |
+| 1. Forced FDSN | M9 · `FDSN_ALL_DIMENSIONAL_EXTENSION` | Realize the forced graph action and smooth regular witnesses on both domains. Extend singular seed-to-family results within their stated uniqueness classes. A finite-energy lift on pure $\mathbb R^d$ for $d>3$ is an open target. |
+| 2. Unforced GGH | M1–M6 · `GGH_MAIN` | Construct the complete ambient Stokes Hilbert space and identify the smooth-readout quotient with $D_T$. Global-in-time readout uses compatible finite horizons. |
+| 3. Unforced Ehrenfest obstruction | EH · `GGH_EHRENFEST_OBSTRUCTION` and M8 · `GGH_O` | In each context, derive graph-norm escape and divergent oriented flux at any accessible radial endpoint. M8 asks for one actual endpoint in at least one context. |
+| 4. Unforced constructive conjecture | M7 · `GGH_C` | In every context, every smooth admissible datum has a GGH witness through $T$ whose readout is that same datum. |
+
+Under the registered duality, a witness for M8 disproves M7, and universal exact coverage rules out M8. Both conjectures are open. [Master goal register](endpoints/MAIN_FRONTIER.json) · [Forced frontier](endpoints/FORCED_FRONTIER.txt) · [Terminal conjecture junction](endpoints/CONJECTURAL_CLOSURE_JUNCTION.md)
+
 ## Priority theorems
 
 | Priority | What it supplies | Native check |

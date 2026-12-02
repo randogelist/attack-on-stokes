@@ -193,3 +193,10 @@ See FORCED_FRONTIER.txt and MAIN_FRONTIER.json. The macro goal,
 unforced public indices, original modules, AB01--AB64, evidence,
 active native construction batch and provider status are preserved.
 No new theorem-level proof or certification is claimed.
+
+NAMED CHECKPOINT | Checkpoint_Major
+Ordered goals for both T^d and R^d in every finite dimension d >= 2:
+forced FDSN (M9), unforced GGH (M1--M6), unforced Ehrenfest obstruction
+(EH/M8), and the unforced constructive conjecture (M7).
+Scope and quantifiers: README.md#checkpoint_major and the Checkpoint_Major
+entry in endpoints/MAIN_FRONTIER.json.
