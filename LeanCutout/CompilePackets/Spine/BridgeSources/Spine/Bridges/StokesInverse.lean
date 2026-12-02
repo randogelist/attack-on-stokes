@@ -75,9 +75,10 @@ private theorem int_mem {T : ℝ} (hT : 0 ≤ T) (f : F V T) : IntervalIntegrabl
 
 /-- Uniform finite-band maximal regularity of every native weak trajectory,
 with the time derivative and actual high norm on the left side. -/
-theorem finite_estimate {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : X S T) (n : ℕ) :
+theorem finite_estimate_with_energy {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : X S T) (n : ℕ) (E : ℝ)
+    (energy : StokesBand.energy (S.band n) (S.cut n (S.J x.1.1)) ≤ E) :
     ‖(S.cut n).compLp x.1.2.2‖^2/ν + ν * ‖(S.cut n).compLp x.1.2.1‖^2 ≤
-      (1+ν*T)^2*(2*‖x.1.1‖^2+‖(S.cut n).compLp (coords S ν x).2‖^2/ν) := by
+      (1+ν*T)^2*(E+‖(S.cut n).compLp (coords S ν x).2‖^2/ν) := by
   let a := x.1.1; let u := x.1.2.1; let v := x.1.2.2; let f := (coords S ν x).2
   let y (t : ℝ) := S.J a + ∫ r in 0..t, v r
   let z (t : ℝ) := S.cut n (y t)
@@ -110,17 +111,27 @@ theorem finite_estimate {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : X S T) (n 
     rw [← show S.J (S.J (u r)) = y r from hr]; exact S.highBound n (u r)
   change (∫ r in 0..T, ‖S.cut n (v r)‖^2)/ν + _ ≤ _ at hE
   rw [heq,h0] at hE
-  change ‖(S.cut n).compLp v‖^2/ν + ν*‖(S.cut n).compLp u‖^2 ≤ (1+ν*T)^2*(2*‖a‖^2+‖(S.cut n).compLp f‖^2/ν)
+  change ‖(S.cut n).compLp v‖^2/ν + ν*‖(S.cut n).compLp u‖^2 ≤ (1+ν*T)^2*(E+‖(S.cut n).compLp f‖^2/ν)
   rw [← time_projection S n hT.le v,← time_projection S n hT.le u,← time_projection S n hT.le f]
   exact (add_le_add le_rfl (mul_le_mul_of_nonneg_left hhigh hν.le)).trans
-    (hE.trans (mul_le_mul_of_nonneg_left (add_le_add (S.dataEnergy n a) le_rfl) (sq_nonneg _)))
+    (hE.trans (mul_le_mul_of_nonneg_left (add_le_add energy le_rfl) (sq_nonneg _)))
 
-theorem estimate {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : X S T) :
-    ‖x.1.2.2‖^2/ν + ν*‖x.1.2.1‖^2 ≤ (1+ν*T)^2*(2*‖x.1.1‖^2+‖(coords S ν x).2‖^2/ν) := by
+theorem finite_estimate {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : X S T) (n : ℕ) :
+    ‖(S.cut n).compLp x.1.2.2‖^2/ν + ν * ‖(S.cut n).compLp x.1.2.1‖^2 ≤
+      (1+ν*T)^2*(2*‖x.1.1‖^2+‖(S.cut n).compLp (coords S ν x).2‖^2/ν) :=
+  finite_estimate_with_energy S hT hν x n _ (S.dataEnergy n x.1.1)
+
+theorem estimate_with_energy {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : X S T) (E : ℝ)
+    (energy : ∀ n, StokesBand.energy (S.band n) (S.cut n (S.J x.1.1)) ≤ E) :
+    ‖x.1.2.2‖^2/ν + ν*‖x.1.2.1‖^2 ≤ (1+ν*T)^2*(E+‖(coords S ν x).2‖^2/ν) := by
   exact le_of_tendsto_of_tendsto'
     ((((timeCut_tendsto S x.1.2.2).norm.pow 2).div_const ν).add (((timeCut_tendsto S x.1.2.1).norm.pow 2).const_mul ν))
-    (((((timeCut_tendsto S (coords S ν x).2).norm.pow 2).div_const ν).const_add _).const_mul _) (finite_estimate S hT hν x)
+    (((((timeCut_tendsto S (coords S ν x).2).norm.pow 2).div_const ν).const_add _).const_mul _) (fun n => finite_estimate_with_energy S hT hν x n E (energy n))
 
+
+theorem estimate {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : X S T) :
+    ‖x.1.2.2‖^2/ν + ν*‖x.1.2.1‖^2 ≤ (1+ν*T)^2*(2*‖x.1.1‖^2+‖(coords S ν x).2‖^2/ν) :=
+  estimate_with_energy S hT hν x _ (fun n => S.dataEnergy n x.1.1)
 
 /-- The equation and trace control the full norm on the native space of
 distributional trajectories. In particular its coordinate range is closed. -/
