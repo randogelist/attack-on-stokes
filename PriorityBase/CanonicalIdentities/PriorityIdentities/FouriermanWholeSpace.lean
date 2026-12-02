@@ -3942,3 +3942,32 @@ theorem wholeSpaceThree_gaussian_convolution_eq_realHeat
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_gaussian_convolution_eq_realHeat
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+
+/-- On common integrable data, the rough forcing bound controls the native
+projected heat operator itself at the full lag. -/
+theorem wholeSpaceThree_native_projected_heat_rough_bound
+    (r : ℝ) (hr : 0 < r) (f : Space → Space) (hfM : Measurable f)
+    (hf₁ : Integrable f volume) (hf₂ : MemLp f 2 volume) (hf₃ : MemLp f (3 / 2) volume) :
+    ‖wholeSpaceThreeHeatH1CLM (r + r) (add_pos hr hr) (realLeray (hf₂.toLp f))‖ ≤
+      (Real.pi ^ (3 / 2 : ℝ) / ((6 / 5) * Real.pi) ^ (5 / 4 : ℝ)) *
+        (r ^ (-(1 / 4 : ℝ)) + (Real.sqrt 2 * Real.pi) * r ^ (-(3 / 4 : ℝ))) *
+          (eLpNorm f (3 / 2) volume).toReal := by
+  obtain ⟨g, u, hg, hu, _, hb⟩ :=
+    wholeSpaceThree_projected_rough_heat_bound r hr f hfM hf₃
+  have he : g = wholeSpaceThreeRealHeatCLM r hr.le (hf₂.toLp f) :=
+    Lp.ext (hg.trans (wholeSpaceThree_gaussian_convolution_eq_realHeat
+      r hr f hfM hf₁ hf₂ hf₃).symm)
+  have heq : wholeSpaceThreeHeatH1CLM (r + r) (add_pos hr hr) (realLeray (hf₂.toLp f)) = u := by
+    apply physicalH1Velocity_injective
+    rw [wholeSpaceThree_heatH1CLM_velocity, hu, he,
+      wholeSpaceThree_realHeat_add r r hr.le hr.le, wholeSpaceThree_realHeat_leray_commute r hr.le (hf₂.toLp f)]
+  rwa [heq]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_native_projected_heat_rough_bound
