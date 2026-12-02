@@ -495,9 +495,25 @@ name = "CriticalFourierInputs"
 srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
 roots = []
 globs = [
+  "Spine.Bridges.CellHolder",
   "Spine.Bridges.CriticalConvolution",
   "Spine.Bridges.FourierProduct",
   "Spine.Bridges.FourierShell",
+  "Spine.Bridges.GraphInterpolation",
   "Spine.Bridges.LatticeProduct",
+  "Spine.Bridges.M4_1T_Native",
+  "Spine.Bridges.PeriodicInterpolation",
+  "Spine.Bridges.PeriodicStokes",
   "Spine.Bridges.SobolevProduct",
+  "Spine.Bridges.SpectralInterpolation",
+  "Spine.Bridges.SpectralTrace",
+  "Spine.Bridges.StokesBand",
+  "Spine.Bridges.StokesEvaluation",
+  "Spine.Bridges.StokesGap",
+  "Spine.Bridges.StokesGraph",
+  "Spine.Bridges.StokesInhomogeneous",
+  "Spine.Bridges.StokesInverse",
+  "Spine.Bridges.StokesSpectrum",
+  "Spine.Bridges.WR05C_L5_TRACE_Native",
+  "Spine.Bridges.WeakTime",
 ]
