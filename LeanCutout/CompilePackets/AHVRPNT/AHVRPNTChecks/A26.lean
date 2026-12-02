@@ -1,3 +1,3 @@
-import AHVRPrimeMoments
+import AHVRPrimeMomentWitness
 
 #check AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment

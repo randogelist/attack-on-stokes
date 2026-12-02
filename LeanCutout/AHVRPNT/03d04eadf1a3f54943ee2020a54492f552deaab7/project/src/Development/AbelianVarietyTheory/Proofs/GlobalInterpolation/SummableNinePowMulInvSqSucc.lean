@@ -1,5 +1,4 @@
-import Mathlib.NumberTheory.LSeries.Nonvanishing
-import Mathlib.Analysis.SumIntegralComparisons
+import Mathlib.NumberTheory.LSeries.DirichletContinuation
 open Complex DirichletCharacter ArithmeticFunction MeasureTheory
 
 namespace GlobalTheory

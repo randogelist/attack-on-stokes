@@ -1,3 +1,3 @@
-import AHVRPrimeMoments
+import AHVRPrimeMomentWitness
 
 #check AHVR.zeroCountingMeasure_from_primePowerMoments

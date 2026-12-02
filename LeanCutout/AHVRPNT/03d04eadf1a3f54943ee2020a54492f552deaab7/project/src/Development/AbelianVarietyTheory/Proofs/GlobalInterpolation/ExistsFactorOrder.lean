@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Complex.Basic
 
 namespace GlobalTheory.FactorOrderExistence
 

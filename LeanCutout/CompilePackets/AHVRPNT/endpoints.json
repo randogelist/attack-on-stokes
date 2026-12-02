@@ -31,9 +31,9 @@
       "id": "A02",
       "group": "moments",
       "declaration": "AHVR.zeroCountingMeasure_from_primePowerMoments",
-      "owner_module": "AHVRPrimeMoments",
-      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
-      "owner_line": 88,
+      "owner_module": "AHVRPrimeMomentWitness",
+      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMomentWitness.lean",
+      "owner_line": 89,
       "check_module": "AHVRPNTChecks.A02",
       "check_file": "AHVRPNTChecks/A02.lean",
       "module_target": "+AHVRPNTChecks.A02"
@@ -66,7 +66,7 @@
       "declaration": "AHVR.PrimeReconstruction.correctedResponse_tendsto_euler",
       "owner_module": "AHVRPrimeEuler",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
-      "owner_line": 155,
+      "owner_line": 177,
       "check_module": "AHVRPNTChecks.A05",
       "check_file": "AHVRPNTChecks/A05.lean",
       "module_target": "+AHVRPNTChecks.A05"
@@ -99,7 +99,7 @@
       "declaration": "AHVR.PrimeReconstruction.fullMellin_eq_correctedResponse",
       "owner_module": "AHVRPrimeContinuation",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
-      "owner_line": 161,
+      "owner_line": 243,
       "check_module": "AHVRPNTChecks.A08",
       "check_file": "AHVRPNTChecks/A08.lean",
       "module_target": "+AHVRPNTChecks.A08"
@@ -132,7 +132,7 @@
       "declaration": "AHVR.PrimeReconstruction.primeTailRate_tendsto_zero",
       "owner_module": "AHVRPrimeRate",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean",
-      "owner_line": 22,
+      "owner_line": 24,
       "check_module": "AHVRPNTChecks.A11",
       "check_file": "AHVRPNTChecks/A11.lean",
       "module_target": "+AHVRPNTChecks.A11"
@@ -143,7 +143,7 @@
       "declaration": "AHVR.PrimeReconstruction.multiplicity_pos_iff",
       "owner_module": "AHVRPrimeZeros",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
-      "owner_line": 50,
+      "owner_line": 52,
       "check_module": "AHVRPNTChecks.A12",
       "check_file": "AHVRPNTChecks/A12.lean",
       "module_target": "+AHVRPNTChecks.A12"
@@ -154,7 +154,7 @@
       "declaration": "AHVR.PrimeReconstruction.finite_zeros_on_compact",
       "owner_module": "AHVRPrimeZeros",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
-      "owner_line": 66,
+      "owner_line": 68,
       "check_module": "AHVRPNTChecks.A13",
       "check_file": "AHVRPNTChecks/A13.lean",
       "module_target": "+AHVRPNTChecks.A13"
@@ -165,7 +165,7 @@
       "declaration": "AHVR.PrimeReconstruction.characterResponse_scaled_tendsto",
       "owner_module": "AHVRPrimeZeros",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
-      "owner_line": 143,
+      "owner_line": 145,
       "check_module": "AHVRPNTChecks.A14",
       "check_file": "AHVRPNTChecks/A14.lean",
       "module_target": "+AHVRPNTChecks.A14"
@@ -187,7 +187,7 @@
       "declaration": "AHVR.PrimeReconstruction.multiplicity_eq_spectral_fiber",
       "owner_module": "AHVRPrimeIdentification",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
-      "owner_line": 79,
+      "owner_line": 82,
       "check_module": "AHVRPNTChecks.A16",
       "check_file": "AHVRPNTChecks/A16.lean",
       "module_target": "+AHVRPNTChecks.A16"
@@ -198,7 +198,7 @@
       "declaration": "AHVR.PrimeReconstruction.spectrumStatistic_eq_zeroStatistic",
       "owner_module": "AHVRPrimeIdentification",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
-      "owner_line": 97,
+      "owner_line": 100,
       "check_module": "AHVRPNTChecks.A17",
       "check_file": "AHVRPNTChecks/A17.lean",
       "module_target": "+AHVRPNTChecks.A17"
@@ -209,7 +209,7 @@
       "declaration": "AHVR.PrimeReconstruction.poisson_spectrum_weak_limit",
       "owner_module": "AHVRPrimeSpectral",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean",
-      "owner_line": 137,
+      "owner_line": 132,
       "check_module": "AHVRPNTChecks.A18",
       "check_file": "AHVRPNTChecks/A18.lean",
       "module_target": "+AHVRPNTChecks.A18"
@@ -229,8 +229,8 @@
       "id": "A20",
       "group": "component",
       "declaration": "AHVR.zeroCountingMeasure_from_continuedPrimePowers",
-      "owner_module": "AHVRPrimeGerm",
-      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
+      "owner_module": "AHVRPrimeGermWitness",
+      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGermWitness.lean",
       "owner_line": 71,
       "check_module": "AHVRPNTChecks.A20",
       "check_file": "AHVRPNTChecks/A20.lean",
@@ -242,7 +242,7 @@
       "declaration": "AHVR.principal_zeroCountingMeasure_from_continuedPrimePowers",
       "owner_module": "AHVRPrimeGerm",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
-      "owner_line": 78,
+      "owner_line": 10,
       "check_module": "AHVRPNTChecks.A21",
       "check_file": "AHVRPNTChecks/A21.lean",
       "module_target": "+AHVRPNTChecks.A21"
@@ -253,7 +253,7 @@
       "declaration": "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
       "owner_module": "AHVRPrimeContinuation",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
-      "owner_line": 222,
+      "owner_line": 268,
       "check_module": "AHVRPNTChecks.A22",
       "check_file": "AHVRPNTChecks/A22.lean",
       "module_target": "+AHVRPNTChecks.A22"
@@ -264,7 +264,7 @@
       "declaration": "AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT",
       "owner_module": "AHVRPrimeBoundary",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean",
-      "owner_line": 89,
+      "owner_line": 20,
       "check_module": "AHVRPNTChecks.A23",
       "check_file": "AHVRPNTChecks/A23.lean",
       "module_target": "+AHVRPNTChecks.A23"
@@ -295,8 +295,8 @@
       "id": "A26",
       "group": "component",
       "declaration": "AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment",
-      "owner_module": "AHVRPrimeMoments",
-      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "owner_module": "AHVRPrimeMomentWitness",
+      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMomentWitness.lean",
       "owner_line": 31,
       "check_module": "AHVRPNTChecks.A26",
       "check_file": "AHVRPNTChecks/A26.lean",
@@ -308,7 +308,7 @@
       "declaration": "AHVR.PrimeReconstruction.hasSum_primeMomentResponse",
       "owner_module": "AHVRPrimeMoments",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
-      "owner_line": 69,
+      "owner_line": 10,
       "check_module": "AHVRPNTChecks.A27",
       "check_file": "AHVRPNTChecks/A27.lean",
       "module_target": "+AHVRPNTChecks.A27"
@@ -319,7 +319,7 @@
       "declaration": "AHVR.principal_zeroCountingMeasure_from_primePowerMoments",
       "owner_module": "AHVRPrimeMoments",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
-      "owner_line": 96,
+      "owner_line": 22,
       "check_module": "AHVRPNTChecks.A28",
       "check_file": "AHVRPNTChecks/A28.lean",
       "module_target": "+AHVRPNTChecks.A28"
@@ -341,7 +341,7 @@
       "declaration": "AHVR.PrimeReconstruction.dyadic_zero_reciprocal_bound",
       "owner_module": "AHVRPrimeZeroSum",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroSum.lean",
-      "owner_line": 14,
+      "owner_line": 18,
       "check_module": "AHVRPNTChecks.A30",
       "check_file": "AHVRPNTChecks/A30.lean",
       "module_target": "+AHVRPNTChecks.A30"
@@ -352,7 +352,7 @@
       "declaration": "AHVR.PrimeReconstruction.rawCharacterEstimate_of_truncatedExplicitFormula",
       "owner_module": "AHVRPrimeExplicitFormula",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeExplicitFormula.lean",
-      "owner_line": 76,
+      "owner_line": 77,
       "check_module": "AHVRPNTChecks.A31",
       "check_file": "AHVRPNTChecks/A31.lean",
       "module_target": "+AHVRPNTChecks.A31"
@@ -363,7 +363,7 @@
       "declaration": "AHVR.zeroCountingMeasure_from_primePowers_of_explicitFormula_and_zeroCounts",
       "owner_module": "AHVRPrimeExplicitFormula",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeExplicitFormula.lean",
-      "owner_line": 198,
+      "owner_line": 199,
       "check_module": "AHVRPNTChecks.A32",
       "check_file": "AHVRPNTChecks/A32.lean",
       "module_target": "+AHVRPNTChecks.A32"
@@ -385,7 +385,7 @@
       "declaration": "AHVR.PrimeReconstruction.lFunction_order_eq_multiplicity",
       "owner_module": "AHVRPrimeOrderTransfer",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean",
-      "owner_line": 38,
+      "owner_line": 39,
       "check_module": "AHVRPNTChecks.A34",
       "check_file": "AHVRPNTChecks/A34.lean",
       "module_target": "+AHVRPNTChecks.A34"
