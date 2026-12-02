@@ -1777,3 +1777,33 @@ theorem wholeSpaceThree_leray_scalarGradient_eq_zero
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_leray_scalarGradient_eq_zero
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open scoped ContDiff InnerProductSpace
+
+/-- The classical pressure gradient drops out of the enstrophy balance
+when the pressure and its gradient are square-integrable. -/
+theorem wholeSpaceThree_enstrophy_balance_of_scalar_pressure
+    (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t ν : ℝ) (hu : HasDerivAt u uₜ t)
+    (hsol : Solenoidal (physicalH1Velocity (u t)))
+    (H : Fin 3 → Fin 3 → SpatialL2)
+    (hH : ∀ i, SpatialWeakGradient (physicalH1Gradient i (u t)) (H i))
+    (conv : SpatialL2) (ψ : Space → ℝ) (hψ : ContDiff ℝ (∞ : WithTop ℕ∞) ψ)
+    (hp : MemLp ψ 2 volume) (hg : MemLp (scalarGradient ψ) 2 volume)
+    (hm : physicalH1Velocity uₜ + conv + hg.toLp (scalarGradient ψ) =
+      ν • (∑ i : Fin 3, H i i)) :
+    HasDerivAt (fun s => physicalH1Enstrophy (u s))
+      (2 * inner ℝ (∑ i : Fin 3, H i i) conv - 2 * ν * ‖∑ i : Fin 3, H i i‖ ^ 2) t := by
+  refine wholeSpaceThree_enstrophy_balance_of_momentum u uₜ t ν hu H hH conv
+    (hg.toLp (scalarGradient ψ)) hm ?_
+  have hL := wholeSpaceThree_laplacian_leray_fixed _ _ H hsol
+    (physicalH1_weakGradient (u t)) hH
+  rw [← hL, inner_realLeray_left, wholeSpaceThree_leray_scalarGradient_eq_zero ψ hψ hp hg,
+    inner_zero_right]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_scalar_pressure
