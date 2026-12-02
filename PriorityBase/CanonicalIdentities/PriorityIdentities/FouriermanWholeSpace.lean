@@ -1853,3 +1853,40 @@ theorem wholeSpaceThree_enstrophy_balance_of_ae_momentum
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_ae_momentum
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open scoped ContDiff InnerProductSpace
+
+theorem wholeSpaceThree_scalarGradient_sub_const (ψ : Space → ℝ)
+    (x : Space) (hψ : DifferentiableAt ℝ ψ x) (c : ℝ) :
+    scalarGradient (fun y => ψ y - c) x = scalarGradient ψ x := by
+  have he : fderiv ℝ (fun y => ψ y - c) x = fderiv ℝ ψ x := by
+    change fderiv ℝ (ψ - fun _ => c) x = _
+    rw [fderiv_sub hψ (differentiableAt_const c)]
+    simp
+  simp only [scalarGradient, he]
+
+/-- At each time slice the pressure may be normalized by a spatial
+constant before applying the square-integrable pressure argument. -/
+theorem wholeSpaceThree_enstrophy_balance_of_ae_momentum_normalized_pressure
+    (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t ν : ℝ) (hu : HasDerivAt u uₜ t)
+    (hsol : Solenoidal (physicalH1Velocity (u t)))
+    (H : Fin 3 → Fin 3 → SpatialL2)
+    (hH : ∀ i, SpatialWeakGradient (physicalH1Gradient i (u t)) (H i))
+    (conv : SpatialL2) (ψ : Space → ℝ) (hψ : ContDiff ℝ (∞ : WithTop ℕ∞) ψ)
+    (c : ℝ) (hp : MemLp (fun x => ψ x - c) 2 volume)
+    (hm : ∀ᵐ x ∂volume, physicalH1Velocity uₜ x + conv x + scalarGradient ψ x =
+      (ν • (∑ i : Fin 3, H i i) : SpatialL2) x) :
+    HasDerivAt (fun s => physicalH1Enstrophy (u s))
+      (2 * inner ℝ (∑ i : Fin 3, H i i) conv - 2 * ν * ‖∑ i : Fin 3, H i i‖ ^ 2) t := by
+  apply wholeSpaceThree_enstrophy_balance_of_ae_momentum
+    u uₜ t ν hu hsol H hH conv (fun x => ψ x - c) (hψ.sub contDiff_const) hp
+  filter_upwards [hm] with x hx
+  rw [wholeSpaceThree_scalarGradient_sub_const ψ x (hψ.differentiable (by simp) x) c]
+  exact hx
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_ae_momentum_normalized_pressure
