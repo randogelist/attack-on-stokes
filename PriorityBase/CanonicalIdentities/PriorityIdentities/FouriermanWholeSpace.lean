@@ -166,6 +166,32 @@ theorem wholeSpaceThree_cutoff_fderiv_bound :
   simpa [a, div_eq_mul_inv, mul_comm] using
     mul_le_mul_of_nonneg_left (hbound (a • x)) ha.le
 
+/-- The derivative of the truncated velocity is controlled by the original
+derivative and an inverse-radius multiple of the original velocity. -/
+theorem wholeSpaceThree_cutoff_velocity_fderiv_bound :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (v : Space → Space), ContDiff ℝ 1 v →
+      ∀ (n : ℕ) (x : Space),
+      ‖fderiv ℝ (fun y => wholeSpaceThreeCutoff n y • v y) x‖ ≤
+        ‖fderiv ℝ v x‖ + (C / ((n : ℝ) + 1)) * ‖v x‖ := by
+  obtain ⟨C, hC, hcut⟩ := wholeSpaceThree_cutoff_fderiv_bound
+  refine ⟨C, hC, ?_⟩
+  intro v hv n x
+  let b : ContDiffBump (0 : Space) := ⟨1, 2, by norm_num, by norm_num⟩
+  let c := wholeSpaceThreeCutoff n
+  have hc : ContDiff ℝ 1 c := by
+    change ContDiff ℝ 1 (fun y : Space => b (((n : ℝ) + 1)⁻¹ • y))
+    have hb : ContDiff ℝ 1 (b : Space → ℝ) := b.contDiff
+    have hscale : ContDiff ℝ 1 (fun y : Space => ((n : ℝ) + 1)⁻¹ • y) := by fun_prop
+    exact hb.comp hscale
+  have hn : 0 ≤ c x := b.nonneg
+  have hle : c x ≤ 1 := b.le_one
+  change ‖fderiv ℝ (c • v) x‖ ≤ _
+  rw [fderiv_smul (hc.differentiable one_ne_zero x) (hv.differentiable one_ne_zero x)]
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hn, ContinuousLinearMap.norm_smulRight_apply]
+  exact add_le_add (by simpa using mul_le_mul_of_nonneg_right hle (norm_nonneg _))
+    (mul_le_mul_of_nonneg_right (hcut n x) (norm_nonneg _))
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -174,3 +200,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_L6_of_compact_approximation
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_approximation
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_fderiv_bound
+#print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_velocity_fderiv_bound
