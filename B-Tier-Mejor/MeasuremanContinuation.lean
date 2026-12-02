@@ -614,6 +614,40 @@ theorem inverseNorm_energy_of_convolution {F : Type*} [MeasurableSpace F] [AddGr
   rw [hpull] at hheat
   exact hheat.trans (add_le_add_right hforce _)
 
+/-- The nonnegative inverse-norm energy estimate follows directly
+from the heat ODE on each Fourier coefficient and the projected
+convolution estimate, with the time interval fixed consistently. -/
+theorem inverseNorm_energy_of_fourier_ode {F E : Type*}
+    [MeasurableSpace F] [AddGroup F] [MeasurableAdd₂ F] [MeasurableNeg F]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    (μ : Measure F) [SFinite μ] [μ.IsAddRightInvariant]
+    {start finish ν : ℝ} (htime : start ≤ finish) (hν : 0 ≤ ν)
+    (C : ℝ≥0∞) {radius : F → ℝ} (hr : Measurable radius) (hr0 : ∀ x, 0 ≤ radius x)
+    (u forcing : ℝ × F → E) (hu : Measurable u) (hf : Measurable forcing)
+    (huc : ∀ x, ContinuousOn (fun t => u (t, x)) (Icc start finish))
+    (hfc : ∀ x, ContinuousOn (fun t => forcing (t, x)) (Icc start finish))
+    (hode : ∀ x, ∀ t ∈ Ioo start finish,
+      HasDerivAt (fun τ => u (τ, x)) (forcing (t, x) - (ν * radius x ^ 2) • u (t, x)) t)
+    (hprojected : ∀ t x, ENNReal.ofReal ‖forcing (t, x)‖ ≤
+      (C * ∫⁻ y, ENNReal.ofReal ‖u (t, y)‖ * ENNReal.ofReal ‖u (t, x - y)‖ ∂μ) *
+        ENNReal.ofReal (radius x)) :
+    (∫⁻ x, ENNReal.ofReal ‖u (finish, x)‖ / ENNReal.ofReal (radius x) ∂μ) +
+        ENNReal.ofReal ν * (∫⁻ t in Ioc start finish,
+          ∫⁻ x, ENNReal.ofReal (radius x) * ENNReal.ofReal ‖u (t, x)‖ ∂μ) ≤
+      (∫⁻ x, ENNReal.ofReal ‖u (start, x)‖ / ENNReal.ofReal (radius x) ∂μ) +
+        C * (∫⁻ t in Ioc start finish, (∫⁻ x, ENNReal.ofReal ‖u (t, x)‖ ∂μ) ^ 2) := by
+  refine inverseNorm_energy_of_convolution μ (volume.restrict (Ioc start finish))
+    (ENNReal.ofReal ν) C hr.ennreal_ofReal (fun _ => ENNReal.ofReal_ne_top)
+    (fun p => ENNReal.ofReal ‖u p‖) (fun p => ENNReal.ofReal ‖forcing p‖)
+    hu.norm.ennreal_ofReal hf.norm.ennreal_ofReal start finish ?_ hprojected
+  intro x
+  have hm : Measurable (fun t => forcing (t, x)) :=
+    hf.comp (measurable_id.prodMk measurable_const)
+  have hh := heatMode_dissipation_of_ode (mul_nonneg hν (sq_nonneg (radius x))) htime
+    (huc x) (hfc x) hm (hode x)
+  simpa only [ENNReal.ofReal_mul hν, ENNReal.ofReal_pow (hr0 x)] using hh
+
 /-- Square-integrable Fourier amplitudes give an integrable product
 at each output frequency. Reflection and translation preserve the
 frequency measure. -/
@@ -863,3 +897,4 @@ end Measureman
 #print axioms Measureman.heatMode_dissipation_of_ode
 #print axioms Measureman.inverseNorm_integrated_dissipation
 #print axioms Measureman.inverseNorm_energy_of_convolution
+#print axioms Measureman.inverseNorm_energy_of_fourier_ode
