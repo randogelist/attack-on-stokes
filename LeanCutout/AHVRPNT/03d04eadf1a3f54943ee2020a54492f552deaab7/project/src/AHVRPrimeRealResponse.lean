@@ -35,7 +35,7 @@ theorem characterResponse_real_axis_upper {q : ℕ} [NeZero q]
     by_cases he : χ.Even <;> simp [k, he]
   have harg : ((σ : ℂ) + (k : ℂ)) / 2 = (u : ℂ) := by
     simp [u, Complex.ofReal_div]
-  have hd : (Complex.digamma (u : ℂ)).re ≤ Real.log a :=
+  have hd : (logDeriv Complex.Gamma (u : ℂ)).re ≤ Real.log a :=
     (digamma_re_ofReal_le_log hu).trans (Real.log_le_log hu hua)
   have hpole₀ : (if q = 1 then (σ : ℂ)⁻¹ else 0).re ≤ 1 := by
     by_cases hq : q = 1

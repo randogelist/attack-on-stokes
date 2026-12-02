@@ -101,13 +101,13 @@ private theorem correction_analyticAt {q : ℕ} [NeZero q] (χ : DirichletCharac
     rw [Complex.div_ofNat_re, Complex.add_re]
     linarith
   have hG := gamma_analyticAt_of_re_pos hpos
-  have hd : AnalyticAt ℂ Complex.digamma ((s + κ) / 2) :=
+  have hd : AnalyticAt ℂ (logDeriv Complex.Gamma) ((s + κ) / 2) :=
     hG.deriv.div hG (Complex.Gamma_ne_zero_of_re_pos hpos)
-  have hdarg : AnalyticAt ℂ (fun z : ℂ => Complex.digamma ((z + κ) / 2)) s :=
+  have hdarg : AnalyticAt ℂ (fun z : ℂ => (logDeriv Complex.Gamma) ((z + κ) / 2)) s :=
     hd.comp (f := fun z : ℂ => (z + κ) / 2) (x := s) ((analyticAt_id.add analyticAt_const).div_const)
   have hs0 := Complex.ne_zero_of_re_pos (by linarith : 0 < s.re)
   change AnalyticAt ℂ (fun z : ℂ => (if q = 1 then z⁻¹ else 0) +
-    (Real.log ((q : ℝ) / Real.pi) : ℂ) / 2 + Complex.digamma ((z + κ) / 2) / 2) s
+    (Real.log ((q : ℝ) / Real.pi) : ℂ) / 2 + (logDeriv Complex.Gamma) ((z + κ) / 2) / 2) s
   split_ifs <;> fun_prop
 
 /-- A nonzero analytic germ solving a scalar linear ODE cannot vanish at the

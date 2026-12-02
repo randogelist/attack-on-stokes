@@ -58,7 +58,7 @@ theorem gamma_analyticAt_of_re_pos {z : ℂ} (hz : 0 < z.re) : AnalyticAt ℂ Co
 
 private theorem gammaR_response {s k : ℂ} (hs : 0 < (s + k).re) :
     HasDerivAt (fun z : ℂ => Gammaℝ (z + k))
-      (Gammaℝ (s + k) * (-(Real.log Real.pi : ℂ) / 2 + Complex.digamma ((s + k) / 2) / 2)) s := by
+      (Gammaℝ (s + k) * (-(Real.log Real.pi : ℂ) / 2 + (logDeriv Complex.Gamma) ((s + k) / 2) / 2)) s := by
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   have hpos : 0 < ((s + k) / 2).re := by rw [Complex.div_ofNat_re]; positivity
   have hgD := (gamma_analyticAt_of_re_pos hpos).differentiableAt
@@ -71,7 +71,7 @@ private theorem gammaR_response {s k : ℂ} (hs : 0 < (s + k).re) :
     apply (hneg.const_cpow (Or.inl hpi)).congr_deriv
     rw [Complex.ofReal_log Real.pi_pos.le]; ring
   have h2 : HasDerivAt (fun z : ℂ => Complex.Gamma ((z+k)/2))
-      (Complex.Gamma ((s+k)/2) * (Complex.digamma ((s+k)/2) / 2)) s := by
+      (Complex.Gamma ((s+k)/2) * ((logDeriv Complex.Gamma) ((s+k)/2) / 2)) s := by
     apply (hgD.hasDerivAt.comp s harg).congr_deriv
     change deriv Complex.Gamma ((s+k)/2) * (1/2) =
       Complex.Gamma ((s+k)/2) * ((deriv Complex.Gamma ((s+k)/2) / Complex.Gamma ((s+k)/2)) / 2)

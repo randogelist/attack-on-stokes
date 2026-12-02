@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Meromorphic.Basic
 import AHVRPrimeCorrectedSum
 import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
@@ -73,7 +74,10 @@ private theorem correctedPrimeSum_measurable {q : ℕ} (χ : DirichletCharacter 
 private theorem completionCorrection_measurable {q : ℕ} (χ : DirichletCharacter ℂ q) :
     Measurable (completionCorrection χ) := by
   classical
-  have hd := Complex.meromorphic_digamma.measurable
+  have hG : Meromorphic Complex.Gamma⁻¹ :=
+    fun z => (Complex.differentiable_one_div_Gamma.analyticAt z).meromorphicAt
+  have hΓ : Meromorphic Complex.Gamma := by simpa using hG.inv
+  have hd := hΓ.logDeriv.measurable
   unfold completionCorrection
   split_ifs <;> fun_prop
 
