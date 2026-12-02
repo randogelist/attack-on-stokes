@@ -1503,6 +1503,27 @@ noncomputable def euclideanFourierDivergence {V E : Type*}
   ∫ y, inner ℂ (frequency x) (f y) • g (x - y) ∂μ
 
 
+/-- The Fourier divergence contributes one output-frequency factor. -/
+theorem norm_euclideanFourierDivergence_le_convolution {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    (frequency : V → E) {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
+    ‖euclideanFourierDivergence μ frequency f g x‖ ≤
+      ‖frequency x‖ * (∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ) := by
+  have hi := integrable_convolutionAmplitude μ hf hg x
+  unfold euclideanFourierDivergence
+  calc
+    _ ≤ ∫ y, ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ∂μ :=
+      norm_integral_le_integral_norm _
+    _ ≤ ∫ y, ‖frequency x‖ * (‖f y‖ * ‖g (x - y)‖) ∂μ := by
+      refine integral_mono_of_nonneg (Eventually.of_forall fun _ => norm_nonneg _)
+        (hi.const_mul _) (Eventually.of_forall fun y => ?_)
+      change ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ≤ ‖frequency x‖ * (‖f y‖ * ‖g (x - y)‖)
+      rw [norm_smul, ← mul_assoc]
+      exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
+    _ = _ := integral_const_mul _ _
+
 /-- The unprojected frequency contraction is uniformly controlled by the
 two L² norms after dividing out its single output-frequency factor. -/
 theorem norm_euclideanFourierDivergence_le_L2 {V E : Type*}
@@ -1512,7 +1533,6 @@ theorem norm_euclideanFourierDivergence_le_L2 {V E : Type*}
     (frequency : V → E) {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
     ‖euclideanFourierDivergence μ frequency f g x‖ ≤ ‖frequency x‖ *
       (Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ)) := by
-  have hi := integrable_convolutionAmplitude μ hf hg x
   have hshift := μ.measurePreserving_sub_left x
   have hc : (2 : ℝ).HolderConjugate 2 := by constructor <;> norm_num
   have hholder := integral_mul_norm_le_Lp_mul_Lq (μ := μ) (f := f)
@@ -1524,20 +1544,20 @@ theorem norm_euclideanFourierDivergence_le_L2 {V E : Type*}
       Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ) := by
     norm_num [Real.rpow_two, ← Real.sqrt_eq_rpow, heq] at hholder
     exact hholder
-  unfold euclideanFourierDivergence
-  calc
-    _ ≤ ∫ y, ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ∂μ :=
-      norm_integral_le_integral_norm _
-    _ ≤ ∫ y, ‖frequency x‖ * (‖f y‖ * ‖g (x - y)‖) ∂μ := by
-      refine integral_mono_of_nonneg (Eventually.of_forall fun _ => norm_nonneg _)
-        (hi.const_mul _) (Eventually.of_forall fun y => ?_)
-      change ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ≤ ‖frequency x‖ * (‖f y‖ * ‖g (x - y)‖)
-      rw [norm_smul, ← mul_assoc]
-      exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
-    _ ≤ _ := by
-      rw [integral_const_mul]
-      exact mul_le_mul_of_nonneg_left hpair (norm_nonneg _)
+  exact (norm_euclideanFourierDivergence_le_convolution μ frequency hf hg x).trans
+    (mul_le_mul_of_nonneg_left hpair (norm_nonneg _))
 
+/-- The Leray projection preserves the frequency-weighted convolution bound. -/
+theorem norm_projectedFourierDivergence_le_convolution {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    (frequency : V → E) {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
+    ‖euclideanLeray (frequency x) (euclideanFourierDivergence μ frequency f g x)‖ ≤
+      ‖frequency x‖ * (∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ) := by
+  rw [euclideanLeray_eq_starProjection]
+  refine ((Submodule.span ℂ {frequency x})ᗮ.norm_starProjection_apply_le _).trans ?_
+  exact norm_euclideanFourierDivergence_le_convolution μ frequency hf hg x
 
 /-- The reciprocal frequency cancels the projected divergence factor,
 uniformly at arbitrarily small nonzero frequencies. -/
@@ -3045,3 +3065,5 @@ end Measureman
 #print axioms Measureman.measurable_euclideanFourierDivergence_path
 #print axioms Measureman.measurable_euclideanLeray
 #print axioms Measureman.exists_euclidean_mild_frequency_rep
+
+#print axioms Measureman.norm_projectedFourierDivergence_le_convolution

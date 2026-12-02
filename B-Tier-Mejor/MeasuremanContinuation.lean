@@ -1159,6 +1159,51 @@ theorem inverseNorm_energy_of_ae_duhamel {F : Type*} [MeasurableSpace F]
   simp only [hreduce, ENNReal.ofReal_mul ha, ENNReal.ofReal_pow (hr₀ x)] at hh
   exact hh hxe hx
 
+/-- A measurable Fourier path with the Duhamel and projected convolution
+majorants satisfies the inverse-norm energy estimate. -/
+theorem inverseNorm_energy_of_ae_duhamel_convolution {F : Type*}
+    [MeasurableSpace F] [AddGroup F] [MeasurableAdd₂ F] [MeasurableNeg F]
+    (μ : Measure F) [SFinite μ] [μ.IsAddRightInvariant]
+    {a finish : ℝ} (ha : 0 ≤ a) (ht : 0 ≤ finish)
+    {radius : F → ℝ} (hr : Measurable radius) (hr₀ : ∀ x, 0 ≤ radius x)
+    (u forcing : ℝ × F → ℝ≥0∞) (hu : Measurable u) (hf : Measurable forcing)
+    (C : ℝ≥0∞)
+    (hdom : ∀ t ∈ Icc 0 finish, ∀ᵐ x ∂μ, u (t, x) ≤
+      ENNReal.ofReal (Real.exp (-(a * radius x ^ 2 * t))) * u (0, x) +
+        ∫⁻ s in Ioc 0 t, ENNReal.ofReal (Real.exp (a * radius x ^ 2 * (s - t))) * forcing (s, x))
+    (hprojected : ∀ t x, forcing (t, x) ≤
+      (C * ∫⁻ y, u (t, y) * u (t, x - y) ∂μ) * ENNReal.ofReal (radius x)) :
+    (∫⁻ x, u (finish, x) / ENNReal.ofReal (radius x) ∂μ) +
+      ENNReal.ofReal a * (∫⁻ t in Ioc 0 finish, ∫⁻ x, ENNReal.ofReal (radius x) * u (t, x) ∂μ) ≤
+    (∫⁻ x, u (0, x) / ENNReal.ofReal (radius x) ∂μ) +
+      C * (∫⁻ t in Ioc 0 finish, (∫⁻ x, u (t, x) ∂μ) ^ 2) := by
+  let D (t : ℝ) := ∫⁻ x, ENNReal.ofReal (radius x) * u (t, x) ∂μ
+  let Q (t : ℝ) := (∫⁻ x, u (t, x) ∂μ) ^ (2 : ℕ)
+  have hD : Measurable D :=
+    Measurable.lintegral_prod_right' ((hr.ennreal_ofReal.comp measurable_snd).mul hu)
+  have hQ : Measurable Q := (Measurable.lintegral_prod_right' hu).pow_const _
+  have hforce :
+      (∫⁻ t in Ioc 0 finish, ∫⁻ x, forcing (t, x) / ENNReal.ofReal (radius x) ∂μ) ≤
+        C * ∫⁻ t in Ioc 0 finish, Q t := by
+    rw [← lintegral_const_mul C hQ]
+    apply lintegral_mono
+    intro t
+    exact inverseNorm_forcing_bound μ
+      (hu.comp (measurable_const.prodMk measurable_id)) (fun _ => ENNReal.ofReal_ne_top)
+      C (hprojected t)
+  have hheat := inverseNorm_energy_of_ae_duhamel μ ha ht hr hr₀ u forcing hu hf hdom
+  have hpull :
+      (∫⁻ t in Ioc 0 finish, ∫⁻ x, ENNReal.ofReal a *
+          (ENNReal.ofReal (radius x) * u (t, x)) ∂μ) =
+        ENNReal.ofReal a * ∫⁻ t in Ioc 0 finish, D t := by
+    rw [← lintegral_const_mul _ hD]
+    apply lintegral_congr
+    intro t
+    exact lintegral_const_mul _
+      (hr.ennreal_ofReal.mul (hu.comp (measurable_const.prodMk measurable_id)))
+  rw [hpull] at hheat
+  exact hheat.trans (add_le_add_right hforce _)
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -1196,3 +1241,4 @@ end Measureman
 #print axioms Measureman.heatMode_dissipation_le_ae
 #print axioms Measureman.inverseNorm_integrated_dissipation_ae
 #print axioms Measureman.inverseNorm_energy_of_ae_duhamel
+#print axioms Measureman.inverseNorm_energy_of_ae_duhamel_convolution
