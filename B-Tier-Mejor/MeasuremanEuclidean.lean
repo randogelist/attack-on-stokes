@@ -1500,6 +1500,59 @@ noncomputable def euclideanFourierDivergence {V E : Type*}
     (μ : Measure V) (frequency f g : V → E) (x : V) : E :=
   ∫ y, inner ℂ (frequency x) (f y) • g (x - y) ∂μ
 
+
+/-- The unprojected frequency contraction is uniformly controlled by the
+two L² norms after dividing out its single output-frequency factor. -/
+theorem norm_euclideanFourierDivergence_le_L2 {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    (frequency : V → E) {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
+    ‖euclideanFourierDivergence μ frequency f g x‖ ≤ ‖frequency x‖ *
+      (Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ)) := by
+  have hi := integrable_convolutionAmplitude μ hf hg x
+  have hshift := μ.measurePreserving_sub_left x
+  have hc : (2 : ℝ).HolderConjugate 2 := by constructor <;> norm_num
+  have hholder := integral_mul_norm_le_Lp_mul_Lq (μ := μ) (f := f)
+    (g := fun y => g (x - y)) hc (by simpa using hf)
+    (by simpa [Function.comp_def] using hg.comp_measurePreserving hshift)
+  have heq : (∫ y, ‖g (x - y)‖ ^ (2 : ℕ) ∂μ) = ∫ y, ‖g y‖ ^ (2 : ℕ) ∂μ :=
+    hshift.integral_comp (MeasurableEquiv.subLeft x).measurableEmbedding (fun y => ‖g y‖ ^ 2)
+  have hpair : (∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ) ≤
+      Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ) := by
+    norm_num [Real.rpow_two, ← Real.sqrt_eq_rpow, heq] at hholder
+    exact hholder
+  unfold euclideanFourierDivergence
+  calc
+    _ ≤ ∫ y, ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ∂μ :=
+      norm_integral_le_integral_norm _
+    _ ≤ ∫ y, ‖frequency x‖ * (‖f y‖ * ‖g (x - y)‖) ∂μ := by
+      refine integral_mono_of_nonneg (Eventually.of_forall fun _ => norm_nonneg _)
+        (hi.const_mul _) (Eventually.of_forall fun y => ?_)
+      change ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ≤ ‖frequency x‖ * (‖f y‖ * ‖g (x - y)‖)
+      rw [norm_smul, ← mul_assoc]
+      exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
+    _ ≤ _ := by
+      rw [integral_const_mul]
+      exact mul_le_mul_of_nonneg_left hpair (norm_nonneg _)
+
+
+/-- The reciprocal frequency cancels the projected divergence factor,
+uniformly at arbitrarily small nonzero frequencies. -/
+theorem norm_projectedFourierDivergence_div_frequency_le {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    (frequency : V → E) {f g : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : V) :
+    ‖euclideanLeray (frequency x) (euclideanFourierDivergence μ frequency f g x)‖ / ‖frequency x‖ ≤
+      Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ) := by
+  by_cases hx : frequency x = 0
+  · simp [hx, mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)]
+  · apply (div_le_iff₀ (norm_pos_iff.mpr hx)).mpr
+    rw [mul_comm _ ‖frequency x‖, euclideanLeray_eq_starProjection]
+    exact ((Submodule.span ℂ {frequency x})ᗮ.norm_starProjection_apply_le _).trans
+      (norm_euclideanFourierDivergence_le_L2 μ frequency hf hg x)
+
 /-- Changing either input on a null set leaves every convolution fiber
 unchanged. This is the representative-independence needed for L² inputs. -/
 theorem euclideanFourierDivergence_congr {V E : Type*}
@@ -2458,3 +2511,5 @@ end Measureman
 #print axioms Measureman.eq_mild_paths_of_short_interval
 #print axioms Measureman.eqOn_restart_mild_paths
 #print axioms Measureman.mild_join_identity
+#print axioms Measureman.norm_euclideanFourierDivergence_le_L2
+#print axioms Measureman.norm_projectedFourierDivergence_div_frequency_le
