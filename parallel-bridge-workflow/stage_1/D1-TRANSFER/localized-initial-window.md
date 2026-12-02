@@ -36,6 +36,12 @@ Assume A at the fixed dimension and viscosity. Each b_L is smooth, compactly sup
 
 Therefore any finite periodic endpoint would force every comparison subsequence on that horizon either to have unbounded per-cube Serrin norms or to lose the uniform short-interval modulus. In the second case, for some epsilon > 0 there are comparison indices, translated cubes, and intervals of lengths tending to zero with L^4_t L^(2d)_x norm at least epsilon on those intervals. This is a quantitative obstruction for this comparison construction. The all-cube control is still stronger than the original one-cell target.
 
+## Native three-dimensional comparison data
+
+For every smooth divergence-free lifted field b and R > 0, LocalizedDatum.lean constructs a divergence-free Schwartz datum equal to b on the closed ball of radius R with support in the closed ball of radius 3R. The map F(x) = χ(x)x uses a smooth cutoff χ equal to one on the radius-2R ball. The velocity is adj(DF(x)) b(F(x)). Its divergence is the determinant of DF times div b at F. This identity holds on the transition annulus, including points where DF loses rank. The cofactor vanishes on the exterior where F is locally constant.
+
+The theorem localized_wholeSpace_comparison_of_A in H0108DimensionalBridge.lean applies the dimensional whole-space hypothesis to these data with R = n+1. It produces global evolutions in the original viscosity whose initial velocities eventually agree exactly with each admissible lifted periodic datum on each compact set. Positive-time comparison and the uniform local gradient estimate remain open.
+
 ## Three-dimensional restart from one comparison slice
 
 Let t be strictly before a finite periodic maximal time T at viscosity ν > 0. Suppose smooth whole-space comparison fields at t converge to the native lifted velocity against compactly supported smooth scalar tests, component by component. Use the fixed native unitCubeSobolevBump χ, equal to one on the unit cube and supported in the radius-three ball. Suppose each of the nine integrals of χ times the squared directional derivative of a velocity component is eventually bounded by M along the spatial approximation. Testing the velocities against the derivative of χ times a derivative of the smooth limit and integrating by parts transfers each bound to the limit. The sum controls native physicalDissipation by 9M.

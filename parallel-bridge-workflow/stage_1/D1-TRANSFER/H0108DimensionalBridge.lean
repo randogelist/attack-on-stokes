@@ -1,3 +1,4 @@
+import LocalizedDatum
 import EuclideanContract3D
 import PeriodicContract3D
 import PriorityBase.H0108
@@ -273,4 +274,31 @@ theorem periodic_local_comparison_excludes_finite_front
 
 #print axioms periodic_local_comparison_excludes_finite_front
 
+
+/-- For an actual admissible periodic field, whole-space regularity
+supplies a family of global Euclidean evolutions. On every fixed compact
+set their initial velocities eventually agree exactly with the lift. -/
+theorem localized_wholeSpace_comparison_of_A {ν : ℝ} (hA : AllDimensions.NSE_A 3 ν)
+    (b : Field) (hb : SmoothSigmaZero b) :
+    ∃ (a : ℕ → Euclidean.Datum 3) (v : ℕ → Euclidean.Velocity 3) (q : ℕ → Euclidean.Pressure 3),
+      (∀ n, Euclidean.Evolution ν (a n) (v n) (q n) ⊤) ∧
+      (∀ n, tsupport (a n).value ⊆ Metric.closedBall 0 (3*((n:ℝ)+1))) ∧
+      ∀ K : Set Vec, IsCompact K → ∀ᶠ n in atTop, Set.EqOn (v n 0) b K := by
+  have data (n : ℕ) := Localization.exists_localized_datum b hb.smooth hb.divergence_free
+    (show 0 < (n : ℝ) + 1 by positivity)
+  choose a heq hsup using data
+  have solutions (n : ℕ) := hA (a n)
+  choose v q hsol using solutions
+  refine ⟨a,v,q,hsol,hsup,?_⟩
+  intro K hk
+  obtain ⟨C,hC⟩ := hk.exists_bound_of_continuousOn (f := fun x : Vec => x) continuous_id.continuousOn
+  obtain ⟨N,hN⟩ := exists_nat_ge C
+  filter_upwards [eventually_ge_atTop N] with n hn
+  rw [(hsol n).initial]
+  apply (heq n).mono
+  intro x hx
+  rw [Metric.mem_closedBall, dist_zero_right]
+  exact (hC x hx).trans ((hN.trans (Nat.cast_le.mpr hn)).trans (by linarith))
+
+#print axioms localized_wholeSpace_comparison_of_A
 end D1Transfer
