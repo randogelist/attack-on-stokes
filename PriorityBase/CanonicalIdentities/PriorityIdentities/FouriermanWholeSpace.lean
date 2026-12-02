@@ -868,3 +868,62 @@ theorem hessian_fourier_multiplier_sq_sum {ι F : Type*} [Fintype ι]
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.hessian_fourier_multiplier_sq_sum
+
+namespace Mejor.Fourierman
+open MeasureTheory FourierTransform MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.H1Fourier MethbokeAddon.QuasiFeffermanA.H1Spectral
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped FourierTransform BigOperators
+
+/-- Plancherel identifies squared whole-space Laplacian norm with the
+sum of all squared mixed-derivative norms for native L² witnesses. -/
+theorem wholeSpaceThree_laplacian_norm_sq_eq_hessian
+    (u : SpatialL2) (G : Fin 3 → SpatialL2) (H : Fin 3 → Fin 3 → SpatialL2)
+    (hu : SpatialWeakGradient u G) (hG : ∀ i, SpatialWeakGradient (G i) (H i)) :
+    (∑ i : Fin 3, ∑ j : Fin 3, ‖H i j‖ ^ 2) = ‖∑ i : Fin 3, H i i‖ ^ 2 := by
+  let F (v : SpatialL2) := (𝓕 (complexifyL2 v) : ComplexL2)
+  have hsum : F (∑ i : Fin 3, H i i) = ∑ i : Fin 3, F (H i i) := by
+    change 𝓕 (complexifyL2LI (∑ i : Fin 3, H i i)) = ∑ i : Fin 3, 𝓕 (complexifyL2LI (H i i))
+    rw [map_sum, fourier_sum]
+  have hpoint : ∀ᵐ ξ : Space ∂volume,
+      (∑ i : Fin 3, ∑ j : Fin 3, ‖F (H i j) ξ‖ ^ 2) =
+        ‖F (∑ i : Fin 3, H i i) ξ‖ ^ 2 := by
+    filter_upwards [spatialWeakGradient_fourier_ae hu,
+      ae_all_iff.mpr (fun i => spatialWeakGradient_fourier_ae (hG i)),
+      Lp.coeFn_finsetSum Finset.univ (fun i : Fin 3 => F (H i i))]
+      with ξ h₁ h₂ hSumAE
+    let a (i : Fin 3) := inner ℝ ξ (coordinateVector i)
+    let c : ℂ := 2 * Real.pi * Complex.I
+    let z : ComplexVector := (c * c) • F u ξ
+    have hm (i j : Fin 3) : F (H i j) ξ = (a i * a j) • z := by
+      change (𝓕 (complexifyL2 (H i j)) : ComplexL2) ξ = _
+      rw [h₂ i j, h₁ i]
+      change (c * (a j : ℂ)) • ((c * (a i : ℂ)) • F u ξ) = (a i * a j) • z
+      rw [← IsScalarTower.algebraMap_smul ℂ (a i * a j) z, smul_smul]
+      change _ = ((a i * a j : ℝ) : ℂ) • z
+      simp only [z, smul_smul, Complex.ofReal_mul]
+      congr 1
+      ring
+    rw [hsum]
+    change (∑ i : Fin 3, ∑ j : Fin 3, ‖F (H i j) ξ‖ ^ 2) =
+      ‖(∑ i : Fin 3, F (H i i)) ξ‖ ^ 2
+    rw [show (∑ i : Fin 3, F (H i i)) ξ = ∑ i : Fin 3, F (H i i) ξ from hSumAE]
+    simp_rw [hm, ← pow_two, ← Finset.sum_smul]
+    exact hessian_fourier_multiplier_sq_sum a z
+  have hint (i j : Fin 3) : Integrable (fun ξ : Space => ‖F (H i j) ξ‖ ^ 2) volume :=
+    integrable_fourier_energy (H i j)
+  calc
+    _ = ∑ i : Fin 3, ∑ j : Fin 3, ∫ ξ : Space, ‖F (H i j) ξ‖ ^ 2 := by
+      simp only [F, integral_fourier_energy]
+    _ = ∫ ξ : Space, ∑ i : Fin 3, ∑ j : Fin 3, ‖F (H i j) ξ‖ ^ 2 := by
+      rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hint i j))]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [integral_finsetSum _ (fun j _ => hint i j)]
+    _ = ∫ ξ : Space, ‖F (∑ i : Fin 3, H i i) ξ‖ ^ 2 := integral_congr_ae hpoint
+    _ = _ := integral_fourier_energy _
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_laplacian_norm_sq_eq_hessian
