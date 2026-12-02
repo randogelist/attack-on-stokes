@@ -860,10 +860,27 @@ Physical and Euclidean from the repository sources. The build contained
 no sorryAx. The native regularity and Gaussian family theorems use
 propext, Classical.choice and Quot.sound.
 
-MEASUREMAN-EUCLID remains open pending measurability of the entire
-native regularity event. The completed-measure proof for smooth PDE
-witnesses does not yet include all of the native energy and spectral
-window conditions.
+MEASUREMAN-EUCLID passes locally for every finite d ≥ 2 and ν > 0.
+MeasuremanEuclideanNativeEvent proves Measureman.measureman_euclid for the full native regularity event,
+squared physical L² norm greater than R, and the continuous-frequency
+critical norm of order d/2 − 1 greater than R. Each equivalent law
+differs from the fixed full-support reference by finitely many strictly
+positive coordinate variance changes. The full joint event is measurable
+under each completed law and its probabilities tend to one.
+
+MeasuremanEuclideanWeakBounds proves that simultaneous bounds on the
+physical L² norm and a spectral moment are closed for continuous fields
+in the compact-open topology. Compactly supported test functions identify
+each physical slice in a weakly compact dual ball. Frequency truncation
+and Fatou's lemma recover the full moment. Integer bounds encode all
+components, moment orders and compact time windows. Projection of the
+closed set of smooth solutions and bounds gives measurability for the
+completion of every finite law on the solenoidal Schwartz space.
+
+A second fresh Lean 4.33.0 build checked the four native dependencies
+and all 19 Measureman modules, including EuclideanWeakBounds and
+EuclideanNativeEvent. The terminal theorem Measureman.measureman_euclid
+reported only propext, Classical.choice and Quot.sound.
 
 MEASUREMAN-TORUS remains open. The local small-inverse-norm result is
 three-dimensional. The dimension-general bridge and verification of the

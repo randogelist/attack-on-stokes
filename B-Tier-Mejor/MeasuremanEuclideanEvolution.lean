@@ -56,9 +56,9 @@ theorem native_fourier_components {d : ℕ} {v : Field d} {f : Space d → Eucli
 
 /-- With angular frequencies the native moment differs from the moment in
 cycles per unit length by exactly the corresponding power of 2π. -/
-theorem native_fieldMoment_eq {d : ℕ} {v : Field d} {f : Space d → EuclideanSpace ℂ (Fin d)}
-    (hf : Integrable f volume) (h₂ : MemLp f 2 volume)
-    (hv : (fun x => complexifyVelocity d (v x)) = 𝓕⁻ f) (h : FiniteSlice v) (m : ℕ) :
+theorem native_fieldMoment_eq_of_component_spectra {d : ℕ} {v : Field d} {f : Space d → EuclideanSpace ℂ (Fin d)}
+    (h : FiniteSlice v)
+    (hF : ∀ᵐ x ∂volume, ∀ i, (Lp.fourierTransformₗᵢ (Space d) ℂ ((h i).toLp (vectorComponent v i))) x = f x i) (m : ℕ) :
     fieldMoment m v = ENNReal.ofReal ((2 * Real.pi)^m) *
       ∫⁻ x, ENNReal.ofReal (‖x‖ ^ m) * ENNReal.ofReal (‖f x‖ ^ 2) := by
   let c : ℝ := 2 * Real.pi
@@ -69,8 +69,6 @@ theorem native_fieldMoment_eq {d : ℕ} {v : Field d} {f : Space d → Euclidean
     measurableEmbedding_const_smul (Units.mk0 c hc.ne')
   have hcmap := hemb.lintegral_map (μ := (volume : Measure (Space d))) G
   rw [Measure.map_addHaar_smul volume hc.ne', lintegral_smul_measure] at hcmap
-  have hF : ∀ᵐ x ∂volume, ∀ i, (Lp.fourierTransformₗᵢ (Space d) ℂ ((h i).toLp (vectorComponent v i))) x = f x i :=
-    ae_all_iff.mpr (native_fourier_components hf h₂ hv h)
   calc
     fieldMoment m v = ENNReal.ofReal (inverseVolumeFactor d) * ∫⁻ x, G x := by
       simp only [fieldMoment, dif_pos h, spectralMoment, G]
@@ -87,6 +85,13 @@ theorem native_fieldMoment_eq {d : ℕ} {v : Field d} {f : Space d → Euclidean
       simp only [G, ha, norm_smul, Real.norm_of_nonneg hc.le, mul_pow, ENNReal.ofReal_mul (pow_nonneg hc.le m),
         EuclideanSpace.norm_sq_eq (f x), ENNReal.ofReal_sum_of_nonneg (fun i _ => sq_nonneg _), mul_assoc]
     _ = _ := lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
+
+theorem native_fieldMoment_eq {d : ℕ} {v : Field d} {f : Space d → EuclideanSpace ℂ (Fin d)}
+    (hf : Integrable f volume) (h₂ : MemLp f 2 volume)
+    (hv : (fun x => complexifyVelocity d (v x)) = 𝓕⁻ f) (h : FiniteSlice v) (m : ℕ) :
+    fieldMoment m v = ENNReal.ofReal ((2 * Real.pi)^m) *
+      ∫⁻ x, ENNReal.ofReal (‖x‖ ^ m) * ENNReal.ofReal (‖f x‖ ^ 2) := by
+  exact native_fieldMoment_eq_of_component_spectra h (ae_all_iff.mpr (native_fourier_components hf h₂ hv h)) m
 
 /-- All native angular spectral moments are bounded on every compact time
 window for the same real velocity. -/
@@ -109,7 +114,7 @@ theorem native_sobolev_windows_of_controlled_spectrum {d : ℕ} {v : Velocity d}
   exact mul_le_mul le_rfl (hB t ht) zero_le zero_le
 
 
-private theorem native_laplacian_eq {d : ℕ} (v : Field d) (hv : ContDiff ℝ 2 v) (x : Space d) :
+theorem native_laplacian_eq {d : ℕ} (v : Field d) (hv : ContDiff ℝ 2 v) (x : Space d) :
     ModifiedNSE.Euclidean.laplacian v x = (Δ v) x := by
   rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis v (EuclideanSpace.basisFun (Fin d) ℝ)]
   apply Finset.sum_congr rfl
@@ -119,6 +124,39 @@ private theorem native_laplacian_eq {d : ℕ} (v : Field d) (hv : ContDiff ℝ 2
   rw [hd.iteratedFDeriv_succ_apply_left' (m := ![EuclideanSpace.basisFun (Fin d) ℝ i, EuclideanSpace.basisFun (Fin d) ℝ i])]
   simp only [iteratedFDeriv_one_apply, EuclideanSpace.basisFun_apply]
   rfl
+
+/-- Assemble the native evolution from the smooth physical equations
+and the three energy conditions on the same velocity. -/
+theorem native_evolution_of_smooth {d : ℕ} (ν : ℝ) (a : Datum d)
+    (v : Velocity d) (p : Pressure d) (hinit : v 0 = a.value)
+    (hu : ContDiffOn ℝ (⊤ : ℕ∞) (fun z : ℝ × Space d => v z.1 z.2) (Ici 0 ×ˢ univ))
+    (hp : ContDiffOn ℝ (⊤ : ℕ∞) (fun z : ℝ × Space d => p z.1 z.2) (Ici 0 ×ˢ univ))
+    (hsol : ∀ t ≥ 0, ∀ x, ∑ i, (fderiv ℝ (v t) x (EuclideanSpace.basisFun (Fin d) ℝ i)) i = 0)
+    (hm : ∀ t > 0, ∀ x i, (deriv (fun s => v s x) t + fderiv ℝ (v t) x (v t x)) i =
+      (ν • (Δ (v t)) x) i - fderiv ℝ (p t) x (EuclideanSpace.basisFun (Fin d) ℝ i))
+    (hfinite : ∀ t ≥ 0, FiniteSlice (v t))
+    (hS : ∀ m : ℕ, ModifiedNSE.Physical.CompactWindowBounds (fun t => fieldMoment m (v t)) ⊤)
+    (hE : ∃ B : ℝ≥0, ∀ t ≥ 0, (∫⁻ x, ENNReal.ofReal (‖v t x‖ ^ 2)) ≤ (B : ℝ≥0∞)) :
+    Evolution ν a v p ⊤ := by
+  obtain ⟨B,hB⟩ := hE
+  have hpde := smooth_momentum_on_closed_halfline ν v p hu hp hm
+  have hset : {z : ℝ × Space d | Active ⊤ z.1} = Ici 0 ×ˢ univ := by ext z; simp [Active]
+  have hslice (t : ℝ) (ht : 0 ≤ t) : ContDiff ℝ (⊤ : ℕ∞) (v t) := by
+    rw [← contDiffOn_univ]
+    exact hu.comp (contDiff_const.prodMk contDiff_id).contDiffOn (fun x _ => ⟨ht,trivial⟩)
+  refine ⟨by simp, by rw [hset]; exact hu, by rw [hset]; exact hp, hinit, ?_, ?_,
+    fun t ht => hfinite t ht.1, hS,
+    B,fun t ht => hB t ht.1⟩
+  · intro t ht x
+    simpa only [divergence,spatialDerivative,basis,EuclideanSpace.basisFun_apply] using hsol t ht.1 x
+  · intro t ht x
+    rw [native_laplacian_eq _ ((hslice t ht.1).of_le (WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))) x]
+    ext i
+    have H := hpde t ht.1 x i
+    change (derivWithin (fun s => v s x) (Ici 0) t + fderiv ℝ (v t) x (v t x)) i +
+      fderiv ℝ (p t) x (basis i) = (ν • (Δ (v t)) x) i
+    simpa only [basis,EuclideanSpace.basisFun_apply] using (eq_sub_iff_add_eq.mp H)
+
 
 /-- Every small-inverse-mass solenoidal Schwartz datum has a global native
 ordinary unforced evolution, with its finite-energy and Sobolev contracts. -/
@@ -132,25 +170,9 @@ theorem native_regular_of_small_inverse_mass {d : ℕ} (hd : 1 < d) {ν : ℝ} (
     simpa only [e,EuclideanSpace.basisFun_apply,divergence,spatialDerivative,basis] using a.divergence_free x
   obtain ⟨v,p,hinit,hcontrol,hu,hp,hsol,hm⟩ :=
     exists_global_controlled_smooth_euclidean_solution hd hν a.value hdiv hsmall
-  have hpde := smooth_momentum_on_closed_halfline ν v p hu hp hm
-  obtain ⟨hfinite,B,hB⟩ := native_energy_of_controlled_spectrum hcontrol
-  have hset : {z : ℝ × Space d | Active ⊤ z.1} = Ici 0 ×ˢ univ := by ext z; simp [Active]
-  have hslice (t : ℝ) (ht : 0 ≤ t) : ContDiff ℝ (⊤ : ℕ∞) (v t) := by
-    rw [← contDiffOn_univ]
-    exact hu.comp (contDiff_const.prodMk contDiff_id).contDiffOn (fun x _ => ⟨ht,trivial⟩)
-  refine ⟨v,p,⟨by simp, by rw [hset]; exact hu, by rw [hset]; exact hp, hinit, ?_, ?_,
-    fun t ht => hfinite t ht.1, native_sobolev_windows_of_controlled_spectrum hcontrol,
-    B,fun t ht => hB t ht.1⟩⟩
-  · intro t ht x
-    simpa only [divergence,spatialDerivative,basis,EuclideanSpace.basisFun_apply] using hsol t ht.1 x
-  · intro t ht x
-    rw [native_laplacian_eq _ ((hslice t ht.1).of_le (WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))) x]
-    ext i
-    have H := hpde t ht.1 x i
-    change (derivWithin (fun s => v s x) (Ici 0) t + fderiv ℝ (v t) x (v t x)) i +
-      fderiv ℝ (p t) x (basis i) = (ν • (Δ (v t)) x) i
-    simpa only [basis,EuclideanSpace.basisFun_apply] using (eq_sub_iff_add_eq.mp H)
-
+  obtain ⟨hF,hE⟩ := native_energy_of_controlled_spectrum hcontrol
+  exact ⟨v,p,native_evolution_of_smooth ν a v p hinit hu hp hsol hm hF
+    (native_sobolev_windows_of_controlled_spectrum hcontrol) hE⟩
 
 /-- The native datum attached to a member of the solenoidal Schwartz space. -/
 def nativeDatum {d : ℕ} (g : solenoidalSchwartz d) : Datum d where

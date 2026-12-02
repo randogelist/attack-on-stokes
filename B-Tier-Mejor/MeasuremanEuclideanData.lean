@@ -119,16 +119,22 @@ theorem isOpen_euclideanSmallMassLargeData {d : ℕ} (hd : 1 < d) (ν R : ℝ) :
 
 
 open scoped Laplacian in
-/-- Global ordinary unforced regularity for a real Euclidean datum. -/
-def EuclideanGlobalRegular {d : ℕ} (ν : ℝ) (g : solenoidalSchwartz d) : Prop :=
+/-- A smooth velocity-pressure pair solving the ordinary unforced equations. -/
+def EuclideanSmoothSolution {d : ℕ} (ν : ℝ) (g : solenoidalSchwartz d)
+    (v : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
+    (P : ℝ → EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
   let V := EuclideanSpace ℝ (Fin d)
   let e := EuclideanSpace.basisFun (Fin d) ℝ
-  ∃ (v : ℝ → V → V) (P : ℝ → V → ℝ), v 0 = (g.val : V → V) ∧
+  v 0 = (g.val : V → V) ∧
     ContDiffOn ℝ (⊤ : ℕ∞) (fun z : ℝ × V => v z.1 z.2) (Set.Ici 0 ×ˢ Set.univ) ∧
     ContDiffOn ℝ (⊤ : ℕ∞) (fun z : ℝ × V => P z.1 z.2) (Set.Ici 0 ×ˢ Set.univ) ∧
     (∀ t ≥ 0, ∀ p, ∑ i, (fderiv ℝ (v t) p (e i)) i = 0) ∧
     ∀ t > 0, ∀ p i, (deriv (fun s => v s p) t + fderiv ℝ (v t) p (v t p)) i =
       (ν • (Δ (v t)) p) i - fderiv ℝ (P t) p (e i)
+
+/-- Global ordinary unforced regularity for a real Euclidean datum. -/
+def EuclideanGlobalRegular {d : ℕ} (ν : ℝ) (g : solenoidalSchwartz d) : Prop :=
+  ∃ v P, EuclideanSmoothSolution ν g v P
 
 /-- The regularity, energy and critical Fourier norm conditions are all
 tested on the same real solenoidal Schwartz datum. -/

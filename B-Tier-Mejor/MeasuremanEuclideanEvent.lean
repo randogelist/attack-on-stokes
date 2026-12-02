@@ -183,8 +183,21 @@ private noncomputable def flowTrace (d : ℕ) (w : FlowPair d) : C(Space d,Space
 
 private noncomputable def datumTrace {d : ℕ} (g : solenoidalSchwartz d) : C(Space d,Space d) := ⟨g.val, g.val.continuous⟩
 
-private theorem regular_iff_trace {d : ℕ} (ν : ℝ) (g : solenoidalSchwartz d) :
-    EuclideanGlobalRegular ν g ↔ datumTrace g ∈ flowTrace d '' flowWitnesses d ν := by
+/-- A smooth solution whose velocity admits an additional witness. -/
+def ConstrainedEuclideanRegular {d : ℕ} {K : Type*}
+    (test : (ℝ → Space d → Space d) → K → Prop) (ν : ℝ) (g : solenoidalSchwartz d) : Prop :=
+  ∃ u P k, EuclideanSmoothSolution ν g u P ∧ test u k
+
+private def constrainedWitnesses {d : ℕ} {K : Type*} (ν : ℝ)
+    (test : (ℝ → Space d → Space d) → K → Prop) : Set (FlowPair d × K) :=
+  {w | w.1 ∈ flowWitnesses d ν ∧ test (fun t x => w.1.1.1 (t,x)) w.2}
+
+private theorem constrained_iff_trace {d : ℕ} {K : Type*} (ν : ℝ)
+    (test : (ℝ → Space d → Space d) → K → Prop)
+    (hcongr : ∀ u v k, (∀ t ≥ 0, ∀ x, u t x = v t x) → (test u k ↔ test v k))
+    (g : solenoidalSchwartz d) :
+    ConstrainedEuclideanRegular test ν g ↔ datumTrace g ∈
+      (fun w : FlowPair d × K => flowTrace d w.1) '' constrainedWitnesses ν test := by
   let V := Space d
   let D := HalfSpace V
   have hud : UniqueDiffOn ℝ D := (uniqueDiffOn_Ici (0:ℝ)).prod uniqueDiffOn_univ
@@ -192,30 +205,35 @@ private theorem regular_iff_trace {d : ℕ} (ν : ℝ) (g : solenoidalSchwartz d
   have hr (z : ℝ × V) : r z ∈ D := ⟨(show 0 ≤ max z.1 0 from le_max_right _ _),trivial⟩
   have hid (z : ℝ × V) (hz : z ∈ D) : r z = z := Prod.ext (max_eq_left hz.1) rfl
   constructor
-  · rintro ⟨u,P,hinit,hu,hp,hdiv,hm⟩
+  · rintro ⟨u,P,k,⟨hinit,hu,hp,hdiv,hm⟩,hk⟩
     obtain ⟨U,hU,eU⟩ := exists_smoothFieldCode hud r hr hid hu
     obtain ⟨Q,hQ,eQ⟩ := exists_smoothFieldCode hud r hr hid hp
-    refine ⟨(U,Q), (fieldEquations_iff ν (U,Q) hU hQ eU eQ).mpr ⟨hdiv,hm⟩, ?_⟩
+    have H := (hcongr (fun t x => U.1 (t,x)) u k
+      (fun t ht x => eU (show (t,x) ∈ D from ⟨ht,trivial⟩))).mpr hk
+    refine ⟨((U,Q),k), ⟨(fieldEquations_iff ν (U,Q) hU hQ eU eQ).mpr ⟨hdiv,hm⟩,H⟩, ?_⟩
     apply ContinuousMap.ext
     intro x
     exact (eU (show (0,x) ∈ D from ⟨(show (0:ℝ) ≤ 0 from le_rfl),trivial⟩)).trans (congrFun hinit x)
-  · rintro ⟨w,hw,htrace⟩
+  · rintro ⟨⟨w,k⟩,⟨hw,hk⟩,htrace⟩
     let u (t : ℝ) (x : V) := w.1.1 (t,x)
     let P (t : ℝ) (x : V) := w.2.1 (t,x)
     have hU := hw.1
     have hQ := hw.2.1
     obtain ⟨hdiv,hm⟩ := (fieldEquations_iff ν w (u := u) (P := P) hU hQ (fun _ _ => rfl) (fun _ _ => rfl)).mp hw
-    refine ⟨u,P,funext (fun x => DFunLike.congr_fun htrace x), hU.contDiffOn, hQ.contDiffOn,hdiv,hm⟩
+    refine ⟨u,P,k,⟨funext (fun x => DFunLike.congr_fun htrace x), hU.contDiffOn, hQ.contDiffOn,hdiv,hm⟩,hk⟩
 
 private theorem polish_product {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
     [PolishSpace A] [PolishSpace B] : PolishSpace (A × B) := by infer_instance
 
-/-- The entire existential regularity event is measurable in the completion
-of every finite Borel law on real divergence-free Schwartz data. -/
-theorem euclideanGlobalRegular_nullMeasurableSet {d : ℕ} (ν : ℝ) :
+/-- A closed condition on the field and a Polish parameter gives a
+universally measurable regularity event. It may inspect all nonnegative times. -/
+theorem constrainedEuclideanRegular_nullMeasurableSet {d : ℕ} {K : Type*} [TopologicalSpace K]
+    [PolishSpace K] (ν : ℝ) (test : (ℝ → Space d → Space d) → K → Prop)
+    (hcongr : ∀ u v k, (∀ t ≥ 0, ∀ x, u t x = v t x) → (test u k ↔ test v k))
+    (hclosed : IsClosed {z : C(ℝ × Space d,Space d) × K | test (fun t x => z.1 (t,x)) z.2}) :
     letI := borel (solenoidalSchwartz d)
     ∀ (μ : Measure (solenoidalSchwartz d)) [IsFiniteMeasure μ],
-      NullMeasurableSet {g | EuclideanGlobalRegular ν g} μ := by
+      NullMeasurableSet {g | ConstrainedEuclideanRegular test ν g} μ := by
   let _ := borel (solenoidalSchwartz d)
   let _ : BorelSpace (solenoidalSchwartz d) := ⟨rfl⟩
   intro μ hμ
@@ -234,14 +252,30 @@ theorem euclideanGlobalRegular_nullMeasurableSet {d : ℕ} (ν : ℝ) :
   have : PolishSpace (SmoothFieldCode (ℝ × Space d) ℝ) := polish_smoothFieldCode
   have : PolishSpace (FlowPair d) := polish_product
     (A := SmoothFieldCode (ℝ × Space d) (Space d)) (B := SmoothFieldCode (ℝ × Space d) ℝ)
-  have hpol : PolishSpace (flowWitnesses d ν) := (closed_flowWitnesses d ν).polishSpace
-  have ha : AnalyticSet (flowTrace d '' flowWitnesses d ν) := by
+  let tr := fun w : FlowPair d × K => flowTrace d w.1
+  have hcW : IsClosed (constrainedWitnesses ν test) := by
+    exact ((closed_flowWitnesses d ν).preimage continuous_fst).inter
+      (hclosed.preimage (f := fun w : FlowPair d × K => (w.1.1.1,w.2)) (by fun_prop))
+  have : PolishSpace (FlowPair d × K) := polish_product
+  have : PolishSpace (constrainedWitnesses ν test) := hcW.polishSpace
+  have ha : AnalyticSet (tr '' constrainedWitnesses ν test) := by
     rw [image_eq_range]
-    exact analyticSet_range_of_polishSpace (ht.comp continuous_subtype_val)
-  have he : {g | EuclideanGlobalRegular ν g} = datumTrace ⁻¹' (flowTrace d '' flowWitnesses d ν) :=
-    Set.ext (regular_iff_trace ν)
+    exact analyticSet_range_of_polishSpace ((ht.comp continuous_fst).comp continuous_subtype_val)
+  have he : {g | ConstrainedEuclideanRegular test ν g} = datumTrace ⁻¹' (tr '' constrainedWitnesses ν test) :=
+    Set.ext (constrained_iff_trace ν test hcongr)
   rw [he]
   exact (analytic_nullMeasurableSet ha (μ.map datumTrace)).preimage ⟨hc.measurable, Measure.AbsolutelyContinuous.rfl⟩
+
+/-- The entire existential regularity event is measurable in the completion
+of every finite Borel law on real divergence-free Schwartz data. -/
+theorem euclideanGlobalRegular_nullMeasurableSet {d : ℕ} (ν : ℝ) :
+    letI := borel (solenoidalSchwartz d)
+    ∀ (μ : Measure (solenoidalSchwartz d)) [IsFiniteMeasure μ],
+      NullMeasurableSet {g | EuclideanGlobalRegular ν g} μ := by
+  let test (_ : ℝ → Space d → Space d) (_ : Unit) : Prop := True
+  have hclosed : IsClosed {z : C(ℝ × Space d,Space d) × Unit | test (fun t x => z.1 (t,x)) z.2} := isClosed_univ
+  simpa [ConstrainedEuclideanRegular,EuclideanGlobalRegular,test] using
+    constrainedEuclideanRegular_nullMeasurableSet ν test (fun _ _ _ _ => Iff.rfl) hclosed
 
 theorem euclideanRegularLargeData_nullMeasurableSet {d : ℕ} (hd : 1 < d) (ν R : ℝ) :
     letI := borel (solenoidalSchwartz d)
