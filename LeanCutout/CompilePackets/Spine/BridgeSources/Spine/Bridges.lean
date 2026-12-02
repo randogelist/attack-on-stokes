@@ -49,6 +49,7 @@ import Spine.Bridges.M4_5T
 import Spine.Bridges.CH01
 import Spine.Bridges.D4_WIENER_READOUT
 import Spine.Bridges.M4_2
+import Spine.Bridges.CriticalDuhamel
 import Spine.Bridges.M4_5
 import Spine.Bridges.M10_1
 import Spine.Bridges.M4_3
