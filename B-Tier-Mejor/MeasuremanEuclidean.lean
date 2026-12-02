@@ -3180,6 +3180,83 @@ theorem continuous_euclidean_fourier_masses {V E : Type*}
   refine ⟨mass hb, ?_⟩
   simpa only [mul_smul, norm_smul (‖_‖ : ℝ), Real.norm_of_nonneg (norm_nonneg _)] using mass hc
 
+/-- Interpolation for a measurable Euclidean Fourier slice, using the
+extended inverse mass from the mild energy inequality. -/
+theorem euclidean_inverseMass_interpolation {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [Nontrivial V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
+    {f : V → E} (hf : Measurable f)
+    (hlo : (∫⁻ x, ‖f x‖ₑ / ‖x‖ₑ) ≠ ⊤)
+    (hhi : Integrable (fun x => ‖x‖ * ‖f x‖) volume) :
+    (∫ x, ‖f x‖) ^ 2 ≤ (∫⁻ x, ‖f x‖ₑ / ‖x‖ₑ).toReal * (∫ x, ‖x‖ * ‖f x‖) := by
+  have hr : ∀ᵐ x ∂(volume : Measure V), 0 < ‖x‖ := by
+    have hn : ∀ᵐ x ∂(volume : Measure V), x ≠ 0 := by
+      rw [ae_iff]
+      simpa using (measure_singleton (μ := (volume : Measure V)) (0 : V))
+    filter_upwards [hn] with x hx
+    exact norm_pos_iff.mpr hx
+  have heq : (∫⁻ x, ENNReal.ofReal (‖f x‖ / ‖x‖)) = ∫⁻ x, ‖f x‖ₑ / ‖x‖ₑ := by
+    apply lintegral_congr_ae
+    filter_upwards [hr] with x hx
+    rw [ENNReal.ofReal_div_of_pos hx, ofReal_norm, ofReal_norm]
+  have hm := hf.norm.div measurable_norm
+  have hi : Integrable (fun x => ‖f x‖ / ‖x‖) volume := by
+    refine ⟨hm.aestronglyMeasurable, ?_⟩
+    change (∫⁻ x, ‖‖f x‖ / ‖x‖‖ₑ) < ⊤
+    simp_rw [Real.enorm_eq_ofReal (div_nonneg (norm_nonneg _) (norm_nonneg _))]
+    exact heq ▸ hlo.lt_top
+  have hid : (∫ x, ‖f x‖ / ‖x‖) = (∫⁻ x, ‖f x‖ₑ / ‖x‖ₑ).toReal := by
+    rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun x =>
+      div_nonneg (norm_nonneg (f x)) (norm_nonneg x)) hm.aestronglyMeasurable, heq]
+  have hhigh : Integrable (fun x => ‖f x‖ * ‖x‖) volume := by simpa only [mul_comm] using hhi
+  have h := inverseNorm_interpolation_ae volume (fun x => norm_nonneg (f x)) norm_nonneg hr
+    (Real.continuous_sqrt.measurable.comp hm).aestronglyMeasurable
+    (Real.continuous_sqrt.measurable.comp (hf.norm.mul measurable_norm)).aestronglyMeasurable hi hhigh
+  rw [hid] at h
+  have hs : (fun x => ‖f x‖ * ‖x‖) = fun x => ‖x‖ * ‖f x‖ := funext fun _ => mul_comm _ _
+  rwa [hs] at h
+
+/-- Small initial inverse mass bounds the accumulated dissipation and
+squared Fourier mass of a Euclidean path satisfying the mild energy estimate. -/
+theorem euclidean_fourier_mass_budget {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
+    {T a : ℝ} (hT : 0 ≤ T) (ha : 0 ≤ a) (σ : ℂ)
+    (f : ℝ × V → E) (hf : Measurable f) :
+    let A (t : ℝ) := ∫⁻ x, ‖f (t, x)‖ₑ / ‖x‖ₑ
+    let B (t : ℝ) := ∫ x, ‖f (t, x)‖
+    let D (t : ℝ) := ∫ x, ‖x‖ * ‖f (t, x)‖
+    A 0 ≠ ⊤ → ‖σ‖ * (A 0).toReal < a →
+    ContinuousOn B (Set.Icc 0 T) → ContinuousOn D (Set.Icc 0 T) →
+    (∀ t, Integrable (fun x => ‖f (t, x)‖) volume) →
+    (∀ t, Integrable (fun x => ‖x‖ * ‖f (t, x)‖) volume) →
+    (∀ t ∈ Set.Icc 0 T, A t +
+      ENNReal.ofReal a * (∫⁻ s in Set.Ioc 0 t, ∫⁻ x, ‖x‖ₑ * ‖f (s, x)‖ₑ) ≤ A 0 +
+      ‖σ‖ₑ * (∫⁻ s in Set.Ioc 0 t, (∫⁻ x, ‖f (s, x)‖ₑ) ^ 2)) →
+    ∀ t ∈ Set.Icc 0 T, A t ≠ ⊤ ∧
+      (A t).toReal + (a - ‖σ‖ * (A 0).toReal) * (∫ s in 0..t, D s) ≤ (A 0).toReal ∧
+      (∫ s in 0..t, B s ^ 2) ≤ (A 0).toReal ^ 2 / (a - ‖σ‖ * (A 0).toReal) := by
+  intro A B D hinit hsmall hB hD hiB hiD henergy
+  have hBnorm (s : ℝ) : ENNReal.ofReal (B s) = ∫⁻ x, ‖f (s, x)‖ₑ := by
+    unfold B
+    rw [ofReal_integral_eq_lintegral_ofReal (hiB s) (Eventually.of_forall fun _ => norm_nonneg _)]
+    simp only [ofReal_norm]
+  have hDnorm (s : ℝ) : ENNReal.ofReal (D s) = ∫⁻ x, ‖x‖ₑ * ‖f (s, x)‖ₑ := by
+    unfold D
+    rw [ofReal_integral_eq_lintegral_ofReal (hiD s)
+      (Eventually.of_forall fun _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))]
+    simp only [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm]
+  apply inverseNorm_budget_of_lintegral_energy hT ha (norm_nonneg σ) hinit hsmall hB hD
+    (fun s _ => integral_nonneg fun _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+  · intro s _ hs
+    exact euclidean_inverseMass_interpolation
+      (hf := (show Measurable (fun x => f (s, x)) from hf.comp (measurable_const.prodMk measurable_id)))
+      hs (hiD s)
+  · intro t ht
+    simpa only [hBnorm, hDnorm, ofReal_norm] using henergy t ht
+  · exact fun s _ => integral_nonneg fun _ => norm_nonneg _
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3266,3 +3343,5 @@ end Measureman
 #print axioms Measureman.exists_euclidean_mild_energy_rep
 #print axioms Measureman.exists_lipschitz_L2_to_L1_multiplier
 #print axioms Measureman.continuous_euclidean_fourier_masses
+#print axioms Measureman.euclidean_inverseMass_interpolation
+#print axioms Measureman.euclidean_fourier_mass_budget
