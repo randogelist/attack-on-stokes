@@ -504,6 +504,58 @@ theorem tendsto_L2_products {V : Type*} [MeasurableSpace V]
     ((tendsto_const_nhds (x := C)).mul (tendsto_iff_norm_sub_tendsto_zero.mp hLp)).add
       (hε.mul (tendsto_const_nhds (x := ‖hf.toLp f‖)))
 
+/-- Square integrability of the reciprocal and of the weighted
+amplitude gives Bochner integrability of the unweighted amplitude. -/
+theorem integrable_of_reciprocalWeight {V : Type*} [MeasurableSpace V]
+    {μ : Measure V} {weight : V → ℝ} (hw : ∀ x, 0 < weight x) {f : V → ℂ}
+    (hf : AEStronglyMeasurable f μ) (hinv : MemLp (fun x => (weight x)⁻¹) 2 μ)
+    (hweighted : MemLp (fun x => (weight x : ℂ) * f x) 2 μ) : Integrable f μ := by
+  apply (integrable_norm_iff hf).mp
+  have heq : (fun x => (weight x)⁻¹) * (fun x => ‖(weight x : ℂ) * f x‖) =
+      fun x => ‖f x‖ := by
+    funext x
+    simp only [Pi.mul_apply, norm_mul, Complex.norm_real, Real.norm_of_nonneg (hw x).le]
+    rw [← mul_assoc, inv_mul_cancel₀ (hw x).ne', one_mul]
+  rw [← heq]
+  exact hinv.integrable_mul hweighted.norm
+
+/-- At Sobolev orders above half the dimension the inverse Fourier
+transform takes weighted L² errors to uniformly bounded errors. -/
+theorem norm_fourierInv_sub_le_besselWeight {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {r : ℝ} (hr : (Module.finrank ℝ V : ℝ) < 4 * r) {f g : V → ℂ}
+    (hf : AEStronglyMeasurable f volume) (hg : AEStronglyMeasurable g volume)
+    (hfW : MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * f x) 2 volume)
+    (hgW : MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * g x) 2 volume) (x : V) :
+    ‖(𝓕⁻ f : V → ℂ) x - (𝓕⁻ g : V → ℂ) x‖ ≤
+      Real.sqrt (∫ y : V, (((1 + ‖y‖ ^ 2) ^ r)⁻¹) ^ 2) *
+        Real.sqrt (∫ y : V, ‖(((1 + ‖y‖ ^ 2) ^ r : ℝ) : ℂ) * (f y - g y)‖ ^ 2) := by
+  let weight (y : V) : ℝ := (1 + ‖y‖ ^ 2) ^ r
+  have hw (y : V) : 0 < weight y := by dsimp [weight]; positivity
+  have hinv := memLp_besselWeight_inv hr
+  have hfint := integrable_of_reciprocalWeight hw hf hinv hfW
+  have hgint := integrable_of_reciprocalWeight hw hg hinv hgW
+  let phase (y : V) : ℂ := Complex.exp ((↑(2 * Real.pi * inner ℝ y x) : ℂ) * Complex.I)
+  have hphase : Continuous phase := by dsimp [phase]; fun_prop
+  have hunit (y : V) : ‖phase y‖ = 1 := by
+    simp [phase, Complex.norm_exp, Complex.mul_re]
+  have hmul {u : V → ℂ} (hu : Integrable u volume) :
+      Integrable (fun y => phase y * u y) volume :=
+    hu.norm.mono' (hphase.measurable.aestronglyMeasurable.mul hu.1)
+      (Eventually.of_forall fun y => by rw [norm_mul, hunit, one_mul])
+  have heq : (𝓕⁻ f : V → ℂ) x - (𝓕⁻ g : V → ℂ) x =
+      (𝓕⁻ (fun y => f y - g y) : V → ℂ) x := by
+    simp only [Real.fourierInv_eq', smul_eq_mul]
+    rw [← integral_sub (hmul hfint) (hmul hgint)]
+    apply integral_congr_ae
+    exact Eventually.of_forall fun y => (mul_sub (phase y) (f y) (g y)).symm
+  have hdiff : MemLp (fun y => (weight y : ℂ) * (f y - g y)) 2 volume := by
+    have hh := hfW.sub hgW
+    simp only [Pi.sub_apply, mul_sub]
+    exact hh
+  rw [heq]
+  exact norm_fourierInv_le_besselWeight hr hdiff x
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -525,3 +577,5 @@ end Measureman
 #print axioms Measureman.norm_fourierInv_le_besselWeight
 #print axioms Measureman.exists_mul_memLp_norm_le
 #print axioms Measureman.tendsto_L2_products
+#print axioms Measureman.integrable_of_reciprocalWeight
+#print axioms Measureman.norm_fourierInv_sub_le_besselWeight
