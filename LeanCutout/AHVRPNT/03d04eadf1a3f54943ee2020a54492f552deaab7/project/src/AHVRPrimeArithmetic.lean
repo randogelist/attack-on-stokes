@@ -1,7 +1,7 @@
 import AHVRPrimeCorrectedSum
 import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
-import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+import AHVRPrimeCompletionCorrection
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
@@ -37,13 +37,6 @@ theorem responsePoint_continuous (X : ℕ) : Continuous (responsePoint X) := by
   change Continuous (fun t : ℝ => Complex.mk (1 / 2 + width X) t)
   simp only [Complex.mk_eq_add_mul_I]
   fun_prop
-
-def completionCorrection {q : ℕ} (χ : DirichletCharacter ℂ q) (s : ℂ) : ℂ := by
-  classical
-  let parity : ℂ := if χ.Even then 0 else 1
-  exact (if q = 1 then s⁻¹ else 0) +
-    (Real.log ((q : ℝ) / Real.pi) : ℂ) / 2 +
-    Complex.digamma ((s + parity) / 2) / 2
 
 def approxResponse {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (t : ℝ) : ℝ :=
   (completionCorrection χ (responsePoint X t) -

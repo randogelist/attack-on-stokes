@@ -1,5 +1,6 @@
 import AHVRChart
-import AHVRPrimeEuler
+import AHVRPrimeEulerIdentity
+import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivBoundRight
 import AHVRPrimeRealDigamma
 
 /-! Uniform upper control of the completed character response on the positive
@@ -10,23 +11,6 @@ noncomputable section
 
 namespace AHVR.PrimeReconstruction
 
-private theorem norm_logDerivative_le_at_two {q : ℕ} [NeZero q]
-    (χ : DirichletCharacter ℂ q) {s : ℂ} (hs2 : 2 ≤ s.re) :
-    ‖deriv χ.LFunction s / χ.LFunction s‖ ≤
-      ∑' n : ℕ, ‖LSeries.term (twistCoeff χ) 2 n‖ := by
-  have hs : 1 < s.re := by linarith
-  have habs (w : ℂ) (hw : 1 < w.re) :
-      Summable (fun n : ℕ => ‖LSeries.term (twistCoeff χ) w n‖) := by
-    apply summable_norm_iff.mpr
-    exact DirichletCharacter.LSeriesSummable_twist_vonMangoldt χ hw
-  have hL := LSeries_twistCoeff_eq χ hs
-  have hcompare : (2 : ℂ).re ≤ s.re := by simpa using hs2
-  calc
-    ‖deriv χ.LFunction s / χ.LFunction s‖ = ‖LSeries (twistCoeff χ) s‖ := by rw [hL, neg_div, norm_neg]
-    _ ≤ ∑' n : ℕ, ‖LSeries.term (twistCoeff χ) s n‖ := norm_tsum_le_tsum_norm (habs s hs)
-    _ ≤ ∑' n : ℕ, ‖LSeries.term (twistCoeff χ) 2 n‖ :=
-      (habs s hs).tsum_le_tsum (LSeries.norm_term_le_of_re_le_re _ hcompare) (habs 2 (by norm_num))
-
 /-- For a fixed primitive character the real-axis response grows at most
 logarithmically in its displacement from the critical line. -/
 theorem characterResponse_real_axis_upper {q : ℕ} [NeZero q]
@@ -35,9 +19,8 @@ theorem characterResponse_real_axis_upper {q : ℕ} [NeZero q]
       (characterResponse χ (chart a 0)).re ≤ C * (1 + Real.log a) := by
   classical
   let A := |Real.log ((q : ℝ) / Real.pi)|
-  let B := ∑' n : ℕ, ‖LSeries.term (twistCoeff χ) 2 n‖
+  obtain ⟨B, hB, hbound⟩ := GlobalTheory.GoodHeight.exists_bound_right
   have hA : 0 ≤ A := abs_nonneg _
-  have hB : 0 ≤ B := tsum_nonneg (fun _ => norm_nonneg _)
   refine ⟨A + B + 3, by linarith, ?_⟩
   intro a ha
   let σ : ℝ := 1 / 2 + a
@@ -66,7 +49,7 @@ theorem characterResponse_real_axis_upper {q : ℕ} [NeZero q]
       exact inv_le_one_of_one_le₀ (by linarith)
     · simp [hq]
   have hdir : (deriv χ.LFunction (σ : ℂ) / χ.LFunction (σ : ℂ)).re ≤ B :=
-    (Complex.re_le_norm _).trans (norm_logDerivative_le_at_two χ (s := (σ : ℂ)) hσ)
+    (Complex.re_le_norm _).trans (hbound q χ (σ : ℂ) hσ)
   have hc : Real.log ((q : ℝ) / Real.pi) ≤ A := le_abs_self _
   have hlog : 0 ≤ Real.log a := Real.log_nonneg (by linarith)
   have hprod : 0 ≤ (A + B + 2) * Real.log a := mul_nonneg (by linarith) hlog
