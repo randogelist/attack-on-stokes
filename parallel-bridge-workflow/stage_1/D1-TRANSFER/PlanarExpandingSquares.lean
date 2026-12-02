@@ -606,7 +606,7 @@ theorem square_energy_le_initial {ν R : ℝ} (hν : 0 < ν) (hR : 0 < R) {a : P
   rw [energy_integral hR, energy_integral hR, ← pair_integral, ← pair_integral]
   exact planar_periodic_kinetic_le_initial f hν.le (show s ∈ Ico 0 (s+1) from ⟨hs, by linarith⟩)
 
-private theorem compact_cell (R : ℝ) : IsCompact (cell R) := by
+theorem compact_cell (R : ℝ) : IsCompact (cell R) := by
   let box : Set (Fin 2 → ℝ) := Set.univ.pi (fun _ => Icc (-(Real.pi*R/2)) (3*Real.pi*R/2))
   have h : (WithLp.toLp 2) '' box = cell R := by
     ext x

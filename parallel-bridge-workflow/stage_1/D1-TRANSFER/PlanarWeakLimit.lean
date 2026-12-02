@@ -1,0 +1,285 @@
+import PlanarExpandingSquares
+import WeakMomentum
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+
+namespace D1Transfer.PlanarLimit
+open ModifiedNSE PlanarSquares WeakMomentum MeasureTheory Filter Set
+open scoped ContDiff Topology NNReal
+
+private abbrev X := Euclidean.Space 2
+private abbrev Field := Euclidean.Field 2
+
+private theorem contains_compact {K : Set X} (hK : IsCompact K) : ∃ A : ℝ, 1 ≤ A ∧ ∀ R ≥ A, K ⊆ cell R := by
+  obtain ⟨M,hM⟩ := hK.exists_bound_of_continuousOn (continuous_id (X := X)).continuousOn
+  refine ⟨max 1 M,le_max_left _ _,?_⟩
+  intro R hR x hx i
+  have pos : 0 ≤ R := by linarith [le_max_left 1 M]
+  have coord : |x i| ≤ ‖x‖ := by simpa using PiLp.norm_apply_le x i
+  have bound : |x i| ≤ R := coord.trans ((hM x hx).trans ((le_max_right _ _).trans hR))
+  have piR : 2*R ≤ Real.pi*R := mul_le_mul_of_nonneg_right (by linarith [Real.pi_gt_three]) pos
+  constructor <;> linarith [(abs_le.mp bound).1, (abs_le.mp bound).2]
+
+private theorem slices {R ν r : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
+    (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T) (hr : 0 ≤ r) :
+    ContDiff ℝ ∞ (squareVelocity R u r) ∧ ContDiff ℝ ∞ (squarePressure R p r) := by
+  have H := square_smooth_window (R := R) front (show 0 < r+1 by linarith)
+  have sl {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ × X → E}
+      (h : ContDiffOn ℝ ∞ f (Ico 0 (r+1) ×ˢ univ)) : ContDiff ℝ ∞ (fun x => f (r,x)) :=
+    contDiffOn_univ.mp (h.comp (contDiff_const.prodMk contDiff_id).contDiffOn
+      (fun _ _ => ⟨⟨hr,by linarith⟩,trivial⟩))
+  exact ⟨sl H.1,sl H.2⟩
+
+private theorem tested_increment {R ν : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
+    (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t)
+    {φ : Field} (hφ : ContDiff ℝ ∞ φ) (kφ : HasCompactSupport φ) (dφ : ∀ x, Euclidean.divergence φ x = 0) :
+    velocityPair (squareVelocity R u t) φ - velocityPair (squareVelocity R u s) φ =
+      ∫ r in s..t, momentumRate ν (squareVelocity R u r) φ := by
+  have sm := (square_smooth_window (R := R) front (show 0 < t+1 by linarith)).1
+  apply (velocityPair_increment hs hst φ hφ kφ
+    (sm.mono (show Icc s t ×ˢ (univ : Set X) ⊆ Ico 0 (t+1) ×ˢ univ from
+      fun _ hz => ⟨⟨hs.trans hz.1.1,by linarith [hz.1.2]⟩,trivial⟩))
+    (fun r => momentumRate ν (squareVelocity R u r) φ) ?_).2
+  intro r hr
+  have hp := square_physical_equation (R := R) front (hs.trans hr.1.le)
+  obtain ⟨sv,sp⟩ := slices (R := R) front (hs.trans hr.1.le)
+  exact weak_momentum_of_equation sv sp hφ kφ (fun x => (hp x).1) dφ (fun x => (hp x).2)
+
+/-- A family with a prescribed initial limit and bounded, equi-Lipschitz time
+traces on each compact solenoidal spatial test once its support fits in the cell. -/
+theorem expanding_square_test_bounds {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2) :
+    ∃ (u : ℝ → Physical.Velocity 2) (p : ℝ → Periodic.Pressure 2) (E : ℝ),
+      (∀ R T : ℝ, 0 < T → Periodic.ClassicalOn ν (squareDatum R a) (u R) (p R) T) ∧
+      TendstoLocallyUniformly (fun R => squareVelocity R (u R) 0) a.value atTop ∧
+      (∀ R ≥ 1, ∀ t ≥ 0, let v := squareVelocity R (u R) t
+        (∫ x in cell R, ‖v x‖^2) + (∫ x in cell R, gradientSquare v x) ≤ E) ∧
+      ∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ → (∀ x, Euclidean.divergence φ x = 0) →
+        ∃ (A : ℝ) (B : ℝ≥0), ∀ R ≥ A,
+          (∀ t ≥ 0, |velocityPair (squareVelocity R (u R) t) φ| ≤ B) ∧
+          LipschitzOnWith B (fun t => velocityPair (squareVelocity R (u R) t) φ) (Ici 0) := by
+  obtain ⟨u,p,E,front,lim,energy⟩ := expanding_square_uniform_H1 hν a
+  refine ⟨u,p,E,front,?_,energy,?_⟩
+  · simpa only [squareVelocity,mul_zero] using lim
+  intro φ hφ kφ dφ
+  obtain ⟨A,hA,hK⟩ := contains_compact kφ
+  obtain ⟨B,hB⟩ := localized_momentum_bounds ν E φ hφ kφ
+  refine ⟨A,B.toNNReal,?_⟩
+  intro R hR
+  let U := squareVelocity R (u R)
+  have bound (t : ℝ) (ht : 0 ≤ t) := hB (compact_cell R) (hK R hR)
+    (slices (R := R) (front R) ht).1.continuous
+    (show (∫ x in cell R, ‖U t x‖^2) ≤ E by
+      have h := energy R (hA.trans hR) t ht
+      have pos : 0 ≤ ∫ x in cell R, gradientSquare (U t) x :=
+        integral_nonneg (fun _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      change (∫ x in cell R, ‖U t x‖^2) + _ ≤ E at h
+      exact (le_add_of_nonneg_right pos).trans h)
+  refine ⟨fun t ht => (bound t ht).1.trans (Real.le_coe_toNNReal _), LipschitzOnWith.of_dist_le_mul ?_⟩
+  have inc {s t : ℝ} (hs : 0 ≤ s) (ht : s < t) :
+      |velocityPair (U t) φ - velocityPair (U s) φ| ≤ B.toNNReal * |t-s| := by
+    rw [tested_increment (front R) hs ht hφ kφ dφ]
+    rw [← Real.norm_eq_abs]
+    apply intervalIntegral.norm_integral_le_of_norm_le_const
+    intro r hr
+    rw [uIoc_of_le ht.le] at hr
+    exact (bound r (hs.trans hr.1.le)).2.trans (Real.le_coe_toNNReal _)
+  intro x hx y hy
+  simp only [Real.dist_eq]
+  rcases lt_trichotomy x y with h|rfl|h
+  · rw [abs_sub_comm,abs_sub_comm x y]
+    exact inc hx h
+  · simp
+  · exact inc hy h
+
+#print axioms expanding_square_test_bounds
+
+private theorem trace_subsequence (H : ℕ → ℝ) (F : ℕ → ℕ → ℝ → ℝ)
+    (bounds : ∀ i, ∃ (N : ℕ) (B : ℝ≥0), ∀ n ≥ N,
+      (∀ t ≥ 0, |F i n t| ≤ B) ∧ LipschitzOnWith B (F i n) (Ici 0)) :
+    ∃ (m : ℕ → ℕ), StrictMono m ∧ ∃ g : ∀ i, C(Icc 0 (H i),ℝ),
+      ∀ i, TendstoUniformly (fun n (t : Icc 0 (H i)) => F i (m n) t) (g i) atTop := by
+  classical
+  choose N B hb using bounds
+  let J (i : ℕ) := Icc 0 (H i)
+  let f (i n : ℕ) (t : J i) := if N i ≤ n then F i n t else 0
+  have lip (i n : ℕ) : LipschitzWith (B i) (f i n) := by
+    by_cases hn : N i ≤ n
+    · intro x y
+      simp only [f,if_pos hn]
+      exact (hb i n hn).2 x.property.1 y.property.1
+    · simp only [f,if_neg hn]
+      exact (LipschitzWith.const 0).weaken bot_le
+  let b (i n : ℕ) : BoundedContinuousFunction (J i) ℝ := BoundedContinuousFunction.mkOfCompact ⟨f i n,(lip i n).continuous⟩
+  let K (i : ℕ) := closure (range (b i))
+  have hk (i : ℕ) : IsCompact (K i) := by
+    apply BoundedContinuousFunction.arzela_ascoli (Icc (-(B i : ℝ)) (B i : ℝ)) isCompact_Icc
+    · intro w t hw
+      obtain ⟨n,rfl⟩ := hw
+      change -(B i : ℝ) ≤ f i n t ∧ f i n t ≤ B i
+      by_cases hn : N i ≤ n
+      · simpa only [f,if_pos hn] using abs_le.mp ((hb i n hn).1 t t.property.1)
+      · simp [f,hn]
+    · apply (LipschitzWith.uniformEquicontinuous _ (B i) ?_).equicontinuous
+      rintro ⟨_,n,rfl⟩
+      exact lip i n
+  let seq (n : ℕ) (i : ℕ) := b i n
+  obtain ⟨g,_,m,hm,conv⟩ := (isCompact_univ_pi hk).tendsto_subseq
+    (show ∀ n, seq n ∈ univ.pi K from fun n i _ => subset_closure (mem_range_self n))
+  refine ⟨m,hm,fun i => (g i).toContinuousMap,?_⟩
+  intro i
+  have c := BoundedContinuousFunction.tendsto_iff_tendstoUniformly.mp (tendsto_pi_nhds.mp conv i)
+  apply (tendstoUniformly_congr _).mp c
+  filter_upwards [hm.tendsto_atTop (eventually_ge_atTop (N i))] with n hn
+  funext t
+  change f i (m n) t = _
+  change N i ≤ m n at hn
+  simp [f,hn]
+
+private theorem derivative_sq (v : Field) (x h : X) :
+    ‖fderiv ℝ v x h‖^2 ≤ ‖h‖^2 * gradientSquare v x := by
+  let L := fderiv ℝ v x
+  let a := L (Euclidean.basis 0)
+  let b := L (Euclidean.basis 1)
+  have ex : h 0 • Euclidean.basis 0 + h 1 • Euclidean.basis 1 = h := by
+    ext j
+    fin_cases j <;> simp [Euclidean.basis, PiLp.smul_apply, PiLp.add_apply]
+  have rep : L h = h 0 • a + h 1 • b := by rw [← map_smul,← map_smul,← map_add,ex]
+  have ns (z : X) : ‖z‖^2 = z 0^2+z 1^2 := by simp [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two,Real.norm_eq_abs]
+  change ‖L h‖^2 ≤ _
+  rw [rep,ns,ns]
+  simp only [gradientSquare,Fin.sum_univ_two,PiLp.add_apply,PiLp.smul_apply,smul_eq_mul]
+  change (h 0*a 0+h 1*b 0)^2 + (h 0*a 1+h 1*b 1)^2 ≤
+    (h 0^2+h 1^2)*((a 0^2+b 0^2)+(a 1^2+b 1^2))
+  nlinarith only [sq_nonneg (h 0*b 0-h 1*a 0), sq_nonneg (h 0*b 1-h 1*a 1)]
+
+private noncomputable abbrev segment := (volume : Measure ℝ).restrict (Ioc 0 1)
+
+local instance : IsProbabilityMeasure segment := ⟨by simp [segment]⟩
+
+private theorem gradientSquare_cont {v : Field} (hv : ContDiff ℝ ∞ v) : Continuous (gradientSquare v) := by
+  apply continuous_finsetSum
+  intro i _
+  apply continuous_finsetSum
+  intro j _
+  exact (((PiLp.proj 2 (fun _ : Fin 2 => ℝ) i : X →L[ℝ] ℝ).continuous.comp
+    ((hv.fderiv_right (m := 0) (by simp)).clm_apply (contDiff_const (c := Euclidean.basis j))).continuous)).pow 2
+
+private theorem translation_step {v : Field} (hv : ContDiff ℝ ∞ v) (x h : X) :
+    ‖v (x+h)-v x‖^2 ≤ ∫ s, ‖h‖^2 * gradientSquare v (x+s • h) ∂segment := by
+  let path (s : ℝ) := x+s • h
+  let w (s : ℝ) := fderiv ℝ v (path s) h
+  have hw : Continuous w := ((hv.fderiv_right (m := 0) (by simp)).continuous.comp
+    (continuous_const.add (continuous_id.smul continuous_const))).clm_apply continuous_const
+  have hd (s : ℝ) : HasDerivAt (fun r => v (path r)) (w s) s :=
+    ((hv.differentiable (by simp) _).hasFDerivAt.comp_hasDerivAt s
+      (by simpa [path] using ((hasDerivAt_id s).smul_const h).const_add x))
+  have ft : ∫ s, w s ∂segment = v (x+h)-v x := by
+    rw [← intervalIntegral.integral_of_le (zero_le_one : (0:ℝ) ≤ 1)]
+    simpa [path] using intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun s _ => hd s) (hw.intervalIntegrable (μ := volume) 0 1)
+  have cg := gradientSquare_cont hv
+  have int {E : Type} [NormedAddCommGroup E] {f : ℝ → E} (cf : Continuous f) : Integrable f segment :=
+    (cf.continuousOn.integrableOn_compact (μ := volume) isCompact_Icc).mono_set Ioc_subset_Icc_self
+  have cv : ConvexOn ℝ univ (fun y : X => ‖y‖^2) := (convexOn_norm convex_univ).pow (fun _ _ => norm_nonneg _) 2
+  rw [← ft]
+  apply (cv.map_integral_le (continuous_norm.pow 2).continuousOn isClosed_univ
+    (ae_of_all _ fun _ => trivial) (int hw) (int (hw.norm.pow 2))).trans
+  apply integral_mono (int (hw.norm.pow 2)) (int (continuous_const.mul (cg.comp
+    (continuous_const.add (continuous_id.smul continuous_const)))))
+  exact fun s => derivative_sq v (path s) h
+
+/-- Spatial translations in ordinary local L² are uniformly small for bounded
+cell gradient energy, whenever the translated segments stay inside the cell. -/
+theorem square_translation_bound {R : ℝ} {K : Set X} (hK : IsCompact K) {v : Field}
+    (hv : ContDiff ℝ ∞ v) (h : X) (inside : ∀ x ∈ K, ∀ s ∈ Icc (0:ℝ) 1, x+s • h ∈ cell R) :
+    (∫ x in K, ‖v (x+h)-v x‖^2) ≤ ‖h‖^2 * ∫ x in cell R, gradientSquare v x := by
+  let G := gradientSquare v
+  have cg : Continuous G := gradientSquare_cont hv
+  let μ := (volume : Measure X).restrict K
+  let f (x : X) (s : ℝ) := ‖h‖^2 * G (x+s • h)
+  have hi : Integrable (Function.uncurry f) (μ.prod segment) := by
+    change Integrable _ ((volume.restrict K).prod (volume.restrict (Ioc 0 1)))
+    rw [Measure.prod_restrict]
+    have cf : Continuous (Function.uncurry f) := continuous_const.mul (cg.comp
+      (continuous_fst.add (continuous_snd.smul continuous_const)))
+    exact (cf.continuousOn.integrableOn_compact (hK.prod isCompact_Icc)).mono_set
+      (Set.prod_mono (Subset.rfl) Ioc_subset_Icc_self)
+  calc
+    _ ≤ ∫ x, ∫ s, f x s ∂segment ∂μ := by
+      apply integral_mono _ hi.integral_prod_left
+      · exact fun x => translation_step hv x h
+      · exact ((hv.continuous.comp (continuous_id.add continuous_const)).sub hv.continuous).norm.continuousOn.pow 2 |>.integrableOn_compact hK
+    _ = ∫ s, ∫ x, f x s ∂μ ∂segment := integral_integral_swap hi
+    _ ≤ ∫ _s, (‖h‖^2 * ∫ y in cell R, G y) ∂segment := by
+      apply integral_mono_ae hi.swap.integral_prod_left (integrable_const _)
+      filter_upwards [ae_restrict_mem (μ := volume) (measurableSet_Ioc (a := (0:ℝ)) (b := 1))] with s hs
+      change (∫ x in K, ‖h‖^2 * G (x+s • h)) ≤ _
+      rw [integral_const_mul]
+      apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
+      let e := (Homeomorph.addRight (s • h)).toMeasurableEquiv
+      have tr := (measurePreserving_add_right (volume : Measure X) (s • h)).setIntegral_image_emb
+        e.measurableEmbedding G K
+      rw [← tr]
+      apply setIntegral_mono_set (cg.continuousOn.integrableOn_compact (compact_cell R))
+        (ae_of_all _ (fun x => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _))
+      exact (show (fun x : X => x+s • h) '' K ⊆ cell R from
+        fun _ ⟨x,hx,he⟩ => he ▸ inside x hx s ⟨hs.1.le,hs.2⟩).eventuallyLE
+    _ = _ := by simp [segment, Measure.real,G]
+
+#print axioms square_translation_bound
+/-- For any countable list of compact solenoidal tests and finite time windows,
+one subsequence of expanding squares gives uniform convergence of every listed
+velocity pairing on its window. The same solutions retain the physical H¹ bound and a uniform local L² translation estimate. -/
+theorem expanding_square_test_subsequence {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2) :
+    ∃ (u : ℝ → Physical.Velocity 2) (p : ℝ → Periodic.Pressure 2) (E : ℝ),
+      (∀ R T : ℝ, 0 < T → Periodic.ClassicalOn ν (squareDatum R a) (u R) (p R) T) ∧
+      TendstoLocallyUniformly (fun R => squareVelocity R (u R) 0) a.value atTop ∧
+      (∀ R ≥ 1, ∀ t ≥ 0, let v := squareVelocity R (u R) t
+        (∫ x in cell R, ‖v x‖^2) + (∫ x in cell R, gradientSquare v x) ≤ E) ∧
+      (∀ K : Set X, IsCompact K → ∃ A : ℝ, ∀ R ≥ A, ∀ t ≥ 0, ∀ h : X, ‖h‖ ≤ 1 →
+        let v := squareVelocity R (u R) t
+        (∫ x in K, ‖v (x+h)-v x‖^2) ≤ ‖h‖^2*E) ∧
+      ∀ (φ : ℕ → Field) (H : ℕ → ℝ), (∀ i, ContDiff ℝ ∞ (φ i)) →
+        (∀ i, HasCompactSupport (φ i)) → (∀ i x, Euclidean.divergence (φ i) x = 0) →
+        ∃ (m : ℕ → ℕ), StrictMono m ∧ ∃ g : ∀ i, C(Icc 0 (H i),ℝ), ∀ i,
+          TendstoUniformly (fun n (t : Icc 0 (H i)) =>
+            velocityPair (squareVelocity (m n + 1 : ℝ) (u (m n + 1 : ℝ)) t) (φ i)) (g i) atTop ∧
+          ∀ h : 0 ≤ H i, g i ⟨0,le_rfl,h⟩ = velocityPair a.value (φ i) := by
+  obtain ⟨u,p,E,front,lim,energy,tests⟩ := expanding_square_test_bounds hν a
+  refine ⟨u,p,E,front,lim,energy,?_,?_⟩
+  · intro K hK
+    let larger := (fun z : X × X => z.1+z.2) '' (K ×ˢ Metric.closedBall 0 1)
+    have compact : IsCompact larger := (hK.prod (isCompact_closedBall _ _)).image continuous_add
+    obtain ⟨A,hA,hK'⟩ := contains_compact compact
+    refine ⟨A,?_⟩
+    intro R hR t ht h hh
+    let v := squareVelocity R (u R) t
+    have H := energy R (hA.trans hR) t ht
+    have grad : (∫ x in cell R, gradientSquare v x) ≤ E :=
+      (le_add_of_nonneg_left (integral_nonneg (μ := volume.restrict (cell R)) (fun x => sq_nonneg ‖v x‖))).trans H
+    apply (square_translation_bound hK (slices (R := R) (front R) ht).1 h ?_).trans (mul_le_mul_of_nonneg_left grad (sq_nonneg _))
+    intro x hx s hs
+    apply hK' R hR
+    refine ⟨(x,s • h),⟨hx,?_⟩,rfl⟩
+    rw [Metric.mem_closedBall,dist_zero_right,norm_smul,Real.norm_eq_abs,abs_of_nonneg hs.1]
+    exact mul_le_one₀ hs.2 (norm_nonneg _) hh
+  intro φ H sm k div
+  let F (i n : ℕ) (t : ℝ) := velocityPair (squareVelocity (n+1 : ℝ) (u (n+1 : ℝ)) t) (φ i)
+  obtain ⟨m,hm,g,hg⟩ := trace_subsequence H F (by
+    intro i
+    obtain ⟨A,B,h⟩ := tests (φ i) (sm i) (k i) (div i)
+    obtain ⟨N,hN⟩ := exists_nat_gt A
+    refine ⟨N,B,fun n hn => h _ ?_⟩
+    have hn' : (N:ℝ) ≤ n := by exact_mod_cast hn
+    linarith)
+  refine ⟨m,hm,g,fun i => ⟨hg i,?_⟩⟩
+  intro h
+  have rad : Tendsto (fun n => (m n : ℝ) + 1) atTop atTop :=
+    tendsto_atTop_mono (fun n => show (m n : ℝ) ≤ m n + 1 by linarith) (tendsto_natCast_atTop_atTop.comp hm.tendsto_atTop)
+  have initial := (velocityPair_tendsto_locallyUniformly lim (fun R =>
+    (slices (R := R) (front R) (le_rfl : 0 ≤ (0:ℝ))).1.continuous)
+    (a.value.smooth ⊤).continuous (sm i) (k i)).comp rad
+  exact tendsto_nhds_unique ((hg i).tendsto_at ⟨0,le_rfl,h⟩) initial
+
+#print axioms expanding_square_test_subsequence
+
+end D1Transfer.PlanarLimit
