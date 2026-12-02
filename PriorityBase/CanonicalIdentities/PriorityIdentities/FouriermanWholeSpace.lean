@@ -2,6 +2,7 @@ import MethbokeAddon.QuasiFeffermanA.H1Spectral
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 open MeasureTheory FourierTransform
 open scoped FourierTransform ENNReal NNReal Topology
@@ -94,9 +95,48 @@ theorem wholeSpaceThree_L6_of_compact_approximation :
       Filter.liminf_le_liminf (Filter.Eventually.of_forall fun n => hC _ (hs n) (hc n))
     _ = _ := hscaled.liminf_eq
 
+/-- A fixed unit bump rescaled to radius n+1, so derivative estimates
+can use the same fixed bump at every scale. -/
+noncomputable def wholeSpaceThreeCutoff (n : ℕ) (x : Space) : ℝ :=
+  let b : ContDiffBump (0 : Space) := ⟨1, 2, by norm_num, by norm_num⟩
+  b (((n : ℝ) + 1)⁻¹ • x)
+
+set_option maxHeartbeats 1000000 in
+theorem wholeSpaceThree_cutoff_approximation (v : Space → Space) (hv : ContDiff ℝ 1 v) :
+    (∀ n, ContDiff ℝ 1 (fun x => wholeSpaceThreeCutoff n x • v x)) ∧
+    (∀ n, HasCompactSupport (fun x => wholeSpaceThreeCutoff n x • v x)) ∧
+    ∀ x, (fun n => wholeSpaceThreeCutoff n x • v x) =ᶠ[Filter.atTop] fun _ => v x := by
+  let b : ContDiffBump (0 : Space) := ⟨1, 2, by norm_num, by norm_num⟩
+  have rad (n : ℕ) : 0 < (n : ℝ) + 1 := by positivity
+  refine ⟨?_, ?_, ?_⟩
+  · intro n
+    change ContDiff ℝ 1 (fun x => b (((n : ℝ) + 1)⁻¹ • x) • v x)
+    have hscale : ContDiff ℝ 1 (fun x : Space => ((n : ℝ) + 1)⁻¹ • x) :=
+      by fun_prop
+    have hb : ContDiff ℝ 1 (b : Space → ℝ) := b.contDiff
+    exact (hb.comp hscale).smul hv
+  · intro n
+    change HasCompactSupport (fun x => b (((n : ℝ) + 1)⁻¹ • x) • v x)
+    exact (b.hasCompactSupport.comp_smul (inv_ne_zero (rad n).ne')).smul_right
+  · intro x
+    obtain ⟨N, hN⟩ := exists_nat_gt ‖x‖
+    filter_upwards [Filter.eventually_ge_atTop N] with n hn
+    have hx : ‖x‖ ≤ (n : ℝ) + 1 := by
+      have hNn : (N : ℝ) ≤ n := by exact_mod_cast hn
+      linarith
+    have hball : ((n : ℝ) + 1)⁻¹ • x ∈ Metric.closedBall (0 : Space) b.rIn := by
+      rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
+        abs_of_pos (inv_pos.mpr (rad n))]
+      change ((n : ℝ) + 1)⁻¹ * ‖x‖ ≤ 1
+      rw [← div_eq_inv_mul]
+      exact (div_le_iff₀ (rad n)).mpr (by simpa using hx)
+    change b (((n : ℝ) + 1)⁻¹ • x) • v x = v x
+    rw [b.one_of_mem_closedBall hball, one_smul]
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_time_budget
 #print axioms Mejor.Fourierman.wholeSpaceThree_compactSupport_L6
 #print axioms Mejor.Fourierman.wholeSpaceThree_L6_of_compact_approximation
+#print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_approximation
