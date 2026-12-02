@@ -159,4 +159,12 @@ lemma hadamardGenus1Factor_self_eq_zero
   unfold hadamardGenus1Factor
   simp [div_self hρ]
 
+/-- The logarithmic derivative of the origin factor `z ^ m`.  This identity
+uses Lean's totalized division and therefore also holds at `z = 0`; the main
+product identity below is stated away from zero for its mathematical use. -/
+theorem logDerivativeResponse_pow_id (m : ℕ) (z : ℂ) :
+    logDerivativeResponse (fun w : ℂ => w ^ m) z = (m : ℂ) / z := by
+  rw [logDerivativeResponse_eq_logDeriv]
+  exact logDeriv_pow z m
+
 end OverflowResidueRH

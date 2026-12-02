@@ -1,5 +1,5 @@
 import AHVRCharacterCompletion
-import RiemannHypothesis.Xi.RiemannHypothesisBridge
+import RiemannHypothesis.Xi.Definitions
 
 namespace AHVR.Character
 

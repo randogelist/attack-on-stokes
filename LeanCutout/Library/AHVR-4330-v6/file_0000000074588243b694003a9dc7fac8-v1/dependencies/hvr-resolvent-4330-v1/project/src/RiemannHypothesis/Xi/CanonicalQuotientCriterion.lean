@@ -7,7 +7,8 @@ import RiemannHypothesis.ComplexAnalysis.EntireQuotient
 import RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity
 import RiemannHypothesis.Reduction.BacklundCanonicalDivisor
 import RiemannHypothesis.Xi.DyadicZeroCountBridge
-import RiemannHypothesis.Xi.HadamardLogDerivativeCriterion
+import RiemannHypothesis.Xi.HadamardLogDerivativeData
+import RiemannHypothesis.HadamardProduct.ExponentialPrefactor
 
 /-!
 # The canonical xi quotient and the remaining growth input

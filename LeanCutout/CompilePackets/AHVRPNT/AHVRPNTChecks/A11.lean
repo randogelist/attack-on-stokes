@@ -1,3 +1,3 @@
-import AHVRPrimeRate
+import AHVRPrimeCutoffRate
 
 #check AHVR.PrimeReconstruction.primeTailRate_tendsto_zero

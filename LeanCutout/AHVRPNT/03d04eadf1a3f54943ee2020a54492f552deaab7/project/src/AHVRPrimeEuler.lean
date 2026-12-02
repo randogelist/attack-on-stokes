@@ -1,7 +1,7 @@
 import AHVRPrimeArithmetic
-import AHVRPrimeRate
+import AHVRPrimeCutoffRate
 import AHVRCharacterCompletion
-import RiemannHypothesis.Xi.RiemannHypothesisBridge
+import RiemannHypothesis.Xi.Definitions
 
 /-! Identification of the absolutely convergent initial Euler formula for the
 normalized character response, including the regularization of the principal pole. -/

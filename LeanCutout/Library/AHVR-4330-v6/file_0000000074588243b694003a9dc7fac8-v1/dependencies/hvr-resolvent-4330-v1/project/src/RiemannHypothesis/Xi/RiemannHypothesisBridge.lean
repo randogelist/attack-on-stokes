@@ -37,35 +37,6 @@ def IsMathlibNontrivialZetaZero (s : ℂ) : Prop :=
     (¬ ∃ n : ℕ, s = -2 * (n + 1)) ∧
     s ≠ 1
 
-/-- At a regular point, the entire xi definition agrees directly with the
-completed-zeta formula. -/
-theorem entireRiemannXi_eq_completedRiemannZeta
-    {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
-    entireRiemannXi s =
-      (1 / 2 : ℂ) * s * (s - 1) * completedRiemannZeta s := by
-  unfold entireRiemannXi
-  rw [completedRiemannZeta_eq]
-  exact (xi_completedZeta_correction_algebra hs0 hs1).symm
-
-/-- Away from the totalized point at zero, completed zeta is the Deligne
-Gamma factor times Riemann zeta whenever that Gamma factor is nonzero. -/
-theorem completedRiemannZeta_eq_GammaReal_mul_riemannZeta
-    {s : ℂ} (hs0 : s ≠ 0) (hG : Gammaℝ s ≠ 0) :
-    completedRiemannZeta s = Gammaℝ s * riemannZeta s := by
-  have hz := riemannZeta_def_of_ne_zero (s := s) hs0
-  rw [hz]
-  field_simp [hG]
-
-/-- At regular points, vanishing of the entire xi function is equivalent to
-vanishing of Riemann zeta. -/
-theorem entireRiemannXi_eq_zero_iff_riemannZeta_eq_zero
-    {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1)
-    (hG : Gammaℝ s ≠ 0) :
-    entireRiemannXi s = 0 ↔ riemannZeta s = 0 := by
-  rw [entireRiemannXi_eq_completedRiemannZeta hs0 hs1,
-      completedRiemannZeta_eq_GammaReal_mul_riemannZeta hs0 hG]
-  simp [hs0, sub_ne_zero.mpr hs1, hG]
-
 /-- The entire xi function is nonzero at `s = 0`. -/
 theorem entireRiemannXi_zero_ne :
     entireRiemannXi 0 ≠ 0 := by

@@ -1,6 +1,6 @@
 import AHVRPrimeSpectralResponse
 import AHVRPrimeContinuation
-import AHVRPrimeRate
+import AHVRPrimeCutoffRate
 import Mathlib.MeasureTheory.Integral.CompactlySupported
 
 /-! Weighted prime-power reconstruction: assembly and the exact arithmetic estimate

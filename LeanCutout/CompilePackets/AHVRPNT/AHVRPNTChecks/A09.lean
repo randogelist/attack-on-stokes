@@ -1,3 +1,3 @@
-import AHVRPrimeTail
+import AHVRPrimeCutoffRate
 
 #check AHVR.PrimeReconstruction.eventually_mellin_endpoint_bound

@@ -1,3 +1,3 @@
-import AHVRPrimeMoments
+import AHVRPrimeMomentConvergence
 
 #check AHVR.PrimeReconstruction.hasSum_primeMomentResponse

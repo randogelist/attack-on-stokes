@@ -1,3 +1,3 @@
-import AHVRPrimeArithmetic
+import AHVRPrimeCoefficients
 
 #check AHVR.PrimeReconstruction.primeSum_by_parts

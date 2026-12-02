@@ -1,4 +1,5 @@
-import AHVRPrimeRate
+import AHVRPrimeCutoffRate
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 /-! Exact logarithmic moments for the tail of partial summation.
 The shift `L` lets the bound use `log q + log t` for a fixed conductor. -/
@@ -146,51 +147,5 @@ theorem eventually_scaled_mellin_tail_bound {E : ℝ → ℂ} {L C M : ℝ}
     _ ≤ M * (C * ((L ^ 2 + 4 * L + 5) * primeTailRate 5 X)) :=
       mul_le_mul_of_nonneg_left (h.trans (mul_le_mul_of_nonneg_left htail hC)) hM
     _ = _ := by ring
-
-/-- The other term in Abel summation, evaluated at the finite endpoint. -/
-theorem eventually_mellin_endpoint_bound {E : ℝ → ℂ} {L C : ℝ}
-    (hL : 0 ≤ L) (hC : 0 ≤ C)
-    (hE : ∀ᶠ X : ℕ in atTop, ‖E X‖ ≤
-      C * (L + Real.log X) ^ 2 * (X : ℝ) ^ (1 / 2 : ℝ)) :
-    ∀ᶠ X : ℕ in atTop, ∀ s : ℂ,
-      s.re = 1 / 2 + (Real.sqrt (Real.log (X : ℝ)))⁻¹ →
-      ‖(X : ℂ) ^ (-s) * E X‖ ≤ C * (L + 1) ^ 2 * primeTailRate 5 X := by
-  filter_upwards [eventually_ge_atTop (2 : ℕ), sqrtLogCutoff_tendsto_atTop.eventually_ge_atTop 1,
-      hE] with X hX hroot herr
-  intro s hs
-  have hx : 1 < (X : ℝ) := by exact_mod_cast (show 1 < X by omega)
-  have hx0 := zero_lt_one.trans hx
-  change 1 ≤ Real.sqrt (Real.log (X : ℝ)) at hroot
-  have hnorm : ‖(X : ℂ) ^ (-s)‖ = (X : ℝ) ^ (-s).re := by
-    simpa only [Complex.ofReal_natCast] using Complex.norm_cpow_eq_rpow_re_of_pos hx0 (-s)
-  have hfac : (X : ℝ) ^ (-s).re * (X : ℝ) ^ (1 / 2 : ℝ) =
-      Real.exp (-Real.sqrt (Real.log (X : ℝ))) := by
-    rw [← Real.rpow_add hx0, Complex.neg_re, hs,
-      show -(1 / 2 + (Real.sqrt (Real.log (X : ℝ)))⁻¹) + 1 / 2 =
-        -(Real.sqrt (Real.log (X : ℝ)))⁻¹ by ring,
-      rpow_neg_inv_sqrt_log_eq hx]
-  rw [norm_mul, hnorm]
-  calc
-    _ ≤ (X : ℝ) ^ (-s).re * (C * (L + Real.log X) ^ 2 * (X : ℝ) ^ (1 / 2 : ℝ)) :=
-      mul_le_mul_of_nonneg_left herr (Real.rpow_nonneg hx0.le _)
-    _ = C * (L + Real.log X) ^ 2 * Real.exp (-Real.sqrt (Real.log (X : ℝ))) := by
-      rw [← hfac]
-      ring
-    _ ≤ _ := by
-      unfold primeTailRate
-      set u : ℝ := Real.sqrt (Real.log (X : ℝ)) with hu
-      have hu2 : u ^ 2 = Real.log (X : ℝ) := Real.sq_sqrt (Real.log_pos hx).le
-      rw [← hu2, ← mul_assoc (C * _) (u ^ 5)]
-      apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
-      rw [mul_assoc]
-      apply mul_le_mul_of_nonneg_left _ hC
-      have hp (k : ℕ) (hk : k ≤ 5) : u ^ k ≤ u ^ 5 := pow_le_pow_right₀ hroot hk
-      have h0 : 1 ≤ u ^ 5 := by simpa only [pow_zero] using hp 0 (by decide)
-      calc
-        (L + u ^ 2) ^ 2 = L ^ 2 * 1 + (2 * L) * u ^ 2 + u ^ 4 := by ring
-        _ ≤ L ^ 2 * u ^ 5 + (2 * L) * u ^ 5 + u ^ 5 :=
-          add_le_add (add_le_add (mul_le_mul_of_nonneg_left h0 (sq_nonneg L))
-            (mul_le_mul_of_nonneg_left (hp 2 (by decide)) (by positivity))) (hp 4 (by decide))
-        _ = _ := by ring
 
 end AHVR.PrimeReconstruction

@@ -43,19 +43,6 @@ theorem XiPullback_schwarz
 -- Mathlib-grounded entire ξ: differentiability, functional equation, Schwarz
 -- =====================================================================
 
-/-- ⭐ **PROVED — `entireRiemannXi` is differentiable everywhere.**
-Polynomial · (entire `completedRiemannZeta₀`) + const. -/
-theorem entireRiemannXi_differentiable :
-    Differentiable ℂ entireRiemannXi := by
-  unfold entireRiemannXi
-  have h_poly : Differentiable ℂ
-      (fun s : ℂ => (1 / 2 : ℂ) * s * (s - 1)) := by
-    exact ((differentiable_const _).mul differentiable_id).mul
-      (differentiable_id.sub (differentiable_const _))
-  have h_zeta₀ : Differentiable ℂ completedRiemannZeta₀ :=
-    differentiable_completedZeta₀
-  exact (h_poly.mul h_zeta₀).add (differentiable_const _)
-
 /-- ⭐ **PROVED — functional equation `entireRiemannXi (1 − s) = entireRiemannXi s`.**
 Symmetric polynomial prefactor + `completedRiemannZeta₀_one_sub`. -/
 theorem entireRiemannXi_one_sub (s : ℂ) :

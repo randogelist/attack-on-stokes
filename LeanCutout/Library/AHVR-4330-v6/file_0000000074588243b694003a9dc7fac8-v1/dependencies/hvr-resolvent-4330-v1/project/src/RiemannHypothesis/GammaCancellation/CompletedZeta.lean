@@ -121,17 +121,4 @@ theorem entireRiemannXiFormulaSource :
   intro _
   rfl
 
-/-- ⭐ **PROVED — algebra for the ξ correction term**, valid for
-`s ≠ 0` and `s ≠ 1`. The identity fails at s = 0 and s = 1 in Lean's
-totalized arithmetic (`1/0 = 0`), because the `+ 1/2` correction
-kicks in exactly when the `s·(s-1)` factor vanishes. -/
-theorem xi_completedZeta_correction_algebra
-    {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
-    (1 / 2 : ℂ) * s * (s - 1)
-        * (completedRiemannZeta₀ s - 1 / s - 1 / (1 - s))
-      = (1 / 2 : ℂ) * s * (s - 1) * completedRiemannZeta₀ s + 1 / 2 := by
-  have h1s : (1 : ℂ) - s ≠ 0 := sub_ne_zero.mpr (Ne.symm hs1)
-  field_simp
-  ring
-
 end OverflowResidueRH

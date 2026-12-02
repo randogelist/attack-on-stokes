@@ -1,3 +1,4 @@
+import AHVRPrimeCoefficients
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
@@ -35,19 +36,6 @@ theorem width_tendsto_zero : Tendsto width atTop (𝓝 0) :=
     (Real.tendsto_sqrt_atTop.comp (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop))
 
 def responsePoint (X : ℕ) (t : ℝ) : ℂ := ⟨1 / 2 + width X, t⟩
-
-def twistCoeff {q : ℕ} (χ : DirichletCharacter ℂ q) (n : ℕ) : ℂ :=
-  χ (n : ZMod q) * (ArithmeticFunction.vonMangoldt n : ℂ)
-
-theorem twistCoeff_zero {q : ℕ} (χ : DirichletCharacter ℂ q) :
-    twistCoeff χ 0 = 0 := by simp [twistCoeff]
-
-theorem twistCoeff_eq_zero_of_not_isPrimePow {q n : ℕ} (χ : DirichletCharacter ℂ q)
-    (hn : ¬ IsPrimePow n) : twistCoeff χ n = 0 := by
-  simp [twistCoeff, ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr hn]
-
-def primeSum {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) : ℂ :=
-  ∑ n ∈ Finset.range (X + 1), LSeries.term (twistCoeff χ) s n
 
 /-- For a primitive character of modulus q the pole indicator is exactly q = 1.
 Writing the subtraction as an interval integral includes s = 1. -/
@@ -122,21 +110,6 @@ theorem approxResponse_aestronglyMeasurable {q : ℕ} (χ : DirichletCharacter �
   exact (Complex.continuous_re.measurable.comp
     (((completionCorrection_measurable χ).comp hs).sub
       ((correctedPrimeSum_measurable χ X).comp hs))).aestronglyMeasurable
-
-/-- Exact finite Abel summation for the prime-power approximant. -/
-theorem primeSum_by_parts {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) :
-    primeSum χ X s =
-      (X : ℂ) ^ (-s) * (∑ n ∈ Finset.range (X + 1), twistCoeff χ n) -
-      ∑ k ∈ Finset.range X,
-        (((k + 1 : ℕ) : ℂ) ^ (-s) - (k : ℂ) ^ (-s)) *
-          (∑ n ∈ Finset.range (k + 1), twistCoeff χ n) := by
-  have hterm (n : ℕ) :
-      LSeries.term (twistCoeff χ) s n = (n : ℂ) ^ (-s) * twistCoeff χ n := by
-    rw [LSeries.term_def₀ (twistCoeff_zero χ), mul_comm]
-  have hsub : X + 1 - 1 = X := by omega
-  simp only [primeSum, hterm]
-  simpa only [hsub, smul_eq_mul] using
-    (Finset.sum_range_by_parts (fun n : ℕ => (n : ℂ) ^ (-s)) (twistCoeff χ) (X + 1))
 
 /-- The uncentered prime-power cutoffs recover the negative logarithmic
 derivative of the uncompleted L-function on the Euler-product half-plane. -/
