@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import MethbokeAddon.QuasiFeffermanA.LeraySolenoidal
 import MethbokeAddon.QuasiFeffermanA.H1Spectral
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -2825,3 +2826,54 @@ theorem wholeSpaceThree_heatH1CLM_norm_le (t : ℝ) (ht : 0 < t) :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heatH1CLM_norm_le
+
+namespace Mejor.Fourierman
+
+open intervalIntegral
+
+/-- An integrable upper bound for the positive-time heat smoothing norm. -/
+noncomputable def wholeSpaceThreeHeatKernelBound (t : ℝ) : ℝ :=
+  1 + (Real.sqrt 2 * Real.pi) * t ^ (-(1 / 2 : ℝ))
+
+theorem wholeSpaceThree_heatH1CLM_norm_le_kernel (t : ℝ) (ht : 0 < t) :
+    ‖wholeSpaceThreeHeatH1CLM t ht‖ ≤ wholeSpaceThreeHeatKernelBound t := by
+  refine (wholeSpaceThree_heatH1CLM_norm_le t ht).trans ?_
+  have h : Real.sqrt (1 + 4 * Real.pi ^ 2 * (2 * t)⁻¹) ≤
+      Real.sqrt 1 + Real.sqrt (4 * Real.pi ^ 2 * (2 * t)⁻¹) :=
+    by
+      apply (sq_le_sq₀ (Real.sqrt_nonneg _) (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).mp
+      rw [add_sq, Real.sq_sqrt (by positivity), Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 1),
+        Real.sq_sqrt (by positivity)]
+      have hn : 0 ≤ 2 * Real.sqrt 1 * Real.sqrt (4 * Real.pi ^ 2 * (2 * t)⁻¹) := by positivity
+      linarith
+  have he : Real.sqrt (4 * Real.pi ^ 2 * (2 * t)⁻¹) =
+      (Real.sqrt 2 * Real.pi) * t ^ (-(1 / 2 : ℝ)) := by
+    rw [show 4 * Real.pi ^ 2 * (2 * t)⁻¹ = 2 * Real.pi ^ 2 * t⁻¹ by
+      field_simp; ring]
+    rw [Real.sqrt_mul (by positivity : 0 ≤ 2 * Real.pi ^ 2),
+      Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2), Real.sqrt_sq Real.pi_pos.le,
+      Real.sqrt_inv, Real.rpow_neg ht.le, ← Real.sqrt_eq_rpow]
+  simpa only [wholeSpaceThreeHeatKernelBound, Real.sqrt_one, he] using h
+
+theorem wholeSpaceThree_heat_kernel_intervalIntegrable (T : ℝ) :
+    IntervalIntegrable wholeSpaceThreeHeatKernelBound volume 0 T := by
+  have hr : IntervalIntegrable (fun t : ℝ => t ^ (-(1 / 2 : ℝ))) volume 0 T :=
+    intervalIntegrable_rpow' (by norm_num)
+  exact intervalIntegrable_const.add (hr.const_mul (Real.sqrt 2 * Real.pi))
+
+theorem wholeSpaceThree_heat_kernel_integral (T : ℝ) (hT : 0 ≤ T) :
+    (∫ t in Set.Ioo 0 T, wholeSpaceThreeHeatKernelBound t) =
+      T + 2 * (Real.sqrt 2 * Real.pi) * Real.sqrt T := by
+  rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hT]
+  unfold wholeSpaceThreeHeatKernelBound
+  rw [intervalIntegral.integral_add intervalIntegrable_const
+    ((intervalIntegrable_rpow' (by norm_num : -1 < -(1 / 2 : ℝ))).const_mul (Real.sqrt 2 * Real.pi)),
+    intervalIntegral.integral_const_mul, integral_rpow (Or.inl (by norm_num : -1 < -(1 / 2 : ℝ)))]
+  norm_num
+  rw [← Real.sqrt_eq_rpow]
+  ring
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heatH1CLM_norm_le_kernel
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_kernel_integral
