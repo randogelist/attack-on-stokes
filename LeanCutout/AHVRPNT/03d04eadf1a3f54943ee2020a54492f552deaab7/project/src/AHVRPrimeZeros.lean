@@ -1,5 +1,5 @@
 import AHVRCharacterCompletion
-import AHVRHadamard
+import AHVRChart
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.Topology.ContinuousMap.CompactlySupported

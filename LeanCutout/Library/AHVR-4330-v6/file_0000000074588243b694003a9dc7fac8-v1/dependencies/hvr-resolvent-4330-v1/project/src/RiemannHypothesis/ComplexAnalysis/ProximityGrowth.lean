@@ -292,68 +292,8 @@ theorem hasSubquadraticProximityGrowthAtInfinity_of_characteristic_factors
     (hquot : q =ᶠ[codiscrete ℂ] f * g⁻¹)
     (hfchar : HasSubquadraticCharacteristicGrowthAtInfinity f)
     (hgchar : HasSubquadraticCharacteristicGrowthAtInfinity g) :
-    HasSubquadraticProximityGrowthAtInfinity q := by
-  intro ε hε
-  obtain ⟨Rf, hRf, hfbound⟩ := hfchar (ε / 4) (by positivity)
-  obtain ⟨Rg, hRg, hgbound⟩ := hgchar (ε / 4) (by positivity)
-  let C : ℝ := max |log ‖g 0‖| |log ‖meromorphicTrailingCoeffAt g 0‖|
-  let Rc : ℝ := max 1 (2 * C / ε)
-  let R : ℝ := max Rf (max Rg Rc)
-  have hC : 0 ≤ C := by
-    dsimp [C]
-    exact le_max_of_le_left (abs_nonneg _)
-  have hRnonneg : 0 ≤ R := hRf.trans (le_max_left _ _)
-  refine ⟨R, hRnonneg, ?_⟩
-  intro r hr
-  have hrRf : Rf ≤ r := le_trans (le_max_left _ _) hr
-  have hrRg : Rg ≤ r :=
-    le_trans (le_max_left Rg Rc) (le_trans (le_max_right Rf _) hr)
-  have hrRc : Rc ≤ r :=
-    le_trans (le_max_right Rg Rc) (le_trans (le_max_right Rf _) hr)
-  have hr1 : 1 ≤ r := le_trans (le_max_left (1 : ℝ) _) hrRc
-  have hr_ne : r ≠ 0 := ne_of_gt (lt_of_lt_of_le zero_lt_one hr1)
-  have hClinear : C ≤ (ε / 2) * r := by
-    have hCr : 2 * C / ε ≤ r :=
-      le_trans (le_max_right (1 : ℝ) (2 * C / ε)) hrRc
-    have hmul : 2 * C ≤ r * ε := (div_le_iff₀ hε).mp hCr
-    nlinarith
-  have hr_sq : r ≤ r ^ 2 := by nlinarith
-  have hCsq : C ≤ (ε / 2) * r ^ 2 :=
-    hClinear.trans (mul_le_mul_of_nonneg_left hr_sq (by positivity))
-  have hcongr : proximity q ⊤ r = proximity (f * g⁻¹) ⊤ r :=
-    proximity_congr_codiscrete hquot hr_ne
-  have hmul := proximity_mul_top_le hfmer hgmer.inv r
-  have hfprox : proximity f ⊤ r ≤ characteristic f ⊤ r := by
-    have hcount : 0 ≤ logCounting f ⊤ r := logCounting_nonneg hr1
-    simp only [characteristic, Pi.add_apply]
-    linarith
-  have hginvprox : proximity g⁻¹ ⊤ r ≤ characteristic g⁻¹ ⊤ r := by
-    have hcount : 0 ≤ logCounting g⁻¹ ⊤ r := logCounting_nonneg hr1
-    simp only [characteristic, Pi.add_apply]
-    linarith
-  have hfirst := characteristic_sub_characteristic_inv_le hgmer (R := r)
-  have hginvchar : characteristic g⁻¹ ⊤ r ≤ characteristic g ⊤ r + C := by
-    have hdiff : characteristic g⁻¹ ⊤ r - characteristic g ⊤ r ≤ C := by
-      calc
-        characteristic g⁻¹ ⊤ r - characteristic g ⊤ r ≤
-            |characteristic g⁻¹ ⊤ r - characteristic g ⊤ r| :=
-          le_abs_self _
-        _ = |characteristic g ⊤ r - characteristic g⁻¹ ⊤ r| :=
-          abs_sub_comm _ _
-        _ ≤ C := hfirst
-    linarith
-  calc
-    proximity q ⊤ r = proximity (f * g⁻¹) ⊤ r := hcongr
-    _ ≤ proximity f ⊤ r + proximity g⁻¹ ⊤ r := hmul
-    _ ≤ characteristic f ⊤ r + characteristic g⁻¹ ⊤ r :=
-      add_le_add hfprox hginvprox
-    _ ≤ characteristic f ⊤ r + (characteristic g ⊤ r + C) := by
-      linarith
-    _ ≤ (ε / 4) * r ^ 2 + ((ε / 4) * r ^ 2 + C) :=
-      add_le_add (hfbound r hrRf) (by linarith [hgbound r hrRg])
-    _ ≤ (ε / 4) * r ^ 2 +
-        ((ε / 4) * r ^ 2 + (ε / 2) * r ^ 2) := by
-      gcongr
-    _ = ε * r ^ 2 := by ring
+    HasSubquadraticProximityGrowthAtInfinity q :=
+  hasSubquadraticProximityGrowthAtInfinity_of_proximity_and_characteristic
+    hfmer hgmer hquot hfchar.toProximityGrowthAtInfinity hgchar
 
 end OverflowResidueRH

@@ -250,57 +250,14 @@ theorem HadamardZeroDyadicCumulativeCountData.shellInvSqMass_summable
     {ι : Type*} {zeroLoc : ι → ℂ}
     (H : HadamardZeroDyadicCumulativeCountData zeroLoc) :
     Summable (hadamardZeroDyadicShellInvSqMass zeroLoc) := by
-  let shift := H.lower + 1
-  refine (summable_nat_add_iff shift).mp ?_
-  refine Summable.of_nonneg_of_le
-    (f := fun n ↦ hadamardZeroDyadicInvSqMajorant H.C H.C₀ (n + shift))
-    (g := fun n ↦ hadamardZeroDyadicShellInvSqMass zeroLoc (n + shift))
-    (fun n ↦ hadamardZeroDyadicShellInvSqMass_nonneg zeroLoc (n + shift)) ?_ ?_
-  · intro n
-    have hm_one : 1 ≤ n + shift := by
-      dsimp [shift]
-      omega
-    have hm_lower : H.lower ≤ n + shift := by
-      dsimp [shift]
-      omega
-    have hmass :=
-      hadamardZeroDyadicShellInvSqMass_le_ballCard_mul
-        H.normProper (n + shift) hm_one
-    have hcount := H.count_le (n + shift) hm_lower
-    have hinv_nonneg :
-        0 ≤ ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) := by positivity
-    calc
-      hadamardZeroDyadicShellInvSqMass zeroLoc (n + shift)
-          ≤ (hadamardZeroDyadicBallCard zeroLoc (n + shift) : Real) *
-              ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) := hmass
-      _ ≤ (H.C * (((n + shift) + 1 : Nat) : Real) *
-              (2 : Real) ^ (n + shift) + H.C₀) *
-              ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) :=
-          mul_le_mul_of_nonneg_right hcount hinv_nonneg
-      _ = hadamardZeroDyadicInvSqMajorant H.C H.C₀ (n + shift) := by
-          unfold hadamardZeroDyadicInvSqMajorant
-          have hratio :=
-            pow_two_mul_inv_sq_pred_eq_of_pos (n + shift) hm_one
-          have hratio₀ :=
-            inv_sq_pow_two_pred_eq_of_pos (n + shift) hm_one
-          calc
-            (H.C * (((n + shift) + 1 : Nat) : Real) *
-                (2 : Real) ^ (n + shift) + H.C₀) *
-                ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) =
-                H.C * (((n + shift) + 1 : Nat) : Real) *
-                    ((2 : Real) ^ (n + shift) *
-                      ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹)) +
-                  H.C₀ *
-                    ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) := by
-                      ring
-            _ = 4 * H.C * (((n + shift) + 1 : Nat) : Real) *
-                  (1 / 2 : Real) ^ (n + shift) +
-                4 * H.C₀ * (1 / 4 : Real) ^ (n + shift) := by
-                    rw [hratio, hratio₀]
-                    ring
-  · exact
-      (hadamardZeroDyadicInvSqMajorant_summable H.C H.C₀).comp_injective
-        (fun _ _ h ↦ Nat.add_right_cancel h)
+  apply (hadamardZeroDyadicInvSqMajorant_summable H.C H.C₀).of_norm_bounded_eventually_nat
+  filter_upwards [Filter.eventually_ge_atTop 1, Filter.eventually_ge_atTop H.lower] with n hn hlower
+  rw [Real.norm_eq_abs, abs_of_nonneg (hadamardZeroDyadicShellInvSqMass_nonneg zeroLoc n)]
+  refine (hadamardZeroDyadicShellInvSqMass_le_ballCard_mul H.normProper n hn).trans ?_
+  refine (mul_le_mul_of_nonneg_right (H.count_le n hlower) (by positivity)).trans_eq ?_
+  rw [add_mul, mul_assoc (H.C * _) ((2 : ℝ) ^ n), pow_two_mul_inv_sq_pred_eq_of_pos n hn, inv_sq_pow_two_pred_eq_of_pos n hn]
+  unfold hadamardZeroDyadicInvSqMajorant
+  ring
 
 /-- A cumulative dyadic `O(R log R)` count implies inverse-square
 summability of all zero occurrences. -/

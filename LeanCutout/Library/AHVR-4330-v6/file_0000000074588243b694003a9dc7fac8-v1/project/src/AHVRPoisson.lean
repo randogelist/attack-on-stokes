@@ -1,7 +1,7 @@
 import AHVRWitnessData
 import AHVRCharacter
 import AHVRDiagonal
-import AHVRHadamard
+import AHVRChart
 import AHVRPrincipal
 import AHVRUniqueness
 

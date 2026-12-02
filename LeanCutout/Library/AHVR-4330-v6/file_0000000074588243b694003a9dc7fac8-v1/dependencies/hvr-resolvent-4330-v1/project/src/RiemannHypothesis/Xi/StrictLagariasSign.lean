@@ -3,7 +3,8 @@ Copyright (c) 2026 Tristen Harr. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tristen Harr
 -/
-import RiemannHypothesis.Xi.RiemannHypothesisBridge
+import RiemannHypothesis.Xi.ZetaZeroBridge
+import RiemannHypothesis.Xi.Pullback
 
 namespace OverflowResidueRH
 
@@ -138,16 +139,16 @@ literal Riemann hypothesis, unconditionally. -/
 theorem riemannHypothesis_of_entireXi_rightHalfPlaneStrictLogDerivSign
     (h : EntireXi.rightHalfPlaneStrictLogDerivSign) :
     RiemannHypothesis := by
-  have hpull : EntireXiPullback.StrictAntiHerglotzSign :=
-    entireXi_rightHalfPlaneStrictLogDerivSign_iff_pullback.mp h
-  apply riemannHypothesis_iff_entireXiPullback_zeros_real.mpr
-  exact entire_function_roots_real_of_analytic_nontrivial
-    EntireXiPullback
-    (fun z _hz => EntireXiPullback_analyticAt z)
-    EntireXiPullback_nontrivial_holds
-    (fun z hz _hz_nonzero => hpull.antiHerglotz z hz)
-    (EntireXiPullback_schwarz
-      (EntireRiemannXiRegularity_of_schwarz EntireXi.schwarzReflection_holds))
+  apply riemannHypothesis_iff_entireRiemannXi_zeros_on_critical_line.mpr
+  intro s hs
+  have hn := entireXi_lagariasPositivity_iff_rightHalfPlaneStrictLogDerivSign.mpr h
+  by_contra heq
+  rcases lt_or_gt_of_ne heq with hleft | hright
+  · have hright : (1 / 2 : ℝ) < (1 - s).re := by
+      rw [Complex.sub_re, Complex.one_re]
+      linarith
+    exact (hn _ hright).1 ((entireRiemannXi_one_sub s).trans hs)
+  · exact (hn s hright).1 hs
 
 /-- Classical punctured-domain Lagarias positivity implies Mathlib's RH. -/
 theorem riemannHypothesis_of_entireXi_lagariasPositivity

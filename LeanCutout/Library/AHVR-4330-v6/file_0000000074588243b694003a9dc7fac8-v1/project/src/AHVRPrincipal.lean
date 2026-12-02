@@ -1,4 +1,4 @@
-import AHVRHadamard
+import AHVRChart
 import Main
 import RiemannHypothesis.Xi.UnconditionalLagariasEquivalence
 

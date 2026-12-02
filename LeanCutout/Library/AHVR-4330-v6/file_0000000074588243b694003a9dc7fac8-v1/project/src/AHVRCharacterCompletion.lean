@@ -1,4 +1,4 @@
-import RiemannHypothesis.Xi.Definitions
+import RiemannHypothesis.Xi.Entire
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 
 /-! The completed character L-function and its logarithmic derivative. -/

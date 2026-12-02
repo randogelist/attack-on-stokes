@@ -1,6 +1,6 @@
 import Main
 import AHVRCharacterCompletion
-import RiemannHypothesis.Xi.RiemannHypothesisBridge
+import RiemannHypothesis.Xi.ZetaZeroBridge
 
 namespace AHVR.Character
 

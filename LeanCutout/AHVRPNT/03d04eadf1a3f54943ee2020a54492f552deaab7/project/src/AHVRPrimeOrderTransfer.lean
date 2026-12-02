@@ -1,5 +1,5 @@
 import AHVRPrimeZeros
-import RiemannHypothesis.Xi.Definitions
+import RiemannHypothesis.Xi.Entire
 
 /-! On the critical line the primitive completion differs from the Dirichlet
 L-function by a nonvanishing analytic factor. The two have equal analytic

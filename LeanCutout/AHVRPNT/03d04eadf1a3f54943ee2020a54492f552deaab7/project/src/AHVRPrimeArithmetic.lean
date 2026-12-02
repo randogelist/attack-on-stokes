@@ -50,7 +50,7 @@ def approxResponse {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (t : ℝ)
 
 private theorem primeSum_measurable {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) :
     Measurable (primeSum χ X) := by
-  unfold primeSum
+  change Measurable (fun s : ℂ => ∑ n ∈ Finset.range (X + 1), LSeries.term (twistCoeff χ) s n)
   apply Finset.measurable_sum
   intro n _
   by_cases hn : n = 0

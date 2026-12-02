@@ -1,6 +1,6 @@
 import AHVRCharacterAmplitude
-import AHVRHadamard
-import AHVRSelfAdjoint
+import AHVRChart
+import AHVRMultiplication
 
 namespace AHVR
 

@@ -126,40 +126,6 @@ theorem finiteHadamardRegularizedSum_real_im_neg
   have hstrict := complex_real_root_residue_imag_neg s (zeroLoc i) hs
   exact lt_of_le_of_lt hle hstrict
 
-/-- The regularized logarithmic-derivative series for real zero locations has
-nonpositive imaginary part in the upper half-plane. This is obtained by
-passing the finite residue-cloud inequality through the convergent partial
-sums. -/
-theorem hadamardRegularizedLogDerivSeries_real_im_nonpos
-    (zeroLoc : ℕ → ℝ)
-    (H : HadamardZeroInvSqSummability
-      (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)))
-    {s : ℂ} (hs : 0 < s.im) :
-    (hadamardRegularizedLogDerivSeries
-      (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) s).im ≤ 0 := by
-  have hsum_tendsto :
-      Tendsto
-        (fun n : ℕ =>
-          finiteHadamardRegularizedSum
-            (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) (Finset.range n) s)
-        Filter.atTop
-        (𝓝 (hadamardRegularizedLogDerivSeries
-          (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) s)) :=
-    H.finiteRegularizedSum_tendsto_at_exhaustion_totalized
-      Finset.range_mono natRange_exhaustive s
-  have him_tendsto :
-      Tendsto
-        (fun n : ℕ =>
-          (finiteHadamardRegularizedSum
-            (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) (Finset.range n) s).im)
-        Filter.atTop
-        (𝓝 (hadamardRegularizedLogDerivSeries
-          (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) s).im) :=
-    (Complex.continuous_im.tendsto _).comp hsum_tendsto
-  exact le_of_tendsto him_tendsto
-    (Filter.Eventually.of_forall fun n =>
-      finiteHadamardRegularizedSum_real_im_nonpos zeroLoc (Finset.range n) hs)
-
 /-- The regularized logarithmic-derivative series of a natural-number-indexed
 real zero sequence has strictly negative imaginary part in the upper
 half-plane. Strictness is retained in the limit by keeping the zeroth residue
@@ -171,25 +137,9 @@ theorem hadamardRegularizedLogDerivSeries_real_im_neg
     {s : ℂ} (hs : 0 < s.im) :
     (hadamardRegularizedLogDerivSeries
       (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) s).im < 0 := by
-  have hsum_tendsto :
-      Tendsto
-        (fun n : ℕ =>
-          finiteHadamardRegularizedSum
-            (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) (Finset.range n) s)
-        Filter.atTop
-        (𝓝 (hadamardRegularizedLogDerivSeries
-          (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) s)) :=
-    H.finiteRegularizedSum_tendsto_at_exhaustion_totalized
-      Finset.range_mono natRange_exhaustive s
-  have him_tendsto :
-      Tendsto
-        (fun n : ℕ =>
-          (finiteHadamardRegularizedSum
-            (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) (Finset.range n) s).im)
-        Filter.atTop
-        (𝓝 (hadamardRegularizedLogDerivSeries
-          (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) s).im) :=
-    (Complex.continuous_im.tendsto _).comp hsum_tendsto
+  have hsum := H.finiteRegularizedSum_tendsto_at_exhaustion_totalized
+    Finset.range_mono natRange_exhaustive s
+  have him_tendsto := (Complex.continuous_im.tendsto _).comp hsum
   have hbound :
       ∀ᶠ n : ℕ in Filter.atTop,
         (finiteHadamardRegularizedSum
@@ -206,25 +156,18 @@ theorem hadamardRegularizedLogDerivSeries_real_im_neg
   exact lt_of_le_of_lt hlimit_le
     (complex_real_root_residue_imag_neg s (zeroLoc 0) hs)
 
-/-- The logarithmic derivative of a genus-one canonical product satisfying
-`HadamardZeroInvSqSummability` with real zeros has the required sign on the
-upper half-plane. -/
-theorem infiniteHadamardProduct_antiHerglotz_of_real_zero_sequence
+/-- The regularized logarithmic-derivative series for real zero locations has
+nonpositive imaginary part in the upper half-plane. This is obtained by
+passing the finite residue-cloud inequality through the convergent partial
+sums. -/
+theorem hadamardRegularizedLogDerivSeries_real_im_nonpos
     (zeroLoc : ℕ → ℝ)
     (H : HadamardZeroInvSqSummability
-      (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ))) :
-    AntiHerglotzUHP
-      (logDerivativeResponse
-        (infiniteHadamardProduct
-          (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)))) := by
-  intro s hs
-  have hs_ne : ∀ i : ℕ, s ≠ ((zeroLoc i : ℝ) : ℂ) := by
-    intro i h_eq
-    have him := congrArg Complex.im h_eq
-    simp at him
-    linarith
-  rw [logDerivativeResponse_infiniteHadamardProduct_eq_tsum_nat H hs_ne]
-  exact hadamardRegularizedLogDerivSeries_real_im_nonpos zeroLoc H hs
+      (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)))
+    {s : ℂ} (hs : 0 < s.im) :
+    (hadamardRegularizedLogDerivSeries
+      (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)) s).im ≤ 0 :=
+  (hadamardRegularizedLogDerivSeries_real_im_neg zeroLoc H hs).le
 
 /-- The logarithmic derivative of a natural-number-indexed genus-one product
 with real zeros is strictly anti-Herglotz on the upper half-plane. -/
@@ -244,6 +187,19 @@ theorem infiniteHadamardProduct_strictAntiHerglotz_of_real_zero_sequence
     linarith
   rw [logDerivativeResponse_infiniteHadamardProduct_eq_tsum_nat H hs_ne]
   exact hadamardRegularizedLogDerivSeries_real_im_neg zeroLoc H hs
+
+/-- The logarithmic derivative of a genus-one canonical product satisfying
+`HadamardZeroInvSqSummability` with real zeros has the required sign on the
+upper half-plane. -/
+theorem infiniteHadamardProduct_antiHerglotz_of_real_zero_sequence
+    (zeroLoc : ℕ → ℝ)
+    (H : HadamardZeroInvSqSummability
+      (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ))) :
+    AntiHerglotzUHP
+      (logDerivativeResponse
+        (infiniteHadamardProduct
+          (fun i : ℕ => ((zeroLoc i : ℝ) : ℂ)))) :=
+  (infiniteHadamardProduct_strictAntiHerglotz_of_real_zero_sequence zeroLoc H).antiHerglotz
 
 /-- Complex-valued formulation of the strict real-zero theorem. -/
 theorem infiniteHadamardProduct_strictAntiHerglotz_of_zero_sequence_real

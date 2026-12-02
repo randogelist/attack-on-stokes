@@ -1,3 +1,4 @@
+import AHVRHadamard
 import AHVRAssembly
 import AHVRCharacterReflection
 

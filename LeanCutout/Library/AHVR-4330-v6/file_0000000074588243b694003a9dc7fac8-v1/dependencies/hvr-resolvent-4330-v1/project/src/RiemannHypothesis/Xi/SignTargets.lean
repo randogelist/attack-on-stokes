@@ -229,24 +229,6 @@ theorem EntireXiPullback.zeros_real_of_schwarz_and_sign
   EntireXiPullback.zeros_real_of_regularity_and_sign
     (EntireRiemannXiRegularity_of_schwarz hsch) h_nontrivial h_sign
 
-/-- `EntireXiPullback` is not identically zero. Witness
-`z = -I/2`, which sends the critical shift to `s = 1`, where
-`entireRiemannXi 1 = ½·1·0·completedRiemannZeta₀ 1 + ½ = ½ ≠ 0`. -/
-theorem EntireXiPullback_nontrivial_holds : EntireXiPullback_nontrivial := by
-  refine ⟨-Complex.I / 2, ?_⟩
-  have h_shift : (1 / 2 : ℂ) + Complex.I * (-Complex.I / 2) = 1 := by
-    have h_I2 : Complex.I * Complex.I = -1 := Complex.I_mul_I
-    have h_eq : Complex.I * (-Complex.I / 2)
-                  = -((Complex.I * Complex.I) / 2) := by ring
-    rw [h_eq, h_I2]
-    ring
-  unfold EntireXiPullback entireRiemannXi
-  rw [h_shift]
-  change (1 / 2 : ℂ) * 1 * (1 - 1) * completedRiemannZeta₀ 1 + (1 / 2 : ℂ) ≠ 0
-  rw [show (1 : ℂ) - 1 = 0 from by ring]
-  ring_nf
-  exact (by norm_num : (1 / 2 : ℂ) ≠ 0)
-
 /-- The Hurwitz FE-pair real-lifting hypothesis and the s-plane sign imply
 real zeros of the entire-xi pullback. -/
 theorem EntireXiPullback.zeros_real_of_hurwitzReality_and_sign

@@ -10,7 +10,7 @@ import Mathlib.Data.Countable.Basic
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Topology.Compactness.Lindelof
 import RiemannHypothesis.HadamardProduct.LogDerivative
-import RiemannHypothesis.Xi.SignTargets
+import RiemannHypothesis.Xi.FunctionalEquation
 
 /-!
 # The canonical divisor of the entire xi pullback

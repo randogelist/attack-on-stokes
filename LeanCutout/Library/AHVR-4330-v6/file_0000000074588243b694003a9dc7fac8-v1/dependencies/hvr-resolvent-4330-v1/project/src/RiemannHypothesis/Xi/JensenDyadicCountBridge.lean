@@ -261,55 +261,14 @@ theorem HadamardZeroDyadicGeometricCumulativeCountData.shellInvSqMass_summable
     {ι : Type*} {zeroLoc : ι → ℂ}
     (H : HadamardZeroDyadicGeometricCumulativeCountData zeroLoc) :
     Summable (hadamardZeroDyadicShellInvSqMass zeroLoc) := by
-  let shift := H.lower + 1
-  refine (summable_nat_add_iff shift).mp ?_
-  refine Summable.of_nonneg_of_le
-    (f := fun n ↦ hadamardZeroDyadicGeometricInvSqMajorant
-      H.C H.C₀ H.base (n + shift))
-    (g := fun n ↦ hadamardZeroDyadicShellInvSqMass zeroLoc (n + shift))
-    (fun n ↦ hadamardZeroDyadicShellInvSqMass_nonneg zeroLoc (n + shift)) ?_ ?_
-  · intro n
-    have hm_one : 1 ≤ n + shift := by
-      dsimp [shift]
-      omega
-    have hm_lower : H.lower ≤ n + shift := by
-      dsimp [shift]
-      omega
-    have hmass :=
-      hadamardZeroDyadicShellInvSqMass_le_ballCard_mul
-        H.normProper (n + shift) hm_one
-    have hcount := H.count_le (n + shift) hm_lower
-    have hinv_nonneg :
-        0 ≤ ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) := by positivity
-    calc
-      hadamardZeroDyadicShellInvSqMass zeroLoc (n + shift)
-          ≤ (hadamardZeroDyadicBallCard zeroLoc (n + shift) : Real) *
-              ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) := hmass
-      _ ≤ (H.C * H.base ^ (n + shift) + H.C₀) *
-              ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) :=
-          mul_le_mul_of_nonneg_right hcount hinv_nonneg
-      _ = hadamardZeroDyadicGeometricInvSqMajorant
-            H.C H.C₀ H.base (n + shift) := by
-        calc
-          (H.C * H.base ^ (n + shift) + H.C₀) *
-                ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) =
-              H.C * (H.base ^ (n + shift) *
-                ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹)) +
-              H.C₀ * ((((2 : Real) ^ (n + shift - 1)) ^ 2)⁻¹) := by
-            ring
-          _ = H.C * (4 * (H.base / 4) ^ (n + shift)) +
-                H.C₀ * (4 * (1 / 4 : Real) ^ (n + shift)) := by
-            rw [geometric_mul_inv_sq_pow_two_pred_eq
-              H.base (n + shift) hm_one,
-              inv_sq_pow_two_pred_eq_geometric (n + shift) hm_one]
-          _ = hadamardZeroDyadicGeometricInvSqMajorant
-                H.C H.C₀ H.base (n + shift) := by
-            unfold hadamardZeroDyadicGeometricInvSqMajorant
-            ring
-  · exact
-      (hadamardZeroDyadicGeometricInvSqMajorant_summable
-        H.base_nonneg H.base_lt_four).comp_injective
-          (fun _ _ h ↦ Nat.add_right_cancel h)
+  apply (hadamardZeroDyadicGeometricInvSqMajorant_summable (C := H.C) (C₀ := H.C₀) H.base_nonneg H.base_lt_four).of_norm_bounded_eventually_nat
+  filter_upwards [Filter.eventually_ge_atTop 1, Filter.eventually_ge_atTop H.lower] with n hn hlower
+  rw [Real.norm_eq_abs, abs_of_nonneg (hadamardZeroDyadicShellInvSqMass_nonneg zeroLoc n)]
+  refine (hadamardZeroDyadicShellInvSqMass_le_ballCard_mul H.normProper n hn).trans ?_
+  refine (mul_le_mul_of_nonneg_right (H.count_le n hlower) (by positivity)).trans_eq ?_
+  rw [add_mul, mul_assoc H.C (H.base ^ n), geometric_mul_inv_sq_pow_two_pred_eq H.base n hn, inv_sq_pow_two_pred_eq_geometric n hn]
+  unfold hadamardZeroDyadicGeometricInvSqMajorant
+  ring
 
 /-- A strictly subquadratic geometric cumulative count implies
 inverse-square summability of all zero occurrences. -/
@@ -354,6 +313,35 @@ structure EntireXiPullbackDyadicBoundaryGrowthData : Type where
       ‖EntireXiPullback z‖ ≤
         Real.exp (A * ((n + 1 : Nat) : Real) * (2 : Real) ^ n + A₀)
 
+private theorem dyadicBallCard_le_of_boundary_norm
+    (n : ℕ) {q : ℝ} (hq : 0 ≤ q)
+    (hbound : ∀ z ∈ sphere entireXiPullbackJensenCenter (entireXiPullbackJensenOuterRadius n),
+      ‖EntireXiPullback z‖ ≤ Real.exp q) :
+    (hadamardZeroDyadicBallCard entireXiPullbackZeroOccurrenceLoc n : ℝ) ≤ q / Real.log 2 + 1 := by
+  let r := entireXiPullbackJensenInnerRadius n
+  have hr : 0 < r := by dsimp [r, entireXiPullbackJensenInnerRadius]; positivity
+  have houter : 0 < 2 * r := by positivity
+  have hJ := AnalyticOnNhd.sum_divisor_le
+    (f := EntireXiPullback) (c := entireXiPullbackJensenCenter)
+    (r := r) (R := 2 * r) (M := Real.exp q)
+    (by simpa [abs_of_pos hr])
+    (by rw [abs_of_pos hr, abs_of_pos houter]; linarith)
+    (Real.one_le_exp hq) (analyticOnNhd_entireXiPullback _) entireXiPullback_jensenCenter_ne_zero
+    (by
+      intro z hz
+      apply hbound z
+      change z ∈ sphere entireXiPullbackJensenCenter (2 * r)
+      simpa only [abs_of_pos houter] using hz)
+  rw [abs_of_pos hr] at hJ
+  refine (entireXiPullbackZeroOccurrence_dyadicBallCard_le_divisor_real n).trans (hJ.trans ?_)
+  have hcenter : ‖EntireXiPullback entireXiPullbackJensenCenter‖ = (1 / 2 : ℝ) := by
+    rw [entireXiPullback_jensenCenter_value]
+    norm_num
+  have hratio : (2 * r) / r = (2 : ℝ) := by field_simp
+  have hlog := (Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne'
+  rw [hcenter, hratio, Real.log_div (Real.exp_pos _).ne' (by norm_num), Real.log_exp,
+    one_div, Real.log_inv, sub_neg_eq_add, add_div, div_self hlog]
+
 /-- Mathlib's Jensen inequality converts dyadic order-one boundary growth of
 the actual xi pullback into the exact cumulative count structure used by the
 canonical divisor.
@@ -370,62 +358,12 @@ noncomputable def EntireXiPullbackDyadicBoundaryGrowthData.toDyadicCumulativeCou
   C_nonneg := div_nonneg H.A_nonneg (Real.log_nonneg (by norm_num))
   C₀_nonneg := add_nonneg
     (div_nonneg H.A₀_nonneg (Real.log_nonneg (by norm_num))) (by norm_num)
-  count_le := by
-    intro n hn
-    let r : Real := entireXiPullbackJensenInnerRadius n
-    let q : Real := H.A * ((n + 1 : Nat) : Real) * (2 : Real) ^ n + H.A₀
-    have hr : 0 < r := by
-      dsimp [r, entireXiPullbackJensenInnerRadius]
-      positivity
-    have hq : 0 ≤ q := by
-      dsimp [q]
-      exact add_nonneg
-        (mul_nonneg (mul_nonneg H.A_nonneg (by positivity)) (by positivity))
-        H.A₀_nonneg
-    have houter : 0 < 2 * r := mul_pos (by norm_num) hr
-    have hJraw := AnalyticOnNhd.sum_divisor_le
-      (f := EntireXiPullback) (c := entireXiPullbackJensenCenter)
-      (r := r) (R := 2 * r) (M := Real.exp q)
-      (by simpa [abs_of_pos hr])
-      (by rw [abs_of_pos hr, abs_of_pos houter]; linarith)
-      (Real.one_le_exp hq)
-      (analyticOnNhd_entireXiPullback _)
-      entireXiPullback_jensenCenter_ne_zero
-      (by
-        intro z hz
-        apply H.boundary_norm_le n hn z
-        change z ∈ sphere entireXiPullbackJensenCenter (2 * r)
-        rw [← abs_of_pos houter]
-        exact hz)
-    have hJ :
-        (((∑ᶠ z, MeromorphicOn.divisor EntireXiPullback
-          (closedBall entireXiPullbackJensenCenter r) z : Int) : Real)) ≤
-          Real.log
-              (Real.exp q / ‖EntireXiPullback entireXiPullbackJensenCenter‖) /
-            Real.log ((2 * r) / r) := by
-      rw [abs_of_pos hr] at hJraw
-      exact hJraw
-    have hocc :=
-      entireXiPullbackZeroOccurrence_dyadicBallCard_le_divisor_real n
-    change (hadamardZeroDyadicBallCard
-      entireXiPullbackZeroOccurrenceLoc n : Real) ≤ _
-    refine hocc.trans (hJ.trans ?_)
-    have hnormcenter : ‖EntireXiPullback entireXiPullbackJensenCenter‖ =
-        (1 / 2 : Real) := by
-      rw [entireXiPullback_jensenCenter_value]
-      norm_num
-    have hratio : (2 * r) / r = (2 : Real) := by
-      field_simp
-    rw [hnormcenter, hratio]
-    have hlogtwo : Real.log 2 ≠ 0 :=
-      ne_of_gt (Real.log_pos (by norm_num))
-    dsimp [q]
-    rw [Real.log_div (Real.exp_pos _).ne'
-      (by norm_num : (1 / 2 : Real) ≠ 0), Real.log_exp]
-    rw [show (1 / 2 : Real) = (2 : Real)⁻¹ by norm_num, Real.log_inv]
-    field_simp
-    ring_nf
-    exact le_rfl
+  count_le n hn := by
+    have hq := add_nonneg
+      (mul_nonneg (mul_nonneg H.A_nonneg (by positivity : 0 ≤ ((n + 1 : ℕ) : ℝ)))
+        (by positivity : 0 ≤ (2 : ℝ) ^ n)) H.A₀_nonneg
+    convert dyadicBallCard_le_of_boundary_norm n hq (H.boundary_norm_le n hn) using 1
+    ring
 
 /-- Dyadic boundary growth therefore supplies inverse-square summability of
 the exact multiplicity-bearing canonical xi divisor. -/
@@ -483,71 +421,16 @@ noncomputable def
   C_nonneg := div_nonneg H.A_nonneg (Real.log_nonneg (by norm_num))
   C₀_nonneg := add_nonneg
     (div_nonneg H.A₀_nonneg (Real.log_nonneg (by norm_num))) (by norm_num)
-  count_le := by
-    intro n hn
-    let r : Real := entireXiPullbackJensenInnerRadius n
-    let q : Real := H.A * H.base ^ n + H.A₀
-    have hr : 0 < r := by
-      dsimp [r, entireXiPullbackJensenInnerRadius]
-      positivity
-    have hq : 0 ≤ q := by
-      dsimp [q]
-      exact add_nonneg
-        (mul_nonneg H.A_nonneg (pow_nonneg H.base_nonneg n)) H.A₀_nonneg
-    have houter : 0 < 2 * r := mul_pos (by norm_num) hr
-    have hboundary : ∀ z ∈ sphere entireXiPullbackJensenCenter |2 * r|,
-        ‖EntireXiPullback z‖ ≤ Real.exp q := by
-      intro z hz
-      have hzmem : z ∈ sphere entireXiPullbackJensenCenter
-          (entireXiPullbackJensenOuterRadius n) := by
-        change z ∈ sphere entireXiPullbackJensenCenter (2 * r)
-        rw [← abs_of_pos houter]
-        exact hz
+  count_le n hn := by
+    have hq := add_nonneg (mul_nonneg H.A_nonneg (pow_nonneg H.base_nonneg n)) H.A₀_nonneg
+    have hbound (z) (hz : z ∈ sphere entireXiPullbackJensenCenter (entireXiPullbackJensenOuterRadius n)) :
+        ‖EntireXiPullback z‖ ≤ Real.exp (H.A * H.base ^ n + H.A₀) := by
       by_cases hzero : EntireXiPullback z = 0
-      · simp [hzero, Real.exp_pos q |>.le]
-      · have hnormpos : 0 < ‖EntireXiPullback z‖ := norm_pos_iff.mpr hzero
-        calc
-          ‖EntireXiPullback z‖ =
-              Real.exp (Real.log ‖EntireXiPullback z‖) :=
-            (Real.exp_log hnormpos).symm
-          _ ≤ Real.exp q := Real.exp_le_exp.mpr
-            (H.boundary_log_norm_le n hn z hzmem)
-    have hJraw := AnalyticOnNhd.sum_divisor_le
-      (f := EntireXiPullback) (c := entireXiPullbackJensenCenter)
-      (r := r) (R := 2 * r) (M := Real.exp q)
-      (by simpa [abs_of_pos hr])
-      (by rw [abs_of_pos hr, abs_of_pos houter]; linarith)
-      (Real.one_le_exp hq)
-      (analyticOnNhd_entireXiPullback _)
-      entireXiPullback_jensenCenter_ne_zero
-      hboundary
-    have hJ :
-        (((∑ᶠ z, MeromorphicOn.divisor EntireXiPullback
-          (closedBall entireXiPullbackJensenCenter r) z : Int) : Real)) ≤
-          Real.log
-              (Real.exp q / ‖EntireXiPullback entireXiPullbackJensenCenter‖) /
-            Real.log ((2 * r) / r) := by
-      rw [abs_of_pos hr] at hJraw
-      exact hJraw
-    have hocc :=
-      entireXiPullbackZeroOccurrence_dyadicBallCard_le_divisor_real n
-    refine hocc.trans (hJ.trans ?_)
-    have hnormcenter : ‖EntireXiPullback entireXiPullbackJensenCenter‖ =
-        (1 / 2 : Real) := by
-      rw [entireXiPullback_jensenCenter_value]
-      norm_num
-    have hratio : (2 * r) / r = (2 : Real) := by
-      field_simp
-    rw [hnormcenter, hratio]
-    have hlogtwo : Real.log 2 ≠ 0 :=
-      ne_of_gt (Real.log_pos (by norm_num))
-    dsimp [q]
-    rw [Real.log_div (Real.exp_pos _).ne'
-      (by norm_num : (1 / 2 : Real) ≠ 0), Real.log_exp]
-    rw [show (1 / 2 : Real) = (2 : Real)⁻¹ by norm_num, Real.log_inv]
-    field_simp
-    ring_nf
-    exact le_rfl
+      · simp [hzero, (Real.exp_pos _).le]
+      · rw [← Real.log_le_iff_le_exp (norm_pos_iff.mpr hzero)]
+        exact H.boundary_log_norm_le n hn z hz
+    convert dyadicBallCard_le_of_boundary_norm n hq hbound using 1
+    ring
 
 /-- A fixed-rate strictly subquadratic logarithmic boundary bound on actual xi
 supplies the canonical inverse-square zero distribution directly. -/

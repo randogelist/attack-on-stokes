@@ -168,7 +168,7 @@ theorem approxResponse_continuous {q : ℕ} [NeZero q] (χ : DirichletCharacter 
       linarith [width_pos hX]
     exact (correction_analyticAt χ hre).continuousAt.comp hp.continuousAt
   have hs : Continuous (primeSum χ X) := by
-    unfold primeSum
+    change Continuous (fun s : ℂ => ∑ n ∈ Finset.range (X + 1), LSeries.term (twistCoeff χ) s n)
     apply continuous_finsetSum
     intro n _
     by_cases hn : n = 0
