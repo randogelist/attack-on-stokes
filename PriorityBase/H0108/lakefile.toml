@@ -489,3 +489,15 @@ globs = ["PriorityBase.HorizonAssembly", "PriorityBase.NativeHorizons"]
 name = "PeriodicStokesDensity"
 roots = []
 globs = ["PriorityBase.PeriodicStokesDensity"]
+
+[[lean_lib]]
+name = "CriticalFourierInputs"
+srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
+roots = []
+globs = [
+  "Spine.Bridges.CriticalConvolution",
+  "Spine.Bridges.FourierProduct",
+  "Spine.Bridges.FourierShell",
+  "Spine.Bridges.LatticeProduct",
+  "Spine.Bridges.SobolevProduct",
+]
