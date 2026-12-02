@@ -44,7 +44,7 @@ theorem continuous_torus_projectedTransport (k : Frequency) (i : Fin 3) :
   · simp only [coefficientLeray, if_neg hk]
     have hs : Continuous (fun c : TorusSobolev 0 =>
         ∑ j : Fin 3, (k j : ℂ) * fullTransportCoefficients c k j) :=
-      continuous_finset_sum _ fun j _ => continuous_const.mul (hc j)
+      continuous_finsetSum _ fun j _ => continuous_const.mul (hc j)
     exact (hc i).sub ((continuous_const.mul hs).div_const _)
 
 /-- The native T³ smooth coefficient equation satisfies Duhamel on
@@ -70,8 +70,55 @@ theorem torus_duhamel_of_fullFourierRhs {ν start finish : ℝ} (htime : start �
     ring
   exact heq ▸ hode t ht
 
+/-- The nonzero native T³ Leray coefficient is the orthogonal
+projection perpendicular to the integer frequency vector. -/
+theorem torus_coefficientLeray_eq_orthogonal
+    (k : Frequency) (hk : k ≠ 0) (v : Fin 3 → ℂ) :
+    let ξ : EuclideanSpace ℂ (Fin 3) := WithLp.toLp 2 (fun j => (k j : ℂ))
+    WithLp.toLp 2 (coefficientLeray k v) =
+      (Submodule.span ℂ {ξ})ᗮ.starProjection (WithLp.toLp 2 v) := by
+  let ξ : EuclideanSpace ℂ (Fin 3) := WithLp.toLp 2 (fun j => (k j : ℂ))
+  let V : EuclideanSpace ℂ (Fin 3) := WithLp.toLp 2 v
+  let K := Submodule.span ℂ {ξ}
+  have hinner : inner ℂ ξ V = ∑ j : Fin 3, (k j : ℂ) * v j := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct]
+    simp [ξ, V, dotProduct, mul_comm]
+  have hnorm : ((‖ξ‖ ^ 2 : ℝ) : ℂ) = ∑ j : Fin 3, (k j : ℂ) ^ 2 := by
+    rw [EuclideanSpace.norm_sq_eq]
+    simp only [ξ, Complex.norm_intCast, sq_abs]
+    push_cast
+    simp
+  have hp := Submodule.starProjection_singleton ℂ (v := ξ) V
+  have hp' : K.starProjection V =
+      ((∑ j : Fin 3, (k j : ℂ) * v j) / (∑ j : Fin 3, (k j : ℂ) ^ 2)) • ξ := by
+    rw [← hinner, ← hnorm]
+    exact hp
+  have hsplit : Kᗮ.starProjection V = V - K.starProjection V := by
+    have hh := K.starProjection_add_starProjection_orthogonal V
+    calc
+      _ = (K.starProjection V + Kᗮ.starProjection V) - K.starProjection V := by abel
+      _ = _ := by rw [hh]
+  change WithLp.toLp 2 (coefficientLeray k v) = Kᗮ.starProjection V
+  rw [hsplit, hp']
+  ext j
+  simp only [coefficientLeray, if_neg hk, WithLp.ofLp_sub, WithLp.ofLp_smul,
+    Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ξ, V]
+  rw [div_mul_eq_mul_div, mul_comm (∑ j : Fin 3, (k j : ℂ) * v j)]
+
+/-- The native Leray multiplier is contractive in the Euclidean
+coefficient norm, including the zero-mode convention. -/
+theorem norm_torus_coefficientLeray_le (k : Frequency) (v : Fin 3 → ℂ) :
+    ‖(WithLp.toLp 2 (coefficientLeray k v) : EuclideanSpace ℂ (Fin 3))‖ ≤
+      ‖(WithLp.toLp 2 v : EuclideanSpace ℂ (Fin 3))‖ := by
+  by_cases hk : k = 0
+  · simp [coefficientLeray, hk]
+  · rw [torus_coefficientLeray_eq_orthogonal k hk v]
+    exact Submodule.norm_starProjection_apply_le _ _
+
 end Measureman
 
 #print axioms Measureman.torus_projectedTransport_coeff
 #print axioms Measureman.continuous_torus_projectedTransport
 #print axioms Measureman.torus_duhamel_of_fullFourierRhs
+#print axioms Measureman.torus_coefficientLeray_eq_orthogonal
+#print axioms Measureman.norm_torus_coefficientLeray_le

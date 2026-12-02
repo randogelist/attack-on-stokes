@@ -573,6 +573,10 @@ SingularClosure Fourier right-hand side. Continuity of the projected
 forcing follows on H⁰ from the native bilinear convolution and a
 finite-dimensional projection at each frequency.
 
+The native T³ Leray coefficient is identified with the orthogonal
+projection perpendicular to the frequency. Its contraction bound
+also covers the native identity convention at the zero mode.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

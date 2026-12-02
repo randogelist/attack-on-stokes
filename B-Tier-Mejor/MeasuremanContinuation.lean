@@ -460,7 +460,6 @@ theorem inverseNorm_integrated_dissipation {F : Type*} [MeasurableSpace F]
     rw [← lintegral_const_mul _ hsliceA]
     apply lintegral_congr
     intro t
-    change (radius x)⁻¹ * ((ν * radius x ^ 2) * amplitude (t, x)) = _
     by_cases hz : radius x = 0
     · simp [D, hz]
     · have hcancel := ENNReal.inv_mul_cancel hz (hfinite x)
