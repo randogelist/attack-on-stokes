@@ -235,6 +235,40 @@ theorem torusFrequencyNorm_inv_le_weight (k : Frequency) :
     exact (torusSobolevWeight_pos 0).le
   · exact (inv_le_one_of_one_le₀ (torusFrequencyNorm_one_le hk)).trans (torusSobolevWeight_one_le k)
 
+/-- The zero mode contributes no mass for a mean-zero torus velocity. -/
+theorem torus_inverseNorm_interpolation {a : Frequency → ℝ}
+    (ha : ∀ k, 0 ≤ a k) (haz : a 0 = 0)
+    (hlow : Summable (fun k => a k / torusFrequencyNorm k))
+    (hhigh : Summable (fun k => a k * torusFrequencyNorm k)) :
+    (∫ k, a k ∂Measure.count) ^ 2 ≤
+      (∫ k, a k / torusFrequencyNorm k ∂Measure.count) *
+      (∫ k, a k * torusFrequencyNorm k ∂Measure.count) := by
+  classical
+  let radius (k : Frequency) := if k = 0 then 1 else torusFrequencyNorm k
+  have hr (k : Frequency) : 0 < radius k := by
+    by_cases hk : k = 0
+    · simp [radius, hk]
+    · simpa only [radius, if_neg hk] using
+        (zero_lt_one.trans_le (torusFrequencyNorm_one_le hk))
+  have hl : (fun k => a k / radius k) = fun k => a k / torusFrequencyNorm k := by
+    funext k
+    by_cases hk : k = 0
+    · simp [hk, haz]
+    · simp [radius, hk]
+  have hh : (fun k => a k * radius k) = fun k => a k * torusFrequencyNorm k := by
+    funext k
+    by_cases hk : k = 0
+    · simp [hk, haz]
+    · simp [radius, hk]
+  have hli : Integrable (fun k => a k / radius k) Measure.count := by
+    rw [hl, integrable_count_iff]
+    exact hlow.congr fun k => (Real.norm_of_nonneg (div_nonneg (ha k) (norm_nonneg _))).symm
+  have hhi : Integrable (fun k => a k * radius k) Measure.count := by
+    rw [hh, integrable_count_iff]
+    exact hhigh.congr fun k => (Real.norm_of_nonneg (mul_nonneg (ha k) (norm_nonneg _))).symm
+  simpa only [hl, hh] using inverseNorm_interpolation Measure.count ha hr
+    Measurable.of_discrete.aestronglyMeasurable Measurable.of_discrete.aestronglyMeasurable hli hhi
+
 end Measureman
 
 #print axioms Measureman.finiteFront_projected_hasDerivAt
@@ -243,3 +277,4 @@ end Measureman
 #print axioms Measureman.finiteFront_physical_inverseNorm_energy
 #print axioms Measureman.finiteFront_weightedAmplitude
 #print axioms Measureman.torusFrequencyNorm_inv_le_weight
+#print axioms Measureman.torus_inverseNorm_interpolation
