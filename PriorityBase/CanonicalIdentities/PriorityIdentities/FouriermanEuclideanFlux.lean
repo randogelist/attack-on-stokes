@@ -216,6 +216,16 @@ private theorem restart_flux_regularity (u v : X → V) (hu : ContDiff ℝ 1 u) 
       exact mul_le_mul_of_nonneg_right (((fderiv ℝ c x).le_opNorm z).trans (by gcongr; exact hei x)) (norm_nonneg _)
     _ = _ := by ring
 
+/-- The conservative nonlinearity of two finite-energy physical fields with
+square-integrable first derivatives is integrable. -/
+theorem fourierman_euclidean_flux_divergence_integrable (u v : X → V)
+    (hu : ContDiff ℝ 1 u) (hv : ContDiff ℝ 1 v) (hu₂ : MemLp u 2 volume) (hv₂ : MemLp v 2 volume)
+    (hDu : MemLp (fderiv ℝ u) 2 volume) (hDv : MemLp (fderiv ℝ v) 2 volume) :
+    Integrable (fun x => ∑ j : Fin d, fderiv ℝ (fun y => (u y j) • v y) x (EuclideanSpace.single j 1)) := by
+  apply integrable_finsetSum
+  intro j _
+  exact (restart_flux_regularity u v hu hv hu₂ hv₂ hDu hDv j).2.apply_continuousLinearMap _
+
 /-- For C¹ finite-energy velocities with square-integrable gradients and
 integrable Fourier amplitudes, the restart operator is the heat-filtered
 Leray projection of the physical divergence of their tensor product. -/
