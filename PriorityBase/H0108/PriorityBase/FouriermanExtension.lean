@@ -1,4 +1,4 @@
-import MethbokeAddon.WeakFouriermanB.FourierBudget
+import MethbokeAddon.WeakFouriermanB.WeakFouriermanB
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -121,6 +121,25 @@ theorem periodicThreeBudget_iff (c : ℝ → FourierCoeff) (T : ℝ) :
     (fun t ki => ENNReal.ofReal (Complex.normSq (c t ki.1 ki.2)))) =
       (fun t => ExtendedFourierEnstrophy (c t) ^ 2) from funext hdensity]
 
+/-- The dimensional budget gives the full historical 3D periodic conclusion,
+including equality of both velocity and normalized pressure on the front. -/
+theorem periodicThree_global_of_dimensional_budget
+    (ν : ℝ) (hν : 0 < ν) (a : Field) (ha : SmoothSigmaZero a)
+    (u : Velocity) (p : Pressure) (Tmax : ℝ≥0∞)
+    (H : MaximalClassicalFront ν a u p Tmax)
+    (hbudget : windowBudget
+      (fourierSquareDensity (Measure.count : Measure FourierIndex) 3
+        (fun ki => Real.sqrt (galerkinFreqSq ki.1 : ℝ))
+        (fun t ki => ENNReal.ofReal
+          (Complex.normSq (datumFourierCoeff (u t) ki.1 ki.2))))
+      (min Tmax (ENNReal.ofReal
+        (QuasiFeffermanB.cutoff (criticalL2Representative a) ν))).toReal < ∞) :
+    Tmax = ⊤ ∧ ∃ (U : Velocity) (P : Pressure), GlobalSmoothNSE ν a U P ∧
+      ∀ t : ℝ, 0 ≤ t → ENNReal.ofReal t < Tmax → U t = u t ∧ P t = p t := by
+  apply Weak_Fourierman_B ν hν a ha u p Tmax H
+  exact (periodicThreeBudget_iff _ _).mp hbudget
+
 end PriorityBase.FouriermanExtension
 
 #print axioms PriorityBase.FouriermanExtension.periodicThreeBudget_iff
+#print axioms PriorityBase.FouriermanExtension.periodicThree_global_of_dimensional_budget
