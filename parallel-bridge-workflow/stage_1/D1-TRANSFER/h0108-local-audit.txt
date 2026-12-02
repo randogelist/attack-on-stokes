@@ -1,0 +1,9 @@
+﻿Import root /var/lib/leaner-stokes-builds/4a8238de0ea6ab5808a249b7f8286ccd906f99a9/01-H0108/source/PriorityBase/H0108
+Probe /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/H0108Audit.lean
+PriorityBase.nseAB_iff_two_obstruction_transfers : ∀ (ν : ℝ),
+  0 < ν →
+    ((MethbokeAddon.R3Ehrenfest.NSE_A ν ↔ MethbokeAddon.EhrenfestObstruction.NSE_B ν) ↔
+      (MethbokeAddon.NSEABReduction.WholeSpaceObstruction ν → MethbokeAddon.NSEABReduction.PeriodicObstruction ν) ∧
+        (MethbokeAddon.NSEABReduction.PeriodicObstruction ν → MethbokeAddon.NSEABReduction.WholeSpaceObstruction ν))
+'PriorityBase.nseAB_iff_two_obstruction_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit code 0

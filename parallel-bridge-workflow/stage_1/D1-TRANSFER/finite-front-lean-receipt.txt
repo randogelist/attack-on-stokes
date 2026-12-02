@@ -1,0 +1,9 @@
+﻿Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+b7b5c3ef3bbd0feea0a32d03cd62aeecbd541eb02c5042f12ace6cb842f27666  /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/FiniteFrontTransfer.lean
+ead3fdf66cb22c3f3678abfad17c8f87a56f010d4b408f092e8aee969fded272  /var/tmp/mejor-native-4a8238d/dimensional-source/PriorityBase/H0108/.lake/build/lib/lean/ModifiedNSE/AllDimensions.olean
+Project import root /var/tmp/mejor-native-4a8238d/dimensional-source/PriorityBase/H0108
+Command: wsl.exe -d Leaner -u leaner-e-02 --exec python3 -c 'import os, pathlib, subprocess, sys; project = pathlib.Path(sys.argv[1]); paths = [project / sys.argv[2]] + sorted((project / sys.argv[3]).glob(sys.argv[4])); env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths))); raise SystemExit(subprocess.call([sys.argv[5], sys.argv[6], sys.argv[7]], env=env))' /var/tmp/mejor-native-4a8238d/dimensional-source/PriorityBase/H0108 .lake/build/lib/lean .lake/packages '*/.lake/build/lib/lean' /opt/lean/toolchains/lean-4.33.0-linux/bin/lean -j1 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/FiniteFrontTransfer.lean
+'ModifiedNSE.AllDimensions.nse_equivalence_iff_finite_front_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Lean exit code 0
