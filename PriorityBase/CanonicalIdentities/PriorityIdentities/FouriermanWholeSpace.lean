@@ -1557,3 +1557,46 @@ theorem wholeSpaceThree_pressure_leray_zero_of_frequency_curl_zero
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_pressure_leray_zero_of_frequency_curl_zero
+
+namespace Mejor.Fourierman
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LeraySolenoidal MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open scoped InnerProductSpace
+
+/-- The Leray kernel is precisely the L²-closed span of compact smooth
+pressure gradients, independently of any scalar pressure normalization. -/
+theorem wholeSpaceThree_leray_kernel_eq_gradient_closure (p : SpatialL2) :
+    realLeray p = 0 ↔
+      p ∈ (Submodule.span ℝ (Set.range scalarTestGradientL2)).topologicalClosure := by
+  let G := Submodule.span ℝ (Set.range scalarTestGradientL2)
+  have hsol (v : SpatialL2) : Solenoidal v ↔ v ∈ Gᗮ := by
+    rw [solenoidal_iff_testCLM, Submodule.mem_orthogonal]
+    constructor
+    · intro hv g hg
+      have hker : G ≤ (innerSL ℝ v).ker := Submodule.span_le.mpr (by
+        rintro _ ⟨φ, rfl⟩
+        change inner ℝ v (scalarTestGradientL2 φ) = 0
+        rw [real_inner_comm]
+        exact hv φ)
+      have h := hker hg
+      change inner ℝ v g = 0 at h
+      rwa [real_inner_comm] at h
+    · intro hv φ
+      exact hv _ (Submodule.subset_span (Set.mem_range_self φ))
+  change realLeray p = 0 ↔ p ∈ G.topologicalClosure
+  rw [← Submodule.orthogonal_orthogonal_eq_closure, Submodule.mem_orthogonal]
+  constructor
+  · intro hp v hv
+    have hfixed := (realLeray_eq_self_iff_solenoidal v).mpr ((hsol v).mpr hv)
+    rw [← hfixed, inner_realLeray_left, hp, inner_zero_right]
+  · intro hp
+    have hsolP : Solenoidal (realLeray p) :=
+      (realLeray_eq_self_iff_solenoidal _).mp (realLeray_idempotent p)
+    have h := hp (realLeray p) ((hsol _).mp hsolP)
+    have hself := inner_realLeray_left (realLeray p) p
+    rw [realLeray_idempotent] at hself
+    exact inner_self_eq_zero.mp (hself.symm.trans h)
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_leray_kernel_eq_gradient_closure
