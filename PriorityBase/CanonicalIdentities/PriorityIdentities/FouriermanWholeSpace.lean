@@ -3472,3 +3472,63 @@ theorem wholeSpaceThree_young_convolution_pointwise
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_young_convolution_pointwise
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- Young's squared L² bound for the nonnegative scalar convolution.
+This is the norm majorant for the vector-valued Gaussian convolution. -/
+theorem wholeSpaceThree_young_convolution_lintegral
+    (k f : Space → ℝ≥0∞) (hk : Measurable k) (hf : Measurable f)
+    (hkfin : (∫⁻ y, k y ^ (6 / 5 : ℝ)) ≠ ∞)
+    (hffin : (∫⁻ y, f y ^ (3 / 2 : ℝ)) ≠ ∞) :
+    (∫⁻ x, (∫⁻ y, k (x - y) * f y) ^ 2) ≤
+      (∫⁻ y, k y ^ (6 / 5 : ℝ)) ^ (5 / 3 : ℝ) *
+        (∫⁻ y, f y ^ (3 / 2 : ℝ)) ^ (4 / 3 : ℝ) := by
+  let K := ∫⁻ y, k y ^ (6 / 5 : ℝ)
+  let F := ∫⁻ y, f y ^ (3 / 2 : ℝ)
+  let C := K ^ (2 / 3 : ℝ) * F ^ (1 / 3 : ℝ)
+  let P (x y : Space) := k (x - y) ^ (6 / 5 : ℝ) * f y ^ (3 / 2 : ℝ)
+  have hc : C ≠ ∞ :=
+    ENNReal.mul_ne_top (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hkfin).ne
+      (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hffin).ne
+  have hP : Measurable (Function.uncurry P) :=
+    ((hk.comp (measurable_fst.sub measurable_snd)).pow_const _).mul
+      ((hf.comp measurable_snd).pow_const _)
+  have hm : (∫⁻ x, ∫⁻ y, P x y) = K * F := by
+    rw [lintegral_lintegral_swap hP.aemeasurable]
+    calc
+      _ = ∫⁻ y, K * f y ^ (3 / 2 : ℝ) := by
+        apply lintegral_congr
+        intro y
+        dsimp only [P, K]
+        have hk' : AEMeasurable (fun x : Space => k (x - y) ^ (6 / 5 : ℝ)) volume :=
+          ((hk.comp (measurable_id.sub measurable_const)).pow_const _).aemeasurable
+        rw [lintegral_mul_const'' _ hk',
+          lintegral_sub_right_eq_self (fun x => k x ^ (6 / 5 : ℝ))]
+      _ = _ := lintegral_const_mul _ (hf.pow_const _)
+  change _ ≤ K ^ (5 / 3 : ℝ) * F ^ (4 / 3 : ℝ)
+  calc
+    _ ≤ ∫⁻ x, (∫⁻ y, P x y) * C := by
+      apply lintegral_mono
+      intro x
+      have h := wholeSpaceThree_young_convolution_pointwise volume (fun y => k (x - y)) f
+        (hk.comp (measurable_const.sub measurable_id)).aemeasurable hf.aemeasurable
+      rw [lintegral_sub_left_eq_self (fun y => k y ^ (6 / 5 : ℝ))] at h
+      exact h
+    _ = (K * F) * C := by rw [lintegral_mul_const' _ _ hc, hm]
+    _ = _ := by
+      dsimp only [C]
+      rw [mul_mul_mul_comm]
+      calc
+        _ = (K ^ (1 : ℝ) * K ^ (2 / 3 : ℝ)) * (F ^ (1 : ℝ) * F ^ (1 / 3 : ℝ)) := by
+          simp only [ENNReal.rpow_one]
+        _ = _ := by
+          rw [← ENNReal.rpow_add_of_nonneg _ _ (by norm_num) (by norm_num),
+            ← ENNReal.rpow_add_of_nonneg _ _ (by norm_num) (by norm_num)]
+          norm_num
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_young_convolution_lintegral
