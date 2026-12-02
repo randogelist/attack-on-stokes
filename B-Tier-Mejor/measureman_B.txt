@@ -186,8 +186,17 @@ https://arxiv.org/abs/1203.2699
 The whole-space datum is Schwartz. The proof uses finite Sobolev
 norms for the evolved velocity. To identify its physical tensor with
 the Fourier convolution, fix a time and approximate the Hᵐ velocity
-by Schwartz fields in Hᵐ. The product estimate gives convergence of
-the physical tensors in Hᵐ. The input Fourier transforms converge in
+by Schwartz fields in Hᵐ. Such approximations can be built by first
+cutting off the Fourier transform on a large ball, with error tending
+to zero in weighted L² by integrability. Convolve the cutoff with a
+smooth compactly supported approximate identity. For a fixed cutoff
+radius the weight is bounded on the common compact support, so ordinary
+L² convergence implies weighted convergence there. Choosing the two
+errors to be at most 1/j gives smooth compactly supported frequency
+approximations and hence Schwartz inverse transforms. The componentwise
+product identity uses these approximations even if the cutoff and
+mollification do not preserve solenoidality. The product estimate
+gives convergence of the physical tensors in Hᵐ. The input Fourier transforms converge in
 L² by Plancherel, with uniformly bounded L² norms. At every ξ, the
 difference of the two convolution terms is bounded by
 
@@ -485,6 +494,12 @@ inputs are the Sobolev approximations and transformed product formulas.
 The Schwartz tensor product formula also holds almost everywhere for
 its native L² Fourier representatives. The integration uses that
 frequency reflection and translation preserve Lebesgue null sets.
+
+The native Fourier limit theorem now takes physical L² convergence
+of Schwartz inputs and their products, applying Plancherel continuity
+and the verified Schwartz convolution identity. Supplying physical
+Sobolev convergence from frequency truncation and mollification
+remains to be formalized.
 
 Repository sources
 

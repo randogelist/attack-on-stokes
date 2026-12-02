@@ -304,6 +304,27 @@ theorem ae_euclidean_L2_fourier_pairing
   filter_upwards [(𝓕 f).coeFn_toLp 2, hshift.ae hG] with y hy hy'
   rw [hy, hy']
 
+/-- Physical L² convergence of two Schwartz approximations and their
+products identifies the Fourier transform of the limiting product. -/
+theorem ae_euclidean_fourier_pairing_of_physical_limits
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    (f g : ℕ → 𝓢(V, ℂ)) {u v tensor : Lp ℂ 2 (volume : Measure V)}
+    (hf : Tendsto (fun n => (f n).toLp 2 volume) atTop (𝓝 u))
+    (hg : Tendsto (fun n => (g n).toLp 2 volume) atTop (𝓝 v))
+    (hproduct : Tendsto (fun n =>
+      (SchwartzMap.pairing (ContinuousLinearMap.mul ℂ ℂ) (f n) (g n)).toLp 2 volume)
+      atTop (𝓝 tensor)) :
+    ∀ᵐ x ∂(volume : Measure V),
+      (𝓕 tensor : Lp ℂ 2 (volume : Measure V)) x =
+        ∫ y, (𝓕 u : Lp ℂ 2 (volume : Measure V)) y *
+          (𝓕 v : Lp ℂ 2 (volume : Measure V)) (x - y) := by
+  let transform : Lp ℂ 2 (volume : Measure V) → Lp ℂ 2 (volume : Measure V) := 𝓕
+  have hc : Continuous transform := continuous_fourier
+  exact ae_eq_scalarConvolution_of_Lp_limits (volume : Measure V)
+    ((hc.tendsto u).comp hf) ((hc.tendsto v).comp hg) ((hc.tendsto tensor).comp hproduct)
+    (fun n => ae_euclidean_L2_fourier_pairing (f n) (g n))
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -317,3 +338,4 @@ end Measureman
 #print axioms Measureman.ae_eq_scalarConvolution_of_L2_approximation
 #print axioms Measureman.ae_eq_scalarConvolution_of_Lp_limits
 #print axioms Measureman.ae_euclidean_L2_fourier_pairing
+#print axioms Measureman.ae_euclidean_fourier_pairing_of_physical_limits
