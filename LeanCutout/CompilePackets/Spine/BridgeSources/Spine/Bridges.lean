@@ -31,6 +31,7 @@ import Spine.Bridges.WR05C_L5_TRACE
 import Spine.Bridges.WR05C_L5_TRACE_Native
 import Spine.Bridges.M4_1R
 import Spine.Bridges.M4_1T
+import Spine.Bridges.M4_1T_Native
 import Spine.Bridges.M6_6
 import Spine.Bridges.M9_7
 import Spine.Bridges.M4_1

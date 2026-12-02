@@ -312,7 +312,8 @@
       "M4.4": "PriorityBase/H0108/PriorityBase/NativeHorizons.lean — AttackOnStokes.Bridges.M4_4.periodicHorizonConclusion",
       "M9.6": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M9_6.lean — AttackOnStokes.Bridges.M9_6.cylindricalConclusion and AttackOnStokes.Bridges.M9_6.cylinder_solution",
       "M4.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M4_1.lean — AttackOnStokes.Bridges.M4_1.euclideanNativeStokes and AttackOnStokes.Bridges.M4_1.periodicNativeStokes",
-      "M5.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/SolenoidalLieCore.lean — AttackOnStokes.Bridges.M5_1.Realization.nativeLieCore and AttackOnStokes.Bridges.M5_1.Realization.coreLieAlgebra"
+      "M5.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/SolenoidalLieCore.lean — AttackOnStokes.Bridges.M5_1.Realization.nativeLieCore and AttackOnStokes.Bridges.M5_1.Realization.coreLieAlgebra",
+      "M4.1T": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M4_1T_Native.lean — AttackOnStokes.Bridges.PeriodicGraph.native_conclusion"
     },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {
