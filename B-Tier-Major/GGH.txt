@@ -1,0 +1,145 @@
+Checkpoint_Major — Unforced GGH
+GGH_MAIN · public edges M1–M6 · B-Tier conditional derivation
+Architecture snapshot: attack-on-stokes/main at 029472b4d1a4f121d323af1b6146629ec55125dd.
+
+Endpoint
+
+Fix a finite integer d ≥ 2, Ω = 𝕋ᵈ or ℝᵈ, ν > 0 and 0 < T < ∞. Let
+D_Tᶜ be the critical data admitting an ordinary unforced regular solution
+through T, and D_T = D_Tᶜ ∩ S the smooth part. Here S is the real, smooth,
+mean-zero solenoidal core on the unit torus and H^∞_σ = ⋂_{k≥0} H^k_σ on
+Euclidean space. The target consists of two identifications:
+
+    X_T ≅ H^s_σ ⊕ L²(0,T;H^{s−1}_σ)      (weighted Hilbert isometry),
+    W_T^∞ / equality of initial readout ≃ D_T,
+    s = d/2 − 1.
+
+The first describes the ambient space of Stokes trajectories. The second
+identifies exactly the ordinary regular data represented by smooth readouts.
+Universal exact coverage on every finite horizon is the separate M7
+claim in ConstructiveConjecture.txt.
+
+1. Construct the physical coordinates (M4.1 and M4.5)
+
+Use λ(ξ) = 4π²|ξ|². The critical orders in dimensions 2, 3, 4 and d ≥ 5
+are respectively 0, 1/2, 1 and d/2−1. On the torus use nonzero lattice
+frequencies, conjugate reflection and transversality. Calibrate the
+homogeneous metric separately when using the periodic SmallH12 radius.
+On ℝᵈ use continuous frequencies modulo almost-everywhere equality and the
+weight (1+λ)^s to control low frequencies. Compact suspension raises the
+target critical order by half the added dimension and requires a new
+target response estimate.
+
+Let A = −ℙΔ and X_T = H¹_t H^{s−1}_σ ∩ L²_t H^{s+1}_σ. The coordinate
+map S_ν u = (u(0), ∂ₜu+νAu) has the proposed inverse
+    u(t) = exp(−νtA)a + ∫₀ᵗ exp(−ν(t−q)A)f(q) dq.
+Spectral cutoffs give a continuous H^s trace and a solution at each band.
+The Stokes energy estimate passes to the limit for every (a,f); uniqueness
+on each band identifies the limit. The graph norm
+    ‖u‖²_X = ‖u(0)‖²_{H^s} + ν⁻¹‖∂ₜu+νAu‖²_{L²H^{s−1}}
+therefore gives completeness by the onto isometry. The linear argument
+applies at every real order. Write E a = S_ν⁻¹(a,0); tr E = I. Approximate
+both coordinates by smooth data and forcing, then apply S_ν⁻¹ to obtain
+dense smooth reference paths. Stage WR05C-L1 supplies the common weighted
+real solenoidal space; periodic finite sums and Euclidean bounded bands
+supply distinct approximations, the latter generally of infinite rank.
+
+2. Obtain an ordinary solution from a strict certificate (M4.2–M4.4, M3)
+
+Put B(u,v) = ½ℙ div(u⊗v+v⊗u), Q(u,v) = −S_ν⁻¹(0,B(u,v)) and
+F(u) = u−Q(u,u). The critical spatial product H^{s+1/2}·H^{s+1/2} → H^s,
+together with L⁴_t interpolation, bounds Q in X_T. Small diagonal blocks
+on a causal partition and forward substitution provide the proposed
+two-sided inverse R_v of L_v = I−Q(v,·)−Q(·,v), bounded on each bounded
+graph layer. Each of these estimates must hold in the selected domain norm.
+
+For a smooth reference v and datum a set b = R_v(Ea−F(v)),
+β = ‖R_v Q‖ (bilinear operator norm) and γ = 4β‖b‖. The expansion
+F(v+h) = F(v)+L_v h−Q(h,h) gives h = b+R_v Q(h,h).
+If γ < 1, the ball of radius 2‖b‖ is invariant and the map has Lipschitz
+constant at most γ there. The fixed point yields F(v+h) = Ea. Applying
+S_ν gives both u(0)=a and ∂ₜu+νAu+B(u,u)=0. Recover the pressure from the
+quadratic pressure multiplier in the registered gauge. Translation of a
+smooth datum through the local inverse supplies spatial regularity; the
+equation then supplies the time derivatives of this same solution.
+
+The midpoint identity F(u)−F(w)=L_{(u+w)/2}(u−w) gives uniqueness of
+graph hits with the same datum. A bounded sequence of hits at convergent
+data is Cauchy by the inverse bound on that layer. Restriction and
+uniqueness glue hits for one datum on cofinal horizons into one global
+solution. The periodic 3D QFB alternative requires a regular prefix with
+matching trace on the same weak path as the smooth tail.
+
+3. Identify the quotient and the exact domain of the surjection (M1–M2)
+
+Soundness gives π(W_T^∞) ⊆ D_T by step 2. Conversely a ∈ D_T supplies its
+regular trajectory u in the calibrated graph. For smooth graph references
+v → u, the resolvent identity bounds R_v near u. With h=u−v the quadratic
+expansion gives R_v(Ea−F(v)) = h−R_v Q(h,h). Thus if t=β‖h‖<1/8 then
+γ ≤ 4(t+t²) < 1. Using the correction a−tr v makes the readout exactly a.
+This proves the reverse inclusion conditional on native graph realization
+of each physical regular trajectory.
+
+Identify witnesses with equal readout; the induced map e([w])=π(w) is
+a bijection to D_T. Let P(a)=a on D_T and P(a)=0 otherwise; zero is a
+regular seed. Then Γ=e⁻¹P is onto the quotient, and its readout is a
+precisely for a∈D_T. Exact readout for every smooth datum is the additional
+M7 coverage obligation.
+
+4. Recover tangent geometry and the accessible frontier (M5–M6)
+
+On a regular smooth solution chart U_T, differentiation gives
+J_a=DU_T(a)=R_{U_T(a)}E and tr J_a=I. Transport the ordinary solenoidal
+bracket [h,k]=(h·∇)k−(k·∇)h by [J_a h,J_a k]_a=J_a[h,k]. Injectivity
+gives a positive weak Hilbert metric on the smooth tangent fibre. Higher
+Sobolev chart compatibility supplies the Fréchet topology.
+
+Smooth references are dense in X_T. Smooth heat lifts are dense in E(H^s_σ),
+and J_a(S) is dense in the closed tangent space J_a(H^s_σ) by continuity
+and the bounded left inverse tr. Openness of D_Tᶜ yields density of D_T
+relative to D_Tᶜ. Along a smooth ray the admitted log-radii form an open
+subset of ℝ. It has countably many component endpoints. The registered
+Borel endpoint graphs and log-polar integration then give
+    Leb_V(V ∩ F_acc)=0   for every linear V ⊂ S with 0 < dim V < ∞.
+This applies to the accessible radial endpoints. At any actual such
+endpoint bounded-layer continuation excludes a bounded subsequence of
+witnesses. The existence of an endpoint belongs to the M8 question.
+
+Source anchors and next native obligation
+
+PriorityBase/PR01/PriorityBase/PR01.lean gives the arithmetic coefficients
+and inverse synthesis on 𝕋³. PriorityBase/H12Small/PriorityBase/H12Small.lean
+gives the strict small-data solution, trace and uniqueness there. Turning
+that solution into the GGH representative uses the same solution in the
+calibrated periodic graph (CH01). For the coordinate construction, the
+arbitrary-dimensional lattice definition periodicGalerkinRhs and the R³
+identity fourierIntegralInv_heatGaussian fix the two diffusion conventions:
+
+LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Dynamics.lean
+LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/HeatKernelFourier.lean
+
+The implementation spine records the quadratic expansion in
+Spine/M01/CriticalStokes.lean (criticalDuhamelGraph_add) and the abstract
+soundness and quotient assembly in Spine/M07/RegularRepresentation.lean
+(GGH_REGULAR_REPRESENTATION_SOUND, GGH_REGULAR_REPRESENTATION_QUOTIENT).
+The native Stokes coordinates and physical readout above instantiate those
+interfaces. M01 and M07 here are implementation folders; M1–M6 above are
+the public mathematical edges.
+
+First native obligation: realize WR05C-L1 with bounded real and transverse
+projections and strong cutoff convergence on both frequency measures.
+Then construct the trace and the two physical Stokes inverses (M4.1T/R),
+followed by the two critical responses and the smooth-core identifications.
+The checkpoint tracker counts 22 roots and 10 additional prerequisite
+bridges, 32 distinct open contracts. It records no accepted GGH_MAIN pass.
+
+Contracts and derivations
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md
+endpoints/MAIN_FRONTIER.json
+endpoints/DIMENSIONAL_BRIDGE_GRAPH.md
+endpoints/M4_1_DIMENSIONAL_ASSEMBLY.md
+endpoints/M4_2_NATIVE_RESPONSE_B_TIER.md
+endpoints/subspines/M3.1.md
+endpoints/subspines/M1.1.md
+endpoints/subspines/M6.7.md
+docs/UNFORCED.md

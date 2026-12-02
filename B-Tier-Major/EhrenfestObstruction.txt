@@ -1,0 +1,130 @@
+Checkpoint_Major — Unforced Ehrenfest obstruction (EH / M8)
+GGH_O · B-Tier conditional derivation
+Architecture snapshot: attack-on-stokes/main at 029472b4d1a4f121d323af1b6146629ec55125dd.
+
+Statement and quantifiers
+
+Fix c = (d, Ω, ν) with finite d ≥ 2, Ω = 𝕋ᵈ or ℝᵈ, ν > 0, and a finite
+physical horizon T > 0. Take the real smooth solenoidal core S_c, with zero
+mean on the torus and S_c = H^∞_σ on ℝᵈ. Write D for data in S_c having
+an exact ordinary unforced trajectory through T in the calibrated graph X.
+Here and below the amplitude at the endpoint is positive. An accessible
+endpoint is a finite endpoint of an admitted open interval on
+a nonzero amplitude ray, reached through that interval and outside D.
+
+EH gives a conditional law in every such context. At an accessible endpoint
+the graph norms escape and the oriented Ehrenfest flux diverges. M8, named
+GGH_O, asks for one context, one horizon and one actual accessible endpoint.
+The following derivation supplies the law on the registered native premises.
+The existential conclusion remains open.
+
+1. From the GGH graph to a signed observable (M5.2 → EH01 → EH02)
+
+Hold T fixed and vary a(τ) = exp(τ)θ for θ ≠ 0 on an admitted interval.
+For the actual C¹ trajectory chart let F(u) = u − Q(u,u) = Ea, where E is
+the linear heat lift and Q the bounded symmetric signed Duhamel map. Write
+L = DF(u) and use the native two-sided inverse R = L⁻¹. Differentiating in
+log amplitude gives Lu′ = Ea, while Lu = Ea − Q(u,u). Hence
+
+    u′ = u + RQ(u,u).
+
+The trace a ≠ 0 makes ψ = u/‖u‖_X well defined. Set Ph = ⟨ψ,h⟩ψ and
+G = RQ(u,·) in the real graph metric. With S = (G+G*)/2, A = (G−G*)/2
+and K = A + [S,P], normalization gives ψ′ = (I−P)Gψ = Kψ and K* = −K.
+For fixed bounded self-adjoint W and q = ⟨ψ,Wψ⟩ this gives
+
+    q′ = ⟨ψ,(WK−KW)ψ⟩ = 2⟨(W−qI)ψ,Gψ⟩.
+
+2. Why an actual endpoint makes q vanish (M4.1, M4.3, M6.7 → EH03)
+
+Use s = d/2 − 1 and m(ξ) = 1 + 4π²|ξ|². In inhomogeneous Stokes trace
+and forcing coordinates let W act on each coordinate by m^(−(d−1)).
+For E_W = ⟨u,Wu⟩_X, the squared trace and forcing weights become m^(−d/2)
+and m^(−(d+2)/2). The forcing coordinate of this unforced solution is
+f = −ℙ(u·∇u). The bound |f̂| ≤ C_d‖u‖₂‖∇u‖₂, the integrability of the
+forcing weight and the physical energy inequality on this same trajectory
+give E_W ≤ ‖a‖₂² + C_d ν⁻²‖a‖₂⁴. Here the Fourier measure is the lattice
+sum on 𝕋ᵈ and Lebesgue measure on ℝᵈ. On ℝᵈ the factor 1 in m retains
+the low frequencies. On approaching a nonzero endpoint a_* strongly in L²,
+the trace term tends to ‖m^(−d/4) â_*‖₂² > 0. Thus locally
+
+    0 < c₀ ≤ E_W ≤ C₀,      c₀/‖u‖_X² ≤ q ≤ C₀/‖u‖_X².
+
+A bounded subsequence of graph hits would have uniformly bounded inverse
+response on that norm layer. Native continuation and convergence of the data
+would then admit a_*, contrary to its definition. This yields ‖u‖_X → ∞
+and hence q → 0. Physical kinetic energy can stay bounded throughout.
+
+3. Flux and the two terminal outcomes (EH04, EH05, DU01, DU02)
+
+Take the registered positive band weight φ with divergent primitive
+Θ(x) = ∫_x^1 ds/φ(s) as x ↓ 0. Orient the log-amplitude parameter toward
+the endpoint, reversing both parameter and generator at a left endpoint.
+On compact admitted segments q is positive and locally absolutely continuous.
+The chain rule gives the proper integral identity
+
+    ∫_α^β −⟨ψ,[W,K]ψ⟩/φ(q) dτ = Θ(q(β)) − Θ(q(α)).
+
+As β approaches the endpoint in that orientation, the right side tends to
++∞. This deduction allows oscillation in q.
+
+Under openness and small-data admission, a missing datum b supplies a first
+missing amplitude λ_*b, 0 < λ_* ≤ 1, approached from the admitted component
+of zero. Conversely such an endpoint gives a missing datum. Thus M8 is the
+negation of universal exact-datum coverage M7 under the registered premises.
+M6 permits a nonempty frontier of zero measure on each finite-dimensional
+section. EH05 explains a competing route: an ambient locally bounded
+majorant for [−Dq(a)[a]]₊/φ(q(a)) (AB63) bounds its integral on a compact
+positive ray segment and rules out a first missing point.
+
+4. A concrete witness test from PriorityBase on 𝕋³
+
+Fix one smooth datum a and one ν for the canonical Galerkin solutions u_n
+at physical cutoff n+1. Put e_n(t) = ‖∇u_n(t)‖₂²/2. A smooth front for a
+extending strictly beyond T gives one C with e_n(t) ≤ C on [0,T] for all
+sufficiently large n. This is the PriorityBase canonical-enstrophy endpoint.
+For a proposed witness the historical stopped condition asks for e_*,γ > 0
+and R_n → ∞, R_n > 0. For every sufficiently large n, write
+r_n(t) = 1/(1+e_n(t)/e_*). Prove r_n′(t) ≤ −γ at each 0 ≤ t < 1/γ
+such that e_n(s) < R_n for all 0 ≤ s ≤ t. Positivity of r_n then forces a
+threshold crossing by the clock deadline. A smooth front beyond 1/γ
+would violate its own uniform slab bound. The cutout theorem
+EHRENFEST_OBSTRUCTION proves StoppedCommutatorBound(ν) ⇒ ¬NSE_B(ν).
+Under the physical GGH readout, this datum is missing on any horizon beyond
+the deadline, so DU01 gives the radial endpoint. The reciprocal r_n uses
+physical time t. The graph observable q uses log amplitude τ.
+
+The dimensional junction offers a second witness test. For a registered
+native approximation define A_n = ∫₀ᵀ ‖u_n(t)‖_{Ḣ^((d−1)/2)}⁴ dt. Its
+orders for d = 2, 3, 4 and d ≥ 5 are respectively 1/2, 1, 3/2 and
+(d−1)/2. Under CJ03, a bounded subsequence gives exact admission and an
+admitted front gives a bounded family. Thus A_n → ∞ at one fixed datum
+and slab suffices for M8. An unbounded subsequence alone leaves room for a
+bounded one. Extending this test requires native projected evolution,
+energy, nonlinear product convergence, trace and compactness on each domain.
+The Euclidean band cutoff has infinite rank and needs spatial localization.
+
+Open obligation and source trail
+
+The 40 distinct registered bridge obligations on this row are shared with
+M7. Even after their native realization, M8 needs an independently exhibited
+witness. In d=2 the energy and continuation argument on both domains
+excludes such a witness once its native interfaces are in place (see
+ConstructiveConjecture.txt). A first concrete target is one fixed periodic datum satisfying the
+stopped inequality above, or one fixed datum with eventual canonical action
+escape after calibrating its approximation. No such datum is supplied here.
+
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md
+endpoints/MAIN_FRONTIER.json
+endpoints/subspines/M6.7.md
+endpoints/subspines/EH01.md
+endpoints/subspines/EH02.md
+endpoints/subspines/EH03.md
+endpoints/subspines/EH04.md
+endpoints/subspines/EH05.md
+endpoints/subspines/DU01.md
+endpoints/subspines/DU02.md
+endpoints/CONJECTURAL_CLOSURE_JUNCTION.md
+endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md
+PriorityBase/CanonicalIdentities/PriorityIdentities/CanonicalEnstrophy.lean
+LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean

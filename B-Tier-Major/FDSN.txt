@@ -1,0 +1,127 @@
+Checkpoint_Major · Forced FDSN
+FDSN_ALL_DIMENSIONAL_EXTENSION · M9 · B-Tier derivation
+Architecture snapshot: attack-on-stokes/main at 029472b4d1a4f121d323af1b6146629ec55125dd.
+
+Proposed endpoint
+
+Fix a finite integer d ≥ 2, Ω = T^d (unit torus) or R^d, and ν > 0.
+On a physical interval starting at zero, a smooth, solenoidal deformation
+with zero initial trace acts on a velocity, pressure and force. The action
+preserves the initial velocity and the entire forced momentum residual.
+Each domain admits nonzero smooth regular examples. Given a compatible
+singular seed, a compact prefix deformation produces infinitely many forced
+trajectories with its terminal behaviour. The last assertion has the
+dimension, force and competitor qualifications below.
+
+1. The forced graph and its action — M9.1, M9.2
+
+Write B(v,w) = (v·∇)w and L(u,p) = ∂ₜu − νΔu + B(u,u) + ∇p.
+For an admissible h with div h = 0 and h(0) = 0 put
+
+  c(u,h) = ∂ₜh − νΔh + B(u,h) + B(h,u) + B(h,h),
+  T_h(u,p,f) = (u+h, p, f+c(u,h)).
+
+Expansion of B(u+h,u+h) gives c(u,h) = L(u+h,p) − L(u,p). Hence
+(u+h)(0) = u(0) and L(u+h,p) − (f+c(u,h)) = L(u,p) − f, even for
+a nonzero residual. The difference telescopes:
+c(u,h) + c(u+h,k) = c(u,h+k). Thus T_k T_h = T_(h+k), T_0 is the
+identity, and T_(−h) inverts T_h. Freeness follows from the velocity
+coordinate. For two states with the same pressure, trace and residual,
+h = v−u gives the unique deformation joining them if h is allowed.
+With extra support restrictions this formula describes the reachable orbit.
+Derivatives and products in c are local, so supp c(u,h) ⊆ supp h.
+The periodic 3D cutout starts at MethbokeAddon.FDSN.residualForce. Its
+open-slab momentum and divergence identities realize the forced PDE;
+tsupport_residualForce_sub_subset controls the increment. These are inputs at the
+source revision for M9.1. The identities in other dimensions require their own
+physical operators.
+
+2. A regular witness on each domain — M9.3
+
+Choose a nonzero β ∈ C∞_c((0,s)), s>0, and set p=0. On T^d use
+u=β sin(2πx₂)e₁. Its divergence and self-advection vanish, so
+f=(β′+4π²νβ)sin(2πx₂)e₁. On R^d choose χ∈C∞_c(R^d) with
+w=(∂₂χ,−∂₁χ,0,…,0) nonzero. Mixed derivatives cancel in div w.
+Then u=βw has finite kinetic energy and
+f=β′w−νβΔw+β²B(w,w). Both have zero initial trace and are smooth
+through the end of the forcing interval. This gives the d=2 contract
+as well as regular witnesses for d=3, d=4 and d≥5.
+
+3. From one three-dimensional seed to a family — M9.4T, M9.4R, M9.4, M9.7
+
+The graph action and regular examples above are independent of seed
+existence. For ν>0 the project registers two candidate 3D seed providers, both
+with zero datum and terminal time 1. The transfer below assumes the
+corresponding native seed contract. The selected periodic construction
+supplies a smooth time-compact force and excludes a global smooth
+periodic competitor with that force. The whole-space construction
+supplies a smooth compactly supported force, a fixed compact blowup
+core and integrated dissipation. Its exclusion is for global smooth
+competitors with uniformly bounded kinetic energy. A receiving adapter
+must transport the same witness, initial rest, force support, operators
+and physical measures into each seed predicate.
+
+Take a nonzero smooth solenoidal perturbation h compactly supported in
+space and in the time prefix 0<t<s<1. Then u_λ=u+λh and f_λ=f+c(u,λh) agree with the seed velocity
+and force for t≥s. Hence every cofinal blowup witness survives. If
+f_λ=f_μ for λ≠μ, subtract and divide by λ−μ. In the energy test
+against h, B(u,h) and (λ+μ)B(h,h) integrate to zero, leaving
+½(d/dt)‖h‖₂² ≤ ‖∇u‖_{∞,supp h}‖h‖₂² on the prefix. Grönwall and
+h(0)=0 force h=0, a contradiction. This separates the actual forces.
+Excluding a global competitor for each modified force requires comparison
+for its data and target class. The Priority-Base identity
+phaseSlice_helicalPower supplies a specific R³ Fourier-phase invariant
+for real Schwartz fields. The argument for general prefixes uses the
+residual and energy identities above.
+
+4. Transfer to d=4 and d≥5 — FDSN-PRODUCT, M9.5, M9.6, M9.8
+
+For m=d−3, suspend a 3D solution over T^m by U=(u,0), P=p and F=(f,0),
+all independent of the transverse variable. The residual and divergence
+pull back because every transverse derivative vanishes. The energy and
+integrated dissipation each acquire the finite Haar volume factor V.
+For T³×T^m, compare any smooth periodic competitor v with U on [0,b],
+b<1. With z=v−U, integration by parts gives
+½(d/dt)‖z‖₂²+ν‖∇z‖₂² ≤ ‖∇U‖∞‖z‖₂². Thus z=0. A global smooth v is
+bounded near 1 on the compact core, contradicting the lifted witnesses.
+On R³×T^m the same conclusion applies when the relative energy test
+is justified. M9.6 requires the pressure and transport boundary terms to
+vanish and sufficient dissipation for every competitor in the named class.
+
+On pure R^(3+m), constant suspension of a nonzero slice has infinite
+energy. Take a smooth compactly supported transverse cutoff η equal to one near zero.
+U=(ηu,0), P=ηp keep the core and give ‖U‖₂²=‖η‖₂²‖u‖₂². Differentiating
+in both sets of variables gives the exact required force
+
+  F_horizontal = ηf + (η²−η)B(u,u) − ν(Δ_yη)u,
+  F_vertical   = p∇_yη.
+
+M9.8 requires a solenoidal finite-energy correction, with a matching
+pressure correction, that preserves the core and makes the full force
+smooth through t=1 with the required support. Smoothness on each strict
+preterminal slab leaves this condition open. A competitor exclusion in
+the target Euclidean class is also required.
+
+Bridge register and native anchors
+
+The eight numbered M9 roots and their three prerequisites M9.4T,
+M9.4R and FDSN-PRODUCT make 11 tracked bridges. The paper identities
+above give explicit receivers for those bridges. Native acceptance of
+the full checkpoint is pending. The immediate native task is to match
+the two source seed predicates at their actual toolchains. Two
+outstanding analytic extensions are full cylinder comparison (M9.6)
+and the terminal collar correction and comparison on pure R^d (M9.8).
+
+endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md
+endpoints/FORCED_FRONTIER.txt
+docs/FORCED.md
+endpoints/FDSN_NATIVE_GAUGE.md
+endpoints/subspines/M9.4T.md
+endpoints/subspines/M9.4R.md
+endpoints/subspines/FDSN-PRODUCT.md
+endpoints/subspines/M9.6.md
+endpoints/subspines/M9.8.md
+LeanCutout/CompilePackets/PeriodicFDSN/DumpEndpoints/FG02/Check.lean
+LeanCutout/CompilePackets/PlannedRoots/endpoints/PR03/Check.lean
+LeanCutout/CompilePackets/PlannedRoots/endpoints/PR04/Check.lean
+PriorityBase/CanonicalIdentities/PriorityIdentities/HelicalPower.lean
