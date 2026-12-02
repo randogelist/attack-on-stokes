@@ -699,9 +699,23 @@ space. Inversion followed by n spatial derivatives maps that space
 continuously to bounded multilinear fields in the uniform norm.
 Lean 4.33.0 checked exists_inverse_spatial_derivative_operator and
 exists_global_real_velocity_pressure_with_joint_derivatives with
-propext, Classical.choice and Quot.sound. This result concerns spatial
-derivatives of velocity. Higher time derivatives and higher pressure
-regularity remain open.
+propext, Classical.choice and Quot.sound.
+
+The scalar pressure in the same real momentum equation is smooth in
+space at every nonnegative time. Each spatial derivative is jointly
+continuous in time and position, including at the initial time. For
+each Fourier weight, mild uniqueness gives a continuous weighted
+velocity path. On a bounded time interval the convolution estimate
+bounds the pressure mode by a constant times the reciprocal weight.
+At nonzero frequency the two powers from the longitudinal projection
+cancel the pressure denominator. The pressure mode at zero is zero.
+Choosing higher weights supplies an integrable bound for every Fourier
+moment, so dominated convergence applies to the differentiated inverse
+transform. Native Lean 4.33.0 checked MeasuremanContinuation,
+MeasuremanTorus, MeasuremanTorusFront and MeasuremanEuclidean.
+The theorem exists_global_real_velocity_pressure_with_smooth_spatial_fields
+uses propext, Classical.choice and Quot.sound. Higher temporal and mixed
+regularity and the Gaussian event proofs remain open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources

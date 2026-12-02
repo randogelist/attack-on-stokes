@@ -4289,6 +4289,8 @@ private theorem global_smooth_mild_with_fourier_trace {V E : Type*}
       ∃ z : ℝ → H, Continuous z ∧ z 0 = initial ∧
         𝓕⁻ (unweight (z 0)) = (g : V → E) ∧
         Continuous (fun p : ℝ × V => 𝓕⁻ (unweight (z p.1)) p.2) ∧
+        (∀ n : ℕ, ∃ Z : ℝ → H, Continuous Z ∧ ∀ t ≥ 0, unweight (z t) =ᵐ[volume]
+          fun x => (((1+‖x‖)^(m+1+n) : ℝ))⁻¹ • Z t x) ∧
         (∀ n, ContinuousOn (fun p : ℝ × V => iteratedFDeriv ℝ n (𝓕⁻ (unweight (z p.1))) p.2)
           (Set.Ici 0 ×ˢ Set.univ)) ∧
         (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (𝓕⁻ (unweight (z t)))) ∧
@@ -4311,14 +4313,12 @@ private theorem global_smooth_mild_with_fourier_trace {V E : Type*}
     intro t ht
     filter_upwards [hKr t ht y y] with x hx
     exact hx.trans (smul_comm _ _ _)
-  have reg (n : ℕ) :
-      (∀ t ≥ 0, ContDiff ℝ n (𝓕⁻ (unweight (z t)))) ∧
-      ContinuousOn (fun p : ℝ × V => iteratedFDeriv ℝ n (𝓕⁻ (unweight (z p.1))) p.2)
-        (Set.Ici 0 ×ˢ Set.univ) := by
-    obtain ⟨j, J, D, hj, hD, hJc, hJn, hJr, v, hv, _, _, hreg, hvEq⟩ :=
+  have lifts (n : ℕ) : ∃ Z : ℝ → H, Continuous Z ∧ ∀ t ≥ 0, unweight (z t) =ᵐ[volume]
+      fun x => (((1+‖x‖)^(m+1+n) : ℝ))⁻¹ • Z t x := by
+    obtain ⟨j, J, D, hj, hD, hJc, hJn, hJr, v, hv, _, _, _, hvEq⟩ :=
       global_schwartz_mild_with_trace hfreq hnorm hm hν g n hd hsmall
     have hexp : m + (n+1) = m+1+n := by omega
-    simp only [hexp] at hj hJr hreg
+    simp only [hexp] at hj hJr
     obtain ⟨L, hL, hheat⟩ := exists_lower_fourier_weight (E := E) (volume : Measure V) n
     have hkmap := lower_fourier_weight_kernel volume frequency σ a (m+1) n L hL K J hKr hJr
     have hinit : L j = i := by
@@ -4333,12 +4333,17 @@ private theorem global_smooth_mild_with_fourier_trace {V E : Type*}
     rw [hinit] at hmapped
     have hag := eqOn_global_mild_paths ha hC S K hc hKn hS hK z (fun d => L (v d))
       hz (L.continuous.comp hv) i he hmapped
-    have hphys (t : ℝ) (ht : 0 ≤ t) : 𝓕⁻ (unweight (z t)) =
-        𝓕⁻ (fun x => (((1+‖x‖)^(m+1+n) : ℝ))⁻¹ • v t x) := by
-      have hh : z t = L (v t) := hag ht
-      rw [hh]
-      exact funext (Real.fourierInv_congr_ae (lower_fourier_weight_unweight L hL (m+1) (v t)))
-    refine ⟨fun t ht => (hphys t ht) ▸ (hreg t).of_le (by exact_mod_cast Nat.le_succ n), ?_⟩
+    refine ⟨v, hv, fun t ht => ?_⟩
+    have hh : z t = L (v t) := hag ht
+    rw [hh]
+    exact lower_fourier_weight_unweight L hL (m+1) (v t)
+  have reg (n : ℕ) :
+      (∀ t ≥ 0, ContDiff ℝ n (𝓕⁻ (unweight (z t)))) ∧
+      ContinuousOn (fun p : ℝ × V => iteratedFDeriv ℝ n (𝓕⁻ (unweight (z p.1))) p.2)
+        (Set.Ici 0 ×ˢ Set.univ) := by
+    obtain ⟨v, hv, hrep⟩ := lifts n
+    have hphys (t : ℝ) (ht : 0 ≤ t) := funext (Real.fourierInv_congr_ae (hrep t ht))
+    refine ⟨fun t ht => (hphys t ht) ▸ contDiff_inverse_weighted_state (m := m+1) (by omega) n (v t), ?_⟩
     obtain ⟨B, hB⟩ := exists_inverse_spatial_derivative_operator (V := V) (E := E)
       (m := m+1) (by omega) n
     have hcont := (((B.continuous.comp hv).comp continuous_fst).eval (continuous_snd (X := ℝ) (Y := V)))
@@ -4347,7 +4352,7 @@ private theorem global_smooth_mild_with_fourier_trace {V E : Type*}
     change iteratedFDeriv ℝ n (𝓕⁻ (unweight (z p.1))) p.2 = B (v p.1) p.2
     rw [hphys p.1 hp.1, hB]
   exact ⟨i, K, C, hi, hC, hc, hKn, hKr, z, hz, hz₀, htrace, (continuous_inverse_weighted_path hb hz).2,
-    fun n => (reg n).2, fun t ht => contDiff_infty.mpr (fun n => (reg n).1 t ht), he⟩
+    lifts, fun n => (reg n).2, fun t ht => contDiff_infty.mpr (fun n => (reg n).1 t ht), he⟩
 
 theorem exists_continuous_spatially_smooth_global_mild_solution {V E : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
@@ -4374,7 +4379,7 @@ theorem exists_continuous_spatially_smooth_global_mild_solution {V E : Type*}
         (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (𝓕⁻ (unweight (z t)))) ∧
         ∀ t ≥ 0, z t = heatL2 (a*t) initial + ∫ s in 0..t, K (t-s) (z s) (z s) := by
   intro H w unweight a σ A₀ hd hsmall
-  obtain ⟨i, K, C, _, hC, hc, hn, hr, z, hz, h₀, htrace, hj, _, hs, he⟩ := global_smooth_mild_with_fourier_trace hfreq hnorm hm hν g hd hsmall
+  obtain ⟨i, K, C, _, hC, hc, hn, hr, z, hz, h₀, htrace, hj, _, _, hs, he⟩ := global_smooth_mild_with_fourier_trace hfreq hnorm hm hν g hd hsmall
   exact ⟨i, K, C, hC, hc, hn, hr, z, hz, h₀, htrace, hj, hs, he⟩
 
 /-- One global physical inverse Fourier path has all spatial derivatives at every nonnegative time. -/
@@ -4636,14 +4641,14 @@ theorem global_mild_path_has_classical_fourier_modes {V E : Type*}
 /-- Polynomial decay of the quadratic forcing at every output frequency.
 Each input carries a Fourier weight and the constant is independent of the
 output frequency and the choice of slice representatives. -/
-theorem weighted_projected_mode_bound {V E : Type*}
+theorem weighted_fourier_divergence_bound {V E : Type*}
     [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
     (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant] (frequency : V → E)
     (k : ℕ) (U W : Lp E 2 μ) {f g : V → E}
     (hf : f =ᵐ[μ] fun y => (((1 + ‖y‖)^k : ℝ))⁻¹ • U y)
     (hg : g =ᵐ[μ] fun y => (((1 + ‖y‖)^k : ℝ))⁻¹ • W y) (x : V) :
-    ‖euclideanLeray (frequency x) (euclideanFourierDivergence μ frequency f g x)‖ ≤
+    ‖euclideanFourierDivergence μ frequency f g x‖ ≤
       ‖frequency x‖ * (((1 + ‖x‖)^k : ℝ))⁻¹ * (‖U‖ * ‖W‖) := by
   let w (y : V) := (1 + ‖y‖)^k
   have hw (y : V) : 0 < w y := by dsimp [w]; positivity
@@ -4675,10 +4680,84 @@ theorem weighted_projected_mode_bound {V E : Type*}
   have hh := convolution_amplitude_le_L2 μ (Lp.memLp U) (Lp.memLp W) x
   rw [← l2_norm_eq_sqrt U, ← l2_norm_eq_sqrt W] at hh
   calc
-    _ ≤ _ := norm_projectedFourierDivergence_le_convolution μ frequency hf₂ hg₂ x
+    _ ≤ _ := norm_euclideanFourierDivergence_le_convolution μ frequency hf₂ hg₂ x
     _ ≤ ‖frequency x‖ * ((w x)⁻¹ * (‖U‖ * ‖W‖)) :=
       mul_le_mul_of_nonneg_left (hpair.trans (mul_le_mul_of_nonneg_left hh (inv_nonneg.mpr (hw x).le))) (norm_nonneg _)
     _ = _ := by rw [mul_assoc]
+
+theorem weighted_projected_mode_bound {V E : Type*}
+    [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant] (frequency : V → E)
+    (k : ℕ) (U W : Lp E 2 μ) {f g : V → E}
+    (hf : f =ᵐ[μ] fun y => (((1 + ‖y‖)^k : ℝ))⁻¹ • U y)
+    (hg : g =ᵐ[μ] fun y => (((1 + ‖y‖)^k : ℝ))⁻¹ • W y) (x : V) :
+    ‖euclideanLeray (frequency x) (euclideanFourierDivergence μ frequency f g x)‖ ≤
+      ‖frequency x‖ * (((1 + ‖x‖)^k : ℝ))⁻¹ * (‖U‖ * ‖W‖) := by
+  rw [euclideanLeray_eq_starProjection]
+  exact ((Submodule.span ℂ {frequency x})ᗮ.norm_starProjection_apply_le _).trans
+    (weighted_fourier_divergence_bound μ frequency k U W hf hg x)
+
+/-- Locally uniform integrability of each Fourier moment permits spatial
+differentiation of every order, jointly continuously up to the initial time. -/
+theorem inverse_smooth_of_dominated_moments {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {F : ℝ → V → E} (hm : ∀ t ≥ 0, AEStronglyMeasurable (F t) volume)
+    (hc : ∀ x, ContinuousOn (fun t => F t x) (Set.Ici 0))
+    (hb : ∀ T ≥ 0, ∀ n : ℕ, ∃ b : V → ℝ, Integrable b volume ∧
+      ∀ t ∈ Set.Icc 0 T, ∀ x, ‖x‖^n * ‖F t x‖ ≤ b x) :
+    (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (𝓕⁻ (F t))) ∧
+    ∀ n, ContinuousOn (fun y : ℝ × V => iteratedFDeriv ℝ n (𝓕⁻ (F y.1)) y.2)
+      (Set.Ici 0 ×ˢ Set.univ) := by
+  let L := -(innerSL ℝ (E := V))
+  have hmoment (t : ℝ) (ht : 0 ≤ t) (n : ℕ) : Integrable (fun x => ‖x‖^n * ‖F t x‖) volume := by
+    obtain ⟨b, hi, h⟩ := hb t ht n
+    apply hi.mono' ((continuous_norm.pow n).aestronglyMeasurable.mul (hm t ht).norm)
+    filter_upwards with x
+    change ‖‖x‖^n * ‖F t x‖‖ ≤ b x
+    simpa only [Real.norm_of_nonneg (mul_nonneg (pow_nonneg (norm_nonneg _) _) (norm_nonneg _))] using h t ⟨ht, le_rfl⟩ x
+  constructor
+  · intro t ht
+    rw [show 𝓕⁻ (F t) = (𝓕 (F t)) ∘ (fun x => -x) from funext (Real.fourierInv_eq_fourier_neg _)]
+    exact (Real.contDiff_fourier (N := ⊤) (fun j _ => hmoment t ht j)).comp contDiff_id.neg
+  intro n
+  let D (t : ℝ) (x : V) := VectorFourier.fourierPowSMulRight L (F t) x n
+  have hd (t : ℝ) (ht : 0 ≤ t) : iteratedFDeriv ℝ n (𝓕⁻ (F t)) = 𝓕⁻ (D t) :=
+    VectorFourier.iteratedFDeriv_fourierIntegral L (N := (n : ℕ∞)) (fun j _ => hmoment t ht j) (hm t ht) le_rfl
+  suffices hh : ContinuousOn (fun y : ℝ × V => 𝓕⁻ (D y.1) y.2) (Set.Ici 0 ×ˢ Set.univ) from
+    hh.congr fun y hy => congrFun (hd y.1 hy.1) y.2
+  let phase (w x : V) := Complex.exp (((2 * Real.pi * inner ℝ x w : ℝ) : ℂ) * Complex.I)
+  have hphase (w : V) : Continuous (phase w) := by unfold phase; fun_prop
+  intro y hy
+  let S : Set (ℝ × V) := Set.Ici 0 ×ˢ Set.univ
+  let T := y.1+1
+  have ht : y.1 < T := by dsimp [T]; linarith
+  obtain ⟨b, hi, h⟩ := hb T (le_trans hy.1 ht.le) n
+  let C := (2 * Real.pi * ‖L‖)^n
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  have hnear : ∀ᶠ z : ℝ × V in 𝓝[S] y, z.1 ∈ Set.Icc 0 T := by
+    have hu : ∀ᶠ z : ℝ × V in 𝓝 y, z.1 < T := continuousAt_fst.preimage_mem_nhds (Iio_mem_nhds ht)
+    filter_upwards [self_mem_nhdsWithin, hu.filter_mono nhdsWithin_le_nhds] with z hz hz'
+    exact ⟨hz.1, hz'.le⟩
+  have hlim := tendsto_integral_filter_of_dominated_convergence (μ := (volume : Measure V))
+    (F := fun (z : ℝ × V) x => phase z.2 x • D z.1 x)
+    (f := fun x => phase y.2 x • D y.1 x) (fun x => C * b x)
+    (hnear.mono fun z hz => (hphase z.2).aestronglyMeasurable.smul ((hm z.1 hz.1).fourierPowSMulRight L n))
+    (hnear.mono fun z hz => Eventually.of_forall fun x => by
+      rw [norm_smul, show ‖phase z.2 x‖ = 1 by simp [phase, Complex.norm_exp], one_mul]
+      exact (VectorFourier.norm_fourierPowSMulRight_le L (F z.1) x n).trans
+        ((le_of_eq (mul_assoc _ _ _)).trans (mul_le_mul_of_nonneg_left (h z.1 hz x) hC)))
+    (hi.const_mul C) (Eventually.of_forall fun x => by
+      have hp : Continuous (fun z : ℝ × V => phase z.2 x) := by unfold phase; fun_prop
+      have hDx : ContinuousOn (fun t => D t x) (Set.Ici 0) := by
+        dsimp only [D]
+        simp_rw [VectorFourier.fourierPowSMulRight_eq_comp]
+        apply ContinuousOn.fun_const_smul
+        exact (ContinuousMultilinearMap.smulRightL ℝ (fun _ : Fin n => V) E _).continuous.comp_continuousOn (hc x)
+      exact (hp.continuousAt.continuousWithinAt (s := S)).smul
+        ((hDx y.1 hy.1).comp continuous_fst.continuousWithinAt (fun (z : ℝ × V) (hz : z ∈ S) => hz.1)))
+  simpa only [ContinuousWithinAt, Real.fourierInv_eq', phase, S] using hlim
 
 /-- A bound on the forcing of a single heat mode also controls its time
 derivative. Multiplication by the heat rate cancels the time integral of
@@ -5327,6 +5406,8 @@ private theorem projected_evolution_with_symmetry {V E : Type*}
     1 < Module.finrank ℝ V → ‖σ‖ * A₀.toReal < a →
     ∃ (u : ℝ → V → E) (v : ℝ → V → E), u 0 = (𝓕 g : 𝓢(V,E)) ∧ v 0 = g ∧
       Continuous (fun p : ℝ × V => v p.1 p.2) ∧
+      (∀ n : ℕ, ∃ Z : ℝ → Lp E 2 (volume : Measure V), Continuous Z ∧ ∀ t ≥ 0,
+        u t =ᵐ[volume] fun x => (((1+‖x‖)^n : ℝ))⁻¹ • Z t x) ∧
       (∀ n, ContinuousOn (fun z : ℝ × V => iteratedFDeriv ℝ n (v z.1) z.2)
         (Set.Ici 0 ×ˢ Set.univ)) ∧
       (∀ t ≥ 0, v t = 𝓕⁻ (u t) ∧ ContDiff ℝ (⊤ : ℕ∞) (v t)) ∧
@@ -5350,7 +5431,7 @@ private theorem projected_evolution_with_symmetry {V E : Type*}
   intro a σ A₀ hd hsmall
   let m := Module.finrank ℝ V + 1
   have hm : Module.finrank ℝ V < 2*m := by dsimp [m]; omega
-  obtain ⟨i, K, C, hi, hC, hc, hKn, hKr, z, hz, _, htrace, hjoint, hderivs, hsmooth, he⟩ :=
+  obtain ⟨i, K, C, hi, hC, hc, hKn, hKr, z, hz, _, htrace, hjoint, hlifts, hderivs, hsmooth, he⟩ :=
     global_smooth_mild_with_fourier_trace hfreq hnorm hm hν g hd hsmall
   have ha : 0 < a := by dsimp [a]; positivity
   obtain ⟨u, hzero, hrep, hlong, hode⟩ :=
@@ -5371,8 +5452,15 @@ private theorem projected_evolution_with_symmetry {V E : Type*}
     apply (integrable_moment_inverse_weighted_state hdim 2 (z t) j hj).congr
     filter_upwards [hrep t ht] with x hx
     rw [hx]
-  refine ⟨u, v, hzero, htrace, hjoint, hderivs, fun t ht => ⟨hv t ht, hsmooth t ht⟩,
+  refine ⟨u, v, hzero, htrace, hjoint, ?_, hderivs, fun t ht => ⟨hv t ht, hsmooth t ht⟩,
     fun t _ => hlong t, ?_, ?_, ?_, ?_, hode⟩
+  · intro n
+    obtain ⟨Z, hZ, hZrep⟩ := hlifts n
+    obtain ⟨L, hL, _⟩ := exists_lower_fourier_weight (E := E) (volume : Measure V) (m+1)
+    refine ⟨fun t => L (Z t), L.continuous.comp hZ, fun t ht => ?_⟩
+    have hh := lower_fourier_weight_unweight L hL n (Z t)
+    rw [Nat.add_comm n (m+1)] at hh
+    exact ((hrep t ht).trans (hZrep t ht)).trans hh.symm
   · intro t ht p
     refine ⟨hd t ht p, (hh t ht p).2.1.congr_of_eventuallyEq ?_⟩
     have hn : ∀ᶠ y : ℝ × V in 𝓝 (t,p), 0 < y.1 := continuousAt_fst.preimage_mem_nhds (Ioi_mem_nhds ht)
@@ -5419,7 +5507,7 @@ theorem exists_global_projected_physical_evolution {V E : Type*}
         (σ • euclideanLeray (frequency x) (euclideanFourierDivergence volume frequency (u t) (u t) x) -
           (a*‖x‖^2) • u t x) t := by
   intro a σ A₀ hd hsmall
-  obtain ⟨u, v, hu, hv, hc, _, hreg, hlong, ht, he, hm, _, hode⟩ :=
+  obtain ⟨u, v, hu, hv, hc, _, _, hreg, hlong, ht, he, hm, _, hode⟩ :=
     projected_evolution_with_symmetry hfreq hnorm hν g hd hsmall
   exact ⟨u, v, hu, hv, hc, hreg, hlong, ht, he, hm, hode⟩
 
@@ -5572,6 +5660,69 @@ theorem integrable_pressure_mode {V E : Type*}
   · filter_upwards [hbP] with x hx
     simpa only [Real.norm_of_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _)),
       Real.norm_of_nonneg (hM₀ _)] using mul_le_mul_of_nonneg_left hx (norm_nonneg x)
+
+/-- Arbitrarily high continuous weighted velocity paths give the physical
+pressure all spatial derivatives, jointly continuous up to time zero. -/
+theorem inverse_pressure_smooth_of_weighted_paths {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {u : ℝ → V → E}
+    (hu : ∀ t ≥ 0, Integrable (u t) volume ∧ Integrable (fun x => ‖x‖ * ‖u t x‖) volume)
+    (hlifts : ∀ n : ℕ, ∃ Z : ℝ → Lp E 2 (volume : Measure V), Continuous Z ∧ ∀ t ≥ 0,
+      u t =ᵐ[volume] fun x => (((1+‖x‖)^n : ℝ))⁻¹ • Z t x) :
+    let P (t : ℝ) (x : V) := pressureMode (frequency x)
+      (euclideanFourierDivergence volume frequency (u t) (u t) x)
+    (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (𝓕⁻ (P t))) ∧
+    ∀ n, ContinuousOn (fun y : ℝ × V => iteratedFDeriv ℝ n (𝓕⁻ (P y.1)) y.2)
+      (Set.Ici 0 ×ˢ Set.univ) := by
+  intro P
+  apply inverse_smooth_of_dominated_moments
+  · intro t ht
+    exact (integrable_pressure_mode hfreq hnorm (hu t ht).1 (hu t ht).2).2.1.aestronglyMeasurable
+  · intro x
+    obtain ⟨Z, hZ, hrep⟩ := hlifts 0
+    have hc := (continuous_fourier_divergence_at_frequency volume frequency x).comp (hZ.prodMk hZ)
+    have hd : ContinuousOn (fun t => euclideanFourierDivergence volume frequency (u t) (u t) x) (Set.Ici 0) := by
+      apply hc.continuousOn.congr
+      intro t ht
+      have hh : u t =ᵐ[volume] (Z t : V → E) := by simpa only [pow_zero, inv_one, one_smul] using hrep t ht
+      exact congrFun (euclideanFourierDivergence_congr volume frequency hh hh) x
+    exact (continuousOn_const.inner hd).neg.div_const _
+  · intro T hT n
+    let m := Module.finrank ℝ V + 1
+    obtain ⟨Z, hZ, hrep⟩ := hlifts (m+n)
+    obtain ⟨B, hB⟩ := (isCompact_Icc (α := ℝ) (a := 0) (b := T)).exists_bound_of_continuousOn hZ.continuousOn
+    let b (x : V) := (((1+‖x‖)^m : ℝ))⁻¹ * (B*B)
+    have hi := integrable_one_add_norm (E := V) (μ := (volume : Measure V))
+      (r := (m : ℝ)) (by exact_mod_cast Nat.lt_succ_self (Module.finrank ℝ V))
+    refine ⟨b, (hi.mul_const (B*B)).congr ?_, ?_⟩
+    · filter_upwards with x
+      simp only [b, Real.rpow_neg (by positivity : 0 ≤ 1+‖x‖), Real.rpow_natCast]
+    intro t ht x
+    let w := (((1+‖x‖)^(m+n) : ℝ))⁻¹
+    have hw : 0 ≤ w := by dsimp [w]; positivity
+    have hD := weighted_fourier_divergence_bound volume frequency (m+n) (Z t) (Z t)
+      (hrep t ht.1) (hrep t ht.1) x
+    rw [mul_assoc] at hD
+    have hP : ‖P t x‖ ≤ w * (‖Z t‖ * ‖Z t‖) := by
+      by_cases hx : frequency x = 0
+      · simp only [P, pressureMode, hx, inner_zero_left, neg_zero, zero_div, norm_zero]
+        positivity
+      · simpa only [P, pressureMode, one_mul, norm_one, div_one] using
+          euclidean_pressure_norm_le _ _ hx (1 : ℂ) one_ne_zero hD
+    have hw' : ‖x‖^n * w ≤ (((1+‖x‖)^m : ℝ))⁻¹ := by
+      dsimp [w]
+      rw [pow_add, mul_inv_rev, ← mul_assoc]
+      apply mul_le_of_le_one_left (by positivity)
+      apply (mul_inv_le_iff₀ (by positivity)).mpr
+      simpa only [one_mul] using pow_le_pow_left₀ (norm_nonneg x) (by linarith : ‖x‖ ≤ 1+‖x‖) n
+    calc
+      _ ≤ ‖x‖^n * (w * (‖Z t‖ * ‖Z t‖)) := mul_le_mul_of_nonneg_left hP (by positivity)
+      _ = (‖x‖^n * w) * (‖Z t‖ * ‖Z t‖) := (mul_assoc _ _ _).symm
+      _ ≤ b x := mul_le_mul hw' (mul_self_le_mul_self (norm_nonneg _) (hB t ht)) (by positivity) (by positivity)
 
 /-- In coordinates the longitudinal part of the tensor forcing is the
 physical gradient of the inverse Fourier pressure. -/
@@ -5801,7 +5952,9 @@ private theorem global_velocity_pressure_with_joint_derivatives {d : ℕ} (hd : 
     ∃ (v : ℝ → V → E) (P : ℝ → V → ℂ), v 0 = g ∧ Continuous (fun z : ℝ × V => v z.1 z.2) ∧
       (∀ n, ContinuousOn (fun z : ℝ × V => iteratedFDeriv ℝ n (v z.1) z.2)
         (Set.Ici 0 ×ˢ Set.univ)) ∧
-      (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (v t) ∧ ContDiff ℝ 1 (P t) ∧
+      (∀ n, ContinuousOn (fun z : ℝ × V => iteratedFDeriv ℝ n (P z.1) z.2)
+        (Set.Ici 0 ×ˢ Set.univ)) ∧
+      (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (v t) ∧ ContDiff ℝ (⊤ : ℕ∞) (P t) ∧
         ∀ p, ∑ i, (fderiv ℝ (v t) p (e i)) i = 0) ∧
       ((∀ x, velocityConjugation d (g x) = g x) → ∀ t ≥ 0, ∀ p,
         velocityConjugation d (v t p) = v t p ∧ conj (P t p) = P t p) ∧
@@ -5815,7 +5968,7 @@ private theorem global_velocity_pressure_with_joint_derivatives {d : ℕ} (hd : 
   obtain ⟨hfreq, hnorm, hcoord⟩ := complexFrequency_coordinates (d := d)
   have hdim : 1 < Module.finrank ℝ V := by simpa [V] using hd
   have hσ : (-(2 * Real.pi) * Complex.I : ℂ) = -c := by dsimp [c]; ring
-  obtain ⟨u, v, _, htrace, hc, hderivs, hreg, hlong, htime, he, hmom, hsym, _⟩ :=
+  obtain ⟨u, v, _, htrace, hc, hlifts, hderivs, hreg, hlong, htime, he, hmom, hsym, _⟩ :=
     projected_evolution_with_symmetry hfreq hnorm hν g hdim (by simpa only [hσ, norm_neg] using hsmall)
   let D (t : ℝ) := euclideanFourierDivergence volume complexFrequency (u t) (u t)
   let P (t : ℝ) := 𝓕⁻ (fun x => pressureMode (complexFrequency x) (D t x))
@@ -5825,7 +5978,8 @@ private theorem global_velocity_pressure_with_joint_derivatives {d : ℕ} (hd : 
   have hinc (t : ℝ) (ht : 0 ≤ t) (p : V) : ∑ i, (fderiv ℝ (v t) p (e i)) i = 0 := by
     rw [(hreg t ht).1]
     exact divergence_inverse_fourier_eq_zero (hmom t ht).1 (hmom t ht).2 (hperp t ht) p
-  refine ⟨v, P, htrace, hc, hderivs, fun t ht => ⟨(hreg t ht).2, (hsplit t ht).1, hinc t ht⟩, ?_, ?_⟩
+  obtain ⟨hPs, hPj⟩ := inverse_pressure_smooth_of_weighted_paths hfreq hnorm hmom hlifts
+  refine ⟨v, P, htrace, hc, hderivs, hPj, fun t ht => ⟨(hreg t ht).2, hPs t ht, hinc t ht⟩, ?_, ?_⟩
   · intro hg t ht p
     have hu := hsym (velocityConjugation d) velocityConjugation_smul velocityConjugation_inner
       velocityConjugation_frequency hg t ht
@@ -5870,8 +6024,9 @@ theorem exists_global_velocity_pressure_preserving_reality {d : ℕ} (hd : 1 < d
           (∑ j, (v t p j) • fderiv ℝ (v t) p (e j)) i =
           (ν • (Δ (v t)) p) i - fderiv ℝ (P t) p (e i) := by
   intro V E e a c A₀ hsmall
-  obtain ⟨v, P, hv, hc, _, hr, hsym, he⟩ := global_velocity_pressure_with_joint_derivatives hd hν g hdiv hsmall
-  exact ⟨v, P, hv, hc, hr, hsym, he⟩
+  obtain ⟨v, P, hv, hc, _, _, hr, hsym, he⟩ := global_velocity_pressure_with_joint_derivatives hd hν g hdiv hsmall
+  exact ⟨v, P, hv, hc, fun t ht => ⟨(hr t ht).1, (hr t ht).2.1.of_le
+    (show (1 : WithTop ℕ∞) ≤ ↑(⊤ : ℕ∞) from WithTop.coe_le_coe.mpr le_top), (hr t ht).2.2⟩, hsym, he⟩
 
 open scoped Laplacian in
 theorem exists_global_complex_velocity_pressure {d : ℕ} (hd : 1 < d)
@@ -5916,7 +6071,7 @@ noncomputable def realPartVelocity (d : ℕ) :
 open scoped Laplacian in
 /-- Real solenoidal Schwartz data of sufficiently small inverse Fourier
 mass have real velocity and pressure on all nonnegative times. -/
-theorem exists_global_real_velocity_pressure_with_joint_derivatives {d : ℕ} (hd : 1 < d)
+theorem exists_global_real_velocity_pressure_with_smooth_spatial_fields {d : ℕ} (hd : 1 < d)
     {ν : ℝ} (hν : 0 < ν) (g : 𝓢(EuclideanSpace ℝ (Fin d), EuclideanSpace ℝ (Fin d)))
     (hdiv : ∀ p, ∑ i, (fderiv ℝ g p (EuclideanSpace.basisFun (Fin d) ℝ i)) i = 0) :
     let V := EuclideanSpace ℝ (Fin d)
@@ -5927,7 +6082,9 @@ theorem exists_global_real_velocity_pressure_with_joint_derivatives {d : ℕ} (h
     ∃ (v : ℝ → V → V) (P : ℝ → V → ℝ), v 0 = g ∧ Continuous (fun z : ℝ × V => v z.1 z.2) ∧
       (∀ n, ContinuousOn (fun z : ℝ × V => iteratedFDeriv ℝ n (v z.1) z.2)
         (Set.Ici 0 ×ˢ Set.univ)) ∧
-      (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (v t) ∧ ContDiff ℝ 1 (P t) ∧
+      (∀ n, ContinuousOn (fun z : ℝ × V => iteratedFDeriv ℝ n (P z.1) z.2)
+        (Set.Ici 0 ×ˢ Set.univ)) ∧
+      (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (v t) ∧ ContDiff ℝ (⊤ : ℕ∞) (P t) ∧
         ∀ p, ∑ i, (fderiv ℝ (v t) p (e i)) i = 0) ∧
       ∀ t > 0, ∀ p, DifferentiableAt ℝ (fun s => v s p) t ∧
         ContinuousAt (fun z : ℝ × V => deriv (fun s => v s z.2) z.1) (t,p) ∧
@@ -5942,7 +6099,7 @@ theorem exists_global_real_velocity_pressure_with_joint_derivatives {d : ℕ} (h
     rw [h.fderiv]
     change ∑ i, (((fderiv ℝ g p (e i)) i : ℝ) : ℂ) = 0
     rw [← Complex.ofReal_sum, hdiv, Complex.ofReal_zero]
-  obtain ⟨v, P, hv₀, hc, hderivs, hreg, hreal, he⟩ :=
+  obtain ⟨v, P, hv₀, hc, hderivs, hPj, hreg, hreal, he⟩ :=
     global_velocity_pressure_with_joint_derivatives hd hν gC hdivC hsmall
   have hinit (x : V) : velocityConjugation d (gC x) = gC x := by
     ext i
@@ -5956,7 +6113,7 @@ theorem exists_global_real_velocity_pressure_with_joint_derivatives {d : ℕ} (h
     congrArg (fun L : V →L[ℝ] V => L y) (R.hasFDerivAt.comp p (hsp t ht p).hasFDerivAt).fderiv
   have hdt (t : ℝ) (ht : 0 < t) (p : V) : HasDerivAt (fun s => u s p)
       (R (deriv (fun s => v s p) t)) t := R.hasFDerivAt.comp_hasDerivAt t (he t ht p).1.hasDerivAt
-  refine ⟨u, pr, ?_, R.continuous.comp hc, ?_, ?_, ?_⟩
+  refine ⟨u, pr, ?_, R.continuous.comp hc, ?_, ?_, ?_, ?_⟩
   · funext p
     change R (v 0 p) = g p
     rw [hv₀]
@@ -5965,6 +6122,11 @@ theorem exists_global_real_velocity_pressure_with_joint_derivatives {d : ℕ} (h
     apply ((ContinuousLinearMap.compContinuousMultilinearMapL ℝ (fun _ : Fin n => V) _ _ R).continuous.comp_continuousOn (hderivs n)).congr
     intro z hz
     exact R.iteratedFDeriv_comp_left (hreg z.1 hz.1).1.contDiffAt
+      (show ((n : ℕ∞) : WithTop ℕ∞) ≤ (↑(⊤ : ℕ∞) : WithTop ℕ∞) from WithTop.coe_le_coe.mpr le_top)
+  · intro n
+    apply ((ContinuousLinearMap.compContinuousMultilinearMapL ℝ (fun _ : Fin n => V) _ _ Complex.reCLM).continuous.comp_continuousOn (hPj n)).congr
+    intro z hz
+    exact Complex.reCLM.iteratedFDeriv_comp_left (hreg z.1 hz.1).2.1.contDiffAt
       (show ((n : ℕ∞) : WithTop ℕ∞) ≤ (↑(⊤ : ℕ∞) : WithTop ℕ∞) from WithTop.coe_le_coe.mpr le_top)
   · intro t ht
     refine ⟨R.contDiff.comp (hreg t ht).1, Complex.reCLM.contDiff.comp (hreg t ht).2.1, ?_⟩
@@ -5999,6 +6161,29 @@ theorem exists_global_real_velocity_pressure_with_joint_derivatives {d : ℕ} (h
       have h := congrArg Complex.re ((he t ht p).2.2 i)
       simpa only [e, Complex.add_re, Complex.sub_re, PiLp.add_apply, PiLp.smul_apply, Complex.real_smul,
         Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero] using h
+
+open scoped Laplacian in
+theorem exists_global_real_velocity_pressure_with_joint_derivatives {d : ℕ} (hd : 1 < d)
+    {ν : ℝ} (hν : 0 < ν) (g : 𝓢(EuclideanSpace ℝ (Fin d), EuclideanSpace ℝ (Fin d)))
+    (hdiv : ∀ p, ∑ i, (fderiv ℝ g p (EuclideanSpace.basisFun (Fin d) ℝ i)) i = 0) :
+    let V := EuclideanSpace ℝ (Fin d)
+    let e := EuclideanSpace.basisFun (Fin d) ℝ
+    let gC := SchwartzMap.postcompCLM (complexifyVelocity d) g
+    let A₀ := ∫⁻ x, ‖(𝓕 gC) x‖ₑ / ‖x‖ₑ
+    ‖2 * (Real.pi : ℂ) * Complex.I‖ * A₀.toReal < ν * (2*Real.pi)^2 →
+    ∃ (v : ℝ → V → V) (P : ℝ → V → ℝ), v 0 = g ∧ Continuous (fun z : ℝ × V => v z.1 z.2) ∧
+      (∀ n, ContinuousOn (fun z : ℝ × V => iteratedFDeriv ℝ n (v z.1) z.2)
+        (Set.Ici 0 ×ˢ Set.univ)) ∧
+      (∀ t ≥ 0, ContDiff ℝ (⊤ : ℕ∞) (v t) ∧ ContDiff ℝ 1 (P t) ∧
+        ∀ p, ∑ i, (fderiv ℝ (v t) p (e i)) i = 0) ∧
+      ∀ t > 0, ∀ p, DifferentiableAt ℝ (fun s => v s p) t ∧
+        ContinuousAt (fun z : ℝ × V => deriv (fun s => v s z.2) z.1) (t,p) ∧
+        ∀ i, (deriv (fun s => v s p) t + fderiv ℝ (v t) p (v t p)) i =
+          (ν • (Δ (v t)) p) i - fderiv ℝ (P t) p (e i) := by
+  intro V e gC A₀ hsmall
+  obtain ⟨v, P, hv, hc, hj, _, hr, he⟩ := exists_global_real_velocity_pressure_with_smooth_spatial_fields hd hν g hdiv hsmall
+  exact ⟨v, P, hv, hc, hj, fun t ht => ⟨(hr t ht).1, (hr t ht).2.1.of_le
+    (show (1 : WithTop ℕ∞) ≤ ↑(⊤ : ℕ∞) from WithTop.coe_le_coe.mpr le_top), (hr t ht).2.2⟩, he⟩
 
 open scoped Laplacian in
 theorem exists_global_real_velocity_pressure {d : ℕ} (hd : 1 < d)
@@ -6154,3 +6339,7 @@ end Measureman
 
 #print axioms Measureman.exists_inverse_spatial_derivative_operator
 #print axioms Measureman.exists_global_real_velocity_pressure_with_joint_derivatives
+
+#print axioms Measureman.inverse_smooth_of_dominated_moments
+#print axioms Measureman.inverse_pressure_smooth_of_weighted_paths
+#print axioms Measureman.exists_global_real_velocity_pressure_with_smooth_spatial_fields
