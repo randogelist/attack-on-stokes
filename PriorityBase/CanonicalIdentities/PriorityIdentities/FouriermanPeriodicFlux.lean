@@ -413,8 +413,254 @@ theorem fourierman_periodic_front_duhamel {a t ν : ℝ} (hat : a ≤ t) (hν : 
     congr 2
     ring
 
+
+local notation "Freq" => Lp V 1 (Measure.count : Measure K)
+
+private theorem restart_lattice_norm (f : Freq) : ‖f‖ = ∑' k : K, ‖f k‖ := by
+  rw [L1.norm_eq_integral_norm, integral_countable (L1.integrable_coeFn f).norm]
+  simp only [Measure.real_def, Measure.count_singleton, ENNReal.toReal_one, one_smul]
+
+private def restartLatticeEval (k : K) : Freq →L[ℝ] V := by
+  let L : Freq →ₗ[ℝ] V :=
+    { toFun := fun f => f k
+      map_add' := fun f g => Measure.ae_count_iff.mp (Lp.coeFn_add f g) k
+      map_smul' := fun c f => Measure.ae_count_iff.mp (Lp.coeFn_smul c f) k }
+  apply L.mkContinuous 1
+  intro f
+  rw [one_mul, restart_lattice_norm]
+  exact (integrable_count_iff.mp (L1.integrable_coeFn f)).le_tsum k (fun j _ => norm_nonneg _)
+
+/-- Continuity of individual lattice modes and a common summable bound give
+continuity in the measured Fourier L¹ norm. -/
+private theorem restart_lattice_continuous {S : Type*} [TopologicalSpace S] (f : S → Freq)
+    {c : K → ℝ} (hc : Summable c) (hb : ∀ t k, ‖f t k‖ ≤ c k)
+    (ht : ∀ k, Continuous (fun t => f t k)) : Continuous f := by
+  rw [continuous_iff_continuousAt]
+  intro t
+  apply tendsto_iff_norm_sub_tendsto_zero.mpr
+  have H : Continuous (fun r : S => ∑' k : K, ‖f r k - f t k‖) := continuous_tsum (fun k : K => ((ht k).sub continuous_const).norm :
+    ∀ k, Continuous (fun r : S => ‖f r k - f t k‖)) (hc.add hc) (fun k r => (by
+      rw [Real.norm_of_nonneg (norm_nonneg _)]
+      exact (norm_sub_le _ _).trans (add_le_add (hb r k) (hb t k))))
+  have he (r : S) : ‖f r - f t‖ = ∑' k : K, ‖f r k - f t k‖ := by
+    rw [restart_lattice_norm]
+    exact tsum_congr fun k => congrArg norm (Measure.ae_count_iff.mp (Lp.coeFn_sub (f r) (f t)) k)
+  simp_rw [he]
+  simpa only [sub_self, norm_zero, tsum_zero] using (H.continuousAt (x := t)).tendsto
+
+/-- Weighted Fourier trajectory of an ordinary periodic velocity on a compact
+window with a summable envelope for its coefficients. -/
+theorem fourierman_periodic_front_path {b : ℝ} (hb : 0 ≤ b) (u : ℝ → C(T, V))
+    (hu : ContinuousOn u (Set.Ioc 0 b)) {c : K → ℝ} (hc : Summable c) (hc₀ : ∀ k, 0 ≤ c k)
+    (hbound : ∀ r ∈ Set.Ioc 0 b, ∀ k : K, ‖mFourierCoeff (u r : T → V) k‖ ≤ c k) :
+    ∃ W : FouriermanPath b Freq, ‖W‖ ≤ b ^ (1 / 4 : ℝ) * ∑' k, c k ∧
+      ∀ r : Set.Ioc (0 : ℝ) b, fouriermanUnweight W r.val =
+        fouriermanPeriodicAmplitude (u r) (hc.of_nonneg_of_le (fun _ => norm_nonneg _) (hbound r r.property)) := by
+  let S := Set.Ioc (0 : ℝ) b
+  let F (r : S) := fouriermanPeriodicAmplitude (u r) (hc.of_nonneg_of_le (fun _ => norm_nonneg _) (hbound r r.property))
+  have he (r : S) (k : K) : F r k = mFourierCoeff (u r : T → V) k :=
+    Measure.ae_count_iff.mp (integrable_count_iff.mpr (hc.of_nonneg_of_le (fun _ => norm_nonneg _) (hbound r r.property))).coeFn_toL1 k
+  have H (r : S) (k : K) : ‖F r k‖ ≤ c k := by rw [he]; exact hbound r r.property k
+  have hF : Continuous F := by
+    apply restart_lattice_continuous F hc H
+    intro k
+    simp_rw [he]
+    exact (restartTorusCoeff k).continuous.comp (continuousOn_iff_continuous_domRestrict.mp hu)
+  have hcSum : 0 ≤ ∑' k, c k := tsum_nonneg hc₀
+  let C := b ^ (1 / 4 : ℝ) * ∑' k, c k
+  let G (r : S) := r.val ^ (1 / 4 : ℝ) • F r
+  have hG : Continuous G := (continuous_subtype_val.rpow_const (fun _ => Or.inr (by norm_num))).smul hF
+  have hn (r : S) : ‖G r‖ ≤ C := by
+    dsimp only [G, C]
+    rw [norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg r.property.1.le _), restart_lattice_norm]
+    exact mul_le_mul (Real.rpow_le_rpow r.property.1.le r.property.2 (by norm_num))
+      ((integrable_count_iff.mp (L1.integrable_coeFn (F r))).tsum_le_tsum (H r) hc)
+      (tsum_nonneg (fun _ => norm_nonneg _)) (Real.rpow_nonneg hb _)
+  let W := BoundedContinuousFunction.ofNormedAddCommGroup G hG C hn
+  refine ⟨W, (BoundedContinuousFunction.norm_le (mul_nonneg (Real.rpow_nonneg hb _) hcSum)).2 hn, ?_⟩
+  intro r
+  rw [fouriermanUnweight, dif_pos r.property]
+  change r.val ^ (-(1 / 4 : ℝ)) • r.val ^ (1 / 4 : ℝ) • F r = F r
+  rw [smul_smul, ← Real.rpow_add r.property.1, neg_add_cancel, Real.rpow_zero, one_smul]
+
+/-- A periodic classical solution agrees, mode by mode, with the weighted
+restart throughout their common compact interval. Time is measured
+from the chosen restart slice. -/
+theorem fourierman_periodic_front_overlap {b h ν M : ℝ} (hb : 0 ≤ b) (hbh : b ≤ h) (hν : 0 < ν)
+    (u ut : ℝ → C(T, V)) (p : ℝ → C(T, ℂ)) (g : ℝ → C(T, V)) (Du DDu : ℝ → Fin d → C(T, V))
+    {c : K → ℝ} (hc : Summable c) (hc₀ : ∀ k, 0 ≤ c k)
+    (hbound : ∀ r ∈ Set.Icc 0 b, ∀ k : K, ‖mFourierCoeff (u r : T → V) k‖ ≤ c k)
+    (htime : ∀ r ∈ Set.Icc 0 b, HasDerivAt u (ut r) r)
+    (hN : ContinuousOn (fun r => fouriermanTorusAdvection (u r) (Du r)) (Set.Icc 0 b))
+    (hDu : ∀ r ∈ Set.Icc 0 b, ∀ j, FouriermanTorusPartial (u r) (Du r j) j)
+    (hDDu : ∀ r ∈ Set.Icc 0 b, ∀ j, FouriermanTorusPartial (Du r j) (DDu r j) j)
+    (hsol : ∀ r ∈ Set.Icc 0 b, ∀ x : T, ∑ j, Du r j x j = 0)
+    (hg : ∀ r ∈ Set.Icc 0 b, ∀ j : Fin d, FouriermanTorusPartial (p r)
+      ⟨fun x => g r x j, (PiLp.proj 2 (𝕜 := ℂ) (fun _ : Fin d => ℂ) j).continuous.comp (g r).continuous⟩ j)
+    (hm : ∀ r ∈ Set.Icc 0 b, ∀ x, ut r x + (∑ j, (u r x j) • Du r j x) + g r x = ν • ∑ j, DDu r j x)
+    (A U : FouriermanPath h Freq) (hA : ‖A‖ ≤ M) (hU : ‖U‖ ≤ 2*M)
+    (hsmall : (b ^ (1 / 4 : ℝ) / Real.sqrt ν * Real.pi) * M ≤ 1 / 8)
+    (hfree : ∀ t : Set.Ioc (0 : ℝ) h, ∀ k : K, A t k = t.val ^ (1 / 4 : ℝ) •
+      (Real.exp (-(ν * t * ‖fouriermanWave (fun j => (k j : ℝ))‖ ^ 2)) • mFourierCoeff (u 0 : T → V) k))
+    (hfix : U = A - fouriermanPathDuhamel Measure.count (fun k : K => fouriermanWave (fun j => (k j : ℝ)))
+      (measurable_of_countable _) hν (hb.trans hbh) U U) :
+    ∀ t ∈ Set.Ioc (0 : ℝ) b, ∀ k : K, fouriermanUnweight U t k = mFourierCoeff (u t : T → V) k := by
+  let wave := fun k : K => fouriermanWave (fun j => (k j : ℝ))
+  have hs (r : ℝ) (hr : r ∈ Set.Ioc 0 b) := hc.of_nonneg_of_le (fun _ => norm_nonneg _) (hbound r ⟨hr.1.le, hr.2⟩)
+  have huc : ContinuousOn u (Set.Ioc 0 b) := fun r hr => (htime r ⟨hr.1.le, hr.2⟩).continuousAt.continuousWithinAt
+  obtain ⟨W, _, hWv⟩ := fourierman_periodic_front_path hb u huc hc hc₀ (fun r hr => hbound r ⟨hr.1.le, hr.2⟩)
+  have he (r : ℝ) (hr : r ∈ Set.Ioc 0 b) : fouriermanUnweight W r = fouriermanPeriodicAmplitude (u r) (hs r hr) :=
+    hWv ⟨r, hr⟩
+  have hmode (r : ℝ) (hr : r ∈ Set.Ioc 0 b) (k : K) :
+      fouriermanUnweight W r k = mFourierCoeff (u r : T → V) k := by
+    rw [he r hr]
+    exact Measure.ae_count_iff.mp (integrable_count_iff.mpr (hs r hr)).coeFn_toL1 k
+  have wfix : W = fouriermanPathRestrict hbh A - fouriermanPathDuhamel Measure.count wave
+      (measurable_of_countable _) hν hb W W := by
+    apply (fourierman_mild_iff_elapsed Measure.count wave (measurable_of_countable _) hν hb _ _).2
+    intro t
+    let J := fouriermanLaggedConvection Measure.count wave (measurable_of_countable _) hν t.val
+      (fouriermanUnweight W) (fouriermanUnweight W)
+    have hJ : IntervalIntegrable J volume 0 t.val :=
+      (fourierman_elapsed_duhamel Measure.count wave (measurable_of_countable _) hν hb W W t).1
+    apply Lp.ext
+    apply Measure.ae_count_iff.mpr
+    intro k
+    let E := restartLatticeEval (d := d) k
+    change E (fouriermanUnweight W t.val) = E (fouriermanUnweight (fouriermanPathRestrict hbh A) t.val - ∫ r in (0 : ℝ)..t.val, J r)
+    rw [map_sub, ← E.intervalIntegral_comp_comm hJ]
+    have ht' : t.val ∈ Set.Ioc (0 : ℝ) h := ⟨t.property.1, t.property.2.trans hbh⟩
+    have heat : E (fouriermanUnweight (fouriermanPathRestrict hbh A) t.val) =
+        Real.exp (-(ν*t.val*‖wave k‖^2)) • mFourierCoeff (u 0 : T → V) k := by
+      rw [fouriermanUnweight, dif_pos t.property, map_smul]
+      change _ • A ⟨t.val, ht'⟩ k = _
+      rw [hfree, smul_smul, ← Real.rpow_add t.property.1, neg_add_cancel, Real.rpow_zero, one_smul]
+    rw [heat, show E (fouriermanUnweight W t.val) = _ from hmode t t.property k]
+    have sub : Set.Icc 0 t.val ⊆ Set.Icc 0 b := Set.Icc_subset_Icc_right t.property.2
+    have htI (r : ℝ) (hr : r ∈ Set.Ioo 0 t.val) : r ∈ Set.Ioc 0 b := ⟨hr.1, hr.2.le.trans t.property.2⟩
+    have hphys := fourierman_periodic_front_duhamel t.property.1.le hν u ut p g Du DDu
+      (fun r hr => hs r (htI r hr)) (fun r hr => htime r (sub hr)) (hN.mono sub)
+      (fun r hr => hDu r (sub hr)) (fun r hr => hDDu r (sub hr))
+      (fun r hr => hsol r (sub hr)) (fun r hr => hg r (sub hr)) (fun r hr => hm r (sub hr)) k
+    dsimp only at hphys
+    rw [sub_zero] at hphys
+    rw [hphys]
+    congr 1
+    apply intervalIntegral.integral_congr_Ioo_of_le t.property.1.le
+    intro r hr
+    dsimp only
+    rw [dif_pos hr]
+    dsimp only [J]
+    rw [fouriermanLaggedConvection, dif_pos hr.2, he r (htI r hr)]
+    rfl
+  let q (r : ℝ) := r ^ (1 / 4 : ℝ) * ∑' k : K, ‖mFourierCoeff (u r : T → V) k‖
+  have hcq : ContinuousOn q (Set.Icc 0 b) := by
+    have hu : ContinuousOn u (Set.Icc 0 b) := fun r hr => (htime r hr).continuousAt.continuousWithinAt
+    apply (Real.continuous_rpow_const (by norm_num : 0 ≤ (1/4:ℝ))).continuousOn.mul
+    apply continuousOn_tsum (u := c) _ hc
+    · intro k r hr
+      rw [Real.norm_of_nonneg (norm_nonneg _)]
+      exact hbound r hr k
+    · intro k
+      exact ((restartTorusCoeff k).continuous.comp_continuousOn hu).norm
+  have hq (t : Set.Ioc (0 : ℝ) b) : q t.val = ‖W t‖ := by
+    have ht : W t = t.val ^ (1/4:ℝ) • fouriermanUnweight W t.val := by
+      rw [fouriermanUnweight, dif_pos t.property, smul_smul, ← Real.rpow_add t.property.1,
+        add_neg_cancel, Real.rpow_zero, one_smul]
+    rw [ht, norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg t.property.1.le _), restart_lattice_norm]
+    dsimp only [q]
+    simp_rw [hmode t t.property]
+  have eqW : W = fouriermanPathRestrict hbh U :=
+    fourierman_mild_unique_of_zero_trace Measure.count wave (measurable_of_countable _) hν hb
+      (fouriermanPathRestrict hbh A) (fouriermanPathRestrict hbh U) W
+      ((fourierman_restrict_norm hbh A).trans hA) ((fourierman_restrict_norm hbh U).trans hU)
+      hsmall (congrArg (fouriermanPathRestrict hbh) hfix) wfix q hcq (by simp [q]) hq
+  intro t ht k
+  have hh : t ∈ Set.Ioc 0 h := ⟨ht.1, ht.2.trans hbh⟩
+  have eq : fouriermanUnweight W t = fouriermanUnweight U t := by
+    rw [eqW, fouriermanUnweight, dif_pos ht, fouriermanUnweight, dif_pos hh]
+    rfl
+  rw [← eq, hmode t ht]
+
+
+private theorem restart_periodic_synthesis (u : C(T, V)) (f : Freq)
+    (hf : ∀ k : K, f k = mFourierCoeff (u : T → V) k) (x : T) :
+    HasSum (fun k : K => mFourier k x • f k) (u x) := by
+  let F (k : K) := mFourier k x • f k
+  have hn := integrable_count_iff.mp (L1.integrable_coeFn f)
+  have hs : Summable F := hn.of_norm_bounded (fun k => by
+    dsimp only [F]; rw [norm_smul, restart_character_norm, one_mul])
+  suffices he : ∑' k, F k = u x by exact he ▸ hs.hasSum
+  apply PiLp.ext
+  intro j
+  let e : V →L[ℂ] ℂ := PiLp.proj 2 (fun _ : Fin d => ℂ) j
+  let U : C(T, ℂ) := ⟨fun y => u y j, e.continuous.comp u.continuous⟩
+  have ha (k : K) : mFourierCoeff (U : T → ℂ) k = f k j := by rw [hf]; exact restart_coeff_component u j k
+  have hU : Summable (mFourierCoeff (U : T → ℂ)) := (hn.mul_left ‖e‖).of_norm_bounded (fun k => by rw [ha]; exact e.le_opNorm _)
+  have hx := hasSum_mFourier_series_apply_of_summable hU x
+  apply (e.hasSum hs.hasSum).unique
+  exact hx.congr_fun (fun k => by
+    change mFourier k x * f k j = mFourierCoeff (U : T → ℂ) k * mFourier k x
+    rw [ha, mul_comm])
+
+/-- The budget-controlled periodic restart reconstructs the original physical
+velocity throughout the intersection of its lifespan and the classical front
+window. The coefficients on the compact front have a summable envelope. -/
+theorem fourierman_periodic_restart_on_front {b ν : ℝ} (hb : 0 ≤ b) (hν : 0 < ν)
+    (u ut : ℝ → C(T, V)) (p : ℝ → C(T, ℂ)) (g : ℝ → C(T, V)) (Du DDu : ℝ → Fin d → C(T, V))
+    {c : K → ℝ} (hc : Summable c) (hc₀ : ∀ k, 0 ≤ c k)
+    (hbound : ∀ r ∈ Set.Icc 0 b, ∀ k : K, ‖mFourierCoeff (u r : T → V) k‖ ≤ c k)
+    (htime : ∀ r ∈ Set.Icc 0 b, HasDerivAt u (ut r) r)
+    (hN : ContinuousOn (fun r => fouriermanTorusAdvection (u r) (Du r)) (Set.Icc 0 b))
+    (hDu : ∀ r ∈ Set.Icc 0 b, ∀ j, FouriermanTorusPartial (u r) (Du r j) j)
+    (hDDu : ∀ r ∈ Set.Icc 0 b, ∀ j, FouriermanTorusPartial (Du r j) (DDu r j) j)
+    (hsol : ∀ r ∈ Set.Icc 0 b, ∀ x : T, ∑ j, Du r j x j = 0)
+    (hg : ∀ r ∈ Set.Icc 0 b, ∀ j : Fin d, FouriermanTorusPartial (p r)
+      ⟨fun x => g r x j, (PiLp.proj 2 (𝕜 := ℂ) (fun _ : Fin d => ℂ) j).continuous.comp (g r).continuous⟩ j)
+    (hm : ∀ r ∈ Set.Icc 0 b, ∀ x, ut r x + (∑ j, (u r x j) • Du r j x) + g r x = ν • ∑ j, DDu r j x)
+    (hzero : mFourierCoeff (u 0 : T → V) 0 = 0)
+    (hQ : Summable (fun k : K => fouriermanLatticeLength k ^ (d-1) * ‖mFourierCoeff (u 0 : T → V) k‖ ^ 2)) :
+    let f := mFourierCoeff (u 0 : T → V)
+    let Q := ∑' k : K, fouriermanLatticeLength k ^ (d-1) * ‖f k‖ ^ 2
+    let M := fouriermanSliceSize (2*d*(3:ℝ)^(d-1)) ν Q
+    let h := fouriermanRestartTime ν M
+    let wave := fun k : K => fouriermanWave (fun j => (k j : ℝ))
+    ∃ A U : FouriermanPath h Freq, ‖A‖ ≤ M ∧ ‖U‖ ≤ 2*M ∧
+      (∀ t : Set.Ioc (0 : ℝ) h, ∀ k : K, A t k = t.val^(1/4:ℝ) • (Real.exp (-(ν*t*‖wave k‖^2)) • f k)) ∧
+      U = A - fouriermanPathDuhamel (h := h) Measure.count wave (measurable_of_countable _) hν
+        (fourierman_restart_time_pos hν (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).le U U ∧
+      ∀ t ∈ Set.Ioc 0 (min b h), ∀ x : T,
+        HasSum (fun k : K => mFourier k x • fouriermanUnweight U t k) (u t x) := by
+  let f := mFourierCoeff (u 0 : T → V)
+  let Q := ∑' k : K, fouriermanLatticeLength k ^ (d-1) * ‖f k‖ ^ 2
+  let M := fouriermanSliceSize (2*d*(3:ℝ)^(d-1)) ν Q
+  let h := fouriermanRestartTime ν M
+  have hM : 0 ≤ M := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  have hh : 0 ≤ h := (fourierman_restart_time_pos hν hM).le
+  obtain ⟨A, hA, heat, U, ⟨hU, hfix⟩, _⟩ := fourierman_periodic_restart hν f hzero hQ
+  have heat' := fun t => Measure.ae_count_iff.mp (heat t)
+  refine ⟨A, U, hA, hU, heat', hfix, ?_⟩
+  let z := min b h
+  have hz : 0 ≤ z := le_min hb hh
+  have sub : Set.Icc 0 z ⊆ Set.Icc 0 b := Set.Icc_subset_Icc_right (min_le_left _ _)
+  have hsmall : (z ^ (1 / 4 : ℝ) / Real.sqrt ν * Real.pi) * M ≤ 1 / 8 := by
+    refine le_trans ?_ (fourierman_restart_time_small hν hM)
+    change _ ≤ (h ^ (1/4:ℝ) / Real.sqrt ν * Real.pi) * M
+    gcongr <;> first | exact hz | exact min_le_right _ _
+  have he := fourierman_periodic_front_overlap hz (min_le_right b h) hν u ut p g Du DDu hc hc₀
+    (fun r hr => hbound r (sub hr)) (fun r hr => htime r (sub hr)) (hN.mono sub)
+    (fun r hr => hDu r (sub hr)) (fun r hr => hDDu r (sub hr))
+    (fun r hr => hsol r (sub hr)) (fun r hr => hg r (sub hr)) (fun r hr => hm r (sub hr))
+    A U hA hU hsmall heat' hfix
+  intro t ht x
+  exact restart_periodic_synthesis (u t) (fouriermanUnweight U t) (he t ht) x
+
 end Mejor.Fourierman
 end
 
 #print axioms Mejor.Fourierman.fourierman_periodic_physical_advection
 #print axioms Mejor.Fourierman.fourierman_periodic_front_duhamel
+
+#print axioms Mejor.Fourierman.fourierman_periodic_front_overlap
+
+#print axioms Mejor.Fourierman.fourierman_periodic_restart_on_front
