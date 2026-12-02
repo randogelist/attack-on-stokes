@@ -1,0 +1,168 @@
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+2f519309f9ade2de10f0a4af8653363f98c5d0880e1c5eddc49822ddeb1d7309 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/FourierMomentBounds.lean
+b4b521483ce85d303e44fd54181aa60cc5c4b348e77d89910726ce83c4633e0b /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarEnstrophy.lean
+522fd0e83db7e9570e97008cb5e432e3a3a0203443665ae1870c984dcd0a1222 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/EuclideanContract3D.lean
+5a521ad0eb9e70a55f65b11e1f32b5e4492cd506555ae329d52039c3012b9d1c /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PeriodicContract3D.lean
+56aa32f089de191cb30466ad0c0275ee99e7dee741f15ade851616d8043d09ce /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/H0108DimensionalBridge.lean
+ead3fdf66cb22c3f3678abfad17c8f87a56f010d4b408f092e8aee969fded272 /var/tmp/mejor-native-4a8238d/dimensional-source/PriorityBase/H0108/.lake/build/lib/lean/ModifiedNSE/AllDimensions.olean
+365458cf9d0a493f739135709e775bafc873340be82afef76537ff9b7d9e342f /var/tmp/mejor-native-4a8238d/dimensional-source/PriorityBase/H0108/.lake/build/lib/lean/PriorityBase/H0108.olean
+'D1Transfer.spectralMoment_le_zero_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.spectralWindowBounds_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.fieldWindowBounds_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.angular_dilation_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.fieldMoment_zero_eq_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.fieldMoment_eq_standard_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.fieldMoment_even_eq_weighted_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.fieldMoment_even_eq_weighted_eLpNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.fieldWindowBounds_of_weighted_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.angular_eLpNorm_le_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.fieldWindowBounds_of_bessel_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.weighted_fourier_le_fieldMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.weighted_fourier_windows_of_fieldMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.memLp_weighted_fourier_of_fieldMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.directional_fourier_symbols_le_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.memLp_directional_fourier_symbols_of_fieldMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.integrable_of_bessel_weighted_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.integrable_directional_fourier_symbols_of_fieldMoments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D1Transfer.directional_derivative_fourierInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.fourierInv_ae_eq_L2_of_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.memLp_fourierInv_of_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.vectorComponent_eq_fourierInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.directionalDerivatives_fourierInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.directionalDerivatives_memLp_of_fieldMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.directionalDerivatives_eLpNorm_sq_le_fieldMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.eLpNorm_one_le_bessel_weighted_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_vectorComponent_pointwise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_mode_enstrophy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_integrated_enstrophy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_curl_convection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_vorticity_equation_of_differentiated_momentum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D1Transfer.planar_local_enstrophy_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_flux_integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_whole_space_flux_integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_integrated_enstrophy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_enstrophy_time_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_enstrophy_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_enstrophy_window_of_flux_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_enstrophy_flux_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_whole_space_enstrophy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_enstrophy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_partial_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_partial_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_torus_pullback_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_hasDerivAt_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_hasDerivAt_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_divergence_eq_slice_derivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_convection_eq_slice_derivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_gradient_eq_slice_derivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_laplacian_eq_slice_derivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_euclidean_evolution_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.directional_derivatives_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planarD_laplacian_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_curl_pressure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_curl_diffusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_vorticity_of_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_time_space_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_vorticity_of_spacetime_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_euclidean_vorticity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_vorticity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_native_enstrophy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_square_hasDerivAt_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_native_enstrophy_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_native_enstrophy_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_euclidean_native_enstrophy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_euclidean_native_enstrophy_rate_of_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D1Transfer.planar_balance_via_fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_euclidean_window_derivative_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_vorticity_rate_L1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_euclidean_native_enstrophy_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_euclidean_regular_of_enstrophy_restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_regular_of_enstrophy_restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_gradient_sq_eq_curl_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_native_gradient_sq_eq_enstrophy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_native_gradient_sq_le_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_whole_space_gradient_sq_eq_curl_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_euclidean_native_gradient_sq_eq_enstrophy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_euclidean_native_gradient_sq_le_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_classicalOn_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_classicalOn_glue_restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_classicalOn_recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_extend_of_local_restart_and_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_difference_energy_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_slice_ae_eq_of_difference_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/d1-contract-check-uit1ojwz/PlanarEnstrophy.lean:2629:59: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+/tmp/d1-contract-check-uit1ojwz/PlanarEnstrophy.lean:2640:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'D1Transfer.planar_periodic_pressure_eq_of_gradient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_pressure_gradient_eq_of_velocity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_integrable_of_continuous_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_pressure_eq_of_velocity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_difference_convection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_integral_mul_partial_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_integral_mul_partial_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_integral_mul_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_integral_mul_DD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_integral_gradient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_integral_transport_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_difference_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_difference_cancellations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_difference_work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_gradient_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.planar_periodic_difference_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/d1-contract-check-uit1ojwz/PlanarEnstrophy.lean:3349:4: warning: Unused tactic linter: `change f (V (Prod.map c c z)) = 0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'D1Transfer.planar_periodic_classical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.dimensional_three_implies_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.literal_three_regular_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.dimensional_euclidean_three_iff_literal_of_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D1Transfer.literal_three_finite_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.literal_three_regular_of_bessel_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_quotient_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.torus_integral_eq_cube_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.velocity_lift_mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.pressure_lift_mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.coordinateDerivative_eq_lift_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.coordinateDerivative_twice_eq_lift_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.timeDerivative_lift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.divergence_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.gradient_lift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.convection_lift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.laplacian_lift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_equation_iff_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_regular_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.literal_periodic_regular_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.dimensional_periodic_three_iff_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.dimensional_three_iff_obstruction_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.dimensional_three_A_implies_B_of_periodic_obstruction_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D1Transfer.dimensional_three_B_implies_literal_A_of_wholeSpace_obstruction_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D1Transfer.periodic_terminal_H1_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_front_excludes_good_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.local_directional_energy_of_velocity_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_slice_dissipation_of_local_velocity_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D1Transfer.periodic_local_comparison_remaining_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_local_comparison_excludes_finite_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined 3D contract bridge check passed

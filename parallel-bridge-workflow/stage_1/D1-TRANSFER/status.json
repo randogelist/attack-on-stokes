@@ -1,0 +1,9 @@
+{
+  "id": "D1-TRANSFER",
+  "scope": "LOCAL_STATIC_PREPARATION",
+  "verification": "NOT_RUN",
+  "worker_state": "not_run",
+  "worker_output_valid": false,
+  "action": "preparation",
+  "blocked_by": []
+}

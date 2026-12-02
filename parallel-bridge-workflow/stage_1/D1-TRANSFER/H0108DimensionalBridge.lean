@@ -1,0 +1,276 @@
+import EuclideanContract3D
+import PeriodicContract3D
+import PriorityBase.H0108
+
+open ModifiedNSE MethbokeAddon MethbokeAddon.NSEABReduction
+open scoped ENNReal
+
+namespace D1Transfer
+
+/-- Only the whole-space moment upgrade is needed to apply the literal
+H0108 obstruction reduction to both dimensional three-dimensional claims. -/
+theorem dimensional_three_iff_obstruction_transfers (ν : ℝ) (hν : 0 < ν)
+    (admitMoments : R3Ehrenfest.NSE_A ν →
+      ∀ a : R3Ehrenfest.SmoothDatum,
+        ∃ (u : SingularClosure.Velocity) (p : SingularClosure.Pressure),
+          R3Ehrenfest.GlobalSmoothNSE ν a u p ∧
+            ∀ m : ℕ, Physical.CompactWindowBounds
+              (fun t => Euclidean.fieldMoment m (u t)) ⊤) :
+    (AllDimensions.NSE_A 3 ν ↔ AllDimensions.NSE_B 3 ν) ↔
+      ((WholeSpaceObstruction ν → PeriodicObstruction ν) ∧
+       (PeriodicObstruction ν → WholeSpaceObstruction ν)) := by
+  have ha := dimensional_euclidean_three_iff_literal_of_moments ν admitMoments
+  have hb := dimensional_periodic_three_iff_literal ν
+  exact (iff_congr ha hb).trans (PriorityBase.nseAB_iff_two_obstruction_transfers ν hν)
+
+#print axioms dimensional_three_iff_obstruction_transfers
+
+/-- A transfer of literal periodic obstructions to whole space proves
+the forward dimensional implication without a Euclidean moment upgrade. -/
+theorem dimensional_three_A_implies_B_of_periodic_obstruction_transfer {ν : ℝ} (hν : 0 < ν)
+    (transfer : PeriodicObstruction ν → WholeSpaceObstruction ν) :
+    AllDimensions.NSE_A 3 ν → AllDimensions.NSE_B 3 ν := by
+  intro hA
+  apply (dimensional_periodic_three_iff_literal ν).mpr
+  by_contra hnB
+  have hR := transfer ((not_NSE_B_iff_obstruction ν hν).mp hnB)
+  exact ((not_NSE_A_iff_obstruction ν).mpr hR) (dimensional_three_implies_literal ν hA)
+
+/-- In the opposite obstruction direction the literal whole-space
+conclusion is available before the Fourier-moment upgrade. -/
+theorem dimensional_three_B_implies_literal_A_of_wholeSpace_obstruction_transfer
+    {ν : ℝ} (hν : 0 < ν) (transfer : WholeSpaceObstruction ν → PeriodicObstruction ν) :
+    AllDimensions.NSE_B 3 ν → R3Ehrenfest.NSE_A ν := by
+  intro hB
+  by_contra hnA
+  have hT := transfer ((not_NSE_A_iff_obstruction ν).mp hnA)
+  exact ((not_NSE_B_iff_obstruction ν hν).mpr hT) ((dimensional_periodic_three_iff_literal ν).mp hB)
+
+#print axioms dimensional_three_A_implies_B_of_periodic_obstruction_transfer
+#print axioms dimensional_three_B_implies_literal_A_of_wholeSpace_obstruction_transfer
+
+
+open SingularClosure WeakFouriermanB
+
+/-- The native Galerkin restart time gives an explicit lower bound
+on the remaining lifetime of a periodic front from any enstrophy bound. -/
+theorem periodic_terminal_dissipation_exceeds {ν R : ℝ} (hν : 0 < ν) (hR : 0 ≤ R)
+    {a : Field} {u : Velocity} {p : Pressure} {τ : ℝ≥0∞}
+    (front : MaximalClassicalFront ν a u p τ) (hτ : τ < ⊤) (s : ℝ)
+    (hs : 0 ≤ s) (hsτ : s < τ.toReal) (hcross : τ.toReal < s + localGalerkinTime ν R) :
+    R < physicalDissipation (u s) := by
+  let h := localGalerkinTime ν R
+  have hh : 0 < h := localGalerkinTime_pos hν hR
+  by_contra! hsmall
+  let T := (s + τ.toReal) / 2
+  have hsT : s < T := by dsimp [T]; linarith
+  have hTτ : T < τ.toReal := by dsimp [T]; linarith
+  have hT : 0 < T := hs.trans_lt hsT
+  have window := front.finite_front T hT
+    ((ENNReal.ofReal_lt_iff_lt_toReal hT.le hτ.ne).mpr hTτ)
+  have datum := initial_front_smooth_slices ν T a u p window s ⟨hs,hsT⟩
+  obtain ⟨v,q,step⟩ := local_initial_classical_front_exists ν R hν hR (u s) datum hsmall
+  obtain ⟨U,P,extn,_⟩ := initial_front_extend_from_restart ν T s h a u v p q
+    hν window ⟨hs,hsT⟩ hh step (hTτ.trans hcross)
+  have hle := front.no_extension (s+h) U P (add_pos_of_nonneg_of_pos hs hh) extn
+  have hlt : τ < ENNReal.ofReal (s+h) := by
+    calc
+      τ = ENNReal.ofReal τ.toReal := (ENNReal.ofReal_toReal hτ.ne).symm
+      _ < ENNReal.ofReal (s+h) := (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg).mpr hcross
+  exact hlt.not_ge hle
+
+theorem periodic_terminal_H1_exceeds {ν : ℝ} (hν : 0 < ν) {R : ℝ} (hR : 0 ≤ R) :
+    ∃ h > 0, ∀ {a : Field} {u : Velocity} {p : Pressure} {τ : ℝ≥0∞},
+      MaximalClassicalFront ν a u p τ → τ < ⊤ → ∀ s : ℝ,
+      0 ≤ s → s < τ.toReal → τ.toReal < s + h → R < physicalH1Square (u s) := by
+  refine ⟨localGalerkinTime ν R, localGalerkinTime_pos hν hR, ?_⟩
+  intro a u p τ front hτ s hs hsτ hcross
+  have hD := periodic_terminal_dissipation_exceeds hν hR front hτ s hs hsτ hcross
+  have he : 0 ≤ physicalEnergy (u s) := by
+    rw [physicalEnergy_eq_integral_norm_sq]
+    exact MeasureTheory.integral_nonneg (fun _ => sq_nonneg _)
+  unfold physicalH1Square
+  linarith only [hD, he]
+
+/-- A single sequence of bounded slices approaching the putative endpoint
+would already rule out a finite periodic maximal front. -/
+theorem periodic_front_excludes_good_slices {ν : ℝ} (hν : 0 < ν)
+    {a : Field} {u : Velocity} {p : Pressure} {τ : ℝ≥0∞}
+    (front : MaximalClassicalFront ν a u p τ) (hτ : τ < ⊤)
+    (R : ℝ) (s : ℕ → ℝ) (hs : ∀ n, 0 ≤ s n ∧ s n < τ.toReal)
+    (ht : Filter.Tendsto s Filter.atTop (nhds τ.toReal)) :
+    ∀ᶠ n in Filter.atTop, R < physicalH1Square (u (s n)) := by
+  obtain ⟨h,hh,exceeds⟩ := periodic_terminal_H1_exceeds hν (le_max_right R 0)
+  have he := ht.eventually (lt_mem_nhds (show τ.toReal - h < τ.toReal by linarith))
+  filter_upwards [he] with n hn
+  have hnear : τ.toReal - h < s n := hn
+  exact (le_max_left R 0).trans_lt (exceeds front hτ (s n) (hs n).1 (hs n).2 (by linarith))
+
+#print axioms periodic_terminal_H1_exceeds
+#print axioms periodic_front_excludes_good_slices
+
+
+open MeasureTheory Filter
+open scoped Topology ContDiff
+
+/-- Distributional convergence of smooth velocity components passes a
+uniform, cutoff-weighted directional enstrophy bound to the smooth limit.
+Only velocity is tested for convergence. -/
+theorem local_directional_energy_of_velocity_tests
+    (v : ℕ → Vec → ℝ) (u χ : Vec → ℝ) (e : Vec) (M : ℝ)
+    (hv : ∀ n, ContDiff ℝ ∞ (v n)) (hu : ContDiff ℝ ∞ u)
+    (hc : ContDiff ℝ ∞ χ) (hk : HasCompactSupport χ) (hn : ∀ x, 0 ≤ χ x)
+    (hweak : ∀ φ : Vec → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Tendsto (fun n => ∫ x, φ x * v n x) atTop (𝓝 (∫ x, φ x * u x)))
+    (hb : ∀ᶠ n in atTop, (∫ x, χ x * (fderiv ℝ (v n) x e)^2) ≤ M) :
+    (∫ x, χ x * (fderiv ℝ u x e)^2) ≤ M := by
+  let D (f : Vec → ℝ) (x : Vec) := fderiv ℝ f x e
+  have ds {f : Vec → ℝ} (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (D f) :=
+    (hf.fderiv_right (by simp)).clm_apply contDiff_const
+  let w (x : Vec) := χ x * D u x
+  have hw : ContDiff ℝ ∞ w := hc.mul (ds hu)
+  have kw : HasCompactSupport w := hk.mul_right
+  have kdw : HasCompactSupport (D w) := kw.fderiv_apply ℝ e
+  have ibp {f : Vec → ℝ} (hf : ContDiff ℝ ∞ f) :
+      (∫ x, w x * D f x) = -(∫ x, D w x * f x) :=
+    integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
+      (((ds hw).continuous.mul hf.continuous).integrable_of_hasCompactSupport kdw.mul_right)
+      ((hw.continuous.mul (ds hf).continuous).integrable_of_hasCompactSupport kw.mul_right)
+      ((hw.continuous.mul hf.continuous).integrable_of_hasCompactSupport kw.mul_right)
+      (fun x _ => hw.differentiable (by simp) x)
+      (fun x _ => hf.differentiable (by simp) x)
+  let E (f : Vec → ℝ) := ∫ x, χ x * (D f x)^2
+  have cross : Tendsto (fun n => ∫ x, w x * D (v n) x) atTop (𝓝 (E u)) := by
+    have huE : E u = ∫ x, w x * D u x := by simp only [E,w,pow_two,mul_assoc]
+    rw [huE, ibp hu]
+    simp_rw [ibp (hv _)]
+    exact (hweak (D w) (ds hw) kdw).neg
+  have ei {f : Vec → ℝ} (hf : ContDiff ℝ ∞ f) :
+      Integrable (fun x => χ x * (D f x)^2) :=
+    (hc.continuous.mul ((ds hf).continuous.pow 2)).integrable_of_hasCompactSupport hk.mul_right
+  have bound (n : ℕ) : 2 * (∫ x, w x * D (v n) x) ≤ E u + E (v n) := by
+    rw [← integral_const_mul]
+    unfold E
+    rw [← integral_add (ei hu) (ei (hv n))]
+    apply integral_mono
+    · exact ((hw.continuous.mul (ds (hv n)).continuous).integrable_of_hasCompactSupport kw.mul_right).const_mul 2
+    · exact (ei hu).add (ei (hv n))
+    · intro x
+      dsimp only [w]
+      nlinarith only [mul_nonneg (hn x) (sq_nonneg (D u x - D (v n) x))]
+  have hh : ∀ᶠ n in atTop, 2 * (∫ x, w x * D (v n) x) ≤ E u + M := by
+    filter_upwards [hb] with n hh
+    exact (bound n).trans (add_le_add_right hh _)
+  have hlim := le_of_tendsto ((tendsto_const_nhds (x := (2 : ℝ))).mul cross) hh
+  change E u ≤ M
+  linarith only [hlim]
+
+#print axioms local_directional_energy_of_velocity_tests
+
+
+/-- Local comparison on the fixed radius-three cutoff controls exactly
+the physical dissipation used by the periodic restart theorem. Each of the
+nine squared gradient entries may use the same upper bound. -/
+theorem periodic_slice_dissipation_of_local_velocity_tests
+    (v : ℕ → Field) (u : Field) (M : ℝ)
+    (hv : ∀ n, ContDiff ℝ ∞ (v n)) (hu : SmoothSigmaZero u)
+    (hweak : ∀ (j : Fin 3) (φ : Vec → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Tendsto (fun n => ∫ x, φ x * v n x j) atTop (𝓝 (∫ x, φ x * u x j)))
+    (hb : ∀ i j : Fin 3, ∀ᶠ n in atTop,
+      (∫ x, unitCubeSobolevBump x * (coordinateDerivative (v n) i x j)^2) ≤ M) :
+    physicalDissipation u ≤ 9 * M := by
+  let L (j : Fin 3) : Vec →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 3 => ℝ) j
+  have projD {f : Field} (hf : ContDiff ℝ ∞ f) (i j : Fin 3) (x : Vec) :
+      fderiv ℝ (fun y => f y j) x (unitVector i) = coordinateDerivative f i x j := by
+    have H := ((L j).hasFDerivAt.comp x ((hf.differentiable (by simp) x).hasFDerivAt)).fderiv
+    exact congrArg (fun A : Vec →L[ℝ] ℝ => A (unitVector i)) H
+  let g (i j : Fin 3) (x : Vec) := (coordinateDerivative u i x j)^2
+  have smoothD (i : Fin 3) : ContDiff ℝ ∞ (fun x => fderiv ℝ u x (unitVector i)) :=
+    (hu.smooth.fderiv_right (by simp)).clm_apply contDiff_const
+  have cg (i j : Fin 3) : Continuous (g i j) :=
+    ((L j).continuous.comp (smoothD i).continuous).pow 2
+  have int (i j : Fin 3) : IntegrableOn (g i j) unitCube :=
+    (cg i j).continuousOn.integrableOn_compact isCompact_unitCube
+  have bound (i j : Fin 3) : (∫ x in unitCube, g i j x) ≤ M := by
+    have test := local_directional_energy_of_velocity_tests (fun n x => v n x j)
+      (fun x => u x j) unitCubeSobolevBump (unitVector i) M
+      (fun n => (L j).contDiff.comp (hv n)) ((L j).contDiff.comp hu.smooth)
+      unitCubeSobolevBump.contDiff unitCubeSobolevBump.hasCompactSupport
+      (fun _ => unitCubeSobolevBump.nonneg) (hweak j) (by simpa only [projD (hv _)] using hb i j)
+    simp only [projD hu.smooth] at test
+    have hi : Integrable (fun x => unitCubeSobolevBump x * g i j x) :=
+      (unitCubeSobolevBump.continuous.mul (cg i j)).integrable_of_hasCompactSupport
+        unitCubeSobolevBump.hasCompactSupport.mul_right
+    calc
+      _ = ∫ x in unitCube, unitCubeSobolevBump x * g i j x := by
+        apply setIntegral_congr_fun isCompact_unitCube.measurableSet
+        intro x hx
+        simp only [unitCubeSobolevBump_eq_one hx, one_mul]
+      _ ≤ ∫ x, unitCubeSobolevBump x * g i j x := setIntegral_le_integral hi
+        (Eventually.of_forall (fun _ => mul_nonneg unitCubeSobolevBump.nonneg (sq_nonneg _)))
+      _ ≤ M := test
+  have hD : physicalDissipation u ≤ 9 * M := by
+    change (∫ x in unitCube, ∑ i : Fin 3, ∑ j : Fin 3, g i j x) ≤ _
+    rw [integral_finsetSum Finset.univ (fun i _ => integrable_finsetSum _ (fun j _ => int i j))]
+    simp_rw [integral_finsetSum Finset.univ (fun j _ => int _ j)]
+    calc
+      _ ≤ ∑ _i : Fin 3, ∑ _j : Fin 3, M :=
+        Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => bound i j))
+      _ = _ := by simp; ring
+  exact hD
+
+#print axioms periodic_slice_dissipation_of_local_velocity_tests
+
+
+/-- The measured enstrophy of comparison fields on one preterminal slice
+bounds how soon a finite periodic endpoint can occur after that slice. -/
+theorem periodic_local_comparison_remaining_time
+    {ν : ℝ} (hν : 0 < ν) {a : Field} {u : Velocity} {p : Pressure} {τ : ℝ≥0∞}
+    (front : MaximalClassicalFront ν a u p τ) (hτ : τ < ⊤)
+    (s : ℝ) (hs : 0 ≤ s ∧ s < τ.toReal)
+    (v : ℕ → Field) (M : ℝ) (hv : ∀ n, ContDiff ℝ ∞ (v n))
+    (hweak : ∀ (j : Fin 3) (φ : Vec → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Tendsto (fun n => ∫ x, φ x * v n x j) atTop (𝓝 (∫ x, φ x * u s x j)))
+    (hb : ∀ i j : Fin 3, ∀ᶠ n in atTop,
+      (∫ x, unitCubeSobolevBump x * (coordinateDerivative (v n) i x j)^2) ≤ M) :
+    localGalerkinTime ν (max (9*M) 0) ≤ τ.toReal - s := by
+  have hT := ENNReal.toReal_pos front.lifetime_pos.ne' hτ.ne
+  have win := maximal_classical_front_restrict_le ν τ.toReal a u p τ front hT
+    (by rw [ENNReal.ofReal_toReal hτ.ne])
+  have slice := initial_front_smooth_slices ν τ.toReal a u p win s hs
+  have small := periodic_slice_dissipation_of_local_velocity_tests v (u s) M hv slice hweak hb
+  by_contra! hshort
+  have large := periodic_terminal_dissipation_exceeds hν (le_max_right (9*M) 0) front hτ s
+    hs.1 hs.2 (by linarith only [hshort])
+  exact large.not_ge (small.trans (le_max_left _ _))
+
+#print axioms periodic_local_comparison_remaining_time
+
+/-- A finite periodic obstruction excludes a common cutoff-gradient bound
+even for approximations tested only at a sequence of preterminal slices.
+The spatial approximation limit is taken separately at each chosen time. -/
+theorem periodic_local_comparison_excludes_finite_front
+    {ν : ℝ} (hν : 0 < ν) {a : Field} {u : Velocity} {p : Pressure} {τ : ℝ≥0∞}
+    (front : MaximalClassicalFront ν a u p τ) (hτ : τ < ⊤)
+    (s : ℕ → ℝ) (hs : ∀ k, 0 ≤ s k ∧ s k < τ.toReal)
+    (ht : Tendsto s atTop (𝓝 τ.toReal))
+    (v : ℕ → ℕ → Field) (M : ℝ) (hv : ∀ k n, ContDiff ℝ ∞ (v k n))
+    (hweak : ∀ (k : ℕ) (j : Fin 3) (φ : Vec → ℝ), ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Tendsto (fun n => ∫ x, φ x * v k n x j) atTop (𝓝 (∫ x, φ x * u (s k) x j)))
+    (hb : ∀ᶠ k in atTop, ∀ i j : Fin 3, ∀ᶠ n in atTop,
+      (∫ x, unitCubeSobolevBump x * (coordinateDerivative (v k n) i x j)^2) ≤ M) :
+    False := by
+  let R := max (9*M) 0
+  have hR : 0 ≤ R := le_max_right _ _
+  have hh := localGalerkinTime_pos hν hR
+  have near := ht.eventually (lt_mem_nhds (show τ.toReal - localGalerkinTime ν R < τ.toReal by linarith))
+  obtain ⟨k,hnear,hbound⟩ := (near.and hb).exists
+  have near' : τ.toReal - localGalerkinTime ν R < s k := hnear
+  have duration := periodic_local_comparison_remaining_time hν front hτ (s k)
+    (hs k) (v k) M (hv k) (hweak k) hbound
+  change localGalerkinTime ν R ≤ τ.toReal - s k at duration
+  linarith only [duration, near']
+
+#print axioms periodic_local_comparison_excludes_finite_front
+
+end D1Transfer
