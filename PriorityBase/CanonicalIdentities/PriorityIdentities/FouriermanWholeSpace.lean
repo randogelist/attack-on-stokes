@@ -4258,3 +4258,56 @@ theorem fourierman_heat_radial_mass
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.fourierman_heat_radial_mass
+
+namespace Mejor.Fourierman
+
+/-- At the dimensional Fourierman weight, positive-time heat makes the
+Fourier amplitude integrable with a quarter-power loss in the heat lag. -/
+theorem fourierman_euclidean_heat_fourierL1
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+    [BorelSpace E] [FiniteDimensional ℝ E] [Nontrivial E] [NormedAddCommGroup F]
+    (μ : Measure E) [μ.IsAddHaarMeasure] {b : ℝ} (hb : 0 < b) (f : E → F)
+    (hQ : Integrable (fun ξ => ‖ξ‖ ^ (Module.finrank ℝ E - 1) * ‖f ξ‖ ^ 2) μ) :
+    Integrable (fun ξ => Real.exp (-b * ‖ξ‖ ^ 2) * ‖f ξ‖) μ ∧
+    (∫ ξ, Real.exp (-b * ‖ξ‖ ^ 2) * ‖f ξ‖ ∂μ) ≤
+      Real.sqrt ((Module.finrank ℝ E : ℝ) * μ.real (Metric.ball 0 1) *
+        (Real.sqrt (Real.pi / (2 * b)) / 2)) *
+      Real.sqrt (∫ ξ, ‖ξ‖ ^ (Module.finrank ℝ E - 1) * ‖f ξ‖ ^ 2 ∂μ) := by
+  let m := Module.finrank ℝ E - 1
+  let K (ξ : E) := Real.exp (-(2 * b) * ‖ξ‖ ^ 2) / ‖ξ‖ ^ m
+  let Q (ξ : E) := ‖ξ‖ ^ m * ‖f ξ‖ ^ 2
+  obtain ⟨hK, hmass⟩ := fourierman_heat_radial_mass μ (b := 2 * b) (by positivity)
+  have hk (ξ : E) : 0 ≤ K ξ := by dsimp [K]; positivity
+  have hq (ξ : E) : 0 ≤ Q ξ := by dsimp [Q]; positivity
+  have hsqrt {g : E → ℝ} (hg : Integrable g μ) (hn : ∀ ξ, 0 ≤ g ξ) :
+      MemLp (fun ξ => Real.sqrt (g ξ)) 2 μ := by
+    apply (memLp_two_iff_integrable_sq (Real.continuous_sqrt.comp_aestronglyMeasurable hg.1)).mpr
+    simpa only [Real.sq_sqrt (hn _)] using hg
+  have hks := hsqrt (g := K) hK hk
+  have hqs := hsqrt (g := Q) hQ hq
+  have hne : ∀ᵐ ξ ∂μ, ξ ≠ (0 : E) := ae_iff.mpr (by simp)
+  have he : (fun ξ => Real.sqrt (K ξ) * Real.sqrt (Q ξ)) =ᵐ[μ]
+      (fun ξ => Real.exp (-b * ‖ξ‖ ^ 2) * ‖f ξ‖) := by
+    filter_upwards [hne] with ξ h
+    have hpow : Real.exp (-(2 * b) * ‖ξ‖ ^ 2) = Real.exp (-b * ‖ξ‖ ^ 2) ^ 2 := by
+      rw [← Real.exp_nat_mul]
+      congr 1
+      ring
+    rw [← Real.sqrt_mul (hk ξ)]
+    dsimp only [K, Q]
+    rw [hpow, ← Real.sqrt_sq (mul_nonneg (Real.exp_pos _).le (norm_nonneg (f ξ)))]
+    congr 1
+    field_simp [norm_ne_zero_iff.mpr h]
+  refine ⟨(hks.integrable_mul hqs).congr he, ?_⟩
+  have h := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := μ)
+    (Real.holderConjugate_iff.mpr (by norm_num) : (2 : ℝ).HolderConjugate 2)
+    (Filter.Eventually.of_forall fun ξ => Real.sqrt_nonneg (K ξ))
+    (Filter.Eventually.of_forall fun ξ => Real.sqrt_nonneg (Q ξ))
+    (by simpa only [ENNReal.ofReal_ofNat] using hks) (by simpa only [ENNReal.ofReal_ofNat] using hqs)
+  rw [← integral_congr_ae he]
+  simpa only [Real.rpow_two, Real.sq_sqrt (hk _), Real.sq_sqrt (hq _), ← Real.sqrt_eq_rpow,
+    show (∫ ξ, K ξ ∂μ) = _ from hmass] using h
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.fourierman_euclidean_heat_fourierL1
