@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Measure the starting local import graph using Lean's own import parser."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+from local_sources import LocalSources, closure, parse_sources
+
+work = Path(__file__).resolve().parent
+release = Path("/var/tmp/priority-base-native-4a8238d/07-AHVRPNT-Assembly/source")
+original = LocalSources(release)
+base = (work / "release-base.tree").read_text().strip()
+start = (work / "goal-start.commit").read_text().strip()
+changed = set(subprocess.check_output(
+    ["git", "diff", "--name-only", base, start, "--", "*.lean"], cwd=work, text=True
+).splitlines())
+targets = json.loads((work / "goal-start-closures.json").read_text())
+modules, expected = {}, {}
+for target in targets:
+    name = "AHVRPNTChecks" + ("" if target == "release" else "." + target)
+    owner, objs = original.artifacts(name)
+    local = {n: src for n, obj in objs.items() if (src := original.artifact_source(n, obj))}
+    local[name] = original.source(name, owner)
+    expected[target] = set(local)
+    modules.update(local)
+
+with tempfile.TemporaryDirectory() as tmp:
+    temp = Path(tmp)
+    graph = parse_sources(modules, temp)
+    for target, want in expected.items():
+        name = "AHVRPNTChecks" + ("" if target == "release" else "." + target)
+        got = closure(graph, name)
+        if got != want:
+            raise ValueError(f"{target} differs from native graph: {sorted(got ^ want)}")
+    starting_files = modules.copy()
+    for module, path in modules.items():
+        relative = path.relative_to(release).as_posix()
+        if relative in changed:
+            dest = temp / (module + ".lean")
+            dest.write_bytes(subprocess.check_output(["git", "show", f"{start}:{relative}"], cwd=work))
+            starting_files[module] = dest
+    graph = parse_sources(starting_files, temp)
+    line_counts = {n: len(p.read_bytes().splitlines()) for n, p in starting_files.items()}
+    report = {}
+    for target in targets:
+        name = "AHVRPNTChecks" + ("" if target == "release" else "." + target)
+        required = closure(graph, name)
+        report[target] = {"files": len(required), "lines": sum(line_counts[n] for n in required)}
+    print(json.dumps(report, indent=2, sort_keys=True))

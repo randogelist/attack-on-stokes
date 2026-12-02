@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Check types, definition bodies and axioms of public declarations in changed owners."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+from local_sources import LocalSources
+
+work = Path(__file__).resolve().parent
+lane = Path("/var/tmp/priority-base-native-4a8238d/07-AHVRPNT-Assembly")
+original = lane / "source"
+tool = Path("/opt/lean/toolchains/lean-4.33.0-linux/bin/lean")
+project = LocalSources(original)
+base = (work / "release-base.tree").read_text().strip()
+changed = subprocess.check_output(
+    ["git", "diff", "--name-only", "--no-renames", base, "--", "*.lean"], cwd=work, text=True
+).splitlines()
+rows = {}
+for path in changed:
+    source = original / path
+    if not source.is_file():
+        continue
+    hits = [(package, directory) for package, dirs in project.source_dirs.items()
+            for directory in dirs if source.is_relative_to(directory)]
+    package, directory = max(hits, key=lambda hit: len(hit[1].parts))
+    stem = source.relative_to(directory).with_suffix("")
+    module = ".".join(stem.parts)
+    obj = package / ".lake/build/lib/lean" / stem.with_suffix(".olean")
+    if not obj.is_file():
+        raise ValueError(f"missing original object for {module}")
+    rows[module] = str(obj)
+
+last = next(line for line in reversed((lane / "full-package.log").read_text().splitlines())
+            if "LEAN_PATH=" in line)
+paths = re.search(r"LEAN_PATH=(\S+)", last).group(1).split(":")
+program = """
+import Lean
+open Lean Elab Command Meta
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  let mut priv : Std.HashMap Name (Array Name) := {}
+  if RELOCATE then
+    for (n, _) in env.constants.toList do
+      if let some user := privateToUserName? n then
+        priv := priv.insert user ((priv.getD user #[]).push n)
+  let relocate (e : Expr) := e.replace fun t => Id.run do
+    let .const n levels := t | return none
+    if env.contains n then return none
+    let some user := privateToUserName? n | return none
+    let #[unique] := priv.getD user #[] | return none
+    return some (.const unique levels)
+  for path in (ROWS : List String) do
+    let (data, _) ← Lean.readModuleData path
+    for old in data.constants do
+      let n := old.name
+      if isPrivateName n || n.isImplementationDetail || n.isInternalOrNum then continue
+      if !(← getEnv).contains n then
+        try
+          let _ ← liftCoreM <| realizeGlobalConstNoOverload (mkIdent n)
+        catch _ => pure ()
+      let some cur := (← getEnv).find? n
+        | IO.println s!"MISSING {n}"
+          continue
+      let check (a b : Expr) := do
+        let lhs := (relocate a).instantiateLevelParams old.levelParams (cur.levelParams.map Level.param)
+        try liftTermElabM (withTransparency .all (isDefEq lhs b))
+        catch err =>
+          IO.println s!"UNRESOLVED {n} {← err.toMessageData.toString}"
+          return false
+      if !(← check old.type cur.type) then IO.println s!"TYPE {n}"
+      if let .defnInfo d := old then
+        if let .defnInfo c := cur then
+          if !(← check d.value c.value) then IO.println s!"BODY {n}"
+        else IO.println s!"KIND {n}"
+      IO.println s!"AX {n} {(← Lean.collectAxioms n).qsort Name.lt}"
+"""
+program = "".join("import " + name + "\n" for name in sorted(rows)) + program
+program = program.replace("ROWS", json.dumps(list(rows.values())))
+reports = {}
+issues = []
+for root in (original, work):
+    env = dict(os.environ, LEAN_PATH=":".join(p.replace(str(original), str(root)) for p in paths))
+    result = subprocess.run([tool, "-j1", "--stdin"], env=env, input=program.replace("RELOCATE", str(root == work).lower()),
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if result.returncode:
+        raise SystemExit(result.stdout)
+    reports[root] = {}
+    for line in result.stdout.splitlines():
+        if line.startswith("AX "):
+            _, name, axioms = line.split(" ", 2)
+            reports[root][name] = axioms
+        elif line.startswith(("MISSING ", "TYPE ", "BODY ", "KIND ", "UNRESOLVED ")):
+            issues.append(f"{root.name} {line}")
+if not reports[original]:
+    raise SystemExit("The original public declaration inventory was empty.")
+for name, old in reports[original].items():
+    new = reports[work].get(name)
+    if new != old:
+        issues.append(f"AXIOMS {name}: {old} -> {new}")
+print(f"Checked {len(reports[original])} public names in {len(rows)} original modules.")
+for item in issues:
+    print(item)
+raise SystemExit(bool(issues))

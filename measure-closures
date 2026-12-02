@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Compare dependency artifacts and local source lines for each AHVRPNT target."""
+import json
+from functools import lru_cache
+from pathlib import Path
+
+from local_sources import LocalSources
+
+work = Path(__file__).resolve().parent
+release = Path("/var/tmp/priority-base-native-4a8238d/07-AHVRPNT-Assembly/source")
+start = json.loads((work / "goal-start-closures.json").read_text())
+starting_sources = json.loads((work / "goal-start-local.json").read_text())
+original, current = LocalSources(release), LocalSources(work)
+
+@lru_cache(maxsize=None)
+def size(artifact):
+    return Path(artifact).stat().st_size
+
+@lru_cache(maxsize=None)
+def lines(source):
+    return len(source.read_bytes().splitlines())
+
+def measure(project, module):
+    owner, objects = project.artifacts(module)
+    sources = project.files(module, owner, objects)
+    return len(objects), sum(size(p) for p in set(objects.values())), len(sources), sum(map(lines, sources))
+
+print("target", "original_modules", "goal_start_modules", "current_modules",
+      "original_olean_bytes", "current_olean_bytes", "original_local_files",
+      "goal_start_local_files", "current_local_files", "original_local_lines", "goal_start_local_lines", "current_local_lines", sep="\t")
+for target in sorted(start):
+    module = "AHVRPNTChecks" + ("" if target == "release" else "." + target)
+    old, old_bytes, old_files, old_lines = measure(original, module)
+    new, new_bytes, new_files, new_lines = measure(current, module)
+    print(target, old, start[target], new, old_bytes, new_bytes,
+          old_files, starting_sources[target]["files"], new_files, old_lines, starting_sources[target]["lines"], new_lines, sep="\t")

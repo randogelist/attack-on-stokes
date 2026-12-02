@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""List actual native compilation events from the local reduction receipts."""
+import re
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+compact = Path("/var/tmp/ahvr-tree-compact-reduction/compact-trial/logs")
+start = 1796242462
+event = re.compile(r"\[\d+/\d+\] Built (\S+) \(([^)]+)\)")
+logs = [("local", p) for p in root.glob("*.log") if p.stat().st_mtime >= start]
+logs += [("compact trial", p) for p in compact.glob("*.log")]
+print("build_area", "receipt", "receipt_status", "compiled_module", "elapsed", sep="\t")
+for area, path in sorted(logs, key=lambda row: row[1].stat().st_mtime):
+    log = path.read_text(errors="replace")
+    state = "passed" if "Build completed successfully" in log else "partial"
+    if "error: build failed" in log:
+        state = "failed"
+    for module, elapsed in event.findall(log):
+        print(area, path.name, state, module, elapsed, sep="\t")

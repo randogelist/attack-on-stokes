@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Compare endpoint types and axiom dependencies with the retained native release."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+work = Path(__file__).resolve().parent
+lane = Path("/var/tmp/priority-base-native-4a8238d/07-AHVRPNT-Assembly")
+original = lane / "source"
+packet = Path("LeanCutout/CompilePackets/AHVRPNT")
+tool = Path("/opt/lean/toolchains/lean-4.33.0-linux/bin/lean")
+register = json.loads((original / packet / "endpoints.json").read_text())
+rows = [(r["declaration"], r["owner_module"]) for r in register["endpoints"]]
+rows.append(("PriorityBase.AHVRPNT.principal_reconstruction", "AHVRPNTChecks.PriorityBase"))
+lib = original / packet / ".lake/build/lib/lean"
+# Use precisely the native foundation and package order from the last successful baseline build.
+last_trace = next(s for s in reversed((lane / "full-package.log").read_text().splitlines())
+                  if "LEAN_PATH=" in s)
+paths = re.search(r"LEAN_PATH=(\S+)", last_trace).group(1).split(":")
+program = """
+import AHVRPNTChecks
+import AHVRPNTChecks.PriorityBase
+import Lean
+open Lean Elab Command Meta
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  for (decl, path) in (ROWS : List (String × String)) do
+    let name := decl.toName
+    let some current := env.find? name | throwError m!"Missing {name}"
+    let (data, _) ← Lean.readModuleData path
+    let some old := data.constants.find? (·.name == name) | throwError m!"Missing baseline {name}"
+    unless (← liftTermElabM (withTransparency .all (isDefEq old.type current.type))) do
+      throwError m!"Type difference for {name}"
+    let axioms ← Lean.collectAxioms name
+    IO.println s!"CHECKED {name} {axioms}"
+"""
+pairs = [(d, str(lib / (m.replace(".", "/") + ".olean"))) for d, m in rows]
+program = program.replace("ROWS", "[" + ",".join("(" + json.dumps(d) + "," + json.dumps(p)
+                                                 + ")" for d, p in pairs) + "]")
+reports = {}
+for root in (original, work):
+    env = dict(os.environ, LEAN_PATH=":".join(p.replace(str(original), str(root)) for p in paths))
+    result = subprocess.run([tool, "-j1", "--stdin"], input=program, text=True, env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if result.returncode:
+        raise SystemExit(result.stdout)
+    reports[root] = [s for s in result.stdout.splitlines() if s.startswith("CHECKED ")]
+    if len(reports[root]) != len(rows):
+        raise SystemExit("Incomplete endpoint audit: " + result.stdout)
+if reports[work] != reports[original]:
+    raise SystemExit("Endpoint axiom lists differ.")
+print("\n".join(reports[work]))
+print(f"Verified the original types and axiom lists for {len(rows)} declarations.")

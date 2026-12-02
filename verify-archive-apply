@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Check that the cumulative source patch applies to the untouched local release checkout."""
+import subprocess
+from pathlib import Path
+
+work = Path(__file__).resolve().parent
+checkout = Path("/var/tmp/stokes-priority-base-4a8238d")
+subprocess.run(["git", "-c", f"safe.directory={checkout}", "-C", str(checkout),
+                "apply", "--check", str(work / "combined-reductions.patch")], check=True)
+print("Combined source patch applies to the original checkout.")
