@@ -468,6 +468,54 @@ theorem finiteFront_velocity_norm_le_fourierMass {ν T : ℝ} {a : Field}
       Finset.sum_le_sum (fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hc i) 2)
     _ ≤ _ := by simp; nlinarith [sq_nonneg M]
 
+/-- Young's inequality bounds the physical enstrophy rate using a pointwise
+velocity bound and absorbs one copy of the viscous Laplacian term. -/
+theorem physicalEnstrophyRate_le_of_velocity_bound {ν M : ℝ} (hν : 0 < ν)
+    (v : Field) (hv : ContDiff ℝ ∞ v) (hvel : ∀ x, ‖v x‖ ≤ M) :
+    physicalEnstrophyRate ν v ≤ (3 * M ^ 2 / ν) * physicalDissipation v := by
+  let C := 3 * M ^ 2 / ν
+  have pointwise (x : Vec) : 2 * inner ℝ (convection v x) (laplacian v x) ≤
+      ν * ‖laplacian v x‖ ^ 2 + C * gradientSquareDensity v x := by
+    let L := ‖laplacian v x‖
+    let F := ‖fderiv ℝ v x‖
+    have hc : ‖convection v x‖ ≤ F * M :=
+      ((fderiv ℝ v x).le_opNorm (v x)).trans
+        (mul_le_mul_of_nonneg_left (hvel x) (norm_nonneg _))
+    have hi := real_inner_le_norm (convection v x) (laplacian v x)
+    have hfirst : 2 * inner ℝ (convection v x) (laplacian v x) ≤ 2 * (F * M * L) :=
+      mul_le_mul_of_nonneg_left (hi.trans (mul_le_mul_of_nonneg_right hc (norm_nonneg _))) (by norm_num)
+    have hyoung : 2 * (F * M * L) ≤ ν * L ^ 2 + (F * M) ^ 2 / ν := by
+      apply (le_of_mul_le_mul_right ?_ hν)
+      nlinarith [sq_nonneg (ν * L - F * M), show (F * M) ^ 2 / ν * ν = (F * M) ^ 2 by
+        field_simp]
+    have hF : F ^ 2 ≤ 3 * gradientSquareDensity v x :=
+      fderiv_norm_sq_le_three_gradientSquareDensity v x
+    have hlast : (F * M) ^ 2 / ν ≤ C * gradientSquareDensity v x := by
+      dsimp [C]
+      rw [mul_pow, div_mul_eq_mul_div]
+      apply div_le_div_of_nonneg_right _ hν.le
+      calc
+        _ ≤ (3 * gradientSquareDensity v x) * M ^ 2 :=
+          mul_le_mul_of_nonneg_right hF (sq_nonneg M)
+        _ = _ := by ring
+    exact hfirst.trans (hyoung.trans (add_le_add (le_refl _) hlast))
+  have hlap := (laplacian_contDiff v hv).continuous
+  have hinner : IntegrableOn (fun x => inner ℝ (convection v x) (laplacian v x)) unitCube volume :=
+    ((convection_continuous hv).inner hlap).continuousOn.integrableOn_compact isCompact_unitCube
+  have hL : IntegrableOn (fun x => ‖laplacian v x‖ ^ 2) unitCube volume :=
+    (hlap.norm.pow 2).continuousOn.integrableOn_compact isCompact_unitCube
+  have hD := gradientSquareDensity_integrableOn hv
+  have h := integral_mono (hinner.const_mul 2)
+    ((hL.const_mul ν).add (hD.const_mul C)) pointwise
+  change (∫ x in unitCube, 2 * inner ℝ (convection v x) (laplacian v x)) ≤
+    ∫ x in unitCube, ν * ‖laplacian v x‖ ^ 2 + C * gradientSquareDensity v x at h
+  rw [integral_add (hL.const_mul ν) (hD.const_mul C)] at h
+  simp only [integral_const_mul] at h
+  change 2 * physicalFieldInner (convection v) (laplacian v) ≤
+    ν * physicalLaplacianSquare v + C * physicalDissipation v at h
+  unfold physicalEnstrophyRate
+  nlinarith [mul_nonneg hν.le (physicalLaplacianSquare_nonneg v)]
+
 end Measureman
 
 #print axioms Measureman.finiteFront_projected_hasDerivAt
@@ -480,3 +528,4 @@ end Measureman
 #print axioms Measureman.finiteFront_real_inverseNorm_energy
 #print axioms Measureman.finiteFront_squaredMass_budget
 #print axioms Measureman.finiteFront_velocity_norm_le_fourierMass
+#print axioms Measureman.physicalEnstrophyRate_le_of_velocity_bound
