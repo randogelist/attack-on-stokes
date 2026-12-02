@@ -62,7 +62,7 @@ The theorem localized_velocity_difference_of_A selects global localized solution
 
     ⟨vₙ(t) − u(t), φ⟩ = ∫₀ᵗ [Mν(vₙ(r), φ) − Mν(u(r), φ)] dr.
 
-The radius threshold is uniform in t because it comes entirely from equality of the initial velocities on the support of φ. Proving that the integral tends to zero at a positive time still requires control of the actual transport and diffusion terms. The restart theorem below also takes general scalar component tests, so deriving its hypotheses from solenoidal testing requires an additional argument.
+The radius threshold is uniform in t because it comes entirely from equality of the initial velocities on the support of φ. Proving that the integral tends to zero at a positive time still requires control of the actual transport and diffusion terms. The directional-gradient restart criterion below uses general scalar component tests. The vorticity argument at the end of this note gives a restart criterion using three compact solenoidal tests.
 
 ## Three-dimensional restart from one comparison slice
 
@@ -71,3 +71,15 @@ Let t be strictly before a finite periodic maximal time T at viscosity ν > 0. S
 Put R = max(9M, 0). The native Galerkin construction restarts the periodic slice for h = 1 / [16 (galerkinEnstrophyConstant / ν³ + 1) (R+1)²]. Gluing inside the common smooth interval forces h ≤ T−t. Thus finding one identified comparison slice with h > T−t suffices to contradict a proposed endpoint. A bounded M along times tending to T also suffices. The approximation index can depend on the chosen time. The predicates and proofs are in H0108DimensionalBridge.lean.
 
 The missing physical implication is to obtain a slice beating this inequality from global solvability for all unforced whole-space Schwartz data, and to establish the required velocity identification for the actual localized solutions. The time bound is quantitative even when M grows toward T. An ordinary time-integral bound on enstrophy permits growth proportional to (T−t)^(−1/2), which has finite integral and the same scaling as the threshold. This explains why the energy identity by itself cannot finish this comparison.
+
+## Restart using three vorticity tests
+
+For a smooth periodic solenoidal slice u, integrate by parts on the fundamental cube to obtain D(u) = ∫cube ∑ᵢ<ⱼ (∂ᵢuⱼ − ∂ⱼuᵢ)². Here D is the native physical dissipation. Write χ for the fixed bump equal to one on the cube, with support inside the closed radius-three ball. Write Eχ(v) for the integral over the whole space of χ times the same sum of squares. For each of the three coordinate pairs put f = χ(∂ᵢuⱼ − ∂ⱼuᵢ) and φᵢⱼ = ∂ⱼf eᵢ − ∂ᵢf eⱼ. The test is compactly supported and divergence-free. Pairing any smooth velocity v with φᵢⱼ gives ∫ f(∂ᵢvⱼ − ∂ⱼvᵢ).
+
+Expanding the nonnegative cutoff-weighted squared difference of the two vorticities gives
+
+    D(u) ≤ Eχ(v) + 2 ∑ᵢ<ⱼ ⟨u − v, φᵢⱼ⟩.
+
+For each observation time s, form the three tests from u(s) and hold them fixed while integrating the periodic and Euclidean momentum equations from zero to s. The sum of the three resulting integrals of the periodic rate minus the Euclidean rate is vorticityTestDeficit. Initial velocity agreement on the radius-three ball eliminates all three initial terms, simultaneously at every observation time. For each member n ≥ 2 of the localized family, the right side is the measured quantity B(s) = Eχ(vₙ(s)) + 2 vorticityTestDeficit(s). Expanding the square shows B(s) equals Eχ(u(s)) plus the cutoff-weighted squared difference of the two vorticities. A proposed finite endpoint T must satisfy localGalerkinTime ν (max B(s) 0) ≤ T − s.
+
+Under dimensional whole-space regularity at this viscosity, take the fixed member n = 2. Its Schwartz datum agrees with the periodic datum on the radius-three ball and is supported in the radius-nine ball. Its global Euclidean velocity has continuous cutoff enstrophy at T. By the periodic restart bound D(u(s)) exceeds every fixed threshold as s approaches T. Consequently, for every L the signed deficit exceeds L at every sufficiently late s < T. VorticityComparison.lean and finite_front_forces_fixed_localized_deficit in H0108DimensionalBridge.lean verify this implication. To exclude the endpoint along this route one still needs a bound on the deficit, for example along a sequence approaching T. The tests depend on u(s), and the proof gives no uniform bound on their derivatives.

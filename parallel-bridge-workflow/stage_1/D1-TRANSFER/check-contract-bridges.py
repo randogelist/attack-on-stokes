@@ -8,7 +8,7 @@ import tempfile
 
 project, lean = map(Path, sys.argv[1:])
 sources = Path(__file__).resolve().parent
-modules = ("WeakMomentum", "LocalizedDatum", "NonlinearComparison", "FourierMomentBounds", "PlanarEnstrophy", "EuclideanContract3D", "PeriodicContract3D", "H0108DimensionalBridge")
+modules = ("WeakMomentum", "LocalizedDatum", "VorticityComparison", "NonlinearComparison", "FourierMomentBounds", "PlanarEnstrophy", "EuclideanContract3D", "PeriodicContract3D", "H0108DimensionalBridge")
 library = project / ".lake/build/lib/lean"
 imports = [library, *sorted((project / ".lake/packages").glob("*/.lake/build/lib/lean"))]
 subprocess.run([lean, "--version"], check=True)

@@ -1,3 +1,4 @@
+import VorticityComparison
 import WeakMomentum
 import NonlinearComparison
 import EuclideanContract3D
@@ -427,6 +428,25 @@ theorem periodic_front_momentum_increment {ν T : ℝ} {a : Field} {u : Velocity
   intro r hr
   exact periodic_front_weak_momentum front (act ⟨hr.1.le,hr.2.le⟩) φ hφ kφ dφ
 
+private theorem velocity_difference_on_initial_support {ν T : ℝ} {a : Euclidean.Datum 3}
+    {b : Field} {u v : Velocity} {p q : Pressure} (front : InitialClassicalFront ν T b u p)
+    (e : Euclidean.Evolution ν a v q ⊤) (φ : Field) (hφ : ContDiff ℝ ∞ φ) (kφ : HasCompactSupport φ)
+    (dφ : ∀ x, Euclidean.divergence φ x = 0) (hn : Set.EqOn (v 0) b (tsupport φ)) :
+    ∀ t ∈ Set.Ico (0:ℝ) T, WeakMomentum.velocityPair (v t) φ - WeakMomentum.velocityPair (u t) φ =
+      ∫ r in 0..t, WeakMomentum.momentumRate ν (v r) φ - WeakMomentum.momentumRate ν (u r) φ := by
+  have hi : WeakMomentum.velocityPair (v 0) φ = WeakMomentum.velocityPair (u 0) φ := by
+    rw [front.initial]
+    exact WeakMomentum.velocityPair_congr hn
+  intro t ht
+  rcases ht.1.eq_or_lt with he | hp
+  · subst t
+    simp [hi]
+  · obtain ⟨hv,ev⟩ := WeakMomentum.euclidean_momentum_increment e le_rfl hp
+      ENNReal.ofReal_lt_top φ hφ kφ dφ
+    obtain ⟨hu,eu⟩ := periodic_front_momentum_increment front le_rfl hp ht.2 φ hφ kφ dφ
+    rw [intervalIntegral.integral_sub hv hu, ← ev, ← eu, hi]
+    ring
+
 /-- For each compact solenoidal test, a single radius threshold works
 throughout the smooth periodic lifetime. The tested difference at time t
 is exactly the integrated difference of the two physical momentum rates. -/
@@ -447,20 +467,112 @@ theorem localized_velocity_difference_of_A {ν T : ℝ} (hA : AllDimensions.NSE_
   refine ⟨a,v,q,hs,ks,?_⟩
   intro φ hφ kφ dφ
   filter_upwards [eq (tsupport φ) kφ] with n hn
-  have hi : WeakMomentum.velocityPair (v n 0) φ = WeakMomentum.velocityPair (u 0) φ := by
-    rw [front.initial]
-    exact WeakMomentum.velocityPair_congr hn
-  intro t ht
-  rcases ht.1.eq_or_lt with he | hp
-  · subst t
-    simp [hi]
-  · obtain ⟨hv,ev⟩ := WeakMomentum.euclidean_momentum_increment (hs n) le_rfl hp
-      ENNReal.ofReal_lt_top φ hφ kφ dφ
-    obtain ⟨hu,eu⟩ := periodic_front_momentum_increment front le_rfl hp ht.2 φ hφ kφ dφ
-    rw [intervalIntegral.integral_sub hv hu, ← ev, ← eu, hi]
-    ring
+  exact velocity_difference_on_initial_support front (hs n) φ hφ kφ dφ hn
+
 
 #print axioms periodic_front_momentum_increment
 #print axioms localized_velocity_difference_of_A
+
+/-- The signed loss in the three vorticity tests of the localized velocity.
+Each test is formed from the terminal periodic slice and held fixed during
+the integration. -/
+noncomputable def vorticityTestDeficit (ν : ℝ) (u v : Velocity) (s : ℝ) : ℝ :=
+  -(∑ k : Fin 3, ∫ r in 0..s,
+    WeakMomentum.momentumRate ν (v r) (Vorticity.restartTest (u s) k) -
+      WeakMomentum.momentumRate ν (u r) (Vorticity.restartTest (u s) k))
+
+noncomputable def vorticityComparisonBudget (ν : ℝ) (u v : Velocity) (s : ℝ) : ℝ :=
+  Vorticity.cutoffEnstrophy (v s) + 2 * vorticityTestDeficit ν u v s
+
+/-- If whole-space regularity holds, a finite periodic endpoint forces a
+quantitative lower bound on the enstrophy and three integrated test errors
+of the actual localized solutions. No velocity convergence premise is needed. -/
+theorem finite_front_localized_vorticity_budget_of_A {ν : ℝ} (hν : 0 < ν)
+    (hA : AllDimensions.NSE_A 3 ν) {b : Field} {u : Velocity} {p : Pressure} {τ : ℝ≥0∞}
+    (front : MaximalClassicalFront ν b u p τ) (hτ : τ < ⊤) :
+    ∃ (a : ℕ → Euclidean.Datum 3) (v : ℕ → Euclidean.Velocity 3) (q : ℕ → Euclidean.Pressure 3),
+      (∀ n, Euclidean.Evolution ν (a n) (v n) (q n) ⊤) ∧
+      (∀ n, tsupport (a n).value ⊆ Metric.closedBall 0 (3*((n:ℝ)+1))) ∧
+      (∀ n, Set.EqOn (v n 0) b (Metric.closedBall 0 ((n:ℝ)+1))) ∧
+      ∀ n : ℕ, 2 ≤ n → ∀ s ∈ Set.Ico (0:ℝ) τ.toReal,
+        physicalDissipation (u s) ≤ vorticityComparisonBudget ν u (v n) s ∧
+        localGalerkinTime ν (max (vorticityComparisonBudget ν u (v n) s) 0) ≤ τ.toReal - s := by
+  have hT := ENNReal.toReal_pos front.lifetime_pos.ne' hτ.ne
+  have win := maximal_classical_front_restrict_le ν τ.toReal b u p τ front hT
+    (by rw [ENNReal.ofReal_toReal hτ.ne])
+  have hb := initial_front_smooth_slices ν τ.toReal b u p win 0 ⟨le_rfl,hT⟩
+  rw [win.initial] at hb
+  obtain ⟨a,v,q,sol,supp,init,_,_⟩ := localized_wholeSpace_heat_comparison_of_A hA b hb
+  refine ⟨a,v,q,sol,supp,init,?_⟩
+  intro n hnSize s hs
+  have hu := initial_front_smooth_slices ν τ.toReal b u p win s hs
+  let φ (k : Fin 3) := Vorticity.restartTest (u s) k
+  let err (n : ℕ) (k : Fin 3) :=
+    ∫ r in 0..s, WeakMomentum.momentumRate ν (v n r) (φ k) - WeakMomentum.momentumRate ν (u r) (φ k)
+  have hn (k : Fin 3) :
+      WeakMomentum.velocityPair (v n s) (φ k) - WeakMomentum.velocityPair (u s) (φ k) = err n k := by
+    obtain ⟨sm,ks,ds⟩ := Vorticity.restartTest_admissible hu.smooth k
+    apply velocity_difference_on_initial_support win (sol n) (φ k) sm ks ds _ s hs
+    exact (init n).mono ((Vorticity.restartTest_support _ _).trans
+      (Metric.closedBall_subset_closedBall (by have := (Nat.cast_le (α := ℝ)).mpr hnSize; push_cast at this; linarith)))
+  have hv : ContDiff ℝ ∞ (v n s) := contDiffOn_univ.mp
+    ((sol n).velocity_smooth.comp (contDiff_const.prodMk contDiff_id).contDiffOn
+      (fun _ _ => ⟨hs.1, ENNReal.ofReal_lt_top⟩))
+  have small := Vorticity.dissipation_le_comparison_and_test_errors hu hv
+  have neg (k : Fin 3) :
+      WeakMomentum.velocityPair (u s) (φ k) - WeakMomentum.velocityPair (v n s) (φ k) = -err n k := by
+    rw [← hn k]
+    ring
+  change physicalDissipation (u s) ≤ Vorticity.cutoffEnstrophy (v n s) + 2 * ∑ k : Fin 3,
+      (WeakMomentum.velocityPair (u s) (φ k) - WeakMomentum.velocityPair (v n s) (φ k)) at small
+  simp only [neg, Finset.sum_neg_distrib, mul_neg, ← sub_eq_add_neg] at small
+  have hbudget : physicalDissipation (u s) ≤ vorticityComparisonBudget ν u (v n) s := by
+    simpa only [vorticityComparisonBudget, vorticityTestDeficit, mul_neg, ← sub_eq_add_neg] using small
+  refine ⟨hbudget, ?_⟩
+  let R := max (vorticityComparisonBudget ν u (v n) s) 0
+  by_contra! hshort
+  have large := periodic_terminal_dissipation_exceeds hν (le_max_right _ 0) front hτ s hs.1 hs.2
+    (show τ.toReal < s + localGalerkinTime ν R by linarith only [hshort])
+  exact large.not_ge (hbudget.trans (le_max_left _ _))
+
+#print axioms finite_front_localized_vorticity_budget_of_A
+
+/-- A hypothetical finite endpoint forces the integrated vorticity test
+deficit to diverge even for one fixed global comparison with datum
+supported in the radius-nine ball. -/
+theorem finite_front_forces_fixed_localized_deficit {ν : ℝ} (hν : 0 < ν)
+    (hA : AllDimensions.NSE_A 3 ν) {b : Field} {u : Velocity} {p : Pressure} {τ : ℝ≥0∞}
+    (front : MaximalClassicalFront ν b u p τ) (hτ : τ < ⊤) :
+    ∃ (a : Euclidean.Datum 3) (v : Euclidean.Velocity 3) (q : Euclidean.Pressure 3),
+      Euclidean.Evolution ν a v q ⊤ ∧ tsupport a.value ⊆ Metric.closedBall 0 9 ∧
+      Set.EqOn a.value b (Metric.closedBall 0 3) ∧
+      ∀ L : ℝ, ∃ δ > 0, ∀ s ∈ Set.Ico (0:ℝ) τ.toReal, τ.toReal - δ < s →
+        L < vorticityTestDeficit ν u v s := by
+  obtain ⟨a,v,q,sol,supp,init,bound⟩ := finite_front_localized_vorticity_budget_of_A hν hA front hτ
+  refine ⟨a 2, v 2, q 2, sol 2, by convert supp 2 using 1; norm_num, ?_, ?_⟩
+  · have hi := init 2
+    rw [(sol 2).initial] at hi
+    convert hi using 1
+    norm_num
+  let T := τ.toReal
+  have hT : 0 < T := ENNReal.toReal_pos front.lifetime_pos.ne' hτ.ne
+  have hc := (Vorticity.euclidean_cutoffEnstrophy_continuousOn (sol 2)).mono
+    (show Set.Icc (T/2) T ⊆ Set.Ioi 0 from fun _ hs => (half_pos hT).trans_le hs.1)
+  obtain ⟨C,hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hc
+  intro L
+  let R := max (C + 2*L) 0
+  have hr : 0 ≤ R := le_max_right _ _
+  let h := localGalerkinTime ν R
+  refine ⟨min (T/2) h, lt_min (half_pos hT) (localGalerkinTime_pos hν hr), ?_⟩
+  intro s hs hnear
+  have hlow : T/2 ≤ s := by linarith only [hnear, min_le_left (T/2) h]
+  have hcross : T < s + localGalerkinTime ν R := by linarith only [hnear, min_le_right (T/2) h]
+  have large := periodic_terminal_dissipation_exceeds hν hr front hτ s hs.1 hs.2 hcross
+  have H := (bound 2 le_rfl s hs).1
+  change physicalDissipation (u s) ≤ Vorticity.cutoffEnstrophy (v 2 s) + 2 * vorticityTestDeficit ν u (v 2) s at H
+  have he := (le_abs_self _).trans (hC s ⟨hlow, hs.2.le⟩)
+  linarith only [H, he, large, (le_max_left (C+2*L) 0 : C+2*L ≤ R)]
+
+#print axioms finite_front_forces_fixed_localized_deficit
 
 end D1Transfer
