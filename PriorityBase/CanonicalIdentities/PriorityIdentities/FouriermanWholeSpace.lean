@@ -992,3 +992,53 @@ theorem wholeSpaceThree_classical_hessian_L2_le_laplacian
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_classical_hessian_L2_le_laplacian
+
+namespace Mejor.Fourierman
+open MeasureTheory MethbokeAddon.QuasiFeffermanA
+open scoped ENNReal NNReal BigOperators
+
+/-- The classical whole-space convection estimate with only the L² first
+derivative and Laplacian seminorms on the right. -/
+theorem wholeSpaceThree_convection_L1_le_derivative_laplacian :
+    ∃ K₁ K₂ : ℝ≥0, ∀ (v : Space → Space), ContDiff ℝ 1 v →
+      ContDiff ℝ 1 (fderiv ℝ v) → MemLp v 2 volume →
+      (∀ i : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector i)) 2 volume) →
+      (∀ i j : Fin 3, MemLp (fun x =>
+        fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)) 2 volume) →
+      let D := fderiv ℝ v
+      let lap := fun x => ∑ i : Fin 3, fderiv ℝ D x (coordinateVector i) (coordinateVector i)
+      let A := eLpNorm D 2 volume
+      let B := eLpNorm lap 2 volume
+      eLpNorm (fun x => inner ℝ (D x (v x)) (lap x)) 1 volume ≤
+        (A ^ (1 / 2 : ℝ) * ((K₂ : ℝ≥0∞) * B) ^ (1 / 2 : ℝ)) *
+          ((K₁ : ℝ≥0∞) * A) * B := by
+  obtain ⟨K₁, hK₁⟩ := wholeSpaceThree_L6_of_finite_energy (F := Space)
+  obtain ⟨K₂, hK₂⟩ := wholeSpaceThree_derivative_L3
+  refine ⟨K₁, K₂, ?_⟩
+  intro v hv hD hv₂ h₁ h₂ D lap A B
+  obtain ⟨u, _, huD⟩ := wholeSpaceThree_exists_nativeH1 v hv hv₂ h₁
+  have henergy := wholeSpaceThree_fderiv_L2_sq_le_enstrophy
+    (EuclideanSpace.basisFun (Fin 3) ℝ) v u hv
+    (fun j => by simpa only [EuclideanSpace.basisFun_apply, coordinateVector] using huD j)
+  have hA : A ≠ ∞ := by
+    intro ht
+    change eLpNorm (fderiv ℝ v) 2 volume = ∞ at ht
+    rw [ht, ENNReal.top_pow (by decide : (2 : ℕ) ≠ 0)] at henergy
+    exact ENNReal.ofReal_ne_top (top_unique henergy)
+  have hlap : Continuous lap := by
+    have hc : Continuous (fderiv ℝ D) := hD.continuous_fderiv (by norm_num)
+    exact continuous_finsetSum _ fun i _ =>
+      (hc.clm_apply continuous_const).clm_apply continuous_const
+  have hH := wholeSpaceThree_classical_hessian_L2_le_laplacian v hv hD hv₂ h₁ h₂
+  have hv6 := hK₁ v hv hv₂.eLpNorm_ne_top
+  have hD3 := hK₂ v hD hA
+  refine (wholeSpaceThree_convection_pairing_L1 v D lap hv.continuous hD.continuous hlap).trans ?_
+  apply mul_le_mul_of_nonneg_right _ bot_le
+  apply mul_le_mul' _ hv6
+  refine hD3.trans ?_
+  exact mul_le_mul_of_nonneg_left
+    (ENNReal.rpow_le_rpow (mul_le_mul_of_nonneg_left hH bot_le) (by norm_num)) bot_le
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_convection_L1_le_derivative_laplacian
