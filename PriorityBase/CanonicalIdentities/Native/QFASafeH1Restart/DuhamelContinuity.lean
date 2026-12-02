@@ -300,4 +300,31 @@ theorem exists_unique_mild_restart_in_ball {ν : ℝ} (hν : 0 < ν) (v : Physic
   have he : F z = z := Subtype.ext hy.2.symm
   exact congrArg Subtype.val (hcon.fixedPoint_unique' he hfix)
 
+/-- The selected pre-cutoff Leray–Hopf trace is the initial graph datum
+of a local physical mild future. Time in the integral is elapsed since the
+selected restart. Agreement with the weak path at later times requires comparison. -/
+theorem SafeH1Restart.exists_local_mild_future
+    {S ν : ℝ} {a : SpatialL2} {u : Velocity} {G : WeakGradient}
+    (r : SafeH1Restart S ν a u G) (hν : 0 < ν) :
+    ∃ (T : Set.Ioi (0 : ℝ)) (x : PhysicalRestartPath T.val),
+      x.val.1 ⟨0, le_rfl, T.property.le⟩ = r.datum ∧
+      ∀ t : Set.Icc (0 : ℝ) T.val, x.val.1 t =
+        wholeSpaceHeatH1Sigma hν.le t.property.1 r.datum -
+          ∫ s in (0 : ℝ)..t.val, projectedWholeSpaceHeatKernel hν s
+            (restartConvection x x (t.val - s)) := by
+  obtain ⟨T, R, hT, _, x, hx, _⟩ := exists_unique_mild_restart_in_ball hν r.datum
+  have he (t : Set.Icc (0 : ℝ) T) :
+      x.val.1 t = (freeHeatRestartPath hν T r.datum).val.1 t - restartDuhamel hν x t.val :=
+    congrArg (fun y : PhysicalRestartPath T => y.val.1 t) hx.2
+  refine ⟨⟨T, hT⟩, x, ?_, ?_⟩
+  · have h := he ⟨0, le_rfl, hT.le⟩
+    rw [freeHeatRestartPath_initial] at h
+    simpa only [restartDuhamel, intervalIntegral.integral_same, sub_zero] using h
+  · intro t
+    have hu : (freeHeatRestartPath hν T r.datum).val.1 t =
+        wholeSpaceHeatH1Sigma hν.le t.property.1 r.datum := by
+      change wholeSpaceHeatH1Sigma hν.le (le_max_right t.val 0) r.datum = _
+      simp only [max_eq_left t.property.1]
+    simpa only [hu, restartDuhamel] using he t
+
 end MethbokeAddon.QuasiFeffermanA

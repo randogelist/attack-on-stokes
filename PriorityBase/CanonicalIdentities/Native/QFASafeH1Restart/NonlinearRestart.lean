@@ -259,6 +259,44 @@ theorem norm_restartConvection_le {T : ℝ} (x y : PhysicalRestartPath T)
   exact mul_le_mul_of_nonneg_left (norm_weightedRestartConvection_le x y ⟨s, hs⟩)
     (Real.rpow_nonneg hs.1.le _)
 
+/-- The physical convection is square integrable in time with values in
+spatial L². Its squared forcing integral tends to zero with the horizon. -/
+theorem restartConvection_time_L2 {T t : ℝ} (ht : 0 ≤ t) (htT : t ≤ T)
+    (x y : PhysicalRestartPath T) :
+    let M := 3 * ‖physicalH1SigmaL6‖ * ‖x‖ * ‖y‖
+    MemLp (restartConvection x y) 2 (volume.restrict (Set.Ioc 0 t)) ∧
+      (∫ s in (0 : ℝ)..t, ‖restartConvection x y s‖ ^ 2) ≤ 2 * M^2 * Real.sqrt t := by
+  let M := 3 * ‖physicalH1SigmaL6‖ * ‖x‖ * ‖y‖
+  let f := restartConvection x y
+  let b := fun s : ℝ => M^2 * s^(-(1/2) : ℝ)
+  have hs : Set.Ioc 0 t ⊆ Set.Ioc 0 T := fun s h => ⟨h.1, h.2.trans htT⟩
+  have hm : AEStronglyMeasurable f (volume.restrict (Set.Ioc 0 t)) :=
+    ((continuousOn_restartConvection x y).mono hs).aestronglyMeasurable_of_isSeparable
+      measurableSet_Ioc (.of_separableSpace _)
+  have hp : IntervalIntegrable (fun s : ℝ => s^(-(1/2) : ℝ)) volume 0 t :=
+    intervalIntegral.intervalIntegrable_rpow' (by norm_num)
+  have hb : IntervalIntegrable b volume 0 t := hp.const_mul _
+  have bound : ∀ᵐ s ∂volume.restrict (Set.Ioc 0 t), ‖f s‖^2 ≤ b s := by
+    apply (ae_restrict_iff' measurableSet_Ioc).mpr
+    filter_upwards with s h
+    apply (pow_le_pow_left₀ (norm_nonneg _) (norm_restartConvection_le x y (hs h)) 2).trans_eq
+    rw [mul_pow, ← Real.rpow_mul_natCast h.1.le]
+    norm_num [b, M]
+  have hi : Integrable (fun s => ‖f s‖^2) (volume.restrict (Set.Ioc 0 t)) := by
+    apply hb.1.mono' (hm.norm.pow 2)
+    simpa only [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)] using bound
+  refine ⟨(memLp_two_iff_integrable_sq_norm hm).mpr hi, ?_⟩
+  change (∫ s in (0 : ℝ)..t, ‖f s‖^2) ≤ 2 * M^2 * Real.sqrt t
+  calc
+    _ ≤ ∫ s in (0 : ℝ)..t, b s := by
+      simpa only [intervalIntegral.integral_of_le ht] using integral_mono_ae hi hb.1 bound
+    _ = _ := by
+      dsimp only [b]
+      rw [intervalIntegral.integral_const_mul, integral_rpow (Or.inl (by norm_num)),
+        show -(1/2 : ℝ) + 1 = 1/2 by norm_num, ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow,
+        Real.sqrt_zero, sub_zero]
+      ring
+
 /-- The nonlinear Duhamel term of a physical restart path at elapsed time t. -/
 noncomputable def restartDuhamel {ν T : ℝ} (hν : 0 < ν) (x : PhysicalRestartPath T) (t : ℝ) :
     PhysicalH1Sigma :=

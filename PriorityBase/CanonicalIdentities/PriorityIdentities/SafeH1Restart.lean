@@ -19,7 +19,9 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.exists_restartDuhamel_half_bound
 #print axioms MethbokeAddon.QuasiFeffermanA.freeHeatRestartPath_initial
 #print axioms MethbokeAddon.QuasiFeffermanA.norm_freeHeatRestartPath_le
+#print axioms MethbokeAddon.QuasiFeffermanA.restartConvection_time_L2
 #print axioms MethbokeAddon.QuasiFeffermanA.continuousWithinAt_restartDuhamel_zero
 #print axioms MethbokeAddon.QuasiFeffermanA.continuousOn_restartDuhamel
 #print axioms MethbokeAddon.QuasiFeffermanA.continuousOn_restartDuhamelGradient
 #print axioms MethbokeAddon.QuasiFeffermanA.exists_unique_mild_restart_in_ball
+#print axioms MethbokeAddon.QuasiFeffermanA.SafeH1Restart.exists_local_mild_future
