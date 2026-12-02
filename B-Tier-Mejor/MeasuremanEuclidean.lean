@@ -2103,10 +2103,14 @@ theorem exists_euclidean_mild_solution {V E : Type*}
       U ⟨0, le_rfl, hT.le⟩ = initial ∧ ‖U‖ ≤ 2 * M ∧
       (∀ t : Set.Icc (0 : ℝ) T, U t = free t +
         ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le U s) (Set.IccExtend hT.le U s)) ∧
-      ∀ W : C(Set.Icc (0 : ℝ) T, H), ‖W‖ ≤ 2 * M →
+      (∀ W : C(Set.Icc (0 : ℝ) T, H), ‖W‖ ≤ 2 * M →
         (∀ t : Set.Icc (0 : ℝ) T, W t = free t +
           ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le W s) (Set.IccExtend hT.le W s)) →
-        W = U := by
+        W = U) ∧
+      ∀ r t : Set.Icc (0 : ℝ) T, (r : ℝ) ≤ t →
+        U t = heatL2 (a * ((t : ℝ) - r)) (U r) +
+          ∫ s in (r : ℝ)..(t : ℝ), K ((t : ℝ) - s)
+            (Set.IccExtend hT.le U s) (Set.IccExtend hT.le U s) := by
   dsimp only
   let H := Lp E 2 (volume : Measure V)
   let a := ν * (2 * Real.pi) ^ 2
@@ -2170,14 +2174,24 @@ theorem exists_euclidean_mild_solution {V E : Type*}
     have he := congrArg (fun u : C(Set.Icc (0 : ℝ) T, H) => u t) hU.2
     change U t = free t + D U U t at he
     rwa [(hD U U).1 t] at he
-  refine ⟨T, hT, K, free, U, hc, hfreec, ?_, ?_, ?_, hU.1, hUeq, ?_⟩
-  · intro t ht Y Z
+  have hKrep (t : ℝ) (ht : 0 < t) (Y Z : H) :
+      (K t Y Z : V → E) =ᵐ[volume] fun x => σ •
+        (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (((1 + ‖x‖) ^ m : ℝ) • euclideanFourierDivergence volume frequency
+            (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Y y)
+            (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Z y) x)) := by
     filter_upwards [Lp.coeFn_smul σ (B (a * t) Y Z), (hB (a * t) (mul_pos ha ht) Y Z).1]
       with x hx hBx
     change (σ • B (a * t) Y Z) x = _
     rw [hx, Pi.smul_apply, hBx]
-  · intro t ht
+  have hfreerep (t : ℝ) (ht : 0 ≤ t) :
+      (free t : V → E) =ᵐ[volume] fun x => Real.exp (-(a * t * ‖x‖ ^ 2)) • initial x := by
     simpa [free, max_eq_left (mul_nonneg ha.le ht)] using (hheatrep (a * t)).2
+  have hfreeS (t : ℝ) (ht : 0 ≤ t) : free t = heatL2 (a * t) initial := by
+    apply Lp.ext
+    refine (hfreerep t ht).trans ?_
+    simpa only [max_eq_left (mul_nonneg ha.le ht)] using (heatL2_ae_eq (a * t) initial).symm
+  refine ⟨T, hT, K, free, U, hc, hfreec, hKrep, hfreerep, ?_, hU.1, hUeq, ?_, ?_⟩
   · simpa only [intervalIntegral.integral_same, add_zero, hfree₀] using hUeq ⟨0, le_rfl, hT.le⟩
   · intro W hW hWeq
     apply huniq W
@@ -2187,6 +2201,61 @@ theorem exists_euclidean_mild_solution {V E : Type*}
     change W t = free t + D W W t
     rw [(hD W W).1 t]
     exact hWeq t
+  · intro r t hrt
+    let u := Set.IccExtend hT.le U
+    let S (d : ℝ) : H →L[ℝ] H := heatL2CLM (a * d)
+    have hu : Continuous u := continuous_IccExtend_iff.mpr U.continuous
+    have hu_eq (q : Set.Icc (0 : ℝ) T) : u q = U q :=
+      Set.IccExtend_of_mem hT.le U q.property
+    have hi (q : Set.Icc (0 : ℝ) T) :
+        IntervalIntegrable (fun s => K ((q : ℝ) - s) (u s) (u s)) volume 0 q := by
+      have hm : AEStronglyMeasurable (fun s => K ((q : ℝ) - s) (u s) (u s))
+          (volume.restrict (Set.Ioc 0 q)) := by
+        rw [← restrict_Ioo_eq_restrict_Ioc]
+        have hKq : ContinuousOn (fun s => K ((q : ℝ) - s)) (Set.Ioo 0 q) :=
+          hc.comp (continuous_const.sub continuous_id).continuousOn (fun _ hs => sub_pos.mpr hs.2)
+        have h := (hKq.clm_apply hu.continuousOn).clm_apply hu.continuousOn
+        exact h.aestronglyMeasurable measurableSet_Ioo
+      refine (heatDuhamel_norm_le (M := C * ‖U‖ * ‖U‖) ha q.property.1 (by positivity) hm ?_).1
+      intro s hs
+      have hs' : s ∈ Set.Icc 0 T := ⟨hs.1.le, hs.2.le.trans q.property.2⟩
+      have hub : ‖u s‖ ≤ ‖U‖ := by
+        change ‖Set.IccExtend hT.le U s‖ ≤ ‖U‖
+        rw [Set.IccExtend_of_mem hT.le U hs']
+        exact ContinuousMap.norm_coe_le_norm U ⟨s, hs'⟩
+      exact (hKn _ (sub_pos.mpr hs.2) _ _).trans (by gcongr)
+    have hS : S ((t : ℝ) - r) (S r initial) = S t initial := by
+      change heatL2 (a * ((t : ℝ) - r)) (heatL2 (a * (r : ℝ)) initial) =
+        heatL2 (a * (t : ℝ)) initial
+      rw [← heatL2_add_time (mul_nonneg ha.le (sub_nonneg.mpr hrt))
+        (mul_nonneg ha.le r.property.1)]
+      congr 1
+      ring
+    have hcomp (s : ℝ) (hs : s ∈ Set.Ioo 0 (r : ℝ)) :
+        S ((t : ℝ) - r) (K ((r : ℝ) - s) (u s) (u s)) =
+          K ((t : ℝ) - s) (u s) (u s) := by
+      let F (d : ℝ) := K d (u s) (u s)
+      let Q (x : V) := σ • euclideanLeray (frequency x)
+        (((1 + ‖x‖) ^ m : ℝ) • euclideanFourierDivergence volume frequency
+          (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • u s y)
+          (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • u s y) x)
+      have hF (d : ℝ) (hd : 0 < d) :
+          (F d : V → E) =ᵐ[volume] fun x => Real.exp (-(a * d * ‖x‖ ^ 2)) • Q x := by
+        filter_upwards [hKrep d hd (u s) (u s)] with x hx
+        exact hx.trans (smul_comm σ (Real.exp (-(a * d * ‖x‖ ^ 2))) _)
+      have h := heatL2_comp_of_fourierSymbol ha.le F Q hF
+        (sub_nonneg.mpr hrt) (sub_pos.mpr hs.2)
+      change S ((t : ℝ) - r) (F ((r : ℝ) - s)) = F ((t : ℝ) - s)
+      rw [show (t : ℝ) - s = ((t : ℝ) - r) + ((r : ℝ) - s) by ring]
+      exact h
+    have hEq (q : Set.Icc (0 : ℝ) T) :
+        u q = S q initial + ∫ s in 0..(q : ℝ), K ((q : ℝ) - s) (u s) (u s) := by
+      rw [hu_eq q, hUeq q, hfreeS q q.property.1]
+      rfl
+    have h := mild_restart_identity r.property.1 hrt S K u initial hS hcomp
+      (hi r) (hi t) (hEq r) (hEq t)
+    rw [hu_eq r, hu_eq t] at h
+    exact h
 
 end Measureman
 
