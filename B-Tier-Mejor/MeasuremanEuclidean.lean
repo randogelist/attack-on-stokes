@@ -3375,6 +3375,145 @@ theorem euclidean_fourier_mass_budget {V E : Type*}
     simpa only [hBnorm, hDnorm, ofReal_norm] using henergy t ht
   · exact fun s _ => integral_nonneg fun _ => norm_nonneg _
 
+/-- The weighted frequency energy in the Duhamel inequality is the squared
+norm of the state used by the local existence theorem. -/
+theorem weighted_energy_eq_state_norm {V E : Type*} [MeasurableSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
+    (U : Lp E 2 μ) {w : V → ℝ} (hw : ∀ x, 0 < w x) {f : V → E}
+    (hrep : (fun x => (w x)⁻¹ • U x) =ᵐ[μ] f) :
+    (∫⁻ x, (ENNReal.ofReal (w x) * ‖f x‖ₑ) ^ 2 ∂μ) = ENNReal.ofReal (‖U‖ ^ 2) := by
+  have he : (∫⁻ x, (ENNReal.ofReal (w x) * ‖f x‖ₑ) ^ 2 ∂μ) = ∫⁻ x, ‖U x‖ₑ ^ 2 ∂μ := by
+    apply lintegral_congr_ae
+    filter_upwards [hrep] with x hx
+    change (ENNReal.ofReal (w x) * ‖f x‖ₑ) ^ 2 = ‖U x‖ₑ ^ 2
+    rw [← hx, ← ofReal_norm, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (hw x).le),
+      ← ENNReal.ofReal_mul (hw x).le, ← mul_assoc, mul_inv_cancel₀ (hw x).ne', one_mul, ofReal_norm]
+  rw [he, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm, Lp.enorm_def,
+    eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+  simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
+  rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+  norm_num
+
+/-- The local mild path obeys the small-data bounds with the inverse mass of its initial data. -/
+theorem exists_euclidean_mild_restart_bound {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hr : ∀ x, ‖frequency x‖ = ‖x‖) {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {a T : ℝ} (ha : 0 < a)
+    (hT : 0 ≤ T) (σ : ℂ) {C : ℝ} (hC : 0 ≤ C)
+    (initial : Lp E 2 (volume : Measure V))
+    (U : C(Set.Icc (0 : ℝ) T, Lp E 2 (volume : Measure V)))
+    (K : ℝ → Lp E 2 (volume : Measure V) →L[ℝ] Lp E 2 (volume : Measure V) →L[ℝ]
+      Lp E 2 (volume : Measure V))
+    (hK : ContinuousOn K (Set.Ioi 0))
+    (hKn : ∀ s > 0, ∀ Y Z, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹)
+    (hKrep : ∀ t > 0, ∀ Y Z, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+      Real.exp (-(a * t * ‖x‖ ^ 2)) • (σ • euclideanLeray (frequency x)
+        (((1 + ‖x‖) ^ (m + 1) : ℝ) • euclideanFourierDivergence volume frequency
+          (fun y => (((1 + ‖y‖) ^ (m + 1) : ℝ))⁻¹ • Y y)
+          (fun y => (((1 + ‖y‖) ^ (m + 1) : ℝ))⁻¹ • Z y) x)))
+    (hU : ∀ t : Set.Icc (0 : ℝ) T, U t = heatL2 (a * t) initial +
+      ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT U s) (Set.IccExtend hT U s)) :
+    let w (x : V) := (1 + ‖x‖) ^ (m + 1)
+    let A₀ := ∫⁻ x, ‖(w x)⁻¹ • initial x‖ₑ / ‖x‖ₑ
+    A₀ ≠ ⊤ → ‖σ‖ * A₀.toReal < a →
+    ∃ f : ℝ × V → E, Measurable f ∧
+      (∀ s : ℝ, (fun x => (w x)⁻¹ • Set.IccExtend hT U s x) =ᵐ[volume] fun x => f (s, x)) ∧
+      ∀ t ∈ Set.Icc 0 T,
+        let A := ∫⁻ x, ‖f (t, x)‖ₑ / ‖x‖ₑ
+        A ≠ ⊤ ∧ A.toReal + (a - ‖σ‖ * A₀.toReal) *
+          (∫ s in 0..t, ∫ x, ‖x‖ * ‖f (s, x)‖) ≤ A₀.toReal ∧
+          (∫ s in 0..t, (∫ x, ‖f (s, x)‖) ^ 2) ≤ A₀.toReal ^ 2 / (a - ‖σ‖ * A₀.toReal) ∧
+          ‖Set.IccExtend hT U t‖ ^ 2 ≤ 4 * ‖initial‖ ^ 2 * Real.exp
+            ((4 * (2 * a)⁻¹ * (‖σ‖ * (2 ^ (m + 1) * 2)) ^ 2) *
+              (A₀.toReal ^ 2 / (a - ‖σ‖ * A₀.toReal))) := by
+  intro w A₀ hfin hsmall
+  obtain ⟨f, hf, hrep, hzero, he⟩ := exists_euclidean_mild_energy_pair
+    hfreq hr ha hT σ hC initial U K hK hKn hKrep hU
+  have h₀ : (∫⁻ x, ‖f (0, x)‖ₑ / ‖x‖ₑ) = A₀ := by
+    apply lintegral_congr_ae
+    filter_upwards [hzero] with x hx
+    rw [hx]
+  let u := Set.IccExtend hT U
+  have hu : Continuous u := continuous_IccExtend_iff.mpr U.continuous
+  let b (x : V) := (w x)⁻¹
+  have hmass (s : ℝ) : (fun x => ‖b x • u s x‖) =ᵐ[volume] fun x => ‖f (s, x)‖ :=
+    (hrep s).fun_comp norm
+  have hdiss (s : ℝ) : (fun x => ‖x‖ * ‖b x • u s x‖) =ᵐ[volume] fun x => ‖x‖ * ‖f (s, x)‖ :=
+    Filter.EventuallyEq.mul (Filter.EventuallyEq.rfl) (hmass s)
+  obtain ⟨cb, cd⟩ := continuous_euclidean_fourier_masses (E := E) hm
+  obtain ⟨hb, hc⟩ := euclidean_mass_multipliers hm
+  have hb₀ (x : V) : 0 ≤ b x := by dsimp [b, w]; positivity
+  have hbi (s : ℝ) : Integrable (fun x => ‖f (s, x)‖) volume := by
+    have h := hb.integrable_mul (Lp.memLp (u s)).norm
+    change Integrable (fun x => b x * ‖u s x‖) volume at h
+    apply Integrable.congr _ (hmass s)
+    simpa only [norm_smul, Real.norm_of_nonneg (hb₀ _)] using h
+  have hdi (s : ℝ) : Integrable (fun x => ‖x‖ * ‖f (s, x)‖) volume := by
+    have h := hc.integrable_mul (Lp.memLp (u s)).norm
+    change Integrable (fun x => (‖x‖ * b x) * ‖u s x‖) volume at h
+    apply Integrable.congr _ (hdiss s)
+    simpa only [norm_smul, Real.norm_of_nonneg (hb₀ _), mul_assoc] using h
+  have cb' : Continuous (fun s => ∫ x, ‖f (s, x)‖) :=
+    (cb.comp hu).congr (fun s => integral_congr_ae (hmass s))
+  have cd' : Continuous (fun s => ∫ x, ‖x‖ * ‖f (s, x)‖) :=
+    (cd.comp hu).congr (fun s => integral_congr_ae (hdiss s))
+  have budget := euclidean_fourier_mass_budget hT ha.le σ f hf
+    (h₀.trans_ne hfin) (by simpa only [h₀] using hsmall) cb'.continuousOn cd'.continuousOn hbi hdi (fun t ht => (he t ht).1)
+
+  let B (s : ℝ) := ∫ x, ‖f (s, x)‖
+  let energy (s : ℝ) := ‖u s‖ ^ 2
+  let L : ℝ := 4 * (2 * a)⁻¹ * (‖σ‖ * (2 ^ (m + 1) * 2)) ^ 2
+  have hw (x : V) : 0 < w x := by dsimp [w]; positivity
+  have hEn (s : ℝ) : (∫⁻ x, (ENNReal.ofReal ((1 + ‖x‖) ^ (m+1)) * ‖f (s,x)‖ₑ) ^ 2) =
+      ENNReal.ofReal (energy s) := weighted_energy_eq_state_norm (u s) hw (hrep s)
+  have hrep₀ : (fun x => (w x)⁻¹ • initial x) =ᵐ[volume] fun x => f (0, x) :=
+    hzero.mono fun _ hx => hx.symm
+  have hEn₀ := weighted_energy_eq_state_norm initial hw hrep₀
+  have hBn (s : ℝ) : (∫⁻ x, ‖f (s, x)‖ₑ) = ENNReal.ofReal (B s) := by
+    unfold B
+    rw [ofReal_integral_eq_lintegral_ofReal (hbi s) (Eventually.of_forall fun _ => norm_nonneg _)]
+    simp only [ofReal_norm]
+  have hB₀ (s : ℝ) : 0 ≤ B s := integral_nonneg fun _ => norm_nonneg _
+  have hcont : Continuous (fun s => B s ^ 2 * energy s) := (cb'.pow 2).mul (hu.norm.pow 2)
+  have hineq (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+      energy t ≤ 4 * ‖initial‖ ^ 2 + L * (∫ s in 0..t, B s ^ 2 * energy s) := by
+    have h := (he t ht).2
+    change (∫⁻ x, (ENNReal.ofReal (w x) * ‖f (t, x)‖ₑ) ^ 2) ≤ _ at h
+    dsimp only at h
+    rw [hEn₀, weighted_energy_eq_state_norm (u t) hw (hrep t)] at h
+    simp only [hEn, hBn, ← ENNReal.ofReal_pow (hB₀ _), ← ENNReal.ofReal_mul (sq_nonneg _)] at h
+    have hi : (∫⁻ s in Set.Ioc 0 t, ENNReal.ofReal (B s ^ 2 * energy s)) =
+        ENNReal.ofReal (∫ s in 0..t, B s ^ 2 * energy s) := by
+      rw [intervalIntegral.integral_of_le ht.1]
+      exact (ofReal_integral_eq_lintegral_ofReal ((hcont.intervalIntegrable 0 t).1)
+        (Eventually.of_forall fun s => mul_nonneg (sq_nonneg _) (sq_nonneg _))).symm
+    rw [hi] at h
+    have hI₀ : 0 ≤ ∫ s in 0..t, B s ^ 2 * energy s :=
+      intervalIntegral.integral_nonneg ht.1 fun _ _ => mul_nonneg (sq_nonneg _) (sq_nonneg _)
+    have hcoeff : 0 ≤ (2 * a)⁻¹ := by positivity
+    have hgoal : ENNReal.ofReal (energy t) ≤ ENNReal.ofReal
+        (4 * (‖initial‖ ^ 2 + (2 * a)⁻¹ *
+          ((‖σ‖ * (2 ^ (m + 1) * 2)) ^ 2 * ∫ s in 0..t, B s ^ 2 * energy s))) := by
+      simpa only [ENNReal.ofReal_mul (by positivity : 0 ≤ (4 : ℝ)),
+        ENNReal.ofReal_add (sq_nonneg _) (mul_nonneg hcoeff (mul_nonneg (sq_nonneg _) hI₀)),
+        ENNReal.ofReal_mul hcoeff, ENNReal.ofReal_mul (sq_nonneg _),
+        ENNReal.ofReal_pow (by positivity : 0 ≤ ‖σ‖ * ((2 : ℝ) ^ (m+1) * 2)),
+        ENNReal.ofReal_mul (norm_nonneg σ), ENNReal.ofReal_mul (by positivity : 0 ≤ (2 : ℝ) ^ (m+1)),
+        ENNReal.ofReal_ofNat, ofReal_norm] using h
+    have hrhs : 0 ≤ 4 * (‖initial‖ ^ 2 + (2 * a)⁻¹ *
+        ((‖σ‖ * (2 ^ (m + 1) * 2)) ^ 2 * ∫ s in 0..t, B s ^ 2 * energy s)) := by positivity
+    exact ((ENNReal.ofReal_le_ofReal_iff hrhs).mp hgoal).trans_eq (by unfold L; ring)
+  refine ⟨f, hf, hrep, ?_⟩
+  intro t ht
+  have hb := budget t ht
+  simp only [h₀] at hb
+  refine ⟨hb.1, hb.2.1, hb.2.2, ?_⟩
+  exact weighted_energy_le_exp_budget (T := t) (E := energy) (B := B) (M := 4 * ‖initial‖ ^ 2) ht.1 (by positivity) (show 0 ≤ L by dsimp [L]; positivity)
+    (hu.norm.pow 2).continuousOn cb'.continuousOn
+    (fun s hs => hineq s ⟨hs.1, hs.2.trans ht.2⟩) hb.2.2
+
 /-- The local mild path obeys the small-data bounds with the inverse mass of its initial data. -/
 theorem exists_euclidean_mild_budget_rep {V E : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
@@ -3407,59 +3546,9 @@ theorem exists_euclidean_mild_budget_rep {V E : Type*}
           (∫ s in 0..t, ∫ x, ‖x‖ * ‖f (s, x)‖) ≤ A₀.toReal ∧
           (∫ s in 0..t, (∫ x, ‖f (s, x)‖) ^ 2) ≤ A₀.toReal ^ 2 / (a - ‖σ‖ * A₀.toReal) := by
   intro w A₀ hfin hsmall
-  obtain ⟨f, hf, hrep, hzero, he⟩ := exists_euclidean_mild_energy_rep
-    hfreq hr ha hT σ hC initial U K hK hKn hKrep hU
-  have h₀ : (∫⁻ x, ‖f (0, x)‖ₑ / ‖x‖ₑ) = A₀ := by
-    apply lintegral_congr_ae
-    filter_upwards [hzero] with x hx
-    rw [hx]
-  let u := Set.IccExtend hT U
-  have hu : Continuous u := continuous_IccExtend_iff.mpr U.continuous
-  let b (x : V) := (w x)⁻¹
-  have hmass (s : ℝ) : (fun x => ‖b x • u s x‖) =ᵐ[volume] fun x => ‖f (s, x)‖ :=
-    (hrep s).fun_comp norm
-  have hdiss (s : ℝ) : (fun x => ‖x‖ * ‖b x • u s x‖) =ᵐ[volume] fun x => ‖x‖ * ‖f (s, x)‖ :=
-    Filter.EventuallyEq.mul (Filter.EventuallyEq.rfl) (hmass s)
-  obtain ⟨cb, cd⟩ := continuous_euclidean_fourier_masses (E := E) hm
-  obtain ⟨hb, hc⟩ := euclidean_mass_multipliers hm
-  have hb₀ (x : V) : 0 ≤ b x := by dsimp [b, w]; positivity
-  have hbi (s : ℝ) : Integrable (fun x => ‖f (s, x)‖) volume := by
-    have h := hb.integrable_mul (Lp.memLp (u s)).norm
-    change Integrable (fun x => b x * ‖u s x‖) volume at h
-    apply Integrable.congr _ (hmass s)
-    simpa only [norm_smul, Real.norm_of_nonneg (hb₀ _)] using h
-  have hdi (s : ℝ) : Integrable (fun x => ‖x‖ * ‖f (s, x)‖) volume := by
-    have h := hc.integrable_mul (Lp.memLp (u s)).norm
-    change Integrable (fun x => (‖x‖ * b x) * ‖u s x‖) volume at h
-    apply Integrable.congr _ (hdiss s)
-    simpa only [norm_smul, Real.norm_of_nonneg (hb₀ _), mul_assoc] using h
-  have cb' : Continuous (fun s => ∫ x, ‖f (s, x)‖) :=
-    (cb.comp hu).congr (fun s => integral_congr_ae (hmass s))
-  have cd' : Continuous (fun s => ∫ x, ‖x‖ * ‖f (s, x)‖) :=
-    (cd.comp hu).congr (fun s => integral_congr_ae (hdiss s))
-  have budget := euclidean_fourier_mass_budget hT ha.le σ f hf
-    (h₀.trans_ne hfin) (by simpa only [h₀] using hsmall) cb'.continuousOn cd'.continuousOn hbi hdi he
-  refine ⟨f, hf, hrep, ?_⟩
-  simpa only [h₀] using budget
-
-/-- The weighted frequency energy in the Duhamel inequality is the squared
-norm of the state used by the local existence theorem. -/
-theorem weighted_energy_eq_state_norm {V E : Type*} [MeasurableSpace V]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
-    (U : Lp E 2 μ) {w : V → ℝ} (hw : ∀ x, 0 < w x) {f : V → E}
-    (hrep : (fun x => (w x)⁻¹ • U x) =ᵐ[μ] f) :
-    (∫⁻ x, (ENNReal.ofReal (w x) * ‖f x‖ₑ) ^ 2 ∂μ) = ENNReal.ofReal (‖U‖ ^ 2) := by
-  have he : (∫⁻ x, (ENNReal.ofReal (w x) * ‖f x‖ₑ) ^ 2 ∂μ) = ∫⁻ x, ‖U x‖ₑ ^ 2 ∂μ := by
-    apply lintegral_congr_ae
-    filter_upwards [hrep] with x hx
-    change (ENNReal.ofReal (w x) * ‖f x‖ₑ) ^ 2 = ‖U x‖ₑ ^ 2
-    rw [← hx, ← ofReal_norm, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (hw x).le),
-      ← ENNReal.ofReal_mul (hw x).le, ← mul_assoc, mul_inv_cancel₀ (hw x).ne', one_mul, ofReal_norm]
-  rw [he, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm, Lp.enorm_def,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
-  simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
-  rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
-  norm_num
+  obtain ⟨f, hf, hrep, hb⟩ := exists_euclidean_mild_restart_bound hfreq hr hm ha hT σ hC
+    initial U K hK hKn hKrep hU hfin hsmall
+  exact ⟨f, hf, hrep, fun t ht => ⟨(hb t ht).1, (hb t ht).2.1, (hb t ht).2.2.1⟩⟩
 
 end Measureman
 
@@ -3553,3 +3642,4 @@ end Measureman
 #print axioms Measureman.euclidean_weighted_energy
 #print axioms Measureman.exists_euclidean_mild_energy_pair
 #print axioms Measureman.weighted_energy_eq_state_norm
+#print axioms Measureman.exists_euclidean_mild_restart_bound
