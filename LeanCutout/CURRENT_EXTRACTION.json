@@ -2,16 +2,16 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_commit": "a26e739862b7114db6dd6f7ccc40612a8992a212",
+  "consumer_input_commit": "ad282934359f8434e494f9ebbdeae4e64e3c9221",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 71,
-  "latest_batch_name": "HISTORICAL_PACKAGE_IMPORT_CLOSURE",
+  "latest_batch": 72,
+  "latest_batch_name": "AHVRPNT_NATIVE_IMPORT_AND_ENDPOINT_CHECKS",
   "summary": {
     "manifest_managed_copied_source_files": 1045,
     "additional_library_endpoint_root_copies": 5,
     "additional_native_gauge_direct_copies": 260,
-    "total_direct_lean_copies_in_cutout": 3647,
+    "total_direct_lean_copies_in_cutout": 3678,
     "statically_closed_manifest_sources": 1045,
     "additional_native_gauge_statically_closed": 260,
     "manifest_sources_pending_transitive_closure": 0,
@@ -32,8 +32,8 @@
     "additional_batch_69_direct_copies": 2002,
     "statically_closed_additional_library_roots": 5,
     "statically_closed_additional_batch_69_copies": 2002,
-    "total_statically_closed_direct_copies": 3647,
-    "closed_at_consumer_foundation": 2914,
+    "total_statically_closed_direct_copies": 3678,
+    "closed_at_consumer_foundation": 2945,
     "closed_at_optional_seed_foundation": 601,
     "historical_package_directories": 10,
     "additional_batch_70_direct_copies": 314,
@@ -41,7 +41,15 @@
     "statically_closed_additional_batch_70_copies": 314,
     "additional_batch_71_direct_copies": 21,
     "statically_closed_additional_batch_71_copies": 21,
-    "closed_at_helical_gram_foundation": 132
+    "closed_at_helical_gram_foundation": 132,
+    "additional_batch_72_direct_sources": 31,
+    "statically_closed_additional_batch_72_sources": 31,
+    "generated_ahvrpnt_endpoint_check_modules": 36,
+    "generated_ahvrpnt_aggregate_modules": 1,
+    "generated_historical_endpoint_check_modules": 24,
+    "generated_endpoint_and_aggregate_lean_paths": 69,
+    "total_direct_lean_paths_including_generated_checks": 3747,
+    "generated_periodic_fdsn_endpoint_check_modules": 8
   },
   "completed_lanes": [
     {
@@ -101,22 +109,39 @@
       "unresolved_project_imports": 0,
       "register": "LeanCutout/BATCH_71_IMPORT_CLOSURE.json",
       "cutout_signal": "!=!"
+    },
+    {
+      "id": "AHVRPNT_NATIVE_IMPORT_AND_ENDPOINT_CHECKS",
+      "status": "COMPLETE_STATIC_SOURCE_CLOSURE",
+      "public_declarations": 36,
+      "source_additions": 31,
+      "historical_selector_modules": 24,
+      "unresolved_project_imports": 0,
+      "register": "LeanCutout/BATCH_72_IMPORT_CLOSURE.json",
+      "release_endpoints": "LeanCutout/CompilePackets/AHVRPNT/endpoints.json",
+      "historical_endpoints": "LeanCutout/CompilePackets/Historical/endpoints.json",
+      "periodic_fdsn_selector_modules": 8,
+      "periodic_fdsn_endpoints": "LeanCutout/CompilePackets/PeriodicFDSN/endpoints.json"
     }
   ],
   "active_lane": {
-    "id": "HISTORICAL_PACKAGE_IMPORT_CLOSURE",
+    "id": "AHVRPNT_NATIVE_IMPORT_AND_ENDPOINT_CHECKS",
     "status": "COMPLETE_STATIC_SOURCE_CLOSURE",
-    "packages": 10,
-    "selected_lean_files": 314,
-    "new_support_files": 21,
+    "public_declarations": 36,
+    "source_additions": 31,
+    "historical_selector_modules": 24,
     "unresolved_project_imports": 0,
-    "register": "LeanCutout/BATCH_71_IMPORT_CLOSURE.json",
-    "cutout_signal": "!=!"
+    "register": "LeanCutout/BATCH_72_IMPORT_CLOSURE.json",
+    "release_endpoints": "LeanCutout/CompilePackets/AHVRPNT/endpoints.json",
+    "historical_endpoints": "LeanCutout/CompilePackets/Historical/endpoints.json",
+    "periodic_fdsn_selector_modules": 8,
+    "periodic_fdsn_endpoints": "LeanCutout/CompilePackets/PeriodicFDSN/endpoints.json"
   },
   "policy": {
-    "next_action": "All ten historical packages have static import closure. Compilation and proof verification have separate Netcup evidence requirements.",
+    "next_action": "The AHVRPNT public release endpoints have static project import closure. Their Netcup compilation and theorem verification remain pending.",
     "seed_policy": "The pinned OpenAI declarations remain optional singular-seed providers, not the FDSN construction root.",
     "proof_boundary": "No extraction or indexing status implies Lean compilation, theorem audit, proof closure or binary publication.",
-    "execution": "No local Lean, Lake or kernel audit."
+    "execution": "No local Lean, Lake or kernel audit.",
+    "counting": "Direct source copies include release-effective donor sources. Generated declaration checks and aggregate modules are counted separately from imported sources. Gitlink contents are excluded from direct path totals."
   }
 }

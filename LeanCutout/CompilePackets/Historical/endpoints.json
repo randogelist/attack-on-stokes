@@ -1,0 +1,359 @@
+{
+  "schema": "HISTORICAL_DECLARATION_SELECTORS_V1",
+  "graph_register": "LeanCutout/BATCH_71_IMPORT_CLOSURE.json",
+  "source_graph_commit": "1344de7fded3e7699827c9cefedfd0ab9c8935f1",
+  "scope": "24 selected declarations from the ten historical packages, each with a separate import and name check. The package graph defines its module bindings and pinned foundations. HP05 uses the original FIX16 launcher view.",
+  "verification": "STATIC_SOURCE_BINDINGS_ONLY",
+  "contexts": {
+    "HP01": {
+      "package": "Modified NSE",
+      "graph": "LeanCutout/ImportClosure71/ModifiedNSE.json",
+      "foundation": "4.33.0",
+      "graph_view": "ordinary",
+      "endpoints": [
+        {
+          "id": "H0101",
+          "declaration": "ModifiedNSE.monster_theorem_nseab",
+          "module": "ModifiedNSE.ViscosityUnionAB",
+          "source_path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ViscosityUnionAB.lean",
+          "source_line": 85,
+          "selector_module": "DumpEndpoints.H0101.Check",
+          "selector_path": "HP01/DumpEndpoints/H0101/Check.lean"
+        },
+        {
+          "id": "H0102",
+          "declaration": "ModifiedNSE.Native.regular3_iff_periodicFourierFinite",
+          "module": "ModifiedNSE.Native",
+          "source_path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Native.lean",
+          "source_line": 141,
+          "selector_module": "DumpEndpoints.H0102.Check",
+          "selector_path": "HP01/DumpEndpoints/H0102/Check.lean"
+        },
+        {
+          "id": "H0103",
+          "declaration": "ModifiedNSE.NativeCoverage.covered_of_lattice_sum_lt",
+          "module": "ModifiedNSE.ClassEquality",
+          "source_path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ClassEquality.lean",
+          "source_line": 44,
+          "selector_module": "DumpEndpoints.H0103.Check",
+          "selector_path": "HP01/DumpEndpoints/H0103/Check.lean"
+        },
+        {
+          "id": "H0104",
+          "declaration": "ModifiedNSE.ShearExamples.exists_covered_with_halfEnergy",
+          "module": "ModifiedNSE.ShearExamples",
+          "source_path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ShearExamples.lean",
+          "source_line": 154,
+          "selector_module": "DumpEndpoints.H0104.Check",
+          "selector_path": "HP01/DumpEndpoints/H0104/Check.lean"
+        }
+      ],
+      "launcher_settings": {
+        "source": "LeanCutout/Library/Modified-NSE-4330-v2.25/Run.ps1#L185-L204",
+        "builtinLint": false,
+        "overlay": {
+          "source_directory": "LeanCutout/Library/Modified-NSE-4330-v2.25/src",
+          "library": "ModifiedNSEOverlay",
+          "weakLeanArgs": [
+            "-Dlinter.all=false",
+            "-Dlinter.extra=false"
+          ]
+        },
+        "base": {
+          "library": "NSEABMaterial",
+          "source_archive": "NSEAB-Reduction-4330-v5.zip",
+          "archive_library_file_id": "libfile_dad20032375c819188767e1169ddae2f",
+          "archive_member": "NSEAB-Reduction-4330-v5/project/lakefile.toml",
+          "lines": [
+            4,
+            10
+          ],
+          "leanOptions": [
+            [
+              "linter.all",
+              false
+            ],
+            [
+              "linter.extra",
+              false
+            ],
+            [
+              "linter.unusedSimpArgs",
+              false
+            ],
+            [
+              "linter.deprecated",
+              false
+            ],
+            [
+              "linter.deprecated.options",
+              false
+            ]
+          ]
+        }
+      }
+    },
+    "HP02": {
+      "package": "Leray–Hopf / GP / BKQR / M7 / Serrin",
+      "graph": "LeanCutout/ImportClosure71/LerayHopfSerrin.json",
+      "foundation": "4.33.0",
+      "graph_view": "ordinary",
+      "endpoints": [
+        {
+          "id": "H0201",
+          "declaration": "NSE.nse_lh_ledger_gp_bkqr_m7_serrin_continuation",
+          "module": "NSE.NSEAnchor",
+          "source_path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/NSEAnchor.lean",
+          "source_line": 132,
+          "selector_module": "DumpEndpoints.H0201.Check",
+          "selector_path": "HP02/DumpEndpoints/H0201/Check.lean"
+        },
+        {
+          "id": "H0202",
+          "declaration": "NSE.Representation.exact_bkqr_state_classification",
+          "module": "NSE.Representation",
+          "source_path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/Representation.lean",
+          "source_line": 170,
+          "selector_module": "DumpEndpoints.H0202.Check",
+          "selector_path": "HP02/DumpEndpoints/H0202/Check.lean"
+        }
+      ]
+    },
+    "HP03": {
+      "package": "Critical energy and Serrin bound",
+      "graph": "LeanCutout/ImportClosure71/EnergySerrin.json",
+      "foundation": "4.33.0",
+      "graph_view": "ordinary",
+      "endpoints": [
+        {
+          "id": "H0301",
+          "declaration": "CInfSigmaZeroSmallEnergy.C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN",
+          "module": "C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN",
+          "source_path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN.lean",
+          "source_line": 141,
+          "selector_module": "DumpEndpoints.H0301.Check",
+          "selector_path": "HP03/DumpEndpoints/H0301/Check.lean"
+        }
+      ]
+    },
+    "HP04": {
+      "package": "Critical BMO hull",
+      "graph": "LeanCutout/ImportClosure71/CriticalBMO.json",
+      "foundation": "4.33.0",
+      "graph_view": "ordinary",
+      "endpoints": [
+        {
+          "id": "H0401",
+          "declaration": "Fefferman.ConcreteReal.AdjustedB.FrontierHull.FRONTIER_HULL_CRITICAL_BMO_SCOPE",
+          "module": "FRONTIER_HULL_CRITICAL_BMO_SCOPE",
+          "source_path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_CRITICAL_BMO_SCOPE.lean",
+          "source_line": 211,
+          "selector_module": "DumpEndpoints.H0401.Check",
+          "selector_path": "HP04/DumpEndpoints/H0401/Check.lean"
+        },
+        {
+          "id": "H0402",
+          "declaration": "Fefferman.ConcreteReal.AdjustedB.FrontierHull.small_h12_mem_unified_frontier",
+          "module": "FRONTIER_HULL_CRITICAL_BMO_SCOPE",
+          "source_path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_CRITICAL_BMO_SCOPE.lean",
+          "source_line": 125,
+          "selector_module": "DumpEndpoints.H0402.Check",
+          "selector_path": "HP04/DumpEndpoints/H0402/Check.lean"
+        },
+        {
+          "id": "H0403",
+          "declaration": "Fefferman.ConcreteReal.AdjustedB.FrontierHull.arbitrarily_large_regular_bmoInv",
+          "module": "FRONTIER_HULL_CRITICAL_BMO_SCOPE",
+          "source_path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_CRITICAL_BMO_SCOPE.lean",
+          "source_line": 182,
+          "selector_module": "DumpEndpoints.H0403.Check",
+          "selector_path": "HP04/DumpEndpoints/H0403/Check.lean"
+        }
+      ]
+    },
+    "HP05": {
+      "package": "Coordinate-plane N02",
+      "graph": "LeanCutout/ImportClosure71/CoordinatePlane.json",
+      "foundation": "4.33.0",
+      "graph_view": "launcher_view",
+      "endpoints": [
+        {
+          "id": "H0501",
+          "declaration": "NSE_NOH.n02_mode_derivative_zero_iff_support",
+          "module": "NSE_NOH_N02",
+          "source_path": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH_N02.lean",
+          "source_line": 76,
+          "selector_module": "DumpEndpoints.H0501.Check",
+          "selector_path": "HP05/DumpEndpoints/H0501/Check.lean"
+        },
+        {
+          "id": "H0502",
+          "declaration": "NSE_NOH.n02_divfree_iff_planar_under_support",
+          "module": "NSE_NOH_N02",
+          "source_path": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH_N02.lean",
+          "source_line": 141,
+          "selector_module": "DumpEndpoints.H0502.Check",
+          "selector_path": "HP05/DumpEndpoints/H0502/Check.lean"
+        },
+        {
+          "id": "H0503",
+          "declaration": "NSE_NOH.n02_energy_join_finset",
+          "module": "NSE_NOH_N02_Split",
+          "source_path": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH_N02_Split.lean",
+          "source_line": 139,
+          "selector_module": "DumpEndpoints.H0503.Check",
+          "selector_path": "HP05/DumpEndpoints/H0503/Check.lean"
+        }
+      ]
+    },
+    "HP06": {
+      "package": "Whole-space helical Gram and energy",
+      "graph": "LeanCutout/ImportClosure71/HelicalGram.json",
+      "foundation": "4.34.0-rc1",
+      "graph_view": "ordinary",
+      "endpoints": [
+        {
+          "id": "H0601",
+          "declaration": "FrontierSlicingEnergyClass.weak_at_ae_of_energy_class_and_smooth_averages",
+          "module": "FrontierSlicingEnergyClass",
+          "source_path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSlicingEnergyClass.lean",
+          "source_line": 50,
+          "selector_module": "DumpEndpoints.H0601.Check",
+          "selector_path": "HP06/DumpEndpoints/H0601/Check.lean"
+        },
+        {
+          "id": "H0602",
+          "declaration": "FrontierPhysicalGramTransport.real_gradient_pullback_gram_bound",
+          "module": "FrontierPhysicalGramTransport",
+          "source_path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPhysicalGramTransport.lean",
+          "source_line": 65,
+          "selector_module": "DumpEndpoints.H0602.Check",
+          "selector_path": "HP06/DumpEndpoints/H0602/Check.lean"
+        },
+        {
+          "id": "H0603",
+          "declaration": "FrontierClosedGraphSlicing.ae_mem_closed_submodule_of_smooth_averages",
+          "module": "FrontierClosedGraphSlicing",
+          "source_path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierClosedGraphSlicing.lean",
+          "source_line": 18,
+          "selector_module": "DumpEndpoints.H0603.Check",
+          "selector_path": "HP06/DumpEndpoints/H0603/Check.lean"
+        }
+      ]
+    },
+    "HP07": {
+      "package": "Zero datum and small-class contracts",
+      "graph": "LeanCutout/ImportClosure71/ZeroDatum.json",
+      "foundation": "4.33.0",
+      "graph_view": "ordinary",
+      "endpoints": [
+        {
+          "id": "H0701",
+          "declaration": "CInfSmall.ZeroMilestone.ZERO_DATUM_GLOBAL_REGULARITY",
+          "module": "CInfSmall.ZeroUniqueness",
+          "source_path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/CInfSmall/ZeroUniqueness.lean",
+          "source_line": 154,
+          "selector_module": "DumpEndpoints.H0701.Check",
+          "selector_path": "HP07/DumpEndpoints/H0701/Check.lean"
+        },
+        {
+          "id": "H0702",
+          "declaration": "CInfSmall.ZeroMilestone.ZERO_SMALL_DATUM_CALIBRATION",
+          "module": "CInfSmall.ZeroUniqueness",
+          "source_path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/CInfSmall/ZeroUniqueness.lean",
+          "source_line": 164,
+          "selector_module": "DumpEndpoints.H0702.Check",
+          "selector_path": "HP07/DumpEndpoints/H0702/Check.lean"
+        },
+        {
+          "id": "H0703",
+          "declaration": "CInfSmall.C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_OF_ENDPOINTS",
+          "module": "C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY",
+          "source_path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY.lean",
+          "source_line": 19,
+          "selector_module": "DumpEndpoints.H0703.Check",
+          "selector_path": "HP07/DumpEndpoints/H0703/Check.lean"
+        }
+      ]
+    },
+    "HP08": {
+      "package": "Initial-time shear analyticity",
+      "graph": "LeanCutout/ImportClosure71/AnalyticFefferman.json",
+      "foundation": "4.33.0",
+      "graph_view": "ordinary",
+      "endpoints": [
+        {
+          "id": "H0801",
+          "declaration": "AnalyticFeffermanB.ANALYTIC_FEFFERMAN_B_COUNTEREXAMPLE",
+          "module": "ANALYTIC_FEFFERMAN_B",
+          "source_path": "LeanCutout/Library/ANALYTIC_FEFFERMAN_B_433_UPGRADE_V0_1_2_CACHED_FIX2/ANALYTIC_FEFFERMAN_B.lean",
+          "source_line": 83,
+          "selector_module": "DumpEndpoints.H0801.Check",
+          "selector_path": "HP08/DumpEndpoints/H0801/Check.lean"
+        },
+        {
+          "id": "H0802",
+          "declaration": "AnalyticFeffermanB.ANALYTIC_FEFFERMAN_B_OBSTRUCT",
+          "module": "ANALYTIC_FEFFERMAN_B",
+          "source_path": "LeanCutout/Library/ANALYTIC_FEFFERMAN_B_433_UPGRADE_V0_1_2_CACHED_FIX2/ANALYTIC_FEFFERMAN_B.lean",
+          "source_line": 97,
+          "selector_module": "DumpEndpoints.H0802.Check",
+          "selector_path": "HP08/DumpEndpoints/H0802/Check.lean"
+        }
+      ]
+    },
+    "HP09": {
+      "package": "Finite cosine shear source",
+      "graph": "LeanCutout/ImportClosure71/FiniteShear.json",
+      "foundation": "4.33.0",
+      "graph_view": "ordinary",
+      "endpoints": [
+        {
+          "id": "H0901",
+          "declaration": "FiniteFourierShear.FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY",
+          "module": "FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY",
+          "source_path": "LeanCutout/Library/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY_433_v0_1_4_CMD_ONLY_FIX4_construction/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY.lean",
+          "source_line": 435,
+          "selector_module": "DumpEndpoints.H0901.Check",
+          "selector_path": "HP09/DumpEndpoints/H0901/Check.lean"
+        }
+      ]
+    },
+    "HP10": {
+      "package": "Critical Fourier carrier hierarchy",
+      "graph": "LeanCutout/ImportClosure71/H12Hierarchy.json",
+      "foundation": "4.33.0",
+      "graph_view": "ordinary",
+      "endpoints": [
+        {
+          "id": "H1001",
+          "declaration": "H12SigmaHierarchyInstantiation.H12_SIGMA_HIERARCHY_INSTANTIATION",
+          "module": "H12_SIGMA_HIERARCHY_INSTANTIATION",
+          "source_path": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/H12_SIGMA_HIERARCHY_INSTANTIATION.lean",
+          "source_line": 156,
+          "selector_module": "DumpEndpoints.H1001.Check",
+          "selector_path": "HP10/DumpEndpoints/H1001/Check.lean"
+        },
+        {
+          "id": "H1002",
+          "declaration": "H12SigmaSmallInstantiation.H12_SIGMA_SMALL_INSTANTIATION",
+          "module": "H12_SIGMA_SMALL_INSTANTIATION",
+          "source_path": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/H12_SIGMA_SMALL_INSTANTIATION.lean",
+          "source_line": 155,
+          "selector_module": "DumpEndpoints.H1002.Check",
+          "selector_path": "HP10/DumpEndpoints/H1002/Check.lean"
+        }
+      ]
+    }
+  },
+  "foundation_manifests": {
+    "4.33.0": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/lake-manifest.json",
+      "source": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/lake-manifest.json"
+    },
+    "4.34.0-rc1": {
+      "path": "LeanCutout/CompilePackets/Historical/foundations/4.34.0-rc1.lake-manifest.json",
+      "source": "https://github.com/leanprover-community/mathlib4/blob/de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11/lake-manifest.json"
+    }
+  }
+}

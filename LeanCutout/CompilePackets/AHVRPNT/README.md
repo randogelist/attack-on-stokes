@@ -1,0 +1,28 @@
+# AHVRPNT release checks
+
+The native Lake workspace exposes the 36 named endpoints in AHVRPNT release v12 as independent build targets. A01 checks the headline `AHVR.zeroCountingMeasure_from_primePowers`. A02 checks the moments endpoint. Each selector imports its original owner module and runs `#check` on the fully qualified declaration. The [release index](endpoints.json) lists A01–A36 in the upstream manifest's order.
+
+| Target | Contents |
+| --- | --- |
+| `+AHVRPNTChecks.A01` to `+AHVRPNTChecks.A36` | One selected declaration with its required imports |
+| `AHVRPNTChecks` (default) | All 36 wrappers through a single aggregate |
+
+## Sources and package options
+
+The source directories in the native configurations point directly to the tracked cutouts. The five packages correspond to AHVRPNT v12, AHVR v6, compact GRH, HVR Three and HVR Resolvent. The configurations relocate source directories and path dependencies. They preserve the source packages’ Lean options, including the stricter `Development` library profile and compact GRH's package-wide settings. The HVRThree target declares its 18 staged modules. The upstream HVRThree roots `HVRThreeEquivalences` and `HVRThreeFromCompact`, and the GRH `Challenge` library, fall outside the release closure and are omitted. The five locks retain their exact external Git revisions. The toolchain is Lean 4.33.0 and the Mathlib revision is `db584cd6d46c92f209a44c0f1c829460d327499d`.
+
+All checks share the same package build outputs. The AHVRPNT release source includes its donor modules in the effective form specified by the upstream installation recipe. The unqualified `Main` resolves through compact GRH in this workspace.
+
+## Prepare a workspace
+
+From a checkout, Python and Git can stage the native configuration and committed sources at an exact **consumer** commit. The input commit must contain this package and its Batch 72 source register. The materializer checks the inherited and additional source paths against the registered Git blob identities, including the release-edited donor. The output must be a fresh directory. On an authorized build host, append `--packages /path/to/admitted/.lake/packages` to bind its existing dependency checkout and compiled Mathlib. Source staging works without that argument.
+
+```sh
+python3 LeanCutout/CompilePackets/AHVRPNT/materialize.py --checkout . --commit "$(git rev-parse HEAD)" --output /tmp/ahvrpnt-source
+```
+
+On an **authorized build host** using the pinned toolchain and dependency cache, enter the staged `LeanCutout/CompilePackets/AHVRPNT` directory. One or several selectors can share the same Lake invocation. For example, `lake build +AHVRPNTChecks.A01 +AHVRPNTChecks.A02` requests two selectors. `lake build AHVRPNTChecks` requests the complete release. Build dispatch and receipts are governed by the [project CI policy](../../../ci/README.md).
+
+The package and selectors received static source and configuration checks. Lean compilation at this consumer revision and theorem-level audits have separate evidence requirements.
+
+[Upstream release manifest](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/manifest.json) · [AHVR dependency register](../../ImportClosure69/AHVR.json)

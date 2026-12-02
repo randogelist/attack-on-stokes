@@ -1,0 +1,3 @@
+import AHVRPrimeZeros
+
+#check AHVR.PrimeReconstruction.finite_zeros_on_compact

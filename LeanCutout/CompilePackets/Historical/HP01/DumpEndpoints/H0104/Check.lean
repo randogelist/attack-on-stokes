@@ -1,0 +1,3 @@
+import ModifiedNSE.ShearExamples
+
+#check @ModifiedNSE.ShearExamples.exists_covered_with_halfEnergy

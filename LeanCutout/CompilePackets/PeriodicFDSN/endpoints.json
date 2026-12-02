@@ -1,0 +1,90 @@
+{
+  "foundation_index": "LeanCutout/CompilePackets/Historical/endpoints.json",
+  "foundation": "4.33.0",
+  "schema": "periodic_fdsn_native_checks.v1",
+  "package": "PeriodicFDSN",
+  "graph": "LeanCutout/FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json",
+  "endpoint_source_register": "endpoints/FDSN_NATIVE_GAUGE.json",
+  "selectors": [
+    {
+      "id": "FG01",
+      "declaration": "MethbokeAddon.FDSN.native_residual_momentum_at",
+      "owner": "MethbokeAddon.FDSN.ResidualForce",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "source_line": 76,
+      "project_modules": 182,
+      "selector_module": "DumpEndpoints.FG01.Check",
+      "selector_path": "DumpEndpoints/FG01/Check.lean"
+    },
+    {
+      "id": "FG02",
+      "declaration": "MethbokeAddon.FDSN.native_residual_momentum_on_open_slab",
+      "owner": "MethbokeAddon.FDSN.ResidualForce",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "source_line": 117,
+      "project_modules": 182,
+      "selector_module": "DumpEndpoints.FG02.Check",
+      "selector_path": "DumpEndpoints/FG02/Check.lean"
+    },
+    {
+      "id": "FG03",
+      "declaration": "MethbokeAddon.FDSN.native_divergence_add_zero",
+      "owner": "MethbokeAddon.FDSN.ResidualForce",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualForce.lean",
+      "source_line": 107,
+      "project_modules": 182,
+      "selector_module": "DumpEndpoints.FG03.Check",
+      "selector_path": "DumpEndpoints/FG03/Check.lean"
+    },
+    {
+      "id": "FG04",
+      "declaration": "MethbokeAddon.FDSN.tsupport_residualForce_sub_subset",
+      "owner": "MethbokeAddon.FDSN.ResidualLocality",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualLocality.lean",
+      "source_line": 76,
+      "project_modules": 183,
+      "selector_module": "DumpEndpoints.FG04.Check",
+      "selector_path": "DumpEndpoints/FG04/Check.lean"
+    },
+    {
+      "id": "FG05",
+      "declaration": "MethbokeAddon.FDSN.admissiblePeriodicForce_residual",
+      "owner": "MethbokeAddon.FDSN.ResidualAdmission",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/ResidualAdmission.lean",
+      "source_line": 172,
+      "project_modules": 230,
+      "selector_module": "DumpEndpoints.FG05.Check",
+      "selector_path": "DumpEndpoints/FG05/Check.lean"
+    },
+    {
+      "id": "FG06",
+      "declaration": "MethbokeAddon.FDSN.residualForce_joint_contDiff_of_common_timeSupport",
+      "owner": "MethbokeAddon.FDSN.JointResidual",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/JointResidual.lean",
+      "source_line": 177,
+      "project_modules": 231,
+      "selector_module": "DumpEndpoints.FG06.Check",
+      "selector_path": "DumpEndpoints/FG06/Check.lean"
+    },
+    {
+      "id": "FG07",
+      "declaration": "MethbokeAddon.FDSN.localizedPair_exactRealization",
+      "owner": "MethbokeAddon.FDSN.FamilyRealization",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/FamilyRealization.lean",
+      "source_line": 107,
+      "project_modules": 248,
+      "selector_module": "DumpEndpoints.FG07.Check",
+      "selector_path": "DumpEndpoints/FG07/Check.lean"
+    },
+    {
+      "id": "FG08",
+      "declaration": "MethbokeAddon.FDSN.FEFFERMAN_D_SPECTRAL_NONRIGIDITY",
+      "owner": "MethbokeAddon.FDSN.Main",
+      "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Main.lean",
+      "source_line": 75,
+      "project_modules": 263,
+      "selector_module": "DumpEndpoints.FG08.Check",
+      "selector_path": "DumpEndpoints/FG08/Check.lean"
+    }
+  ]
+}

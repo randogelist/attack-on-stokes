@@ -1,0 +1,1107 @@
+{
+  "schema": "BATCH72_AHVRPNT_NATIVE_IMPORT_CLOSURE_V1",
+  "batch": 72,
+  "classification": "STATIC_SOURCE_IMPORT_CLOSURE",
+  "consumer_input_commit": "ad282934359f8434e494f9ebbdeae4e64e3c9221",
+  "package_source": {
+    "repository": "randogelist/AHVRPNT",
+    "revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+    "release": "v12",
+    "path": "manifest.json",
+    "donor_recipe_path": "upstream.json",
+    "donor_installer_path": "Support.ps1"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "release_endpoint_register": "LeanCutout/CompilePackets/AHVRPNT/endpoints.json",
+  "existing_source_register": "LeanCutout/ImportClosure69/AHVR.json",
+  "summary": {
+    "release_designated_declarations": 36,
+    "release_declarations_with_existing_source_owners": 27,
+    "release_declarations_with_new_source_owners": 9,
+    "distinct_source_owners": 20,
+    "distinct_new_source_owners": 7,
+    "new_direct_project_sources": 31,
+    "new_release_sources": 11,
+    "new_pinned_development_donors": 20,
+    "byte_equal_upstream_sources": 30,
+    "upstream_sources_with_mandatory_release_edit": 1,
+    "existing_project_sources_reused": 898,
+    "reachable_project_modules": 929,
+    "project_import_edges": 1612,
+    "mathlib_import_edges": 193,
+    "distinct_external_mathlib_modules": 104,
+    "unresolved_project_imports": 0,
+    "cycles": 0,
+    "new_lean_verifications": 0
+  },
+  "covering_owner_modules": [
+    "AHVRPNT",
+    "AHVRPrimeMoments"
+  ],
+  "source_resolution": "Resolve a project module by its unique name in additional_sources or the sources array of existing_source_register. Resolve its external Mathlib header imports at mathlib_revision. Counts exclude generated selector and aggregate modules.",
+  "new_sources_readback": "All 31 native file bodies compared in full to pinned GitHub source bytes or the one release-documented replacement at upstream.json; no new digest computed. No separate license or notice file was listed at either upstream repository root.",
+  "edited_donor_identity": "source_blob and upstream_git_blob identify the original donor. effective_git_blob identifies the release-selected source after the recorded source_edits.",
+  "additional_sources": [
+    {
+      "module": "AHVRPrimeZeroSum",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroSum.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeZeroSum.lean",
+      "source_blob": "fde5ef9bf6ad70225627c3547df616c44401f95b",
+      "upstream_git_blob": "fde5ef9bf6ad70225627c3547df616c44401f95b",
+      "effective_git_blob": "fde5ef9bf6ad70225627c3547df616c44401f95b",
+      "imports": [
+        "AHVRPrimeZeros"
+      ],
+      "source_edits": [],
+      "role": "DECLARATION_OWNER",
+      "upstream_size_bytes": 4812,
+      "size_bytes": 4812,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "AHVRPrimeLogCutoff",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeLogCutoff.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeLogCutoff.lean",
+      "source_blob": "0acca54424b874bec7c30538af105b72d3f99d39",
+      "upstream_git_blob": "0acca54424b874bec7c30538af105b72d3f99d39",
+      "effective_git_blob": "0acca54424b874bec7c30538af105b72d3f99d39",
+      "imports": [
+        "AHVRPrimeMellin"
+      ],
+      "source_edits": [],
+      "role": "DECLARATION_OWNER",
+      "upstream_size_bytes": 2453,
+      "size_bytes": 2453,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "AHVRPrimeExplicitFormula",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeExplicitFormula.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeExplicitFormula.lean",
+      "source_blob": "92ee796ad90d93406b1bae0666df5c80b19ff6e5",
+      "upstream_git_blob": "92ee796ad90d93406b1bae0666df5c80b19ff6e5",
+      "effective_git_blob": "92ee796ad90d93406b1bae0666df5c80b19ff6e5",
+      "imports": [
+        "AHVRPrimeBoundary",
+        "AHVRPrimeZeroSum",
+        "AHVRPrimeLogCutoff"
+      ],
+      "source_edits": [],
+      "role": "DECLARATION_OWNER",
+      "upstream_size_bytes": 10492,
+      "size_bytes": 10492,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "AHVRPrimeOrderTransfer",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeOrderTransfer.lean",
+      "source_blob": "ac1a56fe76e5ab597fbfab0f3e1da1f32e949db1",
+      "upstream_git_blob": "ac1a56fe76e5ab597fbfab0f3e1da1f32e949db1",
+      "effective_git_blob": "ac1a56fe76e5ab597fbfab0f3e1da1f32e949db1",
+      "imports": [
+        "AHVRPrimeZeros"
+      ],
+      "source_edits": [],
+      "role": "DECLARATION_OWNER",
+      "upstream_size_bytes": 4859,
+      "size_bytes": 4859,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "AHVRPrimeRealDigamma",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRealDigamma.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeRealDigamma.lean",
+      "source_blob": "2f81716092f7722d7b7778cf7adc2e8f7f32c985",
+      "upstream_git_blob": "2f81716092f7722d7b7778cf7adc2e8f7f32c985",
+      "effective_git_blob": "2f81716092f7722d7b7778cf7adc2e8f7f32c985",
+      "imports": [
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Digamma",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+      ],
+      "source_edits": [],
+      "role": "DECLARATION_OWNER",
+      "upstream_size_bytes": 1959,
+      "size_bytes": 1959,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "AHVRPrimeRealResponse",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRealResponse.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeRealResponse.lean",
+      "source_blob": "acf0d6028540c12d72290dd348803b53da69080f",
+      "upstream_git_blob": "acf0d6028540c12d72290dd348803b53da69080f",
+      "effective_git_blob": "acf0d6028540c12d72290dd348803b53da69080f",
+      "imports": [
+        "AHVRPrimeEuler",
+        "AHVRPrimeRealDigamma"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 4176,
+      "size_bytes": 4176,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "AHVRPrimeWideKernel",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeWideKernel.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeWideKernel.lean",
+      "source_blob": "3ac4382222bbdd8e9a76c02ad052ec5bc6bbea27",
+      "upstream_git_blob": "3ac4382222bbdd8e9a76c02ad052ec5bc6bbea27",
+      "effective_git_blob": "3ac4382222bbdd8e9a76c02ad052ec5bc6bbea27",
+      "imports": [
+        "AHVRPrimeIdentification",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 2429,
+      "size_bytes": 2429,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "AHVRPrimeCount",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeCount.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeCount.lean",
+      "source_blob": "37e8c33747c2ac87474433ad8cd172a39c160062",
+      "upstream_git_blob": "37e8c33747c2ac87474433ad8cd172a39c160062",
+      "effective_git_blob": "37e8c33747c2ac87474433ad8cd172a39c160062",
+      "imports": [
+        "AHVRPrimeExplicitFormula",
+        "AHVRPrimeOrderTransfer",
+        "AHVRPrimeRealResponse",
+        "AHVRPrimeWideKernel"
+      ],
+      "source_edits": [],
+      "role": "DECLARATION_OWNER",
+      "upstream_size_bytes": 4629,
+      "size_bytes": 4629,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "DonorPsiCenter",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/DonorPsiCenter.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/DonorPsiCenter.lean",
+      "source_blob": "235f7322b1c6da41d7fd3b2bccc8c07ffd8ea6cc",
+      "upstream_git_blob": "235f7322b1c6da41d7fd3b2bccc8c07ffd8ea6cc",
+      "effective_git_blob": "235f7322b1c6da41d7fd3b2bccc8c07ffd8ea6cc",
+      "imports": [
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 504,
+      "size_bytes": 504,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/SummableNinePowMulInvSqSucc.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/SummableNinePowMulInvSqSucc.lean",
+      "source_blob": "5c0f8cd6c8deba60fec162e7e8209cbd998214f5",
+      "upstream_git_blob": "5c0f8cd6c8deba60fec162e7e8209cbd998214f5",
+      "effective_git_blob": "5c0f8cd6c8deba60fec162e7e8209cbd998214f5",
+      "imports": [
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 16325,
+      "size_bytes": 16325,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TsumOneDivRpowLe.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TsumOneDivRpowLe.lean",
+      "source_blob": "338e0ca30bd80129f66a97c940ae1f148ee8a49c",
+      "upstream_git_blob": "338e0ca30bd80129f66a97c940ae1f148ee8a49c",
+      "effective_git_blob": "338e0ca30bd80129f66a97c940ae1f148ee8a49c",
+      "imports": [
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 4324,
+      "size_bytes": 4324,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExistsFactorOrder.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExistsFactorOrder.lean",
+      "source_blob": "fe0795c4252f23f8f4fad2f74e1ee6f2f3157bec",
+      "upstream_git_blob": "fe0795c4252f23f8f4fad2f74e1ee6f2f3157bec",
+      "effective_git_blob": "fe0795c4252f23f8f4fad2f74e1ee6f2f3157bec",
+      "imports": [
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 1500,
+      "size_bytes": 1500,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean",
+      "source_blob": "d8436004e32baa6548f7d71603b0a70ec63060b1",
+      "upstream_git_blob": "d8436004e32baa6548f7d71603b0a70ec63060b1",
+      "effective_git_blob": "d8436004e32baa6548f7d71603b0a70ec63060b1",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 13352,
+      "size_bytes": 13352,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LogDerivLFunctionStrip.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LogDerivLFunctionStrip.lean",
+      "source_blob": "dca082c0953db74aa07b5c91336b291c0cd29452",
+      "upstream_git_blob": "dca082c0953db74aa07b5c91336b291c0cd29452",
+      "effective_git_blob": "dca082c0953db74aa07b5c91336b291c0cd29452",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 7249,
+      "size_bytes": 7249,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormSubOneMulRiemannZetaLe.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormSubOneMulRiemannZetaLe.lean",
+      "source_blob": "fddd6990f675e4f2d173025106d68a94c2baa8ed",
+      "upstream_git_blob": "fddd6990f675e4f2d173025106d68a94c2baa8ed",
+      "effective_git_blob": "fddd6990f675e4f2d173025106d68a94c2baa8ed",
+      "imports": [
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 11559,
+      "size_bytes": 11559,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ImportsMore.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ImportsMore.lean",
+      "source_blob": "a47919dfee5128fee35f40ed05ae289b8241a386",
+      "upstream_git_blob": "a47919dfee5128fee35f40ed05ae289b8241a386",
+      "effective_git_blob": "a47919dfee5128fee35f40ed05ae289b8241a386",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 8944,
+      "size_bytes": 8944,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExistsBoundRight.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/ExistsBoundRight.lean",
+      "source_blob": "7668822cd53db6f21fb88b2fe55918da9c690e0e",
+      "upstream_git_blob": "7668822cd53db6f21fb88b2fe55918da9c690e0e",
+      "effective_git_blob": "7668822cd53db6f21fb88b2fe55918da9c690e0e",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 19725,
+      "size_bytes": 19725,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LogDerivEqOrderDivAddAnalytic.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LogDerivEqOrderDivAddAnalytic.lean",
+      "source_blob": "b212073c636f6378e4a422edfa27d7d46d094338",
+      "upstream_git_blob": "b212073c636f6378e4a422edfa27d7d46d094338",
+      "effective_git_blob": "b212073c636f6378e4a422edfa27d7d46d094338",
+      "imports": [
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 2004,
+      "size_bytes": 2004,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/CompletedLFunctionNeZeroOfReNonpos.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/CompletedLFunctionNeZeroOfReNonpos.lean",
+      "source_blob": "8588d3bf37b30be56dd243e6e0a47f7bb5012267",
+      "upstream_git_blob": "8588d3bf37b30be56dd243e6e0a47f7bb5012267",
+      "effective_git_blob": "8588d3bf37b30be56dd243e6e0a47f7bb5012267",
+      "imports": [
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 7245,
+      "size_bytes": 7245,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LogDerivLFunctionNearZero.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LogDerivLFunctionNearZero.lean",
+      "source_blob": "dfc135fcb00e8674d2b602becd6e4781ecd825e5",
+      "upstream_git_blob": "dfc135fcb00e8674d2b602becd6e4781ecd825e5",
+      "effective_git_blob": "dfc135fcb00e8674d2b602becd6e4781ecd825e5",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 10593,
+      "size_bytes": 10593,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean",
+      "source_blob": "4a5a159dd1ca2b770a77eaa2c1a9e568e113a72b",
+      "upstream_git_blob": "4a5a159dd1ca2b770a77eaa2c1a9e568e113a72b",
+      "effective_git_blob": "4a5a159dd1ca2b770a77eaa2c1a9e568e113a72b",
+      "imports": [
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 12306,
+      "size_bytes": 12306,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/AnalyticAtDslope.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/AnalyticAtDslope.lean",
+      "source_blob": "a4845117770ded4068ce9368e878f8b9d6825880",
+      "upstream_git_blob": "a4845117770ded4068ce9368e878f8b9d6825880",
+      "effective_git_blob": "a4845117770ded4068ce9368e878f8b9d6825880",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 18246,
+      "size_bytes": 18246,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/PerronIntegralShiftPrimitiveLFunction.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/PerronIntegralShiftPrimitiveLFunction.lean",
+      "source_blob": "169eb2eaf4035cd2fc7510a362531285ae95bad1",
+      "upstream_git_blob": "169eb2eaf4035cd2fc7510a362531285ae95bad1",
+      "effective_git_blob": "169eb2eaf4035cd2fc7510a362531285ae95bad1",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 21470,
+      "size_bytes": 21470,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/PerronIntegralShiftPrimitiveLFunctionStatement.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/PerronIntegralShiftPrimitiveLFunctionStatement.lean",
+      "source_blob": "a0f870a232cdc9a0dad9e0a14de21717bbaff451",
+      "upstream_git_blob": "a0f870a232cdc9a0dad9e0a14de21717bbaff451",
+      "effective_git_blob": "a0f870a232cdc9a0dad9e0a14de21717bbaff451",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction",
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 1413,
+      "size_bytes": 1413,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FinsumMemLeOfSubset.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FinsumMemLeOfSubset.lean",
+      "source_blob": "6338c6f05c807ec7b4f8e7107e26d9f40fe9da24",
+      "upstream_git_blob": "6338c6f05c807ec7b4f8e7107e26d9f40fe9da24",
+      "effective_git_blob": "6338c6f05c807ec7b4f8e7107e26d9f40fe9da24",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 6083,
+      "size_bytes": 6083,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FiniteBox.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FiniteBox.lean",
+      "source_blob": "9f7e9df4f605cfd9c1153b906481396b49730a89",
+      "upstream_git_blob": "9f7e9df4f605cfd9c1153b906481396b49730a89",
+      "effective_git_blob": "9f7e9df4f605cfd9c1153b906481396b49730a89",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 7171,
+      "size_bytes": 7171,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean",
+      "source_blob": "bf50df85d619d428f214551ce7d75c61db3fa619",
+      "upstream_git_blob": "bf50df85d619d428f214551ce7d75c61db3fa619",
+      "effective_git_blob": "bf50df85d619d428f214551ce7d75c61db3fa619",
+      "imports": [
+        "Mathlib"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 22796,
+      "size_bytes": 22796,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronPsi.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronPsi.lean",
+      "source_blob": "6f68d267b5d710c8d138aa66a69617386753e8d5",
+      "upstream_git_blob": "6f68d267b5d710c8d138aa66a69617386753e8d5",
+      "effective_git_blob": "6f68d267b5d710c8d138aa66a69617386753e8d5",
+      "imports": [
+        "Mathlib",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 30922,
+      "size_bytes": 30922,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedExplicitFormula.lean",
+      "source_repository": "leanprover-community/riemann-hypothesis",
+      "source_revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "source_path": "src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedExplicitFormula.lean",
+      "source_blob": "910c75faae5e6bbf6195635914541549fc3d2f2c",
+      "upstream_git_blob": "910c75faae5e6bbf6195635914541549fc3d2f2c",
+      "effective_git_blob": "1056e4452d9c667aab8a4859eb3499a08f0cd308",
+      "imports": [
+        "Mathlib",
+        "DonorPsiCenter",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi"
+      ],
+      "source_edits": [
+        {
+          "find": "import Formalism.SharpRestriction.GlobalSchurBounds.GeneralLinearActions.FiltrationCocycleLiftCriterion\nimport Formalism.LandauZeroFreeBounds.Statement\n",
+          "replace": "import DonorPsiCenter\n",
+          "count": 1
+        }
+      ],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 4412,
+      "size_bytes": 4282,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM_WITH_DECLARED_RELEASE_EDITS"
+    },
+    {
+      "module": "AHVRPrimeTruncatedImport",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTruncatedImport.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPrimeTruncatedImport.lean",
+      "source_blob": "ffb182d9453cdc2d6c810f636af9cc5e2f65e8e0",
+      "upstream_git_blob": "ffb182d9453cdc2d6c810f636af9cc5e2f65e8e0",
+      "effective_git_blob": "ffb182d9453cdc2d6c810f636af9cc5e2f65e8e0",
+      "imports": [
+        "AHVRPrimeCount",
+        "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula"
+      ],
+      "source_edits": [],
+      "role": "SUPPORTING_IMPORT",
+      "upstream_size_bytes": 7959,
+      "size_bytes": 7959,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    },
+    {
+      "module": "AHVRPNT",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean",
+      "source_repository": "randogelist/AHVRPNT",
+      "source_revision": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "source_path": "project/src/AHVRPNT.lean",
+      "source_blob": "3b6040f404e9991cb7e17fbacdb39dba8c012e23",
+      "upstream_git_blob": "3b6040f404e9991cb7e17fbacdb39dba8c012e23",
+      "effective_git_blob": "3b6040f404e9991cb7e17fbacdb39dba8c012e23",
+      "imports": [
+        "AHVRPrimeTruncatedImport"
+      ],
+      "source_edits": [],
+      "role": "DECLARATION_OWNER",
+      "upstream_size_bytes": 966,
+      "size_bytes": 966,
+      "readback": "BYTE_EQUAL_TO_PINNED_UPSTREAM"
+    }
+  ],
+  "existing_project_boundary_of_additions": [
+    {
+      "module": "AHVRPrimeBoundary",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean",
+      "source_blob": "30885649ca9ce9d86ff21b08b93ea3aeccbc52c3"
+    },
+    {
+      "module": "AHVRPrimeEuler",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
+      "source_blob": "7de4081496b64dfb3649d25678f9562e34f9b1d2"
+    },
+    {
+      "module": "AHVRPrimeIdentification",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+      "source_blob": "d555f9f83725753d3a96583e267bd223207ca8be"
+    },
+    {
+      "module": "AHVRPrimeMellin",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean",
+      "source_blob": "d1278dd6350d06f0b78b1cb3b90d6dc10ca57c52"
+    },
+    {
+      "module": "AHVRPrimeZeros",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+      "source_blob": "26b56abdc1a502fe02831650996095717cbb8dda"
+    }
+  ],
+  "mathlib_boundary_of_additions": [
+    {
+      "module": "Mathlib",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib.lean",
+      "source_blob": "e5c0e22680d50c6bd8826b0b6bbb57e300473551"
+    },
+    {
+      "module": "Mathlib.Analysis.Complex.RealDeriv",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Complex/RealDeriv.lean",
+      "source_blob": "dbf10e546853b9445331d48263c6e3d73f506393"
+    },
+    {
+      "module": "Mathlib.Analysis.Convex.Deriv",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/Convex/Deriv.lean",
+      "source_blob": "2b1ccf5be34b2bfe400b5178f3b4a503633b52ad"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/SpecialFunctions/Complex/LogDeriv.lean",
+      "source_blob": "ac76b43547faeaa8dbce2de6d0006d63956e721d"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/SpecialFunctions/Gamma/BohrMollerup.lean",
+      "source_blob": "cdfc0cd73853362d49bdced80cff5b522f4566cd"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Gamma.Deriv",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/SpecialFunctions/Gamma/Deriv.lean",
+      "source_blob": "e188f3792f45abe4534145190b842f217020580d"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Gamma.Digamma",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/SpecialFunctions/Gamma/Digamma.lean",
+      "source_blob": "33d46fb89f36b0681a9812b53576ad1e35460f68"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean",
+      "source_blob": "56c2032d5fbaf0982487b6eff864a4f04bea9fa3"
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.InfiniteSum.Order",
+      "repository": "leanprover-community/mathlib4",
+      "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "path": "Mathlib/Topology/Algebra/InfiniteSum/Order.lean",
+      "source_blob": "b4f1deac691bc893b3056879276aee865a530b6c"
+    }
+  ],
+  "public_targets": [
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowers",
+      "group": "headline",
+      "owner": "AHVRPNT",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean",
+      "source_line": 16,
+      "project_modules": 926,
+      "distinct_mathlib_imports": 101,
+      "new_owner": true
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowerMoments",
+      "group": "moments",
+      "owner": "AHVRPrimeMoments",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "source_line": 138,
+      "project_modules": 891,
+      "distinct_mathlib_imports": 100,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow",
+      "group": "component",
+      "owner": "AHVRPrimeArithmetic",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+      "source_line": 45,
+      "project_modules": 851,
+      "distinct_mathlib_imports": 78,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.primeSum_by_parts",
+      "group": "component",
+      "owner": "AHVRPrimeArithmetic",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean",
+      "source_line": 127,
+      "project_modules": 851,
+      "distinct_mathlib_imports": 78,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.correctedResponse_tendsto_euler",
+      "group": "component",
+      "owner": "AHVRPrimeEuler",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean",
+      "source_line": 155,
+      "project_modules": 879,
+      "distinct_mathlib_imports": 85,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.correctedPrimeSum_eq_finiteMellin",
+      "group": "component",
+      "owner": "AHVRPrimeMellin",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean",
+      "source_line": 71,
+      "project_modules": 853,
+      "distinct_mathlib_imports": 78,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.correctedPrimeSum_sub_fullMellin",
+      "group": "component",
+      "owner": "AHVRPrimeMellin",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean",
+      "source_line": 117,
+      "project_modules": 853,
+      "distinct_mathlib_imports": 78,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.fullMellin_eq_correctedResponse",
+      "group": "component",
+      "owner": "AHVRPrimeContinuation",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
+      "source_line": 161,
+      "project_modules": 884,
+      "distinct_mathlib_imports": 86,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.eventually_mellin_endpoint_bound",
+      "group": "component",
+      "owner": "AHVRPrimeTail",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean",
+      "source_line": 151,
+      "project_modules": 2,
+      "distinct_mathlib_imports": 1,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.eventually_scaled_mellin_tail_bound",
+      "group": "component",
+      "owner": "AHVRPrimeTail",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean",
+      "source_line": 125,
+      "project_modules": 2,
+      "distinct_mathlib_imports": 1,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.primeTailRate_tendsto_zero",
+      "group": "component",
+      "owner": "AHVRPrimeRate",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean",
+      "source_line": 22,
+      "project_modules": 1,
+      "distinct_mathlib_imports": 1,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.multiplicity_pos_iff",
+      "group": "component",
+      "owner": "AHVRPrimeZeros",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+      "source_line": 50,
+      "project_modules": 878,
+      "distinct_mathlib_imports": 77,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.finite_zeros_on_compact",
+      "group": "component",
+      "owner": "AHVRPrimeZeros",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+      "source_line": 66,
+      "project_modules": 878,
+      "distinct_mathlib_imports": 77,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.characterResponse_scaled_tendsto",
+      "group": "component",
+      "owner": "AHVRPrimeZeros",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean",
+      "source_line": 143,
+      "project_modules": 878,
+      "distinct_mathlib_imports": 77,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.poissonIdentity_of_characterWitness",
+      "group": "component",
+      "owner": "AHVRPrimeIdentification",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+      "source_line": 21,
+      "project_modules": 884,
+      "distinct_mathlib_imports": 83,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.multiplicity_eq_spectral_fiber",
+      "group": "component",
+      "owner": "AHVRPrimeIdentification",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+      "source_line": 79,
+      "project_modules": 884,
+      "distinct_mathlib_imports": 83,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.spectrumStatistic_eq_zeroStatistic",
+      "group": "component",
+      "owner": "AHVRPrimeIdentification",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeIdentification.lean",
+      "source_line": 97,
+      "project_modules": 884,
+      "distinct_mathlib_imports": 83,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.poisson_spectrum_weak_limit",
+      "group": "component",
+      "owner": "AHVRPrimeSpectral",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean",
+      "source_line": 137,
+      "project_modules": 1,
+      "distinct_mathlib_imports": 7,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.zeroStatistic_from_logDerivative",
+      "group": "component",
+      "owner": "AHVRPrimeResponse",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean",
+      "source_line": 37,
+      "project_modules": 887,
+      "distinct_mathlib_imports": 96,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_continuedPrimePowers",
+      "group": "component",
+      "owner": "AHVRPrimeGerm",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
+      "source_line": 71,
+      "project_modules": 889,
+      "distinct_mathlib_imports": 97,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.principal_zeroCountingMeasure_from_continuedPrimePowers",
+      "group": "component",
+      "owner": "AHVRPrimeGerm",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGerm.lean",
+      "source_line": 78,
+      "project_modules": 889,
+      "distinct_mathlib_imports": 97,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
+      "group": "component",
+      "owner": "AHVRPrimeBoundary",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean",
+      "source_line": 23,
+      "project_modules": 895,
+      "distinct_mathlib_imports": 97,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT",
+      "group": "component",
+      "owner": "AHVRPrimeBoundary",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean",
+      "source_line": 89,
+      "project_modules": 895,
+      "distinct_mathlib_imports": 97,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.hasSum_primePowerMoment",
+      "group": "component",
+      "owner": "AHVRPrimeMoments",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "source_line": 63,
+      "project_modules": 891,
+      "distinct_mathlib_imports": 100,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.primePowerMoment_summable_norm",
+      "group": "component",
+      "owner": "AHVRPrimeMoments",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "source_line": 55,
+      "project_modules": 891,
+      "distinct_mathlib_imports": 100,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment",
+      "group": "component",
+      "owner": "AHVRPrimeMoments",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "source_line": 81,
+      "project_modules": 891,
+      "distinct_mathlib_imports": 100,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.hasSum_primeMomentResponse",
+      "group": "component",
+      "owner": "AHVRPrimeMoments",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "source_line": 119,
+      "project_modules": 891,
+      "distinct_mathlib_imports": 100,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.principal_zeroCountingMeasure_from_primePowerMoments",
+      "group": "component",
+      "owner": "AHVRPrimeMoments",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+      "source_line": 146,
+      "project_modules": 891,
+      "distinct_mathlib_imports": 100,
+      "new_owner": false
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.logWeightedPrimeSum_succ_sub",
+      "group": "arithmetic_bridge",
+      "owner": "AHVRPrimeLogCutoff",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeLogCutoff.lean",
+      "source_line": 17,
+      "project_modules": 854,
+      "distinct_mathlib_imports": 78,
+      "new_owner": true
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.dyadic_zero_reciprocal_bound",
+      "group": "arithmetic_bridge",
+      "owner": "AHVRPrimeZeroSum",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroSum.lean",
+      "source_line": 14,
+      "project_modules": 879,
+      "distinct_mathlib_imports": 77,
+      "new_owner": true
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.rawCharacterEstimate_of_truncatedExplicitFormula",
+      "group": "arithmetic_bridge",
+      "owner": "AHVRPrimeExplicitFormula",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeExplicitFormula.lean",
+      "source_line": 76,
+      "project_modules": 898,
+      "distinct_mathlib_imports": 97,
+      "new_owner": true
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowers_of_explicitFormula_and_zeroCounts",
+      "group": "arithmetic_bridge",
+      "owner": "AHVRPrimeExplicitFormula",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeExplicitFormula.lean",
+      "source_line": 198,
+      "project_modules": 898,
+      "distinct_mathlib_imports": 97,
+      "new_owner": true
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.digamma_re_ofReal_le_log",
+      "group": "zero_count",
+      "owner": "AHVRPrimeRealDigamma",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRealDigamma.lean",
+      "source_line": 16,
+      "project_modules": 1,
+      "distinct_mathlib_imports": 7,
+      "new_owner": true
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.lFunction_order_eq_multiplicity",
+      "group": "zero_count",
+      "owner": "AHVRPrimeOrderTransfer",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean",
+      "source_line": 38,
+      "project_modules": 879,
+      "distinct_mathlib_imports": 77,
+      "new_owner": true
+    },
+    {
+      "declaration": "AHVR.PrimeReconstruction.characterDyadicZeroCount_of_ahvr",
+      "group": "zero_count",
+      "owner": "AHVRPrimeCount",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeCount.lean",
+      "source_line": 35,
+      "project_modules": 903,
+      "distinct_mathlib_imports": 101,
+      "new_owner": true
+    },
+    {
+      "declaration": "AHVR.zeroCountingMeasure_from_primePowers_of_explicitFormula",
+      "group": "zero_count",
+      "owner": "AHVRPrimeCount",
+      "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeCount.lean",
+      "source_line": 92,
+      "project_modules": 903,
+      "distinct_mathlib_imports": 101,
+      "new_owner": true
+    }
+  ]
+}

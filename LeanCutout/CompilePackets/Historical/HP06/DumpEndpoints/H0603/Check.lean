@@ -1,0 +1,3 @@
+import FrontierClosedGraphSlicing
+
+#check @FrontierClosedGraphSlicing.ae_mem_closed_submodule_of_smooth_averages

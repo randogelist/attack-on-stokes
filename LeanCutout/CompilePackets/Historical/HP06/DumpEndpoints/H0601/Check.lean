@@ -1,0 +1,3 @@
+import FrontierSlicingEnergyClass
+
+#check @FrontierSlicingEnergyClass.weak_at_ae_of_energy_class_and_smooth_averages

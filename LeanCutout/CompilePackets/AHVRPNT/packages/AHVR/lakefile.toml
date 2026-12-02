@@ -1,0 +1,20 @@
+name = "AHVR"
+srcDir = "../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src"
+defaultTargets = ["AHVRLib"]
+moreLeanArgs = ["--tstack=400000"]
+
+[[require]]
+name = "GRH"
+path = "../GRH"
+
+[[require]]
+name = "HVRThree"
+path = "../HVRThree"
+
+[[require]]
+name = "HVRResolvent"
+path = "../HVRResolvent"
+
+[[lean_lib]]
+name = "AHVRLib"
+roots = ["AHVRAssembly", "AHVRBuild", "AHVRCharacter", "AHVRCharacterReflection", "AHVRDiagonal", "AHVRForward", "AHVRHadamard", "AHVRODE", "AHVRPrincipal", "AHVRReverse", "AHVRSelfAdjoint", "AHVRUniqueness"]

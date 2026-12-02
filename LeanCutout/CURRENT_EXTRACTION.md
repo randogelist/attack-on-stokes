@@ -1,6 +1,25 @@
-# Current extraction status — Batch 71
+# Current extraction status — Batch 72
 
-`!=!` **All 314 archived Lean files across ten packages have static transitive import closure.** The ten graphs cover 635 distinct project paths and have zero unresolved imports and zero cycles. The cutout now contains **3,647 direct Lean files** with static import closure at their respective foundations.
+All 36 AHVRPNT v12 release-designated declarations now have native source paths and static project import closure. The pass added 11 release sources and 20 pinned development donors, bringing in the seven owner modules required by the nine formerly absent declarations. Thirty of the 31 files match their pinned origins byte for byte. `TruncatedExplicitFormula` uses the import replacement specified by the release. [Batch 72 import register](BATCH_72_IMPORT_CLOSURE.json)
+
+| AHVRPNT v12 graph | Count |
+| --- | ---: |
+| Public declarations / distinct source owners | 36 / 20 |
+| Existing project modules reused | 898 |
+| Added project modules | 31 |
+| Reachable project modules | 929 |
+| Project import edges | 1,612 |
+| Distinct external Mathlib modules | 104 |
+| Unresolved project imports | 0 |
+| New Lean verifications | 0 |
+
+The import graphs of `AHVRPNT` and `AHVRPrimeMoments` together cover all 20 owners. Each declaration also has an individually addressable source check. The release resolves against Lean 4.33.0 and Mathlib `db584cd6`. [AHVRPNT public checks](CompilePackets/AHVRPNT/endpoints.json)
+
+Across `LeanCutout` there are **3,678 imported Lean source files** with registered static closure. The check packets add **69 generated Lean files** covering eight periodic FDSN declaration checks, 36 AHVRPNT declaration checks, one AHVRPNT aggregate and 24 historical declaration checks. This gives **3,747 direct Lean paths** in total. Compilation, declaration checking and axiom auditing require separate Netcup evidence. [Historical source checks](CompilePackets/Historical/endpoints.json)
+
+## Batch 71 historical package import closure
+
+`!=!` **All 314 archived Lean files across ten packages have static transitive import closure.** The ten graphs cover 635 distinct project paths and have zero unresolved imports and zero cycles. At Batch 71 the cutout contained **3,647 direct Lean files** with static import closure at their respective foundations.
 
 | Package | Archived roots | Reachable project files |
 |---|---:|---:|
