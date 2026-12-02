@@ -3877,6 +3877,101 @@ theorem contDiff_inverse_weighted_state {V E : Type*}
   rw [heq]
   exact hfour.comp contDiff_id.neg
 
+/-- Encode a physical Schwartz datum in the polynomially weighted restart
+space. Removing the weight and Fourier inversion recover its original trace. -/
+theorem exists_weighted_schwartz_initial {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] (g : 𝓢(V, E)) (m : ℕ) :
+    let w (x : V) := (1 + ‖x‖) ^ m
+    ∃ U : Lp E 2 (volume : Measure V),
+      (U : V → E) =ᵐ[volume] (fun x => w x • (𝓕 g) x) ∧
+      (fun x => (w x)⁻¹ • U x) =ᵐ[volume] ((𝓕 g : 𝓢(V, E)) : V → E) ∧
+      𝓕⁻ (fun x => (w x)⁻¹ • U x) = (g : V → E) := by
+  intro w
+  let G : 𝓢(V,E) := 𝓕 g
+  let H := SchwartzMap.smulLeftCLM E (fun x : V => (1 + ‖x‖ ^ 2) ^ (m : ℝ)) G
+  have hH (x : V) : H x = ((1 + ‖x‖ ^ 2) ^ m : ℝ) • G x := by
+    unfold H
+    rw [SchwartzMap.smulLeftCLM_apply_apply (Function.hasTemperateGrowth_one_add_norm_sq_rpow V (m : ℝ)),
+      Real.rpow_natCast]
+  have hw (x : V) : 0 < w x := by dsimp [w]; positivity
+  have hi : MemLp (fun x => w x • G x) 2 volume := by
+    have hc := (H.memLp 2 volume).const_smul ((2 : ℝ) ^ m)
+    apply hc.of_le (by dsimp [w]; fun_prop)
+    filter_upwards with x
+    change ‖w x • G x‖ ≤ ‖((2 : ℝ) ^ m) • H x‖
+    rw [hH, smul_smul, norm_smul, norm_smul, Real.norm_of_nonneg (hw x).le,
+      Real.norm_of_nonneg (by positivity)]
+    apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (by positivity) (by nlinarith [sq_nonneg (‖x‖ - 1)]) m
+  let U := hi.toLp (fun x => w x • G x)
+  have he : (U : V → E) =ᵐ[volume] fun x => w x • G x := hi.coeFn_toLp
+  have hu : (fun x => (w x)⁻¹ • U x) =ᵐ[volume] (G : V → E) := by
+    filter_upwards [he] with x hx
+    change (w x)⁻¹ • U x = G x
+    rw [hx, smul_smul, inv_mul_cancel₀ (hw x).ne', one_smul]
+  refine ⟨U, he, hu, ?_⟩
+  funext x
+  rw [Real.fourierInv_congr_ae hu x]
+  change 𝓕⁻ ((𝓕 g : 𝓢(V, E)) : V → E) x = g x
+  rw [← SchwartzMap.fourierInv_coe]
+  simp
+
+/-- For Schwartz initial data with small inverse mass, at each prescribed spatial order
+the global mild evolution recovers the physical trace and has that spatial regularity. -/
+theorem exists_global_schwartz_mild_solution {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν) (g : 𝓢(V, E)) (k : ℕ) :
+    let H := Lp E 2 (volume : Measure V)
+    let w (x : V) := (1 + ‖x‖) ^ (m + (k+1))
+    let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+    let a := ν * (2 * Real.pi) ^ 2
+    let σ : ℂ := -(2 * Real.pi) * Complex.I
+    let A₀ := ∫⁻ x, ‖(𝓕 g) x‖ₑ / ‖x‖ₑ
+    1 < Module.finrank ℝ V → ‖σ‖ * A₀.toReal < a →
+    ∃ (initial : H) (K : ℝ → H →L[ℝ] H →L[ℝ] H) (C : ℝ), 0 ≤ C ∧ ContinuousOn K (Set.Ioi 0) ∧
+      (∀ s > 0, ∀ Y Z : H, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹) ∧
+      (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+        σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
+      ∃ z : ℝ → H, Continuous z ∧ z 0 = initial ∧
+        𝓕⁻ (unweight (z 0)) = (g : V → E) ∧
+        (∀ t, ContDiff ℝ (k+1 : ℕ) (𝓕⁻ (unweight (z t)))) ∧
+        ∀ t ≥ 0, z t = heatL2 (a*t) initial + ∫ s in 0..t, K (t-s) (z s) (z s) := by
+  intro H w unweight a σ A₀ hd hsmall
+  obtain ⟨initial, _, hrep, htrace⟩ := exists_weighted_schwartz_initial g (m+(k+1))
+  have hmass : (∫⁻ x, ‖unweight initial x‖ₑ / ‖x‖ₑ) = A₀ := by
+    apply lintegral_congr_ae
+    filter_upwards [hrep] with x hx
+    change ‖(w x)⁻¹ • initial x‖ₑ / ‖x‖ₑ = _
+    rw [hx]
+  have hfin : A₀ ≠ ⊤ := by
+    have hi := integrable_schwartz_inverse_fourier_mass hd g
+    have hn : ∀ᵐ x ∂(volume : Measure V), x ≠ 0 := by
+      rw [ae_iff]
+      simpa using (measure_singleton (μ := (volume : Measure V)) (0 : V))
+    have heq : A₀ = ∫⁻ x, ‖‖(𝓕 g) x‖ / ‖x‖‖ₑ := by
+      apply lintegral_congr_ae
+      filter_upwards [hn] with x hx
+      rw [Real.enorm_eq_ofReal (div_nonneg (norm_nonneg _) (norm_nonneg _)),
+        ENNReal.ofReal_div_of_pos (norm_pos_iff.mpr hx), ofReal_norm, ofReal_norm]
+    exact heq.trans_ne hi.hasFiniteIntegral.ne
+  have hwexp : m+k+1 = m+(k+1) := by omega
+  have h := exists_global_euclidean_mild_solution hfreq hnorm (m := m+k) (by omega) hν initial
+  simp only [hwexp] at h
+  obtain ⟨K, C, hC, hc, hKn, hKrep, z, hz, hz₀, he⟩ := h (hmass.trans_ne hfin)
+    (by change ‖σ‖ * (∫⁻ x, ‖unweight initial x‖ₑ / ‖x‖ₑ).toReal < a; rwa [hmass])
+  refine ⟨initial, K, C, hC, hc, hKn, hKrep, z, hz, hz₀, ?_, ?_, he⟩
+  · rw [hz₀]
+    exact htrace
+  · exact fun t => contDiff_inverse_weighted_state hm (k+1) (z t)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3977,3 +4072,5 @@ end Measureman
 #print axioms Measureman.exists_global_path_of_uniform_extension
 #print axioms Measureman.exists_global_euclidean_mild_solution
 #print axioms Measureman.contDiff_inverse_weighted_state
+#print axioms Measureman.exists_weighted_schwartz_initial
+#print axioms Measureman.exists_global_schwartz_mild_solution
