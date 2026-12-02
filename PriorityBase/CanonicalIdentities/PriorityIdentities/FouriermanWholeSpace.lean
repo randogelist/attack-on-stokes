@@ -537,6 +537,38 @@ theorem wholeSpaceThree_no_finite_fourier_of_enstrophy_restart
   rw [wholeSpaceThree_enstrophy_time_budget]
   exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.ofReal_lt_top) hbudget
 
+/-- A cubic enstrophy inequality gives a logarithmic bound controlled by
+the squared-enstrophy time budget. This scalar step applies to any compact
+interval within a classical front. -/
+theorem log_enstrophy_le_integral_of_cubic
+    {Y D : ℝ → ℝ} {a b k : ℝ} (hab : a ≤ b) (hk : 0 ≤ k)
+    (hy : ContinuousOn Y (Set.Icc a b)) (hd : ContinuousOn D (Set.Icc a b))
+    (hn : ∀ t ∈ Set.Icc a b, 0 ≤ Y t)
+    (hderiv : ∀ t ∈ Set.Ioo a b, HasDerivAt Y (D t) t)
+    (hcubic : ∀ t ∈ Set.Ioo a b, D t ≤ k * Y t ^ 3) :
+    Real.log (Y b + 1) - Real.log (Y a + 1) ≤
+      k * (∫ t in a..b, Y t ^ 2) := by
+  have hp (t) (ht : t ∈ Set.Icc a b) : 0 < Y t + 1 := by linarith [hn t ht]
+  have hy1 : ContinuousOn (fun t => Y t + 1) (Set.Icc a b) := hy.add continuousOn_const
+  have hlog : ContinuousOn (fun t => Real.log (Y t + 1)) (Set.Icc a b) :=
+    hy1.log fun t ht => (hp t ht).ne'
+  have hratio : ContinuousOn (fun t => D t / (Y t + 1)) (Set.Icc a b) :=
+    hd.div hy1 fun t ht => (hp t ht).ne'
+  have hi : IntervalIntegrable (fun t => D t / (Y t + 1)) volume a b :=
+    hratio.intervalIntegrable_of_Icc hab
+  have hs : IntervalIntegrable (fun t => k * Y t ^ 2) volume a b :=
+    (continuousOn_const.mul (hy.pow 2)).intervalIntegrable_of_Icc hab
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab hlog
+    (fun t ht => ((hderiv t ht).add_const 1).log (hp t ⟨ht.1.le, ht.2.le⟩).ne') hi
+  rw [← hFTC, ← intervalIntegral.integral_const_mul]
+  apply intervalIntegral.integral_mono_on_of_le_Ioo hab hi hs
+  intro t ht
+  apply (div_le_iff₀ (hp t ⟨ht.1.le, ht.2.le⟩)).mpr
+  calc
+    D t ≤ k * Y t ^ 3 := hcubic t ht
+    _ ≤ k * Y t ^ 2 * (Y t + 1) := by
+      nlinarith [mul_nonneg hk (sq_nonneg (Y t))]
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -559,3 +591,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_diverges_of_reciprocal
 #print axioms Mejor.Fourierman.wholeSpaceThree_no_finite_serrin_of_restart_bound
 #print axioms Mejor.Fourierman.wholeSpaceThree_no_finite_fourier_of_enstrophy_restart
+#print axioms Mejor.Fourierman.log_enstrophy_le_integral_of_cubic
