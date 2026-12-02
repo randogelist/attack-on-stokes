@@ -1,3 +1,3 @@
-import AHVRPrimeIdentification
+import AHVRPrimePoissonWitness
 
 #check AHVR.PrimeReconstruction.poissonIdentity_of_characterWitness
