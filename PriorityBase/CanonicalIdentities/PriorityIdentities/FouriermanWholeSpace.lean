@@ -1515,3 +1515,45 @@ end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_recovered_pressure_longitudinal
 #print axioms Mejor.Fourierman.wholeSpaceThree_recovered_pressure_leray_zero
+
+namespace Mejor.Fourierman
+open MeasureTheory FourierTransform MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped FourierTransform
+
+/-- At every nonzero frequency, the coordinate curl equations imply that
+a complex field is a scalar multiple of the real frequency vector. -/
+theorem wholeSpaceThree_longitudinal_of_frequency_curl_zero
+    (ξ : Space) (z : ComplexVector) (hξ : ξ ≠ 0)
+    (hcurl : ∀ i j : Fin 3, (ξ i : ℂ) * z j = (ξ j : ℂ) * z i) :
+    ∃ c : ℂ, z = c • complexifyVectorLI ξ := by
+  obtain ⟨j, hj⟩ : ∃ j : Fin 3, ξ j ≠ 0 := by
+    by_contra h
+    apply hξ
+    ext i
+    exact (not_ne_iff.mp fun hi => h ⟨i, hi⟩)
+  have hj' : (ξ j : ℂ) ≠ 0 := by exact_mod_cast hj
+  refine ⟨z j / (ξ j : ℂ), ?_⟩
+  ext i
+  simp only [PiLp.smul_apply, complexifyVectorLI_apply, smul_eq_mul]
+  rw [div_mul_eq_mul_div]
+  exact ((eq_div_iff hj').mpr (by simpa only [mul_comm] using (hcurl i j).symm))
+
+/-- The nonzero-frequency curl equations imply that a native L² pressure
+field lies in the Leray kernel. The zero frequency has zero volume. -/
+theorem wholeSpaceThree_pressure_leray_zero_of_frequency_curl_zero
+    (p : SpatialL2)
+    (hcurl : ∀ᵐ ξ : Space ∂volume, ∀ i j : Fin 3,
+      (ξ i : ℂ) * (𝓕 (complexifyL2 p) : ComplexL2) ξ j =
+        (ξ j : ℂ) * (𝓕 (complexifyL2 p) : ComplexL2) ξ i) :
+    MethbokeAddon.QuasiFeffermanA.LerayMultiplier.realLeray p = 0 := by
+  apply wholeSpaceThree_realLeray_eq_zero_of_longitudinal
+  have hn : ∀ᵐ ξ : Space ∂volume, ξ ≠ 0 := by
+    simp [ae_iff]
+  filter_upwards [hcurl, hn] with ξ hξ hx
+  exact wholeSpaceThree_longitudinal_of_frequency_curl_zero ξ _ hx hξ
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_pressure_leray_zero_of_frequency_curl_zero
