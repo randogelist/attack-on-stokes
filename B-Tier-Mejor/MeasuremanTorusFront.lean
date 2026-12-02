@@ -269,6 +269,100 @@ theorem torus_inverseNorm_interpolation {a : Frequency → ℝ}
   simpa only [hl, hh] using inverseNorm_interpolation Measure.count ha hr
     Measurable.of_discrete.aestronglyMeasurable Measurable.of_discrete.aestronglyMeasurable hli hhi
 
+private theorem count_lintegral_ofReal_tsum {f : Frequency → ℝ}
+    (hn : ∀ k, 0 ≤ f k) (hs : Summable f) :
+    (∫⁻ k, ENNReal.ofReal (f k) ∂Measure.count) = ENNReal.ofReal (∑' k, f k) := by
+  rw [lintegral_count, ENNReal.ofReal_tsum_of_nonneg hn hs]
+
+private theorem interval_lintegral_ofReal {f : ℝ → ℝ} {finish : ℝ}
+    (ht : 0 ≤ finish) (hc : ContinuousOn f (Icc 0 finish))
+    (hn : ∀ t ∈ Icc 0 finish, 0 ≤ f t) :
+    (∫⁻ t in Ioc 0 finish, ENNReal.ofReal (f t)) =
+      ENNReal.ofReal (∫ t in 0..finish, f t) := by
+  rw [intervalIntegral.integral_of_le ht]
+  apply (ofReal_integral_eq_lintegral_ofReal
+    (hc.integrableOn_Icc.mono_set Ioc_subset_Icc_self) ?_).symm
+  filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+  exact hn t (Ioc_subset_Icc_self ht)
+
+/-- Real Fourier mass of the physical velocity with the prescribed frequency weight. -/
+noncomputable def torusFourierMass (w : Frequency → ℝ) (v : Field) : ℝ :=
+  ∑' k, w k * ‖WithLp.toLp 2 (datumFourierCoeff v k)‖
+
+/-- The nonnegative-integral estimate gives the real energy inequality needed
+by the small inverse-norm bootstrap. -/
+theorem finiteFront_real_inverseNorm_energy {ν T finish : ℝ} {a : Field}
+    {u : Velocity} {p : Pressure} (H : InitialClassicalFront ν T a u p)
+    (hν : 0 ≤ ν) (hfinish : 0 ≤ finish) (hinside : finish < T) :
+    let A := torusFourierMass (fun k => (torusFrequencyNorm k)⁻¹)
+    let B := torusFourierMass (fun _ => 1)
+    let D := torusFourierMass torusFrequencyNorm
+    A (u finish) + (ν * (2 * Real.pi) ^ 2) * (∫ t in 0..finish, D (u t)) ≤
+      A a + (18 * Real.pi) * (∫ t in 0..finish, B (u t) ^ 2) := by
+  dsimp only
+  let A := torusFourierMass (fun k => (torusFrequencyNorm k)⁻¹)
+  let B := torusFourierMass (fun _ => 1)
+  let D := torusFourierMass torusFrequencyNorm
+  have hn (w : Frequency → ℝ) (hw : ∀ k, 0 ≤ w k) (v : Field) :
+      0 ≤ torusFourierMass w v := tsum_nonneg fun k => mul_nonneg (hw k) (norm_nonneg _)
+  have hcA := finiteFront_weightedAmplitude H hinside (fun k => (torusFrequencyNorm k)⁻¹)
+    (fun _ => inv_nonneg.mpr (norm_nonneg _)) torusFrequencyNorm_inv_le_weight
+  have hcB := finiteFront_weightedAmplitude H hinside (fun _ => 1)
+    (fun _ => zero_le_one) torusSobolevWeight_one_le
+  have hcD := finiteFront_weightedAmplitude H hinside torusFrequencyNorm
+    (fun _ => norm_nonneg _) torusFrequencyNorm_le_weight
+  have hA (t : ℝ) (ht : t ∈ Icc 0 finish) :
+      (∫⁻ k, ENNReal.ofReal ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖ /
+        ENNReal.ofReal (torusFrequencyNorm k) ∂Measure.count) = ENNReal.ofReal (A (u t)) := by
+    unfold A torusFourierMass
+    rw [← count_lintegral_ofReal_tsum
+      (f := fun k => (torusFrequencyNorm k)⁻¹ * ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖)
+      (fun k => mul_nonneg (inv_nonneg.mpr (norm_nonneg _)) (norm_nonneg _)) (hcA.1 t ht)]
+    apply lintegral_congr
+    intro k
+    by_cases hk : k = 0
+    · subst k
+      have htT : t ∈ Ico 0 T := ⟨ht.1, ht.2.trans_lt hinside⟩
+      have hz := smoothSigmaZero_fourier_meanZero (initial_front_smooth_slices ν T a u p H t htT)
+      have hzero : datumFourierCoeff (u t) 0 = 0 := funext hz
+      simp [hzero]
+    · have hpos : 0 < torusFrequencyNorm k := zero_lt_one.trans_le (torusFrequencyNorm_one_le hk)
+      rw [mul_comm, ← div_eq_mul_inv]
+      exact (ENNReal.ofReal_div_of_pos hpos).symm
+  have hB (t : ℝ) (ht : t ∈ Icc 0 finish) :
+      (∫⁻ k, ENNReal.ofReal ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖ ∂Measure.count) =
+        ENNReal.ofReal (B (u t)) := by
+    simpa [B, torusFourierMass] using count_lintegral_ofReal_tsum
+      (fun k => mul_nonneg zero_le_one (norm_nonneg _)) (hcB.1 t ht)
+  have hD (t : ℝ) (ht : t ∈ Icc 0 finish) :
+      (∫⁻ k, ENNReal.ofReal (torusFrequencyNorm k) *
+        ENNReal.ofReal ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖ ∂Measure.count) =
+        ENNReal.ofReal (D (u t)) := by
+    simpa only [ENNReal.ofReal_mul (norm_nonneg (E := EuclideanSpace ℂ (Fin 3)) _), D, torusFourierMass, torusFrequencyNorm]
+      using count_lintegral_ofReal_tsum
+        (fun k => mul_nonneg (norm_nonneg _) (norm_nonneg _)) (hcD.1 t ht)
+  have energy := finiteFront_physical_inverseNorm_energy H hν hfinish hinside
+  rw [← H.initial, hA finish ⟨hfinish, le_rfl⟩, hA 0 ⟨le_rfl, hfinish⟩] at energy
+  rw [setLIntegral_congr_fun measurableSet_Ioc (fun t ht => hD t (Ioc_subset_Icc_self ht)),
+    setLIntegral_congr_fun measurableSet_Ioc (fun t ht =>
+      (congrArg (fun x : ℝ≥0∞ => x ^ 2) (hB t (Ioc_subset_Icc_self ht))).trans
+        (ENNReal.ofReal_pow (hn _ (fun _ => zero_le_one) _) 2).symm)] at energy
+  rw [interval_lintegral_ofReal (f := fun t => D (u t)) hfinish hcD.2 (fun t _ => hn _ (fun _ => norm_nonneg _) _),
+    interval_lintegral_ofReal (f := fun t => B (u t) ^ 2) hfinish (hcB.2.pow 2) (fun _ _ => sq_nonneg _),
+    ← ENNReal.ofReal_mul (by positivity : 0 ≤ ν * (2 * Real.pi) ^ 2),
+    ← ENNReal.ofReal_mul (by positivity : 0 ≤ 18 * Real.pi)] at energy
+  have hAn (v : Field) : 0 ≤ A v := hn _ (fun _ => inv_nonneg.mpr (norm_nonneg _)) _
+  have hDn : 0 ≤ (ν * (2 * Real.pi) ^ 2) * (∫ t in 0..finish, D (u t)) :=
+    mul_nonneg (by positivity) (intervalIntegral.integral_nonneg hfinish
+      (fun _ _ => hn _ (fun _ => norm_nonneg _) _))
+  have hBn : 0 ≤ (18 * Real.pi) * (∫ t in 0..finish, B (u t) ^ 2) :=
+    mul_nonneg (by positivity) (intervalIntegral.integral_nonneg hfinish (fun _ _ => sq_nonneg _))
+  have hleft := ENNReal.ofReal_add (hAn (u finish)) hDn
+  have hright := ENNReal.ofReal_add (hAn (u 0)) hBn
+  rw [← hleft, ← hright] at energy
+  rw [← H.initial]
+  exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg (hAn (u 0)) hBn)).1 energy
+
 end Measureman
 
 #print axioms Measureman.finiteFront_projected_hasDerivAt
@@ -278,3 +372,4 @@ end Measureman
 #print axioms Measureman.finiteFront_weightedAmplitude
 #print axioms Measureman.torusFrequencyNorm_inv_le_weight
 #print axioms Measureman.torus_inverseNorm_interpolation
+#print axioms Measureman.finiteFront_real_inverseNorm_energy
