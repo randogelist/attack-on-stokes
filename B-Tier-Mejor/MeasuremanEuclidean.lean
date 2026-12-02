@@ -3110,6 +3110,76 @@ theorem exists_euclidean_mild_energy_rep {V E : Type*}
   have hkernel (r : ℝ) : -(a * (s - r) * ‖x‖ ^ 2) = a * ‖x‖ ^ 2 * (r - s) := by ring
   simpa only [hheat, hkernel] using hx
 
+/-- Multiplication by a square-integrable scalar multiplier is Lipschitz
+from Fourier L² into Fourier L¹. -/
+theorem exists_lipschitz_L2_to_L1_multiplier {V E : Type*} [MeasurableSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
+    {b : V → ℝ} (hb : MemLp b 2 μ) :
+    ∃ B : Lp E 2 μ → Lp E 1 μ,
+      LipschitzWith (eLpNorm b 2 μ).toNNReal B ∧
+      ∀ U, (B U : V → E) =ᵐ[μ] fun x => b x • U x := by
+  letI : ENNReal.HolderTriple 2 2 1 := by
+    have h : Real.HolderTriple 2 2 1 := by constructor <;> norm_num
+    simpa using h.ennrealOfReal
+  have bound (U : Lp E 2 μ) : eLpNorm (fun x => b x • U x) 1 μ ≤ eLpNorm b 2 μ * ‖U‖ₑ := by
+    rw [Lp.enorm_def]
+    exact eLpNorm_smul_le_mul_eLpNorm (p := 2) (q := 2) (r := 1)
+      (Lp.memLp U).aestronglyMeasurable hb.aestronglyMeasurable
+  have mem (U : Lp E 2 μ) : MemLp (fun x => b x • U x) 1 μ :=
+    ⟨hb.aestronglyMeasurable.smul (Lp.memLp U).aestronglyMeasurable,
+      (bound U).trans_lt (ENNReal.mul_lt_top hb.2 enorm_lt_top)⟩
+  let B (U : Lp E 2 μ) := (mem U).toLp (fun x => b x • U x)
+  have hrep (U : Lp E 2 μ) : (B U : V → E) =ᵐ[μ] fun x => b x • U x :=
+    (mem U).coeFn_toLp
+  refine ⟨B, fun U W => ?_, hrep⟩
+  rw [edist_eq_enorm_sub, edist_eq_enorm_sub, Lp.enorm_def,
+    ENNReal.coe_toNNReal hb.2.ne]
+  calc
+    _ = eLpNorm (fun x => b x • (U - W) x) 1 μ := by
+      apply eLpNorm_congr_ae
+      filter_upwards [Lp.coeFn_sub (B U) (B W), hrep U, hrep W, Lp.coeFn_sub U W]
+        with x h₁ h₂ h₃ h₄
+      simp only [Pi.sub_apply] at h₁ h₄
+      rw [h₁, h₂, h₃, h₄, smul_sub]
+    _ ≤ _ := bound (U - W)
+
+/-- Above one derivative beyond half the dimension, both Fourier masses
+in the continuation estimate vary continuously with the weighted state. -/
+theorem continuous_euclidean_fourier_masses {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) :
+    Continuous (fun U : Lp E 2 (volume : Measure V) =>
+      ∫ x, ‖(((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹ • U x‖) ∧
+    Continuous (fun U : Lp E 2 (volume : Measure V) =>
+      ∫ x, ‖x‖ * ‖(((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹ • U x‖) := by
+  let b (x : V) := (((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹
+  have hb : MemLp b 2 volume := memLp_polynomialWeight_inv (by omega)
+  have hc : MemLp (fun x : V => ‖x‖ * b x) 2 volume := by
+    apply (memLp_polynomialWeight_inv (V := V) hm).of_le (by dsimp [b]; fun_prop)
+    filter_upwards with x
+    rw [Real.norm_of_nonneg (by dsimp [b]; positivity), Real.norm_of_nonneg (by positivity)]
+    dsimp [b]
+    rw [pow_succ, mul_inv, ← mul_assoc, mul_comm ‖x‖]
+    calc
+      _ = ((1 + ‖x‖) ^ m)⁻¹ * (‖x‖ * (1 + ‖x‖)⁻¹) := by ring
+      _ ≤ _ := mul_le_of_le_one_right (by positivity) (by
+        rw [← div_eq_mul_inv]
+        exact (div_le_one (by positivity)).2 (by linarith))
+  have mass {q : V → ℝ} (hq : MemLp q 2 (volume : Measure V)) :
+      Continuous (fun U : Lp E 2 (volume : Measure V) => ∫ x, ‖q x • U x‖) := by
+    obtain ⟨B, hB, hrep⟩ := exists_lipschitz_L2_to_L1_multiplier (E := E) hq
+    have heq (U : Lp E 2 (volume : Measure V)) : ‖B U‖ = ∫ x, ‖q x • U x‖ := by
+      have hmU : AEStronglyMeasurable (fun x => ‖q x • U x‖) volume :=
+        (hq.aestronglyMeasurable.smul (Lp.memLp U).aestronglyMeasurable).norm
+      rw [Lp.norm_def, eLpNorm_congr_ae (hrep U), eLpNorm_one_eq_lintegral_enorm,
+        integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun _ => norm_nonneg _) hmU]
+      simp only [← ofReal_norm]
+    simpa only [heq] using hB.continuous.norm
+  refine ⟨mass hb, ?_⟩
+  simpa only [mul_smul, norm_smul (‖_‖ : ℝ), Real.norm_of_nonneg (norm_nonneg _)] using mass hc
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3194,3 +3264,5 @@ end Measureman
 #print axioms Measureman.norm_projectedFourierDivergence_le_convolution
 #print axioms Measureman.euclidean_inverseNorm_energy
 #print axioms Measureman.exists_euclidean_mild_energy_rep
+#print axioms Measureman.exists_lipschitz_L2_to_L1_multiplier
+#print axioms Measureman.continuous_euclidean_fourier_masses
