@@ -923,6 +923,52 @@ theorem tendsto_heat_L2 {V E : Type*}
     (ENNReal.continuous_ofReal.continuousAt.tendsto.comp hint)
   simpa [Function.comp_def] using h
 
+/-- The nonnegative-time heat multiplier is a contraction in the weighted
+Fourier norm when applied after multiplication by the Sobolev weight. -/
+theorem memLp_heat_multiplier {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {μ : Measure V} {f : V → E} (hf : MemLp f 2 μ) {t : ℝ} (ht : 0 ≤ t) :
+    let evolved (x : V) := Real.exp (-(t * ‖x‖ ^ 2)) • f x
+    MemLp evolved 2 μ ∧ eLpNorm evolved 2 μ ≤ eLpNorm f 2 μ := by
+  dsimp only
+  have hc : Continuous (fun x : V => Real.exp (-(t * ‖x‖ ^ 2))) :=
+    Real.continuous_exp.comp ((continuous_const.mul (continuous_norm.pow 2)).neg)
+  have hb : ∀ᵐ x ∂μ, ‖Real.exp (-(t * ‖x‖ ^ 2)) • f x‖ ≤ ‖f x‖ := by
+    filter_upwards with x
+    rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
+    exact mul_le_of_le_one_left (norm_nonneg _)
+      (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg ht (sq_nonneg _))))
+  exact ⟨hf.of_le (hc.aestronglyMeasurable.smul hf.aestronglyMeasurable) hb,
+    eLpNorm_mono_ae hb⟩
+
+/-- The heat evolution defines a continuous L² path with the given initial
+datum and a uniform contraction bound. -/
+theorem exists_continuous_heat_L2 {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {μ : Measure V} {f : V → E} (hf : MemLp f 2 μ) :
+    ∃ U : ℝ → Lp E 2 μ, Continuous U ∧ U 0 = hf.toLp f ∧
+      ∀ t : ℝ, ‖U t‖ₑ ≤ eLpNorm f 2 μ ∧
+        (U t : V → E) =ᵐ[μ] fun x => Real.exp (-(max t 0 * ‖x‖ ^ 2)) • f x := by
+  let heat (t : ℝ) (x : V) := Real.exp (-(max t 0 * ‖x‖ ^ 2)) • f x
+  have hm (t : ℝ) : MemLp (heat t) 2 μ := (memLp_heat_multiplier hf (le_max_right t 0)).1
+  let U (t : ℝ) := (hm t).toLp (heat t)
+  refine ⟨U, ?_, ?_, fun t => ⟨?_, (hm t).coeFn_toLp⟩⟩
+  · apply continuous_iff_continuousAt.mpr
+    intro t₀
+    apply EMetric.tendsto_nhds.mpr
+    intro ε hε
+    filter_upwards [(tendsto_heat_L2 hf t₀).eventually (eventually_lt_nhds hε)] with t ht
+    change edist ((hm t).toLp (heat t)) ((hm t₀).toLp (heat t₀)) < ε
+    rw [Lp.edist_toLp_toLp]
+    exact ht
+  · apply MemLp.toLp_congr
+    exact Eventually.of_forall fun x => by simp [heat]
+  · change ‖(hm t).toLp (heat t)‖ₑ ≤ eLpNorm f 2 μ
+    rw [Lp.enorm_toLp]
+    exact (memLp_heat_multiplier hf (le_max_right t 0)).2
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -956,3 +1002,5 @@ end Measureman
 #print axioms Measureman.inverseSqrt_heatKernel_timeIntegral
 #print axioms Measureman.heatDuhamel_norm_le
 #print axioms Measureman.tendsto_heat_L2
+#print axioms Measureman.memLp_heat_multiplier
+#print axioms Measureman.exists_continuous_heat_L2
