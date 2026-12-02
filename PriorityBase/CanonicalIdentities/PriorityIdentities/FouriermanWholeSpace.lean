@@ -2086,3 +2086,53 @@ end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_leray_scalarGradient_eq_zero_of_gradient_memLp
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_ae_momentum_c2_pressure
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open scoped InnerProductSpace
+
+/-- On classical three-dimensional whole-space slices, the momentum
+identity implies the cubic enstrophy inequality with a uniform viscosity-dependent constant. -/
+theorem wholeSpaceThree_cubic_of_ae_momentum (ν : ℝ) (hν : 0 < ν) :
+    ∃ k : ℝ, 0 ≤ k ∧
+      ∀ (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t : ℝ)
+        (_ : HasDerivAt u uₜ t) (_ : Solenoidal (physicalH1Velocity (u t)))
+        (v : Space → Space) (_ : ContDiff ℝ 1 v) (_ : ContDiff ℝ 1 (fderiv ℝ v))
+        (_ : v =ᵐ[volume] (physicalH1Velocity (u t) : Space → Space))
+        (_ : ∀ i : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector i)) 2 volume)
+        (_ : ∀ i j : Fin 3, MemLp (fun x =>
+          fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)) 2 volume)
+        (H : Fin 3 → Fin 3 → SpatialL2)
+        (_ : ∀ i, SpatialWeakGradient (physicalH1Gradient i (u t)) (H i))
+        (conv : SpatialL2)
+        (_ : (conv : Space → Space) =ᵐ[volume] fun x => fderiv ℝ v x (v x))
+        (_ : ((∑ i : Fin 3, H i i : SpatialL2) : Space → Space) =ᵐ[volume]
+          fun x => ∑ i : Fin 3, fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector i))
+        (ψ : Space → ℝ) (_ : ContDiff ℝ 2 ψ),
+        (∀ᵐ x ∂volume, physicalH1Velocity uₜ x + conv x + scalarGradient ψ x =
+          (ν • (∑ i : Fin 3, H i i) : SpatialL2) x) →
+        ∃ d : ℝ, HasDerivAt (fun s => physicalH1Enstrophy (u s)) d t ∧
+          d ≤ k * physicalH1Enstrophy (u t) ^ 3 := by
+  obtain ⟨k, hk, hcubic⟩ := wholeSpaceThree_cubic_of_enstrophy_balance ν hν
+  refine ⟨k, hk, ?_⟩
+  intro u uₜ t hu hsol v hv hD hvu h₁ h₂ H hH conv hconv hlap ψ hψ hm
+  let L : SpatialL2 := ∑ i : Fin 3, H i i
+  have hd := wholeSpaceThree_enstrophy_balance_of_ae_momentum_c2_pressure
+    u uₜ t ν hu hsol H hH conv ψ hψ hm
+  refine ⟨_, hd, hcubic v (u t) _ hv hD hvu h₁ h₂ ?_⟩
+  have hnorm := eLpNorm_congr_ae (p := 2) hlap
+  rw [← hnorm, ← Lp.norm_def]
+  have hpair : inner ℝ L conv = ∫ x, inner ℝ (fderiv ℝ v x (v x))
+      (∑ i : Fin 3, fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector i)) := by
+    rw [L2.inner_def]
+    apply integral_congr_ae
+    filter_upwards [hconv, hlap] with x hc hl
+    change inner ℝ (L x) (conv x) = _
+    rw [show L x = _ from hl, hc, real_inner_comm]
+  change 2 * inner ℝ L conv - 2 * ν * ‖L‖ ^ 2 + 2 * ν * ‖L‖ ^ 2 = _
+  rw [sub_add_cancel, hpair]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_cubic_of_ae_momentum
