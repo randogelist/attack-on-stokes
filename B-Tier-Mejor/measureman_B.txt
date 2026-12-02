@@ -714,8 +714,27 @@ moment, so dominated convergence applies to the differentiated inverse
 transform. Native Lean 4.33.0 checked MeasuremanContinuation,
 MeasuremanTorus, MeasuremanTorusFront and MeasuremanEuclidean.
 The theorem exists_global_real_velocity_pressure_with_smooth_spatial_fields
-uses propext, Classical.choice and Quot.sound. Higher temporal and mixed
-regularity and the Gaussian event proofs remain open.
+uses propext, Classical.choice and Quot.sound.
+
+For every polynomial Fourier weight, the Euclidean velocity path is
+smooth in time as an L²-valued function on the closed half-line. The
+unheated quadratic forcing maps two higher weighted spaces continuously
+and bilinearly into the target weight. The diffusion term uses two extra
+powers of the weight. Integrating the pointwise Fourier ODE recovers
+the L²-valued time derivative, including the initial right derivative.
+Induction in the ODE gives smoothness at every weight. The pressure
+multiplier gives the same time regularity for all weighted pressure paths.
+
+For the real velocity and scalar pressure in the momentum equation, each
+spatial derivative of every order is a smooth time path in the uniform
+norm on bounded continuous multilinear fields. This includes all time
+orders after taking spatial derivatives and applies up to the initial
+trace. Native Lean 4.33.0 checked MeasuremanContinuation, MeasuremanTorus,
+MeasuremanTorusFront and MeasuremanEuclidean. The theorem
+exists_global_real_velocity_pressure_with_smooth_derivative_paths uses
+propext, Classical.choice and Quot.sound. The remaining deterministic
+formalization is the joint spacetime smoothness statement on the product
+domain. The Gaussian event and historical T³ source checks are open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources
