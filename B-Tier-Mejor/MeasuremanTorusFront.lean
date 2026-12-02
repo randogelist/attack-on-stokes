@@ -432,6 +432,42 @@ theorem finiteFront_squaredMass_budget {ν T finish : ℝ} {a : Field}
     rw [hinit]
     exact finiteFront_real_inverseNorm_energy H hν ht.1 (ht.2.trans_lt hinside)
 
+/-- The unweighted Fourier mass bounds the pointwise physical velocity. -/
+theorem finiteFront_velocity_norm_le_fourierMass {ν T : ℝ} {a : Field}
+    {u : Velocity} {p : Pressure} (H : InitialClassicalFront ν T a u p)
+    {t : ℝ} (ht : t ∈ Ico 0 T) (x : Vec) :
+    ‖u t x‖ ≤ 3 * torusFourierMass (fun _ => 1) (u t) := by
+  let M := torusFourierMass (fun _ => 1) (u t)
+  let amp (k : Frequency) := ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖
+  have ha := initial_front_smooth_slices ν T a u p H t ht
+  have hs : Summable amp := by
+    have h := (finiteFront_weightedAmplitude H ht.2 (fun _ => 1)
+      (fun _ => zero_le_one) torusSobolevWeight_one_le).1 t ⟨ht.1, le_rfl⟩
+    simpa only [amp, one_mul] using h
+  have hM : 0 ≤ M := tsum_nonneg fun _ => mul_nonneg zero_le_one (norm_nonneg _)
+  have hc (i : Fin 3) : ‖u t x i‖ ≤ M := by
+    let term (k : Frequency) := fourierCharacter k x * datumFourierCoeff (u t) k i
+    have hb (k : Frequency) : ‖term k‖ ≤ amp k := by
+      convert PiLp.norm_apply_le (WithLp.toLp 2 (datumFourierCoeff (u t) k)) i using 1
+      simp [term, fourierCharacter_norm]
+    have hterm : Summable (fun k => ‖term k‖) :=
+      hs.of_nonneg_of_le (fun _ => norm_nonneg _) hb
+    have heq : u t x i = (∑' k, term k).re := by
+      rw [← smoothFourierSynthesis_datum_eq (u t) ha.smooth ha.periodic]
+      rfl
+    rw [heq]
+    calc
+      _ ≤ ‖∑' k, term k‖ := Complex.abs_re_le_norm _
+      _ ≤ ∑' k, ‖term k‖ := norm_tsum_le_tsum_norm hterm
+      _ ≤ ∑' k, amp k := hterm.tsum_le_tsum hb hs
+      _ = M := by simp [M, amp, torusFourierMass]
+  apply le_of_pow_le_pow_left₀ two_ne_zero (mul_nonneg (by norm_num) hM)
+  rw [EuclideanSpace.norm_sq_eq]
+  calc
+    _ ≤ ∑ _i : Fin 3, M ^ 2 :=
+      Finset.sum_le_sum (fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hc i) 2)
+    _ ≤ _ := by simp; nlinarith [sq_nonneg M]
+
 end Measureman
 
 #print axioms Measureman.finiteFront_projected_hasDerivAt
@@ -443,3 +479,4 @@ end Measureman
 #print axioms Measureman.torus_inverseNorm_interpolation
 #print axioms Measureman.finiteFront_real_inverseNorm_energy
 #print axioms Measureman.finiteFront_squaredMass_budget
+#print axioms Measureman.finiteFront_velocity_norm_le_fourierMass
