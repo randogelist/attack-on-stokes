@@ -116,8 +116,48 @@ theorem finiteFront_continuous_sobolevPath {ν T finish : ℝ} {a : Field} {u : 
     rw [hcoeff t ht]
   · rw [torusSobolevInclusion_coeff, hcoeff t ht]
 
+/-- The finite-interval energy estimate expressed directly in the physical
+velocity coefficients, with the original datum at time zero. -/
+theorem finiteFront_physical_inverseNorm_energy {ν T finish : ℝ} {a : Field}
+    {u : Velocity} {p : Pressure} (H : InitialClassicalFront ν T a u p)
+    (hν : 0 ≤ ν) (hfinish : 0 ≤ finish) (hinside : finish < T) :
+    (∫⁻ k, ENNReal.ofReal ‖WithLp.toLp 2 (datumFourierCoeff (u finish) k)‖ / ENNReal.ofReal (torusFrequencyNorm k)
+      ∂Measure.count) +
+      ENNReal.ofReal (ν * (2 * Real.pi) ^ 2) * (∫⁻ t in Ioc 0 finish,
+        ∫⁻ k, ENNReal.ofReal (torusFrequencyNorm k) * ENNReal.ofReal ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖
+          ∂Measure.count) ≤
+    (∫⁻ k, ENNReal.ofReal ‖WithLp.toLp 2 (datumFourierCoeff a k)‖ / ENNReal.ofReal (torusFrequencyNorm k)
+      ∂Measure.count) +
+      ENNReal.ofReal (18 * Real.pi) * (∫⁻ t in Ioc 0 finish,
+        (∫⁻ k, ENNReal.ofReal ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖ ∂Measure.count) ^ 2) := by
+  obtain ⟨c, hc, hcoeff⟩ := finiteFront_continuous_sobolevPath H hinside
+  have hvel (t : ℝ) (ht : t ∈ Icc 0 finish) (k : Frequency) :
+      torusVelocityCoeff (c t) k = WithLp.toLp 2 (datumFourierCoeff (u t) k) := by
+    unfold torusVelocityCoeff
+    rw [hcoeff t ht]
+  have hfinal := finiteFront_inverseNorm_energy H hν hfinish hinside hc hcoeff
+  have hD : (∫⁻ t in Ioc (0 : ℝ) finish,
+      ∫⁻ k, ENNReal.ofReal (torusFrequencyNorm k) * ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖
+        ∂Measure.count) =
+      ∫⁻ t in Ioc (0 : ℝ) finish,
+      ∫⁻ k, ENNReal.ofReal (torusFrequencyNorm k) *
+        ENNReal.ofReal ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖ ∂Measure.count := by
+    apply setLIntegral_congr_fun measurableSet_Ioc
+    intro t ht
+    simp only [hvel t (Ioc_subset_Icc_self ht)]
+  have hB : (∫⁻ t in Ioc (0 : ℝ) finish,
+      (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖ ∂Measure.count) ^ 2) =
+      ∫⁻ t in Ioc (0 : ℝ) finish,
+      (∫⁻ k, ENNReal.ofReal ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖ ∂Measure.count) ^ 2 := by
+    apply setLIntegral_congr_fun measurableSet_Ioc
+    intro t ht
+    simp only [hvel t (Ioc_subset_Icc_self ht)]
+  simpa only [hvel finish ⟨hfinish, le_rfl⟩, hvel 0 ⟨le_rfl, hfinish⟩, H.initial, hD, hB]
+    using hfinal
+
 end Measureman
 
 #print axioms Measureman.finiteFront_projected_hasDerivAt
 #print axioms Measureman.finiteFront_inverseNorm_energy
 #print axioms Measureman.finiteFront_continuous_sobolevPath
+#print axioms Measureman.finiteFront_physical_inverseNorm_energy

@@ -602,8 +602,12 @@ axiom audit of local_initial_classical_front_exists and
 maximal_classical_lifetime_eq_top_of_uniform_H1 reported only propext,
 Classical.choice, and Quot.sound. The continuation theorem requires
 one bound on physicalH1Square (u t) for every pre-endpoint t, including
-zero. Applying the Measureman estimate to the finite-front path and
-deriving this uniform H1 bound from the Fourier estimates remain open.
+zero. MeasuremanTorusFront.lean now proves the inverse-norm energy
+inequality for the physical Fourier coefficients on every closed
+interval strictly inside the lifetime. The initial term is the original
+datum. The Lean 4.33.0 axiom audit reported only propext, Classical.choice,
+and Quot.sound. Deriving the uniform H1 bound up to the maximal lifetime
+from the Fourier estimates remains open.
 
 Repository sources
 
