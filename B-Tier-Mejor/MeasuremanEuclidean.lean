@@ -2690,6 +2690,38 @@ theorem exists_measurable_limit_selector {X E : Type*} [MeasurableSpace X]
     have hx : x ∈ S := hl.cauchySeq
     exact tendsto_nhds_unique (hh x hx) hl
 
+/-- A measurable path with relatively compact range admits finite-valued
+measurable approximations with arbitrarily small uniform error. -/
+theorem exists_simpleFunc_dist_lt_of_isCompact {X E : Type*}
+    [MeasurableSpace X] [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
+    {F : X → E} (hF : Measurable F) {S : Set E} (hS : IsCompact S)
+    (hmem : ∀ x, F x ∈ S) {ε : ℝ} (hε : 0 < ε) :
+    ∃ G : SimpleFunc X E, ∀ x, dist (G x) (F x) < ε := by
+  classical
+  have hcover : S ⊆ ⋃ y : E, Metric.ball y ε := by
+    intro x _
+    exact Set.mem_iUnion.mpr ⟨x, Metric.mem_ball_self hε⟩
+  obtain ⟨b, hb⟩ := hS.elim_finite_subcover (fun y : E => Metric.ball y ε)
+    (fun _ => Metric.isOpen_ball) hcover
+  let e := Fintype.equivFin ↥b
+  let c (n : ℕ) : E := if hn : n < Fintype.card ↥b then (e.symm ⟨n, hn⟩ : ↥b) else 0
+  refine ⟨(SimpleFunc.nearestPt c (Fintype.card ↥b)).comp F hF, ?_⟩
+  intro x
+  obtain ⟨y, hy⟩ := Set.mem_iUnion.mp (hb (hmem x))
+  obtain ⟨hyb, hxy⟩ := Set.mem_iUnion.mp hy
+  let n := e ⟨y, hyb⟩
+  have hc : c n = y := by
+    dsimp only [c]
+    rw [dif_pos n.isLt]
+    change (e.symm (e ⟨y, hyb⟩) : E) = y
+    rw [e.symm_apply_apply]
+  have hdist : edist (SimpleFunc.nearestPt c (Fintype.card ↥b) (F x)) (F x) <
+      ENNReal.ofReal ε := by
+    apply (SimpleFunc.edist_nearestPt_le c (F x) n.isLt.le).trans_lt
+    rw [hc, edist_comm]
+    exact edist_lt_ofReal.mpr (Metric.mem_ball.mp hxy)
+  exact edist_lt_ofReal.mp hdist
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2764,3 +2796,4 @@ end Measureman
 #print axioms Measureman.integral_L2_ae_eq_integral_fiber
 #print axioms Measureman.lintegral_uncurry_simple_L2_sq
 #print axioms Measureman.exists_measurable_limit_selector
+#print axioms Measureman.exists_simpleFunc_dist_lt_of_isCompact
