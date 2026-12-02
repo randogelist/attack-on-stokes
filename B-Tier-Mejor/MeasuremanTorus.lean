@@ -5,8 +5,8 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import SingularClosure.PhysicalNSEIdentity
 import SingularClosure.SobolevFourierConstraints
 
-open MeasureTheory Set SingularClosure
-open scoped ENNReal
+open Filter MeasureTheory Set SingularClosure
+open scoped ENNReal Topology
 
 namespace Measureman
 
@@ -340,6 +340,75 @@ theorem torus_inverseNorm_energy {ν start finish : ℝ} (htime : start ≤ fini
     simp only [heq (Ioc_subset_Icc_self ht)]
   simpa only [heq ⟨htime, le_rfl⟩, heq ⟨le_rfl, htime⟩, hD, hB] using h
 
+/-- Every component of the native Fourier right-hand side is
+continuous on H⁰ at a fixed mode. -/
+theorem continuous_torus_fullFourierRhs (ν : ℝ) (k : Frequency) (i : Fin 3) :
+    Continuous (fun c : TorusSobolev 0 => fullFourierRhs ν c k i) := by
+  change Continuous (fun c : TorusSobolev 0 =>
+    -((ν * (2 * Real.pi) ^ 2 * (galerkinFreqSq k : ℝ) : ℝ) : ℂ) * c.val k i -
+      coefficientLeray k (fullTransportCoefficients c k) i)
+  exact (continuous_const.mul (torusSobolevH0Coeff_continuous k i)).sub
+    (continuous_torus_projectedTransport k i)
+
+/-- The native coefficient integral equation with a continuous state
+implies the pointwise Fourier ODE at every interior time. -/
+theorem torus_hasDerivAt_of_coefficient_integral {ν start finish : ℝ} (htime : start ≤ finish)
+    {c : ℝ → TorusSobolev 0} (hc : ContinuousOn c (Icc start finish))
+    (hpath : ∀ t ∈ Icc start finish, ∀ k i,
+      (c t).val k i = (c start).val k i + ∫ s in start..t, fullFourierRhs ν (c s) k i) :
+    ∀ t ∈ Ioo start finish, ∀ k i,
+      HasDerivAt (fun τ => (c τ).val k i) (fullFourierRhs ν (c t) k i) t := by
+  intro t ht k i
+  let rhs (s : ℝ) := fullFourierRhs ν (c s) k i
+  have hrhs : ContinuousOn rhs (Icc start finish) :=
+    (continuous_torus_fullFourierRhs ν k i).comp_continuousOn hc
+  let extended := IccExtend htime ((Icc start finish).domRestrict rhs)
+  have hext : Continuous extended :=
+    continuous_IccExtend_iff.mpr (continuousOn_iff_continuous_domRestrict.mp hrhs)
+  have heq : EqOn extended rhs (Icc start finish) :=
+    fun _ hs => IccExtend_of_mem htime _ hs
+  have hprim := intervalIntegral.integral_hasDerivAt_right
+    (hext.intervalIntegrable start t) hext.stronglyMeasurable.stronglyMeasurableAtFilter
+    hext.continuousAt
+  have hplus := hprim.const_add ((c start).val k i)
+  rw [heq (Ioo_subset_Icc_self ht)] at hplus
+  apply hplus.congr_of_eventuallyEq
+  filter_upwards [isOpen_Ioo.mem_nhds ht] with s hs
+  rw [hpath s (Ioo_subset_Icc_self hs) k i]
+  congr 1
+  apply intervalIntegral.integral_congr
+  rw [uIcc_of_le hs.1.le]
+  exact fun x hx => (heq ⟨hx.1, hx.2.trans hs.2.le⟩).symm
+
+/-- The native strong coefficient contract supplies the pointwise
+Fourier ODE at interior times. Its almost-everywhere right-hand side
+upgrades through the continuous coefficient integral. -/
+theorem torus_strongCoefficient_hasDerivAt {ν T : ℝ} {a : Field}
+    {ha : SmoothSigmaZero a} (solution : GlobalStrongCoefficientNSE ν a ha) (hT : 0 < T) :
+    let c (t : ℝ) := torusSobolevInclusion 0 (solution.state t)
+    ∀ t ∈ Ioo (0 : ℝ) T, ∀ k i,
+      HasDerivAt (fun τ => (c τ).val k i) (fullFourierRhs ν (c t) k i) t := by
+  let c (t : ℝ) := torusSobolevInclusion 0 (solution.state t)
+  have hc : ContinuousOn c (Icc 0 T) :=
+    (torusSobolevInclusion 0).continuous.comp_continuousOn
+      (solution.continuous.mono fun _ h => h.1)
+  apply torus_hasDerivAt_of_coefficient_integral hT.le hc
+  intro t ht k i
+  let eval := torusSobolevH0Coeff k i
+  have heval := congrArg eval (solution.time_integral t ht.1)
+  change eval (c t) = eval (c 0 + ∫ s in (0 : ℝ)..t, solution.derivativeH0 s) at heval
+  rw [map_add, ← eval.intervalIntegral_comp_comm (solution.derivative_integrable t ht.1)] at heval
+  have hreplace : (∫ s in (0 : ℝ)..t, eval (solution.derivativeH0 s)) =
+      ∫ s in (0 : ℝ)..t, fullFourierRhs ν (c s) k i := by
+    simp only [intervalIntegral.integral_of_le ht.1]
+    apply integral_congr_ae
+    have hsub : Ioc (0 : ℝ) t ⊆ Icc (0 : ℝ) T := fun _ h => ⟨h.1.le, h.2.trans ht.2⟩
+    filter_upwards [(solution.equation T hT).filter_mono
+      (ae_mono (Measure.restrict_mono hsub le_rfl))] with s hs
+    exact (torusSobolevH0Coeff_apply k i (solution.derivativeH0 s)).trans (hs k i)
+  rw [hreplace] at heval
+  simpa only [eval, torusSobolevH0Coeff_apply] using heval
+
 end Measureman
 
 #print axioms Measureman.torus_projectedTransport_coeff
@@ -351,3 +420,5 @@ end Measureman
 #print axioms Measureman.torus_tensorCoefficient_le_amplitude
 #print axioms Measureman.torus_projectedTransport_norm_le
 #print axioms Measureman.torus_inverseNorm_energy
+#print axioms Measureman.torus_hasDerivAt_of_coefficient_integral
+#print axioms Measureman.torus_strongCoefficient_hasDerivAt
