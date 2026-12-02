@@ -121,6 +121,22 @@ private theorem restart_inverse_of_physical (u : Lp V 2 (volume : Measure X))
     have h := h₁.symm.trans h₂
     simpa only [hp, restart_complex_real_smul] using h
 
+/-- Inverse Fourier synthesis of an integrable Plancherel amplitude
+agrees everywhere with its continuous physical representative. -/
+theorem fourierman_euclidean_synthesis (u : X → V) (hu : MemLp u 2 volume) (hc : Continuous u)
+    (F : Lp V 1 (volume : Measure X)) (hF : ⇑F =ᵐ[volume] ⇑(𝓕 (hu.toLp u) : Lp V 2 volume)) :
+    𝓕⁻ (F : X → V) = u := by
+  have hf := (L1.integrable_coeFn F).congr hF
+  have he : 𝓕⁻ (F : X → V) = 𝓕⁻ (⇑(𝓕 (hu.toLp u) : Lp V 2 volume)) := by
+    funext x
+    simp only [Real.fourierInv_eq_fourier_neg]
+    exact Real.fourier_congr_ae hF _
+  apply MeasureTheory.Measure.eq_of_ae_eq (μ := volume) _ _ hc
+  · rw [he]
+    exact (restart_inverse_of_physical (hu.toLp u) hf).trans hu.coeFn_toLp
+  · exact VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
+      (continuous_fst.inner continuous_snd : Continuous (fun z : X × X => inner ℝ z.1 z.2)).neg (L1.integrable_coeFn F)
+
 private theorem restart_wave_component (ξ : X) (j : Fin d) :
     starRingEnd ℂ (fouriermanWave ξ.ofLp j) = ((2 * Real.pi * ξ j : ℝ) : ℂ) := by
   change starRingEnd ℂ ((2 * Real.pi : ℝ) • (ξ j : ℂ)) = _
