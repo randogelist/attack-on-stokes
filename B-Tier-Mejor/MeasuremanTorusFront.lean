@@ -363,6 +363,75 @@ theorem finiteFront_real_inverseNorm_energy {ν T finish : ℝ} {a : Field}
   rw [← H.initial]
   exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg (hAn (u 0)) hBn)).1 energy
 
+private theorem integral_of_summable_nonneg {f : Frequency → ℝ}
+    (hn : ∀ k, 0 ≤ f k) (hs : Summable f) :
+    (∫ k, f k ∂Measure.count) = ∑' k, f k := by
+  have hi : Integrable f Measure.count :=
+    integrable_count_iff.mpr (hs.congr fun k => (Real.norm_of_nonneg (hn k)).symm)
+  rw [integral_countable hi]
+  simp [Measure.real]
+
+/-- The squared Fourier mass has one bound on every interval before
+the lifetime of a physical torus solution with a small inverse norm. -/
+theorem finiteFront_squaredMass_budget {ν T finish : ℝ} {a : Field}
+    {u : Velocity} {p : Pressure} (H : InitialClassicalFront ν T a u p)
+    (hν : 0 ≤ ν) (hfinish : 0 ≤ finish) (hinside : finish < T)
+    (hsmall : (18 * Real.pi) * torusFourierMass (fun k => (torusFrequencyNorm k)⁻¹) a <
+      ν * (2 * Real.pi) ^ 2) :
+    (∫ t in 0..finish, torusFourierMass (fun _ => 1) (u t) ^ 2) ≤
+      torusFourierMass (fun k => (torusFrequencyNorm k)⁻¹) a ^ 2 /
+        (ν * (2 * Real.pi) ^ 2 -
+          (18 * Real.pi) * torusFourierMass (fun k => (torusFrequencyNorm k)⁻¹) a) := by
+  let A (t : ℝ) := torusFourierMass (fun k => (torusFrequencyNorm k)⁻¹) (u t)
+  let B (t : ℝ) := torusFourierMass (fun _ => 1) (u t)
+  let D (t : ℝ) := torusFourierMass torusFrequencyNorm (u t)
+  have hcA := finiteFront_weightedAmplitude H hinside (fun k => (torusFrequencyNorm k)⁻¹)
+    (fun _ => inv_nonneg.mpr (norm_nonneg _)) torusFrequencyNorm_inv_le_weight
+  have hcB := finiteFront_weightedAmplitude H hinside (fun _ => 1)
+    (fun _ => zero_le_one) torusSobolevWeight_one_le
+  have hcD := finiteFront_weightedAmplitude H hinside torusFrequencyNorm
+    (fun _ => norm_nonneg _) torusFrequencyNorm_le_weight
+  have hinit : A 0 = torusFourierMass (fun k => (torusFrequencyNorm k)⁻¹) a :=
+    congrArg (torusFourierMass (fun k => (torusFrequencyNorm k)⁻¹)) H.initial
+  have hinterp (t : ℝ) (ht : t ∈ Icc 0 finish) : B t ^ 2 ≤ A t * D t := by
+    let amp (k : Frequency) := ‖WithLp.toLp 2 (datumFourierCoeff (u t) k)‖
+    have hn (k : Frequency) : 0 ≤ amp k := norm_nonneg _
+    have htT : t ∈ Ico 0 T := ⟨ht.1, ht.2.trans_lt hinside⟩
+    have hz : datumFourierCoeff (u t) 0 = 0 :=
+      funext (smoothSigmaZero_fourier_meanZero (initial_front_smooth_slices ν T a u p H t htT))
+    have hampz : amp 0 = 0 := by simp [amp, hz]
+    have hAs : Summable (fun k => amp k / torusFrequencyNorm k) := by
+      simpa only [div_eq_mul_inv, mul_comm] using hcA.1 t ht
+    have hBs : Summable amp := by simpa only [one_mul] using hcB.1 t ht
+    have hDs : Summable (fun k => amp k * torusFrequencyNorm k) := by
+      simpa only [mul_comm] using hcD.1 t ht
+    have h := torus_inverseNorm_interpolation hn hampz hAs hDs
+    rw [integral_of_summable_nonneg hn hBs,
+      integral_of_summable_nonneg (f := fun k => amp k / torusFrequencyNorm k)
+        (fun k => div_nonneg (hn k) (norm_nonneg _)) hAs,
+      integral_of_summable_nonneg (f := fun k => amp k * torusFrequencyNorm k)
+        (fun k => mul_nonneg (hn k) (norm_nonneg _)) hDs] at h
+    simpa only [A, B, D, torusFourierMass, one_mul, div_eq_mul_inv, mul_comm] using h
+  have hnonneg (t : ℝ) (_ : t ∈ Icc 0 finish) : 0 ≤ A t ∧ 0 ≤ D t := by
+    exact ⟨tsum_nonneg (fun _ => mul_nonneg (inv_nonneg.mpr (norm_nonneg _)) (norm_nonneg _)),
+      tsum_nonneg (fun _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))⟩
+  rw [← hinit]
+  change (∫ t in 0..finish, B t ^ 2) ≤ A 0 ^ 2 / (ν * (2 * Real.pi) ^ 2 - (18 * Real.pi) * A 0)
+  refine inverseNorm_squaredMass_budget (A := A) (B := B) (D := D)
+    (T := finish) (viscosity := ν * (2 * Real.pi) ^ 2) (C := 18 * Real.pi)
+    hcA.2 (by positivity) ?_ hnonneg hinterp ?_ ?_ ?_ finish ⟨hfinish, le_rfl⟩
+  · rw [hinit]
+    exact hsmall
+  · intro t ht
+    exact ContinuousOn.intervalIntegrable_of_Icc ht.1
+      (hcD.2.mono (fun _ hs => ⟨hs.1, hs.2.trans ht.2⟩))
+  · intro t ht
+    exact ContinuousOn.intervalIntegrable_of_Icc ht.1
+      ((hcB.2.pow 2).mono (fun _ hs => ⟨hs.1, hs.2.trans ht.2⟩))
+  · intro t ht
+    rw [hinit]
+    exact finiteFront_real_inverseNorm_energy H hν ht.1 (ht.2.trans_lt hinside)
+
 end Measureman
 
 #print axioms Measureman.finiteFront_projected_hasDerivAt
@@ -373,3 +442,4 @@ end Measureman
 #print axioms Measureman.torusFrequencyNorm_inv_le_weight
 #print axioms Measureman.torus_inverseNorm_interpolation
 #print axioms Measureman.finiteFront_real_inverseNorm_energy
+#print axioms Measureman.finiteFront_squaredMass_budget
