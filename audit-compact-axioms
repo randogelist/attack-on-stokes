@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Compare the axioms of every original public compact GRH declaration."""
+from concurrent.futures import ThreadPoolExecutor
+import os
+from pathlib import Path
+import re
+import subprocess
+
+work = Path(__file__).resolve().parent
+lane = Path("/var/tmp/priority-base-native-4a8238d/07-AHVRPNT-Assembly")
+original = lane / "source"
+tool = Path("/opt/lean/toolchains/lean-4.33.0-linux/bin/lean")
+last = next(line for line in reversed((lane / "full-package.log").read_text().splitlines())
+            if "LEAN_PATH=" in line)
+paths = re.search(r"LEAN_PATH=(\S+)", last).group(1).split(":")
+known = work / "compact-matcher-renames.tsv"
+renames = dict(line.split("\t") for line in known.read_text().splitlines() if line.strip())
+program = """import Main
+import Lean
+open Lean
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  for i in [:env.header.moduleNames.size] do
+    let m := env.header.moduleNames[i]!.toString
+    if m == "Main" || m == "Statements" || m.startsWith "Lib." || m.startsWith "New." then
+      for ci in env.header.moduleData[i]!.constants do
+        let nm := ci.name.toString
+        unless nm.startsWith "_private" || nm.contains "._" do
+          let axioms := (← Lean.collectAxioms ci.name).qsort Name.lt
+          IO.println ("AX\t" ++ nm ++ "\t" ++ String.intercalate "," (axioms.toList.map Name.toString))
+"""
+
+def capture(root):
+    env = dict(os.environ, LEAN_PATH=":".join(p.replace(str(original), str(root)) for p in paths))
+    result = subprocess.run([tool, "-j1", "--stdin"], env=env, input=program, text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if result.returncode:
+        raise SystemExit(result.stdout)
+    rows = {}
+    for line in result.stdout.splitlines():
+        if line.startswith("AX\t"):
+            _, name, axioms = line.split("\t", 2)
+            rows[name] = set(axioms.split(",")) if axioms else set()
+    return rows
+
+with ThreadPoolExecutor(2) as pool:
+    old, new = pool.map(capture, (original, work))
+if len(old) != 19214:
+    raise SystemExit(f"Unexpected original compact inventory: {len(old)}")
+counts = {k: 0 for k in ("unchanged", "fewer", "added", "missing")}
+for name, original_axioms in old.items():
+    now = new.get(name, new.get(renames.get(name)))
+    if now is None:
+        kind = "missing"
+    elif now == original_axioms:
+        kind = "unchanged"
+    elif now < original_axioms:
+        kind = "fewer"
+    else:
+        kind = "added"
+    counts[kind] += 1
+    if kind != "unchanged":
+        print(kind, name, sorted(original_axioms), None if now is None else sorted(now), sep="\t")
+print(f"Compared {len(old)} original declarations, including the {len(renames)} renamed matchers.")
+print(counts)
+raise SystemExit(bool(counts["added"] or counts["missing"]))

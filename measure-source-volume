@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Count physical Lean source lines in the tracked materialized package."""
+from pathlib import Path
+import subprocess
+
+root = Path(__file__).resolve().parent
+print("snapshot", "tracked_lean_files", "tracked_lean_lines", sep="\t")
+for label, rev in [("original", (root / "release-base.tree").read_text().strip()),
+                   ("goal_start", (root / "goal-start.commit").read_text().strip()),
+                   ("current", "HEAD")]:
+    tree = subprocess.check_output(["git", "ls-tree", "-rz", rev, "--", "LeanCutout"], cwd=root)
+    objects = [entry.split(b"\t", 1)[0].split()[2] for entry in tree.split(b"\0")
+               if entry.endswith(b".lean")]
+    contents = subprocess.check_output(["git", "cat-file", "--batch"], cwd=root,
+                                       input=b"\n".join(objects) + b"\n")
+    pos = 0
+    count = 0
+    for obj in objects:
+        nl = contents.index(b"\n", pos)
+        oid, kind, size = contents[pos:nl].split()
+        if oid != obj or kind != b"blob":
+            raise ValueError(f"Unexpected git object {oid!r}")
+        end = nl + 1 + int(size)
+        count += len(contents[nl + 1:end].splitlines())
+        pos = end + 1
+    print(label, len(objects), count, sep="\t")

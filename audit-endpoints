@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Compare endpoint types and axiom dependencies with the retained native release."""
+import argparse
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 
-work = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--workspace", type=Path, default=Path(__file__).resolve().parent,
+                    help="workspace containing the release artifacts to compare")
+work = parser.parse_args().workspace.resolve(strict=True)
 lane = Path("/var/tmp/priority-base-native-4a8238d/07-AHVRPNT-Assembly")
 original = lane / "source"
 packet = Path("LeanCutout/CompilePackets/AHVRPNT")

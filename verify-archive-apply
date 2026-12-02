@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check that the cumulative source patch applies to the untouched local release checkout."""
+import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 work = Path(__file__).resolve().parent
@@ -8,3 +10,20 @@ checkout = Path("/var/tmp/stokes-priority-base-4a8238d")
 subprocess.run(["git", "-c", f"safe.directory={checkout}", "-C", str(checkout),
                 "apply", "--check", str(work / "combined-reductions.patch")], check=True)
 print("Combined source patch applies to the original checkout.")
+
+
+# Use an isolated index to compare the applied LeanCutout trees byte for byte.
+for label, baseline, patch in [
+    ("original release", "release-base.tree", "combined-reductions.patch"),
+    ("goal start", "goal-start.commit", "goal-reductions.patch"),
+]:
+    with tempfile.TemporaryDirectory() as temp:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(temp) / "index"))
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=work, env=env, text=True).strip()
+        git("read-tree", (work / baseline).read_text().strip())
+        git("apply", "--cached", str(work / patch))
+        applied = git("write-tree")
+        if git("rev-parse", applied + ":LeanCutout") != git("rev-parse", "HEAD:LeanCutout"):
+            raise SystemExit(f"{patch} did not reproduce the current LeanCutout tree")
+        print(f"{patch} reproduces the full current source tree from {label}.")

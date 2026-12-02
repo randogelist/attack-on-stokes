@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Measure the starting local import graph using Lean's own import parser."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
 import tempfile
 
 from local_sources import LocalSources, closure, parse_sources
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--external", action="store_true", help="include pinned external sources")
+args = parser.parse_args()
 
 work = Path(__file__).resolve().parent
 release = Path("/var/tmp/priority-base-native-4a8238d/07-AHVRPNT-Assembly/source")
@@ -17,13 +22,23 @@ changed = set(subprocess.check_output(
 ).splitlines())
 targets = json.loads((work / "goal-start-closures.json").read_text())
 modules, expected = {}, {}
+packages = {}
 for target in targets:
     name = "AHVRPNTChecks" + ("" if target == "release" else "." + target)
     owner, objs = original.artifacts(name)
-    local = {n: src for n, obj in objs.items() if (src := original.artifact_source(n, obj))}
-    local[name] = original.source(name, owner)
-    expected[target] = set(local)
-    modules.update(local)
+    paths = {name: original.source(name, owner)}
+    for n, obj in objs.items():
+        src = original.artifact_source(n, obj)
+        if src is None:
+            if not args.external:
+                continue
+            artifact = Path(obj).resolve()
+            package = artifact.relative_to(original.foundation).parts[0]
+            packages[n] = package
+            src = original.foundation / package / Path(*n.split(".")).with_suffix(".lean")
+        paths[n] = src
+    expected[target] = set(paths)
+    modules.update(paths)
 
 with tempfile.TemporaryDirectory() as tmp:
     temp = Path(tmp)
@@ -35,6 +50,8 @@ with tempfile.TemporaryDirectory() as tmp:
             raise ValueError(f"{target} differs from native graph: {sorted(got ^ want)}")
     starting_files = modules.copy()
     for module, path in modules.items():
+        if module in packages:
+            continue
         relative = path.relative_to(release).as_posix()
         if relative in changed:
             dest = temp / (module + ".lean")
@@ -46,5 +63,13 @@ with tempfile.TemporaryDirectory() as tmp:
     for target in targets:
         name = "AHVRPNTChecks" + ("" if target == "release" else "." + target)
         required = closure(graph, name)
-        report[target] = {"files": len(required), "lines": sum(line_counts[n] for n in required)}
+        local = required - packages.keys()
+        report[target] = {"files": len(local), "lines": sum(line_counts[n] for n in local)}
+        if args.external:
+            external = required & packages.keys()
+            mathlib = {n for n in external if packages[n] == "mathlib"}
+            report[target].update(
+                external_files=len(external), external_lines=sum(line_counts[n] for n in external),
+                mathlib_files=len(mathlib), mathlib_lines=sum(line_counts[n] for n in mathlib),
+            )
     print(json.dumps(report, indent=2, sort_keys=True))

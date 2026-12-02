@@ -1,0 +1,306 @@
+{
+  "A01": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 924,
+    "lines": 140295,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A02": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 889,
+    "lines": 134717,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A03": {
+    "external_files": 3562,
+    "external_lines": 1164760,
+    "files": 2,
+    "lines": 182,
+    "mathlib_files": 3305,
+    "mathlib_lines": 1125755
+  },
+  "A04": {
+    "external_files": 3562,
+    "external_lines": 1164760,
+    "files": 2,
+    "lines": 182,
+    "mathlib_files": 3305,
+    "mathlib_lines": 1125755
+  },
+  "A05": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 877,
+    "lines": 133340,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A06": {
+    "external_files": 3565,
+    "external_lines": 1165298,
+    "files": 4,
+    "lines": 415,
+    "mathlib_files": 3308,
+    "mathlib_lines": 1126293
+  },
+  "A07": {
+    "external_files": 3565,
+    "external_lines": 1165298,
+    "files": 4,
+    "lines": 415,
+    "mathlib_files": 3308,
+    "mathlib_lines": 1126293
+  },
+  "A08": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 882,
+    "lines": 134012,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A09": {
+    "external_files": 2737,
+    "external_lines": 881543,
+    "files": 3,
+    "lines": 286,
+    "mathlib_files": 2480,
+    "mathlib_lines": 842538
+  },
+  "A10": {
+    "external_files": 2737,
+    "external_lines": 881543,
+    "files": 3,
+    "lines": 286,
+    "mathlib_files": 2480,
+    "mathlib_lines": 842538
+  },
+  "A11": {
+    "external_files": 2737,
+    "external_lines": 881543,
+    "files": 2,
+    "lines": 90,
+    "mathlib_files": 2480,
+    "mathlib_lines": 842538
+  },
+  "A12": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 876,
+    "lines": 133161,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A13": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 876,
+    "lines": 133161,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A14": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 876,
+    "lines": 133161,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A15": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 882,
+    "lines": 133792,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A16": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 882,
+    "lines": 133792,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A17": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 882,
+    "lines": 133792,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A18": {
+    "external_files": 3393,
+    "external_lines": 1094722,
+    "files": 2,
+    "lines": 183,
+    "mathlib_files": 3129,
+    "mathlib_lines": 1055046
+  },
+  "A19": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 885,
+    "lines": 134204,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A20": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 887,
+    "lines": 134451,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A21": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 887,
+    "lines": 134451,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A22": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 893,
+    "lines": 135231,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A23": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 893,
+    "lines": 135231,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A24": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 889,
+    "lines": 134717,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A25": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 889,
+    "lines": 134717,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A26": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 889,
+    "lines": 134717,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A27": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 889,
+    "lines": 134717,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A28": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 889,
+    "lines": 134717,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A29": {
+    "external_files": 3565,
+    "external_lines": 1165298,
+    "files": 5,
+    "lines": 468,
+    "mathlib_files": 3308,
+    "mathlib_lines": 1126293
+  },
+  "A30": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 877,
+    "lines": 133264,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A31": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 896,
+    "lines": 135597,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A32": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 896,
+    "lines": 135597,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A33": {
+    "external_files": 2783,
+    "external_lines": 899553,
+    "files": 2,
+    "lines": 45,
+    "mathlib_files": 2526,
+    "mathlib_lines": 860548
+  },
+  "A34": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 877,
+    "lines": 133256,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A35": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 901,
+    "lines": 135967,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "A36": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 901,
+    "lines": 135967,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "PriorityBase": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 889,
+    "lines": 134744,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  },
+  "release": {
+    "external_files": 8690,
+    "external_lines": 2355984,
+    "files": 963,
+    "lines": 140785,
+    "mathlib_files": 8312,
+    "mathlib_lines": 2302194
+  }
+}

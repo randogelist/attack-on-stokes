@@ -2,6 +2,7 @@
 """Count the pinned Mathlib sources in the actual Lake setup for each target."""
 from functools import lru_cache
 import json
+import subprocess
 from pathlib import Path
 
 from local_sources import LocalSources
@@ -32,13 +33,25 @@ def measure(project, module):
     mathlib = {src for package, src in external if package == "mathlib"}
     return len(mathlib), sum(map(lines, mathlib)), len(external), sum(lines(p) for _, p in external)
 
+start = json.loads((root / "goal-start-all-sources.json").read_text())
+# The three pre-goal import changes did not touch the compact GRH source.
+grh = next(p for p in current.packages if p.name == "GRH")
+base = (root / "release-base.tree").read_text().strip()
+begin = (root / "goal-start.commit").read_text().strip()
+subprocess.run(["git", "diff", "--quiet", base, begin, "--",
+                *(str(p.relative_to(root)) for p in current.source_dirs[grh])], cwd=root, check=True)
+
 print("target", "original_mathlib_files", "current_mathlib_files", "original_mathlib_lines",
       "current_mathlib_lines", "original_external_files", "current_external_files",
-      "original_external_lines", "current_external_lines", sep="\t")
+      "original_external_lines", "current_external_lines", "goal_start_mathlib_files",
+      "goal_start_mathlib_lines", "goal_start_external_files", "goal_start_external_lines", sep="\t")
 for target in ["Main", *sorted(json.loads((root / "goal-start-closures.json").read_text()))]:
     module = ("Main" if target == "Main" else "AHVRPNTChecks" +
               ("" if target == "release" else "." + target))
     old_files, old_lines, old_deps, old_total = measure(original, module)
     new_files, new_lines, new_deps, new_total = measure(current, module)
+    starting = ((old_files, old_lines, old_deps, old_total) if target == "Main" else
+                tuple(start[target][key] for key in
+                      ("mathlib_files", "mathlib_lines", "external_files", "external_lines")))
     print(target, old_files, new_files, old_lines, new_lines, old_deps, new_deps,
-          old_total, new_total, sep="\t")
+          old_total, new_total, *starting, sep="\t")

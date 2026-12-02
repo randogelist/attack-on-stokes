@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check types, definition bodies and axioms of public declarations in changed owners."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -8,15 +9,24 @@ import subprocess
 
 from local_sources import LocalSources
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--all-noncompact", action="store_true",
+                    help="compare every original project module outside compact GRH")
+args = parser.parse_args()
 work = Path(__file__).resolve().parent
 lane = Path("/var/tmp/priority-base-native-4a8238d/07-AHVRPNT-Assembly")
 original = lane / "source"
 tool = Path("/opt/lean/toolchains/lean-4.33.0-linux/bin/lean")
 project = LocalSources(original)
 base = (work / "release-base.tree").read_text().strip()
-changed = subprocess.check_output(
-    ["git", "diff", "--name-only", "--no-renames", base, "--", "*.lean"], cwd=work, text=True
-).splitlines()
+if args.all_noncompact:
+    grh = next(p for p in project.packages if p.name == "GRH")
+    changed = [path.relative_to(original) for path in project.modules().values()
+               if not any(path.is_relative_to(directory) for directory in project.source_dirs[grh])]
+else:
+    changed = subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", base, "--", "*.lean"], cwd=work, text=True
+    ).splitlines()
 rows = {}
 for path in changed:
     source = original / path

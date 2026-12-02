@@ -13,7 +13,7 @@ print("build_area", "receipt", "receipt_status", "compiled_module", "elapsed", s
 for area, path in sorted(logs, key=lambda row: row[1].stat().st_mtime):
     log = path.read_text(errors="replace")
     state = "passed" if "Build completed successfully" in log else "partial"
-    if "error: build failed" in log:
+    if "error: build failed" in log or "Some required targets logged failures:" in log:
         state = "failed"
     for module, elapsed in event.findall(log):
         print(area, path.name, state, module, elapsed, sep="\t")
