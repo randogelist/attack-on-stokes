@@ -1,0 +1,38 @@
+name = "SeedProducers"
+fixedToolchain = true
+defaultTargets = ["SeedCertificates"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "85e3a25e006c35636f0e53b0e9296caca2685bc0"
+
+[[lean_lib]]
+name = "SeedUpstream"
+srcDir = "../../NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+roots = []
+globs = ["NavierStokes.+"]
+
+[[lean_lib]]
+name = "SeedReceiver"
+srcDir = "../../Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material"
+roots = []
+globs = ["MethbokeAddon.FDSNR3.Contracts", "MethbokeAddon.FDSNR3.CompactSchwartz", "MethbokeAddon.FDSN.Contracts", "MethbokeAddon.FeffermanFamily.LocalBlowup", "MethbokeAddon.FeffermanFamily.FamilyContracts"]
+
+[[lean_lib]]
+name = "SeedPhysicalContracts"
+srcDir = "../../Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor"
+roots = []
+globs = ["SingularClosure.Contracts"]
+
+[[lean_lib]]
+name = "SeedAdapters"
+srcDir = "../Spine/BridgeSources"
+roots = []
+globs = ["Spine.Bridges.Prelude", "Spine.Bridges.PeriodicClassical", "Spine.Bridges.M9_4R", "Spine.Bridges.M9_4T", "Spine.Bridges.M9_4"]
+
+[[lean_lib]]
+name = "SeedCertificates"
+roots = ["SeedCertificates"]
+globs = ["SeedCertificates.*"]
