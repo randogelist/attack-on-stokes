@@ -1,4 +1,5 @@
 import MeasuremanContinuation
+import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Analysis.Normed.Operator.Bilinear
@@ -3972,6 +3973,107 @@ theorem exists_global_schwartz_mild_solution {V E : Type*}
     exact htrace
   · exact fun t => contDiff_inverse_weighted_state hm (k+1) (z t)
 
+/-- Lower a polynomial Fourier weight by an integer number of orders.
+This bounded multiplier commutes with the free heat evolution. -/
+theorem exists_lower_fourier_weight {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (μ : Measure V) (k : ℕ) :
+    ∃ L : Lp E 2 μ →L[ℝ] Lp E 2 μ,
+      (∀ U, (L U : V → E) =ᵐ[μ] fun x => (((1 + ‖x‖) ^ k : ℝ))⁻¹ • U x) ∧
+      ∀ t U, L (heatL2 t U) = heatL2 t (L U) := by
+  let b (x : V) := (((1 + ‖x‖) ^ k : ℝ))⁻¹
+  have hb : MemLp b ⊤ μ := by
+    refine memLp_top_of_bound (by dsimp [b]; fun_prop) 1 (Eventually.of_forall fun x => ?_)
+    rw [Real.norm_of_nonneg (by dsimp [b]; positivity)]
+    exact inv_le_one_of_one_le₀ (one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg x)))
+  let B : ℝ →L[ℝ] E →L[ℝ] E := ContinuousLinearMap.lsmul ℝ ℝ
+  let L := B.holderL μ ⊤ 2 2 (hb.toLp b)
+  have hrep (U : Lp E 2 μ) : (L U : V → E) =ᵐ[μ] fun x => b x • U x := by
+    filter_upwards [B.coeFn_holder (r := 2) (hb.toLp b) U, hb.coeFn_toLp] with x hx hbx
+    change (B.holder 2 (hb.toLp b) U : V → E) x = _
+    rw [hx, hbx]
+    rfl
+  refine ⟨L, hrep, fun t U => ?_⟩
+  apply Lp.ext
+  filter_upwards [hrep (heatL2 t U), heatL2_ae_eq t U, heatL2_ae_eq t (L U), hrep U]
+    with x h₁ h₂ h₃ h₄
+  rw [h₁, h₂, h₃, h₄, smul_comm]
+
+/-- At every time, lowering the Sobolev weight leaves the underlying
+unweighted Fourier amplitude unchanged almost everywhere. -/
+theorem lower_fourier_weight_unweight {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V} {k : ℕ}
+    (L : Lp E 2 μ →L[ℝ] Lp E 2 μ)
+    (hL : ∀ U, (L U : V → E) =ᵐ[μ] fun x => (((1 + ‖x‖) ^ k : ℝ))⁻¹ • U x)
+    (m : ℕ) (U : Lp E 2 μ) :
+    (fun x => (((1 + ‖x‖) ^ m : ℝ))⁻¹ • L U x) =ᵐ[μ]
+      fun x => (((1 + ‖x‖) ^ (m+k) : ℝ))⁻¹ • U x := by
+  filter_upwards [hL U] with x hx
+  simp only [hx, smul_smul, pow_add, mul_inv]
+
+/-- The nonlinearity at two weighted orders represents the same physical
+convolution, so lowering the weight intertwines the positive-time kernels. -/
+theorem lower_fourier_weight_kernel {V E : Type*}
+    [NormedAddCommGroup V] [MeasurableSpace V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    (frequency : V → E) (σ : ℂ) (a : ℝ) (m k : ℕ)
+    (L : Lp E 2 μ →L[ℝ] Lp E 2 μ)
+    (hL : ∀ U, (L U : V → E) =ᵐ[μ] fun x => (((1 + ‖x‖) ^ k : ℝ))⁻¹ • U x) :
+    let H := Lp E 2 μ
+    let w (n : ℕ) (x : V) := (1 + ‖x‖) ^ n
+    let symbol (n : ℕ) (t : ℝ) (Y Z : H) (x : V) :=
+      σ • (Real.exp (-(a*t*‖x‖^2)) • euclideanLeray (frequency x)
+        (w n x • euclideanFourierDivergence μ frequency
+          (fun y => (w n y)⁻¹ • Y y) (fun y => (w n y)⁻¹ • Z y) x))
+    ∀ (low high : ℝ → H →L[ℝ] H →L[ℝ] H),
+      (∀ t > 0, ∀ Y Z, (low t Y Z : V → E) =ᵐ[μ] symbol m t Y Z) →
+      (∀ t > 0, ∀ Y Z, (high t Y Z : V → E) =ᵐ[μ] symbol (m+k) t Y Z) →
+      ∀ t > 0, ∀ Y Z, L (high t Y Z) = low t (L Y) (L Z) := by
+  intro H w symbol low high hlo hhi t ht Y Z
+  have hc := euclideanFourierDivergence_congr μ frequency
+    (lower_fourier_weight_unweight L hL m Y) (lower_fourier_weight_unweight L hL m Z)
+  apply Lp.ext
+  filter_upwards [hL (high t Y Z), hhi t ht Y Z, hlo t ht (L Y) (L Z)] with x he hh hl
+  rw [he, hh, hl]
+  unfold symbol
+  rw [hc, smul_comm _ σ, smul_comm _ (Real.exp _)]
+  congr 2
+  let q := euclideanFourierDivergence μ frequency
+    (fun y => (w (m+k) y)⁻¹ • Y y) (fun y => (w (m+k) y)⁻¹ • Z y) x
+  have hlr (r : ℝ) (v : E) : euclideanLeray (frequency x) (r • v) =
+      r • euclideanLeray (frequency x) v := by
+    simp only [RCLike.real_smul_eq_coe_smul (K := ℂ)]
+    exact euclideanLeray_real_smul (frequency x) v r
+  change (w k x)⁻¹ • euclideanLeray (frequency x) (w (m+k) x • q) =
+    euclideanLeray (frequency x) (w m x • q)
+  rw [hlr, hlr, smul_smul]
+  congr 1
+  dsimp [w]
+  rw [pow_add, mul_left_comm, inv_mul_cancel₀ (by positivity), mul_one]
+
+/-- A weight change commuting with heat and the positive-time kernels
+takes a global mild path to a mild path at the lower order. -/
+theorem map_global_mild_path {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] (S : ℝ → E →L[ℝ] E) (L : E →L[ℝ] E)
+    (low high : ℝ → E →L[ℝ] E →L[ℝ] E)
+    (hS : ∀ t ≥ 0, ∀ U, L (S t U) = S t (L U))
+    (hK : ∀ t > 0, ∀ Y Z, L (high t Y Z) = low t (L Y) (L Z))
+    (z : ℝ → E) (initial : E)
+    (hi : ∀ t ≥ 0, IntervalIntegrable (fun s => high (t-s) (z s) (z s)) volume 0 t)
+    (hz : ∀ t ≥ 0, z t = S t initial + ∫ s in 0..t, high (t-s) (z s) (z s)) :
+    ∀ t ≥ 0, L (z t) = S t (L initial) + ∫ s in 0..t, low (t-s) (L (z s)) (L (z s)) := by
+  intro t ht
+  have he := congrArg L (hz t ht)
+  rw [map_add, hS t ht, ← ContinuousLinearMap.intervalIntegral_comp_comm L (hi t ht)] at he
+  refine he.trans (congrArg (S t (L initial) + ·) ?_)
+  rw [intervalIntegral.integral_of_le ht, intervalIntegral.integral_of_le ht,
+    ← restrict_Ioo_eq_restrict_Ioc]
+  apply integral_congr_ae
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+  exact hK (t-s) (sub_pos.mpr hs.2) (z s) (z s)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -4074,3 +4176,7 @@ end Measureman
 #print axioms Measureman.contDiff_inverse_weighted_state
 #print axioms Measureman.exists_weighted_schwartz_initial
 #print axioms Measureman.exists_global_schwartz_mild_solution
+#print axioms Measureman.exists_lower_fourier_weight
+#print axioms Measureman.lower_fourier_weight_unweight
+#print axioms Measureman.lower_fourier_weight_kernel
+#print axioms Measureman.map_global_mild_path
