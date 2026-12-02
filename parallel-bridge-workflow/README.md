@@ -2,6 +2,8 @@
 
 The active plan schedules 69 jobs in 15 stages. It combines the 48 existing construction targets with 21 dimensional subbridges and has 100 direct prerequisite links. Seven of the subbridges are auxiliary constructive routes. The runner reads the [original theorem contracts](../endpoints/BRIDGE_IMPORT_DERIVATIONS.json) together with the [effective subbridges and prerequisites](../endpoints/DIMENSIONAL_BRIDGE_GRAPH.json). Each stage contains a plan and one plain-text assignment per job. [Mathematical rationale and source evidence](../endpoints/DIMENSIONAL_BRIDGE_GRAPH.md)
 
+Each packet includes its [B-Tier subspine](../endpoints/subspines/README.md). The numbered statements give the argument, direct local dependencies and the scope of the conclusion. Packet preparation reads the project-authored derivation even when no text worker is selected. The source and compiler checks retain their own evidence fields.
+
 For project CI, use a checkout in WSL-Leaner on E:. The Python job count controls parallel work inside that checkout. GitHub Actions runner slots are scheduled separately. [WSL-Leaner CI and routing](../ci/README.md)
 
 ## Run from the repository root
@@ -28,7 +30,7 @@ A selected stage or bridge can run independently. Its packet names each required
 
 **For a local text worker**, append `--worker EXECUTABLE [ARG ...]` as the last option. Choose a local program that takes a UTF-8 job on standard input and writes its mathematical response to standard output. Use an absolute path for a worker script or its configuration. The runner invokes the program directly with the bridge's output directory as its working directory. It supplies the assignment, preparation packet and available prerequisite handoffs. Worker concurrency follows the same stage schedule. A successful response is written to `worker.md` and can be consumed by later stages.
 
-The default command performs the static preparation itself. An authored derivation comes from the assigned person or the selected text worker. Local work covers source inspection, B-Tier reasoning and candidate preparation. The bridge runner performs static preparation. Project Lean compilation and kernel audits on E: remain pending execution authorization. [Runner and cache policy](../ci/README.md)
+The default command performs the static preparation itself. The assigned person or selected text worker can use the authored subspine as the starting point for further proof work. Local work covers source inspection, B-Tier reasoning and candidate preparation. The bridge runner performs static preparation. Project Lean compilation and kernel audits on E: remain pending execution authorization. [Runner and cache policy](../ci/README.md)
 
 ## Stage directory
 
@@ -58,7 +60,7 @@ The default output is `parallel-bridge-workflow/workspace/stage_N/<ID>/`. The st
 
 | File | Contents | On a rerun |
 |---|---|---|
-| `packet.json` and `packet.md` | Target, argument, prerequisite links and source readback | Regenerated |
+| `packet.json` and `packet.md` | Target, B-Tier derivation, prerequisite links and source readback | Regenerated |
 | `notes.md` | Human-authored derivation and remaining obligations | Preserved |
 | `worker.md` | Output of an explicitly selected text worker | Replaced after a successful worker response |
 | `status.json` | Whether the saved worker response is valid for a subsequent handoff | Updated for the selected job |

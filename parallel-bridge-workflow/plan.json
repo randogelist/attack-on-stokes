@@ -1,5 +1,6 @@
 {
   "source_register": "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
+  "subspine_directory": "endpoints/subspines",
   "subbridge_register": "endpoints/DIMENSIONAL_BRIDGE_GRAPH.json",
   "source_snapshot": "3ae4999d4d8ed28578532b64fe35872c38a90812",
   "evidence_scope": "LOCAL_STATIC_PREPARATION",

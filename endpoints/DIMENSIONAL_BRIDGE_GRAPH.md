@@ -4,6 +4,8 @@ The master presentation has eleven public edges, M1–M11. M1–M6 form the comm
 
 The executable graph contains 69 jobs connected by 100 direct prerequisites. It adds 21 subbridges, of which 14 feed required contracts and seven are auxiliary research routes. Its 15 stages are the earliest possible layers for these dependencies. A job marked required identifies work on the chosen route. All proof statuses remain source-specific. [Machine-readable subbridges and replacements](DIMENSIONAL_BRIDGE_GRAPH.json) · [Stage schedule](../parallel-bridge-workflow/README.md)
 
+The [B-Tier subspines](subspines/README.md) give the deductions inside each job. Local S-numbers are scoped to one bridge. The critical small-data extension now has a paper derivation of the homogeneous energy and action bounds and a finite-horizon restart from its registered inputs. [D4-CRITICAL](subspines/D4-CRITICAL.md)
+
 ## Linear construction and periodic readout
 
 The first shared obligation, **WR05C-L1**, constructs the weighted Fourier Hilbert scale with real and transverse constraints. From it, three jobs can proceed together: the trace lemma for arbitrary trajectories, the finite periodic Stokes construction and the bounded-band Euclidean Stokes construction. On the torus the band consists of finitely many lattice modes. On Euclidean space it has positive Lebesgue measure and generally infinite rank. The B-Tier assembly provides the physical energy identity and both limiting arguments. [M4.1 dimensional derivation](M4_1_DIMENSIONAL_ASSEMBLY.md)

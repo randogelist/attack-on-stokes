@@ -124,6 +124,15 @@ def load_plan():
         for dep in row["prerequisites"]:
             if dep not in stages or stages[dep] >= stages[key]:
                 raise ValueError(f"{key}: prerequisite {dep!r} must occur in an earlier stage")
+    if "subspine_directory" in plan:
+        directory = REPO / relative_source(plan["subspine_directory"])
+        for key, row in rows.items():
+            source = directory / (key + ".md")
+            title, _, body = source.read_text(encoding="utf-8").partition("\n")
+            if not title.startswith(f"# {key} · ") or not body.strip():
+                raise ValueError(f"{key}: missing title or derivation in {source}")
+            row["subspine"] = body.strip()
+
     # Record the effective upstream graph so that even a later standalone invocation
     # can detect a changed ancestral join after that ancestor has already rerun.
     for key in stages:
@@ -132,6 +141,8 @@ def load_plan():
         for dep in dependencies:
             graph.update(rows[dep]["prerequisite_graph"])
         rows[key]["prerequisite_graph"] = graph
+        if "subspine" in rows[key]:
+            rows[key]["construction_inputs"] = {job: rows[job]["subspine"] for job in graph}
     return plan, rows, stages
 
 
@@ -249,11 +260,13 @@ def file_link(path, directory):
 
 def markdown(packet):
     parts = [f"# {packet['id']} · {packet['name']}", "", f"Scope: {SCOPE}.",
-             "Header checks compare local text at the cited lines. Mathematical and compiler verification are pending.",
+             "Source readback compares declaration text with the cited lines. The verification field records compiler status.",
              "", f"[Job sheet](<{packet['job_sheet']}>) · [Working notes](notes.md)"]
     for title, field in (("Target", "registered_output"), ("Hypotheses", "hypotheses"),
                          ("Derivation to work through", "derivation"), ("Outstanding mathematical work", "remaining")):
         parts.extend(["", "## " + title, "", packet[field]])
+    if packet.get("construction_inputs"):
+        parts.extend(["", "## B-Tier subspine", "", packet["construction_inputs"][packet["id"]]])
     if packet.get("join_note"):
         parts.extend(["", "## Effective assembly", "", packet["join_note"]])
     parts.extend(["", "## Prerequisite packets", ""])
@@ -300,6 +313,7 @@ def current_assignment(previous, row, plan, stages, sheet_text):
             and previous.get("job_register") == row["job_register"]
             and previous.get("prerequisite_graph") == row["prerequisite_graph"]
             and previous.get("join_note") == row.get("join_note")
+            and previous.get("construction_inputs") == row.get("construction_inputs")
             and previous.get("subbridge_register") == plan.get("subbridge_register")
             and previous.get("job_sheet_text") == sheet_text)
 
@@ -359,6 +373,8 @@ def prepare(key, rows, stages, out, mathlib, cache, plan, states, blocked_by):
                   prerequisite_packets=links, prerequisite_graph=row["prerequisite_graph"],
                   join_note=row.get("join_note"), blocked_by=blocked_by,
                   anchor_readback=checks, readback_counts=totals)
+    if "construction_inputs" in row:
+        packet["construction_inputs"] = row["construction_inputs"]
     same = False
     if states[key].get("worker_output_valid"):
         try:
