@@ -861,6 +861,68 @@ theorem heatDuhamel_norm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ 
   unfold g at hle
   rwa [intervalIntegral.integral_const_mul, hk.2] at hle
 
+/-- The nonnegative-time heat multipliers are strongly continuous on L²,
+including at zero. Clamping time extends the operators constantly to
+negative times and gives a two-sided continuity statement. -/
+theorem tendsto_heat_L2 {V E : Type*}
+    [SeminormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {μ : Measure V} {f : V → E} (hf : MemLp f 2 μ) (t₀ : ℝ) :
+    let heat (t : ℝ) (x : V) := Real.exp (-(max t 0 * ‖x‖ ^ 2)) • f x
+    Tendsto (fun t => eLpNorm (fun x => heat t x - heat t₀ x) 2 μ) (𝓝 t₀) (𝓝 0) := by
+  dsimp only
+  let multiplier (t : ℝ) (x : V) := Real.exp (-(max t 0 * ‖x‖ ^ 2))
+  let diff (t : ℝ) (x : V) := multiplier t x • f x - multiplier t₀ x • f x
+  have hmult (t : ℝ) (x : V) : multiplier t x ≤ 1 :=
+    Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg (le_max_right _ _) (sq_nonneg _)))
+  have hmeas (t : ℝ) : AEStronglyMeasurable (diff t) μ := by
+    have hc (s : ℝ) : Continuous (multiplier s) :=
+      Real.continuous_exp.comp ((continuous_const.mul (continuous_norm.pow 2)).neg)
+    exact ((hc t).aestronglyMeasurable.smul hf.aestronglyMeasurable).sub
+      ((hc t₀).aestronglyMeasurable.smul hf.aestronglyMeasurable)
+  have hb (t : ℝ) (x : V) : ‖diff t x‖ ≤ 2 * ‖f x‖ := by
+    apply (norm_sub_le _ _).trans
+    have hn (s : ℝ) : 0 ≤ multiplier s x := (Real.exp_pos _).le
+    simp only [norm_smul, Real.norm_of_nonneg (hn t), Real.norm_of_nonneg (hn t₀)]
+    have h₁ := mul_le_mul_of_nonneg_right (hmult t x) (norm_nonneg (f x))
+    have h₂ := mul_le_mul_of_nonneg_right (hmult t₀ x) (norm_nonneg (f x))
+    simp only [one_mul] at h₁ h₂
+    linarith
+  have hmem (t : ℝ) : MemLp (diff t) 2 μ := by
+    apply (hf.const_smul (2 : ℝ)).of_le (hmeas t)
+    filter_upwards with x
+    change ‖diff t x‖ ≤ ‖(2 : ℝ) • f x‖
+    simpa only [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] using hb t x
+  have hint : Tendsto (fun t => ∫ x, ‖diff t x‖ ^ 2 ∂μ) (𝓝 t₀) (𝓝 0) := by
+    have h := tendsto_integral_filter_of_dominated_convergence (μ := μ) (l := 𝓝 t₀)
+      (F := fun t x => ‖diff t x‖ ^ 2) (f := fun _ => (0 : ℝ)) (fun x => 4 * ‖f x‖ ^ 2)
+      (Eventually.of_forall fun t => (hmeas t).norm.pow 2) ?_ ?_ ?_
+    · simpa only [integral_zero] using h
+    · exact Eventually.of_forall fun t => Eventually.of_forall fun x => by
+        rw [Real.norm_of_nonneg (sq_nonneg _)]
+        have hh := pow_le_pow_left₀ (norm_nonneg _) (hb t x) 2
+        nlinarith
+    · exact (hf.integrable_norm_pow (p := 2) (by norm_num)).const_mul 4
+    · exact Eventually.of_forall fun x => by
+        have hc : Continuous (fun t => diff t x) :=
+          ((Real.continuous_exp.comp (((continuous_id.max continuous_const).mul continuous_const).neg)).smul
+            continuous_const).sub continuous_const
+        have h := (hc.norm.pow 2).continuousAt (x := t₀)
+        change Tendsto (fun t => ‖diff t x‖ ^ 2) (𝓝 t₀) (𝓝 (‖diff t₀ x‖ ^ 2)) at h
+        simpa [diff] using h
+  have heq (t : ℝ) : eLpNorm (diff t) 2 μ =
+      (ENNReal.ofReal (∫ x, ‖diff t x‖ ^ 2 ∂μ)) ^ (1 / 2 : ℝ) := by
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+    norm_num
+    have hi := (hmem t).integrable_norm_pow (p := 2) (by norm_num)
+    rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun _ => sq_nonneg _)]
+    simp only [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
+  change Tendsto (fun t => eLpNorm (diff t) 2 μ) (𝓝 t₀) (𝓝 0)
+  simp_rw [heq]
+  have h := (ENNReal.continuous_rpow_const (y := 1 / 2)).continuousAt.tendsto.comp
+    (ENNReal.continuous_ofReal.continuousAt.tendsto.comp hint)
+  simpa [Function.comp_def] using h
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -893,3 +955,4 @@ end Measureman
 #print axioms Measureman.memLp_heat_of_fourier_divergence
 #print axioms Measureman.inverseSqrt_heatKernel_timeIntegral
 #print axioms Measureman.heatDuhamel_norm_le
+#print axioms Measureman.tendsto_heat_L2
