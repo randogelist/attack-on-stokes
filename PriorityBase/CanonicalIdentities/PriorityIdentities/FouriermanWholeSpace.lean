@@ -5,7 +5,7 @@ import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 open MeasureTheory FourierTransform
-open scoped FourierTransform ENNReal NNReal Topology
+open scoped FourierTransform ENNReal NNReal Topology BigOperators
 
 namespace Mejor.Fourierman
 
@@ -293,6 +293,35 @@ theorem wholeSpaceThree_serrin_of_fourier_budget
   rw [lintegral_const_mul' _ _ (ENNReal.pow_lt_top ENNReal.coe_lt_top).ne]
   exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.coe_lt_top) henne
 
+/-- The operator norm is bounded by the square sum of the coordinate
+derivatives in an orthonormal frame. -/
+theorem wholeSpaceThree_opNorm_sq_le_columns
+    (b : OrthonormalBasis (Fin 3) ℝ Space) (D : Space →L[ℝ] Space) :
+    ‖D‖ ^ 2 ≤ ∑ j : Fin 3, ‖D (b j)‖ ^ 2 := by
+  let S : ℝ := ∑ j : Fin 3, ‖D (b j)‖ ^ 2
+  have hS : 0 ≤ S := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hsqrt : (Real.sqrt S) ^ 2 = S := Real.sq_sqrt hS
+  have hnorm : ‖D‖ ≤ Real.sqrt S := by
+    apply D.opNorm_le_bound (Real.sqrt_nonneg _)
+    intro x
+    have hsum : D x = ∑ j : Fin 3, b.repr x j • D (b j) := by
+      nth_rw 1 [← b.sum_repr x, map_sum]
+      simp only [map_smul]
+    have htri : ‖D x‖ ≤ ∑ j : Fin 3, ‖b.repr x j‖ * ‖D (b j)‖ := by
+      rw [hsum]
+      simpa only [norm_smul] using
+        norm_sum_le (s := Finset.univ) (fun j : Fin 3 => b.repr x j • D (b j))
+    have hcoef : (∑ j : Fin 3, ‖b.repr x j‖ ^ 2) = ‖x‖ ^ 2 := by
+      rw [← EuclideanSpace.norm_sq_eq, b.repr.norm_map]
+    have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+      (fun j : Fin 3 => ‖b.repr x j‖) (fun j => ‖D (b j)‖)
+    rw [hcoef] at hcs
+    have hsq : ‖D x‖ ^ 2 ≤ (Real.sqrt S * ‖x‖) ^ 2 := by
+      rw [mul_pow, hsqrt, mul_comm S]
+      exact (pow_le_pow_left₀ (norm_nonneg _) htri 2).trans hcs
+    exact (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))).mp hsq
+  exact (pow_le_pow_left₀ (norm_nonneg _) hnorm 2).trans_eq hsqrt
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -305,3 +334,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_velocity_eLpNorm_bound
 #print axioms Mejor.Fourierman.wholeSpaceThree_L6_of_finite_energy
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_fourier_budget
+#print axioms Mejor.Fourierman.wholeSpaceThree_opNorm_sq_le_columns
