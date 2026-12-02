@@ -3666,3 +3666,45 @@ theorem wholeSpaceThree_fourier_gaussian_convolution
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_fourier_gaussian_convolution
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+theorem wholeSpaceThree_gaussian_eLpNorm_parabolic (t : ℝ) (ht : 0 < t) :
+    eLpNorm (wholeSpaceThreeGaussian t) (6 / 5) volume =
+      ENNReal.ofReal
+        ((Real.pi ^ (3 / 2 : ℝ) / ((6 / 5) * Real.pi) ^ (5 / 4 : ℝ)) *
+          t ^ (-(1 / 4 : ℝ))) := by
+  rw [wholeSpaceThree_normalized_gaussian_eLpNorm_sixFifths t ht]
+  congr 1
+  rw [Real.div_rpow Real.pi_pos.le ht.le, Real.div_rpow ht.le (by positivity)]
+  have he : t ^ (5 / 4 : ℝ) / t ^ (3 / 2 : ℝ) = t ^ (-(1 / 4 : ℝ)) := by
+    rw [← Real.rpow_sub ht]
+    norm_num
+  rw [← he]
+  ring
+
+/-- Gaussian convolution takes genuine L³ᐟ² forcing to physical L²,
+with precisely the parabolic t⁻¹ᐟ⁴ scale. -/
+theorem wholeSpaceThree_gaussian_convolution_memLp
+    (t : ℝ) (ht : 0 < t) (f : Space → Space) (hf : Measurable f)
+    (hfLp : MemLp f (3 / 2) volume) :
+    MemLp (fun x => ∫ y, wholeSpaceThreeGaussian t (x - y) • f y) 2 volume ∧
+      eLpNorm (fun x => ∫ y, wholeSpaceThreeGaussian t (x - y) • f y) 2 volume ≤
+        ENNReal.ofReal
+          ((Real.pi ^ (3 / 2 : ℝ) / ((6 / 5) * Real.pi) ^ (5 / 4 : ℝ)) *
+            t ^ (-(1 / 4 : ℝ))) * eLpNorm f (3 / 2) volume := by
+  have hc : Continuous (wholeSpaceThreeGaussian t) := by
+    unfold wholeSpaceThreeGaussian
+    fun_prop
+  have hk : MemLp (wholeSpaceThreeGaussian t) (6 / 5) volume :=
+    ⟨hc.aestronglyMeasurable, by
+      rw [wholeSpaceThree_gaussian_eLpNorm_parabolic t ht]
+      exact ENNReal.ofReal_lt_top⟩
+  simpa only [wholeSpaceThree_gaussian_eLpNorm_parabolic t ht] using
+    wholeSpaceThree_young_vector_convolution (wholeSpaceThreeGaussian t) f hc.measurable hf hk hfLp
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_gaussian_convolution_memLp
