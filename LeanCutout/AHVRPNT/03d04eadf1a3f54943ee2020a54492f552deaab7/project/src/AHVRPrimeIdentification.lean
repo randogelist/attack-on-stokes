@@ -1,4 +1,4 @@
-import AHVRWitness
+import AHVRWitnessData
 import AHVRPrimeZeros
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.Normed.Group.Bounded
@@ -22,9 +22,12 @@ theorem poissonIdentity_of_characterWitness (w : CharacterWitness χ ι γ) :
     PoissonIdentity χ γ := by
   classical
   intro t a ha
-  have he := (Character.amplitude_hasDerivAt χ t ha).unique (w.ode t a ha)
+  have hpos : 0 < Character.amplitude χ t a := by
+    rw [w.determinant t a ha]
+    exact diagonalProduct_pos w.referenceSummable t ha
+  have he := (Character.amplitude_hasDerivAt_of_ne_zero χ t hpos.ne').unique (w.ode t a ha)
   rw [(diagonalResolvent_columns_hasSum w.referenceSummable t ha).tsum_eq] at he
-  have hc := mul_right_cancel₀ (Character.amplitude_pos χ t ha).ne' he
+  have hc := mul_right_cancel₀ hpos.ne' he
   have hv : (characterResponse χ (chart a t)).re = a * resolventTrace γ t a := by
     change 2 * (characterResponse χ (chart a t)).re = 2 * a * resolventTrace γ t a at hc
     linarith only [hc]

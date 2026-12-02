@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import Mathlib.Data.FunLike.Fintype
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.NumberTheory.LSeries.Nonvanishing
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos
 

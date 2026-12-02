@@ -1,3 +1,3 @@
-import AHVRPrimeResponse
+import AHVRPrimeSpectralResponse
 
 #check AHVR.PrimeReconstruction.zeroStatistic_from_logDerivative

@@ -1,6 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.Complex.BorelCaratheodory
+import Mathlib.Analysis.Complex.HasPrimitives
+import Mathlib.Analysis.Complex.Liouville
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder
-open Complex DirichletCharacter ArithmeticFunction MeasureTheory
+open Complex MeasureTheory
 
 namespace GlobalTheory.LogDerivZeros
 

@@ -1,10 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.MeasureTheory.Integral.CompactlySupported
-import Mathlib.Tactic
 
 open Filter MeasureTheory Set
 open scoped BigOperators Topology

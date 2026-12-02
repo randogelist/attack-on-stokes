@@ -1,3 +1,4 @@
+import AHVRWitnessData
 import AHVRCharacter
 import AHVRDiagonal
 import AHVRHadamard
@@ -10,17 +11,6 @@ noncomputable section
 namespace AHVR
 
 variable {N : ℕ} [NeZero N]
-
-/-- A character-specific arithmetic identity with its convergence assertion. -/
-def PoissonIdentity {ι : Type*} (χ : DirichletCharacter ℂ N) (γ : ι → ℝ) : Prop :=
-  ∀ (τ a : ℝ), 0 < a →
-    HasSum (fun i => a / ((τ - γ i) ^ 2 + a ^ 2)) (characterResponse χ (chart a τ)).re
-
-theorem spectrum_summable_of_poisson {ι : Type*} {χ : DirichletCharacter ℂ N}
-    {γ : ι → ℝ} (h : PoissonIdentity χ γ) :
-    Summable fun i => (1 : ℝ) / (1 + (γ i) ^ 2) := by
-  simpa only [zero_sub, neg_sq, one_pow, add_comm (1 : ℝ)] using
-    (h 0 1 zero_lt_one).summable
 
 theorem characterResponse_eq_trace {ι : Type*} {χ : DirichletCharacter ℂ N}
     {γ : ι → ℝ} (h : PoissonIdentity χ γ) (τ a : ℝ) (ha : 0 < a) :

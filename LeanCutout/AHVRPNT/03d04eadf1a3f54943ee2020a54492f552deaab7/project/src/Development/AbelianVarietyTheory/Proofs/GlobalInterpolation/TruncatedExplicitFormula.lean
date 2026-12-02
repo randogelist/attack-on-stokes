@@ -1,4 +1,3 @@
-import Mathlib
 import DonorPsiCenter
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox

@@ -1,5 +1,6 @@
-import Mathlib
-open Complex DirichletCharacter ArithmeticFunction MeasureTheory Filter Topology
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.Complex.Basic
+open Filter Topology
 
 namespace GlobalTheory
 

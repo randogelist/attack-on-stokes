@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.NumberTheory.Harmonic.Bounds
+import Mathlib.NumberTheory.LSeries.DirichletContinuation
+import Mathlib.NumberTheory.LSeries.Nonvanishing
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel
 open Complex DirichletCharacter ArithmeticFunction MeasureTheory
 

@@ -1,5 +1,6 @@
-import Mathlib
-open Complex DirichletCharacter ArithmeticFunction MeasureTheory
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+open Complex MeasureTheory
 
 namespace GlobalTheory.ResRect
 

@@ -218,9 +218,9 @@
       "id": "A19",
       "group": "component",
       "declaration": "AHVR.PrimeReconstruction.zeroStatistic_from_logDerivative",
-      "owner_module": "AHVRPrimeResponse",
-      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean",
-      "owner_line": 37,
+      "owner_module": "AHVRPrimeSpectralResponse",
+      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectralResponse.lean",
+      "owner_line": 19,
       "check_module": "AHVRPNTChecks.A19",
       "check_file": "AHVRPNTChecks/A19.lean",
       "module_target": "+AHVRPNTChecks.A19"

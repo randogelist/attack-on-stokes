@@ -1,5 +1,7 @@
-import Mathlib
-open Complex DirichletCharacter ArithmeticFunction MeasureTheory
+import Mathlib.Analysis.Complex.RemovableSingularity
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+open Complex MeasureTheory
 
 namespace GlobalTheory.PerronKernel
 

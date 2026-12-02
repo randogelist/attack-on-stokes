@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.NumberTheory.LSeries.Nonvanishing
+import Mathlib.NumberTheory.AbelSummation
+import Mathlib.Analysis.SumIntegralComparisons
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.Real.Pi.Bounds
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope

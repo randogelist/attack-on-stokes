@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.CStarAlgebra.Classes
 
 namespace GlobalTheory.FactorOrderExistence
 
