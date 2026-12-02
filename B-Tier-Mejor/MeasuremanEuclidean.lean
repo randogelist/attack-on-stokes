@@ -3,6 +3,7 @@ import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
@@ -804,6 +805,34 @@ theorem memLp_heat_of_fourier_divergence {V E F : Type*}
   change _ ≤ ‖c • f x‖
   rwa [norm_smul, Real.norm_of_nonneg hc]
 
+/-- The positive-time heat bound is integrable up to the Duhamel endpoint
+and its time integral grows as the square root of the interval length. -/
+theorem inverseSqrt_heatKernel_timeIntegral {a t : ℝ} (ha : 0 < a) (ht : 0 ≤ t) :
+    IntervalIntegrable (fun s => (Real.sqrt (a * (t - s)))⁻¹) volume 0 t ∧
+      (∫ s in 0..t, (Real.sqrt (a * (t - s)))⁻¹) = 2 * Real.sqrt t / Real.sqrt a := by
+  let c := (Real.sqrt a)⁻¹
+  have heq (s : ℝ) (hs : s ∈ Set.Icc 0 t) :
+      c * (t - s) ^ (-(1 / 2) : ℝ) = (Real.sqrt (a * (t - s)))⁻¹ := by
+    rw [Real.sqrt_mul ha.le, mul_inv, Real.rpow_neg (sub_nonneg.mpr hs.2), ← Real.sqrt_eq_rpow]
+  have hi : IntervalIntegrable (fun s : ℝ => s ^ (-(1 / 2) : ℝ)) volume 0 t :=
+    intervalIntegral.intervalIntegrable_rpow' (by norm_num)
+  have hj := (hi.const_mul c).comp_sub_left t
+  rw [sub_zero, sub_self] at hj
+  refine ⟨hj.symm.congr (fun s hs => heq s ?_), ?_⟩
+  · rw [Set.uIoc_of_le ht] at hs
+    exact Set.Ioc_subset_Icc_self hs
+  calc
+    _ = ∫ s in 0..t, c * (t - s) ^ (-(1 / 2) : ℝ) := by
+      exact intervalIntegral.integral_congr (a := 0) (b := t) (fun s hs =>
+        (heq s (by simpa only [Set.uIcc_of_le ht] using hs)).symm)
+    _ = ∫ s in 0..t, c * s ^ (-(1 / 2) : ℝ) := by
+      rw [intervalIntegral.integral_comp_sub_left (fun s : ℝ => c * s ^ (-(1 / 2) : ℝ)) t,
+        sub_self, sub_zero]
+    _ = _ := by
+      rw [intervalIntegral.integral_const_mul, integral_rpow (Or.inl (by norm_num))]
+      norm_num [c, ← Real.sqrt_eq_rpow, div_eq_mul_inv]
+      ring
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -834,3 +863,4 @@ end Measureman
 
 #print axioms Measureman.heat_derivative_multiplier_le
 #print axioms Measureman.memLp_heat_of_fourier_divergence
+#print axioms Measureman.inverseSqrt_heatKernel_timeIntegral
