@@ -2508,7 +2508,7 @@ theorem periodic_classicalOn_recenter {d : ℕ} {ν S T : ℝ} {a : Physical.Fie
 #print axioms periodic_classicalOn_recenter
 
 
-private theorem periodic_classicalOn_restrict {d : ℕ} {ν T₀ T : ℝ} {a : Physical.Field d}
+theorem periodic_classicalOn_restrict {d : ℕ} {ν T₀ T : ℝ} {a : Physical.Field d}
     {u : Physical.Velocity d} {p : Periodic.Pressure d}
     (e : Periodic.ClassicalOn ν a u p T) (h : T₀ ≤ T) :
     Periodic.ClassicalOn ν a u p T₀ := by

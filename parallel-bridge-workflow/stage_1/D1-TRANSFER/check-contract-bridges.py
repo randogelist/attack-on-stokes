@@ -8,7 +8,7 @@ import tempfile
 
 project, lean = map(Path, sys.argv[1:])
 sources = Path(__file__).resolve().parent
-modules = ("WeakMomentum", "LocalizedDatum", "VorticityComparison", "NonlinearComparison", "FourierMomentBounds", "PlanarEnstrophy", "EuclideanContract3D", "PeriodicContract3D", "H0108DimensionalBridge")
+modules = ("WeakMomentum", "LocalizedDatum", "VorticityComparison", "NonlinearComparison", "FourierMomentBounds", "PlanarEnstrophy", "EuclideanContract3D", "PeriodicContract3D", "PlanarPeriodicRestart", "H0108DimensionalBridge")
 library = project / ".lake/build/lib/lean"
 imports = [library, *sorted((project / ".lake/packages").glob("*/.lake/build/lib/lean"))]
 subprocess.run([lean, "--version"], check=True)
@@ -26,4 +26,4 @@ with tempfile.TemporaryDirectory(prefix="d1-contract-check-") as directory:
             [lean, "-j1", "--root=" + directory, "-o", build / f"{name}.olean", source],
             cwd=build, env=env, check=True,
         )
-print("Combined 3D contract bridge check passed")
+print("Combined D1 contract module check passed")

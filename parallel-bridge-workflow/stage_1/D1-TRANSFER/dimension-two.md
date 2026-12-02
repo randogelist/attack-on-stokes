@@ -1,5 +1,15 @@
 ﻿# D1-TRANSFER dimension two and comparison with Tao's 3D hypotheses
 
+## Native periodic result
+
+PlanarPeriodicRestart.lean proves `planar_NSE_B (ν : ℝ) (hν : 0 < ν) : AllDimensions.NSE_B 2 ν`. It constructs a single global classical velocity and normalized pressure for every native admissible datum on the unit two-torus.
+
+Insert a zero velocity component and extend the datum constantly in the added spatial coordinate. The verified three-dimensional periodic Galerkin local-existence theorem provides a classical window. Translation of a solution in the added direction preserves the equation and both means. Native classical uniqueness then preserves the translation symmetry of the datum for both velocity and pressure. Projecting the two active velocity components gives the native 2D equation, including the right time derivative at zero. The result uses the 3D local theory at the original viscosity.
+
+The unit length of the added periodic coordinate makes the extruded physical dissipation exactly the squared 2D gradient integrated over the unit square. The planar enstrophy estimate bounds this quantity by its initial value on every classical window. Each restart therefore has the same positive lifespan. Restarting halfway before the end of each window yields arbitrarily long windows. Uniqueness on overlaps assembles one pair that satisfies the native contract on every finite horizon.
+
+The whole-space statement `AllDimensions.NSE_A 2 ν` still requires a global solution satisfying the native finite-energy and Fourier-moment contracts. Extending a nonzero planar field constantly in a third whole-space coordinate gives infinite energy.
+
 ## Dimension two
 
 Fix nu > 0. For either solenoidal Schwartz velocity on R^2 or smooth solenoidal mean-zero velocity on T^2, take a local Sobolev solution and its normalized pressure. The data are in every H^m. The two-dimensional curl is scalar and satisfies dt omega + u dot grad omega = nu Delta omega. Its energy identity on each smooth interval is
@@ -12,7 +22,7 @@ on every existing interval. On the unit torus use the mean-zero version of the s
 
 On each compact time window the global solution is continuous into H^m for every m. These bounds give the Euclidean Fourier moments by Plancherel and the uniform energy bound by the energy identity. Recover pressure by the order-zero double Riesz multiplier on u tensor u, with zero mode set to zero on the torus. Sobolev multiplication at arbitrarily high order and the projected evolution give successive time derivatives in lower Sobolev orders, including from the right at zero. Sobolev embedding at arbitrarily high order gives velocity and pressure smooth on the closed half-line in the relative sense. Divergence and the torus mean are preserved by the projected equation. The physical momentum equation follows by adding the recovered gradient. This supplies one global pair on each domain, and the same periodic pair restricts to every finite window.
 
-Thus the dimension-two equivalence follows by proving both universal native statements independently. This is a mathematical contract check using classical local theory and persistence. It has no Lean receipt. For the 2D enstrophy mechanism see Gallay, https://doi.org/10.5802/afst.1558.
+Thus the dimension-two equivalence follows by proving both universal native statements independently. The periodic existence argument now has a native Lean receipt. On the plane, the enstrophy and gradient estimates for existing native evolutions are checked; the existence and continuation step is open. For the 2D enstrophy mechanism see Gallay, https://doi.org/10.5802/afst.1558.
 
 ## Three-dimensional scope check
 
