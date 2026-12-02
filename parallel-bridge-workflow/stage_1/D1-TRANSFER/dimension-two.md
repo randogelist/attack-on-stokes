@@ -27,3 +27,11 @@ Thus the dimension-two equivalence follows by proving both universal native stat
 ## Three-dimensional scope check
 
 Tao's Localization and compactness paper, Theorem 1.20(iii), starts from Conjecture 1.9, which allows inhomogeneous periodic H^1 data. The Euclidean target is the mild H^1 conjecture for spatially smooth data, Conjecture 1.19. Part (iv) yields the homogeneous Schwartz conclusion via the inhomogeneous Schwartz conjecture. This would give an external route to the Euclidean 3D side under the stronger periodic assumption, after matching the native solution contract. The project's B hypothesis quantifies only over unforced periodic initial data, so it leaves the required forced periodic implication missing. Remark 1.22 refers to a reverse implication between the broader conjectures. Neither citation settles the registered unforced 3D equivalence. Source: https://arxiv.org/abs/1108.1165.
+
+## Expanding-square approximation for the plane
+
+For each whole-space datum `a` and radius `R > 0`, `PlanarExpandingSquares.lean` constructs a unit-torus datum using the coordinate map `zᵢ = R sin(2π yᵢ)`. The first velocity component has multiplier `cos(2π y₁)` and the second has multiplier `cos(2π y₀)`, with common factor `2πR`. Differentiating in the divergence gives a common multiplier times the divergence of `a`. Simultaneously reflecting both coordinates about 1/4 preserves the folded point and negates the velocity, giving exactly zero torus mean.
+
+At each fixed positive viscosity, `expanding_square_solutions` gives a family of global native periodic velocity-pressure pairs. Rescaling their time-zero velocities to physical coordinates on squares of side `2πR` gives local uniform convergence to `a` as `R → ∞`. The finite bounds in `square_initial_energy` and `square_initial_gradient` apply to ordinary Lebesgue integrals over one entire physical square. They are uniform in `R ≥ 1`. Every point in the square is close to one of four folded centers in the precise sense that its distance to that center is at most `(π/2)‖z‖`. Schwartz decay about those centers gives the integral bounds.
+
+The construction controls the initial slices. Obtaining the native Euclidean solution still requires positive-time estimates, convergence of the nonlinear term and pressure, and verification of the full Fourier-moment contract on each time window.
