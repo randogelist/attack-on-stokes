@@ -348,6 +348,41 @@ theorem wholeSpaceThree_fderiv_L2_sq_le_columns
   · intro j _
     exact (ENNReal.continuous_ofReal.comp (((hc.clm_apply continuous_const).norm).pow 2)).measurable
 
+/-- If the classical derivative columns represent the native weak gradient,
+the physical enstrophy controls the classical derivative seminorm. -/
+theorem wholeSpaceThree_fderiv_L2_sq_le_enstrophy
+    (b : OrthonormalBasis (Fin 3) ℝ Space) (v : Space → Space) (u : PhysicalH1)
+    (hv : ContDiff ℝ 1 v)
+    (hgrad : ∀ j : Fin 3, (fun x => fderiv ℝ v x (b j)) =ᵐ[volume]
+      (physicalH1Gradient j u : Space → Space)) :
+    eLpNorm (fderiv ℝ v) 2 volume ^ 2 ≤ ENNReal.ofReal (physicalH1Enstrophy u) := by
+  refine (wholeSpaceThree_fderiv_L2_sq_le_columns b v hv).trans_eq ?_
+  unfold physicalH1Enstrophy
+  rw [ENNReal.ofReal_sum_of_nonneg (fun _ _ => sq_nonneg _)]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [eLpNorm_congr_ae (hgrad j), ENNReal.ofReal_pow (norm_nonneg _), Lp.norm_def,
+    ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top (physicalH1Gradient j u))]
+
+/-- Apply the Fourier-to-Serrin comparison directly to classical velocity
+slices represented by the native H¹ bundles. -/
+theorem wholeSpaceThree_serrin_of_native_fourier_budget
+    (b : OrthonormalBasis (Fin 3) ℝ Space)
+    (v : ℝ → Space → Space) (u : ℝ → PhysicalH1) (T : ℝ)
+    (hslice : ∀ᵐ t ∂((volume : Measure ℝ).restrict (Set.Ioo 0 T)),
+      ContDiff ℝ 1 (v t) ∧ v t =ᵐ[volume] (physicalH1Velocity (u t) : Space → Space) ∧
+        ∀ j : Fin 3, (fun x => fderiv ℝ (v t) x (b j)) =ᵐ[volume]
+          (physicalH1Gradient j (u t) : Space → Space))
+    (hbudget : (∫⁻ t in Set.Ioo 0 T,
+      (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
+        ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2) < ∞) :
+    (∫⁻ t in Set.Ioo 0 T, eLpNorm (v t) 6 volume ^ 4) < ∞ := by
+  apply wholeSpaceThree_serrin_of_fourier_budget v u T _ hbudget
+  filter_upwards [hslice] with t ht
+  refine ⟨ht.1, ?_, wholeSpaceThree_fderiv_L2_sq_le_enstrophy b (v t) (u t) ht.1 ht.2.2⟩
+  rw [eLpNorm_congr_ae ht.2.1]
+  exact Lp.eLpNorm_ne_top (physicalH1Velocity (u t))
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -362,3 +397,5 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_fourier_budget
 #print axioms Mejor.Fourierman.wholeSpaceThree_opNorm_sq_le_columns
 #print axioms Mejor.Fourierman.wholeSpaceThree_fderiv_L2_sq_le_columns
+#print axioms Mejor.Fourierman.wholeSpaceThree_fderiv_L2_sq_le_enstrophy
+#print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_native_fourier_budget
