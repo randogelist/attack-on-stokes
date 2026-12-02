@@ -2,6 +2,7 @@ import MeasuremanContinuation
 import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 open Filter FourierTransform LineDeriv MeasureTheory
 open scoped SchwartzMap Topology
@@ -219,6 +220,34 @@ theorem ae_eq_scalarConvolution_of_approximation {F : Type*}
   simpa only [zero_mul, mul_zero, add_zero] using
     (h₁.mul hbound).add ((tendsto_const_nhds (x := Real.sqrt (∫ y, ‖f₁ y‖ ^ 2 ∂μ))).mul h₂)
 
+/-- An L² limit of the transformed tensors suffices to identify the
+limiting Fourier convolution, by extracting one almost-everywhere
+convergent subsequence. -/
+theorem ae_eq_scalarConvolution_of_L2_approximation {F : Type*}
+    [MeasurableSpace F] [AddGroup F] [MeasurableAdd₂ F] [MeasurableNeg F]
+    (μ : Measure F) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    {f₁ f₂ : F → ℂ} {g₁ g₂ : ℕ → F → ℂ}
+    (hf₁ : MemLp f₁ 2 μ) (hf₂ : MemLp f₂ 2 μ)
+    (hg₁ : ∀ n, MemLp (g₁ n) 2 μ) (hg₂ : ∀ n, MemLp (g₂ n) 2 μ)
+    {bound : ℝ}
+    (hbound : Tendsto (fun n => Real.sqrt (∫ y, ‖g₂ n y‖ ^ 2 ∂μ)) atTop (𝓝 bound))
+    (h₁ : Tendsto (fun n => Real.sqrt (∫ y, ‖g₁ n y - f₁ y‖ ^ 2 ∂μ)) atTop (𝓝 0))
+    (h₂ : Tendsto (fun n => Real.sqrt (∫ y, ‖g₂ n y - f₂ y‖ ^ 2 ∂μ)) atTop (𝓝 0))
+    {products : ℕ → Lp ℂ 2 μ} {tensor : Lp ℂ 2 μ}
+    (hprod : Tendsto products atTop (𝓝 tensor))
+    (hformula : ∀ n, ∀ᵐ x ∂μ,
+      products n x = ∫ y, g₁ n y * g₂ n (x - y) ∂μ) :
+    ∀ᵐ x ∂μ, tensor x = ∫ y, f₁ y * f₂ (x - y) ∂μ := by
+  let : Fact (1 ≤ (2 : ENNReal)) := ⟨by norm_num⟩
+  obtain ⟨subseq, hmono, hae⟩ :=
+    (tendstoInMeasure_of_tendsto_Lp hprod).exists_seq_tendsto_ae
+  have hsub := hmono.tendsto_atTop
+  apply ae_eq_scalarConvolution_of_approximation μ hf₁ hf₂
+    (fun n => hg₁ (subseq n)) (fun n => hg₂ (subseq n))
+    (hbound.comp hsub) (h₁.comp hsub) (h₂.comp hsub)
+  filter_upwards [hae, ae_all_iff.mpr hformula] with x hx hform
+  simpa only [← hform] using hx
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -229,3 +258,4 @@ end Measureman
 #print axioms Measureman.memLp_euclidean_pressure_of_amplitude
 #print axioms Measureman.norm_scalarConvolution_sub_le
 #print axioms Measureman.ae_eq_scalarConvolution_of_approximation
+#print axioms Measureman.ae_eq_scalarConvolution_of_L2_approximation
