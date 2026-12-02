@@ -51,4 +51,14 @@ Uses [S2](#s2).
 **Target identity.** K(t)+ν⁻¹∫‖u′‖²_(s−1)+ν∫‖Au‖²_(s−1)=G_t−δE_(s−1)(0), K=E_s−δE_(s−1), δ∈{0,1}, G_t=E_s(0)+ν⁻¹∫₀ᵗ‖f‖²_(s−1).
 
 **Closure.** The indexed ingredients fix the scalar evolution, derivative and torus normalization. Summing the integrated identity for arbitrary L² forcing and both metrics gives the stated finite-band linear construction.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.WR05C_L2T` · proposed endpoint `AttackOnStokes.Bridges.WR05C_L2T.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) A symmetric finite set of nonzero modes carries an actual periodic Stokes trajectory. | — |
+| `step2` | [S2](#s2) The finite sum has an exact energy identity in both metrics. | [S1](#s1) |
+| `step3` | [S3](#s3) The torus gap gives uniform inhomogeneous trace and smoothing bounds. | [S2](#s2) |
 <!-- end: local Lean endpoint chain -->

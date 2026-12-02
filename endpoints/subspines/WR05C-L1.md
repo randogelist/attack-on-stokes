@@ -66,4 +66,15 @@ Uses [S2](#s2).
 **Target identity.** H^r_σ ≃ {c∈L²(m^r dμ) : c(−ξ)=conj(c(ξ)), ξ·c(ξ)=0}, and ‖P_R c−c‖_r→0.
 
 **Closure.** The sources realize separate periodic and Euclidean specializations. The weighted real, transverse isometries at every real order on both domains and their cutoff compatibility follow from the common argument.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.WR05C_L1` · proposed endpoint `AttackOnStokes.Bridges.WR05C_L1.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) The physical Fourier scale is a real Hilbert space at each real order r. | — |
+| `step2` | [S2](#s2) Reality, solenoidality and their spectral truncations are closed constraints. | [S1](#s1) |
+| `step3` | [S3](#s3) These coefficients realize the physical divergence-free distributions, including at negative r. | [S2](#s2) |
+| `step4` | [S4](#s4) Symmetric spectral cutoffs converge in each physical Sobolev norm. | [S2](#s2) |
 <!-- end: local Lean endpoint chain -->

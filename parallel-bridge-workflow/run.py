@@ -328,6 +328,7 @@ def current_assignment(previous, row, plan, stages, sheet_text):
             and previous.get("job_register") == row["job_register"]
             and previous.get("prerequisite_graph") == row["prerequisite_graph"]
             and previous.get("join_note") == row.get("join_note")
+            and previous.get("lean_handoff") == row.get("lean_handoff")
             and previous.get("construction_inputs") == row.get("construction_inputs")
             and previous.get("subbridge_register") == plan.get("subbridge_register")
             and previous.get("job_sheet_text") == sheet_text)
@@ -391,6 +392,7 @@ def prepare(key, rows, stages, out, mathlib, cache, plan, states, blocked_by):
     if "cutout_endpoint_chain" in row:
         packet["cutout_endpoint_register"] = plan["cutout_endpoint_register"]
         packet["cutout_endpoint_chain"] = row["cutout_endpoint_chain"]
+        packet["lean_handoff"] = row["lean_handoff"]
     if "construction_inputs" in row:
         packet["construction_inputs"] = row["construction_inputs"]
     same = False

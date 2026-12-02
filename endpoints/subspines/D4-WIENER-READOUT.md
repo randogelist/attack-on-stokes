@@ -55,4 +55,14 @@ Uses [S2](#s2).
 **Target identity.** On Tᵈ, ν>Θ_d(a) ⇒ ∀T>0 ∃ a strict chart w_T with π(w_T)=a, on the registered periodic graph and reference inputs.
 
 **Closure.** Local declarations give the physical data and sign. The strict chart identity uses the separately registered periodic graph, response and reference dossier; the local viscosity theorem alone has ordinary physical Regular as its conclusion.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.D4_WIENER_READOUT` · proposed endpoint `AttackOnStokes.Bridges.D4_WIENER_READOUT.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) The single Wiener solution supplies a critical periodic graph hit on any closed finite horizon. | — |
+| `step2` | [S2](#s2) The forcing in the Stokes coordinates has the required sign and chart inversion gives strictness. | [S1](#s1) |
+| `step3` | [S3](#s3) The correction recovers the same a at the same ν on every finite horizon. | [S2](#s2) |
 <!-- end: local Lean endpoint chain -->

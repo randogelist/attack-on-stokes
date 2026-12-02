@@ -15,6 +15,7 @@ END = "<!-- end: local Lean endpoint chain -->"
 MARKERS = re.compile(r"^(?:" + "|".join(map(re.escape, (SECTION, BEGIN, END))) + r")(?=\r?$)", re.MULTILINE)
 NON_SOURCE_DIRS = {"CompilePackets", "MethbokeFull", "MethbokeHistorical", "MethbokeBranches", "NavierStokesAndEulerFull"}
 STEP = re.compile(r"^### S([1-9][0-9]*)\r?$", re.MULTILINE)
+STEP_LINK = re.compile(r"\[S(\d+)\]\(#s(\d+)\)")
 
 
 def text_field(record, field):
@@ -63,11 +64,46 @@ def source_anchor(base_url, source):
                 attachment="local_cutout", required_cutout=True, url=base_url + source["path"] + "#L" + str(source["line"]))
 
 
-def render_chain(key, bridge, catalog, base_url, original):
+def formalization_plan(key, bridge, catalog, original):
+    """Derive proposed Lean names and local lemma dependencies from the authored dossier."""
+    component = re.sub(r"[.-]", "_", key)
+    namespace = "AttackOnStokes.Bridges." + component
+    inputs = {}
+    for alias, item in bridge["bindings"].items():
+        source = catalog[item["endpoint"]]
+        inputs[alias] = dict(source, provides=item["provides"])
+
+    headings = list(STEP.finditer(original))
     steps = bridge["steps"]
-    numbers = [int(n) for n in STEP.findall(original)]
-    if not numbers or numbers != list(range(1, len(steps) + 1)):
+    if not steps or [int(m[1]) for m in headings] != list(range(1, len(steps) + 1)):
         raise ValueError(f"{key}: cutout chain and numbered subspine disagree")
+    obligations = []
+    for idx, heading in enumerate(headings):
+        number = idx + 1
+        end = headings[idx + 1].start() if number < len(headings) else len(original)
+        body = original[heading.end():end].strip()
+        statement = body.split("\n", 1)[0].strip()
+        if statement.startswith("**") and statement.endswith("**"):
+            statement = statement[2:-2].strip()
+        dependencies = []
+        for line in body.splitlines():
+            if line.startswith("Uses [S"):
+                refs = STEP_LINK.findall(line)
+                if len(refs) != line.count("[S"):
+                    raise ValueError(f"{key}.S{number}: malformed step link: {line}")
+                for label, anchor in refs:
+                    if label != anchor or not 1 <= int(label) < number or "S" + label in dependencies:
+                        raise ValueError(f"{key}.S{number}: invalid local prerequisite: {line}")
+                    dependencies.append("S" + label)
+        obligations.append(dict(id=f"S{number}", proposed_lemma=f"step{number}",
+                                statement=statement or text_field(steps[idx], "inference"), uses_steps=dependencies,
+                                uses_cutouts=steps[idx]["uses"]))
+    return dict(proposed_module="Spine.Bridges." + component, proposed_namespace=namespace,
+                proposed_endpoint=namespace + ".conclusion", inputs=inputs, steps=obligations)
+
+
+def render_chain(key, bridge, catalog, base_url, handoff):
+    steps = bridge["steps"]
     bindings = bridge["bindings"]
     lines = [SECTION, ""]
     names, anchors = {}, []
@@ -101,6 +137,16 @@ def render_chain(key, bridge, catalog, base_url, original):
         raise ValueError(f"{key}: cutout endpoint has no corresponding step")
     lines.extend(["**Target identity.** " + text_field(bridge, "identity"), "",
                   "**Closure.** " + text_field(bridge, "closure")])
+    lines.extend(["", "### Lean formalization plan", "",
+                  f"Proposed module `{handoff['proposed_module']}` · "
+                  f"proposed endpoint `{handoff['proposed_endpoint']}`.", "",
+                  "| Proposed local lemma | Statement to formalize | Uses earlier steps |",
+                  "| --- | --- | --- |"])
+    for step in handoff["steps"]:
+        sid = step["id"]
+        refs = ", ".join(f"[{dep}](#{dep.lower()})" for dep in step["uses_steps"]) or "—"
+        claim = step["statement"].replace("|", "\\|")
+        lines.append(f"| `{step['proposed_lemma']}` | [{sid}](#{sid.lower()}) {claim} | {refs} |")
     return "\n".join(lines), anchors
 
 
@@ -179,6 +225,7 @@ def register_subspines(register, rows, directory, write=False, *, index_path=Non
     if referenced != set(catalog):
         raise ValueError("cutout endpoint catalog and bridge uses differ")
     updates = []
+    modules = {}
     for key, row in rows.items():
         file = directory / (key + ".md")
         document = file.read_bytes().decode("utf-8")
@@ -192,7 +239,14 @@ def register_subspines(register, rows, directory, write=False, *, index_path=Non
             prefix, suffix = document[:marks[0].start()], document[marks[-1].end():]
         else:
             raise ValueError(f"{key}: ambiguous local endpoint section; expected one bounded block")
-        section, anchors = render_chain(key, bridges[key], catalog, base_url, prefix + suffix)
+        handoff = formalization_plan(key, bridges[key], catalog, prefix + suffix)
+        module = handoff["proposed_module"]
+        if module.casefold() in modules:
+            raise ValueError(f"{key} and {modules[module.casefold()]} have overlapping module paths: {module}")
+        modules[module.casefold()] = key
+        handoff["cutout_source_revision"] = register["source_snapshot"]
+        row["lean_handoff"] = handoff
+        section, anchors = render_chain(key, bridges[key], catalog, base_url, handoff)
         if [m.group() for m in MARKERS.finditer(section)] != [SECTION]:
             raise ValueError(f"{key}: endpoint text contains a reserved section marker")
         block = "\n".join((BEGIN, section, END)).replace("\n", newline)

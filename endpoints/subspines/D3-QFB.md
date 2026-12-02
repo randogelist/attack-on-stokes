@@ -69,4 +69,15 @@ To repeat this argument one needs the new energy and weak-solution contract and 
 **Target identity.** τ_Q=‖a‖₂⁴/(8π²ν⁵); every unit-T³ LH path has a smooth tail from 2τ_Q and a smooth tail, energy equality and unique future at each δ>τ_Q.
 
 **Closure.** Exact source theorem on unit T³. Native overlap/gluing applies to a supplied compatible prefix on that same trajectory. Producing such a prefix for all data and proving a new matched-tail law in other dimensions/domains remain separate open obligations.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.D3_QFB` · proposed endpoint `AttackOnStokes.Bridges.D3_QFB.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) The exact unit-T³ root gives a quantified regular tail of every Leray–Hopf path from the same datum. | — |
+| `step2` | [S2](#s2) Each strict restart has its own energy equality and trace-level uniqueness. | [S1](#s1) |
+| `step3` | [S3](#s3) A matched regular prefix and tail yield a single trajectory. | [S2](#s2) |
+| `step4` | [S4](#s4) Changing domain or dimension changes the tail theorem that is required. | — |
 <!-- end: local Lean endpoint chain -->

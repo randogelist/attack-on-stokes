@@ -56,4 +56,14 @@ Uses [S2](#s2).
 **Target identity.** b_{e(k)}=â(k), u(x)=Σ_g b_g exp(2πi v(g)·x); ∂ₜb_g=−4π²ν|v(g)|²b_g−2πi P_{v(g)}Σ_{hr=g}(b_h·v(r))b_r for g≠1.
 
 **Closure.** The T³ arithmetic equivalence and arbitrary-dimensional ordinary synthesis and transport have local sources. The all-dimensional prime-index Fréchet equivalence and its fully reindexed evolution follow on paper and still need native assembly. Coordinate recovery alone gives no PDE admission.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.D2_TORUS` · proposed endpoint `AttackOnStokes.Bridges.D2_TORUS.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) Prime valuations reindex each Fourier mode bijectively and transport the linear constraints. | — |
+| `step2` | [S2](#s2) The transform is a real Fréchet-linear equivalence onto the constrained rapidly decreasing sequences. | [S1](#s1) |
+| `step3` | [S3](#s3) The same identification preserves Sobolev energies and the sign of the physical equation. | [S2](#s2) |
 <!-- end: local Lean endpoint chain -->

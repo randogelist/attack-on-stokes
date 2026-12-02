@@ -51,4 +51,14 @@ Uses [S2](#s2).
 **Target identity.** sup_t‖z(t)‖_s² ≤ T⁻¹‖z‖²_(L²H^s)+2‖z′‖_(L²H^(s−1))‖z‖_(L²H^(s+1)).
 
 **Closure.** Existence and uniqueness of the strong H^s trace for the native weak-derivative intersection precede solving Stokes. The imported strong trace is periodic 3D and takes a compatible coefficient evolution as input.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.WR05C_L5_TRACE` · proposed endpoint `AttackOnStokes.Bridges.WR05C_L5_TRACE.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) Each bounded spectral cutoff of an intersection trajectory has an absolutely continuous H^s representative. | — |
+| `step2` | [S2](#s2) The band estimates control the entire closed time interval. | [S1](#s1) |
+| `step3` | [S3](#s3) The limit is the unique continuous representative and evaluation is bounded. | [S2](#s2) |
 <!-- end: local Lean endpoint chain -->

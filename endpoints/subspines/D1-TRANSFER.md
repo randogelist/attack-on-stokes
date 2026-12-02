@@ -53,4 +53,14 @@ Uses [S1](#s1), [S2](#s2).
 **Target identity.** (A₃↔B₃)↔(O_R↔O_T); under wp,pp at the same d,ν, (F_R↔F_T)↔(A_d↔B_d).
 
 **Closure.** Both transfer directions remain open in general. The local reduction neither transports data/trajectories nor constructs a counterexample; extending the Euclidean universal test from Schwartz to H∞ would need its own argument.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.D1_TRANSFER` · proposed endpoint `AttackOnStokes.Bridges.D1_TRANSFER.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) In three dimensions the A/B equivalence is exactly an equivalence of two obstruction propositions. | — |
+| `step2` | [S2](#s2) In arbitrary fixed d the supplied whole-space and periodic analytic packages give two separate universal Fourier tests. | — |
+| `step3` | [S3](#s3) The two possible directions are independently necessary. | [S1](#s1), [S2](#s2) |
 <!-- end: local Lean endpoint chain -->

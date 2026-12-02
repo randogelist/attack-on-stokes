@@ -53,4 +53,14 @@ Uses [S1](#s1).
 **Target identity.** ‖u‖²_Hᵐ=∫(1+4π²|ξ|²)^m|b(ξ)|²dξ, b(−ξ)=conj b(ξ), ξ·b(ξ)=0 a.e.; b_angular(q)=b(q/(2π)).
 
 **Closure.** The concrete reality/transversality equivalences are local R³ witnesses; the dimension-generic angular convention and Schwartz contract are also local. The full real solenoidal all-order equivalence in the chosen d is the paper argument.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.D2_EUCLID` · proposed endpoint `AttackOnStokes.Bridges.D2_EUCLID.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) Plancherel realizes each real solenoidal Hᵐ(Rᵈ) as a closed constrained weighted L² space. | — |
+| `step2` | [S2](#s2) Intersecting all orders gives an equivalence of Fréchet spaces and smooth representatives. | [S1](#s1) |
+| `step3` | [S3](#s3) The native angular test and the Schwartz version have precise additional conventions. | [S1](#s1) |
 <!-- end: local Lean endpoint chain -->

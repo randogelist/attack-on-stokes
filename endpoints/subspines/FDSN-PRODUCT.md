@@ -47,4 +47,14 @@ A zero base time slice remains zero. Spatial support lifts from K to K×Tᵐ, co
 **Target identity.** N(U,P,F)=(N(u,p,f)∘pr₁,0), ‖U(t)‖₂²=V‖u(t)‖₂² and ∫‖∇U‖₂²=V∫‖∇u‖₂².
 
 **Closure.** The regular local sources supply concrete 3D operators and a finite product measure. The cylinder/torus operator and physical measure adapters are still required; competitor exclusion does not follow from these identities.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.FDSN_PRODUCT` · proposed endpoint `AttackOnStokes.Bridges.FDSN_PRODUCT.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) The lifted pressure-form residual is the zero-extended base residual. | — |
+| `step2` | [S2](#s2) Kinetic energy and integrated dissipation acquire exactly the transverse volume. | — |
+| `step3` | [S3](#s3) Force support and cofinal speed witnesses transfer through the product. | — |
 <!-- end: local Lean endpoint chain -->

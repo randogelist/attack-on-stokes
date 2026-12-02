@@ -82,4 +82,16 @@ For related whole-space critical Sobolev theory, see [Khai and Tri, Journal of M
 **Target identity.** s=d/2−1, α=(d−1)/2, μ=‖a‖Ḣˢ, δ=ν−D_{d,Ω}μ>0 ⇒ ∫₀∞‖u(t)‖⁴Ḣᵅdt≤μ⁴/(2δ), with D_{2,Ω}=0 for the energy pairing.
 
 **Closure.** The five-step global small-data implication follows on paper with M4.1/M4.2/M3.1. The ordinary local energy theorems are scoped examples, not all-dimensional critical well-posedness declarations. The D_{d,Ω} formula does not change the original CH01 constant. An exact strict chart still needs the representation adapter.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.D4_CRITICAL` · proposed endpoint `AttackOnStokes.Bridges.D4_CRITICAL.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) A calibrated homogeneous diagonal constant exists in each physical domain. | — |
+| `step2` | [S2](#s2) Every finite-energy solenoidal datum in the stated class starts a unique local physical critical graph trajectory. | — |
+| `step3` | [S3](#s3) The rough-data solution obeys both energy budgets throughout its maximal interval. | [S1](#s1), [S2](#s2) |
+| `step4` | [S4](#s4) The homogeneous bound controls the inhomogeneous continuation criterion on every finite interval. | [S3](#s3) |
+| `step5` | [S5](#s5) A finite maximal lifetime is impossible and the same solution realizes the physical conclusion. | [S4](#s4) |
 <!-- end: local Lean endpoint chain -->

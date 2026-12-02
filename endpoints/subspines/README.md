@@ -6,6 +6,8 @@ Each of the 69 bridge assignments now has its own mathematical construction. Acr
 
 Each dossier also has a **Local Lean endpoint chain**. It names the cutout declaration used at each step, the identity reached, and the hypotheses or adapters still needed for closure. The reverse register lets you start from a Lean declaration and find every numbered step that uses it. [Lean cutout endpoint register](../SUBSPINE_CUTOUT_ENDPOINTS.md)
 
+The **Lean formalization plan** at the end of each dossier gives the proposed module, final theorem name and one local lemma name per numbered statement. Follow the statement link for its hypotheses and argument, then use the endpoint chain for the exact source declarations. The last column identifies the earlier local lemmas explicitly cited by that step. To see the same information as structured data, prepare the bridge's packet. [Example for M4.3](M4.3.md#lean-formalization-plan) · [Packet fields and usage](../../parallel-bridge-workflow/README.md#preparing-a-bridge-for-lean)
+
 ## Where to start
 
 1. [WR05C-L1](WR05C-L1.md) constructs the real transverse Fourier scale and proves norm convergence of spectral cutoffs. The [periodic](M4.1T.md) and [Euclidean](M4.1R.md) constructions give the two physical Stokes inverses.

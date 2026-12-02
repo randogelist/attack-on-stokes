@@ -53,4 +53,14 @@ Uses [S2](#s2).
 **Target identity.** δ=ν−C_NL μ>0, U(0)=a, ∫‖U‖²Ḣ³ᐟ²≤μ²/(2δ), ∫‖Uₜ‖²Ḣ⁻¹ᐟ²≤(ν+C_tr μ)²μ²/(2δ), μ=‖a‖Ḣ¹ᐟ².
 
 **Closure.** Both budgets and the strong trace are supplied for one physical periodic 3D solution. The consumer still needs its Bochner/graph identification to use this extraction as a GGH input.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.CH01_DATA` · proposed endpoint `AttackOnStokes.Bridges.CH01_DATA.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) One global source witness carries the initial trace, physical equation and Leray–Hopf claims. | — |
+| `step2` | [S2](#s2) The global source budgets bound each finite restriction of the same state and derivative. | [S1](#s1) |
+| `step3` | [S3](#s3) The trace and projected equation can be read in homogeneous periodic coordinates. | [S2](#s2) |
 <!-- end: local Lean endpoint chain -->

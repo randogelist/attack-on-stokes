@@ -55,4 +55,14 @@ Uses [S2](#s2).
 **Target identity.** Θ_d(a)=(d+1)Σ_iΣ_k(1+‖k‖₁)^d|â_i(k)|, Θ_d(a)<ν ⇒ Regular_ν(a), and ⋃_{ν>0}{a:Regular_ν(a)}=Admissible(Tᵈ).
 
 **Closure.** The fixed-ν sufficient class and the viscosity-union statements have separate direct local theorems. Neither supplies a sharp threshold, critical Sobolev ball or exact GGH readout.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.D4_WIENER` · proposed endpoint `AttackOnStokes.Bridges.D4_WIENER.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) Each smooth admissible periodic datum has a finite explicit viscosity threshold. | — |
+| `step2` | [S2](#s2) The witness yields a physical solution at every fixed ν>Θ_d(a). | [S1](#s1) |
+| `step3` | [S3](#s3) The viscosity union and the guaranteed fixed-viscosity ray are different quantified consequences. | [S2](#s2) |
 <!-- end: local Lean endpoint chain -->

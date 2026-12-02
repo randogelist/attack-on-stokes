@@ -49,4 +49,14 @@ Uses [S2](#s2).
 **Target identity.** E_s(t)≤(1+νt)G_t and ν⁻¹∫₀ᵀ‖u′‖²_(s−1)+ν∫₀ᵀ‖u‖²_(s+1)≤(1+νT)²G_T, G_t=E_s(0)+ν⁻¹∫₀ᵗ‖f‖²_(s−1).
 
 **Closure.** The Gaussian and Volterra sources do not construct an infinite-rank band ODE. Bochner differentiation and the unshifted estimates provide that part of the Euclidean derivation without a spectral gap.
+
+### Lean formalization plan
+
+Proposed module `Spine.Bridges.WR05C_L2R` · proposed endpoint `AttackOnStokes.Bridges.WR05C_L2R.conclusion`.
+
+| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| --- | --- | --- |
+| `step1` | [S1](#s1) The Euclidean bounded-band problem is a Bochner ODE even though the band has infinite rank. | — |
+| `step2` | [S2](#s2) The forcing square controls the unshifted derivative and the high-frequency dissipation. | [S1](#s1) |
+| `step3` | [S3](#s3) An independent primitive estimate supplies the low frequencies with no inverse Laplacian. | [S2](#s2) |
 <!-- end: local Lean endpoint chain -->
