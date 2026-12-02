@@ -183,8 +183,34 @@ its continuation and pressure contracts. It needs no QFB input in
 high dimensions. Lei and Lin give the whole-space d=3 mild-solution precedent.
 https://arxiv.org/abs/1203.2699
 
-The whole-space datum is Schwartz. The proof uses
-finite Sobolev norms for the evolved velocity.
+The whole-space datum is Schwartz. The proof uses finite Sobolev
+norms for the evolved velocity. To identify its physical tensor with
+the Fourier convolution, fix a time and approximate the Hᵐ velocity
+by Schwartz fields in Hᵐ. The product estimate gives convergence of
+the physical tensors in Hᵐ. The input Fourier transforms converge in
+L² by Plancherel, with uniformly bounded L² norms. At every ξ, the
+difference of the two convolution terms is bounded by
+
+  ‖û_j−û‖₂ (‖û_j‖₂ + ‖û‖₂),
+
+using Cauchy–Schwarz and translation and reflection invariance. Thus the
+Schwartz product identity passes to the limit uniformly on the Fourier
+side. Hᵐ convergence on the physical side also gives L² convergence
+of the transformed products, and an almost-everywhere convergent
+subsequence identifies the two limits. This proves the product identity
+for the actual Hᵐ velocity without assuming Schwartz decay persists.
+
+The divergence and Leray symbols can then be applied almost everywhere.
+The pressure symbol is the contraction of the Fourier tensor against
+−ξ⊗ξ/|ξ|², bounded at every nonzero frequency by the tensor norm.
+Setting its value at zero to zero gives the usual double Riesz transform.
+Weighted L² produces an Hᵐ pressure under inverse Plancherel, and at
+every higher order the same formula gives the same pressure. The
+projected equation therefore implies the ordinary velocity–pressure
+equation distributionally. The persistence of all Sobolev orders and
+the equation give the corresponding smooth realization. The limiting
+argument and its identification with the solution remain to be checked
+in Lean.
 
 Making a prescribed full-support reference usable
 
