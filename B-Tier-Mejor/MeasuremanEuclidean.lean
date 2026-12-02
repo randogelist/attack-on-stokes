@@ -1354,6 +1354,70 @@ theorem continuousOn_duhamel_timeIntegral {E : Type*} [NormedAddCommGroup E]
   filter_upwards [self_mem_nhdsWithin] with r hr
   exact heq r hr
 
+/-- A positive-time bilinear heat family with inverse-square-root smoothing
+gives a continuous Duhamel path and a uniform short-time bilinear bound. -/
+theorem continuousOn_bilinear_heatDuhamel {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {a T C M N : ℝ} (ha : 0 < a)
+    (hC : 0 ≤ C) (hM : 0 ≤ M) (hN : 0 ≤ N)
+    (K : ℝ → E →L[ℝ] E →L[ℝ] E)
+    (hK : ContinuousOn K (Set.Ioi 0))
+    (hKnorm : ∀ s > 0, ∀ x y, ‖K s x y‖ ≤ C * ‖x‖ * ‖y‖ * (Real.sqrt (a * s))⁻¹)
+    {u v : ℝ → E} (hu : Continuous u) (hv : Continuous v)
+    (huM : ∀ s ∈ Set.Icc 0 T, ‖u s‖ ≤ M) (hvN : ∀ s ∈ Set.Icc 0 T, ‖v s‖ ≤ N) :
+    let D (t : ℝ) := ∫ s in 0..t, K (t - s) (u s) (v s)
+    ContinuousOn D (Set.Icc 0 T) ∧
+      ∀ t ∈ Set.Icc 0 T, ‖D t‖ ≤ (C * M * N) * (2 * Real.sqrt t / Real.sqrt a) := by
+  dsimp only
+  constructor
+  · by_cases hT : 0 ≤ T
+    · let F (t s : ℝ) := K s (u (t - s)) (v (t - s))
+      have heq (t : ℝ) : (∫ s in 0..t, F t s) = ∫ s in 0..t, K (t - s) (u s) (v s) := by
+        have h := intervalIntegral.integral_comp_sub_left (fun s => K (t - s) (u s) (v s))
+          (a := 0) (b := t) t
+        simpa [F] using h
+      simp_rw [← heq]
+      let b (s : ℝ) := (C * M * N) * (Real.sqrt (a * s))⁻¹
+      have hb : IntegrableOn b (Set.Ioc 0 T) volume := by
+        have h := ((inverseSqrt_heatKernel_timeIntegral ha hT).1.comp_sub_left T).symm
+        have hi : IntervalIntegrable (fun s => (Real.sqrt (a * s))⁻¹) volume 0 T := by
+          simpa using h
+        exact (hi.const_mul _).1
+      apply continuousOn_duhamel_timeIntegral hb
+      · intro s _
+        exact mul_nonneg (by positivity) (inv_nonneg.mpr (Real.sqrt_nonneg _))
+      · intro t _
+        have htime : Continuous (fun s : ℝ => t - s) := continuous_const.sub continuous_id
+        exact (((hK.mono (fun _ hs => hs.1)).clm_apply (hu.comp htime).continuousOn).clm_apply
+          (hv.comp htime).continuousOn).aestronglyMeasurable measurableSet_Ioc
+      · intro t ht s hs
+        have hs' : t - s ∈ Set.Icc 0 T := ⟨sub_nonneg.mpr hs.2, by linarith [hs.1, ht.2]⟩
+        exact (hKnorm s hs.1 _ _).trans (by
+          change _ ≤ (C * M * N) * (Real.sqrt (a * s))⁻¹
+          gcongr
+          · exact huM _ hs'
+          · exact hvN _ hs')
+      · intro s _
+        exact ((continuous_const.clm_apply (hu.comp (continuous_id.sub continuous_const))).clm_apply
+          (hv.comp (continuous_id.sub continuous_const))).continuousOn
+    · intro t ht
+      exact False.elim (hT (ht.1.trans ht.2))
+  · intro t ht
+    let F (s : ℝ) := K (t - s) (u s) (v s)
+    have hm : AEStronglyMeasurable F (volume.restrict (Set.Ioc 0 t)) := by
+      rw [← restrict_Ioo_eq_restrict_Ioc]
+      have hKt : ContinuousOn (fun s => K (t - s)) (Set.Ioo 0 t) :=
+        hK.comp (continuous_const.sub continuous_id).continuousOn
+          (fun _ hs => sub_pos.mpr hs.2)
+      exact ((hKt.clm_apply hu.continuousOn).clm_apply hv.continuousOn).aestronglyMeasurable
+        measurableSet_Ioo
+    refine (heatDuhamel_norm_le ha ht.1 (by positivity) hm ?_).2
+    intro s hs
+    have hs' : s ∈ Set.Icc 0 T := ⟨hs.1.le, hs.2.le.trans ht.2⟩
+    exact (hKnorm (t - s) (sub_pos.mpr hs.2) _ _).trans (by
+      gcongr
+      · exact huM _ hs'
+      · exact hvN _ hs')
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1399,3 +1463,4 @@ end Measureman
 #print axioms Measureman.eLpNorm_heat_bilinear_of_weighted_L2
 #print axioms Measureman.existsUnique_mild_fixedPoint
 #print axioms Measureman.continuousOn_duhamel_timeIntegral
+#print axioms Measureman.continuousOn_bilinear_heatDuhamel
