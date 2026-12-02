@@ -16,9 +16,7 @@ R > 1 set
 
 Seek a family (μ_{ν,R})_{R>1} of centered nondegenerate Gaussians of full
 support, each equivalent to γ, for which lim_{R→∞} μ_{ν,R}(E_{ν,R}) = 1.
-The three conditions refer to the same draw a. Regularity everywhere on one line alone gives no mass bound.
-In d = 2 the strict size
-conditions reduce to ‖a‖₂ > R. In d = 3 the critical norm is Ḣ^{1/2}.
+The three conditions refer to the same draw a. In d = 2 the strict size conditions reduce to ‖a‖₂ > R. In d = 3 the critical norm is Ḣ^{1/2}.
 The family may depend on the fixed dimension, domain and viscosity.
 
 Reduction to a compact segment in a Gaussian coordinate
@@ -79,33 +77,144 @@ For K large the projection preserves a lower L² bound. After L²
 normalization, fixed-width support gives the X⁻¹ bound by Cauchy–Schwarz
 and gives ‖h_K‖_{Ḣˢ} ≥ (K−1)ˢ for bumps of radius one.
 
-A Fourier estimate behind the regularity neighborhood
+A global regularity neighborhood from the actual local solution
 
-Let Xʳ(u) = ∫ |ξ|ʳ |û(ξ)| dρ(ξ) for r = −1, 0, 1, using the frequency
-measure above. On a smooth projected Fourier approximation, the output
-derivative in div(u⊗u) cancels the inverse-frequency weight. The Leray
-projector is bounded at nonzero frequencies. Convolution and then weighted
-Cauchy–Schwarz give the scalar inequality
+Fix d and Ω. On the maximal Hᵐ solution choose an integer m > d/2+1.
+Write A = X⁻¹(u), B = X⁰(u), D = X¹(u), and κ = 4π² in the Fourier
+convention with differentiation multiplier 2πiξ. Smooth initial data in
+either registered space have A(0) finite. On every compact subinterval
+of the lifespan, B and D are bounded by the Hᵐ norm. In the frequency
+variable, the norm of the projected forcing is bounded pointwise by
 
-  dX⁻¹(u)/dt + 4π²ν X¹(u) ≤ C(d,Ω) X⁰(u)²
-                           ≤ C(d,Ω) X⁻¹(u) X¹(u).
+  |N(r,ξ)| ≤ C_d |ξ| (|û(r)| ∗ |û(r)|)(ξ).
 
-The derivative may be read in its integrated form, by regularizing the
-modulus at a zero Fourier coefficient. Thus C(d,Ω) X⁻¹(a) < 4π²ν gives
-a positive dissipation margin. With the estimate passed to the actual
-solution, continuity and absorption give
+Use the Duhamel formula from s on the actual local solution. At each
+nonzero frequency the heat kernel e^(−q(t−s)) has q = κν|ξ|². Its
+value at t plus q times its integral from s to t equals one. Apply
+this identity to the initial term and separately to each forcing term
+starting at r. Tonelli and the preceding convolution bound give
 
-  X⁻¹(u(t)) + (4π²ν − C(d,Ω) X⁻¹(a)) ∫₀ᵗ X¹(u(r)) dr ≤ X⁻¹(a).
+  A(t) + κν ∫_s^t D(r) dr ≤ A(s) + C_d ∫_s^t B(r)² dr.
 
-The bound ‖∇u‖∞ ≤ 2π X¹(u) then supplies the time integral in the smooth
-Sobolev continuation estimate. This explains why the strict X⁻¹ ball is a
-candidate open regular set for the packet construction. Passing the estimate
-to the native smooth front requires control at ξ = 0 on ℝᵈ, approximation,
-and local continuation with the same pressure and energy contract. Lei and
-Lin give a whole-space d = 3 mild-solution precedent in their convention.
+On the torus the zero mode stays zero. On ℝᵈ the output factor |ξ|
+cancels the inverse weight before integration. Thus the forcing belongs
+locally to L¹ in time with values in X⁻¹ even in d = 2. Strong continuity
+of the heat multiplier in X⁻¹ followed by Duhamel gives continuity of A.
+Since B² ≤ A D, a continuity bootstrap for δ = κν − C_d A(0) > 0 gives
+
+  A(t) + δ ∫₀ᵗ D ≤ A(0),       ∫₀ᵗ B² ≤ A(0)²/δ.
+
+There is a direct continuation bound. The inequality
+⟨ξ⟩ᵐ ≤ C_m(⟨η⟩ᵐ + ⟨ξ−η⟩ᵐ) and Fourier convolution give
+‖u⊗u‖_{Hᵐ} ≤ C_{d,m} B ‖u‖_{Hᵐ}. Test the projected equation in
+Hᵐ against u. Move the divergence onto u and absorb half of the viscous
+term with Young's inequality. For E_m(t) = ‖u(t)‖²_{Hᵐ} this yields
+
+  E_m'(t) ≤ (C_{d,m}/ν) B(t)² E_m(t),
+  E_m(t) ≤ E_m(0) exp(C_{d,m} A(0)²/(νδ)).
+
+The local Hᵐ blow-up alternative now excludes a finite maximal time.
+The same estimate at each higher Sobolev order propagates smoothness.
+The ordinary pressure is recovered from the divergence of the equation,
+with zero mean on the torus and the double Riesz transform of u⊗u on
+ℝᵈ in the usual gauge. This proves the analytic small-X⁻¹ criterion
+given the native local Sobolev solution, its Duhamel identity, and
+its continuation and pressure contracts. It needs no QFB input in
+high dimensions. Lei and Lin give the whole-space d=3 mild-solution precedent.
 https://arxiv.org/abs/1203.2699
 
-Open obligations
+The whole-space datum is Schwartz. The proof uses
+finite Sobolev norms for the evolved velocity.
+
+Making a prescribed full-support reference usable
+
+On a branch allowing arbitrary finite covariance changes, the reference
+need not contain exact high-frequency packet coordinates. Suppose its
+convergent series is Σ_j g_j v_j with independent standard normals.
+Full support implies that the finite span of the v_j is dense in X,
+since its closed span has probability one. Fix R and choose a unit
+packet w_K, A_R, B_R and σ_R as above, with strict slack in the three
+bounds. The compact segments {tw_K : A_R ≤ |t| ≤ B_R} lie in the open
+regular large-data set U_R. Continuity and compactness give one
+neighborhood of w_K whose directions h satisfy th ∈ U_R at every such
+t. Choose h = Σ_{j≤M} c_j v_j in this neighborhood.
+
+Rotate the first M independent standard coefficients so that their
+first axis is c/|c|. The corresponding direction is h/|c|. Give that
+axis standard deviation σ_R |c|, shrink the other finitely many
+directions as in the compact-segment reduction, and keep the far tail
+unchanged. This remains a centered Gaussian, equivalent to the original
+law by finite positive-definite covariance change. It places mass
+1−o(1) inside U_R. If a centered reference is initially specified as
+a Gaussian measure alone, this argument uses a convergent Gaussian
+series representation in its native Fréchet space.
+
+On historical T³ use only the permitted original diagonal variance
+changes. If the prescribed Fourier law assigns a common positive
+variance to a conjugate mode pair, increase that whole independent
+real block. Every unit direction in its finite-dimensional solenoidal
+±K block has the same L² and Ḣˢ norm as the normalized single mode,
+and X⁻¹ ≤ C_d/K. Normalize the covariance trace of its coefficient Z to
+one in an orthonormal real L² basis. This uses a single positive scalar.
+If the block dimension is q ≤ 2(d−1), its largest covariance eigenvalue
+is at least 1/q. Projection onto that eigenvector and Markov's inequality
+give Pr(|Z| ≤ x) ≤ √(2q/π) x and Pr(|Z| ≥ y) ≤ 1/y². Therefore the
+annulus with A_R/σ_R → 0 and B_R/σ_R → ∞ has probability tending to
+one even when the block shapes vary. The radial construction respects
+conjugacy and needs no off-diagonal covariance change. The historical
+reference must provide the required independent Fourier blocks and
+permitted positive block rescalings.
+
+The mass shift has a quantitative consequence. In the convention
+d_TV(μ,γ) = sup_F |μ(F)−γ(F)|, write ε'_R = 1−μ_{ν,R}(E_{ν,R}).
+Then
+
+  d_TV(μ_{ν,R},γ) ≥ 1 − ε'_R − γ({a : ‖a‖₂² > R}) → 1.
+
+The reference tail vanishes because its samples have finite L² norm.
+Each individual modified law is equivalent to γ even though the family
+becomes maximally separated from γ in this metric as R grows.
+
+A fixed regular direction on tori and in even Euclidean dimensions
+
+A second construction uses a single direction h for all R. On any torus
+take h(x)=e₂ sin(2πx₁). For every real amplitude α its unforced solution
+is α exp(−4π²νt)h with constant pressure. At any amplitude bound B the
+whole interval |α|≤B enters a given critical small-data ball at one
+finite time depending on B.
+
+On ℝᵈ of even dimension choose a real skew matrix J with J²=−I and put
+h(x)=exp(−|x|²)Jx. This is a real solenoidal Schwartz field with finite
+nonzero L² and critical Sobolev norms. Write D=1+4νt and r=|x|. Then
+
+  f(t,r)=α D^(−d/2−1) exp(−r²/D),
+  u(t,x)=f(t,r) Jx,     p(t,x)=−(α²/4) D^(−d−1) exp(−2r²/D).
+
+Indeed Jx·x=0, tr J=0 and J²x=−x. Consequently div u=0,
+(u·∇)u=−f²x and ∇p=f²x. Direct differentiation gives ∂ₜu=νΔu.
+This produces a global ordinary velocity–pressure pair at every α.
+Also u(t,x)=α D^(−(d+1)/2)h(x/√D), hence
+
+  ‖u(t)‖_{Ḣ^{d/2−1}} = |α| D^(−d/2) ‖h‖_{Ḣ^{d/2−1}}.
+
+For either explicit family fix B<∞ and take T so the displayed decay
+puts every |α|≤B strictly inside the native small-data radius at T.
+Assume finite-window existence and continuous dependence near these smooth
+solutions in a topology controlling the critical norm at T, and global
+ordinary continuation from the small ball. For each α the preimage of that
+ball is an open neighborhood of αh contained in Reg_ν. For each R choose
+A with A‖h‖₂>√R and A‖h‖_{Ḣ^{d/2−1}}>R; then choose B and σ by the
+annulus construction above. All initial data on A≤|α|≤B meet both size
+bounds strictly. Compactness supplies a common open tube as required.
+
+Thus a single reference direction suffices on these domains once it is
+an adjustable coordinate and the stated native stability estimates hold.
+The periodic d=3 choice must respect the frozen Gaussian. The Euclidean
+calculation uses J²=−I on the entire space and applies to even d; the
+localized high-frequency packet construction covers the remaining proposed
+Euclidean cases under its own Fourier and regularity hypotheses.
+
+Assembly in the native spaces
 
 In periodic d = 3, PR01 gives Fourier coordinates for the smooth datum.
 The Gaussian construction still needs independently adjustable coordinates
@@ -114,9 +223,11 @@ critical ball. At fixed ν its smallness premise cannot certify the segment
 where the same critical norm exceeds arbitrarily large R. The high-frequency
 X⁻¹ estimate addresses precisely this difference in size requirements.
 
-On each domain realize the reference series above, or identify the packet
-directions in the prescribed reference, and derive open regularity
-neighborhoods in the native topology. For
+On each domain instantiate local Sobolev well-posedness, the Fourier
+Duhamel identity, continuation and the pressure gauge. The preceding
+estimates then supply the open regularity neighborhood. Identify a
+convergent reference series with the permitted covariance changes.
+The historical T³ diagonal case needs the permitted independent modes. For
 measurability, one sufficient input is a native maximal lifetime T_max(a)
 lower semicontinuous in X. If infinite lifetime gives the native global
 solution, the regular set is then the Borel set ⋂_{n≥1}{a | T_max(a) > n}.
@@ -129,8 +240,9 @@ core. Its use on ℝᵈ here is restricted to the Schwartz data drawn by γ.
 In d = 2 a native global regularity theorem for the whole data class
 supplies the regularity neighborhood directly. In d = 3 the torus keeps
 the historical reference, and the Euclidean branch needs finite-energy
-Schwartz packets. In d = 4 and each d ≥ 5 the argument needs the respective
-native front, continuation and packet construction. The limit varies the
+Schwartz packets. In every even Euclidean dimension the explicit swirl gives the alternative
+fixed-direction construction. The all-dimensional analytic estimate still
+needs its native local solution and continuation contracts. The limit varies the
 law at fixed d, Ω and ν. It leaves the reference probability of Reg_ν
 undetermined. Both domain bridges remain open in the project register.
 

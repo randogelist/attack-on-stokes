@@ -61,8 +61,8 @@ any global pair for that datum restricts beyond τ, contradicting maximality.
 For a datum with no global pair the native maximal-front existence theorem
 supplies a front, and the infinite-lifetime case would produce a global pair.
 The Priority-Base maximal-classical-front endpoint supplies the periodic
-existence input for every smooth, solenoidal, mean-zero datum at positive viscosity. The
-Ehrenfest enstrophy bound on compact intervals strictly inside that front
+existence input for every smooth, solenoidal, mean-zero datum at positive
+viscosity. The Ehrenfest enstrophy bound on compact intervals strictly inside that front
 is consistent with arbitrarily large values as its endpoint is approached.
 These are same-domain conclusions. Each cross-domain transfer still needs
 its own witness construction. To reuse H0108 for the dimensional contract
@@ -91,6 +91,91 @@ finite horizon, this argument can use those readouts on each native
 smooth core. A representation of the regular subset on each domain
 still leaves the two cross-domain witness implications to prove.
 
+A transfer test on expanding boxes
+
+Here A and B denote the universal ordinary regularity statements above.
+Fix d, ν and a finite horizon H. The initial data admit explicit comparisons
+in both directions. For a divergence-free Schwartz field a on ℝᵈ use
+
+  a_L(x) = Σ_{n∈ℤᵈ} a(x+Ln)       on the torus of side L.
+
+Its mean is zero. Indeed ξ·â(ξ)=0 and continuity at ξ=0 give
+v·â(0)=0 by taking ξ along each ray through a unit vector v. The series
+preserves solenoidality, converges to a in every local C^m norm, and its
+normalized Fourier coefficients are L^(−d) â(k/L). Parseval and the
+Schwartz Riemann sums bound the unnormalized H^m norm on one large cell
+uniformly as L grows. If B holds on the unit torus, the datum
+y ↦ L a_L(Ly) there gives a global solution on the large torus by NSE
+scaling with the same ν.
+
+Conversely, for periodic b set K_ij = ∂_j Δ⁻¹b_i − ∂_i Δ⁻¹b_j, using the
+mean-zero periodic inverse. K is smooth, skew, and Σ_j ∂_j K_ij = b_i.
+Choose a smooth compact cutoff χ equal to one on the unit ball. The data
+
+  b_{L,i}(x) = Σ_j ∂_j[χ(x/L) K_ij(x)]       on ℝᵈ
+
+are compactly supported, smooth, solenoidal and agree exactly with b on
+the ball of radius L. If A holds, each has its own global Euclidean front.
+For b nonzero their total squared L² norms grow on the order of L^d.
+The estimate needed in this direction is local in space.
+
+Here is a sufficient dynamical test for either data construction. Given a
+datum in the domain under study, write u for its native maximal solution
+and T_* for its lifetime. Under global regularity on the comparison domain,
+take global solutions v_L from the comparison data. On each compact subset
+of the original smooth interval assume v_L converges distributionally in
+space-time to u as L grows. For a periodic u require this on a neighborhood
+of a fundamental cell. For Euclidean u require it on every compact ball.
+For every finite H assume that one sequence L_j→∞ satisfies
+
+  sup_j ∫₀ᴴ ‖v_{L_j}(t)‖⁴_{L^{2d}(D_j)} dt < ∞,
+
+where D_j is one full cell of the large torus for a Euclidean u, or one
+fixed unit cell in ℝᵈ for a periodic u. The bound may depend on H and the
+original datum. In spatial restrictions of periodic approximants use
+centered cells exhausting ℝᵈ. Norms use ordinary volume on the stated cell.
+
+To prove the transfer, suppose T_* ≤ H. On any prefix strictly before T_*,
+weak compactness in L⁴_t L^{2d}_x and distributional identification give
+the same bound for u by lower semicontinuity. In ℝᵈ first fix a ball inside
+D_j, then exhaust space by balls. Taking the prefixes up to T_* gives
+u ∈ L⁴(0,T_*;L^{2d}). Native Serrin continuation then contradicts finite
+maximality. Infinite lifespan also has to recover the ordinary pressure,
+energy and Sobolev bounds stipulated by Reg in the receiving domain.
+
+This gives a concrete sufficient route for B ⇒ A and, using the localized
+periodic data, for A ⇒ B. The initial comparisons are explicit. The open
+dynamical estimates are convergence to the specified front and uniformity
+of the mixed norm along an unbounded sequence of periods or cutoff radii.
+Finiteness for each L alone allows that norm to diverge as L grows.
+A three-dimensional expanding-domain comparison for compactly supported
+data on a fixed smooth time window is due to J. C. Robinson (2021).
+https://doi.org/10.1088/1361-6544/ac2673
+
+A finite-frequency test for the native obstruction route
+
+Alternatively fix one target datum, one integer window J=m+1, and its
+actual Galerkin or Friedrichs family V_N. Write q_Y(N,s)=‖V_N(s)‖² in
+the native weighted Fourier charge norm and P_N=sup_{0≤s≤J} q_Y(N,s).
+Its normalized peak is √J ν^(−3/2) liminf_N P_N. Suppose the source charge
+escapes on a finite front, and U(t) is its spectrum in the corresponding
+charge norm. It suffices to realize C>0 and E≥0 independent of t and φ
+with the following property. For every preterminal t and each unit test φ
+in a dense family of finite-band tests, there exist s_N∈[0,J] and
+target tests ψ_N satisfying
+
+  ‖ψ_N‖ ≤ C,    limsup_N |〈U(t),φ〉 − 〈V_N(s_N),ψ_N〉| ≤ E.
+
+If P=liminf_N P_N is finite, take a subsequence realizing it. Along that
+subsequence Cauchy–Schwarz bounds the target measurement by C√P_N. Taking
+the supremum over source tests yields ‖U(t)‖ ≤ C√P + E on the whole front,
+contrary to source charge escape. The target normalized peak is therefore
+infinite and the native lifetime comparison gives 0 < T_Y ≤ J. This route
+uses a single target datum and consistency along all cutoff indices. The
+target test and observation time may vary. Each direction still requires
+its own NSE measurement estimate. See WindowComparison, Physical and
+Fourier in the source files below.
+
 Dimension cases and outstanding proof
 
 For d = 2, two independent global regularity proofs satisfying these exact native
@@ -107,8 +192,8 @@ D1-TRANSFER is open. The dimension-independent reduction requires the stated
 native front existence, and its Fourier form additionally requires the full
 analytic packages. Enlarging D_R to the solenoidal H∞ core requires a separate
 data-class comparison. A forced singular witness does not meet the unforced
-source contract. The checkpoint awaits both native transfers or independent proofs of A and B
-at every required context.
+source contract. The checkpoint awaits both native transfers or another proof
+of equivalence at every required context.
 
 Repository sources
 
@@ -124,3 +209,6 @@ LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEAB
 LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean — Datum, Evolution, regular_iff_top
 LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Periodic.lean — Admissible, ClassicalOn, regular_iff_lifetime_top
 LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean — modified_nse_dimension, fourier_transfer_iff
+LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/WindowComparison.lean
+LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Physical.lean
+LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Fourier.lean
