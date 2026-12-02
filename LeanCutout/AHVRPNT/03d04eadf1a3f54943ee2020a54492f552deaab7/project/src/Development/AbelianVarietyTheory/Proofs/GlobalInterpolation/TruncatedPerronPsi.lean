@@ -170,44 +170,20 @@ lemma harm (N : ℕ) : ∑ k ∈ Finset.range (N + 1), 1 / (k : ℝ) ≤ 1 + Rea
 
 lemma sum_w (N : ℕ) {B : ℝ} (hB : 0 ≤ B) :
     ∑ n ∈ Finset.range (N + 1 + (N + 1)), w N B n ≤ 2 + B * (2 * (1 + Real.log N)) := by
-  have hz1 : ∑ n ∈ Finset.range (N + 1 + (N + 1)), 1 / ((N - n : ℕ) : ℝ)
-      = ∑ k ∈ Finset.range (N + 1), 1 / (k : ℝ) := by
-    rw [Finset.sum_range_add]
-    have h0 : ∑ x ∈ Finset.range (N + 1), 1 / ((N - (N + 1 + x) : ℕ) : ℝ) = 0 := by
-      apply Finset.sum_eq_zero
-      intro x _
-      rw [show N - (N + 1 + x) = 0 by omega]
-      simp
-    rw [h0, add_zero]
-    have := Finset.sum_range_reflect (fun k : ℕ => 1 / (k : ℝ)) (N + 1)
-    simpa using this
-  have hz2 : ∑ n ∈ Finset.range (N + 1 + (N + 1)), 1 / ((n - (N + 1) : ℕ) : ℝ)
-      = ∑ k ∈ Finset.range (N + 1), 1 / (k : ℝ) := by
-    rw [Finset.sum_range_add]
-    have h0 : ∑ x ∈ Finset.range (N + 1), 1 / ((x - (N + 1) : ℕ) : ℝ) = 0 := by
-      apply Finset.sum_eq_zero
-      intro x hx
-      rw [Finset.mem_range] at hx
-      rw [show x - (N + 1) = 0 by omega]
-      simp
-    rw [h0, zero_add]
-    apply Finset.sum_congr rfl
-    intro x _
-    rw [show N + 1 + x - (N + 1) = x by omega]
-  have hsplit : ∑ n ∈ Finset.range (N + 1 + (N + 1)), w N B n
-      = (∑ n ∈ Finset.range (N + 1 + (N + 1)), (if n = N then (1 : ℝ) else 0))
-        + (∑ n ∈ Finset.range (N + 1 + (N + 1)), (if n = N + 1 then (1 : ℝ) else 0))
-        + B * (∑ n ∈ Finset.range (N + 1 + (N + 1)), 1 / ((N - n : ℕ) : ℝ)
-          + ∑ n ∈ Finset.range (N + 1 + (N + 1)), 1 / ((n - (N + 1) : ℕ) : ℝ)) := by
-    simp only [w, Finset.sum_add_distrib, mul_add, Finset.mul_sum]
-  rw [hsplit, hz1, hz2]
-  simp only [Finset.sum_ite_eq', Finset.mem_range, show N < N + 1 + (N + 1) by omega,
-    show N + 1 < N + 1 + (N + 1) by omega, if_true]
-  have h := harm N
-  have h2 := mul_le_mul_of_nonneg_left
-    (show ∑ k ∈ Finset.range (N + 1), 1 / (k : ℝ) + ∑ k ∈ Finset.range (N + 1), 1 / (k : ℝ)
-      ≤ 2 * (1 + Real.log N) by linarith) hB
-  linarith
+  have first (i : ℕ) (hi : i < N + 1) :
+      w N B i = (if i = N then 1 else 0) + B * (1 / ((N - i : ℕ) : ℝ)) := by
+    simp [w, hi.ne, Nat.sub_eq_zero_of_le hi.le]
+  have second (i : ℕ) :
+      w N B (N + 1 + i) = (if i = 0 then 1 else 0) + B * (1 / (i : ℝ)) := by
+    simp [w, show N + 1 + i ≠ N by omega, show N - (N + 1 + i) = 0 by omega]
+  rw [Finset.sum_range_add, Finset.sum_congr rfl fun i hi => first i (Finset.mem_range.mp hi)]
+  simp_rw [second]
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_eq', Finset.mem_range,
+    Nat.lt_succ_self, Nat.zero_lt_succ, if_true]
+  have reflect := Finset.sum_range_reflect (fun k : ℕ => 1 / (k : ℝ)) (N + 1)
+  simp only [Nat.add_sub_cancel] at reflect
+  rw [reflect]
+  nlinarith [mul_le_mul_of_nonneg_left (harm N) hB]
 
 lemma half_le_log {u : ℝ} (hu : 2 ≤ u) : 1 / 2 ≤ Real.log u := by
   have h1 := Real.log_two_gt_d9
