@@ -398,6 +398,11 @@ verify convolution integrability from L² Fourier amplitudes, including
 reflection and translation at every output frequency. Identifying those
 amplitudes and the projected forcing for the native solutions remains.
 
+MeasuremanTorus.lean checks the physical convection plus pressure
+gradient against the existing SingularClosure Leray-projected full
+convolution on smooth T³ states. Lean 4.33.0 reports propext,
+Classical.choice and Quot.sound using the PO07 native dependencies.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
