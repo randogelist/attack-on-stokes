@@ -1362,6 +1362,88 @@ theorem heatDivergence_duhamel_square_le {a t : ℝ} (ha : 0 < a) (ht : 0 ≤ t)
   simp only [Pi.mul_apply, ENNReal.rpow_two, mul_pow, sqrtENNReal_sq] at hsq
   exact hsq.trans (mul_le_mul (heatDivergence_time_square_le ha ht r) le_rfl zero_le zero_le)
 
+/-- Integrating the heat-divergence estimate gives the weighted square
+mass at the endpoint in terms of the squared forcing before differentiation.
+The amplitudes may already include a Sobolev weight. -/
+theorem heatDivergence_square_mass_le {F : Type*} [MeasurableSpace F]
+    (μ : Measure F) [SFinite μ] {a t : ℝ} (ha : 0 < a) (ht : 0 ≤ t)
+    (r : F → ℝ) (u₀ u : F → ℝ≥0∞) (hu₀ : Measurable u₀)
+    (g : ℝ × F → ℝ≥0∞) (hg : Measurable g)
+    (hmode : ∀ᵐ x ∂μ, u x ≤ u₀ x +
+      ∫⁻ s in Ioc 0 t, ENNReal.ofReal (r x * Real.exp (a * r x ^ 2 * (s - t))) * g (s, x)) :
+    (∫⁻ x, u x ^ 2 ∂μ) ≤ 4 * ((∫⁻ x, u₀ x ^ 2 ∂μ) + ENNReal.ofReal ((2 * a)⁻¹) *
+      ∫⁻ s in Ioc 0 t, ∫⁻ x, g (s, x) ^ 2 ∂μ) := by
+  let c := ENNReal.ofReal ((2 * a)⁻¹)
+  let J (x : F) := ∫⁻ s in Ioc 0 t, g (s, x) ^ 2
+  have hJ : Measurable J := (hg.comp measurable_swap).pow_const (2 : ℕ) |>.lintegral_prod_right'
+  have hswap : (∫⁻ x, J x ∂μ) = ∫⁻ s in Ioc 0 t, ∫⁻ x, g (s, x) ^ 2 ∂μ :=
+    (lintegral_lintegral_swap (f := fun s x => g (s, x) ^ 2)
+      (hg.pow_const (2 : ℕ)).aemeasurable).symm
+  have hadd (x y : ℝ≥0∞) : (x + y) ^ 2 ≤ 4 * (x ^ 2 + y ^ 2) := by
+    have h : x + y ≤ 2 * max x y := by
+      rw [two_mul]
+      exact add_le_add (le_max_left ..) (le_max_right ..)
+    have hmax : max x y ^ 2 ≤ x ^ 2 + y ^ 2 := by
+      rcases le_total x y with hxy | hyx
+      · rw [max_eq_right hxy]; exact le_add_left le_rfl
+      · rw [max_eq_left hyx]; exact le_add_right le_rfl
+    calc
+      _ ≤ (2 * max x y) ^ 2 := pow_le_pow_left' h 2
+      _ = 4 * max x y ^ 2 := by rw [mul_pow]; norm_num
+      _ ≤ _ := by gcongr
+  change _ ≤ 4 * (_ + c * _)
+  rw [← hswap, ← lintegral_const_mul c hJ, ← lintegral_add_left (hu₀.pow_const (2 : ℕ)),
+    ← lintegral_const_mul 4 (show Measurable (fun x => u₀ x ^ 2 + c * J x) from
+      (hu₀.pow_const (2 : ℕ)).add (measurable_const.mul hJ))]
+  apply lintegral_mono_ae
+  filter_upwards [hmode] with x hx
+  have hsq := heatDivergence_duhamel_square_le ha ht (r x)
+    (show Measurable (fun s => g (s, x)) from hg.comp (measurable_id.prodMk measurable_const))
+  exact ((pow_le_pow_left' hx 2).trans (hadd _ _)).trans
+    (mul_le_mul le_rfl (add_le_add_right hsq _) zero_le zero_le)
+
+/-- Weighted square mass obeys an integral inequality with the squared
+unweighted Fourier mass as its time-dependent coefficient. -/
+theorem weighted_heat_convolution_energy {F : Type*} [SeminormedAddCommGroup F]
+    [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
+    (μ : Measure F) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant] [μ.IsAddRightInvariant]
+    {a t : ℝ} (ha : 0 < a) (ht : 0 ≤ t) (m : ℕ) (C : ℝ≥0∞)
+    (u : ℝ × F → ℝ≥0∞) (hu : Measurable u) :
+    let w (x : F) := ENNReal.ofReal ((1 + ‖x‖) ^ m)
+    let E (s : ℝ) := ∫⁻ x, (w x * u (s, x)) ^ 2 ∂μ
+    let B (s : ℝ) := ∫⁻ x, u (s, x) ∂μ
+    (∀ᵐ x ∂μ, w x * u (t, x) ≤ w x * u (0, x) +
+      ∫⁻ s in Ioc 0 t, ENNReal.ofReal (‖x‖ * Real.exp (a * ‖x‖ ^ 2 * (s - t))) *
+        (C * (w x * (∫⁻ y, u (s, y) * u (s, x - y) ∂μ)))) →
+    E t ≤ 4 * (E 0 + ENNReal.ofReal ((2 * a)⁻¹) *
+      ((C * (ENNReal.ofReal ((2 : ℝ) ^ m) * 2)) ^ 2 * ∫⁻ s in Ioc 0 t, B s ^ 2 * E s)) := by
+  intro w E B hmode
+  let v (z : ℝ × F) := w z.2 * ∫⁻ y, u (z.1, y) * u (z.1, z.2 - y) ∂μ
+  have hw : Measurable w := by dsimp [w]; fun_prop
+  have hv : Measurable v := by
+    refine (hw.comp measurable_snd).mul (Measurable.lintegral_prod_right'
+      (f := fun z : (ℝ × F) × F => u (z.1.1, z.2) * u (z.1.1, z.1.2 - z.2)) ?_)
+    exact (hu.comp ((measurable_fst.comp measurable_fst).prodMk measurable_snd)).mul
+      (hu.comp ((measurable_fst.comp measurable_fst).prodMk
+        ((measurable_snd.comp measurable_fst).sub measurable_snd)))
+  let K := ENNReal.ofReal ((2 : ℝ) ^ m) * 2
+  have bound (s : ℝ) : (∫⁻ x, (C * v (s, x)) ^ 2 ∂μ) ≤ (C * K) ^ 2 * (B s ^ 2 * E s) := by
+    simp only [mul_pow]
+    rw [lintegral_const_mul _ (show Measurable (fun x => v (s, x) ^ 2) from
+      (hv.comp (measurable_const.prodMk measurable_id)).pow_const _), mul_assoc]
+    exact mul_le_mul le_rfl (weighted_convolution_square_mass_le μ
+      (hu.comp (measurable_const.prodMk measurable_id)) m) zero_le zero_le
+  have hE : Measurable E := Measurable.lintegral_prod_right'
+    (((hw.comp measurable_snd).mul hu).pow_const (2 : ℕ))
+  have hB : Measurable B := Measurable.lintegral_prod_right' hu
+  have hh := heatDivergence_square_mass_le μ ha ht norm _ _
+    (hw.mul (hu.comp (measurable_const.prodMk measurable_id))) (fun z => C * v z)
+    (measurable_const.mul hv) hmode
+  change E t ≤ 4 * (E 0 + ENNReal.ofReal ((2 * a)⁻¹) * ((C * K) ^ 2 * _))
+  rw [← lintegral_const_mul _ (show Measurable (fun s => B s ^ 2 * E s) from (hB.pow_const _).mul hE)]
+  exact hh.trans (mul_le_mul le_rfl (add_le_add_right
+    (mul_le_mul le_rfl (lintegral_mono bound) zero_le zero_le) _) zero_le zero_le)
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -1405,3 +1487,5 @@ end Measureman
 #print axioms Measureman.inverseNorm_budget_of_lintegral_energy
 #print axioms Measureman.heatDivergence_time_square_le
 #print axioms Measureman.heatDivergence_duhamel_square_le
+#print axioms Measureman.heatDivergence_square_mass_le
+#print axioms Measureman.weighted_heat_convolution_energy
