@@ -2765,3 +2765,63 @@ theorem wholeSpaceThree_realHeatCLM_norm_le (t : ℝ) (ht : 0 ≤ t) :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_realHeatCLM_norm_le
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+theorem wholeSpaceThree_exists_heatH1_velocity
+    (t : ℝ) (ht : 0 < t) (v : SpatialL2) :
+    ∃ u : PhysicalH1, physicalH1Velocity u = wholeSpaceThreeRealHeatCLM t ht.le v := by
+  obtain ⟨u, hu, _⟩ := wholeSpaceThree_exists_nativeH1_heat t ht v
+  refine ⟨u, complexifyL2LI.injective ((Lp.fourierTransformₗᵢ Space ComplexVector).injective ?_)⟩
+  exact hu.trans (wholeSpaceThree_fourier_realHeatCLM t ht.le v).symm
+
+/-- Positive-time heat smoothing as a bounded linear map into physical H¹. -/
+noncomputable def wholeSpaceThreeHeatH1CLM (t : ℝ) (ht : 0 < t) :
+    SpatialL2 →L[ℝ] PhysicalH1 := by
+  let h := wholeSpaceThree_exists_heatH1_velocity t ht
+  let U (v : SpatialL2) := (h v).choose
+  have hU (v : SpatialL2) : physicalH1Velocity (U v) = wholeSpaceThreeRealHeatCLM t ht.le v :=
+    (h v).choose_spec
+  let L : SpatialL2 →ₗ[ℝ] PhysicalH1 :=
+    { toFun := U
+      map_add' := fun v w => by
+        apply physicalH1Velocity_injective
+        change physicalH1Velocity (U (v + w)) = physicalH1Velocity (U v + U w)
+        rw [map_add, hU, hU, hU, map_add]
+      map_smul' := fun a v => by
+        apply physicalH1Velocity_injective
+        change physicalH1Velocity (U (a • v)) = physicalH1Velocity (a • U v)
+        rw [map_smul, hU, hU, map_smul] }
+  let C := 1 + (4 * Real.pi ^ 2) * (2 * t)⁻¹
+  refine L.mkContinuous (Real.sqrt C) fun v => ?_
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  have hb := wholeSpaceThree_nativeH1_heat_norm_sq_le t ht v (U v) (by
+    rw [hU, wholeSpaceThree_fourier_realHeatCLM])
+  change ‖U v‖ ≤ Real.sqrt C * ‖v‖
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))).mp
+  rw [mul_pow, Real.sq_sqrt hC]
+  exact hb
+
+@[simp] theorem wholeSpaceThree_heatH1CLM_velocity
+    (t : ℝ) (ht : 0 < t) (v : SpatialL2) :
+    physicalH1Velocity (wholeSpaceThreeHeatH1CLM t ht v) = wholeSpaceThreeRealHeatCLM t ht.le v :=
+  (wholeSpaceThree_exists_heatH1_velocity t ht v).choose_spec
+
+theorem wholeSpaceThree_heatH1CLM_norm_le (t : ℝ) (ht : 0 < t) :
+    ‖wholeSpaceThreeHeatH1CLM t ht‖ ≤ Real.sqrt (1 + (4 * Real.pi ^ 2) * (2 * t)⁻¹) := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _)
+  intro v
+  have hb := wholeSpaceThree_nativeH1_heat_norm_sq_le t ht v
+    (wholeSpaceThreeHeatH1CLM t ht v) (by
+      rw [wholeSpaceThree_heatH1CLM_velocity, wholeSpaceThree_fourier_realHeatCLM])
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))).mp
+  rw [mul_pow, Real.sq_sqrt (by positivity)]
+  exact hb
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heatH1CLM_norm_le
