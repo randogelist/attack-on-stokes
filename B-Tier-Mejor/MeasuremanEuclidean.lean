@@ -1960,6 +1960,105 @@ theorem exists_heatDuhamelCLM {E : Type*} [NormedAddCommGroup E]
   let L : P →ₗ[ℝ] P →ₗ[ℝ] P := LinearMap.mk₂ ℝ D addL smulL addR smulR
   exact ⟨L.mkContinuous₂ _ hbound, fun u v => ⟨fun _ => rfl, hbound u v⟩⟩
 
+/-- Local Euclidean mild evolution in the weighted Fourier Sobolev space.
+The chosen time interval depends only on the norm bound and viscosity. -/
+theorem exists_euclidean_mild_solution {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν)
+    (initial : Lp E 2 (volume : Measure V)) {M : ℝ} (hM : ‖initial‖ ≤ M) :
+    let H := Lp E 2 (volume : Measure V)
+    let w (x : V) := (1 + ‖x‖) ^ m
+    let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+    let a := ν * (2 * Real.pi) ^ 2
+    let σ : ℂ := -(2 * Real.pi) * Complex.I
+    ∃ (T : ℝ) (hT : 0 < T) (K : ℝ → H →L[ℝ] H →L[ℝ] H)
+      (free : ℝ → H) (U : C(Set.Icc (0 : ℝ) T, H)),
+      ContinuousOn K (Set.Ioi 0) ∧ Continuous free ∧
+      (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+        σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
+      (∀ t ≥ 0, (free t : V → E) =ᵐ[volume] fun x =>
+        Real.exp (-(a * t * ‖x‖ ^ 2)) • initial x) ∧
+      U ⟨0, le_rfl, hT.le⟩ = initial ∧ ‖U‖ ≤ 2 * M ∧
+      ∀ t : Set.Icc (0 : ℝ) T, U t = free t +
+        ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le U s) (Set.IccExtend hT.le U s) := by
+  dsimp only
+  let H := Lp E 2 (volume : Measure V)
+  let a := ν * (2 * Real.pi) ^ 2
+  let σ : ℂ := -(2 * Real.pi) * Complex.I
+  have ha : 0 < a := mul_pos hν (sq_pos_of_pos (by positivity))
+  have hM₀ := (norm_nonneg initial).trans hM
+  obtain ⟨B, hBc, hB⟩ := exists_continuous_heat_bilinearCLM hfreq hnorm hm
+  let K (t : ℝ) : H →L[ℝ] H →L[ℝ] H := σ • B (a * t)
+  have hc : ContinuousOn K (Set.Ioi 0) := by
+    unfold K
+    have hb : ContinuousOn (fun t => B (a * t)) (Set.Ioi 0) :=
+      hBc.comp (continuous_const.mul continuous_id).continuousOn (fun _ ht => mul_pos ha ht)
+    exact hb.const_smul σ
+  let C := ‖σ‖ * (((2 : ℝ) ^ m * 2) *
+    (2 * (eLpNorm (fun x : V => ((1 + ‖x‖) ^ m)⁻¹) 2 volume).toReal))
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  have hKn (s : ℝ) (hs : 0 < s) (Y Z : H) :
+      ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹ := by
+    change ‖σ • B (a * s) Y Z‖ ≤ _
+    rw [norm_smul]
+    exact (mul_le_mul_of_nonneg_left (hB (a * s) (mul_pos ha hs) Y Z).2 (norm_nonneg _)).trans_eq
+      (by dsimp [C]; ring)
+  obtain ⟨heat, hheat, hheat₀, hheatrep⟩ := exists_continuous_heat_L2 (Lp.memLp initial)
+  let free (t : ℝ) := heat (a * t)
+  have hfreec : Continuous free := hheat.comp (continuous_const.mul continuous_id)
+  have hfree₀ : free 0 = initial := by
+    simpa [free] using hheat₀
+  let T := (Real.sqrt a / (16 * (C + 1) * (M + 1))) ^ 2
+  have hden : 0 < 16 * (C + 1) * (M + 1) := by positivity
+  have hq : 0 < Real.sqrt a / (16 * (C + 1) * (M + 1)) :=
+    div_pos (Real.sqrt_pos.mpr ha) hden
+  have hT : 0 < T := sq_pos_of_pos hq
+  let c := C * (2 * Real.sqrt T / Real.sqrt a)
+  have hc₀ : 0 ≤ c := by dsimp [c]; positivity
+  have hsmall : 4 * c * M ≤ 1 / 2 := by
+    dsimp [c, T]
+    rw [Real.sqrt_sq hq.le]
+    have hs : Real.sqrt a ≠ 0 := (Real.sqrt_pos.mpr ha).ne'
+    have hC₁ : C + 1 ≠ 0 := by positivity
+    have hM₁ : M + 1 ≠ 0 := by positivity
+    have he : 4 * (C * (2 * (Real.sqrt a / (16 * (C + 1) * (M + 1))) / Real.sqrt a)) * M =
+        (C * M) / (2 * (C + 1) * (M + 1)) := by field_simp; ring
+    rw [he, div_le_iff₀ (by positivity)]
+    nlinarith
+  obtain ⟨D, hD⟩ := exists_heatDuhamelCLM ha hT.le hC K hc hKn
+  let freePath : C(Set.Icc (0 : ℝ) T, H) :=
+    ⟨fun t => free t, hfreec.comp continuous_subtype_val⟩
+  have hfreeM : ‖freePath‖ ≤ M := by
+    apply (ContinuousMap.norm_le _ hM₀).2
+    intro t
+    have h := (hheatrep (a * (t : ℝ))).1
+    rw [← Lp.enorm_def] at h
+    change ‖heat (a * (t : ℝ))‖ ≤ M
+    have hn := ENNReal.toReal_mono (by finiteness : ‖initial‖ₑ ≠ ⊤) h
+    simp only [toReal_enorm] at hn
+    exact hn.trans hM
+  obtain ⟨U, hU, _⟩ := existsUnique_mild_fixedPoint D freePath hM₀ hc₀ hfreeM
+    (fun u v => (hD u v).2) hsmall
+  have hUeq (t : Set.Icc (0 : ℝ) T) : U t = free t +
+      ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le U s) (Set.IccExtend hT.le U s) := by
+    have he := congrArg (fun u : C(Set.Icc (0 : ℝ) T, H) => u t) hU.2
+    change U t = free t + D U U t at he
+    rwa [(hD U U).1 t] at he
+  refine ⟨T, hT, K, free, U, hc, hfreec, ?_, ?_, ?_, hU.1, hUeq⟩
+  · intro t ht Y Z
+    filter_upwards [Lp.coeFn_smul σ (B (a * t) Y Z), (hB (a * t) (mul_pos ha ht) Y Z).1]
+      with x hx hBx
+    change (σ • B (a * t) Y Z) x = _
+    rw [hx, Pi.smul_apply, hBx]
+  · intro t ht
+    simpa [free, max_eq_left (mul_nonneg ha.le ht)] using (hheatrep (a * t)).2
+  · simpa only [intervalIntegral.integral_same, add_zero, hfree₀] using hUeq ⟨0, le_rfl, hT.le⟩
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2018,3 +2117,4 @@ end Measureman
 #print axioms Measureman.exists_heat_bilinearCLM
 #print axioms Measureman.exists_continuous_heat_bilinearCLM
 #print axioms Measureman.exists_heatDuhamelCLM
+#print axioms Measureman.exists_euclidean_mild_solution
