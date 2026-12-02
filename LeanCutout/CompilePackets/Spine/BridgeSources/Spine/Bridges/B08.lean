@@ -29,9 +29,10 @@ def conclusion (F : X → Y) (y : Y) (U velocity : ℝ → X) (L : ℝ → X →
       HasDerivWithinAt U (velocity s) (Set.Ici 0) s) →
     0 < η → (∀ s ≥ 0, L s ((L s).adjoint (z s)) + z s = r s ∧ η * ‖r s‖ ^ 2 ≤ m s) →
     (∀ s ≥ 0, HasDerivWithinAt E (-m s / (1 + ‖r s‖)) (Set.Ici 0) s ∧
-      ‖r s‖ ≤ ‖r 0‖ * Real.exp (-α * s) ∧ ‖velocity s‖ ≤ ‖r s‖ / 2) ∧
+      ‖r s‖ ≤ ‖r 0‖ * Real.exp (-α * s) ∧ ‖velocity s‖ ≤ ‖r s‖ / (2 * (1 + ‖r s‖))) ∧
     IntegrableOn (fun s => ‖velocity s‖) (Set.Ici (0 : ℝ)) ∧
-    ∃ x, Filter.Tendsto U Filter.atTop (nhds x) ∧ F x = y
+    ∃ x, Filter.Tendsto U Filter.atTop (nhds x) ∧ F x = y ∧
+      ∀ s ≥ 0, dist (U s) x ≤ ‖r 0‖ / (2 * α) * Real.exp (-α * s)
 
 end
 

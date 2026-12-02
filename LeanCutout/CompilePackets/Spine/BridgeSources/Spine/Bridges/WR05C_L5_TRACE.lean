@@ -54,9 +54,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  (ContinuousOn ctx.representative (Set.Icc (0 : ℝ) ctx.horizon) ∧ ctx.represents
-    ctx.representative) ∧ ∀ t ∈ Set.Icc (0 : ℝ) ctx.horizon, ‖ctx.representative t‖ ^ 2 ≤
-    ctx.centralSq / ctx.horizon + 2 * ctx.lowerDt * ctx.upper
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

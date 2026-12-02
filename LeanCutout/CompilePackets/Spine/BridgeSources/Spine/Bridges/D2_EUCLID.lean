@@ -52,9 +52,12 @@ def step1 : Prop :=
 /-- Intersecting all orders gives an equivalence of Fréchet spaces and smooth representatives.
 Inputs: S1. -/
 def step2 : Prop :=
-  Set.BijOn ctx.fourier {u | ctx.realSolenoidal u} {b | ctx.admissible b} ∧ ContinuousOn ctx.fourier
-    {u | ctx.realSolenoidal u} ∧ ContinuousOn ctx.inverseFourier {b | ctx.admissible b} ∧ ∀ b,
-    ctx.admissible b → ctx.fourier (ctx.inverseFourier b) = b
+  Set.BijOn ctx.fourier {u | ctx.realSolenoidal u} {b | ctx.admissible b} ∧
+  ContinuousOn ctx.fourier {u | ctx.realSolenoidal u} ∧
+  ContinuousOn ctx.inverseFourier {b | ctx.admissible b} ∧
+  (∀ u, ctx.realSolenoidal u → ctx.inverseFourier (ctx.fourier u) = u) ∧
+  (∀ b, ctx.admissible b → ctx.realSolenoidal (ctx.inverseFourier b) ∧
+    ctx.fourier (ctx.inverseFourier b) = b)
 
 /-- The native angular test and the Schwartz version have precise additional conventions. Inputs:
 S1, angularFourier, spectralMoment, Datum. -/
@@ -64,9 +67,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  (∀ u, ctx.realSolenoidal u → ctx.admissible (ctx.fourier u) ∧ ∀ m, ctx.sobolevSq m u = (∫ k, (1 +
-    4 * Real.pi ^ 2 * ctx.freqSq k) ^ m * ctx.coeffNormSq (ctx.fourier u) k ∂ctx.freqMeasure)) ∧ ∀ b
-    k, ctx.angular b k = ctx.cycles b ((2 * Real.pi)⁻¹ • k)
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

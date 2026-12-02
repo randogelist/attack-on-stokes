@@ -50,6 +50,11 @@ def conclusion : Prop :=
     ctx.scale s a ∈ ctx.admitted) ∧ ctx.scale r a ∉ ctx.admitted ∧ ctx.logRightEndpoint a (Real.log
     r)
 
+theorem ofFirstMissing (firstPoint : step1 ctx) (endpoint : step2 ctx) : conclusion ctx := by
+  intro a hn ha
+  obtain ⟨r, hr, before, missing⟩ := firstPoint a hn ha
+  exact ⟨r, hr, before, missing, endpoint a r hr.1 before missing⟩
+
 end
 
 end AttackOnStokes.Bridges.DU01

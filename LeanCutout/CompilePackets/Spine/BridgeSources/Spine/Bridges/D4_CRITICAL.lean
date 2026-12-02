@@ -78,12 +78,14 @@ def step4 : Prop :=
 /-- A finite maximal lifetime is impossible and the same solution realizes the physical conclusion.
 Inputs: S4. -/
 def step5 : Prop :=
-  ∀ a, ctx.admissible a → ctx.diagonal * ctx.size a < ctx.nu → ∃ u, ctx.globalPath a u ∧ ctx.quartic
-    u ≤ ctx.size a ^ 4 / (2 * (ctx.nu - ctx.diagonal * ctx.size a))
+  ∀ a, ctx.admissible a → ctx.diagonal * ctx.size a < ctx.nu →
+    ∃ u, ctx.maximal a u ∧ ctx.criticalPath a u ∧ ctx.globalPath a u ∧
+      (∀ T : ℝ, 0 < T → ctx.withinLifetime u T) ∧
+      ctx.quartic u ≤ ctx.size a ^ 4 / (2 * (ctx.nu - ctx.diagonal * ctx.size a))
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step5 ctx
+  step2 ctx ∧ step3 ctx ∧ step5 ctx
 
 end
 

@@ -29,9 +29,11 @@ structure Context (X : Type*) where
   observable : X → X
   generator : ℝ → X → X
   response : ℝ → X → X
-  charge : ℝ → ℝ
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] (ctx : Context X)
+
+/-- Expectation of the same normalized trajectory and observable used in the flux. -/
+def Context.charge (t : ℝ) : ℝ := ⟪ctx.psi t, ctx.observable (ctx.psi t)⟫_ℝ
 
 /-- Differentiate a bounded observable. Inputs: hasDerivAt_apply. -/
 def step1 : Prop :=
@@ -51,6 +53,10 @@ def conclusion : Prop :=
     (ctx.psi t))⟫_ℝ) t ∧ ⟪ctx.psi t, ctx.observable (ctx.generator t (ctx.psi t)) - ctx.generator t
     (ctx.observable (ctx.psi t))⟫_ℝ = 2 * ⟪ctx.observable (ctx.psi t) - ctx.charge t • ctx.psi t,
     ctx.response t (ctx.psi t)⟫_ℝ
+
+theorem ofFluxIdentities (hd : step1 ctx) (hc : step2 ctx) : conclusion ctx := by
+  intro t ht
+  exact ⟨rfl, hd t ht, hc t ht⟩
 
 end
 

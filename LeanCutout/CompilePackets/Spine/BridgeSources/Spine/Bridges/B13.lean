@@ -24,6 +24,23 @@ def conclusion {A X : Type*} [Add X] (a : A) (U w : X) (trace : X → A)
     nativeOn T (U + w) ∧ trace (U + w) = a ∧
     (D 0 = r ^ 2 → ∀ t ∈ Set.Icc (0 : ℝ) T, 0 < paid t → D t / r ^ 2 < 1)
 
+/-- Closed admission includes the boundary. Payment at the specified time makes it strict. -/
+theorem ofClosedBudget {A X : Type*} [Add X] (a : A) (U w : X) (trace : X → A)
+    (nativeOn : ℝ → X → Prop) (normSq D paid θ : ℝ → ℝ) (r T : ℝ) :
+    conclusion a U w trace nativeOn normSq D paid θ r T := by
+  intro hr _ hinit hlaw hθ readout
+  have inside (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) T) :
+      normSq t ≤ r ^ 2 ∧ θ (normSq t) = 1 := by
+    obtain ⟨hn, hd, hp, hb⟩ := hlaw t ht
+    have bound : normSq t ≤ r ^ 2 := by linarith
+    exact ⟨bound, hθ _ ⟨hn, bound⟩⟩
+  obtain ⟨hnative, htrace⟩ := readout (fun t ht => (inside t ht).2)
+  refine ⟨inside, hnative, htrace, ?_⟩
+  intro heq t ht hpaid
+  have hb := (hlaw t ht).2.2.2
+  apply (div_lt_iff₀ (sq_pos_of_pos hr)).2
+  linarith
+
 end
 
 end AttackOnStokes.Bridges.B13

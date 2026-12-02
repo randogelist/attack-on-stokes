@@ -54,8 +54,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step1 ctx ∧ ∀ u, 0 ≤ ctx.start → ctx.start < ctx.terminal → ctx.divergent u → Filter.Tendsto (fun
-    m : ℕ => (ctx.moment (ctx.mass u) m) ^ ((m : ℝ)⁻¹)) Filter.atTop (nhds ctx.terminal)
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

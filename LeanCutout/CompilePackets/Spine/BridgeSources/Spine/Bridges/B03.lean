@@ -22,11 +22,13 @@ variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
 def conclusion (L : X →L[ℝ] Y) (primeBandTrials : ℕ → Set X) : Prop :=
   ∃ (k : ℕ → ℕ) (i : ∀ m, EuclideanSpace ℝ (Fin (k m)) →ₗᵢ[ℝ] X),
     let P := fun m => (i m).toContinuousLinearMap.comp (i m).toContinuousLinearMap.adjoint
+    let Ξ := fun m => L.comp (i m).toContinuousLinearMap
     let G := fun m => (L.comp (P m)).comp L.adjoint
     (∀ m, Set.range (i m) ⊆ primeBandTrials m) ∧
     (∀ m, Set.range (i m) ⊆ Set.range (i (m + 1))) ∧
     Dense (⋃ m, Set.range (i m)) ∧
     (∀ m x, P m (P m x) = P m x ∧ (P m).adjoint x = P m x) ∧
+    (∀ m, Set.range (P m) = Set.range (i m) ∧ G m = (Ξ m).comp (Ξ m).adjoint) ∧
     (∀ m r, 0 ≤ ⟪r, G m r⟫_ℝ ∧ ⟪r, G m r⟫_ℝ ≤ ⟪r, L (L.adjoint r)⟫_ℝ) ∧
     (∀ x, Filter.Tendsto (fun m => P m x) Filter.atTop (nhds x)) ∧
     (∀ r, Filter.Tendsto (fun m => G m r) Filter.atTop (nhds (L (L.adjoint r))))

@@ -64,10 +64,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  ((∀ a f, ctx.coords (ctx.solve a f) = (a, f)) ∧ (∀ u, ctx.solve (ctx.coords u).1 (ctx.coords u).2
-    = u)) ∧ (∀ a f, ctx.graphSq (ctx.solve a f) = ctx.dataSq a + ctx.forceSq f / ctx.nu) ∧ ∀ a f t,
-    t ∈ Set.Icc (0 : ℝ) ctx.horizon → ctx.evalAt t (ctx.solve a f) = ctx.heatAt t a +
-    ctx.retardedForce t f
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

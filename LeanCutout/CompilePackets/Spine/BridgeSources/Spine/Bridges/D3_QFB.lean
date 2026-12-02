@@ -44,19 +44,21 @@ structure Context (A X : Type*) where
 
 variable {A X : Type*} (ctx : Context A X)
 
+/-- The waiting time for the fixed unforced unit-torus problem. -/
+def Context.cutoff (a : A) : ℝ := ctx.size a ^ 4 / (8 * Real.pi ^ 2 * ctx.nu ^ 5)
+
 /-- The exact unit-T³ root gives a quantified regular tail of every Leray–Hopf path from the same
 datum. Inputs: QUASI_FEFFERMAN_B_COMPOSED, Q01_LERAY_HOPF_EXISTENCE,
 EXACT_H1_ADMISSION_UNCONDITIONAL, TAIL_CONCLUSIONS_FROM_EXACT_ADMISSION,
 Quasi_Fefferman_B_of_LH_existence, cutoff, safeCutoff. -/
 def step1 : Prop :=
-  ∀ a u, 0 < ctx.nu → ctx.unitTorusLH a u → ctx.smoothTail u (2 * (ctx.size a ^ 4 / (8 * Real.pi ^ 2
-    * ctx.nu ^ 5))) ∧ ∀ t, (ctx.size a ^ 4 / (8 * Real.pi ^ 2 * ctx.nu ^ 5)) < t → ctx.smoothTail u
+  ∀ a u, 0 < ctx.nu → ctx.unitTorusLH a u → ctx.smoothTail u (2 * ctx.cutoff a) ∧ ∀ t, ctx.cutoff a < t → ctx.smoothTail u
     t
 
 /-- Each strict restart has its own energy equality and trace-level uniqueness. Inputs: S1,
 TailEnergyEquality, UniqueFuture, Q12_POST_CUTOFF_TRACE_UNIQUENESS. -/
 def step2 : Prop :=
-  ∀ a u t, 0 < ctx.nu → ctx.unitTorusLH a u → (ctx.size a ^ 4 / (8 * Real.pi ^ 2 * ctx.nu ^ 5)) < t
+  ∀ a u t, 0 < ctx.nu → ctx.unitTorusLH a u → ctx.cutoff a < t
     → ctx.energyEquality u t ∧ ctx.uniqueFuture u t
 
 /-- A matched regular prefix and tail yield a single trajectory. Inputs: S2,
@@ -70,14 +72,23 @@ def step4 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  ∀ a u, 0 < ctx.nu → ctx.unitTorusLH a u → ctx.smoothTail u (2 * (ctx.size a ^ 4 / (8 * Real.pi ^ 2
-    * ctx.nu ^ 5))) ∧ ∀ t, (ctx.size a ^ 4 / (8 * Real.pi ^ 2 * ctx.nu ^ 5)) < t → ctx.smoothTail u
+  ∀ a u, 0 < ctx.nu → ctx.unitTorusLH a u → ctx.smoothTail u (2 * ctx.cutoff a) ∧ ∀ t, ctx.cutoff a < t → ctx.smoothTail u
     t ∧ ctx.energyEquality u t ∧ ctx.uniqueFuture u t
 
 /-- Stronger target awaiting the additional input or construction specified in the dossier. -/
 def fullTarget : Prop :=
   ∀ a u, ctx.otherWeakSolution a u → ∃ cutoff : ℝ, 0 ≤ cutoff ∧ ∀ t, cutoff < t → ctx.otherTail a u
     t ∧ ctx.otherEnergyEquality u t ∧ ctx.otherUniqueFuture u t
+
+theorem ofUnitTorusInputs (tail : step1 ctx) (restart : step2 ctx) : conclusion ctx := by
+  intro a u hν path
+  obtain ⟨coarse, strict⟩ := tail a u hν path
+  exact ⟨coarse, fun t ht => ⟨strict t ht, restart a u t hν path ht⟩⟩
+
+theorem globalOfMatchedRestart (tails : step1 ctx) (splice : step3 ctx) {a : A} {u : X} {t : ℝ}
+    (hν : 0 < ctx.nu) (path : ctx.unitTorusLH a u) (ht : ctx.cutoff a < t)
+    (matched : ctx.matched a u t) : ctx.globalRegular a :=
+  splice a u t path ((tails a u hν path).2 t ht) matched
 
 end
 

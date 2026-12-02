@@ -53,9 +53,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  ∀ a ∈ ctx.admitted, ∀ h k, ctx.transported a (ctx.tangent a h) (ctx.tangent a k) = ctx.tangent a
-    (ctx.bracket h k) ∧ ctx.metric a h k = ⟪ctx.tangent a h, ctx.tangent a k⟫_ℝ ∧ ctx.metric a h h =
-    ctx.criticalNorm h ^ 2 + ‖ctx.correction a h‖ ^ 2
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

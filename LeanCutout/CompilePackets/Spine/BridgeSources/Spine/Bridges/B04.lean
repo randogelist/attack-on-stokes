@@ -17,14 +17,27 @@ variable [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
 variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
 
 
-/-- Inputs carrying dagger, kernel projection and the functional-calculus realizations
-are to be identified with the closed-range operators in the brief. -/
+/-- The four Penrose identities characterize the Moore–Penrose inverse on real Hilbert spaces. -/
+def IsPenroseInverse (A : X →L[ℝ] Y) (D : Y →L[ℝ] X) : Prop :=
+  (∀ x, A (D (A x)) = A x) ∧ (∀ y, D (A (D y)) = D y) ∧
+    (A.comp D).adjoint = A.comp D ∧ (D.comp A).adjoint = D.comp A
+
+/-- All four operators and the finite coordinates belong to this particular L and library. -/
 def conclusion {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+    [CompleteSpace K] [FiniteDimensional ℝ K] (i : K →ₗᵢ[ℝ] X)
     (L : X →L[ℝ] Y) (dagger : Y →L[ℝ] X)
     (Gdag QG QH Pker : Y →L[ℝ] Y) (Cdag invShift : K →L[ℝ] K)
-    (r z : Y) (b : K) (ρ : ℝ) : Prop :=
+    (r z : Y) (ρ : ℝ) : Prop :=
+  let G := L.comp L.adjoint
   let H := dagger.adjoint.comp dagger
+  let Ξ := L.comp i.toContinuousLinearMap
+  let C := Ξ.adjoint.comp Ξ
+  let b := Ξ.adjoint r
   let moments := fun n : ℕ => ∑ j ∈ Finset.range n, ⟪r, (QH^[j+1]) r⟫_ℝ
+  IsClosed (Set.range L) → IsPenroseInverse L dagger → IsPenroseInverse G Gdag →
+  IsPenroseInverse C Cdag →
+  (∀ c, invShift (c + C c) = c ∧ invShift c + C (invShift c) = c) →
+  (∀ y, G (Pker y) = 0 ∧ ∀ k, G k = 0 → ⟪y - Pker y, k⟫_ℝ = 0) →
   (∀ y, QG (y + L (L.adjoint y)) = L (L.adjoint y)) →
   (∀ y, QH (y + H y) = H y) →
   H = Gdag ∧ (∀ y, QG y + QH y + Pker y = y) ∧

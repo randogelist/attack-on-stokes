@@ -64,7 +64,13 @@ def step4 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step4 ctx
+  ∀ a, ctx.nonlinear * ctx.size a < ctx.nu → ∀ T : ℝ, 0 < T →
+    ∃ w, ctx.inGraph T a w ∧ ctx.hit T a w ∧ ctx.strict T w ∧ ctx.trace w = a
+
+theorem ofSourceWitness (hgraph : step1 ctx) (hhit : step2 ctx) (hread : step3 ctx) :
+    conclusion ctx := by
+  intro a ha T hT
+  exact ⟨ctx.witness T a, hgraph a ha T hT, hhit a ha T hT, hread a ha T hT⟩
 
 end
 

@@ -25,9 +25,12 @@ open scoped Topology ENNReal BigOperators InnerProductSpace
 /-- Parameters to identify with the native objects at this bridge and horizon. -/
 structure Context (D : Type*) where
   admittedLog : D → Set ℝ
-  finiteEndpoints : D → Set ℝ
 
 variable {D : Type*} (ctx : Context D)
+
+/-- The finite ends of all open components on this ray, in log coordinates. -/
+def Context.finiteEndpoints (direction : D) : Set ℝ :=
+  ⋃ t ∈ ctx.admittedLog direction, frontier (connectedComponentIn (ctx.admittedLog direction) t)
 
 /-- At fixed direction θ, the admitted log-amplitudes form an open subset O_θ of ℝ. Inputs:
 IsOpen.preimage_of_continuous. -/

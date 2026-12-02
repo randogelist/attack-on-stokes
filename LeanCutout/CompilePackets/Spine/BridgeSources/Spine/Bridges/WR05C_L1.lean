@@ -59,9 +59,7 @@ def step4 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  Set.BijOn ctx.fourier ctx.physical (ctx.realCoeffs ∩ ctx.transverse) ∧ (∀ r u, u ∈ ctx.physical →
-    ctx.physicalNormSq r u = ctx.coefficientNormSq r (ctx.fourier u)) ∧ ∀ b ∈ ctx.realCoeffs ∩
-    ctx.transverse, Filter.Tendsto (fun n => ctx.cutoff n b) Filter.atTop (nhds b)
+  step1 ctx ∧ step2 ctx ∧ step4 ctx
 
 end
 

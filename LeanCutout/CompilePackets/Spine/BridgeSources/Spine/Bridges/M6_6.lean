@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Positivity
 import Spine.Bridges.M6_5
 
 /-! # M6.6 · GGH_FINITE_SECTION_NULL_FRONTIER
@@ -28,25 +29,31 @@ structure Context (V : Type*) [MeasurableSpace V] where
   accessible : Set V
   dilate : ℝ → V → V
   leb : MeasureTheory.Measure V
-  slabMass : ℝ≥0∞
   dim : ℕ
 
 variable {V : Type*} [MeasurableSpace V] (ctx : Context V)
 
+def Context.slabMass : ℝ≥0∞ :=
+  ∫⁻ r in Set.Icc (1 : ℝ) 2, ctx.leb {x | ctx.dilate r x ∈ ctx.accessible}
+
 /-- The dilation relation has product measure zero. Inputs: IsOpen.preimage_of_continuous. -/
 def step1 : Prop :=
-  ctx.slabMass = (∫⁻ r in Set.Icc (1 : ℝ) 2, ctx.leb {x | ctx.dilate r x ∈ ctx.accessible}) ∧
-    ctx.slabMass = 0
+  ctx.slabMass = 0
 
-/-- Positive dilation covariance forces Leb_V(F)=0. Inputs: S1,
+/-- The change of variables under dilation gives the lower bound used in the nullity proof. Inputs: S1,
 map_smul_eq_inv_distribHaarChar_smul. -/
 def step2 : Prop :=
-  (2 : ℝ≥0∞)⁻¹ ^ ctx.dim * ctx.leb ctx.accessible ≤ ctx.slabMass ∧ ctx.leb ctx.accessible = 0
+  (2 : ℝ≥0∞)⁻¹ ^ ctx.dim * ctx.leb ctx.accessible ≤ ctx.slabMass
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
   (∫⁻ r in Set.Icc (1 : ℝ) 2, ctx.leb {x | ctx.dilate r x ∈ ctx.accessible}) = 0 ∧ ctx.leb
     ctx.accessible = 0
+
+theorem null_of_dilation (hzero : step1 ctx) (scale : step2 ctx) : conclusion ctx := by
+  have productZero : (2 : ℝ≥0∞)⁻¹ ^ ctx.dim * ctx.leb ctx.accessible = 0 :=
+    le_antisymm (le_trans scale (show ctx.slabMass ≤ 0 from hzero.le)) (zero_le _)
+  exact ⟨hzero, (mul_eq_zero.mp productZero).resolve_left (by positivity)⟩
 
 end
 

@@ -66,6 +66,14 @@ def conclusion : Prop :=
 def fullTarget : Prop :=
   (ctx.whole → ctx.periodic) ∧ (ctx.periodic → ctx.whole)
 
+/-- The two physical implications require the same pair of domain packages. -/
+theorem fullTarget_of_fourier_directions (identifications : step2 ctx)
+    (whole : ctx.wholePackage) (periodic : ctx.periodicPackage)
+    (toTorus : ctx.fourierR → ctx.fourierT) (toEuclid : ctx.fourierT → ctx.fourierR) :
+    fullTarget ctx := by
+  obtain ⟨r, t⟩ := identifications whole periodic
+  exact ⟨fun h => t.mpr (toTorus (r.mp h)), fun h => r.mpr (toEuclid (t.mp h))⟩
+
 end
 
 end AttackOnStokes.Bridges.D1_TRANSFER

@@ -22,23 +22,35 @@ open MeasureTheory
 open scoped Topology ENNReal BigOperators InnerProductSpace
 
 /-- Parameters to identify with the native objects at this bridge and horizon. -/
-structure Context (H : Type*) where
-  density : ℝ → H
-  operatorMass : Set ℝ → H
+structure Context (H : Type*) [NormedAddCommGroup H] [NormedSpace ℝ H] where
+  projector : ℝ → H
+  rate : ℝ → ℝ
   positive : H → Prop
-  trace : H → ℝ
-  action : ℝ → ℝ
-  terminalAction : ℝ≥0∞
+  trace : H →L[ℝ] ℝ
   start : ℝ
   terminal : ℝ
 
-variable {H : Type*} [NormedAddCommGroup H] (ctx : Context H)
+variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H] (ctx : Context H)
+
+def Context.action (t : ℝ) : ℝ := ∫ r in ctx.start..t, ctx.rate r
+
+def Context.terminalAction : ℝ≥0∞ :=
+  ∫⁻ r in Set.Ico ctx.start ctx.terminal, ENNReal.ofReal (ctx.rate r)
+
+def Context.density (t : ℝ) : H := (Real.exp (-ctx.action t) * ctx.rate t) • ctx.projector t
+
+/-- The restarted measure is supported on the specified half-open interval. -/
+def Context.operatorMass (B : Set ℝ) : H :=
+  ∫ t in B ∩ Set.Ico ctx.start ctx.terminal, ctx.density t
 
 /-- The rank-one density is strongly measurable and has integrable trace norm. Inputs:
 torusSobolevRankOne_repr. -/
 def step1 : Prop :=
-  MeasureTheory.StronglyMeasurable ctx.density ∧ MeasureTheory.IntegrableOn ctx.density (Set.Ico
-    ctx.start ctx.terminal)
+  (∀ᵐ t ∂MeasureTheory.volume.restrict (Set.Ico ctx.start ctx.terminal),
+    0 ≤ ctx.rate t ∧ ctx.positive (ctx.projector t) ∧
+      (ctx.rate t ≠ 0 → ctx.trace (ctx.projector t) = 1)) ∧
+  MeasureTheory.StronglyMeasurable (fun t : Set.Ico ctx.start ctx.terminal => ctx.density t.val) ∧
+  MeasureTheory.IntegrableOn ctx.density (Set.Ico ctx.start ctx.terminal)
 
 /-- Its integral is a positive, countably additive measure in trace norm. Inputs: S1, basis_energy. -/
 def step2 : Prop :=
@@ -54,7 +66,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step3 ctx
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

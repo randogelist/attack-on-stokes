@@ -26,11 +26,18 @@ open scoped Topology ENNReal BigOperators InnerProductSpace
 structure Context where
   critical : ℝ
   probability : ℕ → ℝ → ℝ
-  subcritical : Prop
-  supercritical : Prop
-  monotone : Prop
 
 variable (ctx : Context)
+
+def Context.subcritical : Prop :=
+  ∀ p ∈ Set.Ioo 0 ctx.critical,
+    Filter.Tendsto (fun n : ℕ => ((n : ℝ) + 1) * ctx.probability n p) Filter.atTop (nhds 0)
+
+def Context.supercritical : Prop :=
+  ∀ p ∈ Set.Ioo ctx.critical 1, ∃ c : ℝ, 0 < c ∧ ∀ᶠ n in Filter.atTop, c ≤ ctx.probability n p
+
+def Context.monotone : Prop :=
+  ∀ n, MonotoneOn (ctx.probability n) (Set.Icc (0 : ℝ) 1)
 
 /-- Subcritical and supercritical estimates place the target strictly between the two wired
 probabilities. Inputs: positive_bound_eventually_above. -/
@@ -42,13 +49,14 @@ def step1 : Prop :=
 /-- Every sequence of finite roots converges to the physical threshold under those hypotheses.
 Inputs: S1, crossingRoots_tendsto. -/
 def step2 : Prop :=
-  ctx.subcritical → ctx.supercritical → ctx.monotone → ∀ p : ℕ → ℝ, (∀ n, 1 ≤ n → p n ∈ Set.Ioo (0 :
-    ℝ) 1 ∧ ctx.probability n (p n) = 1 / ((n : ℝ) + 1)) → Filter.Tendsto p Filter.atTop (nhds
-    ctx.critical)
+  ctx.critical ∈ Set.Ioo (0 : ℝ) 1 → ctx.subcritical → ctx.supercritical → ctx.monotone →
+    ∀ p : ℕ → ℝ, (∀ n, 1 ≤ n → p n ∈ Set.Ioo (0 : ℝ) 1 ∧
+      ctx.probability n (p n) = 1 / ((n : ℝ) + 1)) →
+      Filter.Tendsto p Filter.atTop (nhds ctx.critical)
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step2 ctx
+  step1 ctx ∧ step2 ctx
 
 end
 

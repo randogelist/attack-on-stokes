@@ -61,6 +61,15 @@ def conclusion : Prop :=
 def fullTarget : Prop :=
   ∀ b, ctx.euclideanSeed b → ¬ ∃ v, ctx.globalCompetitor (ctx.lift b) v
 
+/-- All-class exclusion follows exactly when the caller can justify comparison for every
+proposed competitor of this seed. The comparison theorem remains a native input. -/
+theorem fullTarget_of_comparison (scoped : step2 ctx)
+    (compare : ∀ b, ctx.euclideanSeed b → ∀ v, ctx.globalCompetitor (ctx.lift b) v →
+      ctx.relativeEnergyComparison (ctx.lift b) v) : fullTarget ctx := by
+  intro b hb candidate
+  obtain ⟨v, hv⟩ := candidate
+  exact scoped b hb ⟨v, hv, compare b hb v hv⟩
+
 end
 
 end AttackOnStokes.Bridges.M9_6

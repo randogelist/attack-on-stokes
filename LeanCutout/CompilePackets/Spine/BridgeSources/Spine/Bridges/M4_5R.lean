@@ -55,7 +55,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step2 ctx ∧ step3 ctx
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

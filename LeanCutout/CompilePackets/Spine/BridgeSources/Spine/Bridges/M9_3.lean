@@ -50,12 +50,14 @@ def step2 : Prop :=
 
 /-- Both are nonzero global smooth witnesses from rest. Inputs: S1, S2. -/
 def step3 : Prop :=
-  ∀ n, 2 ≤ n → (∃ u f, ctx.periodic n u f ∧ u 0 = 0 ∧ ∃ t, u t ≠ 0) ∧ (∃ u f, ctx.euclidean n u f ∧
-    u 0 = 0 ∧ ∃ t, u t ≠ 0)
+  ∀ n : ℕ, 2 ≤ n →
+    let shearPath := fun t => ctx.beta t • ctx.shear n
+    let bumpPath := fun t => ctx.beta t • ctx.bump n
+    shearPath 0 = 0 ∧ (∃ t, shearPath t ≠ 0) ∧ bumpPath 0 = 0 ∧ (∃ t, bumpPath t ≠ 0)
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step3 ctx
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

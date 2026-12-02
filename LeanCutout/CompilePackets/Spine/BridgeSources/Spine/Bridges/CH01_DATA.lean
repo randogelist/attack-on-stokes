@@ -69,6 +69,13 @@ def conclusion : Prop :=
     ctx.size a ^ 2 / (2 * (ctx.nu - ctx.nonlinear * ctx.size a)) ∧ ctx.timeDerivative T u ≤ (ctx.nu
     + ctx.transport * ctx.size a) ^ 2 * ctx.size a ^ 2 / (2 * (ctx.nu - ctx.nonlinear * ctx.size a))
 
+theorem ofSourceBudgets (source : step1 ctx) (budgets : step2 ctx) (readout : step3 ctx) :
+    conclusion ctx := by
+  intro a ha
+  obtain ⟨u, hsource, htrace, hphys, hlh⟩ := source a ha
+  obtain ⟨hstrong, hproj⟩ := readout a u hsource hphys hlh htrace
+  exact ⟨u, hsource, htrace, hphys, hlh, hstrong, hproj, budgets a u hsource hphys hlh htrace ha⟩
+
 end
 
 end AttackOnStokes.Bridges.CH01_DATA

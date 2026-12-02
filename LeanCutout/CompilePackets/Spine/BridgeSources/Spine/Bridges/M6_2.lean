@@ -43,7 +43,7 @@ def step2 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  (∀ h, ctx.trace (ctx.tangent h) = h) ∧ step2 ctx
+  step1 ctx ∧ step2 ctx
 
 end
 

@@ -38,6 +38,15 @@ def conclusion (L : X →L[ℝ] Y) (r z : Y) (μ : Measure ℝ) [IsProbabilityMe
       (0 < η₀ → η₀ ≤ 1 → η₀ ≤ moment → η₀ / (2 - η₀) ≤ mass (η₀ / 2))) ∧
     (r = 0 → packetScore L r 0 = 0)
 
+/-- With the normalization and tail loss supplied, the score estimate is pure resolvent algebra. -/
+theorem score_of_mass_and_tail (L : X →L[ℝ] Y) (r z : Y) (correction : X)
+    (η : ℝ) (hz : L (L.adjoint z) + z = r)
+    (hmass : 2 * η * ‖r‖ ^ 2 ≤ ⟪r, L (L.adjoint z)⟫_ℝ)
+    (htail : ‖correction - L.adjoint z‖ ^ 2 + ‖L (correction - L.adjoint z)‖ ^ 2
+      ≤ η * ‖r‖ ^ 2) : η * ‖r‖ ^ 2 ≤ packetScore L r correction := by
+  have hscore := packetScore_completion L r z correction hz
+  linarith only [hmass, htail, hscore]
+
 end
 
 end AttackOnStokes.Bridges.B06

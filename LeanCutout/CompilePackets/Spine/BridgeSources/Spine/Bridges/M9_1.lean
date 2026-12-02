@@ -55,8 +55,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step1 ctx ∧ ∀ u h p f, ctx.permitted h → ctx.residual (u + h) p (f + ctx.increment u h) =
-    ctx.residual u p f ∧ ctx.trace (u + h) = ctx.trace u
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

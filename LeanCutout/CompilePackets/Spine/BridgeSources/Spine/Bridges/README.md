@@ -6,11 +6,15 @@ Each of the 69 public dossier modules defines a `Context`, one proposition for e
 
 | What to open | What it provides |
 | --- | --- |
-| [B05](B05.lean) | The finite shifted Gram equation, the maximizing coefficient and the transfer of a supplied correction’s score to the normal mass. |
-| [B09](B09.lean) | The unique-hit conclusion for one datum, with a proof body using the existing finite-horizon closure theorem. |
+| [B05](B05.lean) | Candidate proof of the unique finite optimizer and the exact loss at every other coefficient. The ambient resolvent is needed only for the normal-mass bound. |
+| [B04](B04.lean) | The four Moore–Penrose equations tie each inverse to its operator. The kernel projection is specified by its range and orthogonality. |
+| [B09](B09.lean) | Conditional unique-hit assembly for one datum and for all data when each datum has its own certified orbit and library. |
+| [B10](B10.lean) and [B16](B16.lean) | Candidate gluing proofs for cofinal horizons and for a prefix and tail with a genuine overlap. Velocity and normalized pressure are carried by the same pair. |
+| [B12](B12.lean) and [B13](B13.lean) | Candidate proofs for the norm-bounded strict correction and closed-budget readout under the respective physical inputs. |
 | [B17](B17.lean) | The open all-smooth-data witness target, with distinct contracts in dimension two and dimensions three and higher. |
-| [M4.3](M4_3.lean) | The bounded-witness estimate, convergence to a graph hit for the limiting datum, and the same-datum readout obligations. |
+| [M4.3](M4_3.lean) | Candidate proof that the layer estimate, completeness and continuity give a unique limiting hit inside the same norm bound. |
 | [M2.1–M2.3 native adapter](NativeRetraction.lean) | Candidate proofs for quotient readout, idempotence and the fixed set, and the injectivity–coverage equivalence. The inputs are a quotient equivalence and the existing [datum retraction](../../../../../../Spine/M09/RegularRetraction.lean). |
+| [EH03](EH03.lean) | The observable charge is computed from its numerator and the trajectory norm. A two-sided numerator bound gives the equivalence between charge decay and escape in graph norm. |
 | [D3-QFB](D3_QFB.lean) | The unit-torus conclusion records the weak path and its own restart time. The separate `fullTarget` records the tail theorem needed on another domain. |
 | [M9.8](M9_8.lean) | The conclusion identifies the horizontal and vertical collar forces. The open `fullTarget` asks for a correction preserving the singular core with admissible terminal force and target competitor exclusion. |
 
@@ -28,4 +32,4 @@ The optional Lake library is `BridgeEndpoints` in [the pinned Spine package](../
 lake build BridgeEndpoints
 ```
 
-These sources were prepared without running Lean or Lake. The M2 adapter proofs and the proof bodies in B05 and B09 also await elaboration. A successful build of proposition definitions checks their types. Each remaining mathematical claim needs a proof at its intended native context.
+These sources were prepared without running Lean or Lake. The proof bodies in this directory await elaboration with the pinned toolchain. A successful build of proposition definitions checks their types. Each remaining mathematical claim needs a proof at its intended native context.

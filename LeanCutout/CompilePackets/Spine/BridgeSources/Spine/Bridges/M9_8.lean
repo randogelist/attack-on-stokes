@@ -68,7 +68,7 @@ def step4 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step3 ctx
+  step1 ctx ∧ step2 ctx ∧ step3 ctx ∧ step4 ctx
 
 /-- Stronger target awaiting the additional input or construction specified in the dossier. -/
 def fullTarget : Prop :=

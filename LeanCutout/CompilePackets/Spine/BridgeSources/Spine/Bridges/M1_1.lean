@@ -27,7 +27,6 @@ open scoped Topology ENNReal BigOperators InnerProductSpace
 
 /-- Parameters to identify with the native objects at this bridge and horizon. -/
 structure Context (A W : Type*) where
-  admitted : Set A
   critical : Set A
   smoothData : Set A
   smoothWitness : W → Prop
@@ -35,6 +34,9 @@ structure Context (A W : Type*) where
   readout : W → A
 
 variable {A W : Type*} (ctx : Context A W)
+
+/-- Smooth admission is the smooth part of the critical domain. -/
+def Context.admitted : Set A := ctx.critical ∩ ctx.smoothData
 
 /-- Smooth witness soundness gives π(W_T^∞) ⊆ D_T. Inputs: exists_mild_solution,
 LocalSobolevFlow.initialClassicalFront. -/
@@ -55,6 +57,14 @@ def step3 : Prop :=
 def conclusion : Prop :=
   ctx.readout '' {w | ctx.smoothWitness w} = ctx.admitted ∧ ctx.admitted = ctx.critical ∩
     ctx.smoothData
+
+theorem ofStrictWitnesses (sound : step1 ctx) (cover : step2 ctx) : conclusion ctx := by
+  refine ⟨Set.Subset.antisymm ?_ ?_, rfl⟩
+  · rintro a ⟨w, hw, rfl⟩
+    exact sound w hw
+  · intro a ha
+    obtain ⟨w, hw, _, hread⟩ := cover a ha
+    exact ⟨w, hw, hread⟩
 
 end
 

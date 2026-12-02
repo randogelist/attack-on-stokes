@@ -26,11 +26,10 @@ open MeasureTheory
 open scoped Topology ENNReal BigOperators InnerProductSpace
 
 /-- Parameters to identify with the native objects at this bridge and horizon. -/
-structure Context (A F X : Type*) where
-  linear : X → X → X
-  inverse : X → X → X
+structure Context (A F X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] where
+  linear : X → X →L[ℝ] X
+  inverse : X → X →L[ℝ] X
   ballBound : ℝ → ℝ
-  inverseNorm : X → ℝ
   trace : X → A
   graph : X → X
   coords : X → A × F
@@ -45,6 +44,7 @@ variable {A F X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [Add F] (ctx
 /-- The response differentiates the ordinary projected NSE graph with its physical sign. Inputs:
 periodicGalerkinRhs, leray_recovery, norm_rieszSymbol_le. -/
 def step1 : Prop :=
+  (∀ u, HasFDerivAt ctx.graph (ctx.linear u) u) ∧
   ∀ u v, ctx.coords (ctx.graph u) = (ctx.trace u, ctx.derivative u + ctx.viscous u + ctx.convection
     u) ∧ ctx.linear u v = v - (2 : ℝ) • ctx.quadratic u v
 
@@ -52,7 +52,7 @@ def step1 : Prop :=
 estimate. Inputs: S1. -/
 def step2 : Prop :=
   (∀ u v, ctx.linear u (ctx.inverse u v) = v ∧ ctx.inverse u (ctx.linear u v) = v) ∧ (∀ R : ℝ, 0 ≤ R
-    → ∀ u, ‖u‖ ≤ R → ctx.inverseNorm u ≤ ctx.ballBound R)
+    → ∀ u, ‖u‖ ≤ R → ‖ctx.inverse u‖ ≤ ctx.ballBound R)
 
 /-- There is a separate safe-order adapter to the original graph and its Hilbert metrics. Inputs:
 S2, SOBOLEV_DIVERGENCE_PRODUCT_NORM_BOUND. -/
@@ -61,9 +61,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  (∀ u, ctx.coords (ctx.graph u) = (ctx.trace u, ctx.derivative u + ctx.viscous u + ctx.convection
-    u)) ∧ (∀ u v, ctx.linear u (ctx.inverse u v) = v ∧ ctx.inverse u (ctx.linear u v) = v) ∧ (∀ R :
-    ℝ, 0 ≤ R → ∀ u, ‖u‖ ≤ R → ctx.inverseNorm u ≤ ctx.ballBound R)
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

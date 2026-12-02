@@ -28,11 +28,14 @@ structure Context (D V : Type*) where
   anchor : ℚ → Set D
   leftEnd : ℚ → D → EReal
   rightEnd : ℚ → D → EReal
-  finiteGraphs : ℚ → Set (D × ℝ)
   polar : D × ℝ → V
   accessibleNonzero : Set V
 
 variable {D V : Type*} [TopologicalSpace D] [MeasurableSpace D] [MeasurableSpace V] (ctx : Context D V)
+
+/-- Only finite real endpoints on the rational anchor domain enter this graph. -/
+def Context.finiteGraphs (q : ℚ) : Set (D × ℝ) :=
+  {p | p.1 ∈ ctx.anchor q ∧ (ctx.leftEnd q p.1 = (p.2 : EReal) ∨ ctx.rightEnd q p.1 = (p.2 : EReal))}
 
 /-- A rational anchor produces semicontinuous component endpoints. Inputs:
 IsOpen.preimage_of_continuous. -/
@@ -42,13 +45,12 @@ def step1 : Prop :=
 
 /-- The finite accessible-endpoint relation is Borel on the section. Inputs: S1. -/
 def step2 : Prop :=
-  (∀ q, MeasurableSet (ctx.finiteGraphs q) ∧ ctx.finiteGraphs q = {p | p.1 ∈ ctx.anchor q ∧
-    (ctx.leftEnd q p.1 = (p.2 : EReal) ∨ ctx.rightEnd q p.1 = (p.2 : EReal))}) ∧ MeasurableSet
+  (∀ q, MeasurableSet (ctx.finiteGraphs q)) ∧ MeasurableSet
     ctx.accessibleNonzero ∧ ctx.accessibleNonzero = ctx.polar '' (⋃ q : ℚ, ctx.finiteGraphs q)
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step2 ctx
+  step1 ctx ∧ step2 ctx
 
 end
 

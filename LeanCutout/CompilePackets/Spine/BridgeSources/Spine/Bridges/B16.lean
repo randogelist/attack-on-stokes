@@ -22,6 +22,19 @@ def conclusion {A V P : Type*} (a : A) (δ η T : ℝ) (front tail : ℝ → V �
     ∃ U, (∀ t : ℝ, 0 < t → nativeOn t a U) ∧
       Set.EqOn U front (Set.Ico 0 T) ∧ Set.EqOn U tail (Set.Ioi δ)
 
+/-- The remaining PDE input is locality of regularity for a pair that agrees on both pieces.
+No global witness is an input to the assembly. -/
+theorem ofLocalRegularity {A V P : Type*} (a : A) (δ η T : ℝ) (front tail : ℝ → V × P)
+    (prefix : A → (ℝ → V × P) → ℝ → Prop)
+    (restart : (ℝ → V × P) → ℝ → Prop) (nativeOn : ℝ → A → (ℝ → V × P) → Prop)
+    (locality : prefix a front T → restart tail δ →
+      ∀ U, Set.EqOn U front (Set.Ico 0 T) → Set.EqOn U tail (Set.Ioi δ) →
+        ∀ s : ℝ, 0 < s → nativeOn s a U) :
+    conclusion a δ η T front tail prefix restart nativeOn := by
+  intro _ hδη hηT hfront htail hagree
+  obtain ⟨U, hf, ht⟩ := B10.spliceAtOverlap front tail hδη hηT hagree
+  exact ⟨U, locality hfront htail U hf ht, hf, ht⟩
+
 end
 
 end AttackOnStokes.Bridges.B16

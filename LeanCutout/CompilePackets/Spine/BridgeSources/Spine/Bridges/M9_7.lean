@@ -62,10 +62,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  (∀ r, ctx.velocity r = ctx.base + r • ctx.correction ∧ ctx.force r = ctx.baseForce + r •
-    ctx.linearTerm + r ^ 2 • ctx.quadraticTerm ∧ ctx.tail (ctx.velocity r) = ctx.tail ctx.base ∧
-    ctx.tail (ctx.force r) = ctx.tail ctx.baseForce) ∧ (ctx.compactNonzero ctx.correction →
-    Function.Injective ctx.force)
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

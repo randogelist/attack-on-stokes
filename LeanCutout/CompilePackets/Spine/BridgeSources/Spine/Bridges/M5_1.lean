@@ -26,12 +26,13 @@ open scoped Topology ENNReal BigOperators InnerProductSpace
 /-- Parameters to identify with the native objects at this bridge and horizon. -/
 structure Context (S F : Type*) where
   core : Set S
-  bracket : S → S → S
   derivative : S → S → S
   action : S → F → F
   seminorm : ℕ → S → ℝ
 
 variable {S F : Type*} [MetricSpace S] [AddCommGroup S] [Module ℝ S] [Sub F] (ctx : Context S F)
+
+def Context.bracket (h k : S) : S := ctx.derivative k h - ctx.derivative h k
 
 /-- The real solenoidal smooth core S is a Fréchet space. Inputs: both_spaces_frechet,
 solenoidal_iff_fourier_transverse. -/
@@ -54,8 +55,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  (∀ h k, ctx.bracket h k = ctx.derivative k h - ctx.derivative h k) ∧ ∀ h k l, ctx.bracket h
-    (ctx.bracket k l) + ctx.bracket k (ctx.bracket l h) + ctx.bracket l (ctx.bracket h k) = 0
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

@@ -23,7 +23,7 @@ open MeasureTheory
 open scoped Topology ENNReal BigOperators InnerProductSpace
 
 /-- Parameters to identify with the native objects at this bridge and horizon. -/
-structure Context (A X : Type*) where
+structure Context (A X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] where
   nu : ℝ
   horizon : ℝ
   productConstant : ℝ
@@ -34,9 +34,8 @@ structure Context (A X : Type*) where
   alphaNorm : X → ℝ
   duhamel : X → X → X
   trace : X → A
-  linear : X → X → X
-  inverse : X → X → X
-  inverseNorm : X → ℝ
+  linear : X → X →L[ℝ] X
+  inverse : X → X →L[ℝ] X
   signedStokes : X → X → X
 
 variable {A X : Type*} [Zero A] [NormedAddCommGroup X] [NormedSpace ℝ X] (ctx : Context A X)
@@ -61,13 +60,13 @@ def step3 : Prop :=
 
 /-- Both inverse laws follow from a finite nilpotent factorization. Inputs: S3. -/
 def step4 : Prop :=
-  ∀ R : ℝ, 0 ≤ R → ctx.blocks R = max 1 ⌈(4 * ctx.kappa * R) ^ 4⌉₊ ∧ ∀ u, ‖u‖ ≤ R → ctx.inverseNorm
-    u ≤ 2 * ∑ j ∈ Finset.range (ctx.blocks R + 1), (1 + 4 * ctx.kappa * R) ^ j
+  ∀ R : ℝ, 0 ≤ R → ctx.blocks R = max 1 ⌈(4 * ctx.kappa * R) ^ 4⌉₊ ∧
+    ∀ u, ‖u‖ ≤ R → ‖ctx.inverse u‖ ≤
+      2 * ∑ j ∈ Finset.range (ctx.blocks R + 1), (1 + 4 * ctx.kappa * R) ^ j
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step2 ctx ∧ (∀ u v, ctx.linear u (ctx.inverse u v) = v ∧ ctx.inverse u (ctx.linear u v) = v) ∧
-    step4 ctx
+  step1 ctx ∧ step2 ctx ∧ step3 ctx ∧ step4 ctx
 
 end
 

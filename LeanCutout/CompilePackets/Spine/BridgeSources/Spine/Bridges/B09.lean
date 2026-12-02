@@ -30,6 +30,18 @@ theorem ofNativePackage {A : Type*} (graph : X → Y) (target : A → Y) (a : A)
     conclusion graph target a seed U libraries :=
   candidateOne_finiteHorizonRegularity graph (target a) seed U libraries
 
+/-- A per-datum seed, orbit and library are sufficient. Each proof uses its own datum throughout. -/
+theorem allData {A : Type*} (graph : X → Y) (target : A → Y)
+    (smoothGraph : ContDiff ℝ 2 graph)
+    (orbits : ∀ a, ∃ (seed : X) (U : ℝ → X) (libraries : ℕ → TangentLibrary X),
+      IsCandidateOneNormalFlow graph (target a) seed U ∧
+        CandidateOneFiniteGramPremise graph (target a) U libraries)
+    (unique : ∀ a u v, graph u = target a → graph v = target a → u = v) :
+    GGHAt graph target := by
+  intro a
+  obtain ⟨seed, U, libs, flow, packets⟩ := orbits a
+  exact ofNativePackage graph target a seed U libs smoothGraph flow packets (unique a)
+
 end
 
 end AttackOnStokes.Bridges.B09

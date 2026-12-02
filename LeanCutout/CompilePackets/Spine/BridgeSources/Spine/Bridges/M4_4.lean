@@ -58,9 +58,7 @@ def step4 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  (∀ a (T : ℕ → ℝ) (u : ℕ → X), (∀ n, 0 < T n) → Filter.Tendsto T Filter.atTop Filter.atTop → (∀ n,
-    ctx.hit (T n) a (u n)) → ∃ U, ctx.globalSolution a U ∧ ∀ n, ctx.restrict (T n) U = u n) ∧ step4
-    ctx
+  step1 ctx ∧ step2 ctx ∧ step3 ctx ∧ step4 ctx
 
 end
 

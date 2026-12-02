@@ -23,6 +23,17 @@ def conclusion (Ψ cost : ℝ → ℝ) (T : ℝ) : Prop :=
       (∫ s in (0 : ℝ)..ε, ∫ t in Set.Ici s, cost t) / ε =
         ∫ t in Set.Ici (0 : ℝ), min 1 (t / ε) * cost t
 
+/-- Equality in the initial budget still gives pointwise strictness wherever the paid
+dissipation is positive. This supplies the strictness input used by the layer average. -/
+theorem strictGauge_of_paid (D paid : ℝ → ℝ) {r T : ℝ} (hr : 0 < r)
+    (initial : D 0 = r ^ 2)
+    (law : ∀ t ∈ Set.Ioc (0 : ℝ) T, D t + paid t ≤ D 0)
+    (paidPositive : ∀ t ∈ Set.Ioc (0 : ℝ) T, 0 < paid t) :
+    ∀ t ∈ Set.Ioc (0 : ℝ) T, D t / r ^ 2 < 1 := by
+  intro t ht
+  apply (div_lt_iff₀ (sq_pos_of_pos hr)).mpr
+  linarith only [law t ht, paidPositive t ht, initial]
+
 end
 
 end AttackOnStokes.Bridges.B14

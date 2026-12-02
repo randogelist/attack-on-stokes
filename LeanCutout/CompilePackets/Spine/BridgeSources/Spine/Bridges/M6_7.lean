@@ -55,8 +55,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step2 ctx ∧ ∀ a b u, ctx.hit a u → b ∉ ctx.admitted → Real.exp (-2 * ctx.nu * ctx.horizon - 218 *
-    ctx.action u) / (64 * ctx.kappa) ≤ dist a b
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

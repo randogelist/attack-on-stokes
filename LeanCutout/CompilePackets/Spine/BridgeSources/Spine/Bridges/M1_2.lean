@@ -48,7 +48,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  ctx.select = ctx.equiv.symm ∘ ctx.project ∧ Function.Surjective ctx.select ∧ step3 ctx
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 

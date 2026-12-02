@@ -53,9 +53,12 @@ def step1 : Prop :=
 sequences. Inputs: S1, ANALYTICAL_EMPORER_IDENTITY, physical_moment_summable, field_coeff,
 field_contDiff. -/
 def step2 : Prop :=
-  Set.BijOn ctx.fourier {u | ctx.solenoidal u} {b | ctx.constrained b} ∧ ContinuousOn ctx.fourier {u
-    | ctx.solenoidal u} ∧ ContinuousOn ctx.inverseFourier {b | ctx.constrained b} ∧ ∀ b,
-    ctx.constrained b → ctx.fourier (ctx.inverseFourier b) = b
+  Set.BijOn ctx.fourier {u | ctx.solenoidal u} {b | ctx.constrained b} ∧
+  ContinuousOn ctx.fourier {u | ctx.solenoidal u} ∧
+  ContinuousOn ctx.inverseFourier {b | ctx.constrained b} ∧
+  (∀ u, ctx.solenoidal u → ctx.inverseFourier (ctx.fourier u) = u) ∧
+  (∀ b, ctx.constrained b → ctx.solenoidal (ctx.inverseFourier b) ∧
+    ctx.fourier (ctx.inverseFourier b) = b)
 
 /-- The same identification preserves Sobolev energies and the sign of the physical equation.
 Inputs: S2, term, rhs, transport_zero. -/
@@ -67,9 +70,7 @@ def step3 : Prop :=
 
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
-  step1 ctx ∧ ∀ u, ctx.solves u → ∀ g, g ≠ ctx.zeroMode → ctx.coeffDt (ctx.fourier u) g = -(4 *
-    (Real.pi : ℂ) ^ 2 * ctx.nu * ctx.frequencySq g) * ctx.coeff (ctx.fourier u) g - (2 * (Real.pi :
-    ℂ) * Complex.I) * ctx.projectedConvolution (ctx.fourier u) g
+  step1 ctx ∧ step2 ctx ∧ step3 ctx
 
 end
 
