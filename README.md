@@ -27,7 +27,7 @@ All eight goals cover every finite $d\ge 2$ on the periodic torus $\mathbb T^d$ 
 <!-- checkpoint-table:start -->
 | Done | Checkpoint | Goal | Registered target | Bridges to close |
 | --- | --- | --- | --- | ---: |
-| ☐ | Major | Forced FDSN | M9 | 5 |
+| ☐ | Major | Forced FDSN | M9 | 4 |
 | ☐ | Major | Unforced GGH | M1–M6 | 10 |
 | ☐ | Major | Unforced Ehrenfest obstruction | EH / M8 | 10 |
 | ☐ | Major | Unforced constructive conjecture | M7 | 10 |
