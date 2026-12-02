@@ -72,9 +72,9 @@ To repeat this argument one needs the new energy and weak-solution contract and 
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.D3_QFB` · proposed endpoint `AttackOnStokes.Bridges.D3_QFB.conclusion`.
+[Lean source for `Spine.Bridges.D3_QFB`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D3_QFB.lean) · conclusion `AttackOnStokes.Bridges.D3_QFB.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) The exact unit-T³ root gives a quantified regular tail of every Leray–Hopf path from the same datum. | — |
 | `step2` | [S2](#s2) Each strict restart has its own energy equality and trace-level uniqueness. | [S1](#s1) |

@@ -54,9 +54,9 @@ Uses [S2](#s2).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.WR05C_L2T` · proposed endpoint `AttackOnStokes.Bridges.WR05C_L2T.conclusion`.
+[Lean source for `Spine.Bridges.WR05C_L2T`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/WR05C_L2T.lean) · conclusion `AttackOnStokes.Bridges.WR05C_L2T.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) A symmetric finite set of nonzero modes carries an actual periodic Stokes trajectory. | — |
 | `step2` | [S2](#s2) The finite sum has an exact energy identity in both metrics. | [S1](#s1) |

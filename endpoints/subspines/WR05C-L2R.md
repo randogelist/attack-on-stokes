@@ -52,9 +52,9 @@ Uses [S2](#s2).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.WR05C_L2R` · proposed endpoint `AttackOnStokes.Bridges.WR05C_L2R.conclusion`.
+[Lean source for `Spine.Bridges.WR05C_L2R`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/WR05C_L2R.lean) · conclusion `AttackOnStokes.Bridges.WR05C_L2R.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) The Euclidean bounded-band problem is a Bochner ODE even though the band has infinite rank. | — |
 | `step2` | [S2](#s2) The forcing square controls the unshifted derivative and the high-frequency dissipation. | [S1](#s1) |

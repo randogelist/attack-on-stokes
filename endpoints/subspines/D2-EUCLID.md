@@ -56,9 +56,9 @@ Uses [S1](#s1).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.D2_EUCLID` · proposed endpoint `AttackOnStokes.Bridges.D2_EUCLID.conclusion`.
+[Lean source for `Spine.Bridges.D2_EUCLID`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D2_EUCLID.lean) · conclusion `AttackOnStokes.Bridges.D2_EUCLID.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) Plancherel realizes each real solenoidal Hᵐ(Rᵈ) as a closed constrained weighted L² space. | — |
 | `step2` | [S2](#s2) Intersecting all orders gives an equivalence of Fréchet spaces and smooth representatives. | [S1](#s1) |

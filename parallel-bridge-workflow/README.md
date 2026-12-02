@@ -30,14 +30,16 @@ A selected stage or bridge can run independently. Its packet names each required
 
 ## Preparing a bridge for Lean
 
+The [Lean bridge endpoints](../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/README.md) provide the optional `BridgeEndpoints` target and a native retraction adapter.
+
 Run `python3 parallel-bridge-workflow/run.py --bridge M4.3` from the repository root. Read `workspace/stage_6/M4.3/packet.json` under `parallel-bridge-workflow/`, or open the [formalization plan in the dossier](../endpoints/subspines/M4.3.md#lean-formalization-plan).
 
 | Formalization task | Packet fields |
 | --- | --- |
-| Choose the module and theorem name | `lean_handoff.proposed_module`, `proposed_namespace` and `proposed_endpoint`. For M4.3 the suggested file is `Spine/Bridges/M4_3.lean` relative to the chosen package source root. |
+| Open the Lean source | `lean_handoff.proposed_module`, `proposed_namespace` and `proposed_endpoint`. The field `lean_handoff.source_file` gives the repository path. [M4.3 source](../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M4_3.lean) |
 | State the hypotheses and result | `hypotheses` and `registered_output` give the bridge contract. Read `cutout_endpoint_chain.paper_status`, `closure`, and `remaining` before choosing the strength of the Lean statement. |
-| Formalize one numbered step | Each `lean_handoff.steps` entry gives a proposed local lemma name, its mathematical statement, earlier step IDs and cutout aliases. Each alias resolves in `lean_handoff.inputs` to a source file, line, declaration and the specific fact it provides at `cutout_source_revision`. A qualified name or packet selector is included where registered. |
-| Assemble the endpoint | Use the local lemmas in the proposed namespace. Check the bridge-level inputs in `prerequisite_packets` and the target identity in `cutout_endpoint_chain.identity`. Resolve source references to actual imports in the selected pinned package. |
+| Formalize one numbered step | Each `lean_handoff.steps` entry gives the name of its proposition definition, its mathematical statement, earlier step IDs and cutout aliases. Each alias resolves in `lean_handoff.inputs` to a source file, line, declaration and the specific fact it provides at `cutout_source_revision`. A qualified name or packet selector is included where registered. |
+| Assemble the endpoint | Prove the step propositions for a calibrated context, then prove its `conclusion`. Check the bridge-level inputs in `prerequisite_packets` and the target identity in `cutout_endpoint_chain.identity`. Resolve source references to actual imports in the selected pinned package. |
 
 For example, M4.3's `step2` takes the uniform inverse bound on a bounded layer and deduces that witnesses for convergent data are Cauchy. It cites no earlier local lemma. Its `step3` explicitly uses `step2` and cites a periodic three-dimensional smoothness result. The bridge still needs the native inverse bound and physical readout at the claimed scope. The packet records compiler evidence separately in `verification`.
 

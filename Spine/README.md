@@ -5,6 +5,8 @@ scalar decay, finite-length convergence and the exact existing conditional
 proposition in GGH.lean. It does not redefine the permanent root or invent an
 NSE instance of the abstract Hilbert interface. All source is unelaborated.
 
+[Lean endpoint sources and the optional build target](../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/README.md) cover the implementation bridges and public dossiers.
+
 [Lean preparation for implementation bridges B01–B17](bridges/README.md) lists the target, imports, and acceptance check for each bridge.
 
 The new suffixes in ENDPOINTS.json refine the frozen indexes. A suffix is not

@@ -58,9 +58,9 @@ Uses [S2](#s2).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.D4_WIENER_READOUT` · proposed endpoint `AttackOnStokes.Bridges.D4_WIENER_READOUT.conclusion`.
+[Lean source for `Spine.Bridges.D4_WIENER_READOUT`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D4_WIENER_READOUT.lean) · conclusion `AttackOnStokes.Bridges.D4_WIENER_READOUT.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) The single Wiener solution supplies a critical periodic graph hit on any closed finite horizon. | — |
 | `step2` | [S2](#s2) The forcing in the Stokes coordinates has the required sign and chart inversion gives strictness. | [S1](#s1) |

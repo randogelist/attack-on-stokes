@@ -65,7 +65,7 @@ def source_anchor(base_url, source):
 
 
 def formalization_plan(key, bridge, catalog, original):
-    """Derive proposed Lean names and local lemma dependencies from the authored dossier."""
+    """Map the authored dossier to source declarations and local step dependencies."""
     component = re.sub(r"[.-]", "_", key)
     namespace = "AttackOnStokes.Bridges." + component
     inputs = {}
@@ -99,7 +99,8 @@ def formalization_plan(key, bridge, catalog, original):
                                 statement=statement or text_field(steps[idx], "inference"), uses_steps=dependencies,
                                 uses_cutouts=steps[idx]["uses"]))
     return dict(proposed_module="Spine.Bridges." + component, proposed_namespace=namespace,
-                proposed_endpoint=namespace + ".conclusion", inputs=inputs, steps=obligations)
+                proposed_endpoint=namespace + ".conclusion", source_file=f"LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/{component}.lean",
+                inputs=inputs, steps=obligations)
 
 
 def render_chain(key, bridge, catalog, base_url, handoff):
@@ -138,9 +139,9 @@ def render_chain(key, bridge, catalog, base_url, handoff):
     lines.extend(["**Target identity.** " + text_field(bridge, "identity"), "",
                   "**Closure.** " + text_field(bridge, "closure")])
     lines.extend(["", "### Lean formalization plan", "",
-                  f"Proposed module `{handoff['proposed_module']}` · "
-                  f"proposed endpoint `{handoff['proposed_endpoint']}`.", "",
-                  "| Proposed local lemma | Statement to formalize | Uses earlier steps |",
+                  f"[Lean source for `{handoff['proposed_module']}`](../../{handoff['source_file']}) · "
+                  f"conclusion `{handoff['proposed_endpoint']}`.", "",
+                  "| Lean proposition | Mathematical obligation | Uses earlier steps |",
                   "| --- | --- | --- |"])
     for step in handoff["steps"]:
         sid = step["id"]

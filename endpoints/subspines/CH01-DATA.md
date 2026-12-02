@@ -56,9 +56,9 @@ Uses [S2](#s2).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.CH01_DATA` · proposed endpoint `AttackOnStokes.Bridges.CH01_DATA.conclusion`.
+[Lean source for `Spine.Bridges.CH01_DATA`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CH01_DATA.lean) · conclusion `AttackOnStokes.Bridges.CH01_DATA.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) One global source witness carries the initial trace, physical equation and Leray–Hopf claims. | — |
 | `step2` | [S2](#s2) The global source budgets bound each finite restriction of the same state and derivative. | [S1](#s1) |

@@ -56,9 +56,9 @@ Uses [S1](#s1), [S2](#s2).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.D1_TRANSFER` · proposed endpoint `AttackOnStokes.Bridges.D1_TRANSFER.conclusion`.
+[Lean source for `Spine.Bridges.D1_TRANSFER`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D1_TRANSFER.lean) · conclusion `AttackOnStokes.Bridges.D1_TRANSFER.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) In three dimensions the A/B equivalence is exactly an equivalence of two obstruction propositions. | — |
 | `step2` | [S2](#s2) In arbitrary fixed d the supplied whole-space and periodic analytic packages give two separate universal Fourier tests. | — |

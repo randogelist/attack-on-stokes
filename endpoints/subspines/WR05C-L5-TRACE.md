@@ -54,9 +54,9 @@ Uses [S2](#s2).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.WR05C_L5_TRACE` · proposed endpoint `AttackOnStokes.Bridges.WR05C_L5_TRACE.conclusion`.
+[Lean source for `Spine.Bridges.WR05C_L5_TRACE`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/WR05C_L5_TRACE.lean) · conclusion `AttackOnStokes.Bridges.WR05C_L5_TRACE.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) Each bounded spectral cutoff of an intersection trajectory has an absolutely continuous H^s representative. | — |
 | `step2` | [S2](#s2) The band estimates control the entire closed time interval. | [S1](#s1) |

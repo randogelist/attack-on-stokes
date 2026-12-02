@@ -69,9 +69,9 @@ Uses [S2](#s2).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.WR05C_L1` · proposed endpoint `AttackOnStokes.Bridges.WR05C_L1.conclusion`.
+[Lean source for `Spine.Bridges.WR05C_L1`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/WR05C_L1.lean) · conclusion `AttackOnStokes.Bridges.WR05C_L1.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) The physical Fourier scale is a real Hilbert space at each real order r. | — |
 | `step2` | [S2](#s2) Reality, solenoidality and their spectral truncations are closed constraints. | [S1](#s1) |

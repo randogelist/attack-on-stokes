@@ -58,9 +58,9 @@ Uses [S2](#s2).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.D4_WIENER` · proposed endpoint `AttackOnStokes.Bridges.D4_WIENER.conclusion`.
+[Lean source for `Spine.Bridges.D4_WIENER`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D4_WIENER.lean) · conclusion `AttackOnStokes.Bridges.D4_WIENER.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) Each smooth admissible periodic datum has a finite explicit viscosity threshold. | — |
 | `step2` | [S2](#s2) The witness yields a physical solution at every fixed ν>Θ_d(a). | [S1](#s1) |

@@ -67,3 +67,9 @@ globs = ["Spine.Main"]
 name = "PeriodicStokesCutoff"
 roots = []
 globs = ["Spine.M04.PeriodicStokesCutoff"]
+
+[[lean_lib]]
+name = "BridgeEndpoints"
+srcDir = "BridgeSources"
+roots = ["Spine.Bridges"]
+globs = ["Spine.Bridges.*"]

@@ -24,6 +24,8 @@ Each row opens a proof brief with hypotheses, a proposed theorem, registered end
 | [B16 · Critical continuation and restart](B16.md) | M07 → M08 | Glue a critical-route prefix to a compatible global continuation. |
 | [B17 · Universal critical witness coverage](B17.md) | M09 | Construct a witness for every prescribed smooth datum. Open. |
 
+Each brief links to its Lean `conclusion`. The [source index and optional build target](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/README.md) also cover the public subbridges. [B05 source](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/B05.lean) · [B17 source](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/B17.lean)
+
 ## How the proofs fit together
 
 - **Finite-packet route.** [B01](B01.md) fixes the physical graph and uniqueness. [B03](B03.md) supplies the finite libraries. The variational identity in [B05](B05.md) uses the tangent calculation from [B04](B04.md) and can be formalized before its full pseudoinverse and spectral calculus. For [B08](B08.md), supply a global orbit in certificate time and one positive score bound valid along it. A direct finite bound, the spectral estimate in [B06](B06.md), or the directional estimate in [B07](B07.md) with its approximation hypothesis can supply the bound. [B09](B09.md) combines the resulting target hit with uniqueness on the fixed physical horizon.

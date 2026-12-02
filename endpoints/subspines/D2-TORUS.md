@@ -59,9 +59,9 @@ Uses [S2](#s2).
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.D2_TORUS` · proposed endpoint `AttackOnStokes.Bridges.D2_TORUS.conclusion`.
+[Lean source for `Spine.Bridges.D2_TORUS`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D2_TORUS.lean) · conclusion `AttackOnStokes.Bridges.D2_TORUS.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) Prime valuations reindex each Fourier mode bijectively and transport the linear constraints. | — |
 | `step2` | [S2](#s2) The transform is a real Fréchet-linear equivalence onto the constrained rapidly decreasing sequences. | [S1](#s1) |

@@ -50,9 +50,9 @@ A zero base time slice remains zero. Spatial support lifts from K to K×Tᵐ, co
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.FDSN_PRODUCT` · proposed endpoint `AttackOnStokes.Bridges.FDSN_PRODUCT.conclusion`.
+[Lean source for `Spine.Bridges.FDSN_PRODUCT`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/FDSN_PRODUCT.lean) · conclusion `AttackOnStokes.Bridges.FDSN_PRODUCT.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) The lifted pressure-form residual is the zero-extended base residual. | — |
 | `step2` | [S2](#s2) Kinetic energy and integrated dissipation acquire exactly the transverse volume. | — |

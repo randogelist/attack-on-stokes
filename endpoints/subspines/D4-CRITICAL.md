@@ -85,9 +85,9 @@ For related whole-space critical Sobolev theory, see [Khai and Tri, Journal of M
 
 ### Lean formalization plan
 
-Proposed module `Spine.Bridges.D4_CRITICAL` · proposed endpoint `AttackOnStokes.Bridges.D4_CRITICAL.conclusion`.
+[Lean source for `Spine.Bridges.D4_CRITICAL`](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D4_CRITICAL.lean) · conclusion `AttackOnStokes.Bridges.D4_CRITICAL.conclusion`.
 
-| Proposed local lemma | Statement to formalize | Uses earlier steps |
+| Lean proposition | Mathematical obligation | Uses earlier steps |
 | --- | --- | --- |
 | `step1` | [S1](#s1) A calibrated homogeneous diagonal constant exists in each physical domain. | — |
 | `step2` | [S2](#s2) Every finite-energy solenoidal datum in the stated class starts a unique local physical critical graph trajectory. | — |
