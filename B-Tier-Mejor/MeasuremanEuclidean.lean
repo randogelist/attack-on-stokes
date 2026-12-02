@@ -1039,9 +1039,62 @@ theorem memLp_heat_of_projected_fourier_divergence {V E F : Type*}
   rw [heq] at hproj
   exact ⟨hproj.1, hproj.2.trans hheat.2⟩
 
-/-- The weighted, heated Leray divergence of a quadratic Fourier convolution
+/-- The weighted, heated Leray divergence of a bilinear Fourier convolution
 is in L² with the inverse-square-root heat bound. The frequency is embedded
 isometrically as a real vector in the complex velocity space. -/
+theorem memLp_heat_bilinear_fourier_divergence {V E : Type*}
+    [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    (μ : Measure V) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    [μ.IsAddRightInvariant] {frequency f g : V → E}
+    (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    (hf : Measurable f) (hg : Measurable g)
+    (hf₁ : Integrable f μ) (hg₁ : Integrable g μ) (hf₂ : MemLp f 2 μ) (hg₂ : MemLp g 2 μ) (m : ℕ)
+    (hwf : MemLp (fun x => (1 + ‖x‖) ^ m * ‖f x‖) 2 μ)
+    (hwg : MemLp (fun x => (1 + ‖x‖) ^ m * ‖g x‖) 2 μ) {a : ℝ} (ha : 0 < a) :
+    let w (x : V) := (1 + ‖x‖) ^ m
+    let amplitude (x : V) := w x * ∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ
+    let divergence (x : V) := w x • (∫ y, inner ℂ (frequency x) (f y) • g (x - y) ∂μ)
+    let evolved (x : V) := Real.exp (-(a * ‖x‖ ^ 2)) • euclideanLeray (frequency x) (divergence x)
+    MemLp evolved 2 μ ∧
+      eLpNorm evolved 2 μ ≤ ENNReal.ofReal ((Real.sqrt a)⁻¹) * eLpNorm amplitude 2 μ := by
+  dsimp only
+  let w (x : V) := (1 + ‖x‖) ^ m
+  let amplitude (x : V) := w x * ∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ
+  let Q (x : V) := ∫ y, inner ℂ (frequency x) (f y) • g (x - y) ∂μ
+  have hw₀ (x : V) : 0 ≤ w x := by dsimp [w]; positivity
+  have hprod (x : V) := integrable_convolutionAmplitude μ hf₂ hg₂ x
+  have hAmp : MemLp amplitude 2 μ :=
+    memLp_weighted_convolution_pair μ hf.norm hg.norm (fun _ => norm_nonneg _)
+      (fun _ => norm_nonneg _) hf₁.norm hg₁.norm m hwf hwg hprod
+  have hq : StronglyMeasurable Q := by
+    apply StronglyMeasurable.integral_prod_right
+    have hi : Measurable (fun z : V × V => inner ℂ (frequency z.1) (f z.2)) :=
+      (continuous_inner (𝕜 := ℂ)).measurable.comp
+        ((hfreq.comp measurable_fst).prodMk (hf.comp measurable_snd))
+    have hj : Measurable (fun z : V × V => g (z.1 - z.2)) :=
+      hg.comp (measurable_fst.sub measurable_snd)
+    exact (hi.smul hj).stronglyMeasurable
+  have hdiv : AEStronglyMeasurable (fun x => w x • Q x) μ :=
+    (by fun_prop : Continuous w).aestronglyMeasurable.smul hq.aestronglyMeasurable
+  apply memLp_heat_of_projected_fourier_divergence ha hAmp hdiv hfreq.aestronglyMeasurable
+  filter_upwards with x
+  have hb : ‖Q x‖ ≤ ‖x‖ * (∫ y, ‖f y‖ * ‖g (x - y)‖ ∂μ) := by
+    unfold Q
+    apply (norm_integral_le_integral_norm _).trans
+    rw [← integral_const_mul]
+    refine integral_mono_of_nonneg (Eventually.of_forall fun _ => norm_nonneg _)
+      ((hprod x).const_mul _) (Eventually.of_forall fun y => ?_)
+    change ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ≤ ‖x‖ * (‖f y‖ * ‖g (x - y)‖)
+    rw [norm_smul, ← hnorm x, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
+  rw [norm_smul, Real.norm_of_nonneg (hw₀ x)]
+  have hn : 0 ≤ amplitude x := mul_nonneg (hw₀ x)
+    (integral_nonneg fun _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+  rw [Real.norm_of_nonneg hn]
+  exact (mul_le_mul_of_nonneg_left hb (hw₀ x)).trans_eq (by unfold amplitude; ring)
+
 theorem memLp_heat_quadratic_fourier_divergence {V E : Type*}
     [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
@@ -1056,43 +1109,8 @@ theorem memLp_heat_quadratic_fourier_divergence {V E : Type*}
     let divergence (x : V) := w x • (∫ y, inner ℂ (frequency x) (f y) • f (x - y) ∂μ)
     let evolved (x : V) := Real.exp (-(a * ‖x‖ ^ 2)) • euclideanLeray (frequency x) (divergence x)
     MemLp evolved 2 μ ∧
-      eLpNorm evolved 2 μ ≤ ENNReal.ofReal ((Real.sqrt a)⁻¹) * eLpNorm amplitude 2 μ := by
-  dsimp only
-  let w (x : V) := (1 + ‖x‖) ^ m
-  let amplitude (x : V) := w x * ∫ y, ‖f y‖ * ‖f (x - y)‖ ∂μ
-  let Q (x : V) := ∫ y, inner ℂ (frequency x) (f y) • f (x - y) ∂μ
-  have hw₀ (x : V) : 0 ≤ w x := by dsimp [w]; positivity
-  have hprod (x : V) := integrable_convolutionAmplitude μ hf₂ hf₂ x
-  have hAmp : MemLp amplitude 2 μ :=
-    memLp_weighted_convolution μ hf.norm (fun _ => norm_nonneg _) hf₁.norm m hw (by
-      intro x
-      exact hprod x)
-  have hq : StronglyMeasurable Q := by
-    apply StronglyMeasurable.integral_prod_right
-    have hi : Measurable (fun z : V × V => inner ℂ (frequency z.1) (f z.2)) :=
-      (continuous_inner (𝕜 := ℂ)).measurable.comp
-        ((hfreq.comp measurable_fst).prodMk (hf.comp measurable_snd))
-    have hj : Measurable (fun z : V × V => f (z.1 - z.2)) :=
-      hf.comp (measurable_fst.sub measurable_snd)
-    exact (hi.smul hj).stronglyMeasurable
-  have hdiv : AEStronglyMeasurable (fun x => w x • Q x) μ :=
-    (by fun_prop : Continuous w).aestronglyMeasurable.smul hq.aestronglyMeasurable
-  apply memLp_heat_of_projected_fourier_divergence ha hAmp hdiv hfreq.aestronglyMeasurable
-  filter_upwards with x
-  have hb : ‖Q x‖ ≤ ‖x‖ * (∫ y, ‖f y‖ * ‖f (x - y)‖ ∂μ) := by
-    unfold Q
-    apply (norm_integral_le_integral_norm _).trans
-    rw [← integral_const_mul]
-    refine integral_mono_of_nonneg (Eventually.of_forall fun _ => norm_nonneg _)
-      ((hprod x).const_mul _) (Eventually.of_forall fun y => ?_)
-    change ‖inner ℂ (frequency x) (f y) • f (x - y)‖ ≤ ‖x‖ * (‖f y‖ * ‖f (x - y)‖)
-    rw [norm_smul, ← hnorm x, ← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
-  rw [norm_smul, Real.norm_of_nonneg (hw₀ x)]
-  have hn : 0 ≤ amplitude x := mul_nonneg (hw₀ x)
-    (integral_nonneg fun _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  rw [Real.norm_of_nonneg hn]
-  exact (mul_le_mul_of_nonneg_left hb (hw₀ x)).trans_eq (by unfold amplitude; ring)
+      eLpNorm evolved 2 μ ≤ ENNReal.ofReal ((Real.sqrt a)⁻¹) * eLpNorm amplitude 2 μ :=
+  memLp_heat_bilinear_fourier_divergence μ hfreq hnorm hf hf hf₁ hf₁ hf₂ hf₂ m hw hw ha
 
 end Measureman
 
@@ -1132,3 +1150,4 @@ end Measureman
 #print axioms Measureman.memLp_euclideanLeray
 #print axioms Measureman.memLp_heat_of_projected_fourier_divergence
 #print axioms Measureman.memLp_heat_quadratic_fourier_divergence
+#print axioms Measureman.memLp_heat_bilinear_fourier_divergence
