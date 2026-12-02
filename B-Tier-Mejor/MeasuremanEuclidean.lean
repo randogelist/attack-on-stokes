@@ -1112,6 +1112,49 @@ theorem memLp_heat_quadratic_fourier_divergence {V E : Type*}
       eLpNorm evolved 2 μ ≤ ENNReal.ofReal ((Real.sqrt a)⁻¹) * eLpNorm amplitude 2 μ :=
   memLp_heat_bilinear_fourier_divergence μ hfreq hnorm hf hf hf₁ hf₁ hf₂ hf₂ m hw hw ha
 
+/-- The projected heat-divergence bound in terms of the two input norms. -/
+theorem eLpNorm_heat_bilinear_fourier_divergence_le {V E : Type*}
+    [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    (μ : Measure V) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    [μ.IsAddRightInvariant] {frequency f g : V → E}
+    (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    (hf : Measurable f) (hg : Measurable g)
+    (hf₁ : Integrable f μ) (hg₁ : Integrable g μ) (hf₂ : MemLp f 2 μ) (hg₂ : MemLp g 2 μ)
+    (m : ℕ) {a : ℝ} (ha : 0 < a) :
+    let w (x : V) := (1 + ‖x‖) ^ m
+    let fw (x : V) := w x • f x
+    let gw (x : V) := w x • g x
+    let divergence (x : V) := w x • (∫ y, inner ℂ (frequency x) (f y) • g (x - y) ∂μ)
+    let evolved (x : V) := Real.exp (-(a * ‖x‖ ^ 2)) • euclideanLeray (frequency x) (divergence x)
+    MemLp fw 2 μ → MemLp gw 2 μ →
+      MemLp evolved 2 μ ∧ eLpNorm evolved 2 μ ≤
+        ENNReal.ofReal ((Real.sqrt a)⁻¹) * (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) *
+          (eLpNorm g 1 μ * eLpNorm fw 2 μ + eLpNorm f 1 μ * eLpNorm gw 2 μ) := by
+  dsimp only
+  intro hwf hwg
+  let w (x : V) := (1 + ‖x‖) ^ m
+  have hw (x : V) : 0 ≤ w x := by dsimp [w]; positivity
+  have hnorm_eq (v : V → E) : (fun x => ‖w x • v x‖) = fun x => w x * ‖v x‖ := by
+    funext x
+    rw [norm_smul, Real.norm_of_nonneg (hw x)]
+  have hwf' := hwf.norm
+  have hwg' := hwg.norm
+  change MemLp (fun x => ‖w x • f x‖) 2 μ at hwf'
+  change MemLp (fun x => ‖w x • g x‖) 2 μ at hwg'
+  rw [hnorm_eq] at hwf' hwg'
+  have H := memLp_heat_bilinear_fourier_divergence μ hfreq hnorm hf hg hf₁ hg₁ hf₂ hg₂
+    m hwf' hwg' ha
+  refine ⟨H.1, H.2.trans ?_⟩
+  have hc := eLpNorm_weighted_convolution_pair_le μ hf.norm hg.norm (fun _ => norm_nonneg _)
+    (fun _ => norm_nonneg _) m (integrable_convolutionAmplitude μ hf₂ hg₂)
+  dsimp only at hc
+  rw [← hnorm_eq f, ← hnorm_eq g] at hc
+  simp only [eLpNorm_norm] at hc
+  rw [mul_assoc]
+  gcongr
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1151,3 +1194,4 @@ end Measureman
 #print axioms Measureman.memLp_heat_of_projected_fourier_divergence
 #print axioms Measureman.memLp_heat_quadratic_fourier_divergence
 #print axioms Measureman.memLp_heat_bilinear_fourier_divergence
+#print axioms Measureman.eLpNorm_heat_bilinear_fourier_divergence_le
