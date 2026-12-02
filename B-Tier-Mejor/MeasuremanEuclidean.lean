@@ -2296,6 +2296,77 @@ theorem eq_mild_paths_of_short_interval {E : Type*} [NormedAddCommGroup E]
   have hp := lt_of_le_of_ne (norm_nonneg (u - v)) (Ne.symm hne)
   exact (not_lt_of_ge hdiff) (by nlinarith [mul_lt_mul_of_pos_right hsmall hp])
 
+/-- Restart-compatible mild paths with the same initial value agree
+throughout their common interval. A uniformly short step propagates
+agreement from the last point of coincidence. -/
+theorem eqOn_restart_mild_paths {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {a T C M δ : ℝ} (ha : 0 < a)
+    (hC : 0 ≤ C) (hM : 0 ≤ M) (hδ : 0 < δ)
+    (hsmall : 2 * (C * (2 * Real.sqrt δ / Real.sqrt a)) * M < 1)
+    (S : ℝ → E →L[ℝ] E) (K : ℝ → E →L[ℝ] E →L[ℝ] E)
+    (hK : ContinuousOn K (Set.Ioi 0))
+    (hKnorm : ∀ s > 0, ∀ x y, ‖K s x y‖ ≤ C * ‖x‖ * ‖y‖ * (Real.sqrt (a * s))⁻¹)
+    {u v : ℝ → E} (hu : Continuous u) (hv : Continuous v) (hinit : u 0 = v 0)
+    (huM : ∀ s ∈ Set.Icc 0 T, ‖u s‖ ≤ M) (hvM : ∀ s ∈ Set.Icc 0 T, ‖v s‖ ≤ M)
+    (huE : ∀ r ∈ Set.Icc 0 T, ∀ t ∈ Set.Icc r T,
+      u t = S (t - r) (u r) + ∫ s in r..t, K (t - s) (u s) (u s))
+    (hvE : ∀ r ∈ Set.Icc 0 T, ∀ t ∈ Set.Icc r T,
+      v t = S (t - r) (v r) + ∫ s in r..t, K (t - s) (v s) (v s)) :
+    Set.EqOn u v (Set.Icc 0 T) := by
+  intro t ht
+  let agree := Set.Icc (0 : ℝ) t ∩ {s | u s = v s}
+  have hcompact : IsCompact agree := isCompact_Icc.inter_right (isClosed_eq hu hv)
+  obtain ⟨r, hr, hgreat⟩ := hcompact.exists_isGreatest ⟨0, ⟨⟨le_rfl, ht.1⟩, hinit⟩⟩
+  have hrT : r ∈ Set.Icc 0 T := ⟨hr.1.1, hr.1.2.trans ht.2⟩
+  rcases eq_or_lt_of_le hr.1.2 with he | hrt
+  · exact he ▸ hr.2
+  exfalso
+  let d := min δ (t - r)
+  have hd : 0 < d := lt_min hδ (sub_pos.mpr hrt)
+  have hreach : r + d ≤ t := by linarith [min_le_right δ (t - r)]
+  have hshift (s : Set.Icc (0 : ℝ) d) : r + (s : ℝ) ∈ Set.Icc 0 T :=
+    ⟨add_nonneg hrT.1 s.property.1, by linarith [s.property.2, hreach, ht.2]⟩
+  let shift (z : ℝ → E) (hz : Continuous z) : C(Set.Icc (0 : ℝ) d, E) :=
+    ⟨fun s => z (r + (s : ℝ)), hz.comp (continuous_const.add continuous_subtype_val)⟩
+  have hnorm (z : ℝ → E) (hz : Continuous z) (hb : ∀ s ∈ Set.Icc 0 T, ‖z s‖ ≤ M) :
+      ‖shift z hz‖ ≤ M := (ContinuousMap.norm_le _ hM).2 fun s => hb _ (hshift s)
+  have hstep : 2 * (C * (2 * Real.sqrt d / Real.sqrt a)) * M < 1 := by
+    apply lt_of_le_of_lt _ hsmall
+    gcongr
+    exact min_le_left _ _
+  have hEq (z : ℝ → E) (hz : Continuous z)
+      (hzE : ∀ q ∈ Set.Icc r T, z q = S (q - r) (z r) + ∫ s in r..q, K (q - s) (z s) (z s))
+      (s : Set.Icc (0 : ℝ) d) :
+      shift z hz s = S s (z r) + ∫ b in 0..(s : ℝ), K ((s : ℝ) - b)
+        (Set.IccExtend hd.le (shift z hz) b) (Set.IccExtend hd.le (shift z hz) b) := by
+    have hsT : r + (s : ℝ) ∈ Set.Icc r T :=
+      ⟨le_add_of_nonneg_right s.property.1, (hshift s).2⟩
+    change z (r + (s : ℝ)) = _
+    rw [hzE _ hsT, add_sub_cancel_left]
+    congr 1
+    have htranslate := intervalIntegral.integral_comp_add_left
+      (fun q => K (r + (s : ℝ) - q) (z q) (z q)) (a := 0) (b := s) r
+    rw [add_zero] at htranslate
+    rw [← htranslate]
+    apply intervalIntegral.integral_congr
+    intro b hb
+    rw [Set.uIcc_of_le s.property.1] at hb
+    have hbd : b ∈ Set.Icc 0 d := ⟨hb.1, hb.2.trans s.property.2⟩
+    dsimp only
+    rw [Set.IccExtend_of_mem hd.le (shift z hz) hbd]
+    change K (r + (s : ℝ) - (r + b)) (z (r + b)) (z (r + b)) =
+      K ((s : ℝ) - b) (z (r + b)) (z (r + b))
+    rw [show r + (s : ℝ) - (r + b) = (s : ℝ) - b by ring]
+  have hzu := hEq u hu (huE r hrT)
+  have hzv := hEq v hv (hvE r hrT)
+  have hsame := eq_mild_paths_of_short_interval ha hd.le hC hM hstep K hK hKnorm
+    (fun s => S s (u r)) (hnorm u hu huM) (hnorm v hv hvM) hzu
+      (fun s => by rw [← hr.2] at hzv; exact hzv s)
+  have hlast : u (r + d) = v (r + d) :=
+    congrArg (fun z : C(Set.Icc (0 : ℝ) d, E) => z ⟨d, hd.le, le_rfl⟩) hsame
+  have hmem : r + d ∈ agree := ⟨⟨add_nonneg hrT.1 hd.le, hreach⟩, hlast⟩
+  exact (not_le_of_gt (lt_add_of_pos_right r hd)) (hgreat hmem)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2360,3 +2431,4 @@ end Measureman
 #print axioms Measureman.heatL2_comp_of_fourierSymbol
 #print axioms Measureman.mild_restart_identity
 #print axioms Measureman.eq_mild_paths_of_short_interval
+#print axioms Measureman.eqOn_restart_mild_paths
