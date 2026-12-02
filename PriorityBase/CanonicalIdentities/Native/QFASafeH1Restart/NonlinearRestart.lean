@@ -287,7 +287,9 @@ theorem restartConvection_time_L2 {T t : ℝ} (ht : 0 ≤ t) (htT : t ≤ T)
     norm_num
   have hi : Integrable (fun s => ‖f s‖^2) (volume.restrict (Set.Ioc 0 t)) := by
     apply hb.1.mono' (hm.norm.pow 2)
-    simpa only [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)] using bound
+    filter_upwards [bound] with s h
+    change ‖(‖f s‖ ^ 2 : ℝ)‖ ≤ b s
+    rwa [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg ‖f s‖)]
   refine ⟨(memLp_two_iff_integrable_sq_norm hm).mpr hi, ?_⟩
   change (∫ s in (0 : ℝ)..t, ‖f s‖^2) ≤ 2 * M^2 * Real.sqrt t
   calc
@@ -309,10 +311,12 @@ theorem restartDuhamel_zero_path {ν T : ℝ} (hν : 0 < ν) (t : ℝ) :
     restartDuhamel hν (0 : PhysicalRestartPath T) t = 0 := by
   have hf (s : ℝ) : restartConvection (0 : PhysicalRestartPath T) 0 s = 0 := by
     by_cases hs : s ∈ Set.Ioc 0 T
-    · apply norm_le_zero_iff.mp
-      have hz : ‖(0 : PhysicalRestartPath T)‖ = 0 := norm_zero
-      have hb := norm_restartConvection_le (0 : PhysicalRestartPath T) 0 hs
-      simpa only [hz, mul_zero, zero_mul] using hb
+    · rw [restartConvection, dif_pos hs]
+      have hw : weightedRestartConvection (0 : PhysicalRestartPath T) 0 ⟨s, hs⟩ = 0 := by
+        change (∑ j : Fin 3, convectionCoordinate j (physicalH1SigmaL6 0)
+          (0 : Lp Space 3 (volume : Measure Space))) = 0
+        simp only [map_zero, Finset.sum_const_zero]
+      rw [hw, smul_zero]
     · simp only [restartConvection, dif_neg hs]
   simp only [restartDuhamel, hf, map_zero, intervalIntegral.integral_zero]
 
