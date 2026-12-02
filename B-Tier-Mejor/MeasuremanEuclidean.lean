@@ -1731,6 +1731,145 @@ theorem exists_heat_bilinearCLM {V E : Type*}
   let L : H →ₗ[ℝ] H →ₗ[ℝ] H := LinearMap.mk₂ ℝ B addL smulL addR smulR
   exact ⟨L.mkContinuous₂ _ hnormB, fun U W => ⟨hB U W, hnormB U W⟩⟩
 
+/-- The positive-time operators form a family continuous in the bilinear
+operator norm and retain the spatial smoothing estimate. -/
+theorem exists_continuous_heat_bilinearCLM {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) :
+    let H := Lp E 2 (volume : Measure V)
+    let w (x : V) := (1 + ‖x‖) ^ m
+    let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+    let C := ((2 : ℝ) ^ m * 2) * (2 * (eLpNorm (fun x => (w x)⁻¹) 2 volume).toReal)
+    ∃ B : ℝ → H →L[ℝ] H →L[ℝ] H, ContinuousOn B (Set.Ioi 0) ∧ ∀ t > 0, ∀ U W,
+      ((B t U W : V → E) =ᵐ[volume] fun x => Real.exp (-(t * ‖x‖ ^ 2)) •
+        euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight U) (unweight W) x)) ∧
+      ‖B t U W‖ ≤ C * ‖U‖ * ‖W‖ * (Real.sqrt t)⁻¹ := by
+  classical
+  dsimp only
+  let H := Lp E 2 (volume : Measure V)
+  let w (x : V) := (1 + ‖x‖) ^ m
+  let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+  let C := ((2 : ℝ) ^ m * 2) * (2 * (eLpNorm (fun x => (w x)⁻¹) 2 volume).toReal)
+  have he (t : ℝ) (ht : 0 < t) := exists_heat_bilinearCLM hfreq hnorm hm ht
+  let B (t : ℝ) : H →L[ℝ] H →L[ℝ] H := if ht : 0 < t then (he t ht).choose else 0
+  have hb (t : ℝ) (ht : 0 < t) (U W : H) :=
+    (he t ht).choose_spec U W
+  have hB (t : ℝ) (ht : 0 < t) (U W : H) :
+      (B t U W : V → E) =ᵐ[volume] fun x => Real.exp (-(t * ‖x‖ ^ 2)) •
+        euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight U) (unweight W) x) := by
+    simpa only [B, dif_pos ht] using (hb t ht U W).1
+  refine ⟨B, ?_, fun t ht U W => ⟨hB t ht U W, ?_⟩⟩
+  · have hcont {a : ℝ} (ha : 0 < a) : ContinuousOn B (Set.Ici a) := by
+      let L := ((a / 2)⁻¹ * (Real.sqrt (a / 2))⁻¹) * C
+      have hL : 0 ≤ L := by dsimp [L, C]; positivity
+      refine (show LipschitzOnWith ⟨L, hL⟩ B (Set.Ici a) from ?_).continuousOn
+      apply LipschitzOnWith.of_dist_le_mul
+      intro s hs t ht
+      change a ≤ s at hs
+      change a ≤ t at ht
+      rw [dist_eq_norm, dist_eq_norm]
+      apply ContinuousLinearMap.opNorm_le_bound₂ _ (mul_nonneg hL (norm_nonneg _))
+      intro U W
+      let f := unweight U
+      let g := unweight W
+      let Q (x : V) := euclideanFourierDivergence volume frequency f g x
+      let A (x : V) := w x * ∫ y, ‖f y‖ * ‖g (x - y)‖
+      have hw (x : V) : 1 ≤ w x := one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg x))
+      have hw₀ (x : V) : 0 < w x := zero_lt_one.trans_le (hw x)
+      have hrep (Y : H) : (fun x => w x • unweight Y x) = (Y : V → E) := by
+        funext x
+        simp only [unweight, smul_smul, mul_inv_cancel₀ (hw₀ x).ne', one_smul]
+      have hweighted (Y : H) : MemLp (fun x => w x • unweight Y x) 2 volume :=
+        (hrep Y).symm ▸ Lp.memLp Y
+      have hmeas (Y : H) : Measurable (unweight Y) := by
+        have hh : Measurable (fun x => (w x)⁻¹) := by dsimp [w]; fun_prop
+        exact hh.smul (Lp.stronglyMeasurable Y).measurable
+      have h2 (Y : H) : MemLp (unweight Y) 2 volume := by
+        apply (Lp.memLp Y).of_le (hmeas Y).aestronglyMeasurable
+        filter_upwards with x
+        change ‖(w x)⁻¹ • Y x‖ ≤ ‖Y x‖
+        rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (hw₀ x).le)]
+        exact mul_le_of_le_one_left (norm_nonneg _) (inv_le_one_of_one_le₀ (hw x))
+      have hprod (x : V) := integrable_convolutionAmplitude volume (h2 U) (h2 W) x
+      have hA (x : V) : 0 ≤ A x := mul_nonneg (hw₀ x).le
+        (integral_nonneg fun _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+      have hdiv : ∀ᵐ x ∂(volume : Measure V), ‖w x • Q x‖ ≤ ‖x‖ * ‖A x‖ := by
+        filter_upwards with x
+        have hq : ‖Q x‖ ≤ ‖x‖ * (∫ y, ‖f y‖ * ‖g (x - y)‖) := by
+          unfold Q euclideanFourierDivergence
+          apply (norm_integral_le_integral_norm _).trans
+          rw [← integral_const_mul]
+          refine integral_mono_of_nonneg (Eventually.of_forall fun _ => norm_nonneg _)
+            ((hprod x).const_mul _) (Eventually.of_forall fun y => ?_)
+          change ‖inner ℂ (frequency x) (f y) • g (x - y)‖ ≤ ‖x‖ * (‖f y‖ * ‖g (x - y)‖)
+          rw [norm_smul, ← hnorm x, ← mul_assoc]
+          exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
+        rw [norm_smul, Real.norm_of_nonneg (hw₀ x).le, Real.norm_of_nonneg (hA x)]
+        exact (mul_le_mul_of_nonneg_left hq (hw₀ x).le).trans_eq (by unfold A; ring)
+      let I := eLpNorm (fun x => (w x)⁻¹) 2 (volume : Measure V)
+      have hi := memLp_polynomialWeight_inv (V := V) hm
+      have hn₁ (Y : H) : eLpNorm (unweight Y) 1 volume ≤ I * ‖Y‖ₑ := by
+        have hh := (memLp_one_of_weighted_L2 hw₀ hi (hweighted Y)).2
+        rwa [hrep Y, ← Lp.enorm_def Y] at hh
+      have hn₂ (Y : H) : eLpNorm (fun x => w x * ‖unweight Y x‖) 2 volume = ‖Y‖ₑ := by
+        have hh : (fun x => w x * ‖unweight Y x‖) = fun x => ‖Y x‖ := by
+          funext x
+          rw [← Real.norm_of_nonneg (hw₀ x).le, ← norm_smul]
+          exact congrArg norm (congrFun (hrep Y) x)
+        rw [hh, eLpNorm_norm, Lp.enorm_def]
+      have hAb : eLpNorm A 2 volume ≤ (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) *
+          (2 * I * ‖U‖ₑ * ‖W‖ₑ) := by
+        have hh := eLpNorm_weighted_convolution_pair_le volume (hmeas U).norm (hmeas W).norm
+          (fun _ => norm_nonneg _) (fun _ => norm_nonneg _) m hprod
+        dsimp only at hh
+        simp only [eLpNorm_norm] at hh
+        rw [hn₂ U, hn₂ W] at hh
+        refine hh.trans ?_
+        gcongr
+        calc
+          _ ≤ I * ‖W‖ₑ * ‖U‖ₑ + I * ‖U‖ₑ * ‖W‖ₑ := by
+            gcongr
+            · exact hn₁ W
+            · exact hn₁ U
+          _ = _ := by ring
+      have hdiff := eLpNorm_heat_projected_divergence_sub_le (frequency := frequency) hdiv ha hs ht
+      have hAE : (fun x => (B s U W - B t U W) x) =ᵐ[volume] fun x =>
+          Real.exp (-(s * ‖x‖ ^ 2)) • euclideanLeray (frequency x) (w x • Q x) -
+          Real.exp (-(t * ‖x‖ ^ 2)) • euclideanLeray (frequency x) (w x • Q x) := by
+        filter_upwards [Lp.coeFn_sub (B s U W) (B t U W), hB s (ha.trans_le hs) U W,
+          hB t (ha.trans_le ht) U W] with x hx hxs hxt
+        rw [hx, Pi.sub_apply, hxs, hxt]
+      change ‖B s U W - B t U W‖ ≤ (L * ‖s - t‖) * ‖U‖ * ‖W‖
+      have hE := (eLpNorm_congr_ae (p := 2) hAE).le.trans hdiff
+      rw [← Lp.enorm_def] at hE
+      have hfin : ENNReal.ofReal (((a / 2)⁻¹ * (Real.sqrt (a / 2))⁻¹) * ‖s - t‖) *
+          ((ENNReal.ofReal ((2 : ℝ) ^ m) * 2) * (2 * I * ‖U‖ₑ * ‖W‖ₑ)) ≠ ⊤ := by
+        have hI : I ≠ ⊤ := hi.2.ne
+        finiteness
+      have hE' : ‖B s U W - B t U W‖ₑ ≤
+          ENNReal.ofReal (((a / 2)⁻¹ * (Real.sqrt (a / 2))⁻¹) * ‖s - t‖) *
+            ((ENNReal.ofReal ((2 : ℝ) ^ m) * 2) * (2 * I * ‖U‖ₑ * ‖W‖ₑ)) :=
+        hE.trans (by gcongr)
+      have hreal := ENNReal.toReal_mono hfin hE'
+      simp only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity :
+        0 ≤ ((a / 2)⁻¹ * (Real.sqrt (a / 2))⁻¹) * ‖s - t‖),
+        ENNReal.toReal_ofReal (by positivity : 0 ≤ (2 : ℝ) ^ m), ENNReal.toReal_ofNat,
+        toReal_enorm] at hreal
+      convert hreal using 1 <;> (dsimp [L, C, I]; ring)
+    intro t ht
+    have ha : 0 < t / 2 := by exact half_pos ht
+    have hmem : Set.Ici (t / 2) ∈ 𝓝 t := Ici_mem_nhds (half_lt_self ht)
+    exact ((hcont ha).continuousAt hmem).continuousWithinAt
+  · have h := (hb t ht U W).2
+    rw [show B t = (he t ht).choose from dif_pos ht]
+    exact h.trans_eq (by ring)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1787,3 +1926,4 @@ end Measureman
 #print axioms Measureman.euclideanFourierDivergence_add_right
 #print axioms Measureman.euclideanFourierDivergence_smul_left
 #print axioms Measureman.exists_heat_bilinearCLM
+#print axioms Measureman.exists_continuous_heat_bilinearCLM
