@@ -35,3 +35,5 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.WeakMomentum.locallyIntegrableOn_test_flux
 #print axioms MethbokeAddon.QuasiFeffermanA.WeakMomentum.tested_zero_mean
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.test_pairing_increment
+#print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.integrableOn_test_flux
+#print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.test_pairing_from_initial

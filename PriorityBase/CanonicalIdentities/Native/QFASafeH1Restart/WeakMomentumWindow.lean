@@ -340,4 +340,112 @@ theorem LerayHopf.test_pairing_increment {ν : ℝ} {a₀ : SpatialL2}
   rw [show P a = 0 by simp [P]] at ea
   linarith
 
+namespace SpatialMomentumTest
+
+private theorem gradient_continuous (f : SpatialMomentumTest) (j : Fin 3) :
+    Continuous (fun x => fderiv ℝ f.value x (coordinateVector j)) :=
+  (f.smooth.continuous_fderiv (by simp)).clm_apply continuous_const
+
+/-- The spatial test bounds the full convection contraction by kinetic energy.
+The constant depends only on the supremum norms of the three test derivatives. -/
+theorem exists_convection_bound (f : SpatialMomentumTest) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : Velocity) (t : ℝ), ‖f.convection u t‖ ≤ C * velocityEnergy (u t) := by
+  let D := fun (j : Fin 3) (x : Space) => fderiv ℝ f.value x (coordinateVector j)
+  have bd (j : Fin 3) : ∃ c : ℝ, ∀ x, ‖D j x‖ ≤ c :=
+    (f.compact_support.fderiv_apply ℝ (coordinateVector j)).exists_bound_of_continuous
+      (f.gradient_continuous j)
+  choose c hc using bd
+  refine ⟨∑ j, c j, Finset.sum_nonneg (fun j _ => (norm_nonneg _).trans (hc j 0)), ?_⟩
+  intro u t
+  have hsq : Integrable (fun x : Space => ‖u t x‖^2) volume :=
+    (Lp.memLp (u t)).integrable_norm_pow (p := 2) (by decide)
+  have ei : (∫ x : Space, ‖u t x‖^2) = velocityEnergy (u t) := by
+    change _ = ‖u t‖^2
+    simpa only [real_inner_self_eq_norm_sq] using (L2.inner_def (𝕜 := ℝ) (u t) (u t)).symm
+  unfold convection
+  rw [← ei, ← integral_const_mul]
+  apply norm_integral_le_of_norm_le (hsq.const_mul _)
+  filter_upwards with x
+  apply (norm_sum_le _ _).trans
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro j _
+  rw [norm_mul]
+  calc
+    _ ≤ ‖u t x‖ * (‖u t x‖ * ‖D j x‖) :=
+      mul_le_mul (PiLp.norm_apply_le (u t x) j) (norm_inner_le_norm _ _) (norm_nonneg _) (norm_nonneg _)
+    _ ≤ ‖u t x‖ * (‖u t x‖ * c j) := by gcongr; exact hc j x
+    _ = _ := by ring
+
+/-- The gradient term pairs each weak derivative in spatial L² with a fixed
+spatial L² test. This representation is valid at every time. -/
+private theorem dissipation_eq_sum (f : SpatialMomentumTest) :
+    ∃ d : Fin 3 → SpatialL2, ∀ (G : WeakGradient) (t : ℝ),
+      f.dissipation G t = ∑ j : Fin 3, inner ℝ (d j) (G t j) := by
+  let D := fun (j : Fin 3) (x : Space) => fderiv ℝ f.value x (coordinateVector j)
+  have hd (j : Fin 3) : MemLp (D j) 2 volume :=
+    (f.gradient_continuous j).memLp_of_hasCompactSupport
+      (f.compact_support.fderiv_apply ℝ (coordinateVector j))
+  let d := fun j => (hd j).toLp (D j)
+  refine ⟨d, ?_⟩
+  intro G t
+  have he (j : Fin 3) :
+      (fun x : Space => inner ℝ (G t j x) (D j x)) =ᵐ[volume]
+        (fun x => inner ℝ (d j x) (G t j x)) := by
+    filter_upwards [(hd j).coeFn_toLp] with x hx
+    change inner ℝ (G t j x) (D j x) = inner ℝ ((hd j).toLp (D j) x) (G t j x)
+    rw [hx, real_inner_comm]
+  unfold dissipation
+  rw [integral_finsetSum Finset.univ (fun j _ => (integrable_congr (he j)).2
+    (L2.integrable_inner (𝕜 := ℝ) (d j) (G t j)))]
+  exact Finset.sum_congr rfl fun j _ => (integral_congr_ae (he j)).trans (L2.inner_def _ _).symm
+
+end SpatialMomentumTest
+
+/-- Both tested fluxes are integrable all the way to the initial trace, from
+the Leray–Hopf kinetic energy bound and the time L² bound on the gradient. -/
+theorem LerayHopf.integrableOn_test_flux {ν : ℝ} {a : SpatialL2} {u : Velocity} {G : WeakGradient}
+    (h : LerayHopf ν a u G) (hν : 0 ≤ ν) (f : SpatialMomentumTest) {T : ℝ} (hT : 0 < T) :
+    IntegrableOn (f.convection u) (Icc 0 T) volume ∧
+      IntegrableOn (f.dissipation G) (Icc 0 T) volume := by
+  rw [integrableOn_Icc_iff_integrableOn_Ioo, integrableOn_Icc_iff_integrableOn_Ioo]
+  constructor
+  · obtain ⟨C, hC, hbound⟩ := f.exists_convection_bound
+    have hm := (((h.momentum.locallyIntegrableOn_test_flux f).1).mono_set
+      (show Ioo 0 T ⊆ Ioi 0 from fun _ ht => ht.1)).aestronglyMeasurable
+    apply Integrable.mono' (g := fun _ => C * velocityEnergy a) (integrable_const _) hm
+    filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) measurableSet_Ioo] with t ht
+    exact (hbound u t).trans (mul_le_mul_of_nonneg_left (h.velocity_energy_le_initial hν ht.1.le) hC)
+  · obtain ⟨d, he⟩ := f.dissipation_eq_sum
+    simp_rw [show f.dissipation G = fun t => ∑ j : Fin 3, inner ℝ (d j) (G t j) from funext (he G)]
+    apply integrable_finsetSum
+    intro j _
+    exact (innerSL ℝ (d j)).integrable_comp ((h.gradient_memLp T hT j).integrable (by norm_num))
+
+/-- The finite-window identity reaches time zero with the Leray–Hopf initial
+trace and an ordinary integrable flux on the entire closed interval. -/
+theorem LerayHopf.test_pairing_from_initial {ν : ℝ} {a : SpatialL2} {u : Velocity} {G : WeakGradient}
+    (h : LerayHopf ν a u G) (hν : 0 ≤ ν) (f : SpatialMomentumTest) {T : ℝ} (hT : 0 ≤ T) :
+    f.pairing u T - (∫ x : Space, inner ℝ (a x) (f.value x)) =
+      ∫ t in (0 : ℝ)..T, f.convection u t - ν * f.dissipation G t := by
+  rcases hT.eq_or_lt with rfl | hT
+  · simp [SpatialMomentumTest.pairing, h.initial]
+  let F := fun t => f.convection u t - ν * f.dissipation G t
+  obtain ⟨hc, hd⟩ := h.integrableOn_test_flux hν f hT
+  have hi : IntegrableOn F (uIcc 0 T) volume := by
+    rw [uIcc_of_le hT.le]
+    exact hc.sub (hd.const_mul ν)
+  have hright : ContinuousOn (fun s => ∫ t in s..T, F t) (Icc 0 T) := by
+    simpa only [uIcc_of_le hT.le] using intervalIntegral.continuousOn_primitive_interval_left hi
+  have hleft : ContinuousOn (fun s => f.pairing u T - f.pairing u s) (Icc 0 T) :=
+    continuousOn_const.sub ((h.continuousOn_test_pairing f).mono fun _ hs => hs.1)
+  have he : (fun s => f.pairing u T - f.pairing u s) =ᵐ[volume.restrict (Icc 0 T)]
+      (fun s => ∫ t in s..T, F t) := by
+    rw [← Measure.restrict_congr_set (Ioo_ae_eq_Icc (μ := (volume : Measure ℝ)))]
+    filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) measurableSet_Ioo] with s hs
+    exact h.test_pairing_increment f hs.1 hs.2.le
+  have h0 := Measure.eqOn_Icc_of_ae_eq volume hT.ne he hleft hright
+    (show (0 : ℝ) ∈ Icc 0 T from ⟨le_rfl, hT.le⟩)
+  simpa only [SpatialMomentumTest.pairing, h.initial, F] using h0
+
 end MethbokeAddon.QuasiFeffermanA
