@@ -12,20 +12,33 @@ current = LocalSources(root)
 assert original.foundation.samefile(current.foundation)
 
 @lru_cache(maxsize=None)
-def lines(module):
-    source = current.foundation / "mathlib" / Path(*module.split(".")).with_suffix(".lean")
+def external_source(name, obj):
+    path = Path(obj)
+    for base in (current.foundation, current.packet / ".lake/packages",
+                 original.packet / ".lake/packages"):
+        if path.is_relative_to(base):
+            package = path.relative_to(base).parts[0]
+            source = current.foundation / package / Path(*name.split(".")).with_suffix(".lean")
+            return package, source
+    return None
+
+@lru_cache(maxsize=None)
+def lines(source):
     return len(source.read_bytes().splitlines())
 
 def measure(project, module):
-    owner, objects = project.artifacts(module)
-    names = [name for name in objects if name == "Mathlib" or name.startswith("Mathlib.")]
-    return len(names), sum(map(lines, names))
+    _, objects = project.artifacts(module)
+    external = {pair for name, obj in objects.items() if (pair := external_source(name, obj))}
+    mathlib = {src for package, src in external if package == "mathlib"}
+    return len(mathlib), sum(map(lines, mathlib)), len(external), sum(lines(p) for _, p in external)
 
 print("target", "original_mathlib_files", "current_mathlib_files", "original_mathlib_lines",
-      "current_mathlib_lines", sep="\t")
+      "current_mathlib_lines", "original_external_files", "current_external_files",
+      "original_external_lines", "current_external_lines", sep="\t")
 for target in ["Main", *sorted(json.loads((root / "goal-start-closures.json").read_text()))]:
     module = ("Main" if target == "Main" else "AHVRPNTChecks" +
               ("" if target == "release" else "." + target))
-    old_files, old_lines = measure(original, module)
-    new_files, new_lines = measure(current, module)
-    print(target, old_files, new_files, old_lines, new_lines, sep="\t")
+    old_files, old_lines, old_deps, old_total = measure(original, module)
+    new_files, new_lines, new_deps, new_total = measure(current, module)
+    print(target, old_files, new_files, old_lines, new_lines, old_deps, new_deps,
+          old_total, new_total, sep="\t")
