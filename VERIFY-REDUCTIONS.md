@@ -2,6 +2,10 @@
 
 Run the commands below from `/var/tmp/ahvrpnt-reduced` on Leaner as `leaner-e-02`. This workspace uses the release's Lean 4.33.0 toolchain and its pinned external Lake package cache.
 
+At the start of the timed run A01 reached 140,295 project lines in 924 sources. It now reaches 6,360 lines in 59 sources. The all-selector release went from 140,785 to 122,495 project lines. Including all pinned external Lean packages, its source reach went from 2,496,769 to 1,832,845 lines. The built-in toolchain is excluded from these counts.
+
+Across all tracked package sources the edits added 6,240 Lean lines and removed 6,441. The physical tree went from 141,195 to 140,994 lines and from 967 to 1,024 Lean files.
+
 ## Rebuild one selector
 
 ```sh
