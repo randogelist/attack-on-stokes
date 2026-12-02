@@ -2187,3 +2187,56 @@ theorem wholeSpaceThree_native_hessian_of_classical_velocity
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_native_hessian_of_classical_velocity
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+theorem wholeSpaceThree_convection_memLp
+    (v : Space → Space) (u : PhysicalH1)
+    (hv : ContDiff ℝ 1 v) (hD : ContDiff ℝ 1 (fderiv ℝ v))
+    (hvu : v =ᵐ[volume] (physicalH1Velocity u : Space → Space))
+    (h₁ : ∀ i : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector i)) 2 volume)
+    (h₂ : ∀ i j : Fin 3, MemLp (fun x =>
+      fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)) 2 volume) :
+    MemLp (fun x => fderiv ℝ v x (v x)) 2 volume := by
+  have hv₂ : MemLp v 2 volume := (Lp.memLp (physicalH1Velocity u)).ae_eq hvu.symm
+  obtain ⟨K₁, hK₁⟩ := wholeSpaceThree_L6_of_finite_energy (F := Space)
+  obtain ⟨K₂, hK₂⟩ := wholeSpaceThree_derivative_L3
+  have henergy := wholeSpaceThree_fderiv_L2_sq_le_enstrophy
+    (EuclideanSpace.basisFun (Fin 3) ℝ) v u hv
+    (fun j => by simpa only [EuclideanSpace.basisFun_apply, coordinateVector] using
+      wholeSpaceThree_native_gradient_of_classical_velocity v u hv hvu h₁ j)
+  have hA : eLpNorm (fderiv ℝ v) 2 volume ≠ ∞ := by
+    intro ht
+    rw [ht, ENNReal.top_pow (by decide : (2 : ℕ) ≠ 0)] at henergy
+    exact ENNReal.ofReal_ne_top (top_unique henergy)
+  obtain ⟨H, _, _, hlap⟩ := wholeSpaceThree_native_hessian_of_classical_velocity
+    v u hv hD hvu h₁ h₂
+  have hB : eLpNorm (fderiv ℝ (fderiv ℝ v)) 2 volume < ∞ := by
+    refine (wholeSpaceThree_classical_hessian_L2_le_laplacian v hv hD hv₂ h₁ h₂).trans_lt ?_
+    rw [← eLpNorm_congr_ae (p := 2) hlap]
+    exact (Lp.memLp (∑ i : Fin 3, H i i)).eLpNorm_lt_top
+  have hv6 := (hK₁ v hv hv₂.eLpNorm_ne_top).trans_lt
+    (ENNReal.mul_lt_top ENNReal.coe_lt_top hA.lt_top)
+  have hD3 := (hK₂ v hD hA).trans_lt (ENNReal.mul_lt_top
+    (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hA)
+    (ENNReal.rpow_lt_top_of_nonneg (by norm_num) (ENNReal.mul_lt_top ENNReal.coe_lt_top hB).ne))
+  have h₃₆ : ENNReal.HolderTriple (3 : ℝ≥0∞) 6 2 := ⟨by
+    apply (ENNReal.toReal_eq_toReal_iff' (by simp [ENNReal.add_eq_top, ENNReal.inv_eq_top])
+      (by simp [ENNReal.inv_eq_top])).mp
+    rw [ENNReal.toReal_add (by simp [ENNReal.inv_eq_top]) (by simp [ENNReal.inv_eq_top])]
+    norm_num⟩
+  refine ⟨(hD.continuous.clm_apply hv.continuous).aestronglyMeasurable, ?_⟩
+  have hbound := eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm
+    (μ := volume) (p := 3) (q := 6) (r := 2) (hpqr := h₃₆)
+    hD.continuous.aestronglyMeasurable hv.continuous.aestronglyMeasurable
+    (fun (A : Space →L[ℝ] Space) (y : Space) => A y) 1
+    (Filter.Eventually.of_forall fun x => by
+      simpa only [NNReal.coe_one, one_mul] using (fderiv ℝ v x).le_opNorm (v x))
+  simpa only [ENNReal.coe_one, one_mul] using hbound.trans_lt
+    (by simpa only [ENNReal.coe_one, one_mul] using ENNReal.mul_lt_top hD3 hv6)
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_convection_memLp
