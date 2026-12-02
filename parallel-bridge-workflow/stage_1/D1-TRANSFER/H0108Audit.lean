@@ -1,0 +1,3 @@
+import PriorityBase.H0108
+#check @PriorityBase.nseAB_iff_two_obstruction_transfers
+#print axioms PriorityBase.nseAB_iff_two_obstruction_transfers

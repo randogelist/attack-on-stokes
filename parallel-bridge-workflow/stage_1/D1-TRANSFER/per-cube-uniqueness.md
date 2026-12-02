@@ -1,0 +1,13 @@
+﻿# D1-TRANSFER uniqueness with uniform time control on each cube
+
+Use the normalized mild comparison limit from periodic-limit.md. There is a second sufficient hypothesis that does not take a spatial supremum inside the time integral.
+
+For an interval I define Y(I) = sup_Q ||u||_{L^4(I;L^{2d}(Q))}, with Q ranging over integer translates of the unit cube. Assume the comparison family has bounded Y(0,H) and a uniform short-interval modulus
+    lim_{h -> 0} sup_L sup_{I subset (0,H), |I| <= h} Y(I; v_L) = 0.
+The modulus passes to the local strong L^2 limit by Fatou on each cube and each fixed interval. It is also satisfied by the bounded periodic lift on every closed smooth prefix. A sufficient way to obtain this modulus is a uniform per-cube L^q_t L^{2d}_x bound for some q > 4, by Holder on intervals. Mere finiteness of Y(0,H) does not give the modulus uniformly over all cubes.
+
+The Oseen bilinear estimate holds in Y. For a fixed output cube Q, split inputs into a fixed number of neighboring cubes and disjoint distant cubes Q'. For neighbors the spatial Young bound is C tau^(-3/4) from L^d to L^{2d}; for distant cubes it is C (1+dist(Q,Q'))^(-d-1). On 0 < tau <= H the second bound is at most C_H tau^(-3/4) times the same spatial weight. On each input cube, Holder bounds the tensor in L^2_t L^d_x by the product of the two L^4_t L^{2d}_x norms. Apply the order-1/4 fractional integral estimate in time to each input cube separately. Sum the output L^4_t L^{2d}_x norms using the summable spatial weights, then take the supremum over output cubes. This proves ||B(u,v)||_Y(I) <= C_H ||u||_Y(I) ||v||_Y(I), with the Duhamel integral starting at the left endpoint of I.
+
+The compactness and Duhamel limit in the other notes only use the bounded per-cube norms, since the tensor tail is summable cube by cube. Partition a smooth prefix into intervals short enough that the Y norms of the limit and the periodic lift sum to less than 1/C_H. Equal initial data and the bilinear estimate force equality on the first interval. After that interval the earlier terms cancel in the Duhamel difference, so induction gives equality on the entire prefix. The Y(0,H) bound now controls the periodic front in the Serrin norm up to any finite putative endpoint below H.
+
+This separates a boundedness hypothesis for compactness from the time equiintegrability used for uniqueness. The time modulus is an additional comparison estimate, and the single-cell hypothesis of the original dossier still needs an independent pressure-tail argument. This is a mathematical proof sketch without Lean verification.

@@ -1,0 +1,159 @@
+{
+  "id": "D1-TRANSFER",
+  "name": "NSE_AB_DIMENSIONAL_EXTENSION",
+  "group": "constructive_dimensional",
+  "required": false,
+  "registered_output": "For each stated dimension and fixed positive viscosity, relate the universal whole-space and periodic propositions to the two corresponding Fourier tests. Accept physical transfer only after both domain-to-domain implications are independently supplied. An equivalence of the two transfer questions is a valid intermediate output.",
+  "hypotheses": "Use the actual native datum, regularity, maximal-front and obstruction contracts on each domain. The arbitrary-dimensional import takes WholeSpaceInputs for every whole-space datum and PeriodicInputs for every periodic datum. Its Euclidean datum is divergence-free Schwartz. A statement on the larger H∞ core needs its own domain argument.",
+  "derivation": "Start with the exact three-dimensional C1 obstruction reduction. In arbitrary dimension instantiate modified_nse_dimension with the specified fronts, approximants, estimates and periodic comparison, then use fourier_transfer_iff. Record the two missing implications with direction and quantifiers. Neither a shared Fourier label nor a forced singular witness transports an unforced obstruction.",
+  "remaining": "Construct the missing per-domain analytic packages where unavailable and prove both transfers or a separately scoped direct result. Keep this optional transfer route independent of same-domain M1–M6.",
+  "stage": 1,
+  "scope": "LOCAL_STATIC_PREPARATION",
+  "verification": "NOT_RUN",
+  "plan_source_snapshot": "3ae4999d4d8ed28578532b64fe35872c38a90812",
+  "source_register": "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
+  "job_register": "endpoints/DIMENSIONAL_BRIDGE_GRAPH.json",
+  "subbridge_register": "endpoints/DIMENSIONAL_BRIDGE_GRAPH.json",
+  "job_sheet": "../../../stokes-priority-base-4a8238d/parallel-bridge-workflow/stage_1/D1-TRANSFER.txt",
+  "job_sheet_text": "D1-TRANSFER   |   NSE_AB_DIMENSIONAL_EXTENSION\nStage 1   |   Optional\n\nMathematical target\nFor each stated dimension and fixed positive viscosity, relate the universal whole-space and\nperiodic propositions to the two corresponding Fourier tests. Accept physical transfer only after\nboth domain-to-domain implications are independently supplied. An equivalence of the two transfer\nquestions is a valid intermediate output.\n\nEarlier bridge inputs\nIndependent entrypoint\n\nHypotheses for this derivation\nUse the actual native datum, regularity, maximal-front and obstruction contracts on each domain. The\narbitrary-dimensional import takes WholeSpaceInputs for every whole-space datum and PeriodicInputs\nfor every periodic datum. Its Euclidean datum is divergence-free Schwartz. A statement on the larger\nH∞ core needs its own domain argument.\n\nB-Tier argument to reproduce and check\nStart with the exact three-dimensional C1 obstruction reduction. In arbitrary dimension instantiate\nmodified_nse_dimension with the specified fronts, approximants, estimates and periodic comparison,\nthen use fourier_transfer_iff. Record the two missing implications with direction and quantifiers.\nNeither a shared Fourier label nor a forced singular witness transports an unforced obstruction.\n\nSource declaration anchors\n  equivalence_iff_obstruction_transfer\n    LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean  (line 98)\n    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L98\n  modified_nse_dimension\n    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean  (line 49)\n    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L49\n  fourier_transfer_iff\n    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean  (line 61)\n    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L61\n  Datum\n    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean  (line 77)\n    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean#L77\n\nRemaining native work\nConstruct the missing per-domain analytic packages where unavailable and prove both transfers or a\nseparately scoped direct result. Keep this optional transfer route independent of same-domain M1–M6.\n\nWorker handoff\n  parallel-bridge-workflow/workspace/stage_1/D1-TRANSFER/notes.md\nRecord the result, its domain, the exact hypotheses used and the obligations that remain.\nInclude the declaration references used and any matching verification receipt.\n\nGenerate this packet from the repository root\n  python parallel-bridge-workflow/run.py --bridge D1-TRANSFER\n",
+  "prerequisite_packets": [],
+  "prerequisite_graph": {
+    "D1-TRANSFER": []
+  },
+  "join_note": null,
+  "blocked_by": [],
+  "anchor_readback": [
+    {
+      "declaration": "equivalence_iff_obstruction_transfer",
+      "attachment": "local_cutout",
+      "path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "line": 98,
+      "url": "https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L98",
+      "required_cutout": true,
+      "local_path": "/var/tmp/stokes-priority-base-4a8238d/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "status": "checked",
+      "header": "theorem equivalence_iff_obstruction_transfer (ν : ℝ) (hν : 0 < ν) :"
+    },
+    {
+      "declaration": "modified_nse_dimension",
+      "attachment": "local_cutout",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean",
+      "line": 49,
+      "url": "https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L49",
+      "required_cutout": true,
+      "local_path": "/var/tmp/stokes-priority-base-4a8238d/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean",
+      "status": "checked",
+      "header": "theorem modified_nse_dimension (hν : 0 < ν)"
+    },
+    {
+      "declaration": "fourier_transfer_iff",
+      "attachment": "local_cutout",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean",
+      "line": 61,
+      "url": "https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L61",
+      "required_cutout": true,
+      "local_path": "/var/tmp/stokes-priority-base-4a8238d/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean",
+      "status": "checked",
+      "header": "theorem fourier_transfer_iff (hν : 0 < ν)"
+    },
+    {
+      "declaration": "Datum",
+      "attachment": "local_cutout",
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean",
+      "line": 77,
+      "url": "https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean#L77",
+      "required_cutout": true,
+      "local_path": "/var/tmp/stokes-priority-base-4a8238d/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean",
+      "status": "checked",
+      "header": "structure Datum (d : ℕ) where"
+    },
+    {
+      "path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "line": 49,
+      "declaration": "finite_front_exceeds_every_H1_bound",
+      "attachment": "local_cutout",
+      "required_cutout": true,
+      "url": "https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L49",
+      "local_path": "/var/tmp/stokes-priority-base-4a8238d/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "status": "checked",
+      "header": "theorem finite_front_exceeds_every_H1_bound"
+    },
+    {
+      "path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "line": 61,
+      "declaration": "finite_front_fails_endpoint_budget",
+      "attachment": "local_cutout",
+      "required_cutout": true,
+      "url": "https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L61",
+      "local_path": "/var/tmp/stokes-priority-base-4a8238d/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "status": "checked",
+      "header": "theorem finite_front_fails_endpoint_budget"
+    }
+  ],
+  "readback_counts": {
+    "checked": 6
+  },
+  "cutout_endpoint_register": "endpoints/SUBSPINE_CUTOUT_ENDPOINTS.json",
+  "cutout_endpoint_chain": {
+    "dossier": "endpoints/subspines/D1-TRANSFER.md",
+    "paper_status": "Open beyond the deductions below",
+    "bindings": {
+      "obstruct": {
+        "endpoint": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#equivalence_iff_obstruction_transfer",
+        "provides": "Literal 3D equivalence between the unforced physical A/B equivalence and equivalence of the two source obstruction propositions at ν>0."
+      },
+      "front-h1": {
+        "endpoint": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#finite_front_exceeds_every_H1_bound",
+        "provides": "On a finite periodic maximal front the H¹-squared value exceeds each natural bound at a preterminal time."
+      },
+      "front-budget": {
+        "endpoint": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#finite_front_fails_endpoint_budget",
+        "provides": "Finite periodic lifespan contradicts finiteness of the Fourier budget on its own endpoint window."
+      },
+      "datum": {
+        "endpoint": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean#Datum",
+        "provides": "All-dimensional whole-space datum is a divergence-free Schwartz map on Euclidean space."
+      },
+      "dimension": {
+        "endpoint": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#modified_nse_dimension",
+        "provides": "Given WholeSpaceInputs for each Euclidean datum and PeriodicInputs for each periodic datum, relates A and B separately to the universal Friedrichs and lattice Galerkin Fourier tests."
+      },
+      "fourier-transfer": {
+        "endpoint": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#fourier_transfer_iff",
+        "provides": "For the same supplied packages, equivalence of the universal Fourier tests is equivalent to A_d↔B_d."
+      }
+    },
+    "steps": [
+      {
+        "n": 1,
+        "uses": [
+          "obstruct",
+          "front-h1",
+          "front-budget"
+        ],
+        "inference": "Negating A produces an existential datum on R³; a non-global periodic maximal front violates both the preterminal H¹ and endpoint Fourier bounds. Negating the two universal regularity propositions and using these source equivalences gives precisely the stated obstruction reduction."
+      },
+      {
+        "n": 2,
+        "uses": [
+          "datum",
+          "dimension"
+        ],
+        "inference": "Fix d and ν>0 and supply the two universally quantified native input families. Apply the separate per-domain equivalences under the data quantifiers, preserving Schwartz data on Rᵈ and the admissible smooth data on the periodic side."
+      },
+      {
+        "n": 3,
+        "uses": [
+          "obstruct",
+          "fourier-transfer"
+        ],
+        "inference": "Compose the two per-domain equivalences with the proposed Fourier-test implication in its given direction. For the 3D obstruction formulation take contrapositives: O_R⇒O_T gives B⇒A and O_T⇒O_R gives A⇒B. Neither missing implication follows from this equivalence of questions."
+      }
+    ],
+    "identity": "(A₃↔B₃)↔(O_R↔O_T); under wp,pp at the same d,ν, (F_R↔F_T)↔(A_d↔B_d).",
+    "closure": "Both transfer directions remain open in general. The local reduction neither transports data/trajectories nor constructs a counterexample; extending the Euclidean universal test from Schwartz to H∞ would need its own argument."
+  },
+  "construction_inputs": {
+    "D1-TRANSFER": "**B-Tier status.** Open beyond the deductions below.\n\n**Target.** For each stated dimension and fixed positive viscosity, relate the universal whole-space and periodic propositions to the two corresponding Fourier tests. Accept physical transfer only after both domain-to-domain implications are independently supplied. An equivalence of the two transfer questions is a valid intermediate output.\n\n**Hypotheses.** Use the actual native datum, regularity, maximal-front and obstruction contracts on each domain. The arbitrary-dimensional import takes WholeSpaceInputs for every whole-space datum and PeriodicInputs for every periodic datum. Its Euclidean datum is divergence-free Schwartz. A statement on the larger H∞ core needs its own domain argument.\n\n$$\n(A_\\nu\\iff B_\\nu)\\iff(O_{\\mathbb R^3,\\nu}\\iff O_{\\mathbb T^3,\\nu}).\n$$\n\n### S1\n\n**In three dimensions the A/B equivalence is exactly an equivalence of two obstruction propositions.**\n\nAt fixed ν>0, negating universal whole-space solvability gives a smooth datum with no global velocity/pressure. On the periodic side a finite maximal front must exceed every preterminal H¹-squared bound by the H¹ continuation theorem. A finite endpoint Fourier budget would continue that same front past its own endpoint. Conversely a global solution would extend past the finite maximal front, contradicting maximality. Thus ¬A↔O_R and ¬B↔O_T, hence (A↔B)↔(O_R↔O_T).\n\n### S2\n\n**In arbitrary fixed d the supplied whole-space and periodic analytic packages give two separate universal Fourier tests.**\n\nFor every divergence-free Schwartz datum on Rᵈ choose its WholeSpaceInputs (front, Friedrichs family and estimates), and for every periodic admissible datum choose its PeriodicInputs (front, Galerkin tower, estimates and approximation). The per-datum equivalences identify regularity with finite viscosity-normalized peak on every window of length n+1. Quantify over each native class to obtain A_d↔F_R and B_d↔F_T.\n\n### S3\n\n**The two possible directions are independently necessary.**\n\nComposition gives (F_R↔F_T)↔(A_d↔B_d). On the 3D obstruction formulation O_R⇒O_T gives B⇒A by contrapositive, and O_T⇒O_R gives A⇒B. Neither logical composition supplies a physical construction of a missing obstruction. A same-domain theorem establishing both propositions for a particular d would also settle that particular equivalence.\n\nUses [S1](#s1), [S2](#s2).\n\n**Scope of the conclusion.** Both cross-domain implications remain unconstructed in general, as do missing per-datum analytic packages. Shared notation for the two peak tests provides no direction. The all-dimensional Euclidean source uses solenoidal Schwartz data; extending its quantifier to the H∞ core is an additional theorem. The 3D literal C1 and arbitrary-d contracts require separate comparison.\n\n[Registered assignment](https://github.com/randogelist/attack-on-stokes/blob/057d76e9dd64511f79dba0885e917434f01d892b/parallel-bridge-workflow/stage_1/D1-TRANSFER.txt) · [equivalence_iff_obstruction_transfer](https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L98) · [modified_nse_dimension](https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L49) · [fourier_transfer_iff](https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L61) · [Datum](https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean#L77)\n\n<!-- begin: local Lean endpoint chain -->\n## Local Lean endpoint chain\n\n- [`MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L98) · [selector H0108](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0108/Check.lean) (theorem). Literal 3D equivalence between the unforced physical A/B equivalence and equivalence of the two source obstruction propositions at ν>0.\n- [`finite_front_exceeds_every_H1_bound`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L49) (theorem). On a finite periodic maximal front the H¹-squared value exceeds each natural bound at a preterminal time.\n- [`finite_front_fails_endpoint_budget`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L61) (theorem). Finite periodic lifespan contradicts finiteness of the Fourier budget on its own endpoint window.\n- [`Datum`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean#L77) (structure). All-dimensional whole-space datum is a divergence-free Schwartz map on Euclidean space.\n- [`modified_nse_dimension`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L49) (theorem). Given WholeSpaceInputs for each Euclidean datum and PeriodicInputs for each periodic datum, relates A and B separately to the universal Friedrichs and lattice Galerkin Fourier tests.\n- [`fourier_transfer_iff`](https://github.com/randogelist/attack-on-stokes/blob/aa9f9ee9c5a1c2d43dd5b5c0d847f88865d62430/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L61) (theorem). For the same supplied packages, equivalence of the universal Fourier tests is equivalent to A_d↔B_d.\n\n1. [S1](#s1). *Cutout input:* `MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer`, `finite_front_exceeds_every_H1_bound`, `finite_front_fails_endpoint_budget`. Negating A produces an existential datum on R³; a non-global periodic maximal front violates both the preterminal H¹ and endpoint Fourier bounds. Negating the two universal regularity propositions and using these source equivalences gives precisely the stated obstruction reduction.\n\n2. [S2](#s2). *Cutout input:* `Datum`, `modified_nse_dimension`. Fix d and ν>0 and supply the two universally quantified native input families. Apply the separate per-domain equivalences under the data quantifiers, preserving Schwartz data on Rᵈ and the admissible smooth data on the periodic side.\n\n3. [S3](#s3). *Cutout input:* `MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer`, `fourier_transfer_iff`. Compose the two per-domain equivalences with the proposed Fourier-test implication in its given direction. For the 3D obstruction formulation take contrapositives: O_R⇒O_T gives B⇒A and O_T⇒O_R gives A⇒B. Neither missing implication follows from this equivalence of questions.\n\n**Target identity.** (A₃↔B₃)↔(O_R↔O_T); under wp,pp at the same d,ν, (F_R↔F_T)↔(A_d↔B_d).\n\n**Closure.** Both transfer directions remain open in general. The local reduction neither transports data/trajectories nor constructs a counterexample; extending the Euclidean universal test from Schwartz to H∞ would need its own argument.\n<!-- end: local Lean endpoint chain -->"
+  }
+}

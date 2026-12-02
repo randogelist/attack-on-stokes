@@ -1,4 +1,5 @@
 import QuasiFeffermanB.Endpoints.Root
+import PriorityBasePO07.DimensionalTail
 
 /-! Priority-Base, PO07. The input and trajectory are those of the native
 unit three-torus contract. Global regularity from initial time additionally
