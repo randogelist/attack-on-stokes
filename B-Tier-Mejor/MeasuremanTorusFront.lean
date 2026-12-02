@@ -1,4 +1,6 @@
 import MeasuremanTorus
+import MethbokeAddon.FDSN.UniformForceDecay
+import SingularClosure.SobolevCoefficientCalculus
 import MethbokeAddon.FDSN.ForcedFourierEvolution
 import MethbokeAddon.WeakFouriermanB.FiniteCapGluing
 
@@ -62,7 +64,60 @@ theorem finiteFront_inverseNorm_energy {ν T finish : ℝ} {a : Field}
   filter_upwards [isOpen_Ioo.mem_nhds ht] with r hr
   rw [hcoeff r (Ioo_subset_Icc_self hr)]
 
+/-- Smoothness on a compact preterminal interval gives a continuous native
+H⁰ path with the physical Fourier coefficients. -/
+theorem finiteFront_continuous_sobolevPath {ν T finish : ℝ} {a : Field} {u : Velocity} {p : Pressure}
+    (H : InitialClassicalFront ν T a u p) (hinside : finish < T) :
+    ∃ c : ℝ → TorusSobolev 0, ContinuousOn c (Icc 0 finish) ∧
+      ∀ t ∈ Icc 0 finish, (c t).val = datumFourierCoeff (u t) := by
+  classical
+  have hmem {t : ℝ} (ht : t ∈ Icc 0 finish) : t ∈ Ico 0 T :=
+    ⟨ht.1, ht.2.trans_lt hinside⟩
+  let c₁ (t : ℝ) : TorusSobolev 1 :=
+    if ht : t ∈ Icc 0 finish then
+      smoothDatumSobolev 1 (u t) (initial_front_smooth_slices ν T a u p H t (hmem ht)).smooth
+        (H.velocity_periodic t (hmem ht))
+    else 0
+  have hcoeff (t : ℝ) (ht : t ∈ Icc 0 finish) : (c₁ t).val = datumFourierCoeff (u t) := by
+    dsimp only [c₁]
+    rw [dif_pos ht]
+    rfl
+  have hdecay := initial_smoothDatumDecayConstant_continuousOn_Icc 1 u T H.velocity_smooth finish hinside
+  obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn hdecay
+  let envelope (ki : FourierIndex) : ℝ := (max B 0) ^ 2 * (torusSobolevWeight ki.1)⁻¹ ^ 4
+  have hsum : Summable envelope := by
+    apply (summable_prod_of_nonneg (fun ki => by dsimp [envelope]; positivity)).2
+    refine ⟨fun _ => Summable.of_finite, ?_⟩
+    simp only [envelope, tsum_const, nsmul_eq_mul, ← mul_assoc]
+    exact summable_torusSobolevWeight_inv_four.mul_left _
+  have hb (t : ℝ) (ht : t ∈ Icc 0 finish) : ‖c₁ t‖ ≤ Real.sqrt (∑' ki, envelope ki) := by
+    have hm (ki : FourierIndex) :
+        (torusSobolevWeight ki.1 ^ 1 * ‖datumFourierCoeff (u t) ki.1 ki.2‖) ^ 2 ≤ envelope ki := by
+      have hsq := smooth_datum_weightedCoeff_sq_le 1 (u t)
+        (initial_front_smooth_slices ν T a u p H t (hmem ht)).smooth
+        (H.velocity_periodic t (hmem ht)) ki
+      have hD : smoothDatumDecayConstant 1 (u t) ≤ max B 0 :=
+        (le_abs_self _).trans ((hB t ht).trans (le_max_left _ _))
+      have hd := pow_le_pow_left₀ (smoothDatumDecayConstant_nonneg 1 (u t)) hD 2
+      apply LE.le.trans ?_ (mul_le_mul_of_nonneg_right hd (by positivity))
+      simpa [sobolevWeightedCoeff, norm_mul, norm_pow, Complex.norm_real,
+        Real.norm_eq_abs, abs_of_pos (torusSobolevWeight_pos ki.1)] using hsq
+    have hs : ‖c₁ t‖ ^ 2 ≤ ∑' ki, envelope ki := by
+      rw [torusSobolev_norm_sq, hcoeff t ht]
+      exact (hsum.of_nonneg_of_le (fun _ => sq_nonneg _) hm).tsum_le_tsum hm hsum
+    exact (Real.le_sqrt (norm_nonneg _) (hs.trans' (sq_nonneg _))).2 hs
+  refine ⟨fun t => torusSobolevInclusion 0 (c₁ t), ?_, fun t ht => ?_⟩
+  · apply torusSobolevInclusion_continuousOn_of_coeff_continuousOn 0 c₁ _ _ hb
+    intro k i
+    apply (MethbokeAddon.EhrenfestObstruction.initial_front_datumFourierCoeff_continuousOn_Icc
+      ν T a u p H k i finish hinside).congr
+    intro t ht
+    change (c₁ t).val k i = _
+    rw [hcoeff t ht]
+  · rw [torusSobolevInclusion_coeff, hcoeff t ht]
+
 end Measureman
 
 #print axioms Measureman.finiteFront_projected_hasDerivAt
 #print axioms Measureman.finiteFront_inverseNorm_energy
+#print axioms Measureman.finiteFront_continuous_sobolevPath
