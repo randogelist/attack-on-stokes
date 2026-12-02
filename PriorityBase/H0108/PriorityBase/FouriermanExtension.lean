@@ -1,3 +1,5 @@
+import MethbokeAddon.WeakFouriermanB.FourierBudget
+import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
@@ -80,3 +82,45 @@ theorem exists_positive_overlap {lifetime cutoff : ℝ}
     (le_max_right 0 cutoff).trans_lt hδ, hδη, hηT⟩
 
 end PriorityBase.FouriermanExtension
+
+namespace PriorityBase.FouriermanExtension
+
+open MeasureTheory SingularClosure MethbokeAddon.WeakFouriermanB
+open scoped ENNReal
+
+local instance : MeasurableSpace FourierIndex := ⊤
+local instance : MeasurableSingletonClass FourierIndex := ⟨fun _ => trivial⟩
+
+/-- The three-dimensional counting-measure budget exactly recovers the
+historical Fourier enstrophy budget, summing over modes and components. -/
+theorem periodicThreeBudget_iff (c : ℝ → FourierCoeff) (T : ℝ) :
+    windowBudget
+      (fourierSquareDensity (Measure.count : Measure FourierIndex) 3
+        (fun ki => Real.sqrt (galerkinFreqSq ki.1 : ℝ))
+        (fun t ki => ENNReal.ofReal (Complex.normSq (c t ki.1 ki.2)))) T < ∞ ↔
+      FourierBudgetFinite c T := by
+  have hdensity (t : ℝ) :
+      fourierSquareDensity (Measure.count : Measure FourierIndex) 3
+        (fun ki => Real.sqrt (galerkinFreqSq ki.1 : ℝ))
+        (fun t ki => ENNReal.ofReal (Complex.normSq (c t ki.1 ki.2))) t =
+          ExtendedFourierEnstrophy (c t) ^ 2 := by
+    unfold fourierSquareDensity ExtendedFourierEnstrophy
+    rw [lintegral_count]
+    congr 1
+    apply tsum_congr
+    intro ki
+    have hk : (0 : ℝ) ≤ (galerkinFreqSq ki.1 : ℝ) := by
+      exact_mod_cast galerkinFreqSq_nonneg ki.1
+    change ENNReal.ofReal (Real.sqrt (galerkinFreqSq ki.1 : ℝ) ^ 2) *
+        ENNReal.ofReal (Complex.normSq (c t ki.1 ki.2)) =
+      ENNReal.ofReal ((galerkinFreqSq ki.1 : ℝ) * Complex.normSq (c t ki.1 ki.2))
+    rw [Real.sq_sqrt hk, ENNReal.ofReal_mul hk]
+  unfold windowBudget FourierBudgetFinite
+  rw [show (fourierSquareDensity (Measure.count : Measure FourierIndex) 3
+    (fun ki => Real.sqrt (galerkinFreqSq ki.1 : ℝ))
+    (fun t ki => ENNReal.ofReal (Complex.normSq (c t ki.1 ki.2)))) =
+      (fun t => ExtendedFourierEnstrophy (c t) ^ 2) from funext hdensity]
+
+end PriorityBase.FouriermanExtension
+
+#print axioms PriorityBase.FouriermanExtension.periodicThreeBudget_iff
