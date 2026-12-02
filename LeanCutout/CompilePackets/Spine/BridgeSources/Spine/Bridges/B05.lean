@@ -42,7 +42,7 @@ theorem shiftedGram_unique {K : Type*} [NormedAddCommGroup K] [InnerProductSpace
     change c + Ξ.adjoint (Ξ c) = 0 at hc
     have h := congrArg (fun x : K => ⟪x, c⟫_ℝ) hc
     change ⟪c + Ξ.adjoint (Ξ c), c⟫_ℝ = ⟪(0 : K), c⟫_ℝ at h
-    rw [inner_add_left, Ξ.adjoint_inner_left, zero_inner,
+    rw [inner_add_left, Ξ.adjoint_inner_left, inner_zero_left,
       real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h
     apply norm_eq_zero.mp
     nlinarith only [h, norm_nonneg c, sq_nonneg ‖Ξ c‖]

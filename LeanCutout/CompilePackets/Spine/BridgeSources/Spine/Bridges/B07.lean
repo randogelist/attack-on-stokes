@@ -81,7 +81,7 @@ theorem exists_score_of_dense_lifts (L : X →L[ℝ] Y) {S : Set X} (dense : Den
     (bound : ‖v‖ ≤ M * ‖r‖) (gap : η < 1 / (1 + M ^ 2)) :
     ∃ h ∈ S, η * ‖r‖ ^ 2 ≤ packetScore L r h := by
   by_cases hr : r = 0
-  · subst r
+  · rw [hr]
     exact ⟨0, zero_mem, by simp [packetScore]⟩
   have hscore : Continuous (packetScore L r) :=
     ((continuous_const.sub ((continuous_const.sub L.continuous).norm.pow 2)).sub
