@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Complex.Norm
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

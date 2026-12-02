@@ -14,9 +14,6 @@ namespace AHVR.PrimeReconstruction
 
 def principalIndicator (q : ℕ) : ℂ := if q = 1 then 1 else 0
 
-def psiSum {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ) : ℂ :=
-  ∑ n ∈ Finset.Icc 0 ⌊t⌋₊, twistCoeff χ n
-
 def psiError {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ) : ℂ :=
   psiSum χ t - principalIndicator q * (t : ℂ)
 

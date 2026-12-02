@@ -1,3 +1,3 @@
-import AHVRPrimeArithmetic
+import AHVRPrimeArithmeticMoments
 
 #check AHVR.PrimeReconstruction.primePowerMoment_summable_norm

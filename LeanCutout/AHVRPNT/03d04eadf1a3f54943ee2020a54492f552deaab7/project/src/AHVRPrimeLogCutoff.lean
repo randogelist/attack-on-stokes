@@ -1,4 +1,4 @@
-import AHVRPrimeMellin
+import AHVRPrimeCoefficients
 
 /-! Exact removal of logarithmic smoothing at an integer cutoff. -/
 

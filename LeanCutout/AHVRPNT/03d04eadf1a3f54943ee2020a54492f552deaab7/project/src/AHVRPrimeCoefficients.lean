@@ -1,6 +1,5 @@
+import AHVRPrimeSupport
 import Mathlib.Algebra.BigOperators.Module
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.NumberTheory.DirichletCharacter.Basic
 import Mathlib.NumberTheory.LSeries.Basic
 
 /-! Prime-power coefficients and finite Abel summation. -/
@@ -9,18 +8,11 @@ noncomputable section
 
 namespace AHVR.PrimeReconstruction
 
-def twistCoeff {q : ℕ} (χ : DirichletCharacter ℂ q) (n : ℕ) : ℂ :=
-  χ (n : ZMod q) * (ArithmeticFunction.vonMangoldt n : ℂ)
-
-theorem twistCoeff_zero {q : ℕ} (χ : DirichletCharacter ℂ q) :
-    twistCoeff χ 0 = 0 := by simp [twistCoeff]
-
-theorem twistCoeff_eq_zero_of_not_isPrimePow {q n : ℕ} (χ : DirichletCharacter ℂ q)
-    (hn : ¬ IsPrimePow n) : twistCoeff χ n = 0 := by
-  simp [twistCoeff, ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr hn]
-
 def primeSum {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) : ℂ :=
   ∑ n ∈ Finset.range (X + 1), LSeries.term (twistCoeff χ) s n
+
+def psiSum {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ) : ℂ :=
+  ∑ n ∈ Finset.Icc 0 ⌊t⌋₊, twistCoeff χ n
 
 /-- Exact finite Abel summation for the prime-power approximant. -/
 theorem primeSum_by_parts {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) :
