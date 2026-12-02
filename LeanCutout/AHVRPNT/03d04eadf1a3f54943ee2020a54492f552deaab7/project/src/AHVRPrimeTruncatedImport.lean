@@ -38,13 +38,12 @@ theorem rawCharacterEstimate_of_importedFormula (hAHVR : ArithmeticHilbertVector
     (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) : RawCharacterEstimate χ := by
   classical
   have hline := primitiveGRH_of_arithmeticHilbertVectorResolvent hAHVR q χ hp
-  obtain ⟨M, hM, hcount⟩ := reciprocalZeroBound_of_criticalLine χ hline
-    (characterDyadicZeroCount_of_unitWindows χ hp)
+  obtain ⟨M, hM, hcount⟩ := reciprocalMass_of_unitWindows χ hp
   obtain ⟨R, hR, shift⟩ := GlobalTheory.PerronShift.perron_shift
   obtain ⟨P, hP, perron⟩ := GlobalTheory.PerronPsi.truncated_perron_psi
   let m := fun ρ : ℂ => (analyticOrderNatAt χ.LFunction ρ : ℝ) / ‖ρ‖
   let S := ∑ᶠ ρ ∈ openStripZeros χ 1, m ρ
-  let L := 2 + Real.log (q : ℝ) + |S|
+  let L := 3 + Real.log (q : ℝ) + |S|
   have hq : (1 : ℝ) ≤ q := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
   have hq0 : (0 : ℝ) < q := zero_lt_one.trans_le hq
   have hlogq := Real.log_nonneg hq
@@ -63,37 +62,34 @@ theorem rawCharacterEstimate_of_importedFormula (hAHVR : ArithmeticHilbertVector
   obtain ⟨T, hxT, hTx, hr⟩ := shift q χ hp x x hx2 le_rfl
   have hp' := perron q χ x T (hx2.trans hxT) (by linarith) hx2
   have hfin : (openStripZeros χ T).Finite := GlobalTheory.ExplicitRect.finite_zeros χ T
-  have hbig : (openStripZeros χ (x+2)).Finite := GlobalTheory.ExplicitRect.finite_zeros χ (x+2)
-  let D := {ρ : ℂ | CayleyGRHClosure.DirichletNontrivialZero χ ρ ∧ |ρ.im| ≤ x+1}
-  have hd : D.Finite := hbig.subset (by
-    intro ρ hρ
-    rcases hρ with ⟨⟨hv, h0, h1⟩, ht⟩
-    exact ⟨h0, h1, by linarith, hv⟩)
   let Z := hfin.toFinset
-  have hD : IsTruncatedLZeroSet χ (x+1) hd.toFinset := fun _ => hd.mem_toFinset
-  have hzero (ρ : ℂ) (hρ : ρ ∈ Z) : CayleyGRHClosure.DirichletNontrivialZero χ ρ ∧ |ρ.im| ≤ x+1 := by
-    rcases hfin.mem_toFinset.mp hρ with ⟨h0, h1, ht, hv⟩
-    exact ⟨⟨hv, h0, h1⟩, ht.le.trans hTx⟩
-  have hsub : Z ⊆ hd.toFinset := by
-    intro ρ hρ
-    exact (hD ρ).mpr (hzero ρ hρ)
-  have hmass : (∑ ρ ∈ Z, m ρ) ≤ M * U^2 := by
-    have h₁ : (∑ ρ ∈ Z, m ρ) ≤ ∑ ρ ∈ hd.toFinset, m ρ :=
-      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => by dsimp [m]; positivity)
-    have hlog1 : Real.log (x+1) ≤ 1 + Real.log x := by
-      have h := Real.log_le_log (by linarith : 0 < x+1) (by linarith : x+1 ≤ 2*x)
-      rw [Real.log_mul (by norm_num) hx0.ne'] at h
-      linarith [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
-    have h₂ : (1 + Real.log (x+1))^2 ≤ U^2 := pow_le_pow_left₀
-      (by linarith [Real.log_nonneg (by linarith : 1 ≤ x+1)])
-      (by dsimp [U, L]; linarith [abs_nonneg S]) 2
-    exact h₁.trans ((hcount (x+1) (by linarith) hd.toFinset hD).trans (mul_le_mul_of_nonneg_left h₂ hM))
+  have hzero (z : ℂ) (hz : z ∈ Z) : χ.LFunction z = 0 ∧ z.re = 1/2 ∧ |z.im| ≤ T := by
+    obtain ⟨h0, h1, ht, hv⟩ := hfin.mem_toFinset.mp hz
+    exact ⟨hv, hline z ⟨hv, h0, h1⟩, ht.le⟩
+  have hT : 0 ≤ T := hx0.le.trans hxT
+  have hlogT : Real.log (T+2) ≤ 2 + Real.log x := by
+    have h := Real.log_le_log (by linarith : 0 < T+2) (by linarith : T+2 ≤ 3*x)
+    rw [Real.log_mul (by norm_num) hx0.ne'] at h
+    linarith only [h, Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 3)]
+  have hqt : Real.log (q * (T+2)) ≤ U := by
+    rw [Real.log_mul hq0.ne' (by linarith : T+2 ≠ 0)]
+    dsimp [U, L]; linarith only [hlogT, abs_nonneg S]
+  have hlt : 1 + Real.log (T+1) ≤ U := by
+    have h := Real.log_le_log (by linarith : 0 < T+1) (by linarith : T+1 ≤ T+2)
+    dsimp [U, L]; linarith only [h, hlogT, hlogq, abs_nonneg S]
+  have hmass : (∑ z ∈ Z, m z) ≤ M * U^2 := by
+    refine (hcount T Z hT hzero).trans ?_
+    rw [mul_assoc, pow_two]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul hqt hlt
+      (by linarith [Real.log_nonneg (by linarith : 1 ≤ T+1)]) (by linarith)) hM
   let V := ∑ ρ ∈ Z, (analyticOrderNatAt χ.LFunction ρ : ℂ) * ((x : ℂ)^ρ / ρ)
   have hV : ‖V‖ ≤ H * (M * U^2) := by
-    have hsum := norm_truncatedLZeroSum_le_of_re χ
-      (fun ρ (hρ : ρ ∈ Z) => hline ρ (hzero ρ hρ).1) hx0
-    exact (by simpa only [V, truncatedLZeroSum, mul_div_assoc, m] using hsum :
-      ‖V‖ ≤ H * ∑ ρ ∈ Z, m ρ).trans (mul_le_mul_of_nonneg_left hmass (zero_le_one.trans hH))
+    refine (norm_sum_le _ _).trans (le_trans ?_ (mul_le_mul_of_nonneg_left hmass (zero_le_one.trans hH)))
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro z hz
+    rw [norm_mul, norm_div, Complex.norm_natCast, Complex.norm_cpow_eq_rpow_re_of_pos hx0, (hzero z hz).2.1]
+    exact le_of_eq (by dsimp only [m, H]; ring)
   rw [finsum_mem_eq_finite_toFinset_sum _ (show
     {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im| < T ∧ χ.LFunction ρ = 0}.Finite from hfin)] at hr
   change ‖_ - _ + V‖ ≤ R * (x * Real.log ((q : ℝ)*x*x)^2 / x + Real.log ((q : ℝ)*x) + S) at hr
