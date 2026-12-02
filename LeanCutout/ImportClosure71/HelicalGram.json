@@ -1,0 +1,1140 @@
+{
+  "package": "Whole-space helical Gram and energy",
+  "directory": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE",
+  "foundation": "4.34.0-rc1",
+  "roots": {
+    "FEFFERMAN_A_HOPF_GRAM": 1,
+    "FrontierAConcreteFourier": 15,
+    "FrontierAContractiveTransfer": 16,
+    "FrontierACoordinateEquiv": 14,
+    "FrontierAEProjectedGraphEnergy": 81,
+    "FrontierAESymmetry": 68,
+    "FrontierAEnergyTransfer": 16,
+    "FrontierAFourierPostcompL1": 28,
+    "FrontierAFourierPostcompL2": 29,
+    "FrontierAMatrixFourier": 26,
+    "FrontierAMatrixFourierAE": 27,
+    "FrontierARealGradient": 27,
+    "FrontierARealWeakTimeGram": 42,
+    "FrontierAResearchInputs": 3,
+    "FrontierAReuseRoot": 63,
+    "FrontierARieszConcreteL2": 13,
+    "FrontierARieszConcreteSymbol": 11,
+    "FrontierARieszDerivativeAlgebra": 12,
+    "FrontierARieszFrequency": 5,
+    "FrontierARieszL2Lift": 1,
+    "FrontierARieszRowSymbol": 1,
+    "FrontierARieszVectorGram": 25,
+    "FrontierARieszVectorL2": 21,
+    "FrontierARieszVectorPointwise": 11,
+    "FrontierARieszVectorSymbol": 13,
+    "FrontierASchwartzRieszBridge": 13,
+    "FrontierAWeakFourierAE": 5,
+    "FrontierAWeakFourierDistribution": 1,
+    "FrontierAWeakGramInput": 39,
+    "FrontierAWeakMatrixColumns": 38,
+    "FrontierAWeakRieszBridge": 19,
+    "FrontierAWeakTimeGram": 40,
+    "FrontierAWeight": 1,
+    "FrontierAWeightedCancellation": 3,
+    "FrontierAWeightedDistributionBridge": 2,
+    "FrontierAlmostEverywhereDomain": 69,
+    "FrontierCanonicalFinalEnergy": 104,
+    "FrontierCanonicalGradientBudgetRoot": 132,
+    "FrontierCanonicalInterface": 101,
+    "FrontierCanonicalPhysicalSymbols": 89,
+    "FrontierClosedGraphSlicing": 1,
+    "FrontierConcentration": 1,
+    "FrontierDistributionTrace": 73,
+    "FrontierDistributionalFinalEnergy": 106,
+    "FrontierDistributionalLaplacian": 71,
+    "FrontierDivergence": 68,
+    "FrontierDivergenceTraceIdentity": 74,
+    "FrontierDomainDivergence": 104,
+    "FrontierDomainLinear": 68,
+    "FrontierEnergyBudget": 43,
+    "FrontierEnergyDefect": 3,
+    "FrontierFiniteIntervalEnergy": 78,
+    "FrontierForwardSobolev": 96,
+    "FrontierFourierEnergy": 100,
+    "FrontierGradientBudgetGram": 46,
+    "FrontierGradientOnlyFinalEnergy": 93,
+    "FrontierGraphSquareMaximal": 71,
+    "FrontierGraphSquared": 70,
+    "FrontierGraphSymmetric": 70,
+    "FrontierHalflineExhaustion": 90,
+    "FrontierHermitianAlgebra": 70,
+    "FrontierHermitianClosed": 70,
+    "FrontierHermitianDensity": 71,
+    "FrontierIntegration": 47,
+    "FrontierInteriorWeakNSE": 100,
+    "FrontierLiteraturePhysicalImplication": 88,
+    "FrontierMultiplierBridge": 41,
+    "FrontierNonzeroFrequency": 69,
+    "FrontierPhysicalClosure": 47,
+    "FrontierPhysicalComposition": 65,
+    "FrontierPhysicalDivergence": 72,
+    "FrontierPhysicalGramTransport": 45,
+    "FrontierPhysicalIdentification": 64,
+    "FrontierPhysicalReality": 79,
+    "FrontierPhysicalTransferWithEnergy": 47,
+    "FrontierProjectedDissipation": 69,
+    "FrontierProjectedGraphEnergy": 72,
+    "FrontierPublishedFieldSymbols": 91,
+    "FrontierPublishedHelicalFormula": 70,
+    "FrontierRealDissipation": 93,
+    "FrontierRealDistributionTrace": 96,
+    "FrontierRealFourierSeed": 72,
+    "FrontierRealGradientDivergence": 73,
+    "FrontierRealHelicalOperators": 81,
+    "FrontierRealHelicalSplit": 84,
+    "FrontierRealL2Density": 76,
+    "FrontierRealSchwartzFourier": 75,
+    "FrontierRealSpectralEnergy": 99,
+    "FrontierRealVectorFourierSeed": 73,
+    "FrontierRealVelocityEmbedding": 77,
+    "FrontierRealVelocityNorm": 78,
+    "FrontierScalar": 1,
+    "FrontierSeparatedWeakSlicing": 95,
+    "FrontierSlicingEnergyClass": 95,
+    "FrontierSolenoidalEnergy": 77,
+    "FrontierSolenoidalSpectralInterface": 93,
+    "FrontierSolutionDataAdapter": 90,
+    "FrontierSpectralClosure": 67,
+    "FrontierSpectralDomain": 66,
+    "FrontierSpectralOperatorInterface": 92,
+    "FrontierSpectralTimeComposition": 95,
+    "FrontierSpine": 43,
+    "FrontierTimeTraceBridge": 95,
+    "FrontierTrajectoryEnergy": 68,
+    "FrontierVolumeSymmetry": 69,
+    "FrontierWeakGradientClosed": 91,
+    "FrontierWeakGradientSlicing": 94,
+    "FrontierWeakGradientSubspace": 92,
+    "FrontierWeakGradientUnique": 93,
+    "FrontierWeakRealSplit": 103,
+    "FrontierWeakSplitBridge": 71,
+    "HOPF_GRAM_INTEGRAL": 2,
+    "HelicalBessel": 12,
+    "HelicalConcreteGram": 11,
+    "HelicalConcreteSymbol": 8,
+    "HelicalCoordinateBridge": 9,
+    "HelicalEnergyBridge": 12,
+    "HelicalFiberFrequency": 6,
+    "HelicalFourierTransport": 4,
+    "HelicalFrequency": 3,
+    "HelicalGeneral": 1,
+    "HelicalGramBridge": 4,
+    "HelicalL2Lift": 1,
+    "HelicalMultiplierAlgebra": 6,
+    "HelicalNormalize": 2,
+    "HelicalOrthogonal": 3,
+    "HelicalPhysicalBessel": 15,
+    "HelicalPhysicalEnergy": 13,
+    "HelicalR3Plancherel": 9,
+    "HelicalSymbol": 1,
+    "HelicalTransverse": 2,
+    "HopfGramProjected": 3
+  },
+  "nodes": {
+    "FEFFERMAN_A_HOPF_GRAM": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FEFFERMAN_A_HOPF_GRAM.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "FrontierAConcreteFourier": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAConcreteFourier.lean",
+      "imports": [
+        "HelicalBessel",
+        "HelicalCoordinateBridge",
+        "HelicalR3Plancherel"
+      ]
+    },
+    "FrontierAContractiveTransfer": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAContractiveTransfer.lean",
+      "imports": [
+        "FrontierAConcreteFourier"
+      ]
+    },
+    "FrontierACoordinateEquiv": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierACoordinateEquiv.lean",
+      "imports": [
+        "HelicalCoordinateBridge",
+        "HelicalR3Plancherel",
+        "HelicalConcreteGram"
+      ]
+    },
+    "FrontierAEProjectedGraphEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAEProjectedGraphEnergy.lean",
+      "imports": [
+        "FrontierProjectedGraphEnergy",
+        "FrontierFiniteIntervalEnergy"
+      ]
+    },
+    "FrontierAESymmetry": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAESymmetry.lean",
+      "imports": [
+        "FrontierSpectralClosure"
+      ]
+    },
+    "FrontierAEnergyTransfer": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAEnergyTransfer.lean",
+      "imports": [
+        "FrontierAConcreteFourier"
+      ]
+    },
+    "FrontierAFourierPostcompL1": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAFourierPostcompL1.lean",
+      "imports": [
+        "FrontierAMatrixFourierAE",
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier"
+      ]
+    },
+    "FrontierAFourierPostcompL2": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAFourierPostcompL2.lean",
+      "imports": [
+        "FrontierAFourierPostcompL1",
+        "Mathlib.Analysis.Fourier.LpSpace"
+      ]
+    },
+    "FrontierAMatrixFourier": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAMatrixFourier.lean",
+      "imports": [
+        "FrontierARieszVectorGram",
+        "HelicalCoordinateBridge"
+      ]
+    },
+    "FrontierAMatrixFourierAE": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAMatrixFourierAE.lean",
+      "imports": [
+        "FrontierAMatrixFourier"
+      ]
+    },
+    "FrontierARealGradient": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARealGradient.lean",
+      "imports": [
+        "FrontierAMatrixFourier"
+      ]
+    },
+    "FrontierARealWeakTimeGram": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARealWeakTimeGram.lean",
+      "imports": [
+        "FrontierAWeakTimeGram",
+        "FrontierARealGradient"
+      ]
+    },
+    "FrontierAResearchInputs": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAResearchInputs.lean",
+      "imports": [
+        "HOPF_GRAM_INTEGRAL"
+      ]
+    },
+    "FrontierAReuseRoot": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAReuseRoot.lean",
+      "imports": [
+        "FrontierPhysicalGramTransport",
+        "FrontierEnergyBudget",
+        "FrontierMultiplierBridge",
+        "FrontierPhysicalClosure",
+        "FrontierIntegration",
+        "FrontierARealWeakTimeGram",
+        "FrontierAWeakTimeGram",
+        "FrontierAWeakGramInput",
+        "FrontierAWeakMatrixColumns",
+        "FrontierAFourierPostcompL2",
+        "FrontierAFourierPostcompL1",
+        "FrontierAMatrixFourierAE",
+        "FrontierAWeakRieszBridge",
+        "FrontierAWeakFourierAE",
+        "FrontierAWeightedCancellation",
+        "FrontierAWeight",
+        "FrontierAWeightedDistributionBridge",
+        "FrontierAWeakFourierDistribution",
+        "FrontierASchwartzRieszBridge",
+        "FrontierARealGradient",
+        "FrontierAMatrixFourier",
+        "FrontierARieszDerivativeAlgebra",
+        "FrontierARieszVectorGram",
+        "FrontierARieszVectorL2",
+        "FrontierARieszVectorSymbol",
+        "FrontierARieszVectorPointwise",
+        "FrontierARieszConcreteL2",
+        "FrontierARieszConcreteSymbol",
+        "FrontierARieszL2Lift",
+        "FrontierARieszFrequency",
+        "FrontierARieszRowSymbol",
+        "FrontierAContractiveTransfer",
+        "FrontierAEnergyTransfer",
+        "FEFFERMAN_A_HOPF_GRAM",
+        "FrontierAConcreteFourier",
+        "FrontierACoordinateEquiv",
+        "FrontierAResearchInputs",
+        "HOPF_GRAM_INTEGRAL",
+        "HelicalBessel",
+        "HelicalConcreteGram",
+        "HelicalConcreteSymbol",
+        "HelicalCoordinateBridge",
+        "HelicalEnergyBridge",
+        "HelicalFiberFrequency",
+        "HelicalFourierTransport",
+        "HelicalFrequency",
+        "HelicalGeneral",
+        "HelicalGramBridge",
+        "HelicalL2Lift",
+        "HelicalMultiplierAlgebra",
+        "HelicalNormalize",
+        "HelicalOrthogonal",
+        "HelicalPhysicalBessel",
+        "HelicalPhysicalEnergy",
+        "HelicalR3Plancherel",
+        "HelicalSymbol",
+        "HelicalTransverse",
+        "HopfGramProjected"
+      ]
+    },
+    "FrontierARieszConcreteL2": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszConcreteL2.lean",
+      "imports": [
+        "FrontierARieszConcreteSymbol",
+        "FrontierARieszL2Lift"
+      ]
+    },
+    "FrontierARieszConcreteSymbol": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszConcreteSymbol.lean",
+      "imports": [
+        "FrontierARieszFrequency",
+        "HelicalConcreteSymbol"
+      ]
+    },
+    "FrontierARieszDerivativeAlgebra": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszDerivativeAlgebra.lean",
+      "imports": [
+        "FrontierARieszVectorPointwise"
+      ]
+    },
+    "FrontierARieszFrequency": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszFrequency.lean",
+      "imports": [
+        "FrontierARieszRowSymbol",
+        "HelicalFrequency"
+      ]
+    },
+    "FrontierARieszL2Lift": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszL2Lift.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "FrontierARieszRowSymbol": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszRowSymbol.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "FrontierARieszVectorGram": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszVectorGram.lean",
+      "imports": [
+        "FrontierARieszVectorL2",
+        "FrontierAContractiveTransfer"
+      ]
+    },
+    "FrontierARieszVectorL2": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszVectorL2.lean",
+      "imports": [
+        "FrontierARieszVectorSymbol",
+        "FrontierARieszL2Lift",
+        "FrontierACoordinateEquiv"
+      ]
+    },
+    "FrontierARieszVectorPointwise": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszVectorPointwise.lean",
+      "imports": [
+        "FrontierARieszFrequency",
+        "HelicalConcreteSymbol"
+      ]
+    },
+    "FrontierARieszVectorSymbol": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierARieszVectorSymbol.lean",
+      "imports": [
+        "FrontierARieszVectorPointwise",
+        "FrontierARieszConcreteSymbol"
+      ]
+    },
+    "FrontierASchwartzRieszBridge": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierASchwartzRieszBridge.lean",
+      "imports": [
+        "FrontierARieszDerivativeAlgebra",
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier"
+      ]
+    },
+    "FrontierAWeakFourierAE": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAWeakFourierAE.lean",
+      "imports": [
+        "FrontierAWeightedCancellation",
+        "FrontierAWeight"
+      ]
+    },
+    "FrontierAWeakFourierDistribution": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAWeakFourierDistribution.lean",
+      "imports": [
+        "Mathlib.Analysis.Fourier.LpSpace",
+        "Mathlib.Analysis.Distribution.TemperedDistribution"
+      ]
+    },
+    "FrontierAWeakGramInput": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAWeakGramInput.lean",
+      "imports": [
+        "FrontierAWeakMatrixColumns",
+        "FrontierAMatrixFourierAE"
+      ]
+    },
+    "FrontierAWeakMatrixColumns": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAWeakMatrixColumns.lean",
+      "imports": [
+        "FrontierAFourierPostcompL2",
+        "FrontierAWeakRieszBridge"
+      ]
+    },
+    "FrontierAWeakRieszBridge": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAWeakRieszBridge.lean",
+      "imports": [
+        "FrontierAWeakFourierAE",
+        "FrontierASchwartzRieszBridge"
+      ]
+    },
+    "FrontierAWeakTimeGram": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAWeakTimeGram.lean",
+      "imports": [
+        "FrontierAWeakGramInput",
+        "FrontierAMatrixFourier"
+      ]
+    },
+    "FrontierAWeight": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAWeight.lean",
+      "imports": [
+        "Mathlib.Analysis.Distribution.TemperedDistribution"
+      ]
+    },
+    "FrontierAWeightedCancellation": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAWeightedCancellation.lean",
+      "imports": [
+        "FrontierAWeightedDistributionBridge"
+      ]
+    },
+    "FrontierAWeightedDistributionBridge": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAWeightedDistributionBridge.lean",
+      "imports": [
+        "FrontierAWeakFourierDistribution"
+      ]
+    },
+    "FrontierAlmostEverywhereDomain": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierAlmostEverywhereDomain.lean",
+      "imports": [
+        "FrontierTrajectoryEnergy"
+      ]
+    },
+    "FrontierCanonicalFinalEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierCanonicalFinalEnergy.lean",
+      "imports": [
+        "FrontierPhysicalTransferWithEnergy",
+        "FrontierCanonicalInterface"
+      ]
+    },
+    "FrontierCanonicalGradientBudgetRoot": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierCanonicalGradientBudgetRoot.lean",
+      "imports": [
+        "FrontierDomainDivergence",
+        "FrontierGradientBudgetGram",
+        "FrontierCanonicalInterface",
+        "FrontierPhysicalTransferWithEnergy",
+        "FrontierCanonicalFinalEnergy",
+        "FrontierPhysicalReality",
+        "FrontierPublishedFieldSymbols",
+        "FrontierRealHelicalOperators",
+        "FrontierRealDissipation",
+        "FrontierForwardSobolev",
+        "FrontierRealHelicalSplit",
+        "FrontierRealDistributionTrace",
+        "FrontierWeakRealSplit",
+        "FrontierDistributionalFinalEnergy",
+        "FrontierFourierEnergy",
+        "FrontierGraphSquared",
+        "FrontierWeakGradientClosed",
+        "FrontierWeakGradientSubspace",
+        "FrontierWeakGradientUnique",
+        "FrontierClosedGraphSlicing",
+        "FrontierWeakGradientSlicing",
+        "FrontierGraphSymmetric",
+        "FrontierDistributionalLaplacian",
+        "FrontierHalflineExhaustion",
+        "FrontierSeparatedWeakSlicing",
+        "FrontierGraphSquareMaximal",
+        "FrontierSlicingEnergyClass",
+        "FrontierGradientOnlyFinalEnergy"
+      ]
+    },
+    "FrontierCanonicalInterface": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierCanonicalInterface.lean",
+      "imports": [
+        "FrontierInteriorWeakNSE"
+      ]
+    },
+    "FrontierCanonicalPhysicalSymbols": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierCanonicalPhysicalSymbols.lean",
+      "imports": [
+        "FrontierLiteraturePhysicalImplication"
+      ]
+    },
+    "FrontierClosedGraphSlicing": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierClosedGraphSlicing.lean",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Quotient",
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient",
+        "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ]
+    },
+    "FrontierConcentration": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierConcentration.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "FrontierDistributionTrace": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierDistributionTrace.lean",
+      "imports": [
+        "FrontierPhysicalDivergence"
+      ]
+    },
+    "FrontierDistributionalFinalEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierDistributionalFinalEnergy.lean",
+      "imports": [
+        "FrontierCanonicalFinalEnergy",
+        "FrontierRealDistributionTrace"
+      ]
+    },
+    "FrontierDistributionalLaplacian": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierDistributionalLaplacian.lean",
+      "imports": [
+        "FrontierGraphSquared",
+        "FrontierAWeakFourierAE",
+        "FrontierAWeakRieszBridge"
+      ]
+    },
+    "FrontierDivergence": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierDivergence.lean",
+      "imports": [
+        "FrontierSpectralClosure"
+      ]
+    },
+    "FrontierDivergenceTraceIdentity": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierDivergenceTraceIdentity.lean",
+      "imports": [
+        "FrontierDistributionTrace"
+      ]
+    },
+    "FrontierDomainDivergence": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierDomainDivergence.lean",
+      "imports": [
+        "FrontierPublishedHelicalFormula",
+        "FrontierInteriorWeakNSE",
+        "FrontierRealVelocityNorm",
+        "FrontierRealSpectralEnergy",
+        "FrontierSpectralTimeComposition",
+        "FrontierTimeTraceBridge",
+        "FrontierSolenoidalSpectralInterface",
+        "FrontierAEProjectedGraphEnergy",
+        "FrontierSolutionDataAdapter",
+        "FrontierSpectralOperatorInterface",
+        "FrontierCanonicalPhysicalSymbols",
+        "FrontierLiteraturePhysicalImplication",
+        "FrontierRealVelocityEmbedding",
+        "FrontierProjectedGraphEnergy",
+        "FrontierRealL2Density",
+        "FrontierProjectedDissipation",
+        "FrontierRealSchwartzFourier",
+        "FrontierFiniteIntervalEnergy",
+        "FrontierRealVectorFourierSeed",
+        "FrontierSolenoidalEnergy",
+        "FrontierDivergenceTraceIdentity",
+        "FrontierRealFourierSeed",
+        "FrontierHermitianDensity",
+        "FrontierDistributionTrace",
+        "FrontierRealGradientDivergence",
+        "FrontierPhysicalDivergence",
+        "FrontierAlmostEverywhereDomain",
+        "FrontierHermitianClosed",
+        "FrontierTrajectoryEnergy",
+        "FrontierWeakSplitBridge",
+        "FrontierHermitianAlgebra",
+        "FrontierDomainLinear",
+        "FrontierDivergence",
+        "FrontierAESymmetry",
+        "FrontierNonzeroFrequency",
+        "FrontierVolumeSymmetry"
+      ]
+    },
+    "FrontierDomainLinear": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierDomainLinear.lean",
+      "imports": [
+        "FrontierSpectralClosure"
+      ]
+    },
+    "FrontierEnergyBudget": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierEnergyBudget.lean",
+      "imports": [
+        "FrontierARealWeakTimeGram"
+      ]
+    },
+    "FrontierEnergyDefect": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierEnergyDefect.lean",
+      "imports": [
+        "Mathlib",
+        "HOPF_GRAM_INTEGRAL"
+      ]
+    },
+    "FrontierFiniteIntervalEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierFiniteIntervalEnergy.lean",
+      "imports": [
+        "FrontierSolenoidalEnergy"
+      ]
+    },
+    "FrontierForwardSobolev": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierForwardSobolev.lean",
+      "imports": [
+        "FrontierRealDissipation",
+        "FrontierRealHelicalOperators"
+      ]
+    },
+    "FrontierFourierEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierFourierEnergy.lean",
+      "imports": [
+        "FrontierPublishedFieldSymbols",
+        "FrontierRealDissipation",
+        "FrontierPhysicalTransferWithEnergy"
+      ]
+    },
+    "FrontierGradientBudgetGram": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierGradientBudgetGram.lean",
+      "imports": [
+        "FrontierPhysicalGramTransport"
+      ]
+    },
+    "FrontierGradientOnlyFinalEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierGradientOnlyFinalEnergy.lean",
+      "imports": [
+        "FrontierPhysicalTransferWithEnergy",
+        "FrontierHalflineExhaustion"
+      ]
+    },
+    "FrontierGraphSquareMaximal": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierGraphSquareMaximal.lean",
+      "imports": [
+        "FrontierGraphSquared"
+      ]
+    },
+    "FrontierGraphSquared": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierGraphSquared.lean",
+      "imports": [
+        "FrontierProjectedDissipation"
+      ]
+    },
+    "FrontierGraphSymmetric": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierGraphSymmetric.lean",
+      "imports": [
+        "FrontierProjectedDissipation"
+      ]
+    },
+    "FrontierHalflineExhaustion": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierHalflineExhaustion.lean",
+      "imports": [
+        "FrontierCanonicalPhysicalSymbols",
+        "Mathlib.MeasureTheory.Integral.IntegralEqImproper"
+      ]
+    },
+    "FrontierHermitianAlgebra": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierHermitianAlgebra.lean",
+      "imports": [
+        "FrontierVolumeSymmetry"
+      ]
+    },
+    "FrontierHermitianClosed": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierHermitianClosed.lean",
+      "imports": [
+        "FrontierVolumeSymmetry"
+      ]
+    },
+    "FrontierHermitianDensity": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierHermitianDensity.lean",
+      "imports": [
+        "FrontierHermitianClosed"
+      ]
+    },
+    "FrontierIntegration": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierIntegration.lean",
+      "imports": [
+        "FrontierSpine",
+        "FrontierScalar",
+        "FrontierConcentration",
+        "FrontierEnergyDefect"
+      ]
+    },
+    "FrontierInteriorWeakNSE": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierInteriorWeakNSE.lean",
+      "imports": [
+        "FrontierRealSpectralEnergy"
+      ]
+    },
+    "FrontierLiteraturePhysicalImplication": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierLiteraturePhysicalImplication.lean",
+      "imports": [
+        "FrontierPhysicalComposition",
+        "FrontierFiniteIntervalEnergy",
+        "FrontierRealVelocityEmbedding"
+      ]
+    },
+    "FrontierMultiplierBridge": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierMultiplierBridge.lean",
+      "imports": [
+        "FrontierAWeakGramInput",
+        "FrontierARealGradient"
+      ]
+    },
+    "FrontierNonzeroFrequency": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierNonzeroFrequency.lean",
+      "imports": [
+        "FrontierDivergence"
+      ]
+    },
+    "FrontierPhysicalClosure": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPhysicalClosure.lean",
+      "imports": [
+        "FrontierPhysicalGramTransport",
+        "FrontierEnergyBudget"
+      ]
+    },
+    "FrontierPhysicalComposition": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPhysicalComposition.lean",
+      "imports": [
+        "FrontierPhysicalIdentification"
+      ]
+    },
+    "FrontierPhysicalDivergence": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPhysicalDivergence.lean",
+      "imports": [
+        "FrontierWeakSplitBridge",
+        "FrontierAWeakMatrixColumns"
+      ]
+    },
+    "FrontierPhysicalGramTransport": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPhysicalGramTransport.lean",
+      "imports": [
+        "FrontierARealWeakTimeGram",
+        "FrontierACoordinateEquiv",
+        "HelicalPhysicalEnergy"
+      ]
+    },
+    "FrontierPhysicalIdentification": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPhysicalIdentification.lean",
+      "imports": [
+        "FrontierAReuseRoot"
+      ]
+    },
+    "FrontierPhysicalReality": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPhysicalReality.lean",
+      "imports": [
+        "FrontierRealVelocityEmbedding",
+        "FrontierHermitianAlgebra"
+      ]
+    },
+    "FrontierPhysicalTransferWithEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPhysicalTransferWithEnergy.lean",
+      "imports": [
+        "FrontierGradientBudgetGram"
+      ]
+    },
+    "FrontierProjectedDissipation": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierProjectedDissipation.lean",
+      "imports": [
+        "FrontierDomainLinear"
+      ]
+    },
+    "FrontierProjectedGraphEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierProjectedGraphEnergy.lean",
+      "imports": [
+        "FrontierProjectedDissipation",
+        "FrontierAlmostEverywhereDomain"
+      ]
+    },
+    "FrontierPublishedFieldSymbols": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPublishedFieldSymbols.lean",
+      "imports": [
+        "FrontierCanonicalPhysicalSymbols",
+        "FrontierPublishedHelicalFormula"
+      ]
+    },
+    "FrontierPublishedHelicalFormula": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierPublishedHelicalFormula.lean",
+      "imports": [
+        "FrontierNonzeroFrequency"
+      ]
+    },
+    "FrontierRealDissipation": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealDissipation.lean",
+      "imports": [
+        "FrontierPhysicalReality",
+        "FrontierProjectedDissipation",
+        "FrontierAEProjectedGraphEnergy"
+      ]
+    },
+    "FrontierRealDistributionTrace": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealDistributionTrace.lean",
+      "imports": [
+        "FrontierTimeTraceBridge",
+        "FrontierDistributionTrace"
+      ]
+    },
+    "FrontierRealFourierSeed": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealFourierSeed.lean",
+      "imports": [
+        "FrontierHermitianDensity",
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier"
+      ]
+    },
+    "FrontierRealGradientDivergence": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealGradientDivergence.lean",
+      "imports": [
+        "FrontierPhysicalDivergence",
+        "FrontierPhysicalIdentification"
+      ]
+    },
+    "FrontierRealHelicalOperators": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealHelicalOperators.lean",
+      "imports": [
+        "FrontierPhysicalReality",
+        "FrontierSpectralDomain",
+        "FrontierRealVelocityNorm"
+      ]
+    },
+    "FrontierRealHelicalSplit": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealHelicalSplit.lean",
+      "imports": [
+        "FrontierRealHelicalOperators",
+        "FrontierNonzeroFrequency",
+        "FrontierDivergence"
+      ]
+    },
+    "FrontierRealL2Density": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealL2Density.lean",
+      "imports": [
+        "FrontierRealSchwartzFourier",
+        "FrontierAFourierPostcompL2"
+      ]
+    },
+    "FrontierRealSchwartzFourier": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealSchwartzFourier.lean",
+      "imports": [
+        "FrontierRealVectorFourierSeed",
+        "FrontierDomainLinear",
+        "FrontierHermitianDensity"
+      ]
+    },
+    "FrontierRealSpectralEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealSpectralEnergy.lean",
+      "imports": [
+        "FrontierSpectralTimeComposition",
+        "FrontierTimeTraceBridge",
+        "FrontierRealVelocityNorm"
+      ]
+    },
+    "FrontierRealVectorFourierSeed": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealVectorFourierSeed.lean",
+      "imports": [
+        "FrontierRealFourierSeed"
+      ]
+    },
+    "FrontierRealVelocityEmbedding": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealVelocityEmbedding.lean",
+      "imports": [
+        "FrontierRealL2Density"
+      ]
+    },
+    "FrontierRealVelocityNorm": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierRealVelocityNorm.lean",
+      "imports": [
+        "FrontierRealVelocityEmbedding"
+      ]
+    },
+    "FrontierScalar": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierScalar.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "FrontierSeparatedWeakSlicing": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSeparatedWeakSlicing.lean",
+      "imports": [
+        "FrontierWeakGradientSlicing"
+      ]
+    },
+    "FrontierSlicingEnergyClass": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSlicingEnergyClass.lean",
+      "imports": [
+        "FrontierWeakGradientSlicing",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable"
+      ]
+    },
+    "FrontierSolenoidalEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSolenoidalEnergy.lean",
+      "imports": [
+        "FrontierAlmostEverywhereDomain",
+        "FrontierDivergenceTraceIdentity"
+      ]
+    },
+    "FrontierSolenoidalSpectralInterface": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSolenoidalSpectralInterface.lean",
+      "imports": [
+        "FrontierSpectralOperatorInterface"
+      ]
+    },
+    "FrontierSolutionDataAdapter": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSolutionDataAdapter.lean",
+      "imports": [
+        "FrontierCanonicalPhysicalSymbols"
+      ]
+    },
+    "FrontierSpectralClosure": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSpectralClosure.lean",
+      "imports": [
+        "FrontierSpectralDomain"
+      ]
+    },
+    "FrontierSpectralDomain": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSpectralDomain.lean",
+      "imports": [
+        "FrontierPhysicalComposition"
+      ]
+    },
+    "FrontierSpectralOperatorInterface": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSpectralOperatorInterface.lean",
+      "imports": [
+        "FrontierProjectedGraphEnergy",
+        "FrontierCanonicalPhysicalSymbols"
+      ]
+    },
+    "FrontierSpectralTimeComposition": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSpectralTimeComposition.lean",
+      "imports": [
+        "FrontierSolenoidalSpectralInterface",
+        "FrontierAEProjectedGraphEnergy"
+      ]
+    },
+    "FrontierSpine": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierSpine.lean",
+      "imports": [
+        "FrontierARealWeakTimeGram"
+      ]
+    },
+    "FrontierTimeTraceBridge": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierTimeTraceBridge.lean",
+      "imports": [
+        "FrontierSolenoidalSpectralInterface",
+        "FrontierRealGradientDivergence"
+      ]
+    },
+    "FrontierTrajectoryEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierTrajectoryEnergy.lean",
+      "imports": [
+        "FrontierSpectralClosure"
+      ]
+    },
+    "FrontierVolumeSymmetry": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierVolumeSymmetry.lean",
+      "imports": [
+        "FrontierAESymmetry",
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "Mathlib.MeasureTheory.Group.Measure"
+      ]
+    },
+    "FrontierWeakGradientClosed": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierWeakGradientClosed.lean",
+      "imports": [
+        "FrontierAEProjectedGraphEnergy",
+        "FrontierRealVelocityEmbedding"
+      ]
+    },
+    "FrontierWeakGradientSlicing": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierWeakGradientSlicing.lean",
+      "imports": [
+        "FrontierClosedGraphSlicing",
+        "FrontierWeakGradientSubspace"
+      ]
+    },
+    "FrontierWeakGradientSubspace": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierWeakGradientSubspace.lean",
+      "imports": [
+        "FrontierWeakGradientClosed"
+      ]
+    },
+    "FrontierWeakGradientUnique": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierWeakGradientUnique.lean",
+      "imports": [
+        "FrontierWeakGradientSubspace"
+      ]
+    },
+    "FrontierWeakRealSplit": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierWeakRealSplit.lean",
+      "imports": [
+        "FrontierRealHelicalSplit",
+        "FrontierRealDistributionTrace",
+        "FrontierAEProjectedGraphEnergy"
+      ]
+    },
+    "FrontierWeakSplitBridge": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/FrontierWeakSplitBridge.lean",
+      "imports": [
+        "FrontierNonzeroFrequency",
+        "FrontierDomainLinear"
+      ]
+    },
+    "HOPF_GRAM_INTEGRAL": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HOPF_GRAM_INTEGRAL.lean",
+      "imports": [
+        "FEFFERMAN_A_HOPF_GRAM"
+      ]
+    },
+    "HelicalBessel": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalBessel.lean",
+      "imports": [
+        "HelicalConcreteGram"
+      ]
+    },
+    "HelicalConcreteGram": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalConcreteGram.lean",
+      "imports": [
+        "HelicalConcreteSymbol",
+        "HOPF_GRAM_INTEGRAL"
+      ]
+    },
+    "HelicalConcreteSymbol": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalConcreteSymbol.lean",
+      "imports": [
+        "HelicalFiberFrequency",
+        "HelicalL2Lift"
+      ]
+    },
+    "HelicalCoordinateBridge": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalCoordinateBridge.lean",
+      "imports": [
+        "HelicalConcreteSymbol",
+        "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace"
+      ]
+    },
+    "HelicalEnergyBridge": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalEnergyBridge.lean",
+      "imports": [
+        "HelicalConcreteGram"
+      ]
+    },
+    "HelicalFiberFrequency": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalFiberFrequency.lean",
+      "imports": [
+        "HelicalFrequency",
+        "HelicalOrthogonal"
+      ]
+    },
+    "HelicalFourierTransport": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalFourierTransport.lean",
+      "imports": [
+        "HopfGramProjected"
+      ]
+    },
+    "HelicalFrequency": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalFrequency.lean",
+      "imports": [
+        "HelicalNormalize"
+      ]
+    },
+    "HelicalGeneral": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalGeneral.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "HelicalGramBridge": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalGramBridge.lean",
+      "imports": [
+        "HopfGramProjected"
+      ]
+    },
+    "HelicalL2Lift": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalL2Lift.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "HelicalMultiplierAlgebra": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalMultiplierAlgebra.lean",
+      "imports": [
+        "HelicalL2Lift",
+        "HelicalGramBridge"
+      ]
+    },
+    "HelicalNormalize": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalNormalize.lean",
+      "imports": [
+        "HelicalGeneral"
+      ]
+    },
+    "HelicalOrthogonal": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalOrthogonal.lean",
+      "imports": [
+        "HelicalTransverse"
+      ]
+    },
+    "HelicalPhysicalBessel": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalPhysicalBessel.lean",
+      "imports": [
+        "HelicalPhysicalEnergy",
+        "HelicalBessel"
+      ]
+    },
+    "HelicalPhysicalEnergy": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalPhysicalEnergy.lean",
+      "imports": [
+        "HelicalEnergyBridge"
+      ]
+    },
+    "HelicalR3Plancherel": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalR3Plancherel.lean",
+      "imports": [
+        "HelicalConcreteSymbol",
+        "Mathlib.Analysis.Fourier.LpSpace"
+      ]
+    },
+    "HelicalSymbol": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalSymbol.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "HelicalTransverse": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HelicalTransverse.lean",
+      "imports": [
+        "HelicalGeneral"
+      ]
+    },
+    "HopfGramProjected": {
+      "path": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE/HopfGramProjected.lean",
+      "imports": [
+        "HOPF_GRAM_INTEGRAL"
+      ]
+    }
+  },
+  "foundation_basis": {
+    "kind": "matching_compiler_release",
+    "source": "The launcher targets Lean v4.34.0-rc1 and selects Mathlib from a runtime cache. The official Mathlib release with the matching lean-toolchain supplies all 13 named imports. The 308 internal edges agree with the archived graph.tsv.",
+    "historical_cache_revision": null
+  }
+}

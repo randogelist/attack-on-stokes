@@ -1,0 +1,154 @@
+{
+  "package": "Critical BMO hull",
+  "directory": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE",
+  "foundation": "4.33.0",
+  "roots": {
+    "FRONTIER_HULL_CRITICAL_BMO_SCOPE": 20,
+    "FRONTIER_HULL_NSE_B_CERTIFICATE": 8,
+    "FRONTIER_HULL_NSE_B_COMPACT_INTEGRABILITY_REALIZATION": 15,
+    "FRONTIER_HULL_NSE_B_DECAY_REALIZATION": 9,
+    "FRONTIER_HULL_NSE_B_ENERGY_DECAY_REALIZATION": 14,
+    "FRONTIER_HULL_NSE_B_ENERGY_POINCARE_REALIZATION": 19,
+    "FRONTIER_HULL_NSE_B_EVENTUAL_CELL_BOUND_REALIZATION": 16,
+    "FRONTIER_HULL_NSE_B_EXTENSION": 7,
+    "FRONTIER_HULL_NSE_B_L2_MAJORANT_REALIZATION": 11,
+    "FRONTIER_HULL_NSE_B_L3_LIMIT_REALIZATION": 10,
+    "FRONTIER_HULL_NSE_B_LINF_L2_REALIZATION": 12,
+    "FRONTIER_HULL_NSE_B_SMOOTH_REALIZATION": 13,
+    "FRONTIER_HULL_NSE_B_WEIGHTED_ENERGY_DERIVATIVE_REALIZATION": 18,
+    "FRONTIER_HULL_NSE_B_WEIGHTED_ENERGY_MONOTONE_REALIZATION": 17
+  },
+  "nodes": {
+    "ConcreteABCDUnifiedClosure": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/ConcreteABCDUnifiedClosure.lean",
+      "imports": [
+        "Mathlib",
+        "Fefferman.Analysis",
+        "Fefferman.Statements"
+      ]
+    },
+    "FEF_B_POSITIVE_TIME": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/FEF_B_POSITIVE_TIME.lean",
+      "imports": [
+        "ShiftAnalytic",
+        "ShiftCore"
+      ]
+    },
+    "FRONTIER_HULL_CRITICAL_BMO_SCOPE": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_CRITICAL_BMO_SCOPE.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_ENERGY_POINCARE_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_CERTIFICATE": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_CERTIFICATE.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_EXTENSION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_COMPACT_INTEGRABILITY_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_COMPACT_INTEGRABILITY_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_ENERGY_DECAY_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_DECAY_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_DECAY_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_CERTIFICATE"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_ENERGY_DECAY_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_ENERGY_DECAY_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_SMOOTH_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_ENERGY_POINCARE_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_ENERGY_POINCARE_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_WEIGHTED_ENERGY_DERIVATIVE_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_EVENTUAL_CELL_BOUND_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_EVENTUAL_CELL_BOUND_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_COMPACT_INTEGRABILITY_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_EXTENSION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_EXTENSION.lean",
+      "imports": [
+        "FEF_B_POSITIVE_TIME"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_L2_MAJORANT_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_L2_MAJORANT_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_L3_LIMIT_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_L3_LIMIT_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_L3_LIMIT_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_DECAY_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_LINF_L2_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_LINF_L2_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_L2_MAJORANT_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_SMOOTH_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_SMOOTH_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_LINF_L2_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_WEIGHTED_ENERGY_DERIVATIVE_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_WEIGHTED_ENERGY_DERIVATIVE_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_WEIGHTED_ENERGY_MONOTONE_REALIZATION"
+      ]
+    },
+    "FRONTIER_HULL_NSE_B_WEIGHTED_ENERGY_MONOTONE_REALIZATION": {
+      "path": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE/FRONTIER_HULL_NSE_B_WEIGHTED_ENERGY_MONOTONE_REALIZATION.lean",
+      "imports": [
+        "FRONTIER_HULL_NSE_B_EVENTUAL_CELL_BOUND_REALIZATION"
+      ]
+    },
+    "Fefferman.Analysis": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/Fefferman/Analysis.lean",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Fefferman.Statements": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/Fefferman/Statements.lean",
+      "imports": [
+        "Fefferman.Analysis"
+      ]
+    },
+    "ShiftAnalytic": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/support/ShiftAnalytic.lean",
+      "imports": [
+        "ConcreteABCDUnifiedClosure"
+      ]
+    },
+    "ShiftCore": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/support/ShiftCore.lean",
+      "imports": [
+        "ConcreteABCDUnifiedClosure"
+      ]
+    }
+  },
+  "foundation_basis": {
+    "kind": "compatible_pinned_source_reconstruction",
+    "source": "BMO runner delegates to previous FEF_B_POSITIVE_TIME_433 run; every one of its six reachable source members matched pinned GitHub bytes.",
+    "mathlib_manifest_repository": "randogelist/Methlib",
+    "mathlib_manifest_revision": "4813604a46179c745b82f51bee51a186e9f4cc2d",
+    "mathlib_manifest_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B/lake-manifest.json",
+    "historical_cache_revision": null
+  }
+}

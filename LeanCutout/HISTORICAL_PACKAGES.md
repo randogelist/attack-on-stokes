@@ -17,6 +17,6 @@ Batch 70 adds 314 Lean files in 10 versioned package directories. Each folder pr
 
 The Frontier A launcher reads the original `payload.zip`. Its 137 files also appear individually in that same folder with identical bytes.
 
-The whole-space helical Gram and energy package targets Lean 4.34.0-rc1. The other nine packages target Lean 4.33.0. Transitive import closure and fresh Netcup verification remain unassessed for this batch.
+The whole-space helical Gram and energy package targets Lean 4.34.0-rc1. The other nine packages target Lean 4.33.0. Batch 71 verified transitive project imports for all 314 archived Lean files at their recorded or selected source foundations. [Ten import graphs and their exact foundation pins](BATCH_71_IMPORT_CLOSURE.json). Fresh Netcup verification remains separate.
 
 [Package provenance and member paths](HISTORICAL_PACKAGES.json) · [Current extraction totals](CURRENT_EXTRACTION.md)

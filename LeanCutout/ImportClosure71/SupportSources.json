@@ -1,0 +1,305 @@
+{
+  "repository": "randogelist/Methlib",
+  "revision": "4813604a46179c745b82f51bee51a186e9f4cc2d",
+  "source_readback": "Twenty Methlib sources matched the required base archives byte for byte. The FIX16 source matched its original archive member.",
+  "mathlib_pin_basis": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B/lake-manifest.json specifies this mathlib revision and lean-toolchain specifies v4.33.0. All 15 distinct Mathlib imports in these three graphs were confirmed by exact-path source lookup in the pinned Mathlib tree.",
+  "methlib_sources": {
+    "FEF_B_POSITIVE_TIME": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/FEF_B_POSITIVE_TIME.lean",
+      "sources": [
+        {
+          "archive": "FEF_B_POSITIVE_TIME_433.zip",
+          "archive_library_file_id": "libfile_28c71b25e50c819188f7b8913b60b832",
+          "archive_member": "FEF_B_POSITIVE_TIME_433/FEF_B_POSITIVE_TIME.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/FEF_B_POSITIVE_TIME.lean",
+          "source_blob": "ff36a624dc1998e2766af02e8e1dfa46c912aaaf"
+        }
+      ]
+    },
+    "ConcreteABCDUnifiedClosure": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/ConcreteABCDUnifiedClosure.lean",
+      "sources": [
+        {
+          "archive": "FEF_B_POSITIVE_TIME_433.zip",
+          "archive_library_file_id": "libfile_28c71b25e50c819188f7b8913b60b832",
+          "archive_member": "FEF_B_POSITIVE_TIME_433/base/ConcreteABCDUnifiedClosure.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/ConcreteABCDUnifiedClosure.lean",
+          "source_blob": "8453dd11ccae8abdd8b385725d1b18bc361ca5d3"
+        },
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/base/ConcreteABCDUnifiedClosure.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/base/ConcreteABCDUnifiedClosure.lean",
+          "source_blob": "8453dd11ccae8abdd8b385725d1b18bc361ca5d3"
+        }
+      ]
+    },
+    "Fefferman.Analysis": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/Fefferman/Analysis.lean",
+      "sources": [
+        {
+          "archive": "FEF_B_POSITIVE_TIME_433.zip",
+          "archive_library_file_id": "libfile_28c71b25e50c819188f7b8913b60b832",
+          "archive_member": "FEF_B_POSITIVE_TIME_433/base/Fefferman/Analysis.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/Fefferman/Analysis.lean",
+          "source_blob": "0aa0e7cd1f4e9c2d663009f213f9f87fd051f937"
+        },
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/base/Fefferman/Analysis.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/base/Fefferman/Analysis.lean",
+          "source_blob": "0aa0e7cd1f4e9c2d663009f213f9f87fd051f937"
+        }
+      ]
+    },
+    "Fefferman.Statements": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/Fefferman/Statements.lean",
+      "sources": [
+        {
+          "archive": "FEF_B_POSITIVE_TIME_433.zip",
+          "archive_library_file_id": "libfile_28c71b25e50c819188f7b8913b60b832",
+          "archive_member": "FEF_B_POSITIVE_TIME_433/base/Fefferman/Statements.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/Fefferman/Statements.lean",
+          "source_blob": "6a3dcc7ec72553c8273b5ebd5f24a2cc840985d5"
+        },
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/base/Fefferman/Statements.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/base/Fefferman/Statements.lean",
+          "source_blob": "6a3dcc7ec72553c8273b5ebd5f24a2cc840985d5"
+        }
+      ]
+    },
+    "ShiftAnalytic": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/support/ShiftAnalytic.lean",
+      "sources": [
+        {
+          "archive": "FEF_B_POSITIVE_TIME_433.zip",
+          "archive_library_file_id": "libfile_28c71b25e50c819188f7b8913b60b832",
+          "archive_member": "FEF_B_POSITIVE_TIME_433/support/ShiftAnalytic.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/support/ShiftAnalytic.lean",
+          "source_blob": "3056aa378762f52e8f38635ee659f1d6edc39199"
+        }
+      ]
+    },
+    "ShiftCore": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/support/ShiftCore.lean",
+      "sources": [
+        {
+          "archive": "FEF_B_POSITIVE_TIME_433.zip",
+          "archive_library_file_id": "libfile_28c71b25e50c819188f7b8913b60b832",
+          "archive_member": "FEF_B_POSITIVE_TIME_433/support/ShiftCore.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/support/ShiftCore.lean",
+          "source_blob": "5f9488bd9e47fb63a7a076449cfd5acc307bdd65"
+        }
+      ]
+    },
+    "COND_FEFF_B_OBSTRUCT": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/COND_FEFF_B_OBSTRUCT.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/COND_FEFF_B_OBSTRUCT.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/COND_FEFF_B_OBSTRUCT.lean",
+          "source_blob": "d9acb1bc520a3e829aadcb2ca613c64ea3a946b2"
+        }
+      ]
+    },
+    "PeriodicCellTime": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicCellTime.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicCellTime.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicCellTime.lean",
+          "source_blob": "7fe660c581fa9bfa2fb5d143d22d37a752c9b625"
+        }
+      ]
+    },
+    "PeriodicShearAnalytic": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearAnalytic.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearAnalytic.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearAnalytic.lean",
+          "source_blob": "ac002073f1cdab8fea3a2e6967cca90cf74d87c2"
+        }
+      ]
+    },
+    "PeriodicShearComparison": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearComparison.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearComparison.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearComparison.lean",
+          "source_blob": "7f308d3b58bbad731a49b4da1e4e823c204054a0"
+        }
+      ]
+    },
+    "PeriodicShearEnergyTime": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearEnergyTime.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearEnergyTime.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearEnergyTime.lean",
+          "source_blob": "743b1a8c72e1e20dab80e3d1c4d0f52f077c269b"
+        }
+      ]
+    },
+    "PeriodicShearFlux": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearFlux.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearFlux.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearFlux.lean",
+          "source_blob": "ef21299a77089558309d5c0c0376dfe134ca5407"
+        }
+      ]
+    },
+    "PeriodicShearFluxRegularity": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearFluxRegularity.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearFluxRegularity.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearFluxRegularity.lean",
+          "source_blob": "babc9cb2dec3dc891ddf81795ca0038769ee4079"
+        }
+      ]
+    },
+    "PeriodicShearGrowth": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearGrowth.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearGrowth.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearGrowth.lean",
+          "source_blob": "855ddcef11f0de3842a4c51186a94b773c254d5f"
+        }
+      ]
+    },
+    "PeriodicShearHeat": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearHeat.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearHeat.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearHeat.lean",
+          "source_blob": "b98f442119951aea96ee697e25f12c39d862c6c9"
+        }
+      ]
+    },
+    "PeriodicShearLocalBalance": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearLocalBalance.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearLocalBalance.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearLocalBalance.lean",
+          "source_blob": "b9ccd18395517b96cedbbe75c580c3191e33914e"
+        }
+      ]
+    },
+    "PeriodicShearMomentum": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearMomentum.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearMomentum.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearMomentum.lean",
+          "source_blob": "ddbfbfc300cec6a05d1a63ad67612f75268a85da"
+        }
+      ]
+    },
+    "PeriodicShearProfile": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearProfile.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearProfile.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearProfile.lean",
+          "source_blob": "d7e244cf68bdc3f853c6bcb66d899947ee711e10"
+        }
+      ]
+    },
+    "PeriodicShearTrace": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearTrace.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearTrace.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearTrace.lean",
+          "source_blob": "68b08e2a025dd4f590f08946c6335ac2d9ad367a"
+        }
+      ]
+    },
+    "PeriodicShearUniqueness": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearUniqueness.lean",
+      "sources": [
+        {
+          "archive": "COND_FEFF_B_OBSTRUCT_433_FIX5.zip",
+          "archive_library_file_id": "libfile_ad44cb82f1388191a8e338ef3f16530e",
+          "archive_member": "COND_FEFF_B_OBSTRUCT_433_FIX5/PeriodicShearUniqueness.lean",
+          "source_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B_D_ostruct/PeriodicShearUniqueness.lean",
+          "source_blob": "3db5f1db435ccbfe430a852bcf0c269801cc3822"
+        }
+      ]
+    }
+  },
+  "noh_launcher_dependency": {
+    "consumer_package": "NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE",
+    "consumer_module": "NSE_NOH_N02",
+    "variant": "historical_FIX16_launcher",
+    "bindings": {
+      "NSE_NOH": "LeanCutout/Library/NSE_NOH_CACHED_FIX16/NSE_NOH.lean"
+    },
+    "archive": "NSE_NOH_CACHED_FIX16.zip",
+    "archive_library_id": "libfile_a24df5635cb88191b05e765c5fc8ec26",
+    "archive_member": "NSE_NOH_CACHED_FIX16/NSE_NOH.lean",
+    "imports": {
+      "NSE_NOH": [
+        "Mathlib"
+      ]
+    },
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "reason": "The historical :BuildModule rule selects NSE_NOH from the FIX16 directory. The bundled NSE_NOH.lean remains a separate root for source inspection. The other ten FIX16 files are only enumerated by the historical audit.",
+    "ordinary_bundled_source": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH.lean",
+    "plain_text_comparison": {
+      "historical_FIX16_bytes": 12300,
+      "bundled_bytes": 12304,
+      "historical_FIX16_lines": 295,
+      "bundled_lines": 295,
+      "differing_lines": [
+        135,
+        140,
+        150,
+        166,
+        177,
+        233,
+        265,
+        281
+      ],
+      "description": "Six lines use NNReal in FIX16 and ℝ≥0 in the bundle. Two binder names in FIX16 are _w and _hν versus w and hν in the bundle."
+    }
+  }
+}

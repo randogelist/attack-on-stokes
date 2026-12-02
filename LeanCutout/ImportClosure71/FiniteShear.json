@@ -1,0 +1,61 @@
+{
+  "package": "Finite cosine shear source",
+  "directory": "LeanCutout/Library/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY_433_v0_1_4_CMD_ONLY_FIX4_construction",
+  "foundation": "4.33.0",
+  "roots": {
+    "Audit": 5,
+    "FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY": 4,
+    "Signature": 5
+  },
+  "nodes": {
+    "Audit": {
+      "path": "LeanCutout/Library/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY_433_v0_1_4_CMD_ONLY_FIX4_construction/Audit.lean",
+      "imports": [
+        "FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY"
+      ]
+    },
+    "ConcreteABCDUnifiedClosure": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/ConcreteABCDUnifiedClosure.lean",
+      "imports": [
+        "Mathlib",
+        "Fefferman.Analysis",
+        "Fefferman.Statements"
+      ]
+    },
+    "FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY": {
+      "path": "LeanCutout/Library/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY_433_v0_1_4_CMD_ONLY_FIX4_construction/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY.lean",
+      "imports": [
+        "ConcreteABCDUnifiedClosure",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv"
+      ]
+    },
+    "Fefferman.Analysis": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/Fefferman/Analysis.lean",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Fefferman.Statements": {
+      "path": "LeanCutout/Methlib/4813604a46179c745b82f51bee51a186e9f4cc2d/NSE_ABCD_UNCONDITIONAL_IMPLICATION/FEFFERMAN_ADJUSTED/FEFFERMAN_B_ADJUSTED/base/Fefferman/Statements.lean",
+      "imports": [
+        "Fefferman.Analysis"
+      ]
+    },
+    "Signature": {
+      "path": "LeanCutout/Library/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY_433_v0_1_4_CMD_ONLY_FIX4_construction/Signature.lean",
+      "imports": [
+        "FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY"
+      ]
+    }
+  },
+  "foundation_basis": {
+    "kind": "compatible_pinned_source_reconstruction",
+    "source": "The shear runner initially searches COND_FEFF_B_OBSTRUCT_433_FIX5 on its default path for ConcreteABCDUnifiedClosure. We bound all 3 project sources by exact archive-to-GitHub byte comparison. The script permits a caller-selected alternate cache; the historical binary path is unverified.",
+    "mathlib_manifest_repository": "randogelist/Methlib",
+    "mathlib_manifest_revision": "4813604a46179c745b82f51bee51a186e9f4cc2d",
+    "mathlib_manifest_path": "NSE_ABCD_UNCONDITIONAL_IMPLICATION/v0_25_0/Fefferman_B/lake-manifest.json",
+    "historical_cache_revision": null
+  }
+}

@@ -1,0 +1,955 @@
+{
+  "schema": "HISTORICAL_PACKAGE_IMPORT_CLOSURE_V1",
+  "batch": 71,
+  "input_commit": "a26e739862b7114db6dd6f7ccc40612a8992a212",
+  "classification": "STATIC_PROJECT_IMPORT_CLOSURE_RELATIVE_TO_PINNED_FOUNDATIONS",
+  "scope": "Each archived Lean file is a root, including the Lake configuration. Each graph resolves explicit imports within its own source layout. Init is available implicitly except for prelude modules. Mathlib and the Lean distribution are pinned external source boundaries. Per-root counts include the root itself; physical paths shared by packages count once in the overall total.",
+  "summary": {
+    "packages_closed": 10,
+    "selected_files": 314,
+    "selected_files_closed": 314,
+    "selected_files_pending": 0,
+    "unresolved_imports": 0,
+    "cycles": 0,
+    "distinct_project_paths_including_launcher_variant": 635,
+    "existing_selected_paths": 314,
+    "existing_support_paths_reused": 300,
+    "new_support_paths": 21,
+    "new_lean_verifications": 0
+  },
+  "new_source_provenance": "LeanCutout/ImportClosure71/SupportSources.json",
+  "foundations": {
+    "4.33.0": {
+      "lean": {
+        "repository": "leanprover/lean4",
+        "revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+        "release_tag": "v4.33.0",
+        "recursive_tree_truncated": false,
+        "allowed_library_roots": [
+          "src/Init",
+          "src/Std",
+          "src/Lean",
+          "src/lake/Lake"
+        ]
+      },
+      "mathlib": {
+        "repository": "leanprover-community/mathlib4",
+        "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "release_tag": "v4.33.0",
+        "checked_lean_toolchain": "leanprover/lean4:v4.33.0",
+        "recursive_tree_truncated": false
+      },
+      "manifest_dependencies": [
+        {
+          "name": "plausible",
+          "repository": "https://github.com/leanprover-community/plausible",
+          "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+        },
+        {
+          "name": "LeanSearchClient",
+          "repository": "https://github.com/leanprover-community/LeanSearchClient",
+          "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404"
+        },
+        {
+          "name": "importGraph",
+          "repository": "https://github.com/leanprover-community/import-graph",
+          "revision": "16f02aa7642864af59f1ff0e384a015994db9118"
+        },
+        {
+          "name": "proofwidgets",
+          "repository": "https://github.com/leanprover-community/ProofWidgets4",
+          "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+        },
+        {
+          "name": "aesop",
+          "repository": "https://github.com/leanprover-community/aesop",
+          "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+        },
+        {
+          "name": "Qq",
+          "repository": "https://github.com/leanprover-community/quote4",
+          "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81"
+        },
+        {
+          "name": "batteries",
+          "repository": "https://github.com/leanprover-community/batteries",
+          "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+        },
+        {
+          "name": "Cli",
+          "repository": "https://github.com/leanprover/lean4-cli",
+          "revision": "6130a47896ce867c6a4a55373441e59e565bad0f"
+        }
+      ],
+      "modules": {
+        "Init": {
+          "repository": "leanprover/lean4",
+          "revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+          "path": "src/Init.lean"
+        },
+        "Lake": {
+          "repository": "leanprover/lean4",
+          "revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+          "path": "src/lake/Lake.lean"
+        },
+        "Lean": {
+          "repository": "leanprover/lean4",
+          "revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+          "path": "src/Lean.lean"
+        },
+        "Lean.Elab.Command": {
+          "repository": "leanprover/lean4",
+          "revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+          "path": "src/Lean/Elab/Command.lean"
+        },
+        "Lean.Util.CollectAxioms": {
+          "repository": "leanprover/lean4",
+          "revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+          "path": "src/Lean/Util/CollectAxioms.lean"
+        },
+        "Mathlib": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib.lean"
+        },
+        "Mathlib.Algebra.BigOperators.Fin": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Algebra/BigOperators/Fin.lean"
+        },
+        "Mathlib.Algebra.BigOperators.Ring.Finset": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Algebra/BigOperators/Ring/Finset.lean"
+        },
+        "Mathlib.Algebra.Module.ZLattice.Summable": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Algebra/Module/ZLattice/Summable.lean"
+        },
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Algebra/Order/Archimedean/Real/Basic.lean"
+        },
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean"
+        },
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Algebra/Order/BigOperators/GroupWithZero/Finset.lean"
+        },
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean"
+        },
+        "Mathlib.Algebra.Order.Field.Pointwise": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Algebra/Order/Field/Pointwise.lean"
+        },
+        "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/BumpFunction/InnerProduct.lean"
+        },
+        "Mathlib.Analysis.Calculus.ContDiff.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/ContDiff/Basic.lean"
+        },
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/ContDiff/Bounds.lean"
+        },
+        "Mathlib.Analysis.Calculus.ContDiff.Defs": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean"
+        },
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/ContDiff/Deriv.lean"
+        },
+        "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.lean"
+        },
+        "Mathlib.Analysis.Calculus.ContDiff.Operations": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean"
+        },
+        "Mathlib.Analysis.Calculus.Deriv.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean"
+        },
+        "Mathlib.Analysis.Calculus.Deriv.CompMul": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/Deriv/CompMul.lean"
+        },
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+        },
+        "Mathlib.Analysis.Calculus.Deriv.Shift": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/Deriv/Shift.lean"
+        },
+        "Mathlib.Analysis.Calculus.Deriv.Slope": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/Deriv/Slope.lean"
+        },
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/FDeriv/Analytic.lean"
+        },
+        "Mathlib.Analysis.Calculus.FDeriv.Const": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/FDeriv/Const.lean"
+        },
+        "Mathlib.Analysis.Calculus.FDeriv.Extend": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/FDeriv/Extend.lean"
+        },
+        "Mathlib.Analysis.Calculus.FDeriv.Symmetric": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/FDeriv/Symmetric.lean"
+        },
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean"
+        },
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/IteratedDeriv/Lemmas.lean"
+        },
+        "Mathlib.Analysis.Calculus.MeanValue": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/MeanValue.lean"
+        },
+        "Mathlib.Analysis.Calculus.ParametricIntegral": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/ParametricIntegral.lean"
+        },
+        "Mathlib.Analysis.Calculus.SmoothSeries": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/SmoothSeries.lean"
+        },
+        "Mathlib.Analysis.Calculus.TangentCone.Prod": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/TangentCone/Prod.lean"
+        },
+        "Mathlib.Analysis.Calculus.TangentCone.Real": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/TangentCone/Real.lean"
+        },
+        "Mathlib.Analysis.Calculus.UniformLimitsDeriv": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Calculus/UniformLimitsDeriv.lean"
+        },
+        "Mathlib.Analysis.Complex.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Complex/Basic.lean"
+        },
+        "Mathlib.Analysis.Complex.Hadamard": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Complex/Hadamard.lean"
+        },
+        "Mathlib.Analysis.Complex.RealDeriv": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Complex/RealDeriv.lean"
+        },
+        "Mathlib.Analysis.Distribution.FourierMultiplier": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Distribution/FourierMultiplier.lean"
+        },
+        "Mathlib.Analysis.Fourier.AddCircleMulti": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Fourier/AddCircleMulti.lean"
+        },
+        "Mathlib.Analysis.Fourier.LpSpace": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Fourier/LpSpace.lean"
+        },
+        "Mathlib.Analysis.InnerProductSpace.Adjoint": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean"
+        },
+        "Mathlib.Analysis.InnerProductSpace.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/InnerProductSpace/Basic.lean"
+        },
+        "Mathlib.Analysis.InnerProductSpace.Calculus": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/InnerProductSpace/Calculus.lean"
+        },
+        "Mathlib.Analysis.InnerProductSpace.PiL2": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/InnerProductSpace/PiL2.lean"
+        },
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean"
+        },
+        "Mathlib.Analysis.InnerProductSpace.l2Space": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/InnerProductSpace/l2Space.lean"
+        },
+        "Mathlib.Analysis.LocallyConvex.WithSeminorms": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/LocallyConvex/WithSeminorms.lean"
+        },
+        "Mathlib.Analysis.Normed.Group.FunctionSeries": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Normed/Group/FunctionSeries.lean"
+        },
+        "Mathlib.Analysis.Normed.Group.Tannery": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Normed/Group/Tannery.lean"
+        },
+        "Mathlib.Analysis.Normed.Lp.lpSpace": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Normed/Lp/lpSpace.lean"
+        },
+        "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Normed/Operator/Compact/FiniteDimension.lean"
+        },
+        "Mathlib.Analysis.Normed.Operator.Prod": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Normed/Operator/Prod.lean"
+        },
+        "Mathlib.Analysis.ODE.ExistUnique": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/ODE/ExistUnique.lean"
+        },
+        "Mathlib.Analysis.ODE.Gronwall": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/ODE/Gronwall.lean"
+        },
+        "Mathlib.Analysis.ODE.PicardLindelof": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/ODE/PicardLindelof.lean"
+        },
+        "Mathlib.Analysis.PSeries": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/PSeries.lean"
+        },
+        "Mathlib.Analysis.Real.Sqrt": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/Real/Sqrt.lean"
+        },
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean"
+        },
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecialFunctions/Pow/Continuity.lean"
+        },
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecialFunctions/Pow/NNReal.lean"
+        },
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecialFunctions/Pow/Real.lean"
+        },
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean"
+        },
+        "Mathlib.Analysis.SpecialFunctions.Sqrt": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecialFunctions/Sqrt.lean"
+        },
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean"
+        },
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Bounds.lean"
+        },
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Deriv.lean"
+        },
+        "Mathlib.Analysis.SpecificLimits.Normed": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Analysis/SpecificLimits/Normed.lean"
+        },
+        "Mathlib.Dynamics.Ergodic.MeasurePreserving": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Dynamics/Ergodic/MeasurePreserving.lean"
+        },
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Function/ConvergenceInMeasure.lean"
+        },
+        "Mathlib.MeasureTheory.Function.Holder": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Function/Holder.lean"
+        },
+        "Mathlib.MeasureTheory.Function.L2Space": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Function/L2Space.lean"
+        },
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Function/LocallyIntegrable.lean"
+        },
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean"
+        },
+        "Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Function/LpSeminorm/CompareExp.lean"
+        },
+        "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Function/LpSeminorm/LpNorm.lean"
+        },
+        "Mathlib.MeasureTheory.Function.LpSpace.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Function/LpSpace/Basic.lean"
+        },
+        "Mathlib.MeasureTheory.Function.LpSpace.Indicator": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Function/LpSpace/Indicator.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Integral/Bochner/Basic.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.Bochner.L1": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Integral/Bochner/L1.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.Bochner.Set": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Integral/Bochner/Set.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.DivergenceTheorem": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Integral/DivergenceTheorem.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean"
+        },
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean"
+        },
+        "Mathlib.MeasureTheory.Measure.OpenPos": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Measure/OpenPos.lean"
+        },
+        "Mathlib.MeasureTheory.Measure.Prod": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Measure/Prod.lean"
+        },
+        "Mathlib.MeasureTheory.Measure.Restrict": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/MeasureTheory/Measure/Restrict.lean"
+        },
+        "Mathlib.NumberTheory.Padics.PadicVal.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/NumberTheory/Padics/PadicVal/Basic.lean"
+        },
+        "Mathlib.Tactic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Tactic.lean"
+        },
+        "Mathlib.Tactic.Convert": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Tactic/Convert.lean"
+        },
+        "Mathlib.Tactic.Ext": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Tactic/Ext.lean"
+        },
+        "Mathlib.Tactic.FieldSimp": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Tactic/FieldSimp.lean"
+        },
+        "Mathlib.Tactic.Linarith": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Tactic/Linarith.lean"
+        },
+        "Mathlib.Tactic.LinearCombination": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Tactic/LinearCombination.lean"
+        },
+        "Mathlib.Tactic.NormNum": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Tactic/NormNum.lean"
+        },
+        "Mathlib.Tactic.Positivity": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Tactic/Positivity.lean"
+        },
+        "Mathlib.Tactic.Ring": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Tactic/Ring.lean"
+        },
+        "Mathlib.Topology.Algebra.Group.Quotient": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Algebra/Group/Quotient.lean"
+        },
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean"
+        },
+        "Mathlib.Topology.Algebra.InfiniteSum.Module": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Algebra/InfiniteSum/Module.lean"
+        },
+        "Mathlib.Topology.Algebra.InfiniteSum.Real": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Algebra/InfiniteSum/Real.lean"
+        },
+        "Mathlib.Topology.Algebra.Module.Equiv": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Algebra/Module/Equiv.lean"
+        },
+        "Mathlib.Topology.Algebra.Star": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Algebra/Star.lean"
+        },
+        "Mathlib.Topology.Compactness.Compact": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Compactness/Compact.lean"
+        },
+        "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/ContinuousMap/Bounded/ArzelaAscoli.lean"
+        },
+        "Mathlib.Topology.ContinuousMap.Compact": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/ContinuousMap/Compact.lean"
+        },
+        "Mathlib.Topology.Homeomorph.Defs": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Homeomorph/Defs.lean"
+        },
+        "Mathlib.Topology.Instances.ENNReal.Lemmas": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Instances/ENNReal/Lemmas.lean"
+        },
+        "Mathlib.Topology.MetricSpace.Equicontinuity": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/MetricSpace/Equicontinuity.lean"
+        },
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/MetricSpace/Pseudo/Basic.lean"
+        },
+        "Mathlib.Topology.Metrizable.CompletelyMetrizable": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Metrizable/CompletelyMetrizable.lean"
+        },
+        "Mathlib.Topology.Order": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Order.lean"
+        },
+        "Mathlib.Topology.Order.Compact": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Order/Compact.lean"
+        },
+        "Mathlib.Topology.Order.LeftRightNhds": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Order/LeftRightNhds.lean"
+        },
+        "Mathlib.Topology.Separation.Hausdorff": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Separation/Hausdorff.lean"
+        },
+        "Mathlib.Topology.Sequences": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/Sequences.lean"
+        },
+        "Mathlib.Topology.UniformSpace.Ascoli": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/UniformSpace/Ascoli.lean"
+        },
+        "Mathlib.Topology.UniformSpace.UniformConvergence": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+          "path": "Mathlib/Topology/UniformSpace/UniformConvergence.lean"
+        }
+      }
+    },
+    "4.34.0-rc1": {
+      "lean": {
+        "repository": "leanprover/lean4",
+        "revision": "3447a668783dbce1a8fdb97101dd067687b2b418",
+        "release_tag": "v4.34.0-rc1",
+        "recursive_tree_truncated": false,
+        "allowed_library_roots": [
+          "src/Init",
+          "src/Std",
+          "src/Lean",
+          "src/lake/Lake"
+        ]
+      },
+      "mathlib": {
+        "repository": "leanprover-community/mathlib4",
+        "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+        "release_tag": "v4.34.0-rc1",
+        "checked_lean_toolchain": "leanprover/lean4:v4.34.0-rc1",
+        "recursive_tree_truncated": false
+      },
+      "manifest_dependencies": [
+        {
+          "name": "plausible",
+          "repository": "https://github.com/leanprover-community/plausible",
+          "revision": "38e9c3ce15cbb63c92e90bb9a92e4eb82131f669"
+        },
+        {
+          "name": "LeanSearchClient",
+          "repository": "https://github.com/leanprover-community/LeanSearchClient",
+          "revision": "2bc7cf064315b26bc38dac2e9612fb581be9b75f"
+        },
+        {
+          "name": "importGraph",
+          "repository": "https://github.com/leanprover-community/import-graph",
+          "revision": "978b7ec9fbbf9a535114f1de8fe5b3778b358870"
+        },
+        {
+          "name": "proofwidgets",
+          "repository": "https://github.com/leanprover-community/ProofWidgets4",
+          "revision": "99e8adeea3c3cd86b6b79ba01a1383bf2d31d055"
+        },
+        {
+          "name": "aesop",
+          "repository": "https://github.com/leanprover-community/aesop",
+          "revision": "c1c4362a130f12e632d252180a6c2a31d8fd4726"
+        },
+        {
+          "name": "Qq",
+          "repository": "https://github.com/leanprover-community/quote4",
+          "revision": "3b55e9d00c6b0018e5d984eb011b6f93c09bd163"
+        },
+        {
+          "name": "batteries",
+          "repository": "https://github.com/leanprover-community/batteries",
+          "revision": "01bc479e7432594821ba3fb0ca465211941de86d"
+        },
+        {
+          "name": "Cli",
+          "repository": "https://github.com/leanprover/lean4-cli",
+          "revision": "af8bc067a4cc6c6df472a68909a3f40b1c76c43e"
+        }
+      ],
+      "modules": {
+        "Init": {
+          "repository": "leanprover/lean4",
+          "revision": "3447a668783dbce1a8fdb97101dd067687b2b418",
+          "path": "src/Init.lean"
+        },
+        "Mathlib": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib.lean"
+        },
+        "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/Analysis/Distribution/AEEqOfIntegralContDiff.lean"
+        },
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Fourier": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/Analysis/Distribution/SchwartzSpace/Fourier.lean"
+        },
+        "Mathlib.Analysis.Distribution.TemperedDistribution": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/Analysis/Distribution/TemperedDistribution.lean"
+        },
+        "Mathlib.Analysis.Fourier.LpSpace": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/Analysis/Fourier/LpSpace.lean"
+        },
+        "Mathlib.Analysis.Normed.Group.Quotient": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/Analysis/Normed/Group/Quotient.lean"
+        },
+        "Mathlib.MeasureTheory.Constructions.Pi": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/MeasureTheory/Constructions/Pi.lean"
+        },
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/MeasureTheory/Function/LocallyIntegrable.lean"
+        },
+        "Mathlib.MeasureTheory.Group.Measure": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/MeasureTheory/Group/Measure.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean"
+        },
+        "Mathlib.MeasureTheory.Integral.IntegralEqImproper": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/MeasureTheory/Integral/IntegralEqImproper.lean"
+        },
+        "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean"
+        },
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient": {
+          "repository": "leanprover-community/mathlib4",
+          "revision": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+          "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Quotient.lean"
+        }
+      }
+    }
+  },
+  "packages": [
+    {
+      "package": "Modified NSE",
+      "directory": "LeanCutout/Library/Modified-NSE-4330-v2.25",
+      "graph": "LeanCutout/ImportClosure71/ModifiedNSE.json",
+      "foundation": "4.33.0",
+      "selected_lean_files": 121,
+      "reachable_project_paths": 421,
+      "reused_support_paths": 300,
+      "new_support_paths": 0,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    },
+    {
+      "package": "Leray–Hopf / GP / BKQR / M7 / Serrin",
+      "directory": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0",
+      "graph": "LeanCutout/ImportClosure71/LerayHopfSerrin.json",
+      "foundation": "4.33.0",
+      "selected_lean_files": 12,
+      "reachable_project_paths": 12,
+      "reused_support_paths": 0,
+      "new_support_paths": 0,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    },
+    {
+      "package": "Critical energy and Serrin bound",
+      "directory": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1",
+      "graph": "LeanCutout/ImportClosure71/EnergySerrin.json",
+      "foundation": "4.33.0",
+      "selected_lean_files": 4,
+      "reachable_project_paths": 4,
+      "reused_support_paths": 0,
+      "new_support_paths": 0,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    },
+    {
+      "package": "Critical BMO hull",
+      "directory": "LeanCutout/Library/FRONTIER_HULL_CRITICAL_BMO_SCOPE_433_CMD_ONE_PACKAGE",
+      "graph": "LeanCutout/ImportClosure71/CriticalBMO.json",
+      "foundation": "4.33.0",
+      "selected_lean_files": 14,
+      "reachable_project_paths": 20,
+      "reused_support_paths": 0,
+      "new_support_paths": 6,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    },
+    {
+      "package": "Coordinate-plane N02",
+      "directory": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE",
+      "graph": "LeanCutout/ImportClosure71/CoordinatePlane.json",
+      "foundation": "4.33.0",
+      "selected_lean_files": 3,
+      "reachable_project_paths": 4,
+      "reused_support_paths": 0,
+      "new_support_paths": 1,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    },
+    {
+      "package": "Whole-space helical Gram and energy",
+      "directory": "LeanCutout/Library/FRONTIER_A_ENERGY_SLICING_SQUARE_2REPAIR_RC1_CANDIDATE",
+      "graph": "LeanCutout/ImportClosure71/HelicalGram.json",
+      "foundation": "4.34.0-rc1",
+      "selected_lean_files": 132,
+      "reachable_project_paths": 132,
+      "reused_support_paths": 0,
+      "new_support_paths": 0,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    },
+    {
+      "package": "Zero datum and small-class contracts",
+      "directory": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1",
+      "graph": "LeanCutout/ImportClosure71/ZeroDatum.json",
+      "foundation": "4.33.0",
+      "selected_lean_files": 17,
+      "reachable_project_paths": 17,
+      "reused_support_paths": 0,
+      "new_support_paths": 0,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    },
+    {
+      "package": "Initial-time shear analyticity",
+      "directory": "LeanCutout/Library/ANALYTIC_FEFFERMAN_B_433_UPGRADE_V0_1_2_CACHED_FIX2",
+      "graph": "LeanCutout/ImportClosure71/AnalyticFefferman.json",
+      "foundation": "4.33.0",
+      "selected_lean_files": 3,
+      "reachable_project_paths": 20,
+      "reused_support_paths": 0,
+      "new_support_paths": 17,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    },
+    {
+      "package": "Finite cosine shear source",
+      "directory": "LeanCutout/Library/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY_433_v0_1_4_CMD_ONLY_FIX4_construction",
+      "graph": "LeanCutout/ImportClosure71/FiniteShear.json",
+      "foundation": "4.33.0",
+      "selected_lean_files": 3,
+      "reachable_project_paths": 6,
+      "reused_support_paths": 0,
+      "new_support_paths": 3,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    },
+    {
+      "package": "Critical Fourier carrier hierarchy",
+      "directory": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1",
+      "graph": "LeanCutout/ImportClosure71/H12Hierarchy.json",
+      "foundation": "4.33.0",
+      "selected_lean_files": 5,
+      "reachable_project_paths": 5,
+      "reused_support_paths": 0,
+      "new_support_paths": 0,
+      "status": "STATIC_PROJECT_IMPORT_CLOSURE"
+    }
+  ]
+}

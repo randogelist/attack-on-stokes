@@ -1,0 +1,57 @@
+{
+  "package": "Critical Fourier carrier hierarchy",
+  "directory": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1",
+  "foundation": "4.33.0",
+  "roots": {
+    "H12_CRITICAL_ABSORPTION": 3,
+    "H12_FOURIER_FOUNDATIONS": 1,
+    "H12_SIGMA_HIERARCHY_INSTANTIATION": 5,
+    "H12_SIGMA_SMALL_INSTANTIATION": 4,
+    "H12_SPECTRAL_ENERGY_BRIDGE": 2
+  },
+  "nodes": {
+    "H12_CRITICAL_ABSORPTION": {
+      "path": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/H12_CRITICAL_ABSORPTION.lean",
+      "imports": [
+        "H12_SPECTRAL_ENERGY_BRIDGE"
+      ]
+    },
+    "H12_FOURIER_FOUNDATIONS": {
+      "path": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/H12_FOURIER_FOUNDATIONS.lean",
+      "imports": [
+        "Mathlib",
+        "Mathlib.Analysis.Fourier.AddCircleMulti",
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional"
+      ]
+    },
+    "H12_SIGMA_HIERARCHY_INSTANTIATION": {
+      "path": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/H12_SIGMA_HIERARCHY_INSTANTIATION.lean",
+      "imports": [
+        "H12_SIGMA_SMALL_INSTANTIATION"
+      ]
+    },
+    "H12_SIGMA_SMALL_INSTANTIATION": {
+      "path": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/H12_SIGMA_SMALL_INSTANTIATION.lean",
+      "imports": [
+        "H12_CRITICAL_ABSORPTION"
+      ]
+    },
+    "H12_SPECTRAL_ENERGY_BRIDGE": {
+      "path": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/H12_SPECTRAL_ENERGY_BRIDGE.lean",
+      "imports": [
+        "H12_FOURIER_FOUNDATIONS",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Analysis.Fourier.AddCircleMulti"
+      ]
+    }
+  },
+  "foundation_basis": {
+    "kind": "declared_default_cache_project",
+    "source": "The package runner names the default AWPI cache project. Its archived lakefile specifies Mathlib v4.33.0. The installed historical cache commit was not independently recorded.",
+    "runner": "LeanCutout/Library/H12_SIGMA_HIERARCHY_INSTANTIATION_LEAN_v0_2_1_FIX1/run.cmd",
+    "default_project": "awpi_phi_rh_lean_sieved_v0_1_1.zip",
+    "default_archive_library_file_id": "libfile_c99035ed3a448191812e9fa21a86529e",
+    "default_lakefile_member": "awpi_phi_rh_lean_sieved_v0_1_1/lakefile.toml",
+    "historical_cache_revision": null
+  }
+}

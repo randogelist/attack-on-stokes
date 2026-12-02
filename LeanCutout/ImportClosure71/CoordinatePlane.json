@@ -1,0 +1,55 @@
+{
+  "package": "Coordinate-plane N02",
+  "directory": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE",
+  "foundation": "4.33.0",
+  "roots": {
+    "NSE_NOH": 1,
+    "NSE_NOH_N02": 2,
+    "NSE_NOH_N02_Split": 3
+  },
+  "nodes": {
+    "NSE_NOH": {
+      "path": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "NSE_NOH@FIX16": {
+      "path": "LeanCutout/Library/NSE_NOH_CACHED_FIX16/NSE_NOH.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "NSE_NOH_N02": {
+      "path": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH_N02.lean",
+      "imports": [
+        "NSE_NOH"
+      ]
+    },
+    "NSE_NOH_N02_Split": {
+      "path": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH_N02_Split.lean",
+      "imports": [
+        "NSE_NOH_N02"
+      ]
+    }
+  },
+  "launcher_view": {
+    "roots": {
+      "NSE_NOH_N02": 2,
+      "NSE_NOH_N02_Split": 3
+    },
+    "overrides": {
+      "NSE_NOH": "NSE_NOH@FIX16"
+    },
+    "basis": "run.cmd :BuildModule selects the FIX16 source for NSE_NOH. The bundled copy is one of the three archived roots. The ten extra FIX16 files enumerated by the audit script are outside the import chains of those three roots."
+  },
+  "foundation_basis": {
+    "kind": "declared_default_cache_project",
+    "source": "The package runner names the default AWPI cache project. Its archived lakefile specifies Mathlib v4.33.0. The installed historical cache commit was not independently recorded.",
+    "runner": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/run.cmd",
+    "default_project": "awpi_phi_rh_lean_sieved_v0_1_1.zip",
+    "default_archive_library_file_id": "libfile_c99035ed3a448191812e9fa21a86529e",
+    "default_lakefile_member": "awpi_phi_rh_lean_sieved_v0_1_1/lakefile.toml",
+    "historical_cache_revision": null
+  }
+}

@@ -4,6 +4,7 @@
 
 - [Current extraction status](CURRENT_EXTRACTION.md)
 - [Current machine-readable status](CURRENT_EXTRACTION.json)
+- [Static import closure for all 314 historical Lean files](BATCH_71_IMPORT_CLOSURE.json) · [Offline static checker](ImportClosure71/check_imports.py)
 - [Ten unpacked historical Lean packages](HISTORICAL_PACKAGES.md) · [Package member register](HISTORICAL_PACKAGES.json)
 - [All 146 previously pending direct imports](BATCH_69_IMPORT_CLOSURE.json)
 - [Native FDSN gauged extension](../endpoints/FDSN_NATIVE_GAUGE.md)

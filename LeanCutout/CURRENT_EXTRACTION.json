@@ -2,22 +2,22 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_commit": "71070ad757b49d12e89f85c0d201ea0aa56bc5d2",
+  "consumer_input_commit": "a26e739862b7114db6dd6f7ccc40612a8992a212",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 70,
-  "latest_batch_name": "HISTORICAL_PACKAGES_UNPACKED",
+  "latest_batch": 71,
+  "latest_batch_name": "HISTORICAL_PACKAGE_IMPORT_CLOSURE",
   "summary": {
     "manifest_managed_copied_source_files": 1045,
     "additional_library_endpoint_root_copies": 5,
     "additional_native_gauge_direct_copies": 260,
-    "total_direct_lean_copies_in_cutout": 3626,
+    "total_direct_lean_copies_in_cutout": 3647,
     "statically_closed_manifest_sources": 1045,
     "additional_native_gauge_statically_closed": 260,
     "manifest_sources_pending_transitive_closure": 0,
     "additional_library_roots_pending_transitive_closure": 0,
     "additional_native_gauge_copies_pending_transitive_closure": 0,
-    "total_direct_copies_pending_transitive_closure": 314,
+    "total_direct_copies_pending_transitive_closure": 0,
     "remaining_provenance_blockers": 0,
     "unresolved_endpoint_source_records": 0,
     "native_fdsn_gauge_endpoints_indexed": 8,
@@ -32,12 +32,16 @@
     "additional_batch_69_direct_copies": 2002,
     "statically_closed_additional_library_roots": 5,
     "statically_closed_additional_batch_69_copies": 2002,
-    "total_statically_closed_direct_copies": 3312,
-    "closed_at_consumer_foundation": 2711,
+    "total_statically_closed_direct_copies": 3647,
+    "closed_at_consumer_foundation": 2914,
     "closed_at_optional_seed_foundation": 601,
     "historical_package_directories": 10,
     "additional_batch_70_direct_copies": 314,
-    "batch_70_direct_copies_pending_transitive_closure": 314
+    "batch_70_direct_copies_pending_transitive_closure": 0,
+    "statically_closed_additional_batch_70_copies": 314,
+    "additional_batch_71_direct_copies": 21,
+    "statically_closed_additional_batch_71_copies": 21,
+    "closed_at_helical_gram_foundation": 132
   },
   "completed_lanes": [
     {
@@ -87,18 +91,30 @@
       "packages": 10,
       "lean_files": 314,
       "register": "LeanCutout/HISTORICAL_PACKAGES.json"
+    },
+    {
+      "id": "HISTORICAL_PACKAGE_IMPORT_CLOSURE",
+      "status": "COMPLETE_STATIC_SOURCE_CLOSURE",
+      "packages": 10,
+      "selected_lean_files": 314,
+      "new_support_files": 21,
+      "unresolved_project_imports": 0,
+      "register": "LeanCutout/BATCH_71_IMPORT_CLOSURE.json",
+      "cutout_signal": "!=!"
     }
   ],
   "active_lane": {
-    "id": "HISTORICAL_PACKAGES_UNPACKED",
-    "status": "ARCHIVE_MEMBERS_COPIED",
+    "id": "HISTORICAL_PACKAGE_IMPORT_CLOSURE",
+    "status": "COMPLETE_STATIC_SOURCE_CLOSURE",
     "packages": 10,
-    "lean_files": 314,
-    "register": "LeanCutout/HISTORICAL_PACKAGES.json",
-    "import_closure_status": "UNASSESSED"
+    "selected_lean_files": 314,
+    "new_support_files": 21,
+    "unresolved_project_imports": 0,
+    "register": "LeanCutout/BATCH_71_IMPORT_CLOSURE.json",
+    "cutout_signal": "!=!"
   },
   "policy": {
-    "next_action": "The Batch 69 import queue is complete. The 314 newly unpacked Lean files await separate static import inspection at their package foundations.",
+    "next_action": "All ten historical packages have static import closure. Compilation and proof verification have separate Netcup evidence requirements.",
     "seed_policy": "The pinned OpenAI declarations remain optional singular-seed providers, not the FDSN construction root.",
     "proof_boundary": "No extraction or indexing status implies Lean compilation, theorem audit, proof closure or binary publication.",
     "execution": "No local Lean, Lake or kernel audit."

@@ -1,0 +1,49 @@
+{
+  "package": "Critical energy and Serrin bound",
+  "directory": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1",
+  "foundation": "4.33.0",
+  "roots": {
+    "Audit": 4,
+    "C_INF_SIGMA_ZERO_SMALL_CLASS": 1,
+    "C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN": 3,
+    "C_INF_SMALL_TIME_ENERGY": 1
+  },
+  "nodes": {
+    "Audit": {
+      "path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1/Audit.lean",
+      "imports": [
+        "C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN",
+        "Lean",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    "C_INF_SIGMA_ZERO_SMALL_CLASS": {
+      "path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1/C_INF_SIGMA_ZERO_SMALL_CLASS.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN": {
+      "path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN.lean",
+      "imports": [
+        "C_INF_SIGMA_ZERO_SMALL_CLASS",
+        "C_INF_SMALL_TIME_ENERGY"
+      ]
+    },
+    "C_INF_SMALL_TIME_ENERGY": {
+      "path": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1/C_INF_SMALL_TIME_ENERGY.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    }
+  },
+  "foundation_basis": {
+    "kind": "declared_default_cache_project",
+    "source": "The package runner names the default AWPI cache project. Its archived lakefile specifies Mathlib v4.33.0. The installed historical cache commit was not independently recorded.",
+    "runner": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_ENERGY_SERRIN_433_v0_1_1_PROOF_FIX1/support/run.ps1",
+    "default_project": "awpi_phi_rh_lean_sieved_v0_1_1.zip",
+    "default_archive_library_file_id": "libfile_c99035ed3a448191812e9fa21a86529e",
+    "default_lakefile_member": "awpi_phi_rh_lean_sieved_v0_1_1/lakefile.toml",
+    "historical_cache_revision": null
+  }
+}

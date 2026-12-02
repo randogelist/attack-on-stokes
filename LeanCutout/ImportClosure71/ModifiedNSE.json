@@ -1,0 +1,3331 @@
+{
+  "package": "Modified NSE",
+  "directory": "LeanCutout/Library/Modified-NSE-4330-v2.25",
+  "foundation": "4.33.0",
+  "roots": {
+    "AnalyticalEmporerIdentity": 68,
+    "CInfSmall.Admission": 2,
+    "CInfSmall.Assembly": 14,
+    "CInfSmall.Contracts": 1,
+    "CInfSmall.Endpoints": 12,
+    "CInfSmall.TimeCalculus": 4,
+    "C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY": 15,
+    "Emperor.Classification": 46,
+    "Emperor.Completeness": 38,
+    "Emperor.EuclideanMoments": 54,
+    "Emperor.Forward": 28,
+    "Emperor.FourierEquiv": 36,
+    "Emperor.Frechet": 53,
+    "Emperor.Homeo": 37,
+    "Emperor.Index": 8,
+    "Emperor.Inverse": 29,
+    "Emperor.JetEquiv": 58,
+    "Emperor.Linear": 43,
+    "Emperor.LocallyConvex": 59,
+    "Emperor.MomentTopology": 52,
+    "Emperor.Series": 27,
+    "Emperor.Topology": 40,
+    "Emperor.Weight": 27,
+    "H12_CRITICAL_ABSORPTION": 3,
+    "H12_CRITICAL_TRILINEAR_COMPILER": 4,
+    "H12_FOURIER_FOUNDATIONS": 1,
+    "H12_HOLDER_LP_ADAPTER": 5,
+    "H12_SPECTRAL_ENERGY_BRIDGE": 2,
+    "ModifiedNSE": 417,
+    "ModifiedNSE.Action": 25,
+    "ModifiedNSE.AllDimensions": 14,
+    "ModifiedNSE.AllOrderMoments": 360,
+    "ModifiedNSE.Assembly": 306,
+    "ModifiedNSE.BoxFourierMoment": 304,
+    "ModifiedNSE.Boxes": 303,
+    "ModifiedNSE.Canonical": 303,
+    "ModifiedNSE.ClassEquality": 336,
+    "ModifiedNSE.CoefficientCriterion": 313,
+    "ModifiedNSE.CoefficientTimeControl": 360,
+    "ModifiedNSE.CofinalAdmission": 346,
+    "ModifiedNSE.CofinalEnergy": 38,
+    "ModifiedNSE.CofinalEstimates": 52,
+    "ModifiedNSE.CofinalLimit": 145,
+    "ModifiedNSE.Coordinates": 321,
+    "ModifiedNSE.CriticalCoverage": 334,
+    "ModifiedNSE.CutoffBounds": 7,
+    "ModifiedNSE.DimensionCoverage": 10,
+    "ModifiedNSE.DimensionInitial": 15,
+    "ModifiedNSE.DimensionOne": 7,
+    "ModifiedNSE.Dynamics": 6,
+    "ModifiedNSE.EnergyCancellation": 7,
+    "ModifiedNSE.Euclidean": 8,
+    "ModifiedNSE.EuclideanBudget": 10,
+    "ModifiedNSE.ForwardTimeSeries": 1,
+    "ModifiedNSE.Fourier": 5,
+    "ModifiedNSE.FourierEvolutionLimit": 363,
+    "ModifiedNSE.FourierJetEvolution": 370,
+    "ModifiedNSE.FourierJetMultipliers": 367,
+    "ModifiedNSE.FourierRapid": 364,
+    "ModifiedNSE.FourierTimeJets": 366,
+    "ModifiedNSE.FourierTimeLimit": 365,
+    "ModifiedNSE.FourierWindowEvolution": 364,
+    "ModifiedNSE.GalerkinCoefficientLimit": 362,
+    "ModifiedNSE.GalerkinExistence": 14,
+    "ModifiedNSE.HalfNorm": 319,
+    "ModifiedNSE.HighModes": 314,
+    "ModifiedNSE.InitialEnergy": 14,
+    "ModifiedNSE.Integrated": 7,
+    "ModifiedNSE.JointFourierSynthesis": 377,
+    "ModifiedNSE.Kinetic": 7,
+    "ModifiedNSE.KineticDerivative": 9,
+    "ModifiedNSE.LatticeMoments": 16,
+    "ModifiedNSE.MonsterEuclidean": 15,
+    "ModifiedNSE.MonsterTheorem": 359,
+    "ModifiedNSE.Native": 301,
+    "ModifiedNSE.NativeAssembly": 318,
+    "ModifiedNSE.NativeBoxViscosity": 360,
+    "ModifiedNSE.NativeCoverage": 333,
+    "ModifiedNSE.ParallelCoverage": 339,
+    "ModifiedNSE.ParallelRegularity": 340,
+    "ModifiedNSE.Periodic": 10,
+    "ModifiedNSE.PeriodicBudget": 12,
+    "ModifiedNSE.Physical": 6,
+    "ModifiedNSE.PhysicalClassicalLimit": 378,
+    "ModifiedNSE.PhysicalFourierDerivatives": 18,
+    "ModifiedNSE.PhysicalFourierSynthesis": 17,
+    "ModifiedNSE.PhysicalLimitMean": 365,
+    "ModifiedNSE.PhysicalLimitTransport": 368,
+    "ModifiedNSE.PhysicalLimitVelocity": 364,
+    "ModifiedNSE.PhysicalLowDimensions": 360,
+    "ModifiedNSE.PhysicalPressure": 369,
+    "ModifiedNSE.PhysicalScaling": 11,
+    "ModifiedNSE.PhysicalThresholdRay": 366,
+    "ModifiedNSE.PhysicalTimeDerivative": 373,
+    "ModifiedNSE.PhysicalViscosityMonster": 387,
+    "ModifiedNSE.PhysicalViscosityUnion": 363,
+    "ModifiedNSE.Shear": 7,
+    "ModifiedNSE.ShearExamples": 341,
+    "ModifiedNSE.ShearGeneral": 7,
+    "ModifiedNSE.ShellObstruction": 9,
+    "ModifiedNSE.SingleWindow": 135,
+    "ModifiedNSE.SmallDataAB": 365,
+    "ModifiedNSE.SobolevBallAdmission": 364,
+    "ModifiedNSE.SpacetimeDirectional": 366,
+    "ModifiedNSE.TwoDimensional": 8,
+    "ModifiedNSE.TwoDimensionalBudget": 17,
+    "ModifiedNSE.TwoDimensionalCoverage": 325,
+    "ModifiedNSE.ViscosityUnion": 324,
+    "ModifiedNSE.ViscosityUnionAB": 389,
+    "ModifiedNSE.WienerBootstrap": 2,
+    "ModifiedNSE.WienerConvolution": 7,
+    "ModifiedNSE.WindowComparison": 6,
+    "ModifiedNSEChecks": 421,
+    "ModifiedNSEMonsterChecks": 361,
+    "ModifiedNSEPhysicalUnionChecks": 392,
+    "ModifiedNSEViscosityUnionChecks": 325,
+    "NSE_PAIRING_POINTWISE_LP_LIFT": 7,
+    "NSE_PHYSICAL_LP_DATA_CONSTRUCTION": 8,
+    "NSE_POINTWISE_PAIRING_IDENTIFICATION": 6,
+    "PERIODIC_HHALF_L3_COMPONENT_COMPILER": 10,
+    "PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS": 9
+  },
+  "nodes": {
+    "AnalyticalEmporerIdentity": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/AnalyticalEmporerIdentity.lean",
+      "imports": [
+        "Emperor.Classification",
+        "Emperor.Completeness",
+        "Emperor.Frechet",
+        "Emperor.JetEquiv",
+        "Emperor.LocallyConvex",
+        "Emperor.EuclideanMoments",
+        "Emperor.Series"
+      ]
+    },
+    "CInfSmall.Admission": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/CInfSmall/Admission.lean",
+      "imports": [
+        "CInfSmall.Contracts"
+      ]
+    },
+    "CInfSmall.Assembly": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/CInfSmall/Assembly.lean",
+      "imports": [
+        "CInfSmall.Endpoints",
+        "CInfSmall.TimeCalculus"
+      ]
+    },
+    "CInfSmall.Contracts": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/CInfSmall/Contracts.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "CInfSmall.Endpoints": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/CInfSmall/Endpoints.lean",
+      "imports": [
+        "CInfSmall.Contracts",
+        "PERIODIC_HHALF_L3_COMPONENT_COMPILER"
+      ]
+    },
+    "CInfSmall.TimeCalculus": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/CInfSmall/TimeCalculus.lean",
+      "imports": [
+        "H12_CRITICAL_ABSORPTION",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Tactic"
+      ]
+    },
+    "C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY.lean",
+      "imports": [
+        "CInfSmall.Assembly"
+      ]
+    },
+    "Emperor.Classification": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Classification.lean",
+      "imports": [
+        "Emperor.Homeo",
+        "Emperor.Weight"
+      ]
+    },
+    "Emperor.Completeness": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Completeness.lean",
+      "imports": [
+        "Emperor.Homeo",
+        "Mathlib.Topology.Metrizable.CompletelyMetrizable"
+      ]
+    },
+    "Emperor.EuclideanMoments": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/EuclideanMoments.lean",
+      "imports": [
+        "Emperor.Weight",
+        "Emperor.MomentTopology"
+      ]
+    },
+    "Emperor.Forward": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Forward.lean",
+      "imports": [
+        "Emperor.Index",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.SobolevSmoothRealization"
+      ]
+    },
+    "Emperor.FourierEquiv": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/FourierEquiv.lean",
+      "imports": [
+        "Emperor.Forward",
+        "Emperor.Inverse",
+        "SingularClosure.InitialFourier",
+        "SingularClosure.PeriodicFourierInjective"
+      ]
+    },
+    "Emperor.Frechet": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Frechet.lean",
+      "imports": [
+        "Emperor.Homeo",
+        "Emperor.Linear",
+        "Emperor.Weight",
+        "Mathlib.Topology.Algebra.Module.Equiv"
+      ]
+    },
+    "Emperor.Homeo": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Homeo.lean",
+      "imports": [
+        "Emperor.FourierEquiv",
+        "Mathlib.Topology.Homeomorph.Defs",
+        "Mathlib.Topology.Order"
+      ]
+    },
+    "Emperor.Index": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Index.lean",
+      "imports": [
+        "SingularClosure.TorusSobolev",
+        "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+        "Mathlib.Tactic"
+      ]
+    },
+    "Emperor.Inverse": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Inverse.lean",
+      "imports": [
+        "Emperor.Forward",
+        "SingularClosure.SobolevSmoothRealization",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real"
+      ]
+    },
+    "Emperor.JetEquiv": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/JetEquiv.lean",
+      "imports": [
+        "Emperor.Homeo",
+        "Emperor.Topology",
+        "Emperor.Forward",
+        "SingularClosure.SmoothFourierLaplacian"
+      ]
+    },
+    "Emperor.Linear": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Linear.lean",
+      "imports": [
+        "Emperor.FourierEquiv",
+        "SingularClosure.SmoothFourierLaplacian"
+      ]
+    },
+    "Emperor.LocallyConvex": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/LocallyConvex.lean",
+      "imports": [
+        "Emperor.Frechet",
+        "Emperor.Completeness",
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "Mathlib.Analysis.LocallyConvex.WithSeminorms"
+      ]
+    },
+    "Emperor.MomentTopology": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/MomentTopology.lean",
+      "imports": [
+        "Emperor.Homeo",
+        "Emperor.Topology"
+      ]
+    },
+    "Emperor.Series": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Series.lean",
+      "imports": [
+        "Emperor.Index",
+        "SingularClosure.SobolevSmoothRealization"
+      ]
+    },
+    "Emperor.Topology": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Topology.lean",
+      "imports": [
+        "SingularClosure.SmoothEvaluation",
+        "SingularClosure.PhysicalEnstrophy",
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+        "Mathlib.Topology.ContinuousMap.Compact",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real"
+      ]
+    },
+    "Emperor.Weight": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/Emperor/Weight.lean",
+      "imports": [
+        "Emperor.Index",
+        "SingularClosure.TorusGalerkinSobolev"
+      ]
+    },
+    "H12_CRITICAL_ABSORPTION": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/H12_CRITICAL_ABSORPTION.lean",
+      "imports": [
+        "H12_SPECTRAL_ENERGY_BRIDGE"
+      ]
+    },
+    "H12_CRITICAL_TRILINEAR_COMPILER": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/H12_CRITICAL_TRILINEAR_COMPILER.lean",
+      "imports": [
+        "H12_CRITICAL_ABSORPTION"
+      ]
+    },
+    "H12_FOURIER_FOUNDATIONS": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/H12_FOURIER_FOUNDATIONS.lean",
+      "imports": [
+        "Mathlib",
+        "Mathlib.Analysis.Fourier.AddCircleMulti",
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional"
+      ]
+    },
+    "H12_HOLDER_LP_ADAPTER": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/H12_HOLDER_LP_ADAPTER.lean",
+      "imports": [
+        "H12_CRITICAL_TRILINEAR_COMPILER",
+        "Mathlib.MeasureTheory.Function.Holder"
+      ]
+    },
+    "H12_SPECTRAL_ENERGY_BRIDGE": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/H12_SPECTRAL_ENERGY_BRIDGE.lean",
+      "imports": [
+        "H12_FOURIER_FOUNDATIONS",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Analysis.Fourier.AddCircleMulti"
+      ]
+    },
+    "MethbokeAddon.EhrenfestObstruction.Definitions": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean",
+      "imports": [
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.EnstrophyInequality"
+      ]
+    },
+    "MethbokeAddon.QuasiFeffermanA.Contracts": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/Contracts.lean",
+      "imports": [
+        "QFA.Endpoints.Representation.Complexification",
+        "QFA.Endpoints.Representation.EnergyProfile"
+      ]
+    },
+    "MethbokeAddon.R3Ehrenfest.Contracts": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/R3Ehrenfest/Contracts.lean",
+      "imports": [
+        "MethbokeAddon.QuasiFeffermanA.Contracts",
+        "SingularClosure.Contracts"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/CompactCylinderSerrin.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalFront",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Basic"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.FiniteCapAdmission": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FiniteCapAdmission.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+        "MethbokeAddon.WeakFouriermanB.FiniteCapOverlap",
+        "QuasiFeffermanB.Cutoff",
+        "QuasiFeffermanB.TailChain"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.FiniteCapGluing": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FiniteCapGluing.lean",
+      "imports": [
+        "QuasiFeffermanB.RootContract",
+        "Mathlib.Analysis.Calculus.Deriv.Basic"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.FiniteCapOverlap": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FiniteCapOverlap.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+        "MethbokeAddon.WeakFouriermanB.PressureUniqueness"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.FiniteFrontGluing": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FiniteFrontGluing.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
+        "MethbokeAddon.WeakFouriermanB.LocalTimeTranslation"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.FiniteFrontTest": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FiniteFrontTest.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalFront",
+        "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.FiniteWindowCrossIdentity": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FiniteWindowCrossIdentity.lean",
+      "imports": [
+        "SingularClosure.CriticalWeakMomentum"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.FiniteWindowRelativeEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FiniteWindowRelativeEnergy.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FiniteWindowCrossIdentity",
+        "SingularClosure.CriticalRelativeEnergyTransport"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.FiniteWindowSerrinComparison": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FiniteWindowSerrinComparison.lean",
+      "imports": [
+        "SingularClosure.CriticalSerrinUniqueness",
+        "MethbokeAddon.WeakFouriermanB.FiniteWindowRelativeEnergy"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.FourierBudget": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FourierBudget.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.PhysicalFourier",
+        "SingularClosure.CriticalSerrinTime",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.HomogeneousBudget": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/HomogeneousBudget.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FourierBudget",
+        "MethbokeAddon.WeakFouriermanB.LocalFront"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/InitialFrontAdmission.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+        "MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin",
+        "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification",
+        "Mathlib.Topology.Instances.ENNReal.Lemmas"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalClassicalUniqueness.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+        "MethbokeAddon.WeakFouriermanB.PressureUniqueness"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalCubicBarrier": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalCubicBarrier.lean",
+      "imports": [
+        "SingularClosure.CubicBudget",
+        "Mathlib.Analysis.Calculus.MeanValue"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalExistence": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalExistence.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalGalerkinBounds",
+        "MethbokeAddon.WeakFouriermanB.LocalGalerkinLimit"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalFront": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalFront.lean",
+      "imports": [
+        "SingularClosure.CriticalSpatialNormMeasurable",
+        "SingularClosure.CriticalSerrinTime",
+        "SingularClosure.CriticalSmoothEnergy",
+        "Mathlib.Topology.Order.LeftRightNhds",
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "MethbokeAddon.WeakFouriermanB.FourierBudget"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalFrontIdentification.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.SmoothDatum",
+        "MethbokeAddon.WeakFouriermanB.FiniteFrontTest",
+        "MethbokeAddon.WeakFouriermanB.FiniteWindowSerrinComparison"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalGalerkinBounds": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalGalerkinBounds.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalCubicBarrier",
+        "SingularClosure.StrongAccumulation",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalGalerkinCompactness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalGalerkinCompactness.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalGalerkinRegularity",
+        "SingularClosure.SobolevArzelaAscoli"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalGalerkinLimit": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalGalerkinLimit.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalGalerkinCompactness",
+        "MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus",
+        "SingularClosure.CriticalPositiveLimit",
+        "SingularClosure.SobolevLimitInitial"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalGalerkinRegularity": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalGalerkinRegularity.lean",
+      "imports": [
+        "SingularClosure.HighOrderAccumulation",
+        "SingularClosure.HighOrderTimeModulus"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalSobolevCalculus.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+        "SingularClosure.SobolevCoefficientCalculus",
+        "SingularClosure.SobolevScaleTimeSmooth",
+        "SingularClosure.SobolevSpacetimeSmooth",
+        "SingularClosure.SobolevPressure",
+        "SingularClosure.PhysicalNSEIdentity",
+        "SingularClosure.PeriodicFourierInjective",
+        "Mathlib.Analysis.Calculus.TangentCone.Real"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.LocalTimeTranslation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/LocalTimeTranslation.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.FiniteCapGluing",
+        "MethbokeAddon.WeakFouriermanB.LocalFront"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.MaximalClassicalFront": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalClassicalFront.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.MaximalFrontRestriction": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalFrontRestriction.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.MaximalClassicalFront"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.PhysicalBudgetContinuation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/PhysicalBudgetContinuation.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution",
+        "MethbokeAddon.WeakFouriermanB.MaximalFrontRestriction",
+        "SingularClosure.CubicBudget",
+        "SingularClosure.UniformStrongBounds"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear",
+        "MethbokeAddon.WeakFouriermanB.InitialFrontAdmission",
+        "Mathlib.Analysis.Calculus.FDeriv.Symmetric",
+        "Mathlib.Analysis.Calculus.TangentCone.Prod",
+        "Mathlib.Analysis.Calculus.TangentCone.Real"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.PhysicalFourier": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/PhysicalFourier.lean",
+      "imports": [
+        "SingularClosure.CriticalSmoothParseval",
+        "SingularClosure.CriticalSerrinTime",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.PeriodicFourierInjective",
+        "QuasiFeffermanB.PhysicalH1Admission",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.PhysicalNonlinear": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/PhysicalNonlinear.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.HomogeneousBudget",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.EnstrophyAbsorption"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.PressureUniqueness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/PressureUniqueness.lean",
+      "imports": [
+        "SingularClosure.PeriodicSobolev",
+        "SingularClosure.CoordinateAverageOrthogonal",
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.PeriodicFourierInjective",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Calculus.Deriv.Basic"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.SmoothDatum": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/SmoothDatum.lean",
+      "imports": [
+        "QuasiFeffermanB.SpatialAdmission",
+        "QuasiFeffermanB.Endpoints.LerayHopfExistence",
+        "SingularClosure.CriticalSmoothCancellation",
+        "SingularClosure.CriticalRelativeEnergyIntegrable"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.StrictCutoff": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrictCutoff.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.PhysicalBudgetContinuation",
+        "MethbokeAddon.WeakFouriermanB.StrongContinuation"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.StrongContinuation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/StrongContinuation.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.MaximalClassicalFront",
+        "MethbokeAddon.WeakFouriermanB.LocalExistence",
+        "MethbokeAddon.WeakFouriermanB.FiniteFrontGluing"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.WFBRootAssembly": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/WFBRootAssembly.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.MaximalClassicalFront",
+        "MethbokeAddon.WeakFouriermanB.FiniteCapAdmission"
+      ]
+    },
+    "MethbokeAddon.WeakFouriermanB.WeakFouriermanB": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/WeakFouriermanB.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalExistence",
+        "MethbokeAddon.WeakFouriermanB.StrictCutoff",
+        "MethbokeAddon.WeakFouriermanB.WFBRootAssembly"
+      ]
+    },
+    "ModifiedNSE": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE.lean",
+      "imports": [
+        "ModifiedNSE.ViscosityUnionAB",
+        "ModifiedNSE.BoxFourierMoment",
+        "ModifiedNSE.PhysicalThresholdRay",
+        "ModifiedNSE.SmallDataAB",
+        "ModifiedNSE.NativeBoxViscosity",
+        "ModifiedNSE.SobolevBallAdmission",
+        "ModifiedNSE.FourierTimeLimit",
+        "ModifiedNSE.PhysicalLimitVelocity",
+        "ModifiedNSE.MonsterTheorem",
+        "ModifiedNSE.MonsterEuclidean",
+        "ModifiedNSE.SingleWindow",
+        "ModifiedNSE.ViscosityUnion",
+        "ModifiedNSE.Action",
+        "ModifiedNSE.ClassEquality",
+        "ModifiedNSE.CofinalAdmission",
+        "ModifiedNSE.ShearExamples",
+        "ModifiedNSE.TwoDimensionalCoverage",
+        "ModifiedNSE.CoefficientCriterion",
+        "ModifiedNSE.AllDimensions",
+        "ModifiedNSE.Assembly",
+        "ModifiedNSE.NativeAssembly",
+        "ModifiedNSE.HalfNorm",
+        "ModifiedNSE.Shear",
+        "ModifiedNSE.Canonical",
+        "ModifiedNSE.Coordinates",
+        "ModifiedNSE.Dynamics",
+        "ModifiedNSE.Boxes"
+      ]
+    },
+    "ModifiedNSE.Action": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Action.lean",
+      "imports": [
+        "ModifiedNSE.AllDimensions",
+        "ModifiedNSE.PeriodicBudget",
+        "ModifiedNSE.EuclideanBudget",
+        "ModifiedNSE.InitialEnergy",
+        "ModifiedNSE.TwoDimensionalBudget",
+        "ModifiedNSE.ShellObstruction"
+      ]
+    },
+    "ModifiedNSE.AllDimensions": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean",
+      "imports": [
+        "ModifiedNSE.Periodic",
+        "ModifiedNSE.Euclidean",
+        "ModifiedNSE.DimensionOne",
+        "ModifiedNSE.ShearGeneral"
+      ]
+    },
+    "ModifiedNSE.AllOrderMoments": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllOrderMoments.lean",
+      "imports": [
+        "ModifiedNSE.MonsterTheorem"
+      ]
+    },
+    "ModifiedNSE.Assembly": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Assembly.lean",
+      "imports": [
+        "ModifiedNSE.Canonical",
+        "ModifiedNSE.Boxes",
+        "MethbokeAddon.WeakFouriermanB.LocalExistence"
+      ]
+    },
+    "ModifiedNSE.BoxFourierMoment": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/BoxFourierMoment.lean",
+      "imports": [
+        "ModifiedNSE.Boxes"
+      ]
+    },
+    "ModifiedNSE.Boxes": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Boxes.lean",
+      "imports": [
+        "ModifiedNSE.Dynamics",
+        "NSEABReduction"
+      ]
+    },
+    "ModifiedNSE.Canonical": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Canonical.lean",
+      "imports": [
+        "ModifiedNSE.Fourier",
+        "ModifiedNSE.Native",
+        "SingularClosure.CanonicalGalerkin",
+        "SingularClosure.GalerkinEnergyIntegral"
+      ]
+    },
+    "ModifiedNSE.ClassEquality": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ClassEquality.lean",
+      "imports": [
+        "ModifiedNSE.CriticalCoverage",
+        "ModifiedNSE.HighModes",
+        "QuasiFeffermanB.CaloricFrequencyGeometry"
+      ]
+    },
+    "ModifiedNSE.CoefficientCriterion": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/CoefficientCriterion.lean",
+      "imports": [
+        "ModifiedNSE.AllDimensions",
+        "ModifiedNSE.Canonical"
+      ]
+    },
+    "ModifiedNSE.CoefficientTimeControl": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/CoefficientTimeControl.lean",
+      "imports": [
+        "ModifiedNSE.MonsterTheorem",
+        "Mathlib.Analysis.Calculus.MeanValue"
+      ]
+    },
+    "ModifiedNSE.CofinalAdmission": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/CofinalAdmission.lean",
+      "imports": [
+        "ModifiedNSE.CofinalEnergy",
+        "ModifiedNSE.CofinalLimit",
+        "ModifiedNSE.ClassEquality",
+        "ModifiedNSE.ParallelCoverage"
+      ]
+    },
+    "ModifiedNSE.CofinalEnergy": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/CofinalEnergy.lean",
+      "imports": [
+        "MethbokeAddon.WeakFouriermanB.LocalGalerkinBounds"
+      ]
+    },
+    "ModifiedNSE.CofinalEstimates": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/CofinalEstimates.lean",
+      "imports": [
+        "SingularClosure.HighOrderTimeModulus"
+      ]
+    },
+    "ModifiedNSE.CofinalLimit": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/CofinalLimit.lean",
+      "imports": [
+        "ModifiedNSE.CofinalEstimates",
+        "MethbokeAddon.WeakFouriermanB.LocalGalerkinLimit"
+      ]
+    },
+    "ModifiedNSE.Coordinates": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Coordinates.lean",
+      "imports": [
+        "AnalyticalEmporerIdentity",
+        "ModifiedNSE.Canonical"
+      ]
+    },
+    "ModifiedNSE.CriticalCoverage": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/CriticalCoverage.lean",
+      "imports": [
+        "ModifiedNSE.NativeCoverage",
+        "QuasiFeffermanB.CaloricNumericalAdmission",
+        "QuasiFeffermanB.CaloricAdmission",
+        "QuasiFeffermanB.TailRegularity"
+      ]
+    },
+    "ModifiedNSE.CutoffBounds": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/CutoffBounds.lean",
+      "imports": [
+        "ModifiedNSE.Dynamics"
+      ]
+    },
+    "ModifiedNSE.DimensionCoverage": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/DimensionCoverage.lean",
+      "imports": [
+        "ModifiedNSE.WienerConvolution",
+        "ModifiedNSE.WienerBootstrap",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+      ]
+    },
+    "ModifiedNSE.DimensionInitial": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/DimensionInitial.lean",
+      "imports": [
+        "ModifiedNSE.InitialEnergy",
+        "Mathlib.MeasureTheory.Integral.DivergenceTheorem",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+      ]
+    },
+    "ModifiedNSE.DimensionOne": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/DimensionOne.lean",
+      "imports": [
+        "ModifiedNSE.Dynamics",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    "ModifiedNSE.Dynamics": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Dynamics.lean",
+      "imports": [
+        "ModifiedNSE.Fourier",
+        "Mathlib.Analysis.Calculus.Deriv.Basic"
+      ]
+    },
+    "ModifiedNSE.EnergyCancellation": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/EnergyCancellation.lean",
+      "imports": [
+        "ModifiedNSE.Dynamics"
+      ]
+    },
+    "ModifiedNSE.Euclidean": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean",
+      "imports": [
+        "ModifiedNSE.WindowComparison",
+        "ModifiedNSE.Physical",
+        "Mathlib.Analysis.Fourier.LpSpace",
+        "Mathlib"
+      ]
+    },
+    "ModifiedNSE.EuclideanBudget": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/EuclideanBudget.lean",
+      "imports": [
+        "ModifiedNSE.Euclidean",
+        "ModifiedNSE.Integrated"
+      ]
+    },
+    "ModifiedNSE.ForwardTimeSeries": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ForwardTimeSeries.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Calculus.Deriv.Slope",
+        "Mathlib.Analysis.Normed.Group.Tannery",
+        "Mathlib.Topology.Algebra.InfiniteSum.Module"
+      ]
+    },
+    "ModifiedNSE.Fourier": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Fourier.lean",
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ]
+    },
+    "ModifiedNSE.FourierEvolutionLimit": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/FourierEvolutionLimit.lean",
+      "imports": [
+        "ModifiedNSE.GalerkinCoefficientLimit",
+        "Mathlib.Analysis.Normed.Group.Tannery"
+      ]
+    },
+    "ModifiedNSE.FourierJetEvolution": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/FourierJetEvolution.lean",
+      "imports": [
+        "ModifiedNSE.FourierJetMultipliers",
+        "ModifiedNSE.FourierTimeLimit"
+      ]
+    },
+    "ModifiedNSE.FourierJetMultipliers": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/FourierJetMultipliers.lean",
+      "imports": [
+        "ModifiedNSE.FourierTimeJets"
+      ]
+    },
+    "ModifiedNSE.FourierRapid": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/FourierRapid.lean",
+      "imports": [
+        "ModifiedNSE.FourierEvolutionLimit"
+      ]
+    },
+    "ModifiedNSE.FourierTimeJets": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/FourierTimeJets.lean",
+      "imports": [
+        "ModifiedNSE.FourierRapid",
+        "ModifiedNSE.ForwardTimeSeries"
+      ]
+    },
+    "ModifiedNSE.FourierTimeLimit": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/FourierTimeLimit.lean",
+      "imports": [
+        "ModifiedNSE.FourierWindowEvolution",
+        "Mathlib.Analysis.Calculus.UniformLimitsDeriv",
+        "Mathlib.Analysis.Calculus.FDeriv.Extend"
+      ]
+    },
+    "ModifiedNSE.FourierWindowEvolution": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/FourierWindowEvolution.lean",
+      "imports": [
+        "ModifiedNSE.FourierEvolutionLimit",
+        "Mathlib.Topology.ContinuousMap.Compact"
+      ]
+    },
+    "ModifiedNSE.GalerkinCoefficientLimit": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/GalerkinCoefficientLimit.lean",
+      "imports": [
+        "ModifiedNSE.CoefficientTimeControl",
+        "ModifiedNSE.AllOrderMoments",
+        "ModifiedNSE.InitialEnergy",
+        "Mathlib.Topology.UniformSpace.Ascoli",
+        "Mathlib.Topology.MetricSpace.Equicontinuity",
+        "Mathlib.Topology.Algebra.Star",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real"
+      ]
+    },
+    "ModifiedNSE.GalerkinExistence": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/GalerkinExistence.lean",
+      "imports": [
+        "ModifiedNSE.EnergyCancellation",
+        "ModifiedNSE.Kinetic",
+        "SingularClosure.GalerkinInvariant"
+      ]
+    },
+    "ModifiedNSE.HalfNorm": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/HalfNorm.lean",
+      "imports": [
+        "ModifiedNSE.NativeAssembly",
+        "QuasiFeffermanB.CaloricFrequencyGeometry",
+        "QuasiFeffermanB.FourierEnergy"
+      ]
+    },
+    "ModifiedNSE.HighModes": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/HighModes.lean",
+      "imports": [
+        "ModifiedNSE.CoefficientCriterion",
+        "SingularClosure.InitialCutoffBounds"
+      ]
+    },
+    "ModifiedNSE.InitialEnergy": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/InitialEnergy.lean",
+      "imports": [
+        "ModifiedNSE.Periodic",
+        "ModifiedNSE.KineticDerivative",
+        "Mathlib.MeasureTheory.Function.LpSpace.Indicator",
+        "Mathlib.Topology.Algebra.Group.Quotient"
+      ]
+    },
+    "ModifiedNSE.Integrated": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Integrated.lean",
+      "imports": [
+        "ModifiedNSE.WindowComparison",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic"
+      ]
+    },
+    "ModifiedNSE.JointFourierSynthesis": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/JointFourierSynthesis.lean",
+      "imports": [
+        "ModifiedNSE.SpacetimeDirectional",
+        "ModifiedNSE.FourierJetEvolution",
+        "ModifiedNSE.PhysicalPressure"
+      ]
+    },
+    "ModifiedNSE.Kinetic": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Kinetic.lean",
+      "imports": [
+        "ModifiedNSE.Dynamics"
+      ]
+    },
+    "ModifiedNSE.KineticDerivative": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/KineticDerivative.lean",
+      "imports": [
+        "ModifiedNSE.Kinetic",
+        "ModifiedNSE.EnergyCancellation"
+      ]
+    },
+    "ModifiedNSE.LatticeMoments": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/LatticeMoments.lean",
+      "imports": [
+        "ModifiedNSE.DimensionInitial",
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset"
+      ]
+    },
+    "ModifiedNSE.MonsterEuclidean": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/MonsterEuclidean.lean",
+      "imports": [
+        "ModifiedNSE.AllDimensions"
+      ]
+    },
+    "ModifiedNSE.MonsterTheorem": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/MonsterTheorem.lean",
+      "imports": [
+        "ModifiedNSE.ViscosityUnion",
+        "ModifiedNSE.SingleWindow",
+        "ModifiedNSE.CofinalAdmission"
+      ]
+    },
+    "ModifiedNSE.Native": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Native.lean",
+      "imports": [
+        "NSEABReduction"
+      ]
+    },
+    "ModifiedNSE.NativeAssembly": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/NativeAssembly.lean",
+      "imports": [
+        "ModifiedNSE.Native",
+        "SingularClosure.PeriodicFourierRealization",
+        "CInfSmall.Admission",
+        "C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY"
+      ]
+    },
+    "ModifiedNSE.NativeBoxViscosity": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/NativeBoxViscosity.lean",
+      "imports": [
+        "ModifiedNSE.MonsterTheorem",
+        "ModifiedNSE.Boxes"
+      ]
+    },
+    "ModifiedNSE.NativeCoverage": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/NativeCoverage.lean",
+      "imports": [
+        "ModifiedNSE.CoefficientCriterion",
+        "ModifiedNSE.NativeAssembly",
+        "ModifiedNSE.Assembly"
+      ]
+    },
+    "ModifiedNSE.ParallelCoverage": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ParallelCoverage.lean",
+      "imports": [
+        "ModifiedNSE.NativeCoverage",
+        "Emperor.Linear",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+      ]
+    },
+    "ModifiedNSE.ParallelRegularity": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ParallelRegularity.lean",
+      "imports": [
+        "ModifiedNSE.ParallelCoverage",
+        "MethbokeAddon.WeakFouriermanB.LocalGalerkinLimit",
+        "MethbokeAddon.WeakFouriermanB.FiniteCapAdmission",
+        "SingularClosure.HighOrderAccumulation"
+      ]
+    },
+    "ModifiedNSE.Periodic": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Periodic.lean",
+      "imports": [
+        "ModifiedNSE.Physical",
+        "ModifiedNSE.WindowComparison",
+        "ModifiedNSE.CutoffBounds"
+      ]
+    },
+    "ModifiedNSE.PeriodicBudget": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PeriodicBudget.lean",
+      "imports": [
+        "ModifiedNSE.Periodic",
+        "ModifiedNSE.Integrated"
+      ]
+    },
+    "ModifiedNSE.Physical": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Physical.lean",
+      "imports": [
+        "ModifiedNSE.Fourier",
+        "Mathlib.Analysis.Fourier.AddCircleMulti",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Basic",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic"
+      ]
+    },
+    "ModifiedNSE.PhysicalClassicalLimit": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalClassicalLimit.lean",
+      "imports": [
+        "ModifiedNSE.PhysicalPressure",
+        "ModifiedNSE.PhysicalTimeDerivative",
+        "ModifiedNSE.PhysicalLimitTransport"
+      ]
+    },
+    "ModifiedNSE.PhysicalFourierDerivatives": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierDerivatives.lean",
+      "imports": [
+        "ModifiedNSE.PhysicalFourierSynthesis"
+      ]
+    },
+    "ModifiedNSE.PhysicalFourierSynthesis": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean",
+      "imports": [
+        "ModifiedNSE.LatticeMoments",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension"
+      ]
+    },
+    "ModifiedNSE.PhysicalLimitMean": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalLimitMean.lean",
+      "imports": [
+        "ModifiedNSE.PhysicalLimitVelocity",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries"
+      ]
+    },
+    "ModifiedNSE.PhysicalLimitTransport": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalLimitTransport.lean",
+      "imports": [
+        "ModifiedNSE.PhysicalLimitMean",
+        "ModifiedNSE.PhysicalFourierDerivatives",
+        "ModifiedNSE.FourierEvolutionLimit"
+      ]
+    },
+    "ModifiedNSE.PhysicalLimitVelocity": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalLimitVelocity.lean",
+      "imports": [
+        "ModifiedNSE.GalerkinCoefficientLimit",
+        "ModifiedNSE.PhysicalFourierSynthesis"
+      ]
+    },
+    "ModifiedNSE.PhysicalLowDimensions": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalLowDimensions.lean",
+      "imports": [
+        "ModifiedNSE.MonsterTheorem",
+        "Mathlib.Analysis.Calculus.Deriv.Shift",
+        "Mathlib.Analysis.Calculus.MeanValue"
+      ]
+    },
+    "ModifiedNSE.PhysicalPressure": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalPressure.lean",
+      "imports": [
+        "ModifiedNSE.FourierRapid",
+        "ModifiedNSE.PhysicalLimitMean",
+        "ModifiedNSE.PhysicalFourierDerivatives"
+      ]
+    },
+    "ModifiedNSE.PhysicalScaling": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalScaling.lean",
+      "imports": [
+        "ModifiedNSE.Periodic",
+        "Mathlib.Analysis.Calculus.Deriv.CompMul",
+        "Mathlib.Algebra.Order.Field.Pointwise"
+      ]
+    },
+    "ModifiedNSE.PhysicalThresholdRay": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalThresholdRay.lean",
+      "imports": [
+        "ModifiedNSE.SmallDataAB"
+      ]
+    },
+    "ModifiedNSE.PhysicalTimeDerivative": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalTimeDerivative.lean",
+      "imports": [
+        "ModifiedNSE.ForwardTimeSeries",
+        "ModifiedNSE.FourierJetEvolution",
+        "ModifiedNSE.PhysicalLimitVelocity"
+      ]
+    },
+    "ModifiedNSE.PhysicalViscosityMonster": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityMonster.lean",
+      "imports": [
+        "ModifiedNSE.PhysicalClassicalLimit",
+        "ModifiedNSE.JointFourierSynthesis",
+        "ModifiedNSE.PhysicalThresholdRay"
+      ]
+    },
+    "ModifiedNSE.PhysicalViscosityUnion": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalViscosityUnion.lean",
+      "imports": [
+        "ModifiedNSE.PhysicalScaling",
+        "ModifiedNSE.AllOrderMoments",
+        "ModifiedNSE.PhysicalLowDimensions"
+      ]
+    },
+    "ModifiedNSE.Shear": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Shear.lean",
+      "imports": [
+        "ModifiedNSE.Dynamics",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+      ]
+    },
+    "ModifiedNSE.ShearExamples": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ShearExamples.lean",
+      "imports": [
+        "ModifiedNSE.ParallelRegularity",
+        "QuasiFeffermanB.FourierEnergy",
+        "SingularClosure.SobolevSmoothRealization"
+      ]
+    },
+    "ModifiedNSE.ShearGeneral": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ShearGeneral.lean",
+      "imports": [
+        "ModifiedNSE.Dynamics",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+      ]
+    },
+    "ModifiedNSE.ShellObstruction": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ShellObstruction.lean",
+      "imports": [
+        "ModifiedNSE.Kinetic",
+        "ModifiedNSE.ShearGeneral"
+      ]
+    },
+    "ModifiedNSE.SingleWindow": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/SingleWindow.lean",
+      "imports": [
+        "ModifiedNSE.AllDimensions",
+        "QuasiFeffermanB.GoodTime"
+      ]
+    },
+    "ModifiedNSE.SmallDataAB": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/SmallDataAB.lean",
+      "imports": [
+        "ModifiedNSE.PhysicalViscosityUnion",
+        "ModifiedNSE.MonsterEuclidean"
+      ]
+    },
+    "ModifiedNSE.SobolevBallAdmission": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/SobolevBallAdmission.lean",
+      "imports": [
+        "ModifiedNSE.PhysicalViscosityUnion"
+      ]
+    },
+    "ModifiedNSE.SpacetimeDirectional": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/SpacetimeDirectional.lean",
+      "imports": [
+        "ModifiedNSE.FourierRapid",
+        "ModifiedNSE.PhysicalFourierSynthesis",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.Normed.Operator.Prod"
+      ]
+    },
+    "ModifiedNSE.TwoDimensional": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/TwoDimensional.lean",
+      "imports": [
+        "ModifiedNSE.Kinetic",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+      ]
+    },
+    "ModifiedNSE.TwoDimensionalBudget": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/TwoDimensionalBudget.lean",
+      "imports": [
+        "ModifiedNSE.KineticDerivative",
+        "ModifiedNSE.TwoDimensional",
+        "ModifiedNSE.PeriodicBudget"
+      ]
+    },
+    "ModifiedNSE.TwoDimensionalCoverage": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/TwoDimensionalCoverage.lean",
+      "imports": [
+        "ModifiedNSE.Action",
+        "ModifiedNSE.CoefficientCriterion"
+      ]
+    },
+    "ModifiedNSE.ViscosityUnion": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ViscosityUnion.lean",
+      "imports": [
+        "ModifiedNSE.DimensionCoverage",
+        "ModifiedNSE.LatticeMoments",
+        "ModifiedNSE.GalerkinExistence",
+        "ModifiedNSE.CoefficientCriterion"
+      ]
+    },
+    "ModifiedNSE.ViscosityUnionAB": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/ViscosityUnionAB.lean",
+      "imports": [
+        "ModifiedNSE.PhysicalViscosityMonster",
+        "ModifiedNSE.NativeBoxViscosity",
+        "ModifiedNSE.SmallDataAB"
+      ]
+    },
+    "ModifiedNSE.WienerBootstrap": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/WienerBootstrap.lean",
+      "imports": [
+        "SingularClosure.LinearBudget"
+      ]
+    },
+    "ModifiedNSE.WienerConvolution": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/WienerConvolution.lean",
+      "imports": [
+        "ModifiedNSE.Dynamics",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+      ]
+    },
+    "ModifiedNSE.WindowComparison": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/WindowComparison.lean",
+      "imports": [
+        "ModifiedNSE.Fourier"
+      ]
+    },
+    "ModifiedNSEChecks": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSEChecks.lean",
+      "imports": [
+        "ModifiedNSEPhysicalUnionChecks",
+        "ModifiedNSEMonsterChecks",
+        "ModifiedNSEViscosityUnionChecks",
+        "ModifiedNSE"
+      ]
+    },
+    "ModifiedNSEMonsterChecks": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSEMonsterChecks.lean",
+      "imports": [
+        "ModifiedNSE.MonsterTheorem",
+        "ModifiedNSE.MonsterEuclidean"
+      ]
+    },
+    "ModifiedNSEPhysicalUnionChecks": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSEPhysicalUnionChecks.lean",
+      "imports": [
+        "ModifiedNSE.ViscosityUnionAB",
+        "ModifiedNSE.BoxFourierMoment",
+        "ModifiedNSE.PhysicalThresholdRay",
+        "ModifiedNSE.SmallDataAB",
+        "ModifiedNSE.NativeBoxViscosity",
+        "ModifiedNSE.SobolevBallAdmission",
+        "ModifiedNSE.FourierTimeLimit",
+        "ModifiedNSE.PhysicalLimitVelocity"
+      ]
+    },
+    "ModifiedNSEViscosityUnionChecks": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSEViscosityUnionChecks.lean",
+      "imports": [
+        "ModifiedNSE.ViscosityUnion"
+      ]
+    },
+    "NSEABReduction": {
+      "path": "LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean",
+      "imports": [
+        "MethbokeAddon.R3Ehrenfest.Contracts",
+        "MethbokeAddon.EhrenfestObstruction.Definitions",
+        "MethbokeAddon.WeakFouriermanB.WeakFouriermanB"
+      ]
+    },
+    "NSE_PAIRING_POINTWISE_LP_LIFT": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/NSE_PAIRING_POINTWISE_LP_LIFT.lean",
+      "imports": [
+        "NSE_POINTWISE_PAIRING_IDENTIFICATION",
+        "Mathlib.MeasureTheory.Function.LpSpace.Basic"
+      ]
+    },
+    "NSE_PHYSICAL_LP_DATA_CONSTRUCTION": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/NSE_PHYSICAL_LP_DATA_CONSTRUCTION.lean",
+      "imports": [
+        "NSE_PAIRING_POINTWISE_LP_LIFT",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp"
+      ]
+    },
+    "NSE_POINTWISE_PAIRING_IDENTIFICATION": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/NSE_POINTWISE_PAIRING_IDENTIFICATION.lean",
+      "imports": [
+        "H12_HOLDER_LP_ADAPTER",
+        "Mathlib.MeasureTheory.Integral.Bochner.L1"
+      ]
+    },
+    "PERIODIC_HHALF_L3_COMPONENT_COMPILER": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/PERIODIC_HHALF_L3_COMPONENT_COMPILER.lean",
+      "imports": [
+        "PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS"
+      ]
+    },
+    "PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS": {
+      "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS.lean",
+      "imports": [
+        "NSE_PHYSICAL_LP_DATA_CONSTRUCTION"
+      ]
+    },
+    "QFA.Endpoints.Agmon.Contracts": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QFA/Endpoints/Agmon/Contracts.lean",
+      "imports": [
+        "Mathlib.Analysis.Distribution.FourierMultiplier",
+        "Mathlib.Analysis.Fourier.LpSpace",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    "QFA.Endpoints.Composition.GoodTimeOfEnvelope": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QFA/Endpoints/Composition/GoodTimeOfEnvelope.lean",
+      "imports": [
+        "QFA.Endpoints.Energy.ProductBudget",
+        "QFA.Endpoints.GoodTime.Cutoff"
+      ]
+    },
+    "QFA.Endpoints.Energy.ProductBudget": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QFA/Endpoints/Energy/ProductBudget.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "QFA.Endpoints.GoodTime.Basic": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QFA/Endpoints/GoodTime/Basic.lean",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic"
+      ]
+    },
+    "QFA.Endpoints.GoodTime.Cutoff": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QFA/Endpoints/GoodTime/Cutoff.lean",
+      "imports": [
+        "QFA.Endpoints.GoodTime.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "QFA.Endpoints.Representation.Complexification": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QFA/Endpoints/Representation/Complexification.lean",
+      "imports": [
+        "QFA.Endpoints.Agmon.Contracts",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Calculus.ContDiff.Defs",
+        "Mathlib.Analysis.Calculus.FDeriv.Const",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    "QFA.Endpoints.Representation.EnergyProfile": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QFA/Endpoints/Representation/EnergyProfile.lean",
+      "imports": [
+        "Mathlib",
+        "QFA.Endpoints.Composition.GoodTimeOfEnvelope"
+      ]
+    },
+    "QuasiFeffermanB.CaloricAdmission": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricAdmission.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSerrinUniqueness"
+      ]
+    },
+    "QuasiFeffermanB.CaloricBarrier": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricBarrier.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "QuasiFeffermanB.CaloricBootstrap": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricBootstrap.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricFiniteNorm",
+        "QuasiFeffermanB.CaloricBarrier"
+      ]
+    },
+    "QuasiFeffermanB.CaloricCompactness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricCompactness.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricH2",
+        "SingularClosure.CriticalTraceClosure",
+        "SingularClosure.CriticalUniformBounds"
+      ]
+    },
+    "QuasiFeffermanB.CaloricConstants": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricConstants.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricBarrier"
+      ]
+    },
+    "QuasiFeffermanB.CaloricConvolution": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricConvolution.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "QuasiFeffermanB.CaloricEnstrophy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricEnstrophy.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeSeed",
+        "SingularClosure.HighOrderEstimate"
+      ]
+    },
+    "QuasiFeffermanB.CaloricFiniteNorm": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricFiniteNorm.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricConvolution",
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.HighOrderProduct"
+      ]
+    },
+    "QuasiFeffermanB.CaloricFlowControl": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricFlowControl.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricCompactness",
+        "QuasiFeffermanB.CaloricAdmission",
+        "SingularClosure.CriticalSerrinTime",
+        "SingularClosure.CriticalCubeL2"
+      ]
+    },
+    "QuasiFeffermanB.CaloricFourierBridge": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricFourierBridge.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricMultiplier",
+        "SingularClosure.FourierSobolevOperators",
+        "SingularClosure.GalerkinEnergy",
+        "SingularClosure.CriticalSpaces"
+      ]
+    },
+    "QuasiFeffermanB.CaloricFourierEstimate": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricFourierEstimate.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricFrequencyGeometry"
+      ]
+    },
+    "QuasiFeffermanB.CaloricFrequencyGeometry": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricFrequencyGeometry.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricFourierBridge"
+      ]
+    },
+    "QuasiFeffermanB.CaloricGalerkinBudget": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricGalerkinBudget.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricMultiplier",
+        "QuasiFeffermanB.CaloricConvolution",
+        "SingularClosure.StrongAccumulation"
+      ]
+    },
+    "QuasiFeffermanB.CaloricGalerkinMajorant": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricGalerkinMajorant.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricGalerkinBudget",
+        "QuasiFeffermanB.CaloricBootstrap",
+        "QuasiFeffermanB.CaloricKernel",
+        "QuasiFeffermanB.CaloricConstants",
+        "QuasiFeffermanB.CaloricPhysicalControl"
+      ]
+    },
+    "QuasiFeffermanB.CaloricH1Regularity": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricH1Regularity.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricFlowControl"
+      ]
+    },
+    "QuasiFeffermanB.CaloricH2": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricH2.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricPhysicalControl",
+        "QuasiFeffermanB.CaloricSmoothing"
+      ]
+    },
+    "QuasiFeffermanB.CaloricKernel": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricKernel.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "QuasiFeffermanB.CaloricMultiplier": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricMultiplier.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "QuasiFeffermanB.CaloricNumericalAdmission": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricNumericalAdmission.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricGalerkinMajorant",
+        "QuasiFeffermanB.CaloricFourierEstimate",
+        "QuasiFeffermanB.FiniteCaloricSchur",
+        "QuasiFeffermanB.ExactAdmission"
+      ]
+    },
+    "QuasiFeffermanB.CaloricPhysicalControl": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricPhysicalControl.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricMultiplier",
+        "QuasiFeffermanB.CaloricEnstrophy",
+        "SingularClosure.CriticalCubeL2",
+        "SingularClosure.EnstrophyAbsorption"
+      ]
+    },
+    "QuasiFeffermanB.CaloricSmoothing": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CaloricSmoothing.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeHighOrder",
+        "SingularClosure.CriticalPositiveLimit"
+      ]
+    },
+    "QuasiFeffermanB.CriticalTimeBudget": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/CriticalTimeBudget.lean",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.Tactic",
+        "QuasiFeffermanB.FourierEnergy",
+        "QuasiFeffermanB.LHEnergy"
+      ]
+    },
+    "QuasiFeffermanB.Cutoff": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/Cutoff.lean",
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ]
+    },
+    "QuasiFeffermanB.Endpoints.FiniteTimeTest": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/Endpoints/FiniteTimeTest.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyFiniteWeakPairing",
+        "QuasiFeffermanB.SpatialAdmission",
+        "SingularClosure.CriticalGalerkin",
+        "SingularClosure.SmoothFourierLaplacian"
+      ]
+    },
+    "QuasiFeffermanB.Endpoints.InitialCoefficients": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/Endpoints/InitialCoefficients.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyDatumApproximation",
+        "SingularClosure.SobolevLimitInitial"
+      ]
+    },
+    "QuasiFeffermanB.Endpoints.LerayHopfExistence": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/Endpoints/LerayHopfExistence.lean",
+      "imports": [
+        "QuasiFeffermanB.Endpoints.InitialCoefficients",
+        "QuasiFeffermanB.Endpoints.PhysicalMomentum",
+        "QuasiFeffermanB.Endpoints.LimitEnergy",
+        "QuasiFeffermanB.EnergyPhysicalContinuity",
+        "QuasiFeffermanB.EnergyPhysicalTrace",
+        "Mathlib.MeasureTheory.Measure.Restrict"
+      ]
+    },
+    "QuasiFeffermanB.Endpoints.LimitEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/Endpoints/LimitEnergy.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalLimit",
+        "QuasiFeffermanB.EnergyLimitEnergy",
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+        "Mathlib.MeasureTheory.Measure.Restrict"
+      ]
+    },
+    "QuasiFeffermanB.Endpoints.PhysicalMomentum": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/Endpoints/PhysicalMomentum.lean",
+      "imports": [
+        "QuasiFeffermanB.Endpoints.WeakH0Limit",
+        "QuasiFeffermanB.Endpoints.FiniteTimeTest",
+        "QuasiFeffermanB.Endpoints.TestProjection",
+        "QuasiFeffermanB.EnergyGlobalLimit",
+        "QuasiFeffermanB.EnergyTransportContinuity",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ]
+    },
+    "QuasiFeffermanB.Endpoints.TestProjection": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/Endpoints/TestProjection.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyTestDecay",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.SobolevSmoothRealization",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries",
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic"
+      ]
+    },
+    "QuasiFeffermanB.Endpoints.WeakH0Limit": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/Endpoints/WeakH0Limit.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyWeakContinuity",
+        "QuasiFeffermanB.EnergyPhysicalContinuity",
+        "QuasiFeffermanB.EnergyGalerkinCompactness",
+        "SingularClosure.CriticalLimitUniform",
+        "SingularClosure.CriticalWeakGradient"
+      ]
+    },
+    "QuasiFeffermanB.EnergyDatumApproximation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyDatumApproximation.lean",
+      "imports": [
+        "QuasiFeffermanB.SpatialAdmission",
+        "QuasiFeffermanB.PhysicalFourierL2",
+        "QuasiFeffermanB.EnergyLimitCompatibility",
+        "SingularClosure.CriticalInitialEnergy"
+      ]
+    },
+    "QuasiFeffermanB.EnergyFiniteWeakPairing": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyFiniteWeakPairing.lean",
+      "imports": [
+        "SingularClosure.CriticalClassicalWeakMomentum",
+        "SingularClosure.GalerkinTimeDerivative"
+      ]
+    },
+    "QuasiFeffermanB.EnergyGalerkinCompactness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyGalerkinCompactness.lean",
+      "imports": [
+        "SingularClosure.CriticalLimit",
+        "SingularClosure.FourierLimitEquation",
+        "SingularClosure.FourierSobolevOperators"
+      ]
+    },
+    "QuasiFeffermanB.EnergyGlobalCoefficient": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyGlobalCoefficient.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGalerkinCompactness",
+        "SingularClosure.CountableCompactExtraction"
+      ]
+    },
+    "QuasiFeffermanB.EnergyGlobalLimit": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyGlobalLimit.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalCoefficient",
+        "QuasiFeffermanB.EnergyLimitCompatibility",
+        "SingularClosure.CriticalLimitFatou",
+        "SingularClosure.CriticalUniformBounds"
+      ]
+    },
+    "QuasiFeffermanB.EnergyGlobalPhysical": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyGlobalPhysical.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyH1Realization"
+      ]
+    },
+    "QuasiFeffermanB.EnergyH1Realization": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyH1Realization.lean",
+      "imports": [
+        "QuasiFeffermanB.PhysicalFourierL2",
+        "SingularClosure.CriticalSmoothParseval",
+        "SingularClosure.CriticalGradientEnergyBound"
+      ]
+    },
+    "QuasiFeffermanB.EnergyLimitCompatibility": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyLimitCompatibility.lean",
+      "imports": [
+        "QuasiFeffermanB.LHExistence",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure"
+      ]
+    },
+    "QuasiFeffermanB.EnergyLimitEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyLimitEnergy.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalPhysical",
+        "SingularClosure.CriticalLimitFatou",
+        "SingularClosure.CriticalUniformBounds"
+      ]
+    },
+    "QuasiFeffermanB.EnergyPeriodicRepresentative": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyPeriodicRepresentative.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGlobalPhysical"
+      ]
+    },
+    "QuasiFeffermanB.EnergyPhysicalContinuity": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyPhysicalContinuity.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyWeakContinuity",
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "SingularClosure.CriticalWeakGradient",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint"
+      ]
+    },
+    "QuasiFeffermanB.EnergyPhysicalTrace": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyPhysicalTrace.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "QuasiFeffermanB.EnergyWeakContinuity"
+      ]
+    },
+    "QuasiFeffermanB.EnergyTestDecay": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyTestDecay.lean",
+      "imports": [
+        "SingularClosure.CriticalClassicalWeakMomentum",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.HighOrderEstimate"
+      ]
+    },
+    "QuasiFeffermanB.EnergyTimeCompactness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyTimeCompactness.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyGalerkinCompactness",
+        "SingularClosure.CriticalLimitUniform",
+        "SingularClosure.SobolevTimeL2Compactness",
+        "SingularClosure.CriticalGalerkinTrajectory"
+      ]
+    },
+    "QuasiFeffermanB.EnergyTransportContinuity": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyTransportContinuity.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyPeriodicRepresentative",
+        "Mathlib.MeasureTheory.Function.Holder"
+      ]
+    },
+    "QuasiFeffermanB.EnergyWeakContinuity": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/EnergyWeakContinuity.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "Mathlib.Topology.UniformSpace.UniformConvergence",
+        "Mathlib.Analysis.InnerProductSpace.Basic"
+      ]
+    },
+    "QuasiFeffermanB.ExactAdmission": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/ExactAdmission.lean",
+      "imports": [
+        "QuasiFeffermanB.RegularReference",
+        "QuasiFeffermanB.PhysicalH1Admission",
+        "QuasiFeffermanB.CaloricH1Regularity"
+      ]
+    },
+    "QuasiFeffermanB.FiniteCaloricSchur": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/FiniteCaloricSchur.lean",
+      "imports": [
+        "QuasiFeffermanB.CaloricKernel",
+        "QuasiFeffermanB.CaloricMultiplier",
+        "QuasiFeffermanB.ThetaSchur",
+        "QuasiFeffermanB.ThetaResolvent",
+        "SingularClosure.CriticalInitialEnergy"
+      ]
+    },
+    "QuasiFeffermanB.FourierEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/FourierEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalInitialPhysicalFourier",
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.CriticalLerayHopf",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ]
+    },
+    "QuasiFeffermanB.GoodTime": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/GoodTime.lean",
+      "imports": [
+        "QuasiFeffermanB.CriticalTimeBudget"
+      ]
+    },
+    "QuasiFeffermanB.LHEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/LHEnergy.lean",
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ]
+    },
+    "QuasiFeffermanB.LHExistence": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/LHExistence.lean",
+      "imports": [
+        "QuasiFeffermanB.EnergyTimeCompactness",
+        "QuasiFeffermanB.Semantics"
+      ]
+    },
+    "QuasiFeffermanB.LHRestart": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/LHRestart.lean",
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalWeakGradient",
+        "Mathlib.MeasureTheory.Measure.Restrict",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "QuasiFeffermanB.TimeTranslate"
+      ]
+    },
+    "QuasiFeffermanB.MeanPreservation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/MeanPreservation.lean",
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ]
+    },
+    "QuasiFeffermanB.PhysicalFourierL2": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/PhysicalFourierL2.lean",
+      "imports": [
+        "QuasiFeffermanB.SpatialAdmission"
+      ]
+    },
+    "QuasiFeffermanB.PhysicalH1Admission": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/PhysicalH1Admission.lean",
+      "imports": [
+        "QuasiFeffermanB.PhysicalFourierL2"
+      ]
+    },
+    "QuasiFeffermanB.RegularReference": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/RegularReference.lean",
+      "imports": [
+        "QuasiFeffermanB.FourierEnergy",
+        "QuasiFeffermanB.Semantics",
+        "SingularClosure.CriticalSerrinUniqueness"
+      ]
+    },
+    "QuasiFeffermanB.RootAssembly": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/RootAssembly.lean",
+      "imports": [
+        "QuasiFeffermanB.GoodTime",
+        "QuasiFeffermanB.MeanPreservation",
+        "QuasiFeffermanB.RegularReference",
+        "QuasiFeffermanB.CaloricAdmission",
+        "QuasiFeffermanB.SafeCutoff",
+        "QuasiFeffermanB.TailEnergy",
+        "QuasiFeffermanB.TailUniqueness"
+      ]
+    },
+    "QuasiFeffermanB.RootContract": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/RootContract.lean",
+      "imports": [
+        "QuasiFeffermanB.Semantics"
+      ]
+    },
+    "QuasiFeffermanB.SafeCutoff": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/SafeCutoff.lean",
+      "imports": [
+        "QuasiFeffermanB.TailRegularity",
+        "QuasiFeffermanB.ZeroData"
+      ]
+    },
+    "QuasiFeffermanB.Semantics": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/Semantics.lean",
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalInitialPhysicalFourier"
+      ]
+    },
+    "QuasiFeffermanB.SpatialAdmission": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/SpatialAdmission.lean",
+      "imports": [
+        "QuasiFeffermanB.FourierEnergy",
+        "QuasiFeffermanB.MeanPreservation",
+        "SingularClosure.CriticalRegularityContracts"
+      ]
+    },
+    "QuasiFeffermanB.TailChain": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/TailChain.lean",
+      "imports": [
+        "QuasiFeffermanB.RootAssembly",
+        "QuasiFeffermanB.CaloricNumericalAdmission"
+      ]
+    },
+    "QuasiFeffermanB.TailEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/TailEnergy.lean",
+      "imports": [
+        "QuasiFeffermanB.RootContract",
+        "QuasiFeffermanB.LHRestart",
+        "SingularClosure.CriticalClassicalWeakMomentum",
+        "SingularClosure.CriticalPositiveFlow"
+      ]
+    },
+    "QuasiFeffermanB.TailRegularity": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/TailRegularity.lean",
+      "imports": [
+        "QuasiFeffermanB.RootContract",
+        "SingularClosure.CriticalPositiveFlow"
+      ]
+    },
+    "QuasiFeffermanB.TailUniqueness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/TailUniqueness.lean",
+      "imports": [
+        "QuasiFeffermanB.TailEnergy",
+        "QuasiFeffermanB.TailRegularity",
+        "SingularClosure.CriticalSerrinUniqueness"
+      ]
+    },
+    "QuasiFeffermanB.ThetaGaussian": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/ThetaGaussian.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "QuasiFeffermanB.ThetaLattice": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/ThetaLattice.lean",
+      "imports": [
+        "QuasiFeffermanB.ThetaGaussian",
+        "SingularClosure.LerayPressure"
+      ]
+    },
+    "QuasiFeffermanB.ThetaResolvent": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/ThetaResolvent.lean",
+      "imports": [
+        "QuasiFeffermanB.ThetaLattice",
+        "SingularClosure.PeriodicPoincare"
+      ]
+    },
+    "QuasiFeffermanB.ThetaSchur": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/ThetaSchur.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "QuasiFeffermanB.TimeTranslate": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/TimeTranslate.lean",
+      "imports": [
+        "SingularClosure.CriticalSmoothEnergy",
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+        "Mathlib.Dynamics.Ergodic.MeasurePreserving"
+      ]
+    },
+    "QuasiFeffermanB.ZeroData": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/QuasiFeffermanB/ZeroData.lean",
+      "imports": [
+        "QuasiFeffermanB.Cutoff",
+        "QuasiFeffermanB.LHRestart"
+      ]
+    },
+    "SingularClosure.Admission": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Admission.lean",
+      "imports": [
+        "SingularClosure.Galerkin"
+      ]
+    },
+    "SingularClosure.Ax6ExactBudget": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Ax6ExactBudget.lean",
+      "imports": [
+        "SingularClosure.FiniteParseval",
+        "SingularClosure.GalerkinEnergyIntegral"
+      ]
+    },
+    "SingularClosure.CanonicalGalerkin": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CanonicalGalerkin.lean",
+      "imports": [
+        "SingularClosure.GalerkinGlobal",
+        "SingularClosure.Admission"
+      ]
+    },
+    "SingularClosure.CanonicalRhsSobolev": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CanonicalRhsSobolev.lean",
+      "imports": [
+        "SingularClosure.FourierLimitEquation",
+        "SingularClosure.HighOrderTimeModulus",
+        "SingularClosure.SobolevCoefficientCalculus"
+      ]
+    },
+    "SingularClosure.Contracts": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "SingularClosure.ConvectionBound": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/ConvectionBound.lean",
+      "imports": [
+        "SingularClosure.EnstrophyAbsorption"
+      ]
+    },
+    "SingularClosure.CoordinateAverage": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CoordinateAverage.lean",
+      "imports": [
+        "SingularClosure.Contracts"
+      ]
+    },
+    "SingularClosure.CoordinateAverageCalculus": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CoordinateAverageCalculus.lean",
+      "imports": [
+        "SingularClosure.CoordinateAverage"
+      ]
+    },
+    "SingularClosure.CoordinateAverageOrthogonal": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean",
+      "imports": [
+        "SingularClosure.CoordinateAverage",
+        "SingularClosure.PhysicalEnstrophy"
+      ]
+    },
+    "SingularClosure.CountableCompactExtraction": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CountableCompactExtraction.lean",
+      "imports": [
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Sequences"
+      ]
+    },
+    "SingularClosure.CriticalAdmissibleTimes": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalAdmissibleTimes.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "SingularClosure.CriticalClassicalWeakMomentum": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalClassicalWeakMomentum.lean",
+      "imports": [
+        "SingularClosure.CriticalSmoothEnergy",
+        "SingularClosure.CriticalRoughTransport",
+        "SingularClosure.CriticalPhysicalLpZero"
+      ]
+    },
+    "SingularClosure.CriticalComplexSobolev": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalComplexSobolev.lean",
+      "imports": [
+        "SingularClosure.PeriodicSobolev"
+      ]
+    },
+    "SingularClosure.CriticalCubeL2": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalCubeL2.lean",
+      "imports": [
+        "SingularClosure.CriticalRegularityContracts",
+        "SingularClosure.PeriodicFourierRealization",
+        "SingularClosure.CriticalSobolevDual",
+        "SingularClosure.PeriodicSobolev"
+      ]
+    },
+    "SingularClosure.CriticalDissipation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalDissipation.lean",
+      "imports": [
+        "SingularClosure.CriticalInvariant"
+      ]
+    },
+    "SingularClosure.CriticalEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.PhysicalBilinear"
+      ]
+    },
+    "SingularClosure.CriticalFourierInterpolation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalFourierInterpolation.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy",
+        "SingularClosure.CriticalSpaces",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+      ]
+    },
+    "SingularClosure.CriticalGalerkin": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalGalerkin.lean",
+      "imports": [
+        "SingularClosure.GalerkinInvariant",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.InitialFourier",
+        "SingularClosure.FiniteParseval"
+      ]
+    },
+    "SingularClosure.CriticalGalerkinTrajectory": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalGalerkinTrajectory.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.CriticalLimit",
+        "SingularClosure.GalerkinExistence"
+      ]
+    },
+    "SingularClosure.CriticalGradientEnergyBound": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalGradientEnergyBound.lean",
+      "imports": [
+        "SingularClosure.CriticalH1Algebra",
+        "SingularClosure.PeriodicSobolev",
+        "SingularClosure.CriticalYoung",
+        "SingularClosure.CriticalSerrinEstimate",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ]
+    },
+    "SingularClosure.CriticalH1Algebra": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalH1Algebra.lean",
+      "imports": [
+        "SingularClosure.CriticalRoughTransport",
+        "SingularClosure.CriticalSmoothCancellation"
+      ]
+    },
+    "SingularClosure.CriticalHolder": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalHolder.lean",
+      "imports": [
+        "SingularClosure.CriticalEnergy",
+        "SingularClosure.PeriodicNonlinear"
+      ]
+    },
+    "SingularClosure.CriticalInitialEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalInitialEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalEnergy",
+        "SingularClosure.CriticalGalerkin"
+      ]
+    },
+    "SingularClosure.CriticalInitialPhysicalFourier": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalInitialPhysicalFourier.lean",
+      "imports": [
+        "SingularClosure.CriticalCubeL2",
+        "SingularClosure.CriticalGalerkin"
+      ]
+    },
+    "SingularClosure.CriticalInvariant": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalInvariant.lean",
+      "imports": [
+        "SingularClosure.LinearBudget"
+      ]
+    },
+    "SingularClosure.CriticalLerayHopf": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLerayHopf.lean",
+      "imports": [
+        "SingularClosure.CriticalH1Algebra",
+        "SingularClosure.CriticalUniqueness"
+      ]
+    },
+    "SingularClosure.CriticalLimit": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLimit.lean",
+      "imports": [
+        "SingularClosure.CriticalSpaces",
+        "SingularClosure.CriticalGalerkin",
+        "SingularClosure.GalerkinCoefficientCompactness",
+        "SingularClosure.CountableCompactExtraction",
+        "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli"
+      ]
+    },
+    "SingularClosure.CriticalLimitEquation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLimitEquation.lean",
+      "imports": [
+        "SingularClosure.FourierLimitEquation"
+      ]
+    },
+    "SingularClosure.CriticalLimitFatou": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLimitFatou.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitGlobal",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ]
+    },
+    "SingularClosure.CriticalLimitGlobal": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLimitGlobal.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitTimeL2"
+      ]
+    },
+    "SingularClosure.CriticalLimitRepresentatives": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLimitRepresentatives.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitFatou",
+        "SingularClosure.CriticalTraceGalerkin"
+      ]
+    },
+    "SingularClosure.CriticalLimitTail": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLimitTail.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesEmbedding",
+        "SingularClosure.CriticalGalerkinTrajectory"
+      ]
+    },
+    "SingularClosure.CriticalLimitTimeL2": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLimitTimeL2.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitUniform",
+        "SingularClosure.SobolevTimeL2Compactness"
+      ]
+    },
+    "SingularClosure.CriticalLimitUniform": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLimitUniform.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitTail",
+        "SingularClosure.SobolevFourierConstraints"
+      ]
+    },
+    "SingularClosure.CriticalLocalUniqueness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalLocalUniqueness.lean",
+      "imports": [
+        "SingularClosure.CriticalUniqueness"
+      ]
+    },
+    "SingularClosure.CriticalNegativeEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalNegativeEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalEnergy",
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.LerayL2Contraction"
+      ]
+    },
+    "SingularClosure.CriticalNegativeTransport": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalNegativeTransport.lean",
+      "imports": [
+        "SingularClosure.CriticalNegativeEnergy",
+        "SingularClosure.CriticalHolder",
+        "SingularClosure.CriticalSobolev"
+      ]
+    },
+    "SingularClosure.CriticalNonlinear": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalNonlinear.lean",
+      "imports": [
+        "SingularClosure.CriticalHolder",
+        "SingularClosure.CriticalSobolev"
+      ]
+    },
+    "SingularClosure.CriticalPeriodicIBP": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPeriodicIBP.lean",
+      "imports": [
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.SmoothFourierLaplacian",
+        "SingularClosure.PhysicalEnergy"
+      ]
+    },
+    "SingularClosure.CriticalPhysicalH1": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPhysicalH1.lean",
+      "imports": [
+        "SingularClosure.CriticalWeakGradient",
+        "SingularClosure.PeriodicSobolev",
+        "Mathlib.MeasureTheory.Function.ConvergenceInMeasure"
+      ]
+    },
+    "SingularClosure.CriticalPhysicalLpZero": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPhysicalLpZero.lean",
+      "imports": [
+        "SingularClosure.Contracts"
+      ]
+    },
+    "SingularClosure.CriticalPhysicalQuantitative": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPhysicalQuantitative.lean",
+      "imports": [
+        "SingularClosure.CriticalQuantitative",
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSmoothParseval"
+      ]
+    },
+    "SingularClosure.CriticalPositiveFlow": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositiveFlow.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeSmooth",
+        "SingularClosure.CriticalPositivePhysical",
+        "SingularClosure.PhysicalNSEIdentity",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.FourierSobolevRhs"
+      ]
+    },
+    "SingularClosure.CriticalPositiveLimit": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositiveLimit.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalPositiveLimitCalculus",
+        "SingularClosure.CriticalPositiveTimeHighOrder"
+      ]
+    },
+    "SingularClosure.CriticalPositiveLimitCalculus": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositiveLimitCalculus.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitEquation",
+        "SingularClosure.SobolevCoefficientCalculus"
+      ]
+    },
+    "SingularClosure.CriticalPositivePhysical": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositivePhysical.lean",
+      "imports": [
+        "SingularClosure.PhysicalTimeDerivative",
+        "SingularClosure.CriticalPositivePressure"
+      ]
+    },
+    "SingularClosure.CriticalPositivePressure": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositivePressure.lean",
+      "imports": [
+        "SingularClosure.SobolevPressure",
+        "SingularClosure.CriticalPositiveSpacetime"
+      ]
+    },
+    "SingularClosure.CriticalPositiveSpacetime": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositiveSpacetime.lean",
+      "imports": [
+        "SingularClosure.SobolevSpacetimeSmooth"
+      ]
+    },
+    "SingularClosure.CriticalPositiveTimeEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositiveTimeEnergy.lean",
+      "imports": [
+        "SingularClosure.LinearBudget"
+      ]
+    },
+    "SingularClosure.CriticalPositiveTimeHighOrder": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositiveTimeHighOrder.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeEnergy",
+        "SingularClosure.HighOrderEstimate",
+        "SingularClosure.CriticalPositiveTimeSeed"
+      ]
+    },
+    "SingularClosure.CriticalPositiveTimeScalar": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositiveTimeScalar.lean",
+      "imports": [
+        "SingularClosure.CubicBudget"
+      ]
+    },
+    "SingularClosure.CriticalPositiveTimeSeed": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositiveTimeSeed.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveTimeScalar",
+        "SingularClosure.SmallDataAX6Closure",
+        "SingularClosure.StrongAccumulation",
+        "SingularClosure.StrongSobolevRealization",
+        "SingularClosure.HighOrderGalerkin"
+      ]
+    },
+    "SingularClosure.CriticalPositiveTimeSmooth": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalPositiveTimeSmooth.lean",
+      "imports": [
+        "SingularClosure.SobolevScaleTimeSmooth",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Slope"
+      ]
+    },
+    "SingularClosure.CriticalQuantitative": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalQuantitative.lean",
+      "imports": [
+        "SingularClosure.CriticalUniformBounds",
+        "SingularClosure.CriticalLimitRepresentatives"
+      ]
+    },
+    "SingularClosure.CriticalRegularityContracts": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalRegularityContracts.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSpacesEmbedding"
+      ]
+    },
+    "SingularClosure.CriticalRelativeEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalRelativeEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalSmoothEnergy"
+      ]
+    },
+    "SingularClosure.CriticalRelativeEnergyIntegrable": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalRelativeEnergyIntegrable.lean",
+      "imports": [
+        "SingularClosure.CriticalLerayHopf",
+        "SingularClosure.CriticalSmoothEnergy"
+      ]
+    },
+    "SingularClosure.CriticalRelativeEnergyTransport": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalRelativeEnergyTransport.lean",
+      "imports": [
+        "SingularClosure.CriticalRelativeEnergy",
+        "SingularClosure.CriticalRelativeNonlinear"
+      ]
+    },
+    "SingularClosure.CriticalRelativeNonlinear": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalRelativeNonlinear.lean",
+      "imports": [
+        "SingularClosure.CriticalH1Algebra"
+      ]
+    },
+    "SingularClosure.CriticalRoughHolder": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalRoughHolder.lean",
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1",
+        "SingularClosure.CriticalRoughTransport",
+        "SingularClosure.PeriodicNonlinear"
+      ]
+    },
+    "SingularClosure.CriticalRoughTransport": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalRoughTransport.lean",
+      "imports": [
+        "SingularClosure.CriticalPhysicalH1"
+      ]
+    },
+    "SingularClosure.CriticalSerrinEstimate": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSerrinEstimate.lean",
+      "imports": [
+        "SingularClosure.CriticalRoughHolder"
+      ]
+    },
+    "SingularClosure.CriticalSerrinTime": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSerrinTime.lean",
+      "imports": [
+        "SingularClosure.CriticalPhysicalQuantitative",
+        "SingularClosure.CriticalRegularityContracts",
+        "SingularClosure.CriticalSmoothEnergyNorm",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalSpatialNormMeasurable",
+        "SingularClosure.CriticalPhysicalLpZero"
+      ]
+    },
+    "SingularClosure.CriticalSerrinUniqueness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSerrinUniqueness.lean",
+      "imports": [
+        "SingularClosure.CriticalRelativeEnergyTransport",
+        "SingularClosure.CriticalRelativeEnergyIntegrable",
+        "SingularClosure.CriticalGradientEnergyBound",
+        "SingularClosure.CriticalSmoothLpContinuity",
+        "SingularClosure.CriticalAdmissibleTimes",
+        "SingularClosure.CriticalLocalUniqueness"
+      ]
+    },
+    "SingularClosure.CriticalSmoothCancellation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSmoothCancellation.lean",
+      "imports": [
+        "SingularClosure.CriticalPeriodicIBP"
+      ]
+    },
+    "SingularClosure.CriticalSmoothEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSmoothEnergy.lean",
+      "imports": [
+        "SingularClosure.CriticalWeakMomentum",
+        "SingularClosure.CriticalSmoothCancellation",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ]
+    },
+    "SingularClosure.CriticalSmoothEnergyNorm": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSmoothEnergyNorm.lean",
+      "imports": [
+        "SingularClosure.CriticalSmoothParseval"
+      ]
+    },
+    "SingularClosure.CriticalSmoothLpContinuity": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSmoothLpContinuity.lean",
+      "imports": [
+        "SingularClosure.CriticalSmoothEnergy",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+      ]
+    },
+    "SingularClosure.CriticalSmoothParseval": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSmoothParseval.lean",
+      "imports": [
+        "SingularClosure.CriticalSpaces",
+        "SingularClosure.FourierProduct",
+        "SingularClosure.PhysicalEnergy"
+      ]
+    },
+    "SingularClosure.CriticalSobolev": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSobolev.lean",
+      "imports": [
+        "SingularClosure.CriticalSobolevSpectral",
+        "SingularClosure.CriticalSobolevInterpolation",
+        "SingularClosure.CriticalSobolevMass",
+        "SingularClosure.CriticalComplexSobolev",
+        "SingularClosure.CriticalSobolevVector"
+      ]
+    },
+    "SingularClosure.CriticalSobolevAnalytic": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSobolevAnalytic.lean",
+      "imports": [
+        "SingularClosure.PhysicalEnstrophy",
+        "Mathlib.Analysis.Complex.Hadamard",
+        "Mathlib.Analysis.Calculus.ParametricIntegral"
+      ]
+    },
+    "SingularClosure.CriticalSobolevDual": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSobolevDual.lean",
+      "imports": [
+        "SingularClosure.CriticalSobolevAnalytic",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm"
+      ]
+    },
+    "SingularClosure.CriticalSobolevInterpolation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSobolevInterpolation.lean",
+      "imports": [
+        "SingularClosure.CriticalSobolevDual"
+      ]
+    },
+    "SingularClosure.CriticalSobolevMass": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSobolevMass.lean",
+      "imports": [
+        "SingularClosure.PeriodicSobolev"
+      ]
+    },
+    "SingularClosure.CriticalSobolevSpectral": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSobolevSpectral.lean",
+      "imports": [
+        "SingularClosure.CriticalSobolevAnalytic",
+        "SingularClosure.CriticalFourierInterpolation",
+        "SingularClosure.FiniteParseval",
+        "SingularClosure.FourierDecay"
+      ]
+    },
+    "SingularClosure.CriticalSobolevVector": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSobolevVector.lean",
+      "imports": [
+        "SingularClosure.CriticalComplexSobolev",
+        "SingularClosure.CriticalFourierInterpolation"
+      ]
+    },
+    "SingularClosure.CriticalSpaces": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSpaces.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.PeriodicPoincare"
+      ]
+    },
+    "SingularClosure.CriticalSpacesCutoff": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSpacesCutoff.lean",
+      "imports": [
+        "SingularClosure.CriticalSpaces"
+      ]
+    },
+    "SingularClosure.CriticalSpacesEmbedding": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSpacesEmbedding.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.SobolevL2Realization"
+      ]
+    },
+    "SingularClosure.CriticalSpatialNormMeasurable": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalSpatialNormMeasurable.lean",
+      "imports": [
+        "SingularClosure.CriticalPositiveFlow",
+        "SingularClosure.CriticalSerrinEstimate",
+        "Mathlib.MeasureTheory.Measure.Prod"
+      ]
+    },
+    "SingularClosure.CriticalTimeDerivative": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTimeDerivative.lean",
+      "imports": [
+        "SingularClosure.CriticalNegativeTransport",
+        "SingularClosure.CriticalGalerkinTrajectory",
+        "SingularClosure.SmallDataAX6Closure"
+      ]
+    },
+    "SingularClosure.CriticalTrace": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTrace.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "SingularClosure.CriticalTraceAnnulus": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTraceAnnulus.lean",
+      "imports": [
+        "SingularClosure.CriticalTraceFourier",
+        "SingularClosure.CriticalTraceTail",
+        "SingularClosure.CriticalSpacesEmbedding"
+      ]
+    },
+    "SingularClosure.CriticalTraceBand": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTraceBand.lean",
+      "imports": [
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.CriticalSpaces"
+      ]
+    },
+    "SingularClosure.CriticalTraceClosure": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTraceClosure.lean",
+      "imports": [
+        "SingularClosure.CriticalLimitRepresentatives",
+        "SingularClosure.CriticalLimitGlobal"
+      ]
+    },
+    "SingularClosure.CriticalTraceFourier": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTraceFourier.lean",
+      "imports": [
+        "SingularClosure.CriticalTraceBand",
+        "SingularClosure.CriticalSpacesCutoff"
+      ]
+    },
+    "SingularClosure.CriticalTraceGalerkin": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTraceGalerkin.lean",
+      "imports": [
+        "SingularClosure.CriticalTracePrimitive",
+        "SingularClosure.CriticalLimitEquation",
+        "SingularClosure.CriticalGalerkin",
+        "SingularClosure.CriticalGalerkinTrajectory"
+      ]
+    },
+    "SingularClosure.CriticalTraceLimit": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTraceLimit.lean",
+      "imports": [
+        "SingularClosure.CriticalTrace",
+        "SingularClosure.CriticalSpaces"
+      ]
+    },
+    "SingularClosure.CriticalTracePrimitive": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTracePrimitive.lean",
+      "imports": [
+        "SingularClosure.CriticalTraceStrong"
+      ]
+    },
+    "SingularClosure.CriticalTraceStrong": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTraceStrong.lean",
+      "imports": [
+        "SingularClosure.CriticalTraceAnnulus",
+        "SingularClosure.CriticalTraceLimit"
+      ]
+    },
+    "SingularClosure.CriticalTraceTail": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalTraceTail.lean",
+      "imports": [
+        "SingularClosure.CriticalSpacesCutoff",
+        "SingularClosure.CriticalTrace"
+      ]
+    },
+    "SingularClosure.CriticalUniformBounds": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalUniformBounds.lean",
+      "imports": [
+        "SingularClosure.CriticalTimeDerivative",
+        "SingularClosure.CriticalLimitGlobal"
+      ]
+    },
+    "SingularClosure.CriticalUniqueness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalUniqueness.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "SingularClosure.CriticalWeakGradient": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalWeakGradient.lean",
+      "imports": [
+        "SingularClosure.CriticalWeakMomentum",
+        "SingularClosure.CriticalPeriodicIBP",
+        "SingularClosure.CriticalSobolevDual"
+      ]
+    },
+    "SingularClosure.CriticalWeakMomentum": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalWeakMomentum.lean",
+      "imports": [
+        "SingularClosure.PhysicalBilinear",
+        "SingularClosure.SmoothFourierLaplacian"
+      ]
+    },
+    "SingularClosure.CriticalYoung": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalYoung.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.Tactic"
+      ]
+    },
+    "SingularClosure.CubicBudget": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CubicBudget.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "SingularClosure.DissipativeODE": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/DissipativeODE.lean",
+      "imports": [
+        "Mathlib.Analysis.ODE.PicardLindelof",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.Analysis.ODE.ExistUnique",
+        "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ]
+    },
+    "SingularClosure.EnstrophyAbsorption": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/EnstrophyAbsorption.lean",
+      "imports": [
+        "SingularClosure.PeriodicNonlinear",
+        "SingularClosure.PhysicalBilinear"
+      ]
+    },
+    "SingularClosure.EnstrophyInequality": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/EnstrophyInequality.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy"
+      ]
+    },
+    "SingularClosure.FiniteHessian": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FiniteHessian.lean",
+      "imports": [
+        "SingularClosure.FiniteParseval"
+      ]
+    },
+    "SingularClosure.FiniteParseval": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FiniteParseval.lean",
+      "imports": [
+        "SingularClosure.PhysicalParseval",
+        "SingularClosure.GalerkinEnergy"
+      ]
+    },
+    "SingularClosure.FourierDecay": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierDecay.lean",
+      "imports": [
+        "SingularClosure.InitialCutoffBounds"
+      ]
+    },
+    "SingularClosure.FourierIntegral": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierIntegral.lean",
+      "imports": [
+        "SingularClosure.PhysicalEnstrophy"
+      ]
+    },
+    "SingularClosure.FourierLimitEquation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierLimitEquation.lean",
+      "imports": [
+        "SingularClosure.StrongCoefficientContracts",
+        "SingularClosure.SobolevLimitInitial",
+        "SingularClosure.GalerkinCoefficientCompactness",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ]
+    },
+    "SingularClosure.FourierPressure": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierPressure.lean",
+      "imports": [
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PhysicalProjection",
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.LerayPressure"
+      ]
+    },
+    "SingularClosure.FourierProduct": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierProduct.lean",
+      "imports": [
+        "SingularClosure.FourierTransport",
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.SmoothDatumSobolev"
+      ]
+    },
+    "SingularClosure.FourierSeriesCalculus": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierSeriesCalculus.lean",
+      "imports": [
+        "SingularClosure.FourierPressure",
+        "SingularClosure.FourierDecay",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ]
+    },
+    "SingularClosure.FourierSobolevOperators": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierSobolevOperators.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.LerayL2Contraction"
+      ]
+    },
+    "SingularClosure.FourierSobolevProduct": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierSobolevProduct.lean",
+      "imports": [
+        "SingularClosure.InfiniteScalarProduct",
+        "SingularClosure.FourierTransport",
+        "SingularClosure.FourierSobolevOperators",
+        "SingularClosure.HighOrderEstimate"
+      ]
+    },
+    "SingularClosure.FourierSobolevRhs": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierSobolevRhs.lean",
+      "imports": [
+        "SingularClosure.FourierSobolevProduct",
+        "SingularClosure.StrongCoefficientContracts",
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    },
+    "SingularClosure.FourierTransport": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/FourierTransport.lean",
+      "imports": [
+        "SingularClosure.SobolevL2Realization",
+        "SingularClosure.PhysicalProjection"
+      ]
+    },
+    "SingularClosure.Galerkin": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Galerkin.lean",
+      "imports": [
+        "SingularClosure.Contracts",
+        "SingularClosure.SixChannels"
+      ]
+    },
+    "SingularClosure.GalerkinAlgebra": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinAlgebra.lean",
+      "imports": [
+        "SingularClosure.Galerkin"
+      ]
+    },
+    "SingularClosure.GalerkinCoefficientCompactness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinCoefficientCompactness.lean",
+      "imports": [
+        "SingularClosure.StrongTimeBounds"
+      ]
+    },
+    "SingularClosure.GalerkinEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinEnergy.lean",
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ]
+    },
+    "SingularClosure.GalerkinEnergyIntegral": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinEnergyIntegral.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy"
+      ]
+    },
+    "SingularClosure.GalerkinExistence": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinExistence.lean",
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ]
+    },
+    "SingularClosure.GalerkinGlobal": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinGlobal.lean",
+      "imports": [
+        "SingularClosure.GalerkinInvariant",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.InitialFourier"
+      ]
+    },
+    "SingularClosure.GalerkinInvariant": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinInvariant.lean",
+      "imports": [
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.LerayPressure",
+        "SingularClosure.DissipativeODE"
+      ]
+    },
+    "SingularClosure.GalerkinReality": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinReality.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy"
+      ]
+    },
+    "SingularClosure.GalerkinTimeDerivative": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/GalerkinTimeDerivative.lean",
+      "imports": [
+        "SingularClosure.LerayL2Contraction",
+        "SingularClosure.InitialCutoffBounds"
+      ]
+    },
+    "SingularClosure.HighOrderAccumulation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/HighOrderAccumulation.lean",
+      "imports": [
+        "SingularClosure.HighOrderEstimate",
+        "SingularClosure.SmoothDatumSobolev",
+        "SingularClosure.StrongSobolevRealization",
+        "SingularClosure.LinearBudget"
+      ]
+    },
+    "SingularClosure.HighOrderEstimate": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/HighOrderEstimate.lean",
+      "imports": [
+        "SingularClosure.HighOrderProduct",
+        "SingularClosure.HighOrderGalerkin"
+      ]
+    },
+    "SingularClosure.HighOrderGalerkin": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/HighOrderGalerkin.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev"
+      ]
+    },
+    "SingularClosure.HighOrderProduct": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/HighOrderProduct.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.LatticeSobolevSummability"
+      ]
+    },
+    "SingularClosure.HighOrderRhs": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/HighOrderRhs.lean",
+      "imports": [
+        "SingularClosure.HighOrderEstimate",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ]
+    },
+    "SingularClosure.HighOrderTimeModulus": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/HighOrderTimeModulus.lean",
+      "imports": [
+        "SingularClosure.HighOrderAccumulation",
+        "SingularClosure.HighOrderRhs",
+        "SingularClosure.SobolevTimeModulus"
+      ]
+    },
+    "SingularClosure.HilbertChannels": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/HilbertChannels.lean",
+      "imports": [
+        "SingularClosure.SixChannels",
+        "Mathlib.Analysis.Fourier.AddCircleMulti"
+      ]
+    },
+    "SingularClosure.InfiniteFourierPressure": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/InfiniteFourierPressure.lean",
+      "imports": [
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.PeriodicPoincare",
+        "SingularClosure.FourierProduct"
+      ]
+    },
+    "SingularClosure.InfiniteScalarProduct": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/InfiniteScalarProduct.lean",
+      "imports": [
+        "SingularClosure.HighOrderProduct"
+      ]
+    },
+    "SingularClosure.InitialCutoffBounds": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/InitialCutoffBounds.lean",
+      "imports": [
+        "SingularClosure.PhysicalBilinear",
+        "SingularClosure.InitialFourier"
+      ]
+    },
+    "SingularClosure.InitialFourier": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/InitialFourier.lean",
+      "imports": [
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PhysicalProjection"
+      ]
+    },
+    "SingularClosure.LatticeSobolevSummability": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/LatticeSobolevSummability.lean",
+      "imports": [
+        "SingularClosure.TorusSobolev",
+        "Mathlib.Algebra.Module.ZLattice.Summable"
+      ]
+    },
+    "SingularClosure.LerayL2Contraction": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/LerayL2Contraction.lean",
+      "imports": [
+        "SingularClosure.LerayPressure",
+        "SingularClosure.GalerkinReality",
+        "SingularClosure.FiniteParseval"
+      ]
+    },
+    "SingularClosure.LerayPressure": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/LerayPressure.lean",
+      "imports": [
+        "SingularClosure.GalerkinAlgebra"
+      ]
+    },
+    "SingularClosure.LinearBudget": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/LinearBudget.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "SingularClosure.PeriodicCover": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicCover.lean",
+      "imports": [
+        "SingularClosure.PhysicalEnstrophy"
+      ]
+    },
+    "SingularClosure.PeriodicFourierInjective": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicFourierInjective.lean",
+      "imports": [
+        "SingularClosure.PeriodicFourierRealization",
+        "Mathlib.MeasureTheory.Measure.OpenPos",
+        "Mathlib.Topology.Separation.Hausdorff"
+      ]
+    },
+    "SingularClosure.PeriodicFourierRealization": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicFourierRealization.lean",
+      "imports": [
+        "SingularClosure.HilbertChannels",
+        "SingularClosure.CoordinateAverageOrthogonal",
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PeriodicCover"
+      ]
+    },
+    "SingularClosure.PeriodicNonlinear": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicNonlinear.lean",
+      "imports": [
+        "SingularClosure.PeriodicSobolev",
+        "SingularClosure.FiniteHessian"
+      ]
+    },
+    "SingularClosure.PeriodicPoincare": {
+      "path": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/_vendor/SingularClosure/PeriodicPoincare.lean",
+      "imports": [
+        "SingularClosure.PhysicalEnergy",
+        "SingularClosure.EnstrophyInequality"
+      ]
+    },
+    "SingularClosure.PeriodicSobolev": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PeriodicSobolev.lean",
+      "imports": [
+        "SingularClosure.PeriodicPoincare",
+        "SingularClosure.PeriodicCover"
+      ]
+    },
+    "SingularClosure.PhysicalBilinear": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalBilinear.lean",
+      "imports": [
+        "SingularClosure.FiniteHessian",
+        "SingularClosure.EnstrophyInequality"
+      ]
+    },
+    "SingularClosure.PhysicalChannels": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalChannels.lean",
+      "imports": [
+        "SingularClosure.Galerkin"
+      ]
+    },
+    "SingularClosure.PhysicalEnergy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalEnergy.lean",
+      "imports": [
+        "SingularClosure.FiniteParseval",
+        "SingularClosure.GalerkinEnergyIntegral"
+      ]
+    },
+    "SingularClosure.PhysicalEnstrophy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalEnstrophy.lean",
+      "imports": [
+        "SingularClosure.Admission",
+        "SingularClosure.PhysicalChannels"
+      ]
+    },
+    "SingularClosure.PhysicalNSEIdentity": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalNSEIdentity.lean",
+      "imports": [
+        "SingularClosure.InfiniteFourierPressure",
+        "SingularClosure.SmoothFourierLaplacian",
+        "SingularClosure.PeriodicFourierInjective",
+        "SingularClosure.StrongCoefficientContracts"
+      ]
+    },
+    "SingularClosure.PhysicalParseval": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalParseval.lean",
+      "imports": [
+        "SingularClosure.FourierIntegral",
+        "SingularClosure.PhysicalProjection"
+      ]
+    },
+    "SingularClosure.PhysicalProjection": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalProjection.lean",
+      "imports": [
+        "SingularClosure.PhysicalChannels"
+      ]
+    },
+    "SingularClosure.PhysicalTimeDerivative": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/PhysicalTimeDerivative.lean",
+      "imports": [
+        "SingularClosure.SmoothEvaluation",
+        "SingularClosure.CanonicalRhsSobolev"
+      ]
+    },
+    "SingularClosure.SixChannels": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SixChannels.lean",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "SingularClosure.SmallDataAX6": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmallDataAX6.lean",
+      "imports": [
+        "SingularClosure.CriticalInitialEnergy",
+        "SingularClosure.CriticalInvariant",
+        "SingularClosure.CriticalDissipation",
+        "SingularClosure.Ax6ExactBudget"
+      ]
+    },
+    "SingularClosure.SmallDataAX6Closure": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmallDataAX6Closure.lean",
+      "imports": [
+        "SingularClosure.SmallDataAX6",
+        "SingularClosure.CriticalNonlinear"
+      ]
+    },
+    "SingularClosure.SmoothDatumSobolev": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothDatumSobolev.lean",
+      "imports": [
+        "SingularClosure.FourierDecay",
+        "SingularClosure.LatticeSobolevSummability"
+      ]
+    },
+    "SingularClosure.SmoothEvaluation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothEvaluation.lean",
+      "imports": [
+        "SingularClosure.SobolevLimitBounds",
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ]
+    },
+    "SingularClosure.SmoothFourierLaplacian": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothFourierLaplacian.lean",
+      "imports": [
+        "SingularClosure.SobolevSmoothRealization",
+        "SingularClosure.FiniteHessian",
+        "SingularClosure.SmoothSixEnstrophy"
+      ]
+    },
+    "SingularClosure.SmoothSixChannels": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothSixChannels.lean",
+      "imports": [
+        "SingularClosure.CoordinateAverageCalculus",
+        "SingularClosure.CoordinateAverageOrthogonal"
+      ]
+    },
+    "SingularClosure.SmoothSixEnstrophy": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothSixEnstrophy.lean",
+      "imports": [
+        "SingularClosure.SmoothSixOrthogonal",
+        "SingularClosure.PhysicalParseval"
+      ]
+    },
+    "SingularClosure.SmoothSixOrthogonal": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothSixOrthogonal.lean",
+      "imports": [
+        "SingularClosure.SmoothSixProjectionAlgebra"
+      ]
+    },
+    "SingularClosure.SmoothSixProjectionAlgebra": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SmoothSixProjectionAlgebra.lean",
+      "imports": [
+        "SingularClosure.SmoothSixChannels"
+      ]
+    },
+    "SingularClosure.SobolevArzelaAscoli": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevArzelaAscoli.lean",
+      "imports": [
+        "SingularClosure.SobolevTimeModulus",
+        "SingularClosure.StrongSobolevRealization",
+        "SingularClosure.CanonicalGalerkin",
+        "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli",
+        "Mathlib.Topology.Sequences"
+      ]
+    },
+    "SingularClosure.SobolevCoefficientCalculus": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevCoefficientCalculus.lean",
+      "imports": [
+        "SingularClosure.SobolevLimitBounds",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ]
+    },
+    "SingularClosure.SobolevFourierConstraints": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevFourierConstraints.lean",
+      "imports": [
+        "SingularClosure.SobolevArzelaAscoli"
+      ]
+    },
+    "SingularClosure.SobolevInterpolation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevInterpolation.lean",
+      "imports": [
+        "SingularClosure.SobolevTimeModulus"
+      ]
+    },
+    "SingularClosure.SobolevL2Realization": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevL2Realization.lean",
+      "imports": [
+        "SingularClosure.HilbertChannels",
+        "SingularClosure.TorusSobolev"
+      ]
+    },
+    "SingularClosure.SobolevLimitBounds": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevLimitBounds.lean",
+      "imports": [
+        "SingularClosure.TorusSobolev"
+      ]
+    },
+    "SingularClosure.SobolevLimitInitial": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevLimitInitial.lean",
+      "imports": [
+        "SingularClosure.SobolevFourierConstraints",
+        "SingularClosure.SobolevL2Realization",
+        "SingularClosure.PeriodicFourierRealization"
+      ]
+    },
+    "SingularClosure.SobolevPressure": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevPressure.lean",
+      "imports": [
+        "SingularClosure.InfiniteFourierPressure",
+        "SingularClosure.FourierSobolevOperators",
+        "SingularClosure.SobolevSpacetimeSmooth",
+        "SingularClosure.FourierSobolevRhs"
+      ]
+    },
+    "SingularClosure.SobolevScaleTimeSmooth": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevScaleTimeSmooth.lean",
+      "imports": [
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Slope"
+      ]
+    },
+    "SingularClosure.SobolevSmoothRealization": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevSmoothRealization.lean",
+      "imports": [
+        "SingularClosure.FourierSeriesCalculus",
+        "SingularClosure.LatticeSobolevSummability"
+      ]
+    },
+    "SingularClosure.SobolevSpacetimeSmooth": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevSpacetimeSmooth.lean",
+      "imports": [
+        "SingularClosure.SmoothEvaluation"
+      ]
+    },
+    "SingularClosure.SobolevTimeL2Compactness": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevTimeL2Compactness.lean",
+      "imports": [
+        "SingularClosure.SobolevArzelaAscoli",
+        "SingularClosure.SobolevInterpolation",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ]
+    },
+    "SingularClosure.SobolevTimeModulus": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevTimeModulus.lean",
+      "imports": [
+        "SingularClosure.SobolevTrajectoryCalculus",
+        "SingularClosure.GalerkinCoefficientCompactness"
+      ]
+    },
+    "SingularClosure.SobolevTrajectoryCalculus": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/SobolevTrajectoryCalculus.lean",
+      "imports": [
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.GalerkinTimeDerivative"
+      ]
+    },
+    "SingularClosure.StrongAccumulation": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/StrongAccumulation.lean",
+      "imports": [
+        "SingularClosure.Ax6ExactBudget",
+        "SingularClosure.EnstrophyAbsorption",
+        "SingularClosure.InitialCutoffBounds",
+        "SingularClosure.GalerkinExistence",
+        "SingularClosure.CubicBudget"
+      ]
+    },
+    "SingularClosure.StrongCoefficientContracts": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/StrongCoefficientContracts.lean",
+      "imports": [
+        "SingularClosure.FourierTransport",
+        "SingularClosure.SmoothDatumSobolev"
+      ]
+    },
+    "SingularClosure.StrongSobolevRealization": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/StrongSobolevRealization.lean",
+      "imports": [
+        "SingularClosure.UniformStrongBounds",
+        "SingularClosure.TorusGalerkinSobolev",
+        "SingularClosure.SobolevTrajectoryCalculus"
+      ]
+    },
+    "SingularClosure.StrongTimeBounds": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/StrongTimeBounds.lean",
+      "imports": [
+        "SingularClosure.GalerkinTimeDerivative",
+        "SingularClosure.ConvectionBound",
+        "SingularClosure.StrongAccumulation"
+      ]
+    },
+    "SingularClosure.TorusGalerkinSobolev": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/TorusGalerkinSobolev.lean",
+      "imports": [
+        "SingularClosure.TorusSobolev",
+        "SingularClosure.EnstrophyAbsorption"
+      ]
+    },
+    "SingularClosure.TorusSobolev": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/TorusSobolev.lean",
+      "imports": [
+        "SingularClosure.GalerkinEnergy",
+        "SingularClosure.LerayPressure",
+        "Mathlib.Analysis.InnerProductSpace.l2Space",
+        "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension"
+      ]
+    },
+    "SingularClosure.UniformStrongBounds": {
+      "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/UniformStrongBounds.lean",
+      "imports": [
+        "SingularClosure.StrongTimeBounds",
+        "SingularClosure.PhysicalEnergy"
+      ]
+    }
+  },
+  "foundation_basis": {
+    "kind": "base_package_lock",
+    "source": "Run.ps1 binds the overlay to the completed NSEAB v5 material project. All 300 reachable base sources were compared with NSEAB v5; its separately archived PeriodicPoincare replaces the upstream variant.",
+    "manifest": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+    "base_archive": "NSEAB-Reduction-4330-v5.zip",
+    "base_archive_library_file_id": "libfile_dad20032375c819188767e1169ddae2f",
+    "existing_source_register": "LeanCutout/ImportClosure69/RecoveredNSERoots.json"
+  }
+}

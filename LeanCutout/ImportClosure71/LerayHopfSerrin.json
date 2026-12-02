@@ -1,0 +1,131 @@
+{
+  "package": "Leray–Hopf / GP / BKQR / M7 / Serrin",
+  "directory": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0",
+  "foundation": "4.33.0",
+  "roots": {
+    "NSE.Audit": 11,
+    "NSE.Completion": 1,
+    "NSE.Continuation": 7,
+    "NSE.CriticalBalance": 1,
+    "NSE.HilbertEntrance": 2,
+    "NSE.Injection": 4,
+    "NSE.LHLedger": 3,
+    "NSE.NSEAnchor": 9,
+    "NSE.PrefixPayment": 1,
+    "NSE.Representation": 1,
+    "NSE.Serrin": 1,
+    "lakefile": 1
+  },
+  "nodes": {
+    "NSE.Audit": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/Audit.lean",
+      "imports": [
+        "NSE.NSEAnchor",
+        "NSE.HilbertEntrance",
+        "Lean.Util.CollectAxioms",
+        "Lean.Elab.Command"
+      ]
+    },
+    "NSE.Completion": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/Completion.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Analysis.Normed.Lp.lpSpace",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ]
+    },
+    "NSE.Continuation": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/Continuation.lean",
+      "imports": [
+        "NSE.Representation",
+        "NSE.Injection",
+        "NSE.Serrin"
+      ]
+    },
+    "NSE.CriticalBalance": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/CriticalBalance.lean",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Convert"
+      ]
+    },
+    "NSE.HilbertEntrance": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/HilbertEntrance.lean",
+      "imports": [
+        "NSE.Representation",
+        "Mathlib.Analysis.InnerProductSpace.l2Space"
+      ]
+    },
+    "NSE.Injection": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/Injection.lean",
+      "imports": [
+        "NSE.PrefixPayment",
+        "NSE.CriticalBalance",
+        "NSE.Completion"
+      ]
+    },
+    "NSE.LHLedger": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/LHLedger.lean",
+      "imports": [
+        "NSE.Representation",
+        "NSE.PrefixPayment"
+      ]
+    },
+    "NSE.NSEAnchor": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/NSEAnchor.lean",
+      "imports": [
+        "NSE.Continuation",
+        "NSE.LHLedger"
+      ]
+    },
+    "NSE.PrefixPayment": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/PrefixPayment.lean",
+      "imports": [
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    "NSE.Representation": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/Representation.lean",
+      "imports": [
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    "NSE.Serrin": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/NSE/Serrin.lean",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "lakefile": {
+      "path": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/lakefile.lean",
+      "imports": [
+        "Lake"
+      ]
+    }
+  },
+  "foundation_basis": {
+    "kind": "package_lock",
+    "manifest": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/lake-manifest.json",
+    "toolchain_file": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/lean-toolchain",
+    "source": "lakefile.lean imports Lake and specifies the Mathlib revision. The eleven NSE modules are resolved from the package root."
+  }
+}

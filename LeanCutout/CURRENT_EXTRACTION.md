@@ -1,6 +1,25 @@
-# Current extraction status — Batch 70
+# Current extraction status — Batch 71
 
-The cutout contains **3,626 direct Lean files**. Batch 69 established static import closure for 3,312. The [ten unpacked historical packages](HISTORICAL_PACKAGES.md) add 314 Lean files whose transitive imports await assessment. [Package provenance and member paths](HISTORICAL_PACKAGES.json)
+`!=!` **All 314 archived Lean files across ten packages have static transitive import closure.** The ten graphs cover 635 distinct project paths and have zero unresolved imports and zero cycles. The cutout now contains **3,647 direct Lean files** with static import closure at their respective foundations.
+
+| Package | Archived roots | Reachable project files |
+|---|---:|---:|
+| [Modified NSE](ImportClosure71/ModifiedNSE.json) | 121 | 421 |
+| [Leray–Hopf / GP / BKQR / M7 / Serrin](ImportClosure71/LerayHopfSerrin.json) | 12 | 12 |
+| [Critical energy and Serrin bound](ImportClosure71/EnergySerrin.json) | 4 | 4 |
+| [Critical BMO hull](ImportClosure71/CriticalBMO.json) | 14 | 20 |
+| [Coordinate-plane N02](ImportClosure71/CoordinatePlane.json) | 3 | 4 |
+| [Whole-space helical Gram and energy](ImportClosure71/HelicalGram.json) | 132 | 132 |
+| [Zero datum and small-class contracts](ImportClosure71/ZeroDatum.json) | 17 | 17 |
+| [Initial-time shear analyticity](ImportClosure71/AnalyticFefferman.json) | 3 | 20 |
+| [Finite cosine shear source](ImportClosure71/FiniteShear.json) | 3 | 6 |
+| [Critical Fourier carrier hierarchy](ImportClosure71/H12Hierarchy.json) | 5 | 5 |
+
+Modified NSE reuses all 300 dependencies from its historical base, including the NSEAB v5 variant of `SingularClosure.PeriodicPoincare`. Twenty additional Methlib sources serve the BMO and shear packages. The coordinate-plane graph includes both the bundled `NSE_NOH.lean` and the FIX16 version selected by its launcher. The graph counts overlap wherever packages use the same source.
+
+Nine packages resolve against the Lean and Mathlib 4.33.0 releases. The whole-space helical Gram package resolves against 4.34.0-rc1. Each graph records whether its Mathlib revision came from a package lock, a declared default cache project, or a matching release selected for this inspection. The verification covered project source imports up to these external foundations. Fresh Lean compilation and theorem verification have separate evidence requirements.
+
+[Closure register and foundation pins](BATCH_71_IMPORT_CLOSURE.json) · [New source provenance](ImportClosure71/SupportSources.json) · [Offline static checker](ImportClosure71/check_imports.py)
 
 ## Batch 69 import closure
 

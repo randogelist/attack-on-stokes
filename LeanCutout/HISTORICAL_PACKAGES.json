@@ -3,7 +3,7 @@
   "batch": 70,
   "input_commit": "71070ad757b49d12e89f85c0d201ea0aa56bc5d2",
   "scope": "Archive members copied at their package-relative paths. Counts include audit modules and the Lakefile where present.",
-  "import_closure_status": "UNASSESSED_FOR_THIS_BATCH",
+  "import_closure_status": "STATIC_CLOSED_AT_RECORDED_OR_SELECTED_FOUNDATIONS",
   "new_lean_verifications": 0,
   "packages_unpacked": 10,
   "package_member_files": 409,
@@ -151,7 +151,8 @@
         "src/NSE_POINTWISE_PAIRING_IDENTIFICATION.lean",
         "src/PERIODIC_HHALF_L3_COMPONENT_COMPILER.lean",
         "src/PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS.lean"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/ModifiedNSE.json"
     },
     {
       "package": "Leray–Hopf / GP / BKQR / M7 / Serrin",
@@ -197,7 +198,8 @@
         "validation_logs/BUILD_LINUX.log",
         "validation_logs/KERNEL_CUSTOM_LINUX.log",
         "validation_logs/KERNEL_RECURSIVE_LINUX.log"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/LerayHopfSerrin.json"
     },
     {
       "package": "Critical energy and Serrin bound",
@@ -225,7 +227,8 @@
         "manifest.json",
         "run.cmd",
         "support/run.ps1"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/EnergySerrin.json"
     },
     {
       "package": "Critical BMO hull",
@@ -269,7 +272,8 @@
         "support/run_critical_bmo_scope.ps1",
         "support/run_energy_poincare_realization.ps1",
         "support/run_eventual_cell_bound_realization.ps1"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/CriticalBMO.json"
     },
     {
       "package": "Coordinate-plane N02",
@@ -294,7 +298,8 @@
         "README_RUN.txt",
         "run.cmd",
         "sources.sha256"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/CoordinatePlane.json"
     },
     {
       "package": "Whole-space helical Gram and energy",
@@ -468,7 +473,8 @@
         "payload.zip",
         "run.cmd",
         "targets.txt"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/HelicalGram.json"
     },
     {
       "package": "Zero datum and small-class contracts",
@@ -522,7 +528,8 @@
         "vendor/NSE_POINTWISE_PAIRING_IDENTIFICATION.lean",
         "vendor/PERIODIC_HHALF_L3_COMPONENT_COMPILER.lean",
         "vendor/PERIODIC_STRONG_SLICE_TO_RAW_PHYSICAL_FIELDS.lean"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/ZeroDatum.json"
     },
     {
       "package": "Initial-time shear analyticity",
@@ -546,7 +553,8 @@
         "FreshAudit.lean",
         "README.txt",
         "run.cmd"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/AnalyticFefferman.json"
     },
     {
       "package": "Finite cosine shear source",
@@ -570,7 +578,8 @@
         "MANIFEST.txt",
         "Signature.lean",
         "run.cmd"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/FiniteShear.json"
     },
     {
       "package": "Critical Fourier carrier hierarchy",
@@ -597,7 +606,9 @@
         "H12_SPECTRAL_ENERGY_BRIDGE.lean",
         "SHA256SUMS.txt",
         "run.cmd"
-      ]
+      ],
+      "import_graph": "LeanCutout/ImportClosure71/H12Hierarchy.json"
     }
-  ]
+  ],
+  "import_closure_register": "LeanCutout/BATCH_71_IMPORT_CLOSURE.json"
 }
