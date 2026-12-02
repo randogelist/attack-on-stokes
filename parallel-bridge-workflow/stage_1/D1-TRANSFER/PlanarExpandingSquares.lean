@@ -151,7 +151,7 @@ theorem squareDatum_admissible (R : ℝ) (a : Euclidean.Datum 2) : Periodic.Admi
 
 #print axioms squareDatum_admissible
 
-private noncomputable def chart (h : ℝ) (x : X) :=
+noncomputable def chart (h : ℝ) (x : X) :=
   vec (x 0 * Real.sinc (h*x 0)) (x 1 * Real.sinc (h*x 1))
 
 private noncomputable def traceValue (h : ℝ) (a : Euclidean.Datum 2) (x : X) :=
@@ -271,7 +271,7 @@ private theorem nearest_fold {R : ℝ} (hR : 0 < R) {x : X} (hx : x ∈ cell R) 
     constructor <;> linarith
 
 
-private theorem uniform_cell_integral {E : Type*} [NormedAddCommGroup E] {K : ℝ}
+theorem uniform_cell_integral {E : Type*} [NormedAddCommGroup E] {K : ℝ}
     {good : ℝ → Prop} (f : ℝ → X → E)
     (decay : ∀ R, 0 < R → good R → ∀ x, (1+‖chart R⁻¹ x‖)^2 * ‖f R x‖ ≤ K) :
     ∃ B : ℝ≥0∞, B < ⊤ ∧ ∀ R, 0 < R → good R →
@@ -342,7 +342,14 @@ theorem square_initial_energy (a : Euclidean.Datum 2) :
 noncomputable def physicalDatum (R : ℝ) (a : Euclidean.Datum 2) (x : X) :=
   (k*R)⁻¹ • squareDatum R a (Periodic.quotientPoint ((k*R)⁻¹ • x))
 
-private theorem chart_trig {R : ℝ} (hR : 0 < R) (x : X) :
+theorem physicalDatum_component {R : ℝ} (hR : 0 < R) (a : Euclidean.Datum 2)
+    (i : Fin 2) (x : X) : physicalDatum R a x i =
+      Real.cos (R⁻¹ * x (if i = 0 then 1 else 0)) * a.value (chart R⁻¹ x) i := by
+  unfold physicalDatum
+  rw [trace_formula hR]
+  fin_cases i <;> simp [traceValue, vec]
+
+theorem chart_trig {R : ℝ} (hR : 0 < R) (x : X) :
     chart R⁻¹ x = vec (R*Real.sin (R⁻¹*x 0)) (R*Real.sin (R⁻¹*x 1)) := by
   have coord (v : ℝ) : v*Real.sinc (R⁻¹*v) = R*Real.sin (R⁻¹*v) := by
     by_cases hz : v = 0
@@ -584,7 +591,7 @@ theorem square_gradient_le_initial {ν R : ℝ} (hν : 0 < ν) (hR : 0 < R) {a :
   exact mul_le_mul_of_nonneg_left (torus_gradient_le hν f hm) (sq_nonneg _)
 
 #print axioms square_gradient_le_initial
-private theorem energy_integral {R : ℝ} (hR : 0 < R) (v : Physical.Field 2) :
+theorem energy_integral {R : ℝ} (hR : 0 < R) (v : Physical.Field 2) :
     (∫ x in cell R, ‖squareSlice R v x‖^2) = ∫ y, ‖v y‖^2 := by
   let c := (k*R)⁻¹
   have hc : 0 < c := by dsimp [c,k]; positivity
@@ -621,7 +628,7 @@ private theorem integral_of_envelope {R : ℝ} {f : X → ℝ} (hf : Continuous 
   rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ hn) hf.aestronglyMeasurable]
   exact ENNReal.toReal_mono hB.ne H
 
-private theorem initial_H1 (a : Euclidean.Datum 2) : ∃ C : ℝ, ∀ R, 1 ≤ R →
+theorem initial_H1 (a : Euclidean.Datum 2) : ∃ C : ℝ, ∀ R, 1 ≤ R →
     (∫ x in cell R, ‖squareSlice R (squareDatum R a) x‖^2) +
       (∫ x in cell R, gradientSquare (squareSlice R (squareDatum R a)) x) ≤ C := by
   obtain ⟨B,hB,energy⟩ := square_initial_energy a
@@ -691,11 +698,45 @@ private theorem scalar_partial (c b : ℝ) (f : Q → ℝ)
   rw [D]
   simp [A,smul_eq_mul,mul_assoc]
 
-private theorem coordinate_smooth (f : Q → ℝ)
+theorem coordinate_smooth (f : Q → ℝ)
     (hf : ContDiff ℝ ∞ (fun x : X => f (Periodic.quotientPoint x))) (j : Fin 2) :
     ContDiff ℝ ∞ (fun x : X => Periodic.coordinateDerivative f j (Periodic.quotientPoint x)) := by
   simp_rw [fun x => planar_coordinateDerivative_eq_fderiv f x j (hf.differentiable (by simp) x)]
   exact (hf.fderiv_right (by simp)).clm_apply contDiff_const
+
+/-- The native scalar Laplacian on one velocity component on the unit torus. -/
+noncomputable def torusComponentLaplacian (v : Physical.Field 2) (i : Fin 2) (q : Q) :=
+  ∑ j : Fin 2, Periodic.coordinateDerivative
+    (Periodic.coordinateDerivative (fun w => v w i) j) j q
+
+theorem square_laplacian_component (R : ℝ) (v : Physical.Field 2)
+    (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) (i : Fin 2) (x : X) :
+    Euclidean.laplacian (squareSlice R v) x i =
+      (k*R)⁻¹ ^ 3 * torusComponentLaplacian v i (Periodic.quotientPoint ((k*R)⁻¹ • x)) := by
+  let c := (k*R)⁻¹
+  let V := squareSlice R v
+  let f (z : Q) := v z i
+  have sv : ContDiff ℝ ∞ V := (contDiff_const (c := c)).smul
+    (sm.comp ((contDiff_const (c := c)).smul contDiff_id))
+  have sf : ContDiff ℝ ∞ (fun y : X => f (Periodic.quotientPoint y)) := (proj i).contDiff.comp sm
+  have component {g : X → X} (hg : Differentiable ℝ g) (j : Fin 2) :
+      spatialD j (fun y => g y i) = fun y => Euclidean.spatialDerivative g j y i := by
+    funext y
+    exact congrArg (fun L : X →L[ℝ] ℝ => L (Euclidean.basis j))
+      ((proj i).hasFDerivAt.comp y (hg y).hasFDerivAt).fderiv
+  have second (j : Fin 2) : Euclidean.spatialDerivative (Euclidean.spatialDerivative V j) j x i =
+      c^3 * Periodic.coordinateDerivative (Periodic.coordinateDerivative f j) j
+        (Periodic.quotientPoint (c • x)) := by
+    have dsm := ((sv.fderiv_right (m := ∞) (by simp)).clm_apply
+      (contDiff_const (c := Euclidean.basis j))).differentiable (by simp)
+    rw [← congrFun (component (g := Euclidean.spatialDerivative V j) dsm j) x,
+      ← component (sv.differentiable (by simp)) j]
+    change spatialD j (spatialD j (scalarLift c c f)) x = _
+    rw [scalar_partial c c f sf j, scalar_partial c (c*c) _ (coordinate_smooth f sf j) j]
+    simp only [scalarLift]
+    ring
+  change (∑ j, Euclidean.spatialDerivative (Euclidean.spatialDerivative V j) j x) i = _
+  simp only [Fin.sum_univ_two,PiLp.add_apply,second,torusComponentLaplacian,f,c,mul_add]
 
 private theorem scale_time {v : ℝ → ℝ} {c t : ℝ} (ht : 0 ≤ t)
     (hv : DifferentiableWithinAt ℝ v (Ici 0) (c^2*t)) :
@@ -978,7 +1019,7 @@ private theorem rescaled_palinstrophy {R : ℝ} (hR : 0 < R) (v : Physical.Field
   have hn : k*R ≠ 0 := by dsimp [k]; positivity
   dsimp only [c,torusPalinstrophy,G]; field_simp
 
-private theorem smooth_slice {ν : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
+theorem smooth_slice {ν : ℝ} {a : Physical.Field 2} {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
     (front : ∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν a u p T) {t : ℝ} (ht : 0 ≤ t) :
     ContDiff ℝ ∞ (fun x : X => u t (Periodic.quotientPoint x)) :=
   contDiffOn_univ.mp ((front (t+1) (by linarith)).smooth_velocity.comp
