@@ -1,9 +1,20 @@
 {
-  "schema": "ggh-spine-environment-candidate-v1",
+  "schema": "ggh-ci-environment-v2",
   "toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
-  "reference": "existing Test02 foundation (requires host admission)",
+  "reference": "GGH spine foundation. See LeanCutout/BATCH_71_IMPORT_CLOSURE.json for individual package foundations.",
   "provider_observation": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_adopted_pin": null,
-  "production": false
+  "production": false,
+  "runner": {
+    "target": "WSL-Leaner",
+    "distribution": "Leaner",
+    "windows_base_path": "E:\\WSL\\Leaner",
+    "repository": "randogelist/test",
+    "pool_label": "leaner-e",
+    "verified_routing_slots": 12,
+    "cache_root": "/var/cache/leaner-e-attack-on-stokes",
+    "project_push_routing": "pending",
+    "fallback": null
+  }
 }

@@ -215,7 +215,7 @@ The global tube contains noninvariant perturbations as well. This does not imply
 
 ## Source and verification boundary
 
-These are derived mathematical routes in the actual native graph architecture. The original safe-order metric, 48 canonical targets, AB indices, CH01 definition and all source-bound receipts are retained. The d=2 energy argument supplies a scoped provider, not a new all-dimensional AB63 result. The general native Fourier/Bochner/PDE calibration, exact Lean interfaces and authorized Netcup verification remain pending. No new Lean/Lake/kernel execution, provider adoption, hashing, certification or evidence promotion.
+These are derived mathematical routes in the actual native graph architecture. The original safe-order metric, 48 canonical targets, AB indices, CH01 definition and all source-bound receipts are retained. The d=2 energy argument supplies a scoped provider, not a new all-dimensional AB63 result. The general native Fourier/Bochner/PDE calibration, exact Lean interfaces and authorized verification at the exact source revision remain pending. No new Lean/Lake/kernel execution, provider adoption, hashing, certification or evidence promotion.
 
 Pinned periodic source patterns (not new audited endpoints):
 

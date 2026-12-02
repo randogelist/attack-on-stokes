@@ -1045,7 +1045,7 @@ Separable Hilbert H, e(t)=u/||u|| for nonzero u, zero otherwise; finite positive
 
 - Match actual exported Lean name and exact elaborated type to frozen mathematical contract in pinned environment.
 - Retain all mathematical hypotheses and confirm native domain, norm, time, trace and support adapters.
-- Separate historical work-pass evidence from new bridge verification. Perform authorized Netcup work/final checks only under separately reviewed policy and exact request/source binding.
+- Separate historical work-pass evidence from new bridge verification. Perform work-pass and final checks under the separately reviewed execution policy, binding each request to its exact source revision.
 - Do not infer certified theorem-binary, provider adoption, closure, or publication from this static index.
 
 ## Open research boundaries

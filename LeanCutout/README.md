@@ -2,7 +2,7 @@
 
 **Current extraction status:** [Import coverage and totals](CURRENT_EXTRACTION.md) · [JSON](CURRENT_EXTRACTION.json) · [Batch 48 queue](REMAINING_EXTRACTION.md) · [Ten unpacked historical Lean packages](HISTORICAL_PACKAGES.md)
 
-**Static extraction only.** `!=!` means actual source copied, pinned upstream text matched on readback, and native reference registered. It does not mean Lean verification, complete imports, or theorem closure. This workspace is not part of the active Netcup build. See [MANIFEST.json](MANIFEST.json).
+**Static extraction only.** `!=!` means actual source copied, pinned upstream text matched on readback, and native reference registered. It does not mean Lean verification, complete imports, or theorem closure. Proof verification requires a separate, authorized build and theorem-level audit at the exact source revision. See [MANIFEST.json](MANIFEST.json).
 
 ## Periodic T³ Ehrenfest progress
 

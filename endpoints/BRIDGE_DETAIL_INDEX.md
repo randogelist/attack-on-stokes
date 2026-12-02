@@ -1748,7 +1748,7 @@ Import exact external theorem statements and witness properties at openai/Navier
 
 1. Expand exact upstream seed contracts and competitor definitions.
 2. Match native viscosity, trace, support and nonexistence scope.
-3. Prepare source-bound import and independent Netcup verification; historical seed-to-family is not seed existence.
+3. Prepare the source-bound import and arrange independent, authorized Lean verification at that revision; historical seed-to-family is not seed existence.
 
 **Sources:**
 

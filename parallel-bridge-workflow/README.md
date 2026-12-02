@@ -28,7 +28,7 @@ A selected stage or bridge can run independently. Its packet names each required
 
 **For a local text worker**, append `--worker EXECUTABLE [ARG ...]` as the last option. Choose a local program that takes a UTF-8 job on standard input and writes its mathematical response to standard output. Use an absolute path for a worker script or its configuration. The runner invokes the program directly with the bridge's output directory as its working directory. It supplies the assignment, preparation packet and available prerequisite handoffs. Worker concurrency follows the same stage schedule. A successful response is written to `worker.md` and can be consumed by later stages.
 
-The default command performs the static preparation itself. An authored derivation comes from the assigned person or the selected text worker. Local work covers source inspection, B-Tier reasoning and candidate preparation. Lean compilation, Lake and kernel audits belong to the project's authorized Netcup workflow.
+The default command performs the static preparation itself. An authored derivation comes from the assigned person or the selected text worker. Local work covers source inspection, B-Tier reasoning and candidate preparation. The bridge runner performs static preparation. Project Lean compilation and kernel audits on E: remain pending execution authorization. [Runner and cache policy](../ci/README.md)
 
 ## Stage directory
 

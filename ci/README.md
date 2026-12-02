@@ -1,6 +1,6 @@
 # Continuous integration on WSL-Leaner
 
-**WSL-Leaner is the primary target for project CI.** Use the Debian WSL2 distribution named `Leaner` on the Windows host’s E: drive for source checks, import inspection and package preparation. A routine check ends with its result on WSL. If the pool is unavailable, report the check as pending. There is no automatic handoff to Netcup.
+**WSL-Leaner on E: is the project’s only CI runner target.** Use the Debian WSL2 distribution named `Leaner` for source checks, import inspection and package preparation. The project targets this same native environment for cached package builds. If the private pool is unavailable, leave the job pending. [Runner configuration](environment.json)
 
 Continuous integration (CI) is the practice of checking changes as they are integrated. GitHub Actions schedules workflow jobs and records their results. A self-hosted runner in WSL connects outbound to GitHub over HTTPS, accepts a matching job and runs its steps. The verified shell workflow runs Bash directly in Debian and uses no Docker job container. [GitHub Actions concepts](https://docs.github.com/en/actions/get-started/understand-github-actions) · [Self-hosted runner communication](https://docs.github.com/en/actions/reference/runners/self-hosted-runners#communication)
 
@@ -10,7 +10,7 @@ The 12 runners are registered to the private repository `randogelist/test`. A wo
 
 On 2 December 2026 a single push to a routing-test branch assigned jobs to all 12 slots. Their shell steps overlapped for 119 seconds. Every slot checked Linux x86-64, ext4 and read access to the Lean 4.33.0 installation. This was a shell-only routing test. [12-job run](https://github.com/randogelist/test/actions/runs/46830966324) · [Exact workflow and labels](https://github.com/randogelist/test/blob/66d1d5d58ee2fbf1310ea3f338920e24a0174f15/.github/workflows/leaner-e-routing-test.yml)
 
-**Project integration is pending.** A push to `attack-on-stokes/main` does not currently start those WSL jobs. Runner labels are scoped by repository access. The intended integration is for a trusted workflow in `randogelist/test` to take an exact `attack-on-stokes` commit, check out that revision and report each package result against it. [Installed project workflows](../.github/workflows/)
+**Project push integration is pending.** The private pool accepts jobs from `randogelist/test`. A push to `attack-on-stokes/main` currently schedules zero runner jobs. The intended project workflow in the private repository takes an exact `attack-on-stokes` revision and reports results against it. Existing private probes establish connectivity and cache reuse. [12-slot workflow](https://github.com/randogelist/test/blob/66d1d5d58ee2fbf1310ea3f338920e24a0174f15/.github/workflows/leaner-e-routing-test.yml)
 
 To inspect availability now, use a GitHub CLI session with runner-list access to the private repository. The command prints each runner’s name, connection status and busy flag.
 
@@ -26,10 +26,17 @@ From a project checkout inside `Leaner`, inspect the bridge schedule with the fo
 python3 parallel-bridge-workflow/run.py --list
 ```
 
-The cache setup on E: verified that all 12 runner accounts could read a sample created by slot 01 and had write permission on it. The shared cache lives under `/var/cache/leaner-e-attack-on-stokes/<Lean version>/<Mathlib revision>`. After checkout, the project’s composite action selects that directory from the package foundation and exports `LAKE_ARTIFACT_CACHE=true`, `LAKE_RESTORE_ARTIFACTS=true` and `LAKE_CACHE_DIR` for later job steps. The routing test did not produce or restore a compiled artifact. [Cache setup and access check](leaner-e/prepare-cache.sh) · [Cache action](../.github/actions/leaner-cached/action.yml)
+The cache setup on E: verified that all 12 runner accounts could read a sample created by slot 01 and had write permission on it. The shared cache lives under `/var/cache/leaner-e-attack-on-stokes/<Lean version>/<Mathlib revision>`. After checkout, the project’s composite action selects that directory from the package foundation and exports `LAKE_ARTIFACT_CACHE=true`, `LAKE_RESTORE_ARTIFACTS=true` and `LAKE_CACHE_DIR` for later job steps. [Cache setup and access check](leaner-e/prepare-cache.sh) · [Cache action](../.github/actions/leaner-cached/action.yml)
 
-## Lean execution
+## Cached package builds on E:
 
-The intended build target is native, cached Lean on WSL-Leaner. Activating that stage requires an explicit change to the project’s Netcup-only Lean execution rule and a workflow that can reach the private pool. Until then, WSL checks report static results and package builds on WSL remain pending.
+On 2 December 2026 slot 01 built the two-module `SlotCache` fixture. Slot 05 restored both compiled imports from the shared cache with rebuilding disabled, then checked `Consumer.lean` against them. Both jobs ran natively in WSL under different runner accounts. This verifies cross-slot reuse for the fixture on Lean 4.33.0. Project packages still need their own results. [Producer and consumer jobs](https://github.com/randogelist/test/actions/runs/46839246982) · [Restore log](https://github.com/randogelist/test/actions/runs/46839246982/job/143315445841)
 
-For an explicitly requested work test of the registered GGH spine, the existing GitHub Actions relay submits the exact revision to the authorized Netcup worker. Its receipt identifies the modules and endpoints tested at that revision. This separate workflow covers the registered spine only. [Netcup work-test procedure](netcup/README.md) · [Retained evidence](../docs/FORMALIZATION.md)
+| Optimisation | How to apply it on E: |
+| --- | --- |
+| Reuse compiled imports | Select the package’s pinned Lean and Mathlib foundation. Let Lake restore matching artifacts into each job’s own checkout. Keep writable build outputs separate between jobs. |
+| Build shared prerequisites once | Schedule a producer for each common dependency within a compatible foundation. Start dependent jobs after the producer succeeds. Rebuild stale dependencies and their dependents when inputs change. |
+| Parallelise independent packages | Use up to the 12 verified runner slots for independent jobs. Measure memory use and build overlap on E: before choosing a compiler concurrency limit. The 12-slot result measured shell jobs. |
+| Verify that a warm build reused artifacts | Start a consumer with a clean build directory, disable rebuilding for the restore check and check a downstream import. Record the source revision, foundation, runner and result for each package. |
+
+These settings describe the package build target. Scheduling project Lean, Lake or kernel work on E: still requires explicit execution authorization. Static import closure, a successful cache restore and an audited theorem each have separate evidence. Historical Netcup results remain available with their tested revisions. [Formalization and receipts](../docs/FORMALIZATION.md) · [Retired Netcup configuration](archive/netcup/README.md)

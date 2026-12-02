@@ -175,7 +175,7 @@ The frozen root uses the original intersection Hilbert norm and unweighted Y. Th
 
 ## Remaining closure boundary
 
-M4.1 actual native realization, M4.2 Fourier product/Bochner CLM/causal cuts, M4.5 native density, exact Lean types and scoped authorized Netcup evidence are still pending. The mathematical derivation does not establish that graph witnesses stay bounded as target data range through an arbitrary ray, nor that certificate-time normal-flow orbits stay bounded. AB63, universal smooth admission, GGH_C, GGH_O and all-time native closure remain open. No existence of an actual singular datum follows from the escape implication.
+M4.1 actual native realization, M4.2 Fourier product/Bochner CLM/causal cuts, M4.5 native density, exact Lean types and scoped proof and axiom evidence from an authorized run at the exact source revision are still pending. The mathematical derivation does not establish that graph witnesses stay bounded as target data range through an arbitrary ray, nor that certificate-time normal-flow orbits stay bounded. AB63, universal smooth admission, GGH_C, GGH_O and all-time native closure remain open. No existence of an actual singular datum follows from the escape implication.
 
 ## Historical source support
 

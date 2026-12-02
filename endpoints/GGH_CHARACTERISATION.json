@@ -294,7 +294,7 @@
   "status": "INDEXED_NOT_CLOSED",
   "verification": "NOT_RUN",
   "lean_declaration": null,
-  "acceptance": "Actual exact Lean theorem in calibrated native periodic critical GGH, with original strict radius and same-datum representatives on every finite horizon. No added regularity, response, atlas or coverage premise at the final endpoint. Exact type, import policy, authorized Netcup verification and final certification remain pending.",
+  "acceptance": "Actual exact Lean theorem in calibrated native periodic critical GGH, with original strict radius and same-datum representatives on every finite horizon. No added regularity, response, atlas or coverage premise at the final endpoint. Exact type, import policy, authorized Lean verification at the exact source revision and final certification remain pending.",
   "reject_if": [
     "Only global ordinary NSE regularity is proved without a GGH representative.",
     "Only the ambient Hilbert trace or a smooth quotient is used for rough data.",

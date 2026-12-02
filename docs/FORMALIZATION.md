@@ -58,9 +58,9 @@ Current open native obligations include Fourier/Bochner completion, Stokes trace
 | [DIFFERENTIAL_CLOSURE.txt](../endpoints/DIFFERENTIAL_CLOSURE.txt) · [DIFFERENTIAL_CLOSURE_ENDPOINTS.json](../endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json) | AB20–AB64, preferred differential closure architecture |
 | [Spine](../Spine/README.md) · [State](../endpoints/STATE.json) | Conditional source dependencies and evidence status |
 | [CI on WSL-Leaner](../ci/README.md) | Primary target for source inspection, static import checks and package preparation |
-| [Netcup work tests](../ci/netcup/README.md) · [lean-toolchain](../lean-toolchain) | Authorized Lean execution for the registered spine and its revision-bound receipts |
+| [Netcup archive](../ci/archive/netcup/README.md) · [lean-toolchain](../lean-toolchain) | Retired work-test configuration and the foundation used for the historical receipts |
 
 The frozen implementation M01–M07, AB01–AB64 and R/E/P indices are distinct from the public presentation order and remain unchanged. The original safe-Sobolev GGH root and finite-Gram Candidate 1 remain supporting infrastructure, not established native universal regularity.
 
-Lean 4.33.0 and the pinned Mathlib foundation are retained on Netcup for authorized work tests. No provider pin has been adopted; production registration is unarmed. Local Lean/Lake/kernel execution and GitHub CI compilation are forbidden. No new proof execution, evidence promotion or theorem-binary certification is implied by this README.
+The work passes above used Lean 4.33.0 and the recorded Mathlib revision on Netcup. New project CI targets WSL-Leaner on E:. Its private cache test used a separate fixture. A project proof result requires an authorized execution and a receipt for the exact target and revision. Production registration is unarmed. [Current runner scope](../ci/README.md)
 

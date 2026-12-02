@@ -31,4 +31,4 @@
 - [Periodic T3 Ehrenfest plan](EHRENFEST_T3_IMPORT_PLAN.json)
 - [HVR import plan](HVR_IMPORT_PLAN.json)
 
-All extraction and indexing records are static source evidence only unless a separate exact Netcup compilation and theorem-level audit record says otherwise.
+All extraction and indexing records are static source evidence only unless a separate record of authorized compilation and theorem-level audit at the exact source revision says otherwise.

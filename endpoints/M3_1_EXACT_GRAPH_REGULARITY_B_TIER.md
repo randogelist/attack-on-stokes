@@ -87,7 +87,7 @@ For M4.4/M3.2, any cofinal family of graph hits at the same datum agrees on over
 
 ## Boundary and source support
 
-The quantitative critical graph metric is not silently identified with the frozen safe-order intersection metric, nor are their adjoints or Gram floors transferred. Native M4.1/M4.2 realizations, translation and pressure interfaces, exact Lean statements and authorized Netcup verification remain pending. AB63, GGH_C, GGH_O and arbitrary-data all-horizon coverage remain open. No change to canonical targets or evidence.
+The quantitative critical graph metric is not silently identified with the frozen safe-order intersection metric, nor are their adjoints or Gram floors transferred. Native M4.1/M4.2 realizations, translation and pressure interfaces, exact Lean statements and authorized verification at the exact source revision remain pending. AB63, GGH_C, GGH_O and arbitrary-data all-horizon coverage remain open. No change to canonical targets or evidence.
 
 Historical abstract support at exact work-test source `bf74ecb0636edbbbac47e8626a85629649b7c3ab`, run [46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769):
 

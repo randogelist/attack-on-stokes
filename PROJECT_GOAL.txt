@@ -150,9 +150,9 @@ by itself certify a global retraction or global regularity.
 
 R01/R02/R03 and R08/R10--R13 now have abstract Lean proof-source
 candidates in Spine/M07/RegularRepresentation.lean and
-Spine/M09/RegularRetraction.lean. New endpoints require their own
-Netcup compilation and axiom evidence; the prior 31-endpoint receipt
-remains scoped to its exact historical source. R09 is a proposition,
+Spine/M09/RegularRetraction.lean. New endpoints require authorized compilation
+and theorem-level axiom evidence at their exact source revision. The prior
+31-endpoint receipt remains scoped to its exact historical source. R09 is a proposition,
 not a new axiom or a proved declaration. R04/R05 remain open.
 
 7. MAIN FRONTIER STRUCTURAL ASSEMBLY (user-directed)

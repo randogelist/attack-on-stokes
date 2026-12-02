@@ -126,7 +126,7 @@ Here the norm is the exact homogeneous periodic critical norm and $C_{\mathrm{tr
 
 ## Acceptance boundary
 
-Actual exact Lean theorem in calibrated native periodic critical GGH, with original strict radius and same-datum representatives on every finite horizon. No added regularity, response, atlas or coverage premise at the final endpoint. Exact type, import policy, authorized Netcup verification and final certification remain pending.
+Actual exact Lean theorem in calibrated native periodic critical GGH, with original strict radius and same-datum representatives on every finite horizon. No added regularity, response, atlas or coverage premise at the final endpoint. Exact type, import policy, authorized Lean verification at the exact source revision and final certification remain pending.
 
 - Only global ordinary NSE regularity is proved without a GGH representative.
 - Only the ambient Hilbert trace or a smooth quotient is used for rough data.

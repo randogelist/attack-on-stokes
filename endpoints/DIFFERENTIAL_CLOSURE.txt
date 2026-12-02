@@ -191,7 +191,7 @@ Next native batch remains WR05 (orthogonal cell calibration and
 partition, actual Stokes/Fourier/Sobolev data). In parallel plan
 pure abstract scalar/weighted-Hilbert lemmas under WR06; separate
 individual audits are required before promotion. Source/manifest
-expansion needs an explicitly reviewed Netcup policy update.
+expansion needs an explicitly reviewed update to the applicable execution policy.
 AB63 is the principal open coverage estimate, not the next
 routine compilation lemma.
 

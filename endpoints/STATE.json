@@ -61,7 +61,9 @@
     "main_edges_unchanged": true
   },
   "work_test_endpoint_candidates": 44,
+  "ci_environment": "ci/environment.json",
   "netcup_work_test": {
+    "scope": "Historical work test. Workflow and policy paths below are relative to source_commit.",
     "status": "NETCUP_WORK_PASS",
     "profile": "GGH_WARMBASE_433",
     "workflow": ".github/workflows/netcup-spine.yml",
