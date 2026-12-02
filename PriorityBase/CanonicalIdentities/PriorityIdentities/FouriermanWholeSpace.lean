@@ -4121,3 +4121,140 @@ end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_roughHeatH1CLM_bound
 #print axioms Mejor.Fourierman.wholeSpaceThree_roughHeatH1CLM_eq_native
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- Gaussian smoothing of rough data can be split at any positive lag.
+After the first lag the evolution takes place in native physical L². -/
+theorem wholeSpaceThree_gaussianL2CLM_add (a t : ℝ) (ha : 0 < a) (ht : 0 ≤ t)
+    (f : Lp Space (3 / 2) (volume : Measure Space)) :
+    wholeSpaceThreeGaussianL2CLM (t + a) (add_pos_of_nonneg_of_pos ht ha) f =
+      wholeSpaceThreeRealHeatCLM t ht (wholeSpaceThreeGaussianL2CLM a ha f) := by
+  let S := wholeSpaceThreeGaussianL2CLM (t + a) (add_pos_of_nonneg_of_pos ht ha)
+  let R := (wholeSpaceThreeRealHeatCLM t ht).comp (wholeSpaceThreeGaussianL2CLM a ha)
+  change S f = R f
+  apply Lp.induction (by finiteness) (fun g => S g = R g) _ _ _ f
+  · intro c s hs hμ
+    rw [Lp.simpleFunc.coe_indicatorConst]
+    let g := indicatorConstLp (3 / 2) hs hμ.ne c
+    have hg (p : ℝ≥0∞) : MemLp (g : Space → Space) p volume :=
+      (memLp_congr_ae indicatorConstLp_coeFn).mpr (memLp_indicator_const p hs c (Or.inr hμ.ne))
+    have common (r : ℝ) (hr : 0 < r) :
+        wholeSpaceThreeGaussianL2CLM r hr g = wholeSpaceThreeRealHeatCLM r hr.le ((hg 2).toLp g) :=
+      Lp.ext ((wholeSpaceThree_gaussianL2CLM_ae r hr g).trans
+        (wholeSpaceThree_gaussian_convolution_eq_realHeat r hr g (Lp.stronglyMeasurable g).measurable
+          (memLp_one_iff_integrable.mp (hg 1)) (hg 2) (Lp.memLp g)).symm)
+    change wholeSpaceThreeGaussianL2CLM (t + a) _ g =
+      wholeSpaceThreeRealHeatCLM t ht (wholeSpaceThreeGaussianL2CLM a ha g)
+    rw [common (t + a), common a, wholeSpaceThree_realHeat_add t a ht ha.le]
+  · intro g h hg hh _ eg eh
+    simp only [map_add, eg, eh]
+  · exact isClosed_eq S.continuous R.continuous
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_gaussianL2CLM_add
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+
+theorem wholeSpaceThree_roughHeatH1CLM_split {a t : ℝ} (ha : 0 < a) (ht : a ≤ t)
+    (f : Lp Space (3 / 2) (volume : Measure Space)) :
+    wholeSpaceThreeRoughHeatH1CLM t (ha.trans_le ht) f =
+      wholeSpaceThreeHeatH1CLM (t + (t - a)) (by linarith)
+        (realLeray (wholeSpaceThreeGaussianL2CLM a ha f)) := by
+  have he : wholeSpaceThreeGaussianL2CLM t (ha.trans_le ht) f =
+      wholeSpaceThreeRealHeatCLM (t - a) (sub_nonneg.mpr ht) (wholeSpaceThreeGaussianL2CLM a ha f) := by
+    simpa only [sub_add_cancel] using wholeSpaceThree_gaussianL2CLM_add a (t - a) ha (sub_nonneg.mpr ht) f
+  change wholeSpaceThreeHeatH1CLM t (ha.trans_le ht) (realLeray (wholeSpaceThreeGaussianL2CLM t (ha.trans_le ht) f)) = _
+  rw [he, ← wholeSpaceThree_realHeat_leray_commute, wholeSpaceThree_heatH1_add t (t - a) (ha.trans_le ht) (sub_nonneg.mpr ht)]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_roughHeatH1CLM_split
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+
+/-- On positive half-lags the rough heat operator varies continuously in
+operator norm, so it can also act continuously on time-dependent forcing. -/
+theorem wholeSpaceThree_roughHeatH1CLM_continuous :
+    Continuous (fun t : Set.Ioi (0 : ℝ) => wholeSpaceThreeRoughHeatH1CLM t.1 t.2) := by
+  refine (Metric.continuous_iff (f := fun t : Set.Ioi (0 : ℝ) => wholeSpaceThreeRoughHeatH1CLM t.1 t.2)).2 ?_
+  intro t ε hε
+  have htpos : 0 < t.val := t.property
+  let a := t.val / 2
+  have ha : 0 < a := by dsimp [a]; linarith [htpos]
+  have hat : a ≤ t.val := by dsimp [a]; linarith [htpos]
+  let J := realLerayCLM.comp (wholeSpaceThreeGaussianL2CLM a ha)
+  let K := 2 * ‖wholeSpaceThreeHeatH1CLM (a / 2) (by positivity)‖ * (a / 2)⁻¹ * ‖J‖
+  have hK : 0 ≤ K := by dsimp [K]; positivity
+  refine ⟨min a (ε / (K + 1)), lt_min ha (by positivity), ?_⟩
+  intro s hs
+  have hdist : |s.val - t.val| < min a (ε / (K + 1)) := by simpa only [Subtype.dist_eq, Real.dist_eq] using hs
+  have has : a ≤ s.val := by
+    have hh := (abs_lt.mp (hdist.trans_le (min_le_left _ _))).1
+    dsimp [a] at hh ⊢
+    linarith
+  rw [dist_eq_norm (wholeSpaceThreeRoughHeatH1CLM s.val s.property) (wholeSpaceThreeRoughHeatH1CLM t.val t.property)]
+  have hb : ‖wholeSpaceThreeRoughHeatH1CLM s.val s.property -
+      wholeSpaceThreeRoughHeatH1CLM t.val t.property‖ ≤ |s.val - t.val| * K := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (abs_nonneg _) hK)
+    intro f
+    rw [sub_apply, wholeSpaceThree_roughHeatH1CLM_split ha has,
+      wholeSpaceThree_roughHeatH1CLM_split ha hat]
+    have h := wholeSpaceThree_heatH1_time_lipschitz (a := a / 2) (s := s.val + (s.val - a))
+      (t := t.val + (t.val - a)) (by positivity) (by linarith) (by linarith) (J f)
+    have he : |s.val + (s.val - a) - (t.val + (t.val - a))| = 2 * |s.val - t.val| := by
+      rw [show s.val + (s.val - a) - (t.val + (t.val - a)) = 2 * (s.val - t.val) by ring, abs_mul]
+      norm_num
+    rw [he] at h
+    refine h.trans ?_
+    dsimp only [K]
+    calc
+      _ ≤ ‖wholeSpaceThreeHeatH1CLM (a / 2) (by positivity)‖ *
+          (2 * |s.val - t.val| * (a / 2)⁻¹ * (‖J‖ * ‖f‖)) := by
+        gcongr
+        exact J.le_opNorm f
+      _ = _ := by ring
+  refine hb.trans_lt ?_
+  have hsmall := (lt_div_iff₀ (show 0 < K + 1 by positivity)).mp (hdist.trans_le (min_le_right _ _))
+  linarith [abs_nonneg (s.val - t.val)]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_roughHeatH1CLM_continuous
+
+namespace Mejor.Fourierman
+
+/-- At the Fourierman weight the radial Jacobian cancels exactly. This is
+the squared Cauchy–Schwarz kernel for heat smoothing into Fourier L¹. -/
+theorem fourierman_heat_radial_mass
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+    [BorelSpace E] [FiniteDimensional ℝ E] [Nontrivial E]
+    (μ : Measure E) [μ.IsAddHaarMeasure] {b : ℝ} (hb : 0 < b) :
+    Integrable (fun ξ : E => Real.exp (-b * ‖ξ‖ ^ 2) / ‖ξ‖ ^ (Module.finrank ℝ E - 1)) μ ∧
+    (∫ ξ : E, Real.exp (-b * ‖ξ‖ ^ 2) / ‖ξ‖ ^ (Module.finrank ℝ E - 1) ∂μ) =
+      (Module.finrank ℝ E : ℝ) * μ.real (Metric.ball 0 1) * (Real.sqrt (Real.pi / b) / 2) := by
+  let k (r : ℝ) := Real.exp (-b * r ^ 2) / r ^ (Module.finrank ℝ E - 1)
+  have he : Set.EqOn (fun r : ℝ => r ^ (Module.finrank ℝ E - 1) • k r)
+      (fun r => Real.exp (-b * r ^ 2)) (Set.Ioi 0) := by
+    intro r hr
+    change r ^ _ * (Real.exp (-b * r ^ 2) / r ^ _) = _
+    field_simp [pow_ne_zero _ (ne_of_gt (show 0 < r from hr))]
+  constructor
+  · exact (integrable_fun_norm_addHaar μ (f := k)).mpr
+      ((integrableOn_congr_fun he measurableSet_Ioi).mpr (integrableOn_Ioi_exp_neg_mul_sq_iff.mpr hb))
+  · change (∫ ξ : E, k ‖ξ‖ ∂μ) = _
+    rw [integral_fun_norm_addHaar, setIntegral_congr_fun measurableSet_Ioi he, integral_gaussian_Ioi]
+    simp [nsmul_eq_mul, smul_eq_mul, mul_assoc]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.fourierman_heat_radial_mass
