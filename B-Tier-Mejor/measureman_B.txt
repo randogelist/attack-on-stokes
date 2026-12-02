@@ -691,6 +691,17 @@ positive-time unforced momentum equation with advection Dv[v].
 Lean 4.33.0 checked this theorem with propext, Classical.choice and
 Quot.sound. Higher spacetime regularity and the Gaussian event argument
 remain open.
+Every spatial derivative of this same real velocity is jointly continuous
+in time and position on [0, infinity) x R^d, including at the initial
+trace. At each order n, uniqueness identifies the velocity with the
+inverse transform of a continuous path in the higher weighted Fourier
+space. Inversion followed by n spatial derivatives maps that space
+continuously to bounded multilinear fields in the uniform norm.
+Lean 4.33.0 checked exists_inverse_spatial_derivative_operator and
+exists_global_real_velocity_pressure_with_joint_derivatives with
+propext, Classical.choice and Quot.sound. This result concerns spatial
+derivatives of velocity. Higher time derivatives and higher pressure
+regularity remain open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources
