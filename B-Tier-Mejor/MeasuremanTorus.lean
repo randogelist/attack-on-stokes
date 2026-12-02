@@ -409,6 +409,33 @@ theorem torus_strongCoefficient_hasDerivAt {ν T : ℝ} {a : Field}
   rw [hreplace] at heval
   simpa only [eval, torusSobolevH0Coeff_apply] using heval
 
+/-- The integrated inverse-norm inequality for a supplied native
+T³ strong solution, with the initial radius measured on the prescribed datum. -/
+theorem torus_strongCoefficient_inverseNorm_energy {ν T : ℝ} {a : Field}
+    {ha : SmoothSigmaZero a} (solution : GlobalStrongCoefficientNSE ν a ha)
+    (hν : 0 ≤ ν) (hT : 0 < T) :
+    let c (t : ℝ) := torusSobolevInclusion 0 (solution.state t)
+    let initial := torusSobolevInclusion 0 (smoothDatumSobolev 1 a ha.smooth ha.periodic)
+    (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c T) k‖ / ENNReal.ofReal (torusFrequencyNorm k)
+      ∂Measure.count) +
+      ENNReal.ofReal (ν * (2 * Real.pi) ^ 2) * (∫⁻ t in Ioc (0 : ℝ) T,
+        ∫⁻ k, ENNReal.ofReal (torusFrequencyNorm k) * ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖
+          ∂Measure.count) ≤
+    (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff initial k‖ / ENNReal.ofReal (torusFrequencyNorm k)
+      ∂Measure.count) +
+      ENNReal.ofReal (18 * Real.pi) * (∫⁻ t in Ioc (0 : ℝ) T,
+        (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖ ∂Measure.count) ^ 2) := by
+  let c (t : ℝ) := torusSobolevInclusion 0 (solution.state t)
+  have hc : ContinuousOn c (Icc 0 T) :=
+    (torusSobolevInclusion 0).continuous.comp_continuousOn
+      (solution.continuous.mono fun _ h => h.1)
+  have h := torus_inverseNorm_energy hT.le hν hc
+    (torus_strongCoefficient_hasDerivAt solution hT)
+  have hinit : c 0 = torusSobolevInclusion 0 (smoothDatumSobolev 1 a ha.smooth ha.periodic) :=
+    congrArg (torusSobolevInclusion 0) solution.initial
+  rw [hinit] at h
+  exact h
+
 end Measureman
 
 #print axioms Measureman.torus_projectedTransport_coeff
@@ -422,3 +449,4 @@ end Measureman
 #print axioms Measureman.torus_inverseNorm_energy
 #print axioms Measureman.torus_hasDerivAt_of_coefficient_integral
 #print axioms Measureman.torus_strongCoefficient_hasDerivAt
+#print axioms Measureman.torus_strongCoefficient_inverseNorm_energy

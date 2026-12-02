@@ -593,6 +593,9 @@ ODE is used under the time integral, and continuity of the native
 coefficient right-hand side gives the derivative at every interior time.
 This applies to a supplied strong trajectory and constructs no trajectory.
 
+The integrated estimate applies directly to a supplied native T³
+strong solution and uses the prescribed smooth datum as its initial value.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
