@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import MethbokeAddon.QuasiFeffermanA.LeraySolenoidal
@@ -3330,3 +3331,37 @@ theorem wholeSpaceThree_convection_LthreeHalves
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_convection_LthreeHalves
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA GaussianFourier
+
+theorem wholeSpaceThree_gaussian_integrable (b : ℝ) (hb : 0 < b) :
+    Integrable (fun x : Space => Real.exp (-b * ‖x‖ ^ 2)) volume := by
+  have hc := integrable_cexp_neg_mul_sq_norm_add (V := Space) (b := (b : ℂ))
+    (show 0 < (b : ℂ).re from hb) 0 (0 : Space)
+  have he : Continuous (fun x : Space => Real.exp (-b * ‖x‖ ^ 2)) := by fun_prop
+  refine hc.mono he.aestronglyMeasurable (Filter.Eventually.of_forall fun x => ?_)
+  rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), Complex.norm_exp]
+  simp [← Complex.ofReal_pow]
+
+/-- The sixth power of the spatial Gaussian has the exact three-dimensional
+mass needed for the L³ᐟ² to L² heat estimate. -/
+theorem wholeSpaceThree_gaussian_sixth_power (b : ℝ) (hb : 0 < b) :
+    Integrable (fun x : Space => Real.exp (-b * ‖x‖ ^ 2) ^ (6 : ℕ)) volume ∧
+      (∫ x : Space, Real.exp (-b * ‖x‖ ^ 2) ^ (6 : ℕ)) =
+        (Real.pi / (6 * b)) ^ (3 / 2 : ℝ) := by
+  have he (x : Space) : Real.exp (-b * ‖x‖ ^ 2) ^ (6 : ℕ) =
+      Real.exp (-(6 * b) * ‖x‖ ^ 2) := by
+    rw [← Real.exp_nat_mul]
+    congr 1
+    push_cast
+    ring
+  simp_rw [he]
+  refine ⟨wholeSpaceThree_gaussian_integrable (6 * b) (by positivity), ?_⟩
+  simpa [Space, finrank_euclideanSpace] using
+    (integral_rexp_neg_mul_sq_norm (V := Space) (b := 6 * b) (by positivity))
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_gaussian_sixth_power
