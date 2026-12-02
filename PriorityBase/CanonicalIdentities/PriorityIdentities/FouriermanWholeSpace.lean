@@ -1600,3 +1600,23 @@ theorem wholeSpaceThree_leray_kernel_eq_gradient_closure (p : SpatialL2) :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_leray_kernel_eq_gradient_closure
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+theorem wholeSpaceThree_scalarGradient_mul
+    (χ ψ : Space → ℝ) (x : Space)
+    (hχ : DifferentiableAt ℝ χ x) (hψ : DifferentiableAt ℝ ψ x) :
+    scalarGradient (fun y => χ y * ψ y) x =
+      χ x • scalarGradient ψ x + ψ x • scalarGradient χ x := by
+  ext j
+  change fderiv ℝ (fun y => χ y * ψ y) x (coordinateVector j) =
+    χ x * fderiv ℝ ψ x (coordinateVector j) +
+      ψ x * fderiv ℝ χ x (coordinateVector j)
+  rw [show (fun y => χ y * ψ y) = χ * ψ from rfl, fderiv_mul hχ hψ]
+  simp
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_scalarGradient_mul
