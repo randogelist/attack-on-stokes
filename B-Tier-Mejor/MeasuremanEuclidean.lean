@@ -3143,17 +3143,11 @@ theorem exists_lipschitz_L2_to_L1_multiplier {V E : Type*} [MeasurableSpace V]
       rw [h₁, h₂, h₃, h₄, smul_sub]
     _ ≤ _ := bound (U - W)
 
-/-- Above one derivative beyond half the dimension, both Fourier masses
-in the continuation estimate vary continuously with the weighted state. -/
-theorem continuous_euclidean_fourier_masses {V E : Type*}
+private theorem euclidean_mass_multipliers {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-    [MeasurableSpace V] [BorelSpace V]
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) :
-    Continuous (fun U : Lp E 2 (volume : Measure V) =>
-      ∫ x, ‖(((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹ • U x‖) ∧
-    Continuous (fun U : Lp E 2 (volume : Measure V) =>
-      ∫ x, ‖x‖ * ‖(((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹ • U x‖) := by
+    [MeasurableSpace V] [BorelSpace V] {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) :
+    let b (x : V) := (((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹
+    MemLp b 2 volume ∧ MemLp (fun x => ‖x‖ * b x) 2 volume := by
   let b (x : V) := (((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹
   have hb : MemLp b 2 volume := memLp_polynomialWeight_inv (by omega)
   have hc : MemLp (fun x : V => ‖x‖ * b x) 2 volume := by
@@ -3167,6 +3161,21 @@ theorem continuous_euclidean_fourier_masses {V E : Type*}
       _ ≤ _ := mul_le_of_le_one_right (by positivity) (by
         rw [← div_eq_mul_inv]
         exact (div_le_one (by positivity)).2 (by linarith))
+  exact ⟨hb, hc⟩
+
+/-- Above one derivative beyond half the dimension, both Fourier masses
+in the continuation estimate vary continuously with the weighted state. -/
+theorem continuous_euclidean_fourier_masses {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) :
+    Continuous (fun U : Lp E 2 (volume : Measure V) =>
+      ∫ x, ‖(((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹ • U x‖) ∧
+    Continuous (fun U : Lp E 2 (volume : Measure V) =>
+      ∫ x, ‖x‖ * ‖(((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹ • U x‖) := by
+  let b (x : V) := (((1 + ‖x‖) ^ (m + 1) : ℝ))⁻¹
+  obtain ⟨hb, hc⟩ := euclidean_mass_multipliers hm
   have mass {q : V → ℝ} (hq : MemLp q 2 (volume : Measure V)) :
       Continuous (fun U : Lp E 2 (volume : Measure V) => ∫ x, ‖q x • U x‖) := by
     obtain ⟨B, hB, hrep⟩ := exists_lipschitz_L2_to_L1_multiplier (E := E) hq
@@ -3257,6 +3266,73 @@ theorem euclidean_fourier_mass_budget {V E : Type*}
     simpa only [hBnorm, hDnorm, ofReal_norm] using henergy t ht
   · exact fun s _ => integral_nonneg fun _ => norm_nonneg _
 
+/-- The local mild path obeys the small-data bounds with the inverse mass of its initial data. -/
+theorem exists_euclidean_mild_budget_rep {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hr : ∀ x, ‖frequency x‖ = ‖x‖) {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {a T : ℝ} (ha : 0 < a)
+    (hT : 0 ≤ T) (σ : ℂ) {C : ℝ} (hC : 0 ≤ C)
+    (initial : Lp E 2 (volume : Measure V))
+    (U : C(Set.Icc (0 : ℝ) T, Lp E 2 (volume : Measure V)))
+    (K : ℝ → Lp E 2 (volume : Measure V) →L[ℝ] Lp E 2 (volume : Measure V) →L[ℝ]
+      Lp E 2 (volume : Measure V))
+    (hK : ContinuousOn K (Set.Ioi 0))
+    (hKn : ∀ s > 0, ∀ Y Z, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹)
+    (hKrep : ∀ t > 0, ∀ Y Z, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+      Real.exp (-(a * t * ‖x‖ ^ 2)) • (σ • euclideanLeray (frequency x)
+        (((1 + ‖x‖) ^ (m + 1) : ℝ) • euclideanFourierDivergence volume frequency
+          (fun y => (((1 + ‖y‖) ^ (m + 1) : ℝ))⁻¹ • Y y)
+          (fun y => (((1 + ‖y‖) ^ (m + 1) : ℝ))⁻¹ • Z y) x)))
+    (hU : ∀ t : Set.Icc (0 : ℝ) T, U t = heatL2 (a * t) initial +
+      ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT U s) (Set.IccExtend hT U s)) :
+    let w (x : V) := (1 + ‖x‖) ^ (m + 1)
+    let A₀ := ∫⁻ x, ‖(w x)⁻¹ • initial x‖ₑ / ‖x‖ₑ
+    A₀ ≠ ⊤ → ‖σ‖ * A₀.toReal < a →
+    ∃ f : ℝ × V → E, Measurable f ∧
+      (∀ s : ℝ, (fun x => (w x)⁻¹ • Set.IccExtend hT U s x) =ᵐ[volume] fun x => f (s, x)) ∧
+      ∀ t ∈ Set.Icc 0 T,
+        let A := ∫⁻ x, ‖f (t, x)‖ₑ / ‖x‖ₑ
+        A ≠ ⊤ ∧ A.toReal + (a - ‖σ‖ * A₀.toReal) *
+          (∫ s in 0..t, ∫ x, ‖x‖ * ‖f (s, x)‖) ≤ A₀.toReal ∧
+          (∫ s in 0..t, (∫ x, ‖f (s, x)‖) ^ 2) ≤ A₀.toReal ^ 2 / (a - ‖σ‖ * A₀.toReal) := by
+  intro w A₀ hfin hsmall
+  obtain ⟨f, hf, hrep, hzero, he⟩ := exists_euclidean_mild_energy_rep
+    hfreq hr ha hT σ hC initial U K hK hKn hKrep hU
+  have h₀ : (∫⁻ x, ‖f (0, x)‖ₑ / ‖x‖ₑ) = A₀ := by
+    apply lintegral_congr_ae
+    filter_upwards [hzero] with x hx
+    rw [hx]
+  let u := Set.IccExtend hT U
+  have hu : Continuous u := continuous_IccExtend_iff.mpr U.continuous
+  let b (x : V) := (w x)⁻¹
+  have hmass (s : ℝ) : (fun x => ‖b x • u s x‖) =ᵐ[volume] fun x => ‖f (s, x)‖ :=
+    (hrep s).fun_comp norm
+  have hdiss (s : ℝ) : (fun x => ‖x‖ * ‖b x • u s x‖) =ᵐ[volume] fun x => ‖x‖ * ‖f (s, x)‖ :=
+    Filter.EventuallyEq.mul (Filter.EventuallyEq.rfl) (hmass s)
+  obtain ⟨cb, cd⟩ := continuous_euclidean_fourier_masses (E := E) hm
+  obtain ⟨hb, hc⟩ := euclidean_mass_multipliers hm
+  have hb₀ (x : V) : 0 ≤ b x := by dsimp [b, w]; positivity
+  have hbi (s : ℝ) : Integrable (fun x => ‖f (s, x)‖) volume := by
+    have h := hb.integrable_mul (Lp.memLp (u s)).norm
+    change Integrable (fun x => b x * ‖u s x‖) volume at h
+    apply Integrable.congr _ (hmass s)
+    simpa only [norm_smul, Real.norm_of_nonneg (hb₀ _)] using h
+  have hdi (s : ℝ) : Integrable (fun x => ‖x‖ * ‖f (s, x)‖) volume := by
+    have h := hc.integrable_mul (Lp.memLp (u s)).norm
+    change Integrable (fun x => (‖x‖ * b x) * ‖u s x‖) volume at h
+    apply Integrable.congr _ (hdiss s)
+    simpa only [norm_smul, Real.norm_of_nonneg (hb₀ _), mul_assoc] using h
+  have cb' : Continuous (fun s => ∫ x, ‖f (s, x)‖) :=
+    (cb.comp hu).congr (fun s => integral_congr_ae (hmass s))
+  have cd' : Continuous (fun s => ∫ x, ‖x‖ * ‖f (s, x)‖) :=
+    (cd.comp hu).congr (fun s => integral_congr_ae (hdiss s))
+  have budget := euclidean_fourier_mass_budget hT ha.le σ f hf
+    (h₀.trans_ne hfin) (by simpa only [h₀] using hsmall) cb'.continuousOn cd'.continuousOn hbi hdi he
+  refine ⟨f, hf, hrep, ?_⟩
+  simpa only [h₀] using budget
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3345,3 +3421,4 @@ end Measureman
 #print axioms Measureman.continuous_euclidean_fourier_masses
 #print axioms Measureman.euclidean_inverseMass_interpolation
 #print axioms Measureman.euclidean_fourier_mass_budget
+#print axioms Measureman.exists_euclidean_mild_budget_rep
