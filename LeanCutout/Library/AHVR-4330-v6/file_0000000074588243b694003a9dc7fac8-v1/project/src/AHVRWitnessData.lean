@@ -42,21 +42,17 @@ def ArithmeticHilbertVectorResolvent : Prop :=
   ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
     ∃ (ι : Type) (γ : ι → ℝ), CharacterWitness χ ι γ
 
+theorem CharacterWitness.amplitude_pos {χ : DirichletCharacter ℂ N}
+    {ι : Type} {γ : ι → ℝ} (w : CharacterWitness χ ι γ) (t : ℝ) {a : ℝ}
+    (ha : 0 < a) : 0 < Character.amplitude χ t a := by
+  rw [w.determinant t a ha]
+  exact diagonalProduct_pos w.referenceSummable t ha
+
 /-- The diagonal product of a witness excludes zeros of the completion to the
 right of the critical line. -/
 theorem CharacterWitness.completion_ne_zero_right {χ : DirichletCharacter ℂ N}
     {ι : Type} {γ : ι → ℝ} (w : CharacterWitness χ ι γ) {s : ℂ}
     (hs : (1 / 2 : ℝ) < s.re) : Character.completion χ s ≠ 0 := by
-  let a := s.re - 1 / 2
-  have ha : 0 < a := sub_pos.mpr hs
-  have hpoint : Character.point s.im a = s := by
-    apply Complex.ext
-    · change 1 / 2 + (s.re - 1 / 2) = s.re
-      ring
-    · rfl
-  have hpos := diagonalProduct_pos w.referenceSummable s.im ha
-  rw [← w.determinant s.im a ha] at hpos
-  intro hz
-  simp [Character.amplitude, hpoint, hz] at hpos
+  exact Character.completion_ne_zero_of_amplitude_pos (w.amplitude_pos s.im (sub_pos.mpr hs))
 
 end AHVR

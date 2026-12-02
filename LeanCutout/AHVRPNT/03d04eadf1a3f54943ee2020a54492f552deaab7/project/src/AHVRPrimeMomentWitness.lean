@@ -19,11 +19,7 @@ def eulerCorrection {q : ℕ} (χ : DirichletCharacter ℂ q) (s : ℂ) : ℂ :=
 private theorem response_eq_arithmetic {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (hp : χ.IsPrimitive) {s : ℂ} (hs : 1 < s.re) :
     characterResponse χ s = eulerCorrection χ s - LSeries (twistCoeff χ) s := by
-  have hL : LSeries (twistCoeff χ) s = -deriv χ.LFunction s / χ.LFunction s := by
-    rw [DirichletCharacter.deriv_LFunction_eq_deriv_LSeries χ hs,
-      DirichletCharacter.LFunction_eq_LSeries χ hs]
-    exact DirichletCharacter.LSeries_twist_vonMangoldt_eq χ hs
-  rw [characterResponse_euler χ hp hs, eulerCorrection, hL, neg_div]
+  rw [characterResponse_euler χ hp hs, eulerCorrection, LSeries_twistCoeff_eq χ hs, neg_div]
   abel
 
 /-- Evaluation of every derivative of the Euler germ by prime powers on the

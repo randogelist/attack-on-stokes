@@ -2,13 +2,9 @@ import AHVRPrimeCorrectedSum
 import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Algebra.BigOperators.Module
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
 /-! Finite arithmetic approximants for the horizontal logarithmic derivative.
 The limit at a fixed point of the absolute-convergence half-plane follows directly
@@ -84,12 +80,7 @@ private theorem correctedPrimeSum_measurable {q : ℕ} (χ : DirichletCharacter 
 private theorem completionCorrection_measurable {q : ℕ} (χ : DirichletCharacter ℂ q) :
     Measurable (completionCorrection χ) := by
   classical
-  have hinv : Measurable (fun s : ℂ => ((Complex.Gamma s)⁻¹)⁻¹) :=
-    Complex.differentiable_one_div_Gamma.continuous.measurable.inv
-  have hGamma : Measurable Complex.Gamma := by simpa only [inv_inv] using hinv
-  have hd : Measurable Complex.digamma := by
-    change Measurable (fun s : ℂ => deriv Complex.Gamma s / Complex.Gamma s)
-    exact (measurable_deriv Complex.Gamma).div hGamma
+  have hd := Complex.meromorphic_digamma.measurable
   unfold completionCorrection
   split_ifs <;> fun_prop
 
@@ -100,15 +91,20 @@ theorem approxResponse_aestronglyMeasurable {q : ℕ} (χ : DirichletCharacter �
     (((completionCorrection_measurable χ).comp hs).sub
       ((correctedPrimeSum_measurable χ X).comp hs))).aestronglyMeasurable
 
+theorem LSeries_twistCoeff_eq {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    {s : ℂ} (hs : 1 < s.re) :
+    LSeries (twistCoeff χ) s = -deriv χ.LFunction s / χ.LFunction s := by
+  rw [DirichletCharacter.deriv_LFunction_eq_deriv_LSeries χ hs,
+    DirichletCharacter.LFunction_eq_LSeries χ hs]
+  exact DirichletCharacter.LSeries_twist_vonMangoldt_eq χ hs
+
 /-- The uncentered prime-power cutoffs recover the negative logarithmic
 derivative of the uncompleted L-function on the Euler-product half-plane. -/
 theorem primeSum_tendsto_neg_logDerivative {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q) {s : ℂ} (hs : 1 < s.re) :
     Tendsto (fun X : ℕ => primeSum χ X s) atTop
       (𝓝 (-deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s)) := by
-  rw [DirichletCharacter.deriv_LFunction_eq_deriv_LSeries χ hs,
-    DirichletCharacter.LFunction_eq_LSeries χ hs,
-    ← DirichletCharacter.LSeries_twist_vonMangoldt_eq χ hs]
+  rw [← LSeries_twistCoeff_eq χ hs]
   have hsum : HasSum (LSeries.term (twistCoeff χ) s) (LSeries (twistCoeff χ) s) :=
     (DirichletCharacter.LSeriesSummable_twist_vonMangoldt χ hs).hasSum
   exact hsum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)

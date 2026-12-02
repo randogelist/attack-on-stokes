@@ -1,4 +1,3 @@
-import AHVRDiagonalGRH
 import AHVRPoisson
 import AHVRSelfAdjoint
 

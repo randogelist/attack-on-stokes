@@ -39,8 +39,8 @@ actual centered, unsmoothed character sum at every real cutoff greater than 1. -
 theorem rawCharacterEstimate_of_importedFormula (hAHVR : ArithmeticHilbertVectorResolvent)
     (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) : RawCharacterEstimate χ := by
   classical
-  have hGRH := textbookGRH_of_arithmeticHilbertVectorResolvent hAHVR
-  obtain ⟨M, hM, hcount⟩ := reciprocalZeroBound_of_dyadicCount hGRH χ
+  have hline := primitiveGRH_of_arithmeticHilbertVectorResolvent hAHVR q χ hp
+  obtain ⟨M, hM, hcount⟩ := reciprocalZeroBound_of_criticalLine χ hline
     (characterDyadicZeroCount_of_ahvr hAHVR χ hp)
   obtain ⟨R, hR, formula⟩ := GlobalTheory.ExplicitFormula.truncated_explicit_formula
   let m := fun ρ : ℂ => (analyticOrderNatAt χ.LFunction ρ : ℝ) / ‖ρ‖
@@ -86,7 +86,7 @@ theorem rawCharacterEstimate_of_importedFormula (hAHVR : ArithmeticHilbertVector
   let V := ∑ ρ ∈ Z, (analyticOrderNatAt χ.LFunction ρ : ℂ) * ((x : ℂ)^ρ / ρ)
   have hV : ‖V‖ ≤ H * (M * U^2) := by
     have hsum := norm_truncatedLZeroSum_le_of_re χ
-      (fun ρ (hρ : ρ ∈ Z) => hGRH q χ ρ (hzero ρ hρ).1) hx0
+      (fun ρ (hρ : ρ ∈ Z) => hline ρ (hzero ρ hρ).1) hx0
     exact (by simpa only [V, truncatedLZeroSum, mul_div_assoc, m] using hsum :
       ‖V‖ ≤ H * ∑ ρ ∈ Z, m ρ).trans (mul_le_mul_of_nonneg_left hmass (zero_le_one.trans hH))
   rw [imported_psi0_eq χ hp, finsum_mem_eq_finite_toFinset_sum _ hfin] at hr

@@ -13,6 +13,13 @@ def amplitude (χ : DirichletCharacter ℂ N) (τ a : ℝ) : ℝ :=
   Complex.normSq (completion χ (point τ a)) /
     Complex.normSq (completion χ (point τ 1))
 
+theorem completion_ne_zero_of_amplitude_pos {χ : DirichletCharacter ℂ N} {s : ℂ}
+    (h : 0 < amplitude χ s.im (s.re - 1 / 2)) : completion χ s ≠ 0 := by
+  intro hz
+  have he : point s.im (s.re - 1 / 2) = s :=
+    Complex.ext (by change 1 / 2 + (s.re - 1 / 2) = s.re; ring) rfl
+  simpa only [amplitude, he, hz, Complex.normSq_zero, zero_div, lt_irrefl] using h
+
 private theorem point_eq_add (τ a : ℝ) :
     point τ a = (⟨1 / 2, τ⟩ : ℂ) + (a : ℂ) := by
   apply Complex.ext <;> simp [point]
@@ -34,22 +41,13 @@ theorem amplitude_hasDerivAt_of_ne_zero (χ : DirichletCharacter ℂ N) (τ : �
     have fc := ((completion_differentiable χ)
       ((⟨1 / 2, τ⟩ : ℂ) + (a : ℂ))).hasDerivAt.comp (a : ℂ) shift
     simpa only [d, f, point_eq_add, Function.comp_apply, mul_one, one_mul] using fc.comp_ofReal
-  have hre : HasDerivAt (fun t : ℝ => (f (point τ t)).re) d.re a :=
-    Complex.reCLM.hasFDerivAt.comp_hasDerivAt a hd
-  have him : HasDerivAt (fun t : ℝ => (f (point τ t)).im) d.im a :=
-    Complex.imCLM.hasFDerivAt.comp_hasDerivAt a hd
-  have cal : HasDerivAt (amplitude χ τ)
-      ((d.re * z.re + z.re * d.re + (d.im * z.im + z.im * d.im)) / D) a :=
-    ((hre.mul hre).add (him.mul him)).div_const D
-  change Complex.normSq z / D ≠ 0 at hamp
-  have hz : Complex.normSq z ≠ 0 := left_ne_zero_of_mul (by
-    simpa only [div_eq_mul_inv] using hamp)
-  have hD : D ≠ 0 := by
-    intro hzero
-    exact hamp (show Complex.normSq z / D = 0 by rw [hzero, div_zero])
+  obtain ⟨hz, hD⟩ := div_ne_zero_iff.mp (show Complex.normSq z / D ≠ 0 from hamp)
+  have cal : HasDerivAt (amplitude χ τ) (2 * inner ℝ z d / D) a := by
+    change HasDerivAt (fun t => Complex.normSq (f (point τ t)) / D) _ a
+    simpa only [Complex.normSq_eq_norm_sq] using hd.norm_sq.div_const D
   apply cal.congr_deriv
   change _ = 2 * (d / z).re * (Complex.normSq z / D)
-  rw [Complex.div_re]
+  rw [Complex.inner, Complex.mul_re, Complex.conj_re, Complex.conj_im, Complex.div_re]
   field_simp [hz, hD] <;> ring
 
 end AHVR.Character

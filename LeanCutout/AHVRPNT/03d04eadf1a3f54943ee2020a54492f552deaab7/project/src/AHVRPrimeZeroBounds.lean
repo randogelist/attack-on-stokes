@@ -1,5 +1,5 @@
 import AHVRPrimeZeroSum
-import DirichletGRHArithmetic
+import DirichletPrimitiveZeros
 
 /-! Dyadic zero counts bound the reciprocal mass of a character's zeros. -/
 
@@ -47,10 +47,9 @@ def CharacterDyadicZeroCount {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q
     ∀ j : ℕ, (∑ ρ ∈ Z.filter (fun ρ => (2 : ℝ)^j < |ρ.im| ∧ |ρ.im| ≤ (2 : ℝ)^(j+1)),
       (analyticOrderNatAt χ.LFunction ρ : ℝ)) ≤ A * ((j : ℝ) + 1) * (2 : ℝ)^j
 
-theorem reciprocalZeroBound_of_dyadicCount {q : ℕ} [NeZero q]
-    (hGRH : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis)
-    (χ : DirichletCharacter ℂ q) (hCounts : CharacterDyadicZeroCount χ) :
-    CharacterReciprocalZeroBound χ := by
+theorem reciprocalZeroBound_of_criticalLine {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hline : CayleyGRHClosure.DirichletRiemannHypothesis χ)
+    (hCounts : CharacterDyadicZeroCount χ) : CharacterReciprocalZeroBound χ := by
   classical
   obtain ⟨A, B, hA, hB, hc⟩ := hCounts
   let D : ℝ := 1 + (Real.log 2)⁻¹
@@ -78,10 +77,10 @@ theorem reciprocalZeroBound_of_dyadicCount {q : ℕ} [NeZero q]
     simpa only [one_pow] using
       pow_le_pow_left₀ (zero_le_one : (0 : ℝ) ≤ 1) (show 1 ≤ 1 + Real.log T by linarith) 2
   obtain ⟨hlo, hhi⟩ := hc T Z hZ
-  have hline (ρ : ℂ) (hρ : ρ ∈ Z) : ρ.re = 1 / 2 :=
-    hGRH q χ ρ ((hZ ρ).mp hρ).1
+  have hFiniteLine (ρ : ℂ) (hρ : ρ ∈ Z) : ρ.re = 1 / 2 :=
+    hline ρ ((hZ ρ).mp hρ).1
   have hband := dyadic_zero_reciprocal_bound Z (fun ρ => ρ)
-    (analyticOrderNatAt χ.LFunction) K A B 0 hA hline hlo
+    (analyticOrderNatAt χ.LFunction) K A B 0 hA hFiniteLine hlo
     (fun j _ => by simpa only [zero_add] using hhi j)
   have hcut : Z.filter (fun ρ => |ρ.im| ≤ (2 : ℝ)^K) = Z :=
     Finset.filter_eq_self.mpr (fun ρ hρ => ((hZ ρ).mp hρ).2.trans hTK)
@@ -94,5 +93,11 @@ theorem reciprocalZeroBound_of_dyadicCount {q : ℕ} [NeZero q]
       add_le_add (le_mul_of_one_le_right (by linarith : 0 ≤ 2 * B) hw)
         (mul_le_mul_of_nonneg_left hKsq hA)
     _ = _ := by ring
+
+theorem reciprocalZeroBound_of_dyadicCount {q : ℕ} [NeZero q]
+    (hGRH : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis)
+    (χ : DirichletCharacter ℂ q) (hCounts : CharacterDyadicZeroCount χ) :
+    CharacterReciprocalZeroBound χ :=
+  reciprocalZeroBound_of_criticalLine χ (hGRH q χ) hCounts
 
 end AHVR.PrimeReconstruction

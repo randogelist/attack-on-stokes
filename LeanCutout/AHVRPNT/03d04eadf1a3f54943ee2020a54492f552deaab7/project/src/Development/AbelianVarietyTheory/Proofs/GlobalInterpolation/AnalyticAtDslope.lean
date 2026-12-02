@@ -94,26 +94,20 @@ theorem exists_entire {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) :
 theorem finite_zeros {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (T : ℝ) :
     {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im| < T ∧ LFunction χ ρ = 0}.Finite := by
   obtain ⟨F, hF, hF1, hFz⟩ := exists_entire χ
-  have hZc : IsCompact ({ρ : ℂ | F ρ = 0} ∩ Metric.closedBall 0 (1 + T)) :=
-    (isCompact_closedBall 0 (1 + T)).inter_left (isClosed_eq hF.continuous continuous_const)
+  let K := Metric.closedBall (0 : ℂ) (1 + T)
   have hFa : AnalyticOnNhd ℂ F Set.univ := fun z _ => hF.analyticAt z
-  rcases hFa.eqOn_zero_or_eventually_ne_zero_of_preconnected isPreconnected_univ with h | h
-  · exact absurd (h (Set.mem_univ 1)) hF1
-  have hd : IsDiscrete ({ρ : ℂ | F ρ = 0} ∩ Metric.closedBall 0 (1 + T)) := by
-    rw [isDiscrete_iff_nhdsNE]
-    intro x _
-    rw [Filter.eventually_iff, mem_codiscreteWithin] at h
-    have hx := h x (Set.mem_univ _)
-    rw [disjoint_iff] at hx
-    have hsub : {ρ : ℂ | F ρ = 0} ∩ Metric.closedBall 0 (1 + T) ⊆ Set.univ \ {x | F x ≠ 0} :=
-      fun y hy => ⟨Set.mem_univ _, fun h' => h' hy.1⟩
-    exact le_bot_iff.mp ((inf_le_inf_left _ (Filter.principal_mono.mpr hsub)).trans hx.le)
-  refine (hZc.finite hd).subset fun ρ hρ => ?_
+  have hne := (hFa.eqOn_zero_or_eventually_ne_zero_of_preconnected isPreconnected_univ).resolve_left
+    (fun h => hF1 (h (Set.mem_univ 1)))
+  have hfin : (K \ {w | F w ≠ 0}).Finite :=
+    (isCompact_closedBall 0 (1 + T)).finite_sdiff_of_mem_codiscreteWithin
+      ((Filter.codiscreteWithin_mono (Set.subset_univ K)) hne)
+  refine hfin.subset fun ρ hρ => ?_
   obtain ⟨h0, h1, hT, hL⟩ := hρ
   have hρ1 : ρ ≠ 1 := by
     rintro rfl
     simp at h1
-  refine ⟨hFz ρ hρ1 hL, ?_⟩
+  refine ⟨?_, fun hn => hn (hFz ρ hρ1 hL)⟩
+  change ρ ∈ Metric.closedBall 0 (1 + T)
   rw [Metric.mem_closedBall, dist_zero_right]
   refine (Complex.norm_le_abs_re_add_abs_im ρ).trans ?_
   rw [abs_of_pos h0]

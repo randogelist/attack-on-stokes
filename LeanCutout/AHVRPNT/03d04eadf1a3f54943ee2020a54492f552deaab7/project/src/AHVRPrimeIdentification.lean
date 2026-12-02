@@ -22,9 +22,7 @@ theorem poissonIdentity_of_characterWitness (w : CharacterWitness χ ι γ) :
     PoissonIdentity χ γ := by
   classical
   intro t a ha
-  have hpos : 0 < Character.amplitude χ t a := by
-    rw [w.determinant t a ha]
-    exact diagonalProduct_pos w.referenceSummable t ha
+  have hpos := w.amplitude_pos t ha
   have he := (Character.amplitude_hasDerivAt_of_ne_zero χ t hpos.ne').unique (w.ode t a ha)
   rw [(diagonalResolvent_columns_hasSum w.referenceSummable t ha).tsum_eq] at he
   have hc := mul_right_cancel₀ hpos.ne' he

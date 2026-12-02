@@ -1,5 +1,4 @@
-import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip
-import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore
+import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset
 open Complex DirichletCharacter ArithmeticFunction MeasureTheory Filter Topology
 
 namespace GlobalTheory.GoodHeight
@@ -96,55 +95,25 @@ theorem local_formula : ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZero N] (χ : Di
       ‖deriv (LFunction χ) s / LFunction χ s
         - ∑ w ∈ Z, (analyticOrderNatAt (LFunction χ) w : ℂ) / (s - w)‖
         ≤ C * Real.log (N * (|s.im| + 2)) := by
-  obtain ⟨C₁, hC₁, h₁⟩ := GlobalTheory.LWide.logDeriv_LFunction_strip
-  obtain ⟨C₂, hC₂, h₂⟩ := GlobalTheory.ZetaWide.main
-  refine ⟨C₁ + C₂ + 1, by positivity, ?_⟩
-  intro N _ χ hprim s hs1 hs2 ht hLs
-  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  obtain ⟨C, hC, hdisc⟩ := GlobalTheory.LWide.primitive_disc
+  refine ⟨C + 1, by positivity, fun N _ χ hp s hlo hhi ht hn => ?_⟩
+  have hs : s ≠ 1 := by rintro rfl; norm_num at ht
+  obtain ⟨hfin, hcount, hderiv⟩ := hdisc N χ hp s hlo hhi hs hn
+  rw [finsum_mem_eq_finite_toFinset_sum _ hfin] at hcount hderiv
+  have hN : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
   have hlog : 1 ≤ Real.log (N * (|s.im| + 2)) := by
     rw [Real.le_log_iff_exp_le (by positivity)]
-    have := Real.exp_one_lt_d9
-    nlinarith
-  by_cases hχ : χ = 1
-  · have hN : N = 1 := by
-      have h := hprim
-      rw [DirichletCharacter.IsPrimitive, hχ, DirichletCharacter.conductor_one] at h
-      exact h.symm
-    subst hN
-    simp only [LFunction_modOne_eq] at hLs ⊢
-    simp only [Nat.cast_one, one_mul] at hlog ⊢
-    have hs1' : s ≠ 1 := by
-      rintro rfl
-      norm_num at ht
-    obtain ⟨hfin, hcount, hbound⟩ := h₂ s hs1 hs2 hs1' hLs
-    rw [finsum_mem_eq_finite_toFinset_sum _ hfin] at hcount hbound
-    refine ⟨hfin.toFinset, fun w => by simp, ?_, ?_⟩
-    · nlinarith
-    · have hinv : ‖1 / (s - 1)‖ ≤ 1 / 2 := by
-        have h : 2 ≤ ‖s - 1‖ := le_trans ht (by simpa using Complex.abs_im_le_norm (s - 1))
-        rw [norm_div, norm_one]
-        exact one_div_le_one_div_of_le (by norm_num) h
-      calc ‖deriv riemannZeta s / riemannZeta s
-            - ∑ w ∈ hfin.toFinset, (analyticOrderNatAt riemannZeta w : ℂ) / (s - w)‖
-          = ‖(deriv riemannZeta s / riemannZeta s + 1 / (s - 1)
-            - ∑ w ∈ hfin.toFinset, (analyticOrderNatAt riemannZeta w : ℂ) / (s - w)) - 1 / (s - 1)‖ := by
-            congr 1; ring
-        _ ≤ ‖deriv riemannZeta s / riemannZeta s + 1 / (s - 1)
-            - ∑ w ∈ hfin.toFinset, (analyticOrderNatAt riemannZeta w : ℂ) / (s - w)‖ + ‖1 / (s - 1)‖ :=
-            norm_sub_le _ _
-        _ ≤ C₂ * Real.log (|s.im| + 2) + 1 / 2 := add_le_add hbound hinv
-        _ ≤ (C₁ + C₂ + 1) * Real.log (|s.im| + 2) := by nlinarith
-  · obtain ⟨hfin, hcount, hbound⟩ := h₁ N χ hχ s hs1 hs2 hLs
-    rw [finsum_mem_eq_finite_toFinset_sum _ hfin] at hcount hbound
-    refine ⟨hfin.toFinset, fun w => ?_, ?_, ?_⟩
-    · simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-      constructor
-      · rintro ⟨h1, h2⟩
-        exact ⟨h1, fun h => LFunction_apply_one_ne_zero hχ (h ▸ h2), h2⟩
-      · rintro ⟨h1, -, h2⟩
-        exact ⟨h1, h2⟩
-    · nlinarith
-    · nlinarith
+    nlinarith [Real.exp_one_lt_d9]
+  have hcorr : ‖if N = 1 then 1 / (s - 1) else 0‖ ≤ 1/2 := by
+    split_ifs
+    · have hnorm : 2 ≤ ‖s - 1‖ := ht.trans (by simpa using Complex.abs_im_le_norm (s - 1))
+      simpa using one_div_le_one_div_of_le (by norm_num : 0 < (2 : ℝ)) hnorm
+    · norm_num
+  have hremove (x y u : ℂ) : ‖x - y‖ ≤ ‖x + u - y‖ + ‖u‖ := by
+    calc ‖x - y‖ = ‖(x + u - y) - u‖ := by congr 1; abel
+      _ ≤ _ := norm_sub_le _ _
+  refine ⟨hfin.toFinset, fun w => by simp, hcount.trans (by nlinarith), ?_⟩
+  exact ((hremove _ _ _).trans (add_le_add hderiv hcorr)).trans (by nlinarith)
 
 theorem exists_height : ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → ∀ T : ℝ, 2 ≤ T → ∃ T' : ℝ, T ≤ T' ∧ T' ≤ T + 1 ∧ ∀ s : ℂ, -(1/2 : ℝ) ≤ s.re → s.re ≤ 3 → |s.im| = T' → LFunction χ s ≠ 0 ∧ ‖deriv (LFunction χ) s / LFunction χ s‖ ≤ C * Real.log (N * T) ^ 2 := by
   obtain ⟨C, hC, hloc⟩ := local_formula

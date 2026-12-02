@@ -1,5 +1,5 @@
 import AHVRPrimeZeroBounds
-import AHVRDiagonalGRH
+import AHVRPrimitiveGRH
 import AHVRPrimeOrderTransfer
 import AHVRPrimeRealResponse
 import AHVRPrimeWideKernel
@@ -38,14 +38,14 @@ theorem characterDyadicZeroCount_of_ahvr (hAHVR : ArithmeticHilbertVectorResolve
     CharacterDyadicZeroCount χ := by
   classical
   obtain ⟨ι, γ, w⟩ := hAHVR q χ hp
-  have hGRH := textbookGRH_of_arithmeticHilbertVectorResolvent hAHVR
+  have hline := primitiveGRH_of_arithmeticHilbertVectorResolvent hAHVR q χ hp
   obtain ⟨C, hC, hresponse⟩ := characterResponse_real_axis_upper χ hp
   have hl : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   let A := 4 * C * (1 + Real.log 2)
   have hA : 0 ≤ A := mul_nonneg (mul_nonneg (by norm_num) hC) (by linarith)
   refine ⟨A, A, hA, hA, ?_⟩
   intro T Z hZ
-  have lineAt (ρ : ℂ) (hρ : ρ ∈ Z) : ρ.re = 1 / 2 := hGRH q χ ρ ((hZ ρ).mp hρ).1
+  have lineAt (ρ : ℂ) (hρ : ρ ∈ Z) : ρ.re = 1 / 2 := hline ρ ((hZ ρ).mp hρ).1
   constructor
   · have hcount := count_le_real_response χ hp w (Z.filter (fun ρ => |ρ.im| ≤ 1))
         (T := 2) (by norm_num) (fun ρ hρ => lineAt ρ (Finset.mem_filter.mp hρ).1)

@@ -48,72 +48,33 @@ private theorem exists_norm_logDeriv_LFunction_neg_half_le_log_conductor :
     ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
       ∀ t : ℝ, ‖deriv (LFunction χ) (((-(1 / 2) : ℝ) : ℂ) + t * I) /
         LFunction χ (((-(1 / 2) : ℝ) : ℂ) + t * I)‖ ≤ C * Real.log (N * (|t| + 2)) := by
-  obtain ⟨C₁, hC₁, H₁⟩ := _root_.GlobalTheory.LWide.logDeriv_LFunction_strip
-  obtain ⟨C₂, hC₂, H₂⟩ := _root_.GlobalTheory.ZetaWide.main
-  refine ⟨3 * C₁ + 3 * C₂ + 1, by positivity, fun N _ χ hχ t => ?_⟩
-  set s : ℂ := ((-(1 / 2) : ℝ) : ℂ) + t * I with hs_def
-  have hre : s.re = -(1 / 2) := by simp [s]
+  obtain ⟨C, hC, hdisc⟩ := _root_.GlobalTheory.LWide.primitive_disc
+  refine ⟨3 * C + 1, by positivity, fun N _ χ hp t => ?_⟩
+  let s : ℂ := ((-(1/2) : ℝ) : ℂ) + t * I
+  have hre : s.re = -(1/2) := by simp [s]
   have him : s.im = t := by simp [s]
-  have hlog2 : (2 / 3 : ℝ) < Real.log 2 := by
-    have := Real.log_two_gt_d9; linarith
-  have ht2 : Real.log 2 ≤ Real.log (|t| + 2) :=
-    Real.log_le_log (by norm_num) (by linarith [abs_nonneg t])
-  have hN : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
-  have hlogN : Real.log (|t| + 2) ≤ Real.log (N * (|t| + 2)) :=
-    Real.log_le_log (by positivity) (by nlinarith [abs_nonneg t])
-  have hL0 : 0 ≤ Real.log (N * (|t| + 2)) := by linarith
-  by_cases h1 : χ = 1
-  · subst h1
-    have hN1 : N = 1 := by
-      have h := hχ
-      rw [DirichletCharacter.IsPrimitive, DirichletCharacter.conductor_one] at h
-      exact h.symm
-    subst hN1
-    rw [LFunction_modOne_eq]
-    have hs1 : s ≠ 1 := by
-      intro h; have := congrArg Complex.re h; rw [hre] at this; norm_num at this
-    have hz : riemannZeta s ≠ 0 := by
-      have := LFunction_ne_zero_of_re_eq_neg_half (1 : DirichletCharacter ℂ 1) hχ hre
-      rwa [LFunction_modOne_eq] at this
-    obtain ⟨hfin, hcnt, hbd⟩ := H₂ s (by rw [hre]; norm_num) (by rw [hre]; norm_num) hs1 hz
-    have hsum := norm_finsum_div_sub_le_two_mul_finsum_of_half_le_dist hfin (analyticOrderNatAt riemannZeta) s
-      (fun w hw => half_le_norm_sub_of_re_eq_neg_half_of_LFunction_eq_zero (1 : DirichletCharacter ℂ 1) hχ hre
-        (by rw [LFunction_modOne_eq]; exact hw.2.2))
-    have hinv : ‖1 / (s - 1)‖ ≤ 2 / 3 := by
-      have : (3 / 2 : ℝ) ≤ ‖s - 1‖ := by
+  have hs : s ≠ 1 := by intro h; have := congrArg Complex.re h; rw [hre] at this; norm_num at this
+  have hn := LFunction_ne_zero_of_re_eq_neg_half χ hp hre
+  obtain ⟨hfin, hcount, hderiv⟩ := hdisc N χ hp s (by rw [hre]; norm_num) (by rw [hre]; norm_num) hs hn
+  have hsum := norm_finsum_div_sub_le_two_mul_finsum_of_half_le_dist hfin (analyticOrderNatAt (LFunction χ)) s
+    (fun w hw => half_le_norm_sub_of_re_eq_neg_half_of_LFunction_eq_zero χ hp hre hw.2.2)
+  have hcorr : ‖if N = 1 then 1 / (s - 1) else 0‖ ≤ 2/3 := by
+    split_ifs
+    · have hnorm : (3/2 : ℝ) ≤ ‖s - 1‖ := by
         refine le_trans ?_ (Complex.abs_re_le_norm _)
         rw [Complex.sub_re, hre, Complex.one_re]; norm_num
       rw [norm_div, norm_one, div_le_iff₀ (by linarith)]; linarith
-    have key : ‖deriv riemannZeta s / riemannZeta s‖ ≤ C₂ * Real.log (|s.im| + 2)
-        + 2 * (C₂ * Real.log (|s.im| + 2)) + 2 / 3 := by
-      have e : deriv riemannZeta s / riemannZeta s = (deriv riemannZeta s / riemannZeta s
-          + 1 / (s - 1) - ∑ᶠ (w : ℂ) (_ : w ∈ {w | ‖w - (2 + ↑s.im * I)‖ ≤ 7 / 2 ∧ w ≠ 1 ∧
-            riemannZeta w = 0}), (analyticOrderNatAt riemannZeta w : ℂ) / (s - w))
-          + ∑ᶠ (w : ℂ) (_ : w ∈ {w | ‖w - (2 + ↑s.im * I)‖ ≤ 7 / 2 ∧ w ≠ 1 ∧
-            riemannZeta w = 0}), (analyticOrderNatAt riemannZeta w : ℂ) / (s - w)
-          - 1 / (s - 1) := by ring
-      rw [e]
-      refine (norm_sub_le _ _).trans ?_
-      refine add_le_add ((norm_add_le _ _).trans (add_le_add hbd ?_)) hinv
-      exact hsum.trans (by linarith)
-    rw [him] at key
-    simp only [Nat.cast_one, one_mul]
-    nlinarith [mul_nonneg hC₁.le (by linarith : (0:ℝ) ≤ Real.log (|t| + 2))]
-  · have hLs := LFunction_ne_zero_of_re_eq_neg_half χ hχ hre
-    obtain ⟨hfin, hcnt, hbd⟩ := H₁ N χ h1 s (by rw [hre]; norm_num) (by rw [hre]; norm_num) hLs
-    rw [him] at hcnt hbd
-    have hsum := norm_finsum_div_sub_le_two_mul_finsum_of_half_le_dist hfin (analyticOrderNatAt (LFunction χ)) s
-      (fun w hw => half_le_norm_sub_of_re_eq_neg_half_of_LFunction_eq_zero χ hχ hre hw.2)
-    rw [him] at hsum
-    have e : deriv (LFunction χ) s / LFunction χ s = (deriv (LFunction χ) s / LFunction χ s
-          - ∑ᶠ (w : ℂ) (_ : w ∈ {w | ‖w - (2 + ↑t * I)‖ ≤ 7 / 2 ∧ LFunction χ w = 0}),
-            (analyticOrderNatAt (LFunction χ) w : ℂ) / (s - w))
-          + ∑ᶠ (w : ℂ) (_ : w ∈ {w | ‖w - (2 + ↑t * I)‖ ≤ 7 / 2 ∧ LFunction χ w = 0}),
-            (analyticOrderNatAt (LFunction χ) w : ℂ) / (s - w) := by ring
-    rw [e]
-    refine (norm_add_le _ _).trans ?_
-    have := add_le_add hbd (hsum.trans (by linarith : _ ≤ 2 * (C₁ * Real.log (N * (|t| + 2)))))
-    nlinarith
+    · norm_num
+  have hN : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hlog : 2/3 ≤ Real.log (N * (|t| + 2)) := by
+    have := Real.log_le_log (by norm_num : (0 : ℝ) < 2)
+      (by nlinarith [abs_nonneg t] : 2 ≤ N * (|t| + 2))
+    linarith [Real.log_two_gt_d9]
+  have htri (x y u : ℂ) : ‖x‖ ≤ ‖x + u - y‖ + ‖y‖ + ‖u‖ := by
+    calc ‖x‖ = ‖((x + u - y) + y) - u‖ := by congr 1; abel
+      _ ≤ _ := (norm_sub_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
+  rw [him] at hcount hderiv hsum
+  exact ((htri _ _ _).trans (add_le_add (add_le_add hderiv hsum) hcorr)).trans (by nlinarith)
 
 open Complex DirichletCharacter ArithmeticFunction MeasureTheory Filter Topology in
 private theorem norm_neg_mul_ofReal_cpow_div_eq (a s : ℂ) {u : ℝ} (hu : 0 < u) :

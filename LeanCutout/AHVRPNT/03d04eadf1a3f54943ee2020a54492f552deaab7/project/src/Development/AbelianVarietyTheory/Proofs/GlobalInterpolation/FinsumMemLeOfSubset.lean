@@ -21,68 +21,55 @@ theorem norm_sub_le {ρ : ℂ} {t : ℝ} (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (h2 :
   have : |ρ.re - 2| ≤ 2 := by rw [abs_le]; constructor <;> linarith
   linarith
 
+/-- A single disk estimate for primitive characters, retaining the pole correction at level one. -/
+theorem _root_.GlobalTheory.LWide.primitive_disc :
+    ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
+      ∀ s : ℂ, -1 ≤ s.re → s.re ≤ 2 → s ≠ 1 → LFunction χ s ≠ 0 →
+      let S := {w : ℂ | ‖w - (2 + s.im * I)‖ ≤ 7/2 ∧ w ≠ 1 ∧ LFunction χ w = 0}
+      S.Finite ∧ (∑ᶠ w ∈ S, (analyticOrderNatAt (LFunction χ) w : ℝ)) ≤ C * Real.log (N * (|s.im| + 2)) ∧
+        ‖deriv (LFunction χ) s / LFunction χ s + (if N = 1 then 1 / (s - 1) else 0)
+          - ∑ᶠ w ∈ S, (analyticOrderNatAt (LFunction χ) w : ℂ) / (s - w)‖ ≤ C * Real.log (N * (|s.im| + 2)) := by
+  obtain ⟨A, hA, hL⟩ := GlobalTheory.LWide.logDeriv_LFunction_strip
+  obtain ⟨B, hB, hZ⟩ := GlobalTheory.ZetaWide.main
+  refine ⟨max A B, lt_max_of_lt_left hA, fun N _ χ hp s hlo hhi hs hn => ?_⟩
+  have hN : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
+  have hlog : 0 ≤ Real.log (N * (|s.im| + 2)) := Real.log_nonneg (by nlinarith [abs_nonneg s.im])
+  by_cases hχ : χ = 1
+  · have hq : N = 1 := by simpa [DirichletCharacter.IsPrimitive, hχ, conductor_one] using hp.symm
+    subst hq
+    simp only [LFunction_modOne_eq] at hn ⊢
+    simp only [if_pos rfl, Nat.cast_one, one_mul] at hlog ⊢
+    obtain ⟨hfin, hcount, hderiv⟩ := hZ s hlo hhi hs hn
+    have hab := mul_le_mul_of_nonneg_right (le_max_right A B) hlog
+    exact ⟨hfin, hcount.trans hab, hderiv.trans hab⟩
+  · have heq : {w : ℂ | ‖w - (2 + s.im * I)‖ ≤ 7/2 ∧ w ≠ 1 ∧ LFunction χ w = 0} =
+        {w : ℂ | ‖w - (2 + s.im * I)‖ ≤ 7/2 ∧ LFunction χ w = 0} := by
+      ext w
+      exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, fun hw => LFunction_apply_one_ne_zero hχ (hw ▸ h.2), h.2⟩⟩
+    dsimp only
+    have hNne : N ≠ 1 := by rintro rfl; exact hχ (DirichletCharacter.level_one χ)
+    rw [heq, if_neg hNne, add_zero]
+    obtain ⟨hfin, hcount, hderiv⟩ := hL N χ hχ s hlo hhi hn
+    have hab := mul_le_mul_of_nonneg_right (le_max_left A B) hlog
+    exact ⟨hfin, hcount.trans hab, hderiv.trans hab⟩
+
 theorem _root_.GlobalTheory.ZeroWindow.count_zeros_window : ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZero N]
     (χ : DirichletCharacter ℂ N), χ.IsPrimitive → ∀ t : ℝ,
     {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0}.Finite ∧
     ∑ᶠ ρ ∈ {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0},
       ((analyticOrderNatAt (LFunction χ) ρ : ℕ) : ℝ) ≤ C * Real.log (N * (|t| + 2)) := by
-  obtain ⟨C1, hC1, hL⟩ := _root_.GlobalTheory.LWide.logDeriv_LFunction_strip
-  obtain ⟨C2, hC2, hZ⟩ := _root_.GlobalTheory.ZetaWide.main
-  refine ⟨max C1 C2, lt_max_of_lt_left hC1, fun N _ χ hχ t => ?_⟩
-  set s : ℂ := 2 + (t : ℂ) * I with hs
-  have hsre : s.re = 2 := by simp [hs]
-  have hsim : s.im = t := by simp [hs]
-  have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne N)
-  have ht2 : (2 : ℝ) ≤ |t| + 2 := by linarith [abs_nonneg t]
-  by_cases h1χ : χ = 1
-  · have hN : N = 1 := by
-      have h := hχ
-      rw [DirichletCharacter.isPrimitive_def, h1χ, DirichletCharacter.conductor_one] at h
-      exact h.symm
-    subst hN
-    have hLz : LFunction χ = riemannZeta := LFunction_modOne_eq
-    have hs1 : s ≠ 1 := by
-      intro h
-      have := congrArg Complex.re h
-      rw [hsre] at this
-      norm_num at this
-    obtain ⟨hfin, hsum, -⟩ := hZ s (by rw [hsre]; norm_num) (by rw [hsre]) hs1
-      (riemannZeta_ne_zero_of_one_le_re (by rw [hsre]; norm_num))
-    rw [hsim] at hfin hsum
-    have hsub : {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0} ⊆
-        {w : ℂ | ‖w - (2 + (t : ℂ) * I)‖ ≤ 7 / 2 ∧ w ≠ 1 ∧ riemannZeta w = 0} := by
-      rintro ρ ⟨h0, h1, h2, h3⟩
-      refine ⟨norm_sub_le h0 h1 h2, ?_, by rwa [hLz] at h3⟩
-      rintro rfl
-      simp at h1
-    refine ⟨hfin.subset hsub, ?_⟩
-    calc ∑ᶠ ρ ∈ {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0},
-          ((analyticOrderNatAt (LFunction χ) ρ : ℕ) : ℝ)
-        ≤ ∑ᶠ ρ ∈ {w : ℂ | ‖w - (2 + (t : ℂ) * I)‖ ≤ 7 / 2 ∧ w ≠ 1 ∧ riemannZeta w = 0},
-          ((analyticOrderNatAt riemannZeta ρ : ℕ) : ℝ) := by
-          rw [hLz]
-          exact finsum_mem_le_of_subset hfin (by rwa [hLz] at hsub) _ (fun _ => Nat.cast_nonneg _)
-      _ ≤ C2 * Real.log (|t| + 2) := hsum
-      _ ≤ max C1 C2 * Real.log (((1 : ℕ) : ℝ) * (|t| + 2)) := by
-          rw [Nat.cast_one, one_mul]
-          exact mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.log_nonneg (by linarith))
-  · have hLs : LFunction χ s ≠ 0 :=
-      LFunction_ne_zero_of_one_le_re χ (Or.inl h1χ) (by rw [hsre]; norm_num)
-    obtain ⟨hfin, hsum, -⟩ := hL N χ h1χ s (by rw [hsre]; norm_num) (by rw [hsre]) hLs
-    rw [hsim] at hfin hsum
-    have hsub : {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0} ⊆
-        {w : ℂ | ‖w - (2 + (t : ℂ) * I)‖ ≤ 7 / 2 ∧ LFunction χ w = 0} := by
-      rintro ρ ⟨h0, h1, h2, h3⟩
-      exact ⟨norm_sub_le h0 h1 h2, h3⟩
-    refine ⟨hfin.subset hsub, ?_⟩
-    calc ∑ᶠ ρ ∈ {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im - t| ≤ 1 ∧ LFunction χ ρ = 0},
-          ((analyticOrderNatAt (LFunction χ) ρ : ℕ) : ℝ)
-        ≤ ∑ᶠ ρ ∈ {w : ℂ | ‖w - (2 + (t : ℂ) * I)‖ ≤ 7 / 2 ∧ LFunction χ w = 0},
-          ((analyticOrderNatAt (LFunction χ) ρ : ℕ) : ℝ) :=
-          finsum_mem_le_of_subset hfin hsub _ (fun _ => Nat.cast_nonneg _)
-      _ ≤ C1 * Real.log (N * (|t| + 2)) := hsum
-      _ ≤ max C1 C2 * Real.log (N * (|t| + 2)) :=
-          mul_le_mul_of_nonneg_right (le_max_left _ _)
-            (Real.log_nonneg (by nlinarith))
+  obtain ⟨C, hC, hdisc⟩ := GlobalTheory.LWide.primitive_disc
+  refine ⟨C, hC, fun N _ χ hp t => ?_⟩
+  let s : ℂ := ⟨2, t⟩
+  have hs : s ≠ 1 := fun h => (by norm_num : (2 : ℝ) ≠ 1) (congrArg Complex.re h)
+  obtain ⟨hfin, hsum, _⟩ := hdisc N χ hp s (by norm_num [s]) le_rfl hs
+    (LFunction_ne_zero_of_one_le_re χ (Or.inr hs) (by norm_num [s]))
+  have hsub : {w : ℂ | 0 < w.re ∧ w.re < 1 ∧ |w.im - t| ≤ 1 ∧ LFunction χ w = 0} ⊆
+      {w : ℂ | ‖w - (2 + t * I)‖ ≤ 7/2 ∧ w ≠ 1 ∧ LFunction χ w = 0} := by
+    rintro w ⟨h0, h1, ht, hw⟩
+    refine ⟨norm_sub_le h0 h1 ht, ?_, hw⟩
+    rintro rfl
+    simp at h1
+  exact ⟨hfin.subset hsub, (finsum_mem_le_of_subset hfin hsub _ (fun _ => Nat.cast_nonneg _)).trans hsum⟩
 
 end GlobalTheory.ZeroWindow

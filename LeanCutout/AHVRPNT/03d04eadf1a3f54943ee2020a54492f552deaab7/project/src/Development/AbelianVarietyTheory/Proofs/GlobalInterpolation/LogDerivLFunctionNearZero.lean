@@ -1,6 +1,5 @@
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic
-import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip
-import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore
+import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos
 open Complex DirichletCharacter ArithmeticFunction MeasureTheory Filter Topology
 
@@ -101,9 +100,8 @@ theorem norm_sub_two_le {w : ℂ} (h1 : 0 ≤ w.re) (h2 : w.re < 1) (h3 : |w.im|
   linarith
 
 theorem logDeriv_LFunction_near_zero : ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → ∃ (m : ℕ) (h : ℂ → ℂ), m ≤ 1 ∧ AnalyticAt ℂ h 0 ∧ (∀ᶠ s in 𝓝[≠] (0 : ℂ), deriv (LFunction χ) s / LFunction χ s = (m : ℂ) / s + h s) ∧ ‖h 0‖ ≤ C * (Real.log (2 * N) + ∑ᶠ ρ ∈ {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im| < 1 ∧ LFunction χ ρ = 0}, ((analyticOrderNatAt (LFunction χ) ρ : ℕ) : ℝ) / ‖ρ‖) := by
-  obtain ⟨C₁, hC₁, H₁⟩ := GlobalTheory.LWide.logDeriv_LFunction_strip
-  obtain ⟨C₂, hC₂, H₂⟩ := GlobalTheory.ZetaWide.main
-  refine ⟨2 * C₁ + 2 * C₂ + 2, by positivity, fun N _ χ hχ => ?_⟩
+  obtain ⟨C, hC, hdisc⟩ := GlobalTheory.LWide.primitive_disc
+  refine ⟨2 * C + 2, by positivity, fun N _ χ hχ => ?_⟩
   have han : AnalyticAt ℂ (LFunction χ) 0 := by
     refine DifferentiableOn.analyticAt (s := {1}ᶜ)
       (fun z hz => (differentiableAt_LFunction χ z (Or.inl hz)).differentiableWithinAt) ?_
@@ -135,42 +133,24 @@ theorem logDeriv_LFunction_near_zero : ∃ C : ℝ, 0 < C ∧ ∀ (N : ℕ) [NeZ
   have hnn : 0 ≤ ∑ᶠ ρ ∈ {ρ : ℂ | 0 < ρ.re ∧ ρ.re < 1 ∧ |ρ.im| < 1 ∧ LFunction χ ρ = 0},
       ((analyticOrderNatAt (LFunction χ) ρ : ℕ) : ℝ) / ‖ρ‖ :=
     finsum_nonneg fun ρ => finsum_nonneg fun _ => by positivity
-  by_cases h1 : χ = 1
-  · have hq : N = 1 := by
-      rw [IsPrimitive, h1, conductor_one] at hχ
-      exact hχ.symm
-    subst hq
-    have hf : LFunction χ = riemannZeta := LFunction_modOne_eq
-    rw [hf] at han hm hne hbig hL2 hnn ⊢
-    have A := H₂ 2 (by norm_num) (by simp) (by norm_num) hL2
-    simp only [im_ofNat, ofReal_zero, zero_mul, add_zero, abs_zero, zero_add] at A
-    obtain ⟨h, ha, hb, hc⟩ := exists_regular_part riemannZeta (fun s => 1 / (s - 1)) _
-      (C₂ * Real.log 2) A.1
-      (ContinuousAt.div continuousAt_const (continuousAt_id.sub continuousAt_const) (by simp))
-      han hne (fun h => ⟨norm_sub_two_le (by simp) (by simp) (by simp), by simp, h⟩)
-      (fun w hw => hw.2.2)
-      (fun w a b c d => ⟨norm_sub_two_le a.le b c, by rintro rfl; simp at b, d⟩)
-      (fun w hw => hbig w hw.2.2) A.2.1 (fun s hs0 hs1 hs => by
-        have B := (H₂ s (by simp; linarith) (by simp; linarith)
-          (by exact_mod_cast hs1.ne) hs).2.2
-        simpa only [ofReal_im, ofReal_zero, zero_mul, add_zero, abs_zero, zero_add] using B)
-    refine ⟨_, h, hm, ha, hb, hc.trans ?_⟩
-    simp only [Nat.cast_one, mul_one] at hlog ⊢
-    have e1 : ‖(1 : ℂ) / (0 - 1)‖ = 1 := by simp
-    rw [e1]
-    nlinarith [mul_nonneg hC₁.le hnn, mul_nonneg hC₂.le hnn]
-  · have A := H₁ N χ h1 2 (by norm_num) (by simp) hL2
-    simp only [im_ofNat, ofReal_zero, zero_mul, add_zero, abs_zero, zero_add] at A
-    obtain ⟨h, ha, hb, hc⟩ := exists_regular_part (LFunction χ) (fun _ => 0) _
-      (C₁ * Real.log (N * 2)) A.1 continuousAt_const
-      han hne (fun h => ⟨norm_sub_two_le (by simp) (by simp) (by simp), h⟩)
-      (fun w hw => hw.2)
-      (fun w a b c d => ⟨norm_sub_two_le a.le b c, d⟩)
-      (fun w hw => hbig w hw.2) A.2.1 (fun s hs0 hs1 hs => by
-        have B := (H₁ N χ h1 s (by simp; linarith) (by simp; linarith) hs).2.2
-        simpa only [ofReal_im, ofReal_zero, zero_mul, add_zero, abs_zero, zero_add] using B)
-    refine ⟨_, h, hm, ha, hb, hc.trans ?_⟩
-    rw [norm_zero, mul_comm (N : ℝ) 2]
-    nlinarith [mul_nonneg hC₁.le hnn, mul_nonneg hC₂.le hnn]
+  let e (s : ℂ) := if N = 1 then 1 / (s - 1) else 0
+  have he : ContinuousAt e 0 := by
+    by_cases h : N = 1
+    · simp only [e, if_pos h]
+      exact ContinuousAt.div continuousAt_const (continuousAt_id.sub continuousAt_const) (by simp)
+    · simpa only [e, if_neg h] using (continuousAt_const : ContinuousAt (fun _ : ℂ => (0 : ℂ)) 0)
+  have he0 : ‖e 0‖ ≤ 1 := by by_cases h : N = 1 <;> simp [e, h]
+  have A := hdisc N χ hχ 2 (by norm_num) (by simp) (by norm_num) hL2
+  simp only [im_ofNat, ofReal_zero, zero_mul, add_zero, abs_zero, zero_add] at A
+  obtain ⟨h, ha, hb, hc⟩ := exists_regular_part (LFunction χ) e _ (C * Real.log (N * 2)) A.1 he
+    han hne (fun h => ⟨norm_sub_two_le (by simp) (by simp) (by simp), by simp, h⟩)
+    (fun _ hw => hw.2.2)
+    (fun _ a b c d => ⟨norm_sub_two_le a.le b c, by rintro rfl; simp at b, d⟩)
+    (fun w hw => hbig w hw.2.2) A.2.1 (fun s hs0 hs1 hs => by
+      have B := (hdisc N χ hχ s (by simp; linarith) (by simp; linarith) (by exact_mod_cast hs1.ne) hs).2.2
+      simpa only [e, ofReal_im, ofReal_zero, zero_mul, add_zero, abs_zero, zero_add] using B)
+  refine ⟨_, h, hm, ha, hb, hc.trans ?_⟩
+  rw [mul_comm (N : ℝ) 2]
+  nlinarith [mul_nonneg hC.le hnn]
 
 end GlobalTheory.LAtZero

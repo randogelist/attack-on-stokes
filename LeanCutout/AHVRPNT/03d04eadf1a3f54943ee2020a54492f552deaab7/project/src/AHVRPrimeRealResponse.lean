@@ -19,13 +19,10 @@ private theorem norm_logDerivative_le_at_two {q : ℕ} [NeZero q]
       Summable (fun n : ℕ => ‖LSeries.term (twistCoeff χ) w n‖) := by
     apply summable_norm_iff.mpr
     exact DirichletCharacter.LSeriesSummable_twist_vonMangoldt χ hw
-  have hL : LSeries (twistCoeff χ) s = -(deriv χ.LFunction s / χ.LFunction s) := by
-    rw [← neg_div, DirichletCharacter.deriv_LFunction_eq_deriv_LSeries χ hs,
-      DirichletCharacter.LFunction_eq_LSeries χ hs]
-    exact DirichletCharacter.LSeries_twist_vonMangoldt_eq χ hs
+  have hL := LSeries_twistCoeff_eq χ hs
   have hcompare : (2 : ℂ).re ≤ s.re := by simpa using hs2
   calc
-    ‖deriv χ.LFunction s / χ.LFunction s‖ = ‖LSeries (twistCoeff χ) s‖ := by rw [hL, norm_neg]
+    ‖deriv χ.LFunction s / χ.LFunction s‖ = ‖LSeries (twistCoeff χ) s‖ := by rw [hL, neg_div, norm_neg]
     _ ≤ ∑' n : ℕ, ‖LSeries.term (twistCoeff χ) s n‖ := norm_tsum_le_tsum_norm (habs s hs)
     _ ≤ ∑' n : ℕ, ‖LSeries.term (twistCoeff χ) 2 n‖ :=
       (habs s hs).tsum_le_tsum (LSeries.norm_term_le_of_re_le_re _ hcompare) (habs 2 (by norm_num))

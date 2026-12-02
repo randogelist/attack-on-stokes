@@ -1,4 +1,4 @@
-import AHVRDiagonalGRH
+import AHVRPrimitiveGRH
 import AHVRPrimeBoundary
 import AHVRPrimeZeroBounds
 
@@ -30,12 +30,9 @@ theorem norm_truncatedLZeroSum_le
       ∑ ρ ∈ Z, (analyticOrderNatAt χ.LFunction ρ : ℝ) / ‖ρ‖ :=
   norm_truncatedLZeroSum_le_of_re χ (fun ρ hρ => hGRH q χ ρ ((hZ ρ).mp hρ).1) hx
 
-/-- Textbook GRH places every zero in the finite formula on the critical
-line. The remaining inputs are the explicit-formula remainder and the
-reciprocal-zero count, each with constants for the single character. -/
-theorem rawCharacterEstimate_of_truncatedExplicitFormula
-    (hGRH : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis)
-    (χ : DirichletCharacter ℂ q) (hFormula : TruncatedCharacterExplicitFormula χ)
+theorem rawCharacterEstimate_of_criticalLine_and_formula
+    (χ : DirichletCharacter ℂ q) (hline : CayleyGRHClosure.DirichletRiemannHypothesis χ)
+    (hFormula : TruncatedCharacterExplicitFormula χ)
     (hMass : CharacterReciprocalZeroBound χ) : RawCharacterEstimate χ := by
   obtain ⟨R, hR, hF⟩ := hFormula
   obtain ⟨M, hM, hCount⟩ := hMass
@@ -62,7 +59,7 @@ theorem rawCharacterEstimate_of_truncatedExplicitFormula
   have hxSq : (1 + Real.log x) ^ 2 ≤ U ^ 2 := by
     exact pow_le_pow_left₀ (by linarith : 0 ≤ 1 + Real.log x)
       (show 1 + Real.log x ≤ U by dsimp [U]; linarith) 2
-  have hsum := (norm_truncatedLZeroSum_le hGRH χ hZ hx0).trans
+  have hsum := (norm_truncatedLZeroSum_le_of_re χ (fun ρ hρ => hline ρ ((hZ ρ).mp hρ).1) hx0).trans
     (mul_le_mul_of_nonneg_left
       ((hCount T (hx2.trans hT.1) Z hZ).trans (mul_le_mul_of_nonneg_left hT2 hM)) hH0)
   have herr : ‖psiError χ x + truncatedLZeroSum χ Z x‖ ≤ R * U^2 * H :=
@@ -74,6 +71,15 @@ theorem rawCharacterEstimate_of_truncatedExplicitFormula
     _ ≤ _ := norm_sub_le _ _
     _ ≤ R * U^2 * H + H * (M * U^2) := add_le_add herr hsum
     _ = (R + M) * U^2 * H := by ring
+
+/-- Textbook GRH places every zero in the finite formula on the critical
+line. The remaining inputs are the explicit-formula remainder and the
+reciprocal-zero count, each with constants for the single character. -/
+theorem rawCharacterEstimate_of_truncatedExplicitFormula
+    (hGRH : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis)
+    (χ : DirichletCharacter ℂ q) (hFormula : TruncatedCharacterExplicitFormula χ)
+    (hMass : CharacterReciprocalZeroBound χ) : RawCharacterEstimate χ :=
+  rawCharacterEstimate_of_criticalLine_and_formula χ (hGRH q χ) hFormula hMass
 
 end AHVR.PrimeReconstruction
 
@@ -91,9 +97,9 @@ theorem zeroCountingMeasure_from_primePowers_of_explicitFormula_and_zeroCounts
     (f : C_c(ℝ, ℝ)) :
     Tendsto (fun X : ℕ => primeStatistic χ X f) atTop (𝓝 (zeroStatistic χ f)) := by
   obtain ⟨ι, γ, w⟩ := hAHVR q χ hp
-  have hGRH := textbookGRH_of_arithmeticHilbertVectorResolvent hAHVR
+  have hline := primitiveGRH_of_arithmeticHilbertVectorResolvent hAHVR q χ hp
   exact zeroCountingMeasure_from_primePowers_of_characterPNT χ hp w
-    (rawCharacterEstimate_of_truncatedExplicitFormula hGRH χ hFormula
-      (reciprocalZeroBound_of_dyadicCount hGRH χ hCounts)) f
+    (rawCharacterEstimate_of_criticalLine_and_formula χ hline hFormula
+      (reciprocalZeroBound_of_criticalLine χ hline hCounts)) f
 
 end AHVR
