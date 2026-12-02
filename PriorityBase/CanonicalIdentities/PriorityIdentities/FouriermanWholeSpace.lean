@@ -3971,3 +3971,153 @@ theorem wholeSpaceThree_native_projected_heat_rough_bound
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_native_projected_heat_rough_bound
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+
+instance : Fact (1 ≤ (3 / 2 : ℝ≥0∞)) := ⟨by
+  apply (ENNReal.toReal_le_toReal (by norm_num) (by finiteness)).mp
+  norm_num [ENNReal.toReal_div]⟩
+
+/-- At each spatial point the translated Gaussian pairs integrably with L³ᐟ² data. -/
+theorem wholeSpaceThree_gaussian_pair_integrable
+    (r : ℝ) (hr : 0 < r) {f : Space → Space} (hf : MemLp f (3 / 2) volume) (x : Space) :
+    Integrable (fun y => wholeSpaceThreeGaussian r (x - y) • f y) volume := by
+  let b := Real.pi ^ 2 / r
+  let g (y : Space) := Real.exp (-b * ‖y‖ ^ 2)
+  have hg : MemLp g 3 volume := by
+    apply (integrable_norm_rpow_iff (p := 3)
+      (show Continuous g by dsimp [g]; fun_prop).aestronglyMeasurable (by norm_num) (by norm_num)).mp
+    have he (y : Space) : ‖g y‖ ^ (3 : ℝ≥0∞).toReal = Real.exp (-(3 * b) * ‖y‖ ^ 2) := by
+      dsimp [g]
+      rw [abs_of_pos (Real.exp_pos _)]
+      norm_num
+      rw [← Real.exp_nat_mul]
+      congr 1
+      ring
+    simp_rw [he]
+    exact wholeSpaceThree_gaussian_integrable _ (by dsimp [b]; positivity)
+  have hk : MemLp (wholeSpaceThreeGaussian r) 3 volume :=
+    hg.const_mul ((Real.pi / r) ^ (3 / 2 : ℝ))
+  have : ENNReal.HolderTriple 3 (3 / 2) 1 := ⟨by
+    apply (ENNReal.toReal_eq_toReal_iff' (by simp [ENNReal.add_eq_top, ENNReal.inv_eq_top])
+      (by simp)).mp
+    rw [ENNReal.toReal_add (by simp [ENNReal.inv_eq_top]) (by simp [ENNReal.inv_eq_top])]
+    norm_num [ENNReal.toReal_div]⟩
+  exact memLp_one_iff_integrable.mp
+    (hf.smul (hk.comp_measurePreserving (Measure.measurePreserving_sub_left volume x)))
+
+/-- Gaussian convolution on physical L³ᐟ² equivalence classes. -/
+noncomputable def wholeSpaceThreeGaussianL2CLM (r : ℝ) (hr : 0 < r) :
+    Lp Space (3 / 2) (volume : Measure Space) →L[ℝ] SpatialL2 := by
+  let G (f : Lp Space (3 / 2) (volume : Measure Space)) (x : Space) :=
+    ∫ y, wholeSpaceThreeGaussian r (x - y) • f y
+  have hh (f : Lp Space (3 / 2) (volume : Measure Space)) :=
+    wholeSpaceThree_gaussian_convolution_memLp r hr f (Lp.stronglyMeasurable f).measurable (Lp.memLp f)
+  let A (f : Lp Space (3 / 2) (volume : Measure Space)) := (hh f).1.toLp (G f)
+  have repr (f : Lp Space (3 / 2) (volume : Measure Space)) :
+      (A f : Space → Space) =ᵐ[volume] G f := (hh f).1.coeFn_toLp
+  let L : Lp Space (3 / 2) (volume : Measure Space) →ₗ[ℝ] SpatialL2 :=
+    { toFun := A
+      map_add' := by
+        intro f g
+        apply Lp.ext
+        filter_upwards [repr (f + g), Lp.coeFn_add (A f) (A g), repr f, repr g] with x h₁ h₂ h₃ h₄
+        rw [h₁, h₂]
+        change G (f + g) x = A f x + A g x
+        rw [h₃, h₄]
+        unfold G
+        rw [← integral_add (wholeSpaceThree_gaussian_pair_integrable r hr (Lp.memLp f) x)
+          (wholeSpaceThree_gaussian_pair_integrable r hr (Lp.memLp g) x)]
+        apply integral_congr_ae
+        filter_upwards [Lp.coeFn_add f g] with y hy
+        rw [hy, Pi.add_apply, smul_add]
+      map_smul' := by
+        intro c f
+        apply Lp.ext
+        filter_upwards [repr (c • f), Lp.coeFn_smul c (A f), repr f] with x h₁ h₂ h₃
+        rw [h₁]
+        change G (c • f) x = (c • A f) x
+        rw [h₂]
+        change G (c • f) x = c • A f x
+        rw [h₃]
+        unfold G
+        rw [← integral_smul]
+        apply integral_congr_ae
+        filter_upwards [Lp.coeFn_smul c f] with y hy
+        rw [hy, Pi.smul_apply, smul_comm] }
+  let C := (Real.pi ^ (3 / 2 : ℝ) / ((6 / 5) * Real.pi) ^ (5 / 4 : ℝ)) *
+    r ^ (-(1 / 4 : ℝ))
+  apply L.mkContinuous C
+  intro f
+  change ‖(hh f).1.toLp (G f)‖ ≤ C * ‖f‖
+  rw [Lp.norm_toLp, Lp.norm_def]
+  have h := ENNReal.toReal_mono
+    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (Lp.memLp f).eLpNorm_lt_top).ne (hh f).2
+  change (eLpNorm (G f) 2 volume).toReal ≤
+    (ENNReal.ofReal C * eLpNorm f (3 / 2) volume).toReal at h
+  rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (show 0 ≤ C by dsimp [C]; positivity)] at h
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThreeGaussianL2CLM
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+
+theorem wholeSpaceThree_gaussianL2CLM_ae (r : ℝ) (hr : 0 < r)
+    (f : Lp Space (3 / 2) (volume : Measure Space)) :
+    (wholeSpaceThreeGaussianL2CLM r hr f : Space → Space) =ᵐ[volume]
+      (fun x => ∫ y, wholeSpaceThreeGaussian r (x - y) • f y) :=
+  (wholeSpaceThree_gaussian_convolution_memLp r hr f (Lp.stronglyMeasurable f).measurable
+    (Lp.memLp f)).1.coeFn_toLp
+
+/-- Projected heat at full lag r+r, defined for every L³ᐟ² forcing class. -/
+noncomputable def wholeSpaceThreeRoughHeatH1CLM (r : ℝ) (hr : 0 < r) :
+    Lp Space (3 / 2) (volume : Measure Space) →L[ℝ] PhysicalH1 :=
+  (wholeSpaceThreeHeatH1CLM r hr).comp (realLerayCLM.comp (wholeSpaceThreeGaussianL2CLM r hr))
+
+theorem wholeSpaceThree_roughHeatH1CLM_bound (r : ℝ) (hr : 0 < r)
+    (f : Lp Space (3 / 2) (volume : Measure Space)) :
+    Solenoidal (physicalH1Velocity (wholeSpaceThreeRoughHeatH1CLM r hr f)) ∧
+      ‖wholeSpaceThreeRoughHeatH1CLM r hr f‖ ≤
+        (Real.pi ^ (3 / 2 : ℝ) / ((6 / 5) * Real.pi) ^ (5 / 4 : ℝ)) *
+          (r ^ (-(1 / 4 : ℝ)) + (Real.sqrt 2 * Real.pi) * r ^ (-(3 / 4 : ℝ))) * ‖f‖ := by
+  obtain ⟨g, u, hg, hu, hsol, hbound⟩ := wholeSpaceThree_projected_rough_heat_bound
+    r hr f (Lp.stronglyMeasurable f).measurable (Lp.memLp f)
+  have he : wholeSpaceThreeGaussianL2CLM r hr f = g :=
+    Lp.ext ((wholeSpaceThree_gaussianL2CLM_ae r hr f).trans hg.symm)
+  have heq : wholeSpaceThreeRoughHeatH1CLM r hr f = u := by
+    apply physicalH1Velocity_injective
+    change physicalH1Velocity (wholeSpaceThreeHeatH1CLM r hr
+      (realLeray (wholeSpaceThreeGaussianL2CLM r hr f))) = _
+    rw [he, wholeSpaceThree_heatH1CLM_velocity, hu]
+  rw [heq, Lp.norm_def f]
+  exact ⟨hsol, hbound⟩
+
+/-- On the common integrable and square-integrable domain this extension
+recovers the native full-lag projected heat evolution in H¹. -/
+theorem wholeSpaceThree_roughHeatH1CLM_eq_native (r : ℝ) (hr : 0 < r)
+    (f : Lp Space (3 / 2) (volume : Measure Space))
+    (hf₁ : Integrable (f : Space → Space) volume) (hf₂ : MemLp (f : Space → Space) 2 volume) :
+    wholeSpaceThreeRoughHeatH1CLM r hr f =
+      wholeSpaceThreeHeatH1CLM (r + r) (add_pos hr hr) (realLeray (hf₂.toLp f)) := by
+  have he : wholeSpaceThreeGaussianL2CLM r hr f = wholeSpaceThreeRealHeatCLM r hr.le (hf₂.toLp f) :=
+    Lp.ext ((wholeSpaceThree_gaussianL2CLM_ae r hr f).trans
+      (wholeSpaceThree_gaussian_convolution_eq_realHeat r hr f
+        (Lp.stronglyMeasurable f).measurable hf₁ hf₂ (Lp.memLp f)).symm)
+  apply physicalH1Velocity_injective
+  change physicalH1Velocity (wholeSpaceThreeHeatH1CLM r hr
+    (realLeray (wholeSpaceThreeGaussianL2CLM r hr f))) = _
+  rw [he, wholeSpaceThree_heatH1CLM_velocity, wholeSpaceThree_heatH1CLM_velocity,
+    wholeSpaceThree_realHeat_add r r hr.le hr.le,
+    wholeSpaceThree_realHeat_leray_commute r hr.le (hf₂.toLp f)]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_roughHeatH1CLM_bound
+#print axioms Mejor.Fourierman.wholeSpaceThree_roughHeatH1CLM_eq_native
