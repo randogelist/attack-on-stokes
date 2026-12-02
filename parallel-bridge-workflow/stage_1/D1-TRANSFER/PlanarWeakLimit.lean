@@ -1,4 +1,4 @@
-import PlanarExpandingSquares
+import PlanarLocalCompactness
 import WeakMomentum
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 
@@ -226,6 +226,29 @@ theorem square_translation_bound {R : ℝ} {K : Set X} (hK : IsCompact K) {v : F
     _ = _ := by simp [segment, Measure.real,G]
 
 #print axioms square_translation_bound
+private theorem compact_shift {u : ℝ → Physical.Velocity 2} {E : ℝ}
+    (smooth : ∀ R (t : ℝ), 0 ≤ t → ContDiff ℝ ∞ (squareVelocity R (u R) t))
+    (energy : ∀ R ≥ 1, ∀ t ≥ 0, let v := squareVelocity R (u R) t
+      (∫ x in cell R, ‖v x‖^2) + (∫ x in cell R, gradientSquare v x) ≤ E)
+    (K : Set X) (hK : IsCompact K) : ∃ A : ℝ, ∀ R ≥ A, ∀ t ≥ 0, ∀ h : X, ‖h‖ ≤ 1 →
+      let v := squareVelocity R (u R) t
+      (∫ x in K, ‖v (x+h)-v x‖^2) ≤ ‖h‖^2*E := by
+  let larger := (fun z : X × X => z.1+z.2) '' (K ×ˢ Metric.closedBall 0 1)
+  have compact : IsCompact larger := (hK.prod (isCompact_closedBall _ _)).image continuous_add
+  obtain ⟨A,hA,hK'⟩ := contains_compact compact
+  refine ⟨A,?_⟩
+  intro R hR t ht h hh
+  let v := squareVelocity R (u R) t
+  have H := energy R (hA.trans hR) t ht
+  have grad : (∫ x in cell R, gradientSquare v x) ≤ E :=
+    (le_add_of_nonneg_left (integral_nonneg (μ := volume.restrict (cell R)) (fun x => sq_nonneg ‖v x‖))).trans H
+  apply (square_translation_bound hK (smooth R t ht) h ?_).trans (mul_le_mul_of_nonneg_left grad (sq_nonneg _))
+  intro x hx s hs
+  apply hK' R hR
+  refine ⟨(x,s • h),⟨hx,?_⟩,rfl⟩
+  rw [Metric.mem_closedBall,dist_zero_right,norm_smul,Real.norm_eq_abs,abs_of_nonneg hs.1]
+  exact mul_le_one₀ hs.2 (norm_nonneg _) hh
+
 /-- For any countable list of compact solenoidal tests and finite time windows,
 one subsequence of expanding squares gives uniform convergence of every listed
 velocity pairing on its window. The same solutions retain the physical H¹ bound and a uniform local L² translation estimate. -/
@@ -247,21 +270,7 @@ theorem expanding_square_test_subsequence {ν : ℝ} (hν : 0 < ν) (a : Euclide
   obtain ⟨u,p,E,front,lim,energy,tests⟩ := expanding_square_test_bounds hν a
   refine ⟨u,p,E,front,lim,energy,?_,?_⟩
   · intro K hK
-    let larger := (fun z : X × X => z.1+z.2) '' (K ×ˢ Metric.closedBall 0 1)
-    have compact : IsCompact larger := (hK.prod (isCompact_closedBall _ _)).image continuous_add
-    obtain ⟨A,hA,hK'⟩ := contains_compact compact
-    refine ⟨A,?_⟩
-    intro R hR t ht h hh
-    let v := squareVelocity R (u R) t
-    have H := energy R (hA.trans hR) t ht
-    have grad : (∫ x in cell R, gradientSquare v x) ≤ E :=
-      (le_add_of_nonneg_left (integral_nonneg (μ := volume.restrict (cell R)) (fun x => sq_nonneg ‖v x‖))).trans H
-    apply (square_translation_bound hK (slices (R := R) (front R) ht).1 h ?_).trans (mul_le_mul_of_nonneg_left grad (sq_nonneg _))
-    intro x hx s hs
-    apply hK' R hR
-    refine ⟨(x,s • h),⟨hx,?_⟩,rfl⟩
-    rw [Metric.mem_closedBall,dist_zero_right,norm_smul,Real.norm_eq_abs,abs_of_nonneg hs.1]
-    exact mul_le_one₀ hs.2 (norm_nonneg _) hh
+    exact compact_shift (fun R t ht => (slices (R := R) (front R) ht).1) energy K hK
   intro φ H sm k div
   let F (i n : ℕ) (t : ℝ) := velocityPair (squareVelocity (n+1 : ℝ) (u (n+1 : ℝ)) t) (φ i)
   obtain ⟨m,hm,g,hg⟩ := trace_subsequence H F (by
@@ -352,7 +361,8 @@ private theorem compact_gradient {ψ : X → ℝ} (hψ : ContDiff ℝ ∞ ψ) (k
       (g := fun L : X →L[ℝ] ℝ => WithLp.toLp 2 (fun i : Fin 2 => L (Euclidean.basis i))) rfl
 
 /-- A common filter of expanding radii gives a whole-space L² velocity at
-every nonnegative time. It is distributionally solenoidal, has the prescribed
+every nonnegative time, with local strong L² velocity and L¹ tensor convergence.
+It is distributionally solenoidal, has the prescribed
 initial trace, and its compact solenoidal measurements are Lipschitz in time. -/
 theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2) :
     ∃ (u : ℝ → Physical.Velocity 2) (p : ℝ → Periodic.Pressure 2) (U : Ici (0:ℝ) → Lp X 2 volume)
@@ -361,6 +371,10 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
       (∀ t, ‖U t‖ ≤ Real.sqrt E) ∧
       (∀ (t : Ici (0:ℝ)) (z : Lp X 2 volume), Tendsto (fun n : ℕ => ∫ x in cell (n+1 : ℝ),
         inner ℝ (squareVelocity (n+1 : ℝ) (u (n+1 : ℝ)) t x) (z x)) f (𝓝 (inner ℝ (U t) z))) ∧
+      (∀ (t : Ici (0:ℝ)) (K : Set X), IsCompact K →
+        let V (n : ℕ) := squareVelocity (n+1 : ℝ) (u (n+1 : ℝ)) t
+        Tendsto (fun n => ∫ x in K, ‖V n x - U t x‖^2) f (𝓝 0) ∧
+        ∀ i j : Fin 2, Tendsto (fun n => ∫ x in K, |V n x i * V n x j - U t x i * U t x j|) f (𝓝 0)) ∧
       (∀ (t : Ici (0:ℝ)) (ψ : X → ℝ), ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
         (∫ x, inner ℝ (U t x) (Euclidean.gradient ψ x)) = 0) ∧
       (∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -396,7 +410,7 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
     obtain ⟨A,_,hA⟩ := contains_compact kφ
     filter_upwards [rad (eventually_ge_atTop A)] with n hn
     exact inner_cell_test (sm n t).continuous hφ kφ (hA _ hn)
-  refine ⟨u,p,U,E,f,Ultrafilter.of_le _,front,hU,?_,?_,?_,?_⟩
+  refine ⟨u,p,U,E,f,Ultrafilter.of_le _,front,hU,?_,?_,?_,?_,?_⟩
   · intro t z
     apply (hlim t z).congr
     intro n
@@ -405,6 +419,24 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
     filter_upwards [(mem_cell_slice (R := r n) (sm n t).continuous).coeFn_toLp] with x hx
     rw [show cut t n x = _ from hx]
     by_cases h : x ∈ cell (r n) <;> simp [r,v] at h ⊢ <;> simp [h]
+  · intro t K hK
+    have agree (S : Set X) (hS : IsCompact S) :
+        ∀ᶠ n in (f : Filter ℕ), ∀ᵐ x ∂volume.restrict S, cut t n x = v n t x := by
+      obtain ⟨A,_,hA⟩ := contains_compact hS
+      filter_upwards [rad (eventually_ge_atTop A)] with n hn
+      have eq : ∀ᵐ x ∂volume.restrict S, cut t n x = (cell (r n)).indicator (v n t) x :=
+        ae_restrict_of_ae ((mem_cell_slice (R := r n) (sm n t).continuous).coeFn_toLp)
+      filter_upwards [eq,ae_restrict_mem (μ := volume) hS.measurableSet] with x hx hSx
+      exact hx.trans (Set.indicator_of_mem (hA _ hn hSx) _)
+    obtain ⟨A,hA⟩ := compact_shift (fun R t ht => (slices (R := R) (front R) ht).1) energy K hK
+    have shift : ∀ᶠ n in (f : Filter ℕ), ∀ h : X, ‖h‖ ≤ 1 →
+        (∫ x in K, ‖v n t (x+h)-v n t x‖^2) ≤ ‖h‖^2*(max E 0) := by
+      filter_upwards [rad (eventually_ge_atTop A)] with n hn
+      intro h hh
+      exact (hA _ hn t t.property h hh).trans (mul_le_mul_of_nonneg_left (le_max_left E 0) (sq_nonneg _))
+    exact PlanarCompactness.local_errors_of_strong hK.measurableSet
+      (PlanarCompactness.local_strong_of_translations (fun n => (sm n t).continuous) (hlim t)
+        agree hK (le_max_right E 0) shift) (agree K hK)
   · intro t ψ hψ kψ
     obtain ⟨cg,kg⟩ := compact_gradient hψ kψ
     apply tendsto_nhds_unique (measurement t _ cg kg)
