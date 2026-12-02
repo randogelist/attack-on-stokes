@@ -654,6 +654,42 @@ theorem inverseFourier_weighted_schwartz_limits
     exact tendsto_nhds_unique hphys ((hseq x).comp hmono.tendsto_atTop)
   · exact (SchwartzMap.fourierInv_coe (fs n)).symm ▸ hbound n x
 
+/-- Every Euclidean L² amplitude with Bessel regularity above half
+the dimension admits physical Schwartz approximations that converge
+both in L² and uniformly almost everywhere. -/
+theorem exists_physical_schwartz_approximation
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {r : ℝ} (hr : (Module.finrank ℝ V : ℝ) < 4 * r)
+    {f : V → ℂ} (hf : MemLp f 2 volume)
+    (hfW : MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * f x) 2 volume) :
+    let physical : Lp ℂ 2 (volume : Measure V) := 𝓕⁻ (hf.toLp f)
+    ∃ seq : ℕ → 𝓢(V, ℂ), Tendsto (fun n => (seq n).toLp 2 volume) atTop (𝓝 physical) ∧
+      ∃ ε : ℕ → ℝ, (∀ n, 0 ≤ ε n) ∧ Tendsto ε atTop (𝓝 0) ∧
+        ∀ n, ∀ᵐ x ∂(volume : Measure V), ‖seq n x - physical x‖ ≤ ε n := by
+  let weighted (g : V → ℂ) (x : V) := (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * g x
+  let physical : Lp ℂ 2 (volume : Measure V) := 𝓕⁻ (hf.toLp f)
+  obtain ⟨fs, hfs⟩ := exists_schwartz_weighted_approximation r (hfW.toLp (weighted f))
+  let weightedSchwartz (n : ℕ) :=
+    SchwartzMap.smulLeftCLM ℂ (fun x : V => (1 + ‖x‖ ^ 2) ^ r) (fs n)
+  have heq (n : ℕ) : (weightedSchwartz n : V → ℂ) = weighted (fs n) := by
+    funext x
+    rw [SchwartzMap.smulLeftCLM_apply_apply
+      (Function.hasTemperateGrowth_one_add_norm_sq_rpow V r)]
+    rfl
+  have hfsW (n : ℕ) : MemLp (weighted (fs n)) 2 volume :=
+    heq n ▸ (weightedSchwartz n).memLp 2 volume
+  have ht (n : ℕ) : (hfsW n).toLp (weighted (fs n)) = (weightedSchwartz n).toLp 2 volume :=
+    MemLp.toLp_congr _ _ (Eventually.of_forall (congrFun (heq n).symm))
+  have hlimit : Tendsto (fun n => (hfsW n).toLp (weighted (fs n))) atTop (𝓝 (hfW.toLp _)) := by
+    simpa only [ht] using hfs
+  obtain ⟨hphysical, hcoe, ε, hε0, hε, hbound⟩ :=
+    inverseFourier_weighted_schwartz_limits hr hf fs hfW hfsW hlimit
+  refine ⟨fun n => 𝓕⁻ (fs n), hphysical, ε, hε0, hε, fun n => ?_⟩
+  filter_upwards [hcoe] with x hx
+  change ‖(𝓕⁻ (fs n)) x - physical x‖ ≤ ε n
+  exact hx.symm ▸ hbound n x
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -679,3 +715,4 @@ end Measureman
 #print axioms Measureman.norm_fourierInv_sub_le_besselWeight
 #print axioms Measureman.besselWeight_approximation_controls
 #print axioms Measureman.inverseFourier_weighted_schwartz_limits
+#print axioms Measureman.exists_physical_schwartz_approximation
