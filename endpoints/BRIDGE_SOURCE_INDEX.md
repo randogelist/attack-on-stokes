@@ -106,7 +106,7 @@ Abstract heat/zero-trace split; native Fourier/Bochner realization remains open.
 
 `AttackOnStokes.criticalHeat_zeroTrace_split`, `AttackOnStokes.criticalHeat_normSq_split`, `AttackOnStokes.criticalDuhamelGraph_add`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LMODES
 
@@ -118,7 +118,7 @@ Finite real spectral modes; primitive and completion must be calibrated.
 
 `AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL`, `AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET`, `AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LRESPONSE
 
@@ -130,7 +130,7 @@ Abstract strict-response graph hit.
 
 `AttackOnStokes.criticalResponse_fixedPoint`, `AttackOnStokes.criticalResponse_targetHit`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LADMIT
 
@@ -142,7 +142,7 @@ Abstract gauge majorants, not global coverage.
 
 `AttackOnStokes.criticalAdmission_of_momentBound`, `AttackOnStokes.criticalAdmission_ballMajorant`, `AttackOnStokes.criticalAdmission_lipschitzMajorant`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LHEATBUDGET
 
@@ -154,7 +154,7 @@ Abstract heat-budget core; distinct from forced terminal mass one.
 
 `AttackOnStokes.heatBudget_unit_iff`, `AttackOnStokes.heatBudget_forwardInvariant`, `AttackOnStokes.heatBudget_frontier_enters_strict`, `AttackOnStokes.heatBudget_error_inside`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LREP
 
@@ -166,7 +166,7 @@ Abstract witness/readout/quotient theorem supply.
 
 `AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ`, `AttackOnStokes.gghRegularReadout_surjective`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LINVERSE
 
@@ -178,7 +178,7 @@ Inverse stability and reference density conditional on supplied interfaces.
 
 `AttackOnStokes.gghSmallOperatorInverse`, `AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY`, `AttackOnStokes.GGH_REFERENCE_APPROXIMATION_OF_INVERSE_DENSITY`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LCELLS
 
@@ -190,7 +190,7 @@ Finite causal inverse, not a native Stokes proof.
 
 `AttackOnStokes.GGH_FINITE_CELL_INVERSE`, `AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS`, `AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS`, `AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS`, `AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_ORTHOGONAL_CUTS`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LRETRACT
 
@@ -202,7 +202,7 @@ Abstract retraction, collision and equivalence; no universal coverage.
 
 `AttackOnStokes.GGH_REGULAR_RETRACTION`, `AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ`, `AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT`, `AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE`, `AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE`, `AttackOnStokes.GGH_RETRACTION_COLLISION`, `AttackOnStokes.GGH_RETRACTION_REPRESENTATIVE_LIFT`, `AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION`, `AttackOnStokes.GGH_REGULAR_RETRACTION_CLOSED`, `AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LGP
 
@@ -214,7 +214,7 @@ Abstract positive Gram response identities.
 
 `AttackOnStokes.packetScore_completion`, `AttackOnStokes.packetScore_le_normalMass`, `AttackOnStokes.packetScore_optimum`, `AttackOnStokes.normalEquation_mass`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### LDECAY
 
@@ -226,7 +226,7 @@ Abstract scalar decay, not the native oriented Osgood flux estimate.
 
 `AttackOnStokes.scalarDecay_of_deriv_le`, `AttackOnStokes.exponentialSpeed_tail`, `AttackOnStokes.targetHit_of_exponentialBounds`
 
-Historical local work evidence: [run 46620944769](../evidence/netcup/46620944769.json).
+Historical local work evidence: [run 46620944769](https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769).
 
 ### RMAIN
 

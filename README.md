@@ -460,6 +460,6 @@ The native construction order differs from the public presentation: M4 → M3 �
 | [endpoints/CONSTRUCTIVE_ENTRYPOINTS.json](endpoints/CONSTRUCTIVE_ENTRYPOINTS.json) | Constructive inputs, dimensional adapters and CE01–CE08 |
 | [GGH.lean](GGH.lean) · [GGH_ENDPOINT.txt](GGH_ENDPOINT.txt) | Frozen native root and conditional Candidate 1 |
 | [Spine/](Spine/) | Lean implementation and supporting conditional proofs |
-| [evidence/](evidence/) · [Netcup archive](ci/archive/netcup/README.md) | Historical GGH spine receipts and the retired runner configuration |
+| [evidence/](evidence/) · [Netcup archive](ci/archive/netcup/README.md) | Historical GGH spine runs and the retired runner configuration |
 
 The original M1–M11 statements, implementation indices, project goal and source-bound evidence remain unchanged. CH01 is an additive characterisation endpoint in the construction registers. WSL-Leaner on E: is the target for new CI work. No provider pin has been adopted, production registration is unarmed, and native unconditional closure and final certification remain open.

@@ -3,8 +3,7 @@
   "source_revision": "da24b9aaf776b65efd68286a02697b7b6e2fb09d",
   "registers": [
     "Spine/ENDPOINTS.json",
-    "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
-    "evidence/netcup/46620944769.json"
+    "endpoints/BRIDGE_IMPORT_DERIVATIONS.json"
   ],
   "contexts": {
     "Spine": {

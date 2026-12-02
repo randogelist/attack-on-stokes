@@ -40,13 +40,13 @@
     "certified_theorem_binary": null,
     "unconditional_closure": false,
     "verified_endpoint_scope": "WORK_TEST_AXIOM_AUDIT_ONLY",
-    "work_test_evidence": "evidence/netcup/46620944769.json",
+    "work_test_evidence": "https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769",
     "verified_source_commit": "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
     "previous_work_pass": {
       "source_commit": "5287a726f615b4f0b42bfabe63a116936ed5b26b",
       "run_id": 46618951252,
       "endpoint_count": 44,
-      "evidence": "evidence/netcup/46618951252.json"
+      "evidence": "https://github.com/randogelist/attack-on-stokes/actions/runs/46618951252"
     }
   },
   "active_native_obligation": "O07",

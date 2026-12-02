@@ -113,7 +113,7 @@ GGH_ENDPOINT.txt and GGH.lean remain byte-for-byte unchanged.
 M01--M07 and the previously indexed endpoints remain unchanged.
 The 31-endpoint conditional work pass is preserved at exact source
 910c5063e4754b3b7eeb2ca7093cd9ad40fd6327, Netcup run 46600150224,
-artifact 15462264674; evidence/netcup/46600150224.json.
+artifact 15462264674; https://github.com/randogelist/attack-on-stokes/actions/runs/46600150224.
 It is supporting work-test evidence only, not a proof of R01--R07
 or of unconditional native GGH.
 

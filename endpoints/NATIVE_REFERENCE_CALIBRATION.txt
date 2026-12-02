@@ -125,7 +125,7 @@ VI. WR04 result and quantitative native diagonal calibration
 Netcup run 46606225197 at 5e649cac572b1bcceb8283f5014ef50253b5a395 passed all
 15 modules and the 44 designated audits. Nine additional finite-cell
 theorems compiled, but are not separately designated axiom-audited.
-See evidence/netcup/46606225197.json. Native calibration remains open.
+See https://github.com/randogelist/attack-on-stokes/actions/runs/46606225197. Native calibration remains open.
 
 For I=[s,t], write H=dot H^(n/2-1), Hplus=dot H^(n/2),
 Hminus=dot H^(n/2-2), V=dot H^(n/2-1/2), with the solenoidal,
@@ -309,7 +309,7 @@ These are separately from the audited list, bringing the additional
 compiled theorem count to 26. The source and receipt were read back
 from the archive; no local Lean or hash computation was performed.
 The exact failed attempts and scope are retained in
-evidence/netcup/46620944769.json.
+https://github.com/randogelist/attack-on-stokes/actions/runs/46620944769.
 
 The square-completion identity and finite sum differential are now
 formalized for real coefficient paths with their scalar Stokes
