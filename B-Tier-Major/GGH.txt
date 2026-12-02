@@ -1,6 +1,6 @@
 Checkpoint_Major — Unforced GGH
 GGH_MAIN · public edges M1–M6 · B-Tier conditional derivation
-Architecture snapshot: attack-on-stokes/main at 029472b4d1a4f121d323af1b6146629ec55125dd.
+Architecture snapshot: attack-on-stokes/main at 4a85ab886dfb79ad41095e7b28d5b911e12f227f.
 
 Endpoint
 
@@ -85,6 +85,54 @@ a bijection to D_T. Let P(a)=a on D_T and P(a)=0 otherwise; zero is a
 regular seed. Then Γ=e⁻¹P is onto the quotient, and its readout is a
 precisely for a∈D_T. Exact readout for every smooth datum is the additional
 M7 coverage obligation.
+
+3a. The exact data ellipsoid certified by one inexact reference
+
+Fix T, its native domain norm and one admissible smooth reference v. In the
+graph and data Hilbert norms above put R=L_v⁻¹, K=RE, z=RF(v), C=RQ and
+β=‖C‖ as a bilinear map. For each trial datum a the transformed defect is
+t(a)=‖Ka−z‖. The following gives the entire set detected by this reference,
+including its centre, and an error bound on the physical solution.
+
+(i) Fit the centre once. Both quadratic terms in L_v have zero initial
+trace, so tr L_v = tr, tr R = tr, tr K = I and tr z = tr v.
+The trace is contractive in the registered graph norm. In fact, with
+S₁w=∂ₜw+νAw, its coordinate splitting gives
+    t(a)² = ‖a−tr v‖² + ν⁻¹‖S₁(Ka−z)‖²_{L²H^{s−1}}.
+It follows that ‖Ka‖ ≥ ‖a‖, ran K is closed, and G=K* K ≥ I is
+boundedly invertible on the data space. All adjoints here use the
+same weighted graph metric as M4.1. Solve the normal equation
+    a_v = G⁻¹(K* z),      ε_v = ‖z−K a_v‖.
+Orthogonality of z−K a_v to ran K gives the exact splitting
+    t(a)² = ε_v² + ⟨G(a−a_v),a−a_v⟩.
+For β>0 write q=1/(4β). If ε_v≥q this reference supplies no strict
+certificate. If ε_v<q its strict certificates are exactly the ellipsoid
+    ⟨G(a−a_v),a−a_v⟩ < q²−ε_v².
+In particular the data ball of radius √(q²−ε_v²)/‖K‖ about a_v is
+certified, and all certified data lie within √(q²−ε_v²) of a_v.
+For a smooth readout take the intersection of this ellipsoid with S;
+the fitted centre itself need only be critical. At an exact reference
+F(v)=Ea₀, one has a_v=a₀ and ε_v=0.
+
+(ii) Bound the change of trajectory without fitting a second reference.
+For b=Ka−z with t=t(a)<q, let Δ_a=1−4βt. Choose the smaller root
+    r_a = 2t/(1+√Δ_a)   of   r=t+βr².
+The map h ↦ b+C(h,h) preserves the closed r_a-ball, with Lipschitz
+constant at most 2βr_a=1−√Δ_a<1. Hence its hit U_T(a) satisfies
+‖U_T(a)−v‖ ≤ r_a; t=0 gives U_T(a)=v. For any two certified data a,a′,
+subtract the two fixed-point equations. The bilinear difference costs at
+most β(r_a+r_a′)‖U_T(a)−U_T(a′)‖. Rearrangement gives
+    ‖U_T(a)−U_T(a′)‖ ≤ 2‖K(a−a′)‖/(√Δ_a+√Δ_a′).
+Thus the same computed reference certifies an open family of exact traces
+with a stability constant at any specified positive discriminant margin.
+For β=0 the equation is linear, all data pass this test, and the trajectory difference for a,a′ is exactly K(a−a′).
+
+Intersecting each such certificate set with S, then taking the union over
+smooth references, gives D_T under the soundness and completeness in
+steps 2–3. One inclusion follows from the contraction. For the other, the
+smooth approximants to any regular hit have a strictly positive margin.
+This yields a criterion for extending a verified region in the fixed
+context; covering all S would still require an additional argument.
 
 4. Recover tangent geometry and the accessible frontier (M5–M6)
 

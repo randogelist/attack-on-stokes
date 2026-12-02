@@ -1,6 +1,6 @@
 Checkpoint_Major · Forced FDSN
 FDSN_ALL_DIMENSIONAL_EXTENSION · M9 · B-Tier derivation
-Architecture snapshot: attack-on-stokes/main at 029472b4d1a4f121d323af1b6146629ec55125dd.
+Architecture snapshot: attack-on-stokes/main at 4a85ab886dfb79ad41095e7b28d5b911e12f227f.
 
 Proposed endpoint
 
@@ -102,6 +102,68 @@ smooth through t=1 with the required support. Smoothness on each strict
 preterminal slab leaves this condition open. A competitor exclusion in
 the target Euclidean class is also required.
 
+5. A fixed transverse cutoff cannot give a terminally smooth force — M9.8
+
+Assume the R³ seed contract with ν>0, smooth base force f through t=1,
+div u=0, one fixed compact spatial carrier K for u(t) at all t<1 on
+the front, and unbounded speed in every left neighborhood of 1. Let
+m≥1. Choose a smooth compact cutoff 0≤η≤1 on R^m equal to one near zero,
+and put U=(η(y)u(t,x),0). For every choice of smooth preterminal pressure P,
+the horizontal part F_x of the required force fails to extend smoothly
+through t=1. Thus changing only the pressure cannot repair this lift.
+
+Set q=η²−η and r=Δ_yη. These smooth collar functions are linearly
+independent. Indeed ∫q<0, ∫r=0, and a harmonic compactly supported η
+would vanish. Take φ=r−(⟨r,q⟩/‖q‖₂²)q, with inner products in R^m.
+Then ∫φq=0 and A=∫φr=‖φ‖₂²>0. For the arbitrary pressure P the PDE gives
+
+  F_x−ηf = q B(u,u) − ν r u + ∇_x(P−ηp).
+
+Apply the ordinary three-dimensional curl in x and pair in y with φ.
+This removes both the convection term and the pressure, giving
+
+  ∫ φ(y) curl_x(F_x−ηf)(t,x,y) dy = −ν A curl_x u(t,x).
+
+A smooth terminal F_x would bound the left side uniformly near t=1 on K,
+since K×supp φ is compact. Thus ω=curl u would be bounded there, and
+ω vanishes off K at every preterminal time. For each such time,
+−Δu=curl ω. Convolution with the 3D Newton kernel and integration by
+parts give |u(t,x)|≤(4π)⁻¹∫_K |ω(t,z)|/|x−z|² dz. The kernel is
+integrable on bounded balls in R³, uniformly for x∈K. This bounds
+the speed up to time 1, contradicting the seed hypothesis.
+
+This yields a necessary test for a velocity correction. Write G_x for
+the horizontal change in the momentum operator induced by that correction
+(including all mixed terms). To produce a smooth force it must make
+
+  curl_x ∫ φ(y)G_x(t,x,y) dy − ν A ω(t,x)
+
+extend smoothly through 1. The test applies to the fixed product cutoff;
+it leaves open genuinely coupled corrections, their force support, and
+competitor exclusion.
+
+6. Transport of the competitor exclusion across a prefix — M9.5, M9.7
+
+Let C(a,g) denote the global smooth competitors in a specified class
+with initial datum a and force g, modulo the admitted pressure gauge. Fix a compact smooth solenoidal h supported in 0<t<s<T* and
+g=f+c(u,h). Assume every C(a,f) competitor agrees in velocity with u
+on [0,s], and every C(a,g) competitor agrees there with u+h.
+Assume the class’s smoothness, decay and size conditions are stable
+under v ↦ v±h. A uniform-in-time L² velocity bound, for example, is
+preserved since sup_t ‖h(t)‖₂<∞. Then v ↦ v+h bijects C(a,f) and C(a,g).
+
+In fact c(v,h)−c(u,h)=B(v−u,h)+B(h,v−u). On [0,s] this vanishes by
+prefix agreement; after s it vanishes by support. Thus v+h solves the
+equation with precisely g, retaining its pressure and datum. For a
+g-competitor the identical calculation with −h gives an f-competitor,
+and the two maps are inverses. To transfer an exclusion from f to g
+only the reverse map and comparison on the g-prefix are needed.
+On T^d the difference-energy argument in section 4 gives this comparison
+on the single smooth slab [0,s]. A periodic seed exclusion therefore
+transfers to every f_λ in section 3 without a comparison at the singular
+time. On the cylinder and R^d the same transfer requires the prefix
+comparison for the stated competitor class.
+
 Bridge register and native anchors
 
 The eight numbered M9 roots and their three prerequisites M9.4T,
@@ -114,6 +176,7 @@ and the terminal collar correction and comparison on pure R^d (M9.8).
 
 endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md
 endpoints/FORCED_FRONTIER.txt
+LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/ProblemStatement.lean
 docs/FORCED.md
 endpoints/FDSN_NATIVE_GAUGE.md
 endpoints/subspines/M9.4T.md

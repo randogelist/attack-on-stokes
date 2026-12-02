@@ -1,6 +1,6 @@
 Checkpoint_Major — Unforced Ehrenfest obstruction (EH / M8)
 GGH_O · B-Tier conditional derivation
-Architecture snapshot: attack-on-stokes/main at 029472b4d1a4f121d323af1b6146629ec55125dd.
+Architecture snapshot: attack-on-stokes/main at 4a85ab886dfb79ad41095e7b28d5b911e12f227f.
 
 Statement and quantifiers
 
@@ -104,6 +104,85 @@ bounded one. Extending this test requires native projected evolution,
 energy, nonlinear product convergence, trace and compactness on each domain.
 The Euclidean band cutoff has infinite rank and needs spatial localization.
 
+5. The physical action required for a periodic 3D enstrophy record
+
+Use the canonical physical Galerkin paths of the same datum and fix e_* > 0.
+For one cutoff put D(t) = ‖∇u_n(t)‖₂² = 2e(t), Z(t) = ‖Δu_n(t)‖₂²,
+M(t) = max_{0≤s≤t}e(s), and A_n(T) = ∫₀ᵀ D(t)² dt. The native cutoff
+inequality on the unit torus supplies a single C > 0, independent of cutoff, datum and ν,
+
+    D′ + νZ ≤ (C/ν³) D³.
+
+Let B = {t ∈ [0,T] : e(t) = M(t) and e′(t) > 0}. The running maximum
+is absolutely continuous and M′ = 1_B e′ almost everywhere: it is locally
+constant below the record, and e′ = M′ almost everywhere on their equality
+set. For r(t) = e_*/(e_*+e(t)), the accumulated decrease at new records is
+
+    J_n = ∫_B (−r′/r) dt = log((e_*+M(T))/(e_*+e(0))).
+
+Dividing the cutoff inequality by 2(e_*+e) on B retains the viscous term.
+Since D³/[2(e_*+e)] ≤ D², integration gives
+
+    (ν³/C) [J_n + (ν/2) ∫_B Z/(e_*+e) dt] ≤ A_n(T) ≤ 4T M(T)².
+
+Both inequalities hold for each individual cutoff. In particular, if this
+cutoff reaches R ≥ e(0) by T, its physical action is at least
+
+    (ν³/C) log((e_*+R)/(e_*+e(0))).
+
+A normalization independent of e_* follows directly by Grönwall:
+D′ ≤ (C/ν³)D² D yields M(T) ≤ e(0) exp(C A_n(T)/ν³), including
+e(0)=0. Thus a bound on a single cutoff's action controls its peak
+without passing to a limit. The record formula also keeps the viscous
+contribution on the increasing-record set.
+
+For the canonical projections, e_n(0) ≤ ‖∇a‖₂²/2 uniformly. At a fixed
+finite T, M_n(T) → ∞ therefore implies A_n(T) → ∞ along the same cutoffs;
+the upper bound gives the converse. The same inequalities equate boundedness
+on any subsequence. This obtains the physical peak/action part of CJ01
+directly from the finite Galerkin inequality. Identifying either test with
+continuum admission still uses the native readout and compactness arguments.
+A stopped witness with R_n → ∞ would force at least logarithmic action
+growth in R_n. Proving that those thresholds are reached remains open.
+
+The radial law has its own quantitative test. Orient the log-amplitude
+coordinate toward an accessible endpoint, using −K for a reversed ray.
+After the first crossing of 1/b_j, let Δτ_j be the oriented time to the
+first subsequent crossing of 1/b_{j+1}. Continuity and q → 0 give both
+crossings for sufficiently large j. By the primitive identity in EH04 the
+signed integral on this segment is exactly c_j, hence
+
+    ess sup_segment [−⟨ψ,[W,K_oriented]ψ⟩/φ(q)]₊ ≥ c_j/Δτ_j.
+
+Oscillations between crossings preserve that signed integral. Since the
+segments are disjoint, their lengths sum to at most the finite distance to
+the endpoint. Divergence of Σ c_j forces unbounded crossing-average rates
+on every terminal tail. This bounds the radial rate at some points of each
+segment; the physical record estimate above bounds time-integrated action.
+
+6. Approach to a missing datum costs at least logarithmic action
+
+Fix a physical horizon T and the calibrated homogeneous product constant
+D_* > 0 of the finite-slab defect estimate (CE08 on integer horizons).
+Use s=d/2−1 and α=s+1/2. For an admitted smooth datum b let
+    V(b) = ∫₀ᵀ ‖U_T(b)(t)‖_{Ḣ^α}⁴ dt,       k = 108 D_*⁴/ν³.
+An exact reference v=U_T(b) has zero equation defect and trace b. The
+stopped estimate therefore certifies every smooth finite-energy datum in
+the strict Ḣ^s ball of radius r(b)=ν exp(−kV(b))/(4D_*) around b.
+For any missing smooth a_* on that slab, δ=‖b−a_*‖_{Ḣ^s} satisfies
+δ ≥ r(b). Taking logarithms gives the quantitative obstruction
+    V(b) ≥ k⁻¹ [log(ν/(4D_*δ))]₊.
+Here [x]₊=max(x,0). The homogeneous norm on ℝᵈ is used on the native
+finite-energy class with its low-frequency continuation estimate. The
+constant is for the chosen domain, dimension and Fourier convention.
+
+For b=λθ approaching a missing finite endpoint λ_*θ from either side,
+δ=|λ−λ_*|‖θ‖_{Ḣ^s}. Thus exp(kV(λθ)) is at least
+ν/(4D_*‖θ‖_{Ḣ^s}|λ−λ_*|). Its amplitude integral diverges on every
+one-sided terminal interval. This is a lower bound for the actual
+admitted trajectories at varying data. Section 5 measures a different
+limit, in the cutoff at one fixed datum.
+
 Open obligation and source trail
 
 The 40 distinct registered bridge obligations on this row are shared with
@@ -128,3 +207,6 @@ endpoints/CONJECTURAL_CLOSURE_JUNCTION.md
 endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md
 PriorityBase/CanonicalIdentities/PriorityIdentities/CanonicalEnstrophy.lean
 LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean
+LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/_vendor/SingularClosure/EnstrophyAbsorption.lean
+endpoints/CONSTRUCTIVE_ENTRYPOINTS.md
+endpoints/GLOBAL_DEFECT_ADMISSION_B_TIER.md
