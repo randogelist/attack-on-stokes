@@ -2623,3 +2623,50 @@ theorem wholeSpaceThree_exists_nativeH1_heat
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_exists_nativeH1_heat
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+/-- The physical H¹ norm after positive heat time is controlled solely
+by the original real L² datum. -/
+theorem wholeSpaceThree_nativeH1_heat_norm_sq_le
+    (t : ℝ) (ht : 0 < t) (v : SpatialL2) (u : PhysicalH1)
+    (hu : 𝓕 (complexifyL2 (physicalH1Velocity u)) =
+      wholeSpaceThreeHeatFrequency t ht.le (𝓕 (complexifyL2 v))) :
+    ‖u‖ ^ 2 ≤ (1 + (4 * Real.pi ^ 2) * (2 * t)⁻¹) * ‖v‖ ^ 2 := by
+  let f : ComplexL2 := 𝓕 (complexifyL2 v)
+  have he : ‖physicalH1Velocity u‖ ≤ ‖v‖ := by
+    calc
+      _ = ‖(𝓕 (complexifyL2 (physicalH1Velocity u)) : ComplexL2)‖ := by
+        rw [Lp.norm_fourier_eq, complexifyL2_norm]
+      _ ≤ ‖f‖ := by rw [hu]; exact wholeSpaceThree_heat_frequency_norm_le t ht.le f
+      _ = _ := by dsimp [f]; rw [Lp.norm_fourier_eq, complexifyL2_norm]
+  have hY : physicalH1Enstrophy u ≤ (4 * Real.pi ^ 2) * (2 * t)⁻¹ * ‖v‖ ^ 2 := by
+    have h := wholeSpaceThree_enstrophy_eq_fourier_lintegral u
+    rw [hu] at h
+    simp_rw [← ENNReal.ofReal_mul (sq_nonneg ‖(_ : Space)‖)] at h
+    have hle := mul_le_mul_of_nonneg_left (wholeSpaceThree_heat_frequency_first_moment t ht f)
+      (a := ENNReal.ofReal (4 * Real.pi ^ 2)) bot_le
+    rw [← h] at hle
+    have hfinite : ENNReal.ofReal (4 * Real.pi ^ 2) *
+        (ENNReal.ofReal (2 * t)⁻¹ * eLpNorm f 2 volume ^ 2) ≠ ∞ :=
+      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+          (ENNReal.pow_lt_top (Lp.memLp f).eLpNorm_lt_top))).ne
+    have hb := ENNReal.toReal_mono hfinite hle
+    simp only [ENNReal.toReal_ofReal (physicalH1Enstrophy_nonneg _), ENNReal.toReal_mul,
+      ENNReal.toReal_ofReal (show 0 ≤ 4 * Real.pi ^ 2 by positivity),
+      ENNReal.toReal_ofReal (show 0 ≤ (2 * t)⁻¹ by positivity), ENNReal.toReal_pow,
+      ← Lp.norm_def] at hb
+    rw [mul_assoc]
+    simpa only [f, Lp.norm_fourier_eq, complexifyL2_norm] using hb
+  rw [physicalH1_norm_sq_eq_energy_add_enstrophy, add_mul, one_mul]
+  change ‖physicalH1Velocity u‖ ^ 2 + physicalH1Enstrophy u ≤ _
+  exact add_le_add (pow_le_pow_left₀ (norm_nonneg _) he 2) hY
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_nativeH1_heat_norm_sq_le
