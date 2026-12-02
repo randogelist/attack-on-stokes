@@ -248,6 +248,37 @@ theorem ae_eq_scalarConvolution_of_L2_approximation {F : Type*}
   filter_upwards [hae, ae_all_iff.mpr hformula] with x hx hform
   simpa only [← hform] using hx
 
+private theorem l2_norm_eq_sqrt {F : Type*} [MeasurableSpace F] {μ : Measure F}
+    (f : Lp ℂ 2 μ) : ‖f‖ = Real.sqrt (∫ x, ‖f x‖ ^ 2 ∂μ) := by
+  rw [Lp.norm_def, MemLp.eLpNorm_eq_integral_rpow_norm (by norm_num) (by simp) (Lp.memLp f)]
+  simp only [ENNReal.toReal_ofNat, Real.rpow_two, ← one_div, ← Real.sqrt_eq_rpow]
+  exact ENNReal.toReal_ofReal (Real.sqrt_nonneg _)
+
+private theorem l2_sub_norm_eq_sqrt {F : Type*} [MeasurableSpace F] {μ : Measure F}
+    (f g : Lp ℂ 2 μ) : ‖f - g‖ = Real.sqrt (∫ x, ‖f x - g x‖ ^ 2 ∂μ) := by
+  rw [l2_norm_eq_sqrt]
+  congr 1
+  apply integral_congr_ae
+  filter_upwards [Lp.coeFn_sub f g] with x hx
+  simpa only [Pi.sub_apply] using congrArg (fun z : ℂ => ‖z‖ ^ (2 : ℕ)) hx
+
+/-- All input and tensor convergence can be stated in the native L²
+space. The convolution identity holds for any chosen representatives. -/
+theorem ae_eq_scalarConvolution_of_Lp_limits {F : Type*}
+    [MeasurableSpace F] [AddGroup F] [MeasurableAdd₂ F] [MeasurableNeg F]
+    (μ : Measure F) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    {f₁ f₂ tensor : Lp ℂ 2 μ} {g₁ g₂ products : ℕ → Lp ℂ 2 μ}
+    (h₁ : Tendsto g₁ atTop (𝓝 f₁)) (h₂ : Tendsto g₂ atTop (𝓝 f₂))
+    (hproducts : Tendsto products atTop (𝓝 tensor))
+    (hformula : ∀ n, ∀ᵐ x ∂μ,
+      products n x = ∫ y, g₁ n y * g₂ n (x - y) ∂μ) :
+    ∀ᵐ x ∂μ, tensor x = ∫ y, f₁ y * f₂ (x - y) ∂μ := by
+  apply ae_eq_scalarConvolution_of_L2_approximation μ (Lp.memLp f₁) (Lp.memLp f₂)
+    (fun n => Lp.memLp (g₁ n)) (fun n => Lp.memLp (g₂ n)) (bound := ‖f₂‖) _ _ _ hproducts hformula
+  · simpa only [← l2_norm_eq_sqrt] using h₂.norm
+  · simpa only [← l2_sub_norm_eq_sqrt] using tendsto_iff_norm_sub_tendsto_zero.mp h₁
+  · simpa only [← l2_sub_norm_eq_sqrt] using tendsto_iff_norm_sub_tendsto_zero.mp h₂
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -259,3 +290,4 @@ end Measureman
 #print axioms Measureman.norm_scalarConvolution_sub_le
 #print axioms Measureman.ae_eq_scalarConvolution_of_approximation
 #print axioms Measureman.ae_eq_scalarConvolution_of_L2_approximation
+#print axioms Measureman.ae_eq_scalarConvolution_of_Lp_limits

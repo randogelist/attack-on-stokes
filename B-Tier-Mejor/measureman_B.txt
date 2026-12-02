@@ -478,6 +478,10 @@ The L² approximation theorem derives the needed almost-everywhere
 subsequence from convergence of the transformed tensors in L², then
 identifies its limit by convolution stability.
 
+The Lp-limit formulation derives convergence of both Fourier input
+errors directly from the native L² norm. The remaining Euclidean
+inputs are the Sobolev approximations and transformed product formulas.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
