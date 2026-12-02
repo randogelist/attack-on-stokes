@@ -2002,3 +2002,87 @@ theorem wholeSpaceThree_pressure_skew_solenoidal
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_pressure_skew_solenoidal
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LeraySolenoidal
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open MethbokeAddon.QuasiFeffermanA.SixSectorNaturality
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped InnerProductSpace
+
+set_option maxHeartbeats 600000 in
+/-- An L² classical pressure gradient is killed by Leray with no
+integrability assumption on the scalar pressure. -/
+theorem wholeSpaceThree_leray_scalarGradient_eq_zero_of_gradient_memLp
+    (ψ : Space → ℝ) (hψ : ContDiff ℝ 2 ψ)
+    (hg : MemLp (scalarGradient ψ) 2 volume) :
+    realLeray (hg.toLp (scalarGradient ψ)) = 0 := by
+  let p := hg.toLp (scalarGradient ψ)
+  change realLeray p = 0
+  apply wholeSpaceThree_pressure_leray_zero_of_frequency_curl_zero
+  rw [ae_all_iff]
+  intro i
+  rw [ae_all_iff]
+  intro j
+  let A : Space →L[ℝ] Space :=
+    (PiLp.proj 2 (fun _ : Fin 3 => ℝ) i).smulRight (EuclideanSpace.basisFun (Fin 3) ℝ j) -
+    (PiLp.proj 2 (fun _ : Fin 3 => ℝ) j).smulRight (EuclideanSpace.basisFun (Fin 3) ℝ i)
+  let B : ComplexVector →L[ℂ] ComplexVector :=
+    (PiLp.proj 2 (fun _ : Fin 3 => ℂ) i).smulRight (EuclideanSpace.basisFun (Fin 3) ℂ j) -
+    (PiLp.proj 2 (fun _ : Fin 3 => ℂ) j).smulRight (EuclideanSpace.basisFun (Fin 3) ℂ i)
+  let w := A.compLpL 2 volume p
+  have hw : Solenoidal w := by
+    apply wholeSpaceThree_pressure_skew_solenoidal ψ hψ i j w
+    filter_upwards [A.coeFn_compLpL p, hg.coeFn_toLp] with x hx hp
+    rw [show w x = A (p x) from hx, show p x = scalarGradient ψ x from hp]
+    rfl
+  have hB : complexifyL2 w = B.compLpL 2 volume (complexifyL2 p) := by
+    apply Lp.ext
+    filter_upwards [complexifyL2_ae w, A.coeFn_compLpL p,
+      B.coeFn_compLpL (complexifyL2 p), complexifyL2_ae p] with x h₁ h₂ h₃ h₄
+    rw [h₁, show w x = A (p x) from h₂, h₃, h₄]
+    apply PiLp.ext
+    intro k
+    simp [A, B, complexifyVectorLI_apply, PiLp.sub_apply, PiLp.smul_apply,
+      EuclideanSpace.basisFun_apply, PiLp.single_apply]
+    split_ifs <;> simp
+  have hf := (solenoidal_iff_fourier_transverse w).mp hw
+  rw [hB, fourier_compLpL] at hf
+  filter_upwards [hf, B.coeFn_compLpL (𝓕 (complexifyL2 p))] with ξ hξ hcoe
+  rw [hcoe] at hξ
+  have hb (k : Fin 3) :
+      inner ℂ (complexifyVectorLI ξ) (EuclideanSpace.basisFun (Fin 3) ℂ k) = (ξ k : ℂ) := by
+    rw [← inner_conj_symm, EuclideanSpace.basisFun_inner, complexifyVectorLI_apply]
+    simp
+  change inner ℂ (complexifyVectorLI ξ)
+    (((𝓕 (complexifyL2 p) : ComplexL2) ξ i) • EuclideanSpace.basisFun (Fin 3) ℂ j -
+     ((𝓕 (complexifyL2 p) : ComplexL2) ξ j) • EuclideanSpace.basisFun (Fin 3) ℂ i) = 0 at hξ
+  rw [inner_sub_right, inner_smul_right, inner_smul_right, hb, hb, sub_eq_zero] at hξ
+  simpa only [mul_comm] using hξ.symm
+
+theorem wholeSpaceThree_enstrophy_balance_of_ae_momentum_c2_pressure
+    (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t ν : ℝ) (hu : HasDerivAt u uₜ t)
+    (hsol : Solenoidal (physicalH1Velocity (u t)))
+    (H : Fin 3 → Fin 3 → SpatialL2)
+    (hH : ∀ i, SpatialWeakGradient (physicalH1Gradient i (u t)) (H i))
+    (conv : SpatialL2) (ψ : Space → ℝ) (hψ : ContDiff ℝ 2 ψ)
+    (hm : ∀ᵐ x ∂volume, physicalH1Velocity uₜ x + conv x + scalarGradient ψ x =
+      (ν • (∑ i : Fin 3, H i i) : SpatialL2) x) :
+    HasDerivAt (fun s => physicalH1Enstrophy (u s))
+      (2 * inner ℝ (∑ i : Fin 3, H i i) conv - 2 * ν * ‖∑ i : Fin 3, H i i‖ ^ 2) t := by
+  obtain ⟨hg, hmomentum⟩ := wholeSpaceThree_pressure_gradient_toLp_of_momentum
+    (physicalH1Velocity uₜ) conv (ν • (∑ i : Fin 3, H i i)) ψ hm
+  refine wholeSpaceThree_enstrophy_balance_of_momentum u uₜ t ν hu H hH conv
+    (hg.toLp (scalarGradient ψ)) hmomentum ?_
+  have hL := wholeSpaceThree_laplacian_leray_fixed _ _ H hsol
+    (physicalH1_weakGradient (u t)) hH
+  rw [← hL, inner_realLeray_left,
+    wholeSpaceThree_leray_scalarGradient_eq_zero_of_gradient_memLp ψ hψ hg, inner_zero_right]
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_leray_scalarGradient_eq_zero_of_gradient_memLp
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_ae_momentum_c2_pressure
