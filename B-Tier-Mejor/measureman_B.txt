@@ -387,6 +387,12 @@ translation-invariant frequency measure and the inverse-weight forcing
 bound, including the zero mode. The pointwise Leray-projected forcing
 bound is an explicit hypothesis of the native theorem.
 
+Measureman.norm_projectedDivergence verifies the pointwise Fourier
+divergence convolution bound for the orthogonal projection. It uses
+the norm of the output frequency and the integral of the product of
+input amplitudes. Both domains still need to identify the native
+forcing with this integral and establish its integrability.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

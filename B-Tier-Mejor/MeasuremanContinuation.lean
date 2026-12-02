@@ -1,3 +1,4 @@
+import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.Prod
@@ -305,6 +306,30 @@ theorem inverseNorm_forcing_bound {F : Type*} [MeasurableSpace F] [AddGroup F]
       dsimp [conv]
       rw [convolution_mass μ ha ha, pow_two]
 
+/-- The orthogonal projection of a Fourier divergence convolution costs
+at most one output-frequency norm. Taking the subspace perpendicular
+to the output frequency gives the Leray multiplier. -/
+theorem norm_projectedDivergence {F E 𝕜 : Type*} [MeasurableSpace F]
+    [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedSpace ℝ E]
+    (μ : Measure F) (K : Submodule 𝕜 E) [K.HasOrthogonalProjection]
+    (frequency : E) (left right : F → E)
+    (hprod : Integrable (fun y => ‖left y‖ * ‖right y‖) μ) :
+    ‖K.orthogonalProjectionOnto (∫ y, inner 𝕜 frequency (left y) • right y ∂μ)‖ ≤
+      ‖frequency‖ * (∫ y, ‖left y‖ * ‖right y‖ ∂μ) := by
+  let integrand := fun y => inner 𝕜 frequency (left y) • right y
+  calc
+    ‖K.orthogonalProjectionOnto (∫ y, integrand y ∂μ)‖ ≤ ‖∫ y, integrand y ∂μ‖ :=
+      K.norm_orthogonalProjectionOnto_apply_le _
+    _ ≤ ∫ y, ‖integrand y‖ ∂μ := norm_integral_le_integral_norm _
+    _ ≤ ∫ y, ‖frequency‖ * (‖left y‖ * ‖right y‖) ∂μ := by
+      refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ => norm_nonneg _)
+        (hprod.const_mul _) (Filter.Eventually.of_forall fun y => ?_)
+      change ‖integrand y‖ ≤ ‖frequency‖ * (‖left y‖ * ‖right y‖)
+      rw [show ‖integrand y‖ = ‖inner 𝕜 frequency (left y)‖ * ‖right y‖ from norm_smul _ _,
+        ← mul_assoc]
+      exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
+    _ = ‖frequency‖ * (∫ y, ‖left y‖ * ‖right y‖ ∂μ) := integral_const_mul _ _
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -316,3 +341,4 @@ end Measureman
 #print axioms Measureman.forcing_heat_balance
 #print axioms Measureman.convolution_mass
 #print axioms Measureman.inverseNorm_forcing_bound
+#print axioms Measureman.norm_projectedDivergence
