@@ -667,3 +667,35 @@ theorem wholeSpaceThree_enstrophy_bounded_of_fourier_cubic
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_bounded_of_fourier_cubic
+
+namespace Mejor.Fourierman
+
+/-- Absorb the three-dimensional nonlinear power into viscosity. Here
+`a` and `b` are the square roots of the gradient and Laplacian L² norms,
+so `a^12` is cubed enstrophy and `b^4` is squared Laplacian norm. -/
+theorem wholeSpaceThree_cubic_viscous_absorption
+    {a b C ν : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hC : 0 ≤ C) (hν : 0 < ν) :
+    C * a ^ 3 * b ^ 3 ≤ ν * b ^ 4 + C ^ 4 / ν ^ 3 * a ^ 12 := by
+  let w := C * a ^ 3 / ν
+  have hw : 0 ≤ w := by dsimp [w]; positivity
+  have hsplit : w * b ^ 3 ≤ b ^ 4 + w ^ 4 := by
+    by_cases h : w ≤ b
+    · have h₁ := mul_le_mul_of_nonneg_right h (pow_nonneg hb 3)
+      calc
+        _ ≤ b ^ 4 := by nlinarith only [h₁]
+        _ ≤ _ := le_add_of_nonneg_right (pow_nonneg hw 4)
+    · have h₁ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hb (le_of_not_ge h) 3) hw
+      calc
+        _ ≤ w ^ 4 := by nlinarith only [h₁]
+        _ ≤ _ := le_add_of_nonneg_left (pow_nonneg hb 4)
+  have heq : ν * (w * b ^ 3) = C * a ^ 3 * b ^ 3 := by
+    dsimp [w]
+    field_simp
+  have hcoef : ν * (b ^ 4 + w ^ 4) = ν * b ^ 4 + C ^ 4 / ν ^ 3 * a ^ 12 := by
+    dsimp [w]
+    field_simp
+  exact heq ▸ hcoef ▸ mul_le_mul_of_nonneg_left hsplit hν.le
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_cubic_viscous_absorption
