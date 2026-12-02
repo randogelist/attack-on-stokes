@@ -13,7 +13,7 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 
 open Filter FourierTransform LineDeriv MeasureTheory
-open scoped SchwartzMap Topology
+open scoped SchwartzMap Topology ENNReal
 
 namespace Measureman
 
@@ -2518,6 +2518,86 @@ theorem integral_L1_ae_eq_integral_fiber {X Y E : Type*}
     rw [hR]
     exact integral_congr_ae (ae_restrict_of_ae hx)
 
+/-- On a finite measure space the natural inclusion from L² to L¹ is
+continuous and retains the underlying almost-everywhere representative. -/
+noncomputable def finiteMeasure_L2_to_L1 {V E : Type*} [MeasurableSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V} [IsFiniteMeasure μ] :
+    Lp E 2 μ →L[ℝ] Lp E 1 μ := by
+  let Q (u : Lp E 2 μ) : Lp E 1 μ :=
+    ((Lp.memLp u).mono_exponent (by norm_num : (1 : ℝ≥0∞) ≤ 2)).toLp u
+  have hQ (u : Lp E 2 μ) : (Q u : V → E) =ᵐ[μ] u :=
+    ((Lp.memLp u).mono_exponent (by norm_num : (1 : ℝ≥0∞) ≤ 2)).coeFn_toLp
+  let L : Lp E 2 μ →ₗ[ℝ] Lp E 1 μ :=
+    { toFun := Q
+      map_add' := by
+        intro u v
+        apply Lp.ext
+        filter_upwards [hQ (u + v), hQ u, hQ v, Lp.coeFn_add u v, Lp.coeFn_add (Q u) (Q v)]
+          with x h h₁ h₂ huv hq
+        rw [h, huv, hq, Pi.add_apply, Pi.add_apply, h₁, h₂]
+      map_smul' := by
+        intro c u
+        apply Lp.ext
+        filter_upwards [hQ (c • u), hQ u, Lp.coeFn_smul c u, Lp.coeFn_smul c (Q u)]
+          with x h h₁ hu hq
+        rw [RingHom.id_apply, h, hu, hq, Pi.smul_apply, Pi.smul_apply, h₁] }
+  refine L.mkContinuous ((μ Set.univ) ^ (1 / 2 : ℝ)).toReal (fun u => ?_)
+  change ‖Q u‖ ≤ ((μ Set.univ) ^ (1 / 2 : ℝ)).toReal * ‖u‖
+  have h := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := μ)
+    (by norm_num : (1 : ℝ≥0∞) ≤ 2) (Lp.memLp u).aestronglyMeasurable
+  norm_num at h
+  have hfin : eLpNorm (u : V → E) 2 μ * (μ Set.univ) ^ (1 / 2 : ℝ) ≠ ⊤ := by
+    exact (ENNReal.mul_lt_top (Lp.eLpNorm_ne_top u).lt_top
+      (ENNReal.rpow_lt_top_of_nonneg (by norm_num) (measure_ne_top μ Set.univ))).ne
+  have hreal := ENNReal.toReal_mono hfin h
+  rw [ENNReal.toReal_mul, ← Lp.norm_def u] at hreal
+  rw [Lp.norm_def (Q u), eLpNorm_congr_ae (hQ u), mul_comm]
+  exact hreal
+
+theorem finiteMeasure_L2_to_L1_ae_eq {V E : Type*} [MeasurableSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V} [IsFiniteMeasure μ]
+    (u : Lp E 2 μ) :
+    (finiteMeasure_L2_to_L1 u : V → E) =ᵐ[μ] u :=
+  ((Lp.memLp u).mono_exponent (by norm_num : (1 : ℝ≥0∞) ≤ 2)).coeFn_toLp
+
+/-- The L²-valued Bochner integral agrees almost everywhere with the
+frequency-fiber integral if the representatives are jointly integrable
+on every finite-measure frequency set. -/
+theorem integral_L2_ae_eq_integral_fiber {X Y E : Type*}
+    [MeasurableSpace X] [MeasurableSpace Y]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {μ : Measure X} {ν : Measure Y} [SigmaFinite μ] [SigmaFinite ν]
+    {F : X → Lp E 2 ν} {f : X → Y → E} (hF : Integrable F μ)
+    (hf : ∀ s : Set Y, MeasurableSet s → ν s < ⊤ →
+      Integrable (Function.uncurry f) (μ.prod (ν.restrict s)))
+    (hrep : ∀ᵐ x ∂μ, (F x : Y → E) =ᵐ[ν] f x) :
+    (((∫ x, F x ∂μ) : Lp E 2 ν) : Y → E) =ᵐ[ν] fun y => ∫ x, f x y ∂μ := by
+  let Z := ∫ x, F x ∂μ
+  have hlocal (s : Set Y) (hs : MeasurableSet s) (hν : ν s < ⊤) :
+      (Z : Y → E) =ᵐ[ν.restrict s] fun y => ∫ x, f x y ∂μ := by
+    letI : IsFiniteMeasure (ν.restrict s) := ⟨by simpa using hν⟩
+    let J : Lp E 2 ν →L[ℝ] Lp E 1 (ν.restrict s) :=
+      finiteMeasure_L2_to_L1.comp (LpToLpRestrictCLM Y E ℝ ν 2 s)
+    have hJ (u : Lp E 2 ν) : (J u : Y → E) =ᵐ[ν.restrict s] u :=
+      (finiteMeasure_L2_to_L1_ae_eq (LpToLpRestrictCLM Y E ℝ ν 2 s u)).trans
+        (LpToLpRestrictCLM_coeFn ℝ s u)
+    have hJF : Integrable (fun x => J (F x)) μ := J.integrable_comp hF
+    have hJrep : ∀ᵐ x ∂μ, (J (F x) : Y → E) =ᵐ[ν.restrict s] f x := by
+      filter_upwards [hrep] with x hx
+      exact (hJ (F x)).trans (ae_restrict_of_ae hx)
+    have h := integral_L1_ae_eq_integral_fiber hJF (hf s hs hν) hJrep
+    have hcomm : (∫ x, J (F x) ∂μ) = J Z := J.integral_comp_comm hF
+    rw [hcomm] at h
+    exact (hJ Z).symm.trans h
+  apply ae_eq_of_forall_setIntegral_eq_of_sigmaFinite
+  · intro s _ hν
+    letI : IsFiniteMeasure (ν.restrict s) := ⟨by simpa using hν⟩
+    exact memLp_one_iff_integrable.mp (((Lp.memLp Z).restrict s).mono_exponent (by norm_num))
+  · intro s hs hν
+    exact (hf s hs hν).integral_prod_right
+  · intro s hs hν
+    exact integral_congr_ae (hlocal s hs hν)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2588,3 +2668,5 @@ end Measureman
 #print axioms Measureman.norm_projectedFourierDivergence_div_frequency_le
 #print axioms Measureman.integrable_schwartz_inverse_fourier_mass
 #print axioms Measureman.integral_L1_ae_eq_integral_fiber
+#print axioms Measureman.finiteMeasure_L2_to_L1_ae_eq
+#print axioms Measureman.integral_L2_ae_eq_integral_fiber
