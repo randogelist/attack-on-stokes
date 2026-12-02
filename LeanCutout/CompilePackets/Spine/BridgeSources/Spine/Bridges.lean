@@ -17,7 +17,7 @@ import Spine.Bridges.EuclideanRealOrder
 import Spine.Bridges.PeriodicRealOrder
 import Spine.Bridges.FourierWeight
 import Spine.Bridges.ProjectedDensity
-import Spine.Bridges.EuclideanSmoothPath
+import Spine.Bridges.M4_5R_Native
 import Spine.Bridges.SpatialTensor
 import Spine.Bridges.D2_EUCLID
 import Spine.Bridges.M11_2
