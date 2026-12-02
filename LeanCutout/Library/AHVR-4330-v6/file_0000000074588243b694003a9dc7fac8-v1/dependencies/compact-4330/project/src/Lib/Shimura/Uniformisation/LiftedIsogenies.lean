@@ -89,7 +89,7 @@ lemma exists_torusModel {τ} {X : ThetaFamily D Z τ} {x : ThetaObject X _} (e :
     (traceForm_nondegenerate ℚ E)).surjective (AddMonoidHom.mk' (r (Pi.single i 1) <| Pi.single j <|
     D.ξ⁻¹ * ·) (by simp [a, mul_add, Pi.single_add, ← @Rat.cast_inj ℝ])).toRatLinearMap
   have hβ : (of β).map (↑) = M := Matrix.ext fun i j ↦
-    eq_of_ψf (denseRange_algebraMap_finAdele.eq fun t ↦ by
+    eq_of_ψf (denseRange_algebraMap_finAdele.eq (a := continuous_ψf.comp (continuous_id.mul_const _)) (b := continuous_ψf.comp (continuous_id.mul_const _)) fun t ↦ by
     simp [ψf_eq, ← map_mul, mul_comm t, xiForm, frameCoords, entrywise, apply_ite, mul_comm (M ..),
       ← mul_assoc, ne_zero_of_map (ne_of_apply_ne im (D.xi_im_pos_and_re_eq_zero v₀).1.ne'), *])
   have rf : R = polarisationForm D (of β) := LinearMap.ext (isClosed_property

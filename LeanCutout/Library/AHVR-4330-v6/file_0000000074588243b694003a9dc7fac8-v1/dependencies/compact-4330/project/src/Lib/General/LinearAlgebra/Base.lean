@@ -1,5 +1,30 @@
 -- Adapted for the Lean 4.33.0 and Mathlib source port.
-import Mathlib
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.DirectSum.Internal
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Order.Group.Cone
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.Analysis.InnerProductSpace.Reproducing
+import Mathlib.CategoryTheory.Action.Concrete
+import Mathlib.CategoryTheory.Limits.Shapes.Countable
+import Mathlib.CategoryTheory.Monoidal.Internal.Types.Grp
+import Mathlib.Data.FinEnum
+import Mathlib.Data.FunLike.Fintype
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.LinearAlgebra.RootSystem.Defs
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RepresentationTheory.Basic
+import Mathlib.RingTheory.Bialgebra.Hom
+import Mathlib.RingTheory.LittleWedderburn
+import Mathlib.RingTheory.Valuation.Extension
+import Mathlib.Tactic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.Connected.Separation
 
 /-! General lemmas of linear algebra and matrices (textbook or folklore).
 

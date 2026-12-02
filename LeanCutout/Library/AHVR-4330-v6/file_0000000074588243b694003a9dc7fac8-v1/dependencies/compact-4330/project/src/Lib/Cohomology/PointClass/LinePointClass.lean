@@ -127,7 +127,7 @@ lemma projSpace.exists_hodgeTateMap_pointClass_line : ∃ η, hodgeTateMap 1 (po
     refine J _ _ (freeAb.map φ - origin ⟨false⟩ _ ≫ freeAb.map φ) (whiskerLeft _ (relFreeAb.π _))
       (whiskerLeft _ (relFreeAb.map T (fun _ v l ↦ hX.preimage_fieldLocus_not.ge _
       (.trans (congrArg _ (congrArg _ (funext (aeval_X _)))) l)) ≫ relFreeAb.map _ h₁)) (hom_ext ?_)
-      (hom_ext (by simp [-Bool.cond_eq_ite]; simp [freeAb, φ, sigma.desc, g, -Bool.cond_eq_ite]))
+      (hom_ext (by simp [-Bool.cond_eq_ite]; simp [freeAb, φ, sigma.desc, -Bool.cond_eq_ite]; intro A y; erw [g A y.fst.down y.snd]; rfl))
         (hom_ext ?_) <;> rintro c ⟨⟨⟨⟩⟩⟩ <;> simp
     exacts [congr(.of $(mk_eq_mk_iff_cross_mul.2 (by
       simp; erw [aeval_X, aeval_X, mul_comm, ← map_mul (proj c).1, U]; simp))),

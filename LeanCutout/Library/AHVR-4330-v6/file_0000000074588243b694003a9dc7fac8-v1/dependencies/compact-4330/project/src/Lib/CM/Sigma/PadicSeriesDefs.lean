@@ -108,7 +108,7 @@ lemma eq_of_taylorAtZero_eq : Differentiable ℂ f → Differentiable ℂ g → 
 @[simp] lemma taylorAtZero_mul (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0) :
     taylorAtZero (fun z ↦ f z * g z) = taylorAtZero f * taylorAtZero g := PowerSeries.ext (by
   simp [*, coeff_mul, iteratedDeriv_fun_mul, contDiffAt, sum_div, Nat.antidiagonal_eq_image]
-  grind [sum_congr, cast_choose, cast_ne_zero])
+  grind [sum_congr, cast_choose, cast_ne_zero, Nat.factorial_ne_zero])
 
 @[simp] lemma taylorAtZero_eval (hf : AnalyticAt ℂ f 0) P : taylorAtZero (P.eval <| f ·) =
   Polynomial.aeval (taylorAtZero f)

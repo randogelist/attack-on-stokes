@@ -332,8 +332,16 @@ have the form (submatrix on rows and columns f of the rescaled u at v)_v with u 
 lemma finite_classUnip_inter_compact {m} [Finite m] (f : m → _) {C} (hC : IsCompact C) : (C ∩ range
   fun (u : S.classUnip c) v ↦ (S.ratToInf u v).1.1.submatrix f f).Finite := .subset (.pi' fun v ↦
   .pi' fun i ↦ .pi' fun j ↦ (isCovolOneLattice_ratAdeles.finite_preimage ((hC.prod (isCompact_intGL
-  isCompact_Ô)).image_auto fun p ↦ ((p.1 · i j) * (S.basisScale · (f i)) / (S.basisScale · (f j)),
-  (S.latBasis * (S.h c).1 * p.2 / (S.latBasis * (S.h c).1) :) (f i) (f j)))).image (Φ v · * _))
+  isCompact_Ô)).image_auto (fun p ↦ ((p.1 · i j) * (S.basisScale · (f i)) / (S.basisScale · (f j)),
+  (S.latBasis * (S.h c).1 * p.2 / (S.latBasis * (S.h c).1) :) (f i) (f j))) (by
+    refine Continuous.prodMk ?_ ?_
+    · exact ((continuous_pi fun v => (continuous_apply j).comp
+        ((continuous_apply i).comp ((continuous_apply v).comp continuous_fst))).mul_const _).div_const _
+    · have hmat : Continuous (fun p : (InfinitePlace E → Matrix m m ℂ) × GL 𝔰.BesselIndex (𝔸f E) =>
+          (S.latBasis * (S.h c).1 * p.2 / (S.latBasis * (S.h c).1) :
+            GL 𝔰.BesselIndex (𝔸f E)).1) :=
+        ((Units.continuous_val.comp continuous_snd).const_mul _).mul_const _
+      exact (continuous_apply _).comp ((continuous_apply _).comp hmat)))).image (Φ v · * _))
   (by rintro _ ⟨h, ⟨u, _, k, _⟩, ⟨⟩⟩ v i j
       exact ⟨_, ⟨(_, _), ⟨h, k.2⟩, by aesop (add simp [coe_ratToFin, mul_assoc])⟩,
         (ratToInf_apply ..).symm⟩)

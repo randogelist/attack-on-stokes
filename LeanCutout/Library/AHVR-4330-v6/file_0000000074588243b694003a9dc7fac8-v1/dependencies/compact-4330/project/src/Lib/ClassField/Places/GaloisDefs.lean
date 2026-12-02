@@ -1,3 +1,24 @@
+import Mathlib.Algebra.Pointwise.Stabilizer
+import Mathlib.Data.ENat.BigOperators
+import Mathlib.Data.Finset.Interval
+import Mathlib.Data.Finsupp.Pointwise
+import Mathlib.Data.List.Intervals
+import Mathlib.FieldTheory.Galois.Profinite
+import Mathlib.FieldTheory.IsPerfectClosure
+import Mathlib.FieldTheory.KummerExtension
+import Mathlib.FieldTheory.NormalizedTrace
+import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+import Mathlib.NumberTheory.Cyclotomic.Gal
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+import Mathlib.NumberTheory.NumberField.DedekindZeta
+import Mathlib.NumberTheory.NumberField.House
+import Mathlib.NumberTheory.NumberField.ProductFormula
+import Mathlib.NumberTheory.Padics.AddChar
+import Mathlib.NumberTheory.SumFourSquares
+import Mathlib.NumberTheory.SumTwoSquares
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Instances.ZMod
 import Lib.General.LinearAlgebra.Base
 
 /-! Part of: Hilbert ramification theory for infinite Galois extensions; ideles and ideal classes

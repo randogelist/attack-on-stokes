@@ -1,4 +1,5 @@
 -- Adapted for the Lean 4.33.0 and Mathlib source port.
+import Mathlib.Data.Finsupp.Notation
 import Lib.PadicHodge.TateSen.DeRhamFiltration
 
 /-! Part of: Kisin lattice (Breuil–Kisin module) of a crystalline lattice (known result; see

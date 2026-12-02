@@ -116,7 +116,7 @@ lemma radius_lemma (ht : t • c.z = teichmuller p epsTilt * c.z.1) {Z Z' : Matr
     use C (p ^ a * (c.φ ^ l) (s j)), ⟨(n.succ, W'), p ^ v.succ * q, p ^ v.succ • A + (c.z.1 ^
       n.succ * s ·), by simp; grind⟩
     simp [show n - padicValNat p n ! + 2 = a + v + 1 by clear * -; grind [padicValNat_factorial_le,
-      factorial, padicValNat.mul], ← frobEnd_pow_ainfToBPlus, hX, H]; ring) ⟨(0, W i), 1, row 1
+      factorial, Nat.factorial_ne_zero, padicValNat.mul], ← frobEnd_pow_ainfToBPlus, hX, H]; ring) ⟨(0, W i), 1, row 1
     i, by simp (maxDischargeDepth := 5) [↓hW, W, mul_apply, sub_mem, _root_.sum_mem, mul_mem, *]⟩
   have ⟨⟨V, hV⟩, ε, hε⟩ : IsUnit (1 + @X c.S _ • of F) ∧ IsUnit (1 + X * C (p * (c.φ ^ l) r))
     := by simp [isUnit_iff_isUnit_det, det_one_add_smul X, isUnit_iff_constantCoeff]

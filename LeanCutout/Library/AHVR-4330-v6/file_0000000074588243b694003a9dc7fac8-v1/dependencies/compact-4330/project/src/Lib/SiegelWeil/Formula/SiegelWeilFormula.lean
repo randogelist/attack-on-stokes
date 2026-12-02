@@ -9,7 +9,7 @@ Sur la formule de Siegel dans la théorie des groupes classiques, Acta Math. 113
 method of proof after Andrianov (1979), Harris (1981), P. Garrett, The Siegel-Weil formula in the
 convergent range (notes, 2005). -/
 
-open Set Matrix MeasureTheory Filter Fintype Core Space Splitting Lagrangian Metric Subsingleton
+open Set Matrix MeasureTheory Filter Fintype Space Splitting Lagrangian Metric Subsingleton
   MatMul
 
 /-- Siegel–Weil formula: for S split of rank 2p and rk T > 2p, the norms of the zero terms ev_L

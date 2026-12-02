@@ -168,7 +168,7 @@ functions x ↦ F(xg) and F have the same distribution under `orbitMeasure` ν �
 lemma identDistrib_orbitMeasure_mul_right [Group X] [MeasurableMul₂ X] [IsScalarTower H X X]
     [μ.IsMulRightInvariant] g {F} (hi : ∀ (h : H) y, F (h • y) = (F y : Z)) (hF : Measurable F :=
     by fun_prop) : IdentDistrib (F <| · * g) F (orbitMeasure ν μ) (orbitMeasure ν μ) :=
-  identDistrib_orbitMeasure_comp (.id _) (measurePreserving_mul_right ..) (by aesop) hi
+  identDistrib_orbitMeasure_comp (.id _) (measurePreserving_mul_right ..) (fun h x => smul_mul_assoc h x g) hi
 
 @[to_additive ne_addQuot] instance : NeZero (Γ.qms μ) :=
     ⟨(by simpa [·, ne'] using measurePreserving_orbitMeasure (ν := @count Γ _) (μ := μ).2)⟩

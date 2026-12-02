@@ -110,7 +110,7 @@ the leading principal h×h minors raised to κ_τ(h). -/
 
 /-- If Σ_τ Σ_{h<N_τ} h·κ_τ(h) ≤ L, then the hook number attached to κ and N is at most L^{3L}. -/
 lemma hookNumber_le (h : ∑ τ, ∑ h ∈ range (N τ), h * κ τ h ≤ L) : hookNumber κ N ≤ (L ^ L) ^ 3 := by
-  have k := (le_of_dvd (by grind) <| @prod_factorial_dvd_factorial_sum · · ·)
+  have k := (le_of_dvd (Nat.factorial_pos _) <| @prod_factorial_dvd_factorial_sum · · ·)
   simp_rw [hookNumber, highestPoly, tableauPoly, minor, det_apply, prod_univ_sum, prod_smul,
     of_apply, X, ← monomial_sum_one, LinearMap.map_sum₂, map_sum, smul_monomial,
     fockPairing_monomial, coeff_monomial, prod, mul_ite_zero]

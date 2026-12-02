@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Ring.Semireal.Defs
 import New.TwistedHecke.ClassMeans
 
 /-! A term least in all frames obeys Frobenius inequalities. When a Levi group acts on polynomials

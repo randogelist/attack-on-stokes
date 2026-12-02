@@ -52,7 +52,7 @@ lemma IsLabel.root_pow_eq_one {c : (ResField w)[X]} {r} (h : IsLabel r c) {x : K
   by grind [card_ResField, aroots_pow_eq_frobenius_orbit i (j := 1) (K := K), aeval_def,
     eval₂_at_zero, map_eq_zero,
     IsLabel, pow_pred_eq_one_iff, root_pow_card_pow_eq_self_iff, minpoly.aeval, dvd_factorial,
-    i.natDegree_pos, natDegree_le_natDegree, minpoly.min, one_lt_pow₀ w.one_lt_q]
+    i.natDegree_pos, natDegree_le_natDegree, minpoly.min, one_lt_pow₀ w.one_lt_q, Nat.factorial_ne_zero]
 
 /-- For A above w, T injective and Q = q_w^{f!}: every s in the inertia group of A has a tame
 exponent a (`IsTameExponent`), which can be taken coprime to Q − 1 for the chosen tame

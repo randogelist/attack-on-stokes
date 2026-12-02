@@ -28,7 +28,7 @@ lemma smooth_of_immersion {d X R b u k} {φ : (Fin d → ℂ) → _} {V : Valuat
   have := Spec_iff.1 (hρ ▸ locallyOfFiniteType_comp ..)
   algebraize [ρ.hom, ϑ.comp α.1]
   have ⟨ι, x, _, hx, li⟩ := exists_linearIndependent' k (mk B k _ 1 ∘ D R B)
-  simp [range_comp _ (D ..), ← Submodule.baseChange_span, span_range_derivation] at hx
+  simp [Set.range_comp _ (D ..), ← Submodule.baseChange_span, span_range_derivation] at hx
   have ⟨i⟩ : #ι ≤ #(Fin d) := by grw [li.cardinalMk_le_finrank, ← Subspace.dual_finrank_eq,
     H (.of k _) (specMap {toFun b := .inl (ϑ (α b)) + .inr (applyₗ (mk B k _ 1 (D R B b))), ..} ≫
     hW.fromSpec) _ _ fun l ↦ ext_on_range hx ∘ _] <;> simp [← hρ, ← Spec.map_comp, B,

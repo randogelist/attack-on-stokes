@@ -249,7 +249,7 @@ lemma Attached.exists_det_eq_avatar {E n} [Field E] [Fintype n] [CMType E] {κ �
   (-1) ^ card n * Q.coeff 0)) ∧ ∀ g, (r g).1.det = AlgHeckeChar.avatar θ g := by
   let z := (scalarFin (E := E) n).comp divStar.1
   choose χ _ e using
-    exists_monoidHom_extend (.domRestrict (.fst _ ℂˣ) (Subgroup.mk ⟨⟨{p | rightRegular ℂ _ _ (z p.1)
+    exists_monoidHom_extend (.domRestrict (.fst (𝔸f E)ˣ ℂˣ) (Subgroup.mk ⟨⟨{p | rightRegular ℂ _ _ (z p.1)
     f = p.2 • f}, by simp_all [mul_comm]⟩, by simp⟩ (by simp_all))) (.domRestrict
     (.snd ..) _) ⊥ fun a e ↦ Units.ext ((smul_left_inj he.1).1 (a.2.symm.trans (by simp_all)))
   have h x c (h : rightRegular ℂ _ _ (z x) f = c • f) : (χ x).1 =

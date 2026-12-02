@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Ring.Semireal.Defs
 import Lib.Cohomology.Etale.ConnectedComponents
 
 /-! General lemmas of commutative and general algebra (textbook or folklore).

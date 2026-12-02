@@ -32,7 +32,7 @@ variable {p : ℕ} [ThePrime p] {R} [CommRing R] {D} [CommRing D] [IsDomain D]
   periodicSeq R →ₐ[OFlat] periodicSeq R := by
   refine' { toFun f := ⟨f.1 ∘ succ, f.2.mono (by grind [Periodic])⟩, .. } <;> aesop
 
-instance {n} : NeZero n ! := ⟨by grind⟩
+instance {n} : NeZero n ! := ⟨Nat.factorial_ne_zero n⟩
 
 lemma periodicSeq.mem_of_periodic {f} n (k : 0 < n) (h : Periodic f n) :
   f ∈ periodicSeq R := .mono (by aesop) fun _ l ↦ Nat.div_mul_cancel (dvd_factorial k l) ▸ h.nsmul _

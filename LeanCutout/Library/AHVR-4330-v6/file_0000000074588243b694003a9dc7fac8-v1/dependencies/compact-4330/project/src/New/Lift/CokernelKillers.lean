@@ -165,7 +165,7 @@ lemma mem_liftIdeal_of_mul_E_pow {b} (H : ↑(p ^ c * k.z ^ a * k.E ^ n) ∈ S.l
   induction' n with n ih generalizing a c
   exact mem_of_dvd _ (by simp_all) H
   refine @ih a.succ (c + cost 0 n.succ) ?_
-    (by clear H; grind [cost, padicValInt, Nat.factorial, padicValNat.mul])
+    (by clear H; grind [cost, padicValInt, Nat.factorial, Nat.factorial_ne_zero, padicValNat.mul])
   obtain ⟨g, ω, υ, _, _, -, ⟨b, R⟩, Q⟩ := exists_depth_step 0 n.cast_add_one_ne_zero
   have ⟨v, _⟩ := zTau_mul_E_dvd_smul_sub g k.z
   have ⟨t, _⟩ := sub_one_dvd_pow_sub_one (1 + tau * k.E * v) a

@@ -1,4 +1,28 @@
 -- Adapted for the Lean 4.33.0 and Mathlib source port.
+import Mathlib.Algebra.Ring.Divisibility.Lemmas
+import Mathlib.Algebra.Star.Subsemiring
+import Mathlib.Data.Int.Star
+import Mathlib.Data.Rat.Star
+import Mathlib.Dynamics.Newton
+import Mathlib.NumberTheory.Chebyshev
+import Mathlib.NumberTheory.LSeries.SumCoeff
+import Mathlib.NumberTheory.ModularForms.Petersson
+import Mathlib.NumberTheory.Multiplicity
+import Mathlib.NumberTheory.Niven
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne
+import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+import Mathlib.NumberTheory.NumberField.Ideal.Basic
+import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+import Mathlib.NumberTheory.RamificationInertia.Valuation
+import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+import Mathlib.RingTheory.Henselian
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.Topology.Algebra.Group.Units
+import Mathlib.Topology.Algebra.Valued.LocallyCompact
+import Mathlib.Topology.Separation.CompletelyRegular
 import Lib.General.LinearAlgebra.Base
 
 /-! Part of: Adeles of a number field: base change, discreteness and compact quotient, modulus

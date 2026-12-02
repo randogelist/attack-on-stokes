@@ -348,8 +348,7 @@ variable (k k' : Type*) {K L} {m : _} [Field k] [Field k'] [Algebra k k'] [Finit
   [Field K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K] (θ : MulChar K ℂ)
   [Field L] [Finite L] [Algebra k L]
 
-omit [Finite k] in
-lemma simClassOf_leftMulMatrix {m : ℕ} {A} [Ring A] [Algebra k A] [Finite A]
+lemma simClassOf_leftMulMatrix (k : Type*) [Field k] {m : ℕ} {A} [Ring A] [Algebra k A] [Finite A]
   (b : Basis (Fin m) k A) t : simClassOf (leftMulMatrix b t).toLin' = simClassOf (mulLeft k t) :=
   (simClassOf_eq_of_equiv b.equivFun (by simp [leftMulMatrix_mulVec_repr])).symm
 

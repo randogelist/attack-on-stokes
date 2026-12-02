@@ -1,3 +1,4 @@
+import Mathlib.Data.Finsupp.Notation
 import New.Data.Weights
 import New.Curve.LiveSum
 

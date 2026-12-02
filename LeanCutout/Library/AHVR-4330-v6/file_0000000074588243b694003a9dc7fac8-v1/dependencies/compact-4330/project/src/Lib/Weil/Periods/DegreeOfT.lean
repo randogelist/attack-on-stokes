@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Ring.Semireal.Defs
 import Lib.Weil.Periods.FiniteBesselGroup
 
 /-! Part of: Transfer of Bessel and Fourier–Jacobi periods under a theta lift (one unfolding step)

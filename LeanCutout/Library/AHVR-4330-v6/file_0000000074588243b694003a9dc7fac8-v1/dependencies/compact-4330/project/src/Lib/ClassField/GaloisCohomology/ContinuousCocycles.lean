@@ -1,3 +1,24 @@
+import Mathlib.Algebra.Polynomial.Eval.Irreducible
+import Mathlib.CategoryTheory.Limits.Final.Type
+import Mathlib.CategoryTheory.Limits.Shapes.Connected
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.Combinatorics.Additive.AP.Three.Behrend
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Data.Finset.Functor
+import Mathlib.Data.NNRat.Floor
+import Mathlib.Data.Set.Finite.Monad
+import Mathlib.GroupTheory.CosetCover
+import Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs
+import Mathlib.Order.Filter.AtTopBot.Interval
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+import Mathlib.RingTheory.DedekindDomain.SInteger
+import Mathlib.RingTheory.Invariant.Profinite
+import Mathlib.RingTheory.MvPowerSeries.Rename
+import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
+import Mathlib.Topology.Algebra.Star.Unitary
+import Mathlib.Topology.ContinuousMap.LocallyConstant
+import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 import Lib.General.LinearAlgebra.Base
 
 /-! Part of: Galois cohomology in degrees ≤ 2: Shapiro, Hilbert 90, Kummer, symbols, Herbrand

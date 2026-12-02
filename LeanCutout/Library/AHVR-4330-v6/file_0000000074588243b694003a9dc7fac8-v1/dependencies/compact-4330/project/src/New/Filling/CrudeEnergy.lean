@@ -50,7 +50,7 @@ lemma Filling.hasCommonFlagVector_of_le {γ} (hr : S.CharsAgree γ) a c c' (h : 
   grind [star_mul_last_eq_of_frameImage_eq]
   have := exists_mulVec_eq_of_annihilator (frameImage 1) (frameImage γ) (Iio a.succ) (Iio a.succ)
     (cons 0 (init x)) (cons 0 (init y)) fun l h k ↦
-    (algebraMap E (𝔸f E)).injective (eq_of_ψf (denseRange_algebraMap_finAdele.eq fun t ↦ ?_))
+    (algebraMap E (𝔸f E)).injective (eq_of_ψf (denseRange_algebraMap_finAdele.eq (a := continuous_ψf.comp (continuous_id.mul_const _)) (b := continuous_ψf.comp (continuous_id.mul_const _)) fun t ↦ ?_))
   grind [i (this.imp (by simp [forall_fin_succ, init]; grind))]
   have ⟨v, Z⟩ := exists_star_vecMul_eq S.ratGram (l ᵥ* γ)
   let r := S.g * S.ϖ * -t

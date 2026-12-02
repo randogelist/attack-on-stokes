@@ -126,7 +126,7 @@ lemma span_isShort_eq_top [Nonempty n] (free : ∀ g, classAut stdRatPoints K g 
   grw [Finset.prod_le_one (by bound) fun τ ↦ ?_, norm_schur_mulVec_le .refl fun τ ↦ by
     simpa [mul_apply] using (norm_adeleExtension_le_one (weightEmbedding ιₚ τ) <| b c.out · ·)]
   simpa [pi_norm_le_iff_of_nonneg, weylEval, ← map_nablaBasis (Int.castRingHom ℂ_[p]),
-    -map_nablaBasis] using! fun _ ↦ eval₂_mem (s := NormedField.valuation.integer) (by simp) (m _).2
+    -map_nablaBasis] using! fun _ ↦ eval₂_mem (f := Int.castRingHom ℂ_[p]) (s := NormedField.valuation.integer) (by simp) (m _).2
   simpa [mul_comm, ↓RingHom.map_det, Function.comp_def, -coe_units_zpow] using!
     norm_adeleExtension_le_one (weightEmbedding ιₚ τ) (b _).det_mem
   set R := (shortBasisConst E n N : ℝ)

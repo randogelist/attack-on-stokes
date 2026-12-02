@@ -75,4 +75,4 @@ lemma log_filling_besselDegree_mem_Icc : log D.filling.besselDegree + D.f * ∑ 
     ← mem_range, ← prod_div_distrib]
   apply prod_congr_of_eq_on_inter
   field_simp; norm_cast; simp [← prod_range_add_one_eq_factorial]
-  all_goals grind [rowParameter, prod_range_reflect, Finset.prod_congr, exp_log, cast_pos]
+  all_goals grind [rowParameter, prod_range_reflect, Finset.prod_congr, exp_log, cast_pos, Nat.factorial_ne_zero]
