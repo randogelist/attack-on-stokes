@@ -1535,6 +1535,59 @@ theorem integrable_euclideanFourierDivergence_fiber {V E : Type*}
   rw [norm_smul, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (norm_inner_le_norm _ _) (norm_nonneg _)
 
+
+theorem euclideanFourierDivergence_add_left {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant] (frequency : V → E)
+    {f f' g : V → E} (hf : MemLp f 2 μ) (hf' : MemLp f' 2 μ) (hg : MemLp g 2 μ) :
+    euclideanFourierDivergence μ frequency (f + f') g =
+      euclideanFourierDivergence μ frequency f g + euclideanFourierDivergence μ frequency f' g := by
+  funext x
+  simp only [euclideanFourierDivergence, Pi.add_apply, inner_add_right, add_smul]
+  exact integral_add (integrable_euclideanFourierDivergence_fiber μ frequency hf hg x)
+    (integrable_euclideanFourierDivergence_fiber μ frequency hf' hg x)
+
+theorem euclideanFourierDivergence_add_right {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant] (frequency : V → E)
+    {f g g' : V → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (hg' : MemLp g' 2 μ) :
+    euclideanFourierDivergence μ frequency f (g + g') =
+      euclideanFourierDivergence μ frequency f g + euclideanFourierDivergence μ frequency f g' := by
+  funext x
+  simp only [euclideanFourierDivergence, Pi.add_apply, smul_add]
+  exact integral_add (integrable_euclideanFourierDivergence_fiber μ frequency hf hg x)
+    (integrable_euclideanFourierDivergence_fiber μ frequency hf hg' x)
+
+theorem euclideanFourierDivergence_smul_left {V E : Type*}
+    [MeasurableSpace V] [Sub V] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    (μ : Measure V) (frequency f g : V → E) (r : ℝ) :
+    euclideanFourierDivergence μ frequency (r • f) g =
+      r • euclideanFourierDivergence μ frequency f g := by
+  funext x
+  simp only [euclideanFourierDivergence, Pi.smul_apply]
+  rw [← integral_smul]
+  apply integral_congr_ae
+  filter_upwards with y
+  rw [RCLike.real_smul_eq_coe_smul (K := ℂ) r, RCLike.real_smul_eq_coe_smul (K := ℂ) r,
+    inner_smul_right, mul_smul]
+
+theorem euclideanFourierDivergence_smul_right {V E : Type*}
+    [MeasurableSpace V] [Sub V] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    (μ : Measure V) (frequency f g : V → E) (r : ℝ) :
+    euclideanFourierDivergence μ frequency f (r • g) =
+      r • euclideanFourierDivergence μ frequency f g := by
+  funext x
+  simp only [euclideanFourierDivergence, Pi.smul_apply]
+  rw [← integral_smul]
+  apply integral_congr_ae
+  filter_upwards with y
+  rw [RCLike.real_smul_eq_coe_smul (K := ℂ) r, RCLike.real_smul_eq_coe_smul (K := ℂ) r,
+    ← mul_smul, ← mul_smul, mul_comm]
+
 /-- The positive-time projected convolution acts on weighted Fourier L²
 classes, represented as L² after multiplication by the weight. -/
 theorem existsUnique_heat_bilinear_L2 {V E : Type*}
@@ -1635,3 +1688,7 @@ end Measureman
 #print axioms Measureman.euclideanFourierDivergence_congr
 #print axioms Measureman.existsUnique_heat_bilinear_L2
 #print axioms Measureman.integrable_euclideanFourierDivergence_fiber
+#print axioms Measureman.euclideanFourierDivergence_add_left
+#print axioms Measureman.euclideanFourierDivergence_smul_right
+#print axioms Measureman.euclideanFourierDivergence_add_right
+#print axioms Measureman.euclideanFourierDivergence_smul_left
