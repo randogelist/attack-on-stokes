@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import MethbokeAddon.QuasiFeffermanA.LeraySolenoidal
 import MethbokeAddon.QuasiFeffermanA.H1Spectral
@@ -3216,3 +3217,83 @@ theorem wholeSpaceThree_heatH1_norm_le_initial
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heatH1_norm_le_initial
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.H1Spectral
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+set_option maxHeartbeats 800000 in
+/-- The physical H¹ heat path attains its initial datum strongly from the right. -/
+theorem wholeSpaceThree_heatH1_tendsto_initial (u : PhysicalH1) :
+    Filter.Tendsto
+      (fun t : ℝ => if ht : 0 < t then wholeSpaceThreeHeatH1CLM t ht (physicalH1Velocity u) else u)
+      (𝓝[>] 0) (𝓝 u) := by
+  let U (t : ℝ) := if ht : 0 < t then wholeSpaceThreeHeatH1CLM t ht (physicalH1Velocity u) else u
+  let f : ComplexL2 := 𝓕 (complexifyL2 (physicalH1Velocity u))
+  let A (ξ : Space) := ‖f ξ‖ ^ 2 + (4 * Real.pi ^ 2) * (‖ξ‖ ^ 2 * ‖f ξ‖ ^ 2)
+  let m (t : ℝ) (ξ : Space) := Real.exp (-(t * ‖ξ‖ ^ 2)) - 1
+  have hA : Integrable A volume := (integrable_fourier_energy (physicalH1Velocity u)).add
+    ((physicalH1_fourier_enstrophy_integrable u).const_mul (4 * Real.pi ^ 2))
+  have hAn (ξ : Space) : 0 ≤ A ξ := by dsimp [A]; positivity
+  have hp : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
+  have hconv : Filter.Tendsto (fun t : ℝ => ∫ ξ, m t ξ ^ 2 * A ξ) (𝓝[>] 0) (𝓝 0) := by
+    have hm (t : ℝ) : Continuous (m t) := by
+      exact (Real.continuous_exp.comp (continuous_const.mul (continuous_norm.pow 2)).neg).sub
+        continuous_const
+    have hc := tendsto_integral_filter_of_dominated_convergence (μ := (volume : Measure Space))
+      (f := fun _ => (0 : ℝ)) A
+      (Filter.Eventually.of_forall fun t => ((hm t).pow 2).aestronglyMeasurable.mul hA.aestronglyMeasurable)
+      (hp.mono fun t ht => Filter.Eventually.of_forall fun ξ => by
+        have hle : Real.exp (-(t * ‖ξ‖ ^ 2)) ≤ 1 :=
+          Real.exp_le_one_iff.mpr (neg_nonpos.mpr (mul_nonneg ht.le (sq_nonneg _)))
+        have hlow : -(1 : ℝ) ≤ m t ξ := by dsimp [m]; linarith [Real.exp_pos (-(t * ‖ξ‖ ^ 2))]
+        have hhigh : m t ξ ≤ 1 := by dsimp [m]; linarith
+        have hs : m t ξ ^ 2 ≤ 1 := by nlinarith [mul_nonneg (sub_nonneg.mpr hhigh) (by linarith : 0 ≤ 1 + m t ξ)]
+        change ‖m t ξ ^ 2 * A ξ‖ ≤ A ξ
+        rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (sq_nonneg _) (hAn ξ))]
+        exact mul_le_of_le_one_left (hAn ξ) hs)
+      hA (Filter.Eventually.of_forall fun ξ => by
+        have hc : Continuous (fun t => m t ξ ^ 2 * A ξ) := by dsimp [m]; fun_prop
+        simpa [m] using hc.continuousAt.tendsto.mono_left
+          (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0))
+    simpa using hc
+  have hn : (fun t : ℝ => ‖U t - u‖ ^ 2) =ᶠ[𝓝[>] 0] fun t => ∫ ξ, m t ξ ^ 2 * A ξ := by
+    filter_upwards [hp] with t ht
+    let V := Lp.fourierTransformₗᵢ Space ComplexVector
+    have he : (𝓕 (complexifyL2 (physicalH1Velocity (U t - u))) : ComplexL2) =
+        wholeSpaceThreeHeatFrequency t ht.le f - f := by
+      change V (complexifyL2LI (physicalH1Velocity (U t - u))) = _
+      rw [map_sub, map_sub, map_sub]
+      change (𝓕 (complexifyL2 (physicalH1Velocity (U t))) : ComplexL2) - f = _
+      rw [show U t = wholeSpaceThreeHeatH1CLM t ht (physicalH1Velocity u) from dif_pos ht,
+        wholeSpaceThree_heatH1CLM_velocity, wholeSpaceThree_fourier_realHeatCLM]
+    have hrep : ∀ᵐ ξ ∂volume,
+        ‖(𝓕 (complexifyL2 (physicalH1Velocity (U t - u))) : ComplexL2) ξ‖ ^ 2 =
+          m t ξ ^ 2 * ‖f ξ‖ ^ 2 := by
+      rw [he]
+      filter_upwards [Lp.coeFn_sub (wholeSpaceThreeHeatFrequency t ht.le f) f,
+        wholeSpaceThree_heat_frequency_ae t ht.le f] with ξ h₁ h₂
+      rw [h₁, Pi.sub_apply, h₂]
+      have hm : m t ξ • f ξ = Real.exp (-(t * ‖ξ‖ ^ 2)) • f ξ - f ξ := by
+        simp [m, sub_smul]
+      rw [← hm, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    rw [physicalH1_norm_sq_eq_fourier,
+      ← integral_const_mul, ← integral_add
+        (integrable_fourier_energy (physicalH1Velocity (U t - u)))
+        ((physicalH1_fourier_enstrophy_integrable (U t - u)).const_mul (4 * Real.pi ^ 2))]
+    apply integral_congr_ae
+    filter_upwards [hrep] with ξ hx
+    dsimp only [A]
+    rw [hx]
+    ring
+  have hs := hconv.congr' hn.symm
+  have hs' := Real.continuous_sqrt.continuousAt.tendsto.comp hs
+  apply tendsto_iff_dist_tendsto_zero.mpr
+  simpa only [Function.comp_def, Real.sqrt_zero, Real.sqrt_sq (norm_nonneg _), dist_eq_norm] using hs'
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heatH1_tendsto_initial
