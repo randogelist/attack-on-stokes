@@ -393,6 +393,11 @@ the norm of the output frequency and the integral of the product of
 input amplitudes. Both domains still need to identify the native
 forcing with this integral and establish its integrability.
 
+The torus counting-measure and Euclidean Lebesgue-measure checks
+verify convolution integrability from L² Fourier amplitudes, including
+reflection and translation at every output frequency. Identifying those
+amplitudes and the projected forcing for the native solutions remains.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

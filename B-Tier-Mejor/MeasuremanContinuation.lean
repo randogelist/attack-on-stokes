@@ -2,6 +2,8 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.Prod
+import Mathlib.MeasureTheory.Measure.Count
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Linarith
@@ -306,6 +308,29 @@ theorem inverseNorm_forcing_bound {F : Type*} [MeasurableSpace F] [AddGroup F]
       dsimp [conv]
       rw [convolution_mass μ ha ha, pow_two]
 
+/-- Square-integrable Fourier amplitudes give an integrable product
+at each output frequency. Reflection and translation preserve the
+frequency measure. -/
+theorem integrable_convolutionAmplitude {F E : Type*} [MeasurableSpace F]
+    [AddGroup F] [MeasurableAdd₂ F] [MeasurableNeg F] [NormedAddCommGroup E]
+    (μ : Measure F) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    {f g : F → E} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (ξ : F) :
+    Integrable (fun y => ‖f y‖ * ‖g (ξ - y)‖) μ := by
+  have hshift := hg.comp_measurePreserving (μ.measurePreserving_sub_left ξ)
+  exact hf.norm.integrable_mul hshift.norm
+
+theorem integrable_torus_convolutionAmplitude {d : ℕ} {E : Type*}
+    [NormedAddCommGroup E] {f g : (Fin d → ℤ) → E}
+    (hf : MemLp f 2 Measure.count) (hg : MemLp g 2 Measure.count) (ξ : Fin d → ℤ) :
+    Integrable (fun y => ‖f y‖ * ‖g (ξ - y)‖) Measure.count :=
+  integrable_convolutionAmplitude Measure.count hf hg ξ
+
+theorem integrable_euclidean_convolutionAmplitude {d : ℕ} {E : Type*}
+    [NormedAddCommGroup E] {f g : (Fin d → ℝ) → E}
+    (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) (ξ : Fin d → ℝ) :
+    Integrable (fun y => ‖f y‖ * ‖g (ξ - y)‖) volume :=
+  integrable_convolutionAmplitude volume hf hg ξ
+
 /-- The orthogonal projection of a Fourier divergence convolution costs
 at most one output-frequency norm. Taking the subspace perpendicular
 to the output frequency gives the Leray multiplier. -/
@@ -342,3 +367,6 @@ end Measureman
 #print axioms Measureman.convolution_mass
 #print axioms Measureman.inverseNorm_forcing_bound
 #print axioms Measureman.norm_projectedDivergence
+#print axioms Measureman.integrable_convolutionAmplitude
+#print axioms Measureman.integrable_torus_convolutionAmplitude
+#print axioms Measureman.integrable_euclidean_convolutionAmplitude
