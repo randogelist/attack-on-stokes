@@ -36,14 +36,16 @@ private theorem centered_of_full_support {X : Type*} [TopologicalSpace X] [Measu
 /-- A single centered Gaussian, chosen before viscosity and data size, permits
 finite positive variance changes giving the open regular large-data event any
 prescribed probability below one. The reference and all changes have full support. -/
-theorem exists_euclidean_packet_reference {d : ℕ} (hd : 1 < d) :
+theorem exists_euclidean_packet_reference_for {d : ℕ} (hd : 1 < d)
+    (event : ℝ → ℝ → Set (solenoidalSchwartz d))
+    (capture : ∀ ν > 0, ∀ R, euclideanSmallMassLargeData d ν R ⊆ interior (event ν R)) :
     letI := borel (solenoidalSchwartz d)
     ∃ S : (ℕ → ℝ) → solenoidalSchwartz d, Measurable S ∧ CenteredFullSupportGaussian (standardCoordinateLaw.map S) ∧
       ∀ ν > 0, ∀ R > 1, ∀ q : ℝ≥0∞, q < 1 → ∃ (s : Finset ℕ) (r : ℕ → ℝ),
         (∀ j, 0 < r j) ∧ (∀ j ∉ s, r j = 1) ∧
         let μ := standardCoordinateLaw.map (fun ω => S (fun j => r j * ω j))
         CenteredFullSupportGaussian μ ∧ μ ≪ standardCoordinateLaw.map S ∧ standardCoordinateLaw.map S ≪ μ ∧
-        q < μ (interior (euclideanRegularLargeData d ν R)) := by
+        q < μ (interior (event ν R)) := by
   let _ := borel (solenoidalSchwartz d)
   let _ : BorelSpace (solenoidalSchwartz d) := ⟨rfl⟩
   let _ : SecondCountableTopology (solenoidalSchwartz d) := by
@@ -73,16 +75,16 @@ theorem exists_euclidean_packet_reference {d : ℕ} (hd : 1 < d) :
   let i := 2*k
   let τ := A*N/b i
   have hτ : 0 < τ := div_pos (mul_pos hA (by linarith)) (hb i)
-  have hq' : q < gaussianReal 0 1 ((fun t : ℝ => (τ * (b i * t)) • v i) ⁻¹' interior (euclideanRegularLargeData d ν R)) := by
+  have hq' : q < gaussianReal 0 1 ((fun t : ℝ => (τ * (b i * t)) • v i) ⁻¹' interior (event ν R)) := by
     apply lt_of_lt_of_le hn (measure_mono ?_)
     intro t ht
     change 1 ≤ N * |t| ∧ |t| ≤ N at ht
     have hscale : τ * (b i * t) = A*N*t := by
       dsimp [τ]
       field_simp [(hb i).ne']
-    change (τ * (b i * t)) • v i ∈ interior (euclideanRegularLargeData d ν R)
+    change (τ * (b i * t)) • v i ∈ interior (event ν R)
     rw [hscale, show v i = packet k from heven k]
-    apply smallMassLargeData_subset_interior_regularLargeData hd hν R
+    apply capture ν hν R
     apply hk
     · rw [abs_mul, abs_of_pos (mul_pos hA (by linarith : 0 < N)), mul_assoc]
       exact (le_mul_of_one_le_right hA.le ht.1)
@@ -94,9 +96,23 @@ theorem exists_euclidean_packet_reference {d : ℕ} (hd : 1 < d) :
     ⟨fun U hU hne hz => href.open_pos U hU hne (hca hz)⟩
   exact ⟨s,r,hr,hone,centered_of_full_support _ hg' hopen hp',hac,hca,hm⟩
 
+
+theorem exists_euclidean_packet_reference {d : ℕ} (hd : 1 < d) :
+    letI := borel (solenoidalSchwartz d)
+    ∃ S : (ℕ → ℝ) → solenoidalSchwartz d, Measurable S ∧ CenteredFullSupportGaussian (standardCoordinateLaw.map S) ∧
+      ∀ ν > 0, ∀ R > 1, ∀ q : ℝ≥0∞, q < 1 → ∃ (s : Finset ℕ) (r : ℕ → ℝ),
+        (∀ j, 0 < r j) ∧ (∀ j ∉ s, r j = 1) ∧
+        let μ := standardCoordinateLaw.map (fun ω => S (fun j => r j * ω j))
+        CenteredFullSupportGaussian μ ∧ μ ≪ standardCoordinateLaw.map S ∧ standardCoordinateLaw.map S ≪ μ ∧
+        q < μ (interior (euclideanRegularLargeData d ν R)) :=
+  exists_euclidean_packet_reference_for hd (euclideanRegularLargeData d)
+    (fun _ hν R => smallMassLargeData_subset_interior_regularLargeData hd hν R)
+
 /-- The probability of the open interior tends to one as the real threshold
 tends to infinity. The same lower bound applies to the whole joint event. -/
-theorem exists_euclidean_gaussian_family {d : ℕ} (hd : 1 < d) :
+theorem exists_euclidean_gaussian_family_for {d : ℕ} (hd : 1 < d)
+    (event : ℝ → ℝ → Set (solenoidalSchwartz d))
+    (capture : ∀ ν > 0, ∀ R, euclideanSmallMassLargeData d ν R ⊆ interior (event ν R)) :
     letI := borel (solenoidalSchwartz d)
     ∃ S : (ℕ → ℝ) → solenoidalSchwartz d, Measurable S ∧ CenteredFullSupportGaussian (standardCoordinateLaw.map S) ∧
       ∀ ν > 0, ∃ (s : ℝ → Finset ℕ) (r : ℝ → ℕ → ℝ),
@@ -104,11 +120,11 @@ theorem exists_euclidean_gaussian_family {d : ℕ} (hd : 1 < d) :
         let μ (R : ℝ) := standardCoordinateLaw.map (fun ω => S (fun j => r R j * ω j))
         (∀ R, CenteredFullSupportGaussian (μ R) ∧ μ R ≪ standardCoordinateLaw.map S ∧
           standardCoordinateLaw.map S ≪ μ R) ∧
-        Tendsto (fun R => μ R (interior (euclideanRegularLargeData d ν R))) atTop (𝓝 1) ∧
-        Tendsto (fun R => μ R (euclideanRegularLargeData d ν R)) atTop (𝓝 1) := by
+        Tendsto (fun R => μ R (interior (event ν R))) atTop (𝓝 1) ∧
+        Tendsto (fun R => μ R (event ν R)) atTop (𝓝 1) := by
   let _ := borel (solenoidalSchwartz d)
   let _ : BorelSpace (solenoidalSchwartz d) := ⟨rfl⟩
-  obtain ⟨S,hS,hγ,H⟩ := exists_euclidean_packet_reference hd
+  obtain ⟨S,hS,hγ,H⟩ := exists_euclidean_packet_reference_for hd event capture
   refine ⟨S,hS,hγ,fun ν hν => ?_⟩
   let q (R : ℝ) := ENNReal.ofReal (1-1/(max R 2))
   have hq (R : ℝ) : q R < 1 := by
@@ -125,14 +141,28 @@ theorem exists_euclidean_gaussian_family {d : ℕ} (hd : 1 < d) :
     H ν hν (max R 2) ((by norm_num : (1:ℝ) < 2).trans_le (le_max_right _ _)) (q R) (hq R)
   let μ (R : ℝ) := standardCoordinateLaw.map (fun ω => S (fun j => r R j * ω j))
   have hp (R : ℝ) : IsProbabilityMeasure (μ R) := (hreg R).gaussian.toIsProbabilityMeasure
-  have hlo : ∀ᶠ R in atTop, q R ≤ μ R (interior (euclideanRegularLargeData d ν R)) := by
+  have hlo : ∀ᶠ R in atTop, q R ≤ μ R (interior (event ν R)) := by
     filter_upwards [eventually_ge_atTop (2:ℝ)] with R hR
     simpa [μ, max_eq_left hR] using (hm R).le
-  have lim : Tendsto (fun R => μ R (interior (euclideanRegularLargeData d ν R))) atTop (𝓝 1) :=
+  have lim : Tendsto (fun R => μ R (interior (event ν R))) atTop (𝓝 1) :=
     tendsto_of_tendsto_of_tendsto_of_le_of_le' htq tendsto_const_nhds hlo (.of_forall fun _ => prob_le_one)
   exact ⟨s,r,hpos,hone,fun R => ⟨hreg R,hac R,hca R⟩,lim,
     tendsto_of_tendsto_of_tendsto_of_le_of_le lim tendsto_const_nhds
       (fun _ => measure_mono interior_subset) (fun _ => prob_le_one)⟩
+
+
+theorem exists_euclidean_gaussian_family {d : ℕ} (hd : 1 < d) :
+    letI := borel (solenoidalSchwartz d)
+    ∃ S : (ℕ → ℝ) → solenoidalSchwartz d, Measurable S ∧ CenteredFullSupportGaussian (standardCoordinateLaw.map S) ∧
+      ∀ ν > 0, ∃ (s : ℝ → Finset ℕ) (r : ℝ → ℕ → ℝ),
+        (∀ R j, 0 < r R j) ∧ (∀ R j, j ∉ s R → r R j = 1) ∧
+        let μ (R : ℝ) := standardCoordinateLaw.map (fun ω => S (fun j => r R j * ω j))
+        (∀ R, CenteredFullSupportGaussian (μ R) ∧ μ R ≪ standardCoordinateLaw.map S ∧
+          standardCoordinateLaw.map S ≪ μ R) ∧
+        Tendsto (fun R => μ R (interior (euclideanRegularLargeData d ν R))) atTop (𝓝 1) ∧
+        Tendsto (fun R => μ R (euclideanRegularLargeData d ν R)) atTop (𝓝 1) :=
+  exists_euclidean_gaussian_family_for hd (euclideanRegularLargeData d)
+    (fun _ hν R => smallMassLargeData_subset_interior_regularLargeData hd hν R)
 
 end Measureman
 

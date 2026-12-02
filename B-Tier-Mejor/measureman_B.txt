@@ -834,12 +834,36 @@ to time zero using the right derivative. The smooth-event concentration
 theorem euclidean_smooth_event_gaussian_family and the right-derivative
 theorem use propext, Classical.choice and Quot.sound.
 
-MEASUREMAN-EUCLID remains open. ModifiedNSE.Euclidean.Evolution requires
-finite L² slices, local bounds for every spectral moment, and a uniform
-energy bound. The concentration and measurability theorems above use the
-smooth PDE predicate. A proof for the native evolution must identify
-witnesses satisfying its bounds and prove measurability for that precise
-event.
+For d ≥ 2 and ν > 0, native_regular_of_small_inverse_mass constructs
+ModifiedNSE.Euclidean.Regular for every solenoidal Schwartz datum in
+the inverse-mass range. The same velocity and pressure satisfy the
+right-time equation at zero, finite L² slices, every Sobolev bound on
+compact time windows, and one physical energy bound for all t ≥ 0.
+
+The construction retains a uniformly bounded weighted L² Fourier path
+and continuous lifts at all polynomial weights. MeasuremanEuclideanEnergy
+identifies the pointwise inverse Fourier integral with its unitary L²
+representative. MeasuremanEuclideanEvolution identifies every component
+of the native angular Fourier transform with the constructed spectrum.
+The native moment of order m is exactly the cycles-per-unit moment times
+(2π)^m, including the volume normalization.
+
+The fixed Gaussian reference and finite positive variance changes now
+give probability tending to one for the open interior of the native
+regularity event with both strict size bounds. By monotonicity its full
+outer measure tends to one as well. These assertions are formalized in
+native_euclidean_gaussian_family.
+
+Native Lean 4.33.0 verified all 17 local Measureman modules in a fresh
+output directory, rebuilding ModifiedNSE.Fourier, WindowComparison,
+Physical and Euclidean from the repository sources. The build contained
+no sorryAx. The native regularity and Gaussian family theorems use
+propext, Classical.choice and Quot.sound.
+
+MEASUREMAN-EUCLID remains open pending measurability of the entire
+native regularity event. The completed-measure proof for smooth PDE
+witnesses does not yet include all of the native energy and spectral
+window conditions.
 
 MEASUREMAN-TORUS remains open. The local small-inverse-norm result is
 three-dimensional. The dimension-general bridge and verification of the
