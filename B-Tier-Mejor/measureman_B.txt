@@ -538,6 +538,11 @@ The weighted density and inverse-limit results now construct one
 physical Schwartz sequence with both L² convergence and a vanishing
 uniform error against the L² representative, almost everywhere.
 
+The assembled Euclidean theorem proves that the physical product of
+two Bessel-regular inverse transforms lies in L² and identifies its
+Fourier transform with their frequency convolution almost everywhere.
+Schwartz density and product convergence are discharged internally.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

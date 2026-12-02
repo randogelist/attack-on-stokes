@@ -690,6 +690,66 @@ theorem exists_physical_schwartz_approximation
   change ‖(𝓕⁻ (fs n)) x - physical x‖ ≤ ε n
   exact hx.symm ▸ hbound n x
 
+/-- Above the Sobolev embedding threshold, the physical product of
+the two inverse transforms lies in L² and has the Fourier convolution
+of their amplitudes. Both product convergence and density are internal
+to the proof. -/
+theorem euclidean_fourier_product_of_bessel
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {r : ℝ} (hr : (Module.finrank ℝ V : ℝ) < 4 * r)
+    {f g : V → ℂ} (hf : MemLp f 2 volume) (hg : MemLp g 2 volume)
+    (hfW : MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * f x) 2 volume)
+    (hgW : MemLp (fun x => (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) * g x) 2 volume) :
+    let u : Lp ℂ 2 (volume : Measure V) := 𝓕⁻ (hf.toLp f)
+    let v : Lp ℂ 2 (volume : Measure V) := 𝓕⁻ (hg.toLp g)
+    ∃ hp : MemLp (fun x => u x * v x) 2 volume,
+      ∀ᵐ x ∂(volume : Measure V),
+        (𝓕 (hp.toLp _) : Lp ℂ 2 (volume : Measure V)) x =
+          ∫ y, f y * g (x - y) := by
+  let u : Lp ℂ 2 (volume : Measure V) := 𝓕⁻ (hf.toLp f)
+  let v : Lp ℂ 2 (volume : Measure V) := 𝓕⁻ (hg.toLp g)
+  obtain ⟨fs, hfs, _⟩ := exists_physical_schwartz_approximation hr hf hfW
+  obtain ⟨gs, hgs, ε, hε0, hε, hclose⟩ := exists_physical_schwartz_approximation hr hg hgW
+  obtain ⟨M, hM⟩ := hε.bddAbove_range
+  have hM0 : 0 ≤ M := (hε0 0).trans (hM ⟨0, rfl⟩)
+  let C := ‖(gs 0).toBoundedContinuousFunction‖ + ε 0 + M
+  have hC : 0 ≤ C := add_nonneg (add_nonneg (norm_nonneg _) (hε0 0)) hM0
+  have hbound (n : ℕ) : ∀ᵐ x ∂(volume : Measure V), ‖gs n x‖ ≤ C := by
+    filter_upwards [hclose n, hclose 0] with x hn h0
+    have hg0 : ‖gs 0 x‖ ≤ ‖(gs 0).toBoundedContinuousFunction‖ :=
+      (gs 0).toBoundedContinuousFunction.norm_coe_le_norm x
+    have hv : ‖v x‖ ≤ ‖(gs 0).toBoundedContinuousFunction‖ + ε 0 := by
+      have hh : ‖v x - gs 0 x‖ ≤ ε 0 := by rwa [norm_sub_rev]
+      calc
+        ‖v x‖ = ‖(v x - gs 0 x) + gs 0 x‖ := by rw [sub_add_cancel]
+        _ ≤ _ := (norm_add_le _ _).trans (by linarith)
+    calc
+      ‖gs n x‖ = ‖(gs n x - v x) + v x‖ := by rw [sub_add_cancel]
+      _ ≤ C := (norm_add_le _ _).trans
+        (by dsimp [C]; linarith [hM (show ε n ∈ Set.range ε from ⟨n, rfl⟩)])
+  have hfsu : Tendsto (fun n => (fs n).toLp 2 volume) atTop
+      (𝓝 ((Lp.memLp u).toLp u)) := by rwa [Lp.toLp_coeFn]
+  obtain ⟨hp, _, hprod⟩ := tendsto_L2_products (Lp.memLp u)
+    (fun n => (fs n).memLp 2 volume) (Lp.aestronglyMeasurable v)
+    (fun n => (gs n).continuous.measurable.aestronglyMeasurable)
+    hC hbound hfsu hε0 hε hclose
+  have ht : Tendsto (fun n =>
+      (SchwartzMap.pairing (ContinuousLinearMap.mul ℂ ℂ) (fs n) (gs n)).toLp 2 volume)
+      atTop (𝓝 (hp.toLp _)) := hprod
+  have hformula := ae_euclidean_fourier_pairing_of_physical_limits fs gs hfs hgs ht
+  have hu : (𝓕 u : Lp ℂ 2 (volume : Measure V)) = hf.toLp f := fourier_fourierInv_eq _
+  have hv : (𝓕 v : Lp ℂ 2 (volume : Measure V)) = hg.toLp g := fourier_fourierInv_eq _
+  rw [hu, hv] at hformula
+  refine ⟨hp, ?_⟩
+  filter_upwards [hformula] with x hx
+  rw [hx]
+  apply integral_congr_ae
+  have hshift := ((volume : Measure V).measurePreserving_sub_left x).quasiMeasurePreserving
+  have hG : ∀ᵐ y ∂(volume : Measure V), (hg.toLp g) y = g y := hg.coeFn_toLp
+  filter_upwards [hf.coeFn_toLp, hshift.ae hG] with y hy hy'
+  rw [hy, hy']
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -716,3 +776,4 @@ end Measureman
 #print axioms Measureman.besselWeight_approximation_controls
 #print axioms Measureman.inverseFourier_weighted_schwartz_limits
 #print axioms Measureman.exists_physical_schwartz_approximation
+#print axioms Measureman.euclidean_fourier_product_of_bessel
