@@ -31,23 +31,12 @@ theorem finite_zero_count_le_wide_response {q : ℕ} [NeZero q]
   have hsum : HasSum (fun i => k (γ i)) (2 * T * (characterResponse χ (chart T 0)).re) := by
     simpa only [k, zero_sub, neg_sq] using
       ((poissonIdentity_of_characterWitness w 0 T hT).mul_left (2 * T))
-  have hfiber (t : ℝ) : (∑' i : γ ⁻¹' {t}, k (γ i)) = (multiplicity χ t : ℝ) * k t := by
-    rw [multiplicity_eq_spectral_fiber w t, ← tsum_mul_right]
-    refine (tsum_subtype (γ ⁻¹' {t}) (fun i => k (γ i))).trans ?_
-    apply tsum_congr
-    intro i
-    by_cases hi : γ i = t
-    · simp [Set.indicator, hi] <;> exact congrArg k hi
-    · simp [Set.indicator, hi]
   have hm : HasSum (fun t => (multiplicity χ t : ℝ) * k t)
       (2 * T * (characterResponse χ (chart T 0)).re) :=
-    (hsum.tsum_fiberwise γ).congr_fun (fun t => (hfiber t).symm)
+    (hsum.tsum_fiberwise γ).congr_fun (fun t => (tsum_spectral_fiber w k t).symm)
   calc
     _ ≤ ∑ t ∈ Z, (multiplicity χ t : ℝ) * k t := by
-      apply Finset.sum_le_sum
-      intro t ht
-      simpa only [mul_one] using mul_le_mul_of_nonneg_left (hon t (hZ t ht))
-        (Nat.cast_nonneg (multiplicity χ t) : (0 : ℝ) ≤ multiplicity χ t)
+      exact Finset.sum_le_sum fun t ht => le_mul_of_one_le_right (Nat.cast_nonneg _) (hon t (hZ t ht))
     _ ≤ _ := sum_le_hasSum Z (fun t _ => mul_nonneg (Nat.cast_nonneg _) (hk t)) hm
 
 end AHVR.PrimeReconstruction

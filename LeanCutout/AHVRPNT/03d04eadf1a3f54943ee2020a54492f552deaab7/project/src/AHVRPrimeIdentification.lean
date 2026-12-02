@@ -95,18 +95,22 @@ private theorem testSpectrumSummable (w : CharacterWitness χ ι γ) (f : C_c(�
   rw [← div_eq_mul_one_div, le_div_iff₀ (by positivity : 0 < 1 + (γ i)^2)]
   exact (le_abs_self (g (γ i))).trans (hM _)
 
+/-- The sum of a weight over one spectral fiber is its value times the analytic multiplicity. -/
+theorem tsum_spectral_fiber (w : CharacterWitness χ ι γ) (f : ℝ → ℝ) (t : ℝ) :
+    (∑' i : γ ⁻¹' {t}, f (γ i)) = (multiplicity χ t : ℝ) * f t := by
+  classical
+  rw [multiplicity_eq_spectral_fiber w t, ← tsum_mul_right]
+  refine (tsum_subtype (γ ⁻¹' {t}) (fun i => f (γ i))).trans ?_
+  apply tsum_congr
+  intro i
+  by_cases hi : γ i = t <;> simp [Set.indicator, hi]
+
 /-- Pushforward of the witness counting measure agrees on every compactly
 supported continuous test with the intrinsic analytic multiplicity statistic. -/
 theorem spectrumStatistic_eq_zeroStatistic (w : CharacterWitness χ ι γ) (f : C_c(ℝ, ℝ)) :
     (∑' i, f (γ i)) = zeroStatistic χ f := by
   classical
   rw [zeroStatistic, ← ((testSpectrumSummable w f).hasSum.tsum_fiberwise γ).tsum_eq]
-  apply tsum_congr
-  intro t
-  rw [multiplicity_eq_spectral_fiber w t, ← tsum_mul_right]
-  refine (tsum_subtype (γ ⁻¹' {t}) (fun i : ι => f (γ i))).trans ?_
-  apply tsum_congr
-  intro i
-  by_cases hi : γ i = t <;> simp [Set.indicator, hi]
+  exact tsum_congr (tsum_spectral_fiber w f)
 
 end AHVR.PrimeReconstruction

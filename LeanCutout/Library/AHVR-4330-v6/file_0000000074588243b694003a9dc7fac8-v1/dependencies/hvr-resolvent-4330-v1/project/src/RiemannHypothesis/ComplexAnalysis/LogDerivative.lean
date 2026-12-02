@@ -244,20 +244,14 @@ lemma complex_sub_real_ne_zero_of_im_pos
     {z : ℂ} (hz : 0 < z.im) (u : ℝ) :
     z - (u : ℂ) ≠ 0 := by
   intro h
-  have him : (z - (u : ℂ)).im = 0 := by rw [h]; rfl
-  have him' : (z - (u : ℂ)).im = z.im := by simp
-  rw [him'] at him
-  linarith
+  exact hz.ne' (by simpa using congrArg Complex.im h)
 
 /-- ⭐ **PROVED — `z + (u : ℂ) ≠ 0` when `0 < z.im`.** -/
 lemma complex_add_real_ne_zero_of_im_pos
     {z : ℂ} (hz : 0 < z.im) (u : ℝ) :
     z + (u : ℂ) ≠ 0 := by
   intro h
-  have him : (z + (u : ℂ)).im = 0 := by rw [h]; rfl
-  have him' : (z + (u : ℂ)).im = z.im := by simp
-  rw [him'] at him
-  linarith
+  exact hz.ne' (by simpa using congrArg Complex.im h)
 
 /-- ⭐ **PROVED — algebra cleanup for arctan-shift derivative.** Isolates
 the field manipulation `(1/y) / (1 + ((u - a)/y)²) = y/((u - a)² + y²)`. -/
@@ -312,29 +306,10 @@ lemma hasDerivAt_arctan_minus_div_one_add_sq (t : ℝ) :
       (fun x : ℝ => Real.arctan x - x / (1 + x ^ 2))
       (2 * t ^ 2 / (1 + t ^ 2) ^ 2)
       t := by
-  have h_arctan : HasDerivAt Real.arctan (1 / (1 + t ^ 2)) t :=
-    Real.hasDerivAt_arctan t
-  have h_id : HasDerivAt (fun x : ℝ => x) (1 : ℝ) t := hasDerivAt_id t
-  have h_sq : HasDerivAt (fun x : ℝ => x ^ 2) (2 * t) t := by
-    have h : HasDerivAt (fun x : ℝ => x ^ 2)
-        (((2 : ℕ) : ℝ) * t ^ (2 - 1)) t := hasDerivAt_pow 2 t
-    norm_num at h
-    exact h
-  have h_den : HasDerivAt (fun x : ℝ => 1 + x ^ 2) (2 * t) t := by
-    have h := (hasDerivAt_const t (1 : ℝ)).add h_sq
-    rwa [zero_add] at h
-  have h_ne : (1 : ℝ) + t ^ 2 ≠ 0 := by
-    have h1 : (0 : ℝ) ≤ t ^ 2 := sq_nonneg t
-    linarith
-  have h_div :
-      HasDerivAt (fun x : ℝ => x / (1 + x ^ 2))
-        ((1 * (1 + t ^ 2) - t * (2 * t)) / (1 + t ^ 2) ^ 2) t :=
-    h_id.div h_den h_ne
-  have h_sub := h_arctan.sub h_div
-  convert h_sub using 1
-  all_goals first
-    | rfl
-    | (field_simp [h_ne]; ring)
+  have hden : 1 + t ^ 2 ≠ 0 := by positivity
+  have hd := (hasDerivAt_id t).div
+    ((hasDerivAt_pow 2 t).const_add (1 : ℝ)) hden
+  convert (Real.hasDerivAt_arctan t).sub hd using 1 <;> first | rfl | (simp only [id_eq]; field_simp; ring)
 
 /-- ⭐ **PROVED — `π/2 − arctan s = arctan (1/s)` for `s > 0`.**
 Direct from Mathlib's `Real.arctan_inv_of_pos`. -/
@@ -448,39 +423,14 @@ lemma hasDerivAt_arctan_shift_div
   rw [h_eq] at h_arctan
   exact h_arctan
 
-/-- 🌟🌟 **PROVED — `s/(1+s²) ≤ arctan s` for `s ≥ 0`.** Routes through
-the FTC for `f(t) := arctan t − t/(1+t²)`, noting `f(0) = 0` and
-`f' ≥ 0`. -/
+/-- The difference between arctangent and its rational lower bound is increasing. -/
 lemma div_one_add_sq_le_arctan {s : ℝ} (hs : 0 ≤ s) :
     s / (1 + s ^ 2) ≤ Real.arctan s := by
-  have h_zero : Real.arctan 0 - 0 / (1 + (0 : ℝ) ^ 2) = 0 := by
-    rw [Real.arctan_zero]; simp
-  have h_cont :
-      Continuous (fun t : ℝ => 2 * t ^ 2 / (1 + t ^ 2) ^ 2) := by
-    refine (continuous_const.mul (continuous_pow 2)).div ?_ ?_
-    · exact ((continuous_const.add (continuous_pow 2)).pow 2)
-    · intro t
-      have h1 : (0 : ℝ) ≤ t ^ 2 := sq_nonneg t
-      have h_pos : (0 : ℝ) < 1 + t ^ 2 := by linarith
-      have : (0 : ℝ) < (1 + t ^ 2) ^ 2 := by positivity
-      linarith
-  have hFTC :
-      (Real.arctan s - s / (1 + s ^ 2))
-          - (Real.arctan 0 - 0 / (1 + (0 : ℝ) ^ 2))
-        = ∫ t in (0 : ℝ)..s, 2 * t ^ 2 / (1 + t ^ 2) ^ 2 := by
-    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
-      (fun t _ => hasDerivAt_arctan_minus_div_one_add_sq t)
-      (h_cont.intervalIntegrable 0 s)
-    exact h.symm
-  rw [h_zero, sub_zero] at hFTC
-  have h_int_nn :
-      0 ≤ ∫ t in (0 : ℝ)..s, 2 * t ^ 2 / (1 + t ^ 2) ^ 2 := by
-    apply intervalIntegral.integral_nonneg hs
-    intro u _
-    have h_t_sq : (0 : ℝ) ≤ 2 * u ^ 2 := by nlinarith [sq_nonneg u]
-    have h_den : (0 : ℝ) < (1 + u ^ 2) ^ 2 := by positivity
-    exact div_nonneg h_t_sq (le_of_lt h_den)
-  linarith
+  have hm := monotone_of_deriv_nonneg
+    (fun t => (hasDerivAt_arctan_minus_div_one_add_sq t).differentiableAt)
+    (fun t => by rw [(hasDerivAt_arctan_minus_div_one_add_sq t).deriv]; positivity)
+  have h := hm hs
+  simpa [sub_nonneg] using h
 
 /-- ⭐ **PROVED — `π/2 − arctan(A/y) = arctan(y/A)` for `A, y > 0`.**
 CLV-shaped specialization of the complement identity. -/
@@ -549,76 +499,35 @@ Via `Real.pi_lt_d4 : π < 3.1416`, hence `2π < 6.2832 < 44/7`,
 hence `(7/44)·(2π) ≤ 1`. -/
 lemma one_div_two_pi_ge_seven_fortyfour :
     (7 / 44 : ℝ) ≤ 1 / (2 * Real.pi) := by
-  have hpi : Real.pi < 3.1416 := Real.pi_lt_d4
-  have hpi_pos : 0 < Real.pi := Real.pi_pos
-  have h2pi_pos : 0 < 2 * Real.pi := by linarith
-  rw [le_div_iff₀ h2pi_pos]
-  nlinarith
+  rw [le_div_iff₀ (by positivity)]
+  linarith [Real.pi_lt_d4]
 
 /-- ⭐ **PROVED — `1/(2π) ≥ 3/19`.**
 Since `2π ≤ 6.3 ≤ 19/3`. -/
 lemma one_div_two_pi_ge_three_nineteenths :
     (3 / 19 : ℝ) ≤ 1 / (2 * Real.pi) := by
-  have h_pi_lt : Real.pi < 3.15 := Real.pi_lt_d2
-  have h_pi_pos : 0 < Real.pi := Real.pi_pos
-  have h_2pi_pos : 0 < 2 * Real.pi := by linarith
-  rw [le_div_iff₀ h_2pi_pos]
-  nlinarith
+  exact le_trans (by norm_num) one_div_two_pi_ge_seven_fortyfour
 
 /-- ⭐ **PROVED — Padé bound** `2(5−π)/(5+π) ≤ log(5/π)`. -/
 lemma pade_log_5_div_pi :
     2 * (5 - Real.pi) / (5 + Real.pi) ≤ Real.log (5 / Real.pi) := by
-  have h_pi_pos : 0 < Real.pi := Real.pi_pos
-  have h_pi_lt : Real.pi < 3.15 := Real.pi_lt_d2
-  have h_5_lt_pi : Real.pi < 5 := by linarith
-  have hπ_ne : Real.pi ≠ 0 := ne_of_gt h_pi_pos
-  have h_5_plus_pi_pos : (0 : ℝ) < 5 + Real.pi := by linarith
-  have h_x_nn : (0 : ℝ) ≤ (5 - Real.pi) / Real.pi := by
-    apply div_nonneg
-    · linarith
-    · exact le_of_lt h_pi_pos
-  have h_one_add : 1 + (5 - Real.pi) / Real.pi = 5 / Real.pi := by
-    field_simp
+  have h : 0 ≤ (5 - Real.pi) / Real.pi :=
+    div_nonneg (by linarith [Real.pi_lt_d2]) Real.pi_pos.le
+  have hd : (5 : ℝ) + Real.pi ≠ 0 := by positivity
+  have hd' : (5 - Real.pi) / Real.pi + 2 ≠ 0 := by positivity
+  convert Real.le_log_one_add_of_nonneg h using 1
+  · apply (div_eq_div_iff hd hd').mpr
+    field_simp [Real.pi_ne_zero]
     ring
-  have h_pade := Real.le_log_one_add_of_nonneg h_x_nn
-  rw [h_one_add] at h_pade
-  have h_inner_pos : (0 : ℝ) < (5 - Real.pi) / Real.pi + 2 := by positivity
-  have h_inner_ne : ((5 - Real.pi) / Real.pi + 2) ≠ 0 := ne_of_gt h_inner_pos
-  have h_step1 :
-      2 * ((5 - Real.pi) / Real.pi)
-        ≤ ((5 - Real.pi) / Real.pi + 2) * Real.log (5 / Real.pi) := by
-    have h := mul_le_mul_of_nonneg_right h_pade (le_of_lt h_inner_pos)
-    rw [div_mul_cancel₀ _ h_inner_ne] at h
-    linarith
-  have h_step2 :
-      2 * (5 - Real.pi) ≤ (5 + Real.pi) * Real.log (5 / Real.pi) := by
-    have h := mul_le_mul_of_nonneg_left h_step1 (le_of_lt h_pi_pos)
-    have hl : Real.pi * (2 * ((5 - Real.pi) / Real.pi)) = 2 * (5 - Real.pi) := by
-      field_simp
-    have h_factor :
-        Real.pi * ((5 - Real.pi) / Real.pi + 2) = 5 + Real.pi := by
-      field_simp; ring
-    have hr :
-        Real.pi * (((5 - Real.pi) / Real.pi + 2) * Real.log (5 / Real.pi))
-          = (5 + Real.pi) * Real.log (5 / Real.pi) := by
-      rw [show Real.pi *
-            (((5 - Real.pi) / Real.pi + 2) * Real.log (5 / Real.pi))
-            = (Real.pi * ((5 - Real.pi) / Real.pi + 2))
-                * Real.log (5 / Real.pi) from by ring,
-          h_factor]
-    linarith [h, hl.le, hl.symm.le, hr.le, hr.symm.le]
-  have h5pπ_ne : (5 + Real.pi : ℝ) ≠ 0 := ne_of_gt h_5_plus_pi_pos
-  rw [div_le_iff₀ h_5_plus_pi_pos]
-  linarith [h_step2]
+  · congr 1
+    field_simp [Real.pi_ne_zero]
+    ring
 
 /-- ⭐ **PROVED — rational `74/163 ≤ 2(5−π)/(5+π)`** from `π ≤ 3.15`. -/
 lemma pade_rational_lb_at_5_div_pi :
     (74 / 163 : ℝ) ≤ 2 * (5 - Real.pi) / (5 + Real.pi) := by
-  have h_pi_lt : Real.pi < 3.15 := Real.pi_lt_d2
-  have h_pi_pos : 0 < Real.pi := Real.pi_pos
-  have h_5_plus_pi_pos : (0 : ℝ) < 5 + Real.pi := by linarith
-  rw [le_div_iff₀ h_5_plus_pi_pos]
-  linarith
+  rw [le_div_iff₀ (by positivity)]
+  linarith [Real.pi_lt_d2]
 
 /-- ⭐ **PROVED — `log(5/π) ≥ 74/163`.** -/
 lemma log_5_div_pi_ge_74_div_163 :
@@ -631,18 +540,9 @@ lemma integral_cauchy_one_side_eq_arctan_sub
     (a T X : ℝ) {y : ℝ} (hy : y ≠ 0) :
     (∫ u in T..X, y / ((u - a) ^ 2 + y ^ 2))
       = Real.arctan ((X - a) / y) - Real.arctan ((T - a) / y) := by
-  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
-  · intro u _
-    exact hasDerivAt_arctan_shift_div a hy u
-  · -- The integrand is continuous, hence interval-integrable
-    have h_cont : Continuous (fun u : ℝ => y / ((u - a) ^ 2 + y ^ 2)) := by
-      refine continuous_const.div ?_ ?_
-      · exact ((continuous_id.sub continuous_const).pow 2).add continuous_const
-      · intro u
-        have h1 : (0 : ℝ) ≤ (u - a) ^ 2 := sq_nonneg _
-        have h2 : (0 : ℝ) < y ^ 2 := by positivity
-        linarith
-    exact h_cont.intervalIntegrable T X
+  exact intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun u _ => hasDerivAt_arctan_shift_div a hy u)
+    (cauchy_one_side_intervalIntegrable a T X hy)
 
 /-- 🌟🌟🌟 **PROVED — CLV-shaped rational lower bound on `arctan (y/A)`.**
 For `A > 0`, `y ≥ 0`:

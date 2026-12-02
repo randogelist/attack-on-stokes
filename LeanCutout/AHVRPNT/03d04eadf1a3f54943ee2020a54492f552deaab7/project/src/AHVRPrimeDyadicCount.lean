@@ -57,12 +57,8 @@ theorem characterDyadicZeroCount_of_ahvr (hAHVR : ArithmeticHilbertVectorResolve
   · intro j
     let t : ℝ := (2 : ℝ)^(j+1)
     have htwo : 2 ≤ t := by
-      change 2 ≤ (2 : ℝ)^(j+1)
-      rw [pow_succ]
-      have hj : (1 : ℝ) ≤ (2 : ℝ)^j := by
-        simpa only [one_pow] using pow_le_pow_left₀ (zero_le_one : (0 : ℝ) ≤ 1)
-          (by norm_num : (1 : ℝ) ≤ 2) j
-      linarith
+      simpa only [t, pow_one] using
+        pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (show 1 ≤ j + 1 by omega)
     have ht : 0 < t := by linarith
     have hcount := count_le_real_response χ hp w
       (Z.filter (fun ρ => (2 : ℝ)^j < |ρ.im| ∧ |ρ.im| ≤ (2 : ℝ)^(j+1)))
