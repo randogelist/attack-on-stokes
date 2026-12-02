@@ -1,4 +1,4 @@
-import QFASafeH1Restart.ConditionalTail
+import QFASafeH1Restart.NonlinearRestart
 
 open MeasureTheory Set Filter
 open scoped BigOperators Interval Topology
@@ -16,3 +16,4 @@ example
 end MethbokeAddon.QuasiFeffermanA
 
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.exists_safe_h1_restart
+#print axioms MethbokeAddon.QuasiFeffermanA.exists_restartDuhamel_half_bound

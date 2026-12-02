@@ -126,6 +126,7 @@ globs = [
   "QFA.Endpoints.Restart.TimeTranslate",
   "QFASafeH1Restart.Endpoint",
   "QFASafeH1Restart.ConditionalTail",
+  "QFASafeH1Restart.NonlinearRestart",
 ]
 
 [[lean_lib]]
