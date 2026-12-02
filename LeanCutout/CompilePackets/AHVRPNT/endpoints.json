@@ -77,7 +77,7 @@
       "declaration": "AHVR.PrimeReconstruction.correctedPrimeSum_eq_finiteMellin",
       "owner_module": "AHVRPrimeFiniteMellin",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeFiniteMellin.lean",
-      "owner_line": 68,
+      "owner_line": 64,
       "check_module": "AHVRPNTChecks.A06",
       "check_file": "AHVRPNTChecks/A06.lean",
       "module_target": "+AHVRPNTChecks.A06"
@@ -88,7 +88,7 @@
       "declaration": "AHVR.PrimeReconstruction.correctedPrimeSum_sub_fullMellin",
       "owner_module": "AHVRPrimeFiniteMellin",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeFiniteMellin.lean",
-      "owner_line": 114,
+      "owner_line": 110,
       "check_module": "AHVRPNTChecks.A07",
       "check_file": "AHVRPNTChecks/A07.lean",
       "module_target": "+AHVRPNTChecks.A07"
@@ -253,7 +253,7 @@
       "declaration": "AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT",
       "owner_module": "AHVRPrimeContinuation",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean",
-      "owner_line": 261,
+      "owner_line": 222,
       "check_module": "AHVRPNTChecks.A22",
       "check_file": "AHVRPNTChecks/A22.lean",
       "module_target": "+AHVRPNTChecks.A22"
@@ -350,9 +350,9 @@
       "id": "A31",
       "group": "arithmetic_bridge",
       "declaration": "AHVR.PrimeReconstruction.rawCharacterEstimate_of_truncatedExplicitFormula",
-      "owner_module": "AHVRPrimeExplicitFormula",
-      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeExplicitFormula.lean",
-      "owner_line": 78,
+      "owner_module": "AHVRPrimeTruncatedFormula",
+      "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTruncatedFormula.lean",
+      "owner_line": 77,
       "check_module": "AHVRPNTChecks.A31",
       "check_file": "AHVRPNTChecks/A31.lean",
       "module_target": "+AHVRPNTChecks.A31"
@@ -363,7 +363,7 @@
       "declaration": "AHVR.zeroCountingMeasure_from_primePowers_of_explicitFormula_and_zeroCounts",
       "owner_module": "AHVRPrimeExplicitFormula",
       "owner_path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeExplicitFormula.lean",
-      "owner_line": 93,
+      "owner_line": 14,
       "check_module": "AHVRPNTChecks.A32",
       "check_file": "AHVRPNTChecks/A32.lean",
       "module_target": "+AHVRPNTChecks.A32"

@@ -1,3 +1,3 @@
-import AHVRPrimeExplicitFormula
+import AHVRPrimeTruncatedFormula
 
 #check AHVR.PrimeReconstruction.rawCharacterEstimate_of_truncatedExplicitFormula

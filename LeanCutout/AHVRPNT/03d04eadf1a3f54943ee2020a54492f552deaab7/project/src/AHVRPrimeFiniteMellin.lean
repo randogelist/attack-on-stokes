@@ -1,5 +1,6 @@
 import AHVRPrimeCorrectedSum
-import AHVRPrimeRate
+import AHVRPrimeRawEstimate
+import AHVRPrimeAbelSummation
 
 /-! Exact finite and infinite partial summation with the conductor-one pole
 subtraction. The centered counting error is ψχ(t) − δχ t. Consequently the
@@ -11,11 +12,6 @@ open Filter MeasureTheory Set
 open scoped Topology
 
 namespace AHVR.PrimeReconstruction
-
-def principalIndicator (q : ℕ) : ℂ := if q = 1 then 1 else 0
-
-def psiError {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ) : ℂ :=
-  psiSum χ t - principalIndicator q * (t : ℂ)
 
 def mellinIntegrand {q : ℕ} (χ : DirichletCharacter ℂ q) (s : ℂ) (t : ℝ) : ℂ :=
   psiError χ t * (t : ℂ) ^ (-(s + 1))
