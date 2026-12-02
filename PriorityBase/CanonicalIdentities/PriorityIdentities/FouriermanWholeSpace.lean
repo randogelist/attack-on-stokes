@@ -2455,3 +2455,31 @@ theorem wholeSpaceThree_heat_frequency_add
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_add
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2)
+
+theorem wholeSpaceThree_heat_frequency_first_moment
+    (t : ℝ) (ht : 0 < t) (f : ComplexL2) :
+    (∫⁻ ξ : Space, ENNReal.ofReal
+      (‖ξ‖ ^ 2 * ‖wholeSpaceThreeHeatFrequency t ht.le f ξ‖ ^ 2)) ≤
+      ENNReal.ofReal (2 * t)⁻¹ * eLpNorm f 2 volume ^ 2 := by
+  rw [eLpNorm_two_sq_eq_lintegral_norm_sq]
+  calc
+    _ = ∫⁻ ξ : Space,
+        ENNReal.ofReal (‖ξ‖ ^ 2 * Real.exp (-((2 * t) * ‖ξ‖ ^ 2))) *
+          ENNReal.ofReal (‖f ξ‖ ^ 2) := by
+      apply lintegral_congr_ae
+      filter_upwards [wholeSpaceThree_heat_frequency_ae t ht.le f] with ξ h
+      rw [h, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _),
+        mul_pow, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+      congr 2
+      rw [pow_two (Real.exp (-(t * ‖ξ‖ ^ 2))), ← Real.exp_add]
+      rw [show -(t * ‖ξ‖ ^ 2) + -(t * ‖ξ‖ ^ 2) = -((2 * t) * ‖ξ‖ ^ 2) by ring]
+    _ ≤ _ := wholeSpaceThree_heat_weighted_lintegral_le (2 * t) (by positivity) _
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_first_moment
