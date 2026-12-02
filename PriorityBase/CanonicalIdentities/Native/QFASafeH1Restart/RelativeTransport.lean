@@ -1,0 +1,282 @@
+import QFASafeH1Restart.DuhamelContinuity
+
+set_option autoImplicit false
+
+namespace MethbokeAddon.QuasiFeffermanA
+
+open Filter MeasureTheory QFA.Representation QFA.Endpoints.Restart
+open scoped ENNReal NNReal Topology
+
+local instance : Fact (1 ≤ (3 : ℝ≥0∞)) := ⟨by norm_num⟩
+attribute [local irreducible] restartPathGraph
+
+private theorem unweighted_field_eLpNorm_le {s B : ℝ} (hs : 0 < s) (g : SpatialL2)
+    (V : Lp Space 3 (volume : Measure Space)) (hV : ‖V‖ ≤ B)
+    (hmatch : ⇑(s^(1/4 : ℝ) • g) =ᵐ[volume] ⇑V) :
+    eLpNorm g 3 volume ≤ ENNReal.ofReal (s^(-(1/4) : ℝ) * B) := by
+  let k := s^(1/4 : ℝ)
+  have hk : k ≠ 0 := (Real.rpow_pos_of_pos hs _).ne'
+  have he : ⇑g =ᵐ[volume] ⇑(k⁻¹ • V) := by
+    filter_upwards [hmatch, Lp.coeFn_smul k g, Lp.coeFn_smul k⁻¹ V] with z h₁ h₂ h₃
+    exact (inv_smul_smul₀ hk (g z)).symm.trans
+      ((congrArg (k⁻¹ • ·) (h₂.symm.trans h₁)).trans h₃.symm)
+  rw [eLpNorm_congr_ae he, ← Lp.enorm_def, ← ofReal_norm, Real.rpow_neg hs.le]
+  apply ENNReal.ofReal_le_ofReal
+  change ‖k⁻¹ • V‖ ≤ k⁻¹ * B
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (Real.rpow_nonneg hs.le _))]
+  exact mul_le_mul_of_nonneg_left hV (inv_nonneg.mpr (Real.rpow_nonneg hs.le _))
+
+set_option maxHeartbeats 1600000 in
+/-- Each weak derivative of the actual positive-time velocity has the unweighted
+L³ bound following from its coordinate in the complete restart space. -/
+theorem restart_gradient_eLpNorm_le {T : ℝ} (v : PhysicalRestartPath T)
+    (s : Set.Ioc (0 : ℝ) T) (j : Fin 3) :
+    let s₀ : Set.Icc (0 : ℝ) T := ⟨s.val, s.property.1.le, s.property.2⟩
+    eLpNorm ((v.val.1 s₀).val j.succ) 3 volume ≤ ENNReal.ofReal (s.val^(-(1/4) : ℝ) * ‖v‖) := by
+  exact unweighted_field_eLpNorm_le s.property.1 _ (v.val.2 j s)
+    (((v.val.2 j).norm_coe_le_norm s).trans ((norm_le_pi_norm v.val.2 j).trans (norm_snd_le v.val)))
+    (restartPath_compatible v s j)
+
+/-- The relative transport pairing uses one weak spatial derivative of the
+difference and L³ bounds on the derivatives of the comparison field. -/
+private theorem physical_relative_pairing_bound {w : SpatialL2} {W : Fin 3 → SpatialL2}
+    (hw : SpatialWeakGradient w W) (D : Fin 3 → SpatialL2) {B : ℝ} (hB : 0 ≤ B)
+    (hD : ∀ j, eLpNorm (D j) 3 volume ≤ ENNReal.ofReal B) :
+    let C : ℝ := SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2
+    |∫ z : Space, inner ℝ (∑ j : Fin 3, inner ℝ (w z) (coordinateVector j) • D j z) (w z)| ≤
+      C * Real.sqrt (3 * gradientEnergy W) * (3*B) * ‖w‖ := by
+  letI : ENNReal.HolderTriple 6 3 2 := by
+    have h : Real.HolderTriple (6 : ℝ) 3 2 := by constructor <;> norm_num
+    simpa using h.ennrealOfReal
+  let C := SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2
+  let F (j : Fin 3) (z : Space) := inner ℝ (w z) (coordinateVector j) • D j z
+  let N (z : Space) := ∑ j : Fin 3, F j z
+  have hsum : ∑ j, eLpNorm (D j) 3 volume ≤ ENNReal.ofReal (3*B) := by
+    apply (Finset.sum_le_sum (fun j _ => hD j)).trans_eq
+    rw [Fin.sum_univ_three, show 3*B = B+B+B by ring,
+      ENNReal.ofReal_add (add_nonneg hB hB) hB, ENNReal.ofReal_add hB hB]
+  have hN : eLpNorm N 2 volume ≤
+      (C : ℝ≥0∞) * ENNReal.ofReal (Real.sqrt (3 * gradientEnergy W)) * ENNReal.ofReal (3*B) :=
+    (physical_convection_eLpNorm_two_le_holder (p := 6) (q := 3) w D).trans
+      (mul_le_mul' (physical_eLpNorm_six_le_enstrophy hw) hsum)
+  have hm (j : Fin 3) : AEStronglyMeasurable (F j) volume := by
+    have hi : AEStronglyMeasurable (fun z : Space => inner ℝ (w z) (coordinateVector j)) volume :=
+      (Lp.aestronglyMeasurable w).inner aestronglyMeasurable_const
+    exact hi.smul (Lp.aestronglyMeasurable (D j))
+  have hLp : MemLp N 2 volume := by
+    refine ⟨?_, lt_of_le_of_lt hN (by finiteness)⟩
+    simp only [N, Fin.sum_univ_three]
+    exact ((hm 0).add (hm 1)).add (hm 2)
+  let n := hLp.toLp N
+  have hb : ‖n‖ ≤ (C : ℝ) * Real.sqrt (3 * gradientEnergy W) * (3*B) := by
+    rw [Lp.norm_def, eLpNorm_congr_ae hLp.coeFn_toLp]
+    simpa only [ENNReal.toReal_mul, ENNReal.coe_toReal, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
+      ENNReal.toReal_ofReal (show 0 ≤ 3*B by positivity)] using ENNReal.toReal_mono (by finiteness) hN
+  have he : (∫ z, inner ℝ (N z) (w z)) = inner ℝ n w := by
+    rw [MeasureTheory.L2.inner_def]
+    apply integral_congr_ae
+    filter_upwards [hLp.coeFn_toLp] with z hz
+    exact congrArg (fun u : Space => inner ℝ u (w z)) hz.symm
+  dsimp only
+  change |∫ z, inner ℝ (N z) (w z)| ≤ _
+  rw [he, ← Real.norm_eq_abs]
+  exact (norm_inner_le_norm (𝕜 := ℝ) n w).trans (mul_le_mul_of_nonneg_right hb (norm_nonneg w))
+
+private theorem young_relative_transport {ν a b : ℝ} (hν : 0 < ν) :
+    2 * a * b ≤ ν * a^2 + b^2 / ν := by
+  calc
+    2 * a * b ≤ (ν^2 * a^2 + b^2) / ν := (le_div_iff₀ hν).mpr (by
+      nlinarith only [sq_nonneg (ν*a-b)])
+    _ = _ := by field_simp <;> ring
+
+/-- The integrable energy coefficient for weak–strong comparison on the
+restart window. Its only time singularity is the inverse square root. -/
+noncomputable def restartComparisonCoefficient {T : ℝ} (ν : ℝ) (v : PhysicalRestartPath T) (s : ℝ) : ℝ :=
+  let C : ℝ := SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2
+  ((3 * Real.sqrt 3 * C * ‖v‖)^2 / ν) * s^(-(1/2) : ℝ)
+
+private theorem half_power_integral (A t : ℝ) :
+    IntervalIntegrable (fun s : ℝ => A * s^(-(1/2) : ℝ)) volume 0 t ∧
+      (∫ s in (0 : ℝ)..t, A * s^(-(1/2) : ℝ)) = 2*A*Real.sqrt t := by
+  have hp : IntervalIntegrable (fun s : ℝ => s^(-(1/2) : ℝ)) volume 0 t :=
+    intervalIntegral.intervalIntegrable_rpow' (by norm_num)
+  refine ⟨hp.const_mul _, ?_⟩
+  rw [intervalIntegral.integral_const_mul, integral_rpow (Or.inl (by norm_num)),
+    show -(1/2 : ℝ) + 1 = 1/2 by norm_num, ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow,
+    Real.sqrt_zero, sub_zero]
+  ring
+
+set_option maxHeartbeats 1200000 in
+theorem restartComparisonCoefficient_integral {ν T t : ℝ} (hν : 0 < ν) (ht : 0 ≤ t)
+    (v : PhysicalRestartPath T) :
+    let C : ℝ := SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2
+    let A := (3 * Real.sqrt 3 * C * ‖v‖)^2 / ν
+    IntervalIntegrable (restartComparisonCoefficient ν v) volume 0 t ∧
+      (∫ s in (0 : ℝ)..t, restartComparisonCoefficient ν v s) = 2*A*Real.sqrt t := half_power_integral _ t
+
+set_option maxHeartbeats 1000000 in
+/-- The actual spatial relative convection is absorbed by viscosity up to
+an explicitly time-integrable multiple of the physical difference energy. -/
+theorem restart_relative_transport_absorption {ν T : ℝ} (hν : 0 < ν) (v : PhysicalRestartPath T)
+    (s : Set.Ioc (0 : ℝ) T) {w : SpatialL2} {W : Fin 3 → SpatialL2} (hw : SpatialWeakGradient w W) :
+    let s₀ : Set.Icc (0 : ℝ) T := ⟨s.val, s.property.1.le, s.property.2⟩
+    let D := fun j : Fin 3 => (v.val.1 s₀).val j.succ
+    2 * |∫ z : Space, inner ℝ (∑ j : Fin 3, inner ℝ (w z) (coordinateVector j) • D j z) (w z)| ≤
+      ν * gradientEnergy W + restartComparisonCoefficient ν v s.val * velocityEnergy w := by
+  let s₀ : Set.Icc (0 : ℝ) T := ⟨s.val, s.property.1.le, s.property.2⟩
+  let D := fun j : Fin 3 => (v.val.1 s₀).val j.succ
+  let C : ℝ := SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2
+  let A := 3 * Real.sqrt 3 * C * ‖v‖
+  let k := s.val^(-(1/4) : ℝ)
+  let z := Real.sqrt (gradientEnergy W)
+  have hZ : 0 ≤ gradientEnergy W := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hb := physical_relative_pairing_bound hw D (mul_nonneg (Real.rpow_nonneg s.property.1.le _) (norm_nonneg v))
+    (fun j => restart_gradient_eLpNorm_le v s j)
+  have he : C * Real.sqrt (3 * gradientEnergy W) * (3 * (k*‖v‖)) * ‖w‖ =
+      z * (A*k*‖w‖) := by
+    rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 3)]
+    dsimp only [A,z]
+    ring
+  have hk : k^2 = s.val^(-(1/2) : ℝ) := by
+    dsimp [k]
+    rw [← Real.rpow_mul_natCast s.property.1.le]
+    norm_num
+  apply (mul_le_mul_of_nonneg_left (hb.trans_eq he) (by norm_num : (0 : ℝ) ≤ 2)).trans
+  calc
+    2 * (z * (A*k*‖w‖)) = 2 * z * (A*k*‖w‖) := by ring
+    _ ≤ _ := young_relative_transport hν
+    _ = _ := by
+      change ν * z^2 + (A*k*‖w‖)^2 / ν = ν * gradientEnergy W + (A^2 / ν * s.val^(-(1/2) : ℝ)) * ‖w‖^2
+      rw [show z^2 = gradientEnergy W from Real.sq_sqrt hZ, mul_pow, mul_pow, hk]
+      ring
+
+/-- Iteration of the comparison inequality. A coefficient proportional to
+t^(-1/2) is allowed all the way to the initial trace. -/
+private theorem eq_zero_of_half_power_integral_bound
+    {T A M : ℝ} (hA : 0 ≤ A) {E : ℝ → ℝ}
+    (hn : ∀ t ∈ Set.Ioc 0 T, 0 ≤ E t) (hM : ∀ t ∈ Set.Ioc 0 T, E t ≤ M)
+    (hi : IntervalIntegrable (fun s : ℝ => A*s^(-(1/2) : ℝ)*E s) volume 0 T)
+    (he : ∀ t ∈ Set.Ioc 0 T, E t ≤ ∫ s in (0 : ℝ)..t, A*s^(-(1/2) : ℝ)*E s) :
+    ∀ t ∈ Set.Ioc 0 T, E t = 0 := by
+  let c (n : ℕ) := M * (2*A)^n / (n.factorial : ℝ)
+  have hiter (n : ℕ) : ∀ t ∈ Set.Ioc 0 T, E t ≤ c n * t^((n : ℝ)/2) := by
+    induction n with
+    | zero => simpa [c] using hM
+    | succ n ih =>
+      intro t ht
+      let p := -(1/2 : ℝ) + (n : ℝ)/2
+      have hp : -1 < p := by dsimp [p]; have := Nat.cast_nonneg (α := ℝ) n; linarith
+      have hpow : IntervalIntegrable (fun s : ℝ => s^p) volume 0 t :=
+        intervalIntegral.intervalIntegrable_rpow' hp
+      have h₁ : IntervalIntegrable (fun s : ℝ => A*s^(-(1/2) : ℝ)*E s) volume 0 t := by
+        apply hi.mono_set'
+        rw [Set.uIoc_of_le ht.1.le, Set.uIoc_of_le (ht.1.le.trans ht.2)]
+        exact fun s hs => ⟨hs.1, hs.2.trans ht.2⟩
+      have hle (s : ℝ) (hs : s ∈ Set.Ioo 0 t) :
+          A*s^(-(1/2) : ℝ)*E s ≤ (A*c n)*s^p := by
+        apply (mul_le_mul_of_nonneg_left (ih s ⟨hs.1, hs.2.le.trans ht.2⟩)
+          (mul_nonneg hA (Real.rpow_nonneg hs.1.le _))).trans_eq
+        rw [show s^p = s^(-(1/2) : ℝ) * s^((n : ℝ)/2) from Real.rpow_add hs.1 _ _]
+        ring
+      apply (he t ht).trans ((intervalIntegral.integral_mono_on_of_le_Ioo ht.1.le h₁
+        (hpow.const_mul (A*c n)) hle).trans_eq ?_)
+      rw [intervalIntegral.integral_const_mul, integral_rpow (Or.inl hp),
+        Real.zero_rpow (by linarith : p+1 ≠ 0), sub_zero,
+        show p+1 = ((n:ℝ)+1)/2 by dsimp [p]; ring]
+      simp only [c, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ, pow_succ]
+      field_simp
+      <;> ring
+  intro t ht
+  have heq (n : ℕ) : c n * t^((n : ℝ)/2) = M * ((2*A*Real.sqrt t)^n / (n.factorial : ℝ)) := by
+    rw [mul_pow, Real.sqrt_eq_rpow, ← Real.rpow_mul_natCast ht.1.le,
+      show (1 / 2 : ℝ) * n = (n:ℝ)/2 by ring]
+    dsimp [c]
+    ring
+  have hb (n : ℕ) := (hiter n t ht).trans_eq (heq n)
+  have hlim := (FloorSemiring.tendsto_pow_div_factorial_atTop (2*A*Real.sqrt t)).const_mul M
+  exact le_antisymm (le_of_tendsto_of_tendsto' tendsto_const_nhds
+    (by simpa only [mul_zero] using hlim) hb) (hn t ht)
+
+/-- A bounded nonnegative relative energy satisfying the integrated comparison
+inequality for this restart must vanish at every positive time on the window. -/
+theorem eq_zero_of_restart_relative_energy {ν T M : ℝ} (hν : 0 < ν)
+    (v : PhysicalRestartPath T) {E : ℝ → ℝ} (hn : ∀ t ∈ Set.Ioc 0 T, 0 ≤ E t)
+    (hM : ∀ t ∈ Set.Ioc 0 T, E t ≤ M)
+    (hi : IntervalIntegrable (fun s => restartComparisonCoefficient ν v s * E s) volume 0 T)
+    (he : ∀ t ∈ Set.Ioc 0 T,
+      E t ≤ ∫ s in (0 : ℝ)..t, restartComparisonCoefficient ν v s * E s) :
+    ∀ t ∈ Set.Ioc 0 T, E t = 0 :=
+  eq_zero_of_half_power_integral_bound (div_nonneg (sq_nonneg _) hν.le) hn hM hi he
+
+/-- Relative transport at positive time. The comparison gradient is taken from
+the H¹ state of the same restart path at that time. -/
+noncomputable def restartTransportPairing {T : ℝ} (v : PhysicalRestartPath T)
+    (w : ℝ → SpatialL2) (s : ℝ) : ℝ :=
+  if hs : s ∈ Set.Ioc 0 T then
+    let s₀ : Set.Icc (0 : ℝ) T := ⟨s, hs.1.le, hs.2⟩
+    ∫ z : Space, inner ℝ (∑ j : Fin 3, inner ℝ (w s z) (coordinateVector j) •
+      (v.val.1 s₀).val j.succ z) (w s z)
+  else 0
+
+/-- A signed finite-window relative energy balance suffices for agreement
+at every positive time. The difference only needs a weak spatial gradient
+almost everywhere in time. -/
+theorem eq_zero_of_restart_relative_balance {ν T M : ℝ} (hν : 0 < ν) (hT : 0 < T)
+    (v : PhysicalRestartPath T) (w : ℝ → SpatialL2) (W : ℝ → Fin 3 → SpatialL2)
+    (hw : ∀ᵐ s ∂volume.restrict (Set.Ioc 0 T), SpatialWeakGradient (w s) (W s))
+    (hm : AEStronglyMeasurable w (volume.restrict (Set.Ioc 0 T)))
+    (hb : ∀ s ∈ Set.Ioc 0 T, velocityEnergy (w s) ≤ M)
+    (hZ : IntervalIntegrable (fun s => gradientEnergy (W s)) volume 0 T)
+    (hP : IntervalIntegrable (restartTransportPairing v w) volume 0 T)
+    (hbal : ∀ t ∈ Set.Ioc 0 T,
+      velocityEnergy (w t) + 2*ν*(∫ s in (0 : ℝ)..t, gradientEnergy (W s)) ≤
+        -2 * ∫ s in (0 : ℝ)..t, restartTransportPairing v w s) :
+    ∀ t ∈ Set.Ioc 0 T, w t = 0 := by
+  let k := restartComparisonCoefficient ν v
+  let E := fun s => velocityEnergy (w s)
+  let Z := fun s => gradientEnergy (W s)
+  let P := restartTransportPairing v w
+  have hk (s : ℝ) (hs : 0 ≤ s) : 0 ≤ k s := by
+    change 0 ≤ (_^2 / ν) * s^(-(1/2) : ℝ)
+    exact mul_nonneg (div_nonneg (sq_nonneg _) hν.le) (Real.rpow_nonneg hs _)
+  have hki : IntervalIntegrable k volume 0 T := (restartComparisonCoefficient_integral hν hT.le v).1
+  have hke : IntervalIntegrable (fun s => k s * E s) volume 0 T := by
+    apply (hki.mul_const M).mono_fun'
+    · rw [Set.uIoc_of_le hT.le]
+      have hkm := hki.1.aestronglyMeasurable
+      exact hkm.mul (hm.norm.pow 2)
+    · rw [Set.uIoc_of_le hT.le]
+      apply (ae_restrict_iff' measurableSet_Ioc).mpr
+      filter_upwards with s hs
+      have hE : 0 ≤ E s := sq_nonneg ‖w s‖
+      rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (hk s hs.1.le) hE)]
+      exact mul_le_mul_of_nonneg_left (hb s hs) (hk s hs.1.le)
+  have hrel (t : ℝ) (ht : t ∈ Set.Ioc 0 T) : E t ≤ ∫ s in (0 : ℝ)..t, k s * E s := by
+    have sub : Set.uIoc 0 t ⊆ Set.uIoc 0 T := by
+      rw [Set.uIoc_of_le ht.1.le, Set.uIoc_of_le hT.le]
+      exact fun _ hs => ⟨hs.1, hs.2.trans ht.2⟩
+    have hZt := hZ.mono_set' sub
+    have hPt := hP.mono_set' sub
+    have hkt := hke.mono_set' sub
+    have hsa : ∀ᵐ s ∂volume.restrict (Set.Ioc 0 t), -2 * P s ≤ ν*Z s + k s * E s := by
+      apply (ae_restrict_iff' measurableSet_Ioc).mpr
+      filter_upwards [(ae_restrict_iff' measurableSet_Ioc).mp hw] with s h hs
+      have hs' : s ∈ Set.Ioc 0 T := ⟨hs.1, hs.2.trans ht.2⟩
+      have h₁ := restart_relative_transport_absorption hν v ⟨s,hs'⟩ (h hs')
+      have h₂ : 2 * |P s| ≤ ν*Z s + k s * E s := by
+        simpa only [P, restartTransportPairing, dif_pos hs', Z, k, E] using h₁
+      linarith only [h₂, neg_le_abs (P s)]
+    have hcomp : (∫ s in (0 : ℝ)..t, -2*P s) ≤ ∫ s in (0 : ℝ)..t, ν*Z s + k s * E s := by
+      simpa only [intervalIntegral.integral_of_le ht.1.le] using
+        integral_mono_ae (hPt.const_mul (-2)).1 ((hZt.const_mul ν).add hkt).1 hsa
+    rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_add (hZt.const_mul ν) hkt,
+      intervalIntegral.integral_const_mul] at hcomp
+    have hz : 0 ≤ ∫ s in (0 : ℝ)..t, Z s :=
+      intervalIntegral.integral_nonneg_of_forall ht.1.le fun s => gradientEnergy_nonneg (W s)
+    have h₀ : E t + 2*ν*(∫ s in (0 : ℝ)..t, Z s) ≤ -2 * ∫ s in (0 : ℝ)..t, P s := hbal t ht
+    linarith only [h₀, hcomp, mul_nonneg hν.le hz]
+  intro t ht
+  have hz := eq_zero_of_restart_relative_energy hν v (fun s _ => sq_nonneg ‖w s‖) hb hke hrel t ht
+  exact norm_eq_zero.mp (sq_eq_zero_iff.mp hz)
+
+end MethbokeAddon.QuasiFeffermanA

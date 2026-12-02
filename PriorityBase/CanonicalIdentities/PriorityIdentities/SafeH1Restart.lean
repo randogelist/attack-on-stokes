@@ -1,4 +1,4 @@
-import QFASafeH1Restart.DuhamelContinuity
+import QFASafeH1Restart.RelativeTransport
 
 open MeasureTheory Set Filter
 open scoped BigOperators Interval Topology
@@ -25,3 +25,7 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.continuousOn_restartDuhamelGradient
 #print axioms MethbokeAddon.QuasiFeffermanA.exists_unique_mild_restart_in_ball
 #print axioms MethbokeAddon.QuasiFeffermanA.SafeH1Restart.exists_local_mild_future
+#print axioms MethbokeAddon.QuasiFeffermanA.restart_relative_transport_absorption
+#print axioms MethbokeAddon.QuasiFeffermanA.restartComparisonCoefficient_integral
+#print axioms MethbokeAddon.QuasiFeffermanA.eq_zero_of_restart_relative_energy
+#print axioms MethbokeAddon.QuasiFeffermanA.eq_zero_of_restart_relative_balance
