@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Count the pinned Mathlib sources in the actual Lake setup for each target."""
+from functools import lru_cache
+import json
+from pathlib import Path
+
+from local_sources import LocalSources
+
+root = Path(__file__).resolve().parent
+original = LocalSources(Path("/var/tmp/priority-base-native-4a8238d/07-AHVRPNT-Assembly/source"))
+current = LocalSources(root)
+assert original.foundation.samefile(current.foundation)
+
+@lru_cache(maxsize=None)
+def lines(module):
+    source = current.foundation / "mathlib" / Path(*module.split(".")).with_suffix(".lean")
+    return len(source.read_bytes().splitlines())
+
+def measure(project, module):
+    owner, objects = project.artifacts(module)
+    names = [name for name in objects if name == "Mathlib" or name.startswith("Mathlib.")]
+    return len(names), sum(map(lines, names))
+
+print("target", "original_mathlib_files", "current_mathlib_files", "original_mathlib_lines",
+      "current_mathlib_lines", sep="\t")
+for target in ["Main", *sorted(json.loads((root / "goal-start-closures.json").read_text()))]:
+    module = ("Main" if target == "Main" else "AHVRPNTChecks" +
+              ("" if target == "release" else "." + target))
+    old_files, old_lines = measure(original, module)
+    new_files, new_lines = measure(current, module)
+    print(target, old_files, new_files, old_lines, new_lines, sep="\t")
