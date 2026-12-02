@@ -49,14 +49,13 @@ To update the checklist, record the accepted proof in the goal register and run 
 
 ## Priority-Base
 
-| Priority | What it supplies | Native check |
-|---|---|---|
-| NSE_A ↔ NSE_B | Reduces the whole-space/periodic equivalence to two open obstruction transfers at fixed viscosity. | [H0108](LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0108/Check.lean) |
-| $C^\infty_{\sigma,0}$ representation | Encodes smooth periodic three-dimensional data by admissible arithmetic Fourier coefficients and reconstructs the field uniquely. | [PR01](LeanCutout/CompilePackets/PlannedRoots/endpoints/PR01/Check.lean) |
-| QFB | Gives a smooth tail for every periodic three-dimensional Leray–Hopf solution with mean-zero solenoidal energy data. Continuation from zero also requires a matching regular prefix. | [PO07](LeanCutout/CompilePackets/ProjectOwners/endpoints/PO07/Check.lean) |
-| $\dot H^{1/2}_{\sigma,0}$ small-data initialisation | On $\mathbb T^3$, if $C_{\mathrm{NL}}\,\lVert a\rVert_{\dot H^{1/2}}<\nu$ with $\nu>0$, one global regular solution starts at $a$, is smooth for positive time and is unique in the Leray–Hopf class. The same datum satisfies AX6. | [PR06](LeanCutout/CompilePackets/PlannedRoots/endpoints/PR06/Check.lean) · [Lean initialisation](PriorityBase/H12Small/PriorityBase/H12Small.lean) |
-
-**AHVRPNT unconditional amendment (conductor one).** The principal-character endpoints A21 and A28 give reconstruction from continued prime powers and convergence of prime-power moments against compactly supported tests. The general A01 statement retains its AHVR hypothesis. [Amendment assembly](LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/PriorityBase.lean)
+| Priority | Native selector | What it supplies | Lean assembly |
+|---|---|---|---|
+| NSE_A ↔ NSE_B | [H0108](LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0108/Check.lean) | At fixed positive viscosity, whole-space and periodic solvability are equivalent exactly when both obstruction transfers hold. Both transfers remain open. | [Source](PriorityBase/H0108/PriorityBase/H0108.lean) |
+| $C^\infty_{\sigma,0}$ representation | [PR01](LeanCutout/CompilePackets/PlannedRoots/endpoints/PR01/Check.lean) | Encodes smooth, divergence-free, mean-zero data on $\mathbb T^3$ by admissible arithmetic Fourier coefficients and reconstructs the field uniquely. | [Source](PriorityBase/PR01/PriorityBase/PR01.lean) |
+| QFB | [PO07](LeanCutout/CompilePackets/ProjectOwners/endpoints/PO07/Check.lean) | Gives a smooth tail for every periodic 3D Leray–Hopf solution with mean-zero solenoidal energy data. Continuation from zero also requires a matching regular prefix. | [Source](PriorityBase/PO07/PriorityBasePO07.lean) |
+| $\dot H^{1/2}_{\sigma,0}$ small-data initialisation | [PR06](LeanCutout/CompilePackets/PlannedRoots/endpoints/PR06/Check.lean) | On $\mathbb T^3$, if $C_{\mathrm{NL}}\,\lVert a\rVert_{\dot H^{1/2}}<\nu$ with $\nu>0$, one global regular solution starts at $a$, is smooth for positive time and is unique in the Leray–Hopf class. The same datum satisfies AX6. | [Source](PriorityBase/H12Small/PriorityBase/H12Small.lean) |
+| AHVRPNT unconditional amendment | [A21](LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A21.lean) · [A28](LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A28.lean) | For the conductor-one principal character, A21 gives reconstruction from continued prime powers and A28 gives convergence of prime-power moments against compactly supported tests. The general A01 statement retains its AHVR hypothesis. | [Source](LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/PriorityBase.lean) |
 
 [Priority-Base statements and hypotheses](endpoints/CONSTRUCTIVE_ENTRYPOINTS.md#priority-base)
 
