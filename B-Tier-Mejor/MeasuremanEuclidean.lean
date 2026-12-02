@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Fourier.Convolution
+import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
 open FourierTransform LineDeriv
 open scoped SchwartzMap
@@ -40,7 +41,48 @@ theorem euclidean_fourier_derivative_pairing
         (SchwartzMap.convolution B (𝓕 f) (𝓕 g)) := by
   rw [SchwartzMap.fourier_lineDerivOp_eq, euclidean_fourier_pairing]
 
+/-- At a nonzero frequency the pressure symbol removes exactly the
+longitudinal part of the unprojected forcing. The derivative symbol
+is σ times the frequency vector, with σ = 2πi in our convention. -/
+theorem euclidean_pressure_projection {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] (frequency forcing : E) (hfrequency : frequency ≠ 0)
+    (σ : ℂ) (hσ : σ ≠ 0) :
+    forcing +
+        (σ * (-inner ℂ frequency forcing / (σ * ((‖frequency‖ ^ 2 : ℝ) : ℂ)))) • frequency =
+      (Submodule.span ℂ {frequency})ᗮ.starProjection forcing := by
+  have hnorm : (‖frequency‖ ^ 2 : ℝ) ≠ 0 :=
+    pow_ne_zero _ (norm_ne_zero_iff.mpr hfrequency)
+  have hden : ((‖frequency‖ ^ 2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hnorm
+  have hscalar : σ * (-inner ℂ frequency forcing / (σ * ((‖frequency‖ ^ 2 : ℝ) : ℂ))) =
+      -(inner ℂ frequency forcing / ((‖frequency‖ ^ 2 : ℝ) : ℂ)) := by
+    field_simp [hσ, hden]
+  have hproj : (Submodule.span ℂ {frequency}).starProjection forcing =
+      (inner ℂ frequency forcing / ((‖frequency‖ ^ 2 : ℝ) : ℂ)) • frequency :=
+    Submodule.starProjection_singleton ℂ (v := frequency) forcing
+  rw [hscalar, neg_smul, ← hproj]
+  have hsplit := (Submodule.span ℂ {frequency}).starProjection_add_starProjection_orthogonal forcing
+  nth_rw 1 [← hsplit]
+  abel
+
+/-- If the divergence contributes one output-frequency factor, the
+pressure coefficient is bounded uniformly even close to zero. -/
+theorem euclidean_pressure_norm_le {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] (frequency forcing : E) (hfrequency : frequency ≠ 0)
+    (σ : ℂ) (hσ : σ ≠ 0) {M : ℝ} (hforcing : ‖forcing‖ ≤ ‖frequency‖ * M) :
+    ‖-inner ℂ frequency forcing / (σ * ((‖frequency‖ ^ 2 : ℝ) : ℂ))‖ ≤ M / ‖σ‖ := by
+  have hr : 0 < ‖frequency‖ := norm_pos_iff.mpr hfrequency
+  have hs : 0 < ‖σ‖ := norm_pos_iff.mpr hσ
+  rw [norm_div, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg (sq_nonneg _)]
+  apply (div_le_iff₀ (mul_pos hs (pow_pos hr _))).mpr
+  calc
+    ‖inner ℂ frequency forcing‖ ≤ ‖frequency‖ * ‖forcing‖ := norm_inner_le_norm _ _
+    _ ≤ ‖frequency‖ * (‖frequency‖ * M) := mul_le_mul_of_nonneg_left hforcing hr.le
+    _ = M / ‖σ‖ * (‖σ‖ * ‖frequency‖ ^ 2) := by
+      field_simp [ne_of_gt hs]
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
 #print axioms Measureman.euclidean_fourier_derivative_pairing
+#print axioms Measureman.euclidean_pressure_projection
+#print axioms Measureman.euclidean_pressure_norm_le
