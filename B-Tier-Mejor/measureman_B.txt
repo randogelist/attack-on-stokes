@@ -596,6 +596,15 @@ This applies to a supplied strong trajectory and constructs no trajectory.
 The integrated estimate applies directly to a supplied native T³
 strong solution and uses the prescribed smooth datum as its initial value.
 
+Lean 4.33.0 checked the native WeakFouriermanB local existence and
+continuation theorems against the MaximalClassicalFront build. The
+axiom audit of local_initial_classical_front_exists and
+maximal_classical_lifetime_eq_top_of_uniform_H1 reported only propext,
+Classical.choice, and Quot.sound. The continuation theorem requires
+one bound on physicalH1Square (u t) for every pre-endpoint t, including
+zero. Applying the Measureman estimate to the finite-front path and
+deriving this uniform H1 bound from the Fourier estimates remain open.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
