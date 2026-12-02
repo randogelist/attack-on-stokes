@@ -1,5 +1,5 @@
-import AHVRCharacter
-import AHVRDiagonal
+import AHVRCharacterPrimitiveZeros
+import AHVRWitnessData
 import DirichletGRHArithmetic
 
 /-! The reverse implication uses the primitive functional equation and induction of
@@ -68,5 +68,12 @@ theorem textbookGRH_of_positiveAmplitude (h : PrimitivePositiveAmplitude) :
 theorem textbookGRH_of_diagonalLaw (h : PrimitiveDiagonalLaw) :
     TextbookGeneralizedRiemannHypothesis :=
   textbookGRH_of_positiveAmplitude (positiveAmplitude_of_diagonalLaw h)
+
+theorem textbookGRH_of_arithmeticHilbertVectorResolvent
+    (h : ArithmeticHilbertVectorResolvent) : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis := by
+  apply textbookGRH_of_diagonalLaw
+  intro N _ χ hχ
+  obtain ⟨ι, γ, hγ⟩ := h N χ hχ
+  exact ⟨ι, γ, hγ.referenceSummable, hγ.determinant⟩
 
 end AHVR

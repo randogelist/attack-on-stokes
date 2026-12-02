@@ -23,11 +23,4 @@ theorem principal_character_ahvr :
     CharacterWitness (1 : DirichletCharacter ℂ 1) _ xiOrdinate :=
   characterWitness_of_poisson principal_poisson_identity
 
-theorem textbookGRH_of_arithmeticHilbertVectorResolvent
-    (h : ArithmeticHilbertVectorResolvent) : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis := by
-  apply textbookGRH_of_diagonalLaw
-  intro N _ χ hχ
-  obtain ⟨ι, γ, hγ⟩ := h N χ hχ
-  exact ⟨ι, γ, hγ.referenceSummable, hγ.determinant⟩
-
 end AHVR

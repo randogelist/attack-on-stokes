@@ -151,6 +151,52 @@ private theorem ne_zero_of_deriv_eq_mul {F G : ℂ → ℂ} {s : ℂ}
     rw [ho, hd] at hle
     exact (not_lt_of_ge hle) (by exact_mod_cast Nat.lt_succ_self n)
 
+/-- On a positive-width vertical line the finite arithmetic approximant varies
+continuously with height. In the pole subtraction the integration variable
+ranges over [1, X], where the base of the complex power is strictly positive. -/
+theorem approxResponse_continuous {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    {X : ℕ} (hX : 2 ≤ X) : Continuous (approxResponse χ X) := by
+  have hp : Continuous (responsePoint X) := by
+    change Continuous (fun t : ℝ => Complex.mk (1 / 2 + width X) t)
+    simp only [Complex.mk_eq_add_mul_I]
+    exact continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
+  have hc : Continuous (fun t => completionCorrection χ (responsePoint X t)) := by
+    apply continuous_iff_continuousAt.mpr
+    intro t
+    have hre : (1 / 2 : ℝ) < (responsePoint X t).re := by
+      change 1 / 2 < 1 / 2 + width X
+      linarith [width_pos hX]
+    exact (correction_analyticAt χ hre).continuousAt.comp hp.continuousAt
+  have hs : Continuous (primeSum χ X) := by
+    unfold primeSum
+    apply continuous_finsetSum
+    intro n _
+    by_cases hn : n = 0
+    · simpa only [hn, LSeries.term_zero] using (continuous_const : Continuous fun _ : ℂ => (0 : ℂ))
+    · simp only [LSeries.term_of_ne_zero hn]
+      have hbase : (n : ℂ) ≠ 0 := by exact_mod_cast hn
+      exact continuous_const.div (continuous_iff_continuousAt.mpr
+        (fun _ => continuousAt_const_cpow hbase)) (fun z => Complex.cpow_ne_zero_iff.mpr (.inl hbase))
+  let g (z : ℂ) (u : ℝ) : ℂ := ((max 1 u : ℝ) : ℂ) ^ (-z)
+  have hg : Continuous g.uncurry := by
+    apply (Complex.continuous_ofReal.comp (continuous_const.max continuous_snd)).cpow continuous_fst.neg
+    intro x
+    exact Or.inl (lt_of_lt_of_le zero_lt_one (le_max_left 1 x.2))
+  have hi : Continuous (fun z : ℂ => ∫ u in (1 : ℝ)..(X : ℝ), (u : ℂ) ^ (-z)) := by
+    apply (intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' (μ := volume) hg 1 X).congr
+    intro z
+    apply intervalIntegral.integral_congr
+    intro u hu
+    have h1 : (1 : ℝ) ≤ X := by exact_mod_cast (show 1 ≤ X by omega)
+    rw [Set.uIcc_of_le h1] at hu
+    simp [g, max_eq_right hu.1]
+  have hcorrected : Continuous (correctedPrimeSum χ X) := by
+    unfold correctedPrimeSum
+    split
+    · exact hs.sub hi
+    · exact hs.sub continuous_const
+  exact Complex.continuous_re.comp (hc.sub (hcorrected.comp hp))
+
 private theorem fullMellin_eq_of_euler {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive)
     (L C : ℝ) (hC : 0 ≤ C)
     (hE : ∀ t ∈ Ioi (1 : ℝ), ‖psiError χ t‖ ≤ C * (L + Real.log t)^2 * t ^ (1 / 2 : ℝ))
