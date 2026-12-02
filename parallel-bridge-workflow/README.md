@@ -2,6 +2,8 @@
 
 Run the 48 bridge assignments from a full local checkout of `attack-on-stokes` using Python 3.8 or later. The runner reads the bridge register from the adjacent `endpoints/` directory. Each `stage_N` contains a `PLAN.txt` and one plain-text assignment per bridge. The plan follows the [bridge derivations](../endpoints/BRIDGE_IMPORT_DERIVATIONS.md) and their 73 direct prerequisite links. Of the 48 jobs, 45 are required and three belong to the optional M11 threshold comparison.
 
+For project CI, use a checkout in WSL-Leaner on E:. The Python job count controls parallel work inside that checkout. GitHub Actions runner slots are scheduled separately. [WSL-Leaner CI and routing](../ci/README.md)
+
 ## Run from the repository root
 
 ```sh

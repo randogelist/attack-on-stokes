@@ -57,7 +57,8 @@ Current open native obligations include Fourier/Bochner completion, Stokes trace
 | [ALL_DIMENSIONAL_CLOSURE_PLAN.txt](../endpoints/ALL_DIMENSIONAL_CLOSURE_PLAN.txt) | Seven closure packages, AB01–AB19 |
 | [DIFFERENTIAL_CLOSURE.txt](../endpoints/DIFFERENTIAL_CLOSURE.txt) · [DIFFERENTIAL_CLOSURE_ENDPOINTS.json](../endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json) | AB20–AB64, preferred differential closure architecture |
 | [Spine](../Spine/README.md) · [State](../endpoints/STATE.json) | Conditional source dependencies and evidence status |
-| [Netcup setup](../ci/netcup/README.md) · [lean-toolchain](../lean-toolchain) | Authorized execution and closure-gated retirement |
+| [CI on WSL-Leaner](../ci/README.md) | Primary target for source inspection, static import checks and package preparation |
+| [Netcup work tests](../ci/netcup/README.md) · [lean-toolchain](../lean-toolchain) | Authorized Lean execution for the registered spine and its revision-bound receipts |
 
 The frozen implementation M01–M07, AB01–AB64 and R/E/P indices are distinct from the public presentation order and remain unchanged. The original safe-Sobolev GGH root and finite-Gram Candidate 1 remain supporting infrastructure, not established native universal regularity.
 

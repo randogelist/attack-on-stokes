@@ -1,16 +1,15 @@
 # GGH Netcup accelerated work-test runner
 
-Status: PREPARED_NOT_DEPLOYED. Repository-specific work tests, never a production
-registration or certified theorem-binary publication. Provider observed at
-b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555; no provider pin adopted.
-No changes to Test02, Test03, RH-Spine, or other consumers.
+Use WSL-Leaner for routine project CI. This guide covers the separate Netcup work test for the registered GGH spine. The retained run at `bf74ecb` compiled 15 modules and audited 44 designated endpoints. The receipt is bound to that source revision. [Primary CI guide](../README.md) · [Recorded work pass](../../evidence/netcup/46620944769.json)
+
+The observed workflow provider was `b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555`. The project has no adopted provider pin.
 
 ## Acceleration and isolated lifecycle
 
 Reuse the exact complete Test02 foundation image, recorded in policy.json:
 Lean 4.33.0, Mathlib db584cd6d46c92f209a44c0f1c829460d327499d, captured
 direct-Lean environment of the earlier Mathlib-perf profile.
-Do not use the Test02 excluded-target dependency copy: GGH imports Mathlib.
+The GGH spine uses specific Mathlib modules from the complete foundation image.
 No Lake update, dependency build, cache hydration, or host Lean fallback.
 If the image or environment is missing/incompatible, stop.
 
@@ -43,14 +42,13 @@ https://github.com/randogelist/attack-on-stokes/settings/actions/runners/new
 and enter it only at the runner's interactive prompt. No existing runner
 installation or credentials are copied. The separate ggh-actions-relay.service
 runs as ggh-relay. Do not expose this public repository's runner to PR workflows.
-Manual on main; fast-on-push on bridge/B* only.
+Use manual dispatch on `main` or an eligible `bridge/B*` branch for an explicit work test. A push must touch `GGH.lean`, `Spine/**` or `ci/netcup/work-test-request.json`. On `main` the head commit message must also include `[netcup-audit]` for the relay job to run. Qualifying bridge pushes default to fast mode. [Workflow and trigger filters](../../.github/workflows/netcup-spine.yml)
 
 ## Work-test evidence
 
 Manual audit on main: Actions -> "[GGH][NETCUP][WARMBASE] Spine work test"
 -> Run workflow -> audit. Fast mode checks changed modules plus downstream
-modules. Audit mode imports Spine.Main and checks all 23 root-approved theorem
-names, theorem kind, allowed transitive axioms and records actual types.
+modules. Audit mode imports `Spine.Main` and checks each designated theorem’s name, kind and allowed transitive axioms. It records the actual types. The current policy lists 44 designated endpoints across 15 modules. [Work-test policy](policy.json)
 This is a work test, not exact production theorem-type certification.
 Host retains requests, logs, source and audit artifacts. Relay verifies
 matching request and binary archive SHA256 before GitHub artifact upload.

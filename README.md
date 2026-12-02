@@ -15,7 +15,7 @@ The objective is to represent ordinary NSE regularity through a geometric Hilber
 
 **Status:** B-Tier theorem architecture. Native PDE realization remains in progress; neither terminal conjecture has been resolved.
 
-[Project goal](PROJECT_GOAL.txt) · [Unforced statements](docs/UNFORCED.md) · [Forced statements](docs/FORCED.md) · [Formalization and evidence](docs/FORMALIZATION.md) · [Bridge source index](endpoints/BRIDGE_SOURCE_INDEX.md) · [Detailed bridge dossiers](endpoints/BRIDGE_DETAIL_INDEX.md) · [Native source refinements](endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md) · [Bridge interface and acceptance index](endpoints/BRIDGE_INTERFACE_INDEX.md) · [GGH characterisation](docs/CHARACTERISATION.md)
+[Project goal](PROJECT_GOAL.txt) · [Unforced statements](docs/UNFORCED.md) · [Forced statements](docs/FORCED.md) · [CI on WSL-Leaner](ci/README.md) · [Formalization and evidence](docs/FORMALIZATION.md) · [Bridge source index](endpoints/BRIDGE_SOURCE_INDEX.md) · [Detailed bridge dossiers](endpoints/BRIDGE_DETAIL_INDEX.md) · [Native source refinements](endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md) · [Bridge interface and acceptance index](endpoints/BRIDGE_INTERFACE_INDEX.md) · [GGH characterisation](docs/CHARACTERISATION.md)
 
 ## The theorem structure
 
@@ -400,10 +400,11 @@ The native construction order differs from the public presentation: M4 → M3 �
 | [endpoints/STATE.json](endpoints/STATE.json) | Source-bound state and active obligations |
 | [endpoints/GGH_CHARACTERISATION.json](endpoints/GGH_CHARACTERISATION.json) | CH01: small critical exact-readout inclusion |
 | [B-Tier bridge derivations](endpoints/BRIDGE_IMPORT_DERIVATIONS.md) | Pinned declarations, conditional arguments and remaining native obligations for all 48 construction targets |
-| [Parallel bridge workflow](parallel-bridge-workflow/README.md) | Local runner and 12 stages of independent job briefs for the 48 bridges |
+| [CI on WSL-Leaner](ci/README.md) | Primary CI target on E:, private Actions runner pool, shared cache and project integration status |
+| [Parallel bridge workflow](parallel-bridge-workflow/README.md) | Python runner and 12 stages of independent job briefs for the 48 bridges |
 | [endpoints/CONSTRUCTIVE_ENTRYPOINTS.json](endpoints/CONSTRUCTIVE_ENTRYPOINTS.json) | Constructive inputs, dimensional adapters and CE01–CE08 |
 | [GGH.lean](GGH.lean) · [GGH_ENDPOINT.txt](GGH_ENDPOINT.txt) | Frozen native root and conditional Candidate 1 |
 | [Spine/](Spine/) | Lean implementation and supporting conditional proofs |
-| [evidence/](evidence/) · [Netcup setup](ci/netcup/README.md) | Retained evidence and authorized work-test infrastructure |
+| [evidence/](evidence/) · [Netcup work tests](ci/netcup/README.md) | Historical receipts and the separate GGH spine work-test procedure |
 
 The original M1–M11 statements, implementation indices, project goal and source-bound evidence remain unchanged. CH01 is an additive characterisation endpoint in the construction registers. Lean 4.33.0 and pinned Mathlib are retained on Netcup for authorized work tests. No provider pin has been adopted, production registration is unarmed, and native unconditional closure and final certification remain open.
