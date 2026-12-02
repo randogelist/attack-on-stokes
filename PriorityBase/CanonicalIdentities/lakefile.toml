@@ -398,3 +398,4 @@ globs = [
 
 [[lean_lib]]
 name = "PriorityIdentities"
+globs = ["PriorityIdentities", "PriorityIdentities.FouriermanWholeSpace"]
