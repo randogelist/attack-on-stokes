@@ -426,6 +426,10 @@ The weighted estimate splits the inhomogeneous Sobolev weight
 between the input frequencies and bounds the result by the sum of
 two convolutions with one weighted input each.
 
+The resulting square-mass estimate controls the Sobolev-weighted
+convolution by the product of the squared L¹ mass and the weighted
+L² mass. The proof uses invariance under translation and reflection.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

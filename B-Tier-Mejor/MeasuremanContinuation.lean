@@ -467,6 +467,52 @@ theorem weighted_convolution_le {F : Type*} [SeminormedAddCommGroup F]
       congr 2
       ac_rfl
 
+/-- The weighted convolution of one amplitude with itself is square
+integrable under the corresponding L¹ and weighted L² hypotheses. -/
+theorem weighted_convolution_square_mass_le {F : Type*} [SeminormedAddCommGroup F]
+    [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
+    (μ : Measure F) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    [μ.IsAddRightInvariant] {a : F → ℝ≥0∞} (ha : Measurable a) (m : ℕ) :
+    let w (y : F) := ENNReal.ofReal ((1 + ‖y‖) ^ m)
+    (∫⁻ x, (w x * (∫⁻ y, a y * a (x - y) ∂μ)) ^ 2 ∂μ) ≤
+      (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) ^ 2 *
+        ((∫⁻ x, a x ∂μ) ^ 2 * (∫⁻ x, (w x * a x) ^ 2 ∂μ)) := by
+  let w (y : F) := ENNReal.ofReal ((1 + ‖y‖) ^ m)
+  let C := ENNReal.ofReal ((2 : ℝ) ^ m)
+  let v (y : F) := w y * a y
+  let convolution (x : F) := ∫⁻ y, a y * v (x - y) ∂μ
+  have hw : Measurable w := by dsimp [w]; fun_prop
+  have hv : Measurable v := hw.mul ha
+  have hconv : Measurable convolution := by
+    exact Measurable.lintegral_prod_right'
+      ((ha.comp measurable_snd).mul (hv.comp (measurable_fst.sub measurable_snd)))
+  have hswap (x : F) : (∫⁻ y, v y * a (x - y) ∂μ) = convolution x := by
+    have hm : Measurable (fun y => v y * a (x - y)) :=
+      hv.mul (ha.comp (measurable_const.sub measurable_id))
+    rw [← (μ.measurePreserving_sub_left x).lintegral_comp hm]
+    apply lintegral_congr
+    intro y
+    change v (x - y) * a (x - (x - y)) = a y * v (x - y)
+    rw [sub_sub_cancel, mul_comm]
+  have hpoint (x : F) : w x * (∫⁻ y, a y * a (x - y) ∂μ) ≤
+      (C * 2) * convolution x := by
+    have h := weighted_convolution_le μ ha m x
+    change w x * (∫⁻ y, a y * a (x - y) ∂μ) ≤
+      C * ((∫⁻ y, v y * a (x - y) ∂μ) + convolution x) at h
+    rw [hswap, ← two_mul, ← mul_assoc] at h
+    exact h
+  change (∫⁻ x, (w x * (∫⁻ y, a y * a (x - y) ∂μ)) ^ 2 ∂μ) ≤
+    (C * 2) ^ 2 * ((∫⁻ x, a x ∂μ) ^ 2 * (∫⁻ x, v x ^ 2 ∂μ))
+  calc
+    _ ≤ ∫⁻ x, ((C * 2) * convolution x) ^ 2 ∂μ :=
+      lintegral_mono fun x => pow_le_pow_left' (hpoint x) 2
+    _ = (C * 2) ^ 2 * (∫⁻ x, convolution x ^ 2 ∂μ) := by
+      simp only [mul_pow]
+      exact lintegral_const_mul _ (hconv.pow_const (2 : ℕ))
+    _ ≤ _ := by
+      gcongr
+      exact convolution_square_mass_le μ ha hv
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -485,3 +531,4 @@ end Measureman
 #print axioms Measureman.convolution_square_mass_le
 #print axioms Measureman.sobolevWeight_split
 #print axioms Measureman.weighted_convolution_le
+#print axioms Measureman.weighted_convolution_square_mass_le
