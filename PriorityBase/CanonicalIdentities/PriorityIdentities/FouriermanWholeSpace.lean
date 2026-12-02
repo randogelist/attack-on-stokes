@@ -1890,3 +1890,23 @@ theorem wholeSpaceThree_enstrophy_balance_of_ae_momentum_normalized_pressure
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_balance_of_ae_momentum_normalized_pressure
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+theorem wholeSpaceThree_pressure_mixed_partials
+    (ψ : Space → ℝ) (hψ : ContDiff ℝ 2 ψ) (x : Space) (i j : Fin 3) :
+    fderiv ℝ (fun y => fderiv ℝ ψ y (coordinateVector i)) x (coordinateVector j) =
+      fderiv ℝ (fun y => fderiv ℝ ψ y (coordinateVector j)) x (coordinateVector i) := by
+  have hd : ContDiff ℝ 1 (fderiv ℝ ψ) := hψ.fderiv_right (by norm_num)
+  rw [fderiv_clm_apply (hd.differentiable one_ne_zero x) (differentiableAt_const (coordinateVector i)),
+    fderiv_clm_apply (hd.differentiable one_ne_zero x) (differentiableAt_const (coordinateVector j))]
+  simp only [fderiv_const_apply, add_apply, zero_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.map_zero, zero_add]
+  exact hψ.contDiffAt.isSymmSndFDerivAt (by simp)
+    (coordinateVector j) (coordinateVector i)
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_pressure_mixed_partials
