@@ -2257,6 +2257,45 @@ theorem exists_euclidean_mild_solution {V E : Type*}
     rw [hu_eq r, hu_eq t] at h
     exact h
 
+/-- Two continuous mild paths with the same free evolution agree on a
+short interval determined by their common norm bound. -/
+theorem eq_mild_paths_of_short_interval {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {a T C M : ℝ} (ha : 0 < a) (hT : 0 ≤ T)
+    (hC : 0 ≤ C) (hM : 0 ≤ M) (hsmall : 2 * (C * (2 * Real.sqrt T / Real.sqrt a)) * M < 1)
+    (K : ℝ → E →L[ℝ] E →L[ℝ] E) (hK : ContinuousOn K (Set.Ioi 0))
+    (hKnorm : ∀ s > 0, ∀ x y, ‖K s x y‖ ≤ C * ‖x‖ * ‖y‖ * (Real.sqrt (a * s))⁻¹)
+    (free : ℝ → E) {u v : C(Set.Icc (0 : ℝ) T, E)} (hu : ‖u‖ ≤ M) (hv : ‖v‖ ≤ M)
+    (huEq : ∀ t : Set.Icc (0 : ℝ) T, u t = free t +
+      ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT u s) (Set.IccExtend hT u s))
+    (hvEq : ∀ t : Set.Icc (0 : ℝ) T, v t = free t +
+      ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT v s) (Set.IccExtend hT v s)) :
+    u = v := by
+  obtain ⟨B, hB⟩ := exists_heatDuhamelCLM ha hT hC K hK hKnorm
+  have he : u - v = B u u - B v v := by
+    apply ContinuousMap.ext
+    intro t
+    change u t - v t = B u u t - B v v t
+    rw [huEq t, hvEq t, (hB u u).1 t, (hB v v).1 t, add_sub_add_left_eq_sub]
+  have hsplit : B u u - B v v = B (u - v) u + B v (u - v) := by
+    simp only [map_sub, ContinuousLinearMap.sub_apply]
+    abel
+  let c := C * (2 * Real.sqrt T / Real.sqrt a)
+  have hc : 0 ≤ c := by dsimp [c]; positivity
+  have hdiff : ‖u - v‖ ≤ (2 * c * M) * ‖u - v‖ := by
+    calc
+      _ = ‖B (u - v) u + B v (u - v)‖ := congrArg norm (he.trans hsplit)
+      _ ≤ ‖B (u - v) u‖ + ‖B v (u - v)‖ := norm_add_le _ _
+      _ ≤ c * ‖u - v‖ * M + c * M * ‖u - v‖ := by
+        apply add_le_add
+        · exact ((hB (u - v) u).2).trans (by gcongr)
+        · exact ((hB v (u - v)).2).trans (by gcongr)
+      _ = _ := by ring
+  apply sub_eq_zero.mp
+  apply norm_eq_zero.mp
+  by_contra hne
+  have hp := lt_of_le_of_ne (norm_nonneg (u - v)) (Ne.symm hne)
+  exact (not_lt_of_ge hdiff) (by nlinarith [mul_lt_mul_of_pos_right hsmall hp])
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2320,3 +2359,4 @@ end Measureman
 #print axioms Measureman.heatL2CLM_apply
 #print axioms Measureman.heatL2_comp_of_fourierSymbol
 #print axioms Measureman.mild_restart_identity
+#print axioms Measureman.eq_mild_paths_of_short_interval
