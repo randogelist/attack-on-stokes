@@ -169,6 +169,72 @@ private theorem piola_zero (b : X → X) (x : X) : piola b (fun _ => 0) x = 0 :=
   ext i
   fin_cases i <;> simp [piola, flux, minorD, hd, vec, PiLp.add_apply]
 
+
+private noncomputable def baseBump : ContDiffBump (0 : X) := ⟨2,3,by norm_num,by norm_num⟩
+private noncomputable def baseMap (x : X) : X := baseBump x • x
+private theorem smoothBase : ContDiff ℝ ∞ baseMap := baseBump.contDiff.smul contDiff_id
+
+private theorem scale_div {b : X → X} (hb : ContDiff ℝ ∞ b) (c : ℝ) (x : X) :
+    divergence (fun y => b (c • y)) x = c * divergence b (c • x) := by
+  let L : X →L[ℝ] X := c • ContinuousLinearMap.id ℝ X
+  have H := ((hb.differentiable (by simp) (L x)).hasFDerivAt.comp x L.hasFDerivAt).fderiv
+  unfold divergence spatialDerivative
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  change (fderiv ℝ (b ∘ L) x (Euclidean.basis i)) i = _
+  rw [H]
+  simp [L, PiLp.smul_apply]
+
+private noncomputable def localized (R : ℝ) (b : X → X) (x : X) : X :=
+  piola (fun y => b (R • y)) baseMap (R⁻¹ • x)
+
+private theorem localize_inside (b : X → X) {R : ℝ} (hR : 0 < R)
+    {x : X} (hx : x ∈ Metric.closedBall 0 R) : localized R b x = b x := by
+  have hr : ‖R⁻¹ • x‖ ≤ 1 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR), inv_mul_le_iff₀ hR, mul_one]
+    simpa using Metric.mem_closedBall.mp hx
+  have ball : R⁻¹ • x ∈ Metric.ball (0 : X) 2 := by simpa using (lt_of_le_of_lt hr (by norm_num : (1:ℝ)<2))
+  have he : baseMap =ᶠ[𝓝 (R⁻¹ • x)] id := by
+    filter_upwards [Metric.isOpen_ball.mem_nhds ball] with y hy
+    change baseBump y • y = y
+    rw [baseBump.one_of_mem_closedBall (Metric.ball_subset_closedBall hy), one_smul]
+  unfold localized
+  rw [piola_congr he, piola_id]
+  simp [smul_smul, hR.ne']
+
+private theorem localize_outside (b : X → X) {R : ℝ} (hR : 0 < R)
+    {x : X} (hx : x ∉ Metric.closedBall 0 (3*R)) : localized R b x = 0 := by
+  have hr : 3 < ‖R⁻¹ • x‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR), lt_inv_mul_iff₀ hR]
+    have hn : 3*R < ‖x‖ := by simpa using hx
+    linarith
+  have out : R⁻¹ • x ∉ Metric.closedBall (0 : X) 3 := by simpa using hr
+  have he : baseMap =ᶠ[𝓝 (R⁻¹ • x)] (fun _ => 0) := by
+    filter_upwards [Metric.isClosed_closedBall.isOpen_compl.mem_nhds out] with y hy
+    change baseBump y • y = 0
+    rw [baseBump.zero_of_le_dist (le_of_not_ge (show ¬ Dist.dist y 0 ≤ 3 from hy)), zero_smul]
+  exact (piola_congr he _).trans (piola_zero _ _)
+
+private theorem localized_spec (b : X → X) (hb : ContDiff ℝ ∞ b)
+    (hdiv : ∀ x, divergence b x = 0) {R : ℝ} (hR : 0 < R) :
+    ∃ a : Euclidean.Datum 3, (a.value : X → X) = localized R b ∧
+      tsupport a.value ⊆ Metric.closedBall 0 (3*R) := by
+  have dilation (c : ℝ) : ContDiff ℝ ∞ (fun y : X => c • y) :=
+    (c • ContinuousLinearMap.id ℝ X).contDiff
+  have hs : ContDiff ℝ ∞ (fun y : X => b (R • y)) := hb.comp (dilation R)
+  have hc : ContDiff ℝ ∞ (localized R b) :=
+    (piola_smooth hs smoothBase).comp (dilation R⁻¹)
+  have supp : tsupport (localized R b) ⊆ Metric.closedBall 0 (3*R) :=
+    closure_minimal (fun x hx => by by_contra hn; exact hx (localize_outside b hR hn)) Metric.isClosed_closedBall
+  have compact : HasCompactSupport (localized R b) :=
+    (isCompact_closedBall (0 : X) (3*R)).of_isClosed_subset isClosed_closure supp
+  refine ⟨⟨compact.toSchwartzMap hc, ?_⟩, rfl, supp⟩
+  intro x
+  change divergence (fun y => piola (fun z => b (R • z)) baseMap (R⁻¹ • y)) x = 0
+  rw [scale_div (piola_smooth hs smoothBase), piola_divergence hs smoothBase, scale_div hb, hdiv]
+  ring
+
 /-- Every smooth solenoidal field on the lifted three-dimensional space
 has a compactly supported solenoidal Schwartz extension of its restriction
 to a prescribed closed ball. -/
@@ -176,35 +242,134 @@ theorem exists_localized_datum (b : X → X) (hb : ContDiff ℝ ∞ b)
     (hdiv : ∀ x, divergence b x = 0) {R : ℝ} (hR : 0 < R) :
     ∃ a : Euclidean.Datum 3, Set.EqOn a.value b (Metric.closedBall 0 R) ∧
       tsupport a.value ⊆ Metric.closedBall 0 (3*R) := by
-  let χ : ContDiffBump (0 : X) := ⟨2*R, 3*R, by linarith, by linarith⟩
-  let F (x : X) := χ x • x
-  have hF : ContDiff ℝ ∞ F := χ.contDiff.smul contDiff_id
-  let v := piola b F
-  have inside {x : X} (hx : x ∈ Metric.closedBall 0 R) : v x = b x := by
-    have ball : x ∈ Metric.ball (0 : X) (2*R) := by
-      exact lt_of_le_of_lt (Metric.mem_closedBall.mp hx) (by linarith)
-    have h : F =ᶠ[𝓝 x] id := by
-      filter_upwards [Metric.isOpen_ball.mem_nhds ball] with y hy
-      change χ y • y = y
-      rw [χ.one_of_mem_closedBall (Metric.ball_subset_closedBall hy), one_smul]
-    exact (piola_congr h b).trans (piola_id b x)
-  have outside {x : X} (hx : x ∉ Metric.closedBall 0 (3*R)) : v x = 0 := by
-    have h : F =ᶠ[𝓝 x] (fun _ => 0) := by
-      filter_upwards [Metric.isClosed_closedBall.isOpen_compl.mem_nhds hx] with y hy
-      change χ y • y = 0
-      rw [χ.zero_of_le_dist (le_of_not_ge (show ¬ Dist.dist y 0 ≤ 3*R from hy)), zero_smul]
-    exact (piola_congr h b).trans (piola_zero b x)
-  have supp : tsupport v ⊆ Metric.closedBall 0 (3*R) :=
-    closure_minimal (fun x hx => by by_contra hn; exact hx (outside hn)) Metric.isClosed_closedBall
-  have compact : HasCompactSupport v :=
-    (isCompact_closedBall (0 : X) (3*R)).of_isClosed_subset isClosed_closure supp
-  let a : Euclidean.Datum 3 := ⟨compact.toSchwartzMap (piola_smooth hb hF), by
-    intro x
-    change divergence (piola b F) x = 0
-    rw [piola_divergence hb hF, hdiv, zero_mul]⟩
-  exact ⟨a, fun _ hx => inside hx, supp⟩
+  obtain ⟨a,he,hs⟩ := localized_spec b hb hdiv hR
+  exact ⟨a, fun x hx => (congrFun he x).trans (localize_inside b hR hx), hs⟩
 
 #print axioms exists_localized_datum
+
+
+/-- The Piola localization of a bounded field stays bounded independently
+of the radius. The cofactor matrix is evaluated on one fixed compact ball. -/
+theorem exists_uniformly_bounded_localized_data (b : X → X) (hb : ContDiff ℝ ∞ b)
+    (hdiv : ∀ x, divergence b x = 0) {B : ℝ} (hB : ∀ x, ‖b x‖ ≤ B) :
+    ∃ C : ℝ, ∀ R > (0:ℝ), ∃ a : Euclidean.Datum 3,
+      Set.EqOn a.value b (Metric.closedBall 0 R) ∧
+      tsupport a.value ⊆ Metric.closedBall 0 (3*R) ∧ ∀ x, ‖a.value x‖ ≤ C := by
+  let f := component baseMap
+  let col (j k : Fin 3) := flux (fun _ => 1) (f j) (f k)
+  have hc (j k : Fin 3) : Continuous (col j k) :=
+    (smoothFlux contDiff_const (smoothComp smoothBase j) (smoothComp smoothBase k)).continuous
+  let A (y : X) := ‖col 1 2 y‖ + ‖col 2 0 y‖ + ‖col 0 1 y‖
+  have cA : Continuous A := (((hc 1 2).norm.add (hc 2 0).norm).add (hc 0 1).norm)
+  obtain ⟨K,hK⟩ := (isCompact_closedBall (0:X) 3).exists_bound_of_continuousOn cA.continuousOn
+  have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
+  refine ⟨max (B*K) 0, ?_⟩
+  intro R hR
+  obtain ⟨a,he,hs⟩ := localized_spec b hb hdiv hR
+  refine ⟨a,fun x hx => (congrFun he x).trans (localize_inside b hR hx),hs,?_⟩
+  intro x
+  rw [congrFun he x]
+  by_cases hx : x ∈ Metric.closedBall 0 (3*R)
+  · let y := R⁻¹ • x
+    have hy : y ∈ Metric.closedBall (0:X) 3 := by
+      change Dist.dist (R⁻¹ • x) 0 ≤ 3
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR), inv_mul_le_iff₀ hR]
+      have h := Metric.mem_closedBall.mp hx
+      simpa [mul_comm] using h
+    let z := b (R • baseMap y)
+    have extract (w : X → ℝ) (j k : Fin 3) : flux w (f j) (f k) y = w y • col j k y := by
+      ext l
+      fin_cases l <;> simp [flux, col, vec, PiLp.smul_apply]
+    have eq : localized R b x = z 0 • col 1 2 y + z 1 • col 2 0 y + z 2 • col 0 1 y := by
+      exact congrArg₂ (· + ·) (congrArg₂ (· + ·) (extract _ 1 2) (extract _ 2 0)) (extract _ 0 1)
+    have scalar (j : Fin 3) : ‖z j‖ ≤ B := (PiLp.norm_apply_le z j).trans (hB _)
+    have term (i j k : Fin 3) : ‖z i • col j k y‖ ≤ B * ‖col j k y‖ := by
+      rw [norm_smul]
+      exact mul_le_mul_of_nonneg_right (scalar i) (norm_nonneg _)
+    have hAy : A y ≤ K := (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hK y hy)
+    rw [eq]
+    calc
+      _ ≤ (‖z 0 • col 1 2 y‖ + ‖z 1 • col 2 0 y‖) + ‖z 2 • col 0 1 y‖ :=
+        (norm_add_le _ _).trans (add_le_add_left (norm_add_le _ _) _)
+      _ ≤ B*‖col 1 2 y‖ + B*‖col 2 0 y‖ + B*‖col 0 1 y‖ :=
+        add_le_add (add_le_add (term 0 1 2) (term 1 2 0)) (term 2 0 1)
+      _ = B * A y := by dsimp [A]; ring
+      _ ≤ B*K := mul_le_mul_of_nonneg_left hAy hB0
+      _ ≤ _ := le_max_left _ _
+  · rw [localize_outside b hR hx, norm_zero]
+    exact le_max_right _ _
+
+#print axioms exists_uniformly_bounded_localized_data
+
+
+open Filter MeasureTheory ProbabilityTheory
+
+/-- Gaussian averages of uniformly bounded localized data converge to the
+free heat evolution uniformly on every bounded space-time cylinder, with
+the variance 2νt prescribed by the viscosity. -/
+theorem localized_heat_convergence (a : ℕ → X → X) (b : X → X)
+    (ca : ∀ n, Continuous (a n)) (cb : Continuous b)
+    {A B : ℝ} (ha : ∀ n x, ‖a n x‖ ≤ A) (hb : ∀ x, ‖b x‖ ≤ B)
+    (agree : ∀ n, Set.EqOn (a n) b (Metric.closedBall 0 ((n:ℝ)+1)))
+    {ν H : ℝ} (hν : 0 ≤ ν) (D : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n in atTop, ∀ x : X, ‖x‖ ≤ D → ∀ t ∈ Set.Icc (0:ℝ) H,
+      ‖(∫ z, a n (x + Real.sqrt (2*ν*t) • z) ∂(stdGaussian X)) -
+        (∫ z, b (x + Real.sqrt (2*ν*t) • z) ∂(stdGaussian X))‖ < ε := by
+  let μ : Measure X := stdGaussian X
+  let : IsFiniteMeasure μ := inferInstanceAs (IsFiniteMeasure (stdGaussian X))
+  let S := Real.sqrt (2*ν*H)
+  let M := A+B
+  have m0 : 0 ≤ M := add_nonneg ((norm_nonneg _).trans (ha 0 0)) ((norm_nonneg _).trans (hb 0))
+  let far (n : ℕ) := {z : X | (n:ℝ)+1 < D + S*‖z‖}
+  let tail (n : ℕ) := (far n).indicator (fun _ : X => M)
+  have meas (n : ℕ) : MeasurableSet (far n) := isOpen_lt continuous_const
+    (continuous_const.add (continuous_const.mul continuous_norm)) |>.measurableSet
+  have intTail (n : ℕ) : Integrable (tail n) μ := (integrable_const M).indicator (meas n)
+  have lim : Tendsto (fun n => ∫ z, tail n z ∂μ) atTop (𝓝 0) := by
+    have hh := tendsto_integral_of_dominated_convergence (μ := μ) (F := tail) (f := fun _ => 0)
+      (fun _ => M) (fun n => (intTail n).aestronglyMeasurable) (integrable_const M)
+    simp only [integral_zero] at hh
+    apply hh
+    · intro n
+      apply Eventually.of_forall
+      intro z
+      by_cases hz : z ∈ far n <;> simp [tail,hz,Real.norm_eq_abs,abs_of_nonneg m0,m0]
+    · apply Eventually.of_forall
+      intro z
+      obtain ⟨N,hN⟩ := exists_nat_ge (D + S*‖z‖)
+      apply tendsto_const_nhds.congr'
+      filter_upwards [eventually_ge_atTop N] with n hn
+      have h : z ∉ far n := by
+        change ¬ (n:ℝ)+1 < D + S*‖z‖
+        have hle : (N:ℝ) ≤ n := Nat.cast_le.mpr hn
+        linarith
+      simp [tail,h]
+  filter_upwards [lim.eventually (gt_mem_nhds hε)] with n hn
+  intro x hx t ht
+  let c := Real.sqrt (2*ν*t)
+  let shift (z : X) := x + c • z
+  have cs : Continuous shift := continuous_const.add (c • ContinuousLinearMap.id ℝ X).continuous
+  have rad : c ≤ S := Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left ht.2 (by positivity))
+  have ia : Integrable (fun z => a n (shift z)) μ := Integrable.of_bound ((ca n).comp cs).aestronglyMeasurable A
+    (Eventually.of_forall (fun z => ha n (shift z)))
+  have ib : Integrable (fun z => b (shift z)) μ := Integrable.of_bound (cb.comp cs).aestronglyMeasurable B
+    (Eventually.of_forall (fun z => hb (shift z)))
+  change ‖(∫ z, a n (shift z) ∂μ) - ∫ z, b (shift z) ∂μ‖ < ε
+  rw [← integral_sub ia ib]
+  apply lt_of_le_of_lt ((norm_integral_le_integral_norm _).trans (integral_mono (ia.sub ib).norm (intTail n) ?_)) hn
+  intro z
+  change ‖a n (shift z) - b (shift z)‖ ≤ tail n z
+  by_cases hz : z ∈ far n
+  · simpa only [tail, Set.indicator_of_mem hz, M] using
+      (norm_sub_le (a n (shift z)) (b (shift z))).trans (add_le_add (ha n _) (hb _))
+  · have hin : shift z ∈ Metric.closedBall 0 ((n:ℝ)+1) := by
+      rw [Metric.mem_closedBall, dist_zero_right]
+      apply (norm_add_le _ _).trans
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
+      exact (add_le_add hx (mul_le_mul_of_nonneg_right rad (norm_nonneg z))).trans (le_of_not_gt hz)
+    simp [tail,hz,agree n hin]
+
+#print axioms localized_heat_convergence
 
 end Localization
 end D1Transfer

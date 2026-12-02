@@ -275,6 +275,49 @@ theorem periodic_local_comparison_excludes_finite_front
 #print axioms periodic_local_comparison_excludes_finite_front
 
 
+
+private theorem periodic_field_bounded (b : Field) (hb : SmoothSigmaZero b) : ∃ B, ∀ x, ‖b x‖ ≤ B := by
+  obtain ⟨B,hB⟩ := isCompact_unitCube.exists_bound_of_continuousOn hb.smooth.continuous.continuousOn
+  refine ⟨B, ?_⟩
+  intro x
+  let y : Vec := WithLp.toLp 2 (fun i => Int.fract (x i))
+  have hq : Periodic.quotientPoint y = Periodic.quotientPoint x := by
+    funext j
+    exact AddCircle.coe_fract _
+  rw [← periodic_eq_of_same_quotient b hb.periodic hq]
+  exact hB y (fun i => ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩)
+
+/-- The global comparison solutions supplied by the whole-space hypothesis
+can be chosen with uniformly bounded initial velocities. Their Gaussian
+heat evolutions converge on every bounded cylinder to the heat evolution
+of the native periodic lift. -/
+theorem localized_wholeSpace_heat_comparison_of_A {ν : ℝ} (hA : AllDimensions.NSE_A 3 ν)
+    (b : Field) (hb : SmoothSigmaZero b) :
+    ∃ (a : ℕ → Euclidean.Datum 3) (v : ℕ → Euclidean.Velocity 3) (q : ℕ → Euclidean.Pressure 3),
+      (∀ n, Euclidean.Evolution ν (a n) (v n) (q n) ⊤) ∧
+      (∀ n, tsupport (a n).value ⊆ Metric.closedBall 0 (3*((n:ℝ)+1))) ∧
+      (∀ n, Set.EqOn (v n 0) b (Metric.closedBall 0 ((n:ℝ)+1))) ∧
+      (∃ C : ℝ, ∀ n x, ‖v n 0 x‖ ≤ C) ∧
+      (0 ≤ ν → ∀ D H ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ x : Vec, ‖x‖ ≤ D →
+        ∀ t ∈ Set.Icc (0:ℝ) H,
+          ‖(∫ z, v n 0 (x + Real.sqrt (2*ν*t) • z) ∂(ProbabilityTheory.stdGaussian Vec)) -
+            (∫ z, b (x + Real.sqrt (2*ν*t) • z) ∂(ProbabilityTheory.stdGaussian Vec))‖ < ε) := by
+  obtain ⟨B,hB⟩ := periodic_field_bounded b hb
+  obtain ⟨C,data⟩ := Localization.exists_uniformly_bounded_localized_data b hb.smooth hb.divergence_free hB
+  choose a heq hsup hbound using fun n : ℕ => data ((n:ℝ)+1) (by positivity)
+  have sols (n : ℕ) := hA (a n)
+  choose v q hsol using sols
+  have eq (n : ℕ) : Set.EqOn (v n 0) b (Metric.closedBall 0 ((n:ℝ)+1)) := (hsol n).initial ▸ heq n
+  have bounded (n : ℕ) (x : Vec) : ‖v n 0 x‖ ≤ C := (hsol n).initial ▸ hbound n x
+  refine ⟨a,v,q,hsol,hsup,eq,⟨C,bounded⟩,?_⟩
+  intro hν D H ε hε
+  apply Localization.localized_heat_convergence _ b _ hb.smooth.continuous bounded hB eq hν D hε
+  intro n
+  rw [(hsol n).initial]
+  exact (a n).value.continuous
+
+#print axioms localized_wholeSpace_heat_comparison_of_A
+
 /-- For an actual admissible periodic field, whole-space regularity
 supplies a family of global Euclidean evolutions. On every fixed compact
 set their initial velocities eventually agree exactly with the lift. -/
@@ -284,17 +327,12 @@ theorem localized_wholeSpace_comparison_of_A {ν : ℝ} (hA : AllDimensions.NSE_
       (∀ n, Euclidean.Evolution ν (a n) (v n) (q n) ⊤) ∧
       (∀ n, tsupport (a n).value ⊆ Metric.closedBall 0 (3*((n:ℝ)+1))) ∧
       ∀ K : Set Vec, IsCompact K → ∀ᶠ n in atTop, Set.EqOn (v n 0) b K := by
-  have data (n : ℕ) := Localization.exists_localized_datum b hb.smooth hb.divergence_free
-    (show 0 < (n : ℝ) + 1 by positivity)
-  choose a heq hsup using data
-  have solutions (n : ℕ) := hA (a n)
-  choose v q hsol using solutions
+  obtain ⟨a,v,q,hsol,hsup,heq,_,_⟩ := localized_wholeSpace_heat_comparison_of_A hA b hb
   refine ⟨a,v,q,hsol,hsup,?_⟩
   intro K hk
   obtain ⟨C,hC⟩ := hk.exists_bound_of_continuousOn (f := fun x : Vec => x) continuous_id.continuousOn
   obtain ⟨N,hN⟩ := exists_nat_ge C
   filter_upwards [eventually_ge_atTop N] with n hn
-  rw [(hsol n).initial]
   apply (heq n).mono
   intro x hx
   rw [Metric.mem_closedBall, dist_zero_right]
