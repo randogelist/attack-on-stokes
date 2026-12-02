@@ -676,9 +676,21 @@ gradient. Finite mass and finite first moment of the pressure symbol
 give a continuously differentiable pressure in space. This uses the
 same velocity for incompressibility, advection, pressure and viscosity.
 Lean 4.33.0 checked the existence theorem and the pressure and divergence
-identities with propext, Classical.choice and Quot.sound. Recovery of
-real-valued fields from real data, higher spacetime regularity and the
-Gaussian event argument remain open.
+identities with propext, Classical.choice and Quot.sound.
+
+For real data, complex conjugation followed by frequency reflection
+commutes with heat evolution and the weighted bilinear kernel. The sign
+of the Fourier divergence cancels the conjugation of the imaginary
+derivative coefficient. Mild uniqueness therefore propagates Hermitian
+symmetry at every nonnegative time. Fourier inversion gives real
+velocity, and inversion of the longitudinal pressure symbol gives real
+pressure. The theorem exists_global_real_velocity_pressure takes a real
+solenoidal Schwartz datum directly. It yields real velocity and pressure,
+the prescribed initial trace, physical incompressibility and the
+positive-time unforced momentum equation with advection Dv[v].
+Lean 4.33.0 checked this theorem with propext, Classical.choice and
+Quot.sound. Higher spacetime regularity and the Gaussian event argument
+remain open.
 The registered torus and Euclidean probability bridges remain open.
 
 Repository sources
