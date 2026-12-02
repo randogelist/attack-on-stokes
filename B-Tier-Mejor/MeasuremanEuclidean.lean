@@ -3844,6 +3844,39 @@ theorem exists_global_euclidean_mild_solution {V E : Type*}
     exact transfer ht initial (hp t ⟨ht, hT.le⟩) (fun s hs => (hag s (hs.2.trans hT.le)).symm)
   exact ⟨K, C, hC, hc, hKn, hKrep, z, hz, atZero (T := 0) le_rfl initial (fun t ht => he t ht.1), he⟩
 
+/-- Polynomially weighted Fourier L² data have a spatially differentiable
+inverse transform to every order covered by the weight and dimension. -/
+theorem contDiff_inverse_weighted_state {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {m : ℕ}
+    (hm : Module.finrank ℝ V < 2 * m) (k : ℕ) (U : Lp E 2 (volume : Measure V)) :
+    let f (x : V) := (((1 + ‖x‖) ^ (m+k) : ℝ))⁻¹ • U x
+    ContDiff ℝ k (𝓕⁻ f) := by
+  intro f
+  have moments (j : ℕ) (hj : j ≤ k) :
+      Integrable (fun x => ‖x‖ ^ j * ‖f x‖) volume := by
+    let b (x : V) := ‖x‖ ^ j * (((1 + ‖x‖) ^ (m+k) : ℝ))⁻¹
+    have hb : MemLp b 2 volume := by
+      apply (memLp_polynomialWeight_inv (V := V) hm).of_le (by dsimp [b]; fun_prop)
+      filter_upwards with x
+      rw [Real.norm_of_nonneg (by dsimp [b]; positivity), Real.norm_of_nonneg (by positivity)]
+      have hpow : ‖x‖ ^ j ≤ (1 + ‖x‖) ^ k :=
+        (pow_le_pow_left₀ (norm_nonneg x) (by linarith : ‖x‖ ≤ 1 + ‖x‖) j).trans
+          (pow_le_pow_right₀ (le_add_of_nonneg_right (norm_nonneg x)) hj)
+      unfold b
+      rw [pow_add, ← div_eq_mul_inv]
+      apply (div_le_iff₀ (by positivity)).mpr
+      simpa only [← mul_assoc, inv_mul_cancel₀ (by positivity : (1 + ‖x‖) ^ m ≠ 0), one_mul] using hpow
+    have h := hb.integrable_mul (Lp.memLp U).norm
+    change Integrable (fun x => b x * ‖U x‖) volume at h
+    have hn (x : V) : 0 ≤ (((1 + ‖x‖) ^ (m+k) : ℝ))⁻¹ := by positivity
+    simpa only [b, f, norm_smul, Real.norm_of_nonneg (hn _), mul_assoc] using h
+  have hfour : ContDiff ℝ k (𝓕 f) := Real.contDiff_fourier (N := (k : ℕ∞)) (fun j hj => moments j (by exact_mod_cast hj))
+  have heq : 𝓕⁻ f = (𝓕 f) ∘ (fun x : V => -x) := funext (Real.fourierInv_eq_fourier_neg f)
+  rw [heq]
+  exact hfour.comp contDiff_id.neg
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3943,3 +3976,4 @@ end Measureman
 #print axioms Measureman.intervalIntegrable_heatDuhamel_path
 #print axioms Measureman.exists_global_path_of_uniform_extension
 #print axioms Measureman.exists_global_euclidean_mild_solution
+#print axioms Measureman.contDiff_inverse_weighted_state
