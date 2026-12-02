@@ -1,0 +1,35 @@
+⚠ [3591/3597] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:17:4: Unused tactic linter: `(intros;
+  apply _root_.GlobalTheory.FactorOrderExistence.exists_factor_order <;> assumption)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:18:4: Unused tactic linter: `(intros;
+  apply @_root_.GlobalTheory.FactorOrderExistence.exists_factor_order <;>
+    first
+    | assumption
+    | infer_instance)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:19:4: Unused tactic linter: `(intros; exact _root_.GlobalTheory.FactorOrderExistence.exists_factor_order ..)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:17:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:18:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:19:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3595/3597] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FinsumMemLeOfSubset.lean:41:15: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_one, one_mul] at hlog ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3597/3597] Built AHVRPrimeWindowCount (3.4s)
+Build completed successfully (3597 jobs).
+Elapsed 6.71 seconds

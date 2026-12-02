@@ -1,0 +1,8 @@
+Requested targets: 0
+Checked 3011 public names in 145 original modules.
+ahvrpnt-reduced MISSING amitsur_charpoly_mem_of_span.match_1_1
+ahvrpnt-reduced MISSING amitsur_charpoly_mem_of_span.match_1_3
+AXIOMS amitsur_charpoly_mem_of_span.match_1_1: #[propext, Classical.choice, Quot.sound] -> None
+AXIOMS amitsur_charpoly_mem_of_span.match_1_3: #[propext, Classical.choice, Quot.sound] -> None
+AXIOMS instNeZeroNatFactorial_lib: #[propext, Classical.choice, Quot.sound] -> #[propext]
+Exit code from strict public-name and axiom-list comparison 1

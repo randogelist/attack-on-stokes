@@ -1,0 +1,2774 @@
+build_area	receipt	receipt_status	compiled_module	elapsed
+local	zero-sum.log	passed	AHVRPrimeZeroSum	1.8s
+local	zero-sum.log	passed	AHVRPNTChecks.A30	1.3s
+local	moments-local.log	passed	AHVRPrimeArithmetic	2.2s
+local	moments-local.log	passed	AHVRPNTChecks.A24	2.2s
+local	moments-local.log	passed	AHVRPNTChecks.A25	2.1s
+local	moments-local.log	passed	AHVRPrimeResponse	4.5s
+local	moments-local.log	passed	AHVRPrimeEuler	4.8s
+local	moments-local.log	passed	AHVRPrimeGerm	4.1s
+local	moments-local.log	passed	AHVRPrimeTaylor	5.9s
+local	moments-local.log	passed	AHVRPrimeMoments	3.8s
+local	zero-core.log	failed	AHVRCharacterCompletion	2.1s
+local	zero-core.log	failed	AHVRPrimeZeros	2.2s
+local	zero-core.log	failed	AHVRPNTChecks.A12	1.8s
+local	zero-core.log	failed	AHVRPNTChecks.A13	1.9s
+local	zero-core.log	failed	AHVRPNTChecks.A14	1.8s
+local	zero-core-A34.log	passed	AHVRPrimeOrderTransfer	2.3s
+local	zero-core-A34.log	passed	AHVRPNTChecks.A34	1.9s
+local	vendor-narrowing.log	passed	ScaleGeometry	1.9s
+local	vendor-narrowing.log	passed	CayleyGolPhi.CayleyCore	1.9s
+local	vendor-narrowing.log	passed	AHVRDiagonal	2.8s
+local	vendor-consumers.log	passed	HausdorffKernel	1.4s
+local	vendor-consumers.log	passed	CayleyGolPhi.GolPhiSlice	2.1s
+local	vendor-consumers.log	passed	GeneralizedCharacter	1.9s
+local	vendor-consumers.log	passed	CayleyConstruction	2.3s
+local	vendor-consumers.log	passed	CayleyGolPhi.ZeroEquivalence	3.5s
+local	vendor-consumers.log	passed	AHVRSelfAdjoint	3.4s
+local	vendor-consumers.log	passed	StandardCayleyLoss	1.6s
+local	vendor-consumers.log	passed	AHVRPrincipal	5.1s
+local	vendor-consumers.log	passed	AHVRCharacter	5.2s
+local	vendor-consumers.log	passed	CayleyRHClosure	2.1s
+local	vendor-consumers.log	passed	CayleyGRHClosure	2.0s
+local	vendor-consumers.log	passed	CompletedDirichletBridge	1.9s
+local	vendor-consumers.log	passed	PrimitiveCompletedPair	1.0s
+local	vendor-consumers.log	passed	CompletedPairCayleyAnalytic	2.4s
+local	vendor-consumers.log	passed	StrongGRHClosure	2.1s
+local	vendor-consumers.log	passed	CompletedPairSquareSlitGeometry	2.2s
+local	vendor-consumers.log	passed	CompletedPairLogDerivativeTotality	2.1s
+local	vendor-consumers.log	passed	CompletedPairCayleyCoverage	2.0s
+local	vendor-consumers.log	passed	TextbookDirichletGRH	1.0s
+local	vendor-consumers.log	passed	AHVRReverse	3.7s
+local	vendor-consumers.log	passed	AHVRAssembly	4.0s
+local	euler-local.log	failed	AHVRPrimeEuler	2.3s
+local	euler-local.log	failed	AHVRPNTChecks.A05	1.7s
+local	mellin-ode.log	passed	AHVRPrimeContinuation	2.6s
+local	mellin-ode.log	passed	AHVRPNTChecks.A08	2.0s
+local	boundary-local.log	passed	AHVRPrimeEuler	2.2s
+local	boundary-local.log	passed	AHVRPNTChecks.A05	1.7s
+local	boundary-local.log	passed	AHVRPrimeContinuation	2.4s
+local	boundary-local.log	passed	AHVRPNTChecks.A08	1.6s
+local	boundary-local.log	passed	AHVRPNTChecks.A22	1.6s
+local	boundary-local.log	passed	AHVRCharacterReflection	4.1s
+local	boundary-local.log	passed	AHVRODE	4.0s
+local	boundary-local.log	passed	AHVRForward	3.5s
+local	boundary-local.log	passed	AHVRBuild	3.6s
+local	boundary-local.log	passed	AHVRPrimeIdentification	3.9s
+local	boundary-local.log	passed	AHVRPrimeResponse	3.8s
+local	boundary-local.log	passed	AHVRPrimeReconstruction	3.9s
+local	boundary-local.log	passed	AHVRPrimeBoundary	3.0s
+local	boundary-local.log	passed	AHVRPNTChecks.A23	3.1s
+local	wave-1-release.log	passed	AHVRPNTChecks.A04	2.0s
+local	wave-1-release.log	passed	AHVRPNTChecks.A06	2.0s
+local	wave-1-release.log	passed	AHVRPNTChecks.A03	2.1s
+local	wave-1-release.log	passed	AHVRPNTChecks.A07	2.1s
+local	wave-1-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.2s
+local	wave-1-release.log	passed	DirichletGRHArithmetic	2.4s
+local	wave-1-release.log	passed	AHVRPrimeLogCutoff	2.3s
+local	wave-1-release.log	passed	AHVRPrimeRealResponse	2.9s
+local	wave-1-release.log	passed	AHVRPNTChecks.A29	1.7s
+local	wave-1-release.log	passed	CayleyGRHClosure	1.9s
+local	wave-1-release.log	passed	AHVRPrincipal	3.7s
+local	wave-1-release.log	passed	AHVRCharacter	3.9s
+local	wave-1-release.log	passed	CompletedDirichletBridge	1.9s
+local	wave-1-release.log	passed	PrimitiveCompletedPair	2.3s
+local	wave-1-release.log	passed	AHVRDiagonalGRH	4.2s
+local	wave-1-release.log	passed	AHVRPoisson	4.2s
+local	wave-1-release.log	passed	AHVRCharacterReflection	4.7s
+local	wave-1-release.log	passed	CompletedPairCayleyAnalytic	2.9s
+local	wave-1-release.log	passed	StrongGRHClosure	1.9s
+local	wave-1-release.log	passed	AHVRWitness	3.9s
+local	wave-1-release.log	passed	CompletedPairSquareSlitGeometry	2.1s
+local	wave-1-release.log	passed	CompletedPairLogDerivativeTotality	2.1s
+local	wave-1-release.log	passed	AHVRPrimeIdentification	4.4s
+local	wave-1-release.log	passed	CompletedPairCayleyCoverage	2.3s
+local	wave-1-release.log	passed	TextbookDirichletGRH	3.6s
+local	wave-1-release.log	passed	AHVRPNTChecks.A15	5.9s
+local	wave-1-release.log	passed	AHVRPNTChecks.A16	5.9s
+local	wave-1-release.log	passed	AHVRPNTChecks.A17	5.9s
+local	wave-1-release.log	passed	AHVRPrimeResponse	6.6s
+local	wave-1-release.log	passed	AHVRPrimeWideKernel	6.6s
+local	wave-1-release.log	passed	AHVRReverse	3.9s
+local	wave-1-release.log	passed	AHVRPNTChecks.A19	3.7s
+local	wave-1-release.log	passed	AHVRPrimeGerm	3.0s
+local	wave-1-release.log	passed	AHVRPrimeReconstruction	4.1s
+local	wave-1-release.log	passed	AHVRAssembly	3.8s
+local	wave-1-release.log	passed	AHVRODE	4.1s
+local	wave-1-release.log	passed	AHVRPNTChecks.A20	3.6s
+local	wave-1-release.log	passed	AHVRPNTChecks.A21	3.6s
+local	wave-1-release.log	passed	AHVRPrimeBoundary	4.1s
+local	wave-1-release.log	passed	AHVRPrimeTaylor	4.6s
+local	wave-1-release.log	passed	AHVRForward	3.9s
+local	wave-1-release.log	passed	AHVRPNTChecks.A23	3.1s
+local	wave-1-release.log	passed	AHVRPrimeExplicitFormula	4.1s
+local	wave-1-release.log	passed	AHVRPrimeMoments	3.0s
+local	wave-1-release.log	passed	AHVRBuild	3.0s
+local	wave-1-release.log	passed	AHVRPNTChecks.A28	4.5s
+local	wave-1-release.log	passed	AHVRPNTChecks.A02	4.5s
+local	wave-1-release.log	passed	AHVRPNTChecks.A26	4.6s
+local	wave-1-release.log	passed	AHVRPNTChecks.A31	4.9s
+local	wave-1-release.log	passed	AHVRPNTChecks.A32	4.9s
+local	wave-1-release.log	passed	AHVRPNTChecks.A27	4.7s
+local	wave-1-release.log	passed	AHVRPrimeCount	5.5s
+local	wave-1-release.log	passed	AHVRPNTChecks.PriorityBase	5.6s
+local	wave-1-release.log	passed	AHVRPNTChecks.A35	3.2s
+local	wave-1-release.log	passed	AHVRPNTChecks.A36	3.3s
+local	wave-1-release.log	passed	AHVRPrimeTruncatedImport	5.1s
+local	wave-1-release.log	passed	AHVRPNT	3.8s
+local	wave-1-release.log	passed	AHVRPNTChecks.A01	3.1s
+local	wave-1-release.log	passed	AHVRPNTChecks	3.2s
+local	wave-2-release.log	passed	AHVRPrimeSpectral	3.4s
+local	wave-2-release.log	passed	AHVRCharacterAmplitude	3.5s
+local	wave-2-release.log	passed	AHVRPrimeEuler	3.6s
+local	wave-2-release.log	passed	AHVRPrimeZeros	3.8s
+local	wave-2-release.log	passed	DonorPsiCenter	2.8s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder	3.9s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic	4.2s
+local	wave-2-release.log	passed	AHVRPNTChecks.A18	4.6s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive	6.6s
+local	wave-2-release.log	passed	AHVRWitnessData	6.6s
+local	wave-2-release.log	passed	AHVRPNTChecks.A12	6.5s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe	7.2s
+local	wave-2-release.log	passed	AHVRPNTChecks.A05	6.0s
+local	wave-2-release.log	passed	AHVRPNTChecks.A13	6.7s
+local	wave-2-release.log	passed	AHVRPNTChecks.A14	6.8s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos	7.3s
+local	wave-2-release.log	passed	AHVRPrimeOrderTransfer	7.3s
+local	wave-2-release.log	passed	AHVRPrimeContinuation	7.6s
+local	wave-2-release.log	passed	AHVRPrimeRealResponse	8.0s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel	8.2s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe	9.0s
+local	wave-2-release.log	passed	AHVRPrimeIdentification	4.4s
+local	wave-2-release.log	passed	AHVRPNTChecks.A08	3.5s
+local	wave-2-release.log	passed	AHVRPNTChecks.A22	3.5s
+local	wave-2-release.log	passed	AHVRPNTChecks.A34	3.7s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc	13s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	6.7s
+local	wave-2-release.log	passed	AHVRCharacter	14s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul	10s
+local	wave-2-release.log	passed	AHVRPNTChecks.A16	3.3s
+local	wave-2-release.log	passed	AHVRPNTChecks.A17	3.3s
+local	wave-2-release.log	passed	AHVRPNTChecks.A15	3.4s
+local	wave-2-release.log	passed	AHVRPrimeSpectralResponse	3.4s
+local	wave-2-release.log	passed	AHVRPrimeWideKernel	3.8s
+local	wave-2-release.log	passed	AHVRPNTChecks.A19	2.2s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore	4.6s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip	4.8s
+local	wave-2-release.log	passed	AHVRDiagonalGRH	5.8s
+local	wave-2-release.log	passed	AHVRPoisson	5.8s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	11s
+local	wave-2-release.log	passed	AHVRCharacterReflection	6.2s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	2.3s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	3.3s
+local	wave-2-release.log	passed	AHVRReverse	3.7s
+local	wave-2-release.log	passed	AHVRWitness	4.3s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox	2.0s
+local	wave-2-release.log	passed	AHVRAssembly	3.0s
+local	wave-2-release.log	passed	AHVRODE	4.3s
+local	wave-2-release.log	passed	AHVRPrimeResponse	4.1s
+local	wave-2-release.log	passed	AHVRForward	3.8s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	12s
+local	wave-2-release.log	passed	AHVRPrimeGerm	3.0s
+local	wave-2-release.log	passed	AHVRPrimeReconstruction	4.0s
+local	wave-2-release.log	passed	AHVRBuild	4.4s
+local	wave-2-release.log	passed	AHVRPNTChecks.A21	3.8s
+local	wave-2-release.log	passed	AHVRPNTChecks.A20	3.8s
+local	wave-2-release.log	passed	AHVRPrimeBoundary	4.3s
+local	wave-2-release.log	passed	AHVRPrimeTaylor	4.9s
+local	wave-2-release.log	passed	AHVRPNTChecks.A23	3.5s
+local	wave-2-release.log	passed	AHVRPrimeExplicitFormula	4.7s
+local	wave-2-release.log	passed	AHVRPrimeMoments	4.2s
+local	wave-2-release.log	passed	AHVRPNTChecks.A28	5.3s
+local	wave-2-release.log	passed	AHVRPNTChecks.A32	5.5s
+local	wave-2-release.log	passed	AHVRPNTChecks.A31	5.5s
+local	wave-2-release.log	passed	AHVRPNTChecks.A02	5.5s
+local	wave-2-release.log	passed	AHVRPNTChecks.A26	5.5s
+local	wave-2-release.log	passed	AHVRPNTChecks.A27	5.5s
+local	wave-2-release.log	passed	AHVRPrimeCount	6.6s
+local	wave-2-release.log	passed	AHVRPNTChecks.PriorityBase	7.5s
+local	wave-2-release.log	passed	AHVRPNTChecks.A35	4.3s
+local	wave-2-release.log	passed	AHVRPNTChecks.A36	4.6s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	25s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement	1.0s
+local	wave-2-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	3.8s
+local	wave-2-release.log	passed	AHVRPrimeTruncatedImport	5.1s
+local	wave-2-release.log	passed	AHVRPNT	3.5s
+local	wave-2-release.log	passed	AHVRPNTChecks.A01	3.0s
+local	wave-2-release.log	passed	AHVRPNTChecks	2.9s
+local	reconstruction-local.log	passed	AHVRPrimeContinuation	3.2s
+local	reconstruction-local.log	passed	AHVRPrimeReconstruction	2.9s
+local	reconstruction-local.log	passed	AHVRPrimeBoundary	2.3s
+local	reconstruction-local.log	passed	AHVRPrimeExplicitFormula	2.5s
+local	reconstruction-local.log	passed	AHVRPrimeCount	2.2s
+local	reconstruction-local.log	passed	AHVRPrimeTruncatedImport	3.5s
+local	reconstruction-local.log	passed	AHVRPNT	2.0s
+local	reconstruction-local.log	passed	AHVRPNTChecks.A01	2.4s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder	2.5s
+local	wave-3-release.log	passed	AHVRPNTChecks.A08	3.0s
+local	wave-3-release.log	passed	AHVRWitnessData	3.9s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	6.2s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe	7.1s
+local	wave-3-release.log	passed	AHVRPNTChecks.A22	3.9s
+local	wave-3-release.log	passed	AHVRDiagonalGRH	4.7s
+local	wave-3-release.log	passed	AHVRPrimeIdentification	5.3s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc	11s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul	9.8s
+local	wave-3-release.log	passed	AHVRReverse	3.9s
+local	wave-3-release.log	passed	AHVRPNTChecks.A15	3.8s
+local	wave-3-release.log	passed	AHVRPNTChecks.A16	3.8s
+local	wave-3-release.log	passed	AHVRPNTChecks.A17	3.8s
+local	wave-3-release.log	passed	AHVRPrimeSpectralResponse	4.2s
+local	wave-3-release.log	passed	AHVRPrimeWideKernel	4.5s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	14s
+local	wave-3-release.log	passed	AHVRPNTChecks.A19	3.0s
+local	wave-3-release.log	passed	AHVRODE	4.1s
+local	wave-3-release.log	passed	AHVRPrimeGermWitness	3.5s
+local	wave-3-release.log	passed	AHVRPrimeReconstruction	3.7s
+local	wave-3-release.log	passed	AHVRCharacter	14s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore	6.1s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip	6.2s
+local	wave-3-release.log	passed	AHVRPNTChecks.A20	2.7s
+local	wave-3-release.log	passed	AHVRPrimeBoundary	2.7s
+local	wave-3-release.log	passed	AHVRPrimeTaylorWitness	3.3s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	3.3s
+local	wave-3-release.log	passed	AHVRPNTChecks.A23	2.7s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	4.5s
+local	wave-3-release.log	passed	AHVRPrimeMomentWitness	2.8s
+local	wave-3-release.log	passed	AHVRPrimeExplicitFormula	3.3s
+local	wave-3-release.log	passed	AHVRPoisson	5.2s
+local	wave-3-release.log	passed	AHVRCharacterReflection	5.7s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox	3.3s
+local	wave-3-release.log	passed	AHVRPNTChecks.A02	2.3s
+local	wave-3-release.log	passed	AHVRPNTChecks.A26	2.4s
+local	wave-3-release.log	passed	AHVRPNTChecks.A31	2.4s
+local	wave-3-release.log	passed	AHVRPNTChecks.A32	2.5s
+local	wave-3-release.log	passed	AHVRPrimeCount	2.8s
+local	wave-3-release.log	passed	AHVRPNTChecks.A35	2.1s
+local	wave-3-release.log	passed	AHVRPNTChecks.A36	2.2s
+local	wave-3-release.log	passed	AHVRAssembly	4.8s
+local	wave-3-release.log	passed	AHVRWitness	4.0s
+local	wave-3-release.log	passed	AHVRForward	3.9s
+local	wave-3-release.log	passed	AHVRPrimeResponse	4.1s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	14s
+local	wave-3-release.log	passed	AHVRBuild	4.3s
+local	wave-3-release.log	passed	AHVRPrimeGerm	4.2s
+local	wave-3-release.log	passed	AHVRPNTChecks.A21	3.7s
+local	wave-3-release.log	passed	AHVRPrimeTaylor	4.2s
+local	wave-3-release.log	passed	AHVRPrimeMoments	3.9s
+local	wave-3-release.log	passed	AHVRPNTChecks.A27	3.7s
+local	wave-3-release.log	passed	AHVRPNTChecks.A28	3.9s
+local	wave-3-release.log	passed	AHVRPNTChecks.PriorityBase	4.6s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	22s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement	1.9s
+local	wave-3-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	3.9s
+local	wave-3-release.log	passed	AHVRPrimeTruncatedImport	3.3s
+local	wave-3-release.log	passed	AHVRPNT	2.1s
+local	wave-3-release.log	passed	AHVRPNTChecks.A01	1.8s
+local	wave-3-release.log	passed	AHVRPNTChecks	3.1s
+local	coefficients.log	passed	AHVRPrimeCoefficients	1.7s
+local	coefficients.log	passed	AHVRPNTChecks.A03	1.4s
+local	coefficients.log	passed	AHVRPNTChecks.A04	1.4s
+local	coefficients.log	passed	AHVRPrimeArithmetic	2.2s
+local	cutoff.log	passed	AHVRPrimeCutoffRate	1.4s
+local	cutoff.log	passed	AHVRPNTChecks.A11	1.5s
+local	cutoff.log	passed	AHVRPrimeRate	2.2s
+local	cutoff.log	passed	AHVRPrimeTail	2.5s
+local	cutoff.log	passed	AHVRPNTChecks.A09	1.8s
+local	cutoff.log	passed	AHVRPNTChecks.A10	1.8s
+local	cutoff.log	passed	AHVRPrimeMellin	2.6s
+local	wave-4-release.log	passed	AHVRPNTChecks.A07	3.1s
+local	wave-4-release.log	passed	AHVRPrimeGrowth	3.3s
+local	wave-4-release.log	passed	AHVRPNTChecks.A06	3.3s
+local	wave-4-release.log	passed	AHVRCharacterPrimitiveZeros	3.5s
+local	wave-4-release.log	passed	AHVRCharacterAmplitude	3.5s
+local	wave-4-release.log	passed	AHVRPrimeLogCutoff	3.4s
+local	wave-4-release.log	passed	AHVRPrimeEuler	3.6s
+local	wave-4-release.log	passed	AHVRPrimeZeros	3.7s
+local	wave-4-release.log	passed	AHVRPNTChecks.A13	3.4s
+local	wave-4-release.log	passed	AHVRPNTChecks.A29	3.5s
+local	wave-4-release.log	passed	AHVRPNTChecks.A05	3.6s
+local	wave-4-release.log	passed	AHVRPNTChecks.A12	3.5s
+local	wave-4-release.log	passed	AHVRPNTChecks.A14	3.5s
+local	wave-4-release.log	passed	AHVRPNTChecks.A24	3.6s
+local	wave-4-release.log	passed	AHVRPNTChecks.A25	3.6s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.GenusOne	3.9s
+local	wave-4-release.log	passed	AHVRWitnessData	4.1s
+local	wave-4-release.log	passed	AHVRPrimeOrderTransfer	4.3s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.StrictLagariasSign	4.5s
+local	wave-4-release.log	passed	AHVRPrimeContinuation	4.7s
+local	wave-4-release.log	passed	AHVRPrimeRealResponse	4.7s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.InfiniteProducts	2.5s
+local	wave-4-release.log	passed	AHVRPNTChecks.A34	2.3s
+local	wave-4-release.log	passed	AHVRDiagonalGRH	2.8s
+local	wave-4-release.log	passed	AHVRPNTChecks.A08	2.3s
+local	wave-4-release.log	passed	AHVRPNTChecks.A22	2.2s
+local	wave-4-release.log	passed	AHVRPrimeIdentification	3.1s
+local	wave-4-release.log	passed	AHVRCharacterZeroFree	7.7s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.PairedGenusOne	2.2s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.ExponentialPrefactor	2.4s
+local	wave-4-release.log	passed	AHVRReverse	2.3s
+local	wave-4-release.log	passed	AHVRPNTChecks.A15	2.3s
+local	wave-4-release.log	passed	AHVRPNTChecks.A17	2.3s
+local	wave-4-release.log	passed	AHVRPNTChecks.A16	2.5s
+local	wave-4-release.log	passed	AHVRPrimeSpectralResponse	2.6s
+local	wave-4-release.log	passed	AHVRPrimeWideKernel	2.6s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.LogDerivative	3.5s
+local	wave-4-release.log	passed	AHVRODE	2.8s
+local	wave-4-release.log	passed	AHVRPNTChecks.A19	2.5s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.IndexedRealZeroSign	2.5s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.NatZeroData	2.5s
+local	wave-4-release.log	passed	AHVRPrimeGermWitness	2.7s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductDivisor	2.7s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.CanonicalDivisor	2.7s
+local	wave-4-release.log	passed	AHVRPrimeReconstruction	2.9s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.DyadicZeroCount	2.9s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductGrowth	3.2s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.RealZeroSign	2.4s
+local	wave-4-release.log	passed	AHVRPNTChecks.A20	2.4s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity	2.5s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.BacklundTuringBridge	2.4s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.ZetaMultiplicityBridge	2.5s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.DyadicZeroCountBridge	2.3s
+local	wave-4-release.log	passed	AHVRPrimeBoundary	2.4s
+local	wave-4-release.log	passed	AHVRPrimeTaylorWitness	2.7s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion	2.2s
+local	wave-4-release.log	passed	AHVRPNTChecks.A23	2.1s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth	2.4s
+local	wave-4-release.log	passed	AHVRPrimeMomentWitness	2.6s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeData	3.1s
+local	wave-4-release.log	passed	AHVRPrimeExplicitFormula	3.0s
+local	wave-4-release.log	passed	RiemannHypothesis.Reduction.BacklundCanonicalDivisor	3.5s
+local	wave-4-release.log	passed	RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion	2.2s
+local	wave-4-release.log	passed	AHVRPNTChecks.A26	2.1s
+local	wave-4-release.log	passed	AHVRPNTChecks.A02	2.1s
+local	wave-4-release.log	passed	AHVRPNTChecks.A31	2.0s
+local	wave-4-release.log	passed	AHVRPNTChecks.A32	2.0s
+local	wave-4-release.log	passed	AHVRPrimeCount	2.5s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCriterion	2.7s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.StrictLagariasCriterion	2.6s
+local	wave-4-release.log	passed	AHVRPrimeMomentConvergence	4.7s
+local	wave-4-release.log	passed	AHVRPNTChecks.A35	2.0s
+local	wave-4-release.log	passed	AHVRPNTChecks.A36	2.1s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.CanonicalProductSymmetry	2.5s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeCriterion	2.2s
+local	wave-4-release.log	passed	AHVRPrimeTruncatedImport	3.9s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.JensenDyadicCountBridge	3.3s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth	2.2s
+local	wave-4-release.log	passed	AHVRPNTChecks.A27	3.8s
+local	wave-4-release.log	passed	AHVRPNT	2.1s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.EntireXiMellinGrowth	3.2s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth	2.2s
+local	wave-4-release.log	passed	AHVRPNTChecks.A01	1.8s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	2.7s
+local	wave-4-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	1.9s
+local	wave-4-release.log	passed	AHVRCharacter	3.8s
+local	wave-4-release.log	passed	AHVRPrincipal	4.0s
+local	wave-4-release.log	passed	AHVRPoisson	4.1s
+local	wave-4-release.log	passed	AHVRCharacterReflection	4.4s
+local	wave-4-release.log	passed	AHVRAssembly	4.4s
+local	wave-4-release.log	passed	AHVRWitness	4.5s
+local	wave-4-release.log	passed	AHVRForward	4.3s
+local	wave-4-release.log	passed	AHVRPrimeResponse	4.3s
+local	wave-4-release.log	passed	AHVRBuild	4.1s
+local	wave-4-release.log	passed	AHVRPrimeGerm	4.1s
+local	wave-4-release.log	passed	AHVRPNTChecks.A21	3.9s
+local	wave-4-release.log	passed	AHVRPrimeTaylor	4.3s
+local	wave-4-release.log	passed	AHVRPrimeMoments	4.1s
+local	wave-4-release.log	passed	AHVRPNTChecks.A28	3.1s
+local	wave-4-release.log	passed	AHVRPNTChecks.PriorityBase	4.4s
+local	wave-4-release.log	passed	AHVRPNTChecks	3.1s
+local	A09-cutoff.log	passed	AHVRPrimeCutoffRate	1.6s
+local	A09-cutoff.log	passed	AHVRPNTChecks.A11	1.4s
+local	A09-cutoff.log	passed	AHVRPNTChecks.A09	1.4s
+local	A09-cutoff.log	passed	AHVRPrimeTail	2.2s
+local	A09-cutoff.log	passed	AHVRPNTChecks.A10	1.9s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.Definitions	2.7s
+local	wave-5-release.log	passed	AHVRPrimeRate	2.4s
+local	wave-5-release.log	passed	AHVRPrimeGrowth	2.5s
+local	wave-5-release.log	passed	AHVRCharacterCompletion	2.6s
+local	wave-5-release.log	passed	AHVRPrimeMellin	2.8s
+local	wave-5-release.log	passed	RiemannHypothesis.GammaCancellation.CompletedZeta	2.7s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.FunctionalEquation	2.7s
+local	wave-5-release.log	passed	AHVRPNTChecks.A07	2.8s
+local	wave-5-release.log	passed	AHVRCharacterPrimitiveZeros	3.1s
+local	wave-5-release.log	passed	AHVRPNTChecks.A06	3.1s
+local	wave-5-release.log	passed	AHVRCharacterAmplitude	3.4s
+local	wave-5-release.log	passed	AHVRPrimeZeros	3.4s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.Pullback	3.1s
+local	wave-5-release.log	passed	AHVRPrimeEuler	3.6s
+local	wave-5-release.log	passed	RiemannHypothesis.GammaCancellation.TextbookXi	3.2s
+local	wave-5-release.log	passed	AHVRPrimeLogCutoff	3.4s
+local	wave-5-release.log	passed	AHVRPNTChecks.A05	2.2s
+local	wave-5-release.log	passed	AHVRPNTChecks.A13	2.4s
+local	wave-5-release.log	passed	AHVRPNTChecks.A14	2.3s
+local	wave-5-release.log	passed	AHVRPNTChecks.A12	2.4s
+local	wave-5-release.log	passed	AHVRPNTChecks.A29	2.2s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.SignTargets	2.5s
+local	wave-5-release.log	passed	AHVRWitnessData	2.8s
+local	wave-5-release.log	passed	AHVRPrimeOrderTransfer	2.9s
+local	wave-5-release.log	passed	AHVRPrimeContinuation	3.1s
+local	wave-5-release.log	passed	AHVRPrimeRealResponse	3.2s
+local	wave-5-release.log	passed	AHVRPNTChecks.A34	2.1s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.RiemannHypothesisBridge	2.5s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.CanonicalDivisor	2.5s
+local	wave-5-release.log	passed	AHVRDiagonalGRH	2.4s
+local	wave-5-release.log	passed	AHVRPNTChecks.A08	2.0s
+local	wave-5-release.log	passed	AHVRPNTChecks.A22	2.0s
+local	wave-5-release.log	passed	AHVRPrimeIdentification	3.0s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.ZetaMultiplicityBridge	2.8s
+local	wave-5-release.log	passed	AHVRReverse	2.8s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.BacklundTuringBridge	3.0s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.DyadicZeroCountBridge	3.0s
+local	wave-5-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity	3.1s
+local	wave-5-release.log	passed	RiemannHypothesis.ZeroCounting.ZetaZeros	3.2s
+local	wave-5-release.log	passed	AHVRPNTChecks.A17	2.8s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.StrictLagariasSign	3.7s
+local	wave-5-release.log	passed	AHVRPrimeSpectralResponse	3.2s
+local	wave-5-release.log	passed	AHVRPNTChecks.A15	3.1s
+local	wave-5-release.log	passed	AHVRPNTChecks.A16	3.1s
+local	wave-5-release.log	passed	AHVRPrimeWideKernel	3.5s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth	2.7s
+local	wave-5-release.log	passed	AHVRODE	3.3s
+local	wave-5-release.log	passed	AHVRPNTChecks.A19	2.7s
+local	wave-5-release.log	passed	AHVRCharacterZeroFree	6.9s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeData	3.2s
+local	wave-5-release.log	passed	AHVRPrimeReconstruction	3.1s
+local	wave-5-release.log	passed	AHVRPrimeGermWitness	3.0s
+local	wave-5-release.log	passed	RiemannHypothesis.Reduction.BacklundCanonicalDivisor	3.9s
+local	wave-5-release.log	passed	AHVRPNTChecks.A20	1.7s
+local	wave-5-release.log	passed	AHVRPrimeBoundary	2.0s
+local	wave-5-release.log	passed	AHVRPrimeTaylorWitness	2.2s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCriterion	2.2s
+local	wave-5-release.log	passed	AHVRPNTChecks.A23	1.6s
+local	wave-5-release.log	passed	AHVRPrimeMomentWitness	2.1s
+local	wave-5-release.log	passed	AHVRPrimeExplicitFormula	2.5s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.CanonicalProductSymmetry	2.2s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.JensenDyadicCountBridge	3.0s
+local	wave-5-release.log	passed	AHVRPNTChecks.A02	2.3s
+local	wave-5-release.log	passed	AHVRPNTChecks.A26	2.3s
+local	wave-5-release.log	passed	AHVRPNTChecks.A31	2.3s
+local	wave-5-release.log	passed	AHVRPNTChecks.A32	2.4s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth	2.6s
+local	wave-5-release.log	passed	AHVRPrimeCount	2.7s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.EntireXiMellinGrowth	3.4s
+local	wave-5-release.log	passed	AHVRPNTChecks.A35	2.0s
+local	wave-5-release.log	passed	AHVRPNTChecks.A36	2.0s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth	2.4s
+local	wave-5-release.log	passed	AHVRPrimeMomentConvergence	5.2s
+local	wave-5-release.log	passed	AHVRPrimeTruncatedImport	3.7s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	2.9s
+local	wave-5-release.log	passed	AHVRPNTChecks.A27	3.3s
+local	wave-5-release.log	passed	AHVRPNT	1.0s
+local	wave-5-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	1.0s
+local	wave-5-release.log	passed	AHVRPNTChecks.A01	1.7s
+local	wave-5-release.log	passed	AHVRCharacter	3.9s
+local	wave-5-release.log	passed	AHVRPrincipal	4.1s
+local	wave-5-release.log	passed	AHVRPoisson	4.0s
+local	wave-5-release.log	passed	AHVRCharacterReflection	4.3s
+local	wave-5-release.log	passed	AHVRAssembly	4.2s
+local	wave-5-release.log	passed	AHVRWitness	4.4s
+local	wave-5-release.log	passed	AHVRForward	4.1s
+local	wave-5-release.log	passed	AHVRPrimeResponse	4.4s
+local	wave-5-release.log	passed	AHVRBuild	4.4s
+local	wave-5-release.log	passed	AHVRPrimeGerm	4.6s
+local	wave-5-release.log	passed	AHVRPNTChecks.A21	4.7s
+local	wave-5-release.log	passed	AHVRPrimeTaylor	5.0s
+local	wave-5-release.log	passed	AHVRPrimeMoments	4.6s
+local	wave-5-release.log	passed	AHVRPNTChecks.A28	3.6s
+local	wave-5-release.log	passed	AHVRPNTChecks.PriorityBase	4.5s
+local	wave-5-release.log	passed	AHVRPNTChecks	3.1s
+local	wave-6-release.log	passed	AHVRPrimeExplicitFormula	2.9s
+local	wave-6-release.log	passed	AHVRPNTChecks.A31	2.3s
+local	wave-6-release.log	passed	AHVRPNTChecks.A32	2.2s
+local	wave-6-release.log	passed	AHVRPrimeCount	2.6s
+local	wave-6-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth	2.8s
+local	wave-6-release.log	passed	AHVRPNTChecks.A36	2.4s
+local	wave-6-release.log	passed	AHVRPNTChecks.A35	2.5s
+local	wave-6-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth	2.8s
+local	wave-6-release.log	passed	AHVRPrimeTruncatedImport	4.0s
+local	wave-6-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.1s
+local	wave-6-release.log	passed	AHVRPNT	2.1s
+local	wave-6-release.log	passed	AHVRPNTChecks.A01	2.3s
+local	wave-6-release.log	passed	AHVRCharacter	4.4s
+local	wave-6-release.log	passed	AHVRPrincipal	4.5s
+local	wave-6-release.log	passed	AHVRPoisson	4.4s
+local	wave-6-release.log	passed	AHVRWitness	4.4s
+local	wave-6-release.log	passed	AHVRPrimeResponse	4.5s
+local	wave-6-release.log	passed	AHVRPrimeGerm	4.6s
+local	wave-6-release.log	passed	AHVRPNTChecks.A21	4.5s
+local	wave-6-release.log	passed	AHVRPrimeTaylor	4.7s
+local	wave-6-release.log	passed	AHVRPrimeMoments	4.7s
+local	wave-6-release.log	passed	AHVRPNTChecks.A28	4.4s
+local	wave-6-release.log	passed	AHVRPNTChecks.PriorityBase	5.1s
+local	wave-6-release.log	passed	AHVRPNTChecks	4.2s
+local	wave-7-release.log	passed	AHVRPrimeZeroBounds	2.6s
+local	wave-7-release.log	passed	AHVRPrimeReconstruction	2.7s
+local	wave-7-release.log	passed	AHVRPrimeBoundary	3.1s
+local	wave-7-release.log	passed	AHVRPrimeDyadicCount	3.3s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.StrictLagariasCriterion	3.3s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeData	3.6s
+local	wave-7-release.log	passed	AHVRPNTChecks.A23	2.4s
+local	wave-7-release.log	passed	AHVRPNTChecks.A35	2.5s
+local	wave-7-release.log	passed	AHVRPrimeExplicitFormula	3.3s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeCriterion	2.8s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientGrowthData	3.2s
+local	wave-7-release.log	passed	AHVRPrimeTruncatedImport	4.4s
+local	wave-7-release.log	passed	AHVRPNTChecks.A31	3.3s
+local	wave-7-release.log	passed	AHVRPNTChecks.A32	3.3s
+local	wave-7-release.log	passed	AHVRPrimeCount	3.4s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormData	3.4s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCriterion	3.4s
+local	wave-7-release.log	passed	AHVRPNT	3.3s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.JensenDyadicCountBridge	4.6s
+local	wave-7-release.log	passed	AHVRPNTChecks.A36	2.4s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth	2.7s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData	2.8s
+local	wave-7-release.log	passed	AHVRPNTChecks.A01	2.6s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.EntireXiMellinGrowth	3.5s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth	2.3s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	3.5s
+local	wave-7-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.7s
+local	wave-7-release.log	passed	AHVRCharacter	6.9s
+local	wave-7-release.log	passed	AHVRPrincipal	6.0s
+local	wave-7-release.log	passed	AHVRPoisson	5.9s
+local	wave-7-release.log	passed	AHVRWitness	4.1s
+local	wave-7-release.log	passed	AHVRPrimeResponse	3.9s
+local	wave-7-release.log	passed	AHVRPrimeGerm	3.0s
+local	wave-7-release.log	passed	AHVRPNTChecks.A21	3.5s
+local	wave-7-release.log	passed	AHVRPrimeTaylor	4.1s
+local	wave-7-release.log	passed	AHVRPrimeMoments	3.9s
+local	wave-7-release.log	passed	AHVRPNTChecks.A28	3.9s
+local	wave-7-release.log	passed	AHVRPNTChecks.PriorityBase	4.5s
+local	wave-7-release.log	passed	AHVRPNTChecks	3.4s
+local	wave-8-selectors.log	passed	AHVRPrimeSupport	1.5s
+local	wave-8-selectors.log	passed	AHVRPrimeZeroSum	1.6s
+local	wave-8-selectors.log	passed	AHVRPNTChecks.A03	1.3s
+local	wave-8-selectors.log	passed	AHVRPrimeCoefficients	1.6s
+local	wave-8-selectors.log	passed	AHVRPNTChecks.A30	1.1s
+local	wave-8-selectors.log	passed	AHVRPNTChecks.A04	1.3s
+local	wave-8-selectors.log	passed	AHVRPrimeLogCutoff	1.6s
+local	wave-8-selectors.log	passed	AHVRPrimeArithmeticMoments	1.8s
+local	wave-8-selectors.log	passed	AHVRPNTChecks.A29	1.5s
+local	wave-8-selectors.log	passed	AHVRPNTChecks.A24	1.6s
+local	wave-8-selectors.log	passed	AHVRPNTChecks.A25	1.6s
+local	wave-7-a01-cold.log	passed	AHVRPrimeCoefficients	2.3s
+local	wave-7-a01-cold.log	passed	AHVRPrimeCutoffRate	2.1s
+local	wave-7-a01-cold.log	passed	AHVRPrimeArithmetic	2.0s
+local	wave-7-a01-cold.log	passed	RiemannHypothesis.Xi.Definitions	2.7s
+local	wave-7-a01-cold.log	passed	AHVRHadamard	1.6s
+local	wave-7-a01-cold.log	passed	AHVRCharacterCompletion	2.5s
+local	wave-7-a01-cold.log	passed	AHVRDiagonal	3.3s
+local	wave-7-a01-cold.log	passed	AHVRCharacterAmplitude	2.7s
+local	wave-7-a01-cold.log	passed	AHVRPrimeEuler	2.8s
+local	wave-7-a01-cold.log	passed	AHVRSelfAdjoint	2.6s
+local	wave-7-a01-cold.log	passed	AHVRPrimeZeros	2.6s
+local	wave-7-a01-cold.log	passed	AHVRWitnessData	2.4s
+local	wave-7-a01-cold.log	passed	AHVRPrimeSpectral	2.1s
+local	wave-7-a01-cold.log	passed	AHVRPrimeIdentification	2.3s
+local	wave-7-a01-cold.log	passed	AHVRPrimeTail	2.0s
+local	wave-7-a01-cold.log	passed	AHVRPrimeRate	1.8s
+local	wave-7-a01-cold.log	passed	AHVRPrimeSpectralResponse	1.9s
+local	wave-7-a01-cold.log	passed	AHVRPrimeGrowth	1.8s
+local	wave-7-a01-cold.log	passed	AHVRPrimeZeroSum	1.7s
+local	wave-7-a01-cold.log	passed	AHVRPrimeMellin	2.2s
+local	wave-7-a01-cold.log	passed	DirichletGRHArithmetic	2.2s
+local	wave-7-a01-cold.log	passed	AHVRPrimeContinuation	2.8s
+local	wave-7-a01-cold.log	passed	AHVRCharacterPrimitiveZeros	2.0s
+local	wave-7-a01-cold.log	passed	AHVRPrimeZeroBounds	2.2s
+local	wave-7-a01-cold.log	passed	AHVRPrimeOrderTransfer	2.1s
+local	wave-7-a01-cold.log	passed	AHVRPrimeReconstruction	2.3s
+local	wave-7-a01-cold.log	passed	AHVRDiagonalGRH	2.3s
+local	wave-7-a01-cold.log	passed	AHVRPrimeRealDigamma	2.1s
+local	wave-7-a01-cold.log	passed	AHVRPrimeBoundary	2.3s
+local	wave-7-a01-cold.log	passed	AHVRPrimeWideKernel	2.5s
+local	wave-7-a01-cold.log	passed	DonorPsiCenter	1.5s
+local	wave-7-a01-cold.log	passed	AHVRPrimeRealResponse	3.1s
+local	wave-7-a01-cold.log	passed	AHVRPrimeDyadicCount	2.5s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe	2.5s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc	6.4s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder	1.7s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe	4.8s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul	6.3s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic	2.1s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos	2.8s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore	4.7s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip	4.3s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive	2.8s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	3.4s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	2.3s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	3.8s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox	3.2s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	13s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel	3.6s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	8.0s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	24s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement	2.1s
+local	wave-7-a01-cold.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	4.2s
+local	wave-7-a01-cold.log	passed	AHVRPrimeTruncatedImport	3.3s
+local	wave-7-a01-cold.log	passed	AHVRPNT	1.0s
+local	wave-7-a01-cold.log	passed	AHVRPNTChecks.A01	1.9s
+local	wave-8-release.log	passed	AHVRPrimeArithmetic	4.2s
+local	wave-8-release.log	passed	AHVRPrimeZeroBounds	4.3s
+local	wave-8-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	6.3s
+local	wave-8-release.log	passed	AHVRPrimeMellin	2.6s
+local	wave-8-release.log	passed	AHVRPrimeEuler	2.8s
+local	wave-8-release.log	passed	AHVRPNTChecks.A06	2.7s
+local	wave-8-release.log	passed	AHVRPNTChecks.A07	2.7s
+local	wave-8-release.log	passed	AHVRPNTChecks.A05	2.8s
+local	wave-8-release.log	passed	AHVRPrimeSpectralResponse	3.1s
+local	wave-8-release.log	passed	AHVRPrimeContinuation	3.7s
+local	wave-8-release.log	passed	AHVRPrimeRealResponse	3.7s
+local	wave-8-release.log	passed	AHVRPNTChecks.A19	2.3s
+local	wave-8-release.log	passed	AHVRPrimeGermWitness	2.7s
+local	wave-8-release.log	passed	AHVRPNTChecks.A08	2.2s
+local	wave-8-release.log	passed	AHVRPNTChecks.A22	2.2s
+local	wave-8-release.log	passed	AHVRPrimeDyadicCount	2.7s
+local	wave-8-release.log	passed	AHVRPrimeReconstruction	2.8s
+local	wave-8-release.log	passed	AHVRPNTChecks.A20	2.3s
+local	wave-8-release.log	passed	AHVRPNTChecks.A35	2.2s
+local	wave-8-release.log	passed	AHVRPrimeBoundary	2.1s
+local	wave-8-release.log	passed	AHVRPrimeTaylorWitness	2.9s
+local	wave-8-release.log	passed	AHVRPrimeResponse	5.6s
+local	wave-8-release.log	passed	AHVRPrimeTruncatedImport	4.0s
+local	wave-8-release.log	passed	AHVRPNTChecks.A23	2.2s
+local	wave-8-release.log	passed	AHVRPrimeMomentWitness	2.5s
+local	wave-8-release.log	passed	AHVRPrimeExplicitFormula	2.8s
+local	wave-8-release.log	passed	AHVRPNT	2.6s
+local	wave-8-release.log	passed	AHVRPrimeGerm	4.7s
+local	wave-8-release.log	passed	AHVRPNTChecks.A02	2.6s
+local	wave-8-release.log	passed	AHVRPNTChecks.A26	2.6s
+local	wave-8-release.log	passed	AHVRPNTChecks.A31	2.7s
+local	wave-8-release.log	passed	AHVRPNTChecks.A32	2.7s
+local	wave-8-release.log	passed	AHVRPrimeCount	2.9s
+local	wave-8-release.log	passed	AHVRPNTChecks.A01	2.3s
+local	wave-8-release.log	passed	AHVRPrimeMomentConvergence	4.9s
+local	wave-8-release.log	passed	AHVRPNTChecks.A36	2.4s
+local	wave-8-release.log	passed	AHVRPNTChecks.A21	4.7s
+local	wave-8-release.log	passed	AHVRPrimeTaylor	5.1s
+local	wave-8-release.log	passed	AHVRPNTChecks.A27	3.8s
+local	wave-8-release.log	passed	AHVRPrimeMoments	4.3s
+local	wave-8-release.log	passed	AHVRPNTChecks.A28	4.7s
+local	wave-8-release.log	passed	AHVRPNTChecks.PriorityBase	5.2s
+local	wave-8-release.log	passed	AHVRPNTChecks	3.9s
+local	wave-9-selectors.log	passed	AHVRPrimeFiniteMellin	2.3s
+local	wave-9-selectors.log	passed	AHVRPNTChecks.A06	1.0s
+local	wave-9-selectors.log	passed	AHVRPNTChecks.A07	2.1s
+local	wave-9-selectors.log	passed	AHVRPrimeArithmetic	2.9s
+local	wave-9-selectors.log	passed	AHVRPrimeMellin	2.5s
+local	wave-9-selectors.log	passed	AHVRPrimeEuler	2.8s
+local	wave-9-selectors.log	passed	AHVRPNTChecks.A05	2.4s
+local	wave-9-selectors.log	passed	AHVRPrimeSpectralResponse	2.6s
+local	wave-9-selectors.log	passed	AHVRPrimeContinuation	3.2s
+local	wave-9-selectors.log	passed	AHVRPrimeGermWitness	2.5s
+local	wave-9-selectors.log	passed	AHVRPNTChecks.A08	2.1s
+local	wave-9-selectors.log	passed	AHVRPrimeTaylorWitness	2.3s
+local	wave-9-selectors.log	passed	AHVRPrimeMomentWitness	2.2s
+local	wave-9-selectors.log	passed	AHVRPNTChecks.A26	1.0s
+compact trial	212819.log	failed	Statements	1.0s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.Base	2.7s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.Defs	5.3s
+compact trial	212819.log	failed	Lib.General.Geometry.ReducedClosure	6.9s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.SubmersionZero	2.5s
+compact trial	212819.log	failed	Lib.General.Algebra.AdicRingHomExt	4.6s
+compact trial	212819.log	failed	Lib.ClassField.Places.GaloisDefs	3.0s
+compact trial	212819.log	failed	Lib.ClassField.GaloisCohomology.ContinuousCocycles	8.7s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.PartialDerivComm	9.5s
+compact trial	212819.log	failed	Lib.General.Analysis.OstrowskiTaussky	7.0s
+compact trial	212819.log	failed	Lib.General.Groups.ValuationPair	9.3s
+compact trial	212819.log	failed	Lib.Adelic.Adeles.CoprimeValuation	6.5s
+compact trial	212819.log	failed	Lib.General.Analysis.ZpowSum	9.1s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.Functoriality	6.6s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.CommonEigenvectors	5.4s
+compact trial	212819.log	failed	Lib.General.Geometry.PointFunctions	9.4s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.TestCohomology	3.7s
+compact trial	212819.log	failed	Lib.General.Algebra.SuccessiveApprox	3.3s
+compact trial	212819.log	failed	Lib.ClassField.GaloisCohomology.CyclicClass	4.4s
+compact trial	212819.log	failed	Lib.General.Measure.SubgroupIntegral	2.0s
+compact trial	212819.log	failed	Lib.Adelic.Hecke.HeckeBasic	4.4s
+compact trial	212819.log	failed	New.Selmer.RibetCramer	16s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.HaarUnique	7.0s
+compact trial	212819.log	failed	Lib.General.Analysis.HolomorphicIntegral	9.2s
+compact trial	212819.log	failed	Lib.General.Combinatorics.Average	6.0s
+compact trial	212819.log	failed	Lib.Weil.Construction.SubmoduleNormedSpace	2.4s
+compact trial	212819.log	failed	Lib.General.NumberTheory.ProcyclicImage	2.8s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.ValuedMatrix	3.1s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.ExtendColumns	3.7s
+compact trial	212819.log	failed	Lib.PadicHodge.Crystalline.NonUnitalUnits	3.0s
+compact trial	212819.log	failed	Lib.Adelic.Adeles.AdeleTopology	5.1s
+compact trial	212819.log	failed	Lib.General.NumberTheory.Embeddings	2.0s
+compact trial	212819.log	failed	Lib.General.Algebra.TangentNakayama	5.4s
+compact trial	212819.log	failed	Lib.DiscreteSeries.CuspKernel.CircleMean	11s
+compact trial	212819.log	failed	Lib.General.Geometry.LocalTerms	2.9s
+compact trial	212819.log	failed	Lib.Cohomology.Hodge.WitnessCocycles	15s
+compact trial	212819.log	failed	Lib.Shimura.ThetaModuli.CutOutIdeals	7.3s
+compact trial	212819.log	failed	Lib.GaloisRep.Pseudocharacter.SemisimpleReps	14s
+compact trial	212819.log	failed	Lib.General.Algebra.RingActions	5.0s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.SmoothMatrices	18s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.TestRings	7.1s
+compact trial	212819.log	failed	Lib.ClassField.Places.LocalDefs	7.0s
+compact trial	212819.log	failed	Lib.Adelic.Hecke.ClassMean	7.7s
+compact trial	212819.log	failed	Lib.General.Geometry.ProjectiveSpace	22s
+compact trial	212819.log	failed	Lib.Adelic.QuotientMeasure.Packing	9.5s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.HuaIntegral	10s
+compact trial	212819.log	failed	New.TwistedHecke.InterlacingCone	11s
+compact trial	212819.log	failed	Lib.General.Groups.VirtualCharacters	7.7s
+compact trial	212819.log	failed	Lib.Shimura.Uniformisation.LieExponential	21s
+compact trial	212819.log	failed	Lib.Weil.Construction.Model	15s
+compact trial	212819.log	failed	Lib.General.NumberTheory.ClassNumberBound	14s
+compact trial	212819.log	failed	Lib.Weil.DualPair.Kronecker	6.3s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.AdelicRingDefs	4.9s
+compact trial	212819.log	failed	Lib.Adelic.Adeles.AdditiveCharDefs	3.4s
+compact trial	212819.log	failed	Lib.Adelic.Adeles.AdeleIdempotent	3.2s
+compact trial	212819.log	failed	Lib.Adelic.QuotientMeasure.PeriodicMean	2.7s
+compact trial	212819.log	failed	Lib.General.NumberTheory.QuadField	4.0s
+compact trial	212819.log	failed	Lib.General.Algebra.CechDescent	14s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.TestEnvelope	5.4s
+compact trial	212819.log	failed	Lib.GaloisRep.Pseudocharacter.FibreSum	19s
+compact trial	212819.log	failed	Lib.General.Groups.RatModInt	2.5s
+compact trial	212819.log	failed	Lib.General.Algebra.MultivariateHensel	3.5s
+compact trial	212819.log	failed	Lib.General.Groups.CompactMean	2.8s
+compact trial	212819.log	failed	Lib.ClassField.Places.ProfiniteGalois	3.7s
+compact trial	212819.log	failed	Lib.General.Geometry.TensorPowers	5.5s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Haar.UnitaryNorm	3.5s
+compact trial	212819.log	failed	Lib.General.Groups.CentralProjections	3.7s
+compact trial	212819.log	failed	Lib.Weil.Construction.WeilOperators	3.8s
+compact trial	212819.log	failed	Lib.Shimura.ComplexTheta.CanonicalMultiplier	5.3s
+compact trial	212819.log	failed	Lib.General.Algebra.SumOverUnits	2.0s
+compact trial	212819.log	failed	Lib.Weil.GaussSum.LocalHomUnit	3.9s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.ColumnLattices	7.3s
+compact trial	212819.log	failed	Lib.Adelic.Unitary.SpaceDefs	7.5s
+compact trial	212819.log	failed	Lib.ClassField.HeckeL.EulerProduct	8.5s
+compact trial	212819.log	failed	Lib.Shimura.Uniformisation.Frames	3.1s
+compact trial	212819.log	failed	Lib.GaloisRep.Hilbert90.TameDescent	11s
+compact trial	212819.log	failed	Lib.General.NumberTheory.QuadFieldSplitting	4.8s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.FilteredColimits	4.8s
+compact trial	212819.log	failed	Lib.General.Algebra.DisjointUnions	3.8s
+compact trial	212819.log	failed	Lib.PadicHodge.PeriodRings.CpIntegers	6.1s
+compact trial	212819.log	failed	Lib.ClassField.Places.CyclotomicCharacter	6.5s
+compact trial	212819.log	failed	Lib.ClassField.GaloisCohomology.DiscreteUnits	14s
+compact trial	212819.log	failed	Lib.Shimura.AbelianScheme.KernelRing	4.6s
+compact trial	212819.log	failed	Lib.Weil.Fock.FockVacuum	3.7s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Haar.SkewCoordinates	2.0s
+compact trial	212819.log	failed	Lib.General.Groups.IrreducibleCharacters	7.6s
+compact trial	212819.log	failed	Lib.Weil.Construction.OrthogonalSum	4.8s
+compact trial	212819.log	failed	Lib.General.NumberTheory.ZeroSymmetry	2.7s
+compact trial	212819.log	failed	New.Exchange.TriangleNorms	7.2s
+compact trial	212819.log	failed	Lib.General.Measure.HaarModulus	6.5s
+compact trial	212819.log	failed	Lib.General.Algebra.ZerosCostDegree	11s
+compact trial	212819.log	failed	Lib.Adelic.Unitary.SpaceGram	5.1s
+compact trial	212819.log	failed	Lib.Adelic.Witt.FrameAction	16s
+compact trial	212819.log	failed	Lib.Adelic.Adeles.LocalComponents	11s
+compact trial	212819.log	failed	Lib.General.Groups.ArtinDefs	5.4s
+compact trial	212819.log	failed	Lib.ClassField.HeckeCharacter.CharacterDefs	4.3s
+compact trial	212819.log	failed	Lib.Shimura.Uniformisation.ModuliPoint	2.8s
+compact trial	212819.log	failed	Lib.Adelic.Adeles.AdelicAbs	3.2s
+compact trial	212819.log	failed	Lib.GaloisRep.Hilbert90.UnitaryHilbert90	11s
+compact trial	212819.log	failed	Lib.Adelic.Adeles.IdeleHilbert90	13s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.BijectiveComparisons	7.2s
+compact trial	212819.log	failed	Lib.Analytic.Landau.PolarLandau	9.4s
+compact trial	212819.log	failed	Lib.ClassField.Places.Places	5.2s
+compact trial	212819.log	failed	Lib.PadicHodge.PeriodRings.Ainf	8.3s
+compact trial	212819.log	failed	Lib.ClassField.GaloisCohomology.CupProduct	4.7s
+compact trial	212819.log	failed	Lib.General.Geometry.ConstantFunctions	6.1s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Haar.LogDerivative	4.7s
+compact trial	212819.log	failed	Lib.Adelic.Cartan.ProjectiveModules	16s
+compact trial	212819.log	failed	Lib.LocalGL.Green.MackeyFormula	21s
+compact trial	212819.log	failed	Lib.Analytic.PolyaVinogradov.PolyaVinogradov	10s
+compact trial	212819.log	failed	Lib.Weil.Fock.FockAction	10s
+compact trial	212819.log	failed	Lib.General.Algebra.GeneralisedIndex	3.6s
+compact trial	212819.log	failed	Lib.Cyclotomic.Voronoi.StickelbergerInteger	46s
+compact trial	212819.log	failed	New.TwistedHecke.TwistingData	11s
+compact trial	212819.log	failed	Lib.General.LinearAlgebra.ElementOfMatrix	2.4s
+compact trial	212819.log	failed	Lib.GLn.SchurModule.Nabla	10s
+compact trial	212819.log	failed	Lib.Weil.Construction.GaussSumSign	3.2s
+compact trial	212819.log	failed	Lib.General.Topology.LocalDefs	2.7s
+compact trial	212819.log	failed	New.Core.ModuleIndex	3.2s
+compact trial	212819.log	failed	Lib.General.Algebra.FittingDuality	9.5s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Bruhat.EichlerMaps	6.8s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Bruhat.FloorGroups	14s
+compact trial	212819.log	failed	Lib.Adelic.Unitary.CongruenceLevel	16s
+compact trial	212819.log	failed	Lib.GaloisRep.BaseChange.OrbitClassSum	16s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.AcyclicTests	7.7s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.Partitions	6.9s
+compact trial	212819.log	failed	Lib.Cohomology.Hodge.CupProduct	9.7s
+compact trial	212819.log	failed	New.Endgame.PrimeError	10s
+compact trial	212819.log	failed	Lib.ClassField.Places.LocalFrobenius	5.3s
+compact trial	212819.log	failed	Lib.PadicComparison.Crystalline.CrystallineTests	2.0s
+compact trial	212819.log	failed	Lib.PadicHodge.PeriodRings.ThetaKernel	8.8s
+compact trial	212819.log	failed	Lib.ClassField.GreenbergWiles.ExtendCharacter	15s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Haar.CompactDualMeasure	11s
+compact trial	212819.log	failed	Lib.Analytic.DirichletTheta.MellinTheta	5.2s
+compact trial	212819.log	failed	Lib.LocalGL.Green.InductionMean	11s
+compact trial	212819.log	failed	Lib.Weil.Fock.FockTensor	9.3s
+compact trial	212819.log	failed	Lib.GLn.SchurModule.Bordering	7.8s
+compact trial	212819.log	failed	New.TwistedHecke.DeepFormCost	16s
+compact trial	212819.log	failed	Lib.General.Algebra.InertResidue	4.1s
+compact trial	212819.log	failed	Lib.General.NumberTheory.LocalProduct	4.2s
+compact trial	212819.log	failed	Lib.General.Measure.Place	13s
+compact trial	212819.log	failed	Lib.General.NumberTheory.StableLattice	14s
+compact trial	212819.log	failed	Lib.Adelic.Poincare.BesselSubgroup	5.0s
+compact trial	212819.log	failed	Lib.General.NumberTheory.UpsilonValues	5.0s
+compact trial	212819.log	failed	Lib.General.Groups.CyclicSubrep	3.7s
+compact trial	212819.log	failed	New.RealPlace.Size	20s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.ClosedClasses	3.8s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.ContinuityAtlas	10s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.Relations	4.3s
+compact trial	212819.log	failed	Lib.ClassField.Places.LocalExtension	7.5s
+compact trial	212819.log	failed	Lib.PadicComparison.Descent.ReductionModP	10s
+compact trial	212819.log	failed	Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs	6.4s
+compact trial	212819.log	failed	Lib.PadicHodge.PeriodRings.AmaxStructure	13s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Haar.HaarColumnChart	8.4s
+compact trial	212819.log	failed	Lib.Analytic.Primes.AuxiliaryPrimes	19s
+compact trial	212819.log	failed	Lib.LocalGL.Green.CuspidalFunction	14s
+compact trial	212819.log	failed	Lib.Weil.Fock.MixedFockModel	15s
+compact trial	212819.log	failed	Lib.GLn.SchurModule.Interlacing	13s
+compact trial	212819.log	failed	New.TwistedHecke.ClassMeans	20s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Bruhat.BigCell	29s
+compact trial	212819.log	failed	Lib.LocalGL.Iwahori.IwahoriConjugation	10s
+compact trial	212819.log	failed	Lib.General.Geometry.OpenSubfunctors	4.3s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.RelativeChains	6.2s
+compact trial	212819.log	failed	Lib.ClassField.Places.UnramifiedCharacters	4.9s
+compact trial	212819.log	failed	Lib.General.Algebra.TensorCohomology	4.1s
+compact trial	212819.log	failed	Lib.Cohomology.ProperBaseChange.KummerLine	18s
+compact trial	212819.log	failed	Lib.DiscreteSeries.FlenstedJensen.RightDerivatives	28s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Rigidity.CasimirBound	13s
+compact trial	212819.log	failed	Lib.PadicHodge.PeriodRings.BdRPlus	6.8s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Theta.OscillatorDefs	15s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Haar.SphereFibreIntegral	7.6s
+compact trial	212819.log	failed	Lib.LocalGL.Green.FrobeniusOrbits	7.1s
+compact trial	212819.log	failed	Lib.Analytic.QuadraticTwist.ZeroFreeTwist	10s
+compact trial	212819.log	failed	Lib.Weil.MixedModel.RapidSections	15s
+compact trial	212819.log	failed	Lib.GLn.SchurModule.MinorBasis	19s
+compact trial	212819.log	failed	New.RealPlace.LevelGauge	13s
+compact trial	212819.log	failed	Lib.Adelic.Poincare.MiddleGroupEmbedding	7.5s
+compact trial	212819.log	failed	New.Filling.EichlerFlag	13s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.GluingWithSupports	6.2s
+compact trial	212819.log	failed	Lib.ClassField.GaloisCohomology.SylowReduction	10s
+compact trial	212819.log	failed	Lib.ClassField.Places.PadicDecomposition	12s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.ConnectedComponents	15s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Rigidity.HighestVectors	14s
+compact trial	212819.log	failed	Lib.PadicHodge.PeriodRings.BdR	12s
+compact trial	212819.log	failed	Lib.Cohomology.ProperBaseChange.SubringSplitting	56s
+compact trial	212819.log	failed	Lib.Weil.Fock.FockHarmonicCoeff	21s
+compact trial	212819.log	failed	Lib.LocalGL.Green.CuspidalSupport	5.4s
+compact trial	212819.log	failed	New.Endgame.OneSidedCriterion	9.9s
+compact trial	212819.log	failed	Lib.GLn.SchurModule.SchurMatrix	11s
+compact trial	212819.log	failed	Lib.General.Geometry.EtaleCharts	10s
+compact trial	212819.log	failed	New.RealPlace.FlatCharts	14s
+compact trial	212819.log	failed	Lib.ClassField.Places.TameInertia	6.2s
+compact trial	212819.log	failed	Lib.ClassField.Places.FrobeniusOnRoots	2.5s
+compact trial	212819.log	failed	Lib.ClassField.GaloisCohomology.CyclicNorm	14s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Theta.FischerDecomposition	14s
+compact trial	212819.log	failed	Lib.Cohomology.ProperBaseChange.ValuativeDensity	23s
+compact trial	212819.log	failed	Lib.PadicHodge.Crystalline.Defs	7.6s
+compact trial	212819.log	failed	Lib.LocalGL.Green.CuspidalAtScalars	7.9s
+compact trial	212819.log	failed	Lib.GLn.SchurModule.RationalRep	3.6s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Rigidity.CasimirGrowth	29s
+compact trial	212819.log	failed	Lib.Cohomology.PointClass.LocusEquations	7.9s
+compact trial	212819.log	failed	New.RealPlace.FloorKernels	6.6s
+compact trial	212819.log	failed	Lib.ClassField.Places.CyclotomicRamification	2.6s
+compact trial	212819.log	failed	Lib.Cohomology.Hodge.HodgeSite	19s
+compact trial	212819.log	failed	Lib.ClassField.Places.DecompositionLocal	9.2s
+compact trial	212819.log	failed	Lib.PadicComparison.Completion.RootSystems	11s
+compact trial	212819.log	failed	Lib.PadicComparison.Descent.TestCover	12s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.ProperFunctors	10s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Theta.JointHarmonicUnique	36s
+compact trial	212819.log	failed	Lib.LocalGL.Green.CuspidalInnerProduct	9.0s
+compact trial	212819.log	failed	Lib.Cohomology.WoodsHole.IsolatedCoincidences	7.6s
+compact trial	212819.log	failed	New.RealPlace.WeightPlancherel	14s
+compact trial	212819.log	failed	Lib.PadicHodge.TateSen.NearOne	15s
+compact trial	212819.log	failed	Lib.ClassField.LocalDuality.RealPlaceSymbols	12s
+compact trial	212819.log	failed	Lib.Cohomology.Duality.Contraction	26s
+compact trial	212819.log	failed	Lib.PadicComparison.Crystalline.TestGenericFibre	7.2s
+compact trial	212819.log	failed	Lib.PadicComparison.Descent.VDescent	16s
+compact trial	212819.log	failed	Lib.Cohomology.ProperBaseChange.ProperBaseChange	21s
+compact trial	212819.log	failed	Lib.LocalGL.Green.GreenTau	8.8s
+compact trial	212819.log	failed	Lib.DiscreteSeries.Theta.HoweArgument	18s
+compact trial	212819.log	failed	Lib.PadicHodge.TateSen.DeRhamFiltration	4.5s
+compact trial	212819.log	failed	Lib.Cohomology.ProjectiveLine.LineChernClass	14s
+compact trial	212819.log	failed	Lib.PadicComparison.HodgeTate.GenericFibreTests	18s
+compact trial	212819.log	failed	Lib.General.Geometry.ProperSchemes	4.0s
+compact trial	212819.log	failed	Lib.General.Algebra.FaithfulChar	4.6s
+compact trial	212819.log	failed	Lib.PadicComparison.Crystalline.PeriodLifting	16s
+compact trial	212819.log	failed	Lib.PadicHodge.PeriodRings.FundamentalKernel	4.2s
+compact trial	212819.log	failed	Lib.PadicComparison.Duality.MovingKernel	23s
+compact trial	212819.log	failed	Lib.General.Geometry.ProperAtlas	4.2s
+compact trial	212819.log	failed	Lib.Cohomology.ProperBaseChange.FieldExtension	10s
+compact trial	212819.log	failed	Lib.PadicComparison.HodgeTate.HodgeTatePairs	26s
+compact trial	212819.log	failed	Lib.PadicComparison.Descent.AlmostAcyclic	3.7s
+compact trial	212819.log	failed	Lib.LocalGL.Green.LabelDegree	9.5s
+compact trial	212819.log	failed	Lib.Cohomology.Etale.EllAdicCohomology	6.0s
+compact trial	212819.log	failed	Lib.Cohomology.PointClass.HomogeneousCoords	14s
+compact trial	212819.log	failed	Lib.Cohomology.ProperBaseChange.PointwiseTests	6.7s
+compact trial	212819.log	failed	Lib.PadicComparison.Duality.IntegrationOverLine	28s
+compact trial	212819.log	failed	Lib.General.Geometry.ChartedSchemes	3.2s
+compact trial	212819.log	failed	Lib.Cohomology.ProjectiveLine.PerfectLine	13s
+compact trial	212819.log	failed	Lib.PadicComparison.HodgeTate.HodgeTateMap	28s
+compact trial	212819.log	failed	Lib.PadicComparison.Primitive.TiltedTheory	11s
+compact trial	212819.log	failed	Lib.Cohomology.Kunneth.LerayHirschBasis	7.4s
+compact trial	212819.log	failed	Lib.Cohomology.Hodge.DepthVanishing	13s
+compact trial	212819.log	failed	Lib.PadicComparison.Crystalline.CrystallineEtale	11s
+compact trial	212819.log	failed	Lib.PadicComparison.HodgeTate.GaloisTwist	19s
+compact trial	212819.log	failed	Lib.PadicComparison.Primitive.PrimitivePeriods	45s
+compact trial	212819.log	failed	Lib.Cohomology.ProjectiveLine.NormalizationPullback	39s
+compact trial	212819.log	failed	Lib.Cohomology.Hodge.Kunneth	16s
+compact trial	212819.log	failed	Lib.PadicComparison.HodgeTate.GaloisWeight	17s
+compact trial	212819.log	failed	Lib.Cohomology.SmoothBaseChange.SmoothBaseChange	16s
+compact trial	212819.log	failed	Lib.Cohomology.Hodge.GrothendieckSymbol	20s
+compact trial	212819.log	failed	Lib.PadicComparison.Primitive.PrimitiveComparison	15s
+compact trial	212819.log	failed	Lib.Cohomology.Hodge.PointClass	10s
+compact trial	212819.log	failed	Lib.Cohomology.Hodge.DiagonalClass	8.0s
+compact trial	212819.log	failed	Lib.Cohomology.Hodge.FixedPointFormula	20s
+compact trial	212819.log	failed	Lib.Cohomology.PointClass.PointClassProduct	9.5s
+local	wave-9-release.log	passed	AHVRPrimeCorrectedSum	1.5s
+local	wave-9-release.log	passed	AHVRPrimeFiniteMellin	2.3s
+local	wave-9-release.log	passed	AHVRPrimeArithmetic	2.7s
+local	wave-9-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientGrowthData	3.2s
+local	wave-9-release.log	passed	AHVRPNTChecks.A06	2.4s
+local	wave-9-release.log	passed	AHVRPNTChecks.A07	2.5s
+local	wave-9-release.log	passed	AHVRPrimeMellin	3.1s
+local	wave-9-release.log	passed	AHVRPrimeEuler	3.5s
+local	wave-9-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormData	2.8s
+local	wave-9-release.log	passed	RiemannHypothesis.Xi.JensenDyadicCountBridge	4.2s
+local	wave-9-release.log	passed	AHVRPNTChecks.A05	2.0s
+local	wave-9-release.log	passed	AHVRPrimeSpectralResponse	3.4s
+local	wave-9-release.log	passed	AHVRPrimeContinuation	4.2s
+local	wave-9-release.log	passed	AHVRPrimeRealResponse	4.5s
+local	wave-9-release.log	passed	RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData	3.6s
+local	wave-9-release.log	passed	AHVRPNTChecks.A19	2.6s
+local	wave-9-release.log	passed	AHVRPrimeGermWitness	3.1s
+local	wave-9-release.log	passed	AHVRPNTChecks.A22	2.4s
+local	wave-9-release.log	passed	AHVRPNTChecks.A08	2.6s
+local	wave-9-release.log	passed	RiemannHypothesis.Xi.EntireXiMellinGrowth	4.5s
+local	wave-9-release.log	passed	AHVRPrimeReconstruction	3.3s
+local	wave-9-release.log	passed	AHVRPrimeDyadicCount	2.9s
+local	wave-9-release.log	passed	AHVRPNTChecks.A20	2.8s
+local	wave-9-release.log	passed	AHVRPrimeTaylorWitness	3.3s
+local	wave-9-release.log	passed	AHVRPNTChecks.A35	2.6s
+local	wave-9-release.log	passed	AHVRPrimeBoundary	2.9s
+local	wave-9-release.log	passed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	4.0s
+local	wave-9-release.log	passed	AHVRPrimeTruncatedImport	4.6s
+local	wave-9-release.log	passed	AHVRPNTChecks.A23	2.4s
+local	wave-9-release.log	passed	AHVRPrimeMomentWitness	2.0s
+local	wave-9-release.log	passed	AHVRPrimeExplicitFormula	3.2s
+local	wave-9-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.9s
+local	wave-9-release.log	passed	AHVRPNT	2.8s
+local	wave-9-release.log	passed	AHVRPNTChecks.A26	2.8s
+local	wave-9-release.log	passed	AHVRPNTChecks.A02	3.1s
+local	wave-9-release.log	passed	AHVRPNTChecks.A31	2.7s
+local	wave-9-release.log	passed	AHVRPNTChecks.A32	2.9s
+local	wave-9-release.log	passed	AHVRPrimeCount	3.0s
+local	wave-9-release.log	passed	AHVRPNTChecks.A01	2.5s
+local	wave-9-release.log	passed	AHVRPrimeMomentConvergence	5.4s
+local	wave-9-release.log	passed	AHVRPNTChecks.A36	2.2s
+local	wave-9-release.log	passed	AHVRCharacter	5.3s
+local	wave-9-release.log	passed	AHVRPrincipal	5.5s
+local	wave-9-release.log	passed	AHVRPNTChecks.A27	5.1s
+local	wave-9-release.log	passed	AHVRPoisson	5.8s
+local	wave-9-release.log	passed	AHVRWitness	4.7s
+local	wave-9-release.log	passed	AHVRPrimeResponse	5.7s
+local	wave-9-release.log	passed	AHVRPrimeGerm	5.3s
+local	wave-9-release.log	passed	AHVRPNTChecks.A21	5.1s
+local	wave-9-release.log	passed	AHVRPrimeTaylor	5.4s
+local	wave-9-release.log	passed	AHVRPrimeMoments	4.4s
+local	wave-9-release.log	passed	AHVRPNTChecks.A28	4.7s
+local	wave-9-release.log	passed	AHVRPNTChecks.PriorityBase	5.8s
+local	wave-9-release.log	passed	AHVRPNTChecks	4.4s
+local	wave-10-selectors.log	passed	AHVRPrimeCoefficients	2.3s
+local	wave-10-selectors.log	passed	RiemannHypothesis.HadamardProduct.RealZeroSign	3.1s
+local	wave-10-selectors.log	passed	RiemannHypothesis.ComplexAnalysis.ProximityGrowth	4.0s
+local	wave-10-selectors.log	passed	AHVRPNTChecks.A04	2.2s
+local	wave-10-selectors.log	passed	AHVRDiagonalResolvent	4.0s
+local	wave-10-selectors.log	passed	AHVRPrimeCorrectedSum	2.3s
+local	wave-10-selectors.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductGrowth	3.4s
+local	wave-10-selectors.log	passed	RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData	3.4s
+local	wave-10-selectors.log	passed	AHVRMultiplication	3.1s
+local	wave-10-selectors.log	passed	AHVRDiagonal	3.2s
+local	wave-10-selectors.log	passed	AHVRPrimeFiniteMellin	3.1s
+local	wave-10-selectors.log	passed	AHVRPrimeArithmetic	3.5s
+local	wave-10-selectors.log	passed	RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth	2.4s
+local	wave-10-selectors.log	passed	AHVRWitnessData	2.9s
+local	wave-10-selectors.log	passed	AHVRSelfAdjoint	2.9s
+local	wave-10-selectors.log	passed	AHVRPrimeMellin	2.6s
+local	wave-10-selectors.log	passed	AHVRPrimeEuler	2.9s
+local	wave-10-selectors.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.7s
+local	wave-10-selectors.log	passed	AHVRDiagonalGRH	2.7s
+local	wave-10-selectors.log	passed	AHVRPrimeContinuation	3.4s
+local	wave-10-selectors.log	passed	AHVRReverse	2.3s
+local	wave-10-selectors.log	passed	AHVRCharacter	5.4s
+local	wave-10-selectors.log	passed	AHVRPrincipal	5.7s
+local	wave-10-selectors.log	passed	AHVRODE	3.1s
+local	wave-10-selectors.log	passed	AHVRPoisson	4.2s
+local	wave-10-selectors.log	passed	AHVRCharacterReflection	4.6s
+local	wave-10-selectors.log	passed	AHVRAssembly	4.0s
+local	wave-10-selectors.log	passed	AHVRWitness	4.2s
+local	wave-10-selectors.log	passed	AHVRForward	4.0s
+local	wave-10-selectors.log	passed	AHVRBuild	4.5s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.Entire	2.8s
+local	wave-10-release.log	passed	RiemannHypothesis.HadamardProduct.DyadicZeroCount	3.1s
+local	wave-10-release.log	passed	AHVRChart	2.1s
+local	wave-10-release.log	passed	AHVRPNTChecks.A06	2.4s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.Definitions	2.9s
+local	wave-10-release.log	passed	AHVRPNTChecks.A07	2.5s
+local	wave-10-release.log	passed	AHVRPrimeLogCutoff	2.5s
+local	wave-10-release.log	passed	AHVRPrimeArithmeticMoments	2.8s
+local	wave-10-release.log	passed	AHVRCharacterCompletion	3.0s
+local	wave-10-release.log	passed	AHVRHadamard	2.2s
+local	wave-10-release.log	passed	AHVRPNTChecks.A29	2.1s
+local	wave-10-release.log	passed	RiemannHypothesis.GammaCancellation.CompletedZeta	3.2s
+local	wave-10-release.log	passed	AHVRPNTChecks.A25	3.4s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.FunctionalEquation	3.9s
+local	wave-10-release.log	passed	AHVRPNTChecks.A24	3.5s
+local	wave-10-release.log	passed	AHVRCharacterPrimitiveZeros	4.0s
+local	wave-10-release.log	passed	AHVRCharacterAmplitude	4.2s
+local	wave-10-release.log	passed	AHVRPrimeEuler	4.3s
+local	wave-10-release.log	passed	AHVRPrimeZeros	4.4s
+local	wave-10-release.log	passed	RiemannHypothesis.GammaCancellation.TextbookXi	3.8s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.Pullback	3.6s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.CanonicalDivisor	3.7s
+local	wave-10-release.log	passed	AHVRPNTChecks.A05	4.4s
+local	wave-10-release.log	passed	AHVRPNTChecks.A12	4.2s
+local	wave-10-release.log	passed	AHVRPNTChecks.A13	4.4s
+local	wave-10-release.log	passed	AHVRPNTChecks.A14	4.4s
+local	wave-10-release.log	passed	AHVRWitnessData	4.9s
+local	wave-10-release.log	passed	AHVRPrimeOrderTransfer	4.0s
+local	wave-10-release.log	passed	AHVRPrimeContinuation	5.6s
+local	wave-10-release.log	passed	AHVRPrimeRealResponse	5.5s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.DyadicZeroCountBridge	3.6s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.SignTargets	4.0s
+local	wave-10-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity	4.0s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.ZetaZeroBridge	4.7s
+local	wave-10-release.log	passed	AHVRPNTChecks.A34	3.7s
+local	wave-10-release.log	passed	AHVRDiagonalGRH	4.1s
+local	wave-10-release.log	passed	AHVRPNTChecks.A22	3.4s
+local	wave-10-release.log	passed	AHVRPNTChecks.A08	3.5s
+local	wave-10-release.log	passed	AHVRPrimeIdentification	4.8s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth	3.4s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.RiemannHypothesisBridge	3.7s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.StrictLagariasSign	4.4s
+local	wave-10-release.log	passed	AHVRReverse	3.0s
+local	wave-10-release.log	passed	AHVRPNTChecks.A15	3.0s
+local	wave-10-release.log	passed	AHVRPNTChecks.A16	4.1s
+local	wave-10-release.log	passed	AHVRPNTChecks.A17	4.1s
+local	wave-10-release.log	passed	AHVRPrimeSpectralResponse	4.3s
+local	wave-10-release.log	passed	AHVRPrimeWideKernel	4.6s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeData	4.6s
+local	wave-10-release.log	passed	AHVRPNTChecks.A19	3.6s
+local	wave-10-release.log	passed	AHVRODE	4.7s
+local	wave-10-release.log	passed	AHVRPrimeGermWitness	4.2s
+local	wave-10-release.log	passed	AHVRPrimeReconstruction	4.4s
+local	wave-10-release.log	passed	AHVRCharacterZeroFree	11s
+local	wave-10-release.log	passed	AHVRPrimeDyadicCount	4.3s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientGrowthData	4.2s
+local	wave-10-release.log	passed	AHVRPNTChecks.A20	3.1s
+local	wave-10-release.log	passed	AHVRPrimeBoundary	3.4s
+local	wave-10-release.log	passed	AHVRPNTChecks.A35	3.2s
+local	wave-10-release.log	passed	AHVRPrimeTaylorWitness	3.0s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormData	3.5s
+local	wave-10-release.log	passed	AHVRPrimeTruncatedImport	5.2s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.JensenDyadicCountBridge	4.1s
+local	wave-10-release.log	passed	AHVRPNTChecks.A23	2.6s
+local	wave-10-release.log	passed	AHVRPrimeMomentWitness	2.0s
+local	wave-10-release.log	passed	AHVRPrimeExplicitFormula	3.3s
+local	wave-10-release.log	passed	AHVRPNT	3.1s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData	3.4s
+local	wave-10-release.log	passed	AHVRPNTChecks.A02	3.3s
+local	wave-10-release.log	passed	AHVRPNTChecks.A31	3.4s
+local	wave-10-release.log	passed	AHVRPNTChecks.A32	3.4s
+local	wave-10-release.log	passed	AHVRPNTChecks.A26	3.5s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.EntireXiMellinGrowth	4.6s
+local	wave-10-release.log	passed	AHVRPrimeCount	3.7s
+local	wave-10-release.log	passed	AHVRPNTChecks.A01	2.6s
+local	wave-10-release.log	passed	AHVRPNTChecks.A36	2.1s
+local	wave-10-release.log	passed	AHVRPrimeMomentConvergence	6.1s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	3.1s
+local	wave-10-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.4s
+local	wave-10-release.log	passed	AHVRPNTChecks.A27	3.7s
+local	wave-10-release.log	passed	AHVRCharacter	4.4s
+local	wave-10-release.log	passed	AHVRPrincipal	4.7s
+local	wave-10-release.log	passed	AHVRCharacterReflection	5.5s
+local	wave-10-release.log	passed	AHVRPoisson	5.4s
+local	wave-10-release.log	passed	AHVRWitness	5.6s
+local	wave-10-release.log	passed	AHVRAssembly	5.7s
+local	wave-10-release.log	passed	AHVRForward	5.3s
+local	wave-10-release.log	passed	AHVRPrimeResponse	5.5s
+local	wave-10-release.log	passed	AHVRBuild	3.0s
+local	wave-10-release.log	passed	AHVRPrimeGerm	3.9s
+local	wave-10-release.log	passed	AHVRPNTChecks.A21	3.7s
+local	wave-10-release.log	passed	AHVRPrimeTaylor	4.3s
+local	wave-10-release.log	passed	AHVRPrimeMoments	5.6s
+local	wave-10-release.log	passed	AHVRPNTChecks.A28	5.9s
+local	wave-10-release.log	passed	AHVRPNTChecks.PriorityBase	10s
+local	wave-10-release.log	passed	AHVRPNTChecks	4.8s
+local	wave-11-gamma.log	passed	RiemannHypothesis.GammaCancellation.PoleSet	1.9s
+local	wave-11-gamma.log	passed	RiemannHypothesis.GammaCancellation.CompletedZeta	2.8s
+local	wave-11-gamma.log	passed	RiemannHypothesis.Xi.ZetaZeroBridge	3.5s
+local	wave-11-gamma.log	passed	RiemannHypothesis.GammaCancellation.TextbookXi	2.7s
+local	wave-11-release.log	passed	AHVRPrimeArithmetic	4.9s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.ZetaZeroBridge	5.0s
+local	wave-11-release.log	passed	AHVRPrimeMellin	4.4s
+local	wave-11-release.log	passed	AHVRPrimeEuler	4.8s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.RiemannHypothesisBridge	4.1s
+local	wave-11-release.log	passed	AHVRPNTChecks.A05	3.9s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.StrictLagariasSign	4.7s
+local	wave-11-release.log	passed	AHVRPrimeSpectralResponse	4.4s
+local	wave-11-release.log	passed	AHVRPrimeContinuation	5.2s
+local	wave-11-release.log	passed	AHVRPrimeRealResponse	5.4s
+local	wave-11-release.log	passed	AHVRPNTChecks.A19	3.2s
+local	wave-11-release.log	passed	AHVRPrimeGermWitness	3.7s
+local	wave-11-release.log	passed	AHVRPNTChecks.A08	3.1s
+local	wave-11-release.log	passed	AHVRPNTChecks.A22	3.1s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeData	4.1s
+local	wave-11-release.log	passed	AHVRCharacterZeroFree	9.2s
+local	wave-11-release.log	passed	AHVRPrimeReconstruction	3.8s
+local	wave-11-release.log	passed	AHVRPrimeDyadicCount	3.7s
+local	wave-11-release.log	passed	AHVRPNTChecks.A20	2.4s
+local	wave-11-release.log	passed	AHVRPrimeTaylorWitness	3.3s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientGrowthData	3.1s
+local	wave-11-release.log	passed	AHVRPNTChecks.A35	2.5s
+local	wave-11-release.log	passed	AHVRPrimeBoundary	2.8s
+local	wave-11-release.log	passed	AHVRPrimeTruncatedImport	4.8s
+local	wave-11-release.log	passed	AHVRPNTChecks.A23	2.5s
+local	wave-11-release.log	passed	AHVRPrimeMomentWitness	3.0s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormData	3.0s
+local	wave-11-release.log	passed	AHVRPrimeExplicitFormula	3.5s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.JensenDyadicCountBridge	3.9s
+local	wave-11-release.log	passed	AHVRPNT	2.7s
+local	wave-11-release.log	passed	AHVRPNTChecks.A02	2.8s
+local	wave-11-release.log	passed	AHVRPNTChecks.A26	2.9s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData	3.2s
+local	wave-11-release.log	passed	AHVRPNTChecks.A31	2.5s
+local	wave-11-release.log	passed	AHVRPNTChecks.A32	2.6s
+local	wave-11-release.log	passed	AHVRPrimeCount	2.8s
+local	wave-11-release.log	passed	AHVRPNTChecks.A01	2.8s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.EntireXiMellinGrowth	4.1s
+local	wave-11-release.log	passed	AHVRPrimeMomentConvergence	5.3s
+local	wave-11-release.log	passed	AHVRPNTChecks.A36	2.2s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	3.5s
+local	wave-11-release.log	passed	AHVRPNTChecks.A27	3.9s
+local	wave-11-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.3s
+local	wave-11-release.log	passed	AHVRCharacter	4.9s
+local	wave-11-release.log	passed	AHVRPrincipal	4.0s
+local	wave-11-release.log	passed	AHVRPoisson	4.7s
+local	wave-11-release.log	passed	AHVRCharacterReflection	5.2s
+local	wave-11-release.log	passed	AHVRWitness	4.5s
+local	wave-11-release.log	passed	AHVRAssembly	4.5s
+local	wave-11-release.log	passed	AHVRForward	4.6s
+local	wave-11-release.log	passed	AHVRPrimeResponse	4.7s
+local	wave-11-release.log	passed	AHVRBuild	4.4s
+local	wave-11-release.log	passed	AHVRPrimeGerm	4.6s
+local	wave-11-release.log	passed	AHVRPNTChecks.A21	3.7s
+local	wave-11-release.log	passed	AHVRPrimeTaylor	4.3s
+local	wave-11-release.log	passed	AHVRPrimeMoments	4.0s
+local	wave-11-release.log	passed	AHVRPNTChecks.A28	3.8s
+local	wave-11-release.log	passed	AHVRPNTChecks.PriorityBase	5.2s
+local	wave-11-release.log	passed	AHVRPNTChecks	3.8s
+local	wave-12-release.log	passed	RiemannHypothesis.ComplexAnalysis.FiberSummability	2.1s
+local	wave-12-release.log	passed	RiemannHypothesis.ComplexAnalysis.AntiHerglotz	2.5s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.ZetaZeroBridge	4.0s
+local	wave-12-release.log	passed	AHVRPrimeZeroBounds	4.1s
+local	wave-12-release.log	passed	AHVRPrimeContinuation	4.7s
+local	wave-12-release.log	passed	RiemannHypothesis.RealZeros.Engine	2.0s
+local	wave-12-release.log	passed	RiemannHypothesis.ComplexAnalysis.PoleProbe	4.1s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.Pullback	4.0s
+local	wave-12-release.log	passed	RiemannHypothesis.HadamardProduct.GenusOne	4.3s
+local	wave-12-release.log	passed	RiemannHypothesis.ComplexAnalysis.LogDerivative	5.2s
+local	wave-12-release.log	passed	AHVRPNTChecks.A22	3.3s
+local	wave-12-release.log	passed	AHVRPNTChecks.A08	3.8s
+local	wave-12-release.log	passed	AHVRPrimeDyadicCount	4.4s
+local	wave-12-release.log	passed	AHVRPrimeReconstruction	4.4s
+local	wave-12-release.log	passed	RiemannHypothesis.HadamardProduct.InfiniteProducts	3.7s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.StrictLagariasSign	4.5s
+local	wave-12-release.log	passed	RiemannHypothesis.RealZeros.EntireFunctions	4.2s
+local	wave-12-release.log	passed	AHVRPNTChecks.A35	3.4s
+local	wave-12-release.log	passed	AHVRPrimeBoundary	3.5s
+local	wave-12-release.log	passed	AHVRCharacterZeroFree	8.6s
+local	wave-12-release.log	passed	AHVRPrimeTruncatedImport	5.1s
+local	wave-12-release.log	passed	RiemannHypothesis.HadamardProduct.LogDerivative	4.0s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.SignTargets	2.0s
+local	wave-12-release.log	passed	AHVRPNTChecks.A23	2.9s
+local	wave-12-release.log	passed	AHVRPrimeExplicitFormula	3.4s
+local	wave-12-release.log	passed	AHVRPNT	3.2s
+local	wave-12-release.log	passed	RiemannHypothesis.HadamardProduct.IndexedRealZeroSign	3.4s
+local	wave-12-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductDivisor	3.5s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.CanonicalDivisor	3.8s
+local	wave-12-release.log	passed	RiemannHypothesis.HadamardProduct.DyadicZeroCount	3.9s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.RiemannHypothesisBridge	3.7s
+local	wave-12-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductGrowth	4.4s
+local	wave-12-release.log	passed	AHVRPrimeMomentConvergence	6.3s
+local	wave-12-release.log	passed	AHVRPNTChecks.A31	3.0s
+local	wave-12-release.log	passed	AHVRPNTChecks.A32	3.2s
+local	wave-12-release.log	passed	AHVRPrimeCount	3.5s
+local	wave-12-release.log	passed	AHVRPNTChecks.A01	3.2s
+local	wave-12-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity	2.9s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.DyadicZeroCountBridge	2.8s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeData	3.6s
+local	wave-12-release.log	passed	AHVRPNTChecks.A36	2.4s
+local	wave-12-release.log	passed	AHVRPNTChecks.A27	4.4s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth	2.2s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientGrowthData	2.5s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormData	2.4s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.JensenDyadicCountBridge	3.0s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData	2.6s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.EntireXiMellinGrowth	3.4s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	3.2s
+local	wave-12-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	1.0s
+local	wave-12-release.log	passed	AHVRPrincipal	4.7s
+local	wave-12-release.log	passed	AHVRCharacter	4.8s
+local	wave-12-release.log	passed	AHVRPoisson	4.4s
+local	wave-12-release.log	passed	AHVRWitness	4.1s
+local	wave-12-release.log	passed	AHVRPrimeResponse	4.7s
+local	wave-12-release.log	passed	AHVRPrimeGerm	4.7s
+local	wave-12-release.log	passed	AHVRPNTChecks.A21	4.3s
+local	wave-12-release.log	passed	AHVRPrimeTaylor	4.9s
+local	wave-12-release.log	passed	AHVRPrimeMoments	4.4s
+local	wave-12-release.log	passed	AHVRPNTChecks.A28	4.3s
+local	wave-12-release.log	passed	AHVRPNTChecks.PriorityBase	5.9s
+local	wave-12-release.log	passed	AHVRPNTChecks	4.6s
+local	a30-local-edit.log	passed	AHVRPrimeZeroSum	1.9s
+local	a30-local-edit.log	passed	AHVRPNTChecks.A30	1.5s
+local	a30-local-edit.log	passed	AHVRPrimeZeroSum	1.8s
+local	a30-local-edit.log	passed	AHVRPNTChecks.A30	1.2s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic	2.0s
+local	wave-13-release.log	passed	AHVRPrimeTail	3.7s
+local	wave-13-release.log	passed	AHVRPrimeSpectral	3.8s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel	4.9s
+local	wave-13-release.log	passed	AHVRPNTChecks.A10	2.7s
+local	wave-13-release.log	passed	AHVRPNTChecks.A18	2.5s
+local	wave-13-release.log	passed	AHVRPrimeZeros	3.5s
+local	wave-13-release.log	passed	AHVRPrimeGrowth	2.8s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul	7.6s
+local	wave-13-release.log	passed	RiemannHypothesis.ComplexAnalysis.LogDerivative	4.3s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	5.7s
+local	wave-13-release.log	passed	AHVRPNTChecks.A14	3.4s
+local	wave-13-release.log	passed	AHVRPNTChecks.A12	3.6s
+local	wave-13-release.log	passed	AHVRPNTChecks.A13	3.7s
+local	wave-13-release.log	passed	AHVRPrimeOrderTransfer	4.5s
+local	wave-13-release.log	passed	AHVRPrimeIdentification	4.6s
+local	wave-13-release.log	passed	AHVRPrimeContinuation	5.1s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore	7.0s
+local	wave-13-release.log	passed	AHVRPNTChecks.A16	3.4s
+local	wave-13-release.log	passed	AHVRPNTChecks.A17	3.5s
+local	wave-13-release.log	passed	AHVRPNTChecks.A34	3.7s
+local	wave-13-release.log	passed	AHVRPNTChecks.A15	3.5s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip	7.2s
+local	wave-13-release.log	passed	AHVRPNTChecks.A22	3.3s
+local	wave-13-release.log	passed	AHVRPrimeSpectralResponse	3.9s
+local	wave-13-release.log	passed	AHVRPNTChecks.A08	3.4s
+local	wave-13-release.log	passed	AHVRPrimeWideKernel	3.9s
+local	wave-13-release.log	passed	AHVRPNTChecks.A19	3.3s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	13s
+local	wave-13-release.log	passed	AHVRPrimeGermWitness	3.6s
+local	wave-13-release.log	passed	AHVRPrimeReconstruction	3.7s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	3.9s
+local	wave-13-release.log	passed	AHVRPrimeDyadicCount	3.7s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	5.4s
+local	wave-13-release.log	passed	AHVRPNTChecks.A20	3.8s
+local	wave-13-release.log	passed	AHVRPNTChecks.A35	3.5s
+local	wave-13-release.log	passed	AHVRPrimeBoundary	3.8s
+local	wave-13-release.log	passed	AHVRPrimeTaylorWitness	4.4s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox	4.7s
+local	wave-13-release.log	passed	AHVRPNTChecks.A23	2.0s
+local	wave-13-release.log	passed	AHVRPrimeExplicitFormula	3.2s
+local	wave-13-release.log	passed	AHVRPrimeMomentWitness	3.1s
+local	wave-13-release.log	passed	AHVRPrimeResponse	12s
+local	wave-13-release.log	passed	AHVRPNTChecks.A31	2.4s
+local	wave-13-release.log	passed	AHVRPNTChecks.A32	2.5s
+local	wave-13-release.log	passed	AHVRPNTChecks.A02	2.4s
+local	wave-13-release.log	passed	AHVRPNTChecks.A26	2.3s
+local	wave-13-release.log	passed	AHVRPrimeCount	2.7s
+local	wave-13-release.log	passed	AHVRPNTChecks.A36	2.3s
+local	wave-13-release.log	passed	AHVRPrimeMomentConvergence	5.0s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	16s
+local	wave-13-release.log	passed	AHVRPrimeGerm	4.5s
+local	wave-13-release.log	passed	AHVRPNTChecks.A27	5.5s
+local	wave-13-release.log	passed	AHVRPNTChecks.A21	5.1s
+local	wave-13-release.log	passed	AHVRPrimeTaylor	5.7s
+local	wave-13-release.log	passed	AHVRPrimeMoments	4.7s
+local	wave-13-release.log	passed	AHVRPNTChecks.A28	5.1s
+local	wave-13-release.log	passed	AHVRPNTChecks.PriorityBase	6.5s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	29s
+local	wave-13-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	4.5s
+local	wave-13-release.log	passed	AHVRPrimeTruncatedImport	3.0s
+local	wave-13-release.log	passed	AHVRPNT	2.3s
+local	wave-13-release.log	passed	AHVRPNTChecks.A01	1.9s
+local	wave-13-release.log	passed	AHVRPNTChecks	3.6s
+compact trial	215147.log	partial	Lib.Adelic.QuotientMeasure.Unimodular	9.2s
+compact trial	215147.log	partial	New.Data.Different	15s
+compact trial	215147.log	partial	Lib.General.Analysis.FundamentalDomain	8.0s
+compact trial	215147.log	partial	Lib.Adelic.QuotientMeasure.IwasawaIntegration	8.9s
+compact trial	215147.log	partial	Lib.Adelic.Adeles.RationalPoints	6.4s
+compact trial	215147.log	partial	Lib.Shimura.ComplexTheta.ThetaDimension	20s
+compact trial	215147.log	partial	Lib.Adelic.QuotientMeasure.CocompactIntegrable	6.9s
+compact trial	215147.log	partial	Lib.Adelic.Adeles.AdditiveCharBasic	4.1s
+compact trial	215147.log	partial	Lib.ClassField.Places.AdeleNorm	7.4s
+compact trial	215147.log	partial	Lib.Adelic.Adeles.AdelicModulus	5.1s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Haar.HaarMass	4.9s
+compact trial	215147.log	partial	Lib.CM.Sigma.SigmaFunction	11s
+compact trial	215147.log	partial	Lib.Adelic.Adeles.AdeleSelfDual	5.3s
+compact trial	215147.log	partial	Lib.ClassField.HeckeCharacter.CharacterLevels	6.0s
+compact trial	215147.log	partial	Lib.Adelic.Adeles.NormAbsValue	3.1s
+compact trial	215147.log	partial	Lib.ClassField.Local.ArtinMapAtPlace	15s
+compact trial	215147.log	partial	Lib.Weil.Unramified.HeckeGL	7.4s
+compact trial	215147.log	partial	Lib.ClassField.HeckeL.IdelicThetaSum	15s
+compact trial	215147.log	partial	Lib.General.LinearAlgebra.ExpSurjective	7.1s
+compact trial	215147.log	partial	Lib.Adelic.Witt.SpaceOperations	14s
+compact trial	215147.log	partial	Lib.Shimura.GoodReduction.ThetaOrthogonality	9.6s
+compact trial	215147.log	partial	Lib.Weil.Construction.AdelicHeisenberg	5.1s
+compact trial	215147.log	partial	Lib.Adelic.Adeles.MatrixApprox	4.9s
+compact trial	215147.log	partial	Lib.CM.Sigma.CurveTheta	20s
+compact trial	215147.log	partial	Lib.ClassField.HeckeCharacter.CharacterConjugates	10s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Rigidity.AnalyticVectors	9.1s
+compact trial	215147.log	partial	Lib.Weil.Unramified.SphericalHecke	13s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Holomorphic.MinorEquivariance	7.6s
+compact trial	215147.log	partial	Lib.Adelic.Reduction.MinkowskiSecond	21s
+compact trial	215147.log	partial	Lib.Weil.Construction.FiniteHeisenberg	3.0s
+compact trial	215147.log	partial	Lib.GaloisRep.Main.LocalEmbedding	4.4s
+compact trial	215147.log	partial	Lib.ClassField.HeckeL.HeckeContinuation	25s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Holomorphic.HolomorphicExtension	19s
+compact trial	215147.log	partial	Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance	15s
+compact trial	215147.log	partial	Lib.Weil.Construction.FiniteVacuum	5.8s
+compact trial	215147.log	partial	Lib.Adelic.Unitary.SpaceBasic	7.5s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Haar.RegularRepL2	5.4s
+compact trial	215147.log	partial	Lib.CM.Genus.QuadraticZeta	6.2s
+compact trial	215147.log	partial	Lib.ClassField.Global.AlbertBrauerHasseNoether	12s
+compact trial	215147.log	partial	Lib.DiscreteSeries.FlenstedJensen.PsiSmooth	2.5s
+compact trial	215147.log	partial	Lib.DiscreteSeries.FlenstedJensen.PsiBasic	16s
+compact trial	215147.log	partial	Lib.Weil.Construction.FiniteMultiplier	8.1s
+compact trial	215147.log	partial	Lib.Shimura.Uniformisation.PeriodLattice	6.1s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.AdelicSum	12s
+compact trial	215147.log	partial	Lib.Adelic.Reduction.FirstMinimum	8.7s
+compact trial	215147.log	partial	Lib.DiscreteSeries.CuspKernel.BumpConvolution	6.4s
+compact trial	215147.log	partial	Lib.ClassField.Global.ArtinReciprocity	9.4s
+compact trial	215147.log	partial	Lib.DiscreteSeries.FlenstedJensen.CasimirOnPsi	15s
+compact trial	215147.log	partial	Lib.General.LinearAlgebra.BlockDiagonalDet	6.8s
+compact trial	215147.log	partial	Lib.DiscreteSeries.FlenstedJensen.KTypeProjection	15s
+compact trial	215147.log	partial	Lib.ClassField.Global.NormTheorems	6.6s
+compact trial	215147.log	partial	Lib.DiscreteSeries.FlenstedJensen.PsiDecay	7.5s
+compact trial	215147.log	partial	Lib.Weil.Construction.ThetaFunctional	16s
+compact trial	215147.log	partial	Lib.ClassField.Global.CMNorms	11s
+compact trial	215147.log	partial	Lib.DiscreteSeries.CuspKernel.SchurOrthogonality	11s
+compact trial	215147.log	partial	Lib.Weil.Construction.PairDefs	8.9s
+compact trial	215147.log	partial	Lib.ClassField.HeckeCharacter.SplittingCharExists	12s
+compact trial	215147.log	partial	Lib.DiscreteSeries.FlenstedJensen.TailBounds	20s
+compact trial	215147.log	partial	Lib.Adelic.Reduction.MahlerForms	6.0s
+compact trial	215147.log	partial	Lib.ClassField.HeckeCharacter.SplittingCharOnU1	4.3s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Rigidity.KernelFixes	26s
+compact trial	215147.log	partial	Lib.Weil.Construction.DataProduct	13s
+compact trial	215147.log	partial	Lib.Weil.Construction.Projections	18s
+compact trial	215147.log	partial	New.Data.WeilDataOfE	21s
+compact trial	215147.log	partial	Lib.Adelic.Transference.MassBasic	21s
+compact trial	215147.log	partial	Lib.ClassField.HeckeL.AutCharLFunction	5.6s
+compact trial	215147.log	partial	Lib.General.LinearAlgebra.FramedCoefficient	7.7s
+compact trial	215147.log	partial	Lib.Adelic.Reduction.Defs	23s
+compact trial	215147.log	partial	Lib.Weil.Fock.RealData	4.3s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.Names	12s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.Definite	5.9s
+compact trial	215147.log	partial	New.DiscreteSeries.MinorExpansion	20s
+compact trial	215147.log	partial	Lib.Adelic.Witt.MaximalCompact	3.6s
+compact trial	215147.log	partial	Lib.Weil.Fock.EntireTheta	4.7s
+compact trial	215147.log	partial	New.DiscreteSeries.GaussianShape	11s
+compact trial	215147.log	partial	Lib.Adelic.Landherr.WeakApprox	16s
+compact trial	215147.log	partial	Lib.General.Algebra.LatticeComplement	17s
+compact trial	215147.log	partial	Lib.Weil.Fock.OscillatorPair	22s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.RealConvolution	71s
+compact trial	215147.log	partial	Lib.Weil.Construction.FinitePart	5.0s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.NameModulus	8.9s
+compact trial	215147.log	partial	New.DiscreteSeries.TwoFactorSetup	13s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.NameWeilAction	13s
+compact trial	215147.log	partial	Lib.Adelic.Landherr.SumOfTwoSquares	9.0s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.Petersson	25s
+compact trial	215147.log	partial	Lib.Weil.Construction.ConjugateJetDefs	3.5s
+compact trial	215147.log	partial	Lib.Weil.DualPair.Lift	8.9s
+compact trial	215147.log	partial	Lib.Adelic.Landherr.Landherr	19s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.HyperbolicSpace	12s
+compact trial	215147.log	partial	Lib.Weil.Construction.FockThetaFunctions	21s
+compact trial	215147.log	partial	Lib.Weil.Periods.DegreeAndUnipotent	7.6s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.ZeroTerm	37s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Theta.JointHarmonicExists	34s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.MixedModelIntegrable	3.0s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Theta.LocalThetaCorrespondence	14s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.ZeroTermLaw	8.7s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.HyperbolicSplitting	2.7s
+compact trial	215147.log	partial	Lib.Adelic.Adeles.OneSidedPoisson	12s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.AdaptedSplitting	10s
+compact trial	215147.log	partial	Lib.SiegelWeil.Mass.TorusMajorant	8.0s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.CuspStep	21s
+compact trial	215147.log	partial	Lib.Weil.DualPair.PairSplitting	17s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.ReproducingKernel	7.6s
+compact trial	215147.log	partial	Lib.SiegelWeil.SingularForms.AdaptedHom	11s
+compact trial	215147.log	partial	Lib.Weil.DualPair.PairReal	12s
+compact trial	215147.log	partial	Lib.GLn.SchurModule.Hook	8.2s
+compact trial	215147.log	partial	Lib.Weil.DualPair.DescentsVanishDef	2.5s
+compact trial	215147.log	partial	Lib.General.LinearAlgebra.BlockMatrices	3.8s
+compact trial	215147.log	partial	Lib.GLn.SchurModule.Gram	13s
+compact trial	215147.log	partial	Lib.Weil.DualPair.KernelDecay	10s
+compact trial	215147.log	partial	Lib.Weil.Unramified.UniformiserScalar	2.4s
+compact trial	215147.log	partial	Lib.GLn.Branching.BranchingVector	8.5s
+compact trial	215147.log	partial	Lib.Weil.DualPair.ModularDataDecay	3.6s
+compact trial	215147.log	partial	Lib.Weil.DualPair.FourierCoefficient	11s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.DeltaForms	20s
+compact trial	215147.log	partial	Lib.GLn.Branching.Branching	29s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Holomorphic.HolomorphicMinor	7.4s
+compact trial	215147.log	partial	Lib.Weil.Lift.Edge	12s
+compact trial	215147.log	partial	Lib.GLn.SchurModule.WeightRepBasic	4.5s
+compact trial	215147.log	partial	Lib.GLn.Dual.MixedCartan	6.7s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Holomorphic.HolomorphicChamber	9.2s
+compact trial	215147.log	partial	New.DiscreteSeries.RestrictionLemma	38s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.SmoothFormPairing	5.6s
+compact trial	215147.log	partial	Lib.GLn.Dual.ClassSum	17s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.HeckePolyEval	2.6s
+compact trial	215147.log	partial	Lib.GLn.SchurModule.SchurContinuous	2.3s
+compact trial	215147.log	partial	Lib.Weil.DualPair.DatumLevel	3.4s
+compact trial	215147.log	partial	Lib.GLn.SchurModule.SchurOrthogonality	5.6s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.WeightParameter	3.6s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.AlgebraicForms	5.8s
+compact trial	215147.log	partial	Lib.General.LinearAlgebra.PartnerAlgebra	5.3s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.ClassReps	47s
+compact trial	215147.log	partial	Lib.Adelic.Adeles.ExtensionByZero	4.4s
+compact trial	215147.log	partial	Lib.Weil.GaussSum.ShearInvariance	9.6s
+compact trial	215147.log	partial	Lib.Weil.DualPair.PairSumNegation	17s
+compact trial	215147.log	partial	Lib.Adelic.CuspForms.LevelForms	12s
+compact trial	215147.log	partial	Lib.ClassField.HeckeCharacter.LineParabolic	10s
+compact trial	215147.log	partial	New.Rows.SemiInvariantNorm	2.8s
+compact trial	215147.log	partial	New.Rows.PartnerCut	4.5s
+compact trial	215147.log	partial	Lib.ClassField.HeckeCharacter.CharOfDet	3.5s
+compact trial	215147.log	partial	Lib.ClassField.HeckeCharacter.LocalCharacters	3.4s
+compact trial	215147.log	partial	Lib.Shimura.HeckeTower.GroupRingOperators	5.5s
+compact trial	215147.log	partial	Lib.Shimura.TraceFormula.TraceFormula	8.5s
+compact trial	215147.log	partial	Lib.Weil.Lift.Arrow	3.4s
+compact trial	215147.log	partial	Lib.Shimura.IntegralModel.NeatLevel	8.6s
+compact trial	215147.log	partial	Lib.Weil.DualPair.TwoLineTerms	23s
+compact trial	215147.log	partial	Lib.Weil.DualPair.ThetaIntegralLaws	6.4s
+compact trial	215147.log	partial	Lib.Weil.Unramified.HeckeTransfer	7.7s
+compact trial	215147.log	partial	Lib.SiegelWeil.Formula.ZeroTermHeight	13s
+compact trial	215147.log	partial	Lib.SiegelWeil.Formula.SiegelSets	20s
+compact trial	215147.log	partial	Lib.SiegelWeil.SingularForms.SingularForms	48s
+compact trial	215147.log	partial	Lib.Weil.Periods.FiniteBesselGroup	24s
+compact trial	215147.log	partial	Lib.Weil.DualPair.Flip	17s
+compact trial	215147.log	partial	Lib.DiscreteSeries.Bessel.UnipotentCoords	19s
+compact trial	215147.log	partial	Lib.Weil.Periods.DegreeOfT	12s
+compact trial	215147.log	partial	Lib.DiscreteSeries.CuspKernel.BesselSchurBound	7.2s
+compact trial	215147.log	partial	Lib.SiegelWeil.StrongApproximation.EqualRankConstant	36s
+compact trial	215147.log	partial	New.Exchange.BlockPartners	6.0s
+compact trial	215147.log	partial	Lib.Weil.MixedModel.EquivariantCoefficients	12s
+compact trial	215147.log	partial	Lib.SiegelWeil.Tower.LineGaussSum	12s
+compact trial	215147.log	partial	Lib.SiegelWeil.Tower.ConstantTerm	25s
+local	wave-14-release.log	passed	AHVRPrimeCutoffLimit	1.7s
+local	wave-14-release.log	passed	AHVRCharacterCompletion	2.4s
+local	wave-14-release.log	passed	AHVRPNTChecks.A11	1.7s
+local	wave-14-release.log	passed	AHVRPrimeCutoffRate	2.2s
+local	wave-14-release.log	passed	AHVRCharacterPrimitiveZeros	2.7s
+local	wave-14-release.log	passed	AHVRPrimeMultiplicity	3.2s
+local	wave-14-release.log	passed	AHVRCharacterAmplitude	3.9s
+local	wave-14-release.log	passed	AHVRPNTChecks.A09	2.6s
+local	wave-14-release.log	passed	AHVRPrimeRate	3.7s
+local	wave-14-release.log	passed	RiemannHypothesis.HadamardProduct.LogDerivative	5.0s
+local	wave-14-release.log	passed	AHVRPrimeTail	4.2s
+local	wave-14-release.log	passed	AHVRPrimeEuler	4.8s
+local	wave-14-release.log	passed	AHVRPNTChecks.A12	3.9s
+local	wave-14-release.log	passed	AHVRPrimeZeroSupport	4.7s
+local	wave-14-release.log	passed	AHVRPrimeOrderTransfer	4.0s
+local	wave-14-release.log	passed	AHVRPrimeZeroResidue	5.0s
+local	wave-14-release.log	passed	AHVRWitnessData	4.6s
+local	wave-14-release.log	passed	AHVRPNTChecks.A10	5.5s
+local	wave-14-release.log	passed	AHVRPrimeGrowth	5.8s
+local	wave-14-release.log	passed	RiemannHypothesis.HadamardProduct.IndexedRealZeroSign	5.0s
+local	wave-14-release.log	passed	AHVRPrimeFiniteMellin	6.7s
+local	wave-14-release.log	passed	AHVRPNTChecks.A05	5.9s
+local	wave-14-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductDivisor	6.5s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.CanonicalDivisor	6.6s
+local	wave-14-release.log	passed	RiemannHypothesis.HadamardProduct.DyadicZeroCount	6.7s
+local	wave-14-release.log	passed	AHVRPNTChecks.A34	5.0s
+local	wave-14-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductGrowth	7.7s
+local	wave-14-release.log	passed	AHVRPNTChecks.A14	5.3s
+local	wave-14-release.log	passed	AHVRPrimeZeros	5.3s
+local	wave-14-release.log	passed	AHVRPNTChecks.A13	5.7s
+local	wave-14-release.log	passed	AHVRPrimeRealResponse	7.5s
+local	wave-14-release.log	passed	AHVRDiagonalGRH	5.5s
+local	wave-14-release.log	passed	AHVRPrimeIdentification	5.9s
+local	wave-14-release.log	passed	AHVRPNTChecks.A06	2.8s
+local	wave-14-release.log	passed	AHVRPNTChecks.A07	3.0s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.DyadicZeroCountBridge	3.3s
+local	wave-14-release.log	passed	AHVRPrimeMellin	3.8s
+local	wave-14-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity	3.8s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeData	4.4s
+local	wave-14-release.log	passed	AHVRReverse	3.1s
+local	wave-14-release.log	passed	AHVRPNTChecks.A15	3.1s
+local	wave-14-release.log	passed	AHVRPNTChecks.A17	3.0s
+local	wave-14-release.log	passed	AHVRPNTChecks.A16	3.5s
+local	wave-14-release.log	passed	AHVRPrimeWideKernel	3.5s
+local	wave-14-release.log	passed	AHVRPrimeSpectralResponse	3.8s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth	3.2s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientGrowthData	3.3s
+local	wave-14-release.log	passed	AHVRPrimeContinuation	4.2s
+local	wave-14-release.log	passed	AHVRCharacterZeroFree	19s
+local	wave-14-release.log	passed	AHVRODE	3.5s
+local	wave-14-release.log	passed	AHVRPNTChecks.A19	2.7s
+local	wave-14-release.log	passed	AHVRPrimeGermWitness	3.1s
+local	wave-14-release.log	passed	AHVRPrimeDyadicCount	3.3s
+local	wave-14-release.log	passed	AHVRPNTChecks.A08	2.7s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormData	2.9s
+local	wave-14-release.log	passed	AHVRPNTChecks.A22	2.8s
+local	wave-14-release.log	passed	AHVRPrimeReconstruction	3.5s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.JensenDyadicCountBridge	3.6s
+local	wave-14-release.log	passed	AHVRPNTChecks.A20	3.0s
+local	wave-14-release.log	passed	AHVRPNTChecks.A35	3.1s
+local	wave-14-release.log	passed	AHVRPrimeTaylorWitness	3.5s
+local	wave-14-release.log	passed	AHVRPrimeTruncatedImport	4.5s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData	3.5s
+local	wave-14-release.log	passed	AHVRPrimeBoundary	3.3s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.EntireXiMellinGrowth	4.0s
+local	wave-14-release.log	passed	AHVRPrimeMomentWitness	3.1s
+local	wave-14-release.log	passed	AHVRPNTChecks.A23	2.6s
+local	wave-14-release.log	passed	AHVRPNT	2.7s
+local	wave-14-release.log	passed	AHVRPrimeExplicitFormula	3.1s
+local	wave-14-release.log	passed	AHVRPNTChecks.A02	2.5s
+local	wave-14-release.log	passed	AHVRPNTChecks.A26	2.6s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	3.7s
+local	wave-14-release.log	passed	AHVRPNTChecks.A01	2.2s
+local	wave-14-release.log	passed	AHVRPNTChecks.A32	2.5s
+local	wave-14-release.log	passed	AHVRPNTChecks.A31	2.6s
+local	wave-14-release.log	passed	AHVRPrimeCount	2.7s
+local	wave-14-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.7s
+local	wave-14-release.log	passed	AHVRPrimeMomentConvergence	6.2s
+local	wave-14-release.log	passed	AHVRPNTChecks.A36	2.0s
+local	wave-14-release.log	passed	AHVRPNTChecks.A27	5.3s
+local	wave-14-release.log	passed	AHVRPrincipal	6.1s
+local	wave-14-release.log	passed	AHVRCharacter	6.6s
+local	wave-14-release.log	passed	AHVRPoisson	5.0s
+local	wave-14-release.log	passed	AHVRCharacterReflection	6.1s
+local	wave-14-release.log	passed	AHVRAssembly	5.4s
+local	wave-14-release.log	passed	AHVRWitness	5.4s
+local	wave-14-release.log	passed	AHVRPrimeResponse	5.2s
+local	wave-14-release.log	passed	AHVRForward	5.3s
+local	wave-14-release.log	passed	AHVRBuild	5.2s
+local	wave-14-release.log	passed	AHVRPrimeGerm	5.3s
+local	wave-14-release.log	passed	AHVRPNTChecks.A21	5.1s
+local	wave-14-release.log	passed	AHVRPrimeTaylor	5.2s
+local	wave-14-release.log	passed	AHVRPrimeMoments	5.3s
+local	wave-14-release.log	passed	AHVRPNTChecks.A28	4.4s
+local	wave-14-release.log	passed	AHVRPNTChecks.PriorityBase	5.2s
+local	wave-14-release.log	passed	AHVRPNTChecks	3.7s
+compact trial	220844.log	partial	Lib.CM.Sigma.PadicSeriesDefs	18s
+compact trial	220844.log	partial	New.Exchange.PartnersMatch	15s
+compact trial	220844.log	partial	Lib.General.Groups.IndexOfProduct	2.0s
+compact trial	220844.log	partial	New.Exchange.DeterminantVectors	23s
+compact trial	220844.log	partial	Lib.LocalGL.Shintani.LabelCharacters	23s
+compact trial	220844.log	partial	New.Seesaw.LatticeAndTorsionDefs	4.9s
+compact trial	220844.log	partial	Lib.General.Algebra.JetChainRule	4.1s
+compact trial	220844.log	partial	Lib.SiegelWeil.Tower.LargeSideConstantTerm	29s
+compact trial	220844.log	partial	New.Seesaw.IntegralAway	3.9s
+compact trial	220844.log	partial	New.Exchange.StableSpaces	12s
+compact trial	220844.log	partial	Lib.General.Algebra.JetRename	3.5s
+compact trial	220844.log	partial	Lib.General.Algebra.DepthBounds	7.2s
+compact trial	220844.log	partial	Lib.LocalGL.Green.LabelIdempotents	16s
+compact trial	220844.log	partial	New.Exchange.SquareLawFourier	24s
+compact trial	220844.log	partial	New.Seesaw.AdmissibleComb	9.6s
+compact trial	220844.log	partial	New.Exchange.NonnegativeVanishing	36s
+compact trial	220844.log	partial	Lib.General.Groups.CentralConvolution	4.3s
+compact trial	220844.log	partial	New.Heights.Heights	5.1s
+compact trial	220844.log	partial	New.Exchange.ExchangeDifference	16s
+compact trial	220844.log	partial	Lib.CM.LocalHeight.IntegralParameter	28s
+compact trial	220844.log	partial	Lib.Weil.CompactLift.BranchingPeriod	15s
+compact trial	220844.log	partial	Lib.GaloisRep.BaseChange.BaseChangePlaces	8.4s
+compact trial	220844.log	partial	New.Exchange.StandardCoefficients	16s
+compact trial	220844.log	partial	New.Trace.BadShare	19s
+compact trial	220844.log	partial	Lib.CM.LocalHeight.IsogenyIntegrality	13s
+compact trial	220844.log	partial	Lib.ClassField.HeckeCharacter.LevelModulus	10s
+compact trial	220844.log	partial	Lib.Weil.Periods.BesselIntegral	18s
+compact trial	220844.log	partial	New.Filling.BesselSystem	5.1s
+compact trial	220844.log	partial	Lib.LocalGL.TraceFormula.ChangingSigns	14s
+compact trial	220844.log	partial	Lib.CM.MainTheorem.ConjugateCurve	17s
+compact trial	220844.log	partial	Lib.CM.KroneckerLimit.LogTheta	22s
+compact trial	220844.log	partial	New.Rows.StackedDeterminants	17s
+compact trial	220844.log	partial	New.Exchange.LowRankIdentity	40s
+compact trial	220844.log	partial	Lib.Weil.Lift.Staircase	29s
+compact trial	220844.log	partial	New.RealPlace.FrameNorm	20s
+compact trial	220844.log	partial	Lib.Weil.DualPair.TwoEdgesOnePair	24s
+compact trial	220844.log	partial	Lib.CM.FormalGroup.FormalHeight	38s
+compact trial	220844.log	partial	New.Forms.AuxiliaryPair	30s
+compact trial	220844.log	partial	New.Exchange.RealPair	34s
+compact trial	220844.log	partial	New.Seesaw.NamesAtSplitLevel	61s
+compact trial	220844.log	partial	New.Curve.PeriodDefs	5.4s
+compact trial	220844.log	partial	New.Seesaw.EdgePair	48s
+compact trial	220844.log	partial	Lib.Weil.Periods.UnfoldingStep	59s
+compact trial	220844.log	partial	New.Curve.FormalParameter	53s
+compact trial	220844.log	partial	Lib.DiscreteSeries.Character.LaurentAlternants	10s
+compact trial	220844.log	partial	New.Seesaw.IntegralAsCosetSum	8.6s
+compact trial	220844.log	partial	New.Curve.TightFrameExists	19s
+compact trial	220844.log	partial	New.Exchange.EqualRankValue	40s
+compact trial	220844.log	partial	New.Curve.ThetaProducts	30s
+compact trial	220844.log	partial	Lib.DiscreteSeries.Character.KTypeMultiplicity	29s
+local	wave-15-release.log	passed	AHVRPrimeZeroSum	2.7s
+local	wave-15-release.log	passed	AHVRPrimeIdentification	4.0s
+local	wave-15-release.log	passed	AHVRPNTChecks.A30	2.3s
+local	wave-15-release.log	passed	AHVRPrimeZeroBounds	4.7s
+local	wave-15-release.log	passed	AHVRPNTChecks.A15	4.2s
+local	wave-15-release.log	passed	AHVRPNTChecks.A16	4.2s
+local	wave-15-release.log	passed	AHVRPNTChecks.A17	4.3s
+local	wave-15-release.log	passed	AHVRPrimeWideKernel	4.5s
+local	wave-15-release.log	passed	AHVRPrimeSpectralResponse	4.7s
+local	wave-15-release.log	passed	RiemannHypothesis.ComplexAnalysis.LogDerivative	5.1s
+local	wave-15-release.log	passed	AHVRPNTChecks.A19	2.7s
+local	wave-15-release.log	passed	AHVRPrimeDyadicCount	3.2s
+local	wave-15-release.log	passed	AHVRPrimeGermWitness	3.2s
+local	wave-15-release.log	passed	AHVRPrimeReconstruction	3.4s
+local	wave-15-release.log	passed	AHVRPNTChecks.A35	3.0s
+local	wave-15-release.log	passed	AHVRPNTChecks.A20	3.1s
+local	wave-15-release.log	passed	AHVRPrimeBoundary	3.3s
+local	wave-15-release.log	passed	AHVRPrimeTaylorWitness	3.9s
+local	wave-15-release.log	passed	AHVRPrimeTruncatedImport	4.0s
+local	wave-15-release.log	passed	AHVRPrimeResponse	8.5s
+local	wave-15-release.log	passed	AHVRPNTChecks.A23	3.3s
+local	wave-15-release.log	passed	AHVRPrimeExplicitFormula	3.7s
+local	wave-15-release.log	passed	AHVRPrimeMomentWitness	3.4s
+local	wave-15-release.log	passed	AHVRPNT	3.6s
+local	wave-15-release.log	passed	AHVRPNTChecks.A31	3.7s
+local	wave-15-release.log	passed	AHVRPNTChecks.A32	3.9s
+local	wave-15-release.log	passed	AHVRPrimeCount	4.1s
+local	wave-15-release.log	passed	AHVRPNTChecks.A02	4.0s
+local	wave-15-release.log	passed	AHVRPNTChecks.A26	4.1s
+local	wave-15-release.log	passed	AHVRPNTChecks.A01	4.4s
+local	wave-15-release.log	passed	AHVRPNTChecks.A36	3.1s
+local	wave-15-release.log	passed	AHVRPrimeGerm	9.9s
+local	wave-15-release.log	passed	AHVRPrimeMomentConvergence	8.3s
+local	wave-15-release.log	passed	AHVRPNTChecks.A21	5.3s
+local	wave-15-release.log	passed	AHVRPNTChecks.A27	5.1s
+local	wave-15-release.log	passed	AHVRPrimeTaylor	5.9s
+local	wave-15-release.log	passed	AHVRPrimeMoments	5.1s
+local	wave-15-release.log	passed	AHVRPNTChecks.A28	5.1s
+local	wave-15-release.log	passed	AHVRPNTChecks.PriorityBase	6.8s
+local	wave-15-release.log	passed	AHVRPNTChecks	4.9s
+local	wave-16-primitive.log	passed	DirichletPrimitiveZeros	2.5s
+local	wave-16-primitive.log	passed	AHVRCharacterAmplitude	2.6s
+local	wave-16-primitive.log	passed	DirichletGRHArithmetic	2.9s
+local	wave-16-primitive.log	passed	AHVRWitnessData	2.9s
+local	wave-16-primitive.log	passed	CayleyGRHClosure	2.6s
+local	wave-16-primitive.log	passed	AHVRPrimitiveGRH	2.7s
+local	wave-16-primitive.log	passed	AHVRCharacter	7.2s
+local	wave-16-primitive.log	passed	CompletedDirichletBridge	2.4s
+local	wave-16-primitive.log	passed	AHVRDiagonalGRH	2.4s
+local	wave-16-primitive.log	passed	PrimitiveCompletedPair	2.6s
+local	wave-16-primitive.log	passed	AHVRPoisson	5.5s
+local	wave-16-primitive.log	passed	AHVRCharacterReflection	5.6s
+local	wave-16-primitive.log	passed	CompletedPairCayleyAnalytic	3.4s
+local	wave-16-primitive.log	passed	StrongGRHClosure	2.5s
+local	wave-16-primitive.log	passed	AHVRWitness	5.1s
+local	wave-16-primitive.log	passed	CompletedPairSquareSlitGeometry	2.8s
+local	wave-16-primitive.log	passed	CompletedPairLogDerivativeTotality	2.3s
+local	wave-16-primitive.log	passed	CompletedPairCayleyCoverage	2.6s
+local	wave-16-primitive.log	passed	TextbookDirichletGRH	2.1s
+local	wave-16-primitive.log	passed	AHVRReverse	2.7s
+local	wave-16-primitive.log	passed	AHVRODE	2.5s
+local	wave-16-primitive.log	passed	AHVRAssembly	4.4s
+local	wave-16-primitive.log	passed	AHVRForward	5.5s
+local	wave-16-primitive.log	passed	AHVRBuild	6.0s
+local	wave-16-release.log	passed	AHVRPrimeArithmetic	4.3s
+local	wave-16-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	4.6s
+local	wave-16-release.log	passed	AHVRPrimeZeroBounds	4.0s
+local	wave-16-release.log	passed	AHVRPrimeIdentification	5.1s
+local	wave-16-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	6.9s
+local	wave-16-release.log	passed	AHVRPrimeMellin	4.5s
+local	wave-16-release.log	passed	AHVRPNTChecks.A15	3.7s
+local	wave-16-release.log	passed	AHVRPNTChecks.A16	3.8s
+local	wave-16-release.log	passed	AHVRPNTChecks.A17	3.8s
+local	wave-16-release.log	passed	AHVRPrimeEuler	4.8s
+local	wave-16-release.log	passed	AHVRPrimeWideKernel	3.0s
+local	wave-16-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox	5.2s
+local	wave-16-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	5.4s
+local	wave-16-release.log	passed	AHVRPNTChecks.A05	3.1s
+local	wave-16-release.log	passed	AHVRPrimeSpectralResponse	3.4s
+local	wave-16-release.log	passed	AHVRPrimeRealResponse	4.2s
+local	wave-16-release.log	passed	AHVRPrimeContinuation	4.4s
+local	wave-16-release.log	passed	AHVRPNTChecks.A19	3.3s
+local	wave-16-release.log	passed	AHVRPrimeGermWitness	3.7s
+local	wave-16-release.log	passed	AHVRPNTChecks.A08	2.0s
+local	wave-16-release.log	passed	AHVRPNTChecks.A22	3.1s
+local	wave-16-release.log	passed	AHVRPrimeDyadicCount	3.6s
+local	wave-16-release.log	passed	AHVRPrimeReconstruction	3.6s
+local	wave-16-release.log	passed	AHVRPNTChecks.A20	3.1s
+local	wave-16-release.log	passed	AHVRPNTChecks.A35	2.7s
+local	wave-16-release.log	passed	AHVRPrimeTaylorWitness	3.8s
+local	wave-16-release.log	passed	AHVRPrimeBoundary	3.3s
+local	wave-16-release.log	passed	AHVRPrimeResponse	8.1s
+local	wave-16-release.log	passed	AHVRPNTChecks.A23	2.4s
+local	wave-16-release.log	passed	AHVRPrimeMomentWitness	2.8s
+local	wave-16-release.log	passed	AHVRPrimeExplicitFormula	2.8s
+local	wave-16-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	19s
+local	wave-16-release.log	passed	AHVRPNTChecks.A02	2.8s
+local	wave-16-release.log	passed	AHVRPNTChecks.A26	2.9s
+local	wave-16-release.log	passed	AHVRPrimeGerm	5.2s
+local	wave-16-release.log	passed	AHVRPNTChecks.A31	2.7s
+local	wave-16-release.log	passed	AHVRPNTChecks.A32	2.7s
+local	wave-16-release.log	passed	AHVRPrimeCount	3.2s
+local	wave-16-release.log	passed	AHVRPrimeMomentConvergence	6.3s
+local	wave-16-release.log	passed	AHVRPNTChecks.A36	2.9s
+local	wave-16-release.log	passed	AHVRPNTChecks.A21	4.7s
+local	wave-16-release.log	passed	AHVRPrimeTaylor	5.7s
+local	wave-16-release.log	passed	AHVRPNTChecks.A27	4.2s
+local	wave-16-release.log	passed	AHVRPrimeMoments	5.2s
+local	wave-16-release.log	passed	AHVRPNTChecks.A28	4.6s
+local	wave-16-release.log	passed	AHVRPNTChecks.PriorityBase	6.2s
+local	wave-16-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	32s
+local	wave-16-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	5.1s
+local	wave-16-release.log	passed	AHVRPrimeTruncatedImport	3.8s
+local	wave-16-release.log	passed	AHVRPNT	2.5s
+local	wave-16-release.log	passed	AHVRPNTChecks.A01	2.2s
+local	wave-16-release.log	passed	AHVRPNTChecks	4.1s
+local	wave-17-finite.log	passed	AHVRPrimeAbelSummation	2.1s
+local	wave-17-finite.log	passed	AHVRPrimeRate	1.6s
+local	wave-17-finite.log	passed	AHVRPrimeFiniteMellin	2.0s
+local	wave-17-finite.log	passed	AHVRPNTChecks.A06	1.0s
+local	wave-17-finite.log	passed	AHVRPNTChecks.A07	2.1s
+compact trial	221256.log	partial	New.Exchange.ExchangeTheorem	17s
+compact trial	221256.log	partial	New.Curve.FrameSections	27s
+compact trial	221256.log	partial	Lib.SiegelWeil.Formula.SiegelWeilFormula	32s
+compact trial	221256.log	partial	Lib.DiscreteSeries.Character.SectorBound	18s
+compact trial	221256.log	partial	New.Seesaw.DoubleLiftValue	36s
+compact trial	221256.log	partial	New.Curve.ConjugateGenerator	14s
+compact trial	221256.log	partial	New.Data.AdmissibleData	12s
+compact trial	221256.log	partial	New.Curve.LiveSum	7.0s
+compact trial	221256.log	partial	Lib.SiegelWeil.OneVector.OneVector	39s
+compact trial	221256.log	partial	New.Data.Magnitudes	14s
+compact trial	221256.log	partial	Lib.DiscreteSeries.Character.FormalDegree	41s
+compact trial	221256.log	partial	Lib.SiegelWeil.RallisInner.SharpData	42s
+compact trial	221256.log	partial	New.Curve.IntegralVacuum	8.5s
+compact trial	221256.log	partial	New.Data.Weights	3.9s
+compact trial	221256.log	partial	Lib.SiegelWeil.Mass.MassRatio	11s
+compact trial	221256.log	partial	New.Exchange.OneSquare	20s
+compact trial	221256.log	partial	New.Seesaw.IndexTypes	13s
+compact trial	221256.log	partial	New.Exchange.LValueRatio	3.9s
+compact trial	221256.log	partial	New.Data.ChosenPlaceLevels	8.3s
+compact trial	221256.log	partial	Lib.Weil.CompactLift.RallisFormula	23s
+compact trial	221256.log	partial	Lib.LocalGL.TraceFormula.TraceComparison	46s
+compact trial	221256.log	partial	New.Seesaw.MovedVacuumComb	5.2s
+compact trial	221256.log	partial	New.Seesaw.FramesForY	27s
+compact trial	221256.log	partial	Lib.CM.Reciprocity.SemilinearWeilLaw	14s
+compact trial	221256.log	partial	New.Data.DataExist	21s
+compact trial	221256.log	partial	Lib.GLn.Dual.DualWeights	16s
+compact trial	221256.log	partial	Lib.Adelic.Hecke.ClassSumBounds	3.6s
+compact trial	221256.log	partial	New.Curve.ConjugatesOfJets	22s
+compact trial	221256.log	partial	New.Curve.JetDivisibility	19s
+compact trial	221256.log	partial	New.TwistedHecke.RootLemma	25s
+compact trial	221256.log	partial	New.Exchange.GridParameters	74s
+compact trial	221256.log	partial	Lib.LocalGL.Shintani.ShintaniLifting	18s
+compact trial	221256.log	partial	Lib.GaloisRep.Main.HeckeOperatorOfFunction	4.0s
+compact trial	221256.log	partial	Lib.ClassField.Chebotarev.FrobeniusFilter	19s
+compact trial	221256.log	partial	New.TwistedHecke.FrobeniusFactors	22s
+compact trial	221256.log	partial	Lib.GaloisRep.LocalGlobal.ParahoricTypeLabel	11s
+compact trial	221256.log	partial	Lib.Adelic.CuspForms.FormRepresentation	5.2s
+compact trial	221256.log	partial	Lib.LocalGL.Iwahori.IwahoriInjective	15s
+compact trial	221256.log	partial	Lib.ClassField.Places.SelmerDefs	4.7s
+compact trial	221256.log	partial	Lib.ClassField.Global.Avatars	27s
+compact trial	221256.log	partial	Lib.General.NumberTheory.Valuation	8.8s
+compact trial	221256.log	partial	New.TwistedHecke.Counting	24s
+compact trial	221256.log	partial	Lib.GaloisRep.BaseChange.UnitaryRoots	18s
+compact trial	221256.log	partial	Lib.General.Groups.ResidualIrreducibility	16s
+compact trial	221256.log	partial	Lib.LocalGL.Iwahori.SortedExponents	31s
+compact trial	221256.log	partial	Lib.LocalGL.Iwahori.HeckeCounts	30s
+compact trial	221256.log	partial	Lib.GaloisRep.LocalGlobal.LocalTranslates	14s
+compact trial	221256.log	partial	New.TwistedHecke.ElementaryDivisors	28s
+compact trial	221256.log	partial	Lib.GaloisRep.BaseChange.WeilDataExtension	18s
+compact trial	221256.log	partial	Lib.Shimura.Transfer.MarkedPairs	7.5s
+compact trial	221256.log	partial	Lib.Shimura.IntegralModel.GroupBaseChange	7.9s
+compact trial	221256.log	partial	Lib.GaloisRep.BaseChange.ParahoricColumns	25s
+compact trial	221256.log	partial	Lib.GaloisRep.BaseChange.TwistedTraceSum	13s
+compact trial	221256.log	partial	Lib.PadicHodge.WachKisin.HodgeFrame	30s
+compact trial	221256.log	partial	Lib.GaloisRep.Main.AttachedDefs	4.3s
+compact trial	221256.log	partial	Lib.Shimura.ThetaGroup.SectionLifts	19s
+compact trial	221256.log	partial	Lib.Shimura.AbelianScheme.TangentCoords	16s
+compact trial	221256.log	partial	Lib.LocalGL.Iwahori.ExponentOfLabel	21s
+compact trial	221256.log	partial	Lib.PadicHodge.WachKisin.ChartScalars	17s
+compact trial	221256.log	partial	Lib.GaloisRep.BaseChange.BaseChangeWeight	26s
+compact trial	221256.log	partial	Lib.Shimura.Uniformisation.HolomorphicFamily	12s
+compact trial	221256.log	partial	Lib.PadicHodge.Crystalline.HodgeTateFrame	14s
+compact trial	221256.log	partial	Lib.Shimura.TraceFormula.DefiniteTrace	15s
+compact trial	221256.log	partial	Lib.General.Geometry.SeparatingPoints	4.9s
+compact trial	221256.log	partial	Lib.PadicHodge.Limit.LimitDefs	3.7s
+compact trial	221256.log	partial	Lib.DiscreteSeries.Character.WeylTrace	3.0s
+compact trial	221256.log	partial	Lib.Shimura.AbelianScheme.Specialisation	4.5s
+compact trial	221256.log	partial	Lib.PadicHodge.WachKisin.PeriodMatrixBasis	17s
+compact trial	221256.log	partial	Lib.GaloisRep.BaseChange.BaseChangeLevel	12s
+compact trial	221256.log	partial	Lib.Shimura.ThetaGroup.ThetaStructure	12s
+compact trial	221256.log	partial	Lib.PadicHodge.Crystalline.Jumps	17s
+compact trial	221256.log	partial	Lib.PadicHodge.WachKisin.KummerChartExists	18s
+compact trial	221256.log	partial	Lib.Cohomology.ProperBaseChange.ValuativeDensity	28s
+compact trial	221256.log	partial	Lib.PadicHodge.WachKisin.PeriodMatrixFrame	28s
+compact trial	221256.log	partial	Lib.PadicHodge.BlochKato.CocycleContinuity	11s
+compact trial	221256.log	partial	Lib.Shimura.Uniformisation.UniformisationExists	28s
+compact trial	221256.log	partial	Lib.PadicComparison.Completion.RootSystems	14s
+compact trial	221256.log	partial	Lib.PadicHodge.WachKisin.KummerChart	17s
+compact trial	221256.log	partial	Lib.PadicComparison.Descent.TestCover	13s
+compact trial	221256.log	partial	Lib.PadicComparison.Crystalline.TestGenericFibre	10s
+compact trial	221256.log	partial	Lib.PadicHodge.Crystalline.RegularityFrobenius	23s
+compact trial	221256.log	partial	Lib.PadicComparison.Descent.VDescent	26s
+compact trial	221256.log	partial	Lib.GaloisRep.BaseChange.BaseChangeEigenchar	61s
+compact trial	221256.log	partial	Lib.PadicComparison.HodgeTate.GenericFibreTests	25s
+compact trial	221256.log	partial	Lib.Shimura.AbelianScheme.ThetaFamily	36s
+compact trial	221256.log	partial	Lib.Cohomology.Etale.ProperFunctors	15s
+compact trial	221256.log	partial	Lib.PadicComparison.Crystalline.PeriodLifting	21s
+compact trial	221256.log	partial	Lib.PadicHodge.WachKisin.CrystallinePeriodMatrix	21s
+compact trial	221256.log	partial	Lib.Shimura.Uniformisation.ThetaCoords	17s
+compact trial	221256.log	partial	Lib.PadicComparison.Descent.AlmostAcyclic	5.7s
+compact trial	221256.log	partial	Lib.Shimura.Uniformisation.RiemannFormAdelic	24s
+compact trial	221256.log	partial	Lib.GaloisRep.BaseChange.BaseChangeLabel	39s
+compact trial	221256.log	partial	Lib.PadicComparison.HodgeTate.HodgeTatePairs	42s
+compact trial	221256.log	partial	Lib.Cohomology.ProperBaseChange.ProperBaseChange	32s
+compact trial	221256.log	partial	Lib.Cohomology.Etale.EllAdicCohomology	12s
+compact trial	221256.log	partial	Lib.Shimura.ThetaGroup.ComplexComparison	16s
+compact trial	221256.log	partial	Lib.General.Geometry.ProperSchemes	6.7s
+compact trial	221256.log	partial	Lib.PadicComparison.Primitive.TiltedTheory	18s
+compact trial	221256.log	partial	Lib.Shimura.HeckeTower.WildType	27s
+compact trial	221256.log	partial	Lib.Cohomology.ProjectiveLine.PerfectLine	21s
+compact trial	221256.log	partial	Lib.General.Geometry.ProperAtlas	8.5s
+compact trial	221256.log	partial	Lib.Cohomology.ProperBaseChange.FieldExtension	16s
+compact trial	221256.log	partial	Lib.Shimura.CongruenceRelation.KernelReduction	28s
+compact trial	221256.log	partial	Lib.PadicComparison.HodgeTate.HodgeTateMap	36s
+compact trial	221256.log	partial	Lib.GaloisRep.Main.SplitPlaceCount	7.4s
+compact trial	221256.log	partial	Lib.General.Geometry.ChartedSchemes	3.1s
+compact trial	221256.log	partial	Lib.Cohomology.ProperBaseChange.PointwiseTests	8.8s
+compact trial	221256.log	partial	Lib.Cohomology.PointClass.HomogeneousCoords	15s
+compact trial	221256.log	partial	Lib.Shimura.TraceFormula.MarkedEqDefinite	22s
+compact trial	221256.log	partial	Lib.PadicComparison.Primitive.PrimitivePeriods	48s
+compact trial	221256.log	partial	Lib.Cohomology.Kunneth.LerayHirschBasis	11s
+compact trial	221256.log	partial	Lib.PadicComparison.Crystalline.CrystallineEtale	15s
+compact trial	221256.log	partial	Lib.PadicComparison.HodgeTate.GaloisTwist	25s
+compact trial	221256.log	partial	Lib.Shimura.Deformation.DrinfeldLifting	33s
+compact trial	221256.log	partial	Lib.Cohomology.Hodge.DepthVanishing	21s
+compact trial	221256.log	partial	Lib.PadicComparison.ToricTower.CrystallineLines	28s
+compact trial	221256.log	partial	Lib.Shimura.ThetaNormality.NormalGeneration	19s
+compact trial	221256.log	partial	Lib.PadicComparison.HodgeTate.GaloisWeight	28s
+compact trial	221256.log	partial	Lib.Cohomology.ProjectiveLine.NormalizationPullback	47s
+compact trial	221256.log	partial	Lib.Cohomology.Hodge.Kunneth	25s
+compact trial	221256.log	partial	Lib.Shimura.ThetaModuli.ThetaTorus	19s
+compact trial	221256.log	partial	Lib.Shimura.ThetaModuli.FlatClosure	25s
+compact trial	221256.log	partial	Lib.General.Geometry.SerreSaturation	15s
+compact trial	221256.log	partial	Lib.Shimura.Extension.ArcExtension	25s
+compact trial	221256.log	partial	Lib.PadicComparison.CrystallineFrobenius.DenseRelation	22s
+compact trial	221256.log	partial	Lib.Cohomology.SmoothBaseChange.SmoothBaseChange	23s
+compact trial	221256.log	partial	Lib.Shimura.ThetaNormality.RiemannRelation	13s
+compact trial	221256.log	partial	Lib.Cohomology.Hodge.GrothendieckSymbol	26s
+compact trial	221256.log	partial	Lib.PadicComparison.Crystalline.CrystallineClasses	60s
+compact trial	221256.log	partial	Lib.Shimura.GoodReduction.HermitianAction	8.8s
+compact trial	221256.log	partial	Lib.PadicComparison.Primitive.PrimitiveComparison	18s
+compact trial	221256.log	partial	Lib.GaloisRep.HodgeTateCocharacter.HodgeTateCocharacter	5.9s
+compact trial	221256.log	partial	Lib.Cohomology.Hodge.PointClass	16s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.ZetaZeroBridge	3.5s
+local	wave-17-release.log	failed	RiemannHypothesis.RealZeros.EntireFunctions	3.5s
+local	wave-17-release.log	failed	RiemannHypothesis.ZeroCounting.SmoothMainTerm	5.5s
+local	wave-17-release.log	failed	AHVRPrimeRawEstimate	2.8s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.SignTargets	2.9s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.StrictLagariasSign	3.8s
+local	wave-17-release.log	failed	AHVRPrimeFiniteMellin	3.1s
+local	wave-17-release.log	failed	AHVRPrimeTruncatedFormula	3.8s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.RiemannHypothesisBridge	3.7s
+local	wave-17-release.log	failed	AHVRCharacterZeroFree	6.0s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.HadamardLogDerivativeData	4.0s
+local	wave-17-release.log	failed	AHVRPNTChecks.A07	2.7s
+local	wave-17-release.log	failed	AHVRPNTChecks.A06	2.8s
+local	wave-17-release.log	failed	AHVRPNTChecks.A31	2.7s
+local	wave-17-release.log	failed	AHVRPrimeMellin	3.5s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.ZetaMultiplicityBridge	2.8s
+local	wave-17-release.log	failed	RiemannHypothesis.ZeroCounting.ZetaZeros	3.0s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.CanonicalQuotientGrowthData	2.9s
+local	wave-17-release.log	failed	AHVRPrimeMomentConvergence	5.3s
+local	wave-17-release.log	failed	AHVRPrimeContinuation	3.3s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.CanonicalQuotientLogNormData	2.7s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.JensenDyadicCountBridge	3.5s
+local	wave-17-release.log	failed	AHVRPNTChecks.A22	2.6s
+local	wave-17-release.log	failed	AHVRPNTChecks.A08	2.9s
+local	wave-17-release.log	failed	AHVRPrimeReconstruction	3.3s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData	3.1s
+local	wave-17-release.log	failed	AHVRPrimeTruncatedImport	4.1s
+local	wave-17-release.log	failed	AHVRPNTChecks.A27	5.3s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.EntireXiMellinGrowth	4.1s
+local	wave-17-release.log	failed	AHVRPrimeBoundary	2.9s
+local	wave-17-release.log	failed	AHVRPNTChecks.A23	2.6s
+local	wave-17-release.log	failed	AHVRPrimeExplicitFormula	2.8s
+local	wave-17-release.log	failed	AHVRPNT	2.9s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	3.7s
+local	wave-17-release.log	failed	AHVRPNTChecks.A32	2.5s
+local	wave-17-release.log	failed	AHVRPNTChecks.A01	2.6s
+local	wave-17-release.log	failed	AHVRPrimeCount	2.9s
+local	wave-17-release.log	failed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.7s
+local	wave-17-release.log	failed	AHVRPNTChecks.A36	2.5s
+local	wave-17-release.log	failed	AHVRCharacter	4.9s
+local	wave-17-release.log	failed	AHVRPrincipal	5.1s
+local	wave-17-release.log	failed	AHVRPoisson	5.2s
+local	wave-17-release.log	failed	AHVRCharacterReflection	5.4s
+local	wave-17-release.log	failed	AHVRWitness	5.1s
+local	wave-17-release.log	failed	AHVRAssembly	5.1s
+local	wave-17-release.log	failed	AHVRForward	4.7s
+local	wave-17-release.log	failed	AHVRPrimeResponse	4.9s
+local	wave-17-release.log	failed	AHVRBuild	7.3s
+local	wave-17-release.log	failed	AHVRPrimeGerm	7.1s
+local	wave-17-release.log	failed	AHVRPNTChecks.A21	19s
+local	wave-17-release.log	failed	AHVRPrimeTaylor	20s
+local	wave-17-release.log	failed	AHVRPrimeMoments	4.9s
+local	wave-17-release.log	failed	AHVRPNTChecks.A28	4.8s
+local	wave-17-release.log	failed	AHVRPNTChecks.PriorityBase	5.4s
+local	wave-17-release.log	failed	AHVRPNTChecks	4.5s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.HadamardProduct.CompletedLFunction	3.1s
+local	wave-17-compatibility.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement	3.2s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.HadamardProduct.ExponentialPrefactor	3.2s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Xi.CompletedLFunctionInstance	3.7s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.HadamardProduct.NatZeroData	2.2s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.HadamardProduct.RealZeroSign	2.5s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.HadamardProduct.PairedGenusOne	2.4s
+local	wave-17-compatibility.log	passed	HVRCrown	7.3s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion	2.3s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Xi.BacklundTuringBridge	2.4s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion	2.2s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Reduction.BacklundCanonicalDivisor	3.2s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Xi.StrictLagariasCriterion	2.2s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCriterion	2.3s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeCriterion	2.3s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth	2.6s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Xi.CanonicalProductSymmetry	2.7s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth	2.4s
+local	wave-17-compatibility.log	passed	RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth	2.2s
+local	wave-18-release.log	passed	AHVRPrimeCompletionCorrection	3.4s
+local	wave-18-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivBoundRight	4.5s
+local	wave-18-release.log	passed	AHVRPrimeArithmetic	3.0s
+local	wave-18-release.log	passed	AHVRPrimeEulerIdentity	4.2s
+local	wave-18-release.log	passed	AHVRPrimeEuler	3.8s
+local	wave-18-release.log	passed	AHVRPrimeMellin	4.1s
+local	wave-18-release.log	passed	AHVRPrimeRealResponse	4.6s
+local	wave-18-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	13s
+local	wave-18-release.log	passed	AHVRPNTChecks.A05	2.0s
+local	wave-18-release.log	passed	AHVRPrimeSpectralResponse	3.4s
+local	wave-18-release.log	passed	AHVRPrimeContinuation	3.9s
+local	wave-18-release.log	passed	AHVRPrimeDyadicCount	3.4s
+local	wave-18-release.log	passed	AHVRPNTChecks.A19	3.2s
+local	wave-18-release.log	passed	AHVRPrimeGermWitness	3.3s
+local	wave-18-release.log	passed	AHVRPNTChecks.A08	2.8s
+local	wave-18-release.log	passed	AHVRPNTChecks.A22	3.1s
+local	wave-18-release.log	passed	AHVRPNTChecks.A35	3.2s
+local	wave-18-release.log	passed	AHVRPrimeReconstruction	3.6s
+local	wave-18-release.log	passed	AHVRPNTChecks.A20	2.0s
+local	wave-18-release.log	passed	AHVRPrimeTaylorWitness	3.4s
+local	wave-18-release.log	passed	AHVRPrimeBoundary	2.8s
+local	wave-18-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	17s
+local	wave-18-release.log	passed	AHVRPNTChecks.A23	2.5s
+local	wave-18-release.log	passed	AHVRPrimeMomentWitness	2.8s
+local	wave-18-release.log	passed	AHVRPrimeExplicitFormula	2.9s
+local	wave-18-release.log	passed	AHVRPNTChecks.A32	4.4s
+local	wave-18-release.log	passed	AHVRPNTChecks.A02	4.9s
+local	wave-18-release.log	passed	AHVRPNTChecks.A26	4.9s
+local	wave-18-release.log	passed	AHVRPrimeCount	4.9s
+local	wave-18-release.log	passed	AHVRPrimeResponse	16s
+local	wave-18-release.log	passed	AHVRPNTChecks.A36	2.6s
+local	wave-18-release.log	passed	AHVRPrimeMomentConvergence	9.1s
+local	wave-18-release.log	passed	AHVRPrimeGerm	4.8s
+local	wave-18-release.log	passed	AHVRPNTChecks.A27	4.9s
+local	wave-18-release.log	passed	AHVRPNTChecks.A21	5.2s
+local	wave-18-release.log	passed	AHVRPrimeTaylor	5.3s
+local	wave-18-release.log	passed	AHVRPrimeMoments	5.1s
+local	wave-18-release.log	passed	AHVRPNTChecks.A28	4.3s
+local	wave-18-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	29s
+local	wave-18-release.log	passed	AHVRPNTChecks.PriorityBase	6.3s
+local	wave-18-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	4.7s
+local	wave-18-release.log	passed	AHVRPrimeTruncatedImport	7.1s
+local	wave-18-release.log	passed	AHVRPNT	2.0s
+local	wave-18-release.log	passed	AHVRPNTChecks.A01	2.1s
+local	wave-18-release.log	passed	AHVRPNTChecks	5.5s
+local	wave-19-sign.log	passed	RiemannHypothesis.ComplexAnalysis.AntiHerglotz	2.2s
+local	wave-19-sign.log	passed	RiemannHypothesis.RealZeros.Engine	2.3s
+local	wave-19-sign.log	passed	RiemannHypothesis.ComplexAnalysis.PoleProbe	3.1s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.GenusOne	3.3s
+local	wave-19-sign.log	passed	RiemannHypothesis.Xi.Pullback	3.2s
+local	wave-19-sign.log	passed	RiemannHypothesis.ComplexAnalysis.LogDerivative	3.9s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.InfiniteProducts	2.7s
+local	wave-19-sign.log	passed	RiemannHypothesis.Xi.StrictLagariasSign	3.4s
+local	wave-19-sign.log	passed	RiemannHypothesis.RealZeros.EntireFunctions	3.2s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.ExponentialPrefactor	2.3s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.LogDerivative	3.3s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.NatZeroData	2.7s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.IndexedRealZeroSign	2.8s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductDivisor	3.1s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.DyadicZeroCount	3.1s
+local	wave-19-sign.log	passed	RiemannHypothesis.Xi.CanonicalDivisor	3.1s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductGrowth	3.5s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.RealZeroSign	2.6s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.CompletedLFunction	2.5s
+local	wave-19-sign.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeData	3.1s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion	2.2s
+local	wave-19-sign.log	passed	RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion	2.4s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.DyadicZeroCountBridge	2.7s
+local	wave-19-release.log	passed	RiemannHypothesis.HadamardProduct.PairedGenusOne	2.6s
+local	wave-19-release.log	passed	RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity	2.9s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.SignTargets	3.1s
+local	wave-19-release.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement	3.2s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.BacklundTuringBridge	3.2s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.StrictLagariasCriterion	3.3s
+local	wave-19-release.log	passed	RiemannHypothesis.ZeroCounting.SmoothMainTerm	5.4s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CanonicalProductCharacteristicGrowth	2.8s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientGrowthData	3.1s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.HadamardLogDerivativeCriterion	2.6s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.RiemannHypothesisBridge	2.0s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormData	2.7s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.ZetaMultiplicityBridge	2.7s
+local	wave-19-release.log	passed	RiemannHypothesis.ZeroCounting.ZetaZeros	2.8s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.JensenDyadicCountBridge	3.4s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CanonicalCharacteristicGrowthData	3.1s
+local	wave-19-release.log	passed	RiemannHypothesis.Reduction.BacklundCanonicalDivisor	3.8s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.EntireXiMellinGrowth	3.0s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCriterion	2.6s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.EntireXiLogNormGrowth	3.5s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientLogNormGrowth	2.7s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CanonicalProductSymmetry	2.8s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.UnconditionalLagariasEquivalence	2.5s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientCharacteristicGrowth	2.4s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CompletedLFunctionInstance	2.3s
+local	wave-19-release.log	passed	RiemannHypothesis.Xi.CanonicalQuotientThetaCharacteristicGrowth	2.4s
+local	wave-19-release.log	passed	AHVRCharacter	5.3s
+local	wave-19-release.log	passed	AHVRPrincipal	5.5s
+local	wave-19-release.log	passed	HVRCrown	4.2s
+local	wave-19-release.log	passed	AHVRPoisson	4.1s
+local	wave-19-release.log	passed	AHVRCharacterReflection	4.5s
+local	wave-19-release.log	passed	AHVRWitness	4.3s
+local	wave-19-release.log	passed	AHVRAssembly	4.3s
+local	wave-19-release.log	passed	AHVRForward	4.3s
+local	wave-19-release.log	passed	AHVRPrimeResponse	4.4s
+local	wave-19-release.log	passed	AHVRBuild	4.6s
+local	wave-19-release.log	passed	AHVRPrimeGerm	4.8s
+local	wave-19-release.log	passed	AHVRPNTChecks.A21	4.9s
+local	wave-19-release.log	passed	AHVRPrimeTaylor	5.5s
+local	wave-19-release.log	passed	AHVRPrimeMoments	5.3s
+local	wave-19-release.log	passed	AHVRPNTChecks.A28	5.4s
+local	wave-19-release.log	passed	AHVRPNTChecks.PriorityBase	7.5s
+local	wave-19-release.log	passed	AHVRPNTChecks	4.6s
+local	a31-local-replay.log	passed	AHVRPrimeSupport	2.0s
+local	a31-local-replay.log	passed	AHVRPrimeCoefficients	1.9s
+local	a31-local-replay.log	passed	AHVRPrimeZeroSum	2.1s
+local	a31-local-replay.log	passed	AHVRPrimeRawEstimate	2.1s
+local	a31-local-replay.log	passed	DirichletPrimitiveZeros	3.4s
+local	a31-local-replay.log	passed	AHVRPrimeZeroBounds	3.0s
+local	a31-local-replay.log	passed	AHVRPrimeTruncatedFormula	2.6s
+local	a31-local-replay.log	passed	AHVRPNTChecks.A31	2.2s
+compact trial	222319.log	partial	Lib.GaloisRep.LocalGlobal.TameExponent	10s
+compact trial	222319.log	partial	New.Filling.Setup	15s
+compact trial	222319.log	partial	Lib.General.Geometry.SmoothnessCriterion	28s
+compact trial	222319.log	partial	New.Curve.DepthPairs	31s
+compact trial	222319.log	partial	New.Filling.LevelBridge	17s
+compact trial	222319.log	partial	New.Columns.ColumnDefs	9.7s
+compact trial	222319.log	partial	New.Filling.CrudeBoundDefs	7.0s
+compact trial	222319.log	partial	Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology	45s
+compact trial	222319.log	partial	New.Exchange.CrudeModularData	16s
+compact trial	222319.log	partial	Lib.General.Geometry.Lefschetz	28s
+compact trial	222319.log	partial	New.Trace.GoodIdempotent	23s
+compact trial	222319.log	partial	New.Filling.StableCells	11s
+compact trial	222319.log	partial	New.Filling.LatticeChart	11s
+compact trial	222319.log	partial	Lib.Cohomology.Hodge.DiagonalClass	11s
+compact trial	222319.log	partial	Lib.PadicComparison.HodgeTate.HodgeTateVectors	20s
+compact trial	222319.log	partial	Lib.PadicHodge.Comparison.CrystallineLimit	79s
+compact trial	222319.log	partial	New.Rows.MemberKernels	23s
+compact trial	222319.log	partial	Lib.Shimura.Transfer.PELDataExistence	34s
+compact trial	222319.log	partial	New.Exchange.AlgebraicPartDefs	33s
+compact trial	222319.log	partial	New.Filling.GramLiouville	9.9s
+compact trial	222319.log	partial	New.Columns.JetExponentBound	56s
+compact trial	222319.log	partial	New.Exchange.SteepParameters	29s
+compact trial	222319.log	partial	Lib.Cohomology.Hodge.FixedPointFormula	27s
+compact trial	222319.log	partial	Lib.PadicHodge.Limit.HodgeTateProjectors	20s
+compact trial	222319.log	partial	New.Selmer.FitTwists	18s
+compact trial	222319.log	partial	New.Rows.LineCoordinates	28s
+compact trial	222319.log	partial	New.Seesaw.GradingsOfY	23s
+compact trial	222319.log	partial	Lib.Cohomology.PointClass.PointClassProduct	8.9s
+compact trial	222319.log	partial	New.Filling.NearTerms	26s
+compact trial	222319.log	partial	New.SiegelWeil.AuxPairVanishing	33s
+compact trial	222319.log	partial	Lib.Shimura.Eigenspace.EigenQuotient	77s
+compact trial	222319.log	partial	New.Exchange.GridModuli	18s
+compact trial	222319.log	partial	New.Exchange.CharacterLiftNorm	27s
+compact trial	222319.log	partial	Lib.PadicHodge.Limit.LocalLimit	37s
+compact trial	222319.log	partial	New.SiegelWeil.DescentsVanishPlanes	21s
+compact trial	222319.log	partial	Lib.PadicHodge.Crystalline.GoodCriterion	7.5s
+compact trial	222319.log	partial	Lib.Shimura.GoodReduction.GaussUnfolding	22s
+compact trial	222319.log	partial	Lib.ClassField.Places.Conjugation	12s
+compact trial	222319.log	partial	Lib.Shimura.Uniformisation.AppellHumbert	43s
+compact trial	222319.log	partial	New.Filling.BoxPartition	62s
+compact trial	222319.log	partial	Lib.GaloisRep.WeightCongruence.WeightCongruence	42s
+compact trial	222319.log	partial	Lib.PadicHodge.Characters.UnramifiedPeriods	32s
+compact trial	222319.log	partial	Lib.LocalGL.Iwahori.HeckeOnLineStabiliser	19s
+compact trial	222319.log	partial	Lib.Shimura.GoodReduction.PeakContraction	28s
+compact trial	222319.log	partial	New.Core.ClassCountBound	8.8s
+compact trial	222319.log	partial	Lib.PadicHodge.Characters.LocalCharacters	8.9s
+compact trial	222319.log	partial	Lib.ClassField.Grunwald.Grunwald	11s
+compact trial	222319.log	partial	New.Columns.SizeEstimates	12s
+compact trial	222319.log	partial	Lib.Shimura.Uniformisation.ModelAlongArc	43s
+compact trial	222319.log	partial	New.Heights.OneDeterminant	15s
+compact trial	222319.log	partial	Lib.LocalGL.Tadic.ChainLemma	29s
+compact trial	222319.log	partial	Lib.GaloisRep.Division.MultiplicityFreeSum	39s
+compact trial	222319.log	partial	Lib.Shimura.ThetaModuli.FamilyFromPoints	35s
+compact trial	222319.log	partial	New.Rows.LineArithmetic	38s
+compact trial	222319.log	partial	Lib.Shimura.GoodReduction.ArcReduction	11s
+compact trial	222319.log	partial	Lib.Shimura.Uniformisation.BallModel	42s
+compact trial	222319.log	partial	Lib.DiscreteSeries.Bessel.BesselNormInvariance	3.6s
+compact trial	222319.log	partial	Lib.GaloisRep.EvenRank.ThetaLift	24s
+compact trial	222319.log	partial	New.RealPlace.GramSectionBounds	14s
+compact trial	222319.log	partial	Lib.General.NumberTheory.FundamentalDomains	13s
+compact trial	222319.log	partial	Lib.DiscreteSeries.Bessel.RealMeasures	33s
+compact trial	222319.log	partial	New.Seesaw.EqualLinesOrbit	17s
+compact trial	222319.log	partial	New.RealPlace.GramSection	24s
+compact trial	222319.log	partial	Lib.Adelic.Adeles.FinitePlaceDensity	28s
+compact trial	222319.log	partial	New.Filling.LinkPairing	42s
+compact trial	222319.log	partial	New.Seesaw.StandardLatticeLevel	20s
+compact trial	222319.log	partial	New.RealPlace.LocalTheorem	41s
+compact trial	222319.log	partial	New.RealPlace.CellNeighbourhood	47s
+compact trial	222319.log	partial	New.RealPlace.BesselOrthonormal	8.8s
+compact trial	222319.log	partial	New.Filling.StandardLevel	45s
+compact trial	222319.log	partial	New.Filling.GlobalSieve	43s
+compact trial	222319.log	partial	New.RealPlace.VolumeKernel	23s
+compact trial	222319.log	partial	Lib.DiscreteSeries.Bruhat.ComplexPlace	27s
+compact trial	222319.log	partial	New.Filling.UnipotentCovolume	35s
+compact trial	222319.log	partial	New.RealPlace.SobolevCell	38s
+compact trial	222319.log	partial	New.Filling.TopFloor	29s
+compact trial	222319.log	partial	Lib.DiscreteSeries.Bruhat.ComplexFloorMeasure	9.7s
+compact trial	222319.log	partial	New.DiscreteSeries.BesselExistence	36s
+compact trial	222319.log	partial	New.RealPlace.OpenCellBound	31s
+compact trial	222319.log	partial	New.RealPlace.ComplexGauge	34s
+compact trial	222319.log	partial	New.Filling.AmplitudeSums	41s
+compact trial	222319.log	partial	New.Seesaw.LinesStep	20s
+compact trial	222319.log	partial	New.Seesaw.AdmissibleEvaluation	38s
+compact trial	222319.log	partial	New.RealPlace.BesselCut	32s
+compact trial	222319.log	partial	New.RealPlace.ComplexShells	50s
+compact trial	222319.log	partial	New.Filling.PoincareSeries	42s
+compact trial	222319.log	partial	New.Filling.SchurTest	30s
+compact trial	222319.log	partial	New.RealPlace.BandLimits	13s
+compact trial	222319.log	partial	New.Filling.GlobalToLocal	38s
+compact trial	222319.log	partial	New.Filling.ColumnCoords	9.6s
+compact trial	222319.log	partial	New.Rows.RealMatching	24s
+compact trial	222319.log	partial	Lib.Weil.Fock.ReproducingFormula	19s
+compact trial	222319.log	partial	New.Weil.FockCoeffDecay	7.4s
+compact trial	222319.log	partial	New.Filling.ThinClasses	27s
+compact trial	222319.log	partial	New.Filling.FixedLines	31s
+compact trial	222319.log	partial	New.Rows.Carrier	17s
+local	wave-20-release.log	passed	AHVRPrimeWindowCount	3.9s
+local	wave-20-release.log	passed	AHVRPrimeTruncatedImport	5.2s
+local	wave-20-release.log	passed	AHVRPNT	1.0s
+local	wave-20-release.log	passed	AHVRPNTChecks.A01	2.3s
+local	wave-20-release.log	passed	AHVRPNTChecks	4.0s
+local	wave-21-principal.log	passed	AHVRPrimeLocalPoles	2.9s
+local	wave-21-principal.log	passed	AHVRPrimePrincipalGerm	5.2s
+local	wave-21-principal.log	passed	AHVRPNTChecks.A21	3.9s
+local	wave-21-principal.log	passed	AHVRPrimeGerm	3.9s
+local	wave-21-principal.log	passed	AHVRPrimePrincipalMoments	4.5s
+local	wave-21-principal.log	passed	AHVRPNTChecks.A28	4.0s
+local	wave-21-principal.log	passed	AHVRPrimeTaylor	4.9s
+local	wave-21-principal.log	passed	AHVRPNTChecks.PriorityBase	5.0s
+local	wave-21-principal.log	passed	AHVRPNTChecks	4.0s
+local	wave-21-principal.log	passed	AHVRPrimeMoments	3.9s
+local	wave-22-reciprocal.log	passed	AHVRPrimeWindowCount	4.2s
+local	wave-22-reciprocal.log	passed	AHVRPrimeTruncatedImport	4.6s
+local	wave-22-reciprocal.log	passed	AHVRPNT	2.1s
+local	wave-22-reciprocal.log	passed	AHVRPNTChecks.A01	1.8s
+local	wave-22-reciprocal.log	passed	AHVRPNTChecks	5.5s
+local	wave-23-poisson.log	passed	AHVRPrimePoissonWitness	2.6s
+local	wave-23-poisson.log	passed	AHVRPNTChecks.A15	2.4s
+compact trial	223356.log	partial	New.Columns.ChainValuation	51s
+compact trial	223356.log	partial	Lib.Shimura.Uniformisation.LiftedIsogenies	54s
+compact trial	223356.log	partial	New.Filling.BlockBound	63s
+compact trial	223356.log	partial	Lib.GaloisRep.Main.AttachedDeterminant	68s
+compact trial	223356.log	partial	New.Seesaw.LiftCharacters	24s
+compact trial	223356.log	partial	New.Seesaw.PairTensorData	24s
+compact trial	223356.log	partial	Lib.Cohomology.PointClass.LinePointClass	78s
+compact trial	223356.log	partial	Lib.Shimura.Deformation.TangentBound	31s
+compact trial	223356.log	partial	New.Exchange.TriangleLevelExponent	21s
+compact trial	223356.log	partial	Lib.Shimura.ThetaGroup.RigidFibres	31s
+compact trial	223356.log	partial	New.Exchange.CostOfSquares	6.3s
+compact trial	223356.log	partial	New.Columns.TwistedHeckeType	30s
+compact trial	223356.log	partial	Lib.Cohomology.PointClass.ProjectivePointClass	18s
+compact trial	223356.log	partial	Lib.Shimura.IntegralModel.UniversalPoints	13s
+compact trial	223356.log	partial	New.Exchange.GridMove	25s
+compact trial	223356.log	partial	New.Exchange.TriangleArrows	24s
+compact trial	223356.log	partial	New.Columns.MarkedPrimeType	21s
+compact trial	223356.log	partial	Lib.Shimura.ThetaModuli.UniversalFamily	23s
+compact trial	223356.log	partial	New.Exchange.RowLadder	10s
+compact trial	223356.log	partial	Lib.Shimura.CongruenceRelation.CongruenceStep	21s
+compact trial	223356.log	partial	Lib.Cohomology.PointClass.GaloisRep	37s
+compact trial	223356.log	partial	New.Exchange.ChainNorms	29s
+compact trial	223356.log	partial	New.Exchange.RowsReached	37s
+compact trial	223356.log	partial	Lib.Shimura.IntegralModel.ModelExistence	29s
+compact trial	223356.log	partial	New.Exchange.GridFirstColumns	50s
+compact trial	223356.log	partial	New.Columns.LocalStatement	55s
+compact trial	223356.log	partial	New.Filling.FiniteSystem	35s
+compact trial	223356.log	partial	New.Seesaw.GoodDatumExists	32s
+compact trial	223356.log	partial	Lib.GaloisRep.Main.SeedRepresentation	44s
+compact trial	223356.log	partial	Lib.DiscreteSeries.Holomorphic.NearMaximum	20s
+compact trial	223356.log	partial	New.Exchange.AlgebraicPartConjugates	18s
+compact trial	223356.log	partial	New.Exchange.CrudeRows	61s
+compact trial	223356.log	partial	New.Filling.FillingData	51s
+compact trial	223356.log	partial	Lib.GaloisRep.Main.AvatarCompatibility	22s
+compact trial	223356.log	partial	New.Rows.SparseThetaSum	20s
+compact trial	223356.log	partial	New.Selmer.LevelPlacesChosen	6.1s
+compact trial	223356.log	partial	New.Seesaw.BesselGeneric	16s
+compact trial	223356.log	partial	Lib.CM.LocalHeight.EulerAdditionFormula	26s
+compact trial	223356.log	partial	New.Selmer.RankOneDenominator	9.8s
+compact trial	223356.log	partial	Lib.GaloisRep.Main.SphericalAllRanks	16s
+compact trial	223356.log	partial	New.Selmer.BlocksAndCocycles	7.0s
+compact trial	223356.log	partial	New.Curve.KatzDivisibility	13s
+compact trial	223356.log	partial	New.Rows.NaturalFormNear	26s
+compact trial	223356.log	partial	Lib.Adelic.CuspForms.BaseLevel	10s
+compact trial	223356.log	partial	New.Selmer.DeterminantBound	9.6s
+compact trial	223356.log	partial	New.Selmer.AptTupleDefs	5.9s
+compact trial	223356.log	partial	Lib.GaloisRep.LocalGlobal.EigencharCompatibility	17s
+compact trial	223356.log	partial	New.Selmer.AptTuples	5.6s
+compact trial	223356.log	partial	Lib.Cyclotomic.Kolyvagin.Components	3.6s
+compact trial	223356.log	partial	Lib.ClassField.Places.LocalBasics	5.4s
+compact trial	223356.log	partial	Lib.GaloisRep.LocalGlobal.LabelCompatibility	14s
+compact trial	223356.log	partial	New.Selmer.HeckeStableSubspaces	12s
+compact trial	223356.log	partial	Lib.Cyclotomic.Stickelberger.GaussSums	11s
+compact trial	223356.log	partial	Lib.ClassField.GreenbergWiles.SelmerBasic	8.0s
+compact trial	223356.log	partial	New.Rows.GluedFormTheta	41s
+compact trial	223356.log	partial	New.GaloisRep.LabelUniqueness	10s
+compact trial	223356.log	partial	Lib.PadicHodge.WachKisin.DeRhamValues	7.0s
+compact trial	223356.log	partial	Lib.PadicHodge.Herr.GaloisLattices	6.7s
+compact trial	223356.log	partial	Lib.ClassField.GreenbergWiles.EquivariantUnits	10s
+compact trial	223356.log	partial	New.Trace.LabelRigidity	9.4s
+compact trial	223356.log	partial	New.Rows.MonomialCoefficientVector	12s
+compact trial	223356.log	partial	New.Selmer.ThickSpacing	12s
+compact trial	223356.log	partial	Lib.PadicHodge.WachGamma.KisinModuleDefs	19s
+compact trial	223356.log	partial	Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity	15s
+compact trial	223356.log	partial	New.Patching.OnePrime	10s
+compact trial	223356.log	partial	Lib.PadicHodge.WachGamma.Letters	12s
+compact trial	223356.log	partial	New.Trace.GoodFormTransfer	23s
+compact trial	223356.log	partial	New.Selmer.RootsOfUnityPoints	27s
+compact trial	223356.log	partial	Lib.General.Algebra.BlockFittingBound	5.2s
+compact trial	223356.log	partial	Lib.PadicHodge.Crystalline.PairingDefs	17s
+compact trial	223356.log	partial	Lib.GaloisRep.LocalGlobal.TypeFrobenius	9.8s
+compact trial	223356.log	partial	Lib.ClassField.GreenbergWiles.ProjectiveCount	24s
+compact trial	223356.log	partial	New.Rows.RowVolume	15s
+compact trial	223356.log	partial	Lib.PadicHodge.WachKisin.FrameTheorem	20s
+compact trial	223356.log	partial	Lib.LocalGL.TaylorWiles.HeckeAlgebra	11s
+compact trial	223356.log	partial	Lib.PadicHodge.WachGamma.GaloisOnFrames	5.1s
+compact trial	223356.log	partial	New.Selmer.HeckeString	8.9s
+compact trial	223356.log	partial	Lib.PadicHodge.BlochKato.BlochKato	17s
+compact trial	223356.log	partial	Lib.ClassField.GreenbergWiles.GreenbergWilesBound	12s
+compact trial	223356.log	partial	New.Selmer.RibetFirstOrder	34s
+compact trial	223356.log	partial	New.Lift.ExponentLattices	13s
+compact trial	223356.log	partial	Lib.ClassField.LocalDuality.CrystallineDuality	17s
+compact trial	223356.log	partial	Lib.LocalGL.TaylorWiles.AuxPlaceOperators	27s
+compact trial	223356.log	partial	New.Lift.HodgeExpansion	15s
+compact trial	223356.log	partial	New.Selmer.CrystallineRank	9.9s
+compact trial	223356.log	partial	New.Lift.CupProductBound	32s
+compact trial	223356.log	partial	Lib.ClassField.GreenbergWiles.SelmerRelations	28s
+compact trial	223356.log	partial	Lib.ClassField.GreenbergWiles.SelmerMembership	4.9s
+compact trial	223356.log	partial	Lib.ClassField.GaloisCohomology.TameCocycles	5.4s
+local	wave-23-all.log	passed	AHVRPrimeIdentification	4.3s
+local	wave-23-all.log	passed	AHVRPNTChecks.A17	3.4s
+local	wave-23-all.log	passed	AHVRPNTChecks.A16	3.4s
+local	wave-23-all.log	passed	AHVRPrimeSpectralResponse	3.6s
+local	wave-23-all.log	passed	AHVRPrimeWideKernel	3.7s
+local	wave-23-all.log	passed	AHVRPNTChecks.A19	3.3s
+local	wave-23-all.log	passed	AHVRPrimeGermWitness	3.0s
+local	wave-23-all.log	passed	AHVRPrimeReconstruction	4.1s
+local	wave-23-all.log	passed	AHVRPrimeDyadicCount	4.1s
+local	wave-23-all.log	passed	AHVRPrimeLocalPoles	4.4s
+local	wave-23-all.log	passed	AHVRPNTChecks.A20	3.8s
+local	wave-23-all.log	passed	AHVRPNTChecks.A35	3.7s
+local	wave-23-all.log	passed	AHVRPrimeBoundary	3.9s
+local	wave-23-all.log	passed	AHVRPrimeTaylorWitness	4.6s
+local	wave-23-all.log	passed	AHVRPNTChecks.A23	4.3s
+local	wave-23-all.log	passed	AHVRPNT	4.4s
+local	wave-23-all.log	passed	AHVRPrimeExplicitFormula	4.4s
+local	wave-23-all.log	passed	AHVRPrimeMomentWitness	4.4s
+local	wave-23-all.log	passed	AHVRPNTChecks.A02	5.4s
+local	wave-23-all.log	passed	AHVRPNTChecks.A01	6.0s
+local	wave-23-all.log	passed	AHVRPNTChecks.A32	6.1s
+local	wave-23-all.log	passed	AHVRPrimeCount	6.3s
+local	wave-23-all.log	passed	AHVRPNTChecks.A26	6.8s
+local	wave-23-all.log	passed	AHVRPNTChecks.A36	4.1s
+local	wave-23-all.log	passed	AHVRPrimePrincipalGerm	18s
+local	wave-23-all.log	passed	AHVRPrimeMomentConvergence	11s
+local	wave-23-all.log	passed	AHVRPNTChecks.A21	5.3s
+local	wave-23-all.log	passed	AHVRPrimePrincipalMoments	5.7s
+local	wave-23-all.log	passed	AHVRPNTChecks.A27	5.3s
+local	wave-23-all.log	passed	AHVRPNTChecks.A28	5.6s
+local	wave-23-all.log	passed	AHVRPNTChecks.PriorityBase	7.6s
+local	wave-23-all.log	passed	AHVRPNTChecks	4.2s
+local	wave-22-a01-source.log	passed	AHVRPrimeSupport	1.9s
+local	wave-22-a01-source.log	passed	AHVRPrimeCutoffLimit	1.9s
+local	wave-22-a01-source.log	passed	AHVRPrimeCoefficients	2.1s
+local	wave-22-a01-source.log	passed	AHVRPrimeCutoffRate	2.1s
+local	wave-22-a01-source.log	passed	AHVRPrimeCompletionCorrection	2.1s
+local	wave-22-a01-source.log	passed	AHVRPrimeCorrectedSum	1.9s
+local	wave-22-a01-source.log	passed	RiemannHypothesis.Xi.Entire	2.3s
+local	wave-22-a01-source.log	passed	AHVRPrimeArithmetic	2.9s
+local	wave-22-a01-source.log	passed	AHVRChart	1.9s
+local	wave-22-a01-source.log	passed	AHVRCharacterCompletion	3.0s
+local	wave-22-a01-source.log	passed	AHVRDiagonalResolvent	3.2s
+local	wave-22-a01-source.log	passed	AHVRCharacterAmplitude	2.6s
+local	wave-22-a01-source.log	passed	AHVRPrimeEulerIdentity	2.9s
+local	wave-22-a01-source.log	passed	AHVRMultiplication	2.6s
+local	wave-22-a01-source.log	passed	AHVRPrimeEuler	2.7s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic	2.3s
+local	wave-22-a01-source.log	passed	AHVRWitnessData	3.1s
+local	wave-22-a01-source.log	passed	AHVRPrimeMultiplicity	3.2s
+local	wave-22-a01-source.log	passed	AHVRPrimeSpectral	3.0s
+local	wave-22-a01-source.log	passed	AHVRPrimeZeroResidue	2.7s
+local	wave-22-a01-source.log	passed	AHVRPrimeRawEstimate	1.8s
+local	wave-22-a01-source.log	passed	AHVRPrimeIdentification	2.7s
+local	wave-22-a01-source.log	passed	AHVRPrimeTail	2.5s
+local	wave-22-a01-source.log	passed	AHVRPrimeAbelSummation	2.0s
+local	wave-22-a01-source.log	passed	AHVRPrimeSpectralResponse	2.4s
+local	wave-22-a01-source.log	passed	AHVRPrimeGrowth	1.0s
+local	wave-22-a01-source.log	passed	AHVRPrimeFiniteMellin	2.4s
+local	wave-22-a01-source.log	passed	AHVRCharacterPrimitiveZeros	2.2s
+local	wave-22-a01-source.log	passed	AHVRPrimeMellin	2.3s
+local	wave-22-a01-source.log	passed	DirichletPrimitiveZeros	2.2s
+local	wave-22-a01-source.log	passed	AHVRPrimeContinuation	2.9s
+local	wave-22-a01-source.log	passed	AHVRPrimitiveGRH	2.6s
+local	wave-22-a01-source.log	passed	AHVRPrimeReconstruction	2.4s
+local	wave-22-a01-source.log	passed	AHVRPrimeBoundary	3.1s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe	4.5s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc	9.7s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder	3.0s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe	7.3s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivBoundRight	4.6s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul	9.9s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos	5.9s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore	9.8s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip	7.5s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive	3.6s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	3.4s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	5.2s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	4.0s
+local	wave-22-a01-source.log	passed	AHVRPrimeWindowCount	3.8s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel	3.9s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	16s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	13s
+local	wave-22-a01-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	33s
+local	wave-22-a01-source.log	passed	AHVRPrimeTruncatedImport	6.6s
+local	wave-22-a01-source.log	passed	AHVRPNT	3.7s
+local	wave-22-a01-source.log	passed	AHVRPNTChecks.A01	2.2s
+local	wave-24-perron.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	10s
+local	wave-24-perron.log	passed	AHVRPrimeTruncatedImport	4.6s
+local	wave-24-perron.log	passed	AHVRPNT	2.3s
+local	wave-24-perron.log	passed	AHVRPNTChecks.A01	2.2s
+local	wave-24-perron.log	passed	AHVRPNTChecks	5.0s
+local	wave-25-raw-local.log	passed	AHVRPrimeTruncatedImport	4.4s
+local	wave-25-raw-local.log	passed	AHVRPNT	2.2s
+local	wave-25-raw-local.log	passed	AHVRPNTChecks.A01	1.9s
+compact trial	224213.log	passed	New.Lift.CokernelKillers	40s
+compact trial	224213.log	passed	New.Filling.DegreeBounds	53s
+compact trial	224213.log	passed	Lib.Cyclotomic.Kolyvagin.ComponentBound	64s
+compact trial	224213.log	passed	New.Filling.CrudeEnergy	81s
+compact trial	224213.log	passed	New.Selmer.Corepresentable	88s
+compact trial	224213.log	passed	New.Filling.FillingAdmissible	38s
+compact trial	224213.log	passed	New.Lift.LongGap	62s
+compact trial	224213.log	passed	New.Rows.Separation	54s
+compact trial	224213.log	passed	Lib.Cyclotomic.OddSha.OddShaBound	34s
+compact trial	224213.log	passed	New.Selmer.LinePointPowers	22s
+compact trial	224213.log	passed	New.Selmer.ValueFamilies	22s
+compact trial	224213.log	passed	New.Filling.Moments	39s
+compact trial	224213.log	passed	New.Filling.RowDimension	5.5s
+compact trial	224213.log	passed	New.Seesaw.UnfoldingStages	46s
+compact trial	224213.log	passed	New.Selmer.LabelledColumns	28s
+compact trial	224213.log	passed	New.Lift.SparseThickLetters	35s
+compact trial	224213.log	passed	New.Selmer.TiltingLemma	35s
+compact trial	224213.log	passed	New.Lift.FewLowJumps	48s
+compact trial	224213.log	passed	New.Filling.FillingTheorem	10s
+compact trial	224213.log	passed	New.Selmer.RowsExist	11s
+compact trial	224213.log	passed	New.Selmer.TateTwistSteps	19s
+compact trial	224213.log	passed	New.Selmer.BaseLevelOfLabel	23s
+compact trial	224213.log	passed	New.Selmer.ReciprocityLaw	31s
+compact trial	224213.log	passed	New.Seesaw.SeesawTheorem	18s
+compact trial	224213.log	passed	New.Lift.ExponentTheorems	20s
+compact trial	224213.log	passed	New.Patching.OnePrimeTie	46s
+compact trial	224213.log	passed	New.Endgame.ShortAndEnough	12s
+compact trial	224213.log	passed	New.Selmer.TrianglePrimes	23s
+compact trial	224213.log	passed	New.Selmer.CrystallineBound	17s
+compact trial	224213.log	passed	New.Selmer.OnePlaceDefect	14s
+compact trial	224213.log	passed	New.Selmer.TwistTheorem	77s
+compact trial	224213.log	passed	New.Selmer.RowBalanced	11s
+compact trial	224213.log	passed	New.Selmer.TwistForRows	8.9s
+compact trial	224213.log	passed	Lib.Shimura.ComplexTheta.PeriodVanishing	71s
+compact trial	224213.log	passed	New.Selmer.RibetElement	18s
+compact trial	224213.log	passed	New.Selmer.DenominatorBound	15s
+compact trial	224213.log	passed	New.Rows.MemberOrthogonality	20s
+compact trial	224213.log	passed	New.Rows.CartanIntegrality	12s
+compact trial	224213.log	passed	New.Selmer.FitTwistsExist	14s
+compact trial	224213.log	passed	New.Rows.HeckeValueHeight	33s
+compact trial	224213.log	passed	New.Rows.ComparisonForms	22s
+compact trial	224213.log	passed	New.Rows.LiftVolumeHeight	11s
+compact trial	224213.log	passed	New.Endgame.LongForms	8.4s
+compact trial	224213.log	passed	New.Main	7.6s
+compact trial	224213.log	passed	Main	5.0s
+local	wave-25-combined.log	passed	AHVRPNTChecks	9.0s
+local	wave-26-gamma.log	passed	AHVRPrimeCompletionCorrection	1.8s
+local	wave-26-gamma.log	passed	AHVRPrimeArithmetic	2.4s
+local	wave-26-gamma.log	passed	AHVRPrimeEulerIdentity	2.6s
+local	wave-26-gamma.log	passed	AHVRPrimeMellin	2.2s
+local	wave-26-gamma.log	passed	AHVRPrimeEuler	2.1s
+local	wave-26-gamma.log	passed	AHVRPrimeRealResponse	2.7s
+local	wave-26-gamma.log	passed	AHVRPrimeSpectralResponse	2.1s
+local	wave-26-gamma.log	passed	AHVRPrimeContinuation	2.7s
+local	wave-26-gamma.log	passed	AHVRPrimeDyadicCount	2.4s
+local	wave-26-gamma.log	passed	AHVRPNTChecks.A35	1.8s
+local	wave-26-gamma.log	passed	AHVRPrimeReconstruction	2.2s
+local	wave-26-gamma.log	passed	AHVRPrimeBoundary	1.8s
+local	wave-26-gamma.log	passed	AHVRPrimeExplicitFormula	1.9s
+local	wave-26-gamma.log	passed	AHVRPNT	1.9s
+local	wave-26-gamma.log	passed	AHVRPNTChecks.A01	1.8s
+local	wave-26-gamma.log	passed	AHVRPrimeCount	1.9s
+local	wave-26-gamma.log	passed	AHVRPNTChecks.A36	1.7s
+local	wave-27-compact-consumers.log	passed	AHVRPrimeGermWitness	2.9s
+local	wave-27-compact-consumers.log	passed	AHVRPrimeLocalPoles	3.2s
+local	wave-27-compact-consumers.log	passed	AHVRPrimeTaylorWitness	3.0s
+local	wave-27-compact-consumers.log	passed	AHVRCharacterZeroFree	7.0s
+local	wave-27-compact-consumers.log	passed	AHVRPrimeMomentWitness	2.4s
+local	wave-27-compact-consumers.log	passed	AHVRPrimePrincipalGerm	3.6s
+local	wave-27-compact-consumers.log	passed	AHVRPrimeMomentConvergence	3.3s
+local	wave-27-compact-consumers.log	passed	AHVRPNTChecks.A21	3.1s
+local	wave-27-compact-consumers.log	passed	AHVRPrimePrincipalMoments	3.3s
+local	wave-27-compact-consumers.log	passed	AHVRPNTChecks.A27	2.9s
+local	wave-27-compact-consumers.log	passed	AHVRPNTChecks.A28	3.1s
+local	wave-27-compact-consumers.log	passed	AHVRPNTChecks.PriorityBase	4.1s
+local	wave-27-release.log	passed	AHVRPNTChecks.A02	2.3s
+local	wave-27-release.log	passed	AHVRPNTChecks.A08	2.3s
+local	wave-27-release.log	passed	AHVRPNTChecks.A20	2.3s
+local	wave-27-release.log	passed	AHVRPNTChecks.A05	2.3s
+local	wave-27-release.log	passed	AHVRPNTChecks.A19	2.4s
+local	wave-27-release.log	passed	AHVRPNTChecks.A22	2.4s
+local	wave-27-release.log	passed	AHVRPNTChecks.A26	2.4s
+local	wave-27-release.log	passed	AHVRPNTChecks.A23	2.5s
+local	wave-27-release.log	passed	AHVRPNTChecks.A32	2.4s
+local	wave-27-release.log	passed	AHVRPNTChecks	2.8s
+local	wave-28-new-core.log	passed	AHVRPrimeResponsePoint	2.1s
+local	wave-28-new-core.log	passed	AHVRPrimeWeightedStatistic	2.5s
+local	wave-28-new-core.log	passed	AHVRPrimeExactResponse	2.4s
+local	wave-28-new-core.log	passed	AHVRPrimeSpectralResponse	2.2s
+local	wave-28-new-core.log	passed	AHVRPNTChecks.A19	1.9s
+local	wave-28-compat.log	passed	AHVRPrimeArithmetic	4.6s
+local	wave-28-compat.log	passed	AHVRPrimeLocalPoles	4.7s
+local	wave-28-compat.log	passed	AHVRPrimeEuler	3.2s
+local	wave-28-compat.log	passed	AHVRPrimeMellin	3.3s
+local	wave-28-compat.log	passed	AHVRPrimePrincipalBoundary	3.4s
+local	wave-28-compat.log	passed	HVRCrown	8.3s
+local	wave-28-compat.log	passed	AHVRCharacter	8.4s
+local	wave-28-compat.log	passed	AHVRPrincipal	8.5s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A05	2.0s
+local	wave-28-compat.log	passed	AHVRPrimeGermData	3.7s
+local	wave-28-compat.log	passed	AHVRPrimeTaylorSeries	3.9s
+local	wave-28-compat.log	passed	AHVRPrimeContinuation	4.3s
+local	wave-28-compat.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	12s
+local	wave-28-compat.log	passed	AHVRPoisson	5.3s
+local	wave-28-compat.log	passed	AHVRCharacterReflection	5.0s
+local	wave-28-compat.log	passed	AHVRPrimeGermWitness	4.0s
+local	wave-28-compat.log	passed	AHVRPrimeMomentSeries	4.2s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A08	3.8s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A22	3.0s
+local	wave-28-compat.log	passed	AHVRPrimeReconstruction	4.3s
+local	wave-28-compat.log	passed	AHVRPrimePrincipalGerm	6.5s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A26	4.2s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A20	5.2s
+local	wave-28-compat.log	passed	AHVRPrimeTaylorWitness	5.4s
+local	wave-28-compat.log	passed	AHVRPrimeBoundary	5.4s
+local	wave-28-compat.log	passed	AHVRPrimeTruncatedImport	9.4s
+local	wave-28-compat.log	passed	AHVRAssembly	8.4s
+local	wave-28-compat.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	10s
+local	wave-28-compat.log	passed	AHVRWitness	9.8s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A21	5.7s
+local	wave-28-compat.log	passed	AHVRPrimeMomentConvergence	7.0s
+local	wave-28-compat.log	passed	AHVRPrimePrincipalMoments	8.2s
+local	wave-28-compat.log	passed	AHVRPrimeMomentWitness	3.7s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A23	3.2s
+local	wave-28-compat.log	passed	AHVRPrimeExplicitFormula	3.4s
+local	wave-28-compat.log	passed	AHVRPNT	3.5s
+local	wave-28-compat.log	passed	AHVRForward	4.8s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A02	2.7s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A01	2.8s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A32	2.9s
+local	wave-28-compat.log	passed	AHVRPrimeResponse	4.6s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A27	4.5s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A28	4.5s
+local	wave-28-compat.log	passed	AHVRPrimeCount	3.3s
+local	wave-28-compat.log	passed	AHVRPNTChecks.PriorityBase	5.4s
+local	wave-28-compat.log	passed	AHVRPNTChecks.A36	2.4s
+local	wave-28-compat.log	passed	AHVRBuild	4.2s
+local	wave-28-compat.log	passed	AHVRPrimeGerm	4.0s
+local	wave-28-compat.log	passed	AHVRPNTChecks	3.2s
+local	wave-28-compat.log	passed	AHVRPrimeTaylor	3.6s
+local	wave-28-compat.log	passed	AHVRPrimeMoments	2.8s
+local	wave-29-kernel.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel	3.1s
+local	wave-29-kernel.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	8.3s
+local	wave-29-kernel.log	passed	AHVRPrimeTruncatedImport	4.7s
+local	wave-29-kernel.log	passed	AHVRPNT	2.3s
+local	wave-29-kernel.log	passed	AHVRPNTChecks.A01	2.0s
+local	wave-29-kernel.log	passed	AHVRPNTChecks	4.5s
+local	final-compatibility.log	passed	AHVRCharacterAmplitude	3.4s
+local	final-compatibility.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	6.8s
+local	final-release-source.log	passed	AHVRChart	1.9s
+local	final-release-source.log	passed	AHVRPrimeResponsePoint	2.0s
+local	final-release-source.log	passed	RiemannHypothesis.Xi.Entire	2.7s
+local	final-release-source.log	passed	AHVRPrimeWeightedStatistic	2.7s
+local	final-release-source.log	passed	AHVRDiagonalResolvent	3.4s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic	2.4s
+local	final-release-source.log	passed	AHVRPrimeSupport	2.0s
+local	final-release-source.log	passed	AHVRPrimeSpectral	3.3s
+local	final-release-source.log	passed	AHVRCharacterCompletion	3.0s
+local	final-release-source.log	passed	AHVRPrimeCompletionCorrection	2.4s
+local	final-release-source.log	passed	AHVRPrimeCoefficients	2.1s
+local	final-release-source.log	passed	AHVRMultiplication	2.7s
+local	final-release-source.log	passed	AHVRPrimeCutoffLimit	1.9s
+local	final-release-source.log	passed	AHVRPrimeAbelSummation	2.4s
+local	final-release-source.log	passed	AHVRPrimeMultiplicity	2.8s
+local	final-release-source.log	passed	AHVRPrimeExactResponse	2.9s
+local	final-release-source.log	passed	AHVRCharacterAmplitude	3.1s
+local	final-release-source.log	passed	AHVRPrimeRawEstimate	2.5s
+local	final-release-source.log	passed	AHVRPrimeEulerIdentity	3.3s
+local	final-release-source.log	passed	AHVRPrimeCorrectedSum	2.3s
+local	final-release-source.log	passed	AHVRPrimeCutoffRate	2.4s
+local	final-release-source.log	passed	AHVRPrimeZeroResidue	3.5s
+local	final-release-source.log	passed	AHVRCharacterPrimitiveZeros	3.5s
+local	final-release-source.log	passed	AHVRWitnessData	3.6s
+local	final-release-source.log	passed	AHVRPrimeFiniteMellin	3.5s
+local	final-release-source.log	passed	AHVRPrimeArithmetic	3.9s
+local	final-release-source.log	passed	DirichletPrimitiveZeros	3.7s
+local	final-release-source.log	passed	AHVRPrimePoissonWitness	3.6s
+local	final-release-source.log	passed	AHVRPrimeTail	4.0s
+local	final-release-source.log	passed	AHVRPrimeEuler	4.3s
+local	final-release-source.log	passed	AHVRPrimitiveGRH	4.1s
+local	final-release-source.log	passed	AHVRPrimeMellin	4.8s
+local	final-release-source.log	passed	AHVRPrimeIdentification	4.8s
+local	final-release-source.log	passed	AHVRPrimeGrowth	3.2s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder	3.2s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe	4.8s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc	12s
+local	final-release-source.log	passed	AHVRPrimeSpectralResponse	3.0s
+local	final-release-source.log	passed	AHVRPrimeContinuation	5.3s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivBoundRight	4.9s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos	5.5s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe	7.9s
+local	final-release-source.log	passed	AHVRPrimeReconstruction	3.8s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul	9.8s
+local	final-release-source.log	passed	AHVRPrimeArithmeticMoments	3.7s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive	4.6s
+local	final-release-source.log	passed	AHVRPrimeTaylorSeries	4.2s
+local	final-release-source.log	passed	AHVRPrimeBoundary	3.4s
+local	final-release-source.log	passed	AHVRPNTChecks.A03	2.3s
+local	final-release-source.log	passed	AHVRPrimeGermData	3.5s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore	7.0s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip	7.2s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel	5.8s
+local	final-release-source.log	passed	AHVRPrimeMomentSeries	4.5s
+local	final-release-source.log	passed	AHVRPNTChecks.A04	2.3s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	6.4s
+local	final-release-source.log	passed	AHVRPNTChecks.A05	3.4s
+local	final-release-source.log	passed	AHVRPrimeGermWitness	3.5s
+local	final-release-source.log	passed	AHVRPNTChecks.A06	3.2s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	4.9s
+local	final-release-source.log	passed	AHVRPNTChecks.A07	3.6s
+local	final-release-source.log	passed	AHVRPNTChecks.A08	4.2s
+local	final-release-source.log	passed	AHVRPNTChecks.A09	3.1s
+local	final-release-source.log	passed	AHVRPrimeTaylorWitness	5.1s
+local	final-release-source.log	passed	AHVRPNTChecks.A10	4.6s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	7.3s
+local	final-release-source.log	passed	AHVRPrimeWindowCount	7.9s
+local	final-release-source.log	passed	AHVRPNTChecks.A11	2.7s
+local	final-release-source.log	passed	AHVRPrimeMomentWitness	3.7s
+local	final-release-source.log	passed	AHVRPNTChecks.A12	3.3s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	17s
+local	final-release-source.log	passed	AHVRPrimeZeroSupport	4.0s
+local	final-release-source.log	passed	AHVRPNTChecks.A14	3.3s
+local	final-release-source.log	passed	AHVRPNTChecks.A02	3.6s
+local	final-release-source.log	passed	AHVRPNTChecks.A15	3.6s
+local	final-release-source.log	passed	AHVRPNTChecks.A16	3.7s
+local	final-release-source.log	passed	AHVRPNTChecks.A13	3.3s
+local	final-release-source.log	passed	AHVRPNTChecks.A18	3.3s
+local	final-release-source.log	passed	AHVRPNTChecks.A17	3.9s
+local	final-release-source.log	passed	AHVRPNTChecks.A19	3.2s
+local	final-release-source.log	passed	AHVRPNTChecks.A20	3.1s
+local	final-release-source.log	passed	RiemannHypothesis.ComplexAnalysis.AntiHerglotz	2.8s
+local	final-release-source.log	passed	AHVRPrimeLocalPoles	3.6s
+local	final-release-source.log	passed	RiemannHypothesis.Xi.Definitions	3.2s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	24s
+local	final-release-source.log	passed	AHVRPNTChecks.A24	2.7s
+local	final-release-source.log	passed	RiemannHypothesis.Xi.FunctionalEquation	3.4s
+local	final-release-source.log	passed	AHVRPNTChecks.A23	3.0s
+local	final-release-source.log	passed	AHVRPNTChecks.A22	3.4s
+local	final-release-source.log	passed	AHVRPNTChecks.A25	3.5s
+local	final-release-source.log	passed	AHVRPNTChecks.A26	3.5s
+local	final-release-source.log	passed	RiemannHypothesis.Xi.ZetaZeroBridge	4.1s
+local	final-release-source.log	passed	RiemannHypothesis.Xi.Pullback	3.9s
+local	final-release-source.log	passed	AHVRPrimeLogCutoff	2.6s
+local	final-release-source.log	passed	AHVRPrimeZeroSum	2.6s
+local	final-release-source.log	passed	AHVRPrimePrincipalBoundary	3.6s
+local	final-release-source.log	passed	AHVRPNTChecks.A29	1.9s
+local	final-release-source.log	passed	AHVRPrimeZeroBounds	3.8s
+local	final-release-source.log	passed	AHVRPNTChecks.A30	2.1s
+local	final-release-source.log	passed	AHVRPrimeOrderTransfer	3.8s
+local	final-release-source.log	passed	AHVRPrimeTruncatedFormula	3.3s
+local	final-release-source.log	passed	AHVRPrimeWideKernel	3.2s
+local	final-release-source.log	passed	AHVRPNTChecks.A34	2.7s
+local	final-release-source.log	passed	AHVRPrimeRealDigamma	3.3s
+local	final-release-source.log	passed	AHVRPrimeExplicitFormula	3.3s
+local	final-release-source.log	passed	AHVRCharacterZeroFree	12s
+local	final-release-source.log	passed	AHVRPNTChecks.A31	2.8s
+local	final-release-source.log	passed	AHVRPNTChecks.A33	2.3s
+local	final-release-source.log	passed	AHVRPNTChecks.A32	2.6s
+local	final-release-source.log	passed	AHVRPrimeRealResponse	3.6s
+local	final-release-source.log	passed	AHVRPrimePrincipalGerm	5.0s
+local	final-release-source.log	passed	AHVRPrimePrincipalMoments	4.2s
+local	final-release-source.log	passed	AHVRPrimeDyadicCount	3.1s
+local	final-release-source.log	passed	AHVRPrimeMomentConvergence	4.2s
+local	final-release-source.log	passed	AHVRPNTChecks.A21	4.1s
+local	final-release-source.log	passed	AHVRPrimeCount	3.0s
+local	final-release-source.log	passed	AHVRPNTChecks.A28	3.6s
+local	final-release-source.log	passed	AHVRPNTChecks.PriorityBase	4.6s
+local	final-release-source.log	passed	AHVRPNTChecks.A35	2.4s
+local	final-release-source.log	passed	AHVRPNTChecks.A36	2.6s
+local	final-release-source.log	passed	AHVRPNTChecks.A27	3.5s
+local	final-release-source.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	35s
+local	final-release-source.log	passed	AHVRPrimeTruncatedImport	4.6s
+local	final-release-source.log	passed	AHVRPNT	2.2s
+local	final-release-source.log	passed	AHVRPNTChecks.A01	1.0s
+local	final-release-source.log	passed	AHVRPNTChecks	2.9s
+local	final-a01-source.log	failed	AHVRPrimeResponsePoint	3.2s
+local	final-a01-source.log	failed	RiemannHypothesis.Xi.Entire	4.3s
+local	final-a01-source.log	failed	AHVRPrimeWeightedStatistic	3.3s
+local	final-a01-source.log	failed	AHVRCharacterCompletion	3.6s
+local	final-a01-source.log	failed	AHVRChart	1.8s
+local	final-a01-source.log	failed	AHVRCharacterAmplitude	2.4s
+local	final-a01-source.log	failed	AHVRPrimeExactResponse	2.2s
+local	final-a01-source.log	failed	AHVRDiagonalResolvent	2.9s
+local	final-a01-source.log	failed	AHVRPrimeMultiplicity	2.5s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic	1.0s
+local	final-a01-source.log	failed	AHVRMultiplication	2.1s
+local	final-a01-source.log	failed	AHVRPrimeZeroResidue	2.7s
+local	final-a01-source.log	failed	AHVRPrimeSpectral	2.8s
+local	final-a01-source.log	failed	AHVRPrimeSupport	1.6s
+local	final-a01-source.log	failed	AHVRWitnessData	2.4s
+local	final-a01-source.log	failed	AHVRPrimeCompletionCorrection	2.1s
+local	final-a01-source.log	failed	AHVRPrimeCoefficients	2.0s
+local	final-a01-source.log	failed	AHVRPrimeRawEstimate	2.0s
+local	final-a01-source.log	failed	AHVRPrimePoissonWitness	2.6s
+local	final-a01-source.log	failed	AHVRPrimeCorrectedSum	2.1s
+local	final-a01-source.log	failed	AHVRPrimeIdentification	2.9s
+local	final-a01-source.log	failed	AHVRPrimeArithmetic	2.9s
+local	final-a01-source.log	failed	AHVRPrimeSpectralResponse	2.7s
+local	final-a01-source.log	failed	AHVRPrimeAbelSummation	2.3s
+local	final-a01-source.log	failed	AHVRPrimeCutoffLimit	1.8s
+local	final-a01-source.log	failed	AHVRPrimeEulerIdentity	3.6s
+local	final-a01-source.log	failed	AHVRPrimeFiniteMellin	3.3s
+local	final-a01-source.log	failed	AHVRPrimeCutoffRate	2.6s
+local	final-a01-source.log	failed	AHVRPrimeMellin	3.6s
+local	final-a01-source.log	failed	AHVRPrimeTail	3.8s
+local	final-a01-source.log	failed	AHVRPrimeEuler	3.6s
+local	final-a01-source.log	failed	AHVRCharacterPrimitiveZeros	3.3s
+local	final-a01-source.log	failed	AHVRPrimeGrowth	3.1s
+local	final-a01-source.log	failed	DirichletPrimitiveZeros	3.0s
+local	final-a01-source.log	failed	AHVRPrimeContinuation	4.8s
+local	final-a01-source.log	failed	AHVRPrimitiveGRH	3.5s
+local	final-a01-source.log	failed	AHVRPrimeReconstruction	4.3s
+local	final-a01-source.log	failed	AHVRPrimeBoundary	3.0s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc	11s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder	2.0s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe	4.4s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe	8.0s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul	10s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivBoundRight	4.3s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore	7.4s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip	7.5s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos	4.6s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	4.2s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive	4.7s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	4.9s
+local	final-a01-source.log	failed	AHVRPrimeWindowCount	5.1s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel	5.5s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	20s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	6.0s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	16s
+local	final-a01-source.log	failed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	32s
+local	final-a01-source.log	failed	AHVRPrimeTruncatedImport	4.9s
+local	final-a01-source.log	failed	AHVRPNT	1.9s
+local	final-a01-source.log	failed	AHVRPNTChecks.A01	2.0s
+local	final-a01-clean-replay.log	passed	AHVRPrimeResponsePoint	3.4s
+local	final-a01-clean-replay.log	passed	RiemannHypothesis.Xi.Entire	4.3s
+local	final-a01-clean-replay.log	passed	AHVRChart	2.7s
+local	final-a01-clean-replay.log	passed	AHVRPrimeWeightedStatistic	3.9s
+local	final-a01-clean-replay.log	passed	AHVRCharacterCompletion	3.9s
+local	final-a01-clean-replay.log	passed	AHVRDiagonalResolvent	4.2s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic	2.0s
+local	final-a01-clean-replay.log	passed	AHVRPrimeMultiplicity	4.8s
+local	final-a01-clean-replay.log	passed	AHVRCharacterAmplitude	5.8s
+local	final-a01-clean-replay.log	passed	AHVRPrimeExactResponse	4.5s
+local	final-a01-clean-replay.log	passed	AHVRMultiplication	3.0s
+local	final-a01-clean-replay.log	passed	AHVRPrimeZeroResidue	4.4s
+local	final-a01-clean-replay.log	passed	AHVRPrimeSpectral	4.7s
+local	final-a01-clean-replay.log	passed	AHVRWitnessData	4.1s
+local	final-a01-clean-replay.log	passed	AHVRPrimeSupport	2.5s
+local	final-a01-clean-replay.log	passed	AHVRPrimeCompletionCorrection	2.8s
+local	final-a01-clean-replay.log	passed	AHVRPrimePoissonWitness	3.8s
+local	final-a01-clean-replay.log	passed	AHVRPrimeCoefficients	2.9s
+local	final-a01-clean-replay.log	passed	AHVRPrimeIdentification	4.7s
+local	final-a01-clean-replay.log	passed	AHVRPrimeRawEstimate	3.7s
+local	final-a01-clean-replay.log	passed	AHVRPrimeCorrectedSum	2.0s
+local	final-a01-clean-replay.log	passed	AHVRPrimeSpectralResponse	3.3s
+local	final-a01-clean-replay.log	passed	AHVRPrimeAbelSummation	2.7s
+local	final-a01-clean-replay.log	passed	AHVRPrimeArithmetic	3.5s
+local	final-a01-clean-replay.log	passed	AHVRPrimeCutoffLimit	2.2s
+local	final-a01-clean-replay.log	passed	AHVRPrimeEulerIdentity	3.0s
+local	final-a01-clean-replay.log	passed	AHVRPrimeFiniteMellin	3.3s
+local	final-a01-clean-replay.log	passed	AHVRPrimeCutoffRate	2.7s
+local	final-a01-clean-replay.log	passed	AHVRPrimeMellin	4.1s
+local	final-a01-clean-replay.log	passed	AHVRCharacterPrimitiveZeros	3.0s
+local	final-a01-clean-replay.log	passed	AHVRPrimeTail	4.1s
+local	final-a01-clean-replay.log	passed	AHVRPrimeEuler	3.6s
+local	final-a01-clean-replay.log	passed	AHVRPrimeGrowth	3.7s
+local	final-a01-clean-replay.log	passed	DirichletPrimitiveZeros	4.4s
+local	final-a01-clean-replay.log	passed	AHVRPrimeContinuation	5.9s
+local	final-a01-clean-replay.log	passed	AHVRPrimitiveGRH	5.0s
+local	final-a01-clean-replay.log	passed	AHVRPrimeReconstruction	3.9s
+local	final-a01-clean-replay.log	passed	AHVRPrimeBoundary	2.9s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc	9.1s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe	2.6s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder	1.8s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe	4.9s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul	5.9s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivBoundRight	2.2s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore	4.3s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip	4.2s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos	2.4s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	2.6s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive	3.1s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	3.4s
+local	final-a01-clean-replay.log	passed	AHVRPrimeWindowCount	2.0s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel	3.7s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	14s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	4.2s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	8.8s
+local	final-a01-clean-replay.log	passed	Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	26s
+local	final-a01-clean-replay.log	passed	AHVRPrimeTruncatedImport	4.3s
+local	final-a01-clean-replay.log	passed	AHVRPNT	2.1s
+local	final-a01-clean-replay.log	passed	AHVRPNTChecks.A01	1.9s
+local	final-principal-local-edit.log	passed	AHVRPrimeLocalPoles	2.7s
+local	final-principal-local-edit.log	passed	AHVRPrimePrincipalBoundary	2.4s
+local	final-principal-local-edit.log	passed	AHVRPrimePrincipalGerm	3.2s
+local	final-principal-local-edit.log	passed	AHVRPrimePrincipalMoments	3.2s
+local	final-principal-local-edit.log	passed	AHVRPNTChecks.A21	3.1s
+local	final-principal-local-edit.log	passed	AHVRPNTChecks.A28	3.4s
+local	final-principal-local-edit.log	passed	AHVRPNTChecks.PriorityBase	4.1s
+local	final-principal-local-restore.log	passed	AHVRPrimeLocalPoles	2.6s
+local	final-principal-local-restore.log	passed	AHVRPrimePrincipalBoundary	2.0s
+local	final-principal-local-restore.log	passed	AHVRPrimePrincipalGerm	3.3s
+local	final-principal-local-restore.log	passed	AHVRPrimePrincipalMoments	3.3s
+local	final-principal-local-restore.log	passed	AHVRPNTChecks.A21	2.8s
+local	final-principal-local-restore.log	passed	AHVRPNTChecks.A28	2.8s
+local	final-principal-local-restore.log	passed	AHVRPNTChecks.PriorityBase	3.5s
+local	final-headline-local-edit.log	passed	AHVRPrimeWindowCount	3.8s
+local	final-headline-local-edit.log	passed	AHVRPrimeTruncatedImport	4.8s
+local	final-headline-local-edit.log	passed	AHVRPNT	2.2s
+local	final-headline-local-edit.log	passed	AHVRPNTChecks.A01	1.9s
+local	final-headline-local-restore.log	passed	AHVRPrimeWindowCount	3.5s
+local	final-headline-local-restore.log	passed	AHVRPrimeTruncatedImport	4.2s
+local	final-headline-local-restore.log	passed	AHVRPNT	2.0s
+local	final-headline-local-restore.log	passed	AHVRPNTChecks.A01	2.0s
+local	final-single-owner-edit.log	passed	AHVRPrimeWindowCount	3.4s
+local	final-single-owner-followthrough.log	passed	AHVRPrimeTruncatedImport	4.4s
+local	final-single-owner-followthrough.log	passed	AHVRPNT	2.3s
+local	final-single-owner-followthrough.log	passed	AHVRPNTChecks.A01	2.2s
+local	final-single-owner-restore.log	passed	AHVRPrimeWindowCount	3.6s
+local	final-single-owner-restore.log	passed	AHVRPrimeTruncatedImport	4.6s
+local	final-single-owner-restore.log	passed	AHVRPNT	2.4s
+local	final-single-owner-restore.log	passed	AHVRPNTChecks.A01	2.2s

@@ -1,0 +1,3 @@
+Combined source patch applies to the original checkout.
+combined-reductions.patch reproduces the full current source tree from original release.
+goal-reductions.patch reproduces the full current source tree from goal start.

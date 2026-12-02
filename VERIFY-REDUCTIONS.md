@@ -11,6 +11,13 @@ Run the commands below from `/var/tmp/ahvrpnt-reduced` on Leaner as `leaner-e-02
 
 The first command asks Lake for that module's Lean artifacts. Lake checks input hashes and recompiles changed dependencies. The second command fails if the target needs work. In the logs, `Built` identifies an actual compilation. The job total also includes cached dependencies.
 
+To iterate on a proof before checking its callers, name its owner directly. In the clean A01 workspace the first command compiled one module in 6.71 seconds. The second compiled the three remaining callers in 12.02 seconds.
+
+```sh
+./build-local AHVRPrimeWindowCount
+./check-affected AHVRPrimeWindowCount
+```
+
 ## Check the release selectors reached by an edit
 
 ```sh

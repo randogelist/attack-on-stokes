@@ -1,0 +1,3 @@
+fewer	instNeZeroNatFactorial_lib	['Classical.choice', 'Quot.sound', 'propext']	['propext']
+Compared 19214 original declarations, including the 13 renamed matchers.
+{'unchanged': 19213, 'fewer': 1, 'added': 0, 'missing': 0}
