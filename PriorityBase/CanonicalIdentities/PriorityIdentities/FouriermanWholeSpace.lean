@@ -1187,3 +1187,43 @@ theorem wholeSpaceThree_enstrophy_hasDerivAt
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_hasDerivAt
+
+namespace Mejor.Fourierman
+open MeasureTheory FourierTransform MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.H1Fourier
+open QFA.Endpoints.Agmon (ComplexL2)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped FourierTransform
+
+/-- Native L² weak derivatives are skew adjoints in each coordinate.
+The Fourier multiplier is purely imaginary, so the adjoint moves the
+derivative to the other factor with a minus sign. -/
+theorem wholeSpaceThree_weakGradient_inner_by_parts
+    (u v : SpatialL2) (G H : Fin 3 → SpatialL2)
+    (hu : SpatialWeakGradient u G) (hv : SpatialWeakGradient v H) (j : Fin 3) :
+    inner ℝ (G j) v = -inner ℝ u (H j) := by
+  let F (w : SpatialL2) := (𝓕 (complexifyL2 w) : ComplexL2)
+  have hreal (x y : SpatialL2) : (inner ℂ (F x) (F y)).re = inner ℝ x y := by
+    change (inner ℂ (𝓕 (complexifyL2 x)) (𝓕 (complexifyL2 y))).re = _
+    rw [Lp.inner_fourier_eq]
+    let _ : InnerProductSpace ℝ ComplexL2 := InnerProductSpace.rclikeToReal ℂ ComplexL2
+    exact complexifyL2LI.inner_map_map x y
+  have hc : inner ℂ (F (G j)) (F v) = -inner ℂ (F u) (F (H j)) := by
+    rw [L2.inner_def, L2.inner_def, ← integral_neg]
+    apply integral_congr_ae
+    filter_upwards [spatialWeakGradient_fourier_ae hu, spatialWeakGradient_fourier_ae hv]
+      with ξ h₁ h₂
+    change inner ℂ ((𝓕 (complexifyL2 (G j)) : ComplexL2) ξ) (F v ξ) =
+      -inner ℂ (F u ξ) ((𝓕 (complexifyL2 (H j)) : ComplexL2) ξ)
+    rw [h₁ j, h₂ j]
+    change inner ℂ (_ • F u ξ) (F v ξ) = -inner ℂ (F u ξ) (_ • F v ξ)
+    rw [inner_smul_left, inner_smul_right]
+    simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat]
+    ring
+  have h := congrArg Complex.re hc
+  change (inner ℂ (F (G j)) (F v)).re = (-inner ℂ (F u) (F (H j))).re at h
+  rwa [Complex.neg_re, hreal, hreal] at h
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_weakGradient_inner_by_parts
