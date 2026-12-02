@@ -851,3 +851,53 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.fourierman_pathDuhamel_eq_elapsed
 #print axioms Mejor.Fourierman.fourierman_mild_iff_elapsed
 #print axioms Mejor.Fourierman.fourierman_eq_on_mild_overlap
+
+
+namespace Mejor.Fourierman
+open MeasureTheory
+open scoped InnerProductSpace
+variable {G : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd₂ G] [MeasurableNeg G]
+    {d : ℕ}
+local notation "V" => EuclideanSpace ℂ (Fin d)
+
+/-- Frequency-moment expansion of the measured restart convection into its
+individual flux rows for counting or Lebesgue measure. -/
+theorem fourierman_heat_flux_rows (μ : Measure G) [SFinite μ] [μ.IsAddRightInvariant]
+    [MeasurableSpace V] [BorelSpace V] (wave : G → V) (hw : Measurable wave)
+    (f g : Lp V 1 μ) {b : ℝ} (hb : 0 < b) :
+    ∀ᵐ ξ ∂μ, fouriermanHeatL1Bilinear μ wave hw b hb f g ξ =
+      Real.exp (-b * ‖wave ξ‖ ^ 2) • (ℂ ∙ wave ξ)ᗮ.starProjection
+        (Complex.I • ∑ j : Fin d, (starRingEnd ℂ (wave ξ j)) •
+          ∫ y, (f y j) • g (ξ - y) ∂μ) := by
+  let B (j : Fin d) : V →L[ℂ] V →L[ℂ] V :=
+    (PiLp.proj 2 (fun _ : Fin d => ℂ) j).smulRight (ContinuousLinearMap.id ℂ V)
+  have hf := L1.integrable_coeFn f
+  have hg := L1.integrable_coeFn g
+  have hslice := ae_all_iff.mpr (fun j => hf.ae_convolution_exists (B j) hg)
+  filter_upwards [fourierman_heatL1Bilinear_ae μ wave hw b hb f g, hslice] with ξ hconv hi
+  rw [hconv]
+  let w := wave ξ
+  let P := (ℂ ∙ w)ᗮ.starProjection
+  let F (j : Fin d) (y : G) := starRingEnd ℂ (w j) • ((f y j) • (g (ξ - y)))
+  have hint (j : Fin d) : Integrable (F j) μ := Integrable.smul (starRingEnd ℂ (w j)) (hi j)
+  change (∫ y, Real.exp (-b * ‖w‖ ^ 2) •
+    ((Complex.I * inner ℂ w (f y)) • P (g (ξ - y))) ∂μ) = _
+  rw [integral_smul]
+  congr 1
+  have point (y : G) : (Complex.I * inner ℂ w (f y)) • P (g (ξ - y)) =
+      P (Complex.I • ∑ j, F j y) := by
+    rw [map_smul, map_sum, PiLp.inner_apply, mul_smul, Finset.sum_smul]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp only [F]
+    rw [map_smul, map_smul, smul_smul, RCLike.inner_apply, mul_comm]
+  simp_rw [point]
+  have hsum : Integrable (fun y => Complex.I • ∑ j, F j y) μ :=
+    Integrable.smul Complex.I (integrable_finsetSum Finset.univ (fun j _ => hint j))
+  rw [P.integral_comp_comm hsum,
+    integral_smul, integral_finsetSum _ (fun j _ => hint j)]
+  simp only [F, integral_smul]
+  rfl
+
+end Mejor.Fourierman

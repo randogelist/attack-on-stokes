@@ -85,39 +85,10 @@ theorem fourierman_euclidean_heat_flux (f g : Lp V 1 (volume : Measure X))
               ((𝓕⁻ (g : X → V) : X → V) x)) : X → V) ξ) := by
   let wave := fun ξ : X => fouriermanWave ξ.ofLp
   have hw : Measurable wave := by unfold wave fouriermanWave; fun_prop
-  let B (j : Fin d) : V →L[ℂ] V →L[ℂ] V :=
-    (PiLp.proj 2 (fun _ : Fin d => ℂ) j).smulRight (ContinuousLinearMap.id ℂ V)
-  have hf := L1.integrable_coeFn f
-  have hg := L1.integrable_coeFn g
-  have hrow := ae_all_iff.mpr (restart_flux_row (f : X → V) g hf hg hu hv)
-  have hslice := ae_all_iff.mpr (fun j => hf.ae_convolution_exists (B j) hg)
-  filter_upwards [fourierman_heatL1Bilinear_ae volume wave hw b hb f g, hrow, hslice] with ξ hconv hrow hi
-  rw [hconv]
-  simp_rw [hrow]
-  let w := wave ξ
-  let P := (ℂ ∙ w)ᗮ.starProjection
-  let F (j : Fin d) (y : X) := starRingEnd ℂ (w j) • ((f y j) • (g (ξ - y)))
-  have hint (j : Fin d) : Integrable (F j) := Integrable.smul (starRingEnd ℂ (w j)) (hi j)
-  change (∫ y, Real.exp (-b * ‖w‖ ^ 2) •
-    ((Complex.I * inner ℂ w (f y)) • P (g (ξ - y)))) = _
-  rw [integral_smul]
-  congr 1
-  have point (y : X) : (Complex.I * inner ℂ w (f y)) • P (g (ξ - y)) =
-      P (Complex.I • ∑ j, F j y) := by
-    rw [map_smul, map_sum, PiLp.inner_apply, mul_smul, Finset.sum_smul]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro j _
-    dsimp only [F]
-    rw [map_smul, map_smul, smul_smul, RCLike.inner_apply, mul_comm]
-  simp_rw [point]
-  have hsum : Integrable (fun y => Complex.I • ∑ j, F j y) :=
-    Integrable.smul Complex.I (integrable_finsetSum Finset.univ (fun j _ => hint j))
-  rw [P.integral_comp_comm hsum,
-    integral_smul, integral_finsetSum _ (fun j _ => hint j)]
-  simp only [F, integral_smul]
-  rfl
-
+  have hrow := ae_all_iff.mpr (restart_flux_row (f : X → V) g
+    (L1.integrable_coeFn f) (L1.integrable_coeFn g) hu hv)
+  filter_upwards [fourierman_heat_flux_rows volume wave hw f g hb, hrow] with ξ hconv hrow
+  simpa only [hrow] using hconv
 
 private theorem restart_inverse_of_physical (u : Lp V 2 (volume : Measure X))
     (hf : Integrable (𝓕 u : Lp V 2 volume)) :
