@@ -1,4 +1,6 @@
 import MeasuremanContinuation
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
@@ -1243,6 +1245,60 @@ theorem eLpNorm_heat_bilinear_of_weighted_L2 {V E : Type*}
   gcongr
   exact hpair.trans_eq (by ring)
 
+/-- A bilinear Duhamel map with sufficiently small operator bound admits a
+unique mild fixed point in the ball of radius twice the initial bound. -/
+theorem existsUnique_mild_fixedPoint {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E]
+    (B : E →L[ℝ] E →L[ℝ] E) (free : E) {M c : ℝ} (hM : 0 ≤ M) (hc : 0 ≤ c)
+    (hfree : ‖free‖ ≤ M) (hB : ∀ u v, ‖B u v‖ ≤ c * ‖u‖ * ‖v‖)
+    (hsmall : 4 * c * M ≤ 1 / 2) :
+    ∃! u : E, ‖u‖ ≤ 2 * M ∧ u = free + B u u := by
+  let S := Metric.closedBall (0 : E) (2 * M)
+  have hnorm (u : E) : u ∈ S ↔ ‖u‖ ≤ 2 * M := by
+    simp [S, Metric.mem_closedBall, dist_eq_norm]
+  have hmap (u : S) : free + B u u ∈ S := by
+    apply (hnorm _).2
+    have hu := (hnorm u).1 u.property
+    have hq : ‖B u u‖ ≤ (4 * c * M) * M := by
+      calc
+        _ ≤ c * ‖(u : E)‖ * ‖(u : E)‖ := hB _ _
+        _ ≤ c * (2 * M) * (2 * M) := by gcongr
+        _ = _ := by ring
+    exact (norm_add_le _ _).trans (by nlinarith [mul_le_mul_of_nonneg_right hsmall hM])
+  let step (u : S) : S := ⟨free + B u u, hmap u⟩
+  have hlip (u v : S) : dist (step u) (step v) ≤ (1 / 2 : ℝ) * dist u v := by
+    change dist (free + B u u) (free + B v v) ≤ (1 / 2 : ℝ) * dist (u : E) v
+    rw [dist_eq_norm, dist_eq_norm, add_sub_add_left_eq_sub]
+    have hsplit : B u u - B v v = B (u - v) u + B v (u - v) := by
+      simp only [map_sub, ContinuousLinearMap.sub_apply]
+      abel
+    rw [hsplit]
+    have hu := (hnorm u).1 u.property
+    have hv := (hnorm v).1 v.property
+    calc
+      _ ≤ ‖B (u - v) u‖ + ‖B v (u - v)‖ := norm_add_le _ _
+      _ ≤ c * ‖(u : E) - v‖ * (2 * M) + c * (2 * M) * ‖(u : E) - v‖ := by
+        apply add_le_add
+        · exact (hB _ _).trans (by gcongr)
+        · exact (hB _ _).trans (by gcongr)
+      _ = (4 * c * M) * ‖(u : E) - v‖ := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right hsmall (norm_nonneg _)
+  letI : CompleteSpace S := Metric.isClosed_closedBall.completeSpace_coe
+  let initial : S := ⟨0, (hnorm 0).2 (by simpa using mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hM)⟩
+  have hcontract : ContractingWith (1 / 2 : NNReal) step :=
+    ⟨by norm_num, LipschitzWith.of_dist_le_mul (by simpa using hlip)⟩
+  obtain ⟨u, hu, _, _⟩ := hcontract.exists_fixedPoint initial (by finiteness)
+  have hfix : (u : E) = free + B u u := (congrArg Subtype.val hu).symm
+  refine ⟨u, ⟨(hnorm u).1 u.property, hfix⟩, ?_⟩
+  intro v hv
+  let v' : S := ⟨v, (hnorm v).2 hv.1⟩
+  have hvfix : Function.IsFixedPt step v' := Subtype.ext hv.2.symm
+  have h := hlip v' u
+  change dist (step v') (step u) ≤ _ at h
+  rw [hvfix.eq, hu.eq] at h
+  have hdist : dist v' u = 0 := by linarith [dist_nonneg (x := v') (y := u)]
+  exact congrArg Subtype.val (dist_eq_zero.mp hdist)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1286,3 +1342,4 @@ end Measureman
 #print axioms Measureman.memLp_one_of_weighted_L2
 #print axioms Measureman.memLp_polynomialWeight_inv
 #print axioms Measureman.eLpNorm_heat_bilinear_of_weighted_L2
+#print axioms Measureman.existsUnique_mild_fixedPoint
