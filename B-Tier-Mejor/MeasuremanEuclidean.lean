@@ -430,6 +430,31 @@ theorem norm_fourierInv_le_besselWeight {V : Type*} [NormedAddCommGroup V]
         Real.sqrt (∫ y : V, ‖(((1 + ‖y‖ ^ 2) ^ r : ℝ) : ℂ) * f y‖ ^ 2) :=
   norm_fourierInv_le_reciprocalWeight (fun _ => by positivity) (memLp_besselWeight_inv hr) hf x
 
+/-- Multiplication by an essentially bounded complex function maps
+L² to L² and costs at most the uniform multiplier bound. -/
+theorem exists_mul_memLp_norm_le {V : Type*} [MeasurableSpace V]
+    {μ : Measure V} {f g : V → ℂ} (hf : MemLp f 2 μ)
+    (hg : AEStronglyMeasurable g μ) {C : ℝ} (hC : 0 ≤ C)
+    (hbound : ∀ᵐ x ∂μ, ‖g x‖ ≤ C) :
+    ∃ hp : MemLp (fun x => f x * g x) 2 μ,
+      ‖hp.toLp _‖ ≤ C * ‖hf.toLp f‖ := by
+  let majorant : V → ℂ := (C : ℂ) • f
+  have hm : MemLp majorant 2 μ := hf.const_mul (C : ℂ)
+  have hdom : ∀ᵐ x ∂μ, ‖f x * g x‖ ≤ ‖majorant x‖ := by
+    filter_upwards [hbound] with x hx
+    change ‖f x * g x‖ ≤ ‖(C : ℂ) * f x‖
+    rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hC]
+    exact (mul_le_mul_of_nonneg_left hx (norm_nonneg _)).trans_eq (mul_comm _ _)
+  have hp := hm.mono (hf.1.mul hg) hdom
+  refine ⟨hp, ?_⟩
+  rw [Lp.norm_toLp, Lp.norm_toLp]
+  calc
+    (eLpNorm (fun x => f x * g x) 2 μ).toReal ≤ (eLpNorm majorant 2 μ).toReal :=
+      ENNReal.toReal_mono hm.2.ne (eLpNorm_mono_ae hdom)
+    _ = C * (eLpNorm f 2 μ).toReal := by
+      rw [show eLpNorm majorant 2 μ = ‖(C : ℂ)‖ₑ * eLpNorm f 2 μ from eLpNorm_const_smul _ _ _ _,
+        ENNReal.toReal_mul, toReal_enorm, Complex.norm_real, Real.norm_of_nonneg hC]
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -449,3 +474,4 @@ end Measureman
 #print axioms Measureman.norm_fourierInv_le_reciprocalWeight
 #print axioms Measureman.memLp_besselWeight_inv
 #print axioms Measureman.norm_fourierInv_le_besselWeight
+#print axioms Measureman.exists_mul_memLp_norm_le
