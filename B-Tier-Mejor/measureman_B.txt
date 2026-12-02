@@ -356,6 +356,12 @@ MeasuremanPackets.lean checks the frequency choice and both amplitude
 size inequalities used in the domain constructions. Lean 4.33.0 reports
 propext, Classical.choice and Quot.sound for these two statements.
 
+MeasuremanContinuation.lean verifies the first-hitting argument and the
+integrated dissipation bound from the Duhamel energy inequality and
+Fourier interpolation. Lean 4.33.0 reports propext, Classical.choice
+and Quot.sound for both results. The domain-specific derivation of
+the input inequalities remains outside this native check.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
