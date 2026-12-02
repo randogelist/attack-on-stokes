@@ -1299,6 +1299,61 @@ theorem existsUnique_mild_fixedPoint {E : Type*} [NormedAddCommGroup E]
   have hdist : dist v' u = 0 := by linarith [dist_nonneg (x := v') (y := u)]
   exact congrArg Subtype.val (dist_eq_zero.mp hdist)
 
+/-- A time-integral with a moving upper endpoint is continuous when the
+integrand varies continuously away from the endpoint and has a common
+integrable majorant in the integration variable. -/
+theorem continuousOn_duhamel_timeIntegral {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {T : ℝ}
+    {F : ℝ → ℝ → E} {bound : ℝ → ℝ}
+    (hbound : IntegrableOn bound (Set.Ioc 0 T) volume)
+    (hbound₀ : ∀ s ∈ Set.Ioc 0 T, 0 ≤ bound s)
+    (hmeas : ∀ t ∈ Set.Icc 0 T, AEStronglyMeasurable (F t) (volume.restrict (Set.Ioc 0 T)))
+    (hle : ∀ t ∈ Set.Icc 0 T, ∀ s ∈ Set.Ioc 0 t, ‖F t s‖ ≤ bound s)
+    (hcont : ∀ s ∈ Set.Ioc 0 T, ContinuousOn (fun t => F t s) (Set.Icc 0 T)) :
+    ContinuousOn (fun t => ∫ s in 0..t, F t s) (Set.Icc 0 T) := by
+  intro t ht
+  let μ := volume.restrict (Set.Ioc 0 T)
+  let G (r : ℝ) : ℝ → E := (Set.Ioc 0 r).indicator (F r)
+  have heq (r : ℝ) (hr : r ∈ Set.Icc 0 T) :
+      (∫ s, G r s ∂μ) = ∫ s in 0..r, F r s := by
+    rw [intervalIntegral.integral_of_le hr.1]
+    unfold G μ
+    have hsub : Set.Ioc 0 r ⊆ Set.Ioc 0 T := fun _ hx => ⟨hx.1, hx.2.trans hr.2⟩
+    rw [integral_indicator measurableSet_Ioc, Measure.restrict_restrict measurableSet_Ioc,
+      Set.inter_eq_left.mpr hsub]
+  have hD : Tendsto (fun r => ∫ s, G r s ∂μ) (𝓝[Set.Icc 0 T] t)
+      (𝓝 (∫ s, G t s ∂μ)) := by
+    refine tendsto_integral_filter_of_dominated_convergence (μ := μ) (F := G) (f := G t)
+      bound ?_ ?_ hbound ?_
+    · filter_upwards [self_mem_nhdsWithin] with r hr
+      exact (hmeas r hr).indicator measurableSet_Ioc
+    · filter_upwards [self_mem_nhdsWithin] with r hr
+      filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
+      by_cases hsr : s ∈ Set.Ioc 0 r
+      · simpa only [G, Set.indicator_of_mem hsr] using hle r hr s hsr
+      · simpa only [G, Set.indicator_of_notMem hsr, norm_zero] using hbound₀ s hs
+    · have hne : ∀ᵐ s ∂μ, s ≠ t := μ.ae_ne t
+      filter_upwards [ae_restrict_mem measurableSet_Ioc, hne] with s hs hst
+      rcases lt_or_gt_of_ne hst with hst | hts
+      · have he : (fun r => G r s) =ᶠ[𝓝[Set.Icc 0 T] t] fun r => F r s := by
+          filter_upwards [(eventually_gt_nhds hst).filter_mono nhdsWithin_le_nhds] with r hr
+          have hmem : s ∈ Set.Ioc 0 r := ⟨hs.1, hr.le⟩
+          exact Set.indicator_of_mem hmem _
+        have hmem : s ∈ Set.Ioc 0 t := ⟨hs.1, hst.le⟩
+        rw [show G t s = F t s from Set.indicator_of_mem hmem _]
+        exact ((hcont s hs) t ht).congr' he.symm
+      · have he : (fun r => G r s) =ᶠ[𝓝[Set.Icc 0 T] t] fun _ => 0 := by
+          filter_upwards [(eventually_lt_nhds hts).filter_mono nhdsWithin_le_nhds] with r hr
+          exact Set.indicator_of_notMem (fun hm => (not_le_of_gt hr) hm.2) _
+        rw [show G t s = 0 from Set.indicator_of_notMem (fun hm => (not_le_of_gt hts) hm.2) _]
+        exact tendsto_const_nhds.congr' he.symm
+  change Tendsto (fun r => ∫ s in 0..r, F r s) (𝓝[Set.Icc 0 T] t)
+    (𝓝 (∫ s in 0..t, F t s))
+  rw [← heq t ht]
+  apply hD.congr'
+  filter_upwards [self_mem_nhdsWithin] with r hr
+  exact heq r hr
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1343,3 +1398,4 @@ end Measureman
 #print axioms Measureman.memLp_polynomialWeight_inv
 #print axioms Measureman.eLpNorm_heat_bilinear_of_weighted_L2
 #print axioms Measureman.existsUnique_mild_fixedPoint
+#print axioms Measureman.continuousOn_duhamel_timeIntegral
