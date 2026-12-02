@@ -2976,3 +2976,61 @@ theorem wholeSpaceThree_heat_duhamel_velocity_solenoidal
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_duhamel_velocity_solenoidal
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2)
+
+theorem wholeSpaceThree_heat_symbol_lipschitz
+    {a s t : ℝ} (ha : 0 < a) (hs : a ≤ s) (ht : a ≤ t) (r : ℝ) :
+    |Real.exp (-(s * r ^ 2)) - Real.exp (-(t * r ^ 2))| ≤ |s - t| * a⁻¹ := by
+  have ordered (s t : ℝ) (hs : a ≤ s) (hst : s ≤ t) :
+      |Real.exp (-(s * r ^ 2)) - Real.exp (-(t * r ^ 2))| ≤ (t - s) * a⁻¹ := by
+    have hexp : Real.exp (-(t * r ^ 2)) ≤ Real.exp (-(s * r ^ 2)) :=
+      Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_right hst (sq_nonneg _)))
+    rw [abs_of_nonneg (sub_nonneg.mpr hexp)]
+    have he : Real.exp (-(t * r ^ 2)) =
+        Real.exp (-(s * r ^ 2)) * Real.exp (-((t - s) * r ^ 2)) := by
+      rw [← Real.exp_add]
+      congr 1
+      ring
+    rw [he, ← mul_one_sub]
+    calc
+      _ ≤ Real.exp (-(s * r ^ 2)) * ((t - s) * r ^ 2) :=
+        mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (-((t - s) * r ^ 2))])
+          (Real.exp_pos _).le
+      _ = (t - s) * (r ^ 2 * Real.exp (-(s * r ^ 2))) := by ring
+      _ ≤ (t - s) * a⁻¹ := by
+        apply mul_le_mul_of_nonneg_left _ (sub_nonneg.mpr hst)
+        exact (wholeSpaceThree_heat_weight_le s r (ha.trans_le hs)).trans
+          (inv_anti₀ ha hs)
+  rcases le_total s t with h | h
+  · rw [abs_of_nonpos (sub_nonpos.mpr h), neg_sub]
+    exact ordered s t hs h
+  · rw [abs_of_nonneg (sub_nonneg.mpr h), abs_sub_comm]
+    exact ordered t s ht h
+
+theorem wholeSpaceThree_heat_frequency_lipschitz
+    {a s t : ℝ} (ha : 0 < a) (hs : a ≤ s) (ht : a ≤ t) (f : ComplexL2) :
+    ‖wholeSpaceThreeHeatFrequency s (ha.le.trans hs) f -
+      wholeSpaceThreeHeatFrequency t (ha.le.trans ht) f‖ ≤ |s - t| * a⁻¹ * ‖f‖ := by
+  let S := wholeSpaceThreeHeatFrequency s (ha.le.trans hs) f
+  let T := wholeSpaceThreeHeatFrequency t (ha.le.trans ht) f
+  let c : ℝ := |s - t| * a⁻¹
+  have hc : 0 ≤ c := mul_nonneg (abs_nonneg _) (inv_nonneg.mpr ha.le)
+  have he : ‖S - T‖ ≤ ‖c • f‖ := by
+    apply Lp.norm_le_norm_of_ae_le
+    filter_upwards [Lp.coeFn_sub S T, Lp.coeFn_smul c f,
+      wholeSpaceThree_heat_frequency_ae s (ha.le.trans hs) f,
+      wholeSpaceThree_heat_frequency_ae t (ha.le.trans ht) f] with ξ h₁ h₂ h₃ h₄
+    rw [h₁, h₂, Pi.sub_apply, Pi.smul_apply, h₃, h₄, ← sub_smul,
+      norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs c, abs_of_nonneg hc]
+    exact mul_le_mul_of_nonneg_right (wholeSpaceThree_heat_symbol_lipschitz ha hs ht ‖ξ‖)
+      (norm_nonneg _)
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hc] at he
+  exact he
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_frequency_lipschitz
