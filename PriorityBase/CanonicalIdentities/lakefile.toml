@@ -59,6 +59,9 @@ globs = [
   "MethbokeAddon.QuasiFeffermanA.LerayH1",
   "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal",
   "MethbokeAddon.QuasiFeffermanA.H1Spectral",
+  "MethbokeAddon.QuasiFeffermanA.LerayMultiplier",
+  "MethbokeAddon.QuasiFeffermanA.LerayH1",
+  "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal",
   "MethbokeAddon.QuasiFeffermanA.PhysicalH1",
   "MethbokeAddon.QuasiFeffermanA.PhysicalH1Budget",
   "MethbokeAddon.QuasiFeffermanA.PhysicalH1Divergence",
@@ -402,3 +405,4 @@ globs = [
 
 [[lean_lib]]
 name = "PriorityIdentities"
+globs = ["PriorityIdentities", "PriorityIdentities.FouriermanWholeSpace", "PriorityIdentities.FouriermanLattice", "PriorityIdentities.FouriermanHeat", "PriorityIdentities.FouriermanRestart"]
