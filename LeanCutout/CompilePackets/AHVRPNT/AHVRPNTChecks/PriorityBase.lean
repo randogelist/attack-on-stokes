@@ -1,5 +1,5 @@
-import AHVRPrimeGerm
-import AHVRPrimeMoments
+import AHVRPrimePrincipalGerm
+import AHVRPrimePrincipalMoments
 import Lean
 
 open Filter AHVR.PrimeReconstruction
@@ -8,8 +8,8 @@ open scoped Topology CompactlySupported
 namespace PriorityBase.AHVRPNT
 
 /-- At conductor one, continued prime powers and prime-power moments recover
-the analytic zero statistic. Release endpoints A21 and A28 use the native
-principal-character witness. -/
+the analytic zero statistic. Release endpoints A21 and A28 use the local
+principal parts of the completed xi function. -/
 theorem principal_reconstruction :
     ContinuedPrimeReconstruction (1 : DirichletCharacter ℂ 1) ∧
     ∀ f : C_c(ℝ, ℝ),

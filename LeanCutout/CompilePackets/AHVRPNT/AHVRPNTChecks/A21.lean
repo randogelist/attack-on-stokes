@@ -1,3 +1,3 @@
-import AHVRPrimeGerm
+import AHVRPrimePrincipalGerm
 
 #check AHVR.principal_zeroCountingMeasure_from_continuedPrimePowers
