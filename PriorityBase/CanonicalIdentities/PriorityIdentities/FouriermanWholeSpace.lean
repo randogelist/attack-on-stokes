@@ -2279,3 +2279,60 @@ theorem wholeSpaceThree_cubic_of_classical_momentum (ν : ℝ) (hν : 0 < ν) :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_cubic_of_classical_momentum
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped InnerProductSpace
+
+/-- Finite Fourier budget gives a uniform enstrophy bound on the same
+classical whole-space trajectory up to its proposed continuation time. -/
+theorem wholeSpaceThree_enstrophy_bounded_of_classical_momentum
+    (ν : ℝ) (hν : 0 < ν) (u U : ℝ → PhysicalH1)
+    (v : ℝ → Space → Space) (ψ : ℝ → Space → ℝ)
+    {a T : ℝ} (ha : 0 ≤ a)
+    (hu : ContinuousOn u (Set.Ico a T)) (hU : ContinuousOn U (Set.Ico a T))
+    (hderiv : ∀ t ∈ Set.Ioo a T, HasDerivAt u (U t) t)
+    (hslice : ∀ t ∈ Set.Ioo a T,
+      Solenoidal (physicalH1Velocity (u t)) ∧
+      ContDiff ℝ 1 (v t) ∧ ContDiff ℝ 1 (fderiv ℝ (v t)) ∧
+      v t =ᵐ[volume] (physicalH1Velocity (u t) : Space → Space) ∧
+      (∀ i : Fin 3, MemLp (fun x => fderiv ℝ (v t) x (coordinateVector i)) 2 volume) ∧
+      (∀ i j : Fin 3, MemLp (fun x =>
+        fderiv ℝ (fderiv ℝ (v t)) x (coordinateVector i) (coordinateVector j)) 2 volume) ∧
+      ContDiff ℝ 2 (ψ t) ∧
+      (∀ᵐ x ∂volume,
+        physicalH1Velocity (U t) x + fderiv ℝ (v t) x (v t x) + scalarGradient (ψ t) x =
+          ν • ∑ i : Fin 3, fderiv ℝ (fderiv ℝ (v t)) x (coordinateVector i) (coordinateVector i)))
+    (hbudget : (∫⁻ t in Set.Ioo 0 T,
+      (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
+        ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2) < ∞) :
+    ∃ B : ℝ, ∀ b ∈ Set.Ico a T, physicalH1Enstrophy (u b) ≤ B := by
+  obtain ⟨k, hk, hcubic⟩ := wholeSpaceThree_cubic_of_classical_momentum ν hν
+  let D (t : ℝ) := 2 * ∑ j : Fin 3,
+    inner ℝ (physicalH1Gradient j (u t)) (physicalH1Gradient j (U t))
+  have hg (z : ℝ → PhysicalH1) (hz : ContinuousOn z (Set.Ico a T)) (j : Fin 3) :
+      ContinuousOn (fun t => physicalH1Gradient j (z t)) (Set.Ico a T) :=
+    (physicalH1Gradient j).continuous.comp_continuousOn hz
+  have hy : ContinuousOn (fun t => physicalH1Enstrophy (u t)) (Set.Ico a T) := by
+    unfold physicalH1Enstrophy
+    exact continuousOn_finsetSum _ fun j _ => (hg u hu j).norm.pow 2
+  have hd : ContinuousOn D (Set.Ico a T) := by
+    exact continuousOn_const.mul (continuousOn_finsetSum _ fun j _ =>
+      (hg u hu j).inner (hg U hU j))
+  have hD (t) (ht : t ∈ Set.Ioo a T) :
+      HasDerivAt (fun s => physicalH1Enstrophy (u s)) (D t) t :=
+    wholeSpaceThree_enstrophy_hasDerivAt u (U t) t (hderiv t ht)
+  refine wholeSpaceThree_enstrophy_bounded_of_fourier_cubic u D ha hk hy hd hD ?_ hbudget
+  intro t ht
+  obtain ⟨hs, hv, hv', hrep, h₁, h₂, hp, hm⟩ := hslice t ht
+  obtain ⟨d, hd', hle⟩ := hcubic u (U t) t (hderiv t ht) hs
+    (v t) hv hv' hrep h₁ h₂ (ψ t) hp hm
+  rw [(hD t ht).unique hd']
+  exact hle
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_bounded_of_classical_momentum
