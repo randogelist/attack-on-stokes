@@ -2374,3 +2374,33 @@ theorem wholeSpaceThree_H1_norm_bounded_of_classical_momentum
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_H1_norm_bounded_of_classical_momentum
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- The squared heat amplitude gains one spatial derivative in the
+whole-space Fourier energy, with inverse-time loss. -/
+theorem wholeSpaceThree_heat_weight_le (a r : ℝ) (ha : 0 < a) :
+    r ^ 2 * Real.exp (-(a * r ^ 2)) ≤ a⁻¹ := by
+  have h : a * r ^ 2 ≤ Real.exp (a * r ^ 2) := by
+    linarith [Real.add_one_le_exp (a * r ^ 2)]
+  have hm := mul_le_mul_of_nonneg_right h (Real.exp_pos (-(a * r ^ 2))).le
+  rw [← Real.exp_add, add_neg_cancel, Real.exp_zero] at hm
+  rw [← one_div, le_div_iff₀ ha]
+  nlinarith only [hm]
+
+/-- The multiplier estimate integrated over the actual continuous
+frequency space, in the same normalization as the native enstrophy. -/
+theorem wholeSpaceThree_heat_weighted_lintegral_le (a : ℝ) (ha : 0 < a)
+    (ρ : Space → ℝ≥0∞) :
+    (∫⁻ ξ, ENNReal.ofReal (‖ξ‖ ^ 2 * Real.exp (-(a * ‖ξ‖ ^ 2))) * ρ ξ) ≤
+      ENNReal.ofReal a⁻¹ * (∫⁻ ξ, ρ ξ) := by
+  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  exact lintegral_mono fun ξ =>
+    mul_le_mul_of_nonneg_right
+      (ENNReal.ofReal_le_ofReal (wholeSpaceThree_heat_weight_le a ‖ξ‖ ha)) bot_le
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_weighted_lintegral_le
