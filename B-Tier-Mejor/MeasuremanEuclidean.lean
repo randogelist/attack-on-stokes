@@ -2177,6 +2177,84 @@ theorem mild_join_identity {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
   rw [hut, hur, map_add, hS, ← ContinuousLinearMap.intervalIntegral_comp_comm _ hri, he,
     add_assoc, intervalIntegral.integral_add_adjacent_intervals hti₁ hti₂]
 
+/-- The diagonal singularity of the heat-divergence kernel is integrable
+on every subinterval ending at or before the observation time. -/
+theorem intervalIntegrable_heatDuhamel_path {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {a C : ℝ} (ha : 0 < a) (hC : 0 ≤ C)
+    (K : ℝ → E →L[ℝ] E →L[ℝ] E) (hc : ContinuousOn K (Set.Ioi 0))
+    (hKn : ∀ s > 0, ∀ y z, ‖K s y z‖ ≤ C * ‖y‖ * ‖z‖ * (Real.sqrt (a*s))⁻¹)
+    (v : ℝ → E) (hv : Continuous v) (b r t : ℝ) (hb : 0 ≤ b) (hbr : b ≤ r) (hrt : r ≤ t) :
+    IntervalIntegrable (fun s => K (t-s) (v s) (v s)) volume b r := by
+  let V : C(Set.Icc (0 : ℝ) t, E) := ⟨fun s => v s, hv.comp continuous_subtype_val⟩
+  have hm : AEStronglyMeasurable (fun s => K (t-s) (v s) (v s))
+      (volume.restrict (Set.Ioc 0 t)) := by
+    rw [← restrict_Ioo_eq_restrict_Ioc]
+    have hKt : ContinuousOn (fun s => K (t-s)) (Set.Ioo 0 t) :=
+      hc.comp (continuous_const.sub continuous_id).continuousOn (fun _ hs => sub_pos.mpr hs.2)
+    exact ((hKt.clm_apply hv.continuousOn).clm_apply hv.continuousOn).aestronglyMeasurable measurableSet_Ioo
+  have hi := (heatDuhamel_norm_le (M := C * ‖V‖ * ‖V‖) ha (hb.trans (hbr.trans hrt))
+    (by positivity) hm (by
+      intro s hs
+      have hvs : ‖v s‖ ≤ ‖V‖ := ContinuousMap.norm_coe_le_norm V ⟨s, hs.1.le, hs.2.le⟩
+      exact (hKn _ (sub_pos.mpr hs.2) _ _).trans (by gcongr))).1
+  exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hbr).mpr
+    (hi.1.mono_set (Set.Ioc_subset_Ioc hb hrt))
+
+/-- Paste a local mild path to a solution started at its endpoint. The
+joined path retains the equation based at time zero throughout both intervals. -/
+theorem exists_joined_mild_path {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {T δ : ℝ} (hT : 0 ≤ T) (hδ : 0 ≤ δ)
+    (S : ℝ → E →L[ℝ] E) (K : ℝ → E →L[ℝ] E →L[ℝ] E)
+    (hS : ∀ d ≥ 0, ∀ b ≥ 0, ∀ y, S d (S b y) = S (d + b) y)
+    (hK : ∀ d ≥ 0, ∀ b > 0, ∀ y, S d (K b y y) = K (d + b) y y)
+    (hi : ∀ v : ℝ → E, Continuous v → ∀ b r t : ℝ, 0 ≤ b → b ≤ r → r ≤ t →
+      IntervalIntegrable (fun s => K (t - s) (v s) (v s)) volume b r)
+    (u v : ℝ → E) (hu : Continuous u) (hv : Continuous v) (hmatch : v 0 = u T)
+    (huEq : ∀ t ∈ Set.Icc 0 T, u t = S t (u 0) + ∫ s in 0..t, K (t-s) (u s) (u s))
+    (hvEq : ∀ t ∈ Set.Icc 0 δ, v t = S t (u T) + ∫ s in 0..t, K (t-s) (v s) (v s)) :
+    ∃ z : ℝ → E, Continuous z ∧ (∀ t ≤ T, z t = u t) ∧ (∀ t ≥ T, z t = v (t-T)) ∧
+      ∀ t ∈ Set.Icc 0 (T+δ), z t = S t (z 0) + ∫ s in 0..t, K (t-s) (z s) (z s) := by
+  let z (s : ℝ) := if s ≤ T then u s else v (s - T)
+  have hc : Continuous z := hu.if_le (hv.comp (continuous_id.sub continuous_const))
+    continuous_id continuous_const (fun x hx => by change x = T at hx; subst x; simpa using hmatch.symm)
+  have hl (s : ℝ) (hs : s ≤ T) : z s = u s := if_pos hs
+  have hr (s : ℝ) (hs : T ≤ s) : z s = v (s - T) := by
+    rcases hs.eq_or_lt with h | h
+    · subst s; simpa [hl T le_rfl] using hmatch.symm
+    · exact if_neg h.not_ge
+  have hleft (t : ℝ) (ht : t ∈ Set.Icc 0 T) :
+      z t = S t (z 0) + ∫ s in 0..t, K (t-s) (z s) (z s) := by
+    rw [hl t ht.2, hl 0 hT, huEq t ht]
+    congr 1
+    apply intervalIntegral.integral_congr
+    rw [Set.uIcc_of_le ht.1]
+    intro s hs
+    simp only [hl s (hs.2.trans ht.2)]
+  refine ⟨z, hc, hl, hr, ?_⟩
+  intro t ht
+  by_cases h : t ≤ T
+  · exact hleft t ⟨ht.1, h⟩
+  have hTt := (lt_of_not_ge h).le
+  have hdt : t - T ∈ Set.Icc 0 δ := ⟨sub_nonneg.mpr hTt, by linarith [ht.2]⟩
+  have hright : z t = S (t - T) (z T) + ∫ s in T..t, K (t-s) (z s) (z s) := by
+    rw [hr t hTt, hl T le_rfl, hvEq (t-T) hdt]
+    congr 1
+    let F (s : ℝ) := K (t - T - s) (v s) (v s)
+    change (∫ s in 0..t-T, F s) = _
+    rw [← sub_self T, ← intervalIntegral.integral_comp_sub_right F T]
+    apply intervalIntegral.integral_congr
+    rw [Set.uIcc_of_le hTt]
+    intro s hs
+    unfold F
+    simp only [hr s hs.1, show t - T - (s-T) = t-s by ring]
+  have hsem := hS (t-T) hdt.1 T hT (z 0)
+  have hcomp (s : ℝ) (hs : s ∈ Set.Ioo 0 T) := hK (t-T) hdt.1 (T-s) (sub_pos.mpr hs.2) (z s)
+  have hj := mild_join_identity hT S K z (t := t)
+    (by simpa using hsem) (fun s hs => by simpa only [sub_add_sub_cancel] using hcomp s hs)
+    (hi z hc 0 T T le_rfl hT le_rfl) (hi z hc 0 T t le_rfl hT hTt)
+    (hi z hc T t t hT hTt le_rfl) (by simpa using hleft T ⟨hT, le_rfl⟩) hright
+  simpa using hj
+
 /-- Local Euclidean mild evolution in the weighted Fourier Sobolev space.
 The chosen time interval depends only on the norm bound and viscosity. -/
 theorem exists_uniform_euclidean_mild_solution {V E : Type*}
@@ -2311,22 +2389,8 @@ theorem exists_uniform_euclidean_mild_solution {V E : Type*}
     have hu_eq (q : Set.Icc (0 : ℝ) T) : u q = U q :=
       Set.IccExtend_of_mem hT.le U q.property
     have hi (q : Set.Icc (0 : ℝ) T) :
-        IntervalIntegrable (fun s => K ((q : ℝ) - s) (u s) (u s)) volume 0 q := by
-      have hm : AEStronglyMeasurable (fun s => K ((q : ℝ) - s) (u s) (u s))
-          (volume.restrict (Set.Ioc 0 q)) := by
-        rw [← restrict_Ioo_eq_restrict_Ioc]
-        have hKq : ContinuousOn (fun s => K ((q : ℝ) - s)) (Set.Ioo 0 q) :=
-          hc.comp (continuous_const.sub continuous_id).continuousOn (fun _ hs => sub_pos.mpr hs.2)
-        have h := (hKq.clm_apply hu.continuousOn).clm_apply hu.continuousOn
-        exact h.aestronglyMeasurable measurableSet_Ioo
-      refine (heatDuhamel_norm_le (M := C * ‖U‖ * ‖U‖) ha q.property.1 (by positivity) hm ?_).1
-      intro s hs
-      have hs' : s ∈ Set.Icc 0 T := ⟨hs.1.le, hs.2.le.trans q.property.2⟩
-      have hub : ‖u s‖ ≤ ‖U‖ := by
-        change ‖Set.IccExtend hT.le U s‖ ≤ ‖U‖
-        rw [Set.IccExtend_of_mem hT.le U hs']
-        exact ContinuousMap.norm_coe_le_norm U ⟨s, hs'⟩
-      exact (hKn _ (sub_pos.mpr hs.2) _ _).trans (by gcongr)
+        IntervalIntegrable (fun s => K ((q : ℝ) - s) (u s) (u s)) volume 0 q :=
+      intervalIntegrable_heatDuhamel_path ha hC K hc hKn u hu 0 q q le_rfl q.property.1 le_rfl
     have hS : S ((t : ℝ) - r) (S r initial) = S t initial := by
       change heatL2 (a * ((t : ℝ) - r)) (heatL2 (a * (r : ℝ)) initial) =
         heatL2 (a * (t : ℝ)) initial
@@ -3737,3 +3801,5 @@ end Measureman
 #print axioms Measureman.exists_euclidean_mild_restart_bound
 #print axioms Measureman.exists_uniform_euclidean_mild_solution
 #print axioms Measureman.euclidean_mild_uniform_restart
+#print axioms Measureman.exists_joined_mild_path
+#print axioms Measureman.intervalIntegrable_heatDuhamel_path
