@@ -322,6 +322,32 @@ theorem wholeSpaceThree_opNorm_sq_le_columns
     exact (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))).mp hsq
   exact (pow_le_pow_left₀ (norm_nonneg _) hnorm 2).trans_eq hsqrt
 
+private theorem eLpNorm_two_sq_eq_lintegral_norm_sq {F : Type*}
+    [NormedAddCommGroup F] (f : Space → F) :
+    eLpNorm f 2 volume ^ 2 = ∫⁻ x : Space, ENNReal.ofReal (‖f x‖ ^ 2) := by
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by simp)]
+  norm_num only [ENNReal.toReal_ofNat]
+  simp_rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+  norm_num
+
+/-- Integrating the orthonormal-column inequality bounds the square of the
+classical derivative L² norm by the sum of column L² norms squared. -/
+theorem wholeSpaceThree_fderiv_L2_sq_le_columns
+    (b : OrthonormalBasis (Fin 3) ℝ Space) (v : Space → Space) (hv : ContDiff ℝ 1 v) :
+    eLpNorm (fderiv ℝ v) 2 volume ^ 2 ≤
+      ∑ j : Fin 3, eLpNorm (fun x => fderiv ℝ v x (b j)) 2 volume ^ 2 := by
+  have hc : Continuous (fderiv ℝ v) := hv.continuous_fderiv (by norm_num)
+  simp_rw [eLpNorm_two_sq_eq_lintegral_norm_sq]
+  rw [← lintegral_finsetSum]
+  · apply lintegral_mono
+    intro x
+    change ENNReal.ofReal (‖fderiv ℝ v x‖ ^ 2) ≤
+      ∑ j : Fin 3, ENNReal.ofReal (‖fderiv ℝ v x (b j)‖ ^ 2)
+    rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ => sq_nonneg _)]
+    exact ENNReal.ofReal_le_ofReal (wholeSpaceThree_opNorm_sq_le_columns b (fderiv ℝ v x))
+  · intro j _
+    exact (ENNReal.continuous_ofReal.comp (((hc.clm_apply continuous_const).norm).pow 2)).measurable
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -335,3 +361,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_L6_of_finite_energy
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_fourier_budget
 #print axioms Mejor.Fourierman.wholeSpaceThree_opNorm_sq_le_columns
+#print axioms Mejor.Fourierman.wholeSpaceThree_fderiv_L2_sq_le_columns
