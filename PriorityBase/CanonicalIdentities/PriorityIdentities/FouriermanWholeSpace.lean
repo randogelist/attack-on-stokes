@@ -192,6 +192,74 @@ theorem wholeSpaceThree_cutoff_velocity_fderiv_bound :
   exact add_le_add (by simpa using mul_le_mul_of_nonneg_right hle (norm_nonneg _))
     (mul_le_mul_of_nonneg_right (hcut n x) (norm_nonneg _))
 
+/-- Minkowski's inequality bounds the derivative seminorm of the truncated
+velocity by that of the original field plus an inverse-radius L² error. -/
+theorem wholeSpaceThree_cutoff_velocity_eLpNorm_bound :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (v : Space → Space), ContDiff ℝ 1 v → ∀ n : ℕ,
+      eLpNorm (fderiv ℝ (fun x => wholeSpaceThreeCutoff n x • v x)) 2 volume ≤
+        eLpNorm (fderiv ℝ v) 2 volume +
+          ENNReal.ofReal (C / ((n : ℝ) + 1)) * eLpNorm v 2 volume := by
+  obtain ⟨C, hC, hcut⟩ := wholeSpaceThree_cutoff_velocity_fderiv_bound
+  refine ⟨C, hC, ?_⟩
+  intro v hv n
+  let a := C / ((n : ℝ) + 1)
+  have ha : 0 ≤ a := by dsimp [a]; positivity
+  let F : Space → ℝ := fun x => ‖fderiv ℝ v x‖
+  let G : Space → ℝ := fun x => ‖v x‖
+  have hF : Continuous F := (hv.continuous_fderiv (by norm_num)).norm
+  have hG : Continuous G := hv.continuous.norm
+  have hsmul : Continuous (a • G) := hG.const_smul a
+  calc
+    _ ≤ eLpNorm (F + a • G) 2 volume :=
+      eLpNorm_mono_ae_real (Filter.Eventually.of_forall (hcut v hv n))
+    _ ≤ eLpNorm F 2 volume + eLpNorm (a • G) 2 volume :=
+      eLpNorm_add_le hF.aestronglyMeasurable hsmul.aestronglyMeasurable (by norm_num)
+    _ = _ := by
+      rw [eLpNorm_const_smul]
+      change eLpNorm (fun x => ‖fderiv ℝ v x‖) 2 volume +
+        ‖a‖ₑ * eLpNorm (fun x => ‖v x‖) 2 volume = _
+      rw [eLpNorm_norm, eLpNorm_norm, ← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg ha]
+
+/-- The homogeneous L⁶ estimate for classical whole-space 3D velocity
+slices with finite kinetic energy. The cutoff error vanishes in L². -/
+theorem wholeSpaceThree_L6_of_finite_energy :
+    ∃ K : ℝ≥0, ∀ v : Space → Space, ContDiff ℝ 1 v →
+      eLpNorm v 2 volume ≠ ∞ →
+      eLpNorm v 6 volume ≤ K * eLpNorm (fderiv ℝ v) 2 volume := by
+  obtain ⟨K, hK⟩ := wholeSpaceThree_compactSupport_L6
+  obtain ⟨C, _, hC⟩ := wholeSpaceThree_cutoff_velocity_eLpNorm_bound
+  refine ⟨K, ?_⟩
+  intro v hv hfinite
+  let vₙ (n : ℕ) (x : Space) := wholeSpaceThreeCutoff n x • v x
+  obtain ⟨hs, hc, hpt⟩ := wholeSpaceThree_cutoff_approximation v hv
+  have ha : Filter.Tendsto (fun n : ℕ => ENNReal.ofReal (C / ((n : ℝ) + 1)))
+      Filter.atTop (𝓝 0) := by
+    have h := ENNReal.continuous_ofReal.continuousAt.tendsto.comp
+      ((tendsto_const_div_atTop_nhds_zero_nat C).comp (Filter.tendsto_add_atTop_nat 1))
+    change Filter.Tendsto (fun n : ℕ => ENNReal.ofReal (C / ((n + 1 : ℕ) : ℝ)))
+      Filter.atTop (𝓝 (ENNReal.ofReal 0)) at h
+    simpa only [ENNReal.ofReal_zero, Nat.cast_add, Nat.cast_one] using h
+  have he : Filter.Tendsto
+      (fun n : ℕ => ENNReal.ofReal (C / ((n : ℝ) + 1)) * eLpNorm v 2 volume)
+      Filter.atTop (𝓝 0) := by
+    simpa only [zero_mul] using ENNReal.Tendsto.mul_const ha (Or.inr hfinite)
+  have hb : Filter.Tendsto (fun n : ℕ => (K : ℝ≥0∞) *
+      (eLpNorm (fderiv ℝ v) 2 volume +
+        ENNReal.ofReal (C / ((n : ℝ) + 1)) * eLpNorm v 2 volume))
+      Filter.atTop (𝓝 ((K : ℝ≥0∞) * eLpNorm (fderiv ℝ v) 2 volume)) := by
+    apply (ENNReal.continuous_const_mul ENNReal.coe_ne_top).continuousAt.tendsto.comp
+    simpa only [add_zero] using Filter.Tendsto.add tendsto_const_nhds he
+  calc
+    _ ≤ Filter.atTop.liminf (fun n => eLpNorm (vₙ n) 6 volume) :=
+      Lp.eLpNorm_lim_le_liminf_eLpNorm (fun n => (hs n).continuous.aestronglyMeasurable) v
+        (Filter.Eventually.of_forall fun x => tendsto_const_nhds.congr' (hpt x).symm)
+    _ ≤ Filter.atTop.liminf (fun n : ℕ => (K : ℝ≥0∞) *
+        (eLpNorm (fderiv ℝ v) 2 volume +
+          ENNReal.ofReal (C / ((n : ℝ) + 1)) * eLpNorm v 2 volume)) :=
+      Filter.liminf_le_liminf (Filter.Eventually.of_forall fun n =>
+        (hK (vₙ n) (hs n) (hc n)).trans (mul_le_mul_of_nonneg_left (hC v hv n) bot_le))
+    _ = _ := hb.liminf_eq
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -201,3 +269,5 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_approximation
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_fderiv_bound
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_velocity_fderiv_bound
+#print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_velocity_eLpNorm_bound
+#print axioms Mejor.Fourierman.wholeSpaceThree_L6_of_finite_energy
