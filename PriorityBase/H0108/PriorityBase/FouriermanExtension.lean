@@ -1,0 +1,82 @@
+import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+/-! The shared budget-to-cutoff argument for the torus and whole space.
+The domain-specific Serrin estimate, continuation, and same-trajectory
+gluing enter as hypotheses. -/
+
+namespace PriorityBase.FouriermanExtension
+
+open MeasureTheory
+open scoped ENNReal
+
+/-- An open time window restricts the time measure before integrating. -/
+noncomputable def windowBudget (density : ℝ → ℝ≥0∞) (T : ℝ) : ℝ≥0∞ :=
+  ∫⁻ t, density t ∂(volume.restrict (Set.Ioo 0 T))
+
+/-- If the budget bounds the Serrin density up to the cutoff, a maximal
+front cannot end at or before that cutoff. The inequality includes equality
+of the lifetime and cutoff in the excluded case. -/
+theorem cutoff_lt_lifetime
+    (density majorant : ℝ → ℝ≥0∞) (lifetime cutoff : ℝ)
+    (hbound : ∀ᵐ t ∂(volume.restrict (Set.Ioo 0 lifetime)), density t ≤ majorant t)
+    (hbudget : windowBudget majorant (min lifetime cutoff) < ∞)
+    (hcontinuation : windowBudget density lifetime < ∞ → False) :
+    cutoff < lifetime := by
+  apply lt_of_not_ge
+  intro h
+  have hfinite : windowBudget majorant lifetime < ∞ := by
+    simpa only [min_eq_left h] using hbudget
+  apply hcontinuation
+  exact lt_of_le_of_lt (lintegral_mono_ae hbound) hfinite
+
+/-- For a finite front, the same-trajectory gluing theorem applies once the
+front reaches beyond the QFB cutoff. -/
+theorem global_of_budget
+    (density majorant : ℝ → ℝ≥0∞) (lifetime cutoff : ℝ)
+    (hbound : ∀ᵐ t ∂(volume.restrict (Set.Ioo 0 lifetime)), density t ≤ majorant t)
+    (hbudget : windowBudget majorant (min lifetime cutoff) < ∞)
+    (hcontinuation : windowBudget density lifetime < ∞ → False)
+    (Global : Prop) (hglue : cutoff < lifetime → Global) : Global :=
+  hglue (cutoff_lt_lifetime density majorant lifetime cutoff hbound hbudget hcontinuation)
+
+/-- The spatial Fourier-square density in dimension `d`. Use counting
+measure on the nonzero lattice or Lebesgue measure on the whole space.
+`amplitudeSq` is the squared norm of the Fourier coefficient or transform. -/
+noncomputable def fourierSquareDensity {Frequency : Type*} [MeasurableSpace Frequency]
+    (ρ : Measure Frequency) (d : ℕ) (radius : Frequency → ℝ)
+    (amplitudeSq : ℝ → Frequency → ℝ≥0∞) (t : ℝ) : ℝ≥0∞ :=
+  (∫⁻ ξ, ENNReal.ofReal (radius ξ ^ (d - 1)) * amplitudeSq t ξ ∂ρ) ^ 2
+
+/-- A finite Sobolev embedding constant transfers the Fourier budget to
+the Serrin density on the full finite front if it ends by the cutoff. -/
+theorem cutoff_lt_lifetime_of_fourier_budget
+    {Frequency : Type*} [MeasurableSpace Frequency]
+    (ρ : Measure Frequency) (d : ℕ) (radius : Frequency → ℝ)
+    (amplitudeSq : ℝ → Frequency → ℝ≥0∞)
+    (serrinDensity : ℝ → ℝ≥0∞) (C : ℝ≥0∞) (hC : C ≠ ∞)
+    (lifetime cutoff : ℝ)
+    (hSobolev : ∀ᵐ t ∂(volume.restrict (Set.Ioo 0 lifetime)),
+      serrinDensity t ≤ C * fourierSquareDensity ρ d radius amplitudeSq t)
+    (hbudget : windowBudget (fourierSquareDensity ρ d radius amplitudeSq)
+      (min lifetime cutoff) < ∞)
+    (hcontinuation : windowBudget serrinDensity lifetime < ∞ → False) :
+    cutoff < lifetime := by
+  apply cutoff_lt_lifetime serrinDensity
+    (fun t => C * fourierSquareDensity ρ d radius amplitudeSq t)
+    lifetime cutoff hSobolev _ hcontinuation
+  unfold windowBudget
+  rw [lintegral_const_mul' C _ hC]
+  exact ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hC) hbudget
+
+/-- A positive overlap can be chosen strictly after the cutoff, including
+when the cutoff is zero. -/
+theorem exists_positive_overlap {lifetime cutoff : ℝ}
+    (hpos : 0 < lifetime) (hcutoff : cutoff < lifetime) :
+    ∃ δ η : ℝ, 0 < δ ∧ cutoff < δ ∧ δ < η ∧ η < lifetime := by
+  obtain ⟨δ, hδ, hδT⟩ := exists_between (max_lt hpos hcutoff)
+  obtain ⟨η, hδη, hηT⟩ := exists_between hδT
+  exact ⟨δ, η, (le_max_left 0 cutoff).trans_lt hδ,
+    (le_max_right 0 cutoff).trans_lt hδ, hδη, hηT⟩
+
+end PriorityBase.FouriermanExtension
