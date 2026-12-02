@@ -7,6 +7,7 @@ namespace MethbokeAddon.QuasiFeffermanA
 open Filter MeasureTheory QFA.Representation QFA.Endpoints.Restart
 open scoped ENNReal NNReal Topology
 
+local instance : Fact (1 ≤ (6 : ℝ≥0∞)) := ⟨by norm_num⟩
 local instance : Fact (1 ≤ (3 : ℝ≥0∞)) := ⟨by norm_num⟩
 attribute [local irreducible] restartPathGraph
 
@@ -227,7 +228,7 @@ theorem eq_zero_of_restart_relative_balance {ν T M : ℝ} (hν : 0 < ν) (hT : 
     (hm : AEStronglyMeasurable w (volume.restrict (Set.Ioc 0 T)))
     (hb : ∀ s ∈ Set.Ioc 0 T, velocityEnergy (w s) ≤ M)
     (hZ : IntervalIntegrable (fun s => gradientEnergy (W s)) volume 0 T)
-    (hP : IntervalIntegrable (restartTransportPairing v w) volume 0 T)
+    (hmP : AEStronglyMeasurable (restartTransportPairing v w) (volume.restrict (Set.Ioc 0 T)))
     (hbal : ∀ t ∈ Set.Ioc 0 T,
       velocityEnergy (w t) + 2*ν*(∫ s in (0 : ℝ)..t, gradientEnergy (W s)) ≤
         -2 * ∫ s in (0 : ℝ)..t, restartTransportPairing v w s) :
@@ -251,6 +252,18 @@ theorem eq_zero_of_restart_relative_balance {ν T M : ℝ} (hν : 0 < ν) (hT : 
       have hE : 0 ≤ E s := sq_nonneg ‖w s‖
       rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (hk s hs.1.le) hE)]
       exact mul_le_mul_of_nonneg_left (hb s hs) (hk s hs.1.le)
+  have hP : IntervalIntegrable P volume 0 T := by
+    apply ((hZ.const_mul ν).add hke).mono_fun'
+    · simpa only [Set.uIoc_of_le hT.le] using hmP
+    · rw [Set.uIoc_of_le hT.le]
+      filter_upwards [hw, ae_restrict_mem (μ := (volume : Measure ℝ)) (measurableSet_Ioc (a := 0) (b := T))]
+        with s hg hs
+      have h := restart_relative_transport_absorption hν v ⟨s,hs⟩ hg
+      have h₂ : 2 * |P s| ≤ ν*Z s + k s * E s := by
+        simpa only [P, restartTransportPairing, dif_pos hs, Z, k, E] using h
+      rw [Real.norm_eq_abs]
+      change |P s| ≤ ν*Z s + k s * E s
+      linarith only [h₂, abs_nonneg (P s)]
   have hrel (t : ℝ) (ht : t ∈ Set.Ioc 0 T) : E t ≤ ∫ s in (0 : ℝ)..t, k s * E s := by
     have sub : Set.uIoc 0 t ⊆ Set.uIoc 0 T := by
       rw [Set.uIoc_of_le ht.1.le, Set.uIoc_of_le hT.le]
@@ -278,5 +291,221 @@ theorem eq_zero_of_restart_relative_balance {ν T M : ℝ} (hν : 0 < ν) (hT : 
   intro t ht
   have hz := eq_zero_of_restart_relative_energy hν v (fun s _ => sq_nonneg ‖w s‖) hb hke hrel t ht
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp hz)
+
+/-- Extension for writing the time integrals. On the closed restart window
+this evaluates the physical H¹ component of the path. -/
+noncomputable def restartWindowState {T : ℝ} (v : PhysicalRestartPath T) (s : ℝ) : PhysicalH1Sigma :=
+  if hs : s ∈ Set.Icc 0 T then v.val.1 ⟨s, hs⟩ else 0
+
+private theorem restartWindow_coord_continuous {T : ℝ} (v : PhysicalRestartPath T) (j : Fin 4) :
+    ContinuousOn (fun s => (restartWindowState v s).val j) (Set.Icc 0 T) := by
+  let d : PhysicalH1Sigma →L[ℝ] SpatialL2 := (PiLp.proj 2 (fun _ : Fin 4 => SpatialL2) j).comp
+    physicalH1SigmaGraph.toSubmodule.subtypeL
+  rw [continuousOn_iff_continuous_restrict]
+  change Continuous (fun t : Set.Icc (0 : ℝ) T => (restartWindowState v t.val).val j)
+  simp only [restartWindowState, dif_pos (Subtype.prop _)]
+  exact d.continuous.comp v.val.1.continuous
+
+set_option maxHeartbeats 1000000 in
+private theorem restartWindow_coord_norm {T : ℝ} (v : PhysicalRestartPath T) (j : Fin 4)
+    {s : ℝ} (hs : s ∈ Set.Icc 0 T) : ‖(restartWindowState v s).val j‖ ≤ ‖v‖ := by
+  rw [restartWindowState, dif_pos hs]
+  exact (PiLp.norm_apply_le (v.val.1 ⟨s,hs⟩).val j).trans
+    ((v.val.1.norm_coe_le_norm ⟨s,hs⟩).trans (norm_fst_le v.val))
+
+/-- The velocity and weak gradients of a Leray–Hopf trajectory form a
+strongly measurable H¹ graph field at almost every time on a finite window. -/
+private theorem LerayHopf.exists_measurable_h1_graph {ν T : ℝ} (hT : 0 < T)
+    {a : SpatialL2} {u : Velocity} {G : WeakGradient} (hu : LerayHopf ν a u G) :
+    ∃ U : ℝ → PhysicalH1Sigma, AEStronglyMeasurable U (volume.restrict (Set.Ioc 0 T)) ∧
+      ∀ᵐ s ∂volume.restrict (Set.Ioc 0 T), (U s).val 0 = u s := by
+  classical
+  let μ : Measure ℝ := volume.restrict (Set.Ioc 0 T)
+  have hr : (volume : Measure ℝ).restrict (Set.Ioo 0 T) = μ := Measure.restrict_congr_set Ioo_ae_eq_Ioc
+  let H := fun s => h1Pack (u s) (G s)
+  have hm (j : Fin 4) : AEStronglyMeasurable (fun s => H s j) μ := by
+    refine Fin.cases ?_ (fun k => ?_) j
+    · change AEStronglyMeasurable u μ
+      rw [← hr]
+      exact hu.velocity_aestronglyMeasurable T hT
+    · change AEStronglyMeasurable (fun s => G s k) μ
+      rw [← hr]
+      exact (hu.gradient_memLp T hT k).aestronglyMeasurable
+  have hpack : AEStronglyMeasurable H μ := by
+    let E := (↥SpatialL2 × ↥SpatialL2 × ↥SpatialL2 × ↥SpatialL2)
+    let pack : E → H1Ambient := fun q => h1Pack q.1 ![q.2.1, q.2.2.1, q.2.2.2]
+    have hc : Continuous pack := by
+      let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => SpatialL2)
+      apply e.symm.continuous.comp
+      apply continuous_pi
+      intro i
+      fin_cases i
+      · exact continuous_fst
+      · exact continuous_fst.comp continuous_snd
+      · exact continuous_fst.comp (continuous_snd.comp continuous_snd)
+      · exact continuous_snd.comp (continuous_snd.comp continuous_snd)
+    have hm' := hc.comp_aestronglyMeasurable ((hm 0).prodMk ((hm 1).prodMk ((hm 2).prodMk (hm 3))))
+    apply hm'.congr (Eventually.of_forall fun s => ?_)
+    apply PiLp.ext
+    intro i
+    fin_cases i <;> rfl
+  have ha : ∀ᵐ s ∂μ, H s ∈ physicalH1SigmaGraph := by
+    have hg := hu.spatial_weak_gradient T hT
+    rw [hr] at hg
+    filter_upwards [hg, ae_restrict_mem (μ := (volume : Measure ℝ)) (measurableSet_Ioc (a := 0) (b := T))] with s h hs
+    exact (physicalH1SigmaOfWeakGradient (u s) (G s) h (hu.solenoidal s hs.1.le)).property
+  let U : ℝ → PhysicalH1Sigma := fun s => if h : H s ∈ physicalH1SigmaGraph then ⟨H s, h⟩ else 0
+  have he : (fun s => (U s).val) =ᵐ[μ] H := ha.mono (fun s h => by simp only [U, dif_pos h])
+  refine ⟨U, Topology.IsEmbedding.subtypeVal.aestronglyMeasurable_comp_iff.mp
+    (hpack.congr he.symm), he.mono (fun s hs => congrArg (fun q : H1Ambient => q 0) hs)⟩
+
+private noncomputable def restartLpGradient {T : ℝ} (v : PhysicalRestartPath T) (j : Fin 3)
+    (s : ℝ) : Lp Space 3 (volume : Measure Space) :=
+  if hs : s ∈ Set.Ioc 0 T then s^(-(1/4) : ℝ) • v.val.2 j ⟨s,hs⟩ else 0
+
+private theorem restartLpGradient_continuousOn {T : ℝ} (v : PhysicalRestartPath T) (j : Fin 3) :
+    ContinuousOn (restartLpGradient v j) (Set.Ioc 0 T) := by
+  rw [continuousOn_iff_continuous_restrict]
+  change Continuous (fun t : Set.Ioc (0 : ℝ) T => restartLpGradient v j t.val)
+  simp only [restartLpGradient, dif_pos (Subtype.prop _)]
+  exact (continuous_subtype_val.rpow_const (fun t : Set.Ioc (0 : ℝ) T => Or.inl t.property.1.ne')).smul
+    (v.val.2 j).continuous
+
+private theorem restartLpGradient_same_field {T : ℝ} (v : PhysicalRestartPath T) (j : Fin 3)
+    {s : ℝ} (hs : s ∈ Set.Ioc 0 T) :
+    ⇑(restartLpGradient v j s) =ᵐ[volume] (restartWindowState v s).val j.succ := by
+  let t : Set.Ioc (0 : ℝ) T := ⟨s,hs⟩
+  let t₀ : Set.Icc (0 : ℝ) T := ⟨s,hs.1.le,hs.2⟩
+  let g := (v.val.1 t₀).val j.succ
+  let k := s^(1/4 : ℝ)
+  rw [restartLpGradient, dif_pos hs, Real.rpow_neg hs.1.le, restartWindowState, dif_pos t₀.property]
+  change ⇑(k⁻¹ • v.val.2 j t) =ᵐ[volume] ⇑g
+  filter_upwards [Lp.coeFn_smul k⁻¹ (v.val.2 j t), restartPath_compatible v t j, Lp.coeFn_smul k g]
+    with z ha hb hc
+  exact ha.trans ((congrArg (k⁻¹ • ·) (hb.symm.trans hc)).trans
+    (inv_smul_smul₀ (Real.rpow_pos_of_pos hs.1 (1/4 : ℝ)).ne' (g z)))
+
+private theorem restartPairing_eq_inner {T : ℝ} (v : PhysicalRestartPath T) (w : ℝ → SpatialL2)
+    {s : ℝ} (hs : s ∈ Set.Ioc 0 T) (b : PhysicalH1Sigma) (hb : b.val 0 = w s) :
+    restartTransportPairing v w s = inner ℝ
+      (∑ j : Fin 3, convectionCoordinate j (physicalH1SigmaL6 b) (restartLpGradient v j s)) (w s) := by
+  let D := fun j : Fin 3 => (restartWindowState v s).val j.succ
+  let F := fun j => convectionCoordinate j (physicalH1SigmaL6 b) (restartLpGradient v j s)
+  have he (j : Fin 3) : ⇑(F j) =ᵐ[volume] fun z => inner ℝ (w s z) (coordinateVector j) • D j z := by
+    filter_upwards [convectionCoordinate_ae j (physicalH1SigmaL6 b) (restartLpGradient v j s),
+      physicalH1SigmaL6_ae b, restartLpGradient_same_field v j hs] with z h₁ h₂ h₃
+    rw [hb] at h₂
+    exact h₁.trans (congrArg₂ (fun x y : Space => inner ℝ x (coordinateVector j) • y) h₂ h₃)
+  rw [MeasureTheory.L2.inner_def, restartTransportPairing, dif_pos hs]
+  apply integral_congr_ae
+  filter_upwards [Lp.coeFn_finsetSum Finset.univ F, ae_all_iff.mpr he] with z hh hz
+  have hsum : (∑ j : Fin 3, F j) z = ∑ j : Fin 3, inner ℝ (w s z) (coordinateVector j) • D j z :=
+    hh.trans ((Finset.sum_apply _ _ _).trans (Finset.sum_congr rfl fun j _ => hz j))
+  exact congrArg (fun x : Space => inner ℝ x (w s z))
+    (by simpa only [D, restartWindowState, dif_pos (show s ∈ Set.Icc 0 T from ⟨hs.1.le, hs.2⟩)] using hsum.symm)
+
+attribute [local irreducible] physicalH1SigmaL6 convectionCoordinate restartWindowState restartLpGradient
+
+private theorem convection_aestronglyMeasurable {μ : Measure ℝ} (j : Fin 3)
+    {f : ℝ → Lp Space 6 (volume : Measure Space)} {g : ℝ → Lp Space 3 (volume : Measure Space)}
+    (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
+    AEStronglyMeasurable (fun s => convectionCoordinate j (f s) (g s)) μ := by
+  apply Continuous.comp_aestronglyMeasurable₂ (g := fun a b => convectionCoordinate j a b) _ hf hg
+  exact ((convectionCoordinate j).continuous.comp continuous_fst).clm_apply continuous_snd
+
+set_option maxHeartbeats 1600000 in
+private theorem LerayHopf.restartPairing_aestronglyMeasurable
+    {ν T : ℝ} (hT : 0 < T) {a : SpatialL2} {u : Velocity} {G : WeakGradient}
+    (hu : LerayHopf ν a u G) (v : PhysicalRestartPath T) :
+    AEStronglyMeasurable (restartTransportPairing v (fun s => u s - (restartWindowState v s).val 0))
+      (volume.restrict (Set.Ioc 0 T)) := by
+  let μ : Measure ℝ := volume.restrict (Set.Ioc 0 T)
+  let w := fun s => u s - (restartWindowState v s).val 0
+  obtain ⟨U, hU, hvel⟩ := hu.exists_measurable_h1_graph hT
+  have hc : ContinuousOn (restartWindowState v) (Set.Icc 0 T) := by
+    rw [continuousOn_iff_continuous_restrict]
+    change Continuous (fun t : Set.Icc (0 : ℝ) T => restartWindowState v t.val)
+    simpa only [restartWindowState, dif_pos (Subtype.prop _)] using v.val.1.continuous
+  let b := fun s => U s - restartWindowState v s
+  have hb : AEStronglyMeasurable b μ := hU.sub ((hc.mono Set.Ioc_subset_Icc_self).aestronglyMeasurable_of_isSeparable
+    measurableSet_Ioc (.of_separableSpace _))
+  have hs : ∀ᵐ s ∂μ, (b s).val 0 = w s := hvel.mono fun s h =>
+    congrArg (fun q : SpatialL2 => q - (restartWindowState v s).val 0) h
+  let d : PhysicalH1Sigma →L[ℝ] SpatialL2 := (PiLp.proj 2 (fun _ : Fin 4 => SpatialL2) 0).comp
+    physicalH1SigmaGraph.toSubmodule.subtypeL
+  have hw : AEStronglyMeasurable w μ := (d.continuous.comp_aestronglyMeasurable hb).congr hs
+  let F (j : Fin 3) (s : ℝ) := convectionCoordinate j (physicalH1SigmaL6 (b s)) (restartLpGradient v j s)
+  have hF (j : Fin 3) : AEStronglyMeasurable (F j) μ := by
+    have hg : AEStronglyMeasurable (restartLpGradient v j) μ :=
+      (restartLpGradient_continuousOn v j).aestronglyMeasurable_of_isSeparable
+      measurableSet_Ioc (.of_separableSpace _)
+    have hf : AEStronglyMeasurable (fun s => physicalH1SigmaL6 (b s)) μ :=
+      physicalH1SigmaL6.continuous.comp_aestronglyMeasurable hb
+    exact convection_aestronglyMeasurable (μ := μ) j hf hg
+  have hN : AEStronglyMeasurable (fun s => ∑ j : Fin 3, F j s) μ := by
+    simp only [Fin.sum_univ_three]
+    exact ((hF 0).add (hF 1)).add (hF 2)
+  apply (hN.inner (𝕜 := ℝ) hw).congr
+  filter_upwards [hs, ae_restrict_mem (μ := (volume : Measure ℝ)) (measurableSet_Ioc (a := 0) (b := T))]
+    with s h hs'
+  exact (restartPairing_eq_inner v w hs' (b s) h).symm
+
+set_option maxHeartbeats 1800000 in
+/-- Given Leray–Hopf membership and the common initial trace, a signed
+relative balance suffices for agreement on the closed restart window.
+Bounded energy, a.e. weak gradients and integrated dissipation of the
+difference are obtained directly from the two paths. -/
+theorem LerayHopf.eq_restart_on_Icc_of_relative_balance
+    {ν T : ℝ} (hν : 0 < ν) (hT : 0 < T) {a : SpatialL2} {u : Velocity} {G : WeakGradient}
+    (hu : LerayHopf ν a u G) (v : PhysicalRestartPath T)
+    (htrace : (v.val.1 ⟨0, le_rfl, hT.le⟩).val 0 = a) :
+    let w := fun s => u s - (restartWindowState v s).val 0
+    let W := fun s (j : Fin 3) => G s j - (restartWindowState v s).val j.succ
+    (∀ t ∈ Set.Ioc 0 T, velocityEnergy (w t) + 2*ν*(∫ s in (0 : ℝ)..t, gradientEnergy (W s)) ≤
+      -2 * ∫ s in (0 : ℝ)..t, restartTransportPairing v w s) →
+    ∀ t : Set.Icc (0 : ℝ) T, u t.val = (v.val.1 t).val 0 := by
+  let w := fun s => u s - (restartWindowState v s).val 0
+  let W := fun s (j : Fin 3) => G s j - (restartWindowState v s).val j.succ
+  dsimp only
+  intro hbal
+  have hc (j : Fin 4) := (restartWindow_coord_continuous v j).mono (Set.Ioc_subset_Icc_self (a := 0) (b := T))
+  have hr : (volume : Measure ℝ).restrict (Set.Ioo 0 T) = volume.restrict (Set.Ioc 0 T) :=
+    Measure.restrict_congr_set Ioo_ae_eq_Ioc
+  have hm : AEStronglyMeasurable w (volume.restrict (Set.Ioc 0 T)) := by
+    have hu' := hu.velocity_aestronglyMeasurable T hT
+    rw [hr] at hu'
+    exact hu'.sub ((hc 0).aestronglyMeasurable_of_isSeparable measurableSet_Ioc (.of_separableSpace _))
+  have hweak : ∀ᵐ s ∂volume.restrict (Set.Ioc 0 T), SpatialWeakGradient (w s) (W s) := by
+    have hu' := hu.spatial_weak_gradient T hT
+    rw [hr] at hu'
+    filter_upwards [hu', ae_restrict_mem measurableSet_Ioc] with s h hs
+    let b := physicalH1SigmaOfWeakGradient (u s) (G s) h (hu.solenoidal s hs.1.le)
+    exact physicalH1Sigma_weakGradient (b - restartWindowState v s)
+  have hZ : IntervalIntegrable (fun s => gradientEnergy (W s)) volume 0 T := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le]
+    have hcomp (j : Fin 3) : IntegrableOn (fun s => ‖W s j‖^2) (Set.Ioc 0 T) volume := by
+      have h₁ := hu.gradient_memLp T hT j
+      rw [hr] at h₁
+      have h₂ : MemLp (fun s => (restartWindowState v s).val j.succ) 2 (volume.restrict (Set.Ioc 0 T)) := by
+        apply MemLp.of_bound ((hc j.succ).aestronglyMeasurable_of_isSeparable measurableSet_Ioc
+          (.of_separableSpace _)) ‖v‖
+        filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
+        exact restartWindow_coord_norm v j.succ ⟨hs.1.le, hs.2⟩
+      have hd := h₁.sub h₂
+      exact (memLp_two_iff_integrable_sq_norm hd.aestronglyMeasurable).mp hd
+    simp only [gradientEnergy, Fin.sum_univ_three]
+    exact ((hcomp 0).add (hcomp 1)).add (hcomp 2)
+  have hbound (s : ℝ) (hs : s ∈ Set.Ioc 0 T) : velocityEnergy (w s) ≤ (‖a‖+‖v‖)^2 := by
+    have hu' := (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (hu.velocity_energy_le_initial hν.le hs.1.le)
+    exact pow_le_pow_left₀ (norm_nonneg _) ((norm_sub_le _ _).trans
+      (add_le_add hu' (restartWindow_coord_norm v 0 ⟨hs.1.le, hs.2⟩))) 2
+  have hz := eq_zero_of_restart_relative_balance hν hT v w W hweak hm hbound hZ (hu.restartPairing_aestronglyMeasurable hT v) hbal
+  intro t
+  rcases t with ⟨s, hs⟩
+  rcases eq_or_lt_of_le hs.1 with h | hp
+  · subst s
+    exact hu.initial.trans htrace.symm
+  · have h := sub_eq_zero.mp (hz s ⟨hp, hs.2⟩)
+    simpa only [restartWindowState, dif_pos hs] using h
 
 end MethbokeAddon.QuasiFeffermanA

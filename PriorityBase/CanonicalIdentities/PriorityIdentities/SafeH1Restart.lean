@@ -29,3 +29,4 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.restartComparisonCoefficient_integral
 #print axioms MethbokeAddon.QuasiFeffermanA.eq_zero_of_restart_relative_energy
 #print axioms MethbokeAddon.QuasiFeffermanA.eq_zero_of_restart_relative_balance
+#print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.eq_restart_on_Icc_of_relative_balance
