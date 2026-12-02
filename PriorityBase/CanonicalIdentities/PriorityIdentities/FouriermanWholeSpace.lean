@@ -521,6 +521,22 @@ theorem wholeSpaceThree_no_finite_serrin_of_restart_bound
   rw [hinf]
   exact lt_irrefl _
 
+/-- A quantitative H¹ restart bound forces divergence of the native
+whole-space Fourier budget at a finite endpoint. -/
+theorem wholeSpaceThree_no_finite_fourier_of_enstrophy_restart
+    (u : ℝ → PhysicalH1) (T c : ℝ) (hT : 0 < T) (hc : 0 < c)
+    (hrestart : ∀ᵐ t ∂((volume : Measure ℝ).restrict (Set.Ioo 0 T)),
+      c ≤ physicalH1Enstrophy (u t) ^ 2 * (T - t)) :
+    ¬ ((∫⁻ t in Set.Ioo 0 T,
+      (∫⁻ ξ : Space, ENNReal.ofReal (‖ξ‖ ^ 2) *
+        ENNReal.ofReal (‖(𝓕 (complexifyL2 (physicalH1Velocity (u t))) : ComplexL2) ξ‖ ^ 2)) ^ 2) < ∞) := by
+  intro hbudget
+  apply wholeSpaceThree_no_finite_serrin_of_restart_bound
+    T c hT hc (fun t => physicalH1Enstrophy (u t) ^ 2) hrestart
+  simp_rw [ENNReal.ofReal_pow (physicalH1Enstrophy_nonneg _)]
+  rw [wholeSpaceThree_enstrophy_time_budget]
+  exact ENNReal.mul_lt_top (ENNReal.pow_lt_top ENNReal.ofReal_lt_top) hbudget
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -542,3 +558,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_classical_native_budget
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_diverges_of_reciprocal
 #print axioms Mejor.Fourierman.wholeSpaceThree_no_finite_serrin_of_restart_bound
+#print axioms Mejor.Fourierman.wholeSpaceThree_no_finite_fourier_of_enstrophy_restart
