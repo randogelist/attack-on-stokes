@@ -1690,5 +1690,6 @@
       }
     },
     "cutout_signal_policy": "!=! indicates extracted source, exact text readback and native active reference only. Import closure and Lean verification are separate."
-  }
+  },
+  "import_based_b_tier_derivations": {"record": "endpoints/BRIDGE_IMPORT_DERIVATIONS.json", "chapter": "endpoints/BRIDGE_IMPORT_DERIVATIONS.md", "input_snapshot": "9b6ec709e19b2aa56b9166269a58d09647e65f1d", "required": 45, "optional": 3, "new_lean_verified": 0}
 }

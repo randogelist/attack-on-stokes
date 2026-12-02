@@ -2,6 +2,8 @@
 
 Nine indexing rounds. The 47 public subbridges remain exactly the entries of [MAIN_FRONTIER.json](MAIN_FRONTIER.json). This document is a proposed work order, not a new theorem or evidence promotion.
 
+[B-Tier derivations from pinned imports](BRIDGE_IMPORT_DERIVATIONS.md) cover all 47 bridge rows and CH01, with hypotheses, declaration links and remaining native obligations.
+
 ## Indexing rounds
 
 | Round | Result |
