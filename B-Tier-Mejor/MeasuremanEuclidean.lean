@@ -2722,6 +2722,80 @@ theorem exists_simpleFunc_dist_lt_of_isCompact {X E : Type*}
     exact edist_lt_ofReal.mpr (Metric.mem_ball.mp hxy)
   exact edist_lt_ofReal.mp hdist
 
+/-- Continuous paths on a compact parameter space have a jointly measurable
+L² representative that agrees with the path in every individual slice. -/
+theorem exists_measurable_L2_path_rep {X Y E : Type*}
+    [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [MeasurableSpace Y]
+    [NormedAddCommGroup E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
+    [SecondCountableTopology E] {ν : Measure Y}
+    {U : X → Lp E 2 ν} (hU : Continuous U) :
+    ∃ G : X × Y → E, Measurable G ∧ ∀ t : X, (U t : Y → E) =ᵐ[ν] fun y => G (t, y) := by
+  letI : MeasurableSpace (Lp E 2 ν) := borel (Lp E 2 ν)
+  letI : BorelSpace (Lp E 2 ν) := ⟨rfl⟩
+  let ε (n : ℕ) : ℝ := (1 / 2) ^ n
+  have hε (n : ℕ) : 0 < ε n := by dsimp [ε]; positivity
+  have hmono {N n : ℕ} (hN : N ≤ n) : ε n ≤ ε N := by
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hN
+    dsimp [ε]
+    rw [pow_add]
+    exact mul_le_of_le_one_right (by positivity) (pow_le_one₀ (by norm_num) (by norm_num))
+  choose F hF using fun n => exists_simpleFunc_dist_lt_of_isCompact hU.measurable
+    (isCompact_range hU) (fun t => Set.mem_range_self t) (hε n)
+  obtain ⟨G, hG, hlim⟩ := exists_measurable_limit_selector
+    (fun n => measurable_uncurry_simple_L2 (F n))
+  refine ⟨G, hG, ?_⟩
+  intro t
+  let f (n : ℕ) : Y → E := F n t
+  let g (y : Y) := G (t, y)
+  let B (n : ℕ) : ℝ≥0∞ := 2 * (1 / 2) ^ n
+  have hB : ∑' n, B n ≠ ⊤ := by
+    dsimp only [B]
+    rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
+    norm_num
+  have hmeas (n : ℕ) : AEStronglyMeasurable (f n) ν := (Lp.memLp (F n t)).1
+  have hd (P Q : Lp E 2 ν) : eLpNorm ((P : Y → E) - (Q : Y → E)) 2 ν =
+      ENNReal.ofReal (dist P Q) := by
+    rw [← edist_dist, Lp.edist_def]
+  have hc (N n m : ℕ) (hn : N ≤ n) (hm : N ≤ m) : eLpNorm (f n - f m) 2 ν < B N := by
+    change eLpNorm ((F n t : Y → E) - (F m t : Y → E)) 2 ν < B N
+    rw [hd]
+    have hlt : dist (F n t) (F m t) < 2 * ε N := by
+      have htri := dist_triangle (F n t) (U t) (F m t)
+      rw [dist_comm (U t) (F m t)] at htri
+      linarith [hF n t, hF m t, hmono hn, hmono hm]
+    have hb : B N = ENNReal.ofReal (2 * ε N) := by
+      dsimp [B, ε]
+      rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_pow (by norm_num)]
+      norm_num [ENNReal.ofReal_div_of_pos]
+    rw [hb]
+    exact (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 hlt
+  have hpoint : ∀ᵐ y ∂ν, Tendsto (fun n => f n y) atTop (𝓝 (g y)) := by
+    filter_upwards [Lp.ae_tendsto_of_cauchy_eLpNorm hmeas (by norm_num) hB hc] with y hy
+    obtain ⟨l, hl⟩ := hy
+    have he : G (t, y) = l := hlim (t, y) l hl
+    simpa only [g, he] using hl
+  have hNg := Lp.cauchy_tendsto_of_tendsto hmeas g hB hc hpoint
+  have hNu : Tendsto (fun n => eLpNorm (f n - (U t : Y → E)) 2 ν) atTop (𝓝 0) := by
+    have hεt : Tendsto ε atTop (𝓝 0) := tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+    have hdist : Tendsto (fun n => dist (F n t) (U t)) atTop (𝓝 0) :=
+      squeeze_zero (fun _ => dist_nonneg) (fun n => (hF n t).le) hεt
+    have h := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hdist
+    simpa only [f, hd, Function.comp_def, ENNReal.ofReal_zero] using h
+  have hgm : AEStronglyMeasurable g ν :=
+    (hG.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
+  have hzero : eLpNorm ((U t : Y → E) - g) 2 ν ≤ 0 := by
+    have hi (n : ℕ) : eLpNorm ((U t : Y → E) - g) 2 ν ≤
+        eLpNorm (f n - (U t : Y → E)) 2 ν + eLpNorm (f n - g) 2 ν := by
+      have he : (U t : Y → E) - g = (f n - g) - (f n - (U t : Y → E)) := by abel
+      rw [he, add_comm]
+      exact eLpNorm_sub_le ((hmeas n).sub hgm) ((hmeas n).sub (Lp.memLp (U t)).1) (by norm_num)
+    have h := hNu.add hNg
+    rw [zero_add] at h
+    exact le_of_tendsto_of_tendsto tendsto_const_nhds h (Eventually.of_forall hi)
+  exact (sub_ae_eq_zero _ _).mp ((eLpNorm_eq_zero_iff ((Lp.memLp (U t)).1.sub hgm)
+    (by norm_num)).mp (le_antisymm hzero bot_le))
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2797,3 +2871,4 @@ end Measureman
 #print axioms Measureman.lintegral_uncurry_simple_L2_sq
 #print axioms Measureman.exists_measurable_limit_selector
 #print axioms Measureman.exists_simpleFunc_dist_lt_of_isCompact
+#print axioms Measureman.exists_measurable_L2_path_rep
