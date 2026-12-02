@@ -2240,3 +2240,42 @@ theorem wholeSpaceThree_convection_memLp
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_convection_memLp
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- The classical spatial momentum equation gives the cubic enstrophy
+bound on the same differentiable native H¹ trajectory. -/
+theorem wholeSpaceThree_cubic_of_classical_momentum (ν : ℝ) (hν : 0 < ν) :
+    ∃ k : ℝ, 0 ≤ k ∧
+      ∀ (u : ℝ → PhysicalH1) (uₜ : PhysicalH1) (t : ℝ)
+        (_ : HasDerivAt u uₜ t) (_ : Solenoidal (physicalH1Velocity (u t)))
+        (v : Space → Space) (_ : ContDiff ℝ 1 v) (_ : ContDiff ℝ 1 (fderiv ℝ v))
+        (_ : v =ᵐ[volume] (physicalH1Velocity (u t) : Space → Space))
+        (_ : ∀ i : Fin 3, MemLp (fun x => fderiv ℝ v x (coordinateVector i)) 2 volume)
+        (_ : ∀ i j : Fin 3, MemLp (fun x =>
+          fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector j)) 2 volume)
+        (ψ : Space → ℝ) (_ : ContDiff ℝ 2 ψ),
+        (∀ᵐ x ∂volume, physicalH1Velocity uₜ x + fderiv ℝ v x (v x) + scalarGradient ψ x =
+          ν • ∑ i : Fin 3, fderiv ℝ (fderiv ℝ v) x (coordinateVector i) (coordinateVector i)) →
+        ∃ d : ℝ, HasDerivAt (fun s => physicalH1Enstrophy (u s)) d t ∧
+          d ≤ k * physicalH1Enstrophy (u t) ^ 3 := by
+  obtain ⟨k, hk, hcubic⟩ := wholeSpaceThree_cubic_of_ae_momentum ν hν
+  refine ⟨k, hk, ?_⟩
+  intro u uₜ t hu hsol v hv hD hvu h₁ h₂ ψ hψ hm
+  obtain ⟨H, hH, _, hlap⟩ := wholeSpaceThree_native_hessian_of_classical_velocity
+    v (u t) hv hD hvu h₁ h₂
+  let L : SpatialL2 := ∑ i : Fin 3, H i i
+  have hc := wholeSpaceThree_convection_memLp v (u t) hv hD hvu h₁ h₂
+  let conv := hc.toLp (fun x => fderiv ℝ v x (v x))
+  refine hcubic u uₜ t hu hsol v hv hD hvu h₁ h₂ H hH conv hc.coeFn_toLp hlap ψ hψ ?_
+  filter_upwards [hc.coeFn_toLp, hlap, Lp.coeFn_smul ν L, hm] with x hconv hL hνL hx
+  change physicalH1Velocity uₜ x + conv x + scalarGradient ψ x = (ν • L) x
+  rw [show (ν • L) x = ν • L x from hνL, show L x = _ from hL,
+    show conv x = _ from hconv]
+  exact hx
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_cubic_of_classical_momentum
