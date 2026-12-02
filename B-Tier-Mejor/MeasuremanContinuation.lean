@@ -132,10 +132,49 @@ theorem inverseNorm_squaredMass_budget {A B D : ℝ → ℝ} {T viscosity C : �
     _ ≤ A 0 * (A 0 / (viscosity - C * A 0)) := mul_le_mul_of_nonneg_left hD_le (hnonneg 0 ⟨le_rfl, ht.1.trans ht.2⟩).1
     _ = _ := by rw [← mul_div_assoc, pow_two]
 
+/-- The integrated energy balance majorizes the inverse norm by a continuous
+function. This gives the small-data bounds even for representatives whose
+reciprocal-frequency mass has only been shown finite at each time. -/
+theorem inverseNorm_budget_of_integrated_energy {A B D : ℝ → ℝ} {T viscosity C : ℝ}
+    (hT : 0 ≤ T) (hC : 0 ≤ C) (hsmall : C * A 0 < viscosity)
+    (hnonneg : ∀ s ∈ Icc 0 T, 0 ≤ A s ∧ 0 ≤ D s)
+    (hinterp : ∀ s ∈ Icc 0 T, B s ^ 2 ≤ A s * D s)
+    (hDint : ∀ t ∈ Icc 0 T, IntervalIntegrable D volume 0 t)
+    (hBint : ∀ t ∈ Icc 0 T, IntervalIntegrable (fun s => B s ^ 2) volume 0 t)
+    (henergy : ∀ t ∈ Icc 0 T,
+      A t + viscosity * (∫ s in 0..t, D s) ≤ A 0 + C * (∫ s in 0..t, B s ^ 2)) :
+    ∀ t ∈ Icc 0 T,
+      A t + (viscosity - C * A 0) * (∫ s in 0..t, D s) ≤ A 0 ∧
+      (∫ s in 0..t, B s ^ 2) ≤ A 0 ^ 2 / (viscosity - C * A 0) := by
+  let M (t : ℝ) := A 0 + C * (∫ s in 0..t, B s ^ 2) - viscosity * ∫ s in 0..t, D s
+  have hM0 : M 0 = A 0 := by simp [M]
+  have hM (t : ℝ) (ht : t ∈ Icc 0 T) : A t ≤ M t := by
+    exact le_sub_iff_add_le.mpr (henergy t ht)
+  have hc {g : ℝ → ℝ} (hg : IntervalIntegrable g volume 0 T) :
+      ContinuousOn (fun t => ∫ s in 0..t, g s) (Icc 0 T) := by
+    simpa only [uIcc_of_le hT] using
+      (intervalIntegral.continuousOn_primitive_interval' hg left_mem_uIcc)
+  have hcont : ContinuousOn M (Icc 0 T) :=
+    (continuousOn_const.add (continuousOn_const.mul (hc (hBint T ⟨hT, le_rfl⟩)))).sub
+      (continuousOn_const.mul (hc (hDint T ⟨hT, le_rfl⟩)))
+  have he (t : ℝ) (_ : t ∈ Icc 0 T) :
+      M t + viscosity * (∫ s in 0..t, D s) ≤ M 0 + C * (∫ s in 0..t, B s ^ 2) := by
+    rw [hM0]; simp [M]
+  have hi (s : ℝ) (hs : s ∈ Icc 0 T) : B s ^ 2 ≤ M s * D s :=
+    (hinterp s hs).trans (mul_le_mul_of_nonneg_right (hM s hs) (hnonneg s hs).2)
+  have hsm : C * M 0 < viscosity := hM0 ▸ hsmall
+  have hd := inverseNorm_dissipation hcont hC hsm (fun s hs => (hnonneg s hs).2)
+    hi hDint hBint he
+  have hb := inverseNorm_squaredMass_budget hcont hC hsm
+    (fun s hs => ⟨(hnonneg s hs).1.trans (hM s hs), (hnonneg s hs).2⟩) hi hDint hBint he
+  rw [hM0] at hd hb
+  intro t ht
+  exact ⟨(add_le_add_left (hM t ht) _).trans (hd t ht), hb t ht⟩
+
 /-- Cauchy–Schwarz with reciprocal frequency weights. Counting measure
 gives the lattice estimate and Lebesgue measure the Euclidean estimate. -/
-theorem inverseNorm_interpolation {F : Type*} [MeasurableSpace F] (μ : Measure F)
-    {amplitude radius : F → ℝ} (ha : ∀ x, 0 ≤ amplitude x) (hr : ∀ x, 0 < radius x)
+theorem inverseNorm_interpolation_ae {F : Type*} [MeasurableSpace F] (μ : Measure F)
+    {amplitude radius : F → ℝ} (ha : ∀ x, 0 ≤ amplitude x) (hr₀ : ∀ x, 0 ≤ radius x) (hr : ∀ᵐ x ∂μ, 0 < radius x)
     (hlow : AEStronglyMeasurable (fun x => Real.sqrt (amplitude x / radius x)) μ)
     (hhigh : AEStronglyMeasurable (fun x => Real.sqrt (amplitude x * radius x)) μ)
     (hlowInt : Integrable (fun x => amplitude x / radius x) μ)
@@ -145,14 +184,15 @@ theorem inverseNorm_interpolation {F : Type*} [MeasurableSpace F] (μ : Measure 
   let f := fun x => Real.sqrt (amplitude x / radius x)
   let g := fun x => Real.sqrt (amplitude x * radius x)
   have hf (x : F) : f x ^ 2 = amplitude x / radius x :=
-    Real.sq_sqrt (div_nonneg (ha x) (hr x).le)
+    Real.sq_sqrt (div_nonneg (ha x) (hr₀ x))
   have hg (x : F) : g x ^ 2 = amplitude x * radius x :=
-    Real.sq_sqrt (mul_nonneg (ha x) (hr x).le)
-  have hfg (x : F) : f x * g x = amplitude x := by
+    Real.sq_sqrt (mul_nonneg (ha x) (hr₀ x))
+  have hfg : (fun x => f x * g x) =ᵐ[μ] amplitude := by
+    filter_upwards [hr] with x hx
     dsimp [f, g]
-    rw [← Real.sqrt_mul (div_nonneg (ha x) (hr x).le)]
+    rw [← Real.sqrt_mul (div_nonneg (ha x) (hr₀ x))]
     rw [show amplitude x / radius x * (amplitude x * radius x) = amplitude x ^ 2 by
-      field_simp [ne_of_gt (hr x)]]
+      field_simp [ne_of_gt hx]]
     exact (Real.sqrt_sq (ha x))
   have hfLp : MemLp f 2 μ := (memLp_two_iff_integrable_sq (f := f) hlow).mpr (by simpa only [hf] using hlowInt)
   have hgLp : MemLp g 2 μ := (memLp_two_iff_integrable_sq (f := g) hhigh).mpr (by simpa only [hg] using hhighInt)
@@ -164,12 +204,25 @@ theorem inverseNorm_interpolation {F : Type*} [MeasurableSpace F] (μ : Measure 
   have hsqrt : (∫ x, amplitude x ∂μ) ≤
       Real.sqrt (∫ x, amplitude x / radius x ∂μ) *
         Real.sqrt (∫ x, amplitude x * radius x ∂μ) := by
-    simp only [hfg, Real.rpow_two] at hle
+    rw [integral_congr_ae hfg] at hle
+    simp only [Real.rpow_two] at hle
     simpa only [hf, hg, Real.sqrt_eq_rpow] using hle
   have hsq := pow_le_pow_left₀ (integral_nonneg ha) hsqrt 2
-  rw [mul_pow, Real.sq_sqrt (integral_nonneg fun x => div_nonneg (ha x) (hr x).le),
-    Real.sq_sqrt (integral_nonneg fun x => mul_nonneg (ha x) (hr x).le)] at hsq
+  rw [mul_pow, Real.sq_sqrt (integral_nonneg fun x => div_nonneg (ha x) (hr₀ x)),
+    Real.sq_sqrt (integral_nonneg fun x => mul_nonneg (ha x) (hr₀ x))] at hsq
   exact hsq
+
+/-- Pointwise positive radii satisfy the same interpolation bound. -/
+theorem inverseNorm_interpolation {F : Type*} [MeasurableSpace F] (μ : Measure F)
+    {amplitude radius : F → ℝ} (ha : ∀ x, 0 ≤ amplitude x) (hr : ∀ x, 0 < radius x)
+    (hlow : AEStronglyMeasurable (fun x => Real.sqrt (amplitude x / radius x)) μ)
+    (hhigh : AEStronglyMeasurable (fun x => Real.sqrt (amplitude x * radius x)) μ)
+    (hlowInt : Integrable (fun x => amplitude x / radius x) μ)
+    (hhighInt : Integrable (fun x => amplitude x * radius x) μ) :
+    (∫ x, amplitude x ∂μ) ^ 2 ≤
+      (∫ x, amplitude x / radius x ∂μ) * (∫ x, amplitude x * radius x ∂μ) :=
+  inverseNorm_interpolation_ae μ ha (fun x => (hr x).le) (Filter.Eventually.of_forall hr)
+    hlow hhigh hlowInt hhighInt
 
 /-- A coefficient trajectory satisfying the forced heat ODE on the
 interior obeys Duhamel's formula, with continuous endpoint traces. -/
@@ -1242,3 +1295,5 @@ end Measureman
 #print axioms Measureman.inverseNorm_integrated_dissipation_ae
 #print axioms Measureman.inverseNorm_energy_of_ae_duhamel
 #print axioms Measureman.inverseNorm_energy_of_ae_duhamel_convolution
+#print axioms Measureman.inverseNorm_budget_of_integrated_energy
+#print axioms Measureman.inverseNorm_interpolation_ae
