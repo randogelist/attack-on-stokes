@@ -200,3 +200,10 @@ forced FDSN (M9), unforced GGH (M1--M6), unforced Ehrenfest obstruction
 (EH/M8), and the unforced constructive conjecture (M7).
 Scope and quantifiers: README.md#checkpoint_major and the Checkpoint_Major
 entry in endpoints/MAIN_FRONTIER.json.
+
+NAMED CHECKPOINT | Checkpoint_Mejor
+All four goals are unforced, on T^d and R^d in every finite d >= 2:
+QFB, whole-space/periodic domain equivalence, the same-trajectory finite
+budget theorem Weak_Fourierman_B, and the Measureman Gaussian regularity
+and large-data probability limit. The combined checkoff table is in
+README.md#checkpoint_mejor. Its bridge roots are in endpoints/MAIN_FRONTIER.json.

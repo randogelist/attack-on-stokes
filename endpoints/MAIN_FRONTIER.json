@@ -23,7 +23,20 @@
             "M9"
           ],
           "target": "Realize the forced graph and its additive action on both domains, with smooth regular witnesses in every dimension. Extend singular seed-to-family results to the stated higher-dimensional domains with the required data, transfer and uniqueness hypotheses.",
-          "open_scope": "M9.6 requires full-class comparison on the cylinder. M9.8 requires a finite-energy singular lift on pure R^d for d > 3."
+          "open_scope": "M9.6 requires full-class comparison on the cylinder. M9.8 requires a finite-energy singular lift on pure R^d for d > 3.",
+          "tracker_label": "Forced FDSN",
+          "tracker_target": "M9",
+          "bridge_roots": [
+            "M9.1",
+            "M9.2",
+            "M9.3",
+            "M9.4",
+            "M9.5",
+            "M9.6",
+            "M9.7",
+            "M9.8"
+          ],
+          "accepted_goal_evidence": null
         },
         {
           "name": "Unforced GGH",
@@ -37,7 +50,34 @@
             "M5",
             "M6"
           ],
-          "target": "At each fixed context, construct the complete ambient Stokes Hilbert space and represent the admitted smooth regular domain D_T by the smooth-readout quotient, with exact ordinary NSE readout. Use compatible horizons for a global-in-time conclusion."
+          "target": "At each fixed context, construct the complete ambient Stokes Hilbert space and represent the admitted smooth regular domain D_T by the smooth-readout quotient, with exact ordinary NSE readout. Use compatible horizons for a global-in-time conclusion.",
+          "tracker_label": "Unforced GGH",
+          "tracker_target": "M1–M6",
+          "bridge_roots": [
+            "M1.1",
+            "M1.2",
+            "M2.1",
+            "M2.2",
+            "M2.3",
+            "M3.1",
+            "M3.2",
+            "M4.1",
+            "M4.2",
+            "M4.3",
+            "M4.4",
+            "M4.5",
+            "M5.1",
+            "M5.2",
+            "M5.3",
+            "M6.1",
+            "M6.2",
+            "M6.3",
+            "M6.4",
+            "M6.5",
+            "M6.6",
+            "M6.7"
+          ],
+          "accepted_goal_evidence": null
         },
         {
           "name": "Unforced Ehrenfest obstruction",
@@ -51,7 +91,43 @@
             "EH"
           ],
           "obstruction_law": "GGH_EHRENFEST_OBSTRUCTION",
-          "target": "In every required context, an accessible finite radial endpoint implies graph-norm escape and divergent oriented Ehrenfest flux. The M8 witness goal is existence of such an endpoint in at least one required context."
+          "target": "In every required context, an accessible finite radial endpoint implies graph-norm escape and divergent oriented Ehrenfest flux. The M8 witness goal is existence of such an endpoint in at least one required context.",
+          "tracker_label": "Unforced Ehrenfest obstruction",
+          "tracker_target": "EH / M8",
+          "bridge_roots": [
+            "M1.1",
+            "M1.2",
+            "M2.1",
+            "M2.2",
+            "M2.3",
+            "M3.1",
+            "M3.2",
+            "M4.1",
+            "M4.2",
+            "M4.3",
+            "M4.4",
+            "M4.5",
+            "M5.1",
+            "M5.2",
+            "M5.3",
+            "M6.1",
+            "M6.2",
+            "M6.3",
+            "M6.4",
+            "M6.5",
+            "M6.6",
+            "M6.7",
+            "DU01",
+            "DU02",
+            "DU03",
+            "EH01",
+            "EH02",
+            "EH03",
+            "EH04",
+            "EH05"
+          ],
+          "accepted_goal_evidence": null,
+          "terminal_obligation": "Supply one accessible obstruction witness in a required native context."
         },
         {
           "name": "Unforced constructive conjecture",
@@ -64,10 +140,151 @@
             "DU",
             "EH"
           ],
-          "target": "For every required context and every admissible smooth datum, construct an exact ordinary NSE GGH witness through T with that same readout. Equivalently, D_T is the entire smooth data space in every required context."
+          "target": "For every required context and every admissible smooth datum, construct an exact ordinary NSE GGH witness through T with that same readout. Equivalently, D_T is the entire smooth data space in every required context.",
+          "tracker_label": "Unforced constructive conjecture",
+          "tracker_target": "M7",
+          "bridge_roots": [
+            "M1.1",
+            "M1.2",
+            "M2.1",
+            "M2.2",
+            "M2.3",
+            "M3.1",
+            "M3.2",
+            "M4.1",
+            "M4.2",
+            "M4.3",
+            "M4.4",
+            "M4.5",
+            "M5.1",
+            "M5.2",
+            "M5.3",
+            "M6.1",
+            "M6.2",
+            "M6.3",
+            "M6.4",
+            "M6.5",
+            "M6.6",
+            "M6.7",
+            "DU01",
+            "DU02",
+            "DU03",
+            "EH01",
+            "EH02",
+            "EH03",
+            "EH04",
+            "EH05"
+          ],
+          "accepted_goal_evidence": null,
+          "terminal_obligation": "Prove an exact-coverage provider for every required native context and every admissible smooth datum."
         }
       ],
       "terminal_relation": "Under native calibration and the registered duality, GGH_O is equivalent to the negation of GGH_C. These are alternative outcomes of one coverage question."
+    },
+    "Checkpoint_Mejor": {
+      "kind": "named_research_goals",
+      "scope": {
+        "dimension": "every finite integer d >= 2",
+        "domains": [
+          "T^d",
+          "R^d"
+        ],
+        "viscosity": "nu > 0"
+      },
+      "goals": [
+        {
+          "name": "Unforced QFB",
+          "equation": "unforced",
+          "tracker_label": "QFB",
+          "tracker_target": "[D3-QFB](endpoints/subspines/D3-QFB.md)",
+          "bridge_roots": [
+            "D3-QFB"
+          ],
+          "accepted_goal_evidence": null,
+          "endpoint": "QFB_DIMENSIONAL_EXTENSION",
+          "statement": "In each domain and dimension establish Leray–Hopf existence for the stated energy data and an explicit finite cutoff giving every such trajectory a smooth tail, a compatible restart trace, energy equality and future uniqueness. The unit three-torus supplies the baseline cutoff. A global solution from time zero also requires a matching regular prefix."
+        },
+        {
+          "name": "Unforced domain equivalence",
+          "equation": "unforced",
+          "tracker_label": "Domain equivalence",
+          "tracker_target": "[D1-TRANSFER](endpoints/subspines/D1-TRANSFER.md)",
+          "bridge_roots": [
+            "D1-TRANSFER"
+          ],
+          "accepted_goal_evidence": null,
+          "endpoint": "NSE_AB_DIMENSIONAL_EXTENSION",
+          "statement": "At the same dimension and viscosity prove the equivalence of the universal whole-space and periodic regularity assertions on their registered native classes, by establishing both physical obstruction transfers. The native whole-space Fourier criterion uses solenoidal Schwartz data; extending that data class requires a separate argument."
+        },
+        {
+          "name": "Unforced Fourierman",
+          "equation": "unforced",
+          "tracker_label": "Fourierman",
+          "tracker_target": "`Weak_Fourierman_B` extension",
+          "bridge_roots": [
+            "WEAK-FOURIERMAN-TORUS",
+            "WEAK-FOURIERMAN-EUCLID"
+          ],
+          "accepted_goal_evidence": null,
+          "source_theorem": "Weak_Fourierman_B",
+          "source_paths": [
+            {
+              "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/WeakFouriermanB.lean",
+              "line": 53
+            },
+            {
+              "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/FourierBudget.lean",
+              "line": 26
+            }
+          ],
+          "statement": "Extend the conditional same-trajectory Fourier-square budget theorem to each domain in every dimension. Specify the dimensional Fourier functional and calibrated QFB cutoff, derive continuation from finiteness of the budget on the initial window, and obtain a global ordinary smooth solution agreeing with the maximal physical solution and its pressure in the chosen gauge. The three-dimensional torus specialization must recover the historical budget."
+        },
+        {
+          "name": "Unforced Measureman",
+          "equation": "unforced",
+          "tracker_label": "Measureman",
+          "tracker_target": "`measureman_B` extension",
+          "bridge_roots": [
+            "MEASUREMAN-TORUS",
+            "MEASUREMAN-EUCLID"
+          ],
+          "accepted_goal_evidence": null,
+          "historical_periodic_target": "measureman_B / NSE_B_ASYMPTOTIC_ALMOST_EVERYWHERE",
+          "statement": "For each viscosity, seek a family of centered nondegenerate full-support Gaussian probabilities, equivalent to the chosen reference Gaussian on the native smooth solenoidal data space. As R tends to infinity, the probability of simultaneous global unforced regularity and both large-data conditions tends to one. The periodic three-dimensional baseline requires squared L2 norm > R and homogeneous H^(1/2) norm > R, with finitely many positive variance changes. Fix the data topology, the reference measure and the dimension-dependent size conditions for each target domain."
+        }
+      ]
+    }
+  },
+  "checkpoint_bridge_tracking": {
+    "scheduled_plan": "parallel-bridge-workflow/plan.json",
+    "counting_rule": "Count distinct native bridge contracts reachable from the goal roots, including the roots themselves, that have no accepted bridge evidence in this tracker. Shared bridges count once per row. Planned checkpoint contracts are included alongside the scheduled contracts. Parent obligations inside a contract and final theorem assembly are not extra bridges.",
+    "checkoff_rule": "Record evidence for each exact bridge and the exact theorem at the required dimensions, domains and hypotheses. Accept a terminal goal only with its own coverage proof or obstruction witness. Counts from different goals overlap.",
+    "accepted_bridge_evidence": {},
+    "planned_bridges": {
+      "WEAK-FOURIERMAN-TORUS": {
+        "domain": "T^d",
+        "requires": [
+          "D3-QFB"
+        ],
+        "contract": "Calibrate the lattice Fourier-square budget in each dimension and prove physical continuation from its finiteness through the domain-specific cutoff. Identify the solution on a common trace with the periodic QFB tail, recovering Weak_Fourierman_B on T^3."
+      },
+      "WEAK-FOURIERMAN-EUCLID": {
+        "domain": "R^d",
+        "requires": [
+          "D3-QFB"
+        ],
+        "contract": "Define the continuous-frequency Fourier-square budget on finite-energy smooth solenoidal data. Prove the physical continuation estimate, pressure-gauge compatibility, and same-trajectory overlap with the whole-space QFB tail in each dimension."
+      },
+      "MEASUREMAN-TORUS": {
+        "domain": "T^d",
+        "requires": [],
+        "contract": "Construct the varying Gaussian family on the smooth mean-zero solenoidal torus data space, establish equivalence and full support, and prove that the joint measurable event of global regularity and both large-data bounds has probability tending to one. Recover the T^3 baseline."
+      },
+      "MEASUREMAN-EUCLID": {
+        "domain": "R^d",
+        "requires": [],
+        "contract": "Fix the native smooth finite-energy solenoidal data topology and Gaussian reference on R^d. Construct an equivalent full-support Gaussian family there and prove the same joint regularity and large-data probability limit with a justified continuous-frequency size condition."
+      }
     }
   },
   "supporting_root": "GGH",

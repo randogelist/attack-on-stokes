@@ -17,18 +17,31 @@ The objective is to represent ordinary NSE regularity through a geometric Hilber
 
 [Project goal](PROJECT_GOAL.txt) · [Unforced statements](docs/UNFORCED.md) · [Forced statements](docs/FORCED.md) · [CI on WSL-Leaner](ci/README.md) · [Formalization and evidence](docs/FORMALIZATION.md) · [Bridge source index](endpoints/BRIDGE_SOURCE_INDEX.md) · [Detailed bridge dossiers](endpoints/BRIDGE_DETAIL_INDEX.md) · [Local Lean endpoints by bridge step](endpoints/SUBSPINE_CUTOUT_ENDPOINTS.md) · [Native source refinements](endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md) · [Bridge interface and acceptance index](endpoints/BRIDGE_INTERFACE_INDEX.md) · [GGH characterisation](docs/CHARACTERISATION.md)
 
-## Checkpoint_Major
+<a id="checkpoint_major"></a>
+<a id="checkpoint_mejor"></a>
 
-The four goals range over every finite dimension $d\ge 2$ on both the periodic torus $\mathbb T^d$ and the whole space $\mathbb R^d$, at positive viscosity. For the unforced goals, fix a finite horizon $T>0$ and let $D_T$ denote the smooth data admitting an exact ordinary NSE readout through $T$.
+## Checkpoint_Major and Checkpoint_Mejor
 
-| Goal | Registered endpoint | Target |
-| --- | --- | --- |
-| 1. Forced FDSN | M9 · `FDSN_ALL_DIMENSIONAL_EXTENSION` | Realize the forced graph action and smooth regular witnesses on both domains. Extend singular seed-to-family results within their stated uniqueness classes. A finite-energy lift on pure $\mathbb R^d$ for $d>3$ is an open target. |
-| 2. Unforced GGH | M1–M6 · `GGH_MAIN` | Construct the complete ambient Stokes Hilbert space and identify the smooth-readout quotient with $D_T$. Global-in-time readout uses compatible finite horizons. |
-| 3. Unforced Ehrenfest obstruction | EH · `GGH_EHRENFEST_OBSTRUCTION` and M8 · `GGH_O` | In each context, derive graph-norm escape and divergent oriented flux at any accessible radial endpoint. M8 asks for one actual endpoint in at least one context. |
-| 4. Unforced constructive conjecture | M7 · `GGH_C` | In every context, every smooth admissible datum has a GGH witness through $T$ whose readout is that same datum. |
+All eight goals cover every finite $d\ge 2$ on the periodic torus $\mathbb T^d$ and the whole space $\mathbb R^d$, at positive viscosity. Only FDSN uses forcing.
 
-Under the registered duality, a witness for M8 disproves M7, and universal exact coverage rules out M8. Both conjectures are open. [Master goal register](endpoints/MAIN_FRONTIER.json) · [Forced frontier](endpoints/FORCED_FRONTIER.txt) · [Terminal conjecture junction](endpoints/CONJECTURAL_CLOSURE_JUNCTION.md)
+<!-- checkpoint-table:start -->
+| Done | Checkpoint | Goal | Registered target | Bridges to close |
+| --- | --- | --- | --- | ---: |
+| ☐ | Major | Forced FDSN | M9 | 11 |
+| ☐ | Major | Unforced GGH | M1–M6 | 32 |
+| ☐ | Major | Unforced Ehrenfest obstruction | EH / M8 | 40 |
+| ☐ | Major | Unforced constructive conjecture | M7 | 40 |
+| ☐ | Mejor | QFB | [D3-QFB](endpoints/subspines/D3-QFB.md) | 1 |
+| ☐ | Mejor | Domain equivalence | [D1-TRANSFER](endpoints/subspines/D1-TRANSFER.md) | 1 |
+| ☐ | Mejor | Fourierman | `Weak_Fourierman_B` extension | 3 |
+| ☐ | Mejor | Measureman | `measureman_B` extension | 2 |
+<!-- checkpoint-table:end -->
+
+**Bridges to close** counts distinct bridge targets on that row’s route that still lack an accepted native proof in the tracker. A checked goal (☑) also has evidence for the assembled theorem at its stated scope. The two terminal rows share all 40 bridges. M8 also needs one actual obstruction witness, and M7 needs exact coverage for every datum in every required context.
+
+Fourierman follows the finite Fourier-square budget of the same maximal solution. Its two new domain bridges both use the QFB tail bridge. Measureman has two new domain bridges for a varying full-support Gaussian family under which global regularity and both large-data bounds hold with probability tending to one. In the periodic three-dimensional baseline these bounds are $\lVert a\rVert_2^2>R$ and $\lVert a\rVert_{\dot H^{1/2}}>R$ as $R\to\infty$. These four are planned checkpoint bridges outside the 69-job schedule. [Periodic Fourierman source](LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/WeakFouriermanB.lean#L53) · [Goal contracts and bridge roots](endpoints/MAIN_FRONTIER.json)
+
+To update the checklist, record the accepted proof in the goal register and run `python3 parallel-bridge-workflow/checkpoint_table.py --write`.
 
 ## Priority theorems
 
