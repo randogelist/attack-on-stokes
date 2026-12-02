@@ -127,6 +127,7 @@ globs = [
   "QFASafeH1Restart.Endpoint",
   "QFASafeH1Restart.ConditionalTail",
   "QFASafeH1Restart.NonlinearRestart",
+  "QFASafeH1Restart.DuhamelContinuity",
 ]
 
 [[lean_lib]]

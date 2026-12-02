@@ -1,4 +1,4 @@
-import QFASafeH1Restart.NonlinearRestart
+import QFASafeH1Restart.DuhamelContinuity
 
 open MeasureTheory Set Filter
 open scoped BigOperators Interval Topology
@@ -20,3 +20,6 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.freeHeatRestartPath_initial
 #print axioms MethbokeAddon.QuasiFeffermanA.norm_freeHeatRestartPath_le
 #print axioms MethbokeAddon.QuasiFeffermanA.continuousWithinAt_restartDuhamel_zero
+#print axioms MethbokeAddon.QuasiFeffermanA.continuousOn_restartDuhamel
+#print axioms MethbokeAddon.QuasiFeffermanA.continuousOn_restartDuhamelGradient
+#print axioms MethbokeAddon.QuasiFeffermanA.exists_unique_mild_restart_in_ball
