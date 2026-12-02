@@ -2670,3 +2670,56 @@ theorem wholeSpaceThree_nativeH1_heat_norm_sq_le
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_nativeH1_heat_norm_sq_le
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Agmon (ComplexL2 ComplexVector)
+
+noncomputable def wholeSpaceThreeHeatFrequencyCLM (t : ℝ) (ht : 0 ≤ t) :
+    ComplexL2 →L[ℂ] ComplexL2 :=
+  ({ toFun := wholeSpaceThreeHeatFrequency t ht
+     map_add' := fun f g => by
+       apply Lp.ext
+       filter_upwards [wholeSpaceThree_heat_frequency_ae t ht (f + g),
+         wholeSpaceThree_heat_frequency_ae t ht f, wholeSpaceThree_heat_frequency_ae t ht g,
+         Lp.coeFn_add f g, Lp.coeFn_add (wholeSpaceThreeHeatFrequency t ht f)
+           (wholeSpaceThreeHeatFrequency t ht g)] with ξ h₁ h₂ h₃ h₄ h₅
+       rw [h₁, h₅, Pi.add_apply, h₂, h₃, h₄, Pi.add_apply, smul_add]
+     map_smul' := fun c f => by
+       apply Lp.ext
+       filter_upwards [wholeSpaceThree_heat_frequency_ae t ht (c • f),
+         wholeSpaceThree_heat_frequency_ae t ht f, Lp.coeFn_smul c f,
+         Lp.coeFn_smul c (wholeSpaceThreeHeatFrequency t ht f)] with ξ h₁ h₂ h₃ h₄
+       rw [RingHom.id_apply, h₁, h₄, Pi.smul_apply, h₂, h₃, Pi.smul_apply, smul_comm] } :
+       ComplexL2 →ₗ[ℂ] ComplexL2).mkContinuous 1
+    (fun f => by
+      change ‖wholeSpaceThreeHeatFrequency t ht f‖ ≤ 1 * ‖f‖
+      simpa only [one_mul] using wholeSpaceThree_heat_frequency_norm_le t ht f)
+
+@[simp] theorem wholeSpaceThree_heat_frequencyCLM_apply
+    (t : ℝ) (ht : 0 ≤ t) (f : ComplexL2) :
+    wholeSpaceThreeHeatFrequencyCLM t ht f = wholeSpaceThreeHeatFrequency t ht f := rfl
+
+theorem wholeSpaceThree_heat_frequencyCLM_norm_le (t : ℝ) (ht : 0 ≤ t) :
+    ‖wholeSpaceThreeHeatFrequencyCLM t ht‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro f
+  simpa only [wholeSpaceThree_heat_frequencyCLM_apply, one_mul] using
+    wholeSpaceThree_heat_frequency_norm_le t ht f
+
+/-- The physical heat operator is Fourier conjugation of the bounded multiplier. -/
+noncomputable def wholeSpaceThreeHeatCLM (t : ℝ) (ht : 0 ≤ t) :
+    ComplexL2 →L[ℂ] ComplexL2 :=
+  let F := Lp.fourierTransformₗᵢ Space ComplexVector
+  F.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+    ((wholeSpaceThreeHeatFrequencyCLM t ht).comp F.toContinuousLinearEquiv.toContinuousLinearMap)
+
+theorem wholeSpaceThree_fourier_heatCLM
+    (t : ℝ) (ht : 0 ≤ t) (f : ComplexL2) :
+    𝓕 (wholeSpaceThreeHeatCLM t ht f) = wholeSpaceThreeHeatFrequency t ht (𝓕 f) := by
+  exact (Lp.fourierTransformₗᵢ Space ComplexVector).apply_symm_apply _
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_fourier_heatCLM
