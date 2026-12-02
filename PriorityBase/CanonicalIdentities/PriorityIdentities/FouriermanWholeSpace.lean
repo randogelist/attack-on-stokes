@@ -3771,3 +3771,48 @@ theorem wholeSpaceThree_projected_rough_heat_bound
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_projected_rough_heat_bound
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open QFA.Endpoints.Agmon (ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+/-- Scalar heat evolution and Leray projection commute on the real physical
+L² space, because the Fourier Leray symbol is linear at every frequency. -/
+theorem wholeSpaceThree_realHeat_leray_commute
+    (t : ℝ) (ht : 0 ≤ t) (v : SpatialL2) :
+    wholeSpaceThreeRealHeatCLM t ht (realLeray v) =
+      realLeray (wholeSpaceThreeRealHeatCLM t ht v) := by
+  apply complexifyL2LI.injective
+  apply (Lp.fourierTransformₗᵢ Space ComplexVector).injective
+  change 𝓕 (complexifyL2 (wholeSpaceThreeRealHeatCLM t ht (realLeray v))) =
+    𝓕 (complexifyL2 (realLeray (wholeSpaceThreeRealHeatCLM t ht v)))
+  rw [wholeSpaceThree_fourier_realHeatCLM, complexify_realLeray, complexify_realLeray,
+    fourier_fourierLeray, fourier_fourierLeray, wholeSpaceThree_fourier_realHeatCLM]
+  let f := 𝓕 (complexifyL2 v)
+  apply Lp.ext
+  filter_upwards [wholeSpaceThree_heat_frequency_ae t ht (frequencyLeray f),
+    frequencyLeray_ae f, frequencyLeray_ae (wholeSpaceThreeHeatFrequency t ht f),
+    wholeSpaceThree_heat_frequency_ae t ht f] with ξ h₁ h₂ h₃ h₄
+  rw [h₁, h₂, h₃, h₄]
+  change ((Real.exp (-(t * ‖ξ‖ ^ 2)) : ℝ) : ℂ) • leraySymbol ξ (f ξ) =
+    leraySymbol ξ (((Real.exp (-(t * ‖ξ‖ ^ 2)) : ℝ) : ℂ) • f ξ)
+  rw [map_smul]
+
+theorem wholeSpaceThree_realHeat_add (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t) (v : SpatialL2) :
+    wholeSpaceThreeRealHeatCLM (s + t) (add_nonneg hs ht) v =
+      wholeSpaceThreeRealHeatCLM s hs (wholeSpaceThreeRealHeatCLM t ht v) := by
+  apply complexifyL2LI.injective
+  apply (Lp.fourierTransformₗᵢ Space ComplexVector).injective
+  change 𝓕 (complexifyL2 (wholeSpaceThreeRealHeatCLM (s + t) _ v)) =
+    𝓕 (complexifyL2 (wholeSpaceThreeRealHeatCLM s hs (wholeSpaceThreeRealHeatCLM t ht v)))
+  rw [wholeSpaceThree_fourier_realHeatCLM, wholeSpaceThree_fourier_realHeatCLM,
+    wholeSpaceThree_fourier_realHeatCLM]
+  exact wholeSpaceThree_heat_frequency_add s t hs ht _
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_realHeat_leray_commute
+#print axioms Mejor.Fourierman.wholeSpaceThree_realHeat_add
