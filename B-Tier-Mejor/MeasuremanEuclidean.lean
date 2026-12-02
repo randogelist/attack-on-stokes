@@ -2640,6 +2640,56 @@ theorem lintegral_uncurry_simple_L2_sq {X Y E : Type*}
   rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
   norm_num
 
+/-- A sequence of jointly measurable functions admits a common measurable
+limit selector at every point where the sequence converges. -/
+theorem exists_measurable_limit_selector {X E : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
+    [SecondCountableTopology E]
+    {F : ℕ → X → E} (hF : ∀ n, Measurable (F n)) :
+    ∃ G : X → E, Measurable G ∧ ∀ x l,
+      Tendsto (fun n => F n x) atTop (𝓝 l) → G x = l := by
+  classical
+  let S := {x : X | CauchySeq (fun n => F n x)}
+  have hS : MeasurableSet S := by
+    have he : S = ⋂ k : ℕ, ⋃ N : ℕ, ⋂ m : ℕ, ⋂ n : ℕ,
+        {x | N ≤ m → N ≤ n → dist (F m x) (F n x) < 1 / ((k : ℝ) + 1)} := by
+      ext x
+      simp only [S, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion]
+      constructor
+      · intro hx k
+        obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp hx (1 / ((k : ℝ) + 1)) (by positivity)
+        exact ⟨N, fun m n hm hn => hN m hm n hn⟩
+      · intro hx
+        refine Metric.cauchySeq_iff.mpr (fun ε hε => ?_)
+        obtain ⟨k, hk⟩ := exists_nat_one_div_lt hε
+        obtain ⟨N, hN⟩ := hx k
+        exact ⟨N, fun m hm n hn => (hN m n hm hn).trans hk⟩
+    rw [he]
+    refine MeasurableSet.iInter fun k => MeasurableSet.iUnion fun N =>
+      MeasurableSet.iInter fun m => MeasurableSet.iInter fun n => ?_
+    by_cases hm : N ≤ m
+    · by_cases hn : N ≤ n
+      · simpa only [hm, hn, true_implies] using
+          measurableSet_lt ((hF m).dist (hF n)) (measurable_const (a := 1 / ((k : ℝ) + 1)))
+      · simp [hn]
+    · simp [hm]
+  let G (x : X) := if hx : x ∈ S then (cauchySeq_tendsto_of_complete hx).choose else 0
+  have hh (x : X) (hx : x ∈ S) : Tendsto (fun n => F n x) atTop (𝓝 (G x)) := by
+    rw [show G x = _ from dif_pos hx]
+    exact (cauchySeq_tendsto_of_complete hx).choose_spec
+  refine ⟨G, ?_, ?_⟩
+  · apply measurable_of_tendsto_metrizable (f := fun n => S.indicator (F n))
+      (fun n => (hF n).indicator hS)
+    apply tendsto_pi_nhds.mpr
+    intro x
+    by_cases hx : x ∈ S
+    · simpa only [Set.indicator_of_mem hx] using hh x hx
+    · simp only [Set.indicator_of_notMem hx, G, dif_neg hx]
+      exact tendsto_const_nhds
+  · intro x l hl
+    have hx : x ∈ S := hl.cauchySeq
+    exact tendsto_nhds_unique (hh x hx) hl
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -2713,3 +2763,4 @@ end Measureman
 #print axioms Measureman.finiteMeasure_L2_to_L1_ae_eq
 #print axioms Measureman.integral_L2_ae_eq_integral_fiber
 #print axioms Measureman.lintegral_uncurry_simple_L2_sq
+#print axioms Measureman.exists_measurable_limit_selector
