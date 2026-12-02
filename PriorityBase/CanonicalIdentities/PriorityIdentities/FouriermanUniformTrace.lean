@@ -20,29 +20,32 @@ theorem fourierman_unweight_continuousOn {E : Type*} [NormedAddCommGroup E] [Nor
     continuous_subtype_val.rpow_const (fun t => Or.inl t.property.1.ne')
   exact (hw.smul U.continuous).congr (fun t => by simp [fouriermanUnweight,t.property])
 
-private def mode (k : K) (z : V) : C(T,V) :=
+section LatticeSynthesis
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+
+private def mode (k : K) (z : E) : C(T,E) :=
   ⟨fun x => mFourier k x • z,(mFourier k).continuous.smul continuous_const⟩
 
-private theorem mode_norm (k : K) (z : V) : ‖mode k z‖ ≤ ‖z‖ := by
+private theorem mode_norm (k : K) (z : E) : ‖mode k z‖ ≤ ‖z‖ := by
   apply (ContinuousMap.norm_le _ (norm_nonneg _)).mpr
   intro x
   change ‖mFourier k x • z‖ ≤ _
   simp [norm_smul,mFourier, ContinuousMap.coe_mk, norm_prod, fourier_apply, Circle.norm_coe]
 
-private theorem modes_summable (F : Freq) : Summable (fun k : K => mode k (F k)) :=
+private theorem modes_summable (F : Lp E 1 (Measure.count : Measure K)) : Summable (fun k : K => mode k (F k)) :=
   (integrable_count_iff.mp (L1.integrable_coeFn F)).of_norm_bounded (fun k => mode_norm k (F k))
 
 /-- Uniformly convergent Fourier synthesis from the lattice Wiener algebra. -/
-def fouriermanPeriodicSynthesis (F : Freq) : C(T,V) := ∑' k : K, mode k (F k)
+def fouriermanPeriodicSynthesis (F : Lp E 1 (Measure.count : Measure K)) : C(T,E) := ∑' k : K, mode k (F k)
 
-theorem fourierman_periodic_synthesis_hasSum (F : Freq) (x : T) :
+theorem fourierman_periodic_synthesis_hasSum (F : Lp E 1 (Measure.count : Measure K)) (x : T) :
     HasSum (fun k : K => mFourier k x • F k) (fouriermanPeriodicSynthesis F x) := by
-  let e : C(T,V) →L[ℂ] V := ContinuousMap.evalCLM ℂ x
+  let e : C(T,E) →L[ℂ] E := ContinuousMap.evalCLM ℂ x
   have hs := e.hasSum (modes_summable F).hasSum
   change HasSum (fun k => mFourier k x • F k) ((fouriermanPeriodicSynthesis F) x) at hs
   exact hs
 
-private theorem synthesis_lipschitz : LipschitzWith 1 (fouriermanPeriodicSynthesis (d := d)) := by
+private theorem synthesis_lipschitz : LipschitzWith 1 (fouriermanPeriodicSynthesis (d := d) (E := E)) := by
   apply LipschitzWith.of_dist_le_mul
   intro F G
   simp only [NNReal.coe_one,one_mul,dist_eq_norm]
@@ -57,6 +60,8 @@ private theorem synthesis_lipschitz : LipschitzWith 1 (fouriermanPeriodicSynthes
   rw [he,L1.norm_eq_integral_norm,integral_countable (L1.integrable_coeFn (F-G)).norm]
   simp only [Measure.real_def, Measure.count_singleton, ENNReal.toReal_one, one_smul]
   exact HasSum.norm_le_of_bounded (modes_summable (F-G)).hasSum (integrable_count_iff.mp (L1.integrable_coeFn (F-G))).hasSum (fun k => mode_norm k ((F-G) k))
+
+end LatticeSynthesis
 
 /-- The extension is continuous in the spatial sup norm on a time interval
 containing the old endpoint. Its trace is the spatially uniform left limit
