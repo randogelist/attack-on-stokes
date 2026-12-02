@@ -3708,3 +3708,66 @@ theorem wholeSpaceThree_gaussian_convolution_memLp
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_gaussian_convolution_memLp
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open MethbokeAddon.QuasiFeffermanA.LerayH1
+open QFA.Endpoints.Agmon (ComplexVector)
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+
+/-- Split the heat lag into two equal parts. Gaussian convolution handles
+the L³ᐟ² forcing, then Leray projection and native heat give a solenoidal H¹ output. -/
+theorem wholeSpaceThree_projected_rough_heat_bound
+    (r : ℝ) (hr : 0 < r) (f : Space → Space) (hf : Measurable f)
+    (hfLp : MemLp f (3 / 2) volume) :
+    ∃ (g : SpatialL2) (u : PhysicalH1),
+      (g : Space → Space) =ᵐ[volume] (fun x => ∫ y, wholeSpaceThreeGaussian r (x - y) • f y) ∧
+      physicalH1Velocity u = wholeSpaceThreeRealHeatCLM r hr.le (realLeray g) ∧
+      Solenoidal (physicalH1Velocity u) ∧
+      ‖u‖ ≤
+        (Real.pi ^ (3 / 2 : ℝ) / ((6 / 5) * Real.pi) ^ (5 / 4 : ℝ)) *
+          (r ^ (-(1 / 4 : ℝ)) + (Real.sqrt 2 * Real.pi) * r ^ (-(3 / 4 : ℝ))) *
+            (eLpNorm f (3 / 2) volume).toReal := by
+  let G (x : Space) := ∫ y, wholeSpaceThreeGaussian r (x - y) • f y
+  let C := Real.pi ^ (3 / 2 : ℝ) / ((6 / 5) * Real.pi) ^ (5 / 4 : ℝ)
+  obtain ⟨hg, hb⟩ := wholeSpaceThree_gaussian_convolution_memLp r hr f hf hfLp
+  let g : SpatialL2 := hg.toLp G
+  let u := wholeSpaceThreeHeatH1CLM r hr (realLeray g)
+  have hu : physicalH1Velocity u = wholeSpaceThreeRealHeatCLM r hr.le (realLeray g) :=
+    wholeSpaceThree_heatH1CLM_velocity r hr _
+  refine ⟨g, u, hg.coeFn_toLp, hu, ?_, ?_⟩
+  · rw [hu]
+    exact wholeSpaceThree_realHeat_solenoidal r hr _ (solenoidal_realLeray g)
+  have hgNorm : ‖g‖ ≤ C * r ^ (-(1 / 4 : ℝ)) * (eLpNorm f (3 / 2) volume).toReal := by
+    have hh := ENNReal.toReal_mono
+      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hfLp.eLpNorm_lt_top).ne hb
+    change (eLpNorm G 2 volume).toReal ≤
+      (ENNReal.ofReal (C * r ^ (-(1 / 4 : ℝ))) * eLpNorm f (3 / 2) volume).toReal at hh
+    rw [Lp.norm_def, eLpNorm_congr_ae hg.coeFn_toLp]
+    simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal
+      (show 0 ≤ C * r ^ (-(1 / 4 : ℝ)) by dsimp [C]; positivity)] using hh
+  have hk : 0 ≤ wholeSpaceThreeHeatKernelBound r := by
+    unfold wholeSpaceThreeHeatKernelBound
+    positivity
+  calc
+    ‖u‖ ≤ ‖wholeSpaceThreeHeatH1CLM r hr‖ * ‖realLeray g‖ :=
+      (wholeSpaceThreeHeatH1CLM r hr).le_opNorm _
+    _ ≤ wholeSpaceThreeHeatKernelBound r * ‖g‖ :=
+      mul_le_mul (wholeSpaceThree_heatH1CLM_norm_le_kernel r hr) (norm_realLeray_le g)
+        (norm_nonneg _) hk
+    _ ≤ wholeSpaceThreeHeatKernelBound r *
+        (C * r ^ (-(1 / 4 : ℝ)) * (eLpNorm f (3 / 2) volume).toReal) :=
+      mul_le_mul_of_nonneg_left hgNorm hk
+    _ = _ := by
+      unfold wholeSpaceThreeHeatKernelBound
+      have he : r ^ (-(1 / 2 : ℝ)) * r ^ (-(1 / 4 : ℝ)) = r ^ (-(3 / 4 : ℝ)) := by
+        rw [← Real.rpow_add hr]
+        norm_num
+      rw [← he]
+      ring
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_projected_rough_heat_bound
