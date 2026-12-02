@@ -1,0 +1,69 @@
+# Test-only native builds of the existing spine sources and qualified declaration checks.
+name = "SpineSelection"
+fixedToolchain = true
+defaultTargets = ["SpineM01", "SpineM02", "SpineM03", "SpineM04", "SpineM05", "SpineM06", "SpineM07", "SpineM09", "SpineMain", "PeriodicStokesCutoff"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[lean_lib]]
+name = "NativeSpineInputs"
+roots = []
+globs = ["GGH", "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", "Spine.M02.CriticalFixedPoint", "Spine.M02.HeatBudgetAdmission", "Spine.M04.DualGP", "Spine.M03.FinitePacket", "Spine.M05.SpectralProvider", "Spine.M06.ScalarDecay", "Spine.M06.NormalFlow", "Spine.M07.Closure", "Spine.M07.ConditionalPackage", "Spine.M07.RegularRepresentation", "Spine.M09.RegularRetraction"]
+
+[[lean_lib]]
+name = "CutoffInputs"
+roots = []
+globs = ["ModifiedNSE.WienerConvolution", "ModifiedNSE.Dynamics", "ModifiedNSE.Fourier", "SingularClosure.GalerkinAlgebra", "SingularClosure.Galerkin", "SingularClosure.Contracts", "SingularClosure.SixChannels"]
+
+[[lean_lib]]
+name = "SpineM01"
+roots = []
+globs = ["SpineChecks.SP01.Check", "SpineChecks.SP02.Check", "SpineChecks.SP03.Check", "SpineChecks.SP04.Check", "SpineChecks.SP05.Check"]
+
+[[lean_lib]]
+name = "SpineM02"
+roots = []
+globs = ["SpineChecks.SP06.Check", "SpineChecks.SP07.Check", "SpineChecks.SP08.Check", "SpineChecks.SP09.Check", "SpineChecks.SP10.Check", "SpineChecks.SP11.Check", "SpineChecks.SP12.Check", "SpineChecks.SP13.Check", "SpineChecks.SP14.Check", "SpineChecks.SP15.Check"]
+
+[[lean_lib]]
+name = "SpineM03"
+roots = []
+globs = ["SpineChecks.SP16.Check"]
+
+[[lean_lib]]
+name = "SpineM04"
+roots = []
+globs = ["SpineChecks.SP17.Check", "SpineChecks.SP18.Check", "SpineChecks.SP19.Check", "SpineChecks.SP20.Check", "SpineChecks.SP21.Check"]
+
+[[lean_lib]]
+name = "SpineM05"
+roots = []
+globs = ["SpineChecks.SP22.Check", "SpineChecks.SP23.Check"]
+
+[[lean_lib]]
+name = "SpineM06"
+roots = []
+globs = ["SpineChecks.SP24.Check", "SpineChecks.SP25.Check", "SpineChecks.SP26.Check", "SpineChecks.SP27.Check", "SpineChecks.SP28.Check", "SpineChecks.SP29.Check", "SpineChecks.SP30.Check", "SpineChecks.SP31.Check", "SpineChecks.SP32.Check", "SpineChecks.SP33.Check"]
+
+[[lean_lib]]
+name = "SpineM07"
+roots = []
+globs = ["SpineChecks.SP34.Check", "SpineChecks.SP35.Check", "SpineChecks.SP36.Check", "SpineChecks.SP37.Check", "SpineChecks.SP38.Check", "SpineChecks.SP39.Check", "SpineChecks.SP40.Check", "SpineChecks.SP41.Check", "SpineChecks.SP42.Check", "SpineChecks.SP43.Check", "SpineChecks.SP44.Check", "SpineChecks.SP45.Check", "SpineChecks.SP46.Check", "SpineChecks.SP47.Check", "SpineChecks.SP48.Check", "SpineChecks.SP49.Check", "SpineChecks.SP50.Check", "SpineChecks.SP51.Check", "SpineChecks.SP52.Check", "SpineChecks.SP53.Check", "SpineChecks.SP54.Check", "SpineChecks.SP55.Check", "SpineChecks.SP56.Check", "SpineChecks.SP57.Check", "SpineChecks.SP58.Check", "SpineChecks.SP59.Check", "SpineChecks.SP60.Check", "SpineChecks.SP61.Check", "SpineChecks.SP62.Check", "SpineChecks.SP63.Check", "SpineChecks.SP64.Check", "SpineChecks.SP65.Check", "SpineChecks.SP66.Check", "SpineChecks.SP67.Check", "SpineChecks.SP68.Check"]
+
+[[lean_lib]]
+name = "SpineM09"
+roots = []
+globs = ["SpineChecks.SP69.Check", "SpineChecks.SP70.Check", "SpineChecks.SP71.Check", "SpineChecks.SP72.Check", "SpineChecks.SP73.Check", "SpineChecks.SP74.Check", "SpineChecks.SP75.Check", "SpineChecks.SP76.Check", "SpineChecks.SP77.Check", "SpineChecks.SP78.Check", "SpineChecks.SP79.Check"]
+
+[[lean_lib]]
+name = "SpineMain"
+roots = []
+globs = ["Spine.Main"]
+
+[[lean_lib]]
+name = "PeriodicStokesCutoff"
+roots = []
+globs = ["Spine.M04.PeriodicStokesCutoff"]

@@ -1,0 +1,8 @@
+import AngularMaster.QQRHGeometry
+import RiemannHypothesis.ComplexAnalysis.AntiHerglotz
+
+#check AngularMaster.slopeCutoff_mem_Ioo
+#check AngularMaster.slopeCutoff_lt_square_angle
+#check AngularMaster.centeredSquare_ne_zero_of_wedge
+#check OverflowResidueRH.antiHerglotz_iff_no_positiveUpperEscape
+#check OverflowResidueRH.real_weighted_residue_cloud_antiHerglotz_list
