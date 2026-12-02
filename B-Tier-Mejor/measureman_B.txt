@@ -469,6 +469,11 @@ The scalar convolution stability bound controls the difference of two
 self-convolutions by the L² error times the sum of input L² norms,
 uniformly in the output frequency. Lean verifies this estimate.
 
+The stability estimate covers distinct scalar inputs, including
+off-diagonal tensor entries. The Lean limit theorem identifies an
+almost-everywhere limit of approximating products with the convolution
+of the L² limits. The Sobolev approximating sequence still needs wiring.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

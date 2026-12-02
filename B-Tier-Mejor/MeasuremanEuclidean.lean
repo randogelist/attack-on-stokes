@@ -3,8 +3,8 @@ import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 
-open FourierTransform LineDeriv MeasureTheory
-open scoped SchwartzMap
+open Filter FourierTransform LineDeriv MeasureTheory
+open scoped SchwartzMap Topology
 
 namespace Measureman
 
@@ -169,32 +169,55 @@ approximation, via a bound independent of the output frequency. -/
 theorem norm_scalarConvolution_sub_le {F : Type*}
     [MeasurableSpace F] [AddGroup F] [MeasurableAdd₂ F] [MeasurableNeg F]
     (μ : Measure F) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
-    {f g : F → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (x : F) :
-    ‖(∫ y, f y * f (x - y) ∂μ) - (∫ y, g y * g (x - y) ∂μ)‖ ≤
-      Real.sqrt (∫ y, ‖f y - g y‖ ^ 2 ∂μ) *
-        (Real.sqrt (∫ y, ‖f y‖ ^ 2 ∂μ) + Real.sqrt (∫ y, ‖g y‖ ^ 2 ∂μ)) := by
+    {f₁ f₂ g₁ g₂ : F → ℂ}
+    (hf₁ : MemLp f₁ 2 μ) (hf₂ : MemLp f₂ 2 μ)
+    (hg₁ : MemLp g₁ 2 μ) (hg₂ : MemLp g₂ 2 μ) (x : F) :
+    ‖(∫ y, f₁ y * f₂ (x - y) ∂μ) - (∫ y, g₁ y * g₂ (x - y) ∂μ)‖ ≤
+      Real.sqrt (∫ y, ‖f₁ y - g₁ y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖f₂ y‖ ^ 2 ∂μ) +
+      Real.sqrt (∫ y, ‖g₁ y‖ ^ 2 ∂μ) * Real.sqrt (∫ y, ‖f₂ y - g₂ y‖ ^ 2 ∂μ) := by
   have hshift := μ.measurePreserving_sub_left x
   have intProd {a b : F → ℂ} (ha : MemLp a 2 μ) (hb : MemLp b 2 μ) :
       Integrable (fun y => a y * b (x - y)) μ :=
     ha.integrable_mul (hb.comp_measurePreserving hshift)
-  let A (y : F) := (f y - g y) * f (x - y)
-  let B (y : F) := g y * (f (x - y) - g (x - y))
-  have hA : Integrable A μ := intProd (hf.sub hg) hf
-  have hB : Integrable B μ := intProd hg (hf.sub hg)
-  have hin : (∫ y, f y * f (x - y) ∂μ) - (∫ y, g y * g (x - y) ∂μ) =
+  let A (y : F) := (f₁ y - g₁ y) * f₂ (x - y)
+  let B (y : F) := g₁ y * (f₂ (x - y) - g₂ (x - y))
+  have hA : Integrable A μ := intProd (hf₁.sub hg₁) hf₂
+  have hB : Integrable B μ := intProd hg₁ (hf₂.sub hg₂)
+  have hin : (∫ y, f₁ y * f₂ (x - y) ∂μ) - (∫ y, g₁ y * g₂ (x - y) ∂μ) =
       (∫ y, A y ∂μ) + (∫ y, B y ∂μ) := by
-    rw [← integral_sub (intProd hf hf) (intProd hg hg),
-      ← integral_add hA hB]
+    rw [← integral_sub (intProd hf₁ hf₂) (intProd hg₁ hg₂), ← integral_add hA hB]
     apply integral_congr_ae
     filter_upwards with y
     dsimp [A, B]
     ring
-  rw [hin, mul_add]
+  rw [hin]
   apply (norm_add_le _ _).trans
-  apply add_le_add
-  · exact norm_scalarConvolution_le μ (hf.sub hg) hf x
-  · rw [mul_comm]
-    exact norm_scalarConvolution_le μ hg (hf.sub hg) x
+  exact add_le_add (norm_scalarConvolution_le μ (hf₁.sub hg₁) hf₂ x)
+    (norm_scalarConvolution_le μ hg₁ (hf₂.sub hg₂) x)
+
+/-- The Fourier transform of an approximated tensor component agrees
+almost everywhere with the convolution of the two L² input limits,
+provided the transformed products converge almost everywhere. -/
+theorem ae_eq_scalarConvolution_of_approximation {F : Type*}
+    [MeasurableSpace F] [AddGroup F] [MeasurableAdd₂ F] [MeasurableNeg F]
+    (μ : Measure F) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    {f₁ f₂ tensor : F → ℂ} {g₁ g₂ : ℕ → F → ℂ}
+    (hf₁ : MemLp f₁ 2 μ) (hf₂ : MemLp f₂ 2 μ)
+    (hg₁ : ∀ n, MemLp (g₁ n) 2 μ) (hg₂ : ∀ n, MemLp (g₂ n) 2 μ)
+    {bound : ℝ}
+    (hbound : Tendsto (fun n => Real.sqrt (∫ y, ‖g₂ n y‖ ^ 2 ∂μ)) atTop (𝓝 bound))
+    (h₁ : Tendsto (fun n => Real.sqrt (∫ y, ‖g₁ n y - f₁ y‖ ^ 2 ∂μ)) atTop (𝓝 0))
+    (h₂ : Tendsto (fun n => Real.sqrt (∫ y, ‖g₂ n y - f₂ y‖ ^ 2 ∂μ)) atTop (𝓝 0))
+    (htensor : ∀ᵐ x ∂μ,
+      Tendsto (fun n => ∫ y, g₁ n y * g₂ n (x - y) ∂μ) atTop (𝓝 (tensor x))) :
+    ∀ᵐ x ∂μ, tensor x = ∫ y, f₁ y * f₂ (x - y) ∂μ := by
+  filter_upwards [htensor] with x hx
+  apply tendsto_nhds_unique hx
+  apply tendsto_iff_norm_sub_tendsto_zero.mpr
+  refine squeeze_zero (fun _ => norm_nonneg _)
+    (fun n => norm_scalarConvolution_sub_le μ (hg₁ n) (hg₂ n) hf₁ hf₂ x) ?_
+  simpa only [zero_mul, mul_zero, add_zero] using
+    (h₁.mul hbound).add ((tendsto_const_nhds (x := Real.sqrt (∫ y, ‖f₁ y‖ ^ 2 ∂μ))).mul h₂)
 
 end Measureman
 
@@ -205,3 +228,4 @@ end Measureman
 #print axioms Measureman.memLp_euclidean_pressure
 #print axioms Measureman.memLp_euclidean_pressure_of_amplitude
 #print axioms Measureman.norm_scalarConvolution_sub_le
+#print axioms Measureman.ae_eq_scalarConvolution_of_approximation
