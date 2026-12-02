@@ -2,16 +2,16 @@
   "schema": "GGH_CURRENT_EXTRACTION_STATUS_V1",
   "classification": "STATIC_SOURCE_STATUS_NOT_PROOF",
   "project_goal": "GGH_REGULAR_REPRESENTATION",
-  "consumer_input_commit": "ad282934359f8434e494f9ebbdeae4e64e3c9221",
+  "consumer_input_commit": "0b80a8e3b580c6d6ee8fb9e8d6a9684ee855d89b",
   "provider_observed": "b98c3977bab14e9e0eaaa5de3a8a1bb664fcf555",
   "provider_pin_adopted": null,
-  "latest_batch": 72,
-  "latest_batch_name": "AHVRPNT_NATIVE_IMPORT_AND_ENDPOINT_CHECKS",
+  "latest_batch": 73,
+  "latest_batch_name": "BRIDGE_ANCHOR_NATIVE_IMPORT_AND_ENDPOINT_CHECKS",
   "summary": {
     "manifest_managed_copied_source_files": 1045,
     "additional_library_endpoint_root_copies": 5,
     "additional_native_gauge_direct_copies": 260,
-    "total_direct_lean_copies_in_cutout": 3678,
+    "total_direct_lean_copies_in_cutout": 4571,
     "statically_closed_manifest_sources": 1045,
     "additional_native_gauge_statically_closed": 260,
     "manifest_sources_pending_transitive_closure": 0,
@@ -32,9 +32,9 @@
     "additional_batch_69_direct_copies": 2002,
     "statically_closed_additional_library_roots": 5,
     "statically_closed_additional_batch_69_copies": 2002,
-    "total_statically_closed_direct_copies": 3678,
-    "closed_at_consumer_foundation": 2945,
-    "closed_at_optional_seed_foundation": 601,
+    "total_statically_closed_direct_copies": 4571,
+    "closed_at_consumer_foundation": 2970,
+    "closed_at_optional_seed_foundation": 1469,
     "historical_package_directories": 10,
     "additional_batch_70_direct_copies": 314,
     "batch_70_direct_copies_pending_transitive_closure": 0,
@@ -47,9 +47,13 @@
     "generated_ahvrpnt_endpoint_check_modules": 36,
     "generated_ahvrpnt_aggregate_modules": 1,
     "generated_historical_endpoint_check_modules": 24,
-    "generated_endpoint_and_aggregate_lean_paths": 69,
-    "total_direct_lean_paths_including_generated_checks": 3747,
-    "generated_periodic_fdsn_endpoint_check_modules": 8
+    "generated_endpoint_and_aggregate_lean_paths": 74,
+    "total_direct_lean_paths_including_generated_checks": 4645,
+    "generated_periodic_fdsn_endpoint_check_modules": 8,
+    "additional_batch_73_direct_sources": 893,
+    "statically_closed_additional_batch_73_sources": 893,
+    "batch_73_existing_direct_sources_reused": 278,
+    "generated_bridge_anchor_endpoint_check_modules": 5
   },
   "completed_lanes": [
     {
@@ -122,26 +126,44 @@
       "historical_endpoints": "LeanCutout/CompilePackets/Historical/endpoints.json",
       "periodic_fdsn_selector_modules": 8,
       "periodic_fdsn_endpoints": "LeanCutout/CompilePackets/PeriodicFDSN/endpoints.json"
+    },
+    {
+      "id": "BRIDGE_ANCHOR_NATIVE_IMPORT_AND_ENDPOINT_CHECKS",
+      "status": "COMPLETE_STATIC_SOURCE_CLOSURE",
+      "register": "LeanCutout/BATCH_73_IMPORT_CLOSURE.json",
+      "selector_register": "LeanCutout/CompilePackets/BridgeAnchors/endpoints.json",
+      "source_packages": 2,
+      "named_declarations": 5,
+      "distinct_owner_modules": 4,
+      "reachable_project_modules": 1171,
+      "reused_existing_direct_sources": 278,
+      "added_direct_project_sources": 893,
+      "new_selector_modules": 5,
+      "unresolved_project_imports": 0,
+      "new_lean_verifications": 0
     }
   ],
   "active_lane": {
-    "id": "AHVRPNT_NATIVE_IMPORT_AND_ENDPOINT_CHECKS",
+    "id": "BRIDGE_ANCHOR_NATIVE_IMPORT_AND_ENDPOINT_CHECKS",
     "status": "COMPLETE_STATIC_SOURCE_CLOSURE",
-    "public_declarations": 36,
-    "source_additions": 31,
-    "historical_selector_modules": 24,
+    "register": "LeanCutout/BATCH_73_IMPORT_CLOSURE.json",
+    "selector_register": "LeanCutout/CompilePackets/BridgeAnchors/endpoints.json",
+    "source_packages": 2,
+    "named_declarations": 5,
+    "distinct_owner_modules": 4,
+    "reachable_project_modules": 1171,
+    "reused_existing_direct_sources": 278,
+    "added_direct_project_sources": 893,
+    "new_selector_modules": 5,
     "unresolved_project_imports": 0,
-    "register": "LeanCutout/BATCH_72_IMPORT_CLOSURE.json",
-    "release_endpoints": "LeanCutout/CompilePackets/AHVRPNT/endpoints.json",
-    "historical_endpoints": "LeanCutout/CompilePackets/Historical/endpoints.json",
-    "periodic_fdsn_selector_modules": 8,
-    "periodic_fdsn_endpoints": "LeanCutout/CompilePackets/PeriodicFDSN/endpoints.json"
+    "new_lean_verifications": 0
   },
   "policy": {
-    "next_action": "The AHVRPNT public release endpoints have static project import closure. Their Netcup compilation and theorem verification remain pending.",
+    "next_action": "The five new bridge checks and earlier prepared checks await verification on an authorized worker.",
     "seed_policy": "The pinned OpenAI declarations remain optional singular-seed providers, not the FDSN construction root.",
     "proof_boundary": "No extraction or indexing status implies Lean compilation, theorem audit, proof closure or binary publication.",
     "execution": "No local Lean, Lake or kernel audit.",
-    "counting": "Direct source copies include release-effective donor sources. Generated declaration checks and aggregate modules are counted separately from imported sources. Gitlink contents are excluded from direct path totals."
+    "counting": "Direct source copies include release-effective donor sources. Generated declaration checks and aggregate modules are counted separately from imported sources. Gitlink contents are excluded from direct path totals.",
+    "foundation_counting": "The Lean 4.34.0-rc2 total includes 601 previously imported optional-seed sources and 868 Euler sources used by the required bridge anchors. The two groups share the same foundation."
   }
 }

@@ -3,59 +3,14 @@
 
 import argparse
 import json
-import os
 from pathlib import Path
-import shutil
 import sys
 
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def selection(contexts, selector):
-    for context_id, context in contexts.items():
-        endpoints = context["endpoints"]
-        if selector == context_id:
-            return context_id, context, endpoints
-        for endpoint in endpoints:
-            if selector == endpoint["id"]:
-                return context_id, context, [endpoint]
-    raise ValueError(f"Unknown selector {selector!r}. Use 'list' to see package and endpoint IDs.")
-
-
-def module_plan(graph, endpoints, foundation, overrides):
-    """Emit the chosen providers once in dependency order, preserving public module names."""
-    nodes = graph["nodes"]
-    ordered = {}
-    visiting = set()
-
-    def visit(module):
-        if module in ordered:
-            return
-        if module in visiting:
-            raise ValueError(f"Import cycle at {module}")
-        visiting.add(module)
-        binding = overrides.get(module, module)
-        node = nodes[binding]
-        for dependency in node["imports"]:
-            if dependency in nodes:
-                visit(dependency)
-            elif dependency not in foundation["modules"]:
-                raise ValueError(f"Unresolved import {dependency} in {module}")
-        visiting.remove(module)
-        ordered[module] = node["path"]
-
-    for endpoint in endpoints:
-        module = endpoint["module"]
-        if module not in graph["roots"] or nodes[module]["path"] != endpoint["source_path"]:
-            raise ValueError(f"Definition path differs from the package graph for {endpoint['id']}")
-        visit(module)
-    return ordered
+sys.path.insert(0, str(HERE.parent))
+from packet_workspace import module_plan, read_json, selection, stage_workspace
 
 
 def lake_libraries(bindings, settings, selectors):
@@ -99,7 +54,7 @@ def make_plan(index, selector):
     foundation = register["foundations"][version]
     view = context["graph_view"]
     overrides = graph["launcher_view"]["overrides"] if view == "launcher_view" else {}
-    bindings = module_plan(graph, endpoints, foundation, overrides)
+    bindings = module_plan(graph, endpoints, foundation["modules"], overrides)
     for endpoint in endpoints:
         module = endpoint["selector_module"]
         if module in bindings:
@@ -131,40 +86,26 @@ def make_plan(index, selector):
 
 
 def stage(plan, destination):
-    destination = destination.resolve()
-    destination.mkdir(parents=True, exist_ok=False)
-    try:
-        for module, source in plan["modules"].items():
-            target = destination / (module.replace(".", "/") + ".lean")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.symlink_to(os.path.relpath(REPO / source, target.parent))
-        (destination / "lean-toolchain").write_text(plan["lean_toolchain"] + "\n", encoding="utf-8")
-        libraries = plan["lake_libraries"]
-        targets = json.dumps([library["name"] for library in libraries])
-        mathlib = plan["mathlib"]
-        lint = "builtinLint = false\n" if plan["launcher_settings"].get("builtinLint") is False else ""
-        lakefile = (
-            'name = "HistoricalSelection"\n'
-            f'defaultTargets = {targets}\nfixedToolchain = true\n{lint}\n'
-            '[[require]]\nname = "mathlib"\n'
-            f'git = "https://github.com/{mathlib["repository"]}.git"\n'
-            f'rev = "{mathlib["revision"]}"\n'
-        )
-        for library in libraries:
-            # Exact globs give each staged module one owner even when module prefixes overlap.
-            lakefile += f'\n[[lean_lib]]\nname = "{library["name"]}"\nroots = []\n'
-            lakefile += f'globs = {json.dumps(library["modules"])}\n'
-            if "weakLeanArgs" in library:
-                lakefile += f'weakLeanArgs = {json.dumps(library["weakLeanArgs"])}\n'
-            if "leanOptions" in library:
-                lakefile += f'leanOptions = {json.dumps(library["leanOptions"])}\n'
-        (destination / "lakefile.toml").write_text(lakefile, encoding="utf-8")
-        (destination / "lake-manifest.json").write_text(json.dumps(plan["lake_manifest"], indent=2) + "\n",
-                                                        encoding="utf-8")
-        (destination / "selection.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
-    except BaseException:
-        shutil.rmtree(destination)
-        raise
+    libraries = plan["lake_libraries"]
+    targets = json.dumps([library["name"] for library in libraries])
+    mathlib = plan["mathlib"]
+    lint = "builtinLint = false\n" if plan["launcher_settings"].get("builtinLint") is False else ""
+    lakefile = (
+        'name = "HistoricalSelection"\n'
+        f'defaultTargets = {targets}\nfixedToolchain = true\n{lint}\n'
+        '[[require]]\nname = "mathlib"\n'
+        f'git = "https://github.com/{mathlib["repository"]}.git"\n'
+        f'rev = "{mathlib["revision"]}"\n'
+    )
+    for library in libraries:
+        # Exact globs give each staged module one owner even when module prefixes overlap.
+        lakefile += f'\n[[lean_lib]]\nname = "{library["name"]}"\nroots = []\n'
+        lakefile += f'globs = {json.dumps(library["modules"])}\n'
+        if "weakLeanArgs" in library:
+            lakefile += f'weakLeanArgs = {json.dumps(library["weakLeanArgs"])}\n'
+        if "leanOptions" in library:
+            lakefile += f'leanOptions = {json.dumps(library["leanOptions"])}\n'
+    stage_workspace(REPO, plan, destination, lakefile)
 
 
 def main():

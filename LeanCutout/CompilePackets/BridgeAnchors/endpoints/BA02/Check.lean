@@ -1,0 +1,3 @@
+import MethbokeAddon.QuasiFeffermanA.LeraySolenoidal
+
+#check MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.solenoidal_iff_fourier_transverse

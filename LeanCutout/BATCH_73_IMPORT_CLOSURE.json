@@ -1,0 +1,82 @@
+{
+  "schema": "BATCH73_BRIDGE_ANCHOR_NATIVE_IMPORT_CLOSURE_V1",
+  "batch": 73,
+  "classification": "STATIC_SOURCE_IMPORT_CLOSURE",
+  "consumer_input_commit": "0b80a8e3b580c6d6ee8fb9e8d6a9684ee855d89b",
+  "scope": "The five curated bridge declarations formerly available only through the two pinned Git submodules. Each owner and its project imports now have a direct native source binding.",
+  "selector_register": "LeanCutout/CompilePackets/BridgeAnchors/endpoints.json",
+  "summary": {
+    "source_packages": 2,
+    "named_declarations": 5,
+    "distinct_owner_modules": 4,
+    "reachable_project_modules": 1171,
+    "reused_existing_direct_sources": 278,
+    "added_direct_project_sources": 893,
+    "new_selector_modules": 5,
+    "unresolved_project_imports": 0,
+    "new_lean_verifications": 0
+  },
+  "packages": {
+    "Methboke": {
+      "graph": "LeanCutout/ImportClosure73/Methboke.json",
+      "upstream_repository": "randogelist/Methboke",
+      "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "previous_gitlink": "LeanCutout/MethbokeFull",
+      "lean_toolchain": "leanprover/lean4:v4.33.0",
+      "mathlib_repository": "leanprover-community/mathlib4",
+      "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "selectors": [
+        "BA01",
+        "BA02"
+      ],
+      "owner_reachable_project_modules": {
+        "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal": 31,
+        "MethbokeAddon.WeakFouriermanB.MaximalTailGluing": 272
+      },
+      "reachable_project_modules": 303,
+      "existing_direct_sources_reused": 278,
+      "added_direct_lean_sources": 25,
+      "project_import_edges": 622,
+      "mathlib_import_edges": 123,
+      "distinct_mathlib_modules": 77,
+      "unresolved_project_imports": 0,
+      "cycles": 0
+    },
+    "Euler": {
+      "graph": "LeanCutout/ImportClosure73/Euler.json",
+      "upstream_repository": "openai/NavierStokesAndEuler",
+      "upstream_revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "previous_gitlink": "LeanCutout/NavierStokesAndEulerFull",
+      "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+      "mathlib_repository": "leanprover-community/mathlib4",
+      "mathlib_revision": "85e3a25e006c35636f0e53b0e9296caca2685bc0",
+      "selectors": [
+        "BA03",
+        "BA04",
+        "BA05"
+      ],
+      "owner_reachable_project_modules": {
+        "Euler.OrdinarySobolevTower": 868,
+        "Euler.SobolevProduct": 28
+      },
+      "reachable_project_modules": 868,
+      "existing_direct_sources_reused": 0,
+      "added_direct_lean_sources": 868,
+      "project_import_edges": 1708,
+      "mathlib_import_edges": 215,
+      "distinct_mathlib_modules": 145,
+      "unresolved_project_imports": 0,
+      "cycles": 0
+    }
+  },
+  "direct_lean_totals": {
+    "base_imported_sources": 3678,
+    "end_imported_sources": 4571,
+    "base_generated_lean_files": 69,
+    "end_generated_lean_files": 74,
+    "end_individual_selectors": 73,
+    "end_aggregates": 1,
+    "end_direct_lean_paths": 4645
+  },
+  "evidence": "Per-module source paths, existing upstream object IDs, imports and foundation pins are in the two package graphs. Each package resolves at its own pinned foundation. The five Lean checks have been prepared for worker verification."
+}

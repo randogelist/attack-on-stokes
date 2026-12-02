@@ -1,0 +1,62 @@
+{
+  "schema": "attack-on-stokes.native-bridge-anchors.v1",
+  "contexts": {
+    "Methboke": {
+      "graph": "LeanCutout/ImportClosure73/Methboke.json",
+      "lockfile": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+      "endpoints": [
+        {
+          "id": "BA01",
+          "declaration": "MethbokeAddon.WeakFouriermanB.maximal_front_tail_gluing_of_leray_hopf",
+          "module": "MethbokeAddon.WeakFouriermanB.MaximalTailGluing",
+          "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/MaximalTailGluing.lean",
+          "source_line": 66,
+          "selector_module": "BridgeAnchors.BA01.Check",
+          "selector_path": "endpoints/BA01/Check.lean"
+        },
+        {
+          "id": "BA02",
+          "declaration": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal.solenoidal_iff_fourier_transverse",
+          "module": "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal",
+          "source_path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/LeraySolenoidal.lean",
+          "source_line": 271,
+          "selector_module": "BridgeAnchors.BA02.Check",
+          "selector_path": "endpoints/BA02/Check.lean"
+        }
+      ]
+    },
+    "Euler": {
+      "graph": "LeanCutout/ImportClosure73/Euler.json",
+      "lockfile": "LeanCutout/CompilePackets/BridgeAnchors/foundations/4.34.0-rc2.lake-manifest.json",
+      "endpoints": [
+        {
+          "id": "BA03",
+          "declaration": "EulerSobolevL2Product.productHq_norm",
+          "module": "Euler.SobolevProduct",
+          "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/Euler/SobolevProduct.lean",
+          "source_line": 56,
+          "selector_module": "BridgeAnchors.BA03.Check",
+          "selector_path": "endpoints/BA03/Check.lean"
+        },
+        {
+          "id": "BA04",
+          "declaration": "EulerSobolevL2Product.productHq_ae",
+          "module": "Euler.SobolevProduct",
+          "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/Euler/SobolevProduct.lean",
+          "source_line": 62,
+          "selector_module": "BridgeAnchors.BA04.Check",
+          "selector_path": "endpoints/BA04/Check.lean"
+        },
+        {
+          "id": "BA05",
+          "declaration": "EulerOrdinarySobolev.SobolevTower.smoothField_realization",
+          "module": "Euler.OrdinarySobolevTower",
+          "source_path": "LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/Euler/OrdinarySobolevTower.lean",
+          "source_line": 61,
+          "selector_module": "BridgeAnchors.BA05.Check",
+          "selector_path": "endpoints/BA05/Check.lean"
+        }
+      ]
+    }
+  }
+}

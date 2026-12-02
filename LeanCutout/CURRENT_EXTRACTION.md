@@ -1,4 +1,16 @@
-# Current extraction status — Batch 72
+# Current extraction status — Batch 73
+
+The five bridge declarations previously supplied only by pinned submodules now have directly tracked source files and individual selectors. Their four defining modules resolve across two package graphs. [Bridge declaration register](CompilePackets/BridgeAnchors/endpoints.json) · [Batch 73 source register](BATCH_73_IMPORT_CLOSURE.json)
+
+| Package | Declarations | Defining modules | Reachable project modules | Existing files reused | Added files | Lean / Mathlib |
+|---|---:|---:|---:|---:|---:|---|
+| [Methboke](ImportClosure73/Methboke.json) | 2 | 2 | 303 | 278 | 25 | 4.33.0 / `db584cd6` |
+| [OpenAI Euler](ImportClosure73/Euler.json) | 3 | 2 | 868 | 0 | 868 | 4.34.0-rc2 / `85e3a25e` |
+| **Total** | **5** | **4** | **1,171** | **278** | **893** | |
+
+The cutout now contains **4,645 directly tracked Lean files**. Of these, 4,571 are imported sources and 74 are generated files comprising 73 individual selectors and one aggregate. The two package graphs have zero unresolved project imports. Compilation and theorem verification of the new checks await authorized worker evidence.
+
+## Batch 72 AHVRPNT release and native selectors
 
 All 36 AHVRPNT v12 release-designated declarations now have native source paths and static project import closure. The pass added 11 release sources and 20 pinned development donors, bringing in the seven owner modules required by the nine formerly absent declarations. Thirty of the 31 files match their pinned origins byte for byte. `TruncatedExplicitFormula` uses the import replacement specified by the release. [Batch 72 import register](BATCH_72_IMPORT_CLOSURE.json)
 
@@ -15,7 +27,7 @@ All 36 AHVRPNT v12 release-designated declarations now have native source paths 
 
 The import graphs of `AHVRPNT` and `AHVRPrimeMoments` together cover all 20 owners. Each declaration also has an individually addressable source check. The release resolves against Lean 4.33.0 and Mathlib `db584cd6`. [AHVRPNT public checks](CompilePackets/AHVRPNT/endpoints.json)
 
-Across `LeanCutout` there are **3,678 imported Lean source files** with registered static closure. The check packets add **69 generated Lean files** covering eight periodic FDSN declaration checks, 36 AHVRPNT declaration checks, one AHVRPNT aggregate and 24 historical declaration checks. This gives **3,747 direct Lean paths** in total. Compilation, declaration checking and axiom auditing require separate Netcup evidence. [Historical source checks](CompilePackets/Historical/endpoints.json)
+At Batch 72, `LeanCutout` contained **3,678 imported Lean source files** with registered static closure. The check packets added **69 generated Lean files** covering eight periodic FDSN declaration checks, 36 AHVRPNT declaration checks, one AHVRPNT aggregate and 24 historical declaration checks. This gave **3,747 direct Lean paths** in total. Compilation, declaration checking and axiom auditing require separate Netcup evidence. [Historical source checks](CompilePackets/Historical/endpoints.json)
 
 ## Batch 71 historical package import closure
 
