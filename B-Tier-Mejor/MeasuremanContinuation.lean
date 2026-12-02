@@ -759,28 +759,28 @@ theorem sobolevWeight_split {F : Type*} [SeminormedAddCommGroup F] (m : ℕ) (x 
 
 /-- The frequency-split weight bounds the weighted convolution by the
 sum of two convolutions, each with only one weighted input. -/
-theorem weighted_convolution_le {F : Type*} [SeminormedAddCommGroup F]
+theorem weighted_convolution_pair_le {F : Type*} [SeminormedAddCommGroup F]
     [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
-    (μ : Measure F) {a : F → ℝ≥0∞} (ha : Measurable a) (m : ℕ) (x : F) :
+    (μ : Measure F) {a b : F → ℝ≥0∞} (ha : Measurable a) (hb : Measurable b) (m : ℕ) (x : F) :
     let w (y : F) := ENNReal.ofReal ((1 + ‖y‖) ^ m)
-    w x * (∫⁻ y, a y * a (x - y) ∂μ) ≤
+    w x * (∫⁻ y, a y * b (x - y) ∂μ) ≤
       ENNReal.ofReal ((2 : ℝ) ^ m) *
-        ((∫⁻ y, (w y * a y) * a (x - y) ∂μ) +
-          (∫⁻ y, a y * (w (x - y) * a (x - y)) ∂μ)) := by
+        ((∫⁻ y, (w y * a y) * b (x - y) ∂μ) +
+          (∫⁻ y, a y * (w (x - y) * b (x - y)) ∂μ)) := by
   let w (y : F) := ENNReal.ofReal ((1 + ‖y‖) ^ m)
   let C := ENNReal.ofReal ((2 : ℝ) ^ m)
-  change w x * (∫⁻ y, a y * a (x - y) ∂μ) ≤ C *
-    ((∫⁻ y, (w y * a y) * a (x - y) ∂μ) +
-      (∫⁻ y, a y * (w (x - y) * a (x - y)) ∂μ))
+  change w x * (∫⁻ y, a y * b (x - y) ∂μ) ≤ C *
+    ((∫⁻ y, (w y * a y) * b (x - y) ∂μ) +
+      (∫⁻ y, a y * (w (x - y) * b (x - y)) ∂μ))
   have hw : Measurable w := by dsimp [w]; fun_prop
   have hx : Measurable (fun y : F => x - y) :=
     (continuous_const.sub continuous_id).measurable
-  have hleft : Measurable (fun y => (w y * a y) * a (x - y)) :=
-    (hw.mul ha).mul (ha.comp hx)
-  have hright : Measurable (fun y => a y * (w (x - y) * a (x - y))) :=
-    ha.mul ((hw.mul ha).comp hx)
-  have hprod : Measurable (fun y => a y * a (x - y)) := ha.mul (ha.comp hx)
-  have hsum : Measurable (fun y => (w y * a y) * a (x - y) + a y * (w (x - y) * a (x - y))) :=
+  have hleft : Measurable (fun y => (w y * a y) * b (x - y)) :=
+    (hw.mul ha).mul (hb.comp hx)
+  have hright : Measurable (fun y => a y * (w (x - y) * b (x - y))) :=
+    ha.mul ((hw.mul hb).comp hx)
+  have hprod : Measurable (fun y => a y * b (x - y)) := ha.mul (hb.comp hx)
+  have hsum : Measurable (fun y => (w y * a y) * b (x - y) + a y * (w (x - y) * b (x - y))) :=
     hleft.add hright
   rw [← lintegral_const_mul _ hprod, ← lintegral_add_left hleft,
     ← lintegral_const_mul _ hsum]
@@ -792,12 +792,22 @@ theorem weighted_convolution_le {F : Type*} [SeminormedAddCommGroup F]
       ← ENNReal.ofReal_mul (by positivity)]
     exact ENNReal.ofReal_le_ofReal (sobolevWeight_split m x y)
   calc
-    w x * (a y * a (x - y)) ≤ C * (w y + w (x - y)) * (a y * a (x - y)) :=
+    w x * (a y * b (x - y)) ≤ C * (w y + w (x - y)) * (a y * b (x - y)) :=
       by gcongr
-    _ = C * ((w y * a y) * a (x - y) + a y * (w (x - y) * a (x - y))) := by
+    _ = C * ((w y * a y) * b (x - y) + a y * (w (x - y) * b (x - y))) := by
       rw [mul_assoc, add_mul, ← mul_assoc (w y)]
       congr 2
       ac_rfl
+
+theorem weighted_convolution_le {F : Type*} [SeminormedAddCommGroup F]
+    [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
+    (μ : Measure F) {a : F → ℝ≥0∞} (ha : Measurable a) (m : ℕ) (x : F) :
+    let w (y : F) := ENNReal.ofReal ((1 + ‖y‖) ^ m)
+    w x * (∫⁻ y, a y * a (x - y) ∂μ) ≤
+      ENNReal.ofReal ((2 : ℝ) ^ m) *
+        ((∫⁻ y, (w y * a y) * a (x - y) ∂μ) +
+          (∫⁻ y, a y * (w (x - y) * a (x - y)) ∂μ)) :=
+  weighted_convolution_pair_le μ ha ha m x
 
 /-- The weighted convolution of one amplitude with itself is square
 integrable under the corresponding L¹ and weighted L² hypotheses. -/
@@ -905,6 +915,71 @@ theorem memLp_weighted_convolution {F : Type*} [SeminormedAddCommGroup F]
     rw [ENNReal.toReal_ofNat, heq]
     exact hbound
 
+/-- The weighted convolution of two amplitudes has a mixed square-mass
+bound with one weighted input and one integrable input in each term. -/
+theorem weighted_convolution_pair_square_mass_le {F : Type*} [SeminormedAddCommGroup F]
+    [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
+    (μ : Measure F) [SFinite μ] [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    [μ.IsAddRightInvariant] {a b : F → ℝ≥0∞} (ha : Measurable a) (hb : Measurable b) (m : ℕ) :
+    let w (y : F) := ENNReal.ofReal ((1 + ‖y‖) ^ m)
+    (∫⁻ x, (w x * (∫⁻ y, a y * b (x - y) ∂μ)) ^ 2 ∂μ) ≤
+      (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) ^ 2 *
+        ((∫⁻ x, b x ∂μ) ^ 2 * (∫⁻ x, (w x * a x) ^ 2 ∂μ) +
+          (∫⁻ x, a x ∂μ) ^ 2 * (∫⁻ x, (w x * b x) ^ 2 ∂μ)) := by
+  dsimp only
+  let w (y : F) := ENNReal.ofReal ((1 + ‖y‖) ^ m)
+  let C := ENNReal.ofReal ((2 : ℝ) ^ m)
+  let L (x : F) := ∫⁻ y, b y * (w (x - y) * a (x - y)) ∂μ
+  let R (x : F) := ∫⁻ y, a y * (w (x - y) * b (x - y)) ∂μ
+  have hw : Measurable w := by dsimp [w]; fun_prop
+  have hwa := hw.mul ha
+  have hwb := hw.mul hb
+  have hL : Measurable L := Measurable.lintegral_prod_right'
+    ((hb.comp measurable_snd).mul (hwa.comp (measurable_fst.sub measurable_snd)))
+  have hR : Measurable R := Measurable.lintegral_prod_right'
+    ((ha.comp measurable_snd).mul (hwb.comp (measurable_fst.sub measurable_snd)))
+  have hswap (x : F) : (∫⁻ y, (w y * a y) * b (x - y) ∂μ) = L x := by
+    have hm : Measurable (fun y => (w y * a y) * b (x - y)) :=
+      hwa.mul (hb.comp (measurable_const.sub measurable_id))
+    rw [← (μ.measurePreserving_sub_left x).lintegral_comp hm]
+    apply lintegral_congr
+    intro y
+    change (w (x - y) * a (x - y)) * b (x - (x - y)) = b y * (w (x - y) * a (x - y))
+    rw [sub_sub_cancel, mul_comm]
+  have hsquare (u v : ℝ≥0∞) : (C * (u + v)) ^ 2 ≤ (C * 2) ^ 2 * (u ^ 2 + v ^ 2) := by
+    have hsum : u + v ≤ 2 * max u v := by
+      rw [two_mul]
+      exact add_le_add (le_max_left _ _) (le_max_right _ _)
+    have hmax : max u v ^ 2 ≤ u ^ 2 + v ^ 2 := by
+      rcases le_total u v with h | h
+      · rw [max_eq_right h]
+        exact le_add_left (le_refl _)
+      · rw [max_eq_left h]
+        exact le_add_right (le_refl _)
+    calc
+      _ ≤ (C * (2 * max u v)) ^ 2 := by gcongr
+      _ = (C * 2) ^ 2 * max u v ^ 2 := by rw [← mul_assoc, mul_pow]
+      _ ≤ _ := by gcongr
+  change (∫⁻ x, (w x * (∫⁻ y, a y * b (x - y) ∂μ)) ^ 2 ∂μ) ≤ (C * 2) ^ 2 * _
+  calc
+    _ ≤ ∫⁻ x, (C * 2) ^ 2 * (L x ^ 2 + R x ^ 2) ∂μ := by
+      apply lintegral_mono
+      intro x
+      have hh := weighted_convolution_pair_le μ ha hb m x
+      change w x * (∫⁻ y, a y * b (x - y) ∂μ) ≤
+        C * ((∫⁻ y, (w y * a y) * b (x - y) ∂μ) + R x) at hh
+      rw [hswap] at hh
+      exact (pow_le_pow_left' hh 2).trans (hsquare (L x) (R x))
+    _ = (C * 2) ^ 2 * ((∫⁻ x, L x ^ 2 ∂μ) + ∫⁻ x, R x ^ 2 ∂μ) := by
+      have hm : Measurable (fun x => L x ^ 2 + R x ^ 2) :=
+        (hL.pow_const (2 : ℕ)).add (hR.pow_const (2 : ℕ))
+      rw [lintegral_const_mul _ hm,
+        lintegral_add_left (f := fun x => L x ^ 2) (hL.pow_const (2 : ℕ))]
+    _ ≤ _ := by
+      gcongr
+      · exact convolution_square_mass_le μ hb hwa
+      · exact convolution_square_mass_le μ ha hwb
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -934,3 +1009,5 @@ end Measureman
 #print axioms Measureman.inverseNorm_energy_of_fourier_ode
 
 #print axioms Measureman.inverseNorm_squaredMass_budget
+#print axioms Measureman.weighted_convolution_pair_le
+#print axioms Measureman.weighted_convolution_pair_square_mass_le
