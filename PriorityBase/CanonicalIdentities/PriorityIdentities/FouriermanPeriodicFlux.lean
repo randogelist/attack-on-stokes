@@ -655,6 +655,151 @@ theorem fourierman_periodic_restart_on_front {b ν : ℝ} (hb : 0 ≤ b) (hν : 
   intro t ht x
   exact restart_periodic_synthesis (u t) (fouriermanUnweight U t) (he t ht) x
 
+
+/-- One step of the spatial operator 1-Δ on continuous periodic fields.
+The witnesses are physical first and second coordinate derivatives. -/
+def FouriermanTorusResolventStep (v w : C(T, V)) : Prop :=
+  ∃ D DD : Fin d → C(T, V), (∀ j, FouriermanTorusPartial v (D j) j) ∧
+    (∀ j, FouriermanTorusPartial (D j) (DD j) j) ∧ ∀ x, w x = v x - ∑ j, DD j x
+
+private theorem restart_resolvent_step_coeff {v w : C(T, V)} (H : FouriermanTorusResolventStep v w) (k : K) :
+    mFourierCoeff (w : T → V) k = (1 + (2 * Real.pi * fouriermanLatticeLength k)^2) •
+      mFourierCoeff (v : T → V) k := by
+  obtain ⟨D, DD, hd, hdd, hw⟩ := H
+  let L : C(T, V) := ⟨fun x => ∑ j, DD j x, continuous_finsetSum _ fun j _ => (DD j).continuous⟩
+  have he : w = v - L := ContinuousMap.ext hw
+  change restartTorusCoeff k w = _ • restartTorusCoeff k v
+  rw [he, map_sub]
+  have hL : restartTorusCoeff k L = _ := fourierman_periodic_laplacian v D DD hd hdd k
+  rw [hL, neg_smul, sub_neg_eq_add, add_smul, one_smul, fourierman_wave_norm]
+  rfl
+
+/-- Bounded physical iterates of 1-Δ on a compact window supply a common
+summable envelope for every Fourier coefficient, including the zero mode. -/
+theorem fourierman_periodic_envelope_of_derivatives {b : ℝ} (hb : 0 ≤ b) (R : ℕ → ℝ → C(T, V))
+    (hstep : ∀ n < (d-1)+2, ∀ t ∈ Set.Icc 0 b, FouriermanTorusResolventStep (R n t) (R (n+1) t))
+    (htop : ContinuousOn (R ((d-1)+2)) (Set.Icc 0 b)) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Set.Icc 0 b, ∀ k : K,
+      ‖mFourierCoeff (R 0 t : T → V) k‖ ≤ B * fouriermanLatticeResolvent k := by
+  let N := (d-1)+2
+  obtain ⟨s, hs, hmax⟩ := isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.mpr hb) htop.norm
+  let B := ‖R N s‖
+  refine ⟨B, norm_nonneg _, ?_⟩
+  intro t ht k
+  let P := 1 + (2 * Real.pi * fouriermanLatticeLength k)^2
+  have hP : 0 < P := by dsimp [P]; positivity
+  have H (n : ℕ) (hn : n ≤ N) : mFourierCoeff (R n t : T → V) k =
+      P^n • mFourierCoeff (R 0 t : T → V) k := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [restart_resolvent_step_coeff (hstep n (Nat.lt_of_succ_le hn) t ht) k]
+      rw [ih (Nat.le_of_succ_le hn), smul_smul, pow_succ' P n]
+  have htN : ‖mFourierCoeff (R N t : T → V) k‖ ≤ B := by
+    calc
+      _ = ‖∫ x, mFourier (-k) x • R N t x‖ := rfl
+      _ ≤ ∫ x, ‖mFourier (-k) x • R N t x‖ := norm_integral_le_integral_norm _
+      _ ≤ ∫ _ : T, ‖R N t‖ := integral_mono
+        (((mFourier (-k)).continuous.smul (R N t).continuous).integrable_of_hasCompactSupport
+          (HasCompactSupport.of_compactSpace _)).norm (integrable_const _) (fun x => by
+            rw [norm_smul, restart_character_norm, one_mul]; exact (R N t).norm_coe_le_norm _)
+      _ = ‖R N t‖ := by simp
+      _ ≤ _ := hmax ht
+  rw [H N le_rfl, norm_smul, Real.norm_of_nonneg (pow_nonneg hP.le _)] at htN
+  change _ ≤ B * (P ^ N)⁻¹
+  rw [← div_eq_mul_inv, le_div_iff₀ (pow_pos hP _), mul_comm]
+  exact htN
+
+/-- The same spatial decay also implies finiteness of the native slice
+budget with its dimensional Fourier weight. -/
+theorem fourierman_periodic_slice_of_envelope (f : K → V) {B : ℝ}
+    (hf : ∀ k, ‖f k‖ ≤ B * fouriermanLatticeResolvent k) :
+    Summable (fun k => fouriermanLatticeLength k ^ (d-1) * ‖f k‖ ^ 2) := by
+  apply ((fourierman_lattice_resolvent_summable d).mul_left (B ^ 2)).of_nonneg_of_le
+  · intro k
+    exact mul_nonneg (pow_nonneg (Real.sqrt_nonneg _) _) (sq_nonneg _)
+  · intro k
+    let x := fouriermanLatticeLength k
+    let H := 1 + (2 * Real.pi * x)^2
+    have hx : 0 ≤ x := Real.sqrt_nonneg _
+    have h₁ : 1 ≤ H := by unfold H; nlinarith [sq_nonneg (2 * Real.pi * x)]
+    have hpos : 0 < H := zero_lt_one.trans_le h₁
+    have hxH : x ≤ H := by
+      have ha : x ≤ 2 * Real.pi * x := by nlinarith [mul_nonneg (show 0 ≤ 2*Real.pi-1 by linarith [Real.pi_gt_three]) hx]
+      dsimp [H]
+      nlinarith [sq_nonneg (2 * Real.pi * x - 1/2)]
+    have hp : x^(d-1) ≤ H^((d-1)+2) := (pow_le_pow_left₀ hx hxH _).trans (pow_le_pow_right₀ h₁ (by omega))
+    let W := fouriermanLatticeResolvent k
+    have hw : 0 ≤ W := by dsimp [W, fouriermanLatticeResolvent]; positivity
+    have hz : x^(d-1)*W ≤ 1 := by
+      change x^(d-1)*(H^((d-1)+2))⁻¹ ≤ 1
+      rwa [← div_eq_mul_inv, div_le_one (pow_pos hpos _)]
+    calc
+      _ ≤ x^(d-1) * (B*W)^2 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) (hf k) _) (pow_nonneg hx _)
+      _ = (B^2 * W) * (x^(d-1)*W) := by ring
+      _ ≤ _ := mul_le_of_le_one_right (mul_nonneg (sq_nonneg _) hw) hz
+
+
+/-- Pointwise Fourier synthesis is bounded by the lattice L¹ norm. -/
+private theorem restart_periodic_velocity_bound {h M : ℝ} (U : FouriermanPath h Freq) (hu : ‖U‖ ≤ 2*M)
+    (t : Set.Ioc (0 : ℝ) h) (v : C(T, V))
+    (hv : ∀ x : T, HasSum (fun k : K => mFourier k x • fouriermanUnweight U t.val k) (v x)) :
+    ‖v‖ ≤ t.val ^ (-(1/4:ℝ)) * (2*M) := by
+  have hM : 0 ≤ 2*M := (norm_nonneg U).trans hu
+  let f := fouriermanUnweight U t.val
+  have hF : ‖f‖ ≤ t.val ^ (-(1/4:ℝ)) * (2*M) := by
+    dsimp only [f, fouriermanUnweight]
+    rw [dif_pos t.property, norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg t.property.1.le _)]
+    exact mul_le_mul_of_nonneg_left ((U.norm_coe_le_norm t).trans hu) (Real.rpow_nonneg t.property.1.le _)
+  apply (ContinuousMap.norm_le _ (mul_nonneg (Real.rpow_nonneg t.property.1.le _) hM)).2
+  intro x
+  have hn : Summable (fun k : K => ‖mFourier k x • f k‖) := by
+    simpa only [norm_smul, restart_character_norm, one_mul] using integrable_count_iff.mp (L1.integrable_coeFn f)
+  rw [← (hv x).tsum_eq]
+  refine (norm_tsum_le_tsum_norm hn).trans (le_trans ?_ hF)
+  rw [restart_lattice_norm]
+  exact le_of_eq (tsum_congr fun k => by rw [norm_smul, restart_character_norm, one_mul])
+
+/-- Local existence and agreement with the physical periodic velocity using
+only the physical front and its compact-window spatial derivatives. Both
+the slice budget and the summable Fourier envelope follow from those jets. -/
+theorem fourierman_periodic_restart_of_derivatives {b ν : ℝ} (hb : 0 ≤ b) (hν : 0 < ν)
+    (u ut : ℝ → C(T, V)) (p : ℝ → C(T, ℂ)) (g : ℝ → C(T, V)) (Du DDu : ℝ → Fin d → C(T, V))
+    (R : ℕ → ℝ → C(T, V)) (hR : R 0 = u)
+    (hstep : ∀ n < (d-1)+2, ∀ t ∈ Set.Icc 0 b, FouriermanTorusResolventStep (R n t) (R (n+1) t))
+    (htop : ContinuousOn (R ((d-1)+2)) (Set.Icc 0 b))
+    (htime : ∀ r ∈ Set.Icc 0 b, HasDerivAt u (ut r) r)
+    (hN : ContinuousOn (fun r => fouriermanTorusAdvection (u r) (Du r)) (Set.Icc 0 b))
+    (hDu : ∀ r ∈ Set.Icc 0 b, ∀ j, FouriermanTorusPartial (u r) (Du r j) j)
+    (hDDu : ∀ r ∈ Set.Icc 0 b, ∀ j, FouriermanTorusPartial (Du r j) (DDu r j) j)
+    (hsol : ∀ r ∈ Set.Icc 0 b, ∀ x : T, ∑ j, Du r j x j = 0)
+    (hg : ∀ r ∈ Set.Icc 0 b, ∀ j : Fin d, FouriermanTorusPartial (p r)
+      ⟨fun x => g r x j, (PiLp.proj 2 (𝕜 := ℂ) (fun _ : Fin d => ℂ) j).continuous.comp (g r).continuous⟩ j)
+    (hm : ∀ r ∈ Set.Icc 0 b, ∀ x, ut r x + (∑ j, (u r x j) • Du r j x) + g r x = ν • ∑ j, DDu r j x)
+    (hzero : mFourierCoeff (u 0 : T → V) 0 = 0) :
+    let f := mFourierCoeff (u 0 : T → V)
+    let Q := ∑' k : K, fouriermanLatticeLength k ^ (d-1) * ‖f k‖ ^ 2
+    let M := fouriermanSliceSize (2*d*(3:ℝ)^(d-1)) ν Q
+    let h := fouriermanRestartTime ν M
+    let wave := fun k : K => fouriermanWave (fun j => (k j : ℝ))
+    ∃ A U : FouriermanPath h Freq, ‖A‖ ≤ M ∧ ‖U‖ ≤ 2*M ∧
+      (∀ t : Set.Ioc (0 : ℝ) h, ∀ k : K, A t k = t.val^(1/4:ℝ) • (Real.exp (-(ν*t*‖wave k‖^2)) • f k)) ∧
+      U = A - fouriermanPathDuhamel (h := h) Measure.count wave (measurable_of_countable _) hν
+        (fourierman_restart_time_pos hν (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).le U U ∧
+      ∀ t ∈ Set.Ioc 0 (min b h),
+        (∀ x : T, HasSum (fun k : K => mFourier k x • fouriermanUnweight U t k) (u t x)) ∧
+          ‖u t‖ ≤ t ^ (-(1/4:ℝ)) * (2*M) := by
+  obtain ⟨B,hB,H⟩ := fourierman_periodic_envelope_of_derivatives hb R hstep htop
+  rw [hR] at H
+  obtain ⟨A,U,hA,hU,hfree,hfix,he⟩ := fourierman_periodic_restart_on_front hb hν u ut p g Du DDu
+    ((fourierman_lattice_resolvent_summable d).mul_left B)
+    (fun k => mul_nonneg hB (by unfold fouriermanLatticeResolvent; positivity))
+    H htime hN hDu hDDu hsol hg hm hzero
+    (fourierman_periodic_slice_of_envelope _ (H 0 ⟨le_rfl, hb⟩))
+  refine ⟨A,U,hA,hU,hfree,hfix,?_⟩
+  intro t ht
+  exact ⟨he t ht, restart_periodic_velocity_bound U hU ⟨t, ht.1, le_trans ht.2 (min_le_right _ _)⟩ (u t) (he t ht)⟩
+
 end Mejor.Fourierman
 end
 
@@ -664,3 +809,5 @@ end
 #print axioms Mejor.Fourierman.fourierman_periodic_front_overlap
 
 #print axioms Mejor.Fourierman.fourierman_periodic_restart_on_front
+
+#print axioms Mejor.Fourierman.fourierman_periodic_restart_of_derivatives
