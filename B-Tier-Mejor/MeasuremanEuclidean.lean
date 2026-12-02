@@ -833,6 +833,34 @@ theorem inverseSqrt_heatKernel_timeIntegral {a t : ℝ} (ha : 0 < a) (ht : 0 ≤
       norm_num [c, ← Real.sqrt_eq_rpow, div_eq_mul_inv]
       ring
 
+/-- A measurable Duhamel integrand bounded by the heat kernel has a
+Bochner integral with the expected square-root time bound. -/
+theorem heatDuhamel_norm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {a t M : ℝ} (ha : 0 < a) (ht : 0 ≤ t) (hM : 0 ≤ M) {f : ℝ → E}
+    (hm : AEStronglyMeasurable f (volume.restrict (Set.Ioc 0 t)))
+    (hb : ∀ s ∈ Set.Ioo 0 t, ‖f s‖ ≤ M * (Real.sqrt (a * (t - s)))⁻¹) :
+    IntervalIntegrable f volume 0 t ∧
+      ‖∫ s in 0..t, f s‖ ≤ M * (2 * Real.sqrt t / Real.sqrt a) := by
+  let g (s : ℝ) := M * (Real.sqrt (a * (t - s)))⁻¹
+  have hgn (s : ℝ) : 0 ≤ g s := mul_nonneg hM (inv_nonneg.mpr (Real.sqrt_nonneg _))
+  have hk := inverseSqrt_heatKernel_timeIntegral ha ht
+  have hgi : IntervalIntegrable g volume 0 t := hk.1.const_mul M
+  have hb' : (fun s => ‖f s‖) ≤ᵐ[volume.restrict (Set.Icc 0 t)] g := by
+    rw [← restrict_Ioo_eq_restrict_Icc]
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    exact hb s hs
+  have hi : IntervalIntegrable f volume 0 t := by
+    apply hgi.mono_fun
+    · simpa only [Set.uIoc_of_le ht] using hm
+    · rw [Set.uIoc_of_le ht]
+      filter_upwards [hb'.filter_mono (ae_mono (Measure.restrict_mono Set.Ioc_subset_Icc_self le_rfl))]
+        with s hs
+      simpa only [Real.norm_of_nonneg (hgn s)] using hs
+  refine ⟨hi, (intervalIntegral.norm_integral_le_integral_norm ht).trans ?_⟩
+  have hle := intervalIntegral.integral_mono_ae_restrict ht hi.norm hgi hb'
+  unfold g at hle
+  rwa [intervalIntegral.integral_const_mul, hk.2] at hle
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -864,3 +892,4 @@ end Measureman
 #print axioms Measureman.heat_derivative_multiplier_le
 #print axioms Measureman.memLp_heat_of_fourier_divergence
 #print axioms Measureman.inverseSqrt_heatKernel_timeIntegral
+#print axioms Measureman.heatDuhamel_norm_le
