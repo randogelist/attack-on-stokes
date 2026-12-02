@@ -1493,6 +1493,65 @@ theorem eLpNorm_heat_projected_divergence_sub_le {V E F : Type*}
       rw [mul_sub]
       exact heat_derivative_multiplier_time_lipschitz (norm_nonneg x) ha hs ht
 
+/-- The output-frequency contraction of the Fourier tensor convolution. -/
+noncomputable def euclideanFourierDivergence {V E : Type*}
+    [MeasurableSpace V] [Sub V] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) (frequency f g : V → E) (x : V) : E :=
+  ∫ y, inner ℂ (frequency x) (f y) • g (x - y) ∂μ
+
+/-- Changing either input on a null set leaves every convolution fiber
+unchanged. This is the representative-independence needed for L² inputs. -/
+theorem euclideanFourierDivergence_congr {V E : Type*}
+    [MeasurableSpace V] [AddGroup V] [MeasurableAdd₂ V] [MeasurableNeg V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E]
+    (μ : Measure V) [μ.IsNegInvariant] [μ.IsAddLeftInvariant]
+    (frequency : V → E) {f f' g g' : V → E} (hf : f =ᵐ[μ] f') (hg : g =ᵐ[μ] g') :
+    euclideanFourierDivergence μ frequency f g =
+      euclideanFourierDivergence μ frequency f' g' := by
+  funext x
+  apply integral_congr_ae
+  have hshift : (fun y => g (x - y)) =ᵐ[μ] fun y => g' (x - y) :=
+    (μ.measurePreserving_sub_left x).quasiMeasurePreserving.ae_eq_comp hg
+  filter_upwards [hf, hshift] with y hy hy'
+  rw [hy, hy']
+
+/-- The positive-time projected convolution acts on weighted Fourier L²
+classes, represented as L² after multiplication by the weight. -/
+theorem existsUnique_heat_bilinear_L2 {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {a : ℝ} (ha : 0 < a)
+    (U W : Lp E 2 (volume : Measure V)) :
+    let w (x : V) := (1 + ‖x‖) ^ m
+    let f (x : V) := (w x)⁻¹ • U x
+    let g (x : V) := (w x)⁻¹ • W x
+    ∃! Z : Lp E 2 (volume : Measure V),
+      (Z : V → E) =ᵐ[volume] fun x => Real.exp (-(a * ‖x‖ ^ 2)) •
+        euclideanLeray (frequency x) (w x • euclideanFourierDivergence volume frequency f g x) := by
+  dsimp only
+  let w (x : V) := (1 + ‖x‖) ^ m
+  let f (x : V) := (w x)⁻¹ • U x
+  let g (x : V) := (w x)⁻¹ • W x
+  have hw (x : V) : 0 < w x := by dsimp [w]; positivity
+  have hwInv : Measurable (fun x => (w x)⁻¹) := by dsimp [w]; fun_prop
+  have hf : Measurable f := hwInv.smul (Lp.stronglyMeasurable U).measurable
+  have hg : Measurable g := hwInv.smul (Lp.stronglyMeasurable W).measurable
+  have hweighted (Y : Lp E 2 (volume : Measure V)) :
+      MemLp (fun x => w x • ((w x)⁻¹ • Y x)) 2 volume := by
+    have heq : (fun x => w x • ((w x)⁻¹ • Y x)) = (Y : V → E) := by
+      funext x
+      rw [smul_smul, mul_inv_cancel₀ (hw x).ne', one_smul]
+    rw [heq]
+    exact Lp.memLp Y
+  have h := eLpNorm_heat_bilinear_of_weighted_L2 hfreq hnorm hf hg hm ha
+    (hweighted U) (hweighted W)
+  refine ⟨h.1.toLp _, h.1.coeFn_toLp, ?_⟩
+  intro Z hZ
+  exact Lp.ext (hZ.trans h.1.coeFn_toLp.symm)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1541,3 +1600,5 @@ end Measureman
 #print axioms Measureman.continuousOn_bilinear_heatDuhamel
 #print axioms Measureman.heat_derivative_multiplier_time_lipschitz
 #print axioms Measureman.eLpNorm_heat_projected_divergence_sub_le
+#print axioms Measureman.euclideanFourierDivergence_congr
+#print axioms Measureman.existsUnique_heat_bilinear_L2
