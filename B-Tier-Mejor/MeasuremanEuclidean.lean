@@ -2179,25 +2179,25 @@ theorem mild_join_identity {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
 
 /-- Local Euclidean mild evolution in the weighted Fourier Sobolev space.
 The chosen time interval depends only on the norm bound and viscosity. -/
-theorem exists_euclidean_mild_solution {V E : Type*}
+theorem exists_uniform_euclidean_mild_solution {V E : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
     {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
-    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν)
-    (initial : Lp E 2 (volume : Measure V)) {M : ℝ} (hM : ‖initial‖ ≤ M) :
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν) :
     let H := Lp E 2 (volume : Measure V)
     let w (x : V) := (1 + ‖x‖) ^ m
     let unweight (U : H) (x : V) := (w x)⁻¹ • U x
     let a := ν * (2 * Real.pi) ^ 2
     let σ : ℂ := -(2 * Real.pi) * Complex.I
-    ∃ (T : ℝ) (hT : 0 < T) (K : ℝ → H →L[ℝ] H →L[ℝ] H)
-      (free : ℝ → H) (U : C(Set.Icc (0 : ℝ) T, H)),
-      ContinuousOn K (Set.Ioi 0) ∧ Continuous free ∧
+    ∃ (K : ℝ → H →L[ℝ] H →L[ℝ] H) (C : ℝ), 0 ≤ C ∧ ContinuousOn K (Set.Ioi 0) ∧
+      (∀ s > 0, ∀ Y Z : H, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹) ∧
       (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
         σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
           (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
+      ∀ M : ℝ, 0 ≤ M → ∃ (T : ℝ) (hT : 0 < T), ∀ initial : H, ‖initial‖ ≤ M →
+      ∃ (free : ℝ → H) (U : C(Set.Icc (0 : ℝ) T, H)), Continuous free ∧
       (∀ t ≥ 0, (free t : V → E) =ᵐ[volume] fun x =>
         Real.exp (-(a * t * ‖x‖ ^ 2)) • initial x) ∧
       U ⟨0, le_rfl, hT.le⟩ = initial ∧ ‖U‖ ≤ 2 * M ∧
@@ -2216,7 +2216,6 @@ theorem exists_euclidean_mild_solution {V E : Type*}
   let a := ν * (2 * Real.pi) ^ 2
   let σ : ℂ := -(2 * Real.pi) * Complex.I
   have ha : 0 < a := mul_pos hν (sq_pos_of_pos (by positivity))
-  have hM₀ := (norm_nonneg initial).trans hM
   obtain ⟨B, hBc, hB⟩ := exists_continuous_heat_bilinearCLM hfreq hnorm hm
   let K (t : ℝ) : H →L[ℝ] H →L[ℝ] H := σ • B (a * t)
   have hc : ContinuousOn K (Set.Ioi 0) := by
@@ -2233,11 +2232,18 @@ theorem exists_euclidean_mild_solution {V E : Type*}
     rw [norm_smul]
     exact (mul_le_mul_of_nonneg_left (hB (a * s) (mul_pos ha hs) Y Z).2 (norm_nonneg _)).trans_eq
       (by dsimp [C]; ring)
-  obtain ⟨heat, hheat, hheat₀, hheatrep⟩ := exists_continuous_heat_L2 (Lp.memLp initial)
-  let free (t : ℝ) := heat (a * t)
-  have hfreec : Continuous free := hheat.comp (continuous_const.mul continuous_id)
-  have hfree₀ : free 0 = initial := by
-    simpa [free] using hheat₀
+  have hKrep (t : ℝ) (ht : 0 < t) (Y Z : H) :
+      (K t Y Z : V → E) =ᵐ[volume] fun x => σ •
+        (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (((1 + ‖x‖) ^ m : ℝ) • euclideanFourierDivergence volume frequency
+            (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Y y)
+            (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Z y) x)) := by
+    filter_upwards [Lp.coeFn_smul σ (B (a * t) Y Z), (hB (a * t) (mul_pos ha ht) Y Z).1]
+      with x hx hBx
+    change (σ • B (a * t) Y Z) x = _
+    rw [hx, Pi.smul_apply, hBx]
+  refine ⟨K, C, hC, hc, hKn, hKrep, ?_⟩
+  intro M hM₀
   let T := (Real.sqrt a / (16 * (C + 1) * (M + 1))) ^ 2
   have hden : 0 < 16 * (C + 1) * (M + 1) := by positivity
   have hq : 0 < Real.sqrt a / (16 * (C + 1) * (M + 1)) :=
@@ -2256,6 +2262,13 @@ theorem exists_euclidean_mild_solution {V E : Type*}
     rw [he, div_le_iff₀ (by positivity)]
     nlinarith
   obtain ⟨D, hD⟩ := exists_heatDuhamelCLM ha hT.le hC K hc hKn
+  refine ⟨T, hT, ?_⟩
+  intro initial hM
+  obtain ⟨heat, hheat, hheat₀, hheatrep⟩ := exists_continuous_heat_L2 (Lp.memLp initial)
+  let free (t : ℝ) := heat (a * t)
+  have hfreec : Continuous free := hheat.comp (continuous_const.mul continuous_id)
+  have hfree₀ : free 0 = initial := by
+    simpa [free] using hheat₀
   let freePath : C(Set.Icc (0 : ℝ) T, H) :=
     ⟨fun t => free t, hfreec.comp continuous_subtype_val⟩
   have hfreeM : ‖freePath‖ ≤ M := by
@@ -2274,16 +2287,6 @@ theorem exists_euclidean_mild_solution {V E : Type*}
     have he := congrArg (fun u : C(Set.Icc (0 : ℝ) T, H) => u t) hU.2
     change U t = free t + D U U t at he
     rwa [(hD U U).1 t] at he
-  have hKrep (t : ℝ) (ht : 0 < t) (Y Z : H) :
-      (K t Y Z : V → E) =ᵐ[volume] fun x => σ •
-        (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
-          (((1 + ‖x‖) ^ m : ℝ) • euclideanFourierDivergence volume frequency
-            (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Y y)
-            (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Z y) x)) := by
-    filter_upwards [Lp.coeFn_smul σ (B (a * t) Y Z), (hB (a * t) (mul_pos ha ht) Y Z).1]
-      with x hx hBx
-    change (σ • B (a * t) Y Z) x = _
-    rw [hx, Pi.smul_apply, hBx]
   have hfreerep (t : ℝ) (ht : 0 ≤ t) :
       (free t : V → E) =ᵐ[volume] fun x => Real.exp (-(a * t * ‖x‖ ^ 2)) • initial x := by
     simpa [free, max_eq_left (mul_nonneg ha.le ht)] using (hheatrep (a * t)).2
@@ -2291,7 +2294,7 @@ theorem exists_euclidean_mild_solution {V E : Type*}
     apply Lp.ext
     refine (hfreerep t ht).trans ?_
     simpa only [max_eq_left (mul_nonneg ha.le ht)] using (heatL2_ae_eq (a * t) initial).symm
-  refine ⟨T, hT, K, free, U, hc, hfreec, hKrep, hfreerep, ?_, hU.1, hUeq, ?_, ?_⟩
+  refine ⟨free, U, hfreec, hfreerep, ?_, hU.1, hUeq, ?_, ?_⟩
   · simpa only [intervalIntegral.integral_same, add_zero, hfree₀] using hUeq ⟨0, le_rfl, hT.le⟩
   · intro W hW hWeq
     apply huniq W
@@ -2356,6 +2359,43 @@ theorem exists_euclidean_mild_solution {V E : Type*}
       (hi r) (hi t) (hEq r) (hEq t)
     rw [hu_eq r, hu_eq t] at h
     exact h
+
+theorem exists_euclidean_mild_solution {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν)
+    (initial : Lp E 2 (volume : Measure V)) {M : ℝ} (hM : ‖initial‖ ≤ M) :
+    let H := Lp E 2 (volume : Measure V)
+    let w (x : V) := (1 + ‖x‖) ^ m
+    let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+    let a := ν * (2 * Real.pi) ^ 2
+    let σ : ℂ := -(2 * Real.pi) * Complex.I
+    ∃ (T : ℝ) (hT : 0 < T) (K : ℝ → H →L[ℝ] H →L[ℝ] H)
+      (free : ℝ → H) (U : C(Set.Icc (0 : ℝ) T, H)),
+      ContinuousOn K (Set.Ioi 0) ∧ Continuous free ∧
+      (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+        σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
+      (∀ t ≥ 0, (free t : V → E) =ᵐ[volume] fun x =>
+        Real.exp (-(a * t * ‖x‖ ^ 2)) • initial x) ∧
+      U ⟨0, le_rfl, hT.le⟩ = initial ∧ ‖U‖ ≤ 2 * M ∧
+      (∀ t : Set.Icc (0 : ℝ) T, U t = free t +
+        ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le U s) (Set.IccExtend hT.le U s)) ∧
+      (∀ W : C(Set.Icc (0 : ℝ) T, H), ‖W‖ ≤ 2 * M →
+        (∀ t : Set.Icc (0 : ℝ) T, W t = free t +
+          ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT.le W s) (Set.IccExtend hT.le W s)) →
+        W = U) ∧
+      ∀ r t : Set.Icc (0 : ℝ) T, (r : ℝ) ≤ t →
+        U t = heatL2 (a * ((t : ℝ) - r)) (U r) +
+          ∫ s in (r : ℝ)..(t : ℝ), K ((t : ℝ) - s)
+            (Set.IccExtend hT.le U s) (Set.IccExtend hT.le U s) := by
+  obtain ⟨K, C, _, hc, _, hKrep, hlocal⟩ := exists_uniform_euclidean_mild_solution hfreq hnorm hm hν
+  obtain ⟨T, hT, hsolve⟩ := hlocal M ((norm_nonneg initial).trans hM)
+  obtain ⟨free, U, hfc, hrest⟩ := hsolve initial hM
+  exact ⟨T, hT, K, free, U, hc, hfc, hKrep, hrest⟩
 
 /-- Two continuous mild paths with the same free evolution agree on a
 short interval determined by their common norm bound. -/
@@ -3550,6 +3590,58 @@ theorem exists_euclidean_mild_budget_rep {V E : Type*}
     initial U K hK hKn hKrep hU hfin hsmall
   exact ⟨f, hf, hrep, fun t ht => ⟨(hb t ht).1, (hb t ht).2.1, (hb t ht).2.2.1⟩⟩
 
+/-- One positive restart time works for the endpoint of every local solution from the original small datum. -/
+theorem euclidean_mild_uniform_restart {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {ν : ℝ} (hν : 0 < ν) (initial : Lp E 2 (volume : Measure V)) :
+    let H := Lp E 2 (volume : Measure V)
+    let w (x : V) := (1 + ‖x‖) ^ (m + 1)
+    let unweight (U : H) (x : V) := (w x)⁻¹ • U x
+    let a := ν * (2 * Real.pi) ^ 2
+    let σ : ℂ := -(2 * Real.pi) * Complex.I
+    let A₀ := ∫⁻ x, ‖unweight initial x‖ₑ / ‖x‖ₑ
+    A₀ ≠ ⊤ → ‖σ‖ * A₀.toReal < a →
+    ∃ (K : ℝ → H →L[ℝ] H →L[ℝ] H) (C : ℝ), 0 ≤ C ∧ ContinuousOn K (Set.Ioi 0) ∧
+      (∀ s > 0, ∀ Y Z : H, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹) ∧
+      (∀ t > 0, ∀ Y Z : H, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+        σ • (Real.exp (-(a * t * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+          (w x • euclideanFourierDivergence volume frequency (unweight Y) (unweight Z) x))) ∧
+      ∃ (δ : ℝ) (hδ : 0 < δ),
+        let solves (T : ℝ) (hT : 0 ≤ T) (y : H) (U : C(Set.Icc (0 : ℝ) T, H)) :=
+          ∀ t : Set.Icc (0 : ℝ) T, U t = heatL2 (a * t) y +
+            ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT U s) (Set.IccExtend hT U s)
+        (∃ U, solves δ hδ.le initial U) ∧
+        ∀ T (hT : 0 ≤ T) U, solves T hT initial U →
+          ∃ W, solves δ hδ.le (U ⟨T, hT, le_rfl⟩) W := by
+  intro H w unweight a σ A₀ hfin hsmall
+  have ha : 0 < a := by dsimp [a]; positivity
+  obtain ⟨K, C, hC, hc, hKn, hKrep, hlocal⟩ :=
+    exists_uniform_euclidean_mild_solution hfreq hnorm (m := m+1) (by omega) hν
+  let L : ℝ := 4 * (2 * a)⁻¹ * (‖σ‖ * (2 ^ (m+1) * 2)) ^ 2
+  let bound := 4 * ‖initial‖ ^ 2 * Real.exp (L * (A₀.toReal ^ 2 / (a - ‖σ‖ * A₀.toReal)))
+  let M := max ‖initial‖ (Real.sqrt bound)
+  obtain ⟨δ, hδ, hsolve⟩ := hlocal M ((norm_nonneg _).trans (le_max_left ..))
+  refine ⟨K, C, hC, hc, hKn, hKrep, δ, hδ, ?_⟩
+  intro solves
+  have localPath (y : H) (hy : ‖y‖ ≤ M) : ∃ U, solves δ hδ.le y U := by
+    obtain ⟨free, U, _, _, hstart, _, _, _, hrestart⟩ := hsolve y hy
+    refine ⟨U, fun t => ?_⟩
+    have h := hrestart ⟨0, le_rfl, hδ.le⟩ t t.property.1
+    simpa only [sub_zero, hstart] using h
+  refine ⟨localPath initial (le_max_left ..), ?_⟩
+  intro T hT U hU
+  have hrep (t : ℝ) (ht : 0 < t) (Y Z : H) := (hKrep t ht Y Z).trans
+    (Filter.Eventually.of_forall fun x => smul_comm σ (Real.exp (-(a * t * ‖x‖ ^ 2))) _)
+  obtain ⟨f, hf, hrepU, hb⟩ := exists_euclidean_mild_restart_bound hfreq hnorm hm ha hT σ hC
+    initial U K hc hKn hrep hU hfin hsmall
+  have hsq := (hb T ⟨hT, le_rfl⟩).2.2.2
+  rw [Set.IccExtend_of_mem hT U (show T ∈ Set.Icc 0 T from ⟨hT, le_rfl⟩)] at hsq
+  exact localPath _ ((Real.le_sqrt_of_sq_le hsq).trans (le_max_right ..))
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3643,3 +3735,5 @@ end Measureman
 #print axioms Measureman.exists_euclidean_mild_energy_pair
 #print axioms Measureman.weighted_energy_eq_state_norm
 #print axioms Measureman.exists_euclidean_mild_restart_bound
+#print axioms Measureman.exists_uniform_euclidean_mild_solution
+#print axioms Measureman.euclidean_mild_uniform_restart
