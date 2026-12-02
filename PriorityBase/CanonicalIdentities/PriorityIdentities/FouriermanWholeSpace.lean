@@ -2877,3 +2877,48 @@ end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_heatH1CLM_norm_le_kernel
 #print axioms Mejor.Fourierman.wholeSpaceThree_heat_kernel_integral
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- Duhamel integrand in the heat-lag variable, valued in native H¹. -/
+noncomputable def wholeSpaceThreeHeatDuhamelIntegrand
+    (F : ℝ → SpatialL2) (T r : ℝ) : PhysicalH1 :=
+  if hr : 0 < r then wholeSpaceThreeHeatH1CLM r hr (F (T - r)) else 0
+
+/-- Bounded measurable forcing gives an integrable native H¹ Duhamel term
+with the explicit mass of the smoothing kernel. -/
+theorem wholeSpaceThree_heat_duhamel_bound
+    (F : ℝ → SpatialL2) (T M : ℝ) (hT : 0 ≤ T)
+    (hF : ∀ s ∈ Set.Ioo 0 T, ‖F s‖ ≤ M)
+    (hm : AEStronglyMeasurable (wholeSpaceThreeHeatDuhamelIntegrand F T)
+      (volume.restrict (Set.Ioo 0 T))) :
+    IntegrableOn (wholeSpaceThreeHeatDuhamelIntegrand F T) (Set.Ioo 0 T) volume ∧
+      ‖∫ r in Set.Ioo 0 T, wholeSpaceThreeHeatDuhamelIntegrand F T r‖ ≤
+        (T + 2 * (Real.sqrt 2 * Real.pi) * Real.sqrt T) * M := by
+  let μ := (volume : Measure ℝ).restrict (Set.Ioo 0 T)
+  have hk : Integrable wholeSpaceThreeHeatKernelBound μ :=
+    ((intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mp
+      (wholeSpaceThree_heat_kernel_intervalIntegrable T)).mono_set Set.Ioo_subset_Ioc_self
+  have hb : ∀ᵐ r ∂μ, ‖wholeSpaceThreeHeatDuhamelIntegrand F T r‖ ≤
+      wholeSpaceThreeHeatKernelBound r * M := by
+    filter_upwards [ae_restrict_mem (μ := volume) (measurableSet_Ioo (a := 0) (b := T))]
+      with r hr
+    rw [wholeSpaceThreeHeatDuhamelIntegrand, dif_pos hr.1]
+    have hs : T - r ∈ Set.Ioo 0 T := ⟨sub_pos.mpr hr.2, sub_lt_self _ hr.1⟩
+    calc
+      _ ≤ ‖wholeSpaceThreeHeatH1CLM r hr.1‖ * ‖F (T - r)‖ :=
+        (wholeSpaceThreeHeatH1CLM r hr.1).le_opNorm _
+      _ ≤ wholeSpaceThreeHeatKernelBound r * M :=
+        mul_le_mul (wholeSpaceThree_heatH1CLM_norm_le_kernel r hr.1) (hF _ hs)
+          (norm_nonneg _) ((norm_nonneg (wholeSpaceThreeHeatH1CLM r hr.1)).trans
+            (wholeSpaceThree_heatH1CLM_norm_le_kernel r hr.1))
+  have hkM : Integrable (fun r => wholeSpaceThreeHeatKernelBound r * M) μ := hk.mul_const M
+  refine ⟨hkM.mono' hm hb, (norm_integral_le_of_norm_le hkM hb).trans_eq ?_⟩
+  rw [integral_mul_const]
+  exact congrArg (· * M) (wholeSpaceThree_heat_kernel_integral T hT)
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_heat_duhamel_bound
