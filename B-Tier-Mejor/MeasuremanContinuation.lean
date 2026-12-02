@@ -1315,6 +1315,53 @@ theorem inverseNorm_energy_of_ae_duhamel_convolution {F : Type*}
   rw [hpull] at hheat
   exact hheat.trans (add_le_add_right hforce _)
 
+/-- The frequency factor in a heat-divergence kernel has uniformly bounded
+squared time integral, including at the zero mode. -/
+theorem heatDivergence_time_square_le {a t : ℝ} (ha : 0 < a) (ht : 0 ≤ t) (r : ℝ) :
+    (∫⁻ s in Ioc 0 t, (ENNReal.ofReal (r * Real.exp (a * r ^ 2 * (s - t)))) ^ 2) ≤
+      ENNReal.ofReal ((2 * a)⁻¹) := by
+  let k (s : ℝ) := r ^ 2 * Real.exp ((2 * a * r ^ 2) * (s - t))
+  have hk : Continuous k := by dsimp [k]; fun_prop
+  have he (s : ℝ) : (ENNReal.ofReal (r * Real.exp (a * r ^ 2 * (s - t)))) ^ 2 ≤
+      ENNReal.ofReal (k s) := by
+    by_cases hr : 0 ≤ r
+    · rw [← ENNReal.ofReal_pow (mul_nonneg hr (Real.exp_pos _).le), mul_pow]
+      unfold k
+      rw [sq (Real.exp _), ← Real.exp_add]
+      apply le_of_eq
+      congr 3 <;> ring
+    · rw [ENNReal.ofReal_of_nonpos (mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hr) (Real.exp_pos _).le)]
+      simp
+  have hk₀ (s : ℝ) : 0 ≤ k s := mul_nonneg (sq_nonneg _) (Real.exp_pos _).le
+  calc
+    _ ≤ ∫⁻ s in Ioc 0 t, ENNReal.ofReal (k s) := lintegral_mono he
+    _ = ENNReal.ofReal (∫ s in 0..t, k s) := by
+      rw [intervalIntegral.integral_of_le ht]
+      exact (ofReal_integral_eq_lintegral_ofReal ((hk.intervalIntegrable 0 t).1)
+        (Filter.Eventually.of_forall hk₀)).symm
+    _ ≤ _ := by
+      apply ENNReal.ofReal_le_ofReal
+      unfold k
+      rw [intervalIntegral.integral_const_mul, ← one_div]
+      apply (le_div_iff₀ (by positivity : 0 < 2 * a)).mpr
+      have h := heatMode_remaining_add_dissipated (2 * a * r ^ 2) 0 t
+      linarith only [h, Real.exp_pos ((2 * a * r ^ 2) * (0 - t))]
+
+/-- Cauchy–Schwarz in time absorbs the output frequency of the divergence
+against the heat kernel before integrating the weighted Fourier energy. -/
+theorem heatDivergence_duhamel_square_le {a t : ℝ} (ha : 0 < a) (ht : 0 ≤ t)
+    (r : ℝ) {g : ℝ → ℝ≥0∞} (hg : Measurable g) :
+    (∫⁻ s in Ioc 0 t, ENNReal.ofReal (r * Real.exp (a * r ^ 2 * (s - t))) * g s) ^ 2 ≤
+      ENNReal.ofReal ((2 * a)⁻¹) * ∫⁻ s in Ioc 0 t, g s ^ 2 := by
+  let k (s : ℝ) := ENNReal.ofReal (r * Real.exp (a * r ^ 2 * (s - t)))
+  have hk : Measurable k := by dsimp [k]; fun_prop
+  have hc : (2 : ℝ).HolderConjugate 2 := by constructor <;> norm_num
+  have h := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (Ioc 0 t)) hc
+    hk.aemeasurable hg.aemeasurable
+  have hsq := pow_le_pow_left' h 2
+  simp only [Pi.mul_apply, ENNReal.rpow_two, mul_pow, sqrtENNReal_sq] at hsq
+  exact hsq.trans (mul_le_mul (heatDivergence_time_square_le ha ht r) le_rfl zero_le zero_le)
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
@@ -1356,3 +1403,5 @@ end Measureman
 #print axioms Measureman.inverseNorm_budget_of_integrated_energy
 #print axioms Measureman.inverseNorm_interpolation_ae
 #print axioms Measureman.inverseNorm_budget_of_lintegral_energy
+#print axioms Measureman.heatDivergence_time_square_le
+#print axioms Measureman.heatDivergence_duhamel_square_le
