@@ -503,6 +503,24 @@ theorem wholeSpaceThree_serrin_diverges_of_reciprocal
     rw [lintegral_const_mul c hm, hsing, ENNReal.mul_top hc]
   exact top_unique (hmul.symm.trans_le (lintegral_mono_ae hbound))
 
+/-- A positive product lower bound on the remaining lifetime and the
+Serrin density excludes a finite budget on the front. -/
+theorem wholeSpaceThree_no_finite_serrin_of_restart_bound
+    (T c : ℝ) (hT : 0 < T) (hc : 0 < c) (density : ℝ → ℝ)
+    (hrestart : ∀ᵐ t ∂((volume : Measure ℝ).restrict (Set.Ioo 0 T)),
+      c ≤ density t * (T - t)) :
+    ¬ ((∫⁻ t in Set.Ioo 0 T, ENNReal.ofReal (density t)) < ∞) := by
+  have hc' : ENNReal.ofReal c ≠ 0 := (ENNReal.ofReal_pos.mpr hc).ne'
+  have hinf := wholeSpaceThree_serrin_diverges_of_reciprocal
+    T hT (ENNReal.ofReal c) hc' (fun t => ENNReal.ofReal (density t)) (by
+      filter_upwards [hrestart, ae_restrict_mem (μ := volume)
+        (measurableSet_Ioo (a := 0) (b := T))] with t hprod ht
+      have hgap : 0 < T - t := sub_pos.mpr ht.2
+      rw [← ENNReal.ofReal_mul hc.le, ← div_eq_mul_inv]
+      exact ENNReal.ofReal_le_ofReal ((div_le_iff₀ hgap).mpr hprod))
+  rw [hinf]
+  exact lt_irrefl _
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
@@ -523,3 +541,4 @@ end Mejor.Fourierman
 #print axioms Mejor.Fourierman.wholeSpaceThree_native_gradient_of_classical_velocity
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_of_classical_native_budget
 #print axioms Mejor.Fourierman.wholeSpaceThree_serrin_diverges_of_reciprocal
+#print axioms Mejor.Fourierman.wholeSpaceThree_no_finite_serrin_of_restart_bound
