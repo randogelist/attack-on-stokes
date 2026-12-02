@@ -1,4 +1,5 @@
-import AHVRPrimeDyadicCount
+import AHVRPrimitiveGRH
+import AHVRPrimeWindowCount
 import AHVRPrimeContinuation
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction
 import Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi
@@ -38,7 +39,7 @@ theorem rawCharacterEstimate_of_importedFormula (hAHVR : ArithmeticHilbertVector
   classical
   have hline := primitiveGRH_of_arithmeticHilbertVectorResolvent hAHVR q χ hp
   obtain ⟨M, hM, hcount⟩ := reciprocalZeroBound_of_criticalLine χ hline
-    (characterDyadicZeroCount_of_ahvr hAHVR χ hp)
+    (characterDyadicZeroCount_of_unitWindows χ hp)
   obtain ⟨R, hR, shift⟩ := GlobalTheory.PerronShift.perron_shift
   obtain ⟨P, hP, perron⟩ := GlobalTheory.PerronPsi.truncated_perron_psi
   let m := fun ρ : ℂ => (analyticOrderNatAt χ.LFunction ρ : ℝ) / ‖ρ‖
@@ -114,7 +115,7 @@ theorem rawCharacterEstimate_of_importedFormula (hAHVR : ArithmeticHilbertVector
     simpa [mul_comm] using mul_le_mul_of_nonneg_right hxT (sq_nonneg (Real.log x))
   have hlogU : Real.log x ≤ U := by dsimp [U]; linarith
   have hP' := hp'.trans (show _ ≤ P * (2 * U^2) from mul_le_mul_of_nonneg_left
-    (by nlinarith [pow_le_pow_left₀ hlogx hlogU 2]) hP.le)
+    (by linarith only [he, pow_le_pow_left₀ hlogx hlogU 2, hlogU, hUU]) hP.le)
   have hcombine (a b c v : ℂ) : ‖a - b + v‖ ≤ ‖a - c‖ + ‖c - b + v‖ := by
     calc ‖a - b + v‖ = ‖(a - c) + (c - b + v)‖ := by congr 1; abel
       _ ≤ _ := norm_add_le _ _
