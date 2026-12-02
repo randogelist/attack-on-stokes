@@ -1780,18 +1780,13 @@ section Convection
 local instance : Fact (1 ≤ (6 : ℝ≥0∞)) := ⟨by norm_num⟩
 local instance : Fact (1 ≤ (3 : ℝ≥0∞)) := ⟨by norm_num⟩
 
-/-- The spatial derivative of the positive-time projected heat kernel as an
-actual L³-valued continuous linear map. Its L³ output represents the
-same field as the weak derivative in the physical H¹ graph. -/
-noncomputable def projectedHeatGradientL3 {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t) (j : Fin 3) :
-    SpatialL2 →L[ℝ] Lp Space 3 (volume : Measure Space) := by
-  let D : PhysicalH1Sigma →L[ℝ] SpatialL2 :=
-    (PiLp.proj 2 (fun _ : Fin 4 => SpatialL2) j.succ).comp physicalH1SigmaGraph.toSubmodule.subtypeL
-  let A := D.comp (projectedWholeSpaceHeatKernel hν t)
-  let m (v : SpatialL2) : MemLp (⇑(A v)) 3 volume :=
-    (projectedWholeSpaceHeatKernel_gradient_L3 hν ht v j).1
-  let F (v : SpatialL2) := (m v).toLp _
-  let L : SpatialL2 →ₗ[ℝ] Lp Space 3 (volume : Measure Space) :=
+private noncomputable def liftSpatialL2Map {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {p : ℝ≥0∞} [Fact (1 ≤ p)] (A : E →L[ℝ] SpatialL2) {C : ℝ}
+    (h : ∀ v, MemLp (⇑(A v)) p volume ∧ (eLpNorm (A v) p volume).toReal ≤ C * ‖v‖) :
+    E →L[ℝ] Lp Space p (volume : Measure Space) := by
+  let m (v : E) := (h v).1
+  let F (v : E) := (m v).toLp _
+  let L : E →ₗ[ℝ] Lp Space p (volume : Measure Space) :=
     { toFun := F
       map_add' := by
         intro u v
@@ -1809,13 +1804,21 @@ noncomputable def projectedHeatGradientL3 {ν t : ℝ} (hν : 0 < ν) (ht : 0 < 
         change F (c • u) x = (c • F u) x
         rw [show F (c • u) x = A (c • u) x from hs, map_smul, hA, hx, Pi.smul_apply]
         exact congrArg (c • ·) hu.symm }
-  apply L.mkContinuous ((Real.sqrt (3 *
-    (SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2 : ℝ)) *
-    (ν / 2) ^ (-(3 / 4) : ℝ)) * t ^ (-(3 / 4) : ℝ))
+  apply L.mkContinuous C
   intro v
   change ‖F v‖ ≤ _
   rw [Lp.norm_def, eLpNorm_congr_ae (m v).coeFn_toLp]
-  exact (projectedWholeSpaceHeatKernel_gradient_L3 hν ht v j).2
+  exact (h v).2
+
+/-- The spatial derivative of the positive-time projected heat kernel as an
+actual L³-valued continuous linear map. Its L³ output represents the
+same field as the weak derivative in the physical H¹ graph. -/
+noncomputable def projectedHeatGradientL3 {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t) (j : Fin 3) :
+    SpatialL2 →L[ℝ] Lp Space 3 (volume : Measure Space) := by
+  let D : PhysicalH1Sigma →L[ℝ] SpatialL2 :=
+    (PiLp.proj 2 (fun _ : Fin 4 => SpatialL2) j.succ).comp physicalH1SigmaGraph.toSubmodule.subtypeL
+  let A := D.comp (projectedWholeSpaceHeatKernel hν t)
+  exact liftSpatialL2Map A (fun v => projectedWholeSpaceHeatKernel_gradient_L3 hν ht v j)
 
 theorem projectedHeatGradientL3_ae {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t) (j : Fin 3)
     (v : SpatialL2) : ⇑(projectedHeatGradientL3 hν ht j v) =ᵐ[volume]
@@ -2035,6 +2038,76 @@ theorem wholeSpaceHeat_convection_duhamel_bound
           apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
           exact mul_le_of_le_one_left (norm_nonneg _) (norm_convectionCoordinate_le_one j)
       ).trans (hM s hs))
+
+private theorem physicalH1Sigma_L6_bound (v : PhysicalH1Sigma) :
+    let C : ℝ := SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2
+    MemLp (⇑(v.val 0)) 6 volume ∧ (eLpNorm (v.val 0) 6 volume).toReal ≤
+      (3 * C) * ‖v‖ := by
+  let C := SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2
+  have h := physical_eLpNorm_six_le_of_weak_gradient (physicalH1Sigma_weakGradient v)
+  have hfin : (C : ℝ≥0∞) * ∑ j : Fin 3, ‖v.val j.succ‖ₑ ≠ ⊤ :=
+    ENNReal.mul_ne_top ENNReal.coe_ne_top (ENNReal.sum_ne_top.mpr fun _ _ => enorm_ne_top)
+  refine ⟨⟨Lp.aestronglyMeasurable _, lt_of_le_of_lt h hfin.lt_top⟩, ?_⟩
+  have hb := ENNReal.toReal_mono hfin h
+  simp only [ENNReal.toReal_mul, ENNReal.coe_toReal, ENNReal.toReal_sum (fun j _ => enorm_ne_top),
+    toReal_enorm] at hb
+  have hj (j : Fin 3) : ‖v.val j.succ‖ ≤ ‖v‖ := PiLp.norm_apply_le v.val j.succ
+  apply hb.trans
+  change (C : ℝ) * (∑ j : Fin 3, ‖v.val j.succ‖) ≤ 3 * C * ‖v‖
+  calc
+    _ ≤ (C : ℝ) * (3 * ‖v‖) := by
+      apply mul_le_mul_of_nonneg_left _ C.coe_nonneg
+      rw [Fin.sum_univ_three]
+      linarith only [hj 0, hj 1, hj 2]
+    _ = _ := by ring
+
+/-- Sobolev embedding of the physical solenoidal graph in L⁶, acting on
+the actual velocity representative. -/
+noncomputable def physicalH1SigmaL6 : PhysicalH1Sigma →L[ℝ] Lp Space 6 (volume : Measure Space) :=
+  liftSpatialL2Map ((PiLp.proj 2 (fun _ : Fin 4 => SpatialL2) 0).comp
+    physicalH1SigmaGraph.toSubmodule.subtypeL) physicalH1Sigma_L6_bound
+
+theorem physicalH1SigmaL6_ae (v : PhysicalH1Sigma) :
+    ⇑(physicalH1SigmaL6 v) =ᵐ[volume] v.val 0 :=
+  (physicalH1Sigma_L6_bound v).1.coeFn_toLp
+
+/-- Restart paths have a physical H¹ trace at zero and bounded continuous
+quarter-power-weighted L³ gradients on the positive part of the window. -/
+abbrev RestartPathAmbient (T : ℝ) :=
+  BoundedContinuousFunction (Set.Icc (0 : ℝ) T) PhysicalH1Sigma ×
+    (Fin 3 → BoundedContinuousFunction (Set.Ioc (0 : ℝ) T) (Lp Space 3 (volume : Measure Space)))
+
+private noncomputable def restartPathCoordinate {T : ℝ} (t : Set.Ioc (0 : ℝ) T) (j : Fin 3) :
+    RestartPathAmbient T →L[ℝ] (SpatialL2 × Lp Space 3 (volume : Measure Space)) := by
+  let d : PhysicalH1Sigma →L[ℝ] SpatialL2 := (PiLp.proj 2 (fun _ : Fin 4 => SpatialL2)
+    j.succ).comp physicalH1SigmaGraph.toSubmodule.subtypeL
+  let t₀ : Set.Icc (0 : ℝ) T := ⟨t.val, t.property.1.le, t.property.2⟩
+  let U : RestartPathAmbient T →L[ℝ] SpatialL2 := (d.comp (BoundedContinuousFunction.evalCLM ℝ t₀)).comp
+    (ContinuousLinearMap.fst ℝ _ _)
+  let G : RestartPathAmbient T →L[ℝ] Lp Space 3 (volume : Measure Space) :=
+    ((BoundedContinuousFunction.evalCLM ℝ t).comp
+    (ContinuousLinearMap.proj (R := ℝ) j)).comp (ContinuousLinearMap.snd ℝ _ _)
+  exact ((t.val ^ (1 / 4 : ℝ)) • U).prod G
+
+/-- At each positive time the stored L³ component is the weighted physical
+weak derivative of the same velocity. -/
+noncomputable def restartPathGraph (T : ℝ) : ClosedSubmodule ℝ (RestartPathAmbient T) :=
+  ⨅ t : Set.Ioc (0 : ℝ) T, ⨅ j : Fin 3,
+    (⟨sameFieldL2L3, sameFieldL2L3_closed⟩ : ClosedSubmodule ℝ _).comap
+      (restartPathCoordinate t j)
+
+noncomputable abbrev PhysicalRestartPath (T : ℝ) := (restartPathGraph T).toSubmodule
+
+instance physicalRestartPathComplete (T : ℝ) : CompleteSpace (PhysicalRestartPath T) :=
+  (restartPathGraph T).isClosed.isComplete.completeSpace_coe
+
+theorem restartPath_compatible {T : ℝ} (x : PhysicalRestartPath T)
+    (t : Set.Ioc (0 : ℝ) T) (j : Fin 3) :
+    let t₀ : Set.Icc (0 : ℝ) T := ⟨t.val, t.property.1.le, t.property.2⟩
+    ⇑(t.val ^ (1 / 4 : ℝ) • (x.val.1 t₀).val j.succ) =ᵐ[volume] ⇑(x.val.2 j t) := by
+  have hx : x.val ∈ restartPathGraph T := x.property
+  simp only [restartPathGraph, ClosedSubmodule.mem_iInf, ClosedSubmodule.mem_comap] at hx
+  exact hx t j
 
 end Convection
 
