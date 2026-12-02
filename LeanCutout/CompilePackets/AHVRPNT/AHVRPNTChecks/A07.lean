@@ -1,3 +1,3 @@
-import AHVRPrimeMellin
+import AHVRPrimeFiniteMellin
 
 #check AHVR.PrimeReconstruction.correctedPrimeSum_sub_fullMellin

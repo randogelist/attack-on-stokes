@@ -1,4 +1,5 @@
-import AHVRPrimeArithmeticMoments
+import AHVRPrimeCorrectedSum
+import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
@@ -35,11 +36,6 @@ theorem width_tendsto_zero : Tendsto width atTop (𝓝 0) :=
     (Real.tendsto_sqrt_atTop.comp (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop))
 
 def responsePoint (X : ℕ) (t : ℝ) : ℂ := ⟨1 / 2 + width X, t⟩
-
-/-- For a primitive character of modulus q the pole indicator is exactly q = 1.
-Writing the subtraction as an interval integral includes s = 1. -/
-def correctedPrimeSum {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) : ℂ :=
-  primeSum χ X s - (if q = 1 then (∫ u in (1 : ℝ)..(X : ℝ), (u : ℂ) ^ (-s)) else 0)
 
 def completionCorrection {q : ℕ} (χ : DirichletCharacter ℂ q) (s : ℂ) : ℂ := by
   classical

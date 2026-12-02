@@ -7,7 +7,6 @@ import RiemannHypothesis.ComplexAnalysis.EntireQuotient
 import RiemannHypothesis.HadamardProduct.CanonicalProductMultiplicity
 import RiemannHypothesis.Xi.DyadicZeroCountBridge
 import RiemannHypothesis.Xi.HadamardLogDerivativeData
-import RiemannHypothesis.HadamardProduct.ExponentialPrefactor
 
 /-!
 # The canonical xi quotient and the remaining growth input
@@ -224,9 +223,9 @@ noncomputable def
   have hfun : EntireXiPullback = fun w : ℂ ↦
       Complex.exp (a + b * w) * entireXiPullbackCanonicalProduct w :=
     funext hfactor
-  have hprefDiff : DifferentiableAt ℂ
-      (fun w : ℂ ↦ Complex.exp (a + b * w)) z := by
-    fun_prop
+  have hprefDeriv : HasDerivAt (fun w : ℂ => Complex.exp (a + b * w))
+      (Complex.exp (a + b * z) * b) z := by
+    simpa using (((hasDerivAt_id z).const_mul b).const_add a).cexp
   have hproductDiff : DifferentiableAt ℂ
       entireXiPullbackCanonicalProduct z :=
     (entireXiPullbackCanonicalProduct_differentiable Hdist) z
@@ -235,12 +234,10 @@ noncomputable def
     entireXiPullbackCanonicalProduct_ne_zero_of_away Hdist hz0 hzloc
   have hprefLog : logDerivativeResponse
       (fun w : ℂ ↦ Complex.exp (a + b * w)) z = b := by
-    simpa using
-      (logDerivativeResponse_exp_affine_prefactor
-        (C := (1 : ℂ)) (a := a) (b := b) (s := z) one_ne_zero)
+    rw [logDerivativeResponse, hprefDeriv.deriv, mul_comm, mul_div_cancel_right₀ _ hprefNe]
   rw [hfun,
     logDerivativeResponse_mul_eq_add
-      hprefDiff hproductDiff hprefNe hproductNe,
+      hprefDeriv.differentiableAt hproductDiff hprefNe hproductNe,
     hprefLog,
     logDerivativeResponse_entireXiPullbackCanonicalProduct Hdist hz0 hzloc]
   ring
