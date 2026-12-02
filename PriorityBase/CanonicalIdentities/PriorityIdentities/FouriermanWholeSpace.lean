@@ -3585,3 +3585,52 @@ theorem wholeSpaceThree_young_vector_convolution
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_young_vector_convolution
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+/-- The spatial Gaussian normalization agrees with the native heat symbol. -/
+theorem wholeSpaceThree_fourier_gaussian (t : ℝ) (ht : 0 < t) (ξ : Space) :
+    𝓕 (fun x : Space => (wholeSpaceThreeGaussian t x : ℂ)) ξ =
+      (Real.exp (-(t * ‖ξ‖ ^ 2)) : ℂ) := by
+  let b : ℝ := Real.pi ^ 2 / t
+  let c : ℝ := (Real.pi / t) ^ (3 / 2 : ℝ)
+  let g (x : Space) := Complex.exp (-(b : ℂ) * (‖x‖ : ℂ) ^ 2)
+  have hb : 0 < b := by dsimp [b]; positivity
+  have he : (fun x : Space => (wholeSpaceThreeGaussian t x : ℂ)) = (c : ℂ) • g := by
+    funext x
+    simp only [wholeSpaceThreeGaussian, Complex.ofReal_mul, Complex.ofReal_exp,
+      Complex.ofReal_neg, Complex.ofReal_pow, Pi.smul_apply, smul_eq_mul, b, c, g]
+  rw [he]
+  have hlin : 𝓕 ((c : ℂ) • g) ξ = (c : ℂ) * 𝓕 g ξ := by
+    exact congrFun (VectorFourier.fourierIntegral_const_smul _ volume _ g (c : ℂ)) ξ
+  rw [hlin]
+  have hG := fourier_gaussian_innerProductSpace (V := Space) (b := (b : ℂ))
+    (show 0 < (b : ℂ).re from hb) ξ
+  have hdim : Module.finrank ℝ Space = 3 := by simp [Space, finrank_euclideanSpace]
+  rw [hdim] at hG
+  change 𝓕 g ξ = _ at hG
+  rw [hG]
+  have hbase : Real.pi / b = t / Real.pi := by
+    dsimp [b]
+    field_simp [Real.pi_ne_zero, ht.ne']
+  have hpow : ((Real.pi : ℂ) / (b : ℂ)) ^ (↑(3 : ℕ) / 2 : ℂ) =
+      (((t / Real.pi) ^ (3 / 2 : ℝ) : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_div, hbase, Complex.ofReal_cpow (by positivity)]
+    norm_num
+  rw [hpow]
+  have hnorm : c * (t / Real.pi) ^ (3 / 2 : ℝ) = 1 := by
+    dsimp [c]
+    rw [← Real.mul_rpow (by positivity) (by positivity)]
+    have hh : Real.pi / t * (t / Real.pi) = 1 := by field_simp [Real.pi_ne_zero, ht.ne']
+    rw [hh, Real.one_rpow]
+  rw [← mul_assoc, ← Complex.ofReal_mul, hnorm, Complex.ofReal_one, one_mul, Complex.ofReal_exp]
+  congr 1
+  dsimp [b]
+  push_cast
+  field_simp [Real.pi_ne_zero, ht.ne']
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_fourier_gaussian
