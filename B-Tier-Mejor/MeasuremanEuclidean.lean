@@ -1155,6 +1155,94 @@ theorem eLpNorm_heat_bilinear_fourier_divergence_le {V E : Type*}
   rw [mul_assoc]
   gcongr
 
+/-- The weighted L² norm controls the unweighted L¹ norm by Hölder. -/
+theorem memLp_one_of_weighted_L2 {V E : Type*} [MeasurableSpace V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure V}
+    {w : V → ℝ} (hw : ∀ x, 0 < w x) {f : V → E}
+    (hi : MemLp (fun x => (w x)⁻¹) 2 μ)
+    (hf : MemLp (fun x => w x • f x) 2 μ) :
+    MemLp f 1 μ ∧ eLpNorm f 1 μ ≤ eLpNorm (fun x => (w x)⁻¹) 2 μ *
+      eLpNorm (fun x => w x • f x) 2 μ := by
+  letI : ENNReal.HolderTriple 2 2 1 := by
+    have h : Real.HolderTriple 2 2 1 := by constructor <;> norm_num
+    simpa using h.ennrealOfReal
+  have heq : (fun x => (w x)⁻¹ • (w x • f x)) = f := by
+    funext x
+    rw [smul_smul, inv_mul_cancel₀ (hw x).ne', one_smul]
+  have hnorm := eLpNorm_smul_le_mul_eLpNorm (p := 2) (q := 2) (r := 1)
+    hf.aestronglyMeasurable hi.aestronglyMeasurable
+  change eLpNorm (fun x => (w x)⁻¹ • (w x • f x)) 1 μ ≤ _ at hnorm
+  rw [heq] at hnorm
+  have hm := hi.aestronglyMeasurable.smul hf.aestronglyMeasurable
+  change AEStronglyMeasurable (fun x => (w x)⁻¹ • (w x • f x)) μ at hm
+  rw [heq] at hm
+  exact ⟨⟨hm, hnorm.trans_lt (ENNReal.mul_lt_top hi.2 hf.2)⟩, hnorm⟩
+
+/-- The reciprocal of the polynomial Sobolev weight is square integrable
+above half the dimension. -/
+theorem memLp_polynomialWeight_inv {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) :
+    MemLp (fun x : V => ((1 + ‖x‖) ^ m)⁻¹) 2 volume := by
+  have hdim : (Module.finrank ℝ V : ℝ) < 4 * ((m : ℝ) / 2) := by
+    have h := (show (Module.finrank ℝ V : ℝ) < (2 : ℝ) * (m : ℝ) by exact_mod_cast hm)
+    linarith
+  apply (memLp_besselWeight_inv hdim).of_le (by fun_prop)
+  filter_upwards with x
+  have hbase : 1 + ‖x‖ ^ 2 ≤ (1 + ‖x‖) ^ 2 := by nlinarith [norm_nonneg x]
+  have hpow := Real.rpow_le_rpow (by positivity) hbase (show 0 ≤ (m : ℝ) / 2 by positivity)
+  rw [← Real.rpow_natCast (1 + ‖x‖) 2, ← Real.rpow_mul (by positivity)] at hpow
+  rw [show (↑(2 : ℕ) : ℝ) * ((m : ℝ) / 2) = m by push_cast; ring, Real.rpow_natCast] at hpow
+  rw [Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity)]
+  exact inv_anti₀ (by positivity) hpow
+
+/-- Above half the dimension the projected heat-divergence is bounded
+bilinearly by the two weighted L² norms alone. -/
+theorem eLpNorm_heat_bilinear_of_weighted_L2 {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
+    {frequency f g : V → E} (hfreq : Measurable frequency) (hnorm : ∀ x, ‖frequency x‖ = ‖x‖)
+    (hf : Measurable f) (hg : Measurable g)
+    {m : ℕ} (hm : Module.finrank ℝ V < 2 * m) {a : ℝ} (ha : 0 < a) :
+    let w (x : V) := (1 + ‖x‖) ^ m
+    let fw (x : V) := w x • f x
+    let gw (x : V) := w x • g x
+    let evolved (x : V) := Real.exp (-(a * ‖x‖ ^ 2)) • euclideanLeray (frequency x)
+      (w x • (∫ y, inner ℂ (frequency x) (f y) • g (x - y)))
+    MemLp fw 2 volume → MemLp gw 2 volume →
+      MemLp evolved 2 volume ∧ eLpNorm evolved 2 volume ≤
+        ENNReal.ofReal ((Real.sqrt a)⁻¹) * (ENNReal.ofReal ((2 : ℝ) ^ m) * 2) *
+          (2 * eLpNorm (fun x => (w x)⁻¹) 2 volume * eLpNorm fw 2 volume * eLpNorm gw 2 volume) := by
+  dsimp only
+  intro hwf hwg
+  let w (x : V) := (1 + ‖x‖) ^ m
+  have hw (x : V) : 0 < w x := by dsimp [w]; positivity
+  have hi := memLp_polynomialWeight_inv hm
+  have hf₁ := memLp_one_of_weighted_L2 hw hi hwf
+  have hg₁ := memLp_one_of_weighted_L2 hw hi hwg
+  have hL2 (v : V → E) (hv : Measurable v) (hwv : MemLp (fun x => w x • v x) 2 volume) :
+      MemLp v 2 volume := by
+    apply hwv.of_le hv.aestronglyMeasurable
+    filter_upwards with x
+    rw [norm_smul, Real.norm_of_nonneg (hw x).le]
+    apply le_mul_of_one_le_left (norm_nonneg _)
+    exact one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg x))
+  have he := eLpNorm_heat_bilinear_fourier_divergence_le volume hfreq hnorm hf hg
+    (memLp_one_iff_integrable.mp hf₁.1) (memLp_one_iff_integrable.mp hg₁.1)
+    (hL2 f hf hwf) (hL2 g hg hwg) m ha hwf hwg
+  refine ⟨he.1, he.2.trans ?_⟩
+  have hpair := add_le_add
+    (by gcongr; exact hg₁.2 : eLpNorm g 1 volume * eLpNorm (fun x => w x • f x) 2 volume ≤
+      (eLpNorm (fun x => (w x)⁻¹) 2 volume * eLpNorm (fun x => w x • g x) 2 volume) *
+        eLpNorm (fun x => w x • f x) 2 volume)
+    (by gcongr; exact hf₁.2 : eLpNorm f 1 volume * eLpNorm (fun x => w x • g x) 2 volume ≤
+      (eLpNorm (fun x => (w x)⁻¹) 2 volume * eLpNorm (fun x => w x • f x) 2 volume) *
+        eLpNorm (fun x => w x • g x) 2 volume)
+  gcongr
+  exact hpair.trans_eq (by ring)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1195,3 +1283,6 @@ end Measureman
 #print axioms Measureman.memLp_heat_quadratic_fourier_divergence
 #print axioms Measureman.memLp_heat_bilinear_fourier_divergence
 #print axioms Measureman.eLpNorm_heat_bilinear_fourier_divergence_le
+#print axioms Measureman.memLp_one_of_weighted_L2
+#print axioms Measureman.memLp_polynomialWeight_inv
+#print axioms Measureman.eLpNorm_heat_bilinear_of_weighted_L2
