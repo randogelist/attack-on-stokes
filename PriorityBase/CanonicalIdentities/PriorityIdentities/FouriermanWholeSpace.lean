@@ -699,3 +699,42 @@ theorem wholeSpaceThree_cubic_viscous_absorption
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_cubic_viscous_absorption
+
+namespace Mejor.Fourierman
+open MeasureTheory MethbokeAddon.QuasiFeffermanA
+open QFA.Endpoints.Representation QFA.LC001SpectralReduction
+open scoped ENNReal NNReal
+
+/-- Hölder bounds the absolute enstrophy convection pairing by the product
+of the L⁶ velocity, L³ derivative, and L² Laplacian seminorms. -/
+theorem wholeSpaceThree_convection_pairing_L1
+    (v : Space → Space) (D : Space → Space →L[ℝ] Space) (lap : Space → Space)
+    (hv : Continuous v) (hD : Continuous D) (hlap : Continuous lap) :
+    eLpNorm (fun x => inner ℝ (D x (v x)) (lap x)) 1 volume ≤
+      eLpNorm D 3 volume * eLpNorm v 6 volume * eLpNorm lap 2 volume := by
+  have h₃₆ : ENNReal.HolderTriple (3 : ℝ≥0∞) 6 2 := ⟨by
+    apply (ENNReal.toReal_eq_toReal_iff' (by simp [ENNReal.add_eq_top, ENNReal.inv_eq_top])
+      (by simp [ENNReal.inv_eq_top])).mp
+    rw [ENNReal.toReal_add (by simp [ENNReal.inv_eq_top]) (by simp [ENNReal.inv_eq_top])]
+    norm_num⟩
+  have h₂₂ : ENNReal.HolderTriple (2 : ℝ≥0∞) 2 1 := ⟨by
+    apply (ENNReal.toReal_eq_toReal_iff' (by simp [ENNReal.add_eq_top, ENNReal.inv_eq_top]) (by simp)).mp
+    rw [ENNReal.toReal_add (by simp [ENNReal.inv_eq_top]) (by simp [ENNReal.inv_eq_top])]
+    norm_num⟩
+  have hc : Continuous (fun x => D x (v x)) := hD.clm_apply hv
+  have hconv := eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm
+    (μ := volume) (p := 3) (q := 6) (r := 2) (hpqr := h₃₆) hD.aestronglyMeasurable hv.aestronglyMeasurable
+    (fun (A : Space →L[ℝ] Space) (y : Space) => A y) 1
+    (Filter.Eventually.of_forall fun x => by
+      simpa only [NNReal.coe_one, one_mul] using (D x).le_opNorm (v x))
+  have hpair := eLpNorm_le_eLpNorm_mul_eLpNorm'_of_norm
+    (μ := volume) (p := 2) (q := 2) (r := 1) (hpqr := h₂₂) hc.aestronglyMeasurable hlap.aestronglyMeasurable
+    (inner ℝ) 1 (Filter.Eventually.of_forall fun x => by
+      simpa only [Real.norm_eq_abs, NNReal.coe_one, one_mul] using
+        abs_real_inner_le_norm (D x (v x)) (lap x))
+  simp only [ENNReal.coe_one, one_mul] at hconv hpair
+  exact hpair.trans (mul_le_mul_of_nonneg_right hconv bot_le)
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_convection_pairing_L1
