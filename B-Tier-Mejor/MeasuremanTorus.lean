@@ -1,8 +1,11 @@
 import MeasuremanContinuation
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import SingularClosure.PhysicalNSEIdentity
 import SingularClosure.SobolevFourierConstraints
 
-open Set SingularClosure
+open MeasureTheory Set SingularClosure
+open scoped ENNReal
 
 namespace Measureman
 
@@ -206,6 +209,80 @@ theorem torus_projectedTransport_norm_le (c : TorusSobolev 0) (k : Frequency) :
   dsimp [M]
   ring
 
+noncomputable def torusVelocityCoeff (c : TorusSobolev 0) (k : Frequency) :
+    EuclideanSpace ℂ (Fin 3) := WithLp.toLp 2 (c.val k)
+
+noncomputable def torusFrequencyNorm (k : Frequency) : ℝ :=
+  ‖(WithLp.toLp 2 (fun j => (k j : ℂ)) : EuclideanSpace ℂ (Fin 3))‖
+
+noncomputable def torusTransportForcing (c : TorusSobolev 0) (k : Frequency) :
+    EuclideanSpace ℂ (Fin 3) :=
+  -(WithLp.toLp 2 (coefficientLeray k (fullTransportCoefficients c k)))
+
+theorem torusFrequencyNorm_sq (k : Frequency) :
+    torusFrequencyNorm k ^ 2 = (galerkinFreqSq k : ℝ) := by
+  unfold torusFrequencyNorm
+  rw [EuclideanSpace.norm_sq_eq]
+  simp only [Complex.norm_intCast, sq_abs, galerkinFreqSq, Int.cast_sum, Int.cast_pow]
+
+/-- The native pointwise coefficient equation gives the integrated
+inverse-norm energy estimate on T³. -/
+theorem torus_inverseNorm_energy {ν start finish : ℝ} (htime : start ≤ finish)
+    (hν : 0 ≤ ν) {c : ℝ → TorusSobolev 0} (hc : ContinuousOn c (Icc start finish))
+    (hu : Measurable (fun p : ℝ × Frequency => torusVelocityCoeff (c p.1) p.2))
+    (hf : Measurable (fun p : ℝ × Frequency => torusTransportForcing (c p.1) p.2))
+    (hode : ∀ t ∈ Ioo start finish, ∀ k i,
+      HasDerivAt (fun τ => (c τ).val k i) (fullFourierRhs ν (c t) k i) t) :
+    (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c finish) k‖ / ENNReal.ofReal (torusFrequencyNorm k)
+      ∂Measure.count) +
+      ENNReal.ofReal (ν * (2 * Real.pi) ^ 2) * (∫⁻ t in Ioc start finish,
+        ∫⁻ k, ENNReal.ofReal (torusFrequencyNorm k) * ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖
+          ∂Measure.count) ≤
+    (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c start) k‖ / ENNReal.ofReal (torusFrequencyNorm k)
+      ∂Measure.count) +
+      ENNReal.ofReal (18 * Real.pi) * (∫⁻ t in Ioc start finish,
+        (∫⁻ k, ENNReal.ofReal ‖torusVelocityCoeff (c t) k‖ ∂Measure.count) ^ 2) := by
+  refine inverseNorm_energy_of_fourier_ode Measure.count htime (mul_nonneg hν (sq_nonneg _))
+    (ENNReal.ofReal (18 * Real.pi)) Measurable.of_discrete (fun _ => norm_nonneg _)
+    _ _ hu hf ?_ ?_ ?_ ?_
+  · intro k
+    apply (PiLp.continuous_toLp 2 (fun _ : Fin 3 => ℂ)).comp_continuousOn
+    exact continuousOn_pi.mpr fun i => (torusSobolevH0Coeff_continuous k i).comp_continuousOn hc
+  · intro k
+    apply ContinuousOn.neg
+    apply (PiLp.continuous_toLp 2 (fun _ : Fin 3 => ℂ)).comp_continuousOn
+    exact continuousOn_pi.mpr fun i => (continuous_torus_projectedTransport k i).comp_continuousOn hc
+  · intro k t ht
+    let toVec := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℂ)).symm.toContinuousLinearMap
+    have hh : HasDerivAt (fun τ => (c τ).val k) (fun i => fullFourierRhs ν (c t) k i) t :=
+      hasDerivAt_pi.mpr (hode t ht k)
+    have hvec := toVec.hasFDerivAt.comp_hasDerivAt t hh
+    change HasDerivAt (fun τ => torusVelocityCoeff (c τ) k)
+      (WithLp.toLp 2 (fun i => fullFourierRhs ν (c t) k i) : EuclideanSpace ℂ (Fin 3)) t at hvec
+    have heq : (WithLp.toLp 2 (fun i => fullFourierRhs ν (c t) k i) :
+        EuclideanSpace ℂ (Fin 3)) = torusTransportForcing (c t) k -
+          ((ν * (2 * Real.pi) ^ 2) * torusFrequencyNorm k ^ 2) • torusVelocityCoeff (c t) k := by
+      rw [torusFrequencyNorm_sq]
+      ext i
+      simp only [torusTransportForcing, torusVelocityCoeff, fullFourierRhs,
+        WithLp.ofLp_sub, WithLp.ofLp_neg, WithLp.ofLp_smul, Pi.sub_apply, Pi.neg_apply, Pi.smul_apply,
+        Complex.real_smul]
+      ring
+      rfl
+    rw [heq] at hvec
+    exact hvec
+  · intro t k
+    have hbound := ENNReal.ofReal_le_ofReal (torus_projectedTransport_norm_le (c t) k)
+    simp only [torusVelocityCoeff, torusTransportForcing, norm_neg]
+    rw [lintegral_count]
+    have hsum := ENNReal.ofReal_tsum_of_nonneg
+      (fun p : Frequency => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+      (torus_amplitude_convolution_summable (c t) (c t) k)
+    simp only [ENNReal.ofReal_mul (norm_nonneg _)] at hsum
+    rw [← hsum]
+    rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+    exact hbound.trans_eq (congrArg ENNReal.ofReal (by ring))
+
 end Measureman
 
 #print axioms Measureman.torus_projectedTransport_coeff
@@ -216,3 +293,4 @@ end Measureman
 #print axioms Measureman.torus_amplitude_convolution_summable
 #print axioms Measureman.torus_tensorCoefficient_le_amplitude
 #print axioms Measureman.torus_projectedTransport_norm_le
+#print axioms Measureman.torus_inverseNorm_energy

@@ -582,6 +582,11 @@ The projected T³ forcing satisfies a native pointwise bound by
 Euclidean velocity amplitudes. Square summability of the H⁰
 coefficients gives summability of every convolution fiber.
 
+The native T³ energy theorem uses counting measure, the native
+coefficient derivative, and the checked projected forcing estimate
+to obtain the integrated inverse-norm inequality. It assumes the
+coefficient path and forcing are jointly measurable.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
