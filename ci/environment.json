@@ -16,5 +16,12 @@
     "cache_root": "/var/cache/leaner-e-attack-on-stokes",
     "project_push_routing": "pending",
     "fallback": null
+  },
+  "priority_base_certification": {
+    "repository": "randogelist/attack-on-stokes",
+    "runner_label": "leaner-stokes",
+    "listeners": 1,
+    "build": "local_native",
+    "certification": "warm_declaration_replay"
   }
 }

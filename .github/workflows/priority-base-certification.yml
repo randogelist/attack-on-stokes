@@ -1,0 +1,48 @@
+name: PriorityBase native certification
+run-name: Certify ${{ inputs.endpoint }} at ${{ inputs.source_revision }}
+on:
+  workflow_dispatch:
+    inputs:
+      endpoint:
+        description: PriorityBase endpoint
+        type: choice
+        options:
+          - H0108
+          - PR01
+          - PO07
+          - H12Small
+          - AHVRPNT
+          - MaximalClassicalFront
+          - SafeH1Restart
+          - PhysicalH1SigmaSectors
+          - CanonicalEnstrophy
+          - HelicalPower
+        required: true
+      source_revision:
+        description: Full commit SHA of the completed native build
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  certify:
+    name: ${{ inputs.endpoint }} native pass
+    if: github.ref == 'refs/heads/main'
+    runs-on: leaner-stokes
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.source_revision }}
+          path: source
+          persist-credentials: false
+      - name: Replay local build and verify declaration
+        working-directory: source
+        env:
+          ENDPOINT: ${{ inputs.endpoint }}
+          SOURCE_REVISION: ${{ inputs.source_revision }}
+        run: python3 ../control/ci/leaner-e/certify-priority.py "$ENDPOINT" "$SOURCE_REVISION"

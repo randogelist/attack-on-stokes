@@ -4,23 +4,17 @@
 
 Continuous integration (CI) is the practice of checking changes as they are integrated. GitHub Actions schedules workflow jobs and records their results. A self-hosted runner in WSL connects outbound to GitHub over HTTPS, accepts a matching job and runs its steps. The verified shell workflow runs Bash directly in Debian and uses no Docker job container. [GitHub Actions concepts](https://docs.github.com/en/actions/get-started/understand-github-actions) · [Self-hosted runner communication](https://docs.github.com/en/actions/reference/runners/self-hosted-runners#communication)
 
-## How jobs reach E:
+## PriorityBase certification
 
-The 12 runners are registered to the private repository `randogelist/test`. A workflow there selects the pool label `leaner-e` and a slot label such as `leaner-e-05`. Slot 01 is named `Leaner`. Slots 02–12 are `Leaner-02` through `Leaner-12`.
+Build each endpoint locally in native `Leaner` with the package's pinned Lean 4.33.0 compiler and Mathlib foundation. Keep one writable build directory per lane. Retain the completed lane, including its source snapshot and `.lake` artifacts, under `/var/lib/leaner-stokes-builds/<full-source-sha>/<lane>`. The certification script checks the lane's recorded exit code, source blobs and dependency revisions before asking Lake for a warm replay with rebuilding disabled. It then imports the endpoint binary and checks its designated declaration.
 
-On 2 December 2026 a single push to a routing-test branch assigned jobs to all 12 slots. Their shell steps overlapped for 119 seconds. Every slot checked Linux x86-64, ext4 and read access to the Lean 4.33.0 installation. This was a shell-only routing test. [12-job run](https://github.com/randogelist/test/actions/runs/46830966324) · [Exact workflow and labels](https://github.com/randogelist/test/blob/66d1d5d58ee2fbf1310ea3f338920e24a0174f15/.github/workflows/leaner-e-routing-test.yml)
+Dispatch **PriorityBase native certification** in `randogelist/attack-on-stokes` with the endpoint and exact source SHA. The single `leaner-stokes` listener executes the replay and logs the declaration, compiler, Mathlib revision and endpoint artifact digest. Link the successful Actions run from the corresponding PriorityBase row.
 
-**Project push integration is pending.** The private pool accepts jobs from `randogelist/test`. A push to `attack-on-stokes/main` currently schedules zero runner jobs. The intended project workflow in the private repository takes an exact `attack-on-stokes` revision and reports results against it. Existing private probes establish connectivity and cache reuse. [12-slot workflow](https://github.com/randogelist/test/blob/66d1d5d58ee2fbf1310ea3f338920e24a0174f15/.github/workflows/leaner-e-routing-test.yml)
-
-To inspect availability now, use a GitHub CLI session with runner-list access to the private repository. The command prints each runner’s name, connection status and busy flag.
-
-```sh
-gh api --paginate repos/randogelist/test/actions/runners --jq '.runners[] | [.name, .status, .busy] | @tsv'
-```
+The earlier 12-slot pool and its cache probes ran in `randogelist/test`. Those runs remain historical evidence for their tested revisions. [12-slot routing test](https://github.com/randogelist/test/actions/runs/46830966324)
 
 ## Source checks and shared cache
 
-From a project checkout inside `Leaner`, inspect the bridge schedule with the following command. The Python runner can also prepare source packets. Its `--jobs` setting controls processes in one checkout. GitHub assigns a separate job to each requested runner slot. [Bridge preparation guide](../parallel-bridge-workflow/README.md) · [Static import records for the ten historical packages](../LeanCutout/BATCH_71_IMPORT_CLOSURE.json)
+From a project checkout inside `Leaner`, inspect the bridge schedule with the following command. The Python runner can also prepare source packets. Its `--jobs` setting controls processes in one checkout. Keep native endpoint output directories separate during parallel builds. [Bridge preparation guide](../parallel-bridge-workflow/README.md) · [Static import records for the ten historical packages](../LeanCutout/BATCH_71_IMPORT_CLOSURE.json)
 
 ```sh
 python3 parallel-bridge-workflow/run.py --list
@@ -39,4 +33,4 @@ On 2 December 2026 slot 01 built the two-module `SlotCache` fixture. Slot 05 res
 | Parallelise independent packages | Use up to the 12 verified runner slots for independent jobs. Measure memory use and build overlap on E: before choosing a compiler concurrency limit. The 12-slot result measured shell jobs. |
 | Verify that a warm build reused artifacts | Start a consumer with a clean build directory, disable rebuilding for the restore check and check a downstream import. Record the source revision, foundation, runner and result for each package. |
 
-These settings describe the package build target. Scheduling project Lean, Lake or kernel work on E: still requires explicit execution authorization. Static import closure, a successful cache restore and an audited theorem each have separate evidence. Historical Netcup results remain available with their tested revisions. [Formalization and receipts](../docs/FORMALIZATION.md) · [Retired Netcup configuration](archive/netcup/README.md)
+These settings describe the package build target. PriorityBase certification uses the local completed build and the pinned Lake environment. Static import closure, a successful cache restore and an audited theorem each have separate evidence. Historical Netcup results remain available with their tested revisions. [Formalization and receipts](../docs/FORMALIZATION.md) · [Retired Netcup configuration](archive/netcup/README.md)
