@@ -1,3 +1,3 @@
-import AHVRPrimeZeros
+import AHVRPrimeMultiplicity
 
 #check AHVR.PrimeReconstruction.multiplicity_pos_iff

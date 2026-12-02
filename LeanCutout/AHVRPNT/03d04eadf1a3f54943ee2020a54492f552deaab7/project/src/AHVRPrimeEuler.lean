@@ -7,15 +7,13 @@ import RiemannHypothesis.Xi.Entire
 normalized character response, including the regularization of the principal pole. -/
 noncomputable section
 open Complex Filter
+open AHVR.Character (poleFactor)
 open scoped Topology
 namespace AHVR.PrimeReconstruction
 
 private def archShift {q : ℕ} (χ : DirichletCharacter ℂ q) : ℂ := by
   classical
   exact if χ.Even then 0 else 1
-
-private def poleFactor (q : ℕ) (s : ℂ) : ℂ :=
-  if q = 1 then (1 / 2) * s * (s - 1) else 1
 
 private theorem gammaFactor_eq_shift {q : ℕ} (χ : DirichletCharacter ℂ q) (s : ℂ) :
     χ.gammaFactor s = Gammaℝ (s + archShift χ) := by
@@ -32,55 +30,20 @@ private theorem completion_euler_factorization {q : ℕ} [NeZero q]
     Character.completion χ s =
       poleFactor q s * (q : ℂ) ^ (s / 2) *
       Gammaℝ (s + archShift χ) * χ.LFunction s := by
-  classical
-  have hs0 : s ≠ 0 := by rintro rfl; norm_num at hs
-  have hs1 : s ≠ 1 := by rintro rfl; norm_num at hs
-  by_cases hc : χ = 1
-  · subst χ
-    have hq : q = 1 := by
-      have h := (DirichletCharacter.isPrimitive_def _).mp hp
-      rwa [DirichletCharacter.conductor_one, eq_comm] at h
-    subst q
-    have he : (1 : DirichletCharacter ℂ 1).Even := by
-      change (1 : DirichletCharacter ℂ 1) (-1) = 1
-      rw [Subsingleton.elim (-1 : ZMod 1) 1, map_one]
-    simp only [Character.completion, if_pos rfl, if_true, poleFactor, Nat.cast_one,
-      Complex.one_cpow, mul_one, archShift, if_pos he, add_zero,
-      DirichletCharacter.LFunction_modOne_eq]
-    rw [OverflowResidueRH.entireRiemannXi_eq_completedRiemannZeta hs0 hs1,
-      OverflowResidueRH.completedRiemannZeta_eq_GammaReal_mul_riemannZeta hs0
-        (Gammaℝ_ne_zero_of_re_pos (zero_lt_one.trans hs))]
-    ring
-  · have hq : q ≠ 1 := fun h => hc (χ.level_one' h)
-    have hsr : 0 < (s + archShift χ).re := by
-      rw [Complex.add_re]
-      linarith [archShift_re_nonneg χ]
-    have hG : χ.gammaFactor s ≠ 0 := by
-      rw [gammaFactor_eq_shift]; exact Gammaℝ_ne_zero_of_re_pos hsr
-    have hh := (eq_div_iff hG).mp (DirichletCharacter.LFunction_eq_completed_div_gammaFactor χ s (.inl hs0))
-    rw [gammaFactor_eq_shift] at hh
-    simp only [Character.completion, if_neg hc, poleFactor, if_neg hq, one_mul, ← hh]
-    ring
+  have h1 : s ≠ 1 := by rintro rfl; norm_num at hs
+  rw [Character.completion_eq_factor_mul_LFunction χ hp (zero_lt_one.trans hs) h1,
+    Character.completionFactor, gammaFactor_eq_shift]
 
 /-- The absolutely convergent Euler half-plane gives nonvanishing of every
 factor in the completed L-function, including the principal pole correction. -/
 theorem completion_ne_zero_of_one_lt_re {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) {s : ℂ} (hs : 1 < s.re) :
     Character.completion χ s ≠ 0 := by
-  have hs₀ : s ≠ 0 := by rintro rfl; norm_num at hs
-  have hs₁ : s ≠ 1 := by rintro rfl; norm_num at hs
-  have hP : poleFactor q s ≠ 0 := by
-    unfold poleFactor
-    split
-    · exact mul_ne_zero (mul_ne_zero (by norm_num) hs₀) (sub_ne_zero.mpr hs₁)
-    · exact one_ne_zero
-  have hΓ : 0 < (s + archShift χ).re := by
-    rw [Complex.add_re]
-    linarith [archShift_re_nonneg χ]
-  rw [completion_euler_factorization χ hp hs]
-  exact mul_ne_zero (mul_ne_zero (mul_ne_zero hP
-    (Complex.cpow_ne_zero_iff.mpr (.inl (NeZero.ne (q : ℂ))))) (Gammaℝ_ne_zero_of_re_pos hΓ))
-    (χ.LFunction_ne_zero_of_one_le_re (.inr hs₁) hs.le)
+  have h1 : s ≠ 1 := by rintro rfl; norm_num at hs
+  have hpos := zero_lt_one.trans hs
+  rw [Character.completion_eq_factor_mul_LFunction χ hp hpos h1]
+  exact mul_ne_zero (Character.completionFactor_ne_zero χ hpos h1)
+    (χ.LFunction_ne_zero_of_one_le_re (.inr h1) hs.le)
 
 /-- Product rule written so logarithmic derivatives add while accumulating factors. -/
 private theorem product_response {f g : ℂ → ℂ} {s u v : ℂ}

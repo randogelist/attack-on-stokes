@@ -1,3 +1,3 @@
-import AHVRPrimeZeros
+import AHVRPrimeZeroResidue
 
 #check AHVR.PrimeReconstruction.characterResponse_scaled_tendsto

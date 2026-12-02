@@ -1,5 +1,5 @@
 import AHVRWitnessData
-import AHVRPrimeZeros
+import AHVRPrimeZeroResidue
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.Normed.Group.Bounded
 

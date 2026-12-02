@@ -158,6 +158,13 @@ structure HadamardProductLocallyUniformLimitData
       Filter.atTop
       region
 
+private theorem eventually_differentiableOn_finiteProducts
+    {I : Type*} {zeroLoc : I → ℂ} (Hex : HadamardFiniteExhaustion zeroLoc) (U : Set ℂ) :
+    ∀ᶠ n in Filter.atTop, DifferentiableOn ℂ
+      (fun z => indexedFiniteHadamardProduct zeroLoc (Hex.exhaust n) z) U :=
+  Filter.Eventually.of_forall fun n =>
+    indexedFiniteHadamardProduct_differentiableOn zeroLoc (Hex.exhaust n) U
+
 /-- 🌟🌟🌟🌟 **PROVED — locally-uniform product convergence gives the
 finite-derivative limit data.** Mathlib's `TendstoLocallyUniformlyOn.deriv`
 converts locally-uniform convergence of (holomorphic) finite products into
@@ -167,26 +174,10 @@ noncomputable def HadamardFiniteDerivativeLimitData.of_locallyUniformProduct
     {Hex : HadamardFiniteExhaustion zeroLoc}
     (Hluc : HadamardProductLocallyUniformLimitData zeroLoc Hex) :
     HadamardFiniteDerivativeLimitData zeroLoc Hex := by
-  let F : ℕ → ℂ → ℂ := fun n s =>
-    indexedFiniteHadamardProduct zeroLoc (Hex.exhaust n) s
-  have hfinite_diff :
-      ∀ᶠ n : ℕ in Filter.atTop,
-        DifferentiableOn ℂ (F n) Hluc.region := by
-    filter_upwards [] with n
-    exact indexedFiniteHadamardProduct_differentiableOn
-      zeroLoc (Hex.exhaust n) Hluc.region
-  have hderiv_luc :
-      TendstoLocallyUniformlyOn
-        (deriv ∘ F)
-        (deriv (infiniteHadamardProduct zeroLoc))
-        Filter.atTop
-        Hluc.region :=
-    Hluc.locally_uniform_product.deriv hfinite_diff Hluc.isOpen_region
-  refine
-    { region := Hluc.region
-      derivative_tendsto := ?_ }
+  refine { region := Hluc.region, derivative_tendsto := ?_ }
   intro s hs
-  simpa [F, Function.comp_def] using hderiv_luc.tendsto_at hs
+  exact (Hluc.locally_uniform_product.deriv
+    (eventually_differentiableOn_finiteProducts Hex _) Hluc.isOpen_region).tendsto_at hs
 
 /-- 🌟🌟🌟 **PROVED — the locally-uniform Hadamard product limit is
 differentiable on its open region.** -/
@@ -196,17 +187,8 @@ theorem HadamardProductLocallyUniformLimitData.infinite_differentiableOn
     (Hluc : HadamardProductLocallyUniformLimitData zeroLoc Hex) :
     DifferentiableOn ℂ
       (infiniteHadamardProduct zeroLoc) Hluc.region := by
-  let F : ℕ → ℂ → ℂ := fun n s =>
-    indexedFiniteHadamardProduct zeroLoc (Hex.exhaust n) s
-  have hfinite_diff :
-      ∀ᶠ n : ℕ in Filter.atTop,
-        DifferentiableOn ℂ (F n) Hluc.region := by
-    filter_upwards [] with n
-    exact indexedFiniteHadamardProduct_differentiableOn
-      zeroLoc (Hex.exhaust n) Hluc.region
-  simpa [F] using
-    Hluc.locally_uniform_product.differentiableOn
-      hfinite_diff Hluc.isOpen_region
+  exact Hluc.locally_uniform_product.differentiableOn
+    (eventually_differentiableOn_finiteProducts Hex _) Hluc.isOpen_region
 
 /-- 🌟🌟🌟 **PROVED — pointwise differentiability from locally-uniform
 Hadamard product convergence on an open region.** -/
@@ -234,51 +216,14 @@ theorem HadamardFiniteDerivativeLimitData.logDeriv_eq_tsum_at
     (hprod_ne : infiniteHadamardProduct zeroLoc s ≠ 0) :
     logDerivativeResponse (infiniteHadamardProduct zeroLoc) s
       = hadamardRegularizedLogDerivSeries zeroLoc s := by
-  have hderiv_lim := Hderiv.derivative_tendsto s hs_region
-  have hprod_lim := Hex.product_tendsto s
-  have hsum_lim := Hex.regularized_sum_tendsto s
-  have hmul_lim :
-      Tendsto
-        (fun n : ℕ =>
-          indexedFiniteHadamardProduct zeroLoc (Hex.exhaust n) s
-            * finiteHadamardRegularizedSum zeroLoc (Hex.exhaust n) s)
-        Filter.atTop
-        (𝓝 (infiniteHadamardProduct zeroLoc s
-          * hadamardRegularizedLogDerivSeries zeroLoc s)) :=
-    hprod_lim.mul hsum_lim
-  have hderiv_eq_mul :
-      (fun n : ℕ =>
-          deriv
-            (fun s' : ℂ =>
-              indexedFiniteHadamardProduct zeroLoc (Hex.exhaust n) s') s)
-        =ᶠ[Filter.atTop]
-      (fun n : ℕ =>
-          indexedFiniteHadamardProduct zeroLoc (Hex.exhaust n) s
-            * finiteHadamardRegularizedSum zeroLoc (Hex.exhaust n) s) := by
-    filter_upwards [] with n
-    exact deriv_indexedFiniteHadamardProduct_at_exhaustion
-      Hex
-      (fun i _hi => hzero_ne i)
-      (fun i _hi => hs_ne i)
-  have hderiv_mul_lim :
-      Tendsto
-        (fun n : ℕ =>
-          deriv
-            (fun s' : ℂ =>
-              indexedFiniteHadamardProduct zeroLoc (Hex.exhaust n) s') s)
-        Filter.atTop
-        (𝓝 (infiniteHadamardProduct zeroLoc s
-          * hadamardRegularizedLogDerivSeries zeroLoc s)) :=
-    hmul_lim.congr' hderiv_eq_mul.symm
-  have hderiv_eq :
-      deriv (infiniteHadamardProduct zeroLoc) s
-        =
-      infiniteHadamardProduct zeroLoc s
-        * hadamardRegularizedLogDerivSeries zeroLoc s :=
-    tendsto_nhds_unique hderiv_lim hderiv_mul_lim
-  unfold logDerivativeResponse
-  rw [hderiv_eq]
-  field_simp [hprod_ne]
+  have hderiv : deriv (infiniteHadamardProduct zeroLoc) s =
+      infiniteHadamardProduct zeroLoc s * hadamardRegularizedLogDerivSeries zeroLoc s :=
+    tendsto_nhds_unique (Hderiv.derivative_tendsto s hs_region) <|
+      ((Hex.product_tendsto s).mul (Hex.regularized_sum_tendsto s)).congr'
+        (Filter.Eventually.of_forall fun n =>
+          (deriv_indexedFiniteHadamardProduct_at_exhaustion Hex (n := n)
+            (fun i _ => hzero_ne i) (fun i _ => hs_ne i)).symm)
+  rw [logDerivativeResponse, hderiv, mul_comm, mul_div_cancel_right₀ _ hprod_ne]
 
 /-! ## Inverse-square zero distribution: summability and multipliability
 
@@ -1148,33 +1093,9 @@ noncomputable def
       ∀ s ∈ HlucSeq.region,
         infiniteHadamardProduct zeroLoc s ≠ 0) :
     HadamardProductLUCLogDerivData zeroLoc := by
-  let Hderiv : HadamardFiniteDerivativeLimitData zeroLoc Hex :=
-    HadamardFiniteDerivativeLimitData.of_locallyUniformProduct HlucSeq
-  exact
-    HadamardProductLUCLogDerivData.of_finiteDerivativeLimitData
-      Hinv
-      Hderiv
-      (by
-        simpa [Hderiv, HadamardFiniteDerivativeLimitData.of_locallyUniformProduct]
-          using HlucFinset)
-      (by
-        intro s hs
-        exact HlucSeq.infinite_differentiableAt
-          (by
-            simpa [Hderiv, HadamardFiniteDerivativeLimitData.of_locallyUniformProduct]
-              using hs))
-      (by
-        intro s hs
-        exact Hno_collision s
-          (by
-            simpa [Hderiv, HadamardFiniteDerivativeLimitData.of_locallyUniformProduct]
-              using hs))
-      (by
-        intro s hs
-        exact Hprod_ne s
-          (by
-            simpa [Hderiv, HadamardFiniteDerivativeLimitData.of_locallyUniformProduct]
-              using hs))
+  exact HadamardProductLUCLogDerivData.of_finiteDerivativeLimitData Hinv
+    (.of_locallyUniformProduct HlucSeq) HlucFinset
+    (fun _ hs => HlucSeq.infinite_differentiableAt hs) Hno_collision Hprod_ne
 
 /-- 🌟🌟🌟🌟🌟 **PROVED — build the LUC/log-derivative package directly
 from locally-uniform product convergence with product nonvanishing
