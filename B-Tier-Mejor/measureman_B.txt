@@ -543,6 +543,10 @@ two Bessel-regular inverse transforms lies in L² and identifies its
 Fourier transform with their frequency convolution almost everywhere.
 Schwartz density and product convergence are discharged internally.
 
+The continuation file derives the coefficient Duhamel formula from
+the forced heat ODE on the open time interval and continuous endpoint
+traces. Lean verifies the integrating factor and endpoint identity.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

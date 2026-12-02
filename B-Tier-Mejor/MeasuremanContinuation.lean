@@ -135,6 +135,39 @@ theorem inverseNorm_interpolation {F : Type*} [MeasurableSpace F] (μ : Measure 
     Real.sq_sqrt (integral_nonneg fun x => mul_nonneg (ha x) (hr x).le)] at hsq
   exact hsq
 
+/-- A coefficient trajectory satisfying the forced heat ODE on the
+interior obeys Duhamel's formula, with continuous endpoint traces. -/
+theorem heatMode_duhamel {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] {u forcing : ℝ → E} {q start finish : ℝ}
+    (htime : start ≤ finish) (hu : ContinuousOn u (Icc start finish))
+    (hf : ContinuousOn forcing (Icc start finish))
+    (hode : ∀ τ ∈ Ioo start finish, HasDerivAt u (forcing τ - q • u τ) τ) :
+    u finish = Real.exp (q * (start - finish)) • u start +
+      ∫ τ in start..finish, Real.exp (q * (τ - finish)) • forcing τ := by
+  let factor (τ : ℝ) := Real.exp (q * (τ - finish))
+  have hfactor : Continuous factor := by dsimp [factor]; fun_prop
+  have hderiv (τ : ℝ) (hτ : τ ∈ Ioo start finish) :
+      HasDerivAt (fun t => factor t • u t) (factor τ • forcing τ) τ := by
+    have hexp : HasDerivAt factor (q * factor τ) τ := by
+      simpa [factor, mul_comm] using (((hasDerivAt_id τ).sub_const finish).const_mul q).exp
+    have hh := hexp.smul (hode τ hτ)
+    rw [smul_sub, smul_smul, mul_comm (factor τ) q, sub_add_cancel] at hh
+    exact hh
+  have hfi : IntervalIntegrable (fun τ => factor τ • forcing τ) volume start finish := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le htime]
+    exact hfactor.continuousOn.smul hf
+  have hint :
+      (∫ τ in start..finish, factor τ • forcing τ) =
+        factor finish • u finish - factor start • u start :=
+    intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le htime
+      (hfactor.continuousOn.smul hu) hderiv hfi
+  have hfinish : factor finish = 1 := by simp [factor]
+  rw [hfinish, one_smul] at hint
+  change u finish = factor start • u start + ∫ τ in start..finish, factor τ • forcing τ
+  rw [hint]
+  abel
+
 /-- The dissipated fraction of a heat mode plus its final-time fraction
 is one, including a forcing contribution started at any intermediate time. -/
 theorem heatMode_remaining_add_dissipated (q start finish : ℝ) :
@@ -593,3 +626,4 @@ end Measureman
 #print axioms Measureman.weighted_convolution_le
 #print axioms Measureman.weighted_convolution_square_mass_le
 #print axioms Measureman.memLp_weighted_convolution
+#print axioms Measureman.heatMode_duhamel
