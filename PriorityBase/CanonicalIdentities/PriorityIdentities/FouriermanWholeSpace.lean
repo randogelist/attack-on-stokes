@@ -1,9 +1,10 @@
 import MethbokeAddon.QuasiFeffermanA.H1Spectral
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 
 open MeasureTheory FourierTransform
-open scoped FourierTransform ENNReal
+open scoped FourierTransform ENNReal NNReal
 
 namespace Mejor.Fourierman
 
@@ -50,7 +51,24 @@ theorem wholeSpaceThree_enstrophy_time_budget (u : ℝ → PhysicalH1) (T : ℝ)
       rw [wholeSpaceThree_enstrophy_eq_fourier_lintegral, mul_pow]
     _ = _ := lintegral_const_mul' _ _ (ENNReal.pow_lt_top ENNReal.ofReal_lt_top).ne
 
+/-- The spatial Sobolev estimate for smooth compactly supported velocities in
+whole-space dimension three, with the exponents used by Fourierman. -/
+theorem wholeSpaceThree_compactSupport_L6 :
+    ∃ C : ℝ≥0, ∀ v : Space → Space, ContDiff ℝ 1 v → HasCompactSupport v →
+      eLpNorm v 6 volume ≤ C * eLpNorm (fderiv ℝ v) 2 volume := by
+  refine ⟨SNormLESNormFDerivOfEqConst Space (volume : Measure Space) 2, ?_⟩
+  intro v hv hcompact
+  have hdim : Module.finrank ℝ Space = 3 := by simp [Space]
+  have hpos : 0 < Module.finrank ℝ Space := by rw [hdim]; decide
+  have hexp : ((6 : ℝ≥0) : ℝ)⁻¹ =
+      ((2 : ℝ≥0) : ℝ)⁻¹ - (Module.finrank ℝ Space : ℝ)⁻¹ := by
+    rw [hdim]
+    norm_num
+  simpa using eLpNorm_le_eLpNorm_fderiv_of_eq (volume : Measure Space)
+    hv hcompact (p := 2) (p' := 6) (by norm_num) hpos hexp
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral
 #print axioms Mejor.Fourierman.wholeSpaceThree_enstrophy_time_budget
+#print axioms Mejor.Fourierman.wholeSpaceThree_compactSupport_L6
