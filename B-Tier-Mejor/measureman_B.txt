@@ -376,6 +376,12 @@ The continuation file also checks Tonelli on the forcing time triangle
 and converts the exact heat-mode balance to a nonnegative Lebesgue
 integral. Both proofs use only propext, Classical.choice and Quot.sound.
 
+Measureman.forcing_heat_balance checks the combined single-frequency
+forcing identity through the entire lifespan interval. It uses the
+strict time triangle and the heat response indexed by elapsed time.
+Lean reports the same three axioms. The projected forcing bound and
+frequency integration still require domain-specific instantiation.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)

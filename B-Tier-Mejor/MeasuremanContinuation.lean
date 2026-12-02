@@ -155,20 +155,27 @@ theorem heatMode_lintegral_balance {q start finish : ℝ} (hq : 0 ≤ q)
     (htime : start ≤ finish) :
     ENNReal.ofReal (Real.exp (q * (start - finish))) +
       ENNReal.ofReal q *
-        (∫⁻ τ in Ioc start finish, ENNReal.ofReal (Real.exp (q * (τ - finish)))) = 1 := by
-  let kernel := fun τ : ℝ => Real.exp (q * (τ - finish))
+        (∫⁻ τ in Ioc start finish, ENNReal.ofReal (Real.exp (q * (start - τ)))) = 1 := by
+  let kernel := fun τ : ℝ => Real.exp (q * (start - τ))
   have hk : Continuous kernel := by dsimp [kernel]; fun_prop
   have hint : Integrable kernel (volume.restrict (Ioc start finish)) :=
     (hk.intervalIntegrable start finish).1
   have hnonneg : ∀ τ, 0 ≤ kernel τ := fun _ => (Real.exp_pos _).le
   have hmass : 0 ≤ ∫ τ in Ioc start finish, kernel τ := integral_nonneg hnonneg
-  have hbalance : kernel start + q * (∫ τ in Ioc start finish, kernel τ) = 1 := by
-    simpa only [intervalIntegral.integral_of_le htime] using
-      heatMode_remaining_add_dissipated q start finish
+  have hreflect : (∫ τ in start..finish, kernel τ) =
+      ∫ τ in start..finish, Real.exp (q * (τ - finish)) := by
+    change (∫ τ in start..finish, (fun x => Real.exp (q * x)) (start - τ)) =
+      ∫ τ in start..finish, (fun x => Real.exp (q * x)) (τ - finish)
+    rw [intervalIntegral.integral_comp_sub_left (f := fun x => Real.exp (q * x)),
+      intervalIntegral.integral_comp_sub_right (f := fun x => Real.exp (q * x)),
+      sub_self, sub_self]
+  have hbalance : kernel finish + q * (∫ τ in Ioc start finish, kernel τ) = 1 := by
+    rw [← intervalIntegral.integral_of_le htime, hreflect]
+    exact heatMode_remaining_add_dissipated q start finish
   have hlin : ENNReal.ofReal (∫ τ in Ioc start finish, kernel τ) =
       ∫⁻ τ in Ioc start finish, ENNReal.ofReal (kernel τ) :=
     ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall hnonneg)
-  change ENNReal.ofReal (kernel start) + ENNReal.ofReal q *
+  change ENNReal.ofReal (kernel finish) + ENNReal.ofReal q *
     (∫⁻ τ in Ioc start finish, ENNReal.ofReal (kernel τ)) = 1
   rw [← hlin, ← ENNReal.ofReal_mul hq, ← ENNReal.ofReal_add (hnonneg _) (mul_nonneg hq hmass),
     hbalance, ENNReal.ofReal_one]
@@ -178,30 +185,75 @@ is integrated only over later dissipation times τ. The outer measure
 can already be restricted to the lifespan interval. -/
 theorem forcingTimeTriangle (time : Measure ℝ) [SFinite time]
     (kernel : ℝ × ℝ → ℝ≥0∞) (hkernel : Measurable kernel) :
-    (∫⁻ τ, ∫⁻ r in Iic τ, kernel (τ, r) ∂time ∂time) =
-      ∫⁻ r, ∫⁻ τ in Ici r, kernel (τ, r) ∂time ∂time := by
-  let triangle : Set (ℝ × ℝ) := {p | p.2 ≤ p.1}
-  have htriangle : MeasurableSet triangle := measurableSet_le measurable_snd measurable_fst
+    (∫⁻ τ, ∫⁻ r in Iio τ, kernel (τ, r) ∂time ∂time) =
+      ∫⁻ r, ∫⁻ τ in Ioi r, kernel (τ, r) ∂time ∂time := by
+  let triangle : Set (ℝ × ℝ) := {p | p.2 < p.1}
+  have htriangle : MeasurableSet triangle := measurableSet_lt measurable_snd measurable_fst
   let integrand := triangle.indicator kernel
   have hi : Measurable integrand := hkernel.indicator htriangle
   calc
-    (∫⁻ τ, ∫⁻ r in Iic τ, kernel (τ, r) ∂time ∂time) =
+    (∫⁻ τ, ∫⁻ r in Iio τ, kernel (τ, r) ∂time ∂time) =
         ∫⁻ τ, ∫⁻ r, integrand (τ, r) ∂time ∂time := by
       apply lintegral_congr
       intro τ
-      rw [← lintegral_indicator measurableSet_Iic]
+      rw [← lintegral_indicator measurableSet_Iio]
       apply lintegral_congr
       intro r
       simp [integrand, triangle, Set.indicator_apply]
     _ = ∫⁻ r, ∫⁻ τ, integrand (τ, r) ∂time ∂time :=
       lintegral_lintegral_swap hi.aemeasurable
-    _ = ∫⁻ r, ∫⁻ τ in Ici r, kernel (τ, r) ∂time ∂time := by
+    _ = ∫⁻ r, ∫⁻ τ in Ioi r, kernel (τ, r) ∂time ∂time := by
       apply lintegral_congr
       intro r
-      rw [← lintegral_indicator measurableSet_Ici]
+      rw [← lintegral_indicator measurableSet_Ioi]
       apply lintegral_congr
       intro τ
       simp [integrand, triangle, Set.indicator_apply]
+
+/-- Final heat response plus integrated dissipation accounts for the
+entire nonnegative forcing of one frequency. -/
+theorem forcing_heat_balance {q start finish : ℝ} (hq : 0 ≤ q)
+    (forcing : ℝ → ℝ≥0∞) (hf : Measurable forcing) :
+    (∫⁻ r in Ioc start finish, ENNReal.ofReal (Real.exp (q * (r - finish))) * forcing r) +
+      (∫⁻ τ in Ioc start finish, ∫⁻ r in Iio τ,
+        ENNReal.ofReal q * ENNReal.ofReal (Real.exp (q * (r - τ))) * forcing r
+          ∂(volume.restrict (Ioc start finish))) =
+          ∫⁻ r in Ioc start finish, forcing r := by
+  let time := volume.restrict (Ioc start finish)
+  let response (τ r : ℝ) := ENNReal.ofReal (Real.exp (q * (r - τ)))
+  let kernel (p : ℝ × ℝ) := ENNReal.ofReal q * response p.1 p.2 * forcing p.2
+  have hk : Measurable kernel := by
+    exact (measurable_const.mul (show Measurable (fun p : ℝ × ℝ => response p.1 p.2) by
+      dsimp [response]; fun_prop)).mul (hf.comp measurable_snd)
+  change (∫⁻ r, response finish r * forcing r ∂time) +
+    (∫⁻ τ, ∫⁻ r in Iio τ, kernel (τ, r) ∂time ∂time) = ∫⁻ r, forcing r ∂time
+  rw [forcingTimeTriangle time kernel hk]
+  have hfinal : Measurable (fun r => response finish r * forcing r) := by
+    exact (show Measurable (response finish) by dsimp [response]; fun_prop).mul hf
+  rw [← lintegral_add_left hfinal]
+  apply lintegral_congr_ae
+  filter_upwards [ae_restrict_mem (μ := volume) (s := Ioc start finish) measurableSet_Ioc]
+    with r hr
+  have hsets : Ioi r ∩ Ioc start finish = Ioc r finish := by
+    ext x
+    exact ⟨fun hx => ⟨hx.1, hx.2.2⟩,
+      fun hx => ⟨hx.1, hr.1.trans hx.1, hx.2⟩⟩
+  have hrestrict : time.restrict (Ioi r) = volume.restrict (Ioc r finish) := by
+    rw [Measure.restrict_restrict measurableSet_Ioi, hsets]
+  have hresponse : Measurable (fun τ => response τ r) := by dsimp [response]; fun_prop
+  have hbalance : response finish r + ENNReal.ofReal q *
+      (∫⁻ τ in Ioc r finish, response τ r) = 1 := by
+    simpa only [response] using
+      heatMode_lintegral_balance hq hr.2
+  rw [hrestrict]
+  simp only [kernel]
+  have hfactor :
+      (∫⁻ τ in Ioc r finish, ENNReal.ofReal q * response τ r * forcing r) =
+        (ENNReal.ofReal q * (∫⁻ τ in Ioc r finish, response τ r)) * forcing r :=
+    (lintegral_mul_const (forcing r) (show Measurable (fun τ =>
+        ENNReal.ofReal q * response τ r) from measurable_const.mul hresponse)).trans
+      (congrArg (· * forcing r) (lintegral_const_mul _ hresponse))
+  rw [hfactor, ← add_mul, hbalance, one_mul]
 
 end Measureman
 
@@ -211,3 +263,4 @@ end Measureman
 #print axioms Measureman.heatMode_remaining_add_dissipated
 #print axioms Measureman.forcingTimeTriangle
 #print axioms Measureman.heatMode_lintegral_balance
+#print axioms Measureman.forcing_heat_balance
