@@ -1742,3 +1742,38 @@ theorem wholeSpaceThree_cutoff_scalarGradient_eLpNorm_tendsto
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_scalarGradient_eLpNorm_tendsto
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+open MethbokeAddon.QuasiFeffermanA.LerayMultiplier
+open scoped ContDiff
+
+theorem wholeSpaceThree_leray_scalarGradient_eq_zero
+    (ψ : Space → ℝ) (hψ : ContDiff ℝ (∞ : WithTop ℕ∞) ψ)
+    (hp : MemLp ψ 2 volume) (hg : MemLp (scalarGradient ψ) 2 volume) :
+    realLeray (hg.toLp (scalarGradient ψ)) = 0 := by
+  have hψ₁ : ContDiff ℝ 1 ψ := hψ.of_le (by simp)
+  let φ (n : ℕ) : CompactSmoothScalarTest := {
+    value := fun x => wholeSpaceThreeCutoff n x * ψ x
+    smooth := by
+      let b : ContDiffBump (0 : Space) := ⟨1, 2, by norm_num, by norm_num⟩
+      change ContDiff ℝ _ (fun x => b (((n : ℝ) + 1)⁻¹ • x) * ψ x)
+      exact (b.contDiff.comp (by fun_prop)).mul hψ
+    compact_support := (wholeSpaceThree_cutoff_approximation ψ hψ₁).2.1 n }
+  have hm (n : ℕ) : MemLp (scalarGradient (φ n).value) 2 volume :=
+    (scalarGradient_continuous (φ n).smooth).memLp_of_hasCompactSupport
+      (scalarGradient_hasCompactSupport (φ n).compact_support)
+  have ht : Filter.Tendsto (fun n => scalarTestGradientL2 (φ n)) Filter.atTop
+      (𝓝 (hg.toLp (scalarGradient ψ))) := by
+    change Filter.Tendsto (fun n => (hm n).toLp (scalarGradient (φ n).value))
+      Filter.atTop (𝓝 (hg.toLp (scalarGradient ψ)))
+    apply (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' _ hm _ hg).mpr
+    exact wholeSpaceThree_cutoff_scalarGradient_eLpNorm_tendsto ψ hψ₁ hp hg
+  apply (wholeSpaceThree_leray_kernel_eq_gradient_closure _).mpr
+  exact isClosed_closure.mem_of_tendsto ht (Filter.Eventually.of_forall fun n =>
+    subset_closure (Submodule.subset_span (Set.mem_range_self (φ n))))
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_leray_scalarGradient_eq_zero
