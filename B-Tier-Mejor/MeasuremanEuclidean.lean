@@ -1418,6 +1418,46 @@ theorem continuousOn_bilinear_heatDuhamel {E : Type*} [NormedAddCommGroup E]
       · exact huM _ hs'
       · exact hvN _ hs')
 
+/-- Away from time zero the heat-divergence symbol is uniformly Lipschitz
+in time, with a bound independent of the output frequency. -/
+theorem heat_derivative_multiplier_time_lipschitz {r a s t : ℝ} (hr : 0 ≤ r)
+    (ha : 0 < a) (hs : a ≤ s) (ht : a ≤ t) :
+    ‖r * Real.exp (-(s * r ^ 2)) - r * Real.exp (-(t * r ^ 2))‖ ≤
+      ((a / 2)⁻¹ * (Real.sqrt (a / 2))⁻¹) * ‖s - t‖ := by
+  let k (τ : ℝ) := r * Real.exp (-(τ * r ^ 2))
+  let C := (a / 2)⁻¹ * (Real.sqrt (a / 2))⁻¹
+  have ha₂ : 0 < a / 2 := by linarith
+  have hsq : r ^ 2 * Real.exp (-(a / 2 * r ^ 2)) ≤ (a / 2)⁻¹ := by
+    have hexp : a / 2 * r ^ 2 ≤ Real.exp (a / 2 * r ^ 2) := by
+      linarith [Real.add_one_le_exp (a / 2 * r ^ 2)]
+    have hb : (a / 2 * r ^ 2) * Real.exp (-(a / 2 * r ^ 2)) ≤ 1 := by
+      rw [Real.exp_neg, ← div_eq_mul_inv]
+      exact (div_le_one (Real.exp_pos _)).2 hexp
+    rw [inv_eq_one_div, le_div_iff₀ ha₂]
+    calc
+      _ = (a / 2 * r ^ 2) * Real.exp (-(a / 2 * r ^ 2)) := by ring
+      _ ≤ 1 := hb
+  change ‖k s - k t‖ ≤ C * ‖s - t‖
+  refine Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+    (f' := fun τ => r * (Real.exp (-(τ * r ^ 2)) * -(r ^ 2))) ?_ ?_ (convex_Ici a) ht hs
+  · intro τ _
+    have hd := ((hasDerivAt_id τ).mul_const (r ^ 2)).neg.exp.const_mul r
+    simpa [k] using hd.hasDerivWithinAt (s := Set.Ici a)
+  · intro τ hτ
+    have hτ' : a ≤ τ := hτ
+    have he : Real.exp (-(τ * r ^ 2)) ≤ Real.exp (-(a * r ^ 2)) :=
+      Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_right hτ' (sq_nonneg _)))
+    rw [norm_mul, norm_mul, norm_neg, Real.norm_of_nonneg hr,
+      Real.norm_of_nonneg (Real.exp_pos _).le, Real.norm_of_nonneg (sq_nonneg _)]
+    calc
+      _ ≤ r * (Real.exp (-(a * r ^ 2)) * r ^ 2) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right he (sq_nonneg _)) hr
+      _ = (r ^ 2 * Real.exp (-(a / 2 * r ^ 2))) *
+          (r * Real.exp (-(a / 2 * r ^ 2))) := by
+        rw [show -(a * r ^ 2) = -(a / 2 * r ^ 2) + -(a / 2 * r ^ 2) by ring, Real.exp_add]
+        ring
+      _ ≤ C := mul_le_mul hsq (heat_derivative_multiplier_le ha₂) (by positivity) (by positivity)
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -1464,3 +1504,4 @@ end Measureman
 #print axioms Measureman.existsUnique_mild_fixedPoint
 #print axioms Measureman.continuousOn_duhamel_timeIntegral
 #print axioms Measureman.continuousOn_bilinear_heatDuhamel
+#print axioms Measureman.heat_derivative_multiplier_time_lipschitz
