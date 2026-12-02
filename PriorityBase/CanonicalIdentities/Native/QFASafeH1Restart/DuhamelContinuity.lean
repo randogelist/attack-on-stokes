@@ -57,8 +57,9 @@ private theorem continuousOn_timeKernel_apply
     · filter_upwards [self_mem_nhdsWithin] with r hr
       exact ((K (d r)).le_opNorm _).trans (mul_le_mul_of_nonneg_right
         (hbound (d r) (hpos hr)) (norm_nonneg _))
-    · simpa only [mul_zero] using ((hb.comp hd hpos) t ht).tendsto.mul hz
+    · simpa only [Function.comp_apply, mul_zero] using ((hb.comp hd hpos) t ht).tendsto.mul hz
   have hfixed := ((hK (f t)).comp hd hpos) t ht
+  change Tendsto (fun r => K (d r) (f r)) (𝓝[s] t) (𝓝 (K (d t) (f t)))
   simpa only [map_sub, sub_add_cancel, zero_add, Function.comp_apply] using hsmall.add hfixed.tendsto
 
 /-- Continuity at every positive horizon for a heat kernel with an integrable
@@ -107,7 +108,7 @@ private theorem continuousOn_power_duhamel
     have h₁ := hK (z*t) (mul_pos hz.1 ht.1)
     have h₂ := hn (t-z*t) (htime ht hz)
     change ‖f (t-z*t)‖ ≤ M * (t-z*t)^q at h₂
-    rw [show t-z*t = (1-z)*t by ring, Real.mul_rpow (sub_nonneg.mpr hz.2.le) ht.1.le] at h₂
+    conv_rhs at h₂ => rw [show t-z*t = (1-z)*t by ring, Real.mul_rpow (sub_nonneg.mpr hz.2.le) ht.1.le]
     rw [Real.mul_rpow hz.1.le ht.1.le] at h₁
     have hk : ‖K (z*t)‖ ≤ C + D * (z^p * m^p) := h₁.trans (add_le_add le_rfl
       (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
@@ -118,7 +119,7 @@ private theorem continuousOn_power_duhamel
     apply (((K (z*t)).le_opNorm _).trans (mul_le_mul hk hforce (norm_nonneg _)
       (add_nonneg hC (mul_nonneg hD (mul_nonneg (Real.rpow_nonneg hz.1.le _)
         (Real.rpow_nonneg hm.le _)))))).trans_eq
-    dsimp [w]
+    dsimp only [b, w]
     rw [Real.rpow_zero]
     ring
 
@@ -227,31 +228,94 @@ private theorem restartPath_norm_le_of_physical_bounds {T b : ℝ} (hb : 0 ≤ b
     Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg t.property.1.le _)]
   exact hG t j
 
+private theorem restartPath_sub_apply {T : ℝ} (x y : PhysicalRestartPath T)
+    (t : Set.Icc (0 : ℝ) T) : (x-y).val.1 t = x.val.1 t - y.val.1 t := rfl
+
+private theorem restartDuhamelPath_sub_apply {ν T : ℝ} (hν : 0 < ν)
+    (x y : PhysicalRestartPath T) (t : Set.Icc (0 : ℝ) T) :
+    ((restartDuhamelPath (T := T) hν x - restartDuhamelPath (T := T) hν y).val.1 t) =
+      restartDuhamel (T := T) hν x t.val - restartDuhamel (T := T) hν y t.val := rfl
+
+private theorem restartDuhamel_at_zero {ν T : ℝ} (hν : 0 < ν) (x : PhysicalRestartPath T) :
+    restartDuhamel hν x 0 = 0 := intervalIntegral.integral_same
+
+attribute [local irreducible] restartPathGraph physicalH1SigmaL6 restartDuhamelPath restartDuhamel
+
 theorem restartDuhamelPath_zero {ν T : ℝ} (hν : 0 < ν) :
     restartDuhamelPath hν (0 : PhysicalRestartPath T) = 0 := by
-  apply norm_le_zero_iff.mp
-  apply restartPath_norm_le_of_physical_bounds le_rfl
+  apply (norm_le_zero_iff (a := restartDuhamelPath hν (0 : PhysicalRestartPath T))).mp
+  apply restartPath_norm_le_of_physical_bounds (T := T) (b := 0) le_rfl
   · intro t
     rw [restartDuhamelPath_apply, restartDuhamel_zero_path, norm_zero]
   · intro t j
     dsimp only
     rw [restartDuhamelPath_apply, restartDuhamel_zero_path]
-    simp
+    change t.val ^ (1/4 : ℝ) * (eLpNorm (⇑(0 : SpatialL2)) 3 volume).toReal ≤ 0
+    rw [eLpNorm_congr_ae (Lp.coeFn_zero _ _ _), eLpNorm_zero, ENNReal.toReal_zero, mul_zero]
 
+private theorem bound_on_Icc_from_Ioc {T b : ℝ} (f : ℝ → ℝ) (hz : f 0 ≤ b)
+    (hp : ∀ t ∈ Set.Ioc 0 T, f t ≤ b) (t : Set.Icc (0 : ℝ) T) : f t ≤ b := by
+  rcases eq_or_lt_of_le t.property.1 with h | h
+  · rw [← h]
+    exact hz
+  · exact hp t ⟨h, t.property.2⟩
+
+set_option maxHeartbeats 3200000 in
 /-- The pointwise estimates control the distance in the complete path space. -/
 theorem norm_restartDuhamelPath_sub_le {ν T R : ℝ} (hν : 0 < ν)
     (h : RestartDuhamelHalfBound hν R T) (x y : PhysicalRestartPath T)
     (hx : ‖x‖ ≤ R) (hy : ‖y‖ ≤ R) :
     ‖restartDuhamelPath hν x - restartDuhamelPath hν y‖ ≤ (1/2 : ℝ)*‖x-y‖ := by
-  apply restartPath_norm_le_of_physical_bounds (mul_nonneg (by norm_num) (norm_nonneg _))
+  apply restartPath_norm_le_of_physical_bounds (T := T) (b := (1/2 : ℝ) * ‖x-y‖)
+    (mul_nonneg (by norm_num) (norm_nonneg (x-y))) (restartDuhamelPath hν x - restartDuhamelPath hν y)
   · intro t
-    change ‖restartDuhamel hν x t.val - restartDuhamel hν y t.val‖ ≤ _
-    rcases eq_or_lt_of_le t.property.1 with h₀ | hp
-    · simp [← h₀, restartDuhamel]
-    · exact (h x y hx hy t.val ⟨hp, t.property.2⟩).1
+    let f := fun s => ‖restartDuhamel (T := T) hν x s - restartDuhamel (T := T) hν y s‖
+    have hz : f 0 ≤ (1/2 : ℝ)*‖x-y‖ := by
+      simp only [f, restartDuhamel_at_zero, sub_zero, norm_zero]
+      exact mul_nonneg (by norm_num) (norm_nonneg (x-y))
+    exact (congrArg norm (restartDuhamelPath_sub_apply (T := T) hν x y t)).le.trans
+      (bound_on_Icc_from_Ioc f hz (fun s hs => (h x y hx hy s hs).1) t)
   · intro t j
+    dsimp only
+    let t₀ : Set.Icc (0 : ℝ) T := ⟨t.val, t.property.1.le, t.property.2⟩
+    rw [restartDuhamelPath_sub_apply (T := T) hν x y t₀]
     exact (h x y hx hy t.val t.property).2 j
 
+private theorem exists_unique_sub_half_contraction {P : Type*} [NormedAddCommGroup P]
+    [CompleteSpace P] (L : ℝ) (hL : 0 ≤ L) (v : P) (hv : ‖v‖ ≤ L)
+    (D : P → P) (hzero : D 0 = 0)
+    (hh : ∀ x y, ‖x‖ ≤ 2*L → ‖y‖ ≤ 2*L → ‖D x - D y‖ ≤ (1/2 : ℝ)*‖x-y‖) :
+    ∃! x : P, ‖x‖ ≤ 2*L ∧ x = v - D x := by
+  let B : Set P := Metric.closedBall 0 (2*L)
+  have hmem (x : P) : x ∈ B ↔ ‖x‖ ≤ 2*L := by
+    change dist x 0 ≤ _ ↔ _
+    rw [dist_zero_right]
+  have hz : ‖(0 : P)‖ ≤ 2*L := by simpa only [norm_zero] using (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hL)
+  have hself (x : B) : v - D x.val ∈ B := by
+    have hx := (hmem x.val).mp x.property
+    have hd := hh x.val 0 hx hz
+    simp only [hzero, sub_zero] at hd
+    exact (hmem _).mpr ((norm_sub_le _ _).trans (by linarith))
+  let F : B → B := fun x => ⟨v - D x.val, hself x⟩
+  let k : ℝ≥0 := 1/2
+  have hc : ContractingWith k F := by
+    refine ⟨by norm_num [k], LipschitzWith.of_dist_le_mul ?_⟩
+    intro x y
+    change dist (v - D x.val) (v - D y.val) ≤ (k : ℝ) * dist x.val y.val
+    rw [dist_eq_norm, dist_eq_norm, show (v-D x.val)-(v-D y.val) = -(D x.val-D y.val) by abel,
+      norm_neg]
+    simpa [k] using hh x.val y.val ((hmem _).mp x.property) ((hmem _).mp y.property)
+  letI : CompleteSpace B := (Metric.isClosed_closedBall (x := (0 : P)) (ε := 2*L)).isComplete.completeSpace_coe
+  letI : Nonempty B := ⟨⟨0, (hmem _).mpr hz⟩⟩
+  let x := hc.fixedPoint F
+  have hfix : F x = x := hc.fixedPoint_isFixedPt
+  refine ⟨x.val, ⟨(hmem _).mp x.property, (congrArg Subtype.val hfix).symm⟩, ?_⟩
+  intro y hy
+  let z : B := ⟨y, (hmem y).mpr hy.1⟩
+  have he : F z = z := Subtype.ext hy.2.symm
+  exact congrArg Subtype.val (hc.fixedPoint_unique' he hfix)
+
+set_option maxHeartbeats 3200000 in
 /-- For every whole-space solenoidal H¹ datum, the physical mild restart
 equation has a solution on a positive time window, unique in the chosen ball. -/
 theorem exists_unique_mild_restart_in_ball {ν : ℝ} (hν : 0 < ν) (v : PhysicalH1Sigma) :
@@ -263,43 +327,13 @@ theorem exists_unique_mild_restart_in_ball {ν : ℝ} (hν : 0 < ν) (v : Physic
   let R := 2*L
   have hR : 0 ≤ R := mul_nonneg (by norm_num) hL
   obtain ⟨T, hT, hs⟩ := exists_restartDuhamel_half_bound hν R
-  let P := PhysicalRestartPath T
-  let B : Set P := Metric.closedBall 0 R
-  have hmem (x : P) : x ∈ B ↔ ‖x‖ ≤ R := by
-    change dist x 0 ≤ R ↔ _
-    rw [dist_zero_right]
-  let A (x : P) := freeHeatRestartPath hν T v - restartDuhamelPath hν x
-  have hf : ‖freeHeatRestartPath hν T v‖ ≤ L := norm_freeHeatRestartPath_le hν T v
-  have hz : (0 : P) ∈ B := (hmem 0).mpr (by simpa using hR)
-  have hself (x : P) (hx : x ∈ B) : A x ∈ B := by
-    have hd := norm_restartDuhamelPath_sub_le hν hs x 0 ((hmem x).mp hx) ((hmem 0).mp hz)
-    rw [restartDuhamelPath_zero, sub_zero, sub_zero] at hd
-    apply (hmem _).mpr
-    apply (norm_sub_le _ _).trans
-    have hx' := (hmem x).mp hx
-    dsimp [R] at hx' ⊢
-    linarith
-  let F : B → B := fun x => ⟨A x.val, hself x.val x.property⟩
-  let k : ℝ≥0 := 1/2
-  have hcon : ContractingWith k F := by
-    refine ⟨by norm_num [k], LipschitzWith.of_dist_le_mul ?_⟩
-    intro x y
-    change dist (freeHeatRestartPath hν T v - restartDuhamelPath hν x.val)
-      (freeHeatRestartPath hν T v - restartDuhamelPath hν y.val) ≤ (k : ℝ) * dist x.val y.val
-    rw [dist_eq_norm, dist_eq_norm, show ∀ a b c : P, (a-b)-(a-c) = -(b-c) by intros; abel,
-      norm_neg]
-    simpa [k] using norm_restartDuhamelPath_sub_le hν hs x.val y.val
-      ((hmem _).mp x.property) ((hmem _).mp y.property)
-  letI : CompleteSpace B := (Metric.isClosed_closedBall (x := (0 : P)) (ε := R)).isComplete.completeSpace_coe
-  letI : Nonempty B := ⟨⟨0, hz⟩⟩
-  let x := hcon.fixedPoint F
-  have hfix : F x = x := hcon.fixedPoint_isFixedPt
-  refine ⟨T, R, hT, hR, x.val, ⟨(hmem _).mp x.property, (congrArg Subtype.val hfix).symm⟩, ?_⟩
-  intro y hy
-  let z : B := ⟨y, (hmem y).mpr hy.1⟩
-  have he : F z = z := Subtype.ext hy.2.symm
-  exact congrArg Subtype.val (hcon.fixedPoint_unique' he hfix)
+  refine ⟨T, R, hT, hR, ?_⟩
+  exact @exists_unique_sub_half_contraction ↥(PhysicalRestartPath T) _ (physicalRestartPathComplete T)
+    L hL (freeHeatRestartPath hν T v) (norm_freeHeatRestartPath_le hν T v)
+    (restartDuhamelPath (T := T) hν) (restartDuhamelPath_zero (T := T) hν)
+    (norm_restartDuhamelPath_sub_le (T := T) (R := R) hν hs)
 
+set_option maxHeartbeats 800000 in
 /-- The selected pre-cutoff Leray–Hopf trace is the initial graph datum
 of a local physical mild future. Time in the integral is elapsed since the
 selected restart. Agreement with the weak path at later times requires comparison. -/
@@ -314,12 +348,13 @@ theorem SafeH1Restart.exists_local_mild_future
             (restartConvection x x (t.val - s)) := by
   obtain ⟨T, R, hT, _, x, hx, _⟩ := exists_unique_mild_restart_in_ball hν r.datum
   have he (t : Set.Icc (0 : ℝ) T) :
-      x.val.1 t = (freeHeatRestartPath hν T r.datum).val.1 t - restartDuhamel hν x t.val :=
-    congrArg (fun y : PhysicalRestartPath T => y.val.1 t) hx.2
+      x.val.1 t = (freeHeatRestartPath hν T r.datum).val.1 t - restartDuhamel hν x t.val := by
+    simpa only [restartPath_sub_apply, restartDuhamelPath_apply] using
+      congrArg (fun y : PhysicalRestartPath T => y.val.1 t) hx.2
   refine ⟨⟨T, hT⟩, x, ?_, ?_⟩
   · have h := he ⟨0, le_rfl, hT.le⟩
-    rw [freeHeatRestartPath_initial] at h
-    simpa only [restartDuhamel, intervalIntegral.integral_same, sub_zero] using h
+    rw [freeHeatRestartPath_initial hν hT.le] at h
+    simpa only [restartDuhamel_at_zero, sub_zero] using h
   · intro t
     have hu : (freeHeatRestartPath hν T r.datum).val.1 t =
         wholeSpaceHeatH1Sigma hν.le t.property.1 r.datum := by
