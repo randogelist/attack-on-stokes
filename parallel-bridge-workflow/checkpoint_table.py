@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 import tempfile
 
+from checkpoint_dimensions import check_documents, validate_dimensions
 from run import REPO, load_plan, read_json, validate_prerequisites
 
 
@@ -107,6 +108,9 @@ def main():
     args = parser.parse_args()
     _, scheduled, _ = load_plan()
     frontier = read_json(REPO / "endpoints" / "MAIN_FRONTIER.json")
+    matrix = read_json(REPO / frontier["checkpoint_bridge_tracking"]["dimensional_endpoint_register"])
+    validate_dimensions(matrix, frontier)
+    check_documents(matrix, REPO)
     refresh(REPO / "README.md", render_table(frontier, scheduled), args.write)
 
 

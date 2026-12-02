@@ -41,6 +41,8 @@ All eight goals cover every finite $d\ge 2$ on the periodic torus $\mathbb T^d$ 
 
 Fourierman follows the finite Fourier-square budget of the same maximal solution. Its two new domain bridges both use the QFB tail bridge. Measureman has two new domain bridges for a varying full-support Gaussian family under which global regularity and both large-data bounds hold with probability tending to one. In the periodic three-dimensional baseline these bounds are $\lVert a\rVert_2^2>R$ and $\lVert a\rVert_{\dot H^{1/2}}>R$ as $R\to\infty$. These four are planned checkpoint bridges outside the 69-job schedule. [Periodic Fourierman source](LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/WeakFouriermanB.lean#L53) · [Goal contracts and bridge roots](endpoints/MAIN_FRONTIER.json)
 
+The proposed endpoints specify the shared inputs and the domain-specific hypotheses in dimensions $2$, $3$, $4$ and every $d\ge5$. The checklist command also checks that all eight goals cover both domains in each of these four cases. [Dimensional statements and assembly](endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md) · [Coverage register](endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.json)
+
 To update the checklist, record the accepted proof in the goal register and run `python3 parallel-bridge-workflow/checkpoint_table.py --write`.
 
 <a id="priority-theorems"></a>

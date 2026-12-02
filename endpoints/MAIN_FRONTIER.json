@@ -256,6 +256,7 @@
     }
   },
   "checkpoint_bridge_tracking": {
+    "dimensional_endpoint_register": "endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.json",
     "scheduled_plan": "parallel-bridge-workflow/plan.json",
     "counting_rule": "Count distinct native bridge contracts reachable from the goal roots, including the roots themselves, that have no accepted bridge evidence in this tracker. Shared bridges count once per row. Planned checkpoint contracts are included alongside the scheduled contracts. Parent obligations inside a contract and final theorem assembly are not extra bridges.",
     "checkoff_rule": "Record evidence for each exact bridge and the exact theorem at the required dimensions, domains and hypotheses. Accept a terminal goal only with its own coverage proof or obstruction witness. Counts from different goals overlap.",

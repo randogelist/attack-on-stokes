@@ -1,0 +1,400 @@
+{
+  "schema": "checkpoint-dimensional-endpoints-v1",
+  "status": "proposed",
+  "document": "endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md",
+  "parameters": {
+    "dimension": "finite integer d >= 2",
+    "viscosity": "nu > 0",
+    "horizon": "finite T > 0 when a horizon is used",
+    "critical_order": "d/2 - 1"
+  },
+  "domains": {
+    "T^d": "unit flat torus with nonzero lattice frequencies and smooth mean-zero solenoidal data where required",
+    "R^d": "whole space with continuous frequencies; specify the native smooth finite-energy data class separately for each theorem"
+  },
+  "strata": {
+    "2": [
+      2,
+      2
+    ],
+    "3": [
+      3,
+      3
+    ],
+    "4": [
+      4,
+      4
+    ],
+    "5+": [
+      5,
+      null
+    ]
+  },
+  "goals": [
+    {
+      "checkpoint": "Checkpoint_Major",
+      "name": "Forced FDSN",
+      "equation": "forced",
+      "anchor": "forced-fdsn",
+      "quantifier": "all_contexts_with_scoped_seed_families",
+      "inputs": [
+        "ordinary forced residual",
+        "admissible smooth deformation h with h(0)=0",
+        "seed, transfer and comparison in the stated class for a singular-family application"
+      ],
+      "output": "Invariance of the trace/residual pair, additive composition of deformations, and smooth witnesses on each domain; singular-family conclusion with its indicated scope.",
+      "cases": [
+        {
+          "domain": "T^d",
+          "strata": [
+            "2"
+          ],
+          "realization": "Construct the forced action and smooth witnesses. The singular-seed extension starts at d=3.",
+          "singular_scope": "outside_seed_target"
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "2"
+          ],
+          "realization": "Realize the forced action on decaying finite-energy fields and construct smooth witnesses. The singular-seed extension starts at d=3.",
+          "singular_scope": "outside_seed_target"
+        },
+        {
+          "domain": "T^d",
+          "strata": [
+            "3"
+          ],
+          "realization": "Identify the periodic source seed and the precise class for its seed-to-family implication.",
+          "singular_scope": "native_3d_seed"
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "3"
+          ],
+          "realization": "Identify the Euclidean source seed, its force support and its uniformly bounded-energy comparison class.",
+          "singular_scope": "native_3d_seed"
+        },
+        {
+          "domain": "T^d",
+          "strata": [
+            "4",
+            "5+"
+          ],
+          "realization": "Suspend the three-dimensional periodic seed along compact transverse circles and supply comparison in the target class.",
+          "singular_scope": "periodic_suspension"
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "4",
+            "5+"
+          ],
+          "realization": "Produce an admissible finite-energy lift on pure Euclidean space, with terminally smooth forcing and exclusion of the claimed competitors. The cylinder comparison is a separate intermediate.",
+          "singular_scope": "open_pure_euclidean_lift"
+        }
+      ]
+    },
+    {
+      "checkpoint": "Checkpoint_Major",
+      "name": "Unforced GGH",
+      "equation": "unforced",
+      "anchor": "unforced-ggh",
+      "quantifier": "all_calibrated_finite_horizons",
+      "inputs": [
+        "native Stokes isometry and two-sided response",
+        "reference density and smooth atlas",
+        "ordinary same-trajectory trace and readout"
+      ],
+      "output": "For each horizon, a complete ambient Hilbert graph and a smooth-readout quotient in bijection with the admitted smooth regular domain; compatible restrictions for a global-in-time readout. A regular seed gives the total smooth-data surjection by retraction onto the admitted domain.",
+      "cases": [
+        {
+          "domain": "T^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "Use the transverse lattice modes, the periodic zero-mean condition and the registered critical graph norm. Relate homogeneous and inhomogeneous norms on the nonzero spectrum where needed."
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "Use continuous Fourier frequency modulo almost-everywhere equality and the native low-frequency norm. Construct the inhomogeneous Stokes graph and its response on this domain."
+        }
+      ]
+    },
+    {
+      "checkpoint": "Checkpoint_Major",
+      "name": "Unforced Ehrenfest obstruction",
+      "equation": "unforced",
+      "anchor": "ehrenfest-obstruction",
+      "quantifier": "all_contexts_law_exists_one_witness",
+      "inputs": [
+        "native smooth atlas at a fixed physical horizon",
+        "positive injective calibrated weight and Osgood/tower inputs",
+        "an accessible finite radial endpoint for the implication",
+        "bounded-layer continuation and upper/lower weighted-energy numerator bounds near a nonzero strong-L2 endpoint"
+      ],
+      "output": "At each actual accessible endpoint derive graph-norm escape, vanishing normalized charge and divergent oriented flux. The M8 existence target requires one actual witness in one context.",
+      "cases": [
+        {
+          "domain": "T^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "Calibrate the periodic weight, adjoint and radial generator in the chosen graph metric. Use oriented log amplitude and a nonzero endpoint trace at fixed physical horizon."
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "Construct the whole-space weight, adjoint, normalization and oriented log-amplitude identity in the Euclidean metric. Control low frequencies in the escape-to-charge implication."
+        }
+      ]
+    },
+    {
+      "checkpoint": "Checkpoint_Major",
+      "name": "Unforced constructive conjecture",
+      "equation": "unforced",
+      "anchor": "constructive-conjecture",
+      "quantifier": "all_data_in_all_contexts",
+      "inputs": [
+        "native GGH soundness and fidelity",
+        "a coverage provider on the entire smooth data space",
+        "compatible finite-horizon restriction and uniqueness for global assembly"
+      ],
+      "output": "For every admissible smooth datum at every required horizon, give a representative reading out exactly that datum. This is the universal alternative to the existential M8 witness.",
+      "cases": [
+        {
+          "domain": "T^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "Establish exact admission for every smooth periodic mean-zero solenoidal datum at the fixed viscosity. A tail shortcut requires same-trajectory prefix overlap."
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "Establish exact admission for every datum in the declared finite-energy smooth solenoidal core at fixed viscosity. An argument on Schwartz data requires an additional class adapter to reach the full core."
+        }
+      ]
+    },
+    {
+      "checkpoint": "Checkpoint_Mejor",
+      "name": "Unforced QFB",
+      "equation": "unforced",
+      "anchor": "qfb",
+      "quantifier": "one_cutoff_for_all_paths_of_each_datum",
+      "inputs": [
+        "native Leray–Hopf existence",
+        "energy/dissipation and good restart times",
+        "target-domain smoothing and uniqueness from the actual restart trace"
+      ],
+      "output": "Select one finite datum-dependent cutoff, before quantifying over trajectories. For every Leray–Hopf path from that datum and every later restart, supply smooth tail, energy equality and future uniqueness.",
+      "cases": [
+        {
+          "domain": "T^d",
+          "strata": [
+            "2"
+          ],
+          "realization": "Use native two-dimensional energy-space regularization, allowing cutoff zero with strictly positive restart times for rough data."
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "2"
+          ],
+          "realization": "Realize the two-dimensional finite-energy regularization and uniqueness on the whole space at every positive restart."
+        },
+        {
+          "domain": "T^d",
+          "strata": [
+            "3"
+          ],
+          "realization": "Recover the unit-torus QFB normalization and strict restart delta > tau with compatible trace and energy identity."
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "3"
+          ],
+          "realization": "Use a Euclidean small-critical good restart or a regularity-time estimate; attach the required energy equality and future uniqueness to that same path."
+        },
+        {
+          "domain": "T^d",
+          "strata": [
+            "4"
+          ],
+          "realization": "The critical homogeneous order is one. Use the dissipation budget for a small-gradient good restart and supply native critical continuation and weak–strong comparison."
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "4"
+          ],
+          "realization": "The critical homogeneous order is one. Use a whole-space good restart and critical continuation/comparison; justify low frequencies in any inhomogeneous adapter."
+        },
+        {
+          "domain": "T^d",
+          "strata": [
+            "5+"
+          ],
+          "realization": "The critical order exceeds one. Supply a higher-frequency estimate on the lattice or a different tail theorem in the stated energy class."
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "5+"
+          ],
+          "realization": "The critical order exceeds one. Supply a higher-frequency estimate or an independent Euclidean tail theorem, including its restart and uniqueness class."
+        }
+      ]
+    },
+    {
+      "checkpoint": "Checkpoint_Mejor",
+      "name": "Unforced domain equivalence",
+      "equation": "unforced",
+      "anchor": "domain-equivalence",
+      "quantifier": "both_directions_same_dimension_and_viscosity",
+      "inputs": [
+        "native maximal fronts on each data class",
+        "regularity equivalent to infinite physical lifespan on each class",
+        "obstruction transfer in each direction"
+      ],
+      "output": "At fixed d and nu, the universal whole-space and periodic ordinary regularity assertions are equivalent on the two registered data classes.",
+      "preserve": [
+        "d",
+        "nu"
+      ],
+      "cases": [
+        {
+          "domain": "T^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "From a finite-lifespan periodic obstruction produce existence of a whole-space obstruction at the same d and nu, on the declared whole-space core.",
+          "to_domain": "R^d"
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "From a finite-lifespan whole-space obstruction produce existence of a periodic obstruction at the same d and nu. Retain the native solenoidal Schwartz source class unless a separate data-class bridge is supplied.",
+          "to_domain": "T^d"
+        }
+      ]
+    },
+    {
+      "checkpoint": "Checkpoint_Mejor",
+      "name": "Unforced Fourierman",
+      "equation": "unforced",
+      "anchor": "weak-fourierman",
+      "quantifier": "finite_budget_on_the_same_maximal_front",
+      "inputs": [
+        "native maximal physical trajectory and pressure gauge",
+        "scale-critical Fourier-to-Serrin estimate and continuation",
+        "domain-specific QFB cutoff, compatible weak path and strictly overlapping tail"
+      ],
+      "output": "Finite integral of the squared physical Fourier functional on (0,min(Tmax,tau)) implies global smooth continuation of the same velocity and normalized pressure.",
+      "cases": [
+        {
+          "domain": "T^d",
+          "strata": [
+            "2",
+            "4",
+            "5+"
+          ],
+          "realization": "Use the lattice sum with weight |k|^(d-1), native critical Sobolev embedding and L4_t L^(2d)_x continuation. Glue at a strict common restart."
+        },
+        {
+          "domain": "T^d",
+          "strata": [
+            "3"
+          ],
+          "realization": "At unit period use the literal nonzero-mode |k|^2 sum squared, the historical QFB cutoff and the original Weak_Fourierman_B same-path conclusion."
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "Use the continuous-frequency integral with weight |xi|^(d-1), justify physical Fourier and homogeneous Sobolev realization including low frequencies, then apply native continuation and pressure-gauge-compatible QFB gluing."
+        }
+      ]
+    },
+    {
+      "checkpoint": "Checkpoint_Mejor",
+      "name": "Unforced Measureman",
+      "equation": "unforced",
+      "anchor": "measureman",
+      "quantifier": "varying_gaussians_for_each_context",
+      "inputs": [
+        "global ordinary regularity as a measurable data event",
+        "native topology and reference Gaussian with full support",
+        "equivalence of each modified law and joint large-data probability limit"
+      ],
+      "output": "At each positive viscosity choose a family of centered nondegenerate full-support Gaussians equivalent to the reference Gaussian. As R tends to infinity, global regularity, squared L2 norm > R and homogeneous critical norm > R hold together with probability tending to one.",
+      "cases": [
+        {
+          "domain": "T^d",
+          "strata": [
+            "2",
+            "4",
+            "5+"
+          ],
+          "realization": "Construct the native Gaussian on periodic smooth solenoidal data. Calibrate the large critical norm at order d/2-1 and establish the joint probability limit for the changing measures."
+        },
+        {
+          "domain": "T^d",
+          "strata": [
+            "3"
+          ],
+          "realization": "Recover the periodic joint event for global regularity, squared L2 norm > R and homogeneous H^(1/2) norm > R with finite positive variance changes. Use the historical fixed reference Gaussian."
+        },
+        {
+          "domain": "R^d",
+          "strata": [
+            "2",
+            "3",
+            "4",
+            "5+"
+          ],
+          "realization": "Use solenoidal Schwartz data with their native topology and a fixed compatible full-support Gaussian series. Control the continuous-frequency critical norm and prove the joint event limit on that space."
+        }
+      ]
+    }
+  ]
+}
