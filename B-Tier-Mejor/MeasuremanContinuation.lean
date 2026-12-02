@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Order.IntermediateValue
@@ -7,6 +8,7 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.Real.Lemmas
 
 open MeasureTheory Set
+open scoped ENNReal
 
 namespace Measureman
 
@@ -147,9 +149,65 @@ theorem heatMode_remaining_add_dissipated (q start finish : ℝ) :
   rw [← intervalIntegral.integral_const_mul, hintegral]
   simp
 
+/-- The heat-mode balance in nonnegative Lebesgue integral form, ready
+for Tonelli's theorem. -/
+theorem heatMode_lintegral_balance {q start finish : ℝ} (hq : 0 ≤ q)
+    (htime : start ≤ finish) :
+    ENNReal.ofReal (Real.exp (q * (start - finish))) +
+      ENNReal.ofReal q *
+        (∫⁻ τ in Ioc start finish, ENNReal.ofReal (Real.exp (q * (τ - finish)))) = 1 := by
+  let kernel := fun τ : ℝ => Real.exp (q * (τ - finish))
+  have hk : Continuous kernel := by dsimp [kernel]; fun_prop
+  have hint : Integrable kernel (volume.restrict (Ioc start finish)) :=
+    (hk.intervalIntegrable start finish).1
+  have hnonneg : ∀ τ, 0 ≤ kernel τ := fun _ => (Real.exp_pos _).le
+  have hmass : 0 ≤ ∫ τ in Ioc start finish, kernel τ := integral_nonneg hnonneg
+  have hbalance : kernel start + q * (∫ τ in Ioc start finish, kernel τ) = 1 := by
+    simpa only [intervalIntegral.integral_of_le htime] using
+      heatMode_remaining_add_dissipated q start finish
+  have hlin : ENNReal.ofReal (∫ τ in Ioc start finish, kernel τ) =
+      ∫⁻ τ in Ioc start finish, ENNReal.ofReal (kernel τ) :=
+    ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall hnonneg)
+  change ENNReal.ofReal (kernel start) + ENNReal.ofReal q *
+    (∫⁻ τ in Ioc start finish, ENNReal.ofReal (kernel τ)) = 1
+  rw [← hlin, ← ENNReal.ofReal_mul hq, ← ENNReal.ofReal_add (hnonneg _) (mul_nonneg hq hmass),
+    hbalance, ENNReal.ofReal_one]
+
+/-- Tonelli on the time triangle: a forcing contribution at time r
+is integrated only over later dissipation times τ. The outer measure
+can already be restricted to the lifespan interval. -/
+theorem forcingTimeTriangle (time : Measure ℝ) [SFinite time]
+    (kernel : ℝ × ℝ → ℝ≥0∞) (hkernel : Measurable kernel) :
+    (∫⁻ τ, ∫⁻ r in Iic τ, kernel (τ, r) ∂time ∂time) =
+      ∫⁻ r, ∫⁻ τ in Ici r, kernel (τ, r) ∂time ∂time := by
+  let triangle : Set (ℝ × ℝ) := {p | p.2 ≤ p.1}
+  have htriangle : MeasurableSet triangle := measurableSet_le measurable_snd measurable_fst
+  let integrand := triangle.indicator kernel
+  have hi : Measurable integrand := hkernel.indicator htriangle
+  calc
+    (∫⁻ τ, ∫⁻ r in Iic τ, kernel (τ, r) ∂time ∂time) =
+        ∫⁻ τ, ∫⁻ r, integrand (τ, r) ∂time ∂time := by
+      apply lintegral_congr
+      intro τ
+      rw [← lintegral_indicator measurableSet_Iic]
+      apply lintegral_congr
+      intro r
+      simp [integrand, triangle, Set.indicator_apply]
+    _ = ∫⁻ r, ∫⁻ τ, integrand (τ, r) ∂time ∂time :=
+      lintegral_lintegral_swap hi.aemeasurable
+    _ = ∫⁻ r, ∫⁻ τ in Ici r, kernel (τ, r) ∂time ∂time := by
+      apply lintegral_congr
+      intro r
+      rw [← lintegral_indicator measurableSet_Ici]
+      apply lintegral_congr
+      intro τ
+      simp [integrand, triangle, Set.indicator_apply]
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
 #print axioms Measureman.inverseNorm_dissipation
 #print axioms Measureman.inverseNorm_interpolation
 #print axioms Measureman.heatMode_remaining_add_dissipated
+#print axioms Measureman.forcingTimeTriangle
+#print axioms Measureman.heatMode_lintegral_balance

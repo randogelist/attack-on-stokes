@@ -372,6 +372,10 @@ heat-kernel balance from any forcing start time to the final time.
 The remaining forcing step is the exchange of time and frequency
 integrals and the projected convolution bound in each realization.
 
+The continuation file also checks Tonelli on the forcing time triangle
+and converts the exact heat-mode balance to a nonnegative Lebesgue
+integral. Both proofs use only propext, Classical.choice and Quot.sound.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
