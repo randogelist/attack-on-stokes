@@ -508,6 +508,45 @@ theorem LerayHopf.eq_restart_on_Icc_of_relative_balance
   · have h := sub_eq_zero.mp (hz s ⟨hp, hs.2⟩)
     simpa only [restartWindowState, dif_pos hs] using h
 
+/-- Each weak derivative on a restart window has an actual time-L², space-L³
+representative, with a square-integral bound through the initial time. -/
+theorem restartGradient_time_L2 {T : ℝ} (hT : 0 ≤ T) (v : PhysicalRestartPath T) (j : Fin 3) :
+    ∃ d : ℝ → Lp Space 3 (volume : Measure Space),
+      (∀ s ∈ Set.Ioc 0 T, ⇑(d s) =ᵐ[volume] (restartWindowState v s).val j.succ) ∧
+      MemLp d 2 (volume.restrict (Set.Ioc 0 T)) ∧
+      (∫ s in (0 : ℝ)..T, ‖d s‖^2) ≤ 2 * Real.sqrt T * ‖v‖^2 := by
+  let d := restartLpGradient v j
+  let μ := (volume : Measure ℝ).restrict (Set.Ioc 0 T)
+  have hm : AEStronglyMeasurable d μ :=
+    (restartLpGradient_continuousOn v j).aestronglyMeasurable_of_isSeparable
+      measurableSet_Ioc (.of_separableSpace _)
+  have hpow := half_power_integral (‖v‖^2) T hT
+  have hle : ∀ᵐ s ∂μ, ‖d s‖^2 ≤ ‖v‖^2 * s^(-(1/2) : ℝ) := by
+    filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) (measurableSet_Ioc (a := 0) (b := T))]
+      with s hs
+    have hc := ((v.val.2 j).norm_coe_le_norm ⟨s,hs⟩).trans
+      ((norm_le_pi_norm v.val.2 j).trans (norm_snd_le v.val))
+    have hb : ‖d s‖ ≤ s^(-(1/4) : ℝ) * ‖v‖ := by
+      change ‖restartLpGradient v j s‖ ≤ _
+      rw [restartLpGradient, dif_pos hs, norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg hs.1.le _)]
+      exact mul_le_mul_of_nonneg_left hc (Real.rpow_nonneg hs.1.le _)
+    calc
+      _ ≤ (s^(-(1/4) : ℝ) * ‖v‖)^2 := pow_le_pow_left₀ (norm_nonneg _) hb 2
+      _ = _ := by
+        rw [mul_pow, ← Real.rpow_mul_natCast hs.1.le]
+        norm_num
+        <;> ring
+  have hsq : AEStronglyMeasurable (fun s => ‖d s‖^2) μ := by
+    simpa only [pow_two] using hm.norm.mul hm.norm
+  have hi : Integrable (fun s => ‖d s‖^2) μ := hpow.1.1.mono' hsq (hle.mono fun s hs => by
+    simpa only [Real.norm_of_nonneg (sq_nonneg _)] using hs)
+  refine ⟨d, fun _ hs => restartLpGradient_same_field v j hs, (memLp_two_iff_integrable_sq_norm hm).2 hi, ?_⟩
+  calc
+    _ ≤ ∫ s in (0 : ℝ)..T, ‖v‖^2 * s^(-(1/2) : ℝ) := by
+      rw [intervalIntegral.integral_of_le hT, intervalIntegral.integral_of_le hT]
+      exact integral_mono_ae hi hpow.1.1 hle
+    _ = _ := by rw [hpow.2]; ring
+
 /-- Convection work against a spatial test gradient. The columns are spatial
 L² representatives, as for both smooth compact tests and the restart path. -/
 noncomputable def testGradientWork (u : Velocity) (D : ℝ → Fin 3 → SpatialL2) (s : ℝ) : ℝ :=
