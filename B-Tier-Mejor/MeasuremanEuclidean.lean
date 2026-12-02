@@ -3054,6 +3054,62 @@ theorem euclidean_inverseNorm_energy {V E : Type*}
       (mul_right_comm (ENNReal.ofReal ‖σ‖) (ENNReal.ofReal ‖x‖)
         (∫⁻ y, ENNReal.ofReal ‖f (t, y)‖ * ENNReal.ofReal ‖f (t, x - y)‖)))
 
+/-- The constructed local weighted solution satisfies the inverse-norm energy inequality at every time. -/
+theorem exists_euclidean_mild_energy_rep {V E : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [SecondCountableTopology V]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
+    [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E]
+    {frequency : V → E} (hfreq : Measurable frequency) (hr : ∀ x, ‖frequency x‖ = ‖x‖) {m : ℕ} {a T : ℝ} (ha : 0 < a)
+    (hT : 0 ≤ T) (σ : ℂ) {C : ℝ} (hC : 0 ≤ C)
+    (initial : Lp E 2 (volume : Measure V))
+    (U : C(Set.Icc (0 : ℝ) T, Lp E 2 (volume : Measure V)))
+    (K : ℝ → Lp E 2 (volume : Measure V) →L[ℝ] Lp E 2 (volume : Measure V) →L[ℝ]
+      Lp E 2 (volume : Measure V))
+    (hK : ContinuousOn K (Set.Ioi 0))
+    (hKn : ∀ s > 0, ∀ Y Z, ‖K s Y Z‖ ≤ C * ‖Y‖ * ‖Z‖ * (Real.sqrt (a * s))⁻¹)
+    (hKrep : ∀ t > 0, ∀ Y Z, (K t Y Z : V → E) =ᵐ[volume] fun x =>
+      Real.exp (-(a * t * ‖x‖ ^ 2)) • (σ • euclideanLeray (frequency x)
+        (((1 + ‖x‖) ^ m : ℝ) • euclideanFourierDivergence volume frequency
+          (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Y y)
+          (fun y => (((1 + ‖y‖) ^ m : ℝ))⁻¹ • Z y) x)))
+    (hU : ∀ t : Set.Icc (0 : ℝ) T, U t = heatL2 (a * t) initial +
+      ∫ s in 0..(t : ℝ), K ((t : ℝ) - s) (Set.IccExtend hT U s) (Set.IccExtend hT U s)) :
+    let w (x : V) := (1 + ‖x‖) ^ m
+    ∃ f : ℝ × V → E, Measurable f ∧
+      (∀ s : ℝ, (fun x => (w x)⁻¹ • Set.IccExtend hT U s x) =ᵐ[volume] fun x => f (s, x)) ∧
+      (∀ᵐ x ∂(volume : Measure V), f (0, x) = (w x)⁻¹ • initial x) ∧
+      ∀ t ∈ Set.Icc 0 T,
+        (∫⁻ x, ‖f (t, x)‖ₑ / ‖x‖ₑ) +
+          ENNReal.ofReal a * (∫⁻ s in Set.Ioc 0 t, ∫⁻ x, ‖x‖ₑ * ‖f (s, x)‖ₑ) ≤
+        (∫⁻ x, ‖f (0, x)‖ₑ / ‖x‖ₑ) +
+          ‖σ‖ₑ * (∫⁻ s in Set.Ioc 0 t, (∫⁻ x, ‖f (s, x)‖ₑ) ^ 2) := by
+  dsimp only
+  obtain ⟨f, hf, hrep, hD⟩ :=
+    exists_euclidean_mild_frequency_rep hfreq ha hT σ hC initial U K hK hKn hKrep hU
+  have hzero := hD ⟨0, le_rfl, hT⟩
+  have hinit : ∀ᵐ x ∂(volume : Measure V), f (0, x) = (((1 + ‖x‖) ^ m : ℝ))⁻¹ • initial x := by
+    simpa using hzero
+  refine ⟨f, hf, hrep, hinit, ?_⟩
+  have h₂ (t : ℝ) : MemLp (fun x => f (t, x)) 2 (volume : Measure V) := by
+    apply (Lp.memLp (Set.IccExtend hT U t)).of_le (hf.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
+    filter_upwards [hrep t] with x hx
+    change ‖f (t, x)‖ ≤ ‖Set.IccExtend hT U t x‖
+    rw [← hx, norm_smul, Real.norm_of_nonneg (by positivity)]
+    exact mul_le_of_le_one_left (norm_nonneg _) (inv_le_one_of_one_le₀
+      (one_le_pow₀ (le_add_of_nonneg_right (norm_nonneg x))))
+  intro t ht
+  apply euclidean_inverseNorm_energy hfreq hr ha.le ht.1 σ f hf h₂
+  intro s hs
+  have hsT : s ∈ Set.Icc 0 T := ⟨hs.1, hs.2.trans ht.2⟩
+  have hidentity := hD ⟨s, hsT⟩
+  filter_upwards [hidentity, hinit] with x hx hx₀
+  change f (s, x) = _ at hx
+  rw [← hx₀] at hx
+  have hheat : -(a * s * ‖x‖ ^ 2) = -(a * ‖x‖ ^ 2 * s) := by ring
+  have hkernel (r : ℝ) : -(a * (s - r) * ‖x‖ ^ 2) = a * ‖x‖ ^ 2 * (r - s) := by ring
+  simpa only [hheat, hkernel] using hx
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
@@ -3137,3 +3193,4 @@ end Measureman
 
 #print axioms Measureman.norm_projectedFourierDivergence_le_convolution
 #print axioms Measureman.euclidean_inverseNorm_energy
+#print axioms Measureman.exists_euclidean_mild_energy_rep
