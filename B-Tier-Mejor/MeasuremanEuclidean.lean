@@ -1,7 +1,8 @@
 import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import Mathlib.MeasureTheory.Function.L2Space
 
-open FourierTransform LineDeriv
+open FourierTransform LineDeriv MeasureTheory
 open scoped SchwartzMap
 
 namespace Measureman
@@ -80,9 +81,43 @@ theorem euclidean_pressure_norm_le {E : Type*} [NormedAddCommGroup E]
     _ = M / ‖σ‖ * (‖σ‖ * ‖frequency‖ ^ 2) := by
       field_simp [ne_of_gt hs]
 
+/-- Any square-integrable weighted majorant for the divergence quotient
+also controls the weighted pressure. The coefficient is zero at frequency zero. -/
+theorem memLp_euclidean_pressure {X E : Type*} [MeasurableSpace X]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [MeasurableSpace E]
+    [BorelSpace E] [SecondCountableTopology E] (μ : Measure X)
+    {frequency forcing : X → E} (hfreq : Measurable frequency) (hforce : Measurable forcing)
+    (σ : ℂ) (hσ : σ ≠ 0) {weight majorant : X → ℝ} (hw : Measurable weight)
+    (hw0 : ∀ x, 0 ≤ weight x) (hM0 : ∀ x, 0 ≤ majorant x)
+    (hM : MemLp (fun x => weight x * majorant x) 2 μ)
+    (hforcing : ∀ x, ‖forcing x‖ ≤ ‖frequency x‖ * majorant x) :
+    MemLp (fun x => (weight x : ℂ) *
+      (-inner ℂ (frequency x) (forcing x) / (σ * ((‖frequency x‖ ^ 2 : ℝ) : ℂ)))) 2 μ := by
+  let pressure (x : X) :=
+    -inner ℂ (frequency x) (forcing x) / (σ * ((‖frequency x‖ ^ 2 : ℝ) : ℂ))
+  have hi : Measurable (fun x => inner ℂ (frequency x) (forcing x)) :=
+    (continuous_inner (𝕜 := ℂ)).measurable.comp (hfreq.prodMk hforce)
+  have hp : Measurable pressure := by
+    exact hi.neg.div (measurable_const.mul
+      (Complex.continuous_ofReal.measurable.comp (hfreq.norm.pow_const 2)))
+  have hb (x : X) : ‖pressure x‖ ≤ majorant x / ‖σ‖ := by
+    by_cases hz : frequency x = 0
+    · simpa [pressure, hz] using div_nonneg (hM0 x) (norm_nonneg σ)
+    · exact euclidean_pressure_norm_le _ _ hz σ hσ (hforcing x)
+  apply (hM.const_mul (‖σ‖⁻¹)).mono'
+    ((Complex.continuous_ofReal.measurable.comp hw).mul hp).aestronglyMeasurable
+  filter_upwards with x
+  change ‖(weight x : ℂ) * pressure x‖ ≤ ‖σ‖⁻¹ * (weight x * majorant x)
+  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (hw0 x)]
+  calc
+    weight x * ‖pressure x‖ ≤ weight x * (majorant x / ‖σ‖) :=
+      mul_le_mul_of_nonneg_left (hb x) (hw0 x)
+    _ = ‖σ‖⁻¹ * (weight x * majorant x) := by rw [div_eq_mul_inv]; ring
+
 end Measureman
 
 #print axioms Measureman.euclidean_fourier_pairing
 #print axioms Measureman.euclidean_fourier_derivative_pairing
 #print axioms Measureman.euclidean_pressure_projection
 #print axioms Measureman.euclidean_pressure_norm_le
+#print axioms Measureman.memLp_euclidean_pressure

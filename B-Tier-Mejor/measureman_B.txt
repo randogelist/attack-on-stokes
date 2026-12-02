@@ -413,6 +413,10 @@ longitudinal projection and bound the pressure symbol uniformly near
 zero when the forcing contains the divergence factor. The physical
 Sobolev pressure realization remains to be assembled.
 
+The weighted Euclidean pressure coefficient is square integrable
+when its weighted convolution majorant is square integrable. The
+Lean theorem covers nonzero frequencies and the zero-mode convention.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
