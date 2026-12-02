@@ -1,4 +1,4 @@
-import LocalizedDatum
+import NonlinearComparison
 import EuclideanContract3D
 import PeriodicContract3D
 import PriorityBase.H0108
@@ -339,4 +339,34 @@ theorem localized_wholeSpace_comparison_of_A {ν : ℝ} (hA : AllDimensions.NSE_
   exact (hC x hx).trans ((hN.trans (Nat.cast_le.mpr hn)).trans (by linarith))
 
 #print axioms localized_wholeSpace_comparison_of_A
+
+/-- The selected global whole-space solutions yield the same limiting
+first quadratic heat correction as the periodic lift on smooth compact
+spatial tests. Only the initial velocities enter this Picard iterate. -/
+theorem localized_first_nonlinear_comparison_of_A {ν : ℝ} (hA : AllDimensions.NSE_A 3 ν)
+    (b : Field) (hb : SmoothSigmaZero b) :
+    ∃ (a : ℕ → Euclidean.Datum 3) (v : ℕ → Euclidean.Velocity 3) (q : ℕ → Euclidean.Pressure 3),
+      (∀ n, Euclidean.Evolution ν (a n) (v n) (q n) ⊤) ∧
+      (∀ n, tsupport (a n).value ⊆ Metric.closedBall 0 (3*((n:ℝ)+1))) ∧
+      (∀ n, Set.EqOn (v n 0) b (Metric.closedBall 0 ((n:ℝ)+1))) ∧
+      ∀ (t : ℝ) (φ : Field), ContDiff ℝ ∞ φ → HasCompactSupport φ →
+        Tendsto (fun n => Localization.firstNonlinearPairing ν t (v n 0) φ)
+          atTop (𝓝 (Localization.firstNonlinearPairing ν t b φ)) := by
+  obtain ⟨a,v,q,hs,ks,eq,⟨C,hC⟩,_⟩ := localized_wholeSpace_heat_comparison_of_A hA b hb
+  refine ⟨a,v,q,hs,ks,eq,?_⟩
+  intro t φ hφ kφ
+  apply Localization.firstNonlinearPairing_tendsto ν t _ b _ hC _ φ hφ kφ
+  · intro n
+    rw [(hs n).initial]
+    exact (a n).value.continuous
+  · intro y
+    obtain ⟨N,hN⟩ := exists_nat_ge ‖y‖
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_ge_atTop N] with n hn
+    apply Eq.symm
+    apply eq n
+    rw [Metric.mem_closedBall, dist_zero_right]
+    exact hN.trans ((Nat.cast_le.mpr hn).trans (by linarith))
+
+#print axioms localized_first_nonlinear_comparison_of_A
 end D1Transfer
