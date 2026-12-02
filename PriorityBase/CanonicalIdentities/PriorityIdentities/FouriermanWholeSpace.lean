@@ -1687,3 +1687,58 @@ theorem wholeSpaceThree_cutoff_scalarGradient_bound :
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_scalarGradient_bound
+
+namespace Mejor.Fourierman
+
+open MethbokeAddon.QuasiFeffermanA
+
+set_option maxHeartbeats 900000 in
+theorem wholeSpaceThree_cutoff_scalarGradient_eLpNorm_tendsto
+    (ψ : Space → ℝ) (hψ : ContDiff ℝ 1 ψ)
+    (hp : MemLp ψ 2 volume) (hg : MemLp (scalarGradient ψ) 2 volume) :
+    Filter.Tendsto
+      (fun n => eLpNorm (fun x =>
+        scalarGradient (fun y => wholeSpaceThreeCutoff n y * ψ y) x -
+          scalarGradient ψ x) 2 volume) Filter.atTop (𝓝 0) := by
+  obtain ⟨C, hC, hbound⟩ := wholeSpaceThree_cutoff_scalarGradient_bound
+  let D : ℕ → Space → Space := fun n x =>
+    scalarGradient (fun y => wholeSpaceThreeCutoff n y * ψ y) x - scalarGradient ψ x
+  let B : Space → ℝ := fun x => (‖scalarGradient ψ x‖ + C * ‖ψ x‖) + ‖scalarGradient ψ x‖
+  have hB : MemLp B 2 volume := (hg.norm.add (hp.norm.const_smul C)).add hg.norm
+  have hBn (x) : 0 ≤ B x := by dsimp [B]; positivity
+  have hD (n) : Continuous (D n) := by
+    have hc : ContDiff ℝ 1 (fun y => wholeSpaceThreeCutoff n y * ψ y) :=
+      (wholeSpaceThree_cutoff_approximation ψ hψ).1 n
+    have cg (v : Space → ℝ) (hv : ContDiff ℝ 1 v) : Continuous (scalarGradient v) := by
+      change Continuous (fun x => scalarGradient v x)
+      simp only [wholeSpaceThree_scalarGradient_eq_gradient]
+      exact (InnerProductSpace.toDual ℝ Space).symm.continuous.comp
+        (hv.continuous_fderiv (by norm_num))
+    exact (cg _ hc).sub (cg _ hψ)
+  have he (n) (x) : ‖D n x‖ₑ ≤ ‖B x‖ₑ := by
+    have hh : ‖D n x‖ ≤ ‖B x‖ := by
+      rw [Real.norm_eq_abs, abs_of_nonneg (hBn x)]
+      exact (norm_sub_le _ _).trans (add_le_add_left (hbound ψ hψ n x) _)
+    exact ENNReal.coe_le_coe.mpr (NNReal.coe_le_coe.mp hh)
+  have hlim : Filter.Tendsto (fun n => ∫⁻ x, ‖D n x‖ₑ ^ ((2 : ℝ≥0∞).toReal))
+      Filter.atTop (𝓝 0) := by
+    rw [← lintegral_zero (μ := (volume : Measure Space))]
+    refine tendsto_lintegral_of_dominated_convergence' (f := fun _ => 0)
+      (fun x => ‖B x‖ₑ ^ ((2 : ℝ≥0∞).toReal))
+      (fun n => (ENNReal.continuous_rpow_const.comp (hD n).enorm).aemeasurable)
+      (fun n => Filter.Eventually.of_forall fun x => ENNReal.rpow_le_rpow (he n x) (by positivity))
+      ((lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (by norm_num) (by norm_num)
+        hB.eLpNorm_lt_top).ne) ?_
+    exact Filter.Eventually.of_forall fun x =>
+      tendsto_const_nhds.congr' ((wholeSpaceThree_cutoff_scalarGradient_eventually_eq ψ x).mono
+        fun n hn => by simp [D, hn])
+  change Filter.Tendsto (fun n => eLpNorm (D n) 2 volume) Filter.atTop (𝓝 0)
+  simp only [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+    (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)]
+  have hc : Continuous (fun z : ℝ≥0∞ => z ^ (((2 : ℝ≥0∞).toReal)⁻¹)) :=
+    ENNReal.continuous_rpow_const
+  simpa [Function.comp_def] using hc.continuousAt.tendsto.comp hlim
+
+end Mejor.Fourierman
+
+#print axioms Mejor.Fourierman.wholeSpaceThree_cutoff_scalarGradient_eLpNorm_tendsto
