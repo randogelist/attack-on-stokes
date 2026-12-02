@@ -115,6 +115,97 @@ theorem norm_torus_coefficientLeray_le (k : Frequency) (v : Fin 3 → ℂ) :
   · rw [torus_coefficientLeray_eq_orthogonal k hk v]
     exact Submodule.norm_starProjection_apply_le _ _
 
+private theorem torus_amplitude_sq_summable (c : TorusSobolev 0) :
+    Summable (fun p : Frequency =>
+      ‖(WithLp.toLp 2 (c.val p) : EuclideanSpace ℂ (Fin 3))‖ ^ 2) := by
+  have hc (j : Fin 3) : Summable (fun p : Frequency => ‖c.val p j‖ ^ 2) := by
+    have hh := (lp.memℓp (sobolevComponentSequence c j)).summable
+      (by norm_num : 0 < (2 : ENNReal).toReal)
+    simpa only [ENNReal.toReal_ofNat, Real.rpow_two, sobolevComponentSequence_apply] using hh
+  simpa only [EuclideanSpace.norm_sq_eq] using
+    (summable_sum (s := Finset.univ) (fun j _ => hc j))
+
+/-- The nonnegative convolution of two native H⁰ amplitudes is
+summable at each output frequency. -/
+theorem torus_amplitude_convolution_summable (c d : TorusSobolev 0) (k : Frequency) :
+    Summable (fun p : Frequency => ‖(WithLp.toLp 2 (c.val p) : EuclideanSpace ℂ (Fin 3))‖ *
+      ‖(WithLp.toLp 2 (d.val (k - p)) : EuclideanSpace ℂ (Fin 3))‖) := by
+  let a (p : Frequency) := ‖(WithLp.toLp 2 (c.val p) : EuclideanSpace ℂ (Fin 3))‖
+  let b (p : Frequency) := ‖(WithLp.toLp 2 (d.val (k - p)) : EuclideanSpace ℂ (Fin 3))‖
+  have ha : Summable (fun p => a p ^ 2) := torus_amplitude_sq_summable c
+  have hb : Summable (fun p => b p ^ 2) :=
+    (torus_amplitude_sq_summable d).comp_injective (frequencyReflection k).injective
+  exact Summable.of_nonneg_of_le (fun p => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    (fun p => by nlinarith [sq_nonneg (a p - b p)]) (ha.add hb)
+
+/-- The native T³ tensor coefficient is bounded by the convolution
+of the Euclidean vector amplitudes. -/
+theorem torus_tensorCoefficient_le_amplitude (c d : TorusSobolev 0) (k : Frequency)
+    (j i : Fin 3) :
+    ‖fourierTensorCoefficient k j i c d‖ ≤
+      ∑' p : Frequency, ‖(WithLp.toLp 2 (c.val p) : EuclideanSpace ℂ (Fin 3))‖ *
+        ‖(WithLp.toLp 2 (d.val (k - p)) : EuclideanSpace ℂ (Fin 3))‖ := by
+  have hs := fourierTensorCoefficient_summable_norm k j i c d
+  unfold fourierTensorCoefficient
+  refine (norm_tsum_le_tsum_norm hs).trans (hs.tsum_le_tsum ?_
+    (torus_amplitude_convolution_summable c d k))
+  intro p
+  rw [norm_mul]
+  exact mul_le_mul (PiLp.norm_apply_le (WithLp.toLp 2 (c.val p)) j)
+    (PiLp.norm_apply_le (WithLp.toLp 2 (d.val (k - p))) i) (norm_nonneg _) (norm_nonneg _)
+
+/-- The actual native T³ projected transport has one output-frequency
+factor times the convolution of the velocity amplitudes. -/
+theorem torus_projectedTransport_norm_le (c : TorusSobolev 0) (k : Frequency) :
+    let ξ : EuclideanSpace ℂ (Fin 3) := WithLp.toLp 2 (fun j => (k j : ℂ))
+    ‖(WithLp.toLp 2 (coefficientLeray k (fullTransportCoefficients c k)) :
+      EuclideanSpace ℂ (Fin 3))‖ ≤ (18 * Real.pi) * ‖ξ‖ *
+        (∑' p : Frequency, ‖(WithLp.toLp 2 (c.val p) : EuclideanSpace ℂ (Fin 3))‖ *
+          ‖(WithLp.toLp 2 (c.val (k - p)) : EuclideanSpace ℂ (Fin 3))‖) := by
+  let ξ : EuclideanSpace ℂ (Fin 3) := WithLp.toLp 2 (fun j => (k j : ℂ))
+  let a (p : Frequency) := ‖(WithLp.toLp 2 (c.val p) : EuclideanSpace ℂ (Fin 3))‖
+  let conv := ∑' p : Frequency, a p * a (k - p)
+  let M := (2 * Real.pi * ‖ξ‖) * conv
+  have hconv : 0 ≤ conv := tsum_nonneg fun _ => mul_nonneg (norm_nonneg _) (norm_nonneg _)
+  have hc : 0 ≤ M := by dsimp [M]; positivity
+  have hd (j : Fin 3) : ‖derivativeSymbol j k‖ ≤ 2 * Real.pi * ‖ξ‖ := by
+    have hh := PiLp.norm_apply_le ξ j
+    simp only [ξ, Complex.norm_intCast] at hh
+    unfold derivativeSymbol
+    rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_mul,
+      abs_of_nonneg (by positivity : 0 ≤ 2 * Real.pi)]
+    exact mul_le_mul_of_nonneg_left hh (by positivity)
+  have hterm (j i : Fin 3) :
+      ‖derivativeSymbol j k * fourierTensorCoefficient k j i c c‖ ≤ M := by
+    rw [norm_mul]
+    exact mul_le_mul (hd j) (torus_tensorCoefficient_le_amplitude c c k j i)
+      (norm_nonneg _) (by positivity)
+  have hcomp (i : Fin 3) : ‖fullTransportCoefficients c k i‖ ≤ 3 * M := by
+    have hform : fullTransportCoefficients c k i =
+        ∑ j : Fin 3, derivativeSymbol j k * fourierTensorCoefficient k j i c c :=
+      divergenceTransportCoefficient_apply k i c c
+    rw [hform]
+    calc
+      _ ≤ ∑ j : Fin 3, ‖derivativeSymbol j k * fourierTensorCoefficient k j i c c‖ :=
+        norm_sum_le _ _
+      _ ≤ ∑ _j : Fin 3, M := Finset.sum_le_sum fun j _ => hterm j i
+      _ = 3 * M := by simp
+  have hvec :
+      ‖(WithLp.toLp 2 (fullTransportCoefficients c k) : EuclideanSpace ℂ (Fin 3))‖ ≤ 9 * M := by
+    apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
+    rw [EuclideanSpace.norm_sq_eq]
+    calc
+      _ ≤ ∑ _j : Fin 3, (3 * M) ^ 2 := by
+        apply Finset.sum_le_sum
+        intro j _
+        exact pow_le_pow_left₀ (norm_nonneg _) (hcomp j) _
+      _ ≤ _ := by simp; nlinarith [sq_nonneg M]
+  change ‖(WithLp.toLp 2 (coefficientLeray k (fullTransportCoefficients c k)) :
+    EuclideanSpace ℂ (Fin 3))‖ ≤ (18 * Real.pi) * ‖ξ‖ * conv
+  refine (norm_torus_coefficientLeray_le k _).trans (hvec.trans_eq ?_)
+  dsimp [M]
+  ring
+
 end Measureman
 
 #print axioms Measureman.torus_projectedTransport_coeff
@@ -122,3 +213,6 @@ end Measureman
 #print axioms Measureman.torus_duhamel_of_fullFourierRhs
 #print axioms Measureman.torus_coefficientLeray_eq_orthogonal
 #print axioms Measureman.norm_torus_coefficientLeray_le
+#print axioms Measureman.torus_amplitude_convolution_summable
+#print axioms Measureman.torus_tensorCoefficient_le_amplitude
+#print axioms Measureman.torus_projectedTransport_norm_le
