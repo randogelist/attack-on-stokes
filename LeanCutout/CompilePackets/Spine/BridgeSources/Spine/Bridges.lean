@@ -53,6 +53,7 @@ import Spine.Bridges.M4_4
 import Spine.Bridges.M6_7
 import Spine.Bridges.D4_CRITICAL
 import Spine.Bridges.EH03
+import Spine.Bridges.FourierEnergyObservable
 import Spine.Bridges.M1_1
 import Spine.Bridges.M10_4
 import Spine.Bridges.M3_2

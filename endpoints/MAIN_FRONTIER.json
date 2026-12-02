@@ -307,7 +307,8 @@
       "WR05C-L5-TRACE": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/WR05C_L5_TRACE_Native.lean — AttackOnStokes.Bridges.FourierTrace.euclidean_trace and AttackOnStokes.Bridges.FourierTrace.periodic_trace",
       "M3.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M3_1.lean — AttackOnStokes.Bridges.M3_1.nativeGraphRegularity",
       "M4.5T": "PriorityBase/H0108/PriorityBase/PeriodicStokesDensity.lean — AttackOnStokes.Bridges.M4_5T.periodicConclusion",
-      "M5.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M5_2.lean — AttackOnStokes.Bridges.M5_2.Tower.smoothAtlas"
+      "M5.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M5_2.lean — AttackOnStokes.Bridges.M5_2.Tower.smoothAtlas",
+      "EH03": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/FourierEnergyObservable.lean — AttackOnStokes.Bridges.EH03.periodicEscape and AttackOnStokes.Bridges.EH03.euclideanEscape"
     },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {
