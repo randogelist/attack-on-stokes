@@ -1,6 +1,7 @@
 import Mathlib
 
 open scoped Topology
+open MeasureTheory MeasureTheory.Measure
 
 namespace Mejor.Fourierman
 
@@ -48,7 +49,32 @@ theorem pointNormalizedPressure_eq_on_velocity_overlap {E : Type*}
     add_left_cancel (hleft.trans (hv t ht x).symm)
   simpa only [toDual_gradient] using congrArg (InnerProductSpace.toDual ℝ E) hgrad
 
+/-- Two continuous classical representatives of the same weak path coincide on
+an open overlap. The weak agreement can hold only almost everywhere in time
+and space. -/
+theorem velocity_eq_on_open_overlap_of_same_weak_path
+    {E : Type*} [TopologicalSpace E] [MeasurableSpace E]
+    {F : Type*} [TopologicalSpace F] [T2Space F]
+    (μ : MeasureTheory.Measure E) [μ.IsOpenPosMeasure]
+    {I : Set ℝ} (hI : IsOpen I) {u v w : ℝ → E → F}
+    (huSpace : ∀ t ∈ I, Continuous (u t))
+    (hvSpace : ∀ t ∈ I, Continuous (v t))
+    (huTime : ∀ x, ContinuousOn (fun t => u t x) I)
+    (hvTime : ∀ x, ContinuousOn (fun t => v t x) I)
+    (huWeak : ∀ᵐ t ∂MeasureTheory.volume.restrict I, u t =ᵐ[μ] w t)
+    (hvWeak : ∀ᵐ t ∂MeasureTheory.volume.restrict I, v t =ᵐ[μ] w t) :
+    ∀ t ∈ I, u t = v t := by
+  intro t ht
+  funext x
+  have hpoint : (fun r => u r x) =ᵐ[MeasureTheory.volume.restrict I]
+      (fun r => v r x) := by
+    filter_upwards [huWeak, hvWeak, MeasureTheory.ae_restrict_mem hI.measurableSet]
+      with r hur hvr hr
+    exact congrFun (eq_of_ae_eq (hur.trans hvr.symm) (huSpace r hr) (hvSpace r hr)) x
+  exact eqOn_open_of_ae_eq hpoint hI (huTime x) (hvTime x) ht
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.pointNormalizedPressure_eq
 #print axioms Mejor.Fourierman.pointNormalizedPressure_eq_on_velocity_overlap
+#print axioms Mejor.Fourierman.velocity_eq_on_open_overlap_of_same_weak_path
