@@ -1,5 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.Compact
@@ -128,8 +129,27 @@ theorem inverseNorm_interpolation {F : Type*} [MeasurableSpace F] (μ : Measure 
     Real.sq_sqrt (integral_nonneg fun x => mul_nonneg (ha x) (hr x).le)] at hsq
   exact hsq
 
+/-- The dissipated fraction of a heat mode plus its final-time fraction
+is one, including a forcing contribution started at any intermediate time. -/
+theorem heatMode_remaining_add_dissipated (q start finish : ℝ) :
+    Real.exp (q * (start - finish)) +
+      q * (∫ τ in start..finish, Real.exp (q * (τ - finish))) = 1 := by
+  have derivative (τ : ℝ) :
+      HasDerivAt (fun x => Real.exp (q * (x - finish)))
+        (q * Real.exp (q * (τ - finish))) τ := by
+    simpa [mul_comm] using (((hasDerivAt_id τ).sub_const finish).const_mul q).exp
+  have hintegral :
+      (∫ τ in start..finish, q * Real.exp (q * (τ - finish))) =
+        Real.exp (q * (finish - finish)) - Real.exp (q * (start - finish)) :=
+    intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun τ _ => derivative τ)
+      ((show Continuous (fun τ => q * Real.exp (q * (τ - finish))) by fun_prop).intervalIntegrable _ _)
+  rw [← intervalIntegral.integral_const_mul, hintegral]
+  simp
+
 end Measureman
 
 #print axioms Measureman.inverseNorm_le_initial
 #print axioms Measureman.inverseNorm_dissipation
 #print axioms Measureman.inverseNorm_interpolation
+#print axioms Measureman.heatMode_remaining_add_dissipated

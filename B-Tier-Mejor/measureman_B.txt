@@ -367,6 +367,11 @@ Cauchy–Schwarz argument with weights |ξ|⁻¹ and |ξ|. It applies to the
 nonzero-frequency counting or Lebesgue measure once the two weighted
 functions are integrable. The axiom report is the same.
 
+Measureman.heatMode_remaining_add_dissipated verifies the exact scalar
+heat-kernel balance from any forcing start time to the final time.
+The remaining forcing step is the exchange of time and frequency
+integrals and the projected convolution bound in each realization.
+
 Repository sources
 
 endpoints/MAIN_FRONTIER.json (Unforced Measureman and both planned bridges)
