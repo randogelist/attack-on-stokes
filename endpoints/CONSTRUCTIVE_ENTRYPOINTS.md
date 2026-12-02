@@ -15,6 +15,7 @@ Base: `0ae806fcc148674a0d9d2d6a9a6bb5524e5ed685`. Provider observed: `b98c3977ba
 | C1 | NSE_A ↔ NSE_B | [`MethbokeAddon.NSEABReduction.equivalence_iff_obstruction_transfer`](../LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L98) | [H0108](../LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0108/Check.lean) |
 | C2 | $C^\infty_{\sigma,0}$ representation | [`Emperor.ANALYTICAL_EMPORER_IDENTITY`](../LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean#L22) | [PR01](../LeanCutout/CompilePackets/PlannedRoots/endpoints/PR01/Check.lean) |
 | C3 | QFB | [`QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED`](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15) | [PO07](../LeanCutout/CompilePackets/ProjectOwners/endpoints/PO07/Check.lean) |
+| C4 | $\dot H^{1/2}_{\sigma,0}$ small-data initialisation | [`SingularClosure.NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL`](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean#L18) | [PR06](../LeanCutout/CompilePackets/PlannedRoots/endpoints/PR06/Check.lean) |
 
 **C1 reduces domain transfer to two obstruction transfers.** At each fixed $\nu>0$, $A_\nu$ concerns global smooth unforced solvability on $\mathbb R^3$ and $B_\nu$ the corresponding periodic problem on $\mathbb T^3$. The native declaration gives
 
@@ -29,13 +30,14 @@ Both directions on the right remain open (CE01 and CE02).
 
 **C3 supplies the smooth tail.** For $\nu>0$ and periodic, solenoidal, mean-zero $L^2$ data $a$, QFB supplies Leray–Hopf existence. Every such solution has a smooth representative on the tail from $T_Q=2\tau_Q$, where $\tau_Q=\lVert a\rVert_2^4/(8\pi^2\nu^5)$. At every restart time $\delta>\tau_Q$, the tail satisfies energy equality and uniqueness from the restart trace. Globalization from time zero still requires a regular prefix that agrees with this tail. [QFB contract](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52) · [Cutoff definitions](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42)
 
-The three selectors were staged at `20283bd`. The QFB root also has an upstream verification record at the selected Methlib revision. [Native declaration coverage](../LeanCutout/BATCH_74_ENDPOINT_COVERAGE.json) · [Historical QFB evidence](BRIDGE_SOURCE_INDEX.md#historical-evidence-anchors)
+**C4 initialises the same solution in Fourier and physical space.** On the unit three-torus, assume `CriticalSigmaZero a`, positive viscosity and the strict native bound `criticalNonlinearConstant * ‖a‖ < ν`. The regular solution is continuous in the critical norm down to time zero, where its state equals $a$. Its Leray–Hopf velocity has the prescribed physical initial value almost everywhere, recovers the Fourier coefficients of $a$ and converges strongly to that value in $L^2$ from the right. The same solution is Leray–Hopf unique and smooth for positive time. [Lean initialisation](../PriorityBase/H12Small/PriorityBase/H12Small.lean)
+
+The original three selectors were staged at `20283bd`. The QFB root also has an upstream verification record at the selected Methlib revision. [Native declaration coverage](../LeanCutout/BATCH_74_ENDPOINT_COVERAGE.json) · [Historical QFB evidence](BRIDGE_SOURCE_INDEX.md#historical-evidence-anchors)
 
 **AHVRPNT unconditional amendment.** For the conductor-one principal character, A21 supplies continued-prime-power reconstruction and A28 gives convergence of the prime-power-moment statistic against every compactly supported continuous real test function. The native principal witness discharges the character-specific assumption. The all-character headline A01 takes `ArithmeticHilbertVectorResolvent` as a hypothesis. The amendment is an independent arithmetic statement. Its WSL target checks the transitive axiom list. [Lean assembly](../LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/PriorityBase.lean)
 
 [H0108 assembly](../PriorityBase/H0108/PriorityBase/H0108.lean) · [PR01 assembly](../PriorityBase/PR01/PriorityBase/PR01.lean) · [PO07 assembly](../PriorityBase/PO07/PriorityBasePO07.lean)
 
-**Additional constructive input.** C4 supplies the periodic three-dimensional small-$H^{1/2}_{\sigma,0}$ seed with its original strict constant. [C4 source](../LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean)
 
 ## 2. Dimensional adapters and existing native bridges
 
