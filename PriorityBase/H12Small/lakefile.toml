@@ -211,4 +211,28 @@ globs = [
 [[lean_lib]]
 name = "PriorityBase"
 roots = []
-globs = ["PriorityBase.H12Small"]
+globs = ["PriorityBase.H12Small", "PriorityBase.CH01Data", "PriorityBase.CH01Readout"]
+
+[[lean_lib]]
+name = "CH01Contracts"
+srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
+roots = []
+globs = ["Spine.Bridges.Prelude", "Spine.Bridges.CH01_DATA", "Spine.Bridges.CH01", "Spine.Bridges.M4_1T", "Spine.Bridges.M4_2T", "Spine.Bridges.M4_5T", "Spine.Bridges.WR05C_L1", "Spine.Bridges.WR05C_L2T", "Spine.Bridges.WR05C_L5_TRACE"]
+
+[[lean_lib]]
+name = "PeriodicReadoutSpine"
+srcDir = "../../LeanCutout/CompilePackets/Spine"
+roots = []
+globs = ["GGH", "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", "Spine.M02.CriticalFixedPoint", "Spine.M07.RegularRepresentation"]
+
+[[lean_lib]]
+name = "CriticalFourierInputs"
+srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
+roots = []
+globs = [
+  "Spine.Bridges.CriticalConvolution",
+  "Spine.Bridges.FourierProduct",
+  "Spine.Bridges.FourierShell",
+  "Spine.Bridges.LatticeProduct",
+  "Spine.Bridges.SobolevProduct",
+]

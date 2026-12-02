@@ -5,7 +5,9 @@ import Spine.Bridges.D3_QFB
 import Spine.Bridges.D4_WIENER
 import Spine.Bridges.FDSN_PRODUCT
 import Spine.Bridges.M11_1
+import Spine.Bridges.M11_1_Wired
 import Spine.Bridges.M5_1
+import Spine.Bridges.SolenoidalLieCore
 import Spine.Bridges.M6_4
 import Spine.Bridges.M9_1
 import Spine.Bridges.M9_4R
@@ -13,6 +15,7 @@ import Spine.Bridges.M9_4T
 import Spine.Bridges.WR05C_L1
 import Spine.Bridges.D2_EUCLID
 import Spine.Bridges.M11_2
+import Spine.Bridges.M11_2_Wired
 import Spine.Bridges.M6_5
 import Spine.Bridges.M9_2
 import Spine.Bridges.M9_3
@@ -21,10 +24,14 @@ import Spine.Bridges.M9_5
 import Spine.Bridges.M9_6
 import Spine.Bridges.M9_8
 import Spine.Bridges.WR05C_L2R
+import Spine.Bridges.WR05C_L2R_Native
 import Spine.Bridges.WR05C_L2T
+import Spine.Bridges.WR05C_L2T_Native
 import Spine.Bridges.WR05C_L5_TRACE
+import Spine.Bridges.WR05C_L5_TRACE_Native
 import Spine.Bridges.M4_1R
 import Spine.Bridges.M4_1T
+import Spine.Bridges.M4_1T_Native
 import Spine.Bridges.M6_6
 import Spine.Bridges.M9_7
 import Spine.Bridges.M4_1
@@ -45,9 +52,11 @@ import Spine.Bridges.M10_3
 import Spine.Bridges.M10_6
 import Spine.Bridges.M3_1
 import Spine.Bridges.M4_4
+import Spine.Bridges.HorizonRestart
 import Spine.Bridges.M6_7
 import Spine.Bridges.D4_CRITICAL
 import Spine.Bridges.EH03
+import Spine.Bridges.FourierEnergyObservable
 import Spine.Bridges.M1_1
 import Spine.Bridges.M10_4
 import Spine.Bridges.M3_2
@@ -68,6 +77,7 @@ import Spine.Bridges.EH02
 import Spine.Bridges.EH04
 import Spine.Bridges.EH05
 import Spine.Bridges.NativeRetraction
+import Spine.Bridges.NativeRepresentation
 import Spine.Bridges.B01
 import Spine.Bridges.B02
 import Spine.Bridges.B03

@@ -49,4 +49,19 @@ def conclusion : Prop :=
 
 end
 
+/-- Keep each domain's witness and excluded competitor class exactly as in
+the two seed adapters, at the same positive viscosity. -/
+def fromSeedAdapters {P E : Type*} (T : M9_4T.Context P) (R : M9_4R.Context E) : Context P E where
+  torusSeed := T.seed
+  periodicCompetitor := T.globalPeriodicSmoothCompetitor
+  euclidSeed := R.seed
+  finiteEnergyCompetitor := R.globalUniformlyFiniteEnergyCompetitor
+
+theorem conclusionOfSeedAdapters {P E : Type*} {T : M9_4T.Context P} {R : M9_4R.Context E}
+    (ht : M9_4T.conclusion T) (hr : M9_4R.conclusion R) : conclusion (fromSeedAdapters T R) := by
+  intro ν hν
+  obtain ⟨p, _, hp, _, _, _, _, _, he⟩ := ht ν hν
+  obtain ⟨e, _, hq, _, _, _, _, _, hf⟩ := hr ν hν
+  exact ⟨⟨p, hp, he⟩, ⟨e, hq, hf⟩⟩
+
 end AttackOnStokes.Bridges.M9_4

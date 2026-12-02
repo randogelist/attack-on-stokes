@@ -1,3 +1,4 @@
+import Spine.Bridges.LatticeProduct
 import Spine.Bridges.M4_1T
 
 /-! # M4.2T · Periodic critical Duhamel response
@@ -70,4 +71,27 @@ def conclusion : Prop :=
 
 end
 
+end AttackOnStokes.Bridges.M4_2T
+
+namespace AttackOnStokes.Bridges.M4_2T
+
+open MeasureTheory SobolevProduct CriticalConvolution
+open scoped ENNReal
+
+/-- In dimension n=d+2, each tensor component obeys the critical product
+bound for the torus Fourier symbol, with the homogeneous choice available
+for mean-zero inputs. LatticeProduct.polynomial_product identifies the
+same counting integral with multiplication of the finite Fourier series. -/
+theorem criticalTensorComponent (d : ℕ) (homogeneous : Bool) :
+    let ρ := latticeRadius (n:=d+2) homogeneous
+    ∃ K : ℝ≥0∞, K ≠ ⊤ ∧ ∀ f g : (Fin (d+2) → ℤ) → ℂ,
+      MemLp f 2 Measure.count → MemLp g 2 Measure.count →
+        (∀ z, Integrable (fun x => f x * g (z-x)) Measure.count) ∧
+        energy Measure.count ρ d (fun z => ‖coefficient Measure.count f g z‖ₑ) ≤ K *
+          energy Measure.count ρ (d+1) (fun x => ‖f x‖ₑ) * energy Measure.count ρ (d+1) (fun x => ‖g x‖ₑ) := by
+  obtain ⟨K,hK,hs⟩ := SobolevProduct.periodic d homogeneous
+  exact ⟨K,hK,fun f g h₂ h₂' => ⟨coefficient_integrable h₂ h₂',
+    signed hs (measurable_of_countable f) (measurable_of_countable g)⟩⟩
+
+#print axioms criticalTensorComponent
 end AttackOnStokes.Bridges.M4_2T

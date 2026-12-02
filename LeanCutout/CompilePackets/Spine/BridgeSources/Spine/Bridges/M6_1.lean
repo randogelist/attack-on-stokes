@@ -48,6 +48,32 @@ def step2 : Prop :=
 def conclusion : Prop :=
   Dense ctx.smoothRefs ∧ step2 ctx
 
+open Set in
+/-- In Stokes coordinates the pure heat slice has zero forcing. Density
+in the full graph uses both factors of the data/forcing product. -/
+theorem ofStokesCoordinates {A X Y : Type*} [TopologicalSpace A] [TopologicalSpace X]
+    [T2Space X] [TopologicalSpace Y] [Zero Y]
+    (stokes : X ≃ₜ A × Y) (data : Set A) (forcing : Set Y) (refs : Set X)
+    (hd : Dense data) (hf : Dense forcing)
+    (lift : ∀ a ∈ data, ∀ f ∈ forcing, stokes.symm (a, f) ∈ refs) :
+    let ctx : Context A X := ⟨data, refs, fun a => stokes.symm (a, 0), fun u => (stokes u).1⟩
+    conclusion ctx ∧ IsClosed (range ctx.heat) := by
+  let heat := fun a : A => stokes.symm (a, (0 : Y))
+  let tr := fun u : X => (stokes u).1
+  have hc : Continuous heat := stokes.symm.continuous.comp (continuous_id.prodMk continuous_const)
+  have ht : Continuous tr := continuous_fst.comp stokes.continuous
+  have left : Function.LeftInverse tr heat := fun a => by simp [tr, heat]
+  have embedding := left.isClosedEmbedding ht hc
+  have denseRefs : Dense refs := by
+    have h := stokes.symm.surjective.denseRange.dense_image stokes.symm.continuous (hd.prod hf)
+    exact h.mono (by rintro _ ⟨⟨a, f⟩, ⟨ha, hf'⟩, rfl⟩; exact lift a ha f hf')
+  refine ⟨⟨denseRefs, ?_, ?_⟩, embedding.isClosed_range⟩
+  · change closure (heat '' data) = range heat
+    rw [embedding.closure_image_eq, hd.closure_eq, image_univ]
+  · change range heat = {x | heat (tr x) = x}
+    ext x
+    exact ⟨fun ⟨a, ha⟩ => ha ▸ congrArg heat (left a), fun hx => ⟨tr x, hx⟩⟩
+
 end
 
 end AttackOnStokes.Bridges.M6_1

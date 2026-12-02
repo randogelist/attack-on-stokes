@@ -1,3 +1,4 @@
+import Spine.M07.RegularRepresentation
 import Spine.Bridges.M4_5
 import Spine.Bridges.M5_2
 
@@ -44,6 +45,34 @@ def step2 : Prop :=
 /-- Scoped conclusion of the dossier. -/
 def conclusion : Prop :=
   step1 ctx ∧ step2 ctx
+
+open Set in
+/-- The trace annihilates both Duhamel terms in the linearization, so
+the inverse response applied to the heat lift has trace equal to its datum. -/
+theorem ofStokesResponse {A X Y : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    (D : CriticalStokesData A X Y) (u : X) (R : X →L[ℝ] X)
+    (inverse : ∀ e, gghLinearized D.circle u (R e) = e)
+    (S : Set A) (dense : Dense S) :
+    let J := R.comp D.heat
+    let ctx : Context A X := ⟨S, J, D.trace⟩
+    conclusion ctx ∧ IsClosed (range J) ∧ ∀ h, ‖h‖ ≤ ‖D.trace‖ * ‖J h‖ := by
+  let J := R.comp D.heat
+  have left : Function.LeftInverse D.trace J := by
+    intro h
+    have eq := congrArg D.trace (inverse (D.heat h))
+    simpa [gghLinearized, D.circle_trace, D.trace_heat, J] using eq
+  have emb := left.isClosedEmbedding D.trace.continuous J.continuous
+  refine ⟨⟨⟨D.trace.continuous, left⟩, ?_, ?_⟩, emb.isClosed_range, ?_⟩
+  · change closure (J '' S) = range J
+    rw [emb.closure_image_eq, dense.closure_eq, image_univ]
+  · change range J = {v | J (D.trace v) = v}
+    ext v
+    exact ⟨fun ⟨h, hv⟩ => hv ▸ congrArg J (left h), fun hv => ⟨D.trace v, hv⟩⟩
+  · intro h
+    simpa only [left h] using D.trace.le_opNorm (J h)
 
 end
 

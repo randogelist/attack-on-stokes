@@ -1,3 +1,4 @@
+import Spine.Bridges.CriticalConvolution
 import Spine.Bridges.M4_1R
 
 /-! # M4.2R · Euclidean critical Duhamel response
@@ -70,4 +71,26 @@ def conclusion : Prop :=
 
 end
 
+end AttackOnStokes.Bridges.M4_2R
+
+namespace AttackOnStokes.Bridges.M4_2R
+
+open MeasureTheory SobolevProduct CriticalConvolution
+open scoped ENNReal
+
+/-- At every n=d+2, a component of the physical tensor convolution maps
+H^((n-1)/2) × H^((n-1)/2) into H^((n-2)/2) in the inhomogeneous metric.
+The Bochner integral exists at every output frequency for square-integrable
+inputs. Its agreement with the transform of multiplication on the Schwartz
+core is given by CriticalConvolution.schwartz_product. -/
+theorem criticalTensorComponent (d : ℕ) :
+    ∃ K : ℝ≥0∞, K ≠ ⊤ ∧ ∀ f g : EuclideanSpace ℝ (Fin (d+2)) → ℂ,
+      Measurable f → Measurable g → MemLp f 2 volume → MemLp g 2 volume →
+        (∀ z, Integrable (fun x => f x * g (z-x)) volume) ∧
+        energy volume bessel d (fun z => ‖coefficient volume f g z‖ₑ) ≤ K *
+          energy volume bessel (d+1) (fun x => ‖f x‖ₑ) * energy volume bessel (d+1) (fun x => ‖g x‖ₑ) := by
+  obtain ⟨K,hK,hs⟩ := SobolevProduct.euclidean d
+  exact ⟨K,hK,fun _ _ hf hg h₂ h₂' => ⟨coefficient_integrable h₂ h₂',signed hs hf hg⟩⟩
+
+#print axioms criticalTensorComponent
 end AttackOnStokes.Bridges.M4_2R

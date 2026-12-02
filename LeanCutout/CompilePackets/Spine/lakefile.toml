@@ -69,7 +69,25 @@ roots = []
 globs = ["Spine.M04.PeriodicStokesCutoff"]
 
 [[lean_lib]]
+name = "IsingFinitePartition"
+srcDir = "../../ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25"
+roots = []
+globs = ["IsingCriticality.FinitePartition"]
+
+[[lean_lib]]
 name = "BridgeEndpoints"
 srcDir = "BridgeSources"
 roots = ["Spine.Bridges"]
 globs = ["Spine.Bridges.*"]
+
+[[lean_lib]]
+name = "SeedSourceContracts"
+srcDir = "../../NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+roots = []
+globs = ["NavierStokes.ProblemStatement", "NavierStokes.R3.ProblemStatement", "NavierStokes.R3.ScalarEnergyBound"]
+
+[[lean_lib]]
+name = "SeedReceivingContracts"
+srcDir = "../../Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material"
+roots = []
+globs = ["MethbokeAddon.FDSNR3.Contracts", "MethbokeAddon.FDSNR3.CompactSchwartz", "MethbokeAddon.FDSN.Contracts", "MethbokeAddon.FeffermanFamily.LocalBlowup", "MethbokeAddon.FeffermanFamily.FamilyContracts"]

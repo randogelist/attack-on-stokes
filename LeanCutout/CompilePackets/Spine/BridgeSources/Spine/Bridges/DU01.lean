@@ -1,3 +1,4 @@
+import Mathlib.Topology.Order.IntermediateValue
 import Spine.Bridges.M4_3
 import Spine.Bridges.M6_4
 
@@ -54,6 +55,49 @@ theorem ofFirstMissing (firstPoint : step1 ctx) (endpoint : step2 ctx) : conclus
   intro a hn ha
   obtain ⟨r, hr, before, missing⟩ := firstPoint a hn ha
   exact ⟨r, hr, before, missing, endpoint a r hr.1 before missing⟩
+
+open Set in
+/-- The excluded log-amplitude bounds the whole initial connected component.
+Log-amplitudes here are relative to the given datum as direction. -/
+theorem firstMissingOnRay {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
+    (D : Set E) (ho : IsOpen D) (hz : 0 ∈ D) :
+    let ctx : Context E := ⟨D, (· • ·), 0, fun a b =>
+      ∀ t < b, connectedComponentIn {s : ℝ | Real.exp s • a ∈ D} t = Iio b⟩
+    conclusion ctx := by
+  dsimp only
+  intro a _ missing
+  let K := Icc (0 : ℝ) 1 ∩ (fun r : ℝ => r • a) ⁻¹' Dᶜ
+  have hc : IsClosed K := isClosed_Icc.inter (ho.isClosed_compl.preimage (continuous_id.smul continuous_const))
+  have one : (1 : ℝ) ∈ K := ⟨⟨zero_le_one, le_rfl⟩, by simpa using missing⟩
+  have minK : IsLeast K (sInf K) :=
+    ⟨hc.csInf_mem ⟨1, one⟩ ⟨0, fun x hx => hx.1.1⟩, fun x hx => csInf_le ⟨0, fun x hx => hx.1.1⟩ hx⟩
+  let r := sInf K
+  have hr : 0 < r := lt_of_le_of_ne minK.1.1.1 (by
+    intro he
+    have out := minK.1.2
+    change r • a ∉ D at out
+    rw [← he, zero_smul] at out
+    exact out hz)
+  have before : ∀ s ∈ Ico (0 : ℝ) r, s • a ∈ D := by
+    intro s hs
+    by_contra he
+    exact (not_le_of_gt hs.2) (minK.2 ⟨⟨hs.1, hs.2.le.trans minK.1.1.2⟩, he⟩)
+  refine ⟨r, ⟨hr, minK.1.1.2⟩, before, minK.1.2, ?_⟩
+  intro t ht
+  let ray := {s : ℝ | Real.exp s • a ∈ D}
+  have inside : Iio (Real.log r) ⊆ ray := by
+    intro s hs
+    exact before _ ⟨(Real.exp_pos _).le, (Real.lt_log_iff_exp_lt hr).mp hs⟩
+  have out : Real.log r ∉ ray := by
+    change Real.exp (Real.log r) • a ∉ D
+    rw [Real.exp_log hr]
+    exact minK.1.2
+  apply Set.Subset.antisymm _ (isPreconnected_Iio.subset_connectedComponentIn ht inside)
+  intro x hx
+  by_contra h
+  have hle : Real.log r ≤ x := le_of_not_gt h
+  have mid := isPreconnected_connectedComponentIn.Icc_subset (mem_connectedComponentIn (inside ht)) hx
+  exact out (connectedComponentIn_subset ray t (mid ⟨ht.le, hle⟩))
 
 end
 

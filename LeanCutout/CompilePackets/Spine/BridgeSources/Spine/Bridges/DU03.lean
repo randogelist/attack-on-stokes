@@ -57,6 +57,25 @@ def step3 : Prop :=
 def conclusion : Prop :=
   step1 ctx ∧ step2 ctx ∧ step3 ctx
 
+
+/-- Use the same physical pair, restriction, and matched tail as the horizon
+bridge. Quantify cofinal availability separately for each initial datum. -/
+def ofHorizons (c : M3_2.Context A X) : Context A X where
+  hit := c.hit
+  restrict := c.restrict
+  globalSolution := c.globalSolution
+  matchedPeriodicTail := c.matchedPeriodicTail
+  glued := c.glued
+
+theorem ofCompatibleHorizons (c : M3_2.Context A X) (h : M3_2.conclusion c) :
+    conclusion (ofHorizons c) := by
+  refine ⟨fun a T u pos cof hits _ => h.2.1 a T u pos cof hits, h.2.2, ?_⟩
+  intro available a
+  obtain ⟨T, u, pos, cof, hits, _⟩ | ⟨u, v, matched⟩ := available a
+  · obtain ⟨U,hU,_⟩ := h.2.1 a T u pos cof hits
+    exact ⟨U,hU⟩
+  · exact ⟨_,h.2.2 a u v matched⟩
+
 end
 
 end AttackOnStokes.Bridges.DU03

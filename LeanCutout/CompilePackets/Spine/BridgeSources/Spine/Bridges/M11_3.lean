@@ -64,3 +64,43 @@ def conclusion : Prop :=
 end
 
 end AttackOnStokes.Bridges.M11_3
+
+namespace AttackOnStokes.Bridges.M11_3
+
+variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+
+/-- Evaluate the finite-volume FK sums at their own parameter. The trace and
+the optional closed-radius budget come from their independently supplied data. -/
+noncomputable def balanceContext (fk : M11_1.Context) (p : ℝ) (clock : M10_4.Context H)
+    (budget radius : ℝ) : Context where
+  radius := fk.radius
+  connection := fk.connection p
+  partition := fk.partition p
+  terminalTrace := clock.trace (clock.operatorMass (Set.Ico clock.start clock.terminal))
+  budget := budget
+  cutoffRadius := radius
+  divergent := clock.terminalAction = ⊤
+  closedBudget := budget ≤ radius ^ 2
+
+/-- At each finite FK root the clock trace shares its normalized value if
+the independently restarted action diverges. A closed budget may attain one. -/
+theorem separateUnitBalances (fk : M11_1.Context) (p : ℝ) (clock : M10_4.Context H)
+    (terminalLaw : M10_4.step3 clock) {budget radius : ℝ} (hb : 0 ≤ budget) (hr : 0 < radius) :
+    let c := balanceContext fk p clock budget radius
+    conclusion c ∧ step1 c ∧ step2 c ∧ step3 c := by
+  let c := balanceContext fk p clock budget radius
+  have root (hz : 0 < c.partition) (h : ((c.radius : ℝ) + 1) * c.connection = c.partition) :
+      ((c.radius : ℝ) + 1) * c.connection / c.partition = 1 := by rw [h, div_self hz.ne']
+  have trace : c.divergent → c.terminalTrace = 1 := terminalLaw.2.mpr
+  have closed : c.closedBudget → c.budget / c.cutoffRadius ^ 2 ∈ Set.Icc (0 : ℝ) 1 := by
+    intro h
+    exact ⟨div_nonneg hb (sq_nonneg _), (div_le_one (sq_pos_of_pos hr)).mpr h⟩
+  refine ⟨⟨root, trace, closed⟩, ?_, ⟨trace, closed⟩, ?_⟩
+  · intro _ hz h
+    exact ⟨by linarith only [h], root hz h⟩
+  · intro hz h _ htrace
+    exact (root hz h).trans htrace.symm
+
+end AttackOnStokes.Bridges.M11_3
+
+#print axioms AttackOnStokes.Bridges.M11_3.separateUnitBalances
