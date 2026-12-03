@@ -1,10 +1,75 @@
 # MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
 
-B-Tier paper proposals · 21 nodes · 7 stages · Frontier open
+**Frozen goal · B-Tier · Open**  
+[Seven endpoints](#seven-endpoint-spine) · [Parallel work](#parallel-work) · [21 paper nodes](#paper-nodes) · [Dependency graph](../endpoints/MAJOR_MAJOR_SPINE.json) · [3D register](../endpoints/STRONG_MEASUREMAN_THEOREMS.md)
 
-Use node 00 to fix the witness model. On the torus, develop 13 and 14 in parallel and combine at 15. For the window route, develop 08 alongside 06 or 07 and combine at 09. Either route feeds 16 for each dimension, domain and viscosity.
+For every integer $d\ge2$, both $\Omega\in\{\mathbb T^d,\mathbb R^d\}$ and every $\nu>0$, the target is
 
-Inputs joined by + are jointly required. OR separates sufficient routes. Stage numbers are a possible order of work. Open nodes can be drafted conditionally. Source links identify published starting points at the same snapshot as the parent plan.
+$$
+A_\infty\subseteq\mathrm{Reg}_\infty,\qquad \mu_{d,\Omega}(A_\infty)=1.
+$$
+
+Here $A_\infty$ is the original-trace image of the selected globally admitted GGH witnesses. Prescribe one centered full-support Gaussian per dimension and domain, fixed across viscosities, windows and budgets. The exceptional set may depend on viscosity. **[T3_STRONG_MEASUREMAN](../endpoints/T3_STRONG_MEASUREMAN_PLAN.md)** is the first specialization.
+
+<a id="lean-prerequisites--7-uncompiled-candidates"></a>
+
+## Seven-endpoint spine
+
+**All seven Lean candidates are uncompiled.** E0–E6 name the existing stage modules in `StrongMeasureman.AllDimensions`. Two-digit numbers identify paper tasks. A task can be scheduled earlier than the endpoint it supports.
+
+| Endpoint | Candidate declaration | Direct local imports | Primary paper tasks |
+|---|---|---|---|
+| **E0** · Shared objects | [`full_of_null_gap`](stage_0/MMObjects.lean) | — | [00](stage_0/node_00_common_objects.txt) · [01](stage_1/node_01_fixed_gaussian.txt) · [03](stage_1/node_03_exact_sound_readout.txt) |
+| **E1** · Finite sections | [`finiteTraces_exhaust`](stage_1/MMSections.lean) | E0 | [04](stage_1/node_04_finite_chart_sections.txt) · [05](stage_1/node_05_horizon_restriction.txt) |
+| **E2** · Mass of all windows | [`window_mass`](stage_2/MMWindowMass.lean) | E1 | [06](stage_2/node_06_selected_global_realization.txt) · [07](stage_2/node_07_almost_sure_realization.txt) · [08](stage_2/node_08_finite_chart_mass.txt) |
+| **E3** · Window route | [`frontier_of_windows`](stage_3/MMWindowRoute.lean) | E2 | [09](stage_3/node_09_window_assembly.txt) |
+| **E4** · Action route | [`frontier_of_actions`](stage_4/MMActionRoute.lean) | E0 | [12](stage_1/node_12_physical_cutoff_criterion.txt) · [13](stage_2/node_13_fixed_law_action_estimate.txt) · [14](stage_3/node_14_global_regular_trace_lift.txt) · [15](stage_4/node_15_physical_assembly.txt) |
+| **E5** · Conditional assembly | [`MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes`](stage_5/MMFrontier.lean) | E3 + E4 | [16](stage_5/node_16_frontier.txt) |
+| **E6** · Consequence | [`sparse_exceptions`](stage_6/MMExceptions.lean) | E5 | [17](stage_6/node_17_sparse_exceptions.txt) |
+
+**Source dependencies.** E1 also imports [StrongMeasuremanWindows](StrongMeasuremanWindows.lean), which needs Spine. E4 imports [StrongMeasuremanFiniteSections](StrongMeasuremanFiniteSections.lean). E5 imports **both** branches. The module root is this directory.
+
+**Proof requirements.** For each triple $(d,\Omega,\nu)$, E5 needs measurable global admission, soundness and **either** `WindowRoute` **or** `ActionRoute`. The choice may vary with the triple. E6 is a consequence.
+
+## Parallel work
+
+### E0 · Shared objects
+
+[00](stage_0/node_00_common_objects.txt) fixes global witnesses, readout and ordinary unforced regularity. [01](stage_1/node_01_fixed_gaussian.txt) specifies the law on smooth mean-zero solenoidal torus data or solenoidal Schwartz data on the whole space. [03](stage_1/node_03_exact_sound_readout.txt) establishes exact sound readout. Supply measurability of the global trace image in the completed law. The common mass lemma transfers probability one from a set to an event missing only a null part of that set.
+
+### E1 → E2 → E3 · Window route
+
+With finite sections $A_{m,k}\uparrow_k A_m$, trace-preserving restriction and $W=\bigcap_m A_m$,
+
+$$
+\mu(W)=\inf_m\sup_k\mu(A_{m,k}),\qquad
+\mu(W)=1\ \land\ \mu(W\setminus A_\infty)=0
+\ \Longrightarrow\ \mu(A_\infty)=1.
+$$
+
+Match the witness cost to the strict chart margin and prove measurable exhaustion and shortening ([04](stage_1/node_04_finite_chart_sections.txt) · [05](stage_1/node_05_horizon_restriction.txt)). Develop coverage [08](stage_2/node_08_finite_chart_mass.txt) in parallel with exact realization [06](stage_2/node_06_selected_global_realization.txt) or almost-sure realization [07](stage_2/node_07_almost_sure_realization.txt). Join at [09](stage_3/node_09_window_assembly.txt). E2 computes window mass. It does not supply coverage. A compatible family still needs a witness in the selected global model.
+
+### E0 → E4 · Action route
+
+Under soundness and measurability,
+
+$$
+1-\mu(A_\infty)=\mu(S\setminus\mathrm{Reg}_\infty)+\mu(\mathrm{Reg}_\infty\setminus A_\infty).
+$$
+
+Identify measurable cutoff actions, detection of breakdown and eventual escape ([12](stage_1/node_12_physical_cutoff_criterion.txt)). Develop fixed-law tightness [13](stage_2/node_13_fixed_law_action_estimate.txt) in parallel with the regular-trace lift [14](stage_3/node_14_global_regular_trace_lift.txt). Join at [15](stage_4/node_15_physical_assembly.txt). The lift can be direct or use [05](stage_1/node_05_horizon_restriction.txt) · [06](stage_2/node_06_selected_global_realization.txt) · [10](stage_2/node_10_regular_data_on_a_window.txt). A direct lift keeps this branch independent of the window branch. The strict QFB shortcut applies to the periodic 3D case. Other instances need their own action criteria.
+
+### E5 → E6 · Assembly and consequence
+
+[16](stage_5/node_16_frontier.txt) joins the two sufficient routes. The existing `_of_routes` declaration concludes an abstract `FrontierSchema` for probability spaces. To obtain the frozen native theorem, instantiate the data, Gaussian laws, NSE regularity and GGH models and discharge the common and route hypotheses for every triple. [17](stage_6/node_17_sparse_exceptions.txt) then gives two null exceptional sets. Their emptiness remains undecided.
+
+### Companion tasks
+
+[02](stage_1/node_02_stokes_coordinates.txt) · [10](stage_2/node_10_regular_data_on_a_window.txt) · [11](stage_2/node_11_smooth_tangent_lie_fibres.txt) develop Stokes coordinates, window surjectivity and smooth Fréchet–Lie tangent fibres. [18](stage_2/node_18_directed_transfer.txt) studies directed domain transfer. [19](stage_1/node_19_universal_constructive_admission.txt) asks for universal admission. [20](stage_2/node_20_heisenberg–ehrenfest_witness.txt) seeks a physical breakdown witness. Neither terminal conjecture is required by E5. The forced and arithmetic branches retain their existing scope.
+
+## Paper nodes
+
+The original stages and file paths are preserved. In the inputs column, + joins prerequisites and OR separates sufficient routes. A list of prerequisites leaves the node's own proof obligation open. The [repository bridge schedule](../parallel-bridge-workflow/README.md) and [3D theorem register](../endpoints/STRONG_MEASUREMAN_THEOREMS.md) retain their own counts and evidence.
 
 | Stage | Node | Inputs | Proposed status |
 |---|---|---|---|
@@ -29,28 +94,3 @@ Inputs joined by + are jointly required. OR separates sufficient routes. Stage n
 | 4 | [15 · Physical assembly](stage_4/node_15_physical_assembly.txt) | (03 + 12 + 13 + 14) | conditional deduction |
 | 5 | [16 · Frontier](stage_5/node_16_frontier.txt) | 09 OR 15 | open goal |
 | 6 | [17 · Sparse exceptions](stage_6/node_17_sparse_exceptions.txt) | 16 | conditional consequence |
-
-## Lean prerequisites · 7 uncompiled candidates
-
-One source file per stage. These conditional deductions use the namespace `StrongMeasureman.AllDimensions`. The frozen endpoint remains open. No build target, worker assignment or verification status is added.
-
-| Stage | Paper nodes | Candidate declaration | Role |
-|---|---|---|---|
-| 0 | 00 | [`full_of_null_gap`](stage_0/MMObjects.lean) | Transfer full mass across a null gap. |
-| 1 | 04–05 | [`finiteTraces_exhaust`](stage_1/MMSections.lean) | Exhaust each trace image by increasing witness budgets. |
-| 2 | 06–08 | [`window_mass`](stage_2/MMWindowMass.lean) | Compute the infimum of window masses and the supremum over budgets. Exact realization gives a null gap. |
-| 3 | 09 | [`frontier_of_windows`](stage_3/MMWindowRoute.lean) | Combine coverage and almost-sure realization. |
-| 4 | 12–15 | [`frontier_of_actions`](stage_4/MMActionRoute.lean) | Combine cutoff escape, subsequence tightness and the regular-trace lift. |
-| 5 | 16 | [`MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes`](stage_5/MMFrontier.lean) | Allow either route for each dimension, domain and viscosity. |
-| 6 | 17 | [`sparse_exceptions`](stage_6/MMExceptions.lean) | Deduce separate null sets for breakdown and the lift gap. |
-
-The window branch follows **0 → 1 → 2 → 3** and reuses [StrongMeasuremanWindows](StrongMeasuremanWindows.lean). The independent action branch follows **0 → 4** and reuses [StrongMeasuremanFiniteSections](StrongMeasuremanFiniteSections.lean). Both feed **5 → 6**. Stage 5 imports both branches but needs evidence for only one per parameter triple. For future compilation, the module root is this directory. The window branch also needs the existing Spine imports.
-
-### Outstanding mathematical inputs
-
-- Instantiate the abstract data types with the prescribed solenoidal cores and one centered full-support Gaussian per dimension and domain. The law has no viscosity argument. Use the completed measurable space when necessary.
-- Identify the selected global witness, original trace and ordinary unforced regularity set. Supply trace measurability and soundness.
-- For the window branch, match witness cost to the strict chart budget. Prove section measurability, restriction, coverage and a null realization gap.
-- For the action branch, identify the native cutoff actions. Prove measurability, detection of breakdown, escape, tightness and the null lift gap.
-
-The Hilbert and Lie structure, domain transfer, universal admission and physical obstruction retain their separate paper nodes. No claim of a common conull set across viscosities is made.

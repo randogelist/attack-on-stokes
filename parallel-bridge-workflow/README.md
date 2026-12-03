@@ -89,3 +89,7 @@ After an error the runner reports the affected bridge and returns a nonzero exit
 The runner reads direct copies and initialized submodule paths at their registered locations. Mathlib defaults to `.lake/packages/mathlib`. Use `--mathlib-src` to point to a source checkout containing `Mathlib/` at the [referenced Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d). If a required local cutout is absent, its packet records `missing_cutout` and the run exits with an error. An absent optional source is recorded as `unavailable` with its pinned link. A present source with a different declaration at the registered line produces a mismatch and a nonzero exit. Repeated references share one file read within a run.
 
 The periodic FDSN closure and the optional NavierStokesAndEuler seeds retain their separate source foundations. The seed snapshots use Lean 4.34.0-rc2 and a different Mathlib revision from the consumer's Lean 4.33.0 foundation. A local declaration match establishes source availability at that line. A native proof closure requires separate evidence for the exact target. [Source inventory](../LeanCutout/CURRENT_EXTRACTION.json) · [Verification record](../docs/FORMALIZATION.md)
+
+## Major-Major frontier
+
+The [seven-endpoint spine](../B-Tier-Major-Major/README.md#parallel-work) has a separate [dependency graph](../endpoints/MAJOR_MAJOR_SPINE.json). After E0, the GGH window branch and the action branch can proceed in parallel. This plan adds no jobs to the schedule above.
