@@ -376,3 +376,47 @@ No new compilation request or retry was triggered by the log read.
 C01 remains FAILED at R1; repaired candidate awaits a matching build.
 No polling, local Lean/Lake/kernel run, new branch, main change,
 explicit hashing or provider-pin adoption. No closure sign awarded.
+
+=====================================================================
+BATCH 04B | parallel module-level build requests
+=====================================================================
+User authorized C01 resubmission and multiple smaller parallel batches.
+All five requests use the same immutable repaired source:
+  bef2555370711e32888d7a4769fcebf52c06617b
+  Package: PriorityBase/CanonicalIdentities
+  Lean: leanprover/lean4:v4.33.0
+  Mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
+  Requested threads per job: 16
+  Native Debian WSL2 Leaner, E: cache only, no artifact uploads.
+
+Published atomically in private randogelist/test main:
+  889ca7676ffef419ff0867fd94be2df385737728
+  The initial ref update encountered a concurrent controller change.
+  Rebased the request-only tree on controller parent
+  76c5b0fbceebc72afeadfede354a03dd53e7d874 and published non-force.
+  No concurrent controller changes were overwritten.
+
+Slot 01  qfa3-bottom-up-c01-bef25553-r2
+  +XRegular.QFACompactH1Edge:leanArts
+Slot 02  qfa3-bottom-up-r01-r02-bef25553-r1
+  +XRegular.QFACalibratedContinuation:leanArts
+Slot 03  qfa3-bottom-up-c05p-c06-bef25553-r1
+  +XRegular.QFAComparisonEdges:leanArts
+Slot 04  qfa3-bottom-up-c03-bef25553-r1
+  +XRegular.QFAMovingTestEdges:leanArts
+Slot 05  qfa3-bottom-up-c04-c05a-bef25553-r1
+  +XRegular.QFAStressWorkEdges:leanArts
+
+Scheduling decision: five separate module targets instead of one large
+root target. The controller's matrix permits parallel execution without
+fail-fast. Slots 02-05 share some transitive imports; a failed prerequisite
+can still block downstream targets. C04/C05 remain partial constructions,
+not unconditional comparison theorems. Do not equate any successful
+module build with proof of every still-assumed analytic edge.
+
+State: request publication acknowledged. No new worker queue, execution
+or exit observation, and no new proof passes. Post-restart runner
+availability remains unconfirmed. No CI status polling. No full QFA
+root submitted, no new branch, no changes to attack-on-stokes main,
+no local Lean/Lake/kernel run, no explicit hashing or provider-pin
+adoption. Direct compiler endpoint remains unavailable in exposed tools.
