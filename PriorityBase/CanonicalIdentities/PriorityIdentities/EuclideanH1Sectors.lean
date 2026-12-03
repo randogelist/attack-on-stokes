@@ -23,7 +23,7 @@ private theorem coordinate_mem_of_orderOne {b : Field d} (h : OrderOne b) (j : F
     exact pow_le_pow_left₀ (norm_nonneg _) (PiLp.norm_apply_le k j) _
   have hw : ‖k j‖ ^ 2 ≤ weight k := by
     unfold weight
-    have hπ : 1 ≤ 4 * π ^ 2 := by nlinarith [Real.pi_gt_three]
+    have hπ := AttackOnStokes.Bridges.FourierScale.one_le_four_pi_sq
     linarith [mul_le_mul_of_nonneg_right hπ (sq_nonneg ‖k‖)]
   have he := level_norm 1 (b j) k
   simp only [Nat.cast_one, pow_one] at he
