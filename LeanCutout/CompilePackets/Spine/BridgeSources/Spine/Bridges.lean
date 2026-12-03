@@ -34,6 +34,7 @@ import Spine.Bridges.M9_8
 import Spine.Bridges.M9_8_Collar
 import Spine.Bridges.M9_8_Transverse
 import Spine.Bridges.M9_8_CollarAverage
+import Spine.Bridges.M9_8_Comparison
 import Spine.Bridges.WR05C_L2R
 import Spine.Bridges.WR05C_L2R_Native
 import Spine.Bridges.WR05C_L2T
