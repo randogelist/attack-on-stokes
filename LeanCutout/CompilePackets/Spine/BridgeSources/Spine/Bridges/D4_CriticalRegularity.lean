@@ -1,6 +1,5 @@
 import Spine.Bridges.M3_1
-import Spine.Bridges.CriticalGraphOrbit
-import Spine.Bridges.CriticalTraceMoments
+import Spine.Bridges.CriticalTraceReadout
 import Spine.Bridges.CriticalRestartRestriction
 
 /-! Positive-time physical regularity of one global critical trajectory from
