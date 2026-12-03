@@ -74,6 +74,20 @@ SeedProducers
   Source      e2e77020471b9b73a0307aab5468b2f8a12cbd18
   OLean SHA   bc3179404e609a6365942ede09ccece41edffac7e70491fd6df3ade6ab68226c
 
+CompactGRH
+  Package     LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src
+  Endpoint    riemannHypothesis, riemannZeta_eq_zero_re, LFunction_ne_zero_of_half_lt_re, LFunction_eq_zero_re, LFunction_eq_zero_re_of_isPrimitive
+  Scope       The compact package proves its stated zeta zero-line and Dirichlet L-function theorems. Nonvanishing right of one half allows the principal pole. The zero-line results use zeros in the open critical strip and include primitive characters.
+  Source      728be16a5e92bf27ede34524627a70843c681979 with LeanCutout/CompilePackets/AHVRPNT/reductions/leaner.patch
+  OLean SHA   30766da4a72d7a785842cf6fa77d4150941892734901db08bbcba45f91ed4630
+  Audit       VerifyCompactTypes checked the five declarations against propext, Classical.choice and Quot.sound.
+
+Historical package repair
+HP05 bundled archive variant, Lean 4.33.0
+  Replay      In a scratch checkout, run git apply LeanCutout/CompilePackets/Historical/repairs/HP05-bundled-NNReal.patch before staging the bundled NSE_NOH variant. The standard selector uses FIX16.
+  Source SHA  899f6cd9ecbab2ce5062faf08ecbbcdad310d1fb6e47c0e1a76d884a7424b888
+  Fixed SHA   1b9e6517fec0451c0432f55f05649834c138f9bdcb5b3c4946b947156e3b1588
+
 Local cache measurement
 2026-12-03 09:55 UTC
 Shared project cache = 87418277888 bytes
