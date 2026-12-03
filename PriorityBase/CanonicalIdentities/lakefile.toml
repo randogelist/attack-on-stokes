@@ -527,3 +527,115 @@ globs = [
   "ModifiedNSE.PhysicalFourierSynthesis",
   "ModifiedNSE.WindowComparison",
 ]
+
+[[lean_lib]]
+name = "StrongMeasuremanPhysicalEvolutionInputs"
+srcDir = "../../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material"
+roots = []
+globs = [
+  "MethbokeAddon.FDSN.Contracts",
+  "MethbokeAddon.FDSN.ForcedFourierEvolution",
+  "MethbokeAddon.FDSN.FourierPair",
+  "MethbokeAddon.FDSN.ModalEnergy",
+  "MethbokeAddon.FDSN.PhysicalPair",
+  "MethbokeAddon.FDSN.TriadCancellation",
+  "MethbokeAddon.FeffermanFamily.FamilyContracts",
+  "MethbokeAddon.FeffermanFamily.LocalBlowup",
+]
+
+[[lean_lib]]
+name = "StrongMeasuremanPhysicalSpineInputs"
+srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
+roots = []
+globs = [
+  "Spine.Bridges.CellHolder",
+  "Spine.Bridges.CriticalConvolution",
+  "Spine.Bridges.CriticalDuhamel",
+  "Spine.Bridges.DomainResponse",
+  "Spine.Bridges.FluxAlgebra",
+  "Spine.Bridges.FluxChart",
+  "Spine.Bridges.FluxEnergy",
+  "Spine.Bridges.FluxMatrix",
+  "Spine.Bridges.FluxNorm",
+  "Spine.Bridges.FourierPressure",
+  "Spine.Bridges.FourierProduct",
+  "Spine.Bridges.FourierProjection",
+  "Spine.Bridges.FourierShell",
+  "Spine.Bridges.GraphData",
+  "Spine.Bridges.GraphFourierOrbits",
+  "Spine.Bridges.GraphInterpolation",
+  "Spine.Bridges.GraphReadout",
+  "Spine.Bridges.GraphTranslation",
+  "Spine.Bridges.LatticeProduct",
+  "Spine.Bridges.M4_1R",
+  "Spine.Bridges.M4_1T",
+  "Spine.Bridges.M4_1T_Native",
+  "Spine.Bridges.M4_2",
+  "Spine.Bridges.M4_2R",
+  "Spine.Bridges.M4_2T",
+  "Spine.Bridges.NormalizedResponse",
+  "Spine.Bridges.PeriodicFlux",
+  "Spine.Bridges.PeriodicInterpolation",
+  "Spine.Bridges.PeriodicStokes",
+  "Spine.Bridges.PhysicalGraph",
+  "Spine.Bridges.Prelude",
+  "Spine.Bridges.ProjectedTensor",
+  "Spine.Bridges.ResponseCoordinates",
+  "Spine.Bridges.RetardedResponse",
+  "Spine.Bridges.SobolevProduct",
+  "Spine.Bridges.SpatialFlux",
+  "Spine.Bridges.SpatialTensor",
+  "Spine.Bridges.SpectralInterpolation",
+  "Spine.Bridges.SpectralTrace",
+  "Spine.Bridges.StokesBand",
+  "Spine.Bridges.StokesCausality",
+  "Spine.Bridges.StokesDuhamel",
+  "Spine.Bridges.StokesEvaluation",
+  "Spine.Bridges.StokesGap",
+  "Spine.Bridges.StokesGraph",
+  "Spine.Bridges.StokesHeat",
+  "Spine.Bridges.StokesInhomogeneous",
+  "Spine.Bridges.StokesInverse",
+  "Spine.Bridges.StokesSpectrum",
+  "Spine.Bridges.TensorChart",
+  "Spine.Bridges.TensorReadout",
+  "Spine.Bridges.TimeCausality",
+  "Spine.Bridges.TimeCuts",
+  "Spine.Bridges.TimeLocal",
+  "Spine.Bridges.TimePartition",
+  "Spine.Bridges.TimeResponse",
+  "Spine.Bridges.WR05C_L1",
+  "Spine.Bridges.WR05C_L2R",
+  "Spine.Bridges.WR05C_L2T",
+  "Spine.Bridges.WR05C_L5_TRACE",
+  "Spine.Bridges.WR05C_L5_TRACE_Native",
+  "Spine.Bridges.WeakTime",
+]
+
+[[lean_lib]]
+name = "StrongMeasuremanPhysicalAtlasInputs"
+srcDir = "../../LeanCutout/CompilePackets/Spine"
+roots = []
+globs = [
+  "GGH",
+  "Spine.M01.CriticalStokes",
+  "Spine.M02.CriticalAdmission",
+  "Spine.M02.CriticalFixedPoint",
+  "Spine.M07.RegularRepresentation",
+]
+
+[[lean_lib]]
+name = "StrongMeasuremanPhysical"
+srcDir = "../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanPhysicalData", "StrongMeasuremanPhysicalEvolution", "StrongMeasuremanPhysicalForce", "StrongMeasuremanPhysicalGraph", "StrongMeasuremanPhysicalHit"]
+globs = [
+  "StrongMeasuremanAtlas",
+  "StrongMeasuremanPhysicalChart",
+  "StrongMeasuremanPhysicalConvolution",
+  "StrongMeasuremanPhysicalData",
+  "StrongMeasuremanPhysicalEvolution",
+  "StrongMeasuremanPhysicalForce",
+  "StrongMeasuremanPhysicalGraph",
+  "StrongMeasuremanPhysicalHit",
+  "StrongMeasuremanPhysicalProjection",
+]
