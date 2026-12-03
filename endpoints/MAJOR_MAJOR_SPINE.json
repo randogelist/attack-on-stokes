@@ -523,7 +523,20 @@
         ]
       ],
       "register_context": [],
-      "role": "Independent Heisenberg–Ehrenfest obstruction."
+      "role": "Independent Heisenberg–Ehrenfest obstruction.",
+      "conditional_proof": {
+        "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/TorusHeisenbergEhrenfest.lean",
+        "declaration": "StrongMeasureman.AllDimensions.T3_HEISENBERG_EHRENFEST_OBSTRUCTION",
+        "witness_conjecture": "StrongMeasureman.AllDimensions.TorusHeisenbergEhrenfestConjecture",
+        "equivalence": "StrongMeasureman.AllDimensions.torus_conjecture_iff_not_nseB",
+        "clay_periodic_breakdown": {
+          "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/ClayPeriodicBreakdown.lean",
+          "declaration": "StrongMeasureman.AllDimensions.clay_periodic_breakdown_of_torus_conjecture",
+          "build_target": "StrongMeasuremanClayEndpoint",
+          "scope": "A node 20 witness at one positive viscosity implies the periodic Clay alternative D at every positive viscosity, with identically zero force."
+        },
+        "scope": "Unit three-torus at fixed positive viscosity. Requires one smooth datum with infinite supremum of its canonical cutoff actions on a finite positive horizon. Existence of the witness remains open."
+      }
     }
   ],
   "main_module": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/Main.lean",

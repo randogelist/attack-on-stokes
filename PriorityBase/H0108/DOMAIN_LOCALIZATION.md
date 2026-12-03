@@ -52,7 +52,9 @@ $L^{2-d}\widehat{a_i a_j}(k/L)$. The full pressure-projected stress plus
 viscous drift symbol at $k$ equals $L^{3-d}$ times the Euclidean symbol at
 $k/L$. Lean also checks the initial state and derivative of the native finite
 Galerkin ODE, using its own truncated discrete right-hand side. The
-positive-time comparison of the two nonlinear truncations remains open.
+positive-time comparison of the two nonlinear truncations remains open. The
+full classical evolutions on growing boxes admit a different comparison on
+each strictly preterminal window. [Expanding boxes](EXPANDING_BOXES.md)
 [Periodization and drift proofs](PriorityBase/PeriodizedData.lean)
 
 ## From a radius-independent interior bound to periodic regularity

@@ -15,10 +15,12 @@ name = "NativeEhrenfest"
 srcDir = "../../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material"
 roots = []
 globs = [
+  "MethbokeAddon.EhrenfestObstruction.CanonicalBarrier",
   "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
   "MethbokeAddon.EhrenfestObstruction.CoefficientError",
   "MethbokeAddon.EhrenfestObstruction.CrossTransport",
   "MethbokeAddon.EhrenfestObstruction.Definitions",
+  "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
   "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
   "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
   "MethbokeAddon.EhrenfestObstruction.ErrorState",
@@ -30,8 +32,11 @@ globs = [
   "MethbokeAddon.EhrenfestObstruction.PressureFourier",
   "MethbokeAddon.EhrenfestObstruction.ProjectedC1",
   "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
+  "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
   "MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm",
   "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+  "MethbokeAddon.EhrenfestObstruction.Root",
+  "MethbokeAddon.EhrenfestObstruction.SlabDescent",
   "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
   "MethbokeAddon.EhrenfestObstruction.SmoothReference",
   "MethbokeAddon.EhrenfestObstruction.SmoothSobolevNorm",
@@ -139,6 +144,8 @@ globs = [
   "QFASafeH1Restart.WeakMomentumWindow",
   "QFASafeH1Restart.RelativeEnergyTests",
   "QuasiFeffermanB.CaloricBarrier",
+  "QuasiFeffermanB.CaloricKernel",
+  "QuasiFeffermanB.ThetaGaussian",
   "QuasiFeffermanB.ThetaSchur",
   "QuasiFeffermanB.Endpoints.TestProjection",
   "QuasiFeffermanB.Endpoints.WeakH0Limit",
@@ -147,7 +154,10 @@ globs = [
   "NativeTopology.HilbertTrace",
   "SingularClosure.CountableCompactExtraction",
   "SingularClosure.IntegratingFactor",
+  "SingularClosure.IntegratingFactorCalculus",
+  "SingularClosure.CriticalUniqueness",
   "SingularClosure.LinearBudget",
+  "SingularClosure.CubicBudget",
   "SingularClosure.ChannelProjection",
   "SingularClosure.SixChannels",
   "SingularClosure.DescendingSelection",
@@ -187,7 +197,6 @@ globs = [
   "QuasiFeffermanB.CaloricGalerkinMajorant",
   "QuasiFeffermanB.CaloricH1Regularity",
   "QuasiFeffermanB.CaloricH2",
-  "QuasiFeffermanB.CaloricKernel",
   "QuasiFeffermanB.CaloricMultiplier",
   "QuasiFeffermanB.CaloricNumericalAdmission",
   "QuasiFeffermanB.CaloricPhysicalControl",
@@ -234,7 +243,6 @@ globs = [
   "QuasiFeffermanB.TailEnergy",
   "QuasiFeffermanB.TailRegularity",
   "QuasiFeffermanB.TailUniqueness",
-  "QuasiFeffermanB.ThetaGaussian",
   "QuasiFeffermanB.ThetaLattice",
   "QuasiFeffermanB.ThetaResolvent",
   "QuasiFeffermanB.TimeTranslate",
@@ -329,11 +337,9 @@ globs = [
   "SingularClosure.CriticalTraceStrong",
   "SingularClosure.CriticalTraceTail",
   "SingularClosure.CriticalUniformBounds",
-  "SingularClosure.CriticalUniqueness",
   "SingularClosure.CriticalWeakGradient",
   "SingularClosure.CriticalWeakMomentum",
   "SingularClosure.CriticalYoung",
-  "SingularClosure.CubicBudget",
   "SingularClosure.DissipativeODE",
   "SingularClosure.EnstrophyAbsorption",
   "SingularClosure.EnstrophyInequality",
@@ -772,6 +778,7 @@ globs = [
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E3_WindowRoute.MMWindowRoute",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E4_ActionRoute.MMActionRoute",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E5_Frontier.MMFrontier",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.HeisenbergEhrenfest",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.MMExceptions",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.TraceExceptions",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.Main",
@@ -783,4 +790,28 @@ globs = [
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMSections",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMWindowMass",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMWindowRoute",
+]
+
+# Physical node 20 specialization with the native periodic Galerkin and trace modules.
+[[lean_lib]]
+name = "StrongMeasuremanTorusObstruction"
+srcDir = "../.."
+roots = ["MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.TorusHeisenbergEhrenfest"]
+
+# Independent periodic equations and operator identities for the Clay endpoint.
+[[lean_lib]]
+name = "ClayComparator"
+srcDir = "../../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+roots = []
+globs = ["NavierStokes.ComparatorDefinitions", "NavierStokes.ComparatorBridge", "NavierStokes.ProblemStatement"]
+
+[[lean_lib]]
+name = "StrongMeasuremanClayEndpoint"
+srcDir = "../.."
+roots = ["MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayPeriodicBreakdown"]
+globs = [
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayPeriodicBreakdown",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayPressure",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayVelocityMean",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayViscosity",
 ]
