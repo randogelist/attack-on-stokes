@@ -527,6 +527,8 @@ globs = [
   "XRegular.QNSEDCompactness",
   "XRegular.QFACompactH1Edge",
   "XRegular.QFAComparisonEdges",
+  "XRegular.QFAMovingTestEdges",
+  "XRegular.QFAStressWorkEdges",
   "XRegular.QFAClosureEdges",
   "XRegular.QFAEdgeClosurePacket",
   "XRegular.GalerkinFlowMeasurability",
