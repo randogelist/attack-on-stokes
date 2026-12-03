@@ -80,6 +80,16 @@ theorem unique (Q : Bounded M b hT hν c) (hc : 0 ≤ c) (B : H M →L[ℝ] H M 
   have same := inj (C.injective e)
   exact (solve_toData M hT hν p).symm.trans ((congrArg (solve M b hT hν) same).trans (solve_toData M hT hν q))
 
+/-- A solved physical slab determines weighted graph data at an actual hit of the
+signed Duhamel map. Solving the linear Stokes coordinates recovers the same slab. -/
+theorem exists_data_graph (Q : Bounded M b hT hν c) (hc : 0 ≤ c)
+    (B : H M →L[ℝ] H M →L[ℝ] H M) (p : GraphInterpolation.slab M T)
+    (hp : EquationOn M b ν B p (Icc 0 T)) :
+    ∃ x : Data M T, solve M b hT hν x = p ∧
+      (ResponseCoordinates.coordinates M hν) (x - M4_2.signedDuhamel
+        (ResponseCoordinates.coordinates M hν) (NormalizedResponse.force M Q hc B) x x) = (p.1.1,0) :=
+  ⟨toData M (b:=b) hT hν p,solve_toData M hT hν p,coordinate_graph M hT hν Q hc B p hp⟩
+
 #print axioms unique
 end
 end AttackOnStokes.Bridges.CriticalLocal
