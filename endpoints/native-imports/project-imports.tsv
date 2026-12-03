@@ -1067,7 +1067,8 @@ QuasiFeffermanB.TailUniqueness	QuasiFeffermanB.TailEnergy	project
 QuasiFeffermanB.TailUniqueness	QuasiFeffermanB.TailRegularity	project
 QuasiFeffermanB.TailUniqueness	SingularClosure.CriticalSerrinUniqueness	project
 QuasiFeffermanB.ThetaGaussian	Init	toolchain
-QuasiFeffermanB.ThetaGaussian	Mathlib	mathlib
+QuasiFeffermanB.ThetaGaussian	Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds	mathlib
+QuasiFeffermanB.ThetaGaussian	Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable	mathlib
 QuasiFeffermanB.ThetaLattice	Init	toolchain
 QuasiFeffermanB.ThetaLattice	QuasiFeffermanB.ThetaGaussian	project
 QuasiFeffermanB.ThetaLattice	SingularClosure.LerayPressure	project

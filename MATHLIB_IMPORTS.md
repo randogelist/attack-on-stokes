@@ -4,8 +4,8 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 51 | 408 | 11.1% |
-| Distinct direct Mathlib import names | 17 | 185 | 8.4% |
+| Direct Mathlib import sites | 52 | 409 | 11.3% |
+| Distinct direct Mathlib import names | 17 | 186 | 8.4% |
 | Active project modules building without external imports | 17 | 625 | 2.6% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
@@ -40,7 +40,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 7 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `QuasiFeffermanB.CaloricKernel`, `!=!` `QuasiFeffermanB.ThetaSchur`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.CriticalUniqueness`, `!=!` `SingularClosure.CubicBudget`, `!=!` `SingularClosure.LinearBudget`, `!=!` `SingularClosure.SixChannels` |
+| `Mathlib` | 6 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `QuasiFeffermanB.CaloricKernel`, `!=!` `QuasiFeffermanB.ThetaGaussian`, `!=!` `QuasiFeffermanB.ThetaSchur`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.CriticalUniqueness`, `!=!` `SingularClosure.CubicBudget`, `!=!` `SingularClosure.LinearBudget`, `!=!` `SingularClosure.SixChannels` |
 | `Mathlib.Algebra.BigOperators.Fin` | 2 | — |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
@@ -135,7 +135,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.SpecialFunctions.Pow.Real` | 4 | — |
 | `Mathlib.Analysis.SpecialFunctions.SmoothTransition` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | 3 | — |
-| `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` | 1 | — |
+| `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` | 2 | — |
 | `Mathlib.Analysis.SpecificLimits.Basic` | 3 | — |
 | `Mathlib.Analysis.SumIntegralComparisons` | 1 | — |
 | `Mathlib.Data.Fin.Tuple.Sort` | 0 | `!=!` `PriorityIdentities.H1SectorPartition` |
@@ -196,6 +196,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Measure.SeparableMeasure` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.Support` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` | 3 | — |
+| `Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable` | 1 | — |
 | `Mathlib.Order.SetNotation` | 1 | — |
 | `Mathlib.Probability.Distributions.Gaussian.Basic` | 1 | — |
 | `Mathlib.Probability.Distributions.Gaussian.Real` | 3 | — |
