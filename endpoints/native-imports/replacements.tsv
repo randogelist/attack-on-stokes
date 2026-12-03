@@ -52,3 +52,5 @@ mark	caller	retired_import	replacement
 !=!	SingularClosure.LinearBudget	Mathlib	IntegratingFactor derives the derivative factorization and ordered dissipation inequality from native ring and order laws
 !=!	QuasiFeffermanB.CaloricKernel	Mathlib	The positive heat-rate integral follows from an explicit exponential primitive and finite-mode pairings
 !=!	SingularClosure.CubicBudget	Mathlib	Cubic energy estimates follow from the native linear integrating factor with coefficient κ times y squared
+!=!	SingularClosure.CriticalUniqueness	Mathlib	IntegratingFactorCalculus proves signed-coefficient Gronwall comparison and exponential cancellation for the relative energy
+!=!	QuasiFeffermanB.ThetaGaussian	Mathlib	The real theta series pairs the nonzero integer modes and bounds the tail by its first positive shell
