@@ -144,6 +144,31 @@ theorem raw_pressure_weighted (k : G → Velocity n) (hw : Measurable k) (f : G 
   filter_upwards with ξ
   rw [pressure_amplitude μ k hF hf ξ]
 
+/-- The momentum balance before inverse Fourier synthesis. -/
+abbrev FrequencyBalance (k : G → Velocity n) (ν : ℝ) (f r : G → Velocity n) : Prop :=
+  ∀ᵐ ξ ∂μ, let q := divergence μ k f f ξ
+    r ξ + (ν * ‖k ξ‖^2) • f ξ + q + gradient (k ξ) (pressure (k ξ) q) = 0
+
+omit [SecondCountableTopology G] [SFinite μ] [μ.IsAddRightInvariant] in
+/-- The full Wiener momentum rate is an exact representative of the native graph derivative. -/
+theorem rate_of_balance {ν : ℝ} (k : G → Velocity n) (f r : G → Velocity n) (hf : MemLp f 2 μ)
+    (F : Lp (Velocity n) 1 μ) (hF : ⇑F =ᵐ[μ] f) (bal : FrequencyBalance μ k ν f r) :
+    r =ᵐ[μ] fouriermanMomentumRate μ k ν F := by
+  filter_upwards [hF,bal] with ξ hFξ hb
+  let q := divergence μ k f f ξ
+  have adv : (∫ y, (Complex.I * ⟪k ξ,F y⟫_ℂ) • F (ξ-y) ∂μ) = q := by
+    apply integral_congr_ae
+    filter_upwards [conv_inputs μ hF ξ] with y eq
+    rw [eq.1,eq.2]
+  change r ξ + (ν * ‖k ξ‖^2) • f ξ + q + gradient (k ξ) (pressure (k ξ) q) = 0 at hb
+  change r ξ = (-(ν * ‖k ξ‖^2)) • F ξ - ((∫ y, (Complex.I * ⟪k ξ,F y⟫_ℂ) • F (ξ-y) ∂μ) +
+    gradient (k ξ) (fouriermanPressureAmplitude μ k F F ξ))
+  rw [adv,pressure_amplitude μ k hF hf ξ,hFξ,neg_smul]
+  dsimp only [q] at hb ⊢
+  calc
+    _ = -((ν * ‖k ξ‖^2) • f ξ + divergence μ k f f ξ + gradient (k ξ) (pressure (k ξ) (divergence μ k f f ξ))) := eq_neg_of_add_eq_zero_left (by simpa only [add_assoc] using hb)
+    _ = _ := by abel
+
 include hm hsub in
 /-- Synthesis of the native spectral balance on a spatial slice. The only
 polynomial moments required are those of the velocity itself. -/
@@ -167,20 +192,7 @@ theorem slice {ν : ℝ} (f r : G → Velocity n)
   let k := fun ξ => fouriermanWave (freq ξ).ofLp
   have hw : Measurable k := by unfold k fouriermanWave; fun_prop
   apply fourierman_synthesis_momentum_of_rate μ freq hm hsub F r _ _ _ _ c x
-  · filter_upwards [hF,bal] with ξ hFξ hb
-    let q := divergence μ k f f ξ
-    have adv : (∫ y, (Complex.I * ⟪k ξ,F y⟫_ℂ) • F (ξ-y) ∂μ) = q := by
-      apply integral_congr_ae
-      filter_upwards [conv_inputs μ hF ξ] with y eq
-      rw [eq.1,eq.2]
-    change r ξ + (ν * ‖k ξ‖^2) • f ξ + q + gradient (k ξ) (pressure (k ξ) q) = 0 at hb
-    change r ξ = (-(ν * ‖k ξ‖^2)) • F ξ - ((∫ y, (Complex.I * ⟪k ξ,F y⟫_ℂ) • F (ξ-y) ∂μ) +
-      gradient (k ξ) (fouriermanPressureAmplitude μ k F F ξ))
-    rw [adv,pressure_amplitude μ k hF hf ξ,hFξ,neg_smul]
-    dsimp only [q] at hb ⊢
-    calc
-      _ = -((ν * ‖k ξ‖^2) • f ξ + divergence μ k f f ξ + gradient (k ξ) (pressure (k ξ) (divergence μ k f f ξ))) := eq_neg_of_add_eq_zero_left (by simpa only [add_assoc] using hb)
-      _ = _ := by abel
+  · exact rate_of_balance μ k f r hf F hF bal
   · intro j
     apply (mom j).mono' ((hm.norm.pow_const j).aestronglyMeasurable.mul (Lp.aestronglyMeasurable F).norm)
     filter_upwards with ξ
@@ -248,6 +260,31 @@ private theorem eigen (ξ : FourierTrace.Euclidean (n+2)) :
   change 1 + 4*Real.pi^2*‖ξ‖^2 - 1 = _
   ring
 
+private theorem balance {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n) T)
+    (hx : solves (m n) true (-(B n)) hT hν x) :
+    ∀ᵐ t ∂volume.restrict (Icc 0 T), FrequencyBalance volume (k n) ν (raw n (mid (m n) x t)) (derivative (m n) ((n:ℝ)/2) x t) := by
+  filter_upwards [CriticalPressure.Euclidean.momentum n hT hν x hx (mid (m n) x) .rfl] with t hb
+  let f := raw n (mid (m n) x t)
+  let r := derivative (m n) ((n:ℝ)/2) x t
+  filter_upwards [hb,split_rate (m n) true ((n:ℝ)/2) ν x t] with ξ h hr
+  rw [← CriticalPressure.gradient_wave] at h
+  rw [eigen n ξ] at hr
+  have ha : (n:ℝ)/2 + 1/2 = SpatialFlux.alpha n := by unfold SpatialFlux.alpha; ring
+  rw [ha] at hr
+  dsimp only
+  change r ξ + _ • f ξ + _ + _ = 0
+  rw [← hr]
+  exact h
+
+theorem spectral_rate {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n) T)
+    (hx : solves (m n) true (-(B n)) hT hν x) :
+    ∀ᵐ t ∂volume.restrict (Icc 0 T), ∀ F : Lp (Velocity (n+2)) 1 (volume : Measure (FourierTrace.Euclidean (n+2))),
+      ⇑F =ᵐ[volume] raw n (mid (m n) x t) →
+      derivative (m n) ((n:ℝ)/2) x t =ᵐ[volume] fouriermanMomentumRate volume (k n) ν F := by
+  filter_upwards [balance n hT hν x hx] with t hb
+  intro F hF
+  exact rate_of_balance _ _ _ _ ((input n).mem _) F hF hb
+
 /-- On each signed graph slab, the actual Fourier pressure and graph time-rate
 satisfy ordinary spatial momentum at all points of almost every regular slice. -/
 theorem momentum {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n) T)
@@ -257,7 +294,7 @@ theorem momentum {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n) T)
       (∀ j : ℕ, Integrable (fun ξ => (1 + ‖ξ‖)^j * ‖f ξ‖)) →
       PhysicalBalance volume id ν f (derivative (m n) ((n:ℝ)/2) x t)
         (CriticalPressure.Euclidean.pHat n (mid (m n) x t)) := by
-  filter_upwards [CriticalPressure.Euclidean.momentum n hT hν x hx (mid (m n) x) .rfl] with t hb
+  filter_upwards [balance n hT hν x hx] with t hb
   dsimp only
   intro mom
   let f := raw n (mid (m n) x t)
@@ -270,15 +307,7 @@ theorem momentum {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n) T)
   · filter_upwards [CriticalEuclidean.transverse (m n) (SpatialFlux.alpha n) (mid (m n) x t)] with ξ eq
     rw [wave_eq]
     exact eq
-  · filter_upwards [hb,split_rate (m n) true ((n:ℝ)/2) ν x t] with ξ h hr
-    rw [← CriticalPressure.gradient_wave] at h
-    rw [eigen n ξ] at hr
-    have ha : (n:ℝ)/2 + 1/2 = SpatialFlux.alpha n := by unfold SpatialFlux.alpha; ring
-    rw [ha] at hr
-    dsimp only
-    change r ξ + _ • f ξ + _ + _ = 0
-    rw [← hr]
-    exact h
+  · exact hb
 
 end Euclidean
 
@@ -304,6 +333,38 @@ private theorem eigen (z : FourierTrace.Lattice (n+2)) :
   change 1 + (4*Real.pi^2 * ∑ i, (z.1 i : ℝ)^2) - 1 = _
   ring
 
+private theorem balance {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n false) T)
+    (hx : solves (m n false) true (-(B n false)) hT hν x) :
+    ∀ᵐ t ∂volume.restrict (Icc 0 T), FrequencyBalance Measure.count (k n) ν (raw n false (mid (m n false) x t)) (rateModes n x t) := by
+  filter_upwards [CriticalPressure.Periodic.momentum n hT hν x hx (mid (m n false) x) .rfl] with t hb
+  let f := raw n false (mid (m n false) x t)
+  apply Measure.ae_count_iff.mpr
+  intro z
+  dsimp only
+  by_cases hz : z = 0
+  · subst z
+    have hk : k n 0 = 0 := by ext i; simp [k,FluxEnergy.wave]
+    simp [hk,f,raw_zero,rateModes,divergence,CriticalPressure.gradient]
+  · let j : FourierTrace.Lattice (n+2) := ⟨z,hz⟩
+    have h := hb j
+    have hr := Measure.ae_count_iff.mp (split_rate (m n false) true ((n:ℝ)/2) ν x t) j
+    have ha : (n:ℝ)/2 + 1/2 = SpatialFlux.alpha n := by unfold SpatialFlux.alpha; ring
+    dsimp only at hr
+    rw [ha,eigen n j] at hr
+    have hf : f z = coefficients (m n false) (SpatialFlux.alpha n) (mid (m n false) x t) j := raw_sub n false _ j
+    change rateModes n x t z + _ • f z + _ + _ = 0
+    rw [rateModes,dif_neg hz,hf,← hr]
+    exact h
+
+theorem spectral_rate {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n false) T)
+    (hx : solves (m n false) true (-(B n false)) hT hν x) :
+    ∀ᵐ t ∂volume.restrict (Icc 0 T), ∀ F : Lp (Velocity (n+2)) 1 (Measure.count : Measure (SpatialFlux.Periodic.G n)),
+      ⇑F =ᵐ[Measure.count] raw n false (mid (m n false) x t) →
+      rateModes n x t =ᵐ[Measure.count] fouriermanMomentumRate Measure.count (k n) ν F := by
+  filter_upwards [balance n hT hν x hx] with t hb
+  intro F hF
+  exact rate_of_balance _ _ _ _ ((input n false).mem _) F hF hb
+
 theorem momentum {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n false) T)
     (hx : solves (m n false) true (-(B n false)) hT hν x) :
     ∀ᵐ t ∂volume.restrict (Icc 0 T),
@@ -311,7 +372,7 @@ theorem momentum {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n false) 
       (∀ j : ℕ, Integrable (fun z => (1 + ‖latticeFreq n z‖)^j * ‖f z‖) Measure.count) →
       PhysicalBalance Measure.count (latticeFreq n) ν f (rateModes n x t)
         (CriticalPressure.Periodic.pHat n (mid (m n false) x t)) := by
-  filter_upwards [CriticalPressure.Periodic.momentum n hT hν x hx (mid (m n false) x) .rfl] with t hb
+  filter_upwards [balance n hT hν x hx] with t hb
   dsimp only
   intro mom
   let f := raw n false (mid (m n false) x t)
@@ -328,23 +389,7 @@ theorem momentum {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n false) 
       dsimp only [f,raw]
       rw [dif_neg hz]
       exact h
-  · apply Measure.ae_count_iff.mpr
-    intro z
-    dsimp only
-    by_cases hz : z = 0
-    · subst z
-      have hk : k n 0 = 0 := by ext i; simp [k,FluxEnergy.wave]
-      simp [hk,f,raw_zero,rateModes,divergence,CriticalPressure.gradient]
-    · let j : FourierTrace.Lattice (n+2) := ⟨z,hz⟩
-      have h := hb j
-      have hr := Measure.ae_count_iff.mp (split_rate (m n false) true ((n:ℝ)/2) ν x t) j
-      have ha : (n:ℝ)/2 + 1/2 = SpatialFlux.alpha n := by unfold SpatialFlux.alpha; ring
-      dsimp only at hr
-      rw [ha,eigen n j] at hr
-      have hf : f z = coefficients (m n false) (SpatialFlux.alpha n) (mid (m n false) x t) j := raw_sub n false _ j
-      change rateModes n x t z + _ • f z + _ + _ = 0
-      rw [rateModes,dif_neg hz,hf,← hr]
-      exact h
+  · exact hb
 
 end Periodic
 #print axioms Euclidean.momentum
