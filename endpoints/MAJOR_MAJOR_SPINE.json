@@ -10,10 +10,11 @@
   "specialization_register": "endpoints/STRONG_MEASUREMAN_THEOREMS.json",
   "path_base": "repository root",
   "semantics": {
-    "local_imports": "All listed modules are required by the source. Other imports are outside the seven endpoints.",
+    "local_imports": "Direct dependencies between implementation files. Other imports are external to the seven implementations.",
     "paper_nodes": "Primary work groups. The stage in each paper packet records its original work schedule.",
     "routes": "All paper inputs in an inner list. Alternatives across lists. An empty inner list means no indexed predecessor. Inputs do not discharge the node claim.",
-    "register_context": "References to the d=3 register only. No evidence is inherited."
+    "register_context": "References to the d=3 register only. No evidence is inherited.",
+    "entrypoint": "Main imports each entrypoint. Each entrypoint imports its source under dependencies. The compatibility_import preserves the previous stage module path."
   },
   "assembly": {
     "endpoint": "E5",
@@ -42,7 +43,7 @@
     {
       "id": "E0",
       "title": "Shared objects",
-      "source": "B-Tier-Major-Major/stage_0/MMObjects.lean",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMObjects.lean",
       "declaration": "full_of_null_gap",
       "local_imports": [],
       "other_imports": [
@@ -54,12 +55,14 @@
         "01",
         "03"
       ],
-      "claim": "Full mass passes from W to A when W ∖ A is null. Match the model and law to the original data and selected global traces."
+      "claim": "Full mass passes from W to A when W ∖ A is null. Match the model and law to the original data and selected global traces.",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMObjects.lean",
+      "compatibility_import": "B-Tier-Major-Major/stage_0/MMObjects.lean"
     },
     {
       "id": "E1",
       "title": "Finite sections",
-      "source": "B-Tier-Major-Major/stage_1/MMSections.lean",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMSections.lean",
       "declaration": "finiteTraces_exhaust",
       "local_imports": [
         "E0"
@@ -71,12 +74,14 @@
         "04",
         "05"
       ],
-      "claim": "Every window witness has a finite cost. Its bounded-cost trace images increase to the whole window image."
+      "claim": "Every window witness has a finite cost. Its bounded-cost trace images increase to the whole window image.",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMSections.lean",
+      "compatibility_import": "B-Tier-Major-Major/stage_1/MMSections.lean"
     },
     {
       "id": "E2",
       "title": "Mass of all windows",
-      "source": "B-Tier-Major-Major/stage_2/MMWindowMass.lean",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMWindowMass.lean",
       "declaration": "window_mass",
       "local_imports": [
         "E1"
@@ -87,12 +92,14 @@
         "07",
         "08"
       ],
-      "claim": "Measurable sections and shortening give μ(W) = infₘ supₖ μ(Aₘ,ₖ). The separate lemma null_gap_of_realization accepts an exact realization."
+      "claim": "Measurable sections and shortening give μ(W) = infₘ supₖ μ(Aₘ,ₖ). The separate lemma null_gap_of_realization accepts an exact realization.",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMWindowMass.lean",
+      "compatibility_import": "B-Tier-Major-Major/stage_2/MMWindowMass.lean"
     },
     {
       "id": "E3",
       "title": "Window route",
-      "source": "B-Tier-Major-Major/stage_3/MMWindowRoute.lean",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMWindowRoute.lean",
       "declaration": "frontier_of_windows",
       "local_imports": [
         "E2"
@@ -101,12 +108,14 @@
       "paper_nodes": [
         "09"
       ],
-      "claim": "Combine full mass on each window with a null realization gap, measurable global admission and soundness."
+      "claim": "Combine full mass on each window with a null realization gap, measurable global admission and soundness.",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMWindowRoute.lean",
+      "compatibility_import": "B-Tier-Major-Major/stage_3/MMWindowRoute.lean"
     },
     {
       "id": "E4",
       "title": "Action route",
-      "source": "B-Tier-Major-Major/stage_4/MMActionRoute.lean",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMActionRoute.lean",
       "declaration": "frontier_of_actions",
       "local_imports": [
         "E0"
@@ -120,12 +129,14 @@
         "14",
         "15"
       ],
-      "claim": "Combine measurable cutoff actions, detection of breakdown, escape, tight subsequences and a null regular-trace gap with sound, measurable admission."
+      "claim": "Combine measurable cutoff actions, detection of breakdown, escape, tight subsequences and a null regular-trace gap with sound, measurable admission.",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMActionRoute.lean",
+      "compatibility_import": "B-Tier-Major-Major/stage_4/MMActionRoute.lean"
     },
     {
       "id": "E5",
       "title": "Conditional assembly",
-      "source": "B-Tier-Major-Major/stage_5/MMFrontier.lean",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMFrontier.lean",
       "declaration": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes",
       "local_imports": [
         "E3",
@@ -135,12 +146,14 @@
       "paper_nodes": [
         "16"
       ],
-      "claim": "For each case and viscosity, supply common inputs and either WindowRoute or ActionRoute. The result is the abstract FrontierSchema."
+      "claim": "For each case and viscosity, supply common inputs and either WindowRoute or ActionRoute. The result is the abstract FrontierSchema.",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMFrontier.lean",
+      "compatibility_import": "B-Tier-Major-Major/stage_5/MMFrontier.lean"
     },
     {
       "id": "E6",
       "title": "Consequence",
-      "source": "B-Tier-Major-Major/stage_6/MMExceptions.lean",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMExceptions.lean",
       "declaration": "sparse_exceptions",
       "local_imports": [
         "E5"
@@ -149,7 +162,9 @@
       "paper_nodes": [
         "17"
       ],
-      "claim": "From FrontierAt for one triple, deduce nullity of breakdown and of the regular-trace gap."
+      "claim": "From FrontierAt for one triple, deduce nullity of breakdown and of the regular-trace gap.",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMExceptions.lean",
+      "compatibility_import": "B-Tier-Major-Major/stage_6/MMExceptions.lean"
     }
   ],
   "paper_nodes": [
@@ -497,5 +512,8 @@
       "register_context": [],
       "role": "Independent Heisenberg–Ehrenfest obstruction."
     }
-  ]
+  ],
+  "main_module": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/Main.lean",
+  "module_root": ".",
+  "external_source_directory": "B-Tier-Major-Major"
 }

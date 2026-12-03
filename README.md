@@ -27,9 +27,9 @@ The objective is to represent ordinary NSE regularity through a geometric Hilber
 
 ## Checkpoint_Major_Major · B-Tier
 
-**Frozen frontier goal · [`MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS`](B-Tier-Major-Major/README.md)** · Open
+**Frozen frontier goal · [`MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS`](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/)** · Open
 
-The [seven-endpoint spine](B-Tier-Major-Major/README.md#seven-endpoint-spine) maps the [21 paper tasks](B-Tier-Major-Major/README.md#paper-nodes) to uncompiled Lean candidates. E5 imports both branches and accepts either proof route per parameter triple. [Dependency graph](endpoints/MAJOR_MAJOR_SPINE.json)
+The [seven-endpoint spine](B-Tier-Major-Major/README.md#seven-endpoint-spine) maps the [21 paper tasks](B-Tier-Major-Major/README.md#paper-nodes) to uncompiled Lean candidates. [Main.lean](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/Main.lean) imports all seven endpoint modules. E5 accepts either proof route per parameter triple. [Dependency graph](endpoints/MAJOR_MAJOR_SPINE.json)
 
 The goal is sound global GGH admission with probability one on both $\mathbb T^d$ and $\mathbb R^d$ for every $d\ge2$ and $\nu>0$, under one fixed Gaussian law per dimension and domain.
 

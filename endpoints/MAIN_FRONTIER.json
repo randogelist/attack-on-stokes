@@ -1551,7 +1551,8 @@
       "scope": "Every d ≥ 2, both domains, every ν > 0. The law is independent of ν. The successful route may depend on the triple.",
       "status": "OPEN_B_TIER",
       "assembly": "StrongMeasureman.AllDimensions.MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes",
-      "source": "B-Tier-Major-Major/stage_5/MMFrontier.lean",
+      "main_module": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/Main.lean",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMFrontier.lean",
       "candidate_status": "uncompiled",
       "verified": false,
       "changes_master_counts": false

@@ -15,19 +15,21 @@ Here $A_\infty$ is the original-trace image of the selected globally admitted GG
 
 ## Seven-endpoint spine
 
-**All seven Lean candidates are uncompiled.** E0–E6 name the existing stage modules in `StrongMeasureman.AllDimensions`. Two-digit numbers identify paper tasks. A task can be scheduled earlier than the endpoint it supports.
+**All seven Lean candidates are uncompiled.** E0–E6 expose the seven conditional endpoints in `StrongMeasureman.AllDimensions`. Two-digit numbers identify paper tasks. A task can be scheduled earlier than the endpoint it supports.
 
-| Endpoint | Candidate declaration | Direct local imports | Primary paper tasks |
+| Endpoint module | Declaration in dependencies | Direct brick imports | Primary paper tasks |
 |---|---|---|---|
-| **E0** · Shared objects | [`full_of_null_gap`](stage_0/MMObjects.lean) | — | [00](stage_0/node_00_common_objects.txt) · [01](stage_1/node_01_fixed_gaussian.txt) · [03](stage_1/node_03_exact_sound_readout.txt) |
-| **E1** · Finite sections | [`finiteTraces_exhaust`](stage_1/MMSections.lean) | E0 | [04](stage_1/node_04_finite_chart_sections.txt) · [05](stage_1/node_05_horizon_restriction.txt) |
-| **E2** · Mass of all windows | [`window_mass`](stage_2/MMWindowMass.lean) | E1 | [06](stage_2/node_06_selected_global_realization.txt) · [07](stage_2/node_07_almost_sure_realization.txt) · [08](stage_2/node_08_finite_chart_mass.txt) |
-| **E3** · Window route | [`frontier_of_windows`](stage_3/MMWindowRoute.lean) | E2 | [09](stage_3/node_09_window_assembly.txt) |
-| **E4** · Action route | [`frontier_of_actions`](stage_4/MMActionRoute.lean) | E0 | [12](stage_1/node_12_physical_cutoff_criterion.txt) · [13](stage_2/node_13_fixed_law_action_estimate.txt) · [14](stage_3/node_14_global_regular_trace_lift.txt) · [15](stage_4/node_15_physical_assembly.txt) |
-| **E5** · Conditional assembly | [`MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes`](stage_5/MMFrontier.lean) | E3 + E4 | [16](stage_5/node_16_frontier.txt) |
-| **E6** · Consequence | [`sparse_exceptions`](stage_6/MMExceptions.lean) | E5 | [17](stage_6/node_17_sparse_exceptions.txt) |
+| [**E0** · Shared objects](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMObjects.lean) | [`full_of_null_gap`](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMObjects.lean) | — | [00](stage_0/node_00_common_objects.txt) · [01](stage_1/node_01_fixed_gaussian.txt) · [03](stage_1/node_03_exact_sound_readout.txt) |
+| [**E1** · Finite sections](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMSections.lean) | [`finiteTraces_exhaust`](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMSections.lean) | E0 | [04](stage_1/node_04_finite_chart_sections.txt) · [05](stage_1/node_05_horizon_restriction.txt) |
+| [**E2** · Mass of all windows](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMWindowMass.lean) | [`window_mass`](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMWindowMass.lean) | E1 | [06](stage_2/node_06_selected_global_realization.txt) · [07](stage_2/node_07_almost_sure_realization.txt) · [08](stage_2/node_08_finite_chart_mass.txt) |
+| [**E3** · Window route](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMWindowRoute.lean) | [`frontier_of_windows`](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMWindowRoute.lean) | E2 | [09](stage_3/node_09_window_assembly.txt) |
+| [**E4** · Action route](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMActionRoute.lean) | [`frontier_of_actions`](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMActionRoute.lean) | E0 | [12](stage_1/node_12_physical_cutoff_criterion.txt) · [13](stage_2/node_13_fixed_law_action_estimate.txt) · [14](stage_3/node_14_global_regular_trace_lift.txt) · [15](stage_4/node_15_physical_assembly.txt) |
+| [**E5** · Conditional assembly](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMFrontier.lean) | [`MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes`](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMFrontier.lean) | E3 + E4 | [16](stage_5/node_16_frontier.txt) |
+| [**E6** · Consequence](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMExceptions.lean) | [`sparse_exceptions`](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMExceptions.lean) | E5 | [17](stage_6/node_17_sparse_exceptions.txt) |
 
-**Source dependencies.** E1 also imports [StrongMeasuremanWindows](StrongMeasuremanWindows.lean), which needs Spine. E4 imports [StrongMeasuremanFiniteSections](StrongMeasuremanFiniteSections.lean). E5 imports **both** branches. The module root is this directory.
+**Single entry point.** [Main.lean](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/Main.lean) imports the seven endpoint files in [MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/). Each endpoint imports one implementation from [dependencies/](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/). The original stage modules forward to the new endpoints. Each declaration has a single definition.
+
+**Implementation imports.** The E1 implementation also imports [StrongMeasuremanWindows](StrongMeasuremanWindows.lean), which needs Spine. The E4 implementation imports [StrongMeasuremanFiniteSections](StrongMeasuremanFiniteSections.lean). The E5 implementation imports **both** branches. With the repository root as the module root, use `import MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.Main`. A future build must also resolve the existing modules from `B-Tier-Major-Major` and their Spine and Mathlib dependencies. The old stage imports need access to the new root modules. This layout adds no Lake target.
 
 **Proof requirements.** For each triple $(d,\Omega,\nu)$, E5 needs measurable global admission, soundness and **either** `WindowRoute` **or** `ActionRoute`. The choice may vary with the triple. E6 is a consequence.
 
