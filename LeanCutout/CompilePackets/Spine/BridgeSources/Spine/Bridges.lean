@@ -33,6 +33,7 @@ import Spine.Bridges.M9_6
 import Spine.Bridges.M9_8
 import Spine.Bridges.M9_8_Collar
 import Spine.Bridges.M9_8_Transverse
+import Spine.Bridges.M9_8_CollarAverage
 import Spine.Bridges.WR05C_L2R
 import Spine.Bridges.WR05C_L2R_Native
 import Spine.Bridges.WR05C_L2T
@@ -67,6 +68,7 @@ import Spine.Bridges.M4_4
 import Spine.Bridges.HorizonRestart
 import Spine.Bridges.M6_7
 import Spine.Bridges.D4_CRITICAL
+import Spine.Bridges.D4_CriticalRegularity
 import Spine.Bridges.HomogeneousDiagonal
 import Spine.Bridges.CriticalAbsorption
 import Spine.Bridges.CriticalBarrier

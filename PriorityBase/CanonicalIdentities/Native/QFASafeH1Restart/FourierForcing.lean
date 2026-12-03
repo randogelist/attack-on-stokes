@@ -23,7 +23,12 @@ theorem exists_measurable_L2_family {X Y E : Type*} [MeasurableSpace X] [Measura
     letI : MeasurableSpace I := ⊤
     letI : MeasurableSingletonClass I := ⟨fun _ => trivial⟩
     let sel := fun t => (⟨S j t, (S j).mem_range_self t⟩ : I)
-    have hsel : Measurable sel := measurable_to_countable' (fun v => (S j).measurableSet_fiber v.val)
+    have hsel : Measurable sel := measurable_to_countable' (fun v => by
+      have hf : sel ⁻¹' {v} = (S j) ⁻¹' {v.val} := by
+        ext t
+        exact Subtype.ext_iff
+      rw [hf]
+      exact (S j).measurableSet_fiber v.val)
     have m : Measurable (fun z : I × Y => z.1.val z.2) :=
       measurable_from_prod_countable_right (fun v => (Lp.stronglyMeasurable v.val).measurable)
     exact m.comp ((hsel.comp measurable_fst).prodMk measurable_snd)
@@ -50,7 +55,7 @@ theorem exists_measurable_L2_family {X Y E : Type*} [MeasurableSpace X] [Measura
   have he : ∑' n, eLpNorm (H n) 2 ν ≠ ∞ := by
     simpa only [← Lp.enorm_def] using tsum_enorm_ne_top_iff_summable_norm.2 hsum
   have hpoint := summable_norm_of_tsum_eLpNorm_ne_top (by norm_num : 1 ≤ (2 : ℝ≥0∞))
-    (fun n => (H n).aestronglyMeasurable) he
+    (fun n => (Lp.stronglyMeasurable (H n)).aestronglyMeasurable) he
   filter_upwards [hpoint, ae_all_iff.2 (fun n => Lp.coeFn_sub (q n t) (F t))] with y hy hdiff
   apply Tendsto.limUnder_eq
   apply tendsto_iff_norm_sub_tendsto_zero.2
