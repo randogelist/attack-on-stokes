@@ -878,3 +878,13 @@ Section 9 of B-Tier-Major-Major/Strong_measureman.txt derives the
 finite-to-global trace identity under measurable admission, restriction
 and native global realization. Apply it separately on T³ and R³.
 The probability transfer between domains remains open.
+
+Major-Major theorem register · B-Tier
+  endpoints/STRONG_MEASUREMAN_THEOREMS.md
+  endpoints/STRONG_MEASUREMAN_THEOREMS.json
+
+SM-T10 gives the finite-section identity. SM-T07 and SM-T08 are the
+admission and coverage obligations for the first endpoint SM-T09.
+SM-TR2 and SM-RT2 are conditional arrows. SM-IFF remains open.
+The 28 supplementary entries add no verified endpoint, worker or
+change to existing master and bridge counts.

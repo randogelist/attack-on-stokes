@@ -1567,6 +1567,15 @@
         "Global native realization and restriction of compatible classes"
       ],
       "section": 9
+    },
+    "theorem_register": {
+      "document": "endpoints/STRONG_MEASUREMAN_THEOREMS.md",
+      "index": "endpoints/STRONG_MEASUREMAN_THEOREMS.json",
+      "entries": 28,
+      "first_target": "SM-T09",
+      "first_identity": "SM-T10",
+      "equivalence": "SM-IFF",
+      "verified": 0
     }
   }
 }

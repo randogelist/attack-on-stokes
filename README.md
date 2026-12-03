@@ -21,7 +21,7 @@ The objective is to represent ordinary NSE regularity through a geometric Hilber
 
 ## Checkpoint_Major_Major · B-Tier
 
-**First target** · `T3_STRONG_MEASUREMAN`
+**First target** · `T3_STRONG_MEASUREMAN` · [Theorem register and open dependencies](endpoints/STRONG_MEASUREMAN_THEOREMS.md)
 
 [**T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN**](B-Tier-Major-Major/Strong_measureman.txt) asks whether probability-one global GGH admission on the unit three-torus is equivalent to admission on the whole space at the same viscosity, with one fixed Gaussian law per domain. The derivation gives sufficient conditions for each direction. Fixed-law budget coverage, native admission and the unconditional equivalence remain open. A nonempty null set of physical counterexamples is permitted.
 
