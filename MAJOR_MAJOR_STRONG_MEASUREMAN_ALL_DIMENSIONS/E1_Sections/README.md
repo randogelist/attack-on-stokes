@@ -4,7 +4,9 @@ The abstract exhaustion holds for any finite witness cost. The physical applicat
 
 Public module [MMSections.lean](MMSections.lean) · Lean declaration [finiteTraces_exhaust](../dependencies/MMSections.lean)
 
-The least-cost witness and the full interval of successful budgets now build with the pinned Lean distribution alone. The public set-valued interface preserves membership, inclusion, intersection, union and difference. It still loads 218 Mathlib modules, down from 1,431. [Native proof](FiniteTraceCore.lean) · [Window sets](../../B-Tier-Major-Major/StrongMeasuremanWindowSets.lean)
+The least-cost witness and the full interval of successful budgets now build with the pinned Lean distribution alone. The public set-valued interface preserves membership, inclusion, intersection, union and difference. It loads 144 Mathlib modules, down from 218 after removing the complete Boolean algebra import. The first native least-cost proof reduced the earlier count from 1,431 to 218. [Native proof](FiniteTraceCore.lean) · [Window sets](../../B-Tier-Major-Major/StrongMeasuremanWindowSets.lean)
+
+Any cofinal collection of budgets exhausts the admitted event, and any cofinal collection of horizons recovers the global trace image. The witness proofs also allow repeated horizons and budgets. [Budget exhaustion](../dependencies/MMSections.lean) · [Global traces](../../B-Tier-Major-Major/StrongMeasuremanWindowSets.lean)
 
 The remaining interface uses Mathlib’s set order for inferred monotonicity and its indexed union for rewriting. The client check also exercises set field notation and mixed set operations. [Compatibility check](../../ci/FiniteTraceClient.lean)
 
