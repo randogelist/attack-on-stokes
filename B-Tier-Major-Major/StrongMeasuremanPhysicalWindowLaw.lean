@@ -81,17 +81,8 @@ theorem sample_full_iff_all_windows {Ω : Type*} [MeasurableSpace Ω] (μ : Meas
     (hf : Measurable f) :
     μ (f ⁻¹' (torusTraceEvent (trace (hν := hν)) periodicCodeDatum)) = 1 ↔
       ∀ n, μ (f ⁻¹' (periodicCodeDatum ⁻¹' (windows hν).admitted n)) = 1 := by
-  let A (n : ℕ) := f ⁻¹' (periodicCodeDatum ⁻¹' (windows hν).admitted n)
-  have ant : Antitone A := fun _ _ hij _ hx => (windows hν).admitted_antitone hij hx
-  have hm (n : ℕ) : MeasurableSet (A n) := hf (measurableSet_codeWindow ν hν n)
   rw [sample_event_eq_iInter]
-  change μ (⋂ n, A n) = 1 ↔ ∀ n, μ (A n) = 1
-  constructor
-  · intro h n
-    exact le_antisymm prob_le_one (h ▸ measure_mono (iInter_subset A n))
-  · intro h
-    rw [ant.measure_iInter (fun n => (hm n).nullMeasurableSet) ⟨0, measure_ne_top μ _⟩]
-    simp [h]
+  exact measure_iInter_eq_one_iff μ _ (fun n => hf (measurableSet_codeWindow ν hν n))
 
 end
 end StrongMeasureman.PhysicalFamily
