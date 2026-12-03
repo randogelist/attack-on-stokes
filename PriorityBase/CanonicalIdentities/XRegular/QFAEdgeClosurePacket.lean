@@ -62,5 +62,35 @@ theorem conditional_QFA3_from_merged_edges
   conditional_QFA3_merged concreteTestGraph edge_C01 comparisonEdges
     continuationEdges smooth existsPath
 
+/-- Reduced native conditional assembly after C05p/R01/R02 construction.
+The remaining moving-test, work, kinetic, signed-residual, smooth
+readout/gluing and existence edges are explicit premises. No unconditional
+claim is made until those premises have independent proofs. -/
+theorem conditional_QFA3_reduced_native
+    (moving : C01 concreteTestGraph → C03 concreteTestGraph)
+    (work : C03 concreteTestGraph → C04 concreteTestGraph)
+    (kinetic : C01 concreteTestGraph → C03 concreteTestGraph → C05Kinetic)
+    (signed : C01 concreteTestGraph → C05Signed)
+    (glue : SmoothGluing3) (localSmooth : LocalSmoothWindow3)
+    (existsPath : WeakExistence3) :
+    PhysicalRoot.QuasiFeffermanA :=
+  conditional_QFA3_from_native_edges
+    (comparisonEdges_of_remaining concreteTestGraph moving work kinetic signed)
+    nativeContinuationEdges glue localSmooth existsPath
+
+/-- The reduced merged route needs no native smooth gluing; its sharp
+per-path smooth provider may instead use an independently proved
+periodic recovery. -/
+theorem conditional_QFA3_reduced_merged
+    (moving : C01 concreteTestGraph → C03 concreteTestGraph)
+    (work : C03 concreteTestGraph → C04 concreteTestGraph)
+    (kinetic : C01 concreteTestGraph → C03 concreteTestGraph → C05Kinetic)
+    (signed : C01 concreteTestGraph → C05Signed)
+    (smooth : SharpSmooth3) (existsPath : WeakExistence3) :
+    PhysicalRoot.QuasiFeffermanA :=
+  conditional_QFA3_from_merged_edges
+    (comparisonEdges_of_remaining concreteTestGraph moving work kinetic signed)
+    nativeContinuationEdges smooth existsPath
+
 end
 end AttackOnStokes.QFAEquivalence3.BottomUp
