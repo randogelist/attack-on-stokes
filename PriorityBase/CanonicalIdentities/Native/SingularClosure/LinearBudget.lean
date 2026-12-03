@@ -1,9 +1,6 @@
-import SingularClosure.IntegratingFactor
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import SingularClosure.IntegratingFactorCalculus
 -- CriticalInvariant differentiates the squared energy using HasDerivAt.fun_pow.
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-! A variable-coefficient energy estimate for the high-order bootstrap. -/
 
@@ -11,28 +8,6 @@ noncomputable section
 open Set MeasureTheory
 open scoped Interval
 namespace SingularClosure
-
-private theorem linear_primitive_continuousOn_Icc
-    {f : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T)
-    (hf : ContinuousOn f (Icc 0 T)) :
-    ContinuousOn (fun t : ℝ => ∫ s in (0 : ℝ)..t, f s) (Icc 0 T) := by
-  have hi : IntervalIntegrable f volume 0 T :=
-    hf.intervalIntegrable_of_Icc hT
-  simpa only [uIcc_of_le hT] using
-    (intervalIntegral.continuousOn_primitive_interval' hi
-      (left_mem_uIcc : (0 : ℝ) ∈ uIcc 0 T))
-
-private theorem linear_primitive_hasDerivAt_Ioo
-    {f : ℝ → ℝ} {T t : ℝ}
-    (hf : ContinuousOn f (Icc 0 T)) (ht : t ∈ Ioo 0 T) :
-    HasDerivAt (fun x : ℝ => ∫ s in (0 : ℝ)..x, f s) (f t) t := by
-  have hi : IntervalIntegrable f volume 0 t :=
-    (hf.mono (Icc_subset_Icc le_rfl ht.2.le)).intervalIntegrable_of_Icc ht.1.le
-  have hm : StronglyMeasurableAtFilter f (nhds t) volume :=
-    ContinuousOn.stronglyMeasurableAtFilter isOpen_Ioo
-      (hf.mono Ioo_subset_Icc_self) t ht
-  exact intervalIntegral.integral_hasDerivAt_right hi hm
-    (hf.continuousAt (Icc_mem_nhds ht.1 ht.2))
 
 theorem linear_dissipation_integrating_factor_antitone
     {y z d a : ℝ → ℝ} {ν T : ℝ}
@@ -47,48 +22,19 @@ theorem linear_dissipation_integrating_factor_antitone
       (fun t : ℝ =>
         (y t + ν * ∫ s in (0 : ℝ)..t, (z s) ^ 2) *
           Real.exp (-(∫ s in (0 : ℝ)..t, a s))) (Icc 0 T) := by
-  let A : ℝ → ℝ := fun t => ∫ s in (0 : ℝ)..t, a s
   let Z : ℝ → ℝ := fun t => ∫ s in (0 : ℝ)..t, (z s) ^ 2
-  let Q : ℝ → ℝ := fun t => y t + ν * Z t
-  let F : ℝ → ℝ := fun t => Q t * Real.exp (-A t)
-  have hAc : ContinuousOn A (Icc 0 T) := linear_primitive_continuousOn_Icc hT ha
   have hZc : ContinuousOn Z (Icc 0 T) :=
-    linear_primitive_continuousOn_Icc hT (hz.pow 2)
-  have hFc : ContinuousOn F (Icc 0 T) := by
-    change ContinuousOn (fun t => (y t + ν * Z t) * Real.exp (-A t)) (Icc 0 T)
-    exact (hy.add (continuousOn_const.mul hZc)).mul
-      (Real.continuous_exp.comp_continuousOn hAc.neg)
-  have hFd : ∀ t ∈ Ioo 0 T, HasDerivAt F
-      (((d t + ν * (z t) ^ 2) - a t * Q t) * Real.exp (-A t)) t := by
-    intro t ht
-    have hAd : HasDerivAt A (a t) t := linear_primitive_hasDerivAt_Ioo ha ht
-    have hZd : HasDerivAt Z ((z t) ^ 2) t :=
-      linear_primitive_hasDerivAt_Ioo (hz.pow 2) ht
-    have hQd : HasDerivAt Q (d t + ν * (z t) ^ 2) t :=
-      (hderiv t ht).add (hZd.const_mul ν)
-    have hraw : HasDerivAt F
-        ((d t + ν * (z t) ^ 2) * Real.exp (-A t) +
-          Q t * (Real.exp (-A t) * (-a t))) t := hQd.mul hAd.neg.exp
-    rwa [IntegratingFactor.derivative] at hraw
-  have hFd_nonpos : ∀ t ∈ Ioo 0 T,
-      ((d t + ν * (z t) ^ 2) - a t * Q t) * Real.exp (-A t) ≤ 0 := by
-    intro t ht
-    have hZ_nonneg : 0 ≤ Z t :=
-      intervalIntegral.integral_nonneg_of_forall ht.1.le (fun s => sq_nonneg (z s))
-    have hcorr : 0 ≤ a t * (ν * Z t) :=
-      mul_nonneg (ha_nonneg t ⟨ht.1.le, ht.2.le⟩) (mul_nonneg hν hZ_nonneg)
-    have hcoeff : (d t + ν * (z t) ^ 2) - a t * Q t ≤ 0 := by
-      exact IntegratingFactor.corrected_rate_nonpos (hlinear t ht) hcorr
-    exact mul_nonpos_of_nonpos_of_nonneg hcoeff (Real.exp_pos _).le
-  change AntitoneOn F (Icc 0 T)
-  apply antitoneOn_of_deriv_nonpos (convex_Icc (0 : ℝ) T) hFc
+    IntegratingFactor.primitive_continuousOn hT ((hz.pow 2).intervalIntegrable_of_Icc hT)
+  apply IntegratingFactor.antitone_weighted (d := fun t => d t + ν * (z t) ^ 2)
+    hT (hy.add (continuousOn_const.mul hZc)) ha
   · intro t ht
-    have ht' : t ∈ Ioo 0 T := by simpa only [interior_Icc] using ht
-    exact (hFd t ht').differentiableAt.differentiableWithinAt
+    have hZd : HasDerivAt Z ((z t) ^ 2) t := IntegratingFactor.primitive_hasDerivAt (hz.pow 2) ht
+    exact (hderiv t ht).add (hZd.const_mul ν)
   · intro t ht
-    have ht' : t ∈ Ioo 0 T := by simpa only [interior_Icc] using ht
-    rw [(hFd t ht').deriv]
-    exact hFd_nonpos t ht'
+    have hZ : 0 ≤ Z t :=
+      intervalIntegral.integral_nonneg_of_forall ht.1.le fun s => sq_nonneg (z s)
+    have hcorr := mul_nonneg (ha_nonneg t ⟨ht.1.le, ht.2.le⟩) (mul_nonneg hν hZ)
+    exact sub_nonpos.mp (IntegratingFactor.corrected_rate_nonpos (hlinear t ht) hcorr)
 
 theorem LINEAR_ENERGY_OF_COEFFICIENT_BUDGET
     {y z d a : ℝ → ℝ} {ν T M y₀ : ℝ}
@@ -118,12 +64,7 @@ theorem LINEAR_ENERGY_OF_COEFFICIENT_BUDGET
       simpa only [A, Q, intervalIntegral.integral_same, mul_zero,
         add_zero, neg_zero, Real.exp_zero, mul_one] using h
     exact h'.trans h_initial
-  have hcancel : Real.exp (-A) * Real.exp A = 1 := by
-    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
-  have hQ : Q ≤ y₀ * Real.exp A := by
-    calc
-      Q = (Q * Real.exp (-A)) * Real.exp A := by rw [mul_assoc, hcancel, mul_one]
-      _ ≤ _ := mul_le_mul_of_nonneg_right hfactor (Real.exp_pos _).le
+  have hQ : Q ≤ y₀ * Real.exp A := IntegratingFactor.remove_weight hfactor
   have hA : A ≤ M := by
     have hmono : (∫ s in (0 : ℝ)..t, a s) ≤ ∫ s in (0 : ℝ)..T, a s := by
       apply intervalIntegral.integral_mono_interval le_rfl ht.1 ht.2 _ hi
