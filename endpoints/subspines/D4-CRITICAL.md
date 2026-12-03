@@ -95,3 +95,11 @@ For related whole-space critical Sobolev theory, see [Khai and Tri, Journal of M
 | `step4` | [S4](#s4) The homogeneous bound controls the inhomogeneous continuation criterion on every finite interval. | [S3](#s3) |
 | `step5` | [S5](#s5) A finite maximal lifetime is impossible and the same solution realizes the physical conclusion. | [S4](#s4) |
 <!-- end: local Lean endpoint chain -->
+
+## Native closure
+
+For every dimension $d\ge2$ and viscosity $\nu>0$, the declarations `D4_CRITICAL.registered_euclidean` and `D4_CRITICAL.registered_periodic` prove the critical extension on $\mathbb R^d$ and the mean-zero unit torus. The Fourier wavevector is $2\pi\xi$ for Lebesgue measure and $2\pi k$ for counting measure. Each domain uses its own kernel constant, with $D_2=0$ by energy cancellation. [Registered Lean endpoints](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalRegistered.lean)
+
+Every admissible finite-energy solenoidal datum has a unique maximal critical trace. When $\delta=\nu-D_{d,\Omega}\|a\|_{\dot H^{d/2-1}}>0$, that trace is global, obeys the kinetic and critical energy bounds on every finite interval, and has quartic action at most $\|a\|_{\dot H^{d/2-1}}^4/(2\delta)$. The reconstructed real velocity and pressure are jointly smooth for $t>0$ and satisfy the ordinary incompressible momentum equation there. Both fields are smooth through $t=0$ for data in the dense all-orders core. The torus fields are invariant under integer translations and their zero modes vanish. [Classical solution](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalClassicalSolution.lean) · [Initial data](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalInitialData.lean)
+
+The Spine package exports both declarations from `Spine.Bridges`. Native Lean 4.33.0 reports `propext`, `Classical.choice` and `Quot.sound` for each public endpoint. From `LeanCutout/CompilePackets/Spine`, the package build target is `lake build BridgeEndpoints`. [Package definition](../../LeanCutout/CompilePackets/Spine/lakefile.toml)
