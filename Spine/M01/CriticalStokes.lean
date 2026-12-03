@@ -1,6 +1,5 @@
 import GGH
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Ring
+import Spine.M01.AddSub
 
 /-!
 P00C/P01C — abstract critical Stokes-graph and Hilbert-Duhamel contracts.
@@ -14,6 +13,13 @@ namespace AttackOnStokes
 open scoped InnerProductSpace
 
 noncomputable section
+
+private theorem stokesAddSub (V : Type*) [AddCommGroup V] : AddSubLaws V where
+  assoc := AddSemigroup.add_assoc
+  comm := AddCommMagma.add_comm
+  addZero := AddZeroClass.add_zero
+  negAdd := AddGroup.neg_add_cancel
+  subNeg := SubNegMonoid.sub_eq_add_neg
 
 variable {A X Y : Type*}
 variable [NormedAddCommGroup A] [InnerProductSpace ℝ A] [CompleteSpace A]
@@ -43,11 +49,11 @@ theorem criticalHeat_zeroTrace_split (D : CriticalStokesData A X Y) (u : X) :
     ∃! w : X, D.trace w = 0 ∧ u = D.heat (D.trace u) + w := by
   refine ⟨u - D.heat (D.trace u), ?_, ?_⟩
   · constructor
-    · rw [map_sub, D.trace_heat, sub_self]
-    · abel
+    · rw [map_sub, D.trace_heat, (stokesAddSub A).subtract_self]
+    · exact (stokesAddSub X).split u _
   · intro w hw
     calc
-      w = (D.heat (D.trace u) + w) - D.heat (D.trace u) := by abel
+      w = (D.heat (D.trace u) + w) - D.heat (D.trace u) := (stokesAddSub X).recover _ _
       _ = u - D.heat (D.trace u) := by rw [← hw.2]
 
 /-- Orthogonality gives the exact energy splitting. -/
@@ -57,16 +63,13 @@ theorem criticalHeat_normSq_split (D : CriticalStokesData A X Y) (u : X) :
   let w := u - D.heat (D.trace u)
   have hw : D.trace w = 0 := by
     dsimp [w]
-    rw [map_sub, D.trace_heat, sub_self]
-  have hu : u = D.heat (D.trace u) + w := by
-    dsimp [w]
-    abel
+    rw [map_sub, D.trace_heat, (stokesAddSub A).subtract_self]
+  have hu : u = D.heat (D.trace u) + w := (stokesAddSub X).split u _
   change ‖u‖ ^ 2 = ‖D.trace u‖ ^ 2 + ‖w‖ ^ 2
   calc
     ‖u‖ ^ 2 = ‖D.heat (D.trace u) + w‖ ^ 2 := congrArg (fun x : X => ‖x‖ ^ 2) hu
     _ = ‖D.trace u‖ ^ 2 + ‖w‖ ^ 2 := by
-      rw [norm_add_sq_real, D.heat_norm, D.heat_orthogonal _ _ hw]
-      ring
+      rw [norm_add_sq_real, D.heat_norm, D.heat_orthogonal _ _ hw, MulZeroClass.mul_zero, AddZeroClass.add_zero]
 
 /- The algebraic quadratic graph needs only a real normed vector space.
    Keep the earlier critical Hilbert splitting contract unchanged. -/
@@ -85,8 +88,9 @@ theorem criticalDuhamelGraph_add (Q : Z →L[ℝ] (Z →L[ℝ] Z)) (v h : Z) :
     criticalDuhamelGraph Q (v + h) =
       criticalDuhamelGraph Q v +
         (h - (Q v h + Q h v)) - Q h h := by
-  simp only [criticalDuhamelGraph, map_add, ContinuousLinearMap.add_apply]
-  abel
+  unfold criticalDuhamelGraph
+  rw [map_add Q, ContinuousLinearMap.add_apply, map_add (Q v), map_add (Q h)]
+  exact (stokesAddSub Z).quadratic_remainder _ _ _ _ _ _
 
 end Duhamel
 

@@ -649,6 +649,7 @@ srcDir = "../../LeanCutout/CompilePackets/Spine"
 roots = []
 globs = [
   "GGH",
+  "Spine.M01.AddSub",
   "Spine.M01.CriticalStokes",
   "Spine.M02.CriticalAdmission",
   "Spine.M02.CriticalFixedPoint",

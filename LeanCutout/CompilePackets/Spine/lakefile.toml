@@ -11,7 +11,7 @@ rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 [[lean_lib]]
 name = "NativeSpineInputs"
 roots = []
-globs = ["GGH", "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", "Spine.M02.CriticalFixedPoint", "Spine.M02.HeatBudgetAdmission", "Spine.M04.DualGP", "Spine.M03.FinitePacket", "Spine.M05.SpectralProvider", "Spine.M06.ScalarDecay", "Spine.M06.NormalFlow", "Spine.M07.Closure", "Spine.M07.ConditionalPackage", "Spine.M07.Readout", "Spine.M07.RegularRepresentation", "Spine.M09.RegularRetraction"]
+globs = ["GGH", "Spine.M01.AddSub", "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", "Spine.M02.CriticalFixedPoint", "Spine.M02.HeatBudgetAdmission", "Spine.M04.DualGP", "Spine.M03.FinitePacket", "Spine.M05.SpectralProvider", "Spine.M06.ScalarDecay", "Spine.M06.NormalFlow", "Spine.M07.Closure", "Spine.M07.ConditionalPackage", "Spine.M07.Readout", "Spine.M07.RegularRepresentation", "Spine.M09.RegularRetraction"]
 
 [[lean_lib]]
 name = "CutoffInputs"
