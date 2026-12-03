@@ -1,0 +1,39 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 01   FIXED GAUSSIAN
+B-Tier   |   Stage 1   |   construction
+
+Inputs      00
+Feeds       07, 08, 13, 14, 18
+Register    SM-T01, SM-R01
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+Choose μ on S with supp μ = S, centered Gaussian, independent of ν, the horizon and
+every cutoff.
+
+ARGUMENT OR PROOF TASK
+On Tᵈ use variance exp(−2|k|²) in normalized real transverse Fourier modes on half the
+nonzero lattice. Summability with all polynomial weights gives smooth draws.
+Finite-coordinate support and small independent tails give full support.
+
+HANDOFF
+For Rᵈ specify the unscaled law or freeze another Schwartz-valued Gaussian series and
+prove support. Publish its covariance before estimating probabilities.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+T3_FixedGaussian.txt  |  1. One explicit law
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/T3_FixedGaussian.txt#L10
+
+MeasuremanEuclideanNativeEvent.lean  |  measureman_euclid
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Mejor/MeasuremanEuclideanNativeEvent.lean#L224
+
+PR01.lean  |  PR01
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/PriorityBase/PR01/PriorityBase/PR01.lean#L12

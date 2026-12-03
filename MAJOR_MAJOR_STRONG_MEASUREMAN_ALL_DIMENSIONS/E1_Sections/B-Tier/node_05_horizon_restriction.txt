@@ -1,0 +1,38 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 05   HORIZON RESTRICTION
+B-Tier   |   Stage 1   |   domain realization
+
+Inputs      00
+Feeds       06, 07, 09, 14
+Register    SM-T04, SM-R04
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+For ℓ ≤ m ≤ n ≤ ∞ seek restrictions r_{n,m} between admitted trace quotients. Require
+π_m r_{n,m}=π_n and r_{m,ℓ} r_{n,m}=r_{n,ℓ}.
+
+ARGUMENT OR PROOF TASK
+First show each restricted trajectory has a witness with the same trace. Injectivity
+on the trace quotient then implies uniqueness and composition.
+
+HANDOFF
+Return A_n ⊆ A_m and A∞ ⊆ W, where W=⋂_{m≥1} A_m. Check that the shorter interval
+preserves admission.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+CriticalRestartRestriction.lean  |  suffix_solves
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalRestartRestriction.lean#L108
+
+StrongMeasuremanWindows.lean  |  restrict_comp
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/StrongMeasuremanWindows.lean#L71
+
+T3_GlobalRealization.md  |  What supplies the original trace
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/T3_GlobalRealization.md#L5

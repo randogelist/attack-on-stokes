@@ -221,7 +221,7 @@ MethbokeAddon.FeffermanFamily.LocalBlowup	Init	toolchain
 MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Analysis.Normed.Group.Basic	mathlib
 MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Tactic.Linarith	mathlib
 MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	mathlib
-MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.Sequences	mathlib
+MethbokeAddon.FeffermanFamily.LocalBlowup	SingularClosure.CountableCompactExtraction	project
 MethbokeAddon.QuasiFeffermanA.ACBudget	Init	toolchain
 MethbokeAddon.QuasiFeffermanA.ACBudget	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	mathlib
 MethbokeAddon.QuasiFeffermanA.ACBudget	QFA.Endpoints.Comparison.RelativeEnergy	project
@@ -512,6 +512,7 @@ NSEABReduction	Init	toolchain
 NSEABReduction	MethbokeAddon.EhrenfestObstruction.Definitions	project
 NSEABReduction	MethbokeAddon.R3Ehrenfest.Contracts	project
 NSEABReduction	MethbokeAddon.WeakFouriermanB.WeakFouriermanB	project
+NativeTopology.IncreasingSelection	Init	toolchain
 PriorityBase.HorizonAssembly	Init	toolchain
 PriorityBase.HorizonAssembly	MethbokeAddon.WeakFouriermanB.FiniteCapOverlap	project
 PriorityBase.HorizonAssembly	MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness	project
@@ -1044,8 +1045,10 @@ SingularClosure.CoordinateAverageOrthogonal	Init	toolchain
 SingularClosure.CoordinateAverageOrthogonal	SingularClosure.CoordinateAverage	project
 SingularClosure.CoordinateAverageOrthogonal	SingularClosure.PhysicalEnstrophy	project
 SingularClosure.CountableCompactExtraction	Init	toolchain
+SingularClosure.CountableCompactExtraction	Mathlib.Topology.Bases	mathlib
 SingularClosure.CountableCompactExtraction	Mathlib.Topology.Compactness.Compact	mathlib
-SingularClosure.CountableCompactExtraction	Mathlib.Topology.Sequences	mathlib
+SingularClosure.CountableCompactExtraction	Mathlib.Topology.Separation.Hausdorff	mathlib
+SingularClosure.CountableCompactExtraction	NativeTopology.IncreasingSelection	project
 SingularClosure.CriticalAdmissibleTimes	Init	toolchain
 SingularClosure.CriticalAdmissibleTimes	Mathlib	mathlib
 SingularClosure.CriticalClassicalWeakMomentum	Init	toolchain
@@ -1470,7 +1473,6 @@ SingularClosure.PeriodicCover	Init	toolchain
 SingularClosure.PeriodicCover	SingularClosure.PhysicalEnstrophy	project
 SingularClosure.PeriodicFourierInjective	Init	toolchain
 SingularClosure.PeriodicFourierInjective	Mathlib.MeasureTheory.Measure.OpenPos	mathlib
-SingularClosure.PeriodicFourierInjective	Mathlib.Topology.Separation.Hausdorff	mathlib
 SingularClosure.PeriodicFourierInjective	SingularClosure.PeriodicFourierRealization	project
 SingularClosure.PeriodicFourierRealization	Init	toolchain
 SingularClosure.PeriodicFourierRealization	SingularClosure.CoordinateAverageOrthogonal	project
@@ -1543,8 +1545,8 @@ SingularClosure.SmoothSixProjectionAlgebra	Init	toolchain
 SingularClosure.SmoothSixProjectionAlgebra	SingularClosure.SmoothSixChannels	project
 SingularClosure.SobolevArzelaAscoli	Init	toolchain
 SingularClosure.SobolevArzelaAscoli	Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli	mathlib
-SingularClosure.SobolevArzelaAscoli	Mathlib.Topology.Sequences	mathlib
 SingularClosure.SobolevArzelaAscoli	SingularClosure.CanonicalGalerkin	project
+SingularClosure.SobolevArzelaAscoli	SingularClosure.CountableCompactExtraction	project
 SingularClosure.SobolevArzelaAscoli	SingularClosure.SobolevTimeModulus	project
 SingularClosure.SobolevArzelaAscoli	SingularClosure.StrongSobolevRealization	project
 SingularClosure.SobolevCoefficientCalculus	Init	toolchain
@@ -1616,6 +1618,7 @@ SingularClosure.TorusSobolev	SingularClosure.LerayPressure	project
 SingularClosure.UniformStrongBounds	Init	toolchain
 SingularClosure.UniformStrongBounds	SingularClosure.PhysicalEnergy	project
 SingularClosure.UniformStrongBounds	SingularClosure.StrongTimeBounds	project
+Spine.Bridges.BilinearMidpoint	Init	toolchain
 Spine.Bridges.CellHolder	Init	toolchain
 Spine.Bridges.CellHolder	Mathlib.MeasureTheory.Function.L2Space	mathlib
 Spine.Bridges.CellHolder	Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic	mathlib
@@ -1745,7 +1748,6 @@ Spine.Bridges.M4_3	Init	toolchain
 Spine.Bridges.M4_3	Mathlib.Analysis.Calculus.FDeriv.Bilinear	mathlib
 Spine.Bridges.M4_3	Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv	mathlib
 Spine.Bridges.M4_3	Mathlib.Tactic.Linarith	mathlib
-Spine.Bridges.M4_3	Mathlib.Tactic.Module	mathlib
 Spine.Bridges.M4_3	Mathlib.Topology.MetricSpace.Cauchy	mathlib
 Spine.Bridges.M4_3	Spine.Bridges.M4_2	project
 Spine.Bridges.M4_3	Spine.Bridges.M4_5	project
@@ -1753,7 +1755,6 @@ Spine.Bridges.M4_3	Spine.Bridges.PhysicalGraph	project
 Spine.Bridges.M4_4	Init	toolchain
 Spine.Bridges.M4_4	Spine.Bridges.M4_3	project
 Spine.Bridges.M4_5	Init	toolchain
-Spine.Bridges.M4_5	Mathlib.Topology.Sequences	mathlib
 Spine.Bridges.M4_5	Spine.Bridges.M4_5R	project
 Spine.Bridges.M4_5	Spine.Bridges.M4_5T	project
 Spine.Bridges.M4_5R	Init	toolchain
@@ -1780,7 +1781,7 @@ Spine.Bridges.PeriodicStokes	Spine.Bridges.StokesGap	project
 Spine.Bridges.PeriodicStokes	Spine.Bridges.StokesSpectrum	project
 Spine.Bridges.PhysicalGraph	Init	toolchain
 Spine.Bridges.PhysicalGraph	Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace	mathlib
-Spine.Bridges.PhysicalGraph	Mathlib.Tactic.Module	mathlib
+Spine.Bridges.PhysicalGraph	Spine.Bridges.BilinearMidpoint	project
 Spine.Bridges.PhysicalGraph	Spine.Bridges.FourierPressure	project
 Spine.Bridges.PhysicalGraph	Spine.Bridges.GraphReadout	project
 Spine.Bridges.PhysicalGraph	Spine.Bridges.GraphTranslation	project

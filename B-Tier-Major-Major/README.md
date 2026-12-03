@@ -1,7 +1,7 @@
 # MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
 
 **Frozen goal · B-Tier · Open**  
-[Seven endpoints](#seven-endpoint-spine) · [Parallel work](#parallel-work) · [21 paper nodes](#paper-nodes) · [Dependency graph](../endpoints/MAJOR_MAJOR_SPINE.json) · [3D register](../endpoints/STRONG_MEASUREMAN_THEOREMS.md)
+[All-dimensions assembly plan](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/ASSEMBLY_PLAN.md) · [Seven endpoints](#seven-endpoint-spine) · [Parallel work](#parallel-work) · [21 paper nodes](#paper-nodes) · [Dependency graph](../endpoints/MAJOR_MAJOR_SPINE.json) · [3D register](../endpoints/STRONG_MEASUREMAN_THEOREMS.md)
 
 For every integer $d\ge2$, both $\Omega\in\{\mathbb T^d,\mathbb R^d\}$ and every $\nu>0$, the target is
 

@@ -1,9 +1,9 @@
+import Spine.Bridges.BilinearMidpoint
 import Spine.Bridges.M4_2
 import Spine.Bridges.GraphTranslation
 import Spine.Bridges.GraphReadout
 import Spine.Bridges.FourierPressure
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Tactic.Module
 
 namespace AttackOnStokes.Bridges.PhysicalGraph
 
@@ -24,6 +24,22 @@ theorem exactHit (S : X ≃L[ℝ] A × F) (B : X →L[ℝ] X →L[ℝ] F) {u : X
   rw [map_sub,M4_2.signedDuhamel_forcing,S.apply_symm_apply] at h
   exact ⟨by simpa using congrArg Prod.fst h,by simpa using congrArg Prod.snd h⟩
 
+/-- The change of a quadratic graph is its differential at the midpoint. -/
+theorem midpointDifference (Q : X →L[ℝ] X →L[ℝ] X) (u v : X) :
+    let z := (1 / 2 : ℝ) • (u + v)
+    u - v - (Q z (u - v) + Q (u - v) z) = (u - Q u u) - (v - Q v v) := by
+  let z := (1 / 2 : ℝ) • (u + v)
+  have half_sum (x : X) : (1 / 2 : ℝ) • (x + x) = x := by
+    rw [smul_add, ← add_smul, add_halves, one_smul]
+  have cancel (a b : X) (h : a + a = b + b) : a = b :=
+    (half_sum a).symm.trans ((congrArg (fun x : X => (1 / 2 : ℝ) • x) h).trans (half_sum b))
+  have midpoint : z + z = u + v := (smul_add _ _ _).symm.trans (half_sum (u + v))
+  have diagonal := BilinearMidpoint.diagonal_sub (fun x y => Q x y)
+    (fun a b t => by rw [map_add, add_apply]) (fun t a b => (Q t).map_add a b)
+    cancel u v z midpoint
+  change u - v - (Q z (u - v) + Q (u - v) z) = _
+  rw [diagonal, sub_sub_sub_comm]
+
 /-- Injectivity follows at the actual midpoint and requires a left
 inverse there. No global existence of nonlinear solutions enters. -/
 theorem graphInjective (Q : X →L[ℝ] X →L[ℝ] X)
@@ -32,9 +48,7 @@ theorem graphInjective (Q : X →L[ℝ] X →L[ℝ] X)
   intro u v h
   let z := (1/2 : ℝ) • (u+v)
   have he : M4_2.differential Q z (u-v) = (u-Q u u) - (v-Q v v) := by
-    change u-v - (Q z (u-v) + Q (u-v) z) = _
-    simp only [z,map_add,map_sub,map_smul,add_apply,sub_apply,smul_apply]
-    module
+    exact midpointDifference Q u v
   change u - Q u u = v - Q v v at h
   rw [h,sub_self] at he
   exact sub_eq_zero.mp (inj z (he.trans (map_zero _).symm))

@@ -1,0 +1,39 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 04   FINITE CHART SECTIONS
+B-Tier   |   Stage 1   |   conditional identity
+
+Inputs      00
+Feeds       07, 08, 09
+Register    SM-T01, SM-R01
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+For k ≥ 2 let A_{m,k} be the union of {a | γ_m(a,v)<1−1/k} over valid charts v with
+size C_m(v)≤k. Then A_{m,k} ↑ A_m.
+
+ARGUMENT OR PROOF TASK
+Assume A_m is exactly the union of strict tests γ_m<1, continuous in a, with finite
+size for each chart. The tests are open, and every strict witness enters once k
+exceeds its size and the reciprocal margin.
+
+HANDOFF
+Identify all native validity conditions. Prove they are included in the chart tests or
+justify another measurable exhaustion.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+GGH.txt  |  2. Obtain an ordinary solution from a strict certificate (M4.2–M4.4, M3)
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major/GGH.txt#L47
+
+NativeRepresentation.lean  |  fixedHorizonQuotient
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRepresentation.lean#L102
+
+Strong_measureman.txt  |  9. Shared 3D GGH realization on the two domains
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/Strong_measureman.txt#L190

@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 15 | 409 | 3.5% |
-| Distinct direct Mathlib import names | 7 | 186 | 3.6% |
-| Active project modules building without external imports | 5 | 596 | 0.8% |
+| Direct Mathlib import sites | 22 | 404 | 5.2% |
+| Distinct direct Mathlib import names | 9 | 185 | 4.6% |
+| Active project modules building without external imports | 7 | 596 | 1.2% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
@@ -184,7 +184,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Tactic.FinCases` | 4 | — |
 | `Mathlib.Tactic.Linarith` | 11 | `!=!` `Spine.M02.CriticalAdmission` |
 | `Mathlib.Tactic.LinearCombination` | 1 | — |
-| `Mathlib.Tactic.Module` | 2 | — |
+| `Mathlib.Tactic.Module` | 0 | `!=!` `Spine.Bridges.M4_3`, `!=!` `Spine.Bridges.PhysicalGraph` |
 | `Mathlib.Tactic.NormNum` | 3 | — |
 | `Mathlib.Tactic.Positivity` | 4 | `!=!` `Spine.M02.CriticalAdmission` |
 | `Mathlib.Tactic.Ring` | 7 | `!=!` `Spine.M01.CriticalStokes` |
@@ -195,6 +195,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Algebra.Module.ClosedSubmodule` | 2 | — |
 | `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic` | 1 | — |
 | `Mathlib.Topology.Algebra.Support` | 1 | — |
+| `Mathlib.Topology.Bases` | 1 | — |
 | `Mathlib.Topology.Compactness.Compact` | 1 | — |
 | `Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli` | 2 | — |
 | `Mathlib.Topology.ContinuousMap.Compact` | 1 | — |
@@ -210,7 +211,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Order.LeftRightNhds` | 1 | — |
 | `Mathlib.Topology.Order.ProjIcc` | 1 | — |
 | `Mathlib.Topology.Semicontinuity.Basic` | 0 | `!=!` `StrongMeasuremanActionContinuity` |
-| `Mathlib.Topology.Separation.Hausdorff` | 1 | — |
-| `Mathlib.Topology.Sequences` | 4 | — |
+| `Mathlib.Topology.Separation.Hausdorff` | 1 | `!=!` `SingularClosure.PeriodicFourierInjective` |
+| `Mathlib.Topology.Sequences` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `SingularClosure.CountableCompactExtraction`, `!=!` `SingularClosure.SobolevArzelaAscoli`, `!=!` `Spine.Bridges.M4_5` |
 | `Mathlib.Topology.UniformSpace.CompactConvergence` | 0 | `!=!` `MeasuremanSmoothFields`, `!=!` `StrongMeasuremanSynthesis` |
 | `Mathlib.Topology.UniformSpace.UniformConvergence` | 0 | `!=!` `QuasiFeffermanB.EnergyWeakContinuity` |
