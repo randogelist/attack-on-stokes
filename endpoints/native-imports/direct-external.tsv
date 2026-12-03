@@ -181,6 +181,5 @@ mathlib	Mathlib.Topology.MetricSpace.Contracting	PriorityIdentities.FouriermanRe
 mathlib	Mathlib.Topology.MetricSpace.PiNat	MeasuremanAnalyticEvents	-
 mathlib	Mathlib.Topology.MetricSpace.Pseudo.Basic	QuasiFeffermanB.Endpoints.TestProjection	-
 mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	MethbokeAddon.FeffermanFamily.LocalBlowup, QFA.Endpoints.Restart.HilbertTrace	-
-mathlib	Mathlib.Topology.Order.LeftRightNhds	MethbokeAddon.WeakFouriermanB.LocalFront	-
 mathlib	Mathlib.Topology.Order.ProjIcc	Spine.Bridges.SpectralTrace	-
 mathlib	Mathlib.Topology.Separation.Hausdorff	SingularClosure.CountableCompactExtraction	!=! SingularClosure.PeriodicFourierInjective

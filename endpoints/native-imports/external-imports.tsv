@@ -8487,7 +8487,7 @@ open	mathlib	Mathlib.Topology.Order.Lattice	0	-
 open	mathlib	Mathlib.Topology.Order.LawsonTopology	0	-
 open	mathlib	Mathlib.Topology.Order.LeftRight	0	-
 open	mathlib	Mathlib.Topology.Order.LeftRightLim	0	-
-open	mathlib	Mathlib.Topology.Order.LeftRightNhds	1	-
+open	mathlib	Mathlib.Topology.Order.LeftRightNhds	0	!=! MethbokeAddon.WeakFouriermanB.LocalFront
 open	mathlib	Mathlib.Topology.Order.LiminfLimsup	0	-
 open	mathlib	Mathlib.Topology.Order.LocalExtr	0	-
 open	mathlib	Mathlib.Topology.Order.LowerUpperTopology	0	-

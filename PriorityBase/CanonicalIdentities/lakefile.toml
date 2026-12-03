@@ -87,7 +87,6 @@ globs = [
   "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
   "MethbokeAddon.WeakFouriermanB.LocalCubicBarrier",
   "MethbokeAddon.WeakFouriermanB.LocalExistence",
-  "MethbokeAddon.WeakFouriermanB.LocalFront",
   "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification",
   "MethbokeAddon.WeakFouriermanB.LocalGalerkinBounds",
   "MethbokeAddon.WeakFouriermanB.LocalGalerkinCompactness",
@@ -142,6 +141,7 @@ globs = [
   "SingularClosure.SobolevArzelaAscoli",
   "MethbokeAddon.FeffermanFamily.LocalBlowup",
   "SingularClosure.PeriodicFourierInjective",
+  "MethbokeAddon.WeakFouriermanB.LocalFront",
 ]
 
 [[lean_lib]]
