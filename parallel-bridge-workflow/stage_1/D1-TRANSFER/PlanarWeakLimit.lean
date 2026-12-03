@@ -626,4 +626,118 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
     exact (H (r n) hn).2.dist_le_mul _ t.property _ s.property
 
 #print axioms expanding_square_weak_velocity
+/-- A spatial component bound survives convergence in local L². The null set
+can depend on the time slice. -/
+private theorem component_bound_of_local_L2 {f : Filter ℕ} [f.NeBot]
+    {v : ℕ → Field} {U : Lp X 2 volume} {C : ℝ}
+    (hv : ∀ n, Continuous (v n)) (i : Fin 2) (hb : ∀ n x, |v n x i| ≤ C)
+    (loc : ∀ K : Set X, IsCompact K →
+      Tendsto (fun n => ∫ x in K, ‖v n x - U x‖^2) f (𝓝 0)) :
+    ∀ᵐ x ∂volume, |U x i| ≤ C := by
+  let excess (x : X) := (max (|U x i| - C) 0)^2
+  have pos (x : X) : 0 ≤ excess x := sq_nonneg _
+  have bound (n : ℕ) (x : X) : excess x ≤ ‖v n x - U x‖^2 := by
+    apply pow_le_pow_left₀ (le_max_right _ _) _ 2
+    apply max_le _ (norm_nonneg _)
+    have coord : |v n x i - U x i| ≤ ‖v n x - U x‖ := by
+      simpa using PiLp.norm_apply_le (v n x - U x) i
+    have triangle := abs_add_le (v n x i) (U x i - v n x i)
+    rw [add_sub_cancel,abs_sub_comm (U x i)] at triangle
+    linarith [hb n x]
+  have balls (m : ℕ) : ∀ᵐ x ∂volume, x ∈ Metric.closedBall (0:X) (m:ℝ) → |U x i| ≤ C := by
+    let K := Metric.closedBall (0:X) (m:ℝ)
+    have kK : IsCompact K := isCompact_closedBall _ _
+    have difference (n : ℕ) : IntegrableOn (fun x => ‖v n x - U x‖^2) K := by
+      have vn : MemLp (v n) 2 (volume.restrict K) :=
+        (memLp_two_iff_integrable_sq_norm (hv n).aestronglyMeasurable).mpr
+          (((hv n).norm.pow 2).continuousOn.integrableOn_compact kK)
+      have un := (Lp.memLp U).mono_measure (Measure.restrict_le_self (s := K))
+      exact (memLp_two_iff_integrable_sq_norm (vn.sub un).aestronglyMeasurable).mp (vn.sub un)
+    have meas : AEStronglyMeasurable excess (volume.restrict K) := by
+      have comp := (show X →L[ℝ] ℝ from PiLp.proj 2 (fun _ : Fin 2 => ℝ) i).continuous.comp_aestronglyMeasurable
+        ((Lp.memLp U).aestronglyMeasurable.mono_measure (Measure.restrict_le_self (s := K)))
+      exact ((comp.norm.sub aestronglyMeasurable_const).sup aestronglyMeasurable_const).pow 2
+    have ie : IntegrableOn excess K := (difference 0).mono' meas (Eventually.of_forall fun x => by
+      rw [Real.norm_eq_abs,abs_of_nonneg (pos x)]
+      exact bound 0 x)
+    have small : (∫ x in K, excess x) ≤ 0 := le_of_tendsto_of_tendsto tendsto_const_nhds (loc K kK)
+      (Eventually.of_forall fun n => integral_mono ie (difference n) (bound n))
+    have zero := (integral_eq_zero_iff_of_nonneg_ae (Eventually.of_forall pos) ie).mp
+      (le_antisymm small (integral_nonneg pos))
+    apply (ae_restrict_iff' kK.measurableSet).mp
+    filter_upwards [zero] with x hx
+    change (max (|U x i| - C) 0)^2 = 0 at hx
+    nlinarith [le_max_left (|U x i| - C) 0, le_max_right (|U x i| - C) 0]
+  filter_upwards [ae_all_iff.mpr balls] with x hx
+  obtain ⟨m,hm⟩ := exists_nat_ge ‖x‖
+  exact hx m (by simpa [Metric.mem_closedBall] using hm)
+
+/-- Every velocity limit of the expanding-square approximants in local L²
+has an essential component bound uniform on each closed time window. -/
+theorem weak_velocity_window_sup {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2)
+    {u : ℝ → Physical.Velocity 2} {p : ℝ → Periodic.Pressure 2}
+    (front : ∀ R T : ℝ, 0 < T → Periodic.ClassicalOn ν (squareDatum R a) (u R) (p R) T)
+    {U : Ici (0:ℝ) → Lp X 2 volume} {f : Filter ℕ} [f.NeBot]
+    (loc : ∀ (t : Ici (0:ℝ)) (K : Set X), IsCompact K →
+      Tendsto (fun n : ℕ => ∫ x in K, ‖squareVelocity (n+1 : ℝ) (u (n+1 : ℝ)) t x - U t x‖^2) f (𝓝 0)) :
+    ∀ H ≥ 0, ∃ C : ℝ, ∀ t : Ici (0:ℝ), t.val ≤ H → ∀ i : Fin 2,
+      ∀ᵐ x ∂volume, |U t x i| ≤ C := by
+  intro H hH
+  obtain ⟨B,hB⟩ := square_fourier_window_sup hν a H hH
+  refine ⟨Real.sqrt B,?_⟩
+  intro t ht i
+  apply component_bound_of_local_L2 (f := f) (C := Real.sqrt B)
+    (fun n : ℕ => (slices (R := (n:ℝ)+1) (front _) t.property).1.continuous) i _ (loc t)
+  intro n x
+  have hn : (1:ℝ) ≤ (n:ℝ)+1 := by linarith [Nat.cast_nonneg (α := ℝ) n]
+  exact Real.le_sqrt_of_sq_le ((hB _ hn (front _) t ⟨t.property,ht⟩ i).2.2 x)
+
+#print axioms weak_velocity_window_sup
+
+/-- For the whole-plane velocity solving the weak momentum equation, the
+quadratic stress lies in spatial L² at each time with a uniform finite-window
+bound on its squared norm. -/
+theorem expanding_square_weak_stress {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2) :
+    ∃ U : Ici (0:ℝ) → Lp X 2 volume,
+      (∀ H ≥ 0, ∃ C B : ℝ, ∀ t : Ici (0:ℝ), t.val ≤ H → ∀ i j : Fin 2,
+        (∀ᵐ x ∂volume, |U t x i| ≤ C) ∧
+        MemLp (fun x => U t x i * U t x j) 2 volume ∧
+        (∫ x, (U t x i * U t x j)^2) ≤ B) ∧
+      (∀ (t : Ici (0:ℝ)) (ψ : X → ℝ), ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
+        (∫ x, inner ℝ (U t x) (Euclidean.gradient ψ x)) = 0) ∧
+      (∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+        (∫ x, inner ℝ (U ⟨0,show (0:ℝ) ≤ 0 from le_rfl⟩ x) (φ x)) = velocityPair a.value φ) ∧
+      ∀ (s t : Ici (0:ℝ)), s < t → ∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+        (∀ x, Euclidean.divergence φ x = 0) →
+        (∫ x, inner ℝ (U t x) (φ x)) - (∫ x, inner ℝ (U s x) (φ x)) =
+          ∫ r in s.val..t.val, momentumRate ν (fun x => U ⟨max r 0,le_max_right r 0⟩ x) φ := by
+  obtain ⟨u,p,U,E,f,_,front,en,_,loc,_,mom,_,_,div,init,_⟩ := expanding_square_weak_velocity hν a
+  refine ⟨U,?_,div,init,mom⟩
+  intro H hH
+  obtain ⟨C,hC⟩ := weak_velocity_window_sup hν a front
+    (f := (f : Filter ℕ)) (fun t K hK => (loc t K hK).1) H hH
+  refine ⟨C,C^2*(Real.sqrt E)^2,?_⟩
+  intro t ht i j
+  let V := U t
+  have coord (l : Fin 2) := (show X →L[ℝ] ℝ from PiLp.proj 2 (fun _ : Fin 2 => ℝ) l).continuous
+    |>.comp_aestronglyMeasurable (Lp.memLp V).aestronglyMeasurable
+  have scalar : AEStronglyMeasurable (fun x => V x i * V x j) volume := (coord i).mul (coord j)
+  have vel := (memLp_two_iff_integrable_sq_norm (Lp.memLp V).aestronglyMeasurable).mp (Lp.memLp V)
+  have point : ∀ᵐ x ∂volume, (V x i * V x j)^2 ≤ C^2 * ‖V x‖^2 := by
+    filter_upwards [hC t ht i] with x hx
+    have right : |V x j| ≤ ‖V x‖ := by simpa using PiLp.norm_apply_le (V x) j
+    rw [mul_pow,← sq_abs (V x i),← sq_abs (V x j)]
+    exact mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) hx 2) (pow_le_pow_left₀ (abs_nonneg _) right 2)
+      (sq_nonneg _) (sq_nonneg _)
+  have prodInt : Integrable (fun x => (V x i * V x j)^2) volume :=
+    (vel.const_mul (C^2)).mono' (scalar.pow 2) (point.mono fun x hx => by
+      simpa only [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg (V x i * V x j))] using hx)
+  refine ⟨hC t ht i,memLp_two_iff_integrable_sq scalar |>.mpr prodInt,?_⟩
+  calc
+    (∫ x, (V x i * V x j)^2) ≤ ∫ x, C^2 * ‖V x‖^2 := integral_mono_ae prodInt (vel.const_mul _) point
+    _ = C^2*‖V‖^2 := by simp only [integral_const_mul,← real_inner_self_eq_norm_sq,L2.inner_def]
+    _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) (en t) 2) (sq_nonneg _)
+
+#print axioms expanding_square_weak_stress
+
 end D1Transfer.PlanarLimit
