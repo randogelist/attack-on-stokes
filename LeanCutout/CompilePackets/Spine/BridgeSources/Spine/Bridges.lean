@@ -72,6 +72,12 @@ import Spine.Bridges.D4_CriticalRegularity
 import Spine.Bridges.HomogeneousDiagonal
 import Spine.Bridges.CriticalAbsorption
 import Spine.Bridges.CriticalBarrier
+import Spine.Bridges.CriticalDomainBudget
+import Spine.Bridges.CriticalExtension
+import Spine.Bridges.CriticalInhomogeneous
+import Spine.Bridges.CriticalLocalEquation
+import Spine.Bridges.CriticalRestriction
+import Spine.Bridges.StokesRestriction
 import Spine.Bridges.KineticFourier
 import Spine.Bridges.CriticalLocalPrefix
 import Spine.Bridges.StokesJoin
