@@ -36,6 +36,14 @@ window would suffice for the whole-space to torus direction. The analytical
 characterization, its converse under periodic solvability, and the precise
 Lean coverage are recorded in [Domain localization](DOMAIN_LOCALIZATION.md).
 
+For the reverse direction, each Schwartz datum has admissible periodic
+approximations on growing boxes. On every strictly preterminal window their
+physical velocities converge to the whole-space flow. Finite liminf of their
+interior $L^4_tL^{2d}_x$ actions on each horizon suffices for continuation.
+The common bound from $B_d$ alone remains open. See the written
+smooth-window proof and the scope of the Lean verification in
+[Expanding boxes](EXPANDING_BOXES.md).
+
 A concrete difficulty with spatial truncation already appears in the initial
 energy. If a Euclidean datum agrees on $[0,L]^d$ with a nonzero unit-periodic
 datum $b$, for positive integer $L$ its squared $L^2$ norm is at least
@@ -96,6 +104,17 @@ after one derivative is $O_{\nu,D}(t^{-3/4})$, giving local existence time
 depending only on the $L^p$ norm. On the segment $X(0)$ is the parameter gap
 times the $L^p$ distance of its endpoints. This proves the claimed finite-window
 radius analytically. It uses no late-time small-gradient assertion in $D>4$.
+
+One obstacle to ascent is visible at a fixed horizontal frequency.
+Choose three distinct axes $a,b,c$, with $c$ transverse. A real four-mode
+polynomial at $\pm m e_c$ and $\pm(e_a-m e_c)$ is divergence free and vanishes
+on any prescribed transverse-frequency slab when $m$ is sufficiently large.
+For every sufficiently large Galerkin cutoff its initial derivative at $e_a$
+in component $b$ equals $-2\pi i$, independently of $m$ and $\nu$.
+Consequently a closed lower-dimensional equation on the retained coefficients
+would assign the same initial state two different derivatives. Controlling
+the omitted interactions by estimates remains possible.
+[Arbitrarily high transverse modes](PriorityBase/AscentShear.lean)
 
 ## An exact high-frequency test
 

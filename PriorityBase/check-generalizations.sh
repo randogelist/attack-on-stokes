@@ -14,6 +14,9 @@ build LeanCutout/CompilePackets/Spine \
   +PriorityIdentities.PhasePowerPeriodic:leanArts
 build PriorityBase/H0108 \
   +PriorityBase.DomainLocalization:leanArts \
+  +PriorityBase.ExpandingData:leanArts \
+  +PriorityBase.BoxActionScaling:leanArts \
+  +PriorityBase.AscentShear:leanArts \
   +PriorityBase.PeriodicWindowGluing:leanArts \
   +PriorityBase.DimensionalAscent:leanArts \
   +PriorityBase.DimensionalAction:leanArts \
