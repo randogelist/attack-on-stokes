@@ -28,6 +28,12 @@ For any other family of compatible, uniformly bounded forcing classes on integer
 
 For the actual periodic M4 linearization, `uniform_inverse_bound` bounds all finite-window inverse operator norms by the same function of viscosity and the reference graph radius. `response_equation` verifies each exact linearized equation. If the responses have a common trace and agree on the overlaps in their forcing coordinate, `solve_halfLine_of_coherent` produces their unique half-line trace and forcing with the same operator bound times the input bound. The two-sided finite inverse equations show that commutation of the differential with horizon restriction suffices for commutation of the inverse. This commutation and membership of the nonlinear trajectory in the selected global GGH space remain open. [Finite inverse](StrongMeasuremanHorizonResponse.lean) and [half-line response](StrongMeasuremanHalfLineResponse.lean)
 
+## Comparing selected finite windows (78-80)
+
+`PhysicalSelection.agree_on_overlap` proves that independently supplied classical fronts with equal native half-order initial readout have identical velocities and normalized pressures at all common times. `prefixData_restrict` proves that their initial coordinates coincide and their normalized forcing classes agree on the shorter closed window. This comparison applies to both prefixes once they are physically represented. Restricting an arbitrary member of the selected atlas still requires admission in the shorter atlas. [Finite-window comparisons](StrongMeasuremanPhysicalSelection.lean)
+
+For the specified atlas, `PhysicalSelection.window_gap_of_reference_closure` supplies the finite-window null gap if almost every regular draw's actual orbit graph can be approximated in graph norm by selected reference charts with a common bound on the product of their response norms and quadratic constants. The bound may depend on the draw and horizon. Continuity of the Duhamel graph sends these approximations to nearby graph values, and the strict response inequality then gives admission. Density of the actual selected charts with these bounds remains to be proved. [Selected-chart coverage](StrongMeasuremanPhysicalSelection.lean)
+
 ## Soundness, measurability and the lift gap (88–90)
 
 * **88.** For each readout of the selected model, physical initial classical fronts of all integer durations with that datum imply `Regular3` by maximality of the classical lifetime. The selected model must supply these fronts. [Physical soundness](StrongMeasuremanSelectedTrace.lean)
