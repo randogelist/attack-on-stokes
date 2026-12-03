@@ -6,7 +6,7 @@
 | --- | ---: | ---: | ---: |
 | Direct Mathlib import sites | 26 | 400 | 6.1% |
 | Distinct direct Mathlib import names | 11 | 183 | 5.7% |
-| Active project modules building without external imports | 8 | 596 | 1.3% |
+| Active project modules building without external imports | 8 | 597 | 1.3% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
