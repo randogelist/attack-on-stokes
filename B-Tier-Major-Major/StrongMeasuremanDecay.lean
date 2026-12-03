@@ -141,7 +141,8 @@ theorem torus_small_fourier_slice_unit_windows (hν : 0 < ν) (H : GlobalSmoothN
   apply (Real.sqrt_le_iff).2
   exact ⟨hD, by nlinarith [mul_le_mul_of_nonneg_right hED hD]⟩
 
-private theorem global_front (H : GlobalSmoothNSE ν a u p) (T : ℝ) :
+/-- Restrict the given global solution to a classical front with the same initial datum. -/
+theorem global_front (H : GlobalSmoothNSE ν a u p) (T : ℝ) :
     InitialClassicalFront ν T a u p :=
   ⟨H.velocity_smooth.mono (fun _ hz => hz.1), H.pressure_smooth.mono (fun _ hz => hz.1),
     fun _ h => H.velocity_periodic _ h.1, fun _ h => H.pressure_periodic _ h.1,
