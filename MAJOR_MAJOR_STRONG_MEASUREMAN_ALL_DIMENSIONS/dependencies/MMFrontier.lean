@@ -26,10 +26,10 @@ theorem MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes
     (hA : ∀ i ν, MeasurableSet (M i ν).admitted)
     (hs : ∀ i ν, (M i ν).admitted ⊆ (M i ν).regular)
     (hr : ∀ i ν, WindowRoute (μ i) (M i ν) ∨ ActionRoute (μ i) (M i ν)) :
-    FrontierSchema D μ M := by
-  intro i ν
-  rcases hr i ν with hw | hb
-  · exact frontier_of_windows (μ i) (M i ν) (hA i ν) (hs i ν) hw
-  · exact frontier_of_actions (μ i) (M i ν) (hA i ν) (hs i ν) hb
+    FrontierSchema D μ M :=
+  ConditionalCore.frontierOfRoutes
+    (fun i ν => frontier_of_windows (μ i) (M i ν) (hA i ν) (hs i ν))
+    (fun i ν => frontier_of_actions (μ i) (M i ν) (hA i ν) (hs i ν))
+    hr
 
 end StrongMeasureman.AllDimensions
