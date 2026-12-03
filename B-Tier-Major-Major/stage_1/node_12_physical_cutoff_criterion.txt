@@ -1,0 +1,46 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 12   PHYSICAL CUTOFF CRITERION
+B-Tier   |   Stage 1   |   domain realization
+
+Inputs      00
+Feeds       13, 15, 18, 20
+Register    SM02, SM-T02, SM-R02
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+Let T*(a) be the maximal classical lifespan. Seek finite measurable cutoff actions
+Bₙ(a,H) such that H < T*(a) ⇒ supₙ Bₙ(a,H) < ∞ and T*(a) ≤ H < ∞ ⇒ limₙ Bₙ(a,H) = ∞.
+
+ARGUMENT OR PROOF TASK
+On T³ take Bₙ(a,H) = ν⁻³ ∫₀ᴴ ‖∇uₙᵃ(t)‖₂⁴ dt at spherical radius n+1. The strict
+restart τ_Q(a) < T*(a) ⇒ T*(a) = ∞, with τ_Q(a) = ‖a‖₂⁴/(8π²ν⁵), reduces global
+regularity to finiteness of supₙ Bₙ(a,τ_Q(a)).
+
+HANDOFF
+Supply measurability at the required horizons, including the random τ_Q on T³. For
+other instances, prove the dichotomy at every positive integer horizon and identify
+Reg∞ = {T* = ∞}.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+StrongMeasuremanBudget.lean  |  T3_NATIVE_ACTION_DICHOTOMY
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/PriorityBase/CanonicalIdentities/XRegular/StrongMeasuremanBudget.lean#L85
+
+Action.lean  |  ActionComparison
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/PriorityBase/CanonicalIdentities/XRegular/Action.lean#L107
+
+AllDimensions.lean  |  WholeSpaceInputs
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L26
+
+Euclidean.lean  |  Estimates
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Euclidean.lean#L183
+
+DimensionalEnstrophy.lean  |  euclidean_three_before_front
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/PriorityBase/H0108/PriorityBase/DimensionalEnstrophy.lean#L105

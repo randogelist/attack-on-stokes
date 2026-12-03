@@ -1,0 +1,34 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 09   WINDOW ASSEMBLY
+B-Tier   |   Stage 3   |   conditional deduction
+
+Inputs      (03 + 04 + 05 + 06 + 08) OR (03 + 04 + 05 + 07 + 08)
+Feeds       16
+Register    SM03
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+Put W=⋂_{m≥1} A_m. Then 1−μ(A∞) = 1−inf_m sup_k μ(A_{m,k}) + μ(W ∖ A∞).
+
+ARGUMENT OR PROOF TASK
+Node 04 gives continuity from below in k. Node 05 gives continuity from above in m and
+inclusion A∞ ⊆ W. Subtract the measurable realization gap.
+
+HANDOFF
+Use 08 for coverage and either 06 or 07 for realization. Add soundness from 03. Keep
+the order inf_m sup_k.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+StrongMeasuremanWindows.lean  |  full_measure_iff_all_windows
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/StrongMeasuremanWindows.lean#L142
+
+Strong_measureman.txt  |  9. Shared 3D GGH realization on the two domains
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/Strong_measureman.txt#L190
