@@ -1532,5 +1532,26 @@
       "new_verified_endpoints": 0
     },
     "scope": "Common Galerkin action and physical Ehrenfest record junction; two complementary open closure hypotheses for existing M7/M8. No goal or canonical target-count change."
+  },
+  "checkpoint_major_major": {
+    "name": "Checkpoint_Major_Major",
+    "kind": "B_TIER_RESEARCH_PRIORITY",
+    "endpoint": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN",
+    "first_target": "T3_STRONG_MEASUREMAN",
+    "companion": "R3_STRONG_MEASUREMAN",
+    "document": "B-Tier-Major-Major/Strong_measureman.txt",
+    "scope": "Unforced d = 3, fixed positive viscosity, unit torus smooth mean-zero data and whole-space Schwartz data, one fixed Gaussian law per domain.",
+    "status": "CONDITIONAL_B_TIER_DERIVATION_EQUIVALENCE_OPEN",
+    "open_inputs": [
+      "Periodic fixed-law budget coverage",
+      "Whole-space fixed-law budget coverage on each integer horizon",
+      "Periodic almost-sure native admission",
+      "Whole-space almost-sure native admission",
+      "Periodic to whole-space budget transfer",
+      "Whole-space to periodic budget transfer"
+    ],
+    "lean_target": null,
+    "verified": false,
+    "changes_master_counts": false
   }
 }

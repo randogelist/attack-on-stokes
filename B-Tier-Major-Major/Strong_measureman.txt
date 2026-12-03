@@ -1,0 +1,198 @@
+CHECKPOINT MAJOR-MAJOR · STRONG_MEASUREMAN · B-TIER
+T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN
+
+First target     T3_STRONG_MEASUREMAN
+Companion        R3_STRONG_MEASUREMAN
+Research goal    Equivalence for a specified pair of fixed Gaussian laws
+Status           Conditional B-Tier derivation. Both endpoints and the
+                 unconditional equivalence remain open.
+
+Major-Major specifies research priority. This entry adds no Lean target,
+runner assignment, bridge checkoff, or change to the M1–M11 program.
+
+
+1. Fix the objects before taking limits
+
+Fix ν > 0. Use the following real initial-data spaces.
+
+  T    S_T = C∞_{σ,0}(T³) on the unit torus, with its smooth topology.
+  R    S_R = S_σ(R³), divergence-free Schwartz fields, with the
+       Schwartz topology.
+
+Choose one centered nondegenerate full-support Borel Gaussian law μ_D
+on each S_D, D = T,R. Keep the pair fixed across all cutoffs, times and
+error tolerances. A concrete analytic instance must specify the two
+covariances. There is no presumed canonical identification of the laws.
+
+Let G_{D,ν} be the selected space of exact global unforced regular GGH
+representatives and A_D = tr₀(G_{D,ν}) its trace image. Use the completed
+probability spaces. Require measurable trace images, lifetimes and cutoff
+actions, and soundness A_D ⊆ Reg_D. Assume the native maximal classical
+lifespan T_* is infinite exactly on Reg_D.
+
+  Strong_D(ν,μ_D)  ⇔  μ_D(A_D) = 1.
+
+The Major-Major objective is Strong_T(ν,μ_T) ⇔ Strong_R(ν,μ_R).
+Proving this equivalence alone would leave both truth values undecided.
+
+
+2. Two ways to fail
+
+Write C_D = {a : T_*(a) < ∞}, L_D = Reg_D ∖ A_D. Then
+
+  S_D ∖ A_D = C_D ⊔ L_D,
+  δ_D = μ_D(C_D) + μ_D(L_D).
+
+The desired equivalence is exactly δ_T > 0 ⇔ δ_R > 0. Failure on
+one side must transfer with positive probability. Transferring one
+exceptional datum does not suffice. Equality of probabilities is
+unnecessary. The universal D1-TRANSFER reduction gives no such
+probability estimate.
+
+
+3. First target on T³
+
+For the same a and ν throughout, let u_n^a be the canonical spherical
+Galerkin path with physical cutoff n+1. Define
+
+  B_{T,n}(a,H) = ν⁻³ ∫₀ᴴ ||∇u_n^a(t)||₂⁴ dt,
+  τ_Q(a,ν) = ||a||₂⁴ / (8π²ν⁵),
+  K_T(a) = sup_n B_{T,n}(a,τ_Q(a,ν)),
+  S_m = {a : K_T(a) ≤ m}.
+
+The periodic B-Tier comparison gives eventual uniform bounds before
+T_* and action escape at or after T_*. Each individual cutoff is finite.
+The strict QFB restart gives τ_Q < T_* ⇒ T_* = ∞. Thus
+
+  Reg_T = {K_T < ∞} = ⋃_{m≥1} S_m.
+
+By continuity of probability from above and below,
+
+  δ_T = lim_m μ_T(K_T > m) + lim_m μ_T(S_m ∖ A_T).
+
+First analytical obligations
+
+  (T-budget)  lim_m μ_T(K_T > m) = 0.
+  (T-lift)    μ_T(S_m ∖ A_T) = 0 for every positive integer m.
+
+Together these are necessary and sufficient for T3_STRONG_MEASUREMAN.
+Equivalently, ∀ ε > 0 ∃ finite m, μ_T(S_m ∩ A_T) ≥ 1−ε.
+The probability identity needs no independence of Fourier blocks.
+The existing measureman_B changes the law and cannot by equivalence
+alone establish T-budget for the fixed law.
+
+
+4. Whole-space companion
+
+Use a global divergence-free Friedrichs cutoff family with continuous
+Fourier frequencies. Set B_{R,n}(a,H) = ν⁻³ ∫₀ᴴ ||∇u_n^a||₂⁴ dt
+and K_{R,H} = sup_n B_{R,n}(a,H). Each individual action is finite
+on every finite horizon. Require the same preterminal
+boundedness and eventual escape at each finite horizon. Then
+
+  Reg_R = ⋂_{H=1,2,…} {K_{R,H} < ∞}.
+
+R-budget asks for lim_m μ_R(K_{R,H} > m) = 0 for each integer H.
+R-lift asks for μ_R(L_R) = 0. These characterize Strong_R together.
+Budget bounds may depend on H. Neither a uniform infinite-time budget
+nor the periodic QFB waiting time is required on R³.
+
+
+5. B-Tier conditional domain-transfer theorem
+
+For either domain use deterministic integer horizons in this section.
+Write b_D(H) = μ_D(T_* ≤ H) and
+
+  p_D(H,K) = limsup_n μ_D(B_{D,n}(a,H) > K).
+
+Under the approximation dichotomy in §§3–4,
+
+  lim_{K→∞} p_D(H,K) = b_D(H).
+
+Indeed each failed path eventually exceeds K, giving the lower bound
+by Fatou. For the upper bound use μ_D(sup_n B_{D,n}(a,H) > K).
+As K increases this decreases to the failure probability, because an
+exact solution regular through H bounds all cutoffs on that window.
+This proves the identity without exchanging the two limits.
+
+Sufficient directional estimate D → E
+
+For every target integer H ≥ 1 and ε > 0, find a source integer h ≥ 1,
+a finite c ≥ 0 and finite thresholds F(K) tending to infinity such that,
+for all sufficiently large K,
+
+  p_E(H,F(K)) ≤ ε + c p_D(h,K).
+
+The choices may depend on H, ε, ν and the fixed pair of laws.
+The factor c and horizon h are independent of K. This estimate is an
+open analytic input. To make it useful, derive it from a comparison
+of actual cutoff evolutions or an independent quantitative tail bound.
+
+THEOREM. Suppose this estimate holds in both directions and
+μ_T(L_T) = μ_R(L_R) = 0. Then
+
+  T3_STRONG_MEASUREMAN(ν,μ_T) ⇔ R3_STRONG_MEASUREMAN(ν,μ_R).
+
+Proof. Strong_D and soundness give b_D(h)=0 at every h. Let K tend
+to infinity in the estimate. Then b_E(H) ≤ ε. Let ε decrease to zero
+and exhaust integer horizons. This gives μ_E(C_E)=0. Target admission
+μ_E(L_E)=0 finishes the implication. Exchange D and E for the converse.
+For just one direction only the target lift hypothesis is needed.
+
+The T source may instead use its datum-dependent τ_Q if the
+directional estimate is proved with that choice. A change of source
+window in an already proved estimate requires justification.
+
+
+6. A stronger route using paired data
+
+Choose a joint law γ with the prescribed marginals. For each H seek a
+finite h and F(K) → ∞ such that
+
+  lim_{K→∞} limsup_n γ{ B_{D,n}(a_D,h) ≤ K,
+                         B_{E,n}(a_E,H) > F(K) } = 0.
+
+The union bound gives the estimate in §5 with c=1 and arbitrarily
+small ε. A pairing alone supplies no estimate. This stronger route
+in both directions forces equal total physical breakdown probabilities
+by taking the supremum over target horizons. The Major-Major objective
+only asks that total failure probabilities vanish together. The
+marginal estimate in §5 avoids imposing equality of positive masses.
+
+
+7. Sparse exceptions and independent questions
+
+Under Strong_D, μ_D(C_D)=0. The set C_D may be empty or nonempty.
+If Reg_D is open in the chosen topology, C_D is closed and full
+support makes it nowhere dense. Without global openness, lower
+semicontinuity of T_* makes each finite-horizon failure set closed.
+Under Strong_D each is then nowhere dense, so C_D is meagre. A
+countable union of nowhere dense sets need not be nowhere dense.
+
+The physical pressure impulse concerns one actual breakdown. The
+constructive GGH question concerns native representation and tangent
+operations. Neither a singular witness nor universal admission is
+claimed. Lie isomorphisms may remain local to reduced sections.
+A fixed localized section lying in a proper closed linear subspace
+is Gaussian-null. Coverage needs an estimate beyond such sections.
+
+
+8. Research order and evidence
+
+First settle T-budget and T-lift for the specified law. Next establish
+T → R and R → T separately, including target admission. An independent
+proof of both endpoints would also settle the equivalence.
+
+No unconditional transfer, fixed-law coverage, native probability-one
+admission, Lean pass or certification is recorded. The opt-in XRegular
+source remains unverified. The project macro goal is unchanged.
+
+Project anchors
+
+  PATCH.txt
+  B-Tier-Mejor/measureman_B.txt
+  endpoints/subspines/D1-TRANSFER.md
+  endpoints/X_REGULAR_AMENDMENTS.txt
+  PriorityBase/CanonicalIdentities/XRegular/B-Tier.txt
+  PriorityBase/CanonicalIdentities/XRegular.lean
+  docs/UNFORCED.md

@@ -861,3 +861,14 @@ Detailed obligations and unchanged scope of the existing endpoint IDs
 
 The target +XRegular:leanArts remains opt-in and unassigned. Source only.
 No new evidence or status promotion.
+
+========================================================================
+PATCH NOTES · 2026-12-03 · STRONG_MEASUREMAN
+========================================================================
+
+Checkpoint_Major_Major · B-Tier research priority
+T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN
+First target T3_STRONG_MEASUREMAN. Fixed ν and a fixed Gaussian pair.
+Conditional transfer theorem only. Both endpoints and the unconditional
+equivalence are open. No change to existing bridge counts, evidence or
+the project goal. See B-Tier-Major-Major/Strong_measureman.txt.

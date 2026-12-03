@@ -394,3 +394,10 @@ See endpoints/GGH_CHARACTERISATION.json and docs/CHARACTERISATION.md. The origin
 unchanged; there are 48 construction targets including CH01 (45 required,
 3 optional). Internal CH01a--c are not extra public bridges. No change
 to macro goal, active WR05C, source evidence or provider pin.
+
+Checkpoint_Major_Major · B-Tier research priority
+T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN
+First target T3_STRONG_MEASUREMAN. Fixed ν and a fixed Gaussian pair.
+Conditional transfer theorem only. Both endpoints and the unconditional
+equivalence are open. No change to existing bridge counts, evidence or
+the project goal. See B-Tier-Major-Major/Strong_measureman.txt.
