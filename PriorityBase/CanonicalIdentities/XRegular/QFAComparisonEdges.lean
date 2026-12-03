@@ -197,6 +197,79 @@ def C05Polarization : Prop :=
     (u : Velocity) (G : WeakGradient), LerayHopf ν (d.val 0) u G →
       GradientPolarization w G
 
+/-- C05p, pointwise gradient polarization in the exact graph coordinates. -/
+theorem edge_gradient_polarization_pointwise (g d : Fin 3 → SpatialL2) :
+    gradientEnergy (fun j => g j - d j) =
+      gradientEnergy g + gradientEnergy d - 2 * ∑ j, inner ℝ (d j) (g j) := by
+  simp only [gradientEnergy, Finset.mul_sum, ← Finset.sum_add_distrib,
+    ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [norm_sub_sq_real, real_inner_comm (g j) (d j)]
+
+/-- C05p, the integrated identity. The actual weak gradient and each
+mild graph coordinate are in time L² on every prefix. Consequently
+the mixed inner products and both energy terms are integrable; no
+linearity of the integral on nonintegrable functions is used.
+The state-continuity and norm-bound proofs follow RelativeTransport. -/
+theorem edge_C05Polarization : C05Polarization := by
+  intro ν hν d w u G hu r hr
+  let μ : Measure ℝ := volume.restrict (Ioc 0 r)
+  have heq : (volume : Measure ℝ).restrict (Ioo 0 r) = μ :=
+    Measure.restrict_congr_set Ioo_ae_eq_Ioc
+  have hg (j : Fin 3) : MemLp (fun t => G t j) 2 μ := by
+    have h := hu.gradient_memLp r hr.1 j
+    rw [heq] at h
+    exact h
+  have hc (j : Fin 3) : ContinuousOn (fun t => grad w t j) (Icc 0 w.duration) := by
+    let P : PhysicalH1Sigma →L[ℝ] SpatialL2 :=
+      (PiLp.proj 2 (fun _ : Fin 4 => SpatialL2) j.succ).comp
+        physicalH1SigmaGraph.toSubmodule.subtypeL
+    rw [continuousOn_iff_continuous_restrict]
+    change Continuous (fun t : Icc (0 : ℝ) w.duration =>
+      (restartWindowState w.path t.val).val j.succ)
+    simp only [restartWindowState, dif_pos (Subtype.prop _)]
+    exact P.continuous.comp w.path.val.1.continuous
+  have sub : Ioc (0 : ℝ) r ⊆ Icc 0 w.duration :=
+    fun t ht => ⟨ht.1.le, ht.2.trans hr.2⟩
+  have hw (j : Fin 3) : MemLp (fun t => grad w t j) 2 μ := by
+    apply MemLp.of_bound
+      ((hc j).mono sub |>.aestronglyMeasurable_of_isSeparable
+        measurableSet_Ioc (.of_separableSpace _)) ‖w.path‖
+    filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ))
+      (measurableSet_Ioc (a := (0 : ℝ)) (b := r))] with t ht
+    have ht' := sub ht
+    change ‖(restartWindowState w.path t).val j.succ‖ ≤ ‖w.path‖
+    rw [restartWindowState, dif_pos ht']
+    exact (PiLp.norm_apply_le (w.path.val.1 ⟨t,ht'⟩).val j.succ).trans
+      ((w.path.val.1.norm_coe_le_norm ⟨t,ht'⟩).trans (norm_fst_le w.path.val))
+  have iG : IntervalIntegrable (fun t => gradientEnergy (G t)) volume 0 r := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hr.1.le]
+    exact integrable_finsetSum Finset.univ (fun j _ =>
+      (memLp_two_iff_integrable_sq_norm (hg j).aestronglyMeasurable).mp (hg j))
+  have iD : IntervalIntegrable (fun t => gradientEnergy (grad w t)) volume 0 r := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hr.1.le]
+    exact integrable_finsetSum Finset.univ (fun j _ =>
+      (memLp_two_iff_integrable_sq_norm (hw j).aestronglyMeasurable).mp (hw j))
+  have iM : IntervalIntegrable (mixedGradient w G) volume 0 r := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hr.1.le]
+    unfold mixedGradient
+    apply integrable_finsetSum
+    intro j _
+    apply ((hw j).norm.integrable_mul (hg j).norm).mono'
+      ((hw j).aestronglyMeasurable.inner (hg j).aestronglyMeasurable)
+    exact .of_forall fun t => norm_inner_le_norm (grad w t j) (G t j)
+  calc
+    _ = ∫ t in (0 : ℝ)..r,
+        gradientEnergy (G t) + gradientEnergy (grad w t) -
+          2 * mixedGradient w G t := by
+      apply intervalIntegral.integral_congr
+      intro t _
+      exact edge_gradient_polarization_pointwise (G t) (grad w t)
+    _ = _ := by
+      rw [intervalIntegral.integral_sub (iG.add iD) (iM.const_mul 2),
+        intervalIntegral.integral_add iG iD, intervalIntegral.integral_const_mul]
+
 /-- C06a, the scalar/inner-product edge. Once the three signed identities
 have been supplied, the original weak energy inequality yields the exact
 relative balance consumed by native comparison. -/
@@ -240,6 +313,14 @@ structure ComparisonEdges (g : TestGraphCalibration) : Prop where
   kinetic : C01 g → C03 g → C05Kinetic
   signed : C01 g → C05Signed
   polarization : C05Polarization
+
+/-- Retain the old explicit-hypothesis record, but its polarization
+field is now supplied by the independent C05p proof candidate. -/
+theorem comparisonEdges_of_remaining (g : TestGraphCalibration)
+    (moving : C01 g → C03 g) (work : C03 g → C04 g)
+    (kinetic : C01 g → C03 g → C05Kinetic)
+    (signed : C01 g → C05Signed) : ComparisonEdges g :=
+  ⟨moving, work, kinetic, signed, edge_C05Polarization⟩
 
 theorem edge_conditional_comparison (g : TestGraphCalibration)
     (density : C01 g) (edges : ComparisonEdges g) :
