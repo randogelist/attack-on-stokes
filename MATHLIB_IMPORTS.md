@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 42 | 405 | 9.4% |
+| Direct Mathlib import sites | 43 | 404 | 9.6% |
 | Distinct direct Mathlib import names | 17 | 183 | 8.5% |
-| Active project modules building without external imports | 15 | 609 | 2.4% |
+| Active project modules building without external imports | 16 | 611 | 2.6% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -200,7 +200,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Probability.Independence.InfinitePi` | 1 | — |
 | `Mathlib.Probability.Moments.Covariance` | 1 | — |
 | `Mathlib.Probability.ProductMeasure` | 1 | — |
-| `Mathlib.Tactic` | 16 | — |
+| `Mathlib.Tactic` | 15 | `!=!` `Spine.Bridges.FourierPressure` |
 | `Mathlib.Tactic.Abel` | 1 | `!=!` `Spine.M01.CriticalStokes` |
 | `Mathlib.Tactic.ByContra` | 0 | `!=!` `Spine.M02.CriticalAdmission` |
 | `Mathlib.Tactic.FieldSimp` | 3 | — |

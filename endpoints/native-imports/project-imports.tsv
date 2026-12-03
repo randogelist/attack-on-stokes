@@ -1706,7 +1706,7 @@ Spine.Bridges.FluxNorm	Spine.Bridges.FourierProjection	project
 Spine.Bridges.FourierPressure	Init	toolchain
 Spine.Bridges.FourierPressure	Mathlib.Analysis.InnerProductSpace.Positive	mathlib
 Spine.Bridges.FourierPressure	Mathlib.MeasureTheory.Function.L2Space	mathlib
-Spine.Bridges.FourierPressure	Mathlib.Tactic	mathlib
+Spine.Bridges.FourierPressure	Spine.Bridges.LongitudinalPressure	project
 Spine.Bridges.FourierProduct	Init	toolchain
 Spine.Bridges.FourierProduct	Mathlib.MeasureTheory.Group.IntegralConvolution	mathlib
 Spine.Bridges.FourierProduct	Mathlib.MeasureTheory.Integral.MeanInequalities	mathlib
@@ -1754,6 +1754,7 @@ Spine.Bridges.LatticeProduct	Init	toolchain
 Spine.Bridges.LatticeProduct	Mathlib.Algebra.MonoidAlgebra.Basic	mathlib
 Spine.Bridges.LatticeProduct	Mathlib.MeasureTheory.Integral.Bochner.SumMeasure	mathlib
 Spine.Bridges.LatticeProduct	Spine.Bridges.CriticalConvolution	project
+Spine.Bridges.LongitudinalPressure	Init	toolchain
 Spine.Bridges.M3_1	Init	toolchain
 Spine.Bridges.M3_1	Spine.Bridges.M4_2	project
 Spine.Bridges.M3_1	Spine.Bridges.M4_3	project
@@ -2207,11 +2208,14 @@ XRegular.QFAEquivalence3	Init	toolchain
 XRegular.QFAEquivalence3	MethbokeAddon.QuasiFeffermanA.ZeroDatum	project
 XRegular.QFAEquivalence3	QFASafeH1Restart.Endpoint	project
 XRegular.QFAEquivalence3	XRegular.QFBEquivalence3	project
+XRegular.QFAMod	Init	toolchain
+XRegular.QFAMod	XRegular.QNSEDTraceComparison	project
 XRegular.QFBEquivalence3	Init	toolchain
 XRegular.QFBEquivalence3	NSEABReduction	project
 XRegular.QFBEquivalence3	QuasiFeffermanB.Endpoints.Root	project
 XRegular.QFBEquivalence3	XRegular.StrongMeasuremanBudget	project
 XRegular.QNSED	Init	toolchain
+XRegular.QNSED	XRegular.QFAMod	project
 XRegular.QNSED	XRegular.QNSEDCompactness	project
 XRegular.QNSED	XRegular.QNSEDRestartClosure	project
 XRegular.QNSEDCompactness	Init	toolchain
@@ -2223,6 +2227,8 @@ XRegular.QNSEDPhysicalRestart	QFASafeH1Restart.RelativeTransport	project
 XRegular.QNSEDPhysicalRestart	XRegular.QNSEDWitness	project
 XRegular.QNSEDRestartClosure	Init	toolchain
 XRegular.QNSEDRestartClosure	XRegular.QNSEDPhysicalRestart	project
+XRegular.QNSEDTraceComparison	Init	toolchain
+XRegular.QNSEDTraceComparison	XRegular.QNSEDPhysicalRestart	project
 XRegular.QNSEDWitness	Init	toolchain
 XRegular.QNSEDWitness	XRegular.QFAEquivalence3	project
 XRegular.StrongMeasuremanBudget	Init	toolchain

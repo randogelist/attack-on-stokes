@@ -7589,7 +7589,7 @@ open	mathlib	Mathlib.SetTheory.ZFC.Ordinal	0	-
 open	mathlib	Mathlib.SetTheory.ZFC.PSet	0	-
 open	mathlib	Mathlib.SetTheory.ZFC.Rank	0	-
 open	mathlib	Mathlib.SetTheory.ZFC.VonNeumann	0	-
-open	mathlib	Mathlib.Tactic	16	-
+open	mathlib	Mathlib.Tactic	15	!=! Spine.Bridges.FourierPressure
 open	mathlib	Mathlib.Tactic.Abel	1	!=! Spine.M01.CriticalStokes
 open	mathlib	Mathlib.Tactic.AdaptationNote	0	-
 open	mathlib	Mathlib.Tactic.AddGroup	0	-
