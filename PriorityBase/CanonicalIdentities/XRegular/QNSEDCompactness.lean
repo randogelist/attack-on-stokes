@@ -55,6 +55,25 @@ theorem cellSlice_energy {k : ℝ} (hk : 0 < k) (o : Vec) (f : Field)
         Measure.integral_comp_smul_of_nonneg volume (fun x : Vec => ‖g x‖ ^ 2) k (hR := hk.le), hgi]
       simp [finrank_euclideanSpace, hk.ne', smul_eq_mul, div_eq_mul_inv, pow_succ, mul_assoc, mul_comm]
 
+/-- On the physical box, each finite-energy slice agrees almost everywhere
+with the same smooth classical velocity, in coordinates based at the corner. -/
+theorem linkedTail_cellSlice {ν k T : ℝ} (hk : 0 < k) (hT : 0 ≤ T) (o : Vec)
+    {b u G} (hu : CriticalLerayHopf ν b u G) (h : LinkedTail ν k u G T) :
+    ∃ V P, PhysicalRoot.ClassicalTail ν T V P ∧ ∀ t (ht : T ≤ t),
+      ∀ᵐ x ∂volume, k • (x + -o) ∈ unitCube →
+        (cellSlice hk o (u (k ^ 2 * t)) (hu.velocity_L2 _ (mul_nonneg (sq_nonneg _) (hT.trans ht)))) x =
+          V t (x + -o) := by
+  obtain ⟨v, p, hc, hrep, _, _⟩ := h
+  refine ⟨_, _, hc, fun t ht => ?_⟩
+  have ha := (ae_restrict_iff' isCompact_unitCube.measurableSet).mp (hrep t ht)
+  have hmap := (Measure.quasiMeasurePreserving_smul (volume : Measure Vec) hk.ne').comp
+    (measurePreserving_add_right volume (-o)).quasiMeasurePreserving
+  filter_upwards [hmap.ae ha, cellSlice_rep hk o (u (k ^ 2 * t))
+    (hu.velocity_L2 _ (mul_nonneg (sq_nonneg _) (hT.trans ht)))] with x he hx
+  intro hbox
+  rw [hx, extendCell, Set.indicator_of_mem hbox]
+  simpa only [Function.comp_apply, smul_smul, inv_mul_cancel₀ hk.ne', one_smul] using (he hbox).symm
+
 /-- At every prescribed countable set of nonnegative times, take one common
 subsequence of the given QFB paths. Each full-volume weak L² limit retains
 the original norm bound. Box sizes and corners may vary arbitrarily. -/
