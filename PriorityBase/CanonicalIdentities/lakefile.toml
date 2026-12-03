@@ -780,3 +780,21 @@ globs = [
 name = "StrongMeasuremanTorusObstruction"
 srcDir = "../.."
 roots = ["MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.TorusHeisenbergEhrenfest"]
+
+# Independent periodic equations and operator identities for the Clay endpoint.
+[[lean_lib]]
+name = "ClayComparator"
+srcDir = "../../LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+roots = []
+globs = ["NavierStokes.ComparatorDefinitions", "NavierStokes.ComparatorBridge", "NavierStokes.ProblemStatement"]
+
+[[lean_lib]]
+name = "StrongMeasuremanClayEndpoint"
+srcDir = "../.."
+roots = ["MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayPeriodicBreakdown"]
+globs = [
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayPeriodicBreakdown",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayPressure",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayVelocityMean",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayViscosity",
+]

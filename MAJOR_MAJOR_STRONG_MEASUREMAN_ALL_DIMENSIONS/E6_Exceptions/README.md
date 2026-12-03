@@ -38,4 +38,12 @@ On the unit three-torus, `T3_HEISENBERG_EHRENFEST_OBSTRUCTION ν hν hpass` requ
 
 Run `lake --no-cache build StrongMeasuremanTorusObstruction` from `PriorityBase/CanonicalIdentities` and import `MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.TorusHeisenbergEhrenfest`. The dimension-independent implication is available through the usual E6 import. [General obstruction](HeisenbergEhrenfest.lean)
 
+### Clay’s periodic breakdown alternative D
+
+`clay_periodic_breakdown_of_torus_conjecture` takes the node 20 conjecture at one positive viscosity. For every positive viscosity it produces smooth, divergence-free periodic initial data and an admissible force for which there is no global smooth periodic solution. The proof chooses the zero force. At the witness viscosity, `clay_zero_force_of_torus_conjecture` uses the original E6 datum. At another viscosity `ν`, it multiplies that datum by `ν / μ`, where `μ` is the witness viscosity. The existence of the E6 witness remains open. [Lean theorem](ClayPeriodicBreakdown.lean) · [Viscosity rescaling](ClayViscosity.lean)
+
+The endpoint uses the pinned comparator predicates for periodic velocity and pressure. Any candidate solution would preserve the initial velocity’s zero spatial mean. Subtracting the pressure’s cube mean then gives a native solution with the same velocity and spatial pressure gradient, contradicting E6. Both conversions include time zero. [Velocity mean](ClayVelocityMean.lean) · [Pressure normalization](ClayPressure.lean) · [Pinned Lean statement](https://github.com/google-deepmind/formal-conjectures/blob/8bf45ed70d48b2b2a501de9c00b26bfa38c573ee/FormalConjectures/Millenium/NavierStokes.lean#L257-L263) · [Clay problem statement and erratum](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
+
+Build `lake --no-cache build StrongMeasuremanClayEndpoint` from `PriorityBase/CanonicalIdentities`. Import `MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayPeriodicBreakdown`.
+
 [All-dimensions assembly plan](../ASSEMBLY_PLAN.md) · [Seven-endpoint B-Tier index](../../B-Tier-Major-Major/README.md#seven-endpoint-spine) · [Dependency register](../../endpoints/MAJOR_MAJOR_SPINE.json)
