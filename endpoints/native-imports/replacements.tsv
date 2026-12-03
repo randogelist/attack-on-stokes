@@ -51,3 +51,4 @@ mark	caller	retired_import	replacement
 !=!	QuasiFeffermanB.ThetaSchur	Mathlib	FINITE_WEIGHTED_SCHUR_DIAGONAL bounds the symmetric kernel quadratic form using nonnegative squared differences
 !=!	SingularClosure.LinearBudget	Mathlib	IntegratingFactor derives the derivative factorization and ordered dissipation inequality from native ring and order laws
 !=!	QuasiFeffermanB.CaloricKernel	Mathlib	The positive heat-rate integral follows from an explicit exponential primitive and finite-mode pairings
+!=!	SingularClosure.CubicBudget	Mathlib	Cubic energy estimates follow from the native linear integrating factor with coefficient κ times y squared

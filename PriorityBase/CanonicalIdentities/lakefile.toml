@@ -15,10 +15,12 @@ name = "NativeEhrenfest"
 srcDir = "../../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material"
 roots = []
 globs = [
+  "MethbokeAddon.EhrenfestObstruction.CanonicalBarrier",
   "MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality",
   "MethbokeAddon.EhrenfestObstruction.CoefficientError",
   "MethbokeAddon.EhrenfestObstruction.CrossTransport",
   "MethbokeAddon.EhrenfestObstruction.Definitions",
+  "MethbokeAddon.EhrenfestObstruction.DynamicalRoot",
   "MethbokeAddon.EhrenfestObstruction.ErrorEquation",
   "MethbokeAddon.EhrenfestObstruction.ErrorSlabBound",
   "MethbokeAddon.EhrenfestObstruction.ErrorState",
@@ -30,8 +32,11 @@ globs = [
   "MethbokeAddon.EhrenfestObstruction.PressureFourier",
   "MethbokeAddon.EhrenfestObstruction.ProjectedC1",
   "MethbokeAddon.EhrenfestObstruction.ProjectedReferenceEvolution",
+  "MethbokeAddon.EhrenfestObstruction.ReciprocalDrift",
   "MethbokeAddon.EhrenfestObstruction.ReferenceC1Norm",
   "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+  "MethbokeAddon.EhrenfestObstruction.Root",
+  "MethbokeAddon.EhrenfestObstruction.SlabDescent",
   "MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap",
   "MethbokeAddon.EhrenfestObstruction.SmoothReference",
   "MethbokeAddon.EhrenfestObstruction.SmoothSobolevNorm",
@@ -149,6 +154,7 @@ globs = [
   "SingularClosure.CountableCompactExtraction",
   "SingularClosure.IntegratingFactor",
   "SingularClosure.LinearBudget",
+  "SingularClosure.CubicBudget",
   "SingularClosure.ChannelProjection",
   "SingularClosure.SixChannels",
   "SingularClosure.DescendingSelection",
@@ -333,7 +339,6 @@ globs = [
   "SingularClosure.CriticalWeakGradient",
   "SingularClosure.CriticalWeakMomentum",
   "SingularClosure.CriticalYoung",
-  "SingularClosure.CubicBudget",
   "SingularClosure.DissipativeODE",
   "SingularClosure.EnstrophyAbsorption",
   "SingularClosure.EnstrophyInequality",
@@ -755,6 +760,7 @@ globs = [
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E3_WindowRoute.MMWindowRoute",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E4_ActionRoute.MMActionRoute",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E5_Frontier.MMFrontier",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.HeisenbergEhrenfest",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.MMExceptions",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.TraceExceptions",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.Main",
@@ -767,3 +773,9 @@ globs = [
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMWindowMass",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMWindowRoute",
 ]
+
+# Physical node 20 specialization with the native periodic Galerkin and trace modules.
+[[lean_lib]]
+name = "StrongMeasuremanTorusObstruction"
+srcDir = "../.."
+roots = ["MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.TorusHeisenbergEhrenfest"]
