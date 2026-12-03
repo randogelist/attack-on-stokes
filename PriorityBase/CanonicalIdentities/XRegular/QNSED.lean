@@ -1,4 +1,4 @@
-import XRegular.QFAEquivalence3
+import XRegular.QNSEDCompactness
 
 /-! Assembly of the physical R³ QFA statement from a whole-space existence
 theorem and limits of matched periodic paths. The compactness and recovery
