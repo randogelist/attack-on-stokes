@@ -1,0 +1,412 @@
+⚠ [3592/3667] Replayed AHVRCharacterCompletion
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterCompletion.lean:42:0: automatically included section variable(s) unused in theorem `AHVR.Character.gammaFactor_ne_zero`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3593/3667] Replayed AHVRPrimeEulerIdentity
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:78:58: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:78:58: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:88:46: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:88:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:113:25: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:113:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3594/3667] Replayed AHVRPrimeEuler
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:19:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3595/3667] Replayed AHVRCharacterAmplitude
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:21:2: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:51:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3599/3667] Replayed AHVRDiagonalResolvent
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRDiagonalResolvent.lean:62:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3606/3667] Replayed AHVRPrimeMultiplicity
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMultiplicity.lean:59:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3608/3667] Replayed AHVRPrimeZeroResidue
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroResidue.lean:30:57: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroResidue.lean:30:57: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3611/3667] Replayed AHVRPrimeSpectral
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean:29:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3620/3667] Replayed AHVRPrimeTail
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean:49:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3625/3667] Replayed AHVRCharacterPrimitiveZeros
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterPrimitiveZeros.lean:12:36: Try `simp at hs1` instead of `simpa using hs1`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3646/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:17:4: Unused tactic linter: `(intros;
+  apply _root_.GlobalTheory.FactorOrderExistence.exists_factor_order <;> assumption)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:18:4: Unused tactic linter: `(intros;
+  apply @_root_.GlobalTheory.FactorOrderExistence.exists_factor_order <;>
+    first
+    | assumption
+    | infer_instance)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:19:4: Unused tactic linter: `(intros; exact _root_.GlobalTheory.FactorOrderExistence.exists_factor_order ..)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:17:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:18:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:19:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3650/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FinsumMemLeOfSubset.lean:41:15: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_one, one_mul] at hlog ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3659/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean:45:7: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean:207:39: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean:207:57: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+⚠ [3663/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean:159:40: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean:159:53: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3664/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronPsi.lean:154:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [3667/3667] Replayed AHVRPNTChecks.A01
+info: AHVRPNTChecks/A01.lean:3:0: AHVR.zeroCountingMeasure_from_primePowers (hAHVR : AHVR.ArithmeticHilbertVectorResolvent) {q : ℕ} [NeZero q]
+  (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) (f : CompactlySupportedContinuousMap ℝ ℝ) :
+  Filter.Tendsto (fun X => AHVR.PrimeReconstruction.primeStatistic χ X f) Filter.atTop
+    (nhds (AHVR.PrimeReconstruction.zeroStatistic χ f))
+All targets up-to-date (3667 jobs).
+Exported 55 local .lean files to /var/tmp/ahvrpnt-checkpoint-a01-source-22
+Local source lines: 6387
+✔ [3575/3585] Built AHVRPrimeSupport (1.9s)
+✔ [3579/3586] Built AHVRPrimeCutoffLimit (1.9s)
+✔ [3580/3586] Built AHVRPrimeCoefficients (2.1s)
+✔ [3581/3586] Built AHVRPrimeCutoffRate (2.1s)
+✔ [3583/3587] Built AHVRPrimeCompletionCorrection (2.1s)
+✔ [3584/3587] Built AHVRPrimeCorrectedSum (1.9s)
+✔ [3585/3596] Built RiemannHypothesis.Xi.Entire (2.3s)
+✔ [3590/3596] Built AHVRPrimeArithmetic (2.9s)
+✔ [3591/3603] Built AHVRChart (1.9s)
+⚠ [3595/3603] Built AHVRCharacterCompletion (3.0s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterCompletion.lean:42:0: automatically included section variable(s) unused in theorem `AHVR.Character.gammaFactor_ne_zero`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3597/3603] Built AHVRDiagonalResolvent (3.2s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRDiagonalResolvent.lean:62:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3598/3606] Built AHVRCharacterAmplitude (2.6s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:21:2: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:51:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3599/3608] Built AHVRPrimeEulerIdentity (2.9s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:78:58: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:78:58: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:88:46: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:88:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:113:25: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:113:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [3601/3610] Built AHVRMultiplication (2.6s)
+⚠ [3602/3612] Built AHVRPrimeEuler (2.7s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:19:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3604/3612] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic (2.3s)
+✔ [3606/3612] Built AHVRWitnessData (3.1s)
+⚠ [3607/3612] Built AHVRPrimeMultiplicity (3.2s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMultiplicity.lean:59:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3608/3613] Built AHVRPrimeSpectral (3.0s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean:29:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3609/3613] Built AHVRPrimeZeroResidue (2.7s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroResidue.lean:30:57: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroResidue.lean:30:57: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [3610/3624] Built AHVRPrimeRawEstimate (1.8s)
+✔ [3614/3624] Built AHVRPrimeIdentification (2.7s)
+⚠ [3615/3624] Built AHVRPrimeTail (2.5s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean:49:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3616/3626] Built AHVRPrimeAbelSummation (2.0s)
+✔ [3617/3626] Built AHVRPrimeSpectralResponse (2.4s)
+✔ [3618/3626] Built AHVRPrimeGrowth (1.0s)
+✔ [3619/3626] Built AHVRPrimeFiniteMellin (2.4s)
+⚠ [3621/3628] Built AHVRCharacterPrimitiveZeros (2.2s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterPrimitiveZeros.lean:12:36: Try `simp at hs1` instead of `simpa using hs1`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3622/3628] Built AHVRPrimeMellin (2.3s)
+✔ [3623/3628] Built DirichletPrimitiveZeros (2.2s)
+✔ [3624/3629] Built AHVRPrimeContinuation (2.9s)
+✔ [3625/3629] Built AHVRPrimitiveGRH (2.6s)
+✔ [3626/3629] Built AHVRPrimeReconstruction (2.4s)
+✔ [3627/3631] Built AHVRPrimeBoundary (3.1s)
+✔ [3629/3647] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe (4.5s)
+✔ [3640/3652] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc (9.7s)
+✔ [3644/3652] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder (3.0s)
+✔ [3646/3655] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe (7.3s)
+✔ [3648/3657] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivBoundRight (4.6s)
+⚠ [3649/3658] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul (9.9s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:17:4: Unused tactic linter: `(intros;
+  apply _root_.GlobalTheory.FactorOrderExistence.exists_factor_order <;> assumption)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:18:4: Unused tactic linter: `(intros;
+  apply @_root_.GlobalTheory.FactorOrderExistence.exists_factor_order <;>
+    first
+    | assumption
+    | infer_instance)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:19:4: Unused tactic linter: `(intros; exact _root_.GlobalTheory.FactorOrderExistence.exists_factor_order ..)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:17:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:18:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:19:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [3650/3661] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos (5.9s)
+✔ [3651/3661] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore (9.8s)
+✔ [3653/3661] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip (7.5s)
+⚠ [3655/3667] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive (3.6s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean:45:7: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean:207:39: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean:207:57: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+⚠ [3656/3667] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset (3.4s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FinsumMemLeOfSubset.lean:41:15: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_one, one_mul] at hlog ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3658/3667] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope (5.2s)
+✔ [3659/3667] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero (4.0s)
+✔ [3660/3667] Built AHVRPrimeWindowCount (3.8s)
+⚠ [3661/3667] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel (3.9s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean:159:40: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean:159:53: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3662/3667] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight (16s)
+⚠ [3663/3667] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi (13s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronPsi.lean:154:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3664/3667] Built Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction (33s)
+✔ [3665/3667] Built AHVRPrimeTruncatedImport (6.6s)
+✔ [3666/3667] Built AHVRPNT (3.7s)
+ℹ [3667/3667] Built AHVRPNTChecks.A01 (2.2s)
+info: AHVRPNTChecks/A01.lean:3:0: AHVR.zeroCountingMeasure_from_primePowers (hAHVR : AHVR.ArithmeticHilbertVectorResolvent) {q : ℕ} [NeZero q]
+  (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) (f : CompactlySupportedContinuousMap ℝ ℝ) :
+  Filter.Tendsto (fun X => AHVR.PrimeReconstruction.primeStatistic χ X f) Filter.atTop
+    (nhds (AHVR.PrimeReconstruction.zeroStatistic χ f))
+Build completed successfully (3667 jobs).
+Elapsed seconds ['AHVRPNTChecks.A01'] 144.31
+⚠ [3592/3667] Replayed AHVRCharacterCompletion
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterCompletion.lean:42:0: automatically included section variable(s) unused in theorem `AHVR.Character.gammaFactor_ne_zero`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3593/3667] Replayed AHVRPrimeEulerIdentity
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:78:58: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:78:58: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:88:46: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:88:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:113:25: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEulerIdentity.lean:113:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3594/3667] Replayed AHVRPrimeEuler
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:19:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3595/3667] Replayed AHVRCharacterAmplitude
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:21:2: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:51:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3599/3667] Replayed AHVRDiagonalResolvent
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRDiagonalResolvent.lean:62:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3606/3667] Replayed AHVRPrimeMultiplicity
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMultiplicity.lean:59:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3608/3667] Replayed AHVRPrimeZeroResidue
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroResidue.lean:30:57: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroResidue.lean:30:57: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3611/3667] Replayed AHVRPrimeSpectral
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean:29:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3620/3667] Replayed AHVRPrimeTail
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean:49:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3625/3667] Replayed AHVRCharacterPrimitiveZeros
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterPrimitiveZeros.lean:12:36: Try `simp at hs1` instead of `simpa using hs1`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3646/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:17:4: Unused tactic linter: `(intros;
+  apply _root_.GlobalTheory.FactorOrderExistence.exists_factor_order <;> assumption)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:18:4: Unused tactic linter: `(intros;
+  apply @_root_.GlobalTheory.FactorOrderExistence.exists_factor_order <;>
+    first
+    | assumption
+    | infer_instance)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:19:4: Unused tactic linter: `(intros; exact _root_.GlobalTheory.FactorOrderExistence.exists_factor_order ..)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:17:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:18:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/NormOneSubConjMul.lean:19:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3650/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/FinsumMemLeOfSubset.lean:41:15: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_one, one_mul] at hlog ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3659/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean:45:7: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean:207:39: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/BdIntEqZeroOfPrimitive.lean:207:57: `continuousOn_finset_sum` has been deprecated: Use `continuousOn_finsetSum` instead
+⚠ [3663/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean:159:40: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronKernel.lean:159:53: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3664/3667] Replayed Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TruncatedPerronPsi.lean:154:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [3667/3667] Replayed AHVRPNTChecks.A01
+info: AHVRPNTChecks/A01.lean:3:0: AHVR.zeroCountingMeasure_from_primePowers (hAHVR : AHVR.ArithmeticHilbertVectorResolvent) {q : ℕ} [NeZero q]
+  (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) (f : CompactlySupportedContinuousMap ℝ ℝ) :
+  Filter.Tendsto (fun X => AHVR.PrimeReconstruction.primeStatistic χ X f) Filter.atTop
+    (nhds (AHVR.PrimeReconstruction.zeroStatistic χ f))
+All targets up-to-date (3667 jobs).
+Elapsed seconds ['--no-build', 'AHVRPNTChecks.A01'] 5.61

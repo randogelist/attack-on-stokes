@@ -1,0 +1,29 @@
+✔ [3582/3588] Built AHVRCharacterCompletion (2.1s)
+⚠ [3583/3588] Built AHVRPrimeZeros (2.2s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean:64:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean:137:23: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean:137:23: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ℹ [3584/3588] Built AHVRPNTChecks.A12 (1.8s)
+info: AHVRPNTChecks/A12.lean:3:0: AHVR.PrimeReconstruction.multiplicity_pos_iff {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (t : ℝ) :
+  0 < AHVR.PrimeReconstruction.multiplicity χ t ↔
+    AHVR.Character.completion χ (AHVR.PrimeReconstruction.criticalPoint t) = 0
+ℹ [3585/3588] Built AHVRPNTChecks.A13 (1.9s)
+info: AHVRPNTChecks/A13.lean:3:0: AHVR.PrimeReconstruction.finite_zeros_on_compact {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {K : Set ℝ}
+  (hK : IsCompact K) : {t | t ∈ K ∧ AHVR.Character.completion χ (AHVR.PrimeReconstruction.criticalPoint t) = 0}.Finite
+ℹ [3586/3588] Built AHVRPNTChecks.A14 (1.8s)
+info: AHVRPNTChecks/A14.lean:3:0: AHVR.PrimeReconstruction.characterResponse_scaled_tendsto {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (t : ℝ) :
+  Filter.Tendsto (fun a => a * (AHVR.characterResponse χ (AHVR.chart a t)).re) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds ↑(AHVR.PrimeReconstruction.multiplicity χ t))
+✖ [3587/3588] Building AHVRPrimeOrderTransfer (2.3s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/packages/HVRThree/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/packages/HVRResolvent/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/packages/AHVR/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean -o /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/lib/lean/AHVRPrimeOrderTransfer.olean -i /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/lib/lean/AHVRPrimeOrderTransfer.ilean -c /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/ir/AHVRPrimeOrderTransfer.c --setup /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/ir/AHVRPrimeOrderTransfer.setup.json --json
+error: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean:73:6: Unknown identifier `OverflowResidueRH.entireRiemannXi_eq_completedRiemannZeta`
+error: Lean exited with code 1
+Some required targets logged failures:
+- AHVRPrimeOrderTransfer
+error: build failed

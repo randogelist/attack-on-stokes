@@ -1,0 +1,1261 @@
+ℹ [4557/4592] Replayed Lib.General.NumberTheory.Embeddings
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/NumberTheory/Embeddings.lean:12:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+ℹ [4726/4872] Replayed Lib.General.NumberTheory.ClassNumberBound
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/NumberTheory/ClassNumberBound.lean:23:83: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5124/5154] Replayed Lib.Adelic.QuotientMeasure.Unimodular
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/QuotientMeasure/Unimodular.lean:145:65: Try this:
+  [apply] field_simp
+⚠ [5134/5154] Replayed Lib.Adelic.Adeles.AdelicModulus
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/Adeles/AdelicModulus.lean:60:58: This simp argument is unused:
+  ← WithZero.exp_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [Ideal.mem_span_singleton, Subtype.ext_iff, dvd_def, ← and_forall_ne w,
+    exists_eq_mul_iff_v_le, mem_Ô.1, ← lt_mul_exp_iff_le]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [5153/5355] Replayed New.Trace.BadShare
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Trace/BadShare.lean:104:60: Try this:
+  [apply] field_simp
+ℹ [5156/5355] Replayed Lib.Shimura.Uniformisation.LieExponential
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/Uniformisation/LieExponential.lean:247:78: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5163/5355] Replayed Lib.CM.Sigma.PadicSeriesDefs
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/Sigma/PadicSeriesDefs.lean:83:85: Try this:
+  [apply] field_simp [h0]
+ℹ [5288/5355] Replayed Lib.ClassField.Places.PadicDecomposition
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/Places/PadicDecomposition.lean:56:67: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5304/5355] Replayed Lib.CM.LocalHeight.IntegralParameter
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/LocalHeight/IntegralParameter.lean:213:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/LocalHeight/IntegralParameter.lean:211:10: This simp argument is unused:
+  (naiveHeight_spec ..).1.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [field, ← (naiveHeight_spec ..).2.1, pow_right_comm _ N, ← norm_pow, ← norm_mul, ← map_pow, ← map_mul,
+    ← Complex.exp_nsmul, ← Complex.exp_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [5306/5355] Replayed Lib.CM.MainTheorem.ConjugateCurve
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind .] for pattern: [@DFunLike.coe #7 #9 _ #4 #2 _, @OfNat.ofNat #8 #1 _]
+  [apply] [grind =>] for pattern: [RingHomClass #7 #9 #8 #6 #5 #4, Nat.AtLeastTwo #1, @DFunLike.coe _ _ _ _ #2 _]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind .] for pattern: [@Membership.mem `[ℂ] `[Subring ℂ] `[SetLike.instMembership] (quadInt #1) (quadGen #1)]
+  [apply] [grind →] for pattern: [PrimeSevenModEight #1]
+  [apply] [grind! .] for pattern: [quadInt #1]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind =] for pattern: [@θ #2 #1 #0, @OfNat.ofNat `[ℂ] `[0] `[Zero.toOfNat0]]
+  [apply] [grind =_] for pattern: [@Membership.mem `[ℂ] `[Submodule ℤ
+    ℂ] `[SetLike.instMembership] (PeriodPair.lattice (@periodPair #2 #1)) (@HAdd.hAdd `[ℂ] `[ℂ] `[ℂ] `[instHAdd] #0 (@t #2 #1))]
+  [apply] [grind .] for pattern: [@θ #2 #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind =] for pattern: [@HPow.hPow #5 `[ℕ] _ _ #3 #2, @OfNat.ofNat _ `[0] _]
+  [apply] [grind .] for pattern: [@HPow.hPow #5 `[ℕ] _ _ #3 #2]
+  [apply] [grind =>] for pattern: [IsReduced #5 _ _, @HPow.hPow _ `[ℕ] _ _ #3 #2]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind =] for pattern: [PeriodPair.σ #1 #0, @OfNat.ofNat `[ℂ] `[0] `[Zero.toOfNat0]]
+  [apply] [grind
+    =_] for pattern: [@Membership.mem `[ℂ] `[Submodule ℤ ℂ] `[SetLike.instMembership] (PeriodPair.lattice #1) #0]
+  [apply] [grind .] for pattern: [PeriodPair.σ #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind =] for pattern: [@DFunLike.coe #7 #9 _ #3 #1 #0, @OfNat.ofNat #8 `[0] _]
+  [apply] [grind .] for pattern: [@DFunLike.coe #7 #9 _ #3 #1 #0]
+  [apply] [grind =>] for pattern: [Nontrivial #8, MonoidWithZeroHomClass #7 #9 _ _ #5 #3, @DFunLike.coe _ _ _ _ #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind .] for pattern: [@Membership.mem `[ℂ] `[Submodule ℤ
+    ℂ] `[SetLike.instMembership] (PeriodPair.lattice (@periodPair #1 #0)) (@HAdd.hAdd `[ℂ] `[ℂ] `[ℂ] `[instHAdd] (@t #1 #0) (@t #1 #0))]
+  [apply] [grind! .] for pattern: [@periodPair #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind
+    .] for pattern: [@Membership.mem `[ℂ] `[Submodule ℤ ℂ] `[SetLike.instMembership] (PeriodPair.lattice (@periodPair #1 #0)) (@t #1 #0)]
+  [apply] [grind! .] for pattern: [@periodPair #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind =] for pattern: [@Membership.mem #8 #6 _ #5 (@HAdd.hAdd _ _ _ _ #2 #1)]
+  [apply] [grind
+    =>] for pattern: [AddSubgroupClass #6 #8 _ #4, @Membership.mem _ _ _ #5 #2, @Membership.mem _ _ _ #5 (@HAdd.hAdd _ _ _ _ #2 #1)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind =] for pattern: [@HPow.hPow `[ℂ] `[ℕ] `[ℂ] `[instHPow] (@a₁ #1 #0) `[2]]
+  [apply] [grind
+    =_] for pattern: [@HMul.hMul `[ℂ] `[ℂ] `[ℂ] `[instHMul] `[12] (PeriodPair.weierstrassP (@periodPair #1 #0) (@t #1 #0))]
+  [apply] [grind! .] for pattern: [@a₁ #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try these:
+  [apply] [grind =] for pattern: [PeriodPair.g₂ (@periodPair #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HSub.hSub `[ℂ] `[ℂ] `[ℂ] `[instHSub] (@HMul.hMul `[ℂ] `[ℂ] `[ℂ] `[instHMul] `[12] (@HPow.hPow `[ℂ] `[ℕ] `[ℂ] `[instHPow] (PeriodPair.weierstrassP (@periodPair #1 #0) (@t #1 #0)) `[2])) `[4]]
+  [apply] [grind! .] for pattern: [@periodPair #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:12:29: Try this:
+  [apply] [grind .] for pattern: [@LT.lt #4 _ #1 #2]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/MainTheorem/ConjugateCurve.lean:39:8: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+  [apply] [grind
+    =>] for pattern: [@Membership.mem `[ℂ] `[Subring ℂ] `[SetLike.instMembership] (quadInt #3) #2, @DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+⚠ [5307/5355] Replayed Lib.CM.KroneckerLimit.LogTheta
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/KroneckerLimit/LogTheta.lean:161:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [5310/5355] Replayed New.Data.Different
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Different.lean:159:64: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5314/5355] Replayed Lib.Adelic.Reduction.MinkowskiSecond
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/Reduction/MinkowskiSecond.lean:182:13: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5328/5355] Replayed Lib.ClassField.GreenbergWiles.ExtendCharacter
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/GreenbergWiles/ExtendCharacter.lean:33:75: Try this:
+  [apply] ring_nf!
+  
+  The `ring!` tactic failed to close the goal. Use `ring_nf!` to obtain a normal form.
+    
+  Note that `ring!` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5335/5355] Replayed Lib.ClassField.Local.ArtinMapAtPlace
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/Local/ArtinMapAtPlace.lean:273:50: This simp argument is unused:
+  exp_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5346/5562] Replayed Lib.ClassField.Global.CMNorms
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/Global/CMNorms.lean:78:57: This simp argument is unused:
+  prod_ne_zero_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [f, upsilon_toAdele, υ_star, field, prod_pos, ← artinMap_locIdele]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [5359/5562] Replayed Lib.Weil.Fock.FockAction
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockAction.lean:49:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5360/5562] Replayed Lib.Weil.Fock.FockTensor
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockTensor.lean:61:48: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockTensor.lean:160:31: This simp argument is unused:
+  (MeasurableEquiv.measurable _).aemeasurable
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [realMeasure, pow_mul', -inv_pow, Measure.map_smul, measurePreserving_curry.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [5366/5562] Replayed Lib.Shimura.GoodReduction.ThetaOrthogonality
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/GoodReduction/ThetaOrthogonality.lean:147:85: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5371/5562] Replayed Lib.Weil.Fock.MixedFockModel
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/MixedFockModel.lean:37:16: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/MixedFockModel.lean:113:47: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/MixedFockModel.lean:147:38: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5372/5562] Replayed Lib.Weil.Fock.FockHarmonicCoeff
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockHarmonicCoeff.lean:34:79: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockHarmonicCoeff.lean:39:82: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5377/5562] Replayed Lib.GLn.SchurModule.Interlacing
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GLn/SchurModule/Interlacing.lean:41:49: This simp argument is unused:
+  DFunLike.ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [X_pow_eq_monomial, Polynomial.coeff_mul_X_pow', Finsupp.ext_iff, apply_ite Polynomial.coeff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [5383/5562] Replayed Lib.Weil.Construction.FinitePart
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Construction/FinitePart.lean:44:14: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5393/5562] Replayed New.Data.Magnitudes
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try this:
+  [apply] [grind! .] for pattern: [rexp #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try these:
+  [apply] [grind! .] for pattern: [Real.log #1]
+  [apply] [grind! →] for pattern: [@LT.lt `[ℝ] `[instLT] `[0] #1]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try this:
+  [apply] [grind! .] for pattern: [rexp `[0]]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try this:
+  [apply] [grind! .] for pattern: [rexp #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try these:
+  [apply] [grind! .] for pattern: [@LE.le #8 _ (@Inv.inv _ _ #3) (@Inv.inv _ _ #2)]
+  [apply] [grind! →] for pattern: [PosMulReflectLT #8 _ _ _, @LT.lt _ _ (@OfNat.ofNat _ `[0] _) #2, @LE.le _ _ #2 #3]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try these:
+  [apply] [grind! .] for pattern: [@OfNat.ofNat #6 `[1] _, @NatCast.natCast _ _ #0]
+  [apply] [grind! =>] for pattern: [@LE.le #6 _, CharZero _ #5, @NatCast.natCast _ _ #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try these:
+  [apply] [grind! .] for pattern: [@ceil #6 #5 _ #3 #2]
+  [apply] [grind! →] for pattern: [IsStrictOrderedRing #6 #5 _, @LE.le _ _ (@OfNat.ofNat _ `[0] _) #2]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try this:
+  [apply] [grind! .] for pattern: [@ceil #4 #3 _ #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try this:
+  [apply] [grind! .] for pattern: [@ceil #4 #3 _ #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try this:
+  [apply] [grind! .] for pattern: [@s #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Magnitudes.lean:24:17: Try this:
+  [apply] [grind! .] for pattern: [Real.log (@HMul.hMul `[ℝ] `[ℝ] `[ℝ] `[instHMul] #3 #2)]
+ℹ [5396/5562] Replayed New.Data.DataExist
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/DataExist.lean:89:53: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/DataExist.lean:107:2: Try this:
+  [apply] field_simp
+ℹ [5397/5562] Replayed Lib.DiscreteSeries.Rigidity.CasimirBound
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Rigidity/CasimirBound.lean:108:17: Try this:
+  [apply] [grind =] for pattern: [@Neg.neg _ _ #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Rigidity/CasimirBound.lean:182:2: Try this:
+  [apply] field_simp
+ℹ [5400/5562] Replayed Lib.DiscreteSeries.Haar.SphereFibreIntegral
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Haar/SphereFibreIntegral.lean:35:74: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5412/5562] Replayed Lib.DiscreteSeries.Rigidity.AnalyticVectors
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Rigidity/AnalyticVectors.lean:32:74: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5413/5562] Replayed Lib.DiscreteSeries.Holomorphic.HolomorphicExtension
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Holomorphic/HolomorphicExtension.lean:31:43: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5423/5562] Replayed New.DiscreteSeries.MinorExpansion
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/MinorExpansion.lean:28:79: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5424/5562] Replayed Lib.DiscreteSeries.FlenstedJensen.TailBounds
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/FlenstedJensen/TailBounds.lean:42:59: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/FlenstedJensen/TailBounds.lean:66:2: Try this:
+  [apply] field_simp
+ℹ [5425/5562] Replayed New.DiscreteSeries.GaussianShape
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/GaussianShape.lean:74:36: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/GaussianShape.lean:84:51: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/GaussianShape.lean:97:2: Try this:
+  [apply] field_simp
+ℹ [5428/5562] Replayed Lib.Adelic.Reduction.Defs
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/Reduction/Defs.lean:58:88: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5436/5562] Replayed Lib.Weil.MixedModel.NameModulus
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/NameModulus.lean:82:17: Try these:
+  [apply] [grind
+    .] for pattern: [@LE.le (Submodule _ _ _ _ _) _ (@ideal #6 #5 #4 #3 #2) (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ (@star (IsDedekindDomain.HeightOneSpectrum _ _) _ #1))]
+  [apply] [grind
+    →] for pattern: [NumberField #6 #5, @LE.le (Submodule _ _ _ _ _) _ (@ideal _ _ #4 #3 #2) (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ #1)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/NameModulus.lean:138:17: Try these:
+  [apply] [grind
+    .] for pattern: [@LE.le (Submodule _ _ _ _ _) _ (@ideal #6 #5 #4 #3 #2) (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ (@star (IsDedekindDomain.HeightOneSpectrum _ _) _ #1))]
+  [apply] [grind
+    →] for pattern: [NumberField #6 #5, @LE.le (Submodule _ _ _ _ _) _ (@ideal _ _ #4 #3 #2) (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ #1)]
+ℹ [5442/5562] Replayed Lib.Weil.MixedModel.ZeroTerm
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/ZeroTerm.lean:357:60: Try this:
+  [apply] abel_nf
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/ZeroTerm.lean:499:47: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5445/5562] Replayed Lib.Weil.MixedModel.HyperbolicSplitting
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/HyperbolicSplitting.lean:12:67: Unused tactic linter: `done` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [5452/5562] Replayed New.DiscreteSeries.RestrictionLemma
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/RestrictionLemma.lean:147:48: Try this:
+  [apply] field_simp
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/RestrictionLemma.lean:179:4: Try this:
+  [apply] field_simp
+ℹ [5458/5562] Replayed Lib.DiscreteSeries.Theta.JointHarmonicExists
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean:36:17: Try this:
+  [apply] [grind .] for pattern: [@Units.val `[ℤ] `[Int.instMonoid] #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean:36:17: Try this:
+  [apply] [grind =] for pattern: [@Finset.sum #5 #4 #2 #3 #1]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean:36:17: Try these:
+  [apply] [grind =] for pattern: [@Units.val #3 #2 (@HMul.hMul (Units _ _) (Units _ _) (Units _ _) _ #1 #0)]
+  [apply] [grind =_] for pattern: [@HMul.hMul #3 _ _ _ (@Units.val _ #2 #1) (@Units.val _ _ #0)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean:36:17: Try these:
+  [apply] [grind =] for pattern: [@Units.val #3 #2 (@Neg.neg (Units _ _) _ #0)]
+  [apply] [grind =_] for pattern: [@Neg.neg #3 _ (@Units.val _ #2 #0)]
+  [apply] [grind! .] for pattern: [@Neg.neg (Units #3 #2) _ #0]
+ℹ [5462/5562] Replayed Lib.SiegelWeil.Mass.TorusMajorant
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Mass/TorusMajorant.lean:105:69: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5464/5562] Replayed Lib.Weil.DualPair.FourierCoefficient
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/DualPair/FourierCoefficient.lean:108:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+ℹ [5468/5562] Replayed New.Exchange.GridParameters
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Exchange/GridParameters.lean:77:17: Try this:
+  [apply] [grind =] for pattern: [@Finset.sum `[ℕ] #2 #1 `[range 0] #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Exchange/GridParameters.lean:77:17: Try these:
+  [apply] [grind =] for pattern: [@Finset.sum `[ℕ] #3 #2 (range (#0 + 1)) #1]
+  [apply] [grind =_] for pattern: [@HAdd.hAdd #3 _ _ _ (@Finset.sum `[ℕ] _ #2 (range #0) #1) _]
+ℹ [5473/5562] Replayed Lib.GLn.SchurModule.Gram
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GLn/SchurModule/Gram.lean:69:2: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HAdd.hAdd `[ℕ] `[ℕ] `[ℕ] `[instHAdd] _ (@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 (#0 + 1)))]
+ℹ [5498/5562] Replayed Lib.General.LinearAlgebra.PartnerAlgebra
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind =] for pattern: [@Units.val #1 #0 (@OfNat.ofNat (Units _ _) `[1] _)]
+  [apply] [grind =_] for pattern: [@OfNat.ofNat #1 `[1] _]
+  [apply] [grind! .] for pattern: [@OfNat.ofNat (Units #1 #0) `[1] _]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try this:
+  [apply] [grind =] for pattern: [@det #4 #3 #2 #1 #0 (@OfNat.ofNat _ `[1] _)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind =] for pattern: [@Units.val _ _ (@Inv.inv (Units _ _) _ #0)]
+  [apply] [grind =_] for pattern: [@Inv.inv _ _ (@Units.val _ _ #0)]
+  [apply] [grind! .] for pattern: [@Inv.inv (Units _ _) _ #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind .] for pattern: [@IsUnit #4 _ (@det #5 #2 #3 _ #1 (@Units.val _ _ #0))]
+  [apply] [grind! .] for pattern: [@det #5 #2 #3 #4 #1 (@Units.val _ _ #0)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind .] for pattern: [@Membership.mem #4 #5 _ #0 (@OfNat.ofNat _ `[1] _)]
+  [apply] [grind =>] for pattern: [OneMemClass #5 #4 #3 #2, @Membership.mem _ _ _ #0 (@OfNat.ofNat _ `[1] _)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind
+    =] for pattern: [@HMul.hMul _ _ _ _ (@submatrix #5 #4 _ _ #7 (@Units.val _ _ (@Inv.inv (Units _ _) _ #0)) (@Function.comp _ (Sum _ #6) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inl _ _)) (@id _)) (@submatrix _ _ _ _ _ (@Units.val _ _ #0) (@id _) (@Function.comp _ (Sum _ _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inl _ _)))]
+  [apply] [grind
+    .] for pattern: [@submatrix #5 #4 _ _ #7 (@Units.val _ _ (@Inv.inv (Units _ _) _ #0)) (@Function.comp _ (Sum _ #6) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inl _ _)) (@id _)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind
+    =] for pattern: [@HMul.hMul _ _ _ _ (@submatrix #8 _ _ #9 #11 (@Units.val _ _ #2) (@id _) (@Function.comp _ (Sum _ #10) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inl _ _))) (@HMul.hMul _ _ _ _ (@submatrix _ _ _ _ _ (@Units.val _ _ (@Inv.inv (Units _ _) _ #2)) (@Function.comp _ (Sum _ _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inl _ _)) (@id _)) #4)]
+  [apply] [grind
+    →] for pattern: [@HMul.hMul _ _ _ _ (@submatrix #10 #8 _ _ #11 (@Units.val _ _ (@Inv.inv (Units _ _) _ #2)) (@Function.comp _ (Sum #9 _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inr _ _)) (@id _)) #4]
+  [apply] [grind!
+    .] for pattern: [@submatrix #8 _ _ #9 #11 (@Units.val _ _ #2) (@id _) (@Function.comp _ (Sum _ #10) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inl _ _)), @HMul.hMul _ _ _ _ (@submatrix _ _ _ _ _ (@Units.val _ _ (@Inv.inv (Units _ _) _ #2)) (@Function.comp _ (Sum _ _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inl _ _)) (@id _)) #4]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind
+    =] for pattern: [@HMul.hMul _ _ _ _ (@submatrix #6 #4 _ _ #7 (@Units.val _ _ (@Inv.inv (Units _ _) _ #0)) (@Function.comp _ (Sum #5 _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inr _ _)) (@id _)) (@submatrix _ _ _ _ _ (@Units.val _ _ #0) (@id _) (@Function.comp _ (Sum _ _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inl _ _)))]
+  [apply] [grind
+    .] for pattern: [@submatrix #6 #4 _ _ #7 (@Units.val _ _ (@Inv.inv (Units _ _) _ #0)) (@Function.comp _ (Sum #5 _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inr _ _)) (@id _)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind
+    .] for pattern: [@IsPrimitiveMatrix #9 #6 #7 #5 #4 #3 (@submatrix _ _ _ _ _ (@Units.val _ _ #1) (@id _) (@Function.comp _ (Sum _ #8) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #2) (@Sum.inl _ _)))]
+  [apply] [grind
+    =>] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@intGL #9 #5 #6 #4 #3) #1, @IsPrimitiveMatrix _ _ #7 _ _ #3 (@submatrix _ _ _ _ _ (@Units.val _ _ #1) (@id _) (@Function.comp _ (Sum _ #8) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #2) (@Sum.inl _ _)))]
+  [apply] [grind!
+    =>] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@intGL #9 #5 #6 #4 #3) #1, @DFunLike.coe (Equiv (Sum #7 #8) _) (Sum _ _) _ _ #2]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try this:
+  [apply] [grind =] for pattern: [@IsPrimitiveMatrix #3 #5 _ #2 #4 #1 #0]
+ℹ [5504/5562] Replayed Lib.Weil.DualPair.TwoLineTerms
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/DualPair/TwoLineTerms.lean:184:59: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/DualPair/TwoLineTerms.lean:184:59: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5508/5562] Replayed New.Seesaw.NamesAtSplitLevel
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Seesaw/NamesAtSplitLevel.lean:49:11: Variable name `Λ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _Λ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Seesaw/NamesAtSplitLevel.lean:235:25: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Seesaw/NamesAtSplitLevel.lean:263:63: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Seesaw/NamesAtSplitLevel.lean:266:31: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Seesaw/NamesAtSplitLevel.lean:301:84: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Seesaw/NamesAtSplitLevel.lean:310:4: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Seesaw/NamesAtSplitLevel.lean:415:10: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Seesaw/NamesAtSplitLevel.lean:415:4: Overlapping instance parameters in `name`:
+
+⚠️ There are 2 `[IsSplitLevel P N]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+⚠ [5517/5562] Replayed Lib.Shimura.IntegralModel.NeatLevel
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/IntegralModel/NeatLevel.lean:218:38: This simp argument is unused:
+  s.ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [*, ν, ↓map_smul', neg_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/IntegralModel/NeatLevel.lean:219:4: Unused tactic linter: `simp [← Rat.cast_inv, Rat.cast_smul_eq_qsmul E, *, s.ne_zero]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/IntegralModel/NeatLevel.lean:219:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ℹ [5543/5562] Replayed Lib.Weil.MixedModel.RapidSections
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/RapidSections.lean:75:71: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5559/5764] Replayed Lib.Weil.Periods.BesselIntegral
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Periods/BesselIntegral.lean:87:17: Try these:
+  [apply] [grind
+    =] for pattern: [@gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 (@stringReversal _ _ _ _ _ _ #5 #4 #3 #2 #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HMul.hMul `[ℤ] `[ℤ] `[ℤ] `[instHMul] `[-1] (@gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 #0)]
+  [apply] [grind .] for pattern: [@gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Periods/BesselIntegral.lean:87:17: Try these:
+  [apply] [grind
+    =] for pattern: [@gradeOf #11 #10 #9 #8 #7 #6 #5 #4 #3 #2 #0 (@DFunLike.coe (Equiv (Sum _ (Fin _)) _) (Sum _ (Fin _)) _ _ (@indexEquiv _ _ _ _ _ #4 #2 #3 _ #9 #0) (@Sum.inl _ (Fin _) #1))]
+  [apply] [grind!
+    .] for pattern: [@DFunLike.coe (Equiv (Sum #11 (Fin #9)) #10) (Sum _ (Fin _)) _ _ (@indexEquiv _ #8 #7 #6 #5 #4 #2 #3 _ #9 #0) (@Sum.inl _ (Fin _) #1)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Periods/BesselIntegral.lean:87:17: Try this:
+  [apply] [grind =] for pattern: [@Finset.sum #5 #4 #2 #3 #1]
+⚠ [5560/5764] Replayed Lib.SiegelWeil.OneVector.OneVector
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/OneVector/OneVector.lean:63:46: This simp argument is unused:
+  ← isIntegral_algebraMap_iff (A := R) (B := E)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mem_inv_iff, ← algebraMap_mem_Ô, forall_ψf_mul_eq_one, mul_comm a,
+    ← @IsIntegralClosure.isIntegral_iff _ ℤ, R, mul_comm (ι a).2.1, codifferent,
+    differentIdeal_eq_differentIdeal_mul_differentIdeal ℤ (𝓞 R) (𝓞 E)]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [5565/5764] Replayed Lib.Weil.Periods.UnfoldingStep
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Periods/UnfoldingStep.lean:26:17: Try this:
+  [apply] [grind =] for pattern: [@Finset.sum #5 #4 #2 #3 #1]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Periods/UnfoldingStep.lean:26:17: Try these:
+  [apply] [grind
+    =] for pattern: [@Grading.stringMap #19 #18 #17 #16 #15 #14 #13 #12 #11 #10 (@HSub.hSub `[ℕ] `[ℕ] `[ℕ] `[instHSub] #10 `[1]) #9 #8 #7 #6 #5 #4 #3 #2 #1]
+  [apply] [grind
+    .] for pattern: [@HasDegreeGe (Prod _ _) #15 #14 _ (@Grading.gradeOf #12 _ (@HSub.hSub `[ℕ] `[ℕ] `[ℕ] `[instHSub] #7 `[1]) #16 #11 #10 #8 #5 #4 #2 #0) (@Grading.gradeOf #13 _ #7 _ _ _ #9 #6 #4 #3 #1) `[-1] (@Grading.stringMap _ _ _ _ _ _ _ _ _ #7 (@HSub.hSub `[ℕ] `[ℕ] `[ℕ] `[instHSub] #7 `[1]) #6 #5 #4 #3 #2 #1 #0)]
+  [apply] [grind!
+    .] for pattern: [@Grading.gradeOf #12 #14 (@HSub.hSub `[ℕ] `[ℕ] `[ℕ] `[instHSub] #7 `[1]) #16 #11 #10 #8 #5 #4 #2 #0, @Grading.gradeOf #13 #15 #7 _ _ _ #9 #6 #4 #3 #1]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Periods/UnfoldingStep.lean:26:17: Try these:
+  [apply] [grind
+    =] for pattern: [@Grading.gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 (@Grading.stringReversal _ _ _ _ _ _ #5 #4 #3 #2 #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HMul.hMul `[ℤ] `[ℤ] `[ℤ] `[instHMul] `[-1] (@Grading.gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 #0)]
+  [apply] [grind .] for pattern: [@Grading.gradeOf #9 #10 #5 #11 #8 #7 #6 #4 #3 #2 #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Periods/UnfoldingStep.lean:26:17: Try this:
+  [apply] [grind =] for pattern: [@HSub.hSub _ _ _ _ #3 #2 #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Periods/UnfoldingStep.lean:26:17: Try these:
+  [apply] [grind =] for pattern: [@star #2 _ (@OfNat.ofNat _ `[0] _)]
+  [apply] [grind =_] for pattern: [@OfNat.ofNat #2 `[0] _]
+ℹ [5570/5764] Replayed Lib.LocalGL.TraceFormula.ChangingSigns
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/TraceFormula/ChangingSigns.lean:98:17: Try this:
+  [apply] [grind =] for pattern: [@Membership.mem #3 _ _ (@Multiset.map #4 _ #2 #0) #1]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/TraceFormula/ChangingSigns.lean:98:17: Try these:
+  [apply] [grind
+    =] for pattern: [@roots `[ℂ] `[Complex.commRing] _ (@Polynomial.map #3 `[ℂ] _ `[Complex.instSemiring] (@star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0) #1)]
+  [apply] [grind
+    =_] for pattern: [@Multiset.map `[ℂ] `[ℂ] `[star] (@roots `[ℂ] `[Complex.commRing] _ (@Polynomial.map #3 `[ℂ] _ `[Complex.instSemiring] #0 #1))]
+  [apply] [grind!
+    .] for pattern: [@Polynomial.map #3 `[ℂ] _ `[Complex.instSemiring] (@star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0) #1]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/TraceFormula/ChangingSigns.lean:98:17: Try these:
+  [apply] [grind =] for pattern: [@star #2 _ (@star _ _ #0)]
+  [apply] [grind! .] for pattern: [@star #2 _ #0]
+ℹ [5577/5764] Replayed Lib.DiscreteSeries.Character.FormalDegree
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Character/FormalDegree.lean:100:59: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5943/5998] Replayed Lib.CM.Reciprocity.SemilinearWeilLaw
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/Reciprocity/SemilinearWeilLaw.lean:79:41: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5944/5998] Replayed New.Curve.ConjugatesOfJets
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Curve/ConjugatesOfJets.lean:223:2: Try this:
+  [apply] field_simp [pos]
+ℹ [5948/5998] Replayed New.TwistedHecke.TwistingData
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/TwistingData.lean:100:17: Try these:
+  [apply] [grind! .] for pattern: [@HPow.hPow #7 `[ℕ] _ _ #3 #2]
+  [apply] [grind! =>] for pattern: [@LE.le #7 _, @LE.le _ _ (@OfNat.ofNat _ `[1] _) #3, @HPow.hPow _ `[ℕ] _ _ #3 #2]
+⚠ [5950/5998] Replayed New.TwistedHecke.ClassMeans
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/ClassMeans.lean:99:36: This simp argument is unused:
+  ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Y, apply_ite, a.2 _]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5951/5998] Replayed New.TwistedHecke.RootLemma
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/RootLemma.lean:150:29: This simp argument is unused:
+  DFunLike.ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [χ, aeval_monomial, monomial_pow, u, Finsupp.prod, ← monomial_sum_prod, ← single_finsetSum,
+    ↓coeff_uniqueAlgEquiv, ← ite_and, -single_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/RootLemma.lean:150:49: This simp argument is unused:
+  ← ite_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [χ, aeval_monomial, monomial_pow, u, Finsupp.prod, ← monomial_sum_prod, ← single_finsetSum,
+    ↓coeff_uniqueAlgEquiv, DFunLike.ite_apply, -single_mul]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/RootLemma.lean:150:74: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [5952/5998] Replayed New.Curve.JetDivisibility
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Curve/JetDivisibility.lean:118:25: This simp argument is unused:
+  ValuationSubring.algebraMap_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z, linSubst, sum_prod_type, smul_eq_C_mul, mul_sum, rowSubst, sum_mul, entrywise, @sum_comm n,
+    apply_ite, mul_assoc, mul_comm (X _), mul_left_comm (C (M ..).1), Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Curve/JetDivisibility.lean:119:2: Unused tactic linter: `all_goals with_unfolding_all rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Curve/JetDivisibility.lean:119:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ℹ [5953/6135] Replayed New.TwistedHecke.FrobeniusFactors
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/FrobeniusFactors.lean:130:33: Try this:
+  [apply] field_simp
+ℹ [5954/6135] Replayed New.TwistedHecke.Counting
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/Counting.lean:233:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5955/6135] Replayed New.TwistedHecke.ElementaryDivisors
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/ElementaryDivisors.lean:27:17: Try these:
+  [apply] [grind .] for pattern: [@Dvd.dvd #6 _ #4 #2, @Dvd.dvd _ _ #4 #3]
+  [apply] [grind →] for pattern: [@Dvd.dvd #6 _ #4 #3, @Dvd.dvd _ _ #3 #2]
+  [apply] [grind <=] for pattern: [@Dvd.dvd #6 _ #4 #2, @Dvd.dvd _ _ #3 #2]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/ElementaryDivisors.lean:27:17: Try these:
+  [apply] [grind =] for pattern: [@HPow.hPow #4 `[ℕ] _ _ #2 (@HMul.hMul `[ℕ] `[ℕ] `[ℕ] `[instHMul] #1 #0)]
+  [apply] [grind =_] for pattern: [@HPow.hPow #4 `[ℕ] _ _ (@HPow.hPow _ `[ℕ] _ _ #2 #1) #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/ElementaryDivisors.lean:27:17: Try these:
+  [apply] [grind .] for pattern: [@HPow.hPow #5 `[ℕ] _ _ #1 #3, @HPow.hPow _ `[ℕ] _ _ #1 #2]
+  [apply] [grind =>] for pattern: [@LE.le `[ℕ] `[instLENat] #3 #2, @HPow.hPow #5 `[ℕ] _ _ #1 #3]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/ElementaryDivisors.lean:27:17: Try these:
+  [apply] [grind .] for pattern: [@Dvd.dvd #5 _ #3 (@HMul.hMul _ _ _ _ #0 #2)]
+  [apply] [grind =>] for pattern: [@Dvd.dvd #5 _ #3 #2, @Dvd.dvd _ _ #3 (@HMul.hMul _ _ _ _ #0 #2)]
+  [apply] [grind! =>] for pattern: [@Dvd.dvd #5 _ #3 #2, @HMul.hMul _ _ _ _ #0 #2]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/ElementaryDivisors.lean:27:17: Try this:
+  [apply] [grind =] for pattern: [@Dvd.dvd #3 _ #1 #0]
+⚠ [5959/6135] Replayed Lib.GaloisRep.Pseudocharacter.FibreSum
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:161:91: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [5962/6135] Replayed Lib.GaloisRep.BaseChange.UnitaryRoots
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/BaseChange/UnitaryRoots.lean:123:74: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [5967/6135] Replayed Lib.LocalGL.Iwahori.IwahoriInjective
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Iwahori/IwahoriInjective.lean:20:2: Try this:
+  [apply] [grind
+    =] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@blockParahoric #5 #4 #3 #2 #0) #1]
+⚠ [5975/6135] Replayed Lib.GaloisRep.BaseChange.BaseChangeLevel
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/BaseChange/BaseChangeLevel.lean:20:4: Overlapping instance parameters in `IsStepUnramifiedAt`:
+
+⚠️ `[NumberField E']`, `[CMType E']`, and `[IsStep E' μ]` each imply `[NumberField E']`.
+💡️ Of these, `[NumberField E']` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/BaseChange/BaseChangeLevel.lean:25:18: Overlapping instance parameters in `intAdeleMap`:
+
+⚠️ `[NumberField E']`, `[CMType E']`, and `[IsStep E' μ]` each imply `[NumberField E']`.
+💡️ Of these, `[NumberField E']` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/BaseChange/BaseChangeLevel.lean:37:6: Overlapping instance parameters in `exists_isTameAtLevel_intAdeleMap`:
+
+⚠️ `[NumberField E']`, `[CMType E']`, and `[IsStep E' μ]` each imply `[NumberField E']`.
+💡️ Of these, `[NumberField E']` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/BaseChange/BaseChangeLevel.lean:57:6: Overlapping instance parameters in `exists_baseChange_level`:
+
+⚠️ `[NumberField E']`, `[CMType E']`, and `[IsStep E' μ]` each imply `[NumberField E']`.
+💡️ Of these, `[NumberField E']` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+ℹ [6060/6135] Replayed Lib.General.Geometry.ProjectiveSpace
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/Geometry/ProjectiveSpace.lean:186:29: Try these:
+  [apply] [grind
+    .] for pattern: [@LandsIn #6 #4 (@CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3) #2]
+  [apply] [grind
+    =>] for pattern: [@LandsIn #6 #5 #3 #2, @LandsIn #6 #4 (@CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3) #2]
+  [apply] [grind!
+    =>] for pattern: [@LandsIn #6 #5 #3 #2, @CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3]
+✔ [6075/6151] Built Lib.GaloisRep.LocalGlobal.TameExponent (10s)
+ℹ [6095/6195] Replayed Lib.Cohomology.Hodge.CupProduct
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/Hodge/CupProduct.lean:184:71: Try this:
+  [apply] rfl
+⚠ [6123/6195] Replayed Lib.Cohomology.ProjectiveLine.PerfectLine
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean:128:65: This simp argument is unused:
+  Bool.cond_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pointOrTorus, Bool.cond_false, perfectRing_monoidAlgebra, instPerfectRingOFlat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean:128:81: This simp argument is unused:
+  Bool.cond_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pointOrTorus, Bool.cond_true, perfectRing_monoidAlgebra, instPerfectRingOFlat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [6140/6204] Replayed Lib.Cohomology.ProjectiveLine.NormalizationPullback
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:41:18: `Bool.cond_eq_ite` does not have the `[simp]` attribute
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:380:72: Unused tactic linter: `exact ψ.1.hom.map_one` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:380:72: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [6151/6205] Built New.Filling.Setup (15s)
+✔ [6152/6210] Built Lib.General.Geometry.SmoothnessCriterion (28s)
+✔ [6154/6210] Built New.Curve.DepthPairs (31s)
+✔ [6156/6215] Built New.Filling.LevelBridge (17s)
+✔ [6158/6215] Built New.Columns.ColumnDefs (9.7s)
+⚠ [6159/6215] Replayed Lib.Cohomology.Hodge.GrothendieckSymbol
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean:174:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [6160/6215] Built New.Filling.CrudeBoundDefs (7.0s)
+✔ [6161/6215] Built Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology (45s)
+ℹ [6163/6215] Built New.Exchange.CrudeModularData (16s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Exchange/CrudeModularData.lean:20:17: Try this:
+  [apply] [grind =_] for pattern: [@Data.n #2 #1 #0]
+✔ [6164/6215] Built Lib.General.Geometry.Lefschetz (28s)
+✔ [6165/6215] Built New.Trace.GoodIdempotent (23s)
+✔ [6166/6215] Built New.Filling.StableCells (11s)
+✔ [6167/6215] Built New.Filling.LatticeChart (11s)
+✔ [6168/6215] Built Lib.Cohomology.Hodge.DiagonalClass (11s)
+✔ [6169/6215] Built Lib.PadicComparison.HodgeTate.HodgeTateVectors (20s)
+✔ [6170/6215] Built Lib.PadicHodge.Comparison.CrystallineLimit (79s)
+ℹ [6171/6215] Built New.Rows.MemberKernels (23s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Rows/MemberKernels.lean:90:17: Try this:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #3 #2) (@Prod.mk _ `[ℕ] #1 #0)]
+ℹ [6172/6215] Built Lib.Shimura.Transfer.PELDataExistence (34s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/Transfer/PELDataExistence.lean:175:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✖ [6173/6215] Building Lib.Cohomology.PointClass.LinePointClass (44s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/Cohomology/PointClass/LinePointClass.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/Cohomology/PointClass/LinePointClass.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/Cohomology/PointClass/LinePointClass.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/Cohomology/PointClass/LinePointClass.setup.json --json
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:121:8: `Bool.cond_eq_ite` does not have the `[simp]` attribute
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:130:25: `Bool.cond_eq_ite` does not have the `[simp]` attribute
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:130:77: `Bool.cond_eq_ite` does not have the `[simp]` attribute
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:130:16: unsolved goals
+p : ℕ
+k : Type
+inst✝² : Field k
+inst✝¹ : EmbeddedInQpBar p k
+D :
+  ∀ {V : CommAlg k ⥤ Type 1} {U : Subfunctor V} [s : IsChartCovered 1 V],
+    IsOpenSub U → PairRestrictBijective (relFreeAb U)
+ξ : HodgeH (relFreeAb (offPoints {affinePoint 0 0})) 1
+G✝ : IsPointSum {affinePoint 0 0} 1 ξ
+hX : CutsOutLocus (projSpace k 1) (ComesFromPoints {affinePoint 0 0}) (stdChart k 1 0).point X
+h₁ :
+  (fieldLocus fun x1 x2 ↦ ¬ComesFromPoints {affinePoint 0 0} x1 x2).preimage (pointMap (stdChart k 1 0).point) ≤
+    (offPoints {affinePoint 0 0}).preimage (pointMap (stdChart k 1 0).point)
+ξT : H (genericOver ⋙ relFreeAb (offPoints {affinePoint 0 0})) genericCoeff (1 + 1)
+hξ : (hodgeTateMap 1) ξ = restrictToPairs ξT
+E :
+  restrictToPairs
+      ((H.map genericCoeff (genericOver.whiskerLeft (relFreeAb.map (pointMap (stdChart k 1 0).point) h₁)) 2) ξT) =
+    restrictToPairs
+      ((H.map genericCoeff (genericOver.whiskerLeft (relFreeAb.map (pointMap { down := X }) ⋯)) 2)
+        (⋯.extClass.comp ((H.map genericCoeff (genericOver.whiskerLeft Gm.ofCoord) 1) ⋯.extClass) ⋯))
+G :
+  (hodgeTateMap 1) (pointClass 1 (affinePoint 0 0)) =
+    restrictToPairs ((H.map genericCoeff (genericOver.whiskerLeft (relFreeAb.π (offPoints {affinePoint 0 0}))) 2) ξT)
+N✝ : AbFunctor PadicTest
+n✝ : ℕ
+inst✝ : HasFlatValues N✝
+x : H N✝ genericCoeff n✝
+s :
+  _root_.cup (genericAlg ⋙ forget₂ (CommAlg ℂ_[p]) (AlgCat ℂ_[p])).mulPairing x
+      ((H.map genericCoeff (genericOver.whiskerLeft (relFreeAb.π (offPoints {affinePoint 0 0}))) 2) ξT) ⋯ =
+    0
+A : tilt ⋙ reprBy (monoidAlg ℚ≥0) ⟶ thickeningOver ⋙ affineSpace k 1 :=
+  { app := fun x ↦ ↾fun t ↦ { down := fun x_1 ↦ (teichmullerLift x) ((Hom.hom t.down) (AddMonoidAlgebra.single 1 1)) },
+    naturality := ⋯ }
+b : tilt ⋙ reprBy (monoidAlg ℚ≥0) ⟶ genericOver ⋙ affineSpace k 1 := A ≫ whiskerRight proj (affineSpace k 1)
+g :
+  ∀ (c : PadicTest) (i : Bool) (t : (fun X ↦ X) ((tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c)),
+    (ConcreteCategory.hom (b.app c)) { down := charTwist epsPow (bif i then ↑coeHom else -↑coeHom) ≫ t.down } =
+      (ConcreteCategory.hom (b.app c)) t
+T : affineSpace k 1 ⟶ reprBy (stdChart k 1 0).R :=
+  { app := fun x ↦ ↾fun x_1 ↦ { down := ofHom (aeval x_1.down) }, naturality := ⋯ }
+φ : twoDiscs ⟶ genericOver ⋙ projSpace k 1 :=
+  sigma.desc fun i ↦ b ≫ genericOver.whiskerLeft (T ≫ pointMap (stdChart k 1 (Bool.rec 1 0 i.down)).point)
+U :
+  ∀ (c : PadicTest) (t : monoidAlg ℚ ⟶ tilt.obj c),
+    ((ConcreteCategory.hom (A.app c)) { down := discToTorus ↑coeHom ≫ t }).down 0 *
+        ((ConcreteCategory.hom (A.app c)) { down := discToTorus (-↑coeHom) ≫ t }).down 0 =
+      1
+W : freeAb.obj (tiltPointsSum pointOrTorus) ⟶ thickeningOver ⋙ freeAb.obj unimodular.toFunctor :=
+  projFirst ≫
+    desc
+      (fun x1 x2 ↦ FreeAbelianGroup.of ⟨(ConcreteCategory.hom (A.app x1)) { down := discToTorus ↑coeHom ≫ x2.down }, ⋯⟩)
+      ⋯
+ε : {X : PadicTest ⥤ Type 1} → freeAb.obj X ⟶ genericCoeff := fun {X} ↦ desc (fun c x ↦ { down := 1 }) ⋯
+w✝⁴ w✝³ : AbFunctor PadicTest
+w✝² :
+  w✝⁴ ⟶
+    ({ X₁ := freeAb.obj unimodular.toFunctor, X₂ := freeAb.obj (affineSpace k 1), X₃ := relFreeAb unimodular,
+            f := freeAb.map unimodular.ι, g := relFreeAb.π unimodular, zero := ⋯ }.map
+        (restrictAlong genericOver)).X₃
+w✝¹ : freeAb.obj (pointFunctor PadicTest) ⟶ w✝³
+w✝ : TotalH w✝⁴ w✝³
+J :
+  ∀ (Q R : AbFunctor PadicTest) (g : freeAb.obj twoDiscs ⟶ Q) (r : Q ⟶ R)
+    (s :
+      ({ X₁ := freeAb.obj unimodular.toFunctor, X₂ := freeAb.obj (affineSpace k 1), X₃ := relFreeAb unimodular,
+                f := freeAb.map unimodular.ι, g := relFreeAb.π unimodular, zero := ⋯ }.map
+            (restrictAlong genericOver)).X₃ ⟶
+        R),
+    gluing ≫ g = 0 →
+      (oneSub fun x ↦ charTwist epsPow (bif x.down then ↑coeHom else -↑coeHom)) ≫ g = 0 →
+        g ≫ r =
+            (projFirst ≫ freeAb.map b) ≫
+              ({ X₁ := freeAb.obj unimodular.toFunctor, X₂ := freeAb.obj (affineSpace k 1), X₃ := relFreeAb unimodular,
+                        f := freeAb.map unimodular.ι, g := relFreeAb.π unimodular, zero := ⋯ }.map
+                    (restrictAlong genericOver)).g ≫
+                s →
+          ∃ t, t ≫ r = w✝² ≫ s
+I :
+  ∀ (E : Type 1) [inst : Category.{0, 1} E] (Φ : (PadicTest ⥤ Ab) ⥤ AbFunctor E) [inst_1 : IsExactFunctor Φ]
+    (F : AbFunctor E),
+    (∀ (n : ℕ), Subsingleton (H (Φ.obj (Limits.cokernel gluing)) F n)) →
+      (∀ (N : AbFunctor E) (τ : N ⟶ Φ.obj (freeAb.obj (pointFunctor PadicTest)))
+          (m :
+            TotalH
+              (Φ.obj
+                { X₁ := genericCoeff, X₂ := thickeningOver ⋙ forget₂ (CommAlg k) CommRingCat ⋙ Gm,
+                    X₃ := genericOver ⋙ forget₂ (CommAlg k) CommRingCat ⋙ Gm, f := oneSubMu,
+                    g := whiskerRight proj (forget₂ (CommAlg k) CommRingCat ⋙ Gm), zero := ⋯ }.X₁)
+              F)
+          (s : TotalH (Φ.obj w✝³) F),
+          (TotalH.comp (homClass (Φ.map w✝²)))
+                ((TotalH.comp
+                    ((TotalH.map Φ)
+                      (⋯.extClass.comp
+                          ((H.map
+                              { X₁ := genericCoeff, X₂ := thickeningOver ⋙ forget₂ (CommAlg k) CommRingCat ⋙ Gm,
+                                  X₃ := genericOver ⋙ forget₂ (CommAlg k) CommRingCat ⋙ Gm, f := oneSubMu,
+                                  g := whiskerRight proj (forget₂ (CommAlg k) CommRingCat ⋙ Gm), zero := ⋯ }.X₁
+                              (genericOver.whiskerLeft Gm.ofCoord) 1)
+                            ⋯.extClass)
+                          ⋯).toTotalH))
+                  m) =
+              (TotalH.comp ((TotalH.map Φ) w✝)) s →
+            (TotalH.comp (homClass (τ ≫ Φ.map (origin { down := true } ≫ projFirst ≫ ε)))) m =
+              (TotalH.comp (homClass (τ ≫ Φ.map w✝¹))) s) ∧
+        Function.Surjective ⇑(TotalH.comp ((TotalH.map Φ) w✝))
+m :
+  ∀ (A : CommAlg k) (ψ : (stdChart k 1 1).R ⟶ A),
+    relFreeAb.mk (offPoints {affinePoint 0 0}) ((ConcreteCategory.hom ((projSpace k 1).map ψ)) (stdChart k 1 1).point) =
+      0
+⊢ ∀ (A : PadicTest) (y : twoDiscs.obj A),
+    FreeAbelianGroup.of
+        ((ConcreteCategory.hom ((pointMap (stdChart k 1 (Bool.rec 1 0 y.fst.down)).point).app (genericOver.obj A)))
+          ((ConcreteCategory.hom (T.app (genericOver.obj A))) ((ConcreteCategory.hom (b.app A)) y.snd))) =
+      FreeAbelianGroup.of
+        ((ConcreteCategory.hom ((pointMap (stdChart k 1 (Bool.rec 1 0 y.fst.down)).point).app (genericOver.obj A)))
+          ((ConcreteCategory.hom (T.app (genericOver.obj A)))
+            ((ConcreteCategory.hom (b.app A))
+              { down := charTwist epsPow (bif y.fst.down then ↑coeHom else -↑coeHom) ≫ y.snd.down })))
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:130:74: This simp argument is unused:
+  g
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [freeAb, φ, sigma.desc, -Bool.cond_eq_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+ℹ [6174/6215] Built New.Exchange.AlgebraicPartDefs (33s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Exchange/AlgebraicPartDefs.lean:15:17: Try these:
+  [apply] [grind =] for pattern: [@Membership.mem (Fin #3) (Finset (Fin _)) _ (attachFin #2 #3 #1) #0]
+  [apply] [grind =_] for pattern: [@Membership.mem `[ℕ] `[Finset ℕ] `[SetLike.instMembership] #2 (@Fin.val #3 #0)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Exchange/AlgebraicPartDefs.lean:15:17: Try these:
+  [apply] [grind =] for pattern: [Fintype.card (@Subtype #4 #2) #1]
+  [apply] [grind =_] for pattern: [@card #4 (@filter _ #2 #0 (@univ _ #3))]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Exchange/AlgebraicPartDefs.lean:15:17: Try these:
+  [apply] [grind .] for pattern: [@Neg.neg (Units #3 _) _ #0]
+  [apply] [grind =>] for pattern: [CharZero #3 _, @Neg.neg (Units _ _) _ #0]
+✔ [6175/6215] Built New.Filling.GramLiouville (9.9s)
+ℹ [6176/6215] Built New.Columns.JetExponentBound (56s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/JetExponentBound.lean:46:17: Try these:
+  [apply] [grind
+    .] for pattern: [@Membership.mem _ (Submodule _ _ _ _ _) _ (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ (@Data.inducedPlace #5 #4 #3 #2 #1 #0)) (@NatCast.natCast _ _ #3)]
+  [apply] [grind
+    =>] for pattern: [Fact (Nat.Prime #3), @Membership.mem _ (Submodule _ _ _ _ _) _ (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ (@Data.inducedPlace #5 #4 #3 #2 #1 #0)) (@NatCast.natCast _ _ #3)]
+  [apply] [grind! .] for pattern: [@Data.inducedPlace #5 #4 #3 #2 #1 #0]
+  [apply] [grind! =>] for pattern: [Nat.Prime #3, @Data.inducedPlace #5 #4 #3 #2 #1 #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/JetExponentBound.lean:46:17: Try these:
+  [apply] [grind =] for pattern: [@Data.inducedPlace #6 #5 #4 #3 #2 (@HMul.hMul _ _ _ _ #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HSMul.hSMul _ (IsDedekindDomain.HeightOneSpectrum _ _) (IsDedekindDomain.HeightOneSpectrum _ _) _ #0 (@Data.inducedPlace #6 #5 #4 #3 #2 #1)]
+  [apply] [grind =>] for pattern: [Fact (Nat.Prime #4), @Data.inducedPlace #6 #5 #4 #3 #2 (@HMul.hMul _ _ _ _ #1 #0)]
+  [apply] [grind! =>] for pattern: [Nat.Prime #4, @Data.inducedPlace #6 #5 #4 #3 #2 (@HMul.hMul _ _ _ _ #1 #0)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/JetExponentBound.lean:46:17: Try these:
+  [apply] [grind =] for pattern: [@Dvd.dvd `[ℕ] `[instDvd] #3 (@HMul.hMul `[ℕ] `[ℕ] `[ℕ] `[instHMul] #2 #1)]
+  [apply] [grind =_] for pattern: [@Dvd.dvd `[ℕ] `[instDvd] #3 #2, @Dvd.dvd `[ℕ] `[instDvd] #3 #1]
+  [apply] [grind
+    =>] for pattern: [Nat.Prime #3, @Dvd.dvd `[ℕ] `[instDvd] #3 (@HMul.hMul `[ℕ] `[ℕ] `[ℕ] `[instHMul] #2 #1)]
+  [apply] [grind! =>] for pattern: [Nat.Prime #3, @HMul.hMul `[ℕ] `[ℕ] `[ℕ] `[instHMul] #2 #1]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/JetExponentBound.lean:46:17: Try these:
+  [apply] [grind =] for pattern: [@Dvd.dvd `[ℕ] `[instDvd] #3 #2]
+  [apply] [grind .] for pattern: [Nat.Prime #3, Nat.Prime #2]
+  [apply] [grind <=] for pattern: [Nat.Prime #2, Nat.Prime #3]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/JetExponentBound.lean:46:17: Try these:
+  [apply] [grind .] for pattern: [N₀ #4, towerDeg #3, Fact (Nat.Prime #2)]
+  [apply] [grind
+    ←] for pattern: [@Dvd.dvd `[ℕ] `[instDvd] #2 (@HMul.hMul `[ℕ] `[ℕ] `[ℕ] `[instHMul] (@HMul.hMul `[ℕ] `[ℕ] `[ℕ] `[instHMul] (N₀ #4) (towerDeg #3)) (d #4))]
+  [apply] [grind
+    <=] for pattern: [N₀ #4, towerDeg #3, @DFunLike.coe (MulChar _ _ `[ℤ] `[CommSemiring.toCommMonoidWithZero]) _ _ _ (chiK (d #4) _) (@NatCast.natCast _ _ #2)]
+  [apply] [grind
+    =>] for pattern: [Fact (Nat.Prime #2), @DFunLike.coe (MulChar _ _ `[ℤ] `[CommSemiring.toCommMonoidWithZero]) _ _ _ (chiK (d #4) _) (@NatCast.natCast _ _ #2), towerDeg #3]
+  [apply] [grind! .] for pattern: [N₀ #4, towerDeg #3, Nat.Prime #2]
+  [apply] [grind! <=] for pattern: [N₀ #4, towerDeg #3, @NatCast.natCast _ _ #2]
+  [apply] [grind! =>] for pattern: [Nat.Prime #2, d #4, towerDeg #3]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/JetExponentBound.lean:46:17: Try these:
+  [apply] [grind
+    .] for pattern: [@HSMul.hSMul _ (IsDedekindDomain.HeightOneSpectrum _ _) (IsDedekindDomain.HeightOneSpectrum _ _) _ #3 #2, Fact (Nat.Prime #5)]
+  [apply] [grind
+    <=] for pattern: [@HSMul.hSMul _ (IsDedekindDomain.HeightOneSpectrum _ _) (IsDedekindDomain.HeightOneSpectrum _ _) _ #3 #2, @DFunLike.coe (MulChar _ _ `[ℤ] `[CommSemiring.toCommMonoidWithZero]) _ _ _ (chiK (d #7) _) (@NatCast.natCast _ _ #5)]
+  [apply] [grind
+    =>] for pattern: [Fact (Nat.Prime #5), @Membership.mem _ (Submodule _ _ _ _ _) _ (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ #2) (@NatCast.natCast _ _ #5), @DFunLike.coe (MulChar _ _ `[ℤ] `[CommSemiring.toCommMonoidWithZero]) _ _ _ (chiK (d #7) _) (@NatCast.natCast _ _ #5), @HSMul.hSMul _ (IsDedekindDomain.HeightOneSpectrum _ _) (IsDedekindDomain.HeightOneSpectrum _ _) _ #3 #2]
+  [apply] [grind!
+    .] for pattern: [@HSMul.hSMul _ (IsDedekindDomain.HeightOneSpectrum _ _) (IsDedekindDomain.HeightOneSpectrum _ _) _ #3 #2, Nat.Prime #5]
+  [apply] [grind!
+    =>] for pattern: [Nat.Prime #5, @IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ #2, d #7, @HSMul.hSMul _ (IsDedekindDomain.HeightOneSpectrum _ _) (IsDedekindDomain.HeightOneSpectrum _ _) _ #3 #2]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/JetExponentBound.lean:46:17: Try these:
+  [apply] [grind =] for pattern: [@star #2 _ (@star _ _ #0)]
+  [apply] [grind! .] for pattern: [@star #2 _ #0]
+✔ [6177/6218] Built New.Exchange.SteepParameters (29s)
+✔ [6178/6218] Built Lib.Cohomology.Hodge.FixedPointFormula (27s)
+✔ [6179/6218] Built Lib.PadicHodge.Limit.HodgeTateProjectors (20s)
+✔ [6180/6218] Built New.Selmer.FitTwists (18s)
+✔ [6181/6218] Built New.Rows.LineCoordinates (28s)
+✔ [6182/6218] Built New.Seesaw.GradingsOfY (23s)
+✔ [6184/6219] Built Lib.Cohomology.PointClass.PointClassProduct (8.9s)
+✔ [6185/6219] Built New.Filling.NearTerms (26s)
+✖ [6186/6219] Building New.Columns.ChainValuation (20s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/ChainValuation.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/New/Columns/ChainValuation.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/New/Columns/ChainValuation.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/New/Columns/ChainValuation.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/New/Columns/ChainValuation.setup.json --json
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/ChainValuation.lean:129:36: failed to synthesize instance of type class
+  SubsemiringClass (Subring ?m.763) ?m.763
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/ChainValuation.lean:129:84: unsolved goals
+E n : Type
+inst✝⁵ : Field E
+inst✝⁴ : CMType E
+inst✝³ : Fintype n
+κ : InfinitePlace E → ℕ → ℕ
+e : InfinitePlace E → ℤ
+K : Subgroup (Gf E n)
+inst✝² : IsLevel K
+inst✝¹ : Nonempty n
+free : ∀ (g : Gf E n), classAut stdRatPoints K g = ⊥
+N M : ℕ
+inst✝ : NeZero N
+h : ↑N ∈ differentIdeal ℤ (𝓞 E)
+hM : Fintype.card n * Fintype.card (InfinitePlace E) + boxes κ (Fintype.card n) ≤ M
+B : ℝ
+hB : ↑(shortBasisConst E n N) ^ (6 * M) ≤ B
+φ : SubmoduleElem (levelSpace (algFormRep κ e) K)
+x✝⁵ : φ ∈ ⊤
+c : DoubleCoset.Quotient ↑(stdSpace E n).embFin.range ↑K
+x✝⁴ : c ∈ univ
+Y : Gf E n → GL n E
+b : ∀ (g : Gf E n), IsIntMatrix (Ô E) (↑↑g⁻¹ * (↑(Y g)).map ⇑(algebraMap E (𝔸f E)))
+hZ : ∀ (g : Gf E n) (φ : E →+* ℂ) (i j : n), ‖φ (↑(Y g) i j)‖ ≤ ↑(shortBasisConst E n N)
+A : {R : Type} →
+  [inst : NormedField R] → (ℂ →+* R) → Matrix (WeylIndexFam (fun x ↦ n) κ) (WeylIndexFam (fun x ↦ n) κ) R :=
+  fun {R} [NormedField R] f ↦
+    (∏ τ, GeneralLinearGroup.det ((GeneralLinearGroup.map (weightEmbedding f τ)) (Y (Quotient.out c ^ e τ)))) •
+      (weylRep κ 0) fun x ↦ (GeneralLinearGroup.map (weightEmbedding f x)) (Y (Quotient.out c))
+y : ((_ : InfinitePlace E) × n) × ℕ → ℂ
+o : y ∈ Set.univ.pi fun x ↦ orderOf ⁻¹' Set.Ioi 0
+x✝³ : (eval y) (detPow ℂ (fun x ↦ n) 0) ≠ 0
+m :
+  ∀ {R : Type} [inst : NormedField R] (f : ℂ →+* R),
+    ⇑f ∘ (A (RingHom.id ℂ) *ᵥ weylEval (fun x ↦ n) κ y) = A f *ᵥ weylEval (fun x ↦ n) κ (⇑f ∘ y) ∧
+      ∀ (x : ((_ : InfinitePlace E) × n) × ℕ), ‖f (y x)‖ ≤ 1
+p : ℕ
+x✝² : Fact (Nat.Prime p)
+x✝¹ : PadicPlace p
+g : Gf E n
+x✝ : WeylIndexFam (fun x ↦ n) κ
+⊢ ∀ (i : ((_ : InfinitePlace E) × n) × ℕ →₀ ℕ),
+    ¬coeff i ?m.753 = 0 → ?m.752 (coeff i ?m.753) ∈ NormedField.valuation.integer
+error: Lean exited with code 1
+✔ [6187/6221] Built New.SiegelWeil.AuxPairVanishing (33s)
+✔ [6193/6225] Built Lib.Shimura.Eigenspace.EigenQuotient (77s)
+✔ [6194/6228] Built New.Exchange.GridModuli (18s)
+✔ [6199/6236] Built New.Exchange.CharacterLiftNorm (27s)
+⚠ [6201/6236] Replayed Lib.Shimura.ThetaNormality.RiemannRelation
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/ThetaNormality/RiemannRelation.lean:125:89: This simp argument is unused:
+  q.pos
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [IsRiemannTuple, ↓sizeAt_pow, sizeAt, *, field, pow_add] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [6204/6238] Built Lib.PadicHodge.Limit.LocalLimit (37s)
+✔ [6205/6243] Built New.SiegelWeil.DescentsVanishPlanes (21s)
+✔ [6207/6243] Built Lib.PadicHodge.Crystalline.GoodCriterion (7.5s)
+✔ [6208/6243] Built Lib.Shimura.GoodReduction.GaussUnfolding (22s)
+✔ [6209/6243] Built Lib.ClassField.Places.Conjugation (12s)
+✔ [6210/6249] Built Lib.Shimura.Uniformisation.AppellHumbert (43s)
+✔ [6211/6251] Built New.Filling.BoxPartition (62s)
+✔ [6212/6251] Built Lib.GaloisRep.WeightCongruence.WeightCongruence (42s)
+✔ [6213/6255] Built Lib.PadicHodge.Characters.UnramifiedPeriods (32s)
+✔ [6214/6255] Built Lib.LocalGL.Iwahori.HeckeOnLineStabiliser (19s)
+ℹ [6215/6255] Built Lib.Shimura.GoodReduction.PeakContraction (28s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/GoodReduction/PeakContraction.lean:194:95: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [6216/6256] Built New.Core.ClassCountBound (8.8s)
+✔ [6217/6256] Built Lib.PadicHodge.Characters.LocalCharacters (8.9s)
+✔ [6218/6256] Built Lib.ClassField.Grunwald.Grunwald (11s)
+⚠ [6219/6256] Built New.Columns.SizeEstimates (12s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Columns/SizeEstimates.lean:72:36: This simp argument is unused:
+  NeZero.pos
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [-cast_add, NeZero.one_le, ne, log_mul, mul_add, ← mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [6221/6256] Built Lib.Shimura.Uniformisation.ModelAlongArc (43s)
+✔ [6222/6256] Built New.Heights.OneDeterminant (15s)
+ℹ [6223/6256] Built Lib.LocalGL.Tadic.ChainLemma (29s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Tadic/ChainLemma.lean:174:2: Try this:
+  [apply] field_simp [(hB.1 x h0).ne']
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Tadic/ChainLemma.lean:175:89: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [6224/6256] Built Lib.GaloisRep.Division.MultiplicityFreeSum (39s)
+✖ [6225/6256] Building Lib.GaloisRep.Main.AttachedDeterminant (39s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/Main/AttachedDeterminant.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/GaloisRep/Main/AttachedDeterminant.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/GaloisRep/Main/AttachedDeterminant.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/GaloisRep/Main/AttachedDeterminant.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/GaloisRep/Main/AttachedDeterminant.setup.json --json
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/Main/AttachedDeterminant.lean:252:29: failed to synthesize instance of type class
+  SubmonoidClass (Subgroup (?m.296 × ℂˣ)) (?m.296 × ℂˣ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/Main/AttachedDeterminant.lean:254:64: Invalid projection: Type of
+  a
+is not known; cannot resolve projection `2`
+error: Lean exited with code 1
+✔ [6226/6257] Built Lib.Shimura.ThetaModuli.FamilyFromPoints (35s)
+✔ [6227/6257] Built New.Rows.LineArithmetic (38s)
+✔ [6234/6258] Built Lib.Shimura.GoodReduction.ArcReduction (11s)
+✔ [6237/6264] Built Lib.Shimura.Uniformisation.BallModel (42s)
+✔ [6238/6267] Built Lib.DiscreteSeries.Bessel.BesselNormInvariance (3.6s)
+✔ [6239/6273] Built Lib.GaloisRep.EvenRank.ThetaLift (24s)
+ℹ [6240/6273] Built New.RealPlace.GramSectionBounds (14s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/GramSectionBounds.lean:110:54: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [6241/6275] Built Lib.General.NumberTheory.FundamentalDomains (13s)
+⚠ [6242/6289] Built Lib.DiscreteSeries.Bessel.RealMeasures (33s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Bessel/RealMeasures.lean:143:52: Unused tactic linter: `fun_prop` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Bessel/RealMeasures.lean:143:52: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [6247/6289] Built New.Seesaw.EqualLinesOrbit (17s)
+✔ [6248/6289] Built New.RealPlace.GramSection (24s)
+✔ [6250/6289] Built Lib.Adelic.Adeles.FinitePlaceDensity (28s)
+✔ [6251/6289] Built New.Filling.LinkPairing (42s)
+✔ [6252/6289] Built New.Seesaw.StandardLatticeLevel (20s)
+⚠ [6253/6289] Built New.RealPlace.LocalTheorem (41s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/LocalTheorem.lean:136:54: This simp argument is unused:
+  Φ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [upperPairing, descConv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [6254/6289] Built New.RealPlace.CellNeighbourhood (47s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/CellNeighbourhood.lean:150:63: Try this:
+  [apply] field_simp
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/CellNeighbourhood.lean:163:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [6255/6294] Built New.RealPlace.BesselOrthonormal (8.8s)
+✔ [6256/6294] Built New.Filling.StandardLevel (45s)
+✔ [6257/6294] Built New.Filling.GlobalSieve (43s)
+✔ [6258/6296] Built New.RealPlace.VolumeKernel (23s)
+✔ [6259/6296] Built Lib.DiscreteSeries.Bruhat.ComplexPlace (27s)
+✔ [6260/6299] Built New.Filling.UnipotentCovolume (35s)
+ℹ [6261/6299] Built New.RealPlace.SobolevCell (38s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/SobolevCell.lean:134:10: Try this:
+  [apply] field_simp
+✔ [6262/6299] Built New.Filling.TopFloor (29s)
+ℹ [6263/6304] Built Lib.DiscreteSeries.Bruhat.ComplexFloorMeasure (9.7s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure.lean:53:70: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [6264/6306] Built New.DiscreteSeries.BesselExistence (36s)
+ℹ [6265/6306] Built New.RealPlace.OpenCellBound (31s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/OpenCellBound.lean:30:57: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/OpenCellBound.lean:75:47: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [6266/6306] Built New.RealPlace.ComplexGauge (34s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/ComplexGauge.lean:102:51: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/ComplexGauge.lean:144:59: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/ComplexGauge.lean:170:26: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/ComplexGauge.lean:179:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/ComplexGauge.lean:179:54: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [6267/6306] Built New.Filling.AmplitudeSums (41s)
+✔ [6268/6306] Built New.Seesaw.LinesStep (20s)
+✔ [6269/6306] Built New.Seesaw.AdmissibleEvaluation (38s)
+✔ [6270/6306] Built New.RealPlace.BesselCut (32s)
+✔ [6271/6308] Built New.RealPlace.ComplexShells (50s)
+✔ [6273/6309] Built New.Filling.PoincareSeries (42s)
+✔ [6274/6309] Built New.Filling.SchurTest (30s)
+⚠ [6275/6309] Built New.RealPlace.BandLimits (13s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/BandLimits.lean:170:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/RealPlace/BandLimits.lean:183:61: This simp argument is unused:
+  Complex.norm_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [β, hx, Complex.ofRealLI_apply, Complex.star_def, Complex.conj_mul']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [6276/6309] Built New.Filling.GlobalToLocal (38s)
+✔ [6277/6310] Built New.Filling.ColumnCoords (9.6s)
+✔ [6278/6313] Built New.Rows.RealMatching (24s)
+✔ [6279/6313] Built Lib.Weil.Fock.ReproducingFormula (19s)
+✔ [6280/6314] Built New.Weil.FockCoeffDecay (7.4s)
+✖ [6281/6314] Building Lib.Shimura.Uniformisation.LiftedIsogenies (293s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/Uniformisation/LiftedIsogenies.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/Shimura/Uniformisation/LiftedIsogenies.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/Shimura/Uniformisation/LiftedIsogenies.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/Shimura/Uniformisation/LiftedIsogenies.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/Shimura/Uniformisation/LiftedIsogenies.setup.json --json
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/Uniformisation/LiftedIsogenies.lean:92:14: could not synthesize default value for parameter 'b' using tactics
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/Uniformisation/LiftedIsogenies.lean:92:14: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/Uniformisation/LiftedIsogenies.lean:23:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Lean exited with code 1
+⚠ [6285/6314] Built New.Filling.ThinClasses (27s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Filling/ThinClasses.lean:101:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [6290/6314] Built New.Filling.FixedLines (31s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Filling/FixedLines.lean:69:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [6296/6319] Built New.Rows.Carrier (17s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Rows/Carrier.lean:75:60: Try this:
+  [apply] field_simp
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Rows/Carrier.lean:168:2: Try this:
+  [apply] field_simp [measureReal_univ_ne_zero]

@@ -1,0 +1,1027 @@
+ℹ [4557/4734] Replayed Lib.General.NumberTheory.Embeddings
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/NumberTheory/Embeddings.lean:12:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+ℹ [4726/4921] Replayed Lib.General.NumberTheory.ClassNumberBound
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/NumberTheory/ClassNumberBound.lean:23:83: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5147/5220] Replayed Lib.Shimura.Uniformisation.LieExponential
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/Uniformisation/LieExponential.lean:247:78: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5273/5311] Replayed Lib.ClassField.Places.PadicDecomposition
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/Places/PadicDecomposition.lean:56:67: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5285/5311] Built Lib.Adelic.QuotientMeasure.Unimodular (9.2s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/QuotientMeasure/Unimodular.lean:145:65: Try this:
+  [apply] field_simp
+ℹ [5286/5376] Built New.Data.Different (15s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Different.lean:159:64: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5294/5376] Replayed Lib.ClassField.GreenbergWiles.ExtendCharacter
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/GreenbergWiles/ExtendCharacter.lean:33:75: Try this:
+  [apply] ring_nf!
+  
+  The `ring!` tactic failed to close the goal. Use `ring_nf!` to obtain a normal form.
+    
+  Note that `ring!` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5312/5376] Replayed Lib.Weil.Fock.FockAction
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockAction.lean:49:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5313/5376] Replayed Lib.Weil.Fock.FockTensor
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockTensor.lean:61:48: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockTensor.lean:160:31: This simp argument is unused:
+  (MeasurableEquiv.measurable _).aemeasurable
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [realMeasure, pow_mul', -inv_pow, Measure.map_smul, measurePreserving_curry.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [5317/5376] Replayed Lib.Weil.Fock.MixedFockModel
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/MixedFockModel.lean:37:16: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/MixedFockModel.lean:113:47: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/MixedFockModel.lean:147:38: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5318/5376] Replayed Lib.Weil.Fock.FockHarmonicCoeff
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockHarmonicCoeff.lean:34:79: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockHarmonicCoeff.lean:39:82: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5320/5410] Replayed Lib.GLn.SchurModule.Interlacing
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GLn/SchurModule/Interlacing.lean:41:49: This simp argument is unused:
+  DFunLike.ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [X_pow_eq_monomial, Polynomial.coeff_mul_X_pow', Finsupp.ext_iff, apply_ite Polynomial.coeff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [5324/5410] Replayed Lib.DiscreteSeries.Rigidity.CasimirBound
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Rigidity/CasimirBound.lean:108:17: Try this:
+  [apply] [grind =] for pattern: [@Neg.neg _ _ #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Rigidity/CasimirBound.lean:182:2: Try this:
+  [apply] field_simp
+ℹ [5327/5410] Replayed Lib.DiscreteSeries.Haar.SphereFibreIntegral
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Haar/SphereFibreIntegral.lean:35:74: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5328/5410] Built Lib.General.Analysis.FundamentalDomain (8.0s)
+✔ [5330/5410] Built Lib.Adelic.QuotientMeasure.IwasawaIntegration (8.9s)
+✔ [5331/5413] Built Lib.Adelic.Adeles.RationalPoints (6.4s)
+✔ [5332/5413] Built Lib.Shimura.ComplexTheta.ThetaDimension (20s)
+✔ [5333/5413] Built Lib.Adelic.QuotientMeasure.CocompactIntegrable (6.9s)
+✔ [5334/5413] Built Lib.Adelic.Adeles.AdditiveCharBasic (4.1s)
+✔ [5335/5413] Built Lib.ClassField.Places.AdeleNorm (7.4s)
+⚠ [5337/5413] Built Lib.Adelic.Adeles.AdelicModulus (5.1s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/Adeles/AdelicModulus.lean:60:58: This simp argument is unused:
+  ← WithZero.exp_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all +decide [Ideal.mem_span_singleton, Subtype.ext_iff, dvd_def, ← and_forall_ne w,
+    exists_eq_mul_iff_v_le, mem_Ô.1, ← lt_mul_exp_iff_le]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5338/5413] Built Lib.DiscreteSeries.Haar.HaarMass (4.9s)
+✔ [5339/5413] Built Lib.CM.Sigma.SigmaFunction (11s)
+✔ [5340/5413] Built Lib.Adelic.Adeles.AdeleSelfDual (5.3s)
+✔ [5341/5417] Built Lib.ClassField.HeckeCharacter.CharacterLevels (6.0s)
+✔ [5343/5417] Built Lib.Adelic.Adeles.NormAbsValue (3.1s)
+⚠ [5344/5417] Built Lib.ClassField.Local.ArtinMapAtPlace (15s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/Local/ArtinMapAtPlace.lean:273:50: This simp argument is unused:
+  exp_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5345/5417] Built Lib.Weil.Unramified.HeckeGL (7.4s)
+✔ [5346/5417] Built Lib.ClassField.HeckeL.IdelicThetaSum (15s)
+✔ [5347/5417] Built Lib.General.LinearAlgebra.ExpSurjective (7.1s)
+✔ [5348/5417] Built Lib.Adelic.Witt.SpaceOperations (14s)
+ℹ [5349/5417] Built Lib.Shimura.GoodReduction.ThetaOrthogonality (9.6s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/GoodReduction/ThetaOrthogonality.lean:147:85: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5350/5417] Built Lib.Weil.Construction.AdelicHeisenberg (5.1s)
+✔ [5351/5417] Built Lib.Adelic.Adeles.MatrixApprox (4.9s)
+✔ [5352/5418] Built Lib.CM.Sigma.CurveTheta (20s)
+✔ [5353/5418] Built Lib.ClassField.HeckeCharacter.CharacterConjugates (10s)
+ℹ [5354/5418] Built Lib.DiscreteSeries.Rigidity.AnalyticVectors (9.1s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Rigidity/AnalyticVectors.lean:32:74: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5355/5418] Built Lib.Weil.Unramified.SphericalHecke (13s)
+✔ [5356/5418] Built Lib.DiscreteSeries.Holomorphic.MinorEquivariance (7.6s)
+ℹ [5357/5418] Built Lib.Adelic.Reduction.MinkowskiSecond (21s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/Reduction/MinkowskiSecond.lean:182:13: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5358/5418] Built Lib.Weil.Construction.FiniteHeisenberg (3.0s)
+✖ [5359/5418] Building Lib.LocalGL.Shintani.LabelCharacters (22s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Shintani/LabelCharacters.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/LocalGL/Shintani/LabelCharacters.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/LocalGL/Shintani/LabelCharacters.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/LocalGL/Shintani/LabelCharacters.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/LocalGL/Shintani/LabelCharacters.setup.json --json
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Shintani/LabelCharacters.lean:352:0: cannot omit referenced section variable `inst✝⁸`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Shintani/LabelCharacters.lean:356:17: declaration uses `sorry`
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Shintani/LabelCharacters.lean:356:17: (kernel) unknown constant 'simClassOf_leftMulMatrix'
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Shintani/LabelCharacters.lean:382:67: aesop: failed to prove the goal after exhaustive search.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Shintani/LabelCharacters.lean:382:64: unsolved goals
+k : Type u_4
+k' : Type u_5
+K : Type u_7
+L : Type u_6
+inst : Field k
+inst_1 : Field k'
+inst_2 : Algebra k k'
+inst_3 : Finite k
+inst_4 : Finite k'
+inst_5 : Field K
+inst_6 : Algebra k K
+inst_7 : Algebra k' K
+inst_8 : IsScalarTower k k' K
+θ : MulChar K ℂ
+inst_9 : Field L
+inst_10 : Finite L
+inst_11 : Algebra k L
+φ : k' ⊗[k] L →ₐ[k'] K
+this : Fintype (k' ⊗[k] L)
+g : Gal(k'/k) → k' ⊗[k] L ≃ₐ[k] k' ⊗[k] L := fun σ ↦ Algebra.TensorProduct.congr σ 1
+X : Hall k'
+σ : Gal(k'/k)
+s : HasFixedField k' σ
+b : Basis (Fin (finrank k L)) k L := finBasisOfFinrankEq k L ⋯
+B : Basis (Fin (finrank k L)) k' (k' ⊗[k] L) := TensorProduct.basis k' b
+q : ∀ (σ : Gal(k'/k)) (x : k' ⊗[k] L) (j : Fin (finrank k L)), (B.repr ((g σ) x)) j = σ ((B.repr x) j)
+β : Gal(k'/k) →* (k' ⊗[k] L)ˣ ≃* (k' ⊗[k] L)ˣ := MonoidHom.mk' (fun x ↦ Units.mapEquiv (g x).toMulEquiv) ⋯
+ϑ : (k' ⊗[k] L)ˣ ⋊[β] Gal(k'/k) → ℂ
+x : GL (Fin (finrank k L)) k' → ℂ
+c : IsClassFunction x
+a : IsChar ϑ
+u :
+  ∀
+    (s :
+      (k' ⊗[k] L)ˣ ⋊[MonoidHom.mk' (fun x ↦ Units.mapEquiv (Algebra.TensorProduct.congr x 1).toMulEquiv) ⋯] Gal(k'/k)),
+    ϑ s = ∏ τ, θ (φ ((Algebra.TensorProduct.map ↑τ ↑1) ↑s.left))
+w :
+  ∀ (σ : Gal(k'/k)),
+    HasFixedField k σ →
+      ∀
+        (s :
+          (k' ⊗[k] L)ˣ ⋊[MonoidHom.mk' (fun x ↦ Units.mapEquiv (Algebra.TensorProduct.congr x 1).toMulEquiv) ⋯]
+            Gal(k'/k))
+        (γ : (k' ⊗[k] L)ˣ),
+        s.right = σ →
+          s ^ orderOf σ = SemidirectProduct.inl γ → ∏ τ, θ (φ ((Algebra.TensorProduct.map ↑τ ↑1) ↑s.left)) = θ (φ ↑γ)
+h :
+  ∀ (B : Hall k'),
+    rankInner (finrank k L) X B =
+      finMean fun t ↦
+        (∏ x, (starRingEnd ℂ) (θ (φ ((Algebra.TensorProduct.map (↑x) (AlgHom.id k L)) ↑t)))) *
+          B (simClassOf (mulLeft k' ↑t))
+⊢ (finMean fun t ↦
+      (∏ x, (starRingEnd ℂ) (θ (φ ((Algebra.TensorProduct.map (↑x) (AlgHom.id k L)) ↑t)))) *
+        ⋯.choose (simClassOf (mulLeft k' ↑t))) =
+    finMean fun g ↦
+      (∏ x, (starRingEnd ℂ) (θ (φ ((Algebra.TensorProduct.map ↑x ↑1) ↑g)))) *
+        ⋯.choose (simClassOf (Matrix.toLin' ((leftMulMatrix (TensorProduct.basis k' (finBasisOfFinrankEq k L ⋯))) ↑g)))
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/LocalGL/Shintani/LabelCharacters.lean:387:2: Type mismatch: After simplification, term
+  rankInner_greenCuspidal_mulMu (⇑θ) ((AlgHom.liftEquiv k k' L K).invFun φ) ?m.1007
+ has type
+  (finMean fun g ↦ (starRingEnd ℂ) (greenCuspidal k (⇑θ) (simClassOf ↑g)) * mulMu ?m.1007 (simClassOf ↑g)) =
+    finMean fun z ↦ (starRingEnd ℂ) (θ (φ (1 ⊗ₜ[k] ↑z))) * ?m.1007 (simClassOf (mulLeft k ↑z))
+but is expected to have type
+  (finMean fun g ↦
+      (starRingEnd ℂ) (greenCuspidal k (⇑θ) (simClassOf ↑g)) * (⋯.choose (simClassOf ↑g) * moebius (simClassOf ↑g))) =
+    finMean fun g ↦ (starRingEnd ℂ) (θ (φ (1 ⊗ₜ[k] ↑g))) * ⋯.choose (simClassOf (Matrix.toLin' ((leftMulMatrix b) ↑g)))
+error: Lean exited with code 1
+✖ [5361/5424] Building Lib.CM.Sigma.PadicSeriesDefs (11s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/Sigma/PadicSeriesDefs.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/CM/Sigma/PadicSeriesDefs.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/CM/Sigma/PadicSeriesDefs.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/CM/Sigma/PadicSeriesDefs.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/CM/Sigma/PadicSeriesDefs.setup.json --json
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/Sigma/PadicSeriesDefs.lean:83:85: Try this:
+  [apply] field_simp [h0]
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/Sigma/PadicSeriesDefs.lean:111:2: `grind` failed
+case grind.2.2.2.2.2.2.2.1.2.1.2
+f g : ℂ → ℂ
+hf : AnalyticAt ℂ f 0
+hg : AnalyticAt ℂ g 0
+n : ℕ
+h :
+  ¬∑ x ∈ range (n + 1), ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹ =
+      ∑ x ∈ range (n + 1), iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹)
+h_1 :
+  ¬(fun x ↦ iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹)) = fun x ↦
+      ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+w : ℕ
+h_2 :
+  ¬iteratedDeriv w f 0 * (↑w !)⁻¹ * (iteratedDeriv (n - w) g 0 * (↑(n - w)!)⁻¹) =
+      ↑(n.choose w) * iteratedDeriv w f 0 * iteratedDeriv (n - w) g 0 * (↑n !)⁻¹
+w_1 : ℕ
+h_3 :
+  ¬(w_1 ∈ range (n + 1) →
+      iteratedDeriv w_1 f 0 * (↑w_1 !)⁻¹ * (iteratedDeriv (n - w_1) g 0 * (↑(n - w_1)!)⁻¹) =
+        ↑(n.choose w_1) * iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 * (↑n !)⁻¹)
+w_2 : ℕ
+h_4 :
+  ¬(w_2 ∈ range (n + 1) →
+      ↑(n.choose w_2) * iteratedDeriv w_2 f 0 * iteratedDeriv (n - w_2) g 0 * (↑n !)⁻¹ =
+        iteratedDeriv w_2 f 0 * (↑w_2 !)⁻¹ * (iteratedDeriv (n - w_2) g 0 * (↑(n - w_2)!)⁻¹))
+h_5 : ¬↑w_2 ! * ↑(n - w_2)! = 0
+h_6 : ¬↑w_2 ! = 0
+h_7 : ¬↑(n - w_2)! = 0
+h_8 : ¬↑w_1 ! = 0
+h_9 : ¬↑(n - w_1)! = 0
+h_10 : ¬↑w ! = 0
+h_11 : -1 * ↑n + ↑w ≤ 0
+h_12 : ¬↑(n - w)! = 0
+h_13 : ↑n ! = 0
+h_14 : ¬↑w ! * ↑(n - w)! = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] AnalyticAt ℂ f 0
+    [prop] AnalyticAt ℂ g 0
+    [prop] ¬∑ x ∈ range (n + 1), ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹ =
+            ∑ x ∈ range (n + 1), iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹)
+    [prop] (∃ x,
+            ¬(x ∈ range (n + 1) →
+                iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+                  ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹)) ∨
+          ∑ x ∈ range (n + 1), iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+            ∑ x ∈ range (n + 1), ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+    [prop] (∀ (x : ℕ), True) → True
+    [prop] (∀ (x : ℕ), True) → True
+    [prop] (∃ x,
+            ¬(x ∈ range (n + 1) →
+                ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹ =
+                  iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹))) ∨
+          ∑ x ∈ range (n + 1), ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹ =
+            ∑ x ∈ range (n + 1), iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹)
+    [prop] ¬↑n + 1 = 0
+    [prop] (¬↑n = 0) = ¬n = 0
+    [prop] ¬(fun x ↦ iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹)) = fun x ↦
+            ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+    [prop] ∃ x,
+          ¬iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+              ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+    [prop] ¬iteratedDeriv w f 0 * (↑w !)⁻¹ * (iteratedDeriv (n - w) g 0 * (↑(n - w)!)⁻¹) =
+            ↑(n.choose w) * iteratedDeriv w f 0 * iteratedDeriv (n - w) g 0 * (↑n !)⁻¹
+    [prop] if ↑n ! = 0 then (↑n !)⁻¹ = 0 else ↑n ! * (↑n !)⁻¹ = 1
+    [prop] if ↑(n - w)! = 0 then (↑(n - w)!)⁻¹ = 0 else ↑(n - w)! * (↑(n - w)!)⁻¹ = 1
+    [prop] ↑(n - w) = if -1 * ↑n + ↑w ≤ 0 then ↑n + -1 * ↑w else 0
+    [prop] if ↑w ! = 0 then (↑w !)⁻¹ = 0 else ↑w ! * (↑w !)⁻¹ = 1
+    [prop] w ≤ n → ↑(n.choose w) = ↑n ! * (↑w ! * ↑(n - w)!)⁻¹
+    [prop] if ↑w ! * ↑(n - w)! = 0 then (↑w ! * ↑(n - w)!)⁻¹ = 0 else ↑w ! * ↑(n - w)! * (↑w ! * ↑(n - w)!)⁻¹ = 1
+    [prop] (¬↑w = 0) = ¬w = 0
+    [prop] (¬↑n ! = 0) = ¬n ! = 0
+    [prop] (¬↑(n.choose w) = 0) = ¬n.choose w = 0
+    [prop] (¬↑(n - w)! = 0) = ¬(n - w)! = 0
+    [prop] (¬↑(n - w) = 0) = ¬n - w = 0
+    [prop] (¬↑w ! = 0) = ¬w ! = 0
+    [prop] n + 1 ≤ w → n.choose w = 0
+    [prop] ¬(w_1 ∈ range (n + 1) →
+            iteratedDeriv w_1 f 0 * (↑w_1 !)⁻¹ * (iteratedDeriv (n - w_1) g 0 * (↑(n - w_1)!)⁻¹) =
+              ↑(n.choose w_1) * iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 * (↑n !)⁻¹)
+    [prop] if ↑(n - w_1)! = 0 then (↑(n - w_1)!)⁻¹ = 0 else ↑(n - w_1)! * (↑(n - w_1)!)⁻¹ = 1
+    [prop] ↑(n - w_1) = if -1 * ↑n + ↑w_1 ≤ 0 then ↑n + -1 * ↑w_1 else 0
+    [prop] if ↑w_1 ! = 0 then (↑w_1 !)⁻¹ = 0 else ↑w_1 ! * (↑w_1 !)⁻¹ = 1
+    [prop] w_1 ≤ n → ↑(n.choose w_1) = ↑n ! * (↑w_1 ! * ↑(n - w_1)!)⁻¹
+    [prop] if ↑w_1 ! * ↑(n - w_1)! = 0 then (↑w_1 ! * ↑(n - w_1)!)⁻¹ = 0
+        else ↑w_1 ! * ↑(n - w_1)! * (↑w_1 ! * ↑(n - w_1)!)⁻¹ = 1
+    [prop] (¬↑w_1 = 0) = ¬w_1 = 0
+    [prop] (¬↑(n.choose w_1) = 0) = ¬n.choose w_1 = 0
+    [prop] (¬↑(n - w_1)! = 0) = ¬(n - w_1)! = 0
+    [prop] (¬↑(n - w_1) = 0) = ¬n - w_1 = 0
+    [prop] (¬↑w_1 ! = 0) = ¬w_1 ! = 0
+    [prop] n + 1 ≤ w_1 → n.choose w_1 = 0
+    [prop] (w_1 ∈ range (n + 1)) = (w_1 ≤ n)
+    [prop] ¬(w_2 ∈ range (n + 1) →
+            ↑(n.choose w_2) * iteratedDeriv w_2 f 0 * iteratedDeriv (n - w_2) g 0 * (↑n !)⁻¹ =
+              iteratedDeriv w_2 f 0 * (↑w_2 !)⁻¹ * (iteratedDeriv (n - w_2) g 0 * (↑(n - w_2)!)⁻¹))
+    [prop] if ↑(n - w_2)! = 0 then (↑(n - w_2)!)⁻¹ = 0 else ↑(n - w_2)! * (↑(n - w_2)!)⁻¹ = 1
+    [prop] if ↑w_2 ! = 0 then (↑w_2 !)⁻¹ = 0 else ↑w_2 ! * (↑w_2 !)⁻¹ = 1
+    [prop] ↑(n - w_2) = if -1 * ↑n + ↑w_2 ≤ 0 then ↑n + -1 * ↑w_2 else 0
+    [prop] w_2 ≤ n → ↑(n.choose w_2) = ↑n ! * (↑w_2 ! * ↑(n - w_2)!)⁻¹
+    [prop] if ↑w_2 ! * ↑(n - w_2)! = 0 then (↑w_2 ! * ↑(n - w_2)!)⁻¹ = 0
+        else ↑w_2 ! * ↑(n - w_2)! * (↑w_2 ! * ↑(n - w_2)!)⁻¹ = 1
+    [prop] (¬↑w_2 = 0) = ¬w_2 = 0
+    [prop] (¬↑(n - w_2)! = 0) = ¬(n - w_2)! = 0
+    [prop] (¬↑w_2 ! = 0) = ¬w_2 ! = 0
+    [prop] (¬↑(n - w_2) = 0) = ¬n - w_2 = 0
+    [prop] (¬↑(n.choose w_2) = 0) = ¬n.choose w_2 = 0
+    [prop] n + 1 ≤ w_2 → n.choose w_2 = 0
+    [prop] (w_2 ∈ range (n + 1)) = (w_2 ≤ n)
+    [prop] ¬↑w_2 ! * ↑(n - w_2)! = 0
+    [prop] ¬↑w_2 ! = 0
+    [prop] ¬↑(n - w_2)! = 0
+    [prop] ¬↑w_1 ! = 0
+    [prop] ¬↑(n - w_1)! = 0
+    [prop] ¬↑w ! = 0
+    [prop] -1 * ↑n + ↑w ≤ 0
+    [prop] ¬↑(n - w)! = 0
+    [prop] ↑n ! = 0
+    [prop] ¬↑w ! * ↑(n - w)! = 0
+  [eqc] True propositions
+    [prop] (↑n !)⁻¹ = 0
+    [prop] ↑n ! = 0
+    [prop] ↑w ! * (↑w !)⁻¹ = 1
+    [prop] ↑w_1 ! * (↑w_1 !)⁻¹ = 1
+    [prop] ↑w_2 ! * (↑w_2 !)⁻¹ = 1
+    [prop] ↑(n - w)! * (↑(n - w)!)⁻¹ = 1
+    [prop] ↑(n - w_1)! * (↑(n - w_1)!)⁻¹ = 1
+    [prop] ↑(n - w_2)! * (↑(n - w_2)!)⁻¹ = 1
+    [prop] ↑w ! * ↑(n - w)! * (↑w ! * ↑(n - w)!)⁻¹ = 1
+    [prop] ↑w_2 ! * ↑(n - w_2)! * (↑w_2 ! * ↑(n - w_2)!)⁻¹ = 1
+    [prop] -1 * ↑n + ↑w ≤ 0
+    [prop] -1 * ↑n + ↑w_1 ≤ 0
+    [prop] -1 * ↑n + ↑w_2 ≤ 0
+    [prop] if ↑n ! = 0 then (↑n !)⁻¹ = 0 else ↑n ! * (↑n !)⁻¹ = 1
+    [prop] if ↑w ! = 0 then (↑w !)⁻¹ = 0 else ↑w ! * (↑w !)⁻¹ = 1
+    [prop] if ↑w_1 ! = 0 then (↑w_1 !)⁻¹ = 0 else ↑w_1 ! * (↑w_1 !)⁻¹ = 1
+    [prop] if ↑w_2 ! = 0 then (↑w_2 !)⁻¹ = 0 else ↑w_2 ! * (↑w_2 !)⁻¹ = 1
+    [prop] if ↑(n - w)! = 0 then (↑(n - w)!)⁻¹ = 0 else ↑(n - w)! * (↑(n - w)!)⁻¹ = 1
+    [prop] if ↑(n - w_1)! = 0 then (↑(n - w_1)!)⁻¹ = 0 else ↑(n - w_1)! * (↑(n - w_1)!)⁻¹ = 1
+    [prop] if ↑(n - w_2)! = 0 then (↑(n - w_2)!)⁻¹ = 0 else ↑(n - w_2)! * (↑(n - w_2)!)⁻¹ = 1
+    [prop] if ↑w ! * ↑(n - w)! = 0 then (↑w ! * ↑(n - w)!)⁻¹ = 0 else ↑w ! * ↑(n - w)! * (↑w ! * ↑(n - w)!)⁻¹ = 1
+    [prop] if ↑w_1 ! * ↑(n - w_1)! = 0 then (↑w_1 ! * ↑(n - w_1)!)⁻¹ = 0
+        else ↑w_1 ! * ↑(n - w_1)! * (↑w_1 ! * ↑(n - w_1)!)⁻¹ = 1
+    [prop] if ↑w_2 ! * ↑(n - w_2)! = 0 then (↑w_2 ! * ↑(n - w_2)!)⁻¹ = 0
+        else ↑w_2 ! * ↑(n - w_2)! * (↑w_2 ! * ↑(n - w_2)!)⁻¹ = 1
+    [prop] AnalyticAt ℂ f 0
+    [prop] AnalyticAt ℂ g 0
+    [prop] ∃ x,
+          ¬iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+              ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+    [prop] ∃ x,
+          ¬(x ∈ range (n + 1) →
+              ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹ =
+                iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹))
+    [prop] ∃ x,
+          ¬(x ∈ range (n + 1) →
+              iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+                ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹)
+    [prop] (∃ x,
+            ¬(x ∈ range (n + 1) →
+                ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹ =
+                  iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹))) ∨
+          ∑ x ∈ range (n + 1), ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹ =
+            ∑ x ∈ range (n + 1), iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹)
+    [prop] (∃ x,
+            ¬(x ∈ range (n + 1) →
+                iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+                  ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹)) ∨
+          ∑ x ∈ range (n + 1), iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+            ∑ x ∈ range (n + 1), ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+    [prop] (¬↑n = 0) = ¬n = 0
+    [prop] (¬↑w = 0) = ¬w = 0
+    [prop] (¬↑w_1 = 0) = ¬w_1 = 0
+    [prop] (¬↑w_2 = 0) = ¬w_2 = 0
+    [prop] w_1 ∈ range (n + 1)
+    [prop] w_2 ∈ range (n + 1)
+    [prop] (∀ (x : ℕ), True) → True
+    [prop] ¬↑w ! = 0
+    [prop] ¬↑w_1 ! = 0
+    [prop] ¬↑w_2 ! = 0
+    [prop] ¬↑(n - w)! = 0
+    [prop] ¬↑(n - w_1)! = 0
+    [prop] ¬↑(n - w_2)! = 0
+    [prop] ¬w ! = 0
+    [prop] ¬w_1 ! = 0
+    [prop] ¬w_2 ! = 0
+    [prop] ¬(n - w)! = 0
+    [prop] ¬(n - w_1)! = 0
+    [prop] ¬(n - w_2)! = 0
+    [prop] (¬↑n ! = 0) = ¬n ! = 0
+    [prop] (¬↑w ! = 0) = ¬w ! = 0
+    [prop] (¬↑w_1 ! = 0) = ¬w_1 ! = 0
+    [prop] (¬↑w_2 ! = 0) = ¬w_2 ! = 0
+    [prop] (¬↑(n - w)! = 0) = ¬(n - w)! = 0
+    [prop] (¬↑(n - w_1)! = 0) = ¬(n - w_1)! = 0
+    [prop] (¬↑(n - w_2)! = 0) = ¬(n - w_2)! = 0
+    [prop] (¬↑(n.choose w) = 0) = ¬n.choose w = 0
+    [prop] (¬↑(n.choose w_1) = 0) = ¬n.choose w_1 = 0
+    [prop] (¬↑(n.choose w_2) = 0) = ¬n.choose w_2 = 0
+    [prop] (¬↑(n - w) = 0) = ¬n - w = 0
+    [prop] (¬↑(n - w_1) = 0) = ¬n - w_1 = 0
+    [prop] (¬↑(n - w_2) = 0) = ¬n - w_2 = 0
+    [prop] (w_1 ∈ range (n + 1)) = (w_1 ≤ n)
+    [prop] (w_2 ∈ range (n + 1)) = (w_2 ≤ n)
+    [prop] ↑(n.choose w) = 0
+    [prop] ↑(n.choose w) = ↑n ! * (↑w ! * ↑(n - w)!)⁻¹
+    [prop] ↑(n.choose w_1) = 0
+    [prop] ↑(n.choose w_1) = ↑n ! * (↑w_1 ! * ↑(n - w_1)!)⁻¹
+    [prop] ↑(n.choose w_2) = 0
+    [prop] ↑(n.choose w_2) = ↑n ! * (↑w_2 ! * ↑(n - w_2)!)⁻¹
+    [prop] n ! = 0
+    [prop] n.choose w = 0
+    [prop] n.choose w_1 = 0
+    [prop] n.choose w_2 = 0
+    [prop] w ≤ n
+    [prop] w_1 ≤ n
+    [prop] w_2 ≤ n
+    [prop] w ≤ n → ↑(n.choose w) = ↑n ! * (↑w ! * ↑(n - w)!)⁻¹
+    [prop] w_1 ≤ n → ↑(n.choose w_1) = ↑n ! * (↑w_1 ! * ↑(n - w_1)!)⁻¹
+    [prop] w_2 ≤ n → ↑(n.choose w_2) = ↑n ! * (↑w_2 ! * ↑(n - w_2)!)⁻¹
+    [prop] n + 1 ≤ w → n.choose w = 0
+    [prop] n + 1 ≤ w_1 → n.choose w_1 = 0
+    [prop] n + 1 ≤ w_2 → n.choose w_2 = 0
+  [eqc] False propositions
+    [prop] ↑w ! = 0
+    [prop] ↑w_1 ! = 0
+    [prop] ↑w_2 ! = 0
+    [prop] ↑(n - w)! = 0
+    [prop] ↑(n - w_1)! = 0
+    [prop] ↑(n - w_2)! = 0
+    [prop] ∑ x ∈ range (n + 1), ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹ =
+          ∑ x ∈ range (n + 1), iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹)
+    [prop] ↑w ! * ↑(n - w)! = 0
+    [prop] ↑w_2 ! * ↑(n - w_2)! = 0
+    [prop] (fun x ↦ iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹)) = fun x ↦
+          ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+    [prop] ∑ x ∈ range (n + 1), iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+          ∑ x ∈ range (n + 1), ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+    [prop] ↑(n.choose w_2) * iteratedDeriv w_2 f 0 * iteratedDeriv (n - w_2) g 0 * (↑n !)⁻¹ =
+          iteratedDeriv w_2 f 0 * (↑w_2 !)⁻¹ * (iteratedDeriv (n - w_2) g 0 * (↑(n - w_2)!)⁻¹)
+    [prop] iteratedDeriv w f 0 * (↑w !)⁻¹ * (iteratedDeriv (n - w) g 0 * (↑(n - w)!)⁻¹) =
+          ↑(n.choose w) * iteratedDeriv w f 0 * iteratedDeriv (n - w) g 0 * (↑n !)⁻¹
+    [prop] iteratedDeriv w_1 f 0 * (↑w_1 !)⁻¹ * (iteratedDeriv (n - w_1) g 0 * (↑(n - w_1)!)⁻¹) =
+          ↑(n.choose w_1) * iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 * (↑n !)⁻¹
+    [prop] ↑n + 1 = 0
+    [prop] w_1 ∈ range (n + 1) →
+          iteratedDeriv w_1 f 0 * (↑w_1 !)⁻¹ * (iteratedDeriv (n - w_1) g 0 * (↑(n - w_1)!)⁻¹) =
+            ↑(n.choose w_1) * iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 * (↑n !)⁻¹
+    [prop] w_2 ∈ range (n + 1) →
+          ↑(n.choose w_2) * iteratedDeriv w_2 f 0 * iteratedDeriv (n - w_2) g 0 * (↑n !)⁻¹ =
+            iteratedDeriv w_2 f 0 * (↑w_2 !)⁻¹ * (iteratedDeriv (n - w_2) g 0 * (↑(n - w_2)!)⁻¹)
+    [prop] ¬↑n ! = 0
+    [prop] ¬↑(n.choose w) = 0
+    [prop] ¬↑(n.choose w_1) = 0
+    [prop] ¬↑(n.choose w_2) = 0
+    [prop] ¬n ! = 0
+    [prop] ¬n.choose w = 0
+    [prop] ¬n.choose w_1 = 0
+    [prop] ¬n.choose w_2 = 0
+    [prop] w ! = 0
+    [prop] w_1 ! = 0
+    [prop] w_2 ! = 0
+    [prop] (n - w)! = 0
+    [prop] (n - w_1)! = 0
+    [prop] (n - w_2)! = 0
+    [prop] n + 1 ≤ w
+    [prop] n + 1 ≤ w_1
+    [prop] n + 1 ≤ w_2
+  [eqc] Equivalence classes
+    [eqc] {0,
+        (↑n !)⁻¹,
+        ↑(n.choose w) * iteratedDeriv w f 0 * iteratedDeriv (n - w) g 0 * (↑n !)⁻¹,
+        ↑(n.choose w_1) * iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 * (↑n !)⁻¹,
+        ↑(n.choose w_2) * iteratedDeriv w_2 f 0 * iteratedDeriv (n - w_2) g 0 * (↑n !)⁻¹,
+        ↑n ! * (↑w ! * ↑(n - w)!)⁻¹,
+        ↑n ! * (↑w_1 ! * ↑(n - w_1)!)⁻¹,
+        ↑n ! * (↑w_2 ! * ↑(n - w_2)!)⁻¹}
+      [eqc] {↑n !, ↑(n.choose w), ↑(n.choose w_1), ↑(n.choose w_2)}
+    [eqc] {1,
+        ↑w ! * (↑w !)⁻¹,
+        ↑w_1 ! * (↑w_1 !)⁻¹,
+        ↑w_2 ! * (↑w_2 !)⁻¹,
+        ↑(n - w)! * (↑(n - w)!)⁻¹,
+        ↑(n - w_1)! * (↑(n - w_1)!)⁻¹,
+        ↑(n - w_2)! * (↑(n - w_2)!)⁻¹,
+        ↑w ! * ↑(n - w)! * (↑w ! * ↑(n - w)!)⁻¹,
+        ↑w_2 ! * ↑(n - w_2)! * (↑w_2 ! * ↑(n - w_2)!)⁻¹,
+        (↑(n.choose w_2) * iteratedDeriv w_2 f 0 * iteratedDeriv (n - w_2) g 0 * (↑n !)⁻¹ -
+            iteratedDeriv w_2 f 0 * (↑w_2 !)⁻¹ * (iteratedDeriv (n - w_2) g 0 * (↑(n - w_2)!)⁻¹)) *
+          (↑(n.choose w_2) * iteratedDeriv w_2 f 0 * iteratedDeriv (n - w_2) g 0 * (↑n !)⁻¹ -
+              iteratedDeriv w_2 f 0 * (↑w_2 !)⁻¹ * (iteratedDeriv (n - w_2) g 0 * (↑(n - w_2)!)⁻¹))⁻¹,
+        (iteratedDeriv w f 0 * (↑w !)⁻¹ * (iteratedDeriv (n - w) g 0 * (↑(n - w)!)⁻¹) -
+            ↑(n.choose w) * iteratedDeriv w f 0 * iteratedDeriv (n - w) g 0 * (↑n !)⁻¹) *
+          (iteratedDeriv w f 0 * (↑w !)⁻¹ * (iteratedDeriv (n - w) g 0 * (↑(n - w)!)⁻¹) -
+              ↑(n.choose w) * iteratedDeriv w f 0 * iteratedDeriv (n - w) g 0 * (↑n !)⁻¹)⁻¹,
+        (iteratedDeriv w_1 f 0 * (↑w_1 !)⁻¹ * (iteratedDeriv (n - w_1) g 0 * (↑(n - w_1)!)⁻¹) -
+            ↑(n.choose w_1) * iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 * (↑n !)⁻¹) *
+          (iteratedDeriv w_1 f 0 * (↑w_1 !)⁻¹ * (iteratedDeriv (n - w_1) g 0 * (↑(n - w_1)!)⁻¹) -
+              ↑(n.choose w_1) * iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 * (↑n !)⁻¹)⁻¹}
+    [eqc] {0, n !, n.choose w, n.choose w_1, n.choose w_2}
+    [eqc] {¬↑n = 0, ¬n = 0}
+    [eqc] {¬↑w = 0, ¬w = 0}
+    [eqc] {¬↑w_1 = 0, ¬w_1 = 0}
+    [eqc] {¬↑w_2 = 0, ¬w_2 = 0}
+    [eqc] {iteratedDeriv w f 0 * (↑w !)⁻¹ * (iteratedDeriv (n - w) g 0 * (↑(n - w)!)⁻¹),
+        iteratedDeriv w f 0 * (↑w !)⁻¹ * (iteratedDeriv (n - w) g 0 * (↑(n - w)!)⁻¹) -
+          ↑(n.choose w) * iteratedDeriv w f 0 * iteratedDeriv (n - w) g 0 * (↑n !)⁻¹}
+    [eqc] {iteratedDeriv w_1 f 0 * (↑w_1 !)⁻¹ * (iteratedDeriv (n - w_1) g 0 * (↑(n - w_1)!)⁻¹),
+        iteratedDeriv w_1 f 0 * (↑w_1 !)⁻¹ * (iteratedDeriv (n - w_1) g 0 * (↑(n - w_1)!)⁻¹) -
+          ↑(n.choose w_1) * iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 * (↑n !)⁻¹}
+    [eqc] {¬↑(n - w) = 0, ¬n - w = 0}
+    [eqc] {¬↑(n - w_1) = 0, ¬n - w_1 = 0}
+    [eqc] {¬↑(n - w_2) = 0, ¬n - w_2 = 0}
+    [eqc] others
+      [eqc] {if -1 * ↑n + ↑w ≤ 0 then ↑n + -1 * ↑w else 0, ↑n + -1 * ↑w, ↑(n - w)}
+      [eqc] {if -1 * ↑n + ↑w_1 ≤ 0 then ↑n + -1 * ↑w_1 else 0, ↑n + -1 * ↑w_1, ↑(n - w_1)}
+      [eqc] {if -1 * ↑n + ↑w_2 ≤ 0 then ↑n + -1 * ↑w_2 else 0, ↑n + -1 * ↑w_2, ↑(n - w_2)}
+  [cases] Case analyses
+    [cases] [2/2]: (fun x ↦ iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹)) = fun x ↦
+          ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+      [cases] source: Initial goal
+    [cases] [1/1]: ∃ x,
+          ¬iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+              ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹
+      [cases] source: Extensionality `funext`
+    [cases] [1/1]: ∃ x,
+          ¬(x ∈ range (n + 1) →
+              iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹) =
+                ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹)
+      [cases] source: E-matching `sum_congr`
+    [cases] [1/1]: ∃ x,
+          ¬(x ∈ range (n + 1) →
+              ↑(n.choose x) * iteratedDeriv x f 0 * iteratedDeriv (n - x) g 0 * (↑n !)⁻¹ =
+                iteratedDeriv x f 0 * (↑x !)⁻¹ * (iteratedDeriv (n - x) g 0 * (↑(n - x)!)⁻¹))
+      [cases] source: E-matching `sum_congr`
+    [cases] [2/2]: if ↑w_2 ! * ↑(n - w_2)! = 0 then (↑w_2 ! * ↑(n - w_2)!)⁻¹ = 0
+        else ↑w_2 ! * ↑(n - w_2)! * (↑w_2 ! * ↑(n - w_2)!)⁻¹ = 1
+      [cases] source: E-matching `cast_choose`
+    [cases] [2/2]: if ↑w_2 ! = 0 then (↑w_2 !)⁻¹ = 0 else ↑w_2 ! * (↑w_2 !)⁻¹ = 1
+      [cases] source: E-matching `mem_range`
+    [cases] [2/2]: if ↑(n - w_2)! = 0 then (↑(n - w_2)!)⁻¹ = 0 else ↑(n - w_2)! * (↑(n - w_2)!)⁻¹ = 1
+      [cases] source: E-matching `mem_range`
+    [cases] [2/2]: if ↑w_1 ! = 0 then (↑w_1 !)⁻¹ = 0 else ↑w_1 ! * (↑w_1 !)⁻¹ = 1
+      [cases] source: E-matching `choose_eq_zero_of_lt`
+    [cases] [2/2]: if ↑(n - w_1)! = 0 then (↑(n - w_1)!)⁻¹ = 0 else ↑(n - w_1)! * (↑(n - w_1)!)⁻¹ = 1
+      [cases] source: E-matching `choose_eq_zero_of_lt`
+    [cases] [2/2]: if ↑w ! = 0 then (↑w !)⁻¹ = 0 else ↑w ! * (↑w !)⁻¹ = 1
+      [cases] source: Extensionality `funext`
+    [cases] [1/2]: if -1 * ↑n + ↑w ≤ 0 then ↑n + -1 * ↑w else 0
+      [cases] source: Extensionality `funext`
+    [cases] [2/2]: if ↑(n - w)! = 0 then (↑(n - w)!)⁻¹ = 0 else ↑(n - w)! * (↑(n - w)!)⁻¹ = 1
+      [cases] source: Extensionality `funext`
+    [cases] [1/2]: if ↑n ! = 0 then (↑n !)⁻¹ = 0 else ↑n ! * (↑n !)⁻¹ = 1
+      [cases] source: Extensionality `funext`
+    [cases] [2/2]: if ↑w ! * ↑(n - w)! = 0 then (↑w ! * ↑(n - w)!)⁻¹ = 0
+        else ↑w ! * ↑(n - w)! * (↑w ! * ↑(n - w)!)⁻¹ = 1
+      [cases] source: E-matching `cast_choose`
+  [ematch] E-matching patterns
+    [thm] sum_congr: [@Finset.sum #8 #7 #4 #6 #3, @Finset.sum _ _ _ #5 #2]
+    [thm] cast_choose: [@NatCast.natCast #5 _ (Nat.choose #1 #2)]
+    [thm] cast_ne_zero: [@NatCast.natCast #3 _ #0]
+    [thm] choose_succ_self_right: [Nat.choose (#0 + 1) #0]
+    [thm] choose_eq_zero_of_lt: [Nat.choose #2 #1]
+    [thm] choose_succ_succ: [Nat.choose (#1 + 1) (#0 + 1)]
+    [thm] choose_zero_succ: [Nat.choose `[0] (#0 + 1)]
+    [thm] choose_zero_right: [Nat.choose #0 `[0]]
+    [thm] range_subset: [@LE.le `[Finset ℕ] `[Finset.instPartialOrder.toLE] (range #1) #0]
+    [thm] subset_iff: [@LE.le (Finset #2) _ #1 #0]
+    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
+    [thm] mem_range: [@Membership.mem `[ℕ] `[Finset ℕ] `[SetLike.instMembership] (range #1) #0]
+    [thm] Multiset.mem_add: [@Membership.mem #3 _ _ (@HAdd.hAdd _ _ _ _ #1 #0) #2]
+    [thm] Multiset.notMem_zero: [@Membership.mem #1 _ _ (@OfNat.ofNat _ `[0] _) #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] n := 0
+    [assign] w := 0
+    [assign] w_1 := 0
+    [assign] w_2 := 0
+    [assign] n ! := 0
+    [assign] w ! := 2
+    [assign] w_1 ! := 6
+    [assign] w_2 ! := 10
+    [assign] (n - w)! := 3
+    [assign] (n - w_1)! := 7
+    [assign] (n - w_2)! := 11
+    [assign] n.choose w := 0
+    [assign] n.choose w_1 := 0
+    [assign] n.choose w_2 := 0
+  [ring] Rings
+    [ring] Ring `ℂ`
+      [basis] Basis
+        [_] iteratedDeriv w f 0 * iteratedDeriv (n - w) g 0 *
+                  (iteratedDeriv w f 0 * (↑w !)⁻¹ * (iteratedDeriv (n - w) g 0 * (↑(n - w)!)⁻¹) -
+                      ↑(n.choose w) * iteratedDeriv w f 0 * iteratedDeriv (n - w) g 0 * (↑n !)⁻¹)⁻¹ +
+                -1 * (↑w ! * ↑(n - w)!) =
+              0
+        [_] iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 *
+                  (iteratedDeriv w_1 f 0 * (↑w_1 !)⁻¹ * (iteratedDeriv (n - w_1) g 0 * (↑(n - w_1)!)⁻¹) -
+                      ↑(n.choose w_1) * iteratedDeriv w_1 f 0 * iteratedDeriv (n - w_1) g 0 * (↑n !)⁻¹)⁻¹ +
+                -1 * (↑w_1 ! * ↑(n - w_1)!) =
+              0
+        [_] iteratedDeriv w_2 f 0 * iteratedDeriv (n - w_2) g 0 *
+                  (↑(n.choose w_2) * iteratedDeriv w_2 f 0 * iteratedDeriv (n - w_2) g 0 * (↑n !)⁻¹ -
+                      iteratedDeriv w_2 f 0 * (↑w_2 !)⁻¹ * (iteratedDeriv (n - w_2) g 0 * (↑(n - w_2)!)⁻¹))⁻¹ +
+                ↑w_2 ! * ↑(n - w_2)! =
+              0
+        [_] (↑w !)⁻¹ * (↑(n - w)!)⁻¹ + -1 * (↑w ! * ↑(n - w)!)⁻¹ = 0
+        [_] (↑w !)⁻¹ * ↑w ! + -1 = 0
+        [_] (↑(n - w)!)⁻¹ * ↑(n - w)! + -1 = 0
+        [_] ↑w ! * (↑w ! * ↑(n - w)!)⁻¹ + -1 * (↑(n - w)!)⁻¹ = 0
+        [_] ↑(n - w)! * (↑w ! * ↑(n - w)!)⁻¹ + -1 * (↑w !)⁻¹ = 0
+        [_] (↑w_1 !)⁻¹ * ↑w_1 ! + -1 = 0
+        [_] (↑(n - w_1)!)⁻¹ * ↑(n - w_1)! + -1 = 0
+        [_] (↑w_2 !)⁻¹ * (↑(n - w_2)!)⁻¹ + -1 * (↑w_2 ! * ↑(n - w_2)!)⁻¹ = 0
+        [_] (↑w_2 !)⁻¹ * ↑w_2 ! + -1 = 0
+        [_] (↑(n - w_2)!)⁻¹ * ↑(n - w_2)! + -1 = 0
+        [_] ↑w_2 ! * (↑w_2 ! * ↑(n - w_2)!)⁻¹ + -1 * (↑(n - w_2)!)⁻¹ = 0
+        [_] ↑(n - w_2)! * (↑w_2 ! * ↑(n - w_2)!)⁻¹ + -1 * (↑w_2 !)⁻¹ = 0
+        [_] ↑(n.choose w) = 0
+        [_] (↑n !)⁻¹ = 0
+        [_] ↑n ! = 0
+        [_] ↑(n.choose w_1) = 0
+        [_] ↑(n.choose w_2) = 0
+    [ring] Ring `ℤ`
+      [diseqs] Disequalities
+        [_] ¬↑n + 1 = 0
+  [limits] Thresholds reached
+    [limit] maximum number of case-splits has been reached, threshold: `(splits := 9)`
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] cast_ne_zero ↦ 19
+    [thm] sum_congr ↦ 4
+    [thm] cast_choose ↦ 3
+    [thm] choose_eq_zero_of_lt ↦ 3
+    [thm] mem_range ↦ 2
+error: Lean exited with code 1
+✔ [5363/5427] Built Lib.GaloisRep.Main.LocalEmbedding (4.4s)
+✔ [5364/5427] Built Lib.ClassField.HeckeL.HeckeContinuation (25s)
+ℹ [5365/5427] Built Lib.DiscreteSeries.Holomorphic.HolomorphicExtension (19s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Holomorphic/HolomorphicExtension.lean:31:43: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5366/5427] Built Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance (15s)
+✔ [5370/5427] Built Lib.Weil.Construction.FiniteVacuum (5.8s)
+✔ [5373/5427] Built Lib.Adelic.Unitary.SpaceBasic (7.5s)
+✔ [5374/5427] Built Lib.DiscreteSeries.Haar.RegularRepL2 (5.4s)
+✔ [5375/5427] Built Lib.CM.Genus.QuadraticZeta (6.2s)
+✔ [5376/5427] Built Lib.ClassField.Global.AlbertBrauerHasseNoether (12s)
+✔ [5377/5427] Built Lib.DiscreteSeries.FlenstedJensen.PsiSmooth (2.5s)
+✔ [5378/5427] Built Lib.DiscreteSeries.FlenstedJensen.PsiBasic (16s)
+✔ [5381/5427] Built Lib.Weil.Construction.FiniteMultiplier (8.1s)
+✔ [5382/5427] Built Lib.Shimura.Uniformisation.PeriodLattice (6.1s)
+✔ [5384/5427] Built Lib.Weil.MixedModel.AdelicSum (12s)
+✔ [5385/5427] Built Lib.Adelic.Reduction.FirstMinimum (8.7s)
+✔ [5386/5427] Built Lib.DiscreteSeries.CuspKernel.BumpConvolution (6.4s)
+✔ [5387/5427] Built Lib.ClassField.Global.ArtinReciprocity (9.4s)
+✔ [5388/5427] Built Lib.DiscreteSeries.FlenstedJensen.CasimirOnPsi (15s)
+✔ [5390/5427] Built Lib.General.LinearAlgebra.BlockDiagonalDet (6.8s)
+✔ [5391/5427] Built Lib.DiscreteSeries.FlenstedJensen.KTypeProjection (15s)
+✔ [5392/5427] Built Lib.ClassField.Global.NormTheorems (6.6s)
+✔ [5393/5427] Built Lib.DiscreteSeries.FlenstedJensen.PsiDecay (7.5s)
+✔ [5394/5427] Built Lib.Weil.Construction.ThetaFunctional (16s)
+⚠ [5395/5427] Built Lib.ClassField.Global.CMNorms (11s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/Global/CMNorms.lean:78:57: This simp argument is unused:
+  prod_ne_zero_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [f, upsilon_toAdele, υ_star, field, prod_pos, ← artinMap_locIdele]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5396/5429] Built Lib.DiscreteSeries.CuspKernel.SchurOrthogonality (11s)
+✔ [5397/5434] Built Lib.Weil.Construction.PairDefs (8.9s)
+✔ [5398/5434] Built Lib.ClassField.HeckeCharacter.SplittingCharExists (12s)
+ℹ [5399/5434] Built Lib.DiscreteSeries.FlenstedJensen.TailBounds (20s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/FlenstedJensen/TailBounds.lean:42:59: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/FlenstedJensen/TailBounds.lean:66:2: Try this:
+  [apply] field_simp
+✔ [5400/5434] Built Lib.Adelic.Reduction.MahlerForms (6.0s)
+✔ [5401/5434] Built Lib.ClassField.HeckeCharacter.SplittingCharOnU1 (4.3s)
+✔ [5402/5434] Built Lib.DiscreteSeries.Rigidity.KernelFixes (26s)
+✔ [5403/5434] Built Lib.Weil.Construction.DataProduct (13s)
+✔ [5404/5434] Built Lib.Weil.Construction.Projections (18s)
+✔ [5405/5434] Built New.Data.WeilDataOfE (21s)
+✔ [5406/5434] Built Lib.Adelic.Transference.MassBasic (21s)
+✔ [5407/5434] Built Lib.ClassField.HeckeL.AutCharLFunction (5.6s)
+✔ [5408/5434] Built Lib.General.LinearAlgebra.FramedCoefficient (7.7s)
+ℹ [5409/5437] Built Lib.Adelic.Reduction.Defs (23s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/Reduction/Defs.lean:58:88: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5410/5437] Built Lib.Weil.Fock.RealData (4.3s)
+✔ [5411/5437] Built Lib.Weil.MixedModel.Names (12s)
+✔ [5412/5437] Built Lib.Adelic.CuspForms.Definite (5.9s)
+ℹ [5413/5438] Built New.DiscreteSeries.MinorExpansion (20s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/MinorExpansion.lean:28:79: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5414/5439] Built Lib.Adelic.Witt.MaximalCompact (3.6s)
+✔ [5415/5439] Built Lib.Weil.Fock.EntireTheta (4.7s)
+ℹ [5416/5439] Built New.DiscreteSeries.GaussianShape (11s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/GaussianShape.lean:74:36: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/GaussianShape.lean:84:51: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/GaussianShape.lean:97:2: Try this:
+  [apply] field_simp
+✔ [5417/5439] Built Lib.Adelic.Landherr.WeakApprox (16s)
+✔ [5418/5439] Built Lib.General.Algebra.LatticeComplement (17s)
+✔ [5419/5439] Built Lib.Weil.Fock.OscillatorPair (22s)
+✔ [5420/5439] Built Lib.Adelic.CuspForms.RealConvolution (71s)
+ℹ [5421/5439] Built Lib.Weil.Construction.FinitePart (5.0s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Construction/FinitePart.lean:44:14: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5422/5441] Built Lib.Weil.MixedModel.NameModulus (8.9s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/NameModulus.lean:82:17: Try these:
+  [apply] [grind
+    .] for pattern: [@LE.le (Submodule _ _ _ _ _) _ (@ideal #6 #5 #4 #3 #2) (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ (@star (IsDedekindDomain.HeightOneSpectrum _ _) _ #1))]
+  [apply] [grind
+    →] for pattern: [NumberField #6 #5, @LE.le (Submodule _ _ _ _ _) _ (@ideal _ _ #4 #3 #2) (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ #1)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/NameModulus.lean:138:17: Try these:
+  [apply] [grind
+    .] for pattern: [@LE.le (Submodule _ _ _ _ _) _ (@ideal #6 #5 #4 #3 #2) (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ (@star (IsDedekindDomain.HeightOneSpectrum _ _) _ #1))]
+  [apply] [grind
+    →] for pattern: [NumberField #6 #5, @LE.le (Submodule _ _ _ _ _) _ (@ideal _ _ #4 #3 #2) (@IsDedekindDomain.HeightOneSpectrum.asIdeal _ _ #1)]
+✔ [5423/5441] Built New.DiscreteSeries.TwoFactorSetup (13s)
+✔ [5424/5441] Built Lib.Weil.MixedModel.NameWeilAction (13s)
+✔ [5425/5441] Built Lib.Adelic.Landherr.SumOfTwoSquares (9.0s)
+✔ [5426/5441] Built Lib.Adelic.CuspForms.Petersson (25s)
+✔ [5427/5441] Built Lib.Weil.Construction.ConjugateJetDefs (3.5s)
+✔ [5428/5441] Built Lib.Weil.DualPair.Lift (8.9s)
+✔ [5429/5453] Built Lib.Adelic.Landherr.Landherr (19s)
+✔ [5430/5453] Built Lib.Weil.MixedModel.HyperbolicSpace (12s)
+✔ [5431/5456] Built Lib.Weil.Construction.FockThetaFunctions (21s)
+✔ [5442/5461] Built Lib.Weil.Periods.DegreeAndUnipotent (7.6s)
+ℹ [5448/5461] Built Lib.Weil.MixedModel.ZeroTerm (37s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/ZeroTerm.lean:357:60: Try this:
+  [apply] abel_nf
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/ZeroTerm.lean:499:47: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [5449/5461] Built Lib.DiscreteSeries.Theta.JointHarmonicExists (34s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean:36:17: Try this:
+  [apply] [grind .] for pattern: [@Units.val `[ℤ] `[Int.instMonoid] #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean:36:17: Try this:
+  [apply] [grind =] for pattern: [@Finset.sum #5 #4 #2 #3 #1]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean:36:17: Try these:
+  [apply] [grind =] for pattern: [@Units.val #3 #2 (@HMul.hMul (Units _ _) (Units _ _) (Units _ _) _ #1 #0)]
+  [apply] [grind =_] for pattern: [@HMul.hMul #3 _ _ _ (@Units.val _ #2 #1) (@Units.val _ _ #0)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Theta/JointHarmonicExists.lean:36:17: Try these:
+  [apply] [grind =] for pattern: [@Units.val #3 #2 (@Neg.neg (Units _ _) _ #0)]
+  [apply] [grind =_] for pattern: [@Neg.neg #3 _ (@Units.val _ #2 #0)]
+  [apply] [grind! .] for pattern: [@Neg.neg (Units #3 #2) _ #0]
+✔ [5450/5465] Built Lib.Weil.MixedModel.MixedModelIntegrable (3.0s)
+✔ [5451/5465] Built Lib.DiscreteSeries.Theta.LocalThetaCorrespondence (14s)
+✔ [5452/5469] Built Lib.Weil.MixedModel.ZeroTermLaw (8.7s)
+⚠ [5453/5469] Built Lib.Weil.MixedModel.HyperbolicSplitting (2.7s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/HyperbolicSplitting.lean:12:67: Unused tactic linter: `done` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [5454/5469] Built Lib.Adelic.Adeles.OneSidedPoisson (12s)
+✔ [5455/5472] Built Lib.Weil.MixedModel.AdaptedSplitting (10s)
+ℹ [5457/5472] Built Lib.SiegelWeil.Mass.TorusMajorant (8.0s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Mass/TorusMajorant.lean:105:69: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5458/5472] Built Lib.Adelic.CuspForms.CuspStep (21s)
+✔ [5461/5472] Built Lib.Weil.DualPair.PairSplitting (17s)
+✔ [5462/5472] Built Lib.Adelic.CuspForms.ReproducingKernel (7.6s)
+✔ [5463/5478] Built Lib.SiegelWeil.SingularForms.AdaptedHom (11s)
+✔ [5464/5478] Built Lib.Weil.DualPair.PairReal (12s)
+✔ [5465/5480] Built Lib.GLn.SchurModule.Hook (8.2s)
+✔ [5466/5482] Built Lib.Weil.DualPair.DescentsVanishDef (2.5s)
+✔ [5467/5483] Built Lib.General.LinearAlgebra.BlockMatrices (3.8s)
+ℹ [5468/5484] Built Lib.GLn.SchurModule.Gram (13s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GLn/SchurModule/Gram.lean:69:2: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HAdd.hAdd `[ℕ] `[ℕ] `[ℕ] `[instHAdd] _ (@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 (#0 + 1)))]
+✔ [5469/5484] Built Lib.Weil.DualPair.KernelDecay (10s)
+✔ [5470/5484] Built Lib.Weil.Unramified.UniformiserScalar (2.4s)
+✔ [5471/5487] Built Lib.GLn.Branching.BranchingVector (8.5s)
+✔ [5472/5487] Built Lib.Weil.DualPair.ModularDataDecay (3.6s)
+ℹ [5473/5487] Built Lib.Weil.DualPair.FourierCoefficient (11s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/DualPair/FourierCoefficient.lean:108:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+✔ [5474/5487] Built Lib.Adelic.CuspForms.DeltaForms (20s)
+✔ [5475/5488] Built Lib.GLn.Branching.Branching (29s)
+✔ [5476/5488] Built Lib.DiscreteSeries.Holomorphic.HolomorphicMinor (7.4s)
+✔ [5478/5488] Built Lib.Weil.Lift.Edge (12s)
+✔ [5479/5488] Built Lib.GLn.SchurModule.WeightRepBasic (4.5s)
+✔ [5480/5488] Built Lib.GLn.Dual.MixedCartan (6.7s)
+✔ [5482/5489] Built Lib.DiscreteSeries.Holomorphic.HolomorphicChamber (9.2s)
+ℹ [5483/5489] Built New.DiscreteSeries.RestrictionLemma (38s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/RestrictionLemma.lean:147:48: Try this:
+  [apply] field_simp
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/DiscreteSeries/RestrictionLemma.lean:179:4: Try this:
+  [apply] field_simp
+✔ [5484/5489] Built Lib.Adelic.CuspForms.SmoothFormPairing (5.6s)
+✔ [5485/5489] Built Lib.GLn.Dual.ClassSum (17s)
+✔ [5486/5495] Built Lib.Adelic.CuspForms.HeckePolyEval (2.6s)
+✔ [5487/5495] Built Lib.GLn.SchurModule.SchurContinuous (2.3s)
+✔ [5488/5495] Built Lib.Weil.DualPair.DatumLevel (3.4s)
+✔ [5489/5495] Built Lib.GLn.SchurModule.SchurOrthogonality (5.6s)
+✔ [5490/5495] Built Lib.Adelic.CuspForms.WeightParameter (3.6s)
+✔ [5491/5509] Built Lib.Adelic.CuspForms.AlgebraicForms (5.8s)
+ℹ [5495/5509] Built Lib.General.LinearAlgebra.PartnerAlgebra (5.3s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind =] for pattern: [@Units.val #1 #0 (@OfNat.ofNat (Units _ _) `[1] _)]
+  [apply] [grind =_] for pattern: [@OfNat.ofNat #1 `[1] _]
+  [apply] [grind! .] for pattern: [@OfNat.ofNat (Units #1 #0) `[1] _]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try this:
+  [apply] [grind =] for pattern: [@det #4 #3 #2 #1 #0 (@OfNat.ofNat _ `[1] _)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind =] for pattern: [@Units.val _ _ (@Inv.inv (Units _ _) _ #0)]
+  [apply] [grind =_] for pattern: [@Inv.inv _ _ (@Units.val _ _ #0)]
+  [apply] [grind! .] for pattern: [@Inv.inv (Units _ _) _ #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind .] for pattern: [@IsUnit #4 _ (@det #5 #2 #3 _ #1 (@Units.val _ _ #0))]
+  [apply] [grind! .] for pattern: [@det #5 #2 #3 #4 #1 (@Units.val _ _ #0)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind .] for pattern: [@Membership.mem #4 #5 _ #0 (@OfNat.ofNat _ `[1] _)]
+  [apply] [grind =>] for pattern: [OneMemClass #5 #4 #3 #2, @Membership.mem _ _ _ #0 (@OfNat.ofNat _ `[1] _)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind
+    =] for pattern: [@HMul.hMul _ _ _ _ (@submatrix #5 #4 _ _ #7 (@Units.val _ _ (@Inv.inv (Units _ _) _ #0)) (@Function.comp _ (Sum _ #6) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inl _ _)) (@id _)) (@submatrix _ _ _ _ _ (@Units.val _ _ #0) (@id _) (@Function.comp _ (Sum _ _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inl _ _)))]
+  [apply] [grind
+    .] for pattern: [@submatrix #5 #4 _ _ #7 (@Units.val _ _ (@Inv.inv (Units _ _) _ #0)) (@Function.comp _ (Sum _ #6) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inl _ _)) (@id _)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind
+    =] for pattern: [@HMul.hMul _ _ _ _ (@submatrix #8 _ _ #9 #11 (@Units.val _ _ #2) (@id _) (@Function.comp _ (Sum _ #10) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inl _ _))) (@HMul.hMul _ _ _ _ (@submatrix _ _ _ _ _ (@Units.val _ _ (@Inv.inv (Units _ _) _ #2)) (@Function.comp _ (Sum _ _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inl _ _)) (@id _)) #4)]
+  [apply] [grind
+    →] for pattern: [@HMul.hMul _ _ _ _ (@submatrix #10 #8 _ _ #11 (@Units.val _ _ (@Inv.inv (Units _ _) _ #2)) (@Function.comp _ (Sum #9 _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inr _ _)) (@id _)) #4]
+  [apply] [grind!
+    .] for pattern: [@submatrix #8 _ _ #9 #11 (@Units.val _ _ #2) (@id _) (@Function.comp _ (Sum _ #10) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inl _ _)), @HMul.hMul _ _ _ _ (@submatrix _ _ _ _ _ (@Units.val _ _ (@Inv.inv (Units _ _) _ #2)) (@Function.comp _ (Sum _ _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #3) (@Sum.inl _ _)) (@id _)) #4]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind
+    =] for pattern: [@HMul.hMul _ _ _ _ (@submatrix #6 #4 _ _ #7 (@Units.val _ _ (@Inv.inv (Units _ _) _ #0)) (@Function.comp _ (Sum #5 _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inr _ _)) (@id _)) (@submatrix _ _ _ _ _ (@Units.val _ _ #0) (@id _) (@Function.comp _ (Sum _ _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inl _ _)))]
+  [apply] [grind
+    .] for pattern: [@submatrix #6 #4 _ _ #7 (@Units.val _ _ (@Inv.inv (Units _ _) _ #0)) (@Function.comp _ (Sum #5 _) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #1) (@Sum.inr _ _)) (@id _)]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try these:
+  [apply] [grind
+    .] for pattern: [@IsPrimitiveMatrix #9 #6 #7 #5 #4 #3 (@submatrix _ _ _ _ _ (@Units.val _ _ #1) (@id _) (@Function.comp _ (Sum _ #8) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #2) (@Sum.inl _ _)))]
+  [apply] [grind
+    =>] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@intGL #9 #5 #6 #4 #3) #1, @IsPrimitiveMatrix _ _ #7 _ _ #3 (@submatrix _ _ _ _ _ (@Units.val _ _ #1) (@id _) (@Function.comp _ (Sum _ #8) _ (@DFunLike.coe (Equiv (Sum _ _) _) (Sum _ _) _ _ #2) (@Sum.inl _ _)))]
+  [apply] [grind!
+    =>] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@intGL #9 #5 #6 #4 #3) #1, @DFunLike.coe (Equiv (Sum #7 #8) _) (Sum _ _) _ _ #2]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean:87:18: Try this:
+  [apply] [grind =] for pattern: [@IsPrimitiveMatrix #3 #5 _ #2 #4 #1 #0]
+✔ [5496/5509] Built Lib.Adelic.CuspForms.ClassReps (47s)
+✔ [5497/5509] Built Lib.Adelic.Adeles.ExtensionByZero (4.4s)
+✔ [5498/5509] Built Lib.Weil.GaussSum.ShearInvariance (9.6s)
+✔ [5499/5511] Built Lib.Weil.DualPair.PairSumNegation (17s)
+✔ [5500/5515] Built Lib.Adelic.CuspForms.LevelForms (12s)
+✔ [5503/5515] Built Lib.ClassField.HeckeCharacter.LineParabolic (10s)
+✔ [5504/5515] Built New.Rows.SemiInvariantNorm (2.8s)
+✔ [5505/5518] Built New.Rows.PartnerCut (4.5s)
+✔ [5506/5518] Built Lib.ClassField.HeckeCharacter.CharOfDet (3.5s)
+✔ [5507/5518] Built Lib.ClassField.HeckeCharacter.LocalCharacters (3.4s)
+✔ [5508/5520] Built Lib.Shimura.HeckeTower.GroupRingOperators (5.5s)
+✔ [5509/5522] Built Lib.Shimura.TraceFormula.TraceFormula (8.5s)
+✔ [5510/5522] Built Lib.Weil.Lift.Arrow (3.4s)
+⚠ [5511/5522] Built Lib.Shimura.IntegralModel.NeatLevel (8.6s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/IntegralModel/NeatLevel.lean:218:38: This simp argument is unused:
+  s.ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [*, ν, ↓map_smul', neg_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/IntegralModel/NeatLevel.lean:219:4: Unused tactic linter: `simp [← Rat.cast_inv, Rat.cast_smul_eq_qsmul E, *, s.ne_zero]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/IntegralModel/NeatLevel.lean:219:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ℹ [5512/5522] Built Lib.Weil.DualPair.TwoLineTerms (23s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/DualPair/TwoLineTerms.lean:184:59: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/DualPair/TwoLineTerms.lean:184:59: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5513/5530] Built Lib.Weil.DualPair.ThetaIntegralLaws (6.4s)
+✔ [5517/5530] Built Lib.Weil.Unramified.HeckeTransfer (7.7s)
+✔ [5520/5530] Built Lib.SiegelWeil.Formula.ZeroTermHeight (13s)
+✔ [5521/5541] Built Lib.SiegelWeil.Formula.SiegelSets (20s)
+✔ [5528/5543] Built Lib.SiegelWeil.SingularForms.SingularForms (48s)
+✔ [5529/5543] Built Lib.Weil.Periods.FiniteBesselGroup (24s)
+✔ [5530/5543] Built Lib.Weil.DualPair.Flip (17s)
+✔ [5531/5543] Built Lib.DiscreteSeries.Bessel.UnipotentCoords (19s)
+✔ [5532/5544] Built Lib.Weil.Periods.DegreeOfT (12s)
+✔ [5533/5546] Built Lib.DiscreteSeries.CuspKernel.BesselSchurBound (7.2s)
+✔ [5535/5546] Built Lib.SiegelWeil.StrongApproximation.EqualRankConstant (36s)
+✔ [5536/5550] Built New.Exchange.BlockPartners (6.0s)
+ℹ [5537/5550] Replayed Lib.Weil.MixedModel.RapidSections
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/RapidSections.lean:75:71: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5538/5550] Built Lib.Weil.MixedModel.EquivariantCoefficients (12s)
+✔ [5539/5550] Built Lib.SiegelWeil.Tower.LineGaussSum (12s)
+✔ [5540/5550] Built Lib.SiegelWeil.Tower.ConstantTerm (25s)
+✖ [5541/5554] Building Lib.SiegelWeil.Formula.SiegelWeilFormula (2.5s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/SiegelWeil/Formula/SiegelWeilFormula.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/SiegelWeil/Formula/SiegelWeilFormula.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/SiegelWeil/Formula/SiegelWeilFormula.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/SiegelWeil/Formula/SiegelWeilFormula.setup.json --json
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean:12:45: unknown namespace `Core`
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean:22:35: Unknown identifier `card`
+
+Note: It is not possible to treat `card` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean:22:44: Unknown identifier `card`
+
+Note: It is not possible to treat `card` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean:23:18: Unknown identifier `Integrable`
+
+Note: It is not possible to treat `Integrable` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean:23:82: Unknown identifier `θ`
+
+Note: It is not possible to treat `θ` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean:24:48: Unknown identifier `univ`
+
+Note: It is not possible to treat `univ` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean:25:17: Unknown identifier `card`
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/SiegelWeil/Formula/SiegelWeilFormula.lean:25:2: Invalid target:
+  x✝
+has type
+  Prop
+but is expected to have type
+  ℕ
+error: Lean exited with code 1

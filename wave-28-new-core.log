@@ -1,0 +1,43 @@
+⚠ [3577/3600] Replayed AHVRCharacterCompletion
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterCompletion.lean:42:0: automatically included section variable(s) unused in theorem `AHVR.Character.gammaFactor_ne_zero`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3580/3600] Replayed AHVRCharacterAmplitude
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:21:2: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:51:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3584/3600] Replayed AHVRDiagonalResolvent
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRDiagonalResolvent.lean:62:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3590/3600] Replayed AHVRPrimeMultiplicity
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMultiplicity.lean:59:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3592/3600] Replayed AHVRPrimeZeroResidue
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroResidue.lean:30:57: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeroResidue.lean:30:57: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3595/3600] Replayed AHVRPrimeSpectral
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean:29:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3596/3600] Built AHVRPrimeResponsePoint (2.1s)
+✔ [3597/3600] Built AHVRPrimeWeightedStatistic (2.5s)
+✔ [3598/3600] Built AHVRPrimeExactResponse (2.4s)
+✔ [3599/3600] Built AHVRPrimeSpectralResponse (2.2s)
+ℹ [3600/3600] Built AHVRPNTChecks.A19 (1.9s)
+info: AHVRPNTChecks/A19.lean:3:0: AHVR.PrimeReconstruction.zeroStatistic_from_logDerivative {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {ι : Type}
+  {γ : ι → ℝ} (w : AHVR.CharacterWitness χ ι γ) (f : CompactlySupportedContinuousMap ℝ ℝ) :
+  Filter.Tendsto (fun X => AHVR.PrimeReconstruction.weightedStatistic (AHVR.PrimeReconstruction.exactResponse χ X) f)
+    Filter.atTop (nhds (AHVR.PrimeReconstruction.zeroStatistic χ f))
+Build completed successfully (3600 jobs).

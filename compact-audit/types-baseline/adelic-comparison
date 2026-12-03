@@ -1,0 +1,26 @@
+∀ (E : Type u_1) [inst : Field E] [inst_1 : CMType E] [inst_2 : WeilData E] {n : Type u_2} [inst_3 : Fintype n]
+  (s : n → ℤˣ),
+  adelicSum E s =
+    {
+      equiv :=
+        let __AddEquiv :=
+          { toFun := fun y i => ↑(WeilData.scaleIdele E) * (fun x => y.1 (x, i), y.2 i),
+            invFun := fun x =>
+              (fun p => (↑(WeilData.scaleIdele E)⁻¹ * x p.2).1 p.1, fun x_1 => (↑(WeilData.scaleIdele E)⁻¹ * x x_1).2),
+            left_inv := ⋯, right_inv := ⋯, map_add' := ⋯ };
+        { toAddEquiv := __AddEquiv, continuous_toFun := ⋯, continuous_invFun := ⋯ },
+      beta_equiv := ⋯, vac_equiv := ⋯ }
+∀ (E : Type u_1) [inst : Field E] [inst_1 : CMType E] [inst_2 : WeilData E] {n : Type u_2} [inst_3 : Fintype n]
+  (s : n → ℤˣ),
+  adelicSum E s =
+    {
+      equiv :=
+        let __AddEquiv :=
+          { toFun := fun y i => ↑(WeilData.scaleIdele E) * (fun x => y.1 (x, i), y.2 i),
+            invFun := fun x =>
+              (fun p => (↑(WeilData.scaleIdele E)⁻¹ * x p.2).1 p.1, fun x_1 => (↑(WeilData.scaleIdele E)⁻¹ * x x_1).2),
+            left_inv := ⋯, right_inv := ⋯, map_add' := ⋯ };
+        { toAddEquiv := __AddEquiv, continuous_toFun := ⋯, continuous_invFun := ⋯ },
+      beta_equiv := ⋯, vac_equiv := ⋯ }
+#[adelicSum._proof_5, adelicSum._proof_13]
+#[adelicSum._proof_10, adelicSum._proof_14]

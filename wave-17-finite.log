@@ -1,0 +1,28 @@
+ℹ [2762/2768] Replayed AHVRPNTChecks.A09
+info: AHVRPNTChecks/A09.lean:3:0: AHVR.PrimeReconstruction.eventually_mellin_endpoint_bound {E : ℝ → ℂ} {L C : ℝ} (hL : 0 ≤ L) (hC : 0 ≤ C)
+  (hE : ∀ᶠ (X : ℕ) in Filter.atTop, ‖E ↑X‖ ≤ C * (L + Real.log ↑X) ^ 2 * ↑X ^ (1 / 2)) :
+  ∀ᶠ (X : ℕ) in Filter.atTop,
+    ∀ (s : ℂ),
+      s.re = 1 / 2 + (√(Real.log ↑X))⁻¹ →
+        ‖↑X ^ (-s) * E ↑X‖ ≤ C * (L + 1) ^ 2 * AHVR.PrimeReconstruction.primeTailRate 5 X
+ℹ [2763/2768] Replayed AHVRPNTChecks.A11
+info: AHVRPNTChecks/A11.lean:3:0: AHVR.PrimeReconstruction.primeTailRate_tendsto_zero (k : ℕ) :
+  Filter.Tendsto (AHVR.PrimeReconstruction.primeTailRate k) Filter.atTop (nhds 0)
+✔ [2764/2768] Built AHVRPrimeAbelSummation (2.1s)
+✔ [2765/2768] Built AHVRPrimeRate (1.6s)
+✔ [2766/2768] Built AHVRPrimeFiniteMellin (2.0s)
+ℹ [2767/2768] Built AHVRPNTChecks.A06 (1.0s)
+info: AHVRPNTChecks/A06.lean:3:0: AHVR.PrimeReconstruction.correctedPrimeSum_eq_finiteMellin {q : ℕ} (χ : DirichletCharacter ℂ q) {X : ℕ} (hX : 1 ≤ X)
+  {s : ℂ} (hs : 0 < s.re)
+  (hi : MeasureTheory.IntegrableOn (AHVR.PrimeReconstruction.mellinIntegrand χ s) (Set.Ioc 1 ↑X) MeasureTheory.volume) :
+  AHVR.PrimeReconstruction.correctedPrimeSum χ X s =
+    AHVR.PrimeReconstruction.principalIndicator q + ↑X ^ (-s) * AHVR.PrimeReconstruction.psiError χ ↑X +
+      s * ∫ (t : ℝ) in 1..↑X, AHVR.PrimeReconstruction.mellinIntegrand χ s t
+ℹ [2768/2768] Built AHVRPNTChecks.A07 (2.1s)
+info: AHVRPNTChecks/A07.lean:3:0: AHVR.PrimeReconstruction.correctedPrimeSum_sub_fullMellin {q : ℕ} (χ : DirichletCharacter ℂ q) {X : ℕ} (hX : 1 ≤ X)
+  {s : ℂ} (hs : 0 < s.re)
+  (hi : MeasureTheory.IntegrableOn (AHVR.PrimeReconstruction.mellinIntegrand χ s) (Set.Ioi 1) MeasureTheory.volume) :
+  AHVR.PrimeReconstruction.correctedPrimeSum χ X s - AHVR.PrimeReconstruction.fullMellin χ s =
+    ↑X ^ (-s) * AHVR.PrimeReconstruction.psiError χ ↑X -
+      s * ∫ (t : ℝ) in Set.Ioi ↑X, AHVR.PrimeReconstruction.mellinIntegrand χ s t
+Build completed successfully (2768 jobs).

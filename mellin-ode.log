@@ -1,0 +1,58 @@
+⚠ [3578/3613] Replayed AHVRPrimeArithmetic
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean:120:15: This simp argument is unused:
+  responsePoint
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mk_eq_add_mul_I]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3609/3613] Replayed AHVRPrimeEuler
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:46:37: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Character.completion, if_true, poleFactor, Nat.cast_one, Complex.one_cpow, mul_one, archShift,
+    if_pos he, add_zero, DirichletCharacter.LFunction_modOne_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:112:58: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:112:58: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:128:46: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:128:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:157:25: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:157:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:183:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3610/3613] Replayed AHVRPrimeTail
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean:49:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3611/3613] Replayed AHVRPrimeGrowth
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeGrowth.lean:25:4: Unused tactic linter: `change
+  ((Real.log x) ^ 0 * x ^ (-a)) * (C * L ^ 2) + ((Real.log x) ^ 1 * x ^ (-a)) * (2 * C * L) +
+      ((Real.log x) ^ 2 * x ^ (-a)) * C =
+    C * (L + Real.log x) ^ 2 * x ^ (-a)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [3612/3613] Built AHVRPrimeContinuation (2.6s)
+ℹ [3613/3613] Built AHVRPNTChecks.A08 (2.0s)
+info: AHVRPNTChecks/A08.lean:3:0: AHVR.PrimeReconstruction.fullMellin_eq_correctedResponse {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+  (hp : χ.IsPrimitive) (L C : ℝ) (hC : 0 ≤ C)
+  (hE : ∀ t ∈ Set.Ioi 1, ‖AHVR.PrimeReconstruction.psiError χ t‖ ≤ C * (L + Real.log t) ^ 2 * t ^ (1 / 2)) {s : ℂ}
+  (hs : 1 / 2 < s.re) :
+  AHVR.PrimeReconstruction.fullMellin χ s =
+    AHVR.PrimeReconstruction.completionCorrection χ s - AHVR.characterResponse χ s
+Build completed successfully (3613 jobs).

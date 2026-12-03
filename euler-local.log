@@ -1,0 +1,66 @@
+⚠ [3578/3607] Replayed AHVRPrimeArithmetic
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean:120:15: This simp argument is unused:
+  responsePoint
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mk_eq_add_mul_I]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3605/3607] Built AHVRPrimeEuler (2.3s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:46:37: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Character.completion, if_true, poleFactor, Nat.cast_one, Complex.one_cpow, mul_one, archShift,
+    if_pos he, add_zero, DirichletCharacter.LFunction_modOne_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:112:58: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:112:58: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:128:46: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:128:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:157:25: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:157:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeEuler.lean:183:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [3606/3607] Built AHVRPNTChecks.A05 (1.7s)
+info: AHVRPNTChecks/A05.lean:3:0: AHVR.PrimeReconstruction.correctedResponse_tendsto_euler {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+  (hp : χ.IsPrimitive) {s : ℂ} (hs : 1 < s.re) :
+  Filter.Tendsto
+    (fun X => AHVR.PrimeReconstruction.completionCorrection χ s - AHVR.PrimeReconstruction.correctedPrimeSum χ X s)
+    Filter.atTop (nhds (AHVR.characterResponse χ s))
+✖ [3607/3607] Building AHVRPrimeRealResponse (2.1s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/packages/HVRThree/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/packages/HVRResolvent/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/packages/AHVR/.lake/build/lib/lean:/var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRealResponse.lean -o /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/lib/lean/AHVRPrimeRealResponse.olean -i /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/lib/lean/AHVRPrimeRealResponse.ilean -c /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/ir/AHVRPrimeRealResponse.c --setup /var/tmp/ahvrpnt-reduced/LeanCutout/CompilePackets/AHVRPNT/.lake/build/ir/AHVRPrimeRealResponse.setup.json --json
+error: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRealResponse.lean:37:28: Function expected at
+  chart
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  a
+
+Hint: The identifier `chart` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRealResponse.lean:75:16: Function expected at
+  chart
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  a
+error: Lean exited with code 1
+Some required targets logged failures:
+- AHVRPrimeRealResponse
+error: build failed

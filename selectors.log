@@ -1,0 +1,42 @@
+✔ [3581/3590] Built AHVRPrimeRate (2.6s)
+⚠ [3582/3590] Built AHVRPrimeArithmetic (3.2s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean:120:15: This simp argument is unused:
+  responsePoint
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mk_eq_add_mul_I]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [3583/3590] Built AHVRPNTChecks.A11 (2.9s)
+info: AHVRPNTChecks/A11.lean:3:0: AHVR.PrimeReconstruction.primeTailRate_tendsto_zero (k : ℕ) :
+  Filter.Tendsto (AHVR.PrimeReconstruction.primeTailRate k) Filter.atTop (nhds 0)
+ℹ [3584/3590] Built AHVRPNTChecks.A04 (3.2s)
+info: AHVRPNTChecks/A04.lean:3:0: AHVR.PrimeReconstruction.primeSum_by_parts {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) :
+  AHVR.PrimeReconstruction.primeSum χ X s =
+    ↑X ^ (-s) * ∑ n ∈ Finset.range (X + 1), AHVR.PrimeReconstruction.twistCoeff χ n -
+      ∑ k ∈ Finset.range X,
+        (↑(k + 1) ^ (-s) - ↑k ^ (-s)) * ∑ n ∈ Finset.range (k + 1), AHVR.PrimeReconstruction.twistCoeff χ n
+ℹ [3585/3590] Built AHVRPNTChecks.A03 (3.3s)
+info: AHVRPNTChecks/A03.lean:3:0: AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow {q n : ℕ} (χ : DirichletCharacter ℂ q)
+  (hn : ¬IsPrimePow n) : AHVR.PrimeReconstruction.twistCoeff χ n = 0
+✔ [3586/3590] Built AHVRPrimeMellin (3.7s)
+ℹ [3587/3590] Built AHVRPNTChecks.A07 (1.9s)
+info: AHVRPNTChecks/A07.lean:3:0: AHVR.PrimeReconstruction.correctedPrimeSum_sub_fullMellin {q : ℕ} (χ : DirichletCharacter ℂ q) {X : ℕ} (hX : 1 ≤ X)
+  {s : ℂ} (hs : 0 < s.re)
+  (hi : MeasureTheory.IntegrableOn (AHVR.PrimeReconstruction.mellinIntegrand χ s) (Set.Ioi 1) MeasureTheory.volume) :
+  AHVR.PrimeReconstruction.correctedPrimeSum χ X s - AHVR.PrimeReconstruction.fullMellin χ s =
+    ↑X ^ (-s) * AHVR.PrimeReconstruction.psiError χ ↑X -
+      s * ∫ (t : ℝ) in Set.Ioi ↑X, AHVR.PrimeReconstruction.mellinIntegrand χ s t
+ℹ [3588/3590] Built AHVRPNTChecks.A06 (2.0s)
+info: AHVRPNTChecks/A06.lean:3:0: AHVR.PrimeReconstruction.correctedPrimeSum_eq_finiteMellin {q : ℕ} (χ : DirichletCharacter ℂ q) {X : ℕ} (hX : 1 ≤ X)
+  {s : ℂ} (hs : 0 < s.re)
+  (hi : MeasureTheory.IntegrableOn (AHVR.PrimeReconstruction.mellinIntegrand χ s) (Set.Ioc 1 ↑X) MeasureTheory.volume) :
+  AHVR.PrimeReconstruction.correctedPrimeSum χ X s =
+    AHVR.PrimeReconstruction.principalIndicator q + ↑X ^ (-s) * AHVR.PrimeReconstruction.psiError χ ↑X +
+      s * ∫ (t : ℝ) in 1..↑X, AHVR.PrimeReconstruction.mellinIntegrand χ s t
+✔ [3589/3590] Built AHVRPrimeLogCutoff (2.2s)
+ℹ [3590/3590] Built AHVRPNTChecks.A29 (2.2s)
+info: AHVRPNTChecks/A29.lean:3:0: AHVR.PrimeReconstruction.logWeightedPrimeSum_succ_sub {q : ℕ} (χ : DirichletCharacter ℂ q) {N : ℕ} (hN : 1 ≤ N) :
+  AHVR.PrimeReconstruction.logWeightedPrimeSum χ (N + 1) - AHVR.PrimeReconstruction.logWeightedPrimeSum χ N =
+    ↑(Real.log ((↑N + 1) / ↑N)) * AHVR.PrimeReconstruction.psiSum χ ↑N
+Build completed successfully (3590 jobs).

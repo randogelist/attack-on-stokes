@@ -1,0 +1,23 @@
+⚠ [3577/3588] Replayed AHVRCharacterCompletion
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterCompletion.lean:42:0: automatically included section variable(s) unused in theorem `AHVR.Character.gammaFactor_ne_zero`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3578/3588] Replayed AHVRCharacterAmplitude
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:21:2: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterAmplitude.lean:51:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3582/3588] Replayed AHVRDiagonalResolvent
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRDiagonalResolvent.lean:62:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3587/3588] Built AHVRPrimePoissonWitness (2.6s)
+ℹ [3588/3588] Built AHVRPNTChecks.A15 (2.4s)
+info: AHVRPNTChecks/A15.lean:3:0: AHVR.PrimeReconstruction.poissonIdentity_of_characterWitness {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} {ι : Type}
+  {γ : ι → ℝ} (w : AHVR.CharacterWitness χ ι γ) : AHVR.PoissonIdentity χ γ
+Build completed successfully (3588 jobs).

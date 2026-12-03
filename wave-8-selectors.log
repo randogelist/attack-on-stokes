@@ -1,0 +1,31 @@
+✔ [3173/3183] Built AHVRPrimeSupport (1.5s)
+✔ [3174/3183] Built AHVRPrimeZeroSum (1.6s)
+ℹ [3175/3183] Built AHVRPNTChecks.A03 (1.3s)
+info: AHVRPNTChecks/A03.lean:3:0: AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow {q n : ℕ} (χ : DirichletCharacter ℂ q)
+  (hn : ¬IsPrimePow n) : AHVR.PrimeReconstruction.twistCoeff χ n = 0
+✔ [3176/3183] Built AHVRPrimeCoefficients (1.6s)
+ℹ [3177/3183] Built AHVRPNTChecks.A30 (1.1s)
+info: AHVRPNTChecks/A30.lean:3:0: AHVR.PrimeReconstruction.dyadic_zero_reciprocal_bound.{u_1} {ι : Type u_1} (Z : Finset ι) (z : ι → ℂ) (m : ι → ℕ)
+  (K : ℕ) (A B L : ℝ) (hA : 0 ≤ A) (hre : ∀ i ∈ Z, (z i).re = 1 / 2) (hlow : ∑ i ∈ Z with |(z i).im| ≤ 1, ↑(m i) ≤ B)
+  (hcount : ∀ j < K, ∑ i ∈ Z with 2 ^ j < |(z i).im| ∧ |(z i).im| ≤ 2 ^ (j + 1), ↑(m i) ≤ A * (L + ↑j + 1) * 2 ^ j) :
+  ∑ i ∈ Z with |(z i).im| ≤ 2 ^ K, ↑(m i) / ‖z i‖ ≤ 2 * B + A * ↑K * (L + ↑K)
+ℹ [3178/3183] Built AHVRPNTChecks.A04 (1.3s)
+info: AHVRPNTChecks/A04.lean:3:0: AHVR.PrimeReconstruction.primeSum_by_parts {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) :
+  AHVR.PrimeReconstruction.primeSum χ X s =
+    ↑X ^ (-s) * ∑ n ∈ Finset.range (X + 1), AHVR.PrimeReconstruction.twistCoeff χ n -
+      ∑ k ∈ Finset.range X,
+        (↑(k + 1) ^ (-s) - ↑k ^ (-s)) * ∑ n ∈ Finset.range (k + 1), AHVR.PrimeReconstruction.twistCoeff χ n
+✔ [3179/3183] Built AHVRPrimeLogCutoff (1.6s)
+✔ [3180/3183] Built AHVRPrimeArithmeticMoments (1.8s)
+ℹ [3181/3183] Built AHVRPNTChecks.A29 (1.5s)
+info: AHVRPNTChecks/A29.lean:3:0: AHVR.PrimeReconstruction.logWeightedPrimeSum_succ_sub {q : ℕ} (χ : DirichletCharacter ℂ q) {N : ℕ} (hN : 1 ≤ N) :
+  AHVR.PrimeReconstruction.logWeightedPrimeSum χ (N + 1) - AHVR.PrimeReconstruction.logWeightedPrimeSum χ N =
+    ↑(Real.log ((↑N + 1) / ↑N)) * AHVR.PrimeReconstruction.psiSum χ ↑N
+ℹ [3182/3183] Built AHVRPNTChecks.A24 (1.6s)
+info: AHVRPNTChecks/A24.lean:3:0: AHVR.PrimeReconstruction.hasSum_primePowerMoment {q : ℕ} (χ : DirichletCharacter ℂ q) (k : ℕ) {s : ℂ} (hs : 1 < s.re) :
+  HasSum (LSeries.term (AHVR.PrimeReconstruction.logWeightedCoeff χ k) s)
+    (AHVR.PrimeReconstruction.primePowerMoment χ k s)
+ℹ [3183/3183] Built AHVRPNTChecks.A25 (1.6s)
+info: AHVRPNTChecks/A25.lean:3:0: AHVR.PrimeReconstruction.primePowerMoment_summable_norm {q : ℕ} (χ : DirichletCharacter ℂ q) (k : ℕ) {s : ℂ}
+  (hs : 1 < s.re) : Summable fun n => ‖LSeries.term (AHVR.PrimeReconstruction.logWeightedCoeff χ k) s n‖
+Build completed successfully (3183 jobs).

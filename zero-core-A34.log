@@ -1,0 +1,22 @@
+⚠ [3582/3586] Replayed AHVRPrimeZeros
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean:64:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean:137:23: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean:137:23: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3599/3600] Built AHVRPrimeOrderTransfer (2.3s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean:77:51: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean:77:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ℹ [3600/3600] Built AHVRPNTChecks.A34 (1.9s)
+info: AHVRPNTChecks/A34.lean:3:0: AHVR.PrimeReconstruction.lFunction_order_eq_multiplicity {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+  (hp : χ.IsPrimitive) {ρ : ℂ} (hρ : ρ.re = 1 / 2) :
+  analyticOrderNatAt (DirichletCharacter.LFunction χ) ρ = AHVR.PrimeReconstruction.multiplicity χ ρ.im
+Build completed successfully (3600 jobs).

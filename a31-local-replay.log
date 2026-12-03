@@ -1,0 +1,29 @@
+ℹ [3574/3574] Replayed AHVRPNTChecks.A31
+info: AHVRPNTChecks/A31.lean:3:0: AHVR.PrimeReconstruction.rawCharacterEstimate_of_truncatedExplicitFormula {q : ℕ} [NeZero q]
+  (hGRH : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis) (χ : DirichletCharacter ℂ q)
+  (hFormula : AHVR.PrimeReconstruction.TruncatedCharacterExplicitFormula χ)
+  (hMass : AHVR.PrimeReconstruction.CharacterReciprocalZeroBound χ) : AHVR.PrimeReconstruction.RawCharacterEstimate χ
+All targets up-to-date (3574 jobs).
+Exported 8 local .lean files to /var/tmp/ahvrpnt-a31-source-replay
+Local source lines: 514
+✔ [1984/1989] Built AHVRPrimeSupport (2.0s)
+✔ [2044/2047] Built AHVRPrimeCoefficients (1.9s)
+✔ [2045/2047] Built AHVRPrimeZeroSum (2.1s)
+✔ [2046/2138] Built AHVRPrimeRawEstimate (2.1s)
+✔ [3571/3574] Built DirichletPrimitiveZeros (3.4s)
+✔ [3572/3574] Built AHVRPrimeZeroBounds (3.0s)
+✔ [3573/3574] Built AHVRPrimeTruncatedFormula (2.6s)
+ℹ [3574/3574] Built AHVRPNTChecks.A31 (2.2s)
+info: AHVRPNTChecks/A31.lean:3:0: AHVR.PrimeReconstruction.rawCharacterEstimate_of_truncatedExplicitFormula {q : ℕ} [NeZero q]
+  (hGRH : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis) (χ : DirichletCharacter ℂ q)
+  (hFormula : AHVR.PrimeReconstruction.TruncatedCharacterExplicitFormula χ)
+  (hMass : AHVR.PrimeReconstruction.CharacterReciprocalZeroBound χ) : AHVR.PrimeReconstruction.RawCharacterEstimate χ
+Build completed successfully (3574 jobs).
+Local cold build 23.52 seconds
+ℹ [3574/3574] Replayed AHVRPNTChecks.A31
+info: AHVRPNTChecks/A31.lean:3:0: AHVR.PrimeReconstruction.rawCharacterEstimate_of_truncatedExplicitFormula {q : ℕ} [NeZero q]
+  (hGRH : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis) (χ : DirichletCharacter ℂ q)
+  (hFormula : AHVR.PrimeReconstruction.TruncatedCharacterExplicitFormula χ)
+  (hMass : AHVR.PrimeReconstruction.CharacterReciprocalZeroBound χ) : AHVR.PrimeReconstruction.RawCharacterEstimate χ
+All targets up-to-date (3574 jobs).
+Warm check 6.20 seconds

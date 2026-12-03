@@ -1,0 +1,35 @@
+⚠ [3579/3589] Replayed AHVRPrimeArithmetic
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean:108:15: This simp argument is unused:
+  responsePoint
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mk_eq_add_mul_I]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3583/3589] Built AHVRPrimeCutoffRate (1.4s)
+ℹ [3584/3589] Built AHVRPNTChecks.A11 (1.5s)
+info: AHVRPNTChecks/A11.lean:3:0: AHVR.PrimeReconstruction.primeTailRate_tendsto_zero (k : ℕ) :
+  Filter.Tendsto (AHVR.PrimeReconstruction.primeTailRate k) Filter.atTop (nhds 0)
+✔ [3585/3589] Built AHVRPrimeRate (2.2s)
+⚠ [3586/3589] Built AHVRPrimeTail (2.5s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTail.lean:50:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [3587/3589] Built AHVRPNTChecks.A09 (1.8s)
+info: AHVRPNTChecks/A09.lean:3:0: AHVR.PrimeReconstruction.eventually_mellin_endpoint_bound {E : ℝ → ℂ} {L C : ℝ} (hL : 0 ≤ L) (hC : 0 ≤ C)
+  (hE : ∀ᶠ (X : ℕ) in Filter.atTop, ‖E ↑X‖ ≤ C * (L + Real.log ↑X) ^ 2 * ↑X ^ (1 / 2)) :
+  ∀ᶠ (X : ℕ) in Filter.atTop,
+    ∀ (s : ℂ),
+      s.re = 1 / 2 + (√(Real.log ↑X))⁻¹ →
+        ‖↑X ^ (-s) * E ↑X‖ ≤ C * (L + 1) ^ 2 * AHVR.PrimeReconstruction.primeTailRate 5 X
+ℹ [3588/3589] Built AHVRPNTChecks.A10 (1.8s)
+info: AHVRPNTChecks/A10.lean:3:0: AHVR.PrimeReconstruction.eventually_scaled_mellin_tail_bound {E : ℝ → ℂ} {L C M : ℝ} (hL : 0 ≤ L) (hC : 0 ≤ C)
+  (hM : 0 ≤ M) (hE : ∀ᶠ (X : ℕ) in Filter.atTop, ∀ t ∈ Set.Ioi ↑X, ‖E t‖ ≤ C * (L + Real.log t) ^ 2 * t ^ (1 / 2)) :
+  ∀ᶠ (X : ℕ) in Filter.atTop,
+    ∀ (s : ℂ),
+      s.re = 1 / 2 + (√(Real.log ↑X))⁻¹ →
+        ‖s‖ ≤ M →
+          ‖s * ∫ (t : ℝ) in Set.Ioi ↑X, E t * ↑t ^ (-(s + 1))‖ ≤
+            M * C * (L ^ 2 + 4 * L + 5) * AHVR.PrimeReconstruction.primeTailRate 5 X
+✔ [3589/3589] Built AHVRPrimeMellin (2.6s)
+Build completed successfully (3589 jobs).

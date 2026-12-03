@@ -1,0 +1,693 @@
+✔ [4475/4521] Built Statements (1.0s)
+✔ [5606/6398] Built Lib.General.LinearAlgebra.Base (2.7s)
+✔ [5607/6398] Built Lib.Cohomology.Etale.Defs (5.3s)
+✔ [5608/6398] Built Lib.General.Geometry.ReducedClosure (6.9s)
+✔ [5609/6398] Built Lib.General.LinearAlgebra.SubmersionZero (2.5s)
+✔ [5610/6398] Built Lib.General.Algebra.AdicRingHomExt (4.6s)
+✔ [5611/6398] Built Lib.ClassField.Places.GaloisDefs (3.0s)
+✔ [5612/6398] Built Lib.ClassField.GaloisCohomology.ContinuousCocycles (8.7s)
+✔ [5613/6398] Built Lib.General.LinearAlgebra.PartialDerivComm (9.5s)
+✔ [5614/6398] Built Lib.General.Analysis.OstrowskiTaussky (7.0s)
+✔ [5615/6398] Built Lib.General.Groups.ValuationPair (9.3s)
+✔ [5616/6398] Built Lib.Adelic.Adeles.CoprimeValuation (6.5s)
+✔ [5617/6398] Built Lib.General.Analysis.ZpowSum (9.1s)
+✔ [5618/6398] Built Lib.Cohomology.Etale.Functoriality (6.6s)
+✔ [5619/6398] Built Lib.General.LinearAlgebra.CommonEigenvectors (5.4s)
+✔ [5620/6398] Built Lib.General.Geometry.PointFunctions (9.4s)
+✔ [5621/6398] Built Lib.Cohomology.Etale.TestCohomology (3.7s)
+✔ [5622/6398] Built Lib.General.Algebra.SuccessiveApprox (3.3s)
+✔ [5623/6398] Built Lib.ClassField.GaloisCohomology.CyclicClass (4.4s)
+✔ [5624/6398] Built Lib.General.Measure.SubgroupIntegral (2.0s)
+✔ [5625/6398] Built Lib.Adelic.Hecke.HeckeBasic (4.4s)
+✔ [5626/6398] Built New.Selmer.RibetCramer (16s)
+✔ [5627/6398] Built Lib.General.LinearAlgebra.HaarUnique (7.0s)
+✔ [5628/6398] Built Lib.General.Analysis.HolomorphicIntegral (9.2s)
+✔ [5629/6398] Built Lib.General.Combinatorics.Average (6.0s)
+✔ [5630/6398] Built Lib.Weil.Construction.SubmoduleNormedSpace (2.4s)
+✔ [5631/6398] Built Lib.General.NumberTheory.ProcyclicImage (2.8s)
+✔ [5632/6398] Built Lib.General.LinearAlgebra.ValuedMatrix (3.1s)
+✔ [5633/6398] Built Lib.General.LinearAlgebra.ExtendColumns (3.7s)
+✔ [5634/6398] Built Lib.PadicHodge.Crystalline.NonUnitalUnits (3.0s)
+✔ [5635/6398] Built Lib.Adelic.Adeles.AdeleTopology (5.1s)
+ℹ [5636/6398] Built Lib.General.NumberTheory.Embeddings (2.0s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/NumberTheory/Embeddings.lean:12:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+✔ [5637/6398] Built Lib.General.Algebra.TangentNakayama (5.4s)
+✔ [5638/6398] Built Lib.DiscreteSeries.CuspKernel.CircleMean (11s)
+✔ [5639/6398] Built Lib.General.Geometry.LocalTerms (2.9s)
+✔ [5640/6398] Built Lib.Cohomology.Hodge.WitnessCocycles (15s)
+✔ [5641/6398] Built Lib.Shimura.ThetaModuli.CutOutIdeals (7.3s)
+✔ [5642/6398] Built Lib.GaloisRep.Pseudocharacter.SemisimpleReps (14s)
+✔ [5643/6398] Built Lib.General.Algebra.RingActions (5.0s)
+✔ [5644/6398] Built Lib.General.LinearAlgebra.SmoothMatrices (18s)
+✔ [5645/6398] Built Lib.Cohomology.Etale.TestRings (7.1s)
+✔ [5646/6398] Built Lib.ClassField.Places.LocalDefs (7.0s)
+✔ [5647/6398] Built Lib.Adelic.Hecke.ClassMean (7.7s)
+ℹ [5648/6398] Built Lib.General.Geometry.ProjectiveSpace (22s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/Geometry/ProjectiveSpace.lean:186:29: Try these:
+  [apply] [grind
+    .] for pattern: [@LandsIn #6 #4 (@CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3) #2]
+  [apply] [grind
+    =>] for pattern: [@LandsIn #6 #5 #3 #2, @LandsIn #6 #4 (@CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3) #2]
+  [apply] [grind!
+    =>] for pattern: [@LandsIn #6 #5 #3 #2, @CategoryStruct.comp `[Scheme] `[Scheme.instCategory.toCategoryStruct] #4 #5 #6 #0 #3]
+✔ [5649/6398] Built Lib.Adelic.QuotientMeasure.Packing (9.5s)
+✔ [5650/6398] Built Lib.General.LinearAlgebra.HuaIntegral (10s)
+✔ [5651/6398] Built New.TwistedHecke.InterlacingCone (11s)
+✔ [5652/6398] Built Lib.General.Groups.VirtualCharacters (7.7s)
+ℹ [5653/6398] Built Lib.Shimura.Uniformisation.LieExponential (21s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Shimura/Uniformisation/LieExponential.lean:247:78: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5654/6398] Built Lib.Weil.Construction.Model (15s)
+ℹ [5655/6398] Built Lib.General.NumberTheory.ClassNumberBound (14s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/General/NumberTheory/ClassNumberBound.lean:23:83: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5656/6398] Built Lib.Weil.DualPair.Kronecker (6.3s)
+✔ [5657/6398] Built Lib.General.LinearAlgebra.AdelicRingDefs (4.9s)
+✔ [5658/6398] Built Lib.Adelic.Adeles.AdditiveCharDefs (3.4s)
+✔ [5659/6398] Built Lib.Adelic.Adeles.AdeleIdempotent (3.2s)
+✔ [5660/6398] Built Lib.Adelic.QuotientMeasure.PeriodicMean (2.7s)
+✔ [5661/6398] Built Lib.General.NumberTheory.QuadField (4.0s)
+✔ [5662/6398] Built Lib.General.Algebra.CechDescent (14s)
+✔ [5663/6398] Built Lib.Cohomology.Etale.TestEnvelope (5.4s)
+⚠ [5664/6398] Built Lib.GaloisRep.Pseudocharacter.FibreSum (19s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GaloisRep/Pseudocharacter/FibreSum.lean:161:91: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [5665/6398] Built Lib.General.Groups.RatModInt (2.5s)
+✔ [5666/6398] Built Lib.General.Algebra.MultivariateHensel (3.5s)
+✔ [5667/6398] Built Lib.General.Groups.CompactMean (2.8s)
+✔ [5668/6398] Built Lib.ClassField.Places.ProfiniteGalois (3.7s)
+✔ [5669/6398] Built Lib.General.Geometry.TensorPowers (5.5s)
+✖ [5670/6398] Building Lib.Adelic.QuotientMeasure.Unimodular (5.9s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/QuotientMeasure/Unimodular.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/Adelic/QuotientMeasure/Unimodular.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/Adelic/QuotientMeasure/Unimodular.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/Adelic/QuotientMeasure/Unimodular.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/Adelic/QuotientMeasure/Unimodular.setup.json --json
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/QuotientMeasure/Unimodular.lean:145:65: Try this:
+  [apply] field_simp
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/QuotientMeasure/Unimodular.lean:171:78: aesop: failed to prove the goal after exhaustive search.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Adelic/QuotientMeasure/Unimodular.lean:171:75: unsolved goals
+H : Type u_3
+X : Type u_4
+Z : Type u_5
+inst : MeasurableSpace H
+inst_1 : MeasurableSpace X
+inst_2 : MeasurableSpace Z
+inst_3 : Group H
+inst_4 : MulAction H X
+inst_5 : MeasurableInv H
+inst_6 : MeasurableSMul₂ H X
+ν : Measure H
+inst_7 : SFinite ν
+inst_8 : ν.IsInvInvariant
+μ : Measure X
+inst_9 : SFinite μ
+inst_10 : SMulInvariantMeasure H X μ
+inst_11 : HasCutoff ν X
+inst_12 : Group X
+inst_13 : MeasurableMul₂ X
+inst_14 : IsScalarTower H X X
+inst_15 : μ.IsMulRightInvariant
+g : X
+F : X → Z
+hi : ∀ (h : H) (y : X), F (h • y) = F y
+hF : Measurable F
+h : H
+x : X
+⊢ h • x * g = h • (x * g)
+error: Lean exited with code 1
+✔ [5671/6398] Built Lib.DiscreteSeries.Haar.UnitaryNorm (3.5s)
+✔ [5672/6398] Built Lib.General.Groups.CentralProjections (3.7s)
+✔ [5673/6398] Built Lib.Weil.Construction.WeilOperators (3.8s)
+✔ [5674/6398] Built Lib.Shimura.ComplexTheta.CanonicalMultiplier (5.3s)
+✔ [5675/6398] Built Lib.General.Algebra.SumOverUnits (2.0s)
+✔ [5676/6398] Built Lib.Weil.GaussSum.LocalHomUnit (3.9s)
+✔ [5677/6398] Built Lib.General.LinearAlgebra.ColumnLattices (7.3s)
+✔ [5678/6398] Built Lib.Adelic.Unitary.SpaceDefs (7.5s)
+✔ [5679/6398] Built Lib.ClassField.HeckeL.EulerProduct (8.5s)
+✔ [5681/6398] Built Lib.Shimura.Uniformisation.Frames (3.1s)
+✔ [5683/6398] Built Lib.GaloisRep.Hilbert90.TameDescent (11s)
+✔ [5684/6398] Built Lib.General.NumberTheory.QuadFieldSplitting (4.8s)
+✔ [5685/6398] Built Lib.Cohomology.Etale.FilteredColimits (4.8s)
+✔ [5686/6398] Built Lib.General.Algebra.DisjointUnions (3.8s)
+✔ [5687/6398] Built Lib.PadicHodge.PeriodRings.CpIntegers (6.1s)
+✔ [5688/6398] Built Lib.ClassField.Places.CyclotomicCharacter (6.5s)
+✔ [5691/6398] Built Lib.ClassField.GaloisCohomology.DiscreteUnits (14s)
+✔ [5693/6398] Built Lib.Shimura.AbelianScheme.KernelRing (4.6s)
+✔ [5694/6398] Built Lib.Weil.Fock.FockVacuum (3.7s)
+✔ [5695/6398] Built Lib.DiscreteSeries.Haar.SkewCoordinates (2.0s)
+✔ [5696/6398] Built Lib.General.Groups.IrreducibleCharacters (7.6s)
+✔ [5697/6398] Built Lib.Weil.Construction.OrthogonalSum (4.8s)
+✔ [5698/6398] Built Lib.General.NumberTheory.ZeroSymmetry (2.7s)
+✔ [5699/6398] Built New.Exchange.TriangleNorms (7.2s)
+✔ [5700/6398] Built Lib.General.Measure.HaarModulus (6.5s)
+✔ [5701/6398] Built Lib.General.Algebra.ZerosCostDegree (11s)
+✔ [5702/6398] Built Lib.Adelic.Unitary.SpaceGram (5.1s)
+✔ [5703/6398] Built Lib.Adelic.Witt.FrameAction (16s)
+✔ [5704/6398] Built Lib.Adelic.Adeles.LocalComponents (11s)
+✔ [5705/6398] Built Lib.General.Groups.ArtinDefs (5.4s)
+✔ [5706/6398] Built Lib.ClassField.HeckeCharacter.CharacterDefs (4.3s)
+✔ [5709/6398] Built Lib.Shimura.Uniformisation.ModuliPoint (2.8s)
+✔ [5710/6398] Built Lib.Adelic.Adeles.AdelicAbs (3.2s)
+✔ [5711/6398] Built Lib.GaloisRep.Hilbert90.UnitaryHilbert90 (11s)
+✔ [5712/6398] Built Lib.Adelic.Adeles.IdeleHilbert90 (13s)
+✔ [5713/6398] Built Lib.Cohomology.Etale.BijectiveComparisons (7.2s)
+✔ [5714/6398] Built Lib.Analytic.Landau.PolarLandau (9.4s)
+✔ [5715/6398] Built Lib.ClassField.Places.Places (5.2s)
+✔ [5716/6398] Built Lib.PadicHodge.PeriodRings.Ainf (8.3s)
+✔ [5719/6398] Built Lib.ClassField.GaloisCohomology.CupProduct (4.7s)
+✔ [5722/6398] Built Lib.General.Geometry.ConstantFunctions (6.1s)
+✔ [5723/6398] Built Lib.DiscreteSeries.Haar.LogDerivative (4.7s)
+✔ [5724/6398] Built Lib.Adelic.Cartan.ProjectiveModules (16s)
+✔ [5725/6398] Built Lib.LocalGL.Green.MackeyFormula (21s)
+✔ [5726/6398] Built Lib.Analytic.PolyaVinogradov.PolyaVinogradov (10s)
+ℹ [5727/6398] Built Lib.Weil.Fock.FockAction (10s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockAction.lean:49:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5728/6398] Built Lib.General.Algebra.GeneralisedIndex (3.6s)
+✔ [5729/6398] Built Lib.Cyclotomic.Voronoi.StickelbergerInteger (46s)
+ℹ [5731/6398] Built New.TwistedHecke.TwistingData (11s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/TwistingData.lean:100:17: Try these:
+  [apply] [grind! .] for pattern: [@HPow.hPow #7 `[ℕ] _ _ #3 #2]
+  [apply] [grind! =>] for pattern: [@LE.le #7 _, @LE.le _ _ (@OfNat.ofNat _ `[1] _) #3, @HPow.hPow _ `[ℕ] _ _ #3 #2]
+✔ [5732/6398] Built Lib.General.LinearAlgebra.ElementOfMatrix (2.4s)
+✔ [5733/6398] Built Lib.GLn.SchurModule.Nabla (10s)
+✔ [5734/6398] Built Lib.Weil.Construction.GaussSumSign (3.2s)
+✔ [5735/6398] Built Lib.General.Topology.LocalDefs (2.7s)
+✔ [5736/6398] Built New.Core.ModuleIndex (3.2s)
+✔ [5737/6398] Built Lib.General.Algebra.FittingDuality (9.5s)
+✔ [5738/6398] Built Lib.DiscreteSeries.Bruhat.EichlerMaps (6.8s)
+✔ [5742/6398] Built Lib.DiscreteSeries.Bruhat.FloorGroups (14s)
+✔ [5746/6398] Built Lib.Adelic.Unitary.CongruenceLevel (16s)
+✔ [5748/6398] Built Lib.GaloisRep.BaseChange.OrbitClassSum (16s)
+✔ [5749/6398] Built Lib.Cohomology.Etale.AcyclicTests (7.7s)
+✔ [5750/6398] Built Lib.Cohomology.Etale.Partitions (6.9s)
+ℹ [5751/6398] Built Lib.Cohomology.Hodge.CupProduct (9.7s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/Hodge/CupProduct.lean:184:71: Try this:
+  [apply] rfl
+✔ [5752/6398] Built New.Endgame.PrimeError (10s)
+✔ [5753/6398] Built Lib.ClassField.Places.LocalFrobenius (5.3s)
+✔ [5754/6398] Built Lib.PadicComparison.Crystalline.CrystallineTests (2.0s)
+✔ [5756/6398] Built Lib.PadicHodge.PeriodRings.ThetaKernel (8.8s)
+ℹ [5758/6398] Built Lib.ClassField.GreenbergWiles.ExtendCharacter (15s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/GreenbergWiles/ExtendCharacter.lean:33:75: Try this:
+  [apply] ring_nf!
+  
+  The `ring!` tactic failed to close the goal. Use `ring_nf!` to obtain a normal form.
+    
+  Note that `ring!` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5759/6398] Built Lib.DiscreteSeries.Haar.CompactDualMeasure (11s)
+✔ [5760/6398] Built Lib.Analytic.DirichletTheta.MellinTheta (5.2s)
+✔ [5761/6398] Built Lib.LocalGL.Green.InductionMean (11s)
+⚠ [5762/6398] Built Lib.Weil.Fock.FockTensor (9.3s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockTensor.lean:61:48: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockTensor.lean:160:31: This simp argument is unused:
+  (MeasurableEquiv.measurable _).aemeasurable
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [realMeasure, pow_mul', -inv_pow, Measure.map_smul, measurePreserving_curry.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5763/6398] Built Lib.GLn.SchurModule.Bordering (7.8s)
+✔ [5764/6398] Built New.TwistedHecke.DeepFormCost (16s)
+✔ [5765/6398] Built Lib.General.Algebra.InertResidue (4.1s)
+✔ [5766/6398] Built Lib.General.NumberTheory.LocalProduct (4.2s)
+✔ [5767/6398] Built Lib.General.Measure.Place (13s)
+✔ [5768/6398] Built Lib.General.NumberTheory.StableLattice (14s)
+✔ [5769/6398] Built Lib.Adelic.Poincare.BesselSubgroup (5.0s)
+✔ [5774/6398] Built Lib.General.NumberTheory.UpsilonValues (5.0s)
+✔ [5776/6398] Built Lib.General.Groups.CyclicSubrep (3.7s)
+✔ [5777/6398] Built New.RealPlace.Size (20s)
+✔ [5778/6398] Built Lib.Cohomology.Etale.ClosedClasses (3.8s)
+✔ [5779/6398] Built Lib.Cohomology.Etale.ContinuityAtlas (10s)
+✔ [5780/6398] Built Lib.Cohomology.Etale.Relations (4.3s)
+✔ [5781/6398] Built Lib.ClassField.Places.LocalExtension (7.5s)
+✖ [5782/6398] Building New.Data.Different (12s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Different.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/New/Data/Different.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/New/Data/Different.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/New/Data/Different.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/New/Data/Different.setup.json --json
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Different.lean:159:64: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Different.lean:305:12: failed to synthesize instance of type class
+  SubmonoidClass (IntermediateField ℚ ?m.94) ?m.94
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Data/Different.lean:302:71: unsolved goals
+P : Parameters
+s : ℕ
+z : 𝓞 (P.E s)
+hz : IsPrimitiveRoot z (P.N₁ s)
+hz' : IsPrimitiveRoot ((algebraMap (𝓞 (P.E s)) (P.E s)) z) (P.N₁ s)
+this : IsCyclotomicExtension {P.N₁ s} ℚ ↥ℚ⟮(algebraMap (𝓞 (P.E s)) (P.E s)) z⟯
+⊢ let y := eval z (derivative (cyclotomic (P.N₁ s) (𝓞 (P.E s))));
+  y ∣ ↑(P.N₁ s) ∧ span {y} = differentIdeal (𝓞 ↥P.K) (𝓞 (P.E s)) ∧ (𝓞 ↥P.K)[z] = ⊤
+error: Lean exited with code 1
+✔ [5786/6398] Built Lib.PadicComparison.Descent.ReductionModP (10s)
+✔ [5787/6398] Built Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs (6.4s)
+✔ [5788/6398] Built Lib.PadicHodge.PeriodRings.AmaxStructure (13s)
+✔ [5789/6398] Built Lib.DiscreteSeries.Haar.HaarColumnChart (8.4s)
+✔ [5790/6398] Built Lib.Analytic.Primes.AuxiliaryPrimes (19s)
+✔ [5791/6398] Built Lib.LocalGL.Green.CuspidalFunction (14s)
+ℹ [5793/6398] Built Lib.Weil.Fock.MixedFockModel (15s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/MixedFockModel.lean:37:16: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/MixedFockModel.lean:113:47: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/MixedFockModel.lean:147:38: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5798/6398] Built Lib.GLn.SchurModule.Interlacing (13s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GLn/SchurModule/Interlacing.lean:41:49: This simp argument is unused:
+  DFunLike.ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [X_pow_eq_monomial, Polynomial.coeff_mul_X_pow', Finsupp.ext_iff, apply_ite Polynomial.coeff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5801/6398] Built New.TwistedHecke.ClassMeans (20s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/ClassMeans.lean:99:36: This simp argument is unused:
+  ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Y, apply_ite, a.2 _]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5808/6398] Built Lib.DiscreteSeries.Bruhat.BigCell (29s)
+✔ [5809/6398] Built Lib.LocalGL.Iwahori.IwahoriConjugation (10s)
+✔ [5810/6398] Built Lib.General.Geometry.OpenSubfunctors (4.3s)
+✔ [5811/6398] Built Lib.Cohomology.Etale.RelativeChains (6.2s)
+✔ [5812/6398] Built Lib.ClassField.Places.UnramifiedCharacters (4.9s)
+✔ [5814/6398] Built Lib.General.Algebra.TensorCohomology (4.1s)
+✔ [5816/6398] Built Lib.Cohomology.ProperBaseChange.KummerLine (18s)
+✔ [5817/6398] Built Lib.DiscreteSeries.FlenstedJensen.RightDerivatives (28s)
+ℹ [5818/6398] Built Lib.DiscreteSeries.Rigidity.CasimirBound (13s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Rigidity/CasimirBound.lean:108:17: Try this:
+  [apply] [grind =] for pattern: [@Neg.neg _ _ #0]
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Rigidity/CasimirBound.lean:182:2: Try this:
+  [apply] field_simp
+✔ [5819/6398] Built Lib.PadicHodge.PeriodRings.BdRPlus (6.8s)
+✔ [5820/6398] Built Lib.DiscreteSeries.Theta.OscillatorDefs (15s)
+ℹ [5821/6398] Built Lib.DiscreteSeries.Haar.SphereFibreIntegral (7.6s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/DiscreteSeries/Haar/SphereFibreIntegral.lean:35:74: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5822/6398] Built Lib.LocalGL.Green.FrobeniusOrbits (7.1s)
+✔ [5824/6398] Built Lib.Analytic.QuadraticTwist.ZeroFreeTwist (10s)
+ℹ [5831/6398] Built Lib.Weil.MixedModel.RapidSections (15s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/MixedModel/RapidSections.lean:75:71: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5836/6398] Built Lib.GLn.SchurModule.MinorBasis (19s)
+✔ [5839/6398] Built New.RealPlace.LevelGauge (13s)
+✖ [5840/6398] Building New.TwistedHecke.RootLemma (21s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/RootLemma.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/New/TwistedHecke/RootLemma.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/New/TwistedHecke/RootLemma.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/New/TwistedHecke/RootLemma.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/New/TwistedHecke/RootLemma.setup.json --json
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/RootLemma.lean:17:60: Unknown constant `instCharZeroOfIsSemireal`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/RootLemma.lean:149:29: This simp argument is unused:
+  DFunLike.ite_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [χ, aeval_monomial, monomial_pow, u, Finsupp.prod, ← monomial_sum_prod, ← single_finsetSum,
+    ↓coeff_uniqueAlgEquiv, ← ite_and, -single_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/RootLemma.lean:149:49: This simp argument is unused:
+  ← ite_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [χ, aeval_monomial, monomial_pow, u, Finsupp.prod, ← monomial_sum_prod, ← single_finsetSum,
+    ↓coeff_uniqueAlgEquiv, DFunLike.ite_apply, -single_mul]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/TwistedHecke/RootLemma.lean:149:74: Unused tactic linter: `congr!` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: Lean exited with code 1
+✔ [5846/6398] Built Lib.Adelic.Poincare.MiddleGroupEmbedding (7.5s)
+✔ [5848/6398] Built New.Filling.EichlerFlag (13s)
+✔ [5849/6398] Built Lib.Cohomology.Etale.GluingWithSupports (6.2s)
+✔ [5850/6398] Built Lib.ClassField.GaloisCohomology.SylowReduction (10s)
+ℹ [5852/6398] Built Lib.ClassField.Places.PadicDecomposition (12s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/Places/PadicDecomposition.lean:56:67: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5853/6398] Built Lib.Cohomology.Etale.ConnectedComponents (15s)
+✔ [5854/6398] Built Lib.DiscreteSeries.Rigidity.HighestVectors (14s)
+✔ [5855/6398] Built Lib.PadicHodge.PeriodRings.BdR (12s)
+✔ [5858/6398] Built Lib.Cohomology.ProperBaseChange.SubringSplitting (56s)
+ℹ [5860/6398] Built Lib.Weil.Fock.FockHarmonicCoeff (21s)
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockHarmonicCoeff.lean:34:79: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Weil/Fock/FockHarmonicCoeff.lean:39:82: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5864/6398] Built Lib.LocalGL.Green.CuspidalSupport (5.4s)
+✔ [5872/6398] Built New.Endgame.OneSidedCriterion (9.9s)
+✔ [5879/6398] Built Lib.GLn.SchurModule.SchurMatrix (11s)
+✔ [5890/6398] Built Lib.General.Geometry.EtaleCharts (10s)
+✔ [5891/6398] Built New.RealPlace.FlatCharts (14s)
+✔ [5892/6398] Built Lib.ClassField.Places.TameInertia (6.2s)
+✔ [5893/6398] Built Lib.ClassField.Places.FrobeniusOnRoots (2.5s)
+✔ [5894/6398] Built Lib.ClassField.GaloisCohomology.CyclicNorm (14s)
+✔ [5895/6398] Built Lib.DiscreteSeries.Theta.FischerDecomposition (14s)
+✔ [5896/6398] Built Lib.Cohomology.ProperBaseChange.ValuativeDensity (23s)
+✔ [5897/6398] Built Lib.PadicHodge.Crystalline.Defs (7.6s)
+✔ [5907/6398] Built Lib.LocalGL.Green.CuspidalAtScalars (7.9s)
+✔ [5923/6398] Built Lib.GLn.SchurModule.RationalRep (3.6s)
+✔ [5934/6398] Built Lib.DiscreteSeries.Rigidity.CasimirGrowth (29s)
+✔ [5935/6398] Built Lib.Cohomology.PointClass.LocusEquations (7.9s)
+✔ [5936/6398] Built New.RealPlace.FloorKernels (6.6s)
+✔ [5937/6398] Built Lib.ClassField.Places.CyclotomicRamification (2.6s)
+✔ [5938/6398] Built Lib.Cohomology.Hodge.HodgeSite (19s)
+✔ [5939/6398] Built Lib.ClassField.Places.DecompositionLocal (9.2s)
+✔ [5940/6398] Built Lib.PadicComparison.Completion.RootSystems (11s)
+✔ [5941/6398] Built Lib.PadicComparison.Descent.TestCover (12s)
+✔ [5951/6398] Built Lib.Cohomology.Etale.ProperFunctors (10s)
+✔ [5957/6398] Built Lib.DiscreteSeries.Theta.JointHarmonicUnique (36s)
+✔ [5962/6398] Built Lib.LocalGL.Green.CuspidalInnerProduct (9.0s)
+✖ [5966/6398] Building Lib.GLn.SchurModule.Hook (8.7s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GLn/SchurModule/Hook.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/GLn/SchurModule/Hook.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/GLn/SchurModule/Hook.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/GLn/SchurModule/Hook.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/GLn/SchurModule/Hook.setup.json --json
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/GLn/SchurModule/Hook.lean:113:27: `grind` failed
+case grind
+Φ : Type
+inst : Fintype Φ
+κ : Φ → ℕ → ℕ
+N : Φ → ℕ
+L : ℕ
+h : ∑ τ, ∑ h ∈ Finset.range (N τ), h * κ τ h ≤ L
+x1 : Type ?u.70
+x2 : Finset x1
+x3 : x1 → ℕ
+h_1 : (∑ i ∈ x2, x3 i)! = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∑ τ, ∑ h ∈ Finset.range (N τ), h * κ τ h ≤ L
+    [prop] (∑ i ∈ x2, x3 i)! = 0
+  [eqc] True propositions
+    [prop] ∑ τ, ∑ h ∈ Finset.range (N τ), h * κ τ h ≤ L
+  [eqc] Equivalence classes
+    [eqc] {x3, fun i ↦ x3 i}
+    [eqc] {(∑ i ∈ x2, x3 i)!, 0}
+  [ematch] E-matching patterns
+    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] L := 0
+    [assign] (∑ i ∈ x2, x3 i)! := 0
+    [assign] ∑ τ, ∑ h ∈ Finset.range (N τ), h * κ τ h := 0
+    [assign] ∑ i ∈ x2, x3 i := 1
+error: Lean exited with code 1
+✔ [5972/6398] Built Lib.Cohomology.WoodsHole.IsolatedCoincidences (7.6s)
+✔ [5973/6398] Built New.RealPlace.WeightPlancherel (14s)
+✔ [5974/6398] Built Lib.PadicHodge.TateSen.NearOne (15s)
+✔ [5975/6398] Built Lib.ClassField.LocalDuality.RealPlaceSymbols (12s)
+✔ [5976/6398] Built Lib.Cohomology.Duality.Contraction (26s)
+✔ [5977/6398] Built Lib.PadicComparison.Crystalline.TestGenericFibre (7.2s)
+✔ [5985/6398] Built Lib.PadicComparison.Descent.VDescent (16s)
+✔ [5994/6398] Built Lib.Cohomology.ProperBaseChange.ProperBaseChange (21s)
+✔ [6006/6398] Built Lib.LocalGL.Green.GreenTau (8.8s)
+✔ [6009/6398] Built Lib.DiscreteSeries.Theta.HoweArgument (18s)
+✔ [6011/6398] Built Lib.PadicHodge.TateSen.DeRhamFiltration (4.5s)
+✔ [6012/6398] Built Lib.Cohomology.ProjectiveLine.LineChernClass (14s)
+✔ [6021/6398] Built Lib.PadicComparison.HodgeTate.GenericFibreTests (18s)
+✔ [6037/6398] Built Lib.General.Geometry.ProperSchemes (4.0s)
+✔ [6042/6398] Built Lib.General.Algebra.FaithfulChar (4.6s)
+✔ [6047/6398] Built Lib.PadicComparison.Crystalline.PeriodLifting (16s)
+✔ [6048/6398] Built Lib.PadicHodge.PeriodRings.FundamentalKernel (4.2s)
+✖ [6049/6398] Building Lib.PadicHodge.WachKisin.HodgeFrame (19s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/PadicHodge/WachKisin/HodgeFrame.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/PadicHodge/WachKisin/HodgeFrame.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/PadicHodge/WachKisin/HodgeFrame.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/PadicHodge/WachKisin/HodgeFrame.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/PadicHodge/WachKisin/HodgeFrame.setup.json --json
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/PadicHodge/WachKisin/HodgeFrame.lean:139:27: unexpected token '|'; expected '⟩'
+error: Lean exited with code 1
+✔ [6057/6398] Built Lib.PadicComparison.Duality.MovingKernel (23s)
+✔ [6061/6398] Built Lib.General.Geometry.ProperAtlas (4.2s)
+✔ [6073/6398] Built Lib.Cohomology.ProperBaseChange.FieldExtension (10s)
+✔ [6081/6398] Built Lib.PadicComparison.HodgeTate.HodgeTatePairs (26s)
+✔ [6082/6398] Built Lib.PadicComparison.Descent.AlmostAcyclic (3.7s)
+✔ [6083/6398] Built Lib.LocalGL.Green.LabelDegree (9.5s)
+✔ [6090/6398] Built Lib.Cohomology.Etale.EllAdicCohomology (6.0s)
+✔ [6094/6398] Built Lib.Cohomology.PointClass.HomogeneousCoords (14s)
+✔ [6105/6398] Built Lib.Cohomology.ProperBaseChange.PointwiseTests (6.7s)
+✔ [6116/6398] Built Lib.PadicComparison.Duality.IntegrationOverLine (28s)
+✔ [6120/6398] Built Lib.General.Geometry.ChartedSchemes (3.2s)
+⚠ [6121/6398] Built Lib.Cohomology.ProjectiveLine.PerfectLine (13s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean:128:65: This simp argument is unused:
+  Bool.cond_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pointOrTorus, Bool.cond_false, perfectRing_monoidAlgebra, instPerfectRingOFlat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean:128:81: This simp argument is unused:
+  Bool.cond_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pointOrTorus, Bool.cond_true, perfectRing_monoidAlgebra, instPerfectRingOFlat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [6127/6398] Built Lib.PadicComparison.HodgeTate.HodgeTateMap (28s)
+✔ [6146/6398] Built Lib.PadicComparison.Primitive.TiltedTheory (11s)
+✔ [6155/6398] Built Lib.Cohomology.Kunneth.LerayHirschBasis (7.4s)
+✔ [6156/6398] Built Lib.Cohomology.Hodge.DepthVanishing (13s)
+✔ [6162/6398] Built Lib.PadicComparison.Crystalline.CrystallineEtale (11s)
+✔ [6181/6398] Built Lib.PadicComparison.HodgeTate.GaloisTwist (19s)
+✔ [6187/6398] Built Lib.PadicComparison.Primitive.PrimitivePeriods (45s)
+⚠ [6188/6398] Built Lib.Cohomology.ProjectiveLine.NormalizationPullback (39s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:41:18: `Bool.cond_eq_ite` does not have the `[simp]` attribute
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:380:72: Unused tactic linter: `exact ψ.1.hom.map_one` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/ProjectiveLine/NormalizationPullback.lean:380:72: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [6191/6398] Built Lib.Cohomology.Hodge.Kunneth (16s)
+✖ [6206/6398] Building Lib.PadicComparison.ToricTower.CrystallineLines (14s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/PadicComparison/ToricTower/CrystallineLines.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/PadicComparison/ToricTower/CrystallineLines.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/PadicComparison/ToricTower/CrystallineLines.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/PadicComparison/ToricTower/CrystallineLines.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/PadicComparison/ToricTower/CrystallineLines.setup.json --json
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/PadicComparison/ToricTower/CrystallineLines.lean:35:33: `grind` failed
+case grind
+p : ℕ
+inst : ThePrime p
+R : Type ?u.5
+inst_1 : CommRing R
+D : Type ?u.8
+inst_2 : CommRing D
+inst_3 : IsDomain D
+n : ℕ
+h : n ! = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ThePrime p
+    [prop] IsDomain D
+    [prop] n ! = 0
+  [eqc] True propositions
+    [prop] ThePrime p
+    [prop] IsDomain D
+  [eqc] Equivalence classes
+    [eqc] {n !, 0}
+  [cutsat] Assignment satisfying linear constraints
+    [assign] p := 1
+    [assign] n := 2
+    [assign] n ! := 0
+error: Lean exited with code 1
+✔ [6212/6398] Built Lib.PadicComparison.HodgeTate.GaloisWeight (17s)
+✔ [6232/6398] Built Lib.Cohomology.SmoothBaseChange.SmoothBaseChange (16s)
+⚠ [6261/6398] Built Lib.Cohomology.Hodge.GrothendieckSymbol (20s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean:174:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [6315/6398] Built Lib.PadicComparison.Primitive.PrimitiveComparison (15s)
+✔ [6347/6398] Built Lib.Cohomology.Hodge.PointClass (10s)
+✔ [6348/6398] Built Lib.Cohomology.Hodge.DiagonalClass (8.0s)
+✔ [6349/6398] Built Lib.Cohomology.Hodge.FixedPointFormula (20s)
+✖ [6350/6398] Building Lib.Cohomology.PointClass.LinePointClass (34s)
+trace: .> LEAN_PATH=/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Cli/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/batteries/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/Qq/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/aesop/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/proofwidgets/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/importGraph/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/plausible/.lake/build/lib/lean:/var/cache/leaner-e-attack-on-stokes/.stokes-foundations/4.33.0/db584cd6d46c92f209a44c0f1c829460d327499d/generation.oixLxHDQ/.lake/packages/mathlib/.lake/build/lib/lean:/var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean /opt/lean/toolchains/lean-4.33.0-linux/bin/lean --tstack=400000 /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean -o /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/Cohomology/PointClass/LinePointClass.olean -i /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/lib/lean/Lib/Cohomology/PointClass/LinePointClass.ilean -c /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/Cohomology/PointClass/LinePointClass.c --setup /var/tmp/ahvr-tree-compact-reduction/compact-trial/LeanCutout/CompilePackets/AHVRPNT/packages/GRH/.lake/build/ir/Lib/Cohomology/PointClass/LinePointClass.setup.json --json
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:121:8: `Bool.cond_eq_ite` does not have the `[simp]` attribute
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:130:25: `Bool.cond_eq_ite` does not have the `[simp]` attribute
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:130:77: `Bool.cond_eq_ite` does not have the `[simp]` attribute
+error: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:130:16: unsolved goals
+p : ℕ
+k : Type
+inst✝² : Field k
+inst✝¹ : EmbeddedInQpBar p k
+D :
+  ∀ {V : CommAlg k ⥤ Type 1} {U : Subfunctor V} [s : IsChartCovered 1 V],
+    IsOpenSub U → PairRestrictBijective (relFreeAb U)
+ξ : HodgeH (relFreeAb (offPoints {affinePoint 0 0})) 1
+G✝ : IsPointSum {affinePoint 0 0} 1 ξ
+hX : CutsOutLocus (projSpace k 1) (ComesFromPoints {affinePoint 0 0}) (stdChart k 1 0).point X
+h₁ :
+  (fieldLocus fun x1 x2 ↦ ¬ComesFromPoints {affinePoint 0 0} x1 x2).preimage (pointMap (stdChart k 1 0).point) ≤
+    (offPoints {affinePoint 0 0}).preimage (pointMap (stdChart k 1 0).point)
+ξT : H (genericOver ⋙ relFreeAb (offPoints {affinePoint 0 0})) genericCoeff (1 + 1)
+hξ : (hodgeTateMap 1) ξ = restrictToPairs ξT
+E :
+  restrictToPairs
+      ((H.map genericCoeff (genericOver.whiskerLeft (relFreeAb.map (pointMap (stdChart k 1 0).point) h₁)) 2) ξT) =
+    restrictToPairs
+      ((H.map genericCoeff (genericOver.whiskerLeft (relFreeAb.map (pointMap { down := X }) ⋯)) 2)
+        (⋯.extClass.comp ((H.map genericCoeff (genericOver.whiskerLeft Gm.ofCoord) 1) ⋯.extClass) ⋯))
+G :
+  (hodgeTateMap 1) (pointClass 1 (affinePoint 0 0)) =
+    restrictToPairs ((H.map genericCoeff (genericOver.whiskerLeft (relFreeAb.π (offPoints {affinePoint 0 0}))) 2) ξT)
+N✝ : AbFunctor PadicTest
+n✝ : ℕ
+inst✝ : HasFlatValues N✝
+x : H N✝ genericCoeff n✝
+s :
+  _root_.cup (genericAlg ⋙ forget₂ (CommAlg ℂ_[p]) (AlgCat ℂ_[p])).mulPairing x
+      ((H.map genericCoeff (genericOver.whiskerLeft (relFreeAb.π (offPoints {affinePoint 0 0}))) 2) ξT) ⋯ =
+    0
+A : tilt ⋙ reprBy (monoidAlg ℚ≥0) ⟶ thickeningOver ⋙ affineSpace k 1 :=
+  { app := fun x ↦ ↾fun t ↦ { down := fun x_1 ↦ (teichmullerLift x) ((Hom.hom t.down) (AddMonoidAlgebra.single 1 1)) },
+    naturality := ⋯ }
+b : tilt ⋙ reprBy (monoidAlg ℚ≥0) ⟶ genericOver ⋙ affineSpace k 1 := A ≫ whiskerRight proj (affineSpace k 1)
+g :
+  ∀ (c : PadicTest) (i : Bool) (t : (fun X ↦ X) ((tilt ⋙ reprBy (monoidAlg ℚ≥0)).obj c)),
+    (ConcreteCategory.hom (b.app c)) { down := charTwist epsPow (bif i then ↑coeHom else -↑coeHom) ≫ t.down } =
+      (ConcreteCategory.hom (b.app c)) t
+T : affineSpace k 1 ⟶ reprBy (stdChart k 1 0).R :=
+  { app := fun x ↦ ↾fun x_1 ↦ { down := ofHom (aeval x_1.down) }, naturality := ⋯ }
+φ : twoDiscs ⟶ genericOver ⋙ projSpace k 1 :=
+  sigma.desc fun i ↦ b ≫ genericOver.whiskerLeft (T ≫ pointMap (stdChart k 1 (Bool.rec 1 0 i.down)).point)
+U :
+  ∀ (c : PadicTest) (t : monoidAlg ℚ ⟶ tilt.obj c),
+    ((ConcreteCategory.hom (A.app c)) { down := discToTorus ↑coeHom ≫ t }).down 0 *
+        ((ConcreteCategory.hom (A.app c)) { down := discToTorus (-↑coeHom) ≫ t }).down 0 =
+      1
+W : freeAb.obj (tiltPointsSum pointOrTorus) ⟶ thickeningOver ⋙ freeAb.obj unimodular.toFunctor :=
+  projFirst ≫
+    desc
+      (fun x1 x2 ↦ FreeAbelianGroup.of ⟨(ConcreteCategory.hom (A.app x1)) { down := discToTorus ↑coeHom ≫ x2.down }, ⋯⟩)
+      ⋯
+ε : {X : PadicTest ⥤ Type 1} → freeAb.obj X ⟶ genericCoeff := fun {X} ↦ desc (fun c x ↦ { down := 1 }) ⋯
+w✝⁴ w✝³ : AbFunctor PadicTest
+w✝² :
+  w✝⁴ ⟶
+    ({ X₁ := freeAb.obj unimodular.toFunctor, X₂ := freeAb.obj (affineSpace k 1), X₃ := relFreeAb unimodular,
+            f := freeAb.map unimodular.ι, g := relFreeAb.π unimodular, zero := ⋯ }.map
+        (restrictAlong genericOver)).X₃
+w✝¹ : freeAb.obj (pointFunctor PadicTest) ⟶ w✝³
+w✝ : TotalH w✝⁴ w✝³
+J :
+  ∀ (Q R : AbFunctor PadicTest) (g : freeAb.obj twoDiscs ⟶ Q) (r : Q ⟶ R)
+    (s :
+      ({ X₁ := freeAb.obj unimodular.toFunctor, X₂ := freeAb.obj (affineSpace k 1), X₃ := relFreeAb unimodular,
+                f := freeAb.map unimodular.ι, g := relFreeAb.π unimodular, zero := ⋯ }.map
+            (restrictAlong genericOver)).X₃ ⟶
+        R),
+    gluing ≫ g = 0 →
+      (oneSub fun x ↦ charTwist epsPow (bif x.down then ↑coeHom else -↑coeHom)) ≫ g = 0 →
+        g ≫ r =
+            (projFirst ≫ freeAb.map b) ≫
+              ({ X₁ := freeAb.obj unimodular.toFunctor, X₂ := freeAb.obj (affineSpace k 1), X₃ := relFreeAb unimodular,
+                        f := freeAb.map unimodular.ι, g := relFreeAb.π unimodular, zero := ⋯ }.map
+                    (restrictAlong genericOver)).g ≫
+                s →
+          ∃ t, t ≫ r = w✝² ≫ s
+I :
+  ∀ (E : Type 1) [inst : Category.{0, 1} E] (Φ : (PadicTest ⥤ Ab) ⥤ AbFunctor E) [inst_1 : IsExactFunctor Φ]
+    (F : AbFunctor E),
+    (∀ (n : ℕ), Subsingleton (H (Φ.obj (Limits.cokernel gluing)) F n)) →
+      (∀ (N : AbFunctor E) (τ : N ⟶ Φ.obj (freeAb.obj (pointFunctor PadicTest)))
+          (m :
+            TotalH
+              (Φ.obj
+                { X₁ := genericCoeff, X₂ := thickeningOver ⋙ forget₂ (CommAlg k) CommRingCat ⋙ Gm,
+                    X₃ := genericOver ⋙ forget₂ (CommAlg k) CommRingCat ⋙ Gm, f := oneSubMu,
+                    g := whiskerRight proj (forget₂ (CommAlg k) CommRingCat ⋙ Gm), zero := ⋯ }.X₁)
+              F)
+          (s : TotalH (Φ.obj w✝³) F),
+          (TotalH.comp (homClass (Φ.map w✝²)))
+                ((TotalH.comp
+                    ((TotalH.map Φ)
+                      (⋯.extClass.comp
+                          ((H.map
+                              { X₁ := genericCoeff, X₂ := thickeningOver ⋙ forget₂ (CommAlg k) CommRingCat ⋙ Gm,
+                                  X₃ := genericOver ⋙ forget₂ (CommAlg k) CommRingCat ⋙ Gm, f := oneSubMu,
+                                  g := whiskerRight proj (forget₂ (CommAlg k) CommRingCat ⋙ Gm), zero := ⋯ }.X₁
+                              (genericOver.whiskerLeft Gm.ofCoord) 1)
+                            ⋯.extClass)
+                          ⋯).toTotalH))
+                  m) =
+              (TotalH.comp ((TotalH.map Φ) w✝)) s →
+            (TotalH.comp (homClass (τ ≫ Φ.map (origin { down := true } ≫ projFirst ≫ ε)))) m =
+              (TotalH.comp (homClass (τ ≫ Φ.map w✝¹))) s) ∧
+        Function.Surjective ⇑(TotalH.comp ((TotalH.map Φ) w✝))
+m :
+  ∀ (A : CommAlg k) (ψ : (stdChart k 1 1).R ⟶ A),
+    relFreeAb.mk (offPoints {affinePoint 0 0}) ((ConcreteCategory.hom ((projSpace k 1).map ψ)) (stdChart k 1 1).point) =
+      0
+⊢ ∀ (A : PadicTest) (y : twoDiscs.obj A),
+    FreeAbelianGroup.of
+        ((ConcreteCategory.hom ((pointMap (stdChart k 1 (Bool.rec 1 0 y.fst.down)).point).app (genericOver.obj A)))
+          ((ConcreteCategory.hom (T.app (genericOver.obj A))) ((ConcreteCategory.hom (b.app A)) y.snd))) =
+      FreeAbelianGroup.of
+        ((ConcreteCategory.hom ((pointMap (stdChart k 1 (Bool.rec 1 0 y.fst.down)).point).app (genericOver.obj A)))
+          ((ConcreteCategory.hom (T.app (genericOver.obj A)))
+            ((ConcreteCategory.hom (b.app A))
+              { down := charTwist epsPow (bif y.fst.down then ↑coeHom else -↑coeHom) ≫ y.snd.down })))
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Cohomology/PointClass/LinePointClass.lean:130:74: This simp argument is unused:
+  g
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [freeAb, φ, sigma.desc, -Bool.cond_eq_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+✔ [6351/6398] Built Lib.Cohomology.PointClass.PointClassProduct (9.5s)
+Some required targets logged failures:
+- Lib.Adelic.QuotientMeasure.Unimodular
+- New.Data.Different
+- New.TwistedHecke.RootLemma
+- Lib.GLn.SchurModule.Hook
+- Lib.PadicHodge.WachKisin.HodgeFrame
+- Lib.PadicComparison.ToricTower.CrystallineLines
+- Lib.Cohomology.PointClass.LinePointClass
+error: build failed

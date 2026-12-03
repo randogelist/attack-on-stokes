@@ -1,0 +1,19 @@
+✔ [3578/3581] Built AHVRPrimeCoefficients (1.7s)
+ℹ [3579/3581] Built AHVRPNTChecks.A03 (1.4s)
+info: AHVRPNTChecks/A03.lean:3:0: AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow {q n : ℕ} (χ : DirichletCharacter ℂ q)
+  (hn : ¬IsPrimePow n) : AHVR.PrimeReconstruction.twistCoeff χ n = 0
+ℹ [3580/3581] Built AHVRPNTChecks.A04 (1.4s)
+info: AHVRPNTChecks/A04.lean:3:0: AHVR.PrimeReconstruction.primeSum_by_parts {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) :
+  AHVR.PrimeReconstruction.primeSum χ X s =
+    ↑X ^ (-s) * ∑ n ∈ Finset.range (X + 1), AHVR.PrimeReconstruction.twistCoeff χ n -
+      ∑ k ∈ Finset.range X,
+        (↑(k + 1) ^ (-s) - ↑k ^ (-s)) * ∑ n ∈ Finset.range (k + 1), AHVR.PrimeReconstruction.twistCoeff χ n
+⚠ [3581/3581] Built AHVRPrimeArithmetic (2.2s)
+warning: ../../AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean:108:15: This simp argument is unused:
+  responsePoint
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mk_eq_add_mul_I]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (3581 jobs).

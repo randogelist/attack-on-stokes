@@ -1,0 +1,7 @@
+Checked 1136 public names in 96 original modules.
+ahvrpnt-reduced MISSING AHVR.PrimeReconstruction.responsePoint.eq_1
+ahvrpnt-reduced MISSING AHVR.PrimeReconstruction.truncatedLZeroSum.congr_simp
+ahvrpnt-reduced MISSING OverflowResidueRH.completedXiFunction.eq_1
+AXIOMS AHVR.PrimeReconstruction.responsePoint.eq_1: #[propext, Classical.choice, Quot.sound] -> None
+AXIOMS AHVR.PrimeReconstruction.truncatedLZeroSum.congr_simp: #[propext, Classical.choice, Quot.sound] -> None
+AXIOMS OverflowResidueRH.completedXiFunction.eq_1: #[propext, Classical.choice, Quot.sound] -> None

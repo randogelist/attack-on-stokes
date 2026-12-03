@@ -1,0 +1,8 @@
+✔ [3578/3581] Built RiemannHypothesis.GammaCancellation.PoleSet (1.9s)
+✔ [3579/3581] Built RiemannHypothesis.GammaCancellation.CompletedZeta (2.8s)
+⚠ [3580/3581] Built RiemannHypothesis.Xi.ZetaZeroBridge (3.5s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/Xi/ZetaZeroBridge.lean:89:37: Try `simp at hs` instead of `simpa using hs`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3581/3581] Built RiemannHypothesis.GammaCancellation.TextbookXi (2.7s)
+Build completed successfully (3581 jobs).

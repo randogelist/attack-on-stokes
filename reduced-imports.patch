@@ -1,0 +1,28 @@
+--- a/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean
++++ b/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean
+@@ -1,4 +1,4 @@
+-import AHVRCharacter
++import Mathlib.NumberTheory.LSeries.DirichletContinuation
+ import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+--- a/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean
++++ b/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeRate.lean
+@@ -1,4 +1,6 @@
+-import Mathlib
++import Mathlib.NumberTheory.AbelSummation
++import Mathlib.NumberTheory.LSeries.Basic
++import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+ 
+ /-! The cutoff rate on the boundary path used for prime-power reconstruction. -/
+ 
+--- a/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRPrincipal.lean
++++ b/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRPrincipal.lean
+@@ -1,5 +1,6 @@
+ import AHVRHadamard
+-import HVRCrown
++import Main
++import RiemannHypothesis.Xi.UnconditionalLagariasEquivalence
+ 
+ /-! The completed conductor-one specialization uses the actual occurrence
+ divisor of Riemann xi and the compact arithmetic theorem for ordinary RH. -/

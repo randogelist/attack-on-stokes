@@ -1,0 +1,7 @@
+✔ [1867/1868] Built AHVRPrimeZeroSum (1.8s)
+ℹ [1868/1868] Built AHVRPNTChecks.A30 (1.3s)
+info: AHVRPNTChecks/A30.lean:3:0: AHVR.PrimeReconstruction.dyadic_zero_reciprocal_bound.{u_1} {ι : Type u_1} (Z : Finset ι) (z : ι → ℂ) (m : ι → ℕ)
+  (K : ℕ) (A B L : ℝ) (hA : 0 ≤ A) (hre : ∀ i ∈ Z, (z i).re = 1 / 2) (hlow : ∑ i ∈ Z with |(z i).im| ≤ 1, ↑(m i) ≤ B)
+  (hcount : ∀ j < K, ∑ i ∈ Z with 2 ^ j < |(z i).im| ∧ |(z i).im| ≤ 2 ^ (j + 1), ↑(m i) ≤ A * (L + ↑j + 1) * 2 ^ j) :
+  ∑ i ∈ Z with |(z i).im| ≤ 2 ^ K, ↑(m i) / ‖z i‖ ≤ 2 * B + A * ↑K * (L + ↑K)
+Build completed successfully (1868 jobs).

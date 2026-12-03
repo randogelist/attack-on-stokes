@@ -1,0 +1,99 @@
+✔ [3682/3703] Built RiemannHypothesis.ComplexAnalysis.AntiHerglotz (2.2s)
+✔ [3683/3703] Built RiemannHypothesis.RealZeros.Engine (2.3s)
+✔ [3684/3703] Built RiemannHypothesis.ComplexAnalysis.PoleProbe (3.1s)
+✔ [3685/3703] Built RiemannHypothesis.HadamardProduct.GenusOne (3.3s)
+✔ [3686/3703] Built RiemannHypothesis.Xi.Pullback (3.2s)
+✔ [3687/3703] Built RiemannHypothesis.ComplexAnalysis.LogDerivative (3.9s)
+✔ [3688/3703] Built RiemannHypothesis.HadamardProduct.InfiniteProducts (2.7s)
+✔ [3689/3703] Built RiemannHypothesis.Xi.StrictLagariasSign (3.4s)
+✔ [3690/3703] Built RiemannHypothesis.RealZeros.EntireFunctions (3.2s)
+✔ [3691/3703] Built RiemannHypothesis.HadamardProduct.ExponentialPrefactor (2.3s)
+✔ [3692/3703] Built RiemannHypothesis.HadamardProduct.LogDerivative (3.3s)
+✔ [3693/3703] Built RiemannHypothesis.HadamardProduct.NatZeroData (2.7s)
+✔ [3694/3703] Built RiemannHypothesis.HadamardProduct.IndexedRealZeroSign (2.8s)
+⚠ [3695/3703] Built RiemannHypothesis.HadamardProduct.CanonicalProductDivisor (3.1s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/CanonicalProductDivisor.lean:116:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/CanonicalProductDivisor.lean:165:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3696/3703] Built RiemannHypothesis.HadamardProduct.DyadicZeroCount (3.1s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/DyadicZeroCount.lean:162:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/DyadicZeroCount.lean:169:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3697/3703] Built RiemannHypothesis.Xi.CanonicalDivisor (3.1s)
+⚠ [3698/3703] Built RiemannHypothesis.HadamardProduct.CanonicalProductGrowth (3.5s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/CanonicalProductGrowth.lean:205:31: `Finset.le_eq_subset` has been deprecated: This is now a syntactic equality
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/CanonicalProductGrowth.lean:205:31: This simp argument is unused:
+  Finset.le_eq_subset
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [eventually_atTop] at htail_event
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3699/3703] Built RiemannHypothesis.HadamardProduct.RealZeroSign (2.6s)
+⚠ [3700/3703] Built RiemannHypothesis.HadamardProduct.CompletedLFunction (2.5s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/CompletedLFunction.lean:69:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/CompletedLFunction.lean:72:15: `ENat.coe_zero` has been deprecated: Use `ENat.natCast_zero` instead
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/CompletedLFunction.lean:133:0: Definition `CompletedLFunctionHadamardData.zeroData` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/HadamardProduct/CompletedLFunction.lean:208:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3701/3703] Built RiemannHypothesis.Xi.HadamardLogDerivativeData (3.1s)
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/Xi/HadamardLogDerivativeData.lean:155:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: ../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/Xi/HadamardLogDerivativeData.lean:309:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3702/3703] Built RiemannHypothesis.HadamardProduct.StrictRealZeroCriterion (2.2s)
+✔ [3703/3703] Built RiemannHypothesis.HadamardProduct.OriginMultiplicityCriterion (2.4s)
+Build completed successfully (3703 jobs).
