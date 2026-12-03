@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 35 | 397 | 8.1% |
-| Distinct direct Mathlib import names | 16 | 180 | 8.2% |
-| Active project modules building without external imports | 13 | 601 | 2.1% |
+| Direct Mathlib import sites | 38 | 396 | 8.8% |
+| Distinct direct Mathlib import names | 17 | 180 | 8.6% |
+| Active project modules building without external imports | 13 | 602 | 2.1% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -134,7 +134,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.SpecialFunctions.SmoothTransition` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | 2 | — |
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` | 1 | — |
-| `Mathlib.Analysis.SpecificLimits.Basic` | 2 | — |
+| `Mathlib.Analysis.SpecificLimits.Basic` | 3 | — |
 | `Mathlib.Analysis.SumIntegralComparisons` | 1 | — |
 | `Mathlib.Data.Fin.Tuple.Sort` | 0 | `!=!` `PriorityIdentities.H1SectorPartition` |
 | `Mathlib.Data.Fintype.Perm` | 1 | — |
@@ -225,7 +225,8 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Instances.EReal.Lemmas` | 1 | — |
 | `Mathlib.Topology.Maps.Proper.Basic` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Cauchy` | 1 | — |
-| `Mathlib.Topology.MetricSpace.Contracting` | 3 | — |
+| `Mathlib.Topology.MetricSpace.Contracting` | 0 | `!=!` `PriorityIdentities.FouriermanRestart`, `!=!` `QFASafeH1Restart.DuhamelContinuity`, `!=!` `Spine.M02.CriticalFixedPoint` |
+| `Mathlib.Topology.MetricSpace.Lipschitz` | 1 | — |
 | `Mathlib.Topology.MetricSpace.PiNat` | 0 | `!=!` `MeasuremanAnalyticEvents` |
 | `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 0 | `!=!` `QuasiFeffermanB.Endpoints.TestProjection` |
 | `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `QFA.Endpoints.Restart.HilbertTrace` |

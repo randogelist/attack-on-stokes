@@ -2433,7 +2433,7 @@ Mathlib.Analysis.SpecialFunctions.Trigonometric.Meromorphic	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Series	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc	0	-
 Mathlib.Analysis.SpecificLimits.ArithmeticGeometric	0	-
-Mathlib.Analysis.SpecificLimits.Basic	2	-
+Mathlib.Analysis.SpecificLimits.Basic	3	-
 Mathlib.Analysis.SpecificLimits.Fibonacci	0	-
 Mathlib.Analysis.SpecificLimits.FloorPow	0	-
 Mathlib.Analysis.SpecificLimits.Normed	0	-
@@ -8046,7 +8046,7 @@ Mathlib.Topology.MetricSpace.Cauchy	1	-
 Mathlib.Topology.MetricSpace.Closeds	0	-
 Mathlib.Topology.MetricSpace.Completion	0	-
 Mathlib.Topology.MetricSpace.Congruence	0	-
-Mathlib.Topology.MetricSpace.Contracting	3	-
+Mathlib.Topology.MetricSpace.Contracting	0	!=! PriorityIdentities.FouriermanRestart, !=! QFASafeH1Restart.DuhamelContinuity, !=! Spine.M02.CriticalFixedPoint
 Mathlib.Topology.MetricSpace.Cover	0	-
 Mathlib.Topology.MetricSpace.CoveringNumbers	0	-
 Mathlib.Topology.MetricSpace.Defs	0	-
@@ -8065,7 +8065,7 @@ Mathlib.Topology.MetricSpace.Infsep	0	-
 Mathlib.Topology.MetricSpace.IsometricSMul	0	-
 Mathlib.Topology.MetricSpace.Isometry	0	-
 Mathlib.Topology.MetricSpace.Kuratowski	0	-
-Mathlib.Topology.MetricSpace.Lipschitz	0	-
+Mathlib.Topology.MetricSpace.Lipschitz	1	-
 Mathlib.Topology.MetricSpace.MetricSeparated	0	-
 Mathlib.Topology.MetricSpace.PartitionOfUnity	0	-
 Mathlib.Topology.MetricSpace.Perfect	0	-

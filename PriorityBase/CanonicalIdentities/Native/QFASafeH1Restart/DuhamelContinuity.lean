@@ -1,6 +1,6 @@
 import QFASafeH1Restart.NonlinearRestart
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Topology.MetricSpace.Contracting
+import Spine.M02.Picard
 
 set_option autoImplicit false
 
@@ -298,22 +298,21 @@ private theorem exists_unique_sub_half_contraction {P : Type*} [NormedAddCommGro
     exact (hmem _).mpr ((norm_sub_le _ _).trans (by linarith))
   let F : B → B := fun x => ⟨v - D x.val, hself x⟩
   let k : ℝ≥0 := 1/2
-  have hc : ContractingWith k F := by
-    refine ⟨by norm_num [k], LipschitzWith.of_dist_le_mul ?_⟩
+  have lip : LipschitzWith k F := by
+    apply LipschitzWith.of_dist_le_mul
     intro x y
     change dist (v - D x.val) (v - D y.val) ≤ (k : ℝ) * dist x.val y.val
     rw [dist_eq_norm, dist_eq_norm, show (v-D x.val)-(v-D y.val) = -(D x.val-D y.val) by abel,
       norm_neg]
     simpa [k] using hh x.val y.val ((hmem _).mp x.property) ((hmem _).mp y.property)
   letI : CompleteSpace B := (Metric.isClosed_closedBall (x := (0 : P)) (ε := 2*L)).isComplete.completeSpace_coe
-  letI : Nonempty B := ⟨⟨0, (hmem _).mpr hz⟩⟩
-  let x := hc.fixedPoint F
-  have hfix : F x = x := hc.fixedPoint_isFixedPt
+  obtain ⟨x, hfix, unique⟩ := AttackOnStokes.Picard.existsUnique_fixedPoint F
+    (⟨0, (hmem _).mpr hz⟩ : B) (by norm_num [k]) lip
   refine ⟨x.val, ⟨(hmem _).mp x.property, (congrArg Subtype.val hfix).symm⟩, ?_⟩
   intro y hy
   let z : B := ⟨y, (hmem y).mpr hy.1⟩
   have he : F z = z := Subtype.ext hy.2.symm
-  exact congrArg Subtype.val (hc.fixedPoint_unique' he hfix)
+  exact congrArg Subtype.val (unique z he)
 
 set_option maxHeartbeats 3200000 in
 /-- For every whole-space solenoidal H¹ datum, the physical mild restart

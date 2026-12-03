@@ -593,10 +593,10 @@ PriorityIdentities.FouriermanReality	Init	toolchain
 PriorityIdentities.FouriermanReality	PriorityIdentities.FouriermanPressure	project
 PriorityIdentities.FouriermanRestart	Init	toolchain
 PriorityIdentities.FouriermanRestart	Mathlib.MeasureTheory.Integral.DominatedConvergence	mathlib
-PriorityIdentities.FouriermanRestart	Mathlib.Topology.MetricSpace.Contracting	mathlib
 PriorityIdentities.FouriermanRestart	PriorityIdentities.FouriermanHeat	project
 PriorityIdentities.FouriermanRestart	PriorityIdentities.FouriermanLattice	project
 PriorityIdentities.FouriermanRestart	PriorityIdentities.FouriermanWholeSpace	project
+PriorityIdentities.FouriermanRestart	Spine.M02.Picard	project
 PriorityIdentities.FouriermanSmoothing	Init	toolchain
 PriorityIdentities.FouriermanSmoothing	Mathlib.MeasureTheory.Function.Holder	mathlib
 PriorityIdentities.FouriermanSmoothing	PriorityIdentities.FouriermanUniformTrace	project
@@ -730,8 +730,8 @@ QFASafeH1Restart.ConditionalTail	QFALC005.Density	project
 QFASafeH1Restart.ConditionalTail	QFASafeH1Restart.Endpoint	project
 QFASafeH1Restart.DuhamelContinuity	Init	toolchain
 QFASafeH1Restart.DuhamelContinuity	Mathlib.MeasureTheory.Integral.DominatedConvergence	mathlib
-QFASafeH1Restart.DuhamelContinuity	Mathlib.Topology.MetricSpace.Contracting	mathlib
 QFASafeH1Restart.DuhamelContinuity	QFASafeH1Restart.NonlinearRestart	project
+QFASafeH1Restart.DuhamelContinuity	Spine.M02.Picard	project
 QFASafeH1Restart.Endpoint	Init	toolchain
 QFASafeH1Restart.Endpoint	MethbokeAddon.QuasiFeffermanA.LHRestart	project
 QFASafeH1Restart.Endpoint	MethbokeAddon.QuasiFeffermanA.PhysicalH1	project
@@ -1928,9 +1928,12 @@ Spine.M01.CriticalStokes	Spine.M01.AddSub	project
 Spine.M02.CriticalAdmission	Init	toolchain
 Spine.M02.CriticalAdmission	Mathlib.Data.Real.Basic	mathlib
 Spine.M02.CriticalFixedPoint	Init	toolchain
-Spine.M02.CriticalFixedPoint	Mathlib.Topology.MetricSpace.Contracting	mathlib
 Spine.M02.CriticalFixedPoint	Spine.M01.CriticalStokes	project
 Spine.M02.CriticalFixedPoint	Spine.M02.CriticalAdmission	project
+Spine.M02.CriticalFixedPoint	Spine.M02.Picard	project
+Spine.M02.Picard	Init	toolchain
+Spine.M02.Picard	Mathlib.Analysis.SpecificLimits.Basic	mathlib
+Spine.M02.Picard	Mathlib.Topology.MetricSpace.Lipschitz	mathlib
 Spine.M07.Readout	Init	toolchain
 Spine.M07.RegularRepresentation	Init	toolchain
 Spine.M07.RegularRepresentation	Spine.M02.CriticalFixedPoint	project

@@ -243,12 +243,11 @@ theorem gghSmallOperatorInverse (K : X →L[ℝ] X)
       _ ≤ (1 / 2 : ℝ) * (‖S - T‖ * ‖x‖) :=
         mul_le_mul_of_nonneg_left ((S - T).le_opNorm x) (by norm_num)
       _ = (1 / 2 : ℝ) * ‖S - T‖ * ‖x‖ := by ring
-  have hc : ContractingWith k f := ⟨hk1, hlip⟩
-  obtain ⟨S, hfixed, _, _⟩ :=
-    hc.exists_fixedPoint (0 : X →L[ℝ] X) (edist_ne_top _ _)
+  obtain ⟨S, hfixed, _⟩ :=
+    Picard.existsUnique_fixedPoint f (0 : X →L[ℝ] X) hk1 hlip
   have heq : ∀ e : X, e + K (S e) = S e := by
     intro e
-    have hh := congrArg (fun T : X →L[ℝ] X => T e) hfixed.eq
+    have hh := congrArg (fun T : X →L[ℝ] X => T e) hfixed
     exact hh
   have hright : ∀ e : X, S e - K (S e) = e := by
     intro e

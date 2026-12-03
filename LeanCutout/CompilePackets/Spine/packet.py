@@ -20,7 +20,13 @@ def make_plan(contexts, selectors):
     algebra = "Spine.M01.AddSub"
     graph["nodes"][algebra] = {"path": "Spine/M01/AddSub.lean", "imports": []}
     graph["nodes"]["Spine.M01.CriticalStokes"]["imports"] = ["GGH", algebra]
-    modules = module_plan(graph, endpoints, graph["external_mathlib"], {})
+    picard = "Spine.M02.Picard"
+    metric = ["Mathlib.Analysis.SpecificLimits.Basic", "Mathlib.Topology.MetricSpace.Lipschitz"]
+    graph["nodes"][picard] = {"path": "Spine/M02/Picard.lean", "imports": metric}
+    graph["nodes"]["Spine.M02.CriticalFixedPoint"]["imports"] = [
+        "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", picard,
+    ]
+    modules = module_plan(graph, endpoints, set(graph["external_mathlib"]).union(metric), {})
     targets = {}
     for ep in endpoints:
         targets[ep["id"]] = ep["selector_module"]
