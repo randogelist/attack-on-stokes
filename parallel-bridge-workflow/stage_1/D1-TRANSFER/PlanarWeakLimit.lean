@@ -1,6 +1,7 @@
 import PlanarLocalCompactness
 import PlanarTestSeparation
 import PlanarLaplacianLimit
+import PlanarPalinstrophy
 import WeakMomentum
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 
@@ -343,10 +344,72 @@ private theorem compact_gradient {ψ : X → ℝ} (hψ : ContDiff ℝ ∞ ψ) (k
   · exact (kψ.fderiv (𝕜 := ℝ)).comp_left
       (g := fun L : X →L[ℝ] ℝ => WithLp.toLp 2 (fun i : Fin 2 => L (Euclidean.basis i))) rfl
 
+private theorem laplacian_slices {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2)
+    {u : ℝ → Physical.Velocity 2} {p : ℝ → Periodic.Pressure 2}
+    (front : ∀ R T : ℝ, 0 < T → Periodic.ClassicalOn ν (squareDatum R a) (u R) (p R) T)
+    {f : Ultrafilter ℕ} (rad : Tendsto (fun n : ℕ => (n:ℝ)+1) f atTop)
+    {U : Ici (0:ℝ) → Hvel}
+    (measure : ∀ (t : Ici (0:ℝ)) (φ : Field), ContDiff ℝ ∞ φ → HasCompactSupport φ →
+      Tendsto (fun n : ℕ => velocityPair (squareVelocity (n+1 : ℝ) (u (n+1 : ℝ)) t) φ)
+        f (𝓝 (∫ x, inner ℝ (U t x) (φ x)))) :
+    ∃ D : Ici (0:ℝ) → Hvel,
+      (∀ T ≥ 0, ∃ B : ℝ, ∀ t : Ici (0:ℝ), t.val ≤ T → ‖D t‖ ≤ B) ∧
+      ∀ t (φ : Field), ContDiff ℝ ∞ φ → HasCompactSupport φ →
+        (∫ x, inner ℝ (D t x) (φ x)) = ∫ x, inner ℝ (U t x) (Euclidean.laplacian φ x) := by
+  let r (n : ℕ) := (n:ℝ)+1
+  let v (n : ℕ) (t : Ici (0:ℝ)) := squareVelocity (r n) (u (r n)) t
+  have sm (n : ℕ) (t : Ici (0:ℝ)) := (slices (R := r n) (front (r n)) t.property).1
+  have cl (n : ℕ) (t : Ici (0:ℝ)) : Continuous (Euclidean.laplacian (v n t)) := by
+    apply ContDiff.continuous (n := (∞ : ℕ∞ω)) (𝕜 := ℝ)
+    apply ContDiff.sum
+    intro i _
+    exact (planarD_smooth (planarD_smooth (sm n t) i) i)
+  let L (n : ℕ) (t : Ici (0:ℝ)) := (mem_cell_slice (R := r n) (cl n t)).toLp _
+  have bound (T : ℝ) (hT : 0 ≤ T) : ∃ B : ℝ, ∀ t : Ici (0:ℝ), t.val ≤ T → ∀ n, ‖L n t‖ ≤ B := by
+    obtain ⟨B,hB⟩ := square_laplacian_window_bound hν a T hT
+    refine ⟨Real.sqrt B,?_⟩
+    intro t ht n
+    exact Real.le_sqrt_of_sq_le ((norm_cell_slice (R := r n) (cl n t)).le.trans
+      (hB _ (by dsimp [r]; linarith [Nat.cast_nonneg (α := ℝ) n]) (front _) _ ⟨t.property,ht⟩))
+  have weak (t : Ici (0:ℝ)) : ∃ z : Hvel, ∀ y : Hvel,
+      Tendsto (fun n => inner ℝ (L n t) y) f (𝓝 (inner ℝ z y)) := by
+    obtain ⟨B,b⟩ := bound t t.property
+    obtain ⟨z,_,hz⟩ := PlanarLaplacianLimit.weak_slice (f := f) (fun n => L n t) B (b t le_rfl)
+    exact ⟨z,hz⟩
+  choose D wk using weak
+  refine ⟨D,?_,?_⟩
+  · intro T hT
+    obtain ⟨B,b⟩ := bound T hT
+    refine ⟨max B 0,?_⟩
+    intro t ht
+    have H := le_of_tendsto (wk t (D t)) (Eventually.of_forall (fun n =>
+      (real_inner_le_norm (L n t) (D t)).trans (mul_le_mul_of_nonneg_right
+        ((b t ht n).trans (le_max_left B 0)) (norm_nonneg _))))
+    rw [real_inner_self_eq_norm_sq] at H
+    rcases (norm_nonneg (D t)).eq_or_lt with hz|hz
+    · rw [← hz]; exact le_max_right _ _
+    · rw [pow_two] at H
+      exact le_of_mul_le_mul_right H hz
+  · intro t φ hφ kφ
+    let z := (hφ.continuous.memLp_of_hasCompactSupport kφ (p := 2) (μ := volume)).toLp φ
+    have eq : inner ℝ (D t) z = ∫ x, inner ℝ (D t x) (φ x) := by
+      rw [L2.inner_def]
+      apply integral_congr_ae
+      filter_upwards [(hφ.continuous.memLp_of_hasCompactSupport kφ (p := 2) (μ := volume)).coeFn_toLp] with x hx
+      rw [show z x = φ x from hx]
+    rw [← eq]
+    obtain ⟨cψ,kψ⟩ := TimeLimit.laplacian_test hφ kφ
+    apply tendsto_nhds_unique (wk t z)
+    apply (measure t _ cψ kψ).congr'
+    obtain ⟨A,_,hA⟩ := contains_compact kφ
+    filter_upwards [rad (eventually_ge_atTop A)] with n hn
+    change velocityPair (v n t) (Euclidean.laplacian φ) = inner ℝ (L n t) z
+    exact ((inner_cell_test (cl n t) hφ kφ (hA _ hn)).trans (laplacian_pair (sm n t) hφ kφ)).symm
+
 set_option maxHeartbeats 800000 in
 /-- A common filter of expanding radii gives a whole-space L² velocity at
 every nonnegative time, with local strong L² velocity and L¹ tensor convergence.
-Its spatial Laplacian belongs to L² on spacetime. It is distributionally solenoidal, has the prescribed
+Its spatial Laplacian belongs to L² on spacetime and has a spatial L² representative at every time, uniformly bounded on finite windows. It is distributionally solenoidal, has the prescribed
 initial trace, and its compact solenoidal measurements are Lipschitz in time. -/
 theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2) :
     ∃ (u : ℝ → Physical.Velocity 2) (p : ℝ → Periodic.Pressure 2) (U : Ici (0:ℝ) → Lp X 2 volume)
@@ -374,6 +437,10 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
         ∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ →
         (∫ z : ℝ × X, η z.1 * inner ℝ (W z) (φ z.2)) =
           ∫ t in 0..T, η t * ∫ x, inner ℝ (U ⟨max t 0,le_max_right t 0⟩ x) (Euclidean.laplacian φ x)) ∧
+      (∃ D : Ici (0:ℝ) → Lp X 2 volume,
+        (∀ T ≥ 0, ∃ B : ℝ, ∀ t : Ici (0:ℝ), t.val ≤ T → ‖D t‖ ≤ B) ∧
+        ∀ t (φ : Field), ContDiff ℝ ∞ φ → HasCompactSupport φ →
+          (∫ x, inner ℝ (D t x) (φ x)) = ∫ x, inner ℝ (U t x) (Euclidean.laplacian φ x)) ∧
       (∀ (t : Ici (0:ℝ)) (ψ : X → ℝ), ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
         (∫ x, inner ℝ (U t x) (Euclidean.gradient ψ x)) = 0) ∧
       (∀ φ : Field, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -488,7 +555,7 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
     obtain ⟨agree,loc⟩ := localized t K hK
     exact PlanarCompactness.local_errors_of_strong (l := q) (w := flow) (v := phys) (U := U t)
       hK.measurableSet loc agree
-  refine ⟨u,p,U,E,f,Ultrafilter.of_le _,front,hU,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨u,p,U,E,f,Ultrafilter.of_le _,front,hU,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · intro t z
     apply (hlim t z).congr
     intro n
@@ -543,6 +610,7 @@ theorem expanding_square_weak_velocity {ν : ℝ} (hν : 0 < ν) (a : Euclidean.
       exact hA (r n) hn
     · intro t φ hφ kφ
       exact sliceTest Prod.fst Prod.snd (rad.comp tendsto_fst) (joint t) φ hφ kφ
+  · exact laplacian_slices hν a front rad measurement
   · exact divLimit
   · intro φ hφ kφ
     apply tendsto_nhds_unique (measurement ⟨0,show (0:ℝ) ≤ 0 from le_rfl⟩ φ hφ kφ)

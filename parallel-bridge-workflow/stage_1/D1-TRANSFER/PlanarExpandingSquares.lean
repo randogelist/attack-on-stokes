@@ -493,7 +493,7 @@ private theorem cell_integral {R : ℝ} (hR : 0 < R) (f : Q → ℝ) :
 
 private noncomputable abbrev unitInterval := (volume : Measure ℝ).restrict (Ioc 0 1)
 
-private theorem pair_integral (f : Q → ℝ) :
+theorem pair_integral (f : Q → ℝ) :
     (∫ z : ℝ × ℝ, f (Periodic.quotientPoint (vec z.1 z.2)) ∂unitInterval.prod unitInterval) = ∫ y, f y := by
   let G (y : Fin 2 → ℝ) := f (fun i => y i)
   have he := (measurePreserving_finTwoArrow unitInterval).integral_comp'
@@ -621,7 +621,7 @@ theorem compact_cell (R : ℝ) : IsCompact (cell R) := by
   rw [← h]
   exact (isCompact_univ_pi (fun _ : Fin 2 => isCompact_Icc)).image (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ))
 
-private theorem integral_of_envelope {R : ℝ} {f : X → ℝ} (hf : Continuous f)
+theorem integral_of_envelope {R : ℝ} {f : X → ℝ} (hf : Continuous f)
     (hn : ∀ x, 0 ≤ f x) {B : ℝ≥0∞} (hB : B < ⊤)
     (H : (∫⁻ x in cell R, ENNReal.ofReal (f x)) ≤ B) :
     (∫ x in cell R, f x) ≤ B.toReal := by
@@ -893,10 +893,10 @@ theorem square_physical_equation {ν R : ℝ} {a : Physical.Field 2} {u : Physic
 noncomputable def vorticity (v : X → X) (x : X) :=
   spatialD 0 (fun y => v y 1) x - spatialD 1 (fun y => v y 0) x
 
-private noncomputable def torusCurl (v : Physical.Field 2) (q : Q) :=
+noncomputable def torusCurl (v : Physical.Field 2) (q : Q) :=
   Periodic.coordinateDerivative (fun w => v w 1) 0 q - Periodic.coordinateDerivative (fun w => v w 0) 1 q
 
-private theorem curl_lift (v : Physical.Field 2) (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
+theorem curl_lift (v : Physical.Field 2) (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
     (fun x => torusCurl v (Periodic.quotientPoint x)) = vorticity (fun x => v (Periodic.quotientPoint x)) := by
   funext x
   unfold torusCurl vorticity
@@ -912,7 +912,7 @@ private theorem curl_scaled (R : ℝ) (v : Physical.Field 2) (sm : ContDiff ℝ 
   rw [der,der]
   simp only [scalarLift,torusCurl,c,pow_two,mul_sub]
 
-private theorem laplacian_sq_curl (v : X → X) (sm : ContDiff ℝ ∞ v) (div : ∀ x, Euclidean.divergence v x = 0) (x : X) :
+theorem laplacian_sq_curl (v : X → X) (sm : ContDiff ℝ ∞ v) (div : ∀ x, Euclidean.divergence v x = 0) (x : X) :
     ‖Euclidean.laplacian v x‖^2 = (spatialD 0 (vorticity v) x)^2 + (spatialD 1 (vorticity v) x)^2 := by
   let V (i : Fin 2) (x : X) := v x i
   have sv (i : Fin 2) : ContDiff ℝ ∞ (V i) := (proj i).contDiff.comp sm
@@ -954,7 +954,7 @@ private theorem laplacian_sq_curl (v : X → X) (sm : ContDiff ℝ ∞ v) (div :
 noncomputable def squareEnstrophy (R : ℝ) (v : X → X) := ∫ x in cell R, vorticity v x ^ 2 / 2
 
 private noncomputable def torusEnstrophy (v : Physical.Field 2) := ∫ q, torusCurl v q ^ 2 / 2
-private noncomputable def torusPalinstrophy (v : Physical.Field 2) := ∫ q : Q,
+noncomputable def torusPalinstrophy (v : Physical.Field 2) := ∫ q : Q,
   (Periodic.coordinateDerivative (torusCurl v) 0 q)^2 + (Periodic.coordinateDerivative (torusCurl v) 1 q)^2
 
 private theorem torus_curl_smooth {v : Physical.Field 2} (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
@@ -1004,7 +1004,7 @@ private theorem rescaled_enstrophy {R : ℝ} (hR : 0 < R) (v : Physical.Field 2)
   have hn : k*R ≠ 0 := by dsimp [k]; positivity
   dsimp only [c,torusEnstrophy]; field_simp
 
-private theorem rescaled_palinstrophy {R : ℝ} (hR : 0 < R) (v : Physical.Field 2)
+theorem rescaled_palinstrophy {R : ℝ} (hR : 0 < R) (v : Physical.Field 2)
     (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) :
     (∫ x in cell R, (spatialD 0 (vorticity (squareSlice R v)) x)^2 + (spatialD 1 (vorticity (squareSlice R v)) x)^2) =
       (k*R)⁻¹^4 * torusPalinstrophy v := by

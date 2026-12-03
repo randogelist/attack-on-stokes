@@ -8,7 +8,7 @@ import tempfile
 
 project, lean = map(Path, sys.argv[1:])
 sources = Path(__file__).resolve().parent
-modules = ("WeakMomentum", "LocalizedDatum", "VorticityComparison", "NonlinearComparison", "FourierMomentBounds", "PlanarEnstrophy", "EuclideanContract3D", "PeriodicContract3D", "PlanarPeriodicRestart", "PlanarExpandingSquares", "PlanarInitialDerivatives", "PlanarFourierSums", "PlanarFourierControl", "PlanarLocalCompactness", "PlanarTestSeparation", "PlanarTimeIntegration", "PlanarLaplacianLimit", "PlanarWeakLimit", "H0108DimensionalBridge")
+modules = ("WeakMomentum", "LocalizedDatum", "VorticityComparison", "NonlinearComparison", "FourierMomentBounds", "PlanarEnstrophy", "EuclideanContract3D", "PeriodicContract3D", "PlanarPeriodicRestart", "PlanarExpandingSquares", "PlanarInitialDerivatives", "PlanarFourierSums", "PlanarFourierControl", "PlanarPalinstrophy", "PlanarLocalCompactness", "PlanarTestSeparation", "PlanarTimeIntegration", "PlanarLaplacianLimit", "PlanarWeakLimit", "H0108DimensionalBridge")
 library = project / ".lake/build/lib/lean"
 # The H0108 library contains InitialEnergy. Build its Fourier differentiation
 # extension from the same native source revision for the expanding-square estimates.

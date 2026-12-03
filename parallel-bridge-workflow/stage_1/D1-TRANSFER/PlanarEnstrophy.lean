@@ -500,7 +500,7 @@ theorem planar_torus_pullback_periodic {E : Type*} (f : Periodic.Torus 2 → E) 
 #print axioms planar_torus_pullback_periodic
 
 
-private def planarPoint (x y : ℝ) : Euclidean.Space 2 := WithLp.toLp 2 ![x, y]
+def planarPoint (x y : ℝ) : Euclidean.Space 2 := WithLp.toLp 2 ![x, y]
 
 /-- Pulling a differentiable field back to the real coordinate plane
 identifies the first slice derivative with the native basis derivative. -/
@@ -668,11 +668,11 @@ theorem directional_derivatives_commute {E F : Type*}
 #print axioms directional_derivatives_commute
 
 
-private noncomputable def planarD {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+noncomputable def planarD {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 2) (f : Euclidean.Space 2 → F) (z : Euclidean.Space 2) : F :=
   fderiv ℝ f z (Euclidean.basis i)
 
-private theorem planarD_smooth {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem planarD_smooth {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : Euclidean.Space 2 → F} (hf : ContDiff ℝ ∞ f) (i : Fin 2) :
     ContDiff ℝ ∞ (planarD i f) :=
   (hf.fderiv_right (by simp)).clm_apply contDiff_const
@@ -691,7 +691,7 @@ private theorem planarD_comm {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
   funext (fun _z => directional_derivatives_commute hf.contDiffAt
     (Euclidean.basis i) (Euclidean.basis j))
 
-private noncomputable def planarLap {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+noncomputable def planarLap {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : Euclidean.Space 2 → F) (z : Euclidean.Space 2) : F :=
   planarD 0 (planarD 0 f) z + planarD 1 (planarD 1 f) z
 
@@ -814,13 +814,13 @@ theorem planar_vorticity_of_momentum
 #print axioms planar_vorticity_of_momentum
 
 
-private noncomputable def planarTimeD (f : ℝ × Euclidean.Space 2 → ℝ)
+noncomputable def planarTimeD (f : ℝ × Euclidean.Space 2 → ℝ)
     (z : ℝ × Euclidean.Space 2) : ℝ := fderiv ℝ f z (1, 0)
 
 private noncomputable def planarSpaceD (i : Fin 2) (f : ℝ × Euclidean.Space 2 → ℝ)
     (z : ℝ × Euclidean.Space 2) : ℝ := fderiv ℝ f z (0, Euclidean.basis i)
 
-private theorem planar_time_slice_hasDerivAt {f : ℝ × Euclidean.Space 2 → ℝ}
+theorem planar_time_slice_hasDerivAt {f : ℝ × Euclidean.Space 2 → ℝ}
     {t : ℝ} {x : Euclidean.Space 2} (hf : DifferentiableAt ℝ f (t,x)) :
     HasDerivAt (fun s => f (s,x)) (planarTimeD f (t,x)) t := by
   have hc := (hasDerivAt_id t).prodMk (hasDerivAt_const t x)
@@ -1079,10 +1079,10 @@ theorem planar_periodic_vorticity {ν T : ℝ} {a : Physical.Field 2}
 #print axioms planar_periodic_vorticity
 
 
-private noncomputable def planarPeriodicComp (u : Physical.Velocity 2) (i : Fin 2)
+noncomputable def planarPeriodicComp (u : Physical.Velocity 2) (i : Fin 2)
     (t : ℝ) (x : Euclidean.Space 2) : ℝ := u t (Periodic.quotientPoint x) i
 
-private noncomputable def planarPeriodicVort (u : Physical.Velocity 2)
+noncomputable def planarPeriodicVort (u : Physical.Velocity 2)
     (t : ℝ) (x : Euclidean.Space 2) : ℝ :=
   planarD 0 (planarPeriodicComp u 1 t) x - planarD 1 (planarPeriodicComp u 0 t) x
 
@@ -1096,7 +1096,7 @@ private theorem planar_pullback_partial_second {f : Euclidean.Space 2 → ℝ}
     HasDerivAt (fun z => f (planarPoint x z)) (planarD 1 f (planarPoint x y)) y :=
   planar_hasDerivAt_second (hf (planarPoint x y))
 
-private noncomputable abbrev planarSquareMeasure : Measure (ℝ × ℝ) :=
+noncomputable abbrev planarSquareMeasure : Measure (ℝ × ℝ) :=
   (volume.restrict (Set.Ioc 0 1)).prod (volume.restrict (Set.Ioc 0 1))
 
 /-- The native periodic vorticity equation gives spatial enstrophy
@@ -1330,7 +1330,7 @@ theorem planar_spatial_derivative_on_slab {F : Type*} [NormedAddCommGroup F] [No
   exact ((hf.fderivWithin hs (by simp)).clm_apply contDiffOn_const).congr he
 
 
-private theorem planar_square_integral_continuousOn {H : ℝ} (F : ℝ → ℝ × ℝ → ℝ)
+theorem planar_square_integral_continuousOn {H : ℝ} (F : ℝ → ℝ × ℝ → ℝ)
     (hf : ContinuousOn (fun q : ℝ × (ℝ × ℝ) => F q.1 q.2)
       (Set.Icc 0 H ×ˢ Set.univ)) :
     ContinuousOn (fun s => ∫ z, F s z ∂planarSquareMeasure) (Set.Icc 0 H) := by
@@ -2830,11 +2830,11 @@ theorem planar_periodic_integral_mul_partial_second
 #print axioms planar_periodic_integral_mul_partial_second
 
 
-private abbrev PlanarPeriodic (f : Euclidean.Space 2 → ℝ) : Prop :=
+abbrev PlanarPeriodic (f : Euclidean.Space 2 → ℝ) : Prop :=
   (∀ y, Function.Periodic (fun x => f (planarPoint x y)) 1) ∧
   (∀ x, Function.Periodic (fun y => f (planarPoint x y)) 1)
 
-private theorem planarPoint_continuous : Continuous (fun z : ℝ × ℝ => planarPoint z.1 z.2) := by
+theorem planarPoint_continuous : Continuous (fun z : ℝ × ℝ => planarPoint z.1 z.2) := by
   unfold planarPoint
   apply (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ)).comp
   apply continuous_pi
@@ -2843,7 +2843,7 @@ private theorem planarPoint_continuous : Continuous (fun z : ℝ × ℝ => plana
   · exact continuous_fst
   · exact continuous_snd
 
-private theorem PlanarPeriodic.D {f : Euclidean.Space 2 → ℝ} (hf : Differentiable ℝ f)
+theorem PlanarPeriodic.D {f : Euclidean.Space 2 → ℝ} (hf : Differentiable ℝ f)
     (hp : PlanarPeriodic f) (i : Fin 2) : PlanarPeriodic (planarD i f) := by
   let pull (g : Euclidean.Space 2 → ℝ) (z : ℝ × ℝ) := g (planarPoint z.1 z.2)
   fin_cases i
@@ -2898,10 +2898,10 @@ theorem planar_periodic_integral_mul_DD
 #print axioms planar_periodic_integral_mul_DD
 
 
-private noncomputable def planarCellIntegral (f : Euclidean.Space 2 → ℝ) : ℝ :=
+noncomputable def planarCellIntegral (f : Euclidean.Space 2 → ℝ) : ℝ :=
   ∫ z, f (planarPoint z.1 z.2) ∂planarSquareMeasure
 
-private theorem planarCellIntegral_add {f g : Euclidean.Space 2 → ℝ}
+theorem planarCellIntegral_add {f g : Euclidean.Space 2 → ℝ}
     (hf : Continuous f) (hg : Continuous g) :
     planarCellIntegral (fun x => f x + g x) = planarCellIntegral f + planarCellIntegral g := by
   have int {h : Euclidean.Space 2 → ℝ} (hc : Continuous h) :
@@ -3084,7 +3084,7 @@ theorem planar_periodic_difference_cancellations {ν T t : ℝ} {a b : Physical.
 #print axioms planar_periodic_difference_cancellations
 
 
-private theorem planarCellIntegral_integrable {f : Euclidean.Space 2 → ℝ} (hf : Continuous f) :
+theorem planarCellIntegral_integrable {f : Euclidean.Space 2 → ℝ} (hf : Continuous f) :
     Integrable (fun z : ℝ × ℝ => f (planarPoint z.1 z.2)) planarSquareMeasure :=
   memLp_one_iff_integrable.mp (memLp_unit_square _ (hf.comp planarPoint_continuous) 1)
 
