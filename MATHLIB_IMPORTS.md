@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 11 | 412 | 2.6% |
-| Distinct direct Mathlib import names | 5 | 188 | 2.6% |
-| Active project modules building without external imports | 5 | 593 | 0.8% |
+| Direct Mathlib import sites | 15 | 409 | 3.5% |
+| Distinct direct Mathlib import names | 7 | 186 | 3.6% |
+| Active project modules building without external imports | 5 | 596 | 0.8% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
@@ -119,7 +119,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Data.Fin.Tuple.Sort` | 1 | — |
 | `Mathlib.Data.Fintype.Perm` | 1 | — |
 | `Mathlib.Data.Pi.Interval` | 1 | — |
-| `Mathlib.Data.Real.Basic` | 1 | — |
+| `Mathlib.Data.Real.Basic` | 2 | — |
 | `Mathlib.Dynamics.Ergodic.MeasurePreserving` | 2 | — |
 | `Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct` | 1 | — |
 | `Mathlib.LinearAlgebra.CrossProduct` | 1 | — |
@@ -179,14 +179,14 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Probability.ProductMeasure` | 1 | — |
 | `Mathlib.Tactic` | 16 | — |
 | `Mathlib.Tactic.Abel` | 1 | `!=!` `Spine.M01.CriticalStokes` |
-| `Mathlib.Tactic.ByContra` | 1 | — |
+| `Mathlib.Tactic.ByContra` | 0 | `!=!` `Spine.M02.CriticalAdmission` |
 | `Mathlib.Tactic.FieldSimp` | 3 | — |
 | `Mathlib.Tactic.FinCases` | 4 | — |
-| `Mathlib.Tactic.Linarith` | 12 | — |
+| `Mathlib.Tactic.Linarith` | 11 | `!=!` `Spine.M02.CriticalAdmission` |
 | `Mathlib.Tactic.LinearCombination` | 1 | — |
 | `Mathlib.Tactic.Module` | 2 | — |
 | `Mathlib.Tactic.NormNum` | 3 | — |
-| `Mathlib.Tactic.Positivity` | 5 | — |
+| `Mathlib.Tactic.Positivity` | 4 | `!=!` `Spine.M02.CriticalAdmission` |
 | `Mathlib.Tactic.Ring` | 7 | `!=!` `Spine.M01.CriticalStokes` |
 | `Mathlib.Topology.Algebra.Group.Quotient` | 1 | — |
 | `Mathlib.Topology.Algebra.InfiniteSum.ENNReal` | 2 | — |
@@ -209,7 +209,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 2 | — |
 | `Mathlib.Topology.Order.LeftRightNhds` | 1 | — |
 | `Mathlib.Topology.Order.ProjIcc` | 1 | — |
-| `Mathlib.Topology.Semicontinuity.Basic` | 1 | — |
+| `Mathlib.Topology.Semicontinuity.Basic` | 0 | `!=!` `StrongMeasuremanActionContinuity` |
 | `Mathlib.Topology.Separation.Hausdorff` | 1 | — |
 | `Mathlib.Topology.Sequences` | 4 | — |
 | `Mathlib.Topology.UniformSpace.CompactConvergence` | 0 | `!=!` `MeasuremanSmoothFields`, `!=!` `StrongMeasuremanSynthesis` |

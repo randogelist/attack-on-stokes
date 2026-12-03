@@ -4339,7 +4339,7 @@ Mathlib.Data.Rat.NatSqrt.Real	0	-
 Mathlib.Data.Rat.Sqrt	0	-
 Mathlib.Data.Rat.Star	0	-
 Mathlib.Data.Real.Archimedean	0	-
-Mathlib.Data.Real.Basic	1	-
+Mathlib.Data.Real.Basic	2	-
 Mathlib.Data.Real.CompleteField	0	-
 Mathlib.Data.Real.ConjExponents	0	-
 Mathlib.Data.Real.ENatENNReal	0	-
@@ -7260,7 +7260,7 @@ Mathlib.Tactic.Bound	0	-
 Mathlib.Tactic.Bound.Attribute	0	-
 Mathlib.Tactic.Bound.Init	0	-
 Mathlib.Tactic.ByCases	0	-
-Mathlib.Tactic.ByContra	1	-
+Mathlib.Tactic.ByContra	0	!=! Spine.M02.CriticalAdmission
 Mathlib.Tactic.CancelDenoms	0	-
 Mathlib.Tactic.CancelDenoms.Core	0	-
 Mathlib.Tactic.Cases	0	-
@@ -7399,7 +7399,7 @@ Mathlib.Tactic.IntervalCases	0	-
 Mathlib.Tactic.IrreducibleDef	0	-
 Mathlib.Tactic.Lemma	0	-
 Mathlib.Tactic.Lift	0	-
-Mathlib.Tactic.Linarith	12	-
+Mathlib.Tactic.Linarith	11	!=! Spine.M02.CriticalAdmission
 Mathlib.Tactic.Linarith.Datatypes	0	-
 Mathlib.Tactic.Linarith.Frontend	0	-
 Mathlib.Tactic.Linarith.Lemmas	0	-
@@ -7507,7 +7507,7 @@ Mathlib.Tactic.Peel	0	-
 Mathlib.Tactic.Polynomial.Basic	0	-
 Mathlib.Tactic.Polynomial.Core	0	-
 Mathlib.Tactic.Polyrith	0	-
-Mathlib.Tactic.Positivity	5	-
+Mathlib.Tactic.Positivity	4	!=! Spine.M02.CriticalAdmission
 Mathlib.Tactic.Positivity.Basic	0	-
 Mathlib.Tactic.Positivity.Core	0	-
 Mathlib.Tactic.Positivity.Finset	0	-
@@ -8164,7 +8164,7 @@ Mathlib.Topology.Perfect	0	-
 Mathlib.Topology.Piecewise	0	-
 Mathlib.Topology.PreorderRestrict	0	-
 Mathlib.Topology.QuasiSeparated	0	-
-Mathlib.Topology.Semicontinuity.Basic	1	-
+Mathlib.Topology.Semicontinuity.Basic	0	!=! StrongMeasuremanActionContinuity
 Mathlib.Topology.Semicontinuity.Defs	0	-
 Mathlib.Topology.Semicontinuity.Hemicontinuity	0	-
 Mathlib.Topology.Semicontinuity.Lindelof	0	-
