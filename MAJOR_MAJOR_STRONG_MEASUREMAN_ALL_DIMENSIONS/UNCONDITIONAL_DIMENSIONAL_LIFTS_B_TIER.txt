@@ -1,0 +1,880 @@
+UNCONDITIONAL DIMENSIONAL LIFTS FOR ATTACK ON STOKES
+B-TIER DERIVATION | BOTH DOMAINS | EVERY FIXED FINITE DIMENSION
+2026-12-03
+
+PROJECT: randogelist/attack-on-stokes
+PUBLICATION BASE: main at 0bf23459bda62e1a05678b816b4707865979990e
+FROZEN MACRO GOAL: GGH_REGULAR_REPRESENTATION
+FROZEN TOP LEVEL: MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+CONSTRUCTION MODE: bridge assembly toward the existing seven-endpoint root
+
+STATUS BOUNDARY
+  This document constructs an on-paper dimensional supply package.
+  It does not assert universal smooth-data regularity in d >= 3.
+  It does not assume solvability in a different dimension or domain.
+  It does not prove the prescribed Gaussian gives full mass to regular data.
+  It does not identify a singular datum or an actual M8 witness.
+  It does not promote any candidate to A-Tier or Lean-verified status.
+  No Lean, Lake, kernel audit, CI job, provider-pin adoption, or evidence
+  promotion is performed by this publication.
+
+The word UNCONDITIONAL below means that the lifted theorem does not use
+NSE_A <-> NSE_B, regularity in another dimension, or an unproved QFA/QFB
+all-data theorem as a premise. Characterization theorems are allowed to
+state an equivalence with actual regularity. They do not assert that every
+datum satisfies the regular side of the equivalence.
+
+======================================================================
+0. EXISTING PROJECT ANCHORS AND THEIR EXACT SCOPE
+======================================================================
+
+Primary source tree:
+  https://github.com/randogelist/attack-on-stokes/tree/0bf23459bda62e1a05678b816b4707865979990e
+
+Existing dimensional sources used as anchors:
+  PriorityBase/README.md
+  PriorityBase/H0108/DIMENSIONAL_EQUIVALENCE.md
+  PriorityBase/H0108/PriorityBase/DimensionalClassicalFront.lean
+  PriorityBase/H0108/PriorityBase/DimensionalEnstrophy.lean
+  PriorityBase/CanonicalIdentities/PriorityIdentities/
+    DimensionalH1Sectors.lean
+  LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/
+    PriorityBaseDimensional.lean
+
+Existing GGH / Major_Major sources used as interfaces:
+  GGH_ENDPOINT.txt
+  GGH.lean
+  PROJECT_GOAL.txt
+  docs/UNFORCED.md
+  endpoints/MAIN_FRONTIER.json
+  endpoints/MAJOR_MAJOR_SPINE.json
+  MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/ASSEMBLY_PLAN.md
+  MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/
+    MMObjects.lean
+    MMSections.lean
+    MMWindowMass.lean
+    MMWindowRoute.lean
+    MMActionRoute.lean
+    MMFrontier.lean
+    MMExceptions.lean
+  MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/
+    FRONTIERMAN_GGH_EH_SECTIONED_ARCHITECTURE_B_TIER.txt
+
+Existing native facts retain their registered scope. In particular:
+  * PR01 is an exact T^3 arithmetic Fourier representation.
+  * PO07 is the native periodic 3D smooth-tail theorem.
+  * The QFA finite-window, H1-start and approximation statements are 3D.
+  * H0108 reduces domain equivalence to obstruction transfers; those
+    physical transfers remain open.
+  * PriorityBaseDimensional supplies dimensional interfaces and several
+    exact abstract theorems, not universal higher-dimensional regularity.
+  * DimensionalClassicalFront supplies compatible-window maximal fronts
+    and unconditional small inverse-Fourier-mass global fronts.
+  * DimensionalEnstrophy supplies periodic and Euclidean bounds under its
+    displayed smallness, majorant or preterminal approximation hypotheses.
+
+The present derivation adds no historical pass to those anchors. Its purpose
+is to isolate the statements that can be lifted by one common analytic proof
+at each fixed d and on each domain, without cross-domain transfer.
+
+Workflow observation only:
+  workflows-paradise main was observed at
+  286f544daf68c3dbb0aba5f3493f105d92157d78.
+  WSL-Leaner on E: is the stated execution target. Netcup is retired.
+  The current consumer provider pin was not established here. Observation
+  is not pin adoption and this TXT is not a compiler registration.
+
+======================================================================
+1. COMMON CONTEXT AND MASTER NOTATION
+======================================================================
+
+Fix:
+  d in N, d >= 2,
+  Omega in {T^d, R^d},
+  viscosity nu > 0,
+  a finite physical horizon T > 0.
+
+The smooth data core is
+  C_(d,Torus) = C^infty_(sigma,0)(T^d;R^d),
+  C_(d,Euclid) = S_sigma(R^d;R^d).
+On the torus the fields are real, periodic, divergence-free and mean-zero.
+On Euclidean space they are real, divergence-free Schwartz fields. Both
+cores lie in H^m_sigma for every nonnegative integer m.
+
+Let P be the Leray projection, Lambda=(-Delta)^(1/2), A=Lambda^2, and
+  B(f,g)=P((f dot grad)g)=P div(f tensor g).
+For the torus use the nonzero lattice frequencies 2*pi*k. For R^d use
+Lebesgue frequency xi. The zero torus mode is absent and preserved.
+
+Choose an integer m>d/2+1. Standard local strong theory gives a unique
+maximal H^m solution u_a on [0,T_max(a)), with
+  T_max(a) in (0,infinity].
+Persistence of regularity and uniqueness identify the maximal lifetime
+for all larger Sobolev orders. Put
+  D_T={a in C : T_max(a)>T},
+  Reg_inf=intersection_(j>=1) D_j.
+Thus Reg_inf is exactly the smooth global regularity domain in C.
+
+Let P_N be the orthogonal spectral cutoff to |frequency|<=N, N>=2.
+Define the global cutoff reference v_N by
+  dt v_N+nu A v_N+P_N B(v_N,v_N)=0,
+  v_N(0)=P_N a.
+On T^d this is a finite-dimensional Galerkin ODE. On R^d it is an ODE
+on the closed band-limited solenoidal L2 space. Bernstein bounds make
+the vector field locally Lipschitz at fixed N. The exact energy identity
+prevents finite-time escape:
+  ||v_N(t)||_2^2+2nu integral_0^t ||Lambda v_N||_2^2 ds
+    =||P_N a||_2^2 <= ||a||_2^2.                         (E)
+Hence v_N exists for every t>=0 on both domains and every fixed d.
+
+For d>=3 set
+  s=d/2-1=(d-2)/2,
+  r=s+1/2=(d-1)/2.
+For d=2 retain s=0 and r=1/2. Define the dimensionless cutoff action
+  F_N(a,T)=nu^(-3) integral_0^T ||v_N(t)||_(dot H^r)^4 dt.       (F)
+On R^d, low-frequency terms needed by inhomogeneous estimates are tracked
+by (E). On T^d, mean-zero gives the spectral gap. At fixed N and T the
+map a |-> F_N(a,T) is finite and continuous in the smooth data topology.
+
+Define the extended physical action by
+  F_*(a,T)=liminf_(N->infinity) F_N(a,T) in [0,infinity].       (F*)
+The action sections are
+  S_(M,T)={a in C : F_*(a,T)<=M},  M>=0.                        (SEC)
+
+======================================================================
+2. UNCONDITIONAL LIFT DL01 — DATA AND FOURIER COORDINATES
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_SMOOTH_SOLENOIDAL_FOURIER_CORE
+
+For every fixed finite d:
+
+Torus:
+  A smooth real mean-zero field is solenoidal iff its rapidly decreasing
+  Fourier coefficients satisfy
+    a_hat(-k)=conj(a_hat(k)),
+    a_hat(0)=0,
+    k dot a_hat(k)=0.
+  Fourier synthesis is inverse to coefficient extraction in the smooth
+  Frechet topology. Distinct coordinate primes may label the d lattice
+  coordinates, as in PriorityBaseDimensional.fourierCoordinates.
+
+Euclidean space:
+  The Fourier transform is a continuous automorphism of Schwartz space.
+  The solenoidal subspace is characterized by
+    xi dot a_hat(xi)=0
+  and is closed in the Schwartz topology. The Leray multiplier gives the
+  canonical projection away from xi=0; at xi=0 use the identity fibre or
+  any harmless smooth convention because the point has Lebesgue measure
+  zero. No arithmetic lattice surrogate is needed.
+
+This lift is independent of NSE regularity. It supplies the common data
+objects required by E0, while the exact native Lean representation types
+still need to be identified with these standard spaces.
+
+======================================================================
+3. UNCONDITIONAL LIFT DL02 — FIXED FULL-SUPPORT GAUSSIAN LAWS
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_FIXED_GAUSSIAN_ON_C_INF_SIGMA_0
+
+Every C_(d,Omega) is a separable real nuclear Frechet space. A centered
+Radon Gaussian probability law with full support can be constructed without
+any NSE input.
+
+A common construction is as follows. Choose a dense sequence (e_j) in C.
+Let (p_n) be an increasing defining family of continuous seminorms. Choose
+positive scalars c_j so rapidly decreasing that
+  p_n(c_j e_j)<=2^(-j) whenever n<=j.
+Let g_j be independent standard real Gaussian variables and set
+  X=sum_(j>=1) g_j c_j e_j.
+For every fixed n,
+  E sum_j p_n(g_j c_j e_j)<infinity.
+Therefore the series converges absolutely in every p_n almost surely and
+simultaneously defines a C-valued random variable. Every continuous linear
+functional of X is Gaussian, so its law mu_(d,Omega) is centered Gaussian.
+Since every c_j is nonzero and span{e_j} is dense, the support is all C.
+The law is fixed once and for all for that dimension and domain and is not
+allowed to depend on nu, T, M or N.
+
+For T^d one may instead use the registered transverse Fourier law: choose
+independent real Gaussian coordinates in a real solenoidal Fourier basis,
+with strictly positive variance decaying faster than every polynomial, for
+example exp(-2|k|^2). This converges almost surely in C^infty and has full
+support. The registered T^3 law is the corresponding d=3 instance.
+
+For R^d the abstract series above gives a direct Schwartz-valued law. A
+Hermite-solenoidal dense sequence gives an explicit version. Full support
+means every nonempty open set in the Schwartz topology has positive mass.
+
+Unconditional conclusion:
+  E0 can be supplied with one mathematically concrete fixed law for every
+  dimension and both domains. Formal measurability and equivalence with any
+  preselected native coding remain Lean adapters, not analytical conjectures.
+
+======================================================================
+4. UNCONDITIONAL LIFT DL03 — LOCAL THEORY AND MAXIMAL FRONTS
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_SMOOTH_MAXIMAL_CLASSICAL_FRONT
+
+For each a in C and m>d/2+1, the Stokes semigroup fixed-point construction
+in
+  C([0,tau];H^m_sigma) intersect L^2(0,tau;H^(m+1)_sigma)
+produces one positive strong window. Standard difference estimates give
+uniqueness. The union of compatible windows has a supremal lifetime
+T_max(a), and uniqueness glues the windows into the maximal front.
+
+Continuation law:
+  if T_max(a)<infinity then
+    limsup_(t up to T_max) ||u_a(t)||_(H^m)=infinity.
+Equivalently, a uniform H^m bound on every compact subinterval extending to
+the terminal time yields continuation past it.
+
+On R^d the ordinary L2 energy identity controls the kinetic coordinate.
+On T^d mean-zero supplies Poincare control. Smooth data remain smooth on
+all compact subintervals of [0,T_max).
+
+This supplies an unconditional all-dimensional maximal-front theorem. It
+does not supply T_max=infinity for arbitrary d>=3. It extends the existing
+compatible-window interfaces of DimensionalClassicalFront and should be
+formalized once for both domains rather than inferred from H0108.
+
+Special case d=2:
+  energy and enstrophy estimates give T_max(a)=infinity for every a in C on
+  both domains. This classical dimensional case may be registered directly
+  and should not be routed through the d>=3 frontier.
+
+======================================================================
+5. UNCONDITIONAL LIFT DL04 — GLOBAL CUTOFF REFERENCES
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_GLOBAL_CUTOFF_REFERENCE
+
+At each fixed N, the cutoff equation in Section 1 has a unique global path
+v_N. In addition to (E):
+
+  * v_N is smooth in physical time with values in every Sobolev order;
+  * the flow map P_N a |-> v_N is continuous on every finite interval;
+  * F_N(a,T) is Borel, in fact continuous on C;
+  * horizon restriction is exact;
+  * P_N commutes with P, Lambda and the Stokes semigroup;
+  * the unprojected residual is
+      R_N=(I-P_N)B(v_N,v_N),
+    and has spectral support above N.
+
+This gives a common replacement for dimension-specific finite truncations.
+On R^d the cutoff range is infinite dimensional, but band limitation plus
+energy is sufficient. The term finite-dimensional must not be used there.
+
+======================================================================
+6. UNCONDITIONAL LIFT DL05 — CRITICAL PRODUCT AND ACTION ESTIMATES
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_CRITICAL_STOKES_ESTIMATES
+
+For d>=3, s=d/2-1 and r=s+1/2, fractional Leibniz and Sobolev embedding give
+  ||B(f,g)||_(dot H^(s-1))
+    <=C_d ||f||_(dot H^r)||g||_(dot H^r).                       (P1)
+Use the inhomogeneous version on R^d when low frequencies are present; the
+L2 energy coordinate controls the extra terms. Interpolation gives
+  ||w||_(dot H^r)^2
+    <=||w||_(dot H^s)||w||_(dot H^(s+1)).                       (P2)
+
+Let v be a supplied smooth reference and solve the linearized equation
+  dt w+nu Aw+B(v,w)+B(w,v)=f,   w(0)=b.
+Testing at order s, using (P1)-(P2), and applying Young gives
+  sup_(t<=T)||w(t)||_s^2
+  +nu integral_0^T ||w||_(s+1)^2
+  <=C_d exp(C_d A_T(v))
+       [||b||_s^2+nu^(-1)||f||_(L2_t H^(s-1))^2],               (LIN)
+where
+  A_T(v)=nu^(-3) integral_0^T ||v||_r^4.
+A causal construction on consecutive subintervals with small action proves
+existence as well as the estimate. Thus the linearized graph response is
+bounded by C_d exp(C_d A_T(v)) in calibrated critical Stokes coordinates.
+
+For m>d/2+1, the high-order product estimate gives
+  d/dt ||v_N||_m^2+nu||v_N||_(m+1)^2
+    <=C_(d,m)nu^(-3)||v_N||_r^4||v_N||_m^2.                    (HIGH)
+Indeed H^r embeds in L^(2d), H^(m+1/2) controls
+W^(m,2d/(d-1)), and H^(m+1/2) interpolates between H^m and H^(m+1).
+Therefore
+  sup_(t<=T)||v_N(t)||_m^2
+    <=||a||_m^2 exp(C_(d,m)F_N(a,T)).                           (HAMP)
+
+All constants are allowed to depend on fixed d and m. No uniformity as
+d->infinity is claimed or needed by Major_Major.
+
+======================================================================
+7. UNCONDITIONAL LIFT DL06 — RESIDUAL SUPPRESSION
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_CUTOFF_RESIDUAL_SUPPRESSION
+
+Because R_N has frequencies above N,
+  ||R_N||_(H^(s-1))
+    <=C N^(-(m-s)) ||B(v_N,v_N)||_(H^(m-1))
+    <=C N^(-(m-s)) ||v_N||_(H^m)^2.                            (RES1)
+Likewise
+  ||(I-P_N)a||_(H^s)
+    <=N^(-(m-s))||a||_(H^m).                                  (RES2)
+Combining RES1, RES2 and HAMP gives
+  ||(I-P_N)a||_s^2
+  +nu^(-1) integral_0^T ||R_N||_(s-1)^2
+    <=C_(a,nu,d,m,T) N^(-2(m-s))
+       exp(C_(d,m)F_N(a,T)).                                  (RES3)
+
+The same estimate applies on T^d and R^d. On R^d, use inhomogeneous H^m
+for the product and the spectral tail only on R_N and the initial tail.
+The negative exponent s-1 in d=3 causes no zero-frequency problem because
+R_N is supported above N.
+
+======================================================================
+8. UNCONDITIONAL LIFT DL07 — FOURIERMAN ACTION DICHOTOMY
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_FOURIERMAN_ACTION_DICHOTOMY
+
+Let u be the local exact solution and w=u-v_N on the maximal common window.
+Write
+  X=||w||_s^2, D=||w||_(s+1)^2, V=||v_N||_r.
+The error equation and P1-P2 give
+  (1/2)X'+nu D
+    <=C_d V X^(1/4)D^(3/4)
+      +C_d sqrt(X)D+||R_N||_(s-1)sqrt(D).
+While sqrt(X)<=c_d nu, absorb the self-interaction and use Young:
+  X'+c nu D
+    <=C_d nu^(-3)V^4 X+C_d nu^(-1)||R_N||_(s-1)^2.             (ERR)
+
+Define the residual-amplification certificate
+  Cert_N(a,T)=
+    [||(I-P_N)a||_s^2
+      +C_d nu^(-1) integral_0^T ||R_N||_(s-1)^2]
+      exp(C_d F_N(a,T)).                                      (CERT)
+If Cert_N<c_d nu^2, continuity closes the bootstrap. ERR then controls the
+critical action of w. HIGH applied to u excludes a finite terminal time at
+or before T. Hence Cert_N<c_d nu^2 implies T_max(a)>T.
+
+By RES3 there are constants L_(d,m)>0 and gamma_(d,m)>0 such that
+  liminf_(N->infinity) F_N(a,T)/log(2+N)<gamma_(d,m)
+    implies T_max(a)>T.                                      (CONT)
+One may take any gamma strictly below 2(m-s)/L_(d,m), after absorbing the
+fixed constants. Contrapositively,
+  T_max(a)<=T
+    implies liminf_N F_N(a,T)/log(2+N)>=gamma_(d,m)>0.         (ESC)
+
+On the regular side, if T_max(a)>T, standard smooth-window convergence of
+Galerkin/Friedrichs references gives, for every k<m chosen above d/2,
+  v_N -> u_a in C([0,T];H^k),
+  F_N(a,T) -> nu^(-3) integral_0^T ||u_a(t)||_r^4 dt<infinity. (CONV)
+The proof compares v_N with P_N u_a, uses the H^k algebra estimate and the
+polynomial tail of the smooth exact path, and closes a uniform bootstrap.
+
+Therefore, without assuming universal regularity,
+  T_max(a)>T
+    iff F_*(a,T)<infinity.                                    (DICH)
+If a is regular through T, F_* is its exact physical action. If not, F_N
+grows at least logarithmically and F_*=infinity.
+
+For d=2, P2 and (E) give directly
+  F_N(a,T)<=||a||_2^4/(2nu^4)
+for every N and T. Classical 2D regularity makes DICH hold with D_T=C.
+
+This is the principal unconditional dimensional lift. It characterizes the
+regular window but does not state that every datum belongs to it.
+
+======================================================================
+9. UNCONDITIONAL LIFT DL08 — MEASURABLE WINDOW SECTIONS
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_FOURIERMAN_SECTIONS
+
+Since each F_N is Borel, F_* is Borel as a liminf. Hence S_(M,T) and D_T
+are Borel subsets of C. By DICH:
+  D_T=union_(k in N) S_(k,T).                                 (EXH-T)
+The sections increase with k and decrease with T. If 0<T'<=T then
+  S_(M,T) subset S_(M,T').
+
+Define the least integer physical cost of a regular datum on T by
+  cost_T(a)=least k in N such that F_*(a,T)<=k.
+Then
+  a in S_(k,T) iff a in D_T and cost_T(a)<=k.
+This is the exact set-valued least-cost interface required by MMSections.
+If the registered witness cost uses strict chart margins or the k+2 offset,
+construct a monotone comparison in both directions. Do not silently identify
+two different costs from their names.
+
+The lower-semicontinuity of the maximal lifetime also follows from local
+stability: D_T is open in the H^m and smooth topologies. The Borel action
+characterization does not require openness, but openness is needed by DU01.
+
+======================================================================
+10. UNCONDITIONAL LIFT DL09 — SECTIONED GGH ISOMORPHISM
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_GGH_SECTIONED_ISOMORPHISM
+
+Use the native high-Sobolev graph at fixed m>d/2+1:
+  X_T^m=H^1(0,T;H_sigma^(m-1)) intersect L^2(0,T;H_sigma^(m+1)),
+  Y_T^m=H_sigma^m direct_sum L^2(0,T;H_sigma^(m-1)),
+  N_T(u)=(u(0),dt u+nu Au+B(u,u)).
+Let W_(M,T) be exact zero-residual graph hits u with smooth trace and
+physical action at most M, modulo equality of the initial trace if the raw
+native witness contains auxiliary choices.
+
+For a in S_(M,T), DICH gives the unique strong solution through T. It belongs
+to X_T^m and satisfies N_T(u)=(a,0). Conversely every exact graph hit is an
+ordinary strong solution with its displayed initial trace. Local uniqueness
+identifies it with the maximal front. Thus
+  Gamma_(M,T):S_(M,T) -> W_(M,T),
+  Tr_0:W_(M,T) -> S_(M,T)
+are mutually inverse:
+  Tr_0 o Gamma_(M,T)=Id,
+  Gamma_(M,T) o Tr_0=Id.                                     (ISO)
+
+In the critical Stokes graph norm
+  ||w||_X^2=||w(0)||_s^2
+    +nu^(-1)||dt w+nu Aw||_(L2_t H^(s-1))^2,
+LIN applied to differences of two action-M solutions gives
+  ||a-b||_s
+    <=||Gamma(a)-Gamma(b)||_X
+    <=C_d exp(C_d M)||a-b||_s.                               (MET)
+The factor uses the action of both solutions; constants may be enlarged.
+Therefore each fixed section is bi-Lipschitz in the critical trace metric.
+This is not a linear isomorphism of nonlinear solution sets and does not say
+that a section is closed under the vector-field Lie bracket.
+
+The linearized inverse response L_u^(-1) obtained in LIN supplies the local
+M3 graph chart. At a smooth hit, higher-order energy estimates give the
+native high-Sobolev chart. The transported tangent bracket
+  [J_a h,J_a k]_a=J_a[h,k]
+belongs to the tangent fibre, matching M5; it is not a bracket operation on
+all points of S_(M,T).
+
+Native boundary:
+  ISO is unconditional for the physical exact-graph quotient just defined.
+  Identifying it with the project's selected GGH witness type, certificate
+  orbit or additional half-line norm requires an exact adapter. This is a
+  model-identification obligation, not a dimensional regularity conjecture.
+
+======================================================================
+11. UNCONDITIONAL LIFT DL10 — HORIZON COMPATIBILITY AND GLOBALIZATION
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_GGH_HORIZON_COMPATIBILITY
+
+For T'<=T, restriction of a strong solution gives
+  Gamma_(M,T)(a)|_[0,T']=Gamma_(M,T')(a)
+whenever a belongs to the longer section. The action decreases under
+restriction. Uniqueness makes restrictions compose exactly.
+
+If a belongs to D_j for every integer j>=1, the compatible windows glue to
+one global smooth solution u_a on [0,infinity). Thus
+  Reg_inf=intersection_(j>=1)D_j
+is in bijection with compatible physical window families of exact graph hits.
+The original trace is preserved.
+
+This supplies a concrete global projective-limit witness model. If the
+selected native global GGH space demands an extra half-line Hilbert norm,
+a canonical certificate-time orbit, or another global admission threshold,
+then a realization map from the projective family into that selected model
+must still be proved. The torus PhysicalFamily model already records such a
+realization in its native scope; the all-dimensional Euclidean adapter is
+separate.
+
+======================================================================
+12. UNCONDITIONAL LIFT DL11 — WEIGHTED NET-TAIL QFA/QFB CRITERION
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_WEIGHTED_NET_TAIL_CHARACTERIZATION
+
+For d>=3 choose epsilon>0 and set
+  h=d-2, H=h+epsilon, alpha=h/H in (0,1).
+Choose K_N with K_N->infinity, K_N<N and
+  K_N^(2h)=o(log(2+N)).
+Let w=P_(>K_N)v_N and define
+  D_N=||w||_(dot H^(H+1))^2,
+  Phi_N=-Re <Lambda^H w,
+          Lambda^H P_(>K_N)P_N B(v_N,v_N)>,
+  q_net=[Phi_N-theta nu D_N]_+/sqrt(D_N)
+when D_N>0 and zero otherwise, with theta in (0,1). Put
+  J_N(a,T)=integral_0^T q_net(t)^2 dt.
+
+The tail energy equation and Young give
+  sup_(t<=T)||P_(>K_N)v_N||_H^2
+    <=M_N=||P_(>K_N)P_N a||_H^2
+           +J_N/((1-theta)nu).                               (TAIL)
+Low frequencies satisfy
+  ||P_(<=K_N)v_N||_h^2<=K_N^(2h)||a||_2^2.
+Interpolating the high tail between L2 and H gives
+  F_N(a,T)
+    <=[||a||_2^4 K_N^(2h)
+       +||a||_2^(4-2alpha) M_N^alpha]/(2nu^4).                (NET)
+No spectral gap is used, so NET is the same on both domains.
+
+For individual frequency charges q^h(xi), exact positive homogeneity gives
+  q^(h+epsilon)(xi)=|xi|^epsilon q^h(xi).
+The aggregated signed charge satisfies only the upper comparison
+  J_N<=integral_0^T integral_or_sum_(|xi|>K_N)
+         |xi|^(2epsilon)|q_N^h(xi)|^2 dxi dt.
+Applying the positive part after sector aggregation is not the same as
+applying it before aggregation; native QFA matching requires a separate
+inequality in the correct direction.
+
+Regular-window cutoff convergence gives J_N=O(1). Conversely NET and ESC
+show that if a is not regular through T then
+  liminf_N J_N/[nu^3 log(2+N)^(H/h)]>0
+up to a fixed context-dependent constant. Hence the adapted criterion is
+  a in D_T
+    iff liminf_N J_N/[nu^3 log(2+N)^(1+epsilon/(d-2))]=0.      (QFA-D)
+
+QFA-D is an unconditional characterization for the explicitly defined net
+charge. It is not a proof that a native all-dimensional QFA charge obeys the
+zero limit for every datum. The native charge adapter and the universal
+weighted inflow estimate remain distinct.
+
+======================================================================
+13. UNCONDITIONAL LIFT DL12 — ACTION EVENTS AND EXACT PROBABILITY REDUCTION
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_ACTION_EVENT_IDENTITY
+
+Fix beta in (0,1) and integer horizon j>=1. Define
+  B_(j,N)(a)=F_N(a,j)/log(2+N)^beta.
+By CONV, if a in D_j then B_(j,N)(a)->0. By ESC, if a notin D_j then
+B_(j,N)(a)->infinity. Therefore for every threshold L>0,
+  1_{B_(j,N)>L}(a) -> 1_{C\D_j}(a) pointwise.
+For any fixed probability law mu on C, bounded convergence yields
+  lim_(N->infinity) mu{a:B_(j,N)(a)>L}=mu(C\D_j).              (PROB)
+The same conclusion holds for the normalized net-tail action derived from
+J_N in d>=3.
+
+Consequences:
+  * cutoff tightness along one cofinal deterministic subsequence for every
+    integer j is equivalent to mu(D_j)=1;
+  * a uniform positive moment bound for B_(j,N_k) is sufficient by Markov;
+  * convergence B_(j,N_k)->0 in probability is sufficient;
+  * finite-cutoff continuity alone does not provide any of these estimates.
+
+The window sections also give, by continuity from below,
+  mu(D_T)=lim_(k->infinity)mu(S_(k,T))=sup_k mu(S_(k,T)).       (MASS)
+Thus node 08 and node 13 are two formulations of the same missing fixed-law
+coverage for this dimensional action family.
+
+PROB is an exact unconditional reduction. The statement mu(D_T)=1 in d>=3
+remains the analytic-probabilistic frontier.
+
+======================================================================
+14. UNCONDITIONAL LIFT DL13 — HEISENBERG–EHRENFEST ALTERNATIVE
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_GGH_EHRENFEST_ALTERNATIVE
+
+Fix T. D_T is open and contains zero. If D_T is not all C, choose a nonzero
+missing datum a. DU01 applied to the segment lambda a gives a first radius
+lambda_* in (0,1] such that
+  lambda a in D_T for 0<=lambda<lambda_*,
+  lambda_* a notin D_T.
+Set tau=log lambda and tau_*=log lambda_*.
+
+On the admitted ray the sectioned graph chart exists. Bounded inverse
+responses on bounded graph layers give a uniform admission neighborhood.
+Therefore any exact hits approaching the endpoint must leave every bounded
+trajectory layer. Quantitatively the action satisfies
+  F_*(exp(tau)a,T)
+    >=c log(1/(tau_*-tau))-C
+near a finite right endpoint, after calibrating the trace metric. This is the
+Fourierman form of M6.7 escape.
+
+Let X_T be the calibrated real Stokes graph Hilbert space and set
+  psi=u/||u||_X.
+Use the positive bounded observable
+  W=(I+A)^(-(d-1))
+on both Stokes coordinates. Its initial and forcing squared weights are
+(1+|xi|^2)^(-d/2) and (1+|xi|^2)^(-(d+2)/2). The forcing weight is integrable
+on R^d and summable on the torus. For an unforced graph hit, the Fourier
+convolution estimate and the energy identity give a uniform numerator bound
+  <u,Wu><=||a||_2^2+C_d nu^(-2)||a||_2^4.
+At a nonzero strong-L2 endpoint the weighted trace term stays bounded below.
+Hence
+  q_W=<psi,W psi> is comparable to ||u||_X^(-2)
+and q_W->0 at an accessible endpoint.
+
+Differentiate the exact radial graph F(u)=E(exp(tau)a). With R_u=(DF(u))^-1
+and symmetric Duhamel product Q, put G=R_u Q(u,-). Then
+  u'=u+G u,
+  psi'=(I-P_psi)G psi=K psi,
+  K=(G-G*)/2+[(G+G*)/2,P_psi],
+  K*=-K.
+For fixed self-adjoint W, EH02 gives
+  q_W'=<psi,[W,K]psi>.                                       (EH)
+After complexification H_op=iK is self-adjoint and
+  |q_W'|<=2 Delta_psi(W) Delta_psi(H_op)
+           <=2 sqrt(q_W) Delta_psi(H_op).                    (ROB)
+
+For phi(q)=q, proper integration on the admitted interval gives
+  integral_(tau0)^b -q_W'/q_W d tau
+    =log(q_W(tau0)/q_W(b))->infinity.
+Thus both necessary obstruction charges diverge:
+  integral [-q_W']_+/q_W =infinity,
+  integral Delta(H_op)/sqrt(q_W)=infinity.                   (FLUX)
+The registered tower Osgood weight of EH04 may replace phi(q)=q.
+Left endpoints use reversed orientation.
+
+Therefore the dimensional alternative is unconditional as a logical theorem:
+  either D_T=C,
+  or there exists an accessible radial endpoint satisfying graph-norm escape,
+  q_W->0 and FLUX.
+It does not decide which alternative occurs and does not construct an actual
+singular datum. The historical physical-time stopped-commutator theorem is a
+different parameterized statement and must not be substituted for EH.
+
+======================================================================
+15. UNCONDITIONAL LIFT DL14 — MAJOR_MAJOR WINDOW REDUCTION
+======================================================================
+
+THEOREM TARGET: DIMENSIONAL_MAJOR_MAJOR_WINDOW_REDUCTION
+
+Let mu=mu_(d,Omega) be the fixed law from DL02. By MASS,
+  mu(D_j)=1
+    iff sup_k mu(S_(k,j))=1.                                 (COVER-j)
+By countability,
+  mu(Reg_inf)=1 iff forall j>=1, mu(D_j)=1.                   (COVER)
+
+Let A_inf be the original-trace image of the SELECTED global GGH model.
+Soundness gives A_inf subset Reg_inf. If compatible physical window classes
+realize a selected global witness outside a mu-null gap, then
+  mu(Reg_inf\A_inf)=0.
+Under COVER and this realization statement,
+  mu(A_inf)=1.
+This is exactly the E0 -> E1 -> E2 -> E3 -> E5 route.
+
+Alternatively, PROB supplies the action branch:
+  measurable cutoff actions + ESC + fixed-law tightness
+    imply mu(C\Reg_inf)=0.
+Together with the same null regular-trace lift, E4 -> E5 gives mu(A_inf)=1.
+
+The existing declarations MMWindowRoute, MMActionRoute and MMFrontier already
+perform the abstract measure assembly. The dimensional work needed before
+applying them is now reduced to two explicit supplies:
+
+  DL-OPEN-1 FIXED-LAW COVERAGE
+    For every d>=3, both domains, nu>0 and integer j>=1,
+      mu_(d,Omega)(D_j)=1.
+    Equivalently prove COVER-j, fixed-law cutoff tightness, or a suitable
+    moment estimate for the normalized actions.
+
+  DL-OPEN-2 SELECTED GLOBAL REALIZATION
+    Identify compatible physical exact-graph windows with the selected
+    native global GGH witness type, or prove that the realization gap is
+    mu-null. This is already substantially supplied for the registered T3
+    PhysicalFamily model, but is not yet a common all-dimensional theorem.
+
+No cross-domain or cross-dimension transfer is required for this route. Each
+case may be proved directly by the same formulas with its own constants.
+
+======================================================================
+16. MAP INTO THE SEVEN EXISTING ENDPOINTS
+======================================================================
+
+E0 — SHARED OBJECTS
+  Supplied on paper:
+    DL01 smooth data cores and Fourier coordinates;
+    DL02 one fixed centered full-support Gaussian per case;
+    DL03 maximal fronts and regularity predicates;
+    exact physical graph and original trace.
+  Still required:
+    Lean/native type adapters and measurability of the selected global image.
+
+E1 — FINITE SECTIONS
+  Supplied on paper:
+    DL07 exact action dichotomy;
+    DL08 measurable increasing finite-action sections;
+    DL09 exact trace isomorphism on each section;
+    least-cost and horizon restriction.
+  Still required:
+    match the physical action cost to the registered witness cost/strict margin.
+
+E2 — MASS OF ALL WINDOWS
+  Supplied unconditionally:
+    MASS and the exact reduction mu(D_T)=sup_M mu(S_(M,T)).
+  Still open:
+    show this common value is one in d>=3;
+    selected-global realization or null realization gap.
+
+E3 — WINDOW ROUTE
+  Supplied on paper:
+    DL10 compatible physical window realization and restriction.
+  Still required:
+    native selected-global witness adapter where the model is stronger than
+    the projective family of ordinary solutions.
+
+E4 — ACTION ROUTE
+  Supplied on paper:
+    DL04 finite measurable cutoff actions;
+    DL07 breakdown detection and eventual escape;
+    DL11 optional QFA/QFB net-tail action;
+    DL12 exact fixed-law probability reduction;
+    DL13 EH obstruction alternative.
+  Still open:
+    fixed-law tightness or moment estimate;
+    null regular-trace gap in the selected native global model.
+
+E5 — CONDITIONAL ASSEMBLY
+  Already supplied abstractly by MMFrontier.
+  After E0 common inputs and either E3 or E4 are instantiated, it yields the
+  top-level FrontierSchema. This TXT does not claim those open inputs.
+
+E6 — SPARSE EXCEPTIONS
+  Already a conditional consequence. Under the E5 conclusion it gives
+    mu(C\Reg_inf)=0,
+    mu(Reg_inf\A_inf)=0.
+  It does not prove either exceptional set empty.
+
+======================================================================
+17. PROPOSED LEAN ROOTS FOR THE DIMENSIONAL SUPPLY PACKAGE
+======================================================================
+
+The following modules are proposed as implementation boundaries. Their names
+are candidates, not current compiled declarations.
+
+  MMDimensionalCore.lean
+    DIMENSIONAL_SMOOTH_SOLENOIDAL_FOURIER_CORE
+    DIMENSIONAL_SMOOTH_MAXIMAL_CLASSICAL_FRONT
+    DIMENSIONAL_GLOBAL_CUTOFF_REFERENCE
+
+  MMDimensionalGaussian.lean
+    DIMENSIONAL_FIXED_GAUSSIAN_ON_C_INF_SIGMA_0
+    fixedGaussian_fullSupport
+    fixedGaussian_independent_of_viscosity_horizon_budget
+
+  MMDimensionalFourierman.lean
+    dimensional_critical_product
+    dimensional_high_norm_amplification
+    dimensional_residual_suppression
+    DIMENSIONAL_FOURIERMAN_ACTION_DICHOTOMY
+
+  MMDimensionalSections.lean
+    DIMENSIONAL_FOURIERMAN_SECTIONS
+    dimensional_sections_exhaust_window
+    dimensional_sections_restrict
+    dimensional_physical_least_cost
+
+  MMDimensionalGGH.lean
+    DIMENSIONAL_GGH_SECTIONED_ISOMORPHISM
+    dimensional_section_metric_bounds
+    DIMENSIONAL_GGH_HORIZON_COMPATIBILITY
+
+  MMDimensionalNetTail.lean
+    DIMENSIONAL_WEIGHTED_NET_TAIL_CHARACTERIZATION
+
+  MMDimensionalEhrenfest.lean
+    DIMENSIONAL_GGH_EHRENFEST_ALTERNATIVE
+
+  MMDimensionalMajorMajor.lean
+    DIMENSIONAL_ACTION_EVENT_IDENTITY
+    DIMENSIONAL_MAJOR_MAJOR_WINDOW_REDUCTION
+
+Suggested dependency order:
+  Core -> Fourierman -> Sections -> GGH
+  Core -> Gaussian
+  Fourierman -> NetTail
+  GGH + Fourierman -> Ehrenfest
+  Gaussian + Sections + GGH + Ehrenfest -> MajorMajor reduction.
+
+No module should state universal regularity as an axiom. Any still-open fixed
+law estimate or selected-witness adapter must remain an explicit hypothesis
+of a soft theorem or a separate conjecture.
+
+======================================================================
+18. BRIDGE LEDGER
+======================================================================
+
+ID       STATEMENT                                             STATUS
+DL01     All-d smooth solenoidal Fourier core                  ON-PAPER
+DL02     Fixed full-support Gaussian on each smooth core       ON-PAPER
+DL03     All-d local theory and maximal classical front       ON-PAPER
+DL04     Global Galerkin/Friedrichs cutoff references          ON-PAPER
+DL05     Critical product and linearized action bounds         ON-PAPER
+DL06     Polynomial residual suppression                       ON-PAPER
+DL07     Fourierman regular-window action dichotomy            ON-PAPER
+DL08     Measurable finite-action sections and exhaustion      ON-PAPER
+DL09     Exact sectioned physical GGH trace isomorphism        ON-PAPER
+DL10     Horizon compatibility and projective globalization    ON-PAPER
+DL11     Weighted net-tail QFA/QFB characterization            ON-PAPER
+DL12     Exact action-event probability reduction              ON-PAPER
+DL13     Dimensional GGH Heisenberg–Ehrenfest alternative      ON-PAPER
+DL14     Reduction of Major_Major to coverage + realization    ON-PAPER
+DL15     Native Lean type/norm/cutoff adapters                 OPEN
+DL16     Native QFA grouped-charge comparison                  OPEN
+DL17     Selected global GGH model identification              PARTIAL / OPEN
+DL18     Fixed-law coverage on every finite window             OPEN
+DL19     Cross-domain obstruction transfer                     OPEN, NOT REQUIRED
+DL20     Universal global section exhaustion M7                CONJECTURE, NOT REQUIRED
+DL21     Actual M8 obstruction witness                         CONJECTURE, NOT REQUIRED
+DL22     Lean compilation, axiom audit and certification       NOT RUN
+
+The on-paper count does not promote evidence. DL18 is the principal
+mathematical frontier for Major_Major after the adapters are supplied.
+
+======================================================================
+19. WHAT IS NOW UNCONDITIONAL AND WHAT IS NOT
+======================================================================
+
+UNCONDITIONAL ON PAPER, AT EACH FIXED d AND DOMAIN:
+  * construction of the smooth solenoidal data core;
+  * construction of a fixed centered full-support Gaussian law;
+  * local strong existence, uniqueness and maximal fronts;
+  * global cutoff reference paths and exact energy identity;
+  * critical product, high-norm and residual estimates;
+  * Fourierman action dichotomy D_T={F_*<infinity};
+  * measurable finite-action sections exhausting D_T;
+  * exact trace bijection with physical zero-residual graph hits;
+  * horizon compatibility and ordinary projective globalization;
+  * weighted net-tail characterization for the adapted charge;
+  * accessible-endpoint Heisenberg–Ehrenfest necessity;
+  * exact measure-theoretic reduction to finite-window coverage.
+
+NOT UNCONDITIONAL:
+  * D_T=C for d>=3;
+  * mu(D_T)=1 for the prescribed law;
+  * native all-data QFA or QFB in every dimension;
+  * equivalence between T^d and R^d universal regularity;
+  * equality of the physical projective family with every selected native
+    global GGH witness model without an adapter;
+  * full global finite-action exhaustion union_M S_M^global=C;
+  * existence of a singular or Ehrenfest obstruction datum;
+  * Lean or kernel verification of the new dimensional package.
+
+This separation is the intended project presentation: most of the dimensional
+analytic and representational architecture can be lifted without solving the
+coverage problem. The remaining top-level mathematical supply is a fixed-law
+probability estimate, not a hidden dimensional regularity assumption.
+
+======================================================================
+20. IMMEDIATE NEXT WORK BATCH
+======================================================================
+
+M1. Formalize the common cutoff-reference and Fourierman dichotomy in the
+    exact periodic and Euclidean project types, preserving d as a parameter.
+    First outputs: DL04, DL05, DL06, DL07.
+
+M2. Instantiate MMSections with the physical action cost and prove the exact
+    comparison with any existing strict-chart witness cost. First outputs:
+    DL08, DL09, DL10.
+
+M3. Construct the fixed Schwartz Gaussian and formulate the missing coverage
+    as one exact theorem per case. First outputs: DL02 and DL12; keep DL18 as
+    a named open estimate rather than embedding it in the section theorem.
+
+After these three batches, the common all-dimensional Lean chain should need
+only the selected-global adapter and the fixed-law coverage input before E5.
+
+B-TIER DISPOSITION
+  Most dimensional lifts required by the seven-endpoint architecture have
+  been reduced to explicit theorem statements and common proofs. This is a
+  prepared bridge package, not verified proof supply. The frozen project goal,
+  prescribed-law semantics and existing endpoint statements are unchanged.
+
+END OF UNCONDITIONAL DIMENSIONAL LIFTS B-TIER DERIVATION
