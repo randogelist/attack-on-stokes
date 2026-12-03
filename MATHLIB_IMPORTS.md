@@ -6,7 +6,7 @@
 | --- | ---: | ---: | ---: |
 | Direct Mathlib import sites | 32 | 398 | 7.4% |
 | Distinct direct Mathlib import names | 14 | 181 | 7.2% |
-| Active project modules building without external imports | 10 | 599 | 1.6% |
+| Active project modules building without external imports | 11 | 601 | 1.8% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -31,6 +31,8 @@ A stage closes after its public module builds in isolation and exports the regis
 | [E6 · Consequence](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/MMExceptions.lean) | `sparse_exceptions` | Open |
 
 E1 supporting proof [`TraceSections.least_cost`](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E1_Sections/FiniteTraceCore.lean) builds in isolation `!=!`.
+
+E6 supporting proof [`exceptions_of_conull_trace`](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/TraceExceptions.lean) builds in isolation `!=!`.
 
 ## Direct Mathlib imports
 
