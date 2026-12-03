@@ -176,16 +176,16 @@ theorem fourierman_order_rate_ae (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ 
   field_simp [show (1+‖wave ξ‖ : ℝ) ≠ 0 by positivity] <;> ring
 
 include hw in
-/-- An orbit differentiable at every weighted level with its physical momentum rate
-is smooth in time in every weighted L¹ space on the open time interval. -/
-theorem fourierman_order_time_smooth (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖)
-    (ν : ℝ) (O : Set ℝ) (ho : IsOpen O) (F : ℝ → E) (A : ℕ → ℝ → E)
+/-- The physical momentum bootstrap on a time set with unique one-sided derivatives,
+including a closed interval and its initial endpoint. -/
+theorem fourierman_order_time_smooth_within (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖)
+    (ν : ℝ) (O : Set ℝ) (ho : UniqueDiffOn ℝ O) (F : ℝ → E) (A : ℕ → ℝ → E)
     (rep : ∀ n t, t ∈ O → ⇑(A n t) =ᵐ[μ] fun ξ => fouriermanOrder wave n ξ • F t ξ)
-    (dt : ∀ n t, t ∈ O → ∃ R : E, HasDerivAt (A n) R t ∧
+    (dt : ∀ n t, t ∈ O → ∃ R : E, HasDerivWithinAt (A n) R O t ∧
       ⇑R =ᵐ[μ] fun ξ => fouriermanOrder wave n ξ • fouriermanMomentumRate μ wave ν (F t) ξ) :
     ∀ n, ContDiffOn ℝ ∞ (A n) O := by
   let P := fouriermanOrderRate μ wave hw hsub ν
-  have der (n : ℕ) (t : ℝ) (ht : t ∈ O) : HasDerivAt (A n) (P n (A (n+2) t)) t := by
+  have der (n : ℕ) (t : ℝ) (ht : t ∈ O) : HasDerivWithinAt (A n) (P n (A (n+2) t)) O t := by
     obtain ⟨R,hd,hr⟩ := dt n t ht
     exact hd.congr_deriv (Lp.ext (hr.trans (fourierman_order_rate_ae μ wave hw hsub ν n
       (F t) (A (n+2) t) (rep _ t ht)).symm))
@@ -193,15 +193,29 @@ theorem fourierman_order_time_smooth (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y
     induction j with
     | zero =>
       intro n
-      exact contDiffOn_zero.mpr (fun t ht => (der n t ht).continuousAt.continuousWithinAt)
+      exact contDiffOn_zero.mpr (fun t ht => (der n t ht).continuousWithinAt)
     | succ j ih =>
       intro n
-      rw [Nat.cast_succ,contDiffOn_succ_iff_deriv_of_isOpen ho]
-      refine ⟨fun t ht => (der n t ht).differentiableAt.differentiableWithinAt,by simp,?_⟩
+      rw [Nat.cast_succ,contDiffOn_succ_iff_derivWithin ho]
+      refine ⟨fun t ht => (der n t ht).differentiableWithinAt,by simp,?_⟩
       have cp : ContDiff ℝ j (P n) := (fourierman_order_rate_smooth μ wave hw hsub ν n).of_le (by exact_mod_cast le_top)
-      exact (cp.comp_contDiffOn (ih (n+2))).congr (fun t ht => (der n t ht).deriv)
+      exact (cp.comp_contDiffOn (ih (n+2))).congr (fun t ht => (der n t ht).derivWithin (ho t ht))
   intro n
   exact contDiffOn_infty.mpr (fun j => all j n)
+
+include hw in
+/-- An orbit differentiable at every weighted level with its physical momentum rate
+is smooth in time in every weighted L¹ space on the open time interval. -/
+theorem fourierman_order_time_smooth (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖)
+    (ν : ℝ) (O : Set ℝ) (ho : IsOpen O) (F : ℝ → E) (A : ℕ → ℝ → E)
+    (rep : ∀ n t, t ∈ O → ⇑(A n t) =ᵐ[μ] fun ξ => fouriermanOrder wave n ξ • F t ξ)
+    (dt : ∀ n t, t ∈ O → ∃ R : E, HasDerivAt (A n) R t ∧
+      ⇑R =ᵐ[μ] fun ξ => fouriermanOrder wave n ξ • fouriermanMomentumRate μ wave ν (F t) ξ) :
+    ∀ n, ContDiffOn ℝ ∞ (A n) O :=
+  fourierman_order_time_smooth_within μ wave hw hsub ν O ho.uniqueDiffOn F A rep
+    (fun n t ht => by
+      obtain ⟨R,dr,hr⟩ := dt n t ht
+      exact ⟨R,dr.hasDerivWithinAt,hr⟩)
 
 #print axioms fourierman_order_time_smooth
 

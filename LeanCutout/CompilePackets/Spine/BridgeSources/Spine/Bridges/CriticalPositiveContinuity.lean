@@ -63,6 +63,20 @@ private theorem of_gains (M : Model d Ω) (b : Bool) (B : H M →L[ℝ] H M →L
     change ⇑(w (shift t)) =ᵐ[M.μ] fun ξ => W.ρ ξ^(j+1) • (trace M hS y (t.val-r)).val ξ at hh
     exact agree ▸ hh
 
+/-- An initially smooth Fourier datum supplies each closed-slab trace weight directly
+through the physical graph, including both endpoints. -/
+theorem of_initial_orders (M : Model d Ω) (b : Bool) (B : H M →L[ℝ] H M →L[ℝ] H M) (W : Radius M)
+    (readout : CriticalRadialContinuity.UniformGain M b B W) {T ν : ℝ} (hT : 0 < T)
+    (hν : 0 < ν) (p : Slab M T) (sol : solves M b (-B) hT hν p)
+    (u : ℝ → H M) (agree : EqOn (trace M hT p) u (Icc 0 T))
+    (data : ∀ j : ℕ, MemLp (fun ξ => W.ρ ξ^j • modes p.1.1 ξ) 2 M.μ) :
+    ∀ j, Uniform W j u 0 T := by
+  intro j
+  apply transport W _ agree
+  cases j with
+  | zero => exact base W (StokesEvaluation.trace_cont (scale M) hT p)
+  | succ k => exact readout hT hν p sol k (data k)
+
 theorem euclidean_slab (n : ℕ) : SlabUniform (FourierTrace.euclidean (n+2)) true
     (SpatialFlux.Euclidean.B n) (physical _ true) :=
   of_gains _ _ _ _ (CriticalGraphOrbit.euclidean n) (CriticalRadialContinuity.euclidean n)

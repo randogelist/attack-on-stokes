@@ -42,40 +42,43 @@ private theorem expand_cont {O : Set ℝ} (U : ℕ → ℝ → E)
   | succ n ih => exact fun k => (ih k).add (ih (k+1))
 
 include hw in
-/-- On an open time interval the single strong physical momentum derivative and continuity
-of every spatial Fourier moment imply time smoothness at every spatial Fourier order. -/
-theorem physical {a b : ℝ} (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖)
-    (ν : ℝ) (F : ℝ → E) (U : ℕ → ℝ → E) (cu : ∀ k, ContinuousOn (U k) (Ioo a b))
-    (u : ∀ k t, t ∈ Ioo a b → ⇑(U k t) =ᵐ[μ] fun ξ => ‖wave ξ‖^k • F t ξ)
-    (df : ∀ t ∈ Ioo a b, ∃ R : E, HasDerivAt F R t ∧
-      ⇑R =ᵐ[μ] fouriermanMomentumRate μ wave ν (F t)) :
-    ∀ k, ContDiffOn ℝ ∞ (U k) (Ioo a b) := by
+private theorem onSet {O : Set ℝ} (hO : UniqueDiffOn ℝ O) (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖)
+    (ν : ℝ) (F : ℝ → E) (U : ℕ → ℝ → E) (cu : ∀ k, ContinuousOn (U k) O)
+    (u : ∀ k t, t ∈ O → ⇑(U k t) =ᵐ[μ] fun ξ => ‖wave ξ‖^k • F t ξ)
+    (df : ∀ t ∈ O, ∃ R : E, HasDerivWithinAt F R O t ∧
+      ⇑R =ᵐ[μ] fouriermanMomentumRate μ wave ν (F t))
+    (lift : ∀ (w : G → ℝ) (x y wx wy : ℝ → E), ContinuousOn y O → ContinuousOn wy O →
+      (∀ t ∈ O, HasDerivWithinAt x (y t) O t) →
+      (∀ t ∈ O, ⇑(wx t) =ᵐ[μ] fun ξ => w ξ • x t ξ) →
+      (∀ t ∈ O, ⇑(wy t) =ᵐ[μ] fun ξ => w ξ • y t ξ) →
+      ∀ t ∈ O, HasDerivWithinAt wx (wy t) O t) :
+    ∀ k, ContDiffOn ℝ ∞ (U k) O := by
   let A (n : ℕ) := expand μ U n 0
-  have rep (n : ℕ) (t : ℝ) (ht : t ∈ Ioo a b) :
+  have rep (n : ℕ) (t : ℝ) (ht : t ∈ O) :
       ⇑(A n t) =ᵐ[μ] fun ξ => fouriermanOrder wave n ξ • F t ξ := by
     simpa [A] using expand_rep μ wave F U u n 0 t ht
   let P := fouriermanOrderRate μ wave hw hsub ν
   let R (n : ℕ) (t : ℝ) := P n (A (n+2) t)
-  have rate (n : ℕ) (t : ℝ) (ht : t ∈ Ioo a b) : ⇑(R n t) =ᵐ[μ] fun ξ =>
+  have rate (n : ℕ) (t : ℝ) (ht : t ∈ O) : ⇑(R n t) =ᵐ[μ] fun ξ =>
       fouriermanOrder wave n ξ • fouriermanMomentumRate μ wave ν (F t) ξ :=
     fourierman_order_rate_ae μ wave hw hsub ν n _ _ (rep _ t ht)
-  have baseRate (t : ℝ) (ht : t ∈ Ioo a b) :
+  have baseRate (t : ℝ) (ht : t ∈ O) :
       ⇑(R 0 t) =ᵐ[μ] fouriermanMomentumRate μ wave ν (F t) := by
     simpa [fouriermanOrder] using rate 0 t ht
-  have cR (n : ℕ) : ContinuousOn (R n) (Ioo a b) :=
+  have cR (n : ℕ) : ContinuousOn (R n) O :=
     (fourierman_order_rate_smooth μ wave hw hsub ν n).continuous.comp_continuousOn
       (expand_cont μ U cu (n+2) 0)
-  have dF (t : ℝ) (ht : t ∈ Ioo a b) : HasDerivAt F (R 0 t) t := by
+  have dF (t : ℝ) (ht : t ∈ O) : HasDerivWithinAt F (R 0 t) O t := by
     obtain ⟨y,dy,hy⟩ := df t ht
     exact dy.congr_deriv (Lp.ext (hy.trans (baseRate t ht).symm))
-  have da (n : ℕ) := CriticalWeightedTime.interior μ (fouriermanOrder wave n)
+  have da (n : ℕ) := lift (fouriermanOrder wave n)
     F (R 0) (A n) (R n) (cR 0) (cR n) dF (rep n)
     (fun t ht => (rate n t ht).trans (by
       filter_upwards [baseRate t ht] with ξ h
       rw [h]))
-  have ca := fourierman_order_time_smooth μ wave hw hsub ν (Ioo a b) isOpen_Ioo F A rep
+  have ca := fourierman_order_time_smooth_within μ wave hw hsub ν O hO F A rep
     (fun n t ht => ⟨R n t, da n t ht, rate n t ht⟩)
-  have all (k : ℕ) : ∀ n, ContDiffOn ℝ ∞ (expand μ U n k) (Ioo a b) := by
+  have all (k : ℕ) : ∀ n, ContDiffOn ℝ ∞ (expand μ U n k) O := by
     induction k with
     | zero => exact ca
     | succ k ih =>
@@ -85,6 +88,35 @@ theorem physical {a b : ℝ} (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + �
         change expand μ U n (k+1) t = (expand μ U n k t + expand μ U n (k+1) t) - expand μ U n k t
         abel)
   exact fun k => all k 0
+
+include hw in
+/-- On an open time interval the single strong physical momentum derivative and continuity
+of every spatial Fourier moment imply time smoothness at every spatial Fourier order. -/
+theorem physical {a b : ℝ} (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖)
+    (ν : ℝ) (F : ℝ → E) (U : ℕ → ℝ → E) (cu : ∀ k, ContinuousOn (U k) (Ioo a b))
+    (u : ∀ k t, t ∈ Ioo a b → ⇑(U k t) =ᵐ[μ] fun ξ => ‖wave ξ‖^k • F t ξ)
+    (df : ∀ t ∈ Ioo a b, ∃ R : E, HasDerivAt F R t ∧
+      ⇑R =ᵐ[μ] fouriermanMomentumRate μ wave ν (F t)) :
+    ∀ k, ContDiffOn ℝ ∞ (U k) (Ioo a b) := by
+  apply onSet μ wave hw isOpen_Ioo.uniqueDiffOn hsub ν F U cu u
+  · intro t ht
+    obtain ⟨R,d,r⟩ := df t ht
+    exact ⟨R,d.hasDerivWithinAt,r⟩
+  · intro w x y wx wy cy cwy dx fx rx t ht
+    exact (CriticalWeightedTime.interior μ w x y wx wy cy cwy
+      (fun z hz => (dx z hz).hasDerivAt (isOpen_Ioo.mem_nhds hz)) fx rx t ht).hasDerivWithinAt
+
+include hw in
+/-- On a closed time interval the single one-sided physical momentum derivative and continuity
+of every spatial Fourier moment imply time smoothness at every spatial Fourier order. -/
+theorem onSlab {a b : ℝ} (hab : a < b) (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖)
+    (ν : ℝ) (F : ℝ → E) (U : ℕ → ℝ → E) (cu : ∀ k, ContinuousOn (U k) (Icc a b))
+    (u : ∀ k t, t ∈ Icc a b → ⇑(U k t) =ᵐ[μ] fun ξ => ‖wave ξ‖^k • F t ξ)
+    (df : ∀ t ∈ Icc a b, ∃ R : E, HasDerivWithinAt F R (Icc a b) t ∧
+      ⇑R =ᵐ[μ] fouriermanMomentumRate μ wave ν (F t)) :
+    ∀ k, ContDiffOn ℝ ∞ (U k) (Icc a b) :=
+  onSet μ wave hw (uniqueDiffOn_Icc hab) hsub ν F U cu u df
+    (fun w => CriticalWeightedTime.onSlab μ w hab)
 
 #print axioms physical
 
