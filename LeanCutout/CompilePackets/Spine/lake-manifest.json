@@ -3,15 +3,6 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
-      "type": "path",
-      "scope": "",
-      "name": "PriorityBaseCanonicalIdentities",
-      "manifestFile": "lake-manifest.json",
-      "inherited": false,
-      "dir": "../../../PriorityBase/CanonicalIdentities",
-      "configFile": "lakefile.toml"
-    },
-    {
       "url": "https://github.com/leanprover-community/mathlib4.git",
       "type": "git",
       "subDir": null,
