@@ -13,6 +13,8 @@ build LeanCutout/CompilePackets/Spine \
   +Spine.Bridges.PriorityBaseDimensional:leanArts \
   +PriorityIdentities.PhasePowerPeriodic:leanArts
 build PriorityBase/H0108 \
+  +PriorityBase.PeriodicAscent:leanArts \
+  +PriorityBase.PeriodicAscentInteraction:leanArts \
   +PriorityBase.DimensionalH0108:leanArts \
   +PriorityBase.DimensionalClassicalFront:leanArts \
   +PriorityBase.DimensionalSafeH1:leanArts \
