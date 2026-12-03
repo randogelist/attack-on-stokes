@@ -1,0 +1,119 @@
+T³ fixed-law budget coverage by finite Fourier certificates
+
+Fix ν > 0, the spherical projectors P_n at radius n+1, the QFB time
+τ(a) = ‖a‖₂⁴/(8π²ν⁵), and the law in T3_FixedGaussian.txt. Section 3
+of the Strong Measureman register identifies Reg with {K < ∞}. The
+following B-Tier criterion gives finite-dimensional tests for SM-T08.
+Its inputs are explicit approximate paths and probabilities under that
+one law.
+
+1. Certifying a ball of initial data
+
+Take an integer H ≥ 1 and a real, mean-zero, solenoidal trigonometric
+polynomial path v(t), with coefficients polynomial in t on [0,H].
+Choose N with P_N v = v and compute its full projected NSE residual
+
+  r = ∂ₜv − νΔv + ℙ((v·∇)v).
+
+The residual has |k| ≤ 2(N+1) since the linear terms retain the
+support of v and the product adds two frequencies. Put
+
+  L(t) = ‖v(t)‖∞ + (2π)⁻¹‖∇v(t)‖∞,
+  Λ = (4/ν) ∫₀ᴴ L(t)² dt,       D = (4/ν) ∫₀ᴴ ‖r(t)‖₂² dt.
+
+Use Euclidean vector and operator norms pointwise. For every smooth
+solenoidal mean-zero w on the unit torus we have
+
+  |⟨(w·∇)w, −Δw⟩| ≤ C ‖∇w‖₂ ‖Δw‖₂².
+
+Take C = (2π)⁻² √(24ζ(2)+2ζ(4)). Indeed the pairing is bounded by
+‖w‖∞ ‖∇w‖₂ ‖Δw‖₂. Absolute Fourier summation and Cauchy–Schwarz
+give ‖w‖∞ ≤ (2π)⁻² (Σ_{k≠0}|k|⁻⁴)¹ᐟ² ‖Δw‖₂. The max-norm shell of
+radius m contains 24m²+2 lattice points, each with |k| ≥ m. This gives
+the stated constant. Choose η = ν/(4C). For radius b > 0 require
+
+  (b² + D) exp(Λ) < η²,
+  (‖v(0)‖₂ + b/(2π))⁴/(8π²ν⁵) < H.                         (1)
+
+The whole ball O(v,b) = {a : ‖∇(a−v(0))‖₂ < b} then has a common
+finite bound on all the registered actions. To see the independence
+from the cutoff, write w = u_n^a − v for any n ≥ N. Testing its
+projected equation against −Δw removes both projectors in the pairing.
+For y = ‖∇w‖₂² and Z = ‖Δw‖₂² the two mixed products have total
+absolute pairing ≤ L(t)√y√Z, since ‖w‖₂ ≤ √y/(2π). The residual
+contributes at most ‖r‖₂√Z. Young's inequality thus gives, while √y ≤ η,
+
+  ½ y' + νZ ≤ C√y Z + (ν/4)Z + (2/ν)(L² y + ‖r‖₂²).
+
+Initially y(0) < b² by orthogonal projection. Grönwall and (1) exclude
+a first crossing of η² anywhere on the closed interval. The second
+test in (1) puts the original datum's τ(a) on the same interval.
+For n ≥ N the action is at most H(‖∇v‖_{L∞ₜL²ₓ} + η)⁴/ν³. For n < N
+the energy identity gives the bound
+
+  (2π(N+1))² (‖v(0)‖₂ + b/(2π))⁴/(2ν⁴),
+
+using ‖∇u_n‖₂² ≤ (2π(N+1))²‖a‖₂² and ∫‖∇u_n‖₂² ≤ ‖a‖₂²/(2ν).
+A positive integer above both bounds is one section budget for O(v,b).
+
+2. These certificates exhaust the ordinary regular set
+
+Restrict v to rational coefficients in the unnormalized real sine/cosine
+basis and b to positive rationals. For each k the linear solenoidal
+constraint k·c_k = 0 has a rational basis. These tests are countable.
+Every passing ball lies in Reg by §1 and SM-T02.
+
+Conversely, fix a ∈ Reg and choose an integer H > τ(a). The ordinary
+solution u is smooth on [0,H]. Its spherical Fourier truncations
+converge with their time derivatives uniformly in any fixed spatial
+Sobolev order, by rapid coefficient decay on the compact slab. For a
+fixed finite truncation, approximate each independent coefficient in
+C¹[0,H] by rational polynomials: approximate the derivative uniformly
+by polynomials, integrate and approximate the constant term. Using the
+real solenoidal basis preserves the physical constraints. Taking a
+diagonal sequence yields paths approaching u in C¹ₜH⁴ₓ. Hence L stays
+uniformly bounded, the residual tends to zero in L²ₜL²ₓ, and the centers
+approach a in H¹. These conclusions use H⁴ ↪ W¹,∞ and boundedness of
+the Leray projection in L². Choose a fixed rational b > 0 small enough
+for (1) with strict margins at zero residual and with the uniform Λ
+bound; H > τ(a) allows this. A sufficiently good approximant passes
+both tests and has a in its ball. It follows that
+
+  Reg = ⋃ {O(v,b) : (1) passes}.
+
+The proof of exhaustion uses an ordinary solution only for a datum
+already in Reg. To certify any given ball, only (1) is needed. Strict
+comparisons allow conservative enclosures for Λ, D and the two norms.
+A bound for Λ based on Fourier coefficient sums is also uniform along
+the displayed smooth approximations by Cauchy–Schwarz in H⁴.
+
+3. A finite Gaussian probability test
+
+For a finite list of passing balls let J be a finite spherical prefix
+containing all their centers. Write w_j = 4π²|k_j|², σ_j = exp(−|k_j|²)
+and let c_{ij} be the j-th real orthonormal coefficient of v_i(0).
+For δ > 0 define the finite-dimensional event
+
+  E(J,δ) = ⋃_i {Σ_{j∈J} w_j(σ_j Z_j − c_{ij})² < b_i² − δ},
+  m_J = Σ_{j∉J} w_j σ_j².
+
+The omitted squared gradient norm has mean m_J, is independent of every
+prefix coordinate and is the same tail for all the balls. Orthogonality
+and Markov give the rigorous lower bound
+
+  μ(⋃_i O(v_i,b_i)) ≥ Pr(E(J,δ)) max{0, 1−m_J/δ}.            (2)
+
+The prefix probability is one Gaussian integral over a finite union of
+ellipsoids. For a fixed finite list this bound approaches its true union
+probability by taking δ ↓ 0 and sufficiently large prefixes. In detail,
+the events with full squared distance < b_i²−2δ increase to the open
+balls. Each is contained in the corresponding finite-prefix test, and
+m_J → 0 permits m_J/δ to be as small as desired.
+
+Consequently SM-T08 holds iff, for each ε > 0, there is a finite list of
+certified paths, a prefix and δ for which (2)'s right hand side exceeds
+1−ε. Forward use countable exhaustion and continuity of probability from
+below. Backward use §1 or Reg = {K < ∞}. The missing estimate is that
+these finite certificates reach arbitrarily high mass for this covariance.
+The criterion concerns ordinary regularity. Global original-trace GGH
+admission is the additional condition SM-T07.

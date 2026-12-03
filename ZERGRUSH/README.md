@@ -2,7 +2,7 @@
 
 **Target, SM-T09.** For every fixed viscosity ν > 0, prove that a draw from the specified Gaussian on smooth, mean-zero, divergence-free fields on the unit three-torus almost surely has an exact global regular unforced GGH representative with that original trace.
 
-**Current status.** 62 checkpoints have the evidence described below. SM-T09 is open. The two outstanding mathematical obligations are a vanishing budget tail under this one law (SM-T08) and a null gap between ordinary global regularity and the selected global trace image (SM-T07). The count includes definitions, written derivations and conditional Lean theorems. The two open mathematical obligations carry most of the remaining proof difficulty.
+**Current status.** 75 checkpoints have the evidence described below. SM-T09 is open. The two outstanding mathematical obligations are a vanishing budget tail under this one law (SM-T08) and a null gap between ordinary global regularity and the selected global trace image (SM-T07). The count includes definitions, written derivations and conditional Lean theorems. The two open mathematical obligations carry most of the remaining proof difficulty.
 
 **Endpoint closure signal.** When an endpoint is verified and marked closed in the theorem register, the main worker sends `!=!` to every runner with the endpoint ID and verification commit.
 
@@ -27,7 +27,7 @@
 
 ## 11–20 · Construct the fixed Gaussian law
 
-**Main worker** · SM-T01, law and synthesis. The construction and its covariance are written in `T3_FixedGaussian.txt` on the local proof branch.
+**Main worker** · SM-T01, law and synthesis. The fixed product Gaussian, smooth-field convergence, pushforward, centered Gaussian projections and physical covariance passed the normal `StrongMeasuremanFixedLaw` build and an independent 15-declaration axiom audit at `eb6286d`. [Native field law](../B-Tier-Major-Major/StrongMeasuremanFixedLaw.lean) · [Written construction](../B-Tier-Major-Major/T3_FixedGaussian.txt)
 
 11. [x] Specify the half-lattice and two transverse polarizations per nonzero frequency in a real sine/cosine basis. **Written.**
 12. [x] Check orthonormality, completeness and the resulting covariance eigenvalues on the solenoidal fields. **Written.**
@@ -35,10 +35,10 @@
 14. [x] Deduce simultaneous almost-sure convergence at all integer Sobolev orders and smoothness of the synthesized field. **Written.**
 15. [x] Show each continuous linear functional has a centered Gaussian pushforward. **Written.**
 16. [x] Prove nondegeneracy and positive mass for every nonempty open set in the smooth topology. **Written.**
-17. [ ] Define the specified Fourier synthesis on the product Gaussian sample space in Lean, including a value on the null exceptional set.
-18. [ ] Prove that the synthesis is measurable into the smooth periodic field code and yields the original `SmoothDatum`.
+17. [x] Define the specified Fourier synthesis on the product Gaussian sample space in Lean, including a value on the null exceptional set. **Lean.** `TorusGaussian.synthesis` uses the totalized series in the smooth code, and `ae_hasSum_synthesis` proves genuine convergence for the fixed sample law.
+18. [x] Prove that the synthesis is measurable into the smooth periodic field code and yields the original `SmoothDatum`. **Lean.** `measurable_synthesis` and `datum_apply` identify the measurable code and its exact original physical field.
 19. [ ] Identify the Lean pushforward law with the stated covariance and prove its full support and nondegeneracy.
-20. [ ] Deliver the named law, synthesis map and pushforward identity for the final theorem.
+20. [x] Deliver the named law, synthesis map and pushforward identity for the final theorem. **Lean.** `fieldLaw` is the pushforward by `synthesis`. `map_dual_fieldLaw`, `fieldLaw_joint_fourierReadouts` and `fieldLaw_fourier_covariance` identify its Gaussian observations. The full-support proof is tracked in 19.
 
 ## 21–30 · Make the native actions measurable
 
@@ -50,10 +50,10 @@
 24. [x] Prove continuity of the finite-cutoff fourth-power integrand in those coefficients and time. **Written.**
 25. [x] Prove continuity of its integral when both datum and nonnegative upper time vary, including an upper time of zero. **Written.**
 26. [x] Show the QFB time is continuous in the smooth topology and K is lower semicontinuous as a countable supremum. **Written.**
-27. [ ] Provide a compiled adapter from the chosen smooth data code to measurable physical evaluations of the original field.
-28. [ ] Verify in Lean that the measurable finite-dimensional trajectory is the canonical native path used in `torusBudgetAction`.
-29. [ ] Deliver `∀ n, Measurable (torusBudgetAction ν hν n ∘ datum)` for the chosen synthesis. Include the local commit and axiom audit.
-30. [ ] Instantiate measurability of K and its finite sections on that same sample space for the closing proof.
+27. [x] Provide a compiled adapter from the chosen smooth data code to measurable physical evaluations of the original field. **Lean.** `measurable_periodicCodeDatum_eval` and `periodicCodeDatum_apply` apply to the original field.
+28. [x] Verify in Lean that the measurable finite-dimensional trajectory is the canonical native path used in `torusBudgetAction`. **Lean.** `measurable_galerkinState` and `measurable_torusAction` apply to the native canonical path.
+29. [x] Deliver `∀ n, Measurable (torusBudgetAction ν hν n ∘ datum)` for the chosen synthesis. Include the local commit and axiom audit. **Lean.** `TorusGaussian.measurable_budgetAction` applies to the actual product Gaussian sampler at its own QFB time.
+30. [x] Instantiate measurability of K and its finite sections on that same sample space for the closing proof. **Lean.** `TorusGaussian.measurable_budget` and `measurableSet_budgetSection` use that same sampler.
 
 ## 31–40 · Identify ordinary regularity path by path
 
@@ -104,14 +104,14 @@
 
 **Helper 3** · SM-T08, open analytical estimate. Record partial estimates and their remaining error on `bridge/t3-gaussian-tail`. Finite-cutoff or single-tolerance numerical evidence is a partial result.
 
-61. [ ] Choose a route for the missing upper bound on the failure mass. Either control native actions directly or produce high-mass certified lists.
-62. [ ] For that route, specify the measurable finite-dimensional event being estimated and its dependence on n and the original draw.
-63. [ ] Bound the error from omitted modes, including any change from a projected datum’s QFB time to the original time.
+61. [x] Choose a route for the missing upper bound on the failure mass. Either control native actions directly or produce high-mass certified lists. **Written and Lean.** The direct route uses physical finite-cutoff actions evaluated at the projected waiting time.
+62. [x] For that route, specify the measurable finite-dimensional event being estimated and its dependence on n and the original draw. **Written and Lean.** `torus_prefix_tail_eq_marginal` specifies the finite-coordinate event, with a matching-coordinate hypothesis for computing its marginal.
+63. [x] Bound the error from omitted modes, including any change from a projected datum’s QFB time to the original time. **Lean.** `tendsto_torusBudgetAction_sub_prefix` gives vanishing error on each smooth datum.
 64. [ ] Control nonlinear production of modes during the physical observation window, or account for it by validated full residuals.
-65. [ ] Give a bound on the probability of the uncovered low-mode configurations under the one fixed Gaussian.
+65. [x] Give a bound on the probability of the uncovered low-mode configurations under the one fixed Gaussian. **Written.** The finite Gaussian low-mode probability bounds the uncovered mass. At ν = 8 the resulting estimate gives μ(K > 128) < 1/3. Its fixed-viscosity residual remains positive.
 66. [ ] Combine the low- and high-mode errors at an arbitrary requested ε > 0, with explicit order of choices.
 67. [ ] Obtain a finite threshold independent of all sufficiently late indices of the chosen subsequence, or a certified union with mass above 1−ε.
-68. [ ] Check that the quantifiers give one increasing subsequence valid for all tolerances, or apply the equivalent mass-exhaustion theorem.
+68. [x] Check that the quantifiers give one increasing subsequence valid for all tolerances, or apply the equivalent mass-exhaustion theorem. **Lean.** `TorusGaussian.regular_ae_iff_frequently_small_prefix` proves the equivalent quantifier test on the fixed sampler. Proving the small probabilities required by this test is checkpoint 69.
 69. [ ] Deliver a verified proof of `htight` for the specified law using the actual torus cutoff actions.
 70. [ ] Apply the native probability reduction and record SM-T08 for this covariance and viscosity.
 
@@ -149,7 +149,7 @@
 
 **Main worker** · Assembly and acceptance. Local integration branch `bridge/t3-strong-measureman`. The endpoint remains open until checkpoint 100 has reviewable evidence.
 
-91. [ ] Verify Helper 1’s measurable-action theorem on the exact sample space and synthesis used in the endpoint statement.
+91. [x] Verify Helper 1’s measurable-action theorem on the exact sample space and synthesis used in the endpoint statement. **Lean.** The concrete `measurable_budgetAction` with `TorusGaussian.datum` passed the normal Lake build and independent axiom audit at `eb6286d`.
 92. [ ] Verify Helper 3’s tightness or mass-exhaustion theorem for that identical law, viscosity and QFB time.
 93. [ ] Verify Helper 2’s trace soundness, event measurability and null-gap outputs for the same selected global witness type.
 94. [ ] Check all data conversions preserve the original smooth field, through both Gaussian synthesis and the GGH readout.

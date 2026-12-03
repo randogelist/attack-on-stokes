@@ -64,3 +64,17 @@ Uses [S1](#s1), [S2](#s2).
 | `step2` | [S2](#s2) In arbitrary fixed d the supplied whole-space and periodic analytic packages give two separate universal Fourier tests. | — |
 | `step3` | [S3](#s3) The two possible directions are independently necessary. | [S1](#s1), [S2](#s2) |
 <!-- end: local Lean endpoint chain -->
+
+### Finite-horizon GGH closure
+
+The [GGH closure module](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D1GGHClosure.lean) connects the [constructive conjecture M7](../../B-Tier-Major/ConstructiveConjecture.txt) to the native `ModifiedNSE.AllDimensions` statements. Fix a finite dimension and positive viscosity. On each positive integer horizon use a specified `GGHRegularRetraction` onto data admitting a native unforced solution on that slab. On the whole space the datum is solenoidal Schwartz. On the unit torus it is smooth, solenoidal and mean zero. The project's M7 conjecture on the whole space ranges over the larger solenoidal H∞ class. This endpoint uses its restriction to the native Schwartz core.
+
+| Declaration in `AttackOnStokes.Bridges.D1_TRANSFER` | Conclusion given a maximal front for every native datum |
+|---|---|
+| `nse_iff_m7_readouts` | On each domain, global regularity for all native data is equivalent to exact readout on every positive integer horizon. |
+| `nse_equivalence_iff_m7_transfer` | In each finite dimension, A ↔ B is equivalent to transfer of this exact-readout property in both directions. |
+| `nse_closure_of_m7` | Given M7 exact readout on both domains, A and B both hold. |
+
+Leaner WSL compiled the module with Lean 4.33.0 and the Spine packet's pinned Mathlib foundation. A separate Lean process imported the resulting module and checked all three declarations. Each axiom report listed only `propext`, `Classical.choice` and `Quot.sound`.
+
+A finite maximal lifetime is shorter than some integer horizon. A solution read out on that horizon contradicts maximality. Conversely, a global solution restricts to each slab and the GGH retraction fixes every admitted datum. The analytic input still needed in dimensions covered by M7 is a calibrated native family with exact readout for every required datum and horizon. Dimensions zero and one already have a separate proof in [LowDimTransfer.lean](../../parallel-bridge-workflow/stage_1/D1-TRANSFER/LowDimTransfer.lean).
