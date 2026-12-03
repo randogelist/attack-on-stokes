@@ -3,3 +3,6 @@ mark	caller	retired_import	replacement
 !=!	StrongMeasuremanWindows	Spine.M07.RegularRepresentation	StrongMeasuremanWindowCore and Spine.M07.Readout implement the trace quotient and restrictions
 !=!	Spine.M01.CriticalStokes	Mathlib.Tactic.Abel	Spine.M01.AddSub proves split, recover and quadratic_remainder
 !=!	Spine.M01.CriticalStokes	Mathlib.Tactic.Ring	criticalHeat_normSq_split applies the scalar mul_zero and add_zero laws
+!=!	QuasiFeffermanB.EnergyWeakContinuity	Mathlib.Topology.UniformSpace.UniformConvergence	energy_lp_weak_tendsto_of_coordinates controls the Fourier projection error for any filter with an eventual energy bound
+!=!	StrongMeasuremanSynthesis	Mathlib.Topology.UniformSpace.CompactConvergence	summable_continuousMaps applies tendsto_field_of_compact_bounds to the series majorant
+!=!	MeasuremanSmoothFields	Mathlib.Topology.UniformSpace.CompactConvergence	polish_field_map proves complete metrizability via the closed embedding of continuous fields into UniformOnFun

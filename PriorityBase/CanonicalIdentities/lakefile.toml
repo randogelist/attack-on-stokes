@@ -133,6 +133,8 @@ globs = [
   "QFASafeH1Restart.RelativeTransport",
   "QFASafeH1Restart.WeakMomentumWindow",
   "QFASafeH1Restart.RelativeEnergyTests",
+  "QuasiFeffermanB.Endpoints.WeakH0Limit",
+  "QuasiFeffermanB.EnergyWeakContinuity",
 ]
 
 [[lean_lib]]
@@ -180,7 +182,6 @@ globs = [
   "QuasiFeffermanB.Endpoints.LimitEnergy",
   "QuasiFeffermanB.Endpoints.PhysicalMomentum",
   "QuasiFeffermanB.Endpoints.TestProjection",
-  "QuasiFeffermanB.Endpoints.WeakH0Limit",
   "QuasiFeffermanB.EnergyDatumApproximation",
   "QuasiFeffermanB.EnergyFiniteWeakPairing",
   "QuasiFeffermanB.EnergyGalerkinCompactness",
@@ -196,7 +197,6 @@ globs = [
   "QuasiFeffermanB.EnergyTestDecay",
   "QuasiFeffermanB.EnergyTimeCompactness",
   "QuasiFeffermanB.EnergyTransportContinuity",
-  "QuasiFeffermanB.EnergyWeakContinuity",
   "QuasiFeffermanB.ExactAdmission",
   "QuasiFeffermanB.FiniteCaloricSchur",
   "QuasiFeffermanB.FourierEnergy",

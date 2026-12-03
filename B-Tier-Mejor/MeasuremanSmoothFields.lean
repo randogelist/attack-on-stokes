@@ -3,7 +3,6 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.UniformSpace.CompactConvergence
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
@@ -130,14 +129,88 @@ theorem exists_smoothFieldCode {D : Set E} (hD : UniqueDiffOn ℝ D)
   refine ⟨(u,J), ?_,he⟩
   exact (ht.congr he).congr_series (fun n _ x hx => by change P x n = P (r x) n; rw [hid x hx])
 
+/-- Uniform error on each compact set controls all compact-open neighborhoods. -/
+theorem tendsto_field_of_compact_bounds {X V ι : Type*} [TopologicalSpace X] [PseudoMetricSpace V]
+    {l : Filter ι} {F : ι → C(X,V)} {f : C(X,V)}
+    (h : ∀ K : Set X, IsCompact K → ∀ δ > (0 : ℝ),
+      ∀ᶠ i in l, ∀ x ∈ K, dist (f x) (F i x) < δ) : Tendsto F l (𝓝 f) := by
+  apply ContinuousMap.tendsto_nhds_compactOpen.mpr
+  intro K hK U hU hmaps
+  obtain ⟨δ, hδ, hsub⟩ := (hK.image f.continuous).exists_thickening_subset_open hU
+    hmaps.image_subset
+  filter_upwards [h K hK δ hδ] with i hi x hx
+  exact hsub (Metric.mem_thickening_iff.mpr
+    ⟨f x, Set.mem_image_of_mem f hx, (dist_comm _ _).trans_lt (hi x hx)⟩)
+
+/-- The bad pairs (nearby field, point) project to a closed set because the
+points lie in a compact set. Its complement gives a uniform error neighborhood. -/
+private theorem eventually_close_on_compact {X V : Type*} [TopologicalSpace X]
+    [LocallyCompactSpace X] [PseudoMetricSpace V] (f : C(X,V)) {K : Set X}
+    (hK : IsCompact K) {δ : ℝ} (hδ : 0 < δ) :
+    ∀ᶠ g in 𝓝 f, ∀ x ∈ K, dist (f x) (g x) < δ := by
+  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  let bad : Set (C(X,V) × K) := {q | δ ≤ dist (f q.2) (q.1 q.2)}
+  have hclosed : IsClosed bad := by
+    apply isClosed_le continuous_const
+    exact (f.continuous.comp (continuous_subtype_val.comp continuous_snd)).dist
+      (continuous_eval.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))
+  have hf : f ∉ Prod.fst '' bad := by
+    rintro ⟨⟨g, x⟩, hx, rfl⟩
+    exact (not_le_of_gt hδ) (by simpa [bad] using hx)
+  filter_upwards [((isClosedMap_fst_of_compactSpace bad hclosed).isOpen_compl.mem_nhds hf)]
+    with g hg x hx
+  exact lt_of_not_ge fun hge ↦ hg ⟨(g, ⟨x, hx⟩), hge, rfl⟩
+
+/-- A field is the closed locus of continuous functions in the complete
+space of functions with uniform convergence on compact sets. A countable
+compact exhaustion metrizes that ambient space. -/
+private theorem polish_field_map [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] :
+    PolishSpace C(E,F) := by
+  let sets : Set (Set E) := {K | IsCompact K}
+  let toFunSpace : C(E,F) → UniformOnFun E F sets := fun f ↦ UniformOnFun.ofFun sets f
+  have hind : IsInducing toFunSpace := by
+    apply isInducing_iff_nhds.mpr
+    intro f
+    apply eq_of_forall_le_iff
+    intro l
+    change Tendsto id l (𝓝 f) ↔ l ≤ comap toFunSpace (𝓝 (toFunSpace f))
+    rw [← Filter.map_le_iff_le_comap]
+    change Tendsto id l (𝓝 f) ↔ Tendsto toFunSpace l (𝓝 (toFunSpace f))
+    rw [UniformOnFun.tendsto_iff_tendstoUniformlyOn]
+    constructor
+    · intro h K hK
+      apply Metric.tendstoUniformlyOn_iff.mpr
+      intro δ hδ
+      exact h.eventually (eventually_close_on_compact f hK hδ)
+    · intro h
+      exact tendsto_field_of_compact_bounds fun K hK ↦ Metric.tendstoUniformlyOn_iff.mp (h K hK)
+  have hemb : IsClosedEmbedding toFunSpace := by
+    refine ⟨⟨hind, fun f g h ↦ DFunLike.ext _ _ (congrFun h)⟩, ?_⟩
+    have hr : Set.range toFunSpace =
+        {u : UniformOnFun E F sets | Continuous (UniformOnFun.toFun sets u)} := by
+      ext u
+      exact ⟨fun ⟨f, hf⟩ ↦ hf ▸ f.continuous, fun hu ↦ ⟨⟨_, hu⟩, rfl⟩⟩
+    rw [hr]
+    exact UniformOnFun.isClosed_setOfPred_continuous (IsCoherentWith.of_nhds exists_compact_mem_nhds)
+  let K := CompactExhaustion.choice E
+  let : Filter.IsCountablyGenerated (uniformity (UniformOnFun E F sets)) :=
+    UniformOnFun.isCountablyGenerated_uniformity sets K.isCompact K.subset
+      (fun _ h ↦ K.exists_superset_of_isCompact h)
+  let : T2Space (UniformOnFun E F sets) := UniformOnFun.t2Space_of_covering (by
+    apply Set.eq_univ_of_forall
+    intro x
+    exact Set.mem_sUnion.mpr ⟨{x}, isCompact_singleton, Set.mem_singleton x⟩)
+  let : TopologicalSpace.IsCompletelyMetrizableSpace C(E,F) := hemb.IsCompletelyMetrizableSpace
+  infer_instance
+
 theorem polish_smoothFieldCode [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] :
     PolishSpace (SmoothFieldCode E F) := by
   let _ (n : ℕ) : FiniteDimensional ℝ (E [×n]→L[ℝ] F) :=
     FiniteDimensional.of_injective ContinuousMultilinearMap.toMultilinearMapLinear
       ContinuousMultilinearMap.toMultilinearMap_injective
   change PolishSpace (C(E,F) × ((n : ℕ) → C(E, E [×n]→L[ℝ] F)))
-  have : PolishSpace C(E,F) := inferInstance
-  have (n : ℕ) : PolishSpace C(E,E [×n]→L[ℝ] F) := inferInstance
+  have : PolishSpace C(E,F) := polish_field_map
+  have (n : ℕ) : PolishSpace C(E,E [×n]→L[ℝ] F) := polish_field_map
   infer_instance
 
 end Measureman

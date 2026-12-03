@@ -8241,7 +8241,7 @@ Mathlib.Topology.UniformSpace.Basic	0	-
 Mathlib.Topology.UniformSpace.Cauchy	0	-
 Mathlib.Topology.UniformSpace.Closeds	0	-
 Mathlib.Topology.UniformSpace.Compact	0	-
-Mathlib.Topology.UniformSpace.CompactConvergence	2	-
+Mathlib.Topology.UniformSpace.CompactConvergence	0	!=! MeasuremanSmoothFields, !=! StrongMeasuremanSynthesis
 Mathlib.Topology.UniformSpace.CompareReals	0	-
 Mathlib.Topology.UniformSpace.CompleteSeparated	0	-
 Mathlib.Topology.UniformSpace.Completion	0	-
@@ -8264,7 +8264,7 @@ Mathlib.Topology.UniformSpace.Ultra.Basic	0	-
 Mathlib.Topology.UniformSpace.Ultra.Completion	0	-
 Mathlib.Topology.UniformSpace.Ultra.Constructions	0	-
 Mathlib.Topology.UniformSpace.UniformApproximation	0	-
-Mathlib.Topology.UniformSpace.UniformConvergence	1	-
+Mathlib.Topology.UniformSpace.UniformConvergence	0	!=! QuasiFeffermanB.EnergyWeakContinuity
 Mathlib.Topology.UniformSpace.UniformConvergenceTopology	0	-
 Mathlib.Topology.UniformSpace.UniformEmbedding	0	-
 Mathlib.Topology.UniformSpace.Uniformizable	0	-

@@ -4,8 +4,8 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 3 | 419 | 0.7% |
-| Distinct direct Mathlib import names | 0 | 193 | 0% |
+| Direct Mathlib import sites | 6 | 416 | 1.4% |
+| Distinct direct Mathlib import names | 2 | 191 | 1% |
 | Published Lean entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
@@ -211,5 +211,5 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Semicontinuity.Basic` | 1 | — |
 | `Mathlib.Topology.Separation.Hausdorff` | 1 | — |
 | `Mathlib.Topology.Sequences` | 4 | — |
-| `Mathlib.Topology.UniformSpace.CompactConvergence` | 2 | — |
-| `Mathlib.Topology.UniformSpace.UniformConvergence` | 1 | — |
+| `Mathlib.Topology.UniformSpace.CompactConvergence` | 0 | `!=!` `MeasuremanSmoothFields`, `!=!` `StrongMeasuremanSynthesis` |
+| `Mathlib.Topology.UniformSpace.UniformConvergence` | 0 | `!=!` `QuasiFeffermanB.EnergyWeakContinuity` |

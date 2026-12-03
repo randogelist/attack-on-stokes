@@ -7,7 +7,7 @@ The root index and meter refresh when the import lists are regenerated. To print
 | List | What it contains |
 | --- | --- |
 | [Direct external imports](direct-external.tsv) | One row per distinct external module named by project sources, with its current callers and any verified replacements. |
-| [Every project import](project-imports.tsv) | All 2,144 direct importer/import pairs from 592 project modules, including local imports and Lean’s implicit `Init`. |
+| [Every project import](project-imports.tsv) | All 2,141 direct importer/import pairs from 592 project modules, including local imports and Lean’s implicit `Init`. |
 | [Transitive external imports](external-imports.tsv) | Every external module reached, its pinned package, its number of direct project callers, and any verified replacements. |
 | [Verified replacements](replacements.tsv) | One `!=!` for each retired caller/import pair and the proof that took its place. Retired pairs stay here after their module disappears from the current import lists. |
 
@@ -21,6 +21,13 @@ The root index and meter refresh when the import lists are regenerated. To print
 | `!=!` | `Mathlib.Tactic.Abel` | `Spine.M01.CriticalStokes` | Four tactic calls now use project proofs of the heat splitting, its recovery identity and the bilinear remainder. The additive lemmas compile with `Init` alone. [Additive proofs](../../Spine/M01/AddSub.lean) · [Caller](../../Spine/M01/CriticalStokes.lean) |
 | `!=!` | `Mathlib.Tactic.Ring` | `Spine.M01.CriticalStokes` | In the energy splitting, orthogonality leaves a product by zero. The proof now applies the scalar multiplication-by-zero and addition-of-zero laws directly. The concrete real inner-product structure still comes through `GGH`. [Energy splitting](../../Spine/M01/CriticalStokes.lean) |
 | `!=!` | `Spine.M07.RegularRepresentation` (project import) | `StrongMeasuremanWindows` | The window proofs use a project-native trace quotient and restriction maps. Lean rebuilds their complete source closure from `StrongMeasuremanWindowCore` and `Spine.M07.Readout` alone. [Window core](../../B-Tier-Major-Major/StrongMeasuremanWindowCore.lean) · [Readout](../../Spine/M07/Readout.lean) |
+| `!=!` | `Mathlib.Topology.UniformSpace.UniformConvergence` | `QuasiFeffermanB.EnergyWeakContinuity` | Finite Fourier projections approximate each inner product under an eventual norm bound. The same filter lemma proves continuity on a set and the sequential limit in the QFB endpoint. [Pairing lemma](../../PriorityBase/CanonicalIdentities/Native/QuasiFeffermanB/EnergyWeakContinuity.lean) · [Sequence caller](../../PriorityBase/CanonicalIdentities/Native/QuasiFeffermanB/Endpoints/WeakH0Limit.lean) |
+| `!=!` | `Mathlib.Topology.UniformSpace.CompactConvergence` | `StrongMeasuremanSynthesis` | The series majorant bounds the error on every compact set. The shared compact-open neighborhood lemma then gives convergence of the fields and their jets. [Synthesis](../../B-Tier-Major-Major/StrongMeasuremanSynthesis.lean) |
+| `!=!` | `Mathlib.Topology.UniformSpace.CompactConvergence` | `MeasuremanSmoothFields` | Projecting the closed set of bad field/point pairs along a compact set gives uniform error neighborhoods. This identifies the continuous fields with a closed subspace of the complete function space on a countable compact exhaustion. [Compact tests and Polish-space proof](../../B-Tier-Mejor/MeasuremanSmoothFields.lean) |
+
+Both topology names have zero direct callers. The field proofs still use Mathlib’s compact-open topology, `UniformOnFun`, and the function-series majorant. The QFB override keeps the original module names and theorem signatures. The six versioned copies of each original QFB file retain their source blobs.
+
+A separate Lean reimport found `CompactConvergence` absent from the full environment of `MeasuremanSmoothFields`. It still loads transitively in `StrongMeasuremanSynthesis`, and `UniformConvergence` still loads in the QFB endpoint. Nine declarations from these callers passed the axiom audit using only `propext`, `Classical.choice` and `Quot.sound`.
 
 The Stokes import environment still loads both tactic modules through `GGH`. Its before-and-after environments contain the same 2,168 Mathlib modules. The Fourier lattice check removed `Pi.Bounds` from that caller’s environment.
 
