@@ -1,6 +1,7 @@
 import FiniteFrontTransfer
 import PriorityBase.AllDimensionalDomain
 import PriorityBase.DimensionalAscent
+import PriorityBase.DomainLocalization
 
 /-! The dimensional H0108 statement for the native unforced whole-space and
 unit-torus predicates. Each direction keeps its own obstruction hypothesis. -/

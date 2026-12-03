@@ -28,6 +28,14 @@ uses the truth of the endpoint statements and supplies no independent bound
 between their flows.
 [Lean domain comparisons](PriorityBase/AllDimensionalDomain.lean)
 
+The expanding-ball construction now gives an actual comparison family in every
+dimension. Its Euclidean Schwartz data agree exactly with each admissible
+periodic datum on the inner ball. A single uniform interior velocity bound
+for their Euclidean evolutions along arbitrarily large radii on each finite
+window would suffice for the whole-space to torus direction. The analytical
+characterization, its converse under periodic solvability, and the precise
+Lean coverage are recorded in [Domain localization](DOMAIN_LOCALIZATION.md).
+
 A concrete difficulty with spatial truncation already appears in the initial
 energy. If a Euclidean datum agrees on $[0,L]^d$ with a nonzero unit-periodic
 datum $b$, for positive integer $L$ its squared $L^2$ norm is at least

@@ -76,6 +76,19 @@ open scoped ENNReal
 noncomputable def serrinAction {d : ℕ} (H : ℝ) (u : Physical.Velocity d) : ℝ≥0∞ :=
   ∫⁻ t in Icc (0 : ℝ) H, Physical.serrinDensity (u t)
 
+/-- The probability normalization of the unit torus makes a velocity
+supremum bound a pointwise upper bound on the native Serrin density. -/
+theorem serrinDensity_le_of_bound {d : ℕ} {u : Physical.Field d} {C : ℝ}
+    (h : ∀ x, ‖u x‖ ≤ C) : Physical.serrinDensity u ≤ ENNReal.ofReal C ^ 4 := by
+  let : IsProbabilityMeasure (volume : Measure UnitAddCircle) := by
+    have hc : (volume : Measure UnitAddCircle) = AddCircle.haarAddCircle := by
+      simpa only [ENNReal.ofReal_one, one_smul] using
+        (AddCircle.volume_eq_smul_haarAddCircle (T := (1 : ℝ)))
+    rw [hc]
+    infer_instance
+  apply pow_le_pow_left' _ 4
+  simpa using eLpNorm_le_of_ae_bound (p := ((2 * d : ℕ) : ℝ≥0∞)) (ae_of_all volume h)
+
 /-- On every strictly preterminal compact window, a classical solution has
 finite Serrin action by a uniform bound on the physical velocity. -/
 theorem serrinAction_lt_top {d : ℕ} {ν H T : ℝ} {a : Physical.Field d}
@@ -94,16 +107,8 @@ theorem serrinAction_lt_top {d : ℕ} {ν H T : ℝ} {a : Physical.Field d}
     exact h.smooth_velocity.continuousOn.comp_continuous hc
       (fun z => ⟨⟨z.1.property.1, z.1.property.2.trans_lt hHT⟩, mem_univ _⟩)
   obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn cont.continuousOn
-  let : IsProbabilityMeasure (volume : Measure UnitAddCircle) := by
-    have hc : (volume : Measure UnitAddCircle) = AddCircle.haarAddCircle := by
-      simpa only [ENNReal.ofReal_one, one_smul] using
-        (AddCircle.volume_eq_smul_haarAddCircle (T := (1 : ℝ)))
-    rw [hc]
-    infer_instance
-  have point (t : ℝ) (ht : t ∈ Icc 0 H) : Physical.serrinDensity (u t) ≤ ENNReal.ofReal C ^ 4 := by
-    apply pow_le_pow_left' _ 4
-    have e : ∀ᵐ x ∂volume, ‖u t x‖ ≤ C := ae_of_all _ (fun x => hC (⟨t, ht⟩, x) (mem_univ _))
-    simpa using eLpNorm_le_of_ae_bound (p := ((2 * d : ℕ) : ℝ≥0∞)) e
+  have point (t : ℝ) (ht : t ∈ Icc 0 H) : Physical.serrinDensity (u t) ≤ ENNReal.ofReal C ^ 4 :=
+    serrinDensity_le_of_bound (fun x => hC (⟨t, ht⟩, x) (mem_univ _))
   have bound : serrinAction H u ≤ (∫⁻ _ : ℝ in Icc 0 H, ENNReal.ofReal C ^ 4) :=
     setLIntegral_mono measurable_const point
   rw [setLIntegral_const] at bound
