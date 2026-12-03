@@ -90,7 +90,8 @@ theorem fourierman_euclidean_heat_flux (f g : Lp V 1 (volume : Measure X))
   filter_upwards [fourierman_heat_flux_rows volume wave hw f g hb, hrow] with ξ hconv hrow
   simpa only [hrow] using hconv
 
-private theorem restart_inverse_of_physical (u : Lp V 2 (volume : Measure X))
+/-- The inverse Fourier integral of an integrable Plancherel transform represents its L² datum. -/
+theorem fourierman_euclidean_inverse_ae (u : Lp V 2 (volume : Measure X))
     (hf : Integrable (𝓕 u : Lp V 2 volume)) :
     𝓕⁻ ((𝓕 u : Lp V 2 volume) : X → V) =ᵐ[volume] (u : X → V) := by
   let L := -innerₗ (EuclideanSpace ℝ (Fin d))
@@ -133,7 +134,7 @@ theorem fourierman_euclidean_synthesis (u : X → V) (hu : MemLp u 2 volume) (hc
     exact Real.fourier_congr_ae hF _
   apply MeasureTheory.Measure.eq_of_ae_eq (μ := volume) _ _ hc
   · rw [he]
-    exact (restart_inverse_of_physical (hu.toLp u) hf).trans hu.coeFn_toLp
+    exact (fourierman_euclidean_inverse_ae (hu.toLp u) hf).trans hu.coeFn_toLp
   · exact VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
       (continuous_fst.inner continuous_snd : Continuous (fun z : X × X => inner ℝ z.1 z.2)).neg (L1.integrable_coeFn F)
 
@@ -159,7 +160,7 @@ theorem fourierman_euclidean_physical_flux (u v : Lp V 2 (volume : Measure X))
             (𝓕 (fun x : X => (u x j) • v x) : X → V) ξ) := by
   have inv (w : Lp V 2 (volume : Measure X)) (hw : Integrable (𝓕 w : Lp V 2 volume)) :
       𝓕⁻ ((hw.toL1 _ : Lp V 1 volume) : X → V) =ᵐ[volume] (w : X → V) := by
-    refine Filter.EventuallyEq.trans (Filter.Eventually.of_forall fun x => ?_) (restart_inverse_of_physical w hw)
+    refine Filter.EventuallyEq.trans (Filter.Eventually.of_forall fun x => ?_) (fourierman_euclidean_inverse_ae w hw)
     simp only [Real.fourierInv_eq_fourier_neg]
     exact Real.fourier_congr_ae hw.coeFn_toL1 _
   have hu := inv u hf
