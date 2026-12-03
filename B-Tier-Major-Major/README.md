@@ -15,6 +15,8 @@ Here $A_\infty$ is the original-trace image of the selected globally admitted GG
 
 **B-Tier companion — FRONTIERMAN / sectioned GGH / Heisenberg–Ehrenfest:** [Common analytic architecture](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/FRONTIERMAN_GGH_EH_SECTIONED_ARCHITECTURE_B_TIER.txt). Supplies candidate E1 window sections, E4 eventual-escape actions, and a stopped-flux test for E2 coverage. The prescribed-law mass estimate and selected global native realization remain open. No frozen statement or Lean evidence is changed.
 
+**B-Tier dimensional supply:** [Unconditional dimensional lifts](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/UNCONDITIONAL_DIMENSIONAL_LIFTS_B_TIER.txt). Derives the common all-dimensional maximal-front, cutoff-action, Fourierman, sectioned-GGH, Gaussian-law and Ehrenfest theorem stack without assuming cross-domain or cross-dimension solvability. Universal regularity and fixed-law coverage remain explicitly open.
+
 ## Seven-endpoint spine
 
 E0–E6 expose the seven conditional Lean endpoints in `StrongMeasureman.AllDimensions`. Each work index links the endpoint declaration to the paper tasks for its physical application. Two-digit numbers identify paper tasks. A task can be scheduled earlier than the endpoint it supports.
