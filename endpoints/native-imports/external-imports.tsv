@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	14	!=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+open	mathlib	Mathlib	12	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -5793,7 +5793,7 @@ open	mathlib	Mathlib.MeasureTheory.Function.JacobianOneDim	0	-
 open	mathlib	Mathlib.MeasureTheory.Function.L1Space.AEEqFun	0	-
 open	mathlib	Mathlib.MeasureTheory.Function.L1Space.HasFiniteIntegral	0	-
 open	mathlib	Mathlib.MeasureTheory.Function.L1Space.Integrable	0	-
-open	mathlib	Mathlib.MeasureTheory.Function.L2Space	14	-
+open	mathlib	Mathlib.MeasureTheory.Function.L2Space	15	-
 open	mathlib	Mathlib.MeasureTheory.Function.LocallyIntegrable	1	-
 open	mathlib	Mathlib.MeasureTheory.Function.LpOrder	0	-
 open	mathlib	Mathlib.MeasureTheory.Function.LpSeminorm.Basic	3	-
@@ -5876,7 +5876,7 @@ open	mathlib	Mathlib.MeasureTheory.Integral.Indicator	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntegrableOn	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntegralEqImproper	1	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalAverage	0	-
-open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	4	-
+open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	5	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic	3	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable	0	-
@@ -5954,7 +5954,7 @@ open	mathlib	Mathlib.MeasureTheory.Measure.Haar.Basic	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Haar.Disintegration	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Haar.DistribChar	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Haar.Extension	0	-
-open	mathlib	Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace	2	-
+open	mathlib	Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace	3	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Haar.NormedSpace	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Haar.OfBasis	0	-

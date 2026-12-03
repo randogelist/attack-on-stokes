@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 40 | 404 | 9% |
+| Direct Mathlib import sites | 42 | 405 | 9.4% |
 | Distinct direct Mathlib import names | 17 | 183 | 8.5% |
-| Active project modules building without external imports | 13 | 609 | 2.1% |
+| Active project modules building without external imports | 15 | 609 | 2.4% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -40,7 +40,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 14 | `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.SixChannels` |
+| `Mathlib` | 12 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.SixChannels` |
 | `Mathlib.Algebra.BigOperators.Fin` | 2 | — |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
@@ -152,7 +152,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Function.ConvergenceInDistribution` | 1 | — |
 | `Mathlib.MeasureTheory.Function.ConvergenceInMeasure` | 8 | — |
 | `Mathlib.MeasureTheory.Function.Holder` | 8 | — |
-| `Mathlib.MeasureTheory.Function.L2Space` | 14 | — |
+| `Mathlib.MeasureTheory.Function.L2Space` | 15 | — |
 | `Mathlib.MeasureTheory.Function.LocallyIntegrable` | 1 | — |
 | `Mathlib.MeasureTheory.Function.LpSeminorm.Basic` | 3 | — |
 | `Mathlib.MeasureTheory.Function.LpSeminorm.Indicator` | 2 | — |
@@ -171,7 +171,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Integral.DivergenceTheorem` | 1 | — |
 | `Mathlib.MeasureTheory.Integral.DominatedConvergence` | 7 | — |
 | `Mathlib.MeasureTheory.Integral.IntegralEqImproper` | 1 | — |
-| `Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun` | 4 | — |
+| `Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun` | 5 | — |
 | `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` | 3 | — |
 | `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` | 1 | — |
 | `Mathlib.MeasureTheory.Integral.Lebesgue.Add` | 4 | — |
@@ -182,7 +182,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Integral.Pi` | 1 | — |
 | `Mathlib.MeasureTheory.Integral.Prod` | 3 | — |
 | `Mathlib.MeasureTheory.Measure.Count` | 1 | — |
-| `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` | 2 | — |
+| `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` | 3 | — |
 | `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` | 6 | — |
 | `Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls` | 3 | — |
 | `Mathlib.MeasureTheory.Measure.Map` | 1 | — |

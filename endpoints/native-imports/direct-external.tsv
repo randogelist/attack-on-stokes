@@ -1,5 +1,5 @@
 package	imported_module	importing_project_modules	replaced_at
-mathlib	Mathlib	ModifiedNSE.Euclidean, QFA.Endpoints.Comparison.RelativeEnergy, QFA.Endpoints.Energy.ProductBudget, QFA.Endpoints.Representation.EnergyProfile, QuasiFeffermanB.CaloricConvolution, QuasiFeffermanB.CaloricKernel, QuasiFeffermanB.CaloricMultiplier, QuasiFeffermanB.ThetaGaussian, QuasiFeffermanB.ThetaSchur, SingularClosure.Contracts, SingularClosure.CriticalTrace, SingularClosure.CriticalUniqueness, SingularClosure.CubicBudget, SingularClosure.LinearBudget	!=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+mathlib	Mathlib	ModifiedNSE.Euclidean, QFA.Endpoints.Comparison.RelativeEnergy, QuasiFeffermanB.CaloricConvolution, QuasiFeffermanB.CaloricKernel, QuasiFeffermanB.CaloricMultiplier, QuasiFeffermanB.ThetaGaussian, QuasiFeffermanB.ThetaSchur, SingularClosure.Contracts, SingularClosure.CriticalTrace, SingularClosure.CriticalUniqueness, SingularClosure.CubicBudget, SingularClosure.LinearBudget	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 mathlib	Mathlib.Algebra.BigOperators.Fin	ModifiedNSE.DimensionOne, SingularClosure.SixChannels	-
 mathlib	Mathlib.Algebra.BigOperators.Ring.Finset	ModifiedNSE.LatticeMoments	-
 mathlib	Mathlib.Algebra.Module.ZLattice.Summable	SingularClosure.LatticeSobolevSummability	-
@@ -107,7 +107,7 @@ mathlib	Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable	QFASafeH1R
 mathlib	Mathlib.MeasureTheory.Function.ConvergenceInDistribution	StrongMeasuremanGaussianLimits	-
 mathlib	Mathlib.MeasureTheory.Function.ConvergenceInMeasure	QFASafeH1Restart.ConditionalTail, QuasiFeffermanB.Endpoints.LimitEnergy, QuasiFeffermanB.Endpoints.PhysicalMomentum, QuasiFeffermanB.EnergyLimitCompatibility, SingularClosure.CriticalPhysicalH1, Spine.Bridges.GraphFourierOrbits, Spine.Bridges.StokesHeat, Spine.Bridges.WR05C_L5_TRACE_Native	-
 mathlib	Mathlib.MeasureTheory.Function.Holder	MethbokeAddon.QuasiFeffermanA.PhysicalH1, PriorityIdentities.FouriermanSmoothing, QFASafeH1Restart.ConditionalTail, QuasiFeffermanB.EnergyTransportContinuity, Spine.Bridges.RetardedResponse, Spine.Bridges.StokesGraph, Spine.Bridges.TensorReadout, Spine.Bridges.WR05C_L5_TRACE_Native	-
-mathlib	Mathlib.MeasureTheory.Function.L2Space	MethbokeAddon.QuasiFeffermanA.PhysicalH1, PriorityIdentities.H1SectorPartition, QFALC001Reduction.NativeFromAENorms, SingularClosure.CriticalGradientEnergyBound, SingularClosure.CriticalLimitFatou, SingularClosure.SobolevTimeL2Compactness, Spine.Bridges.CellHolder, Spine.Bridges.FourierPressure, Spine.Bridges.GraphFourierOrbits, Spine.Bridges.GraphReadout, Spine.Bridges.StokesBand, Spine.Bridges.StokesInverse, Spine.Bridges.TimeCuts, StrongMeasuremanGlobalForcing	-
+mathlib	Mathlib.MeasureTheory.Function.L2Space	MethbokeAddon.QuasiFeffermanA.PhysicalH1, PriorityIdentities.H1SectorPartition, QFA.Endpoints.Representation.EnergyProfile, QFALC001Reduction.NativeFromAENorms, SingularClosure.CriticalGradientEnergyBound, SingularClosure.CriticalLimitFatou, SingularClosure.SobolevTimeL2Compactness, Spine.Bridges.CellHolder, Spine.Bridges.FourierPressure, Spine.Bridges.GraphFourierOrbits, Spine.Bridges.GraphReadout, Spine.Bridges.StokesBand, Spine.Bridges.StokesInverse, Spine.Bridges.TimeCuts, StrongMeasuremanGlobalForcing	-
 mathlib	Mathlib.MeasureTheory.Function.LocallyIntegrable	QFA.Endpoints.Representation.Complexification	-
 mathlib	Mathlib.MeasureTheory.Function.LpSeminorm.Basic	MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin, ModifiedNSE.Physical, QFA.Endpoints.Restart.TimeTranslate	-
 mathlib	Mathlib.MeasureTheory.Function.LpSeminorm.Indicator	MethbokeAddon.QuasiFeffermanA.SixSectorMultipliers, PriorityIdentities.EuclideanH1Sectors	-
@@ -126,7 +126,7 @@ mathlib	Mathlib.MeasureTheory.Integral.Bochner.SumMeasure	Spine.Bridges.LatticeP
 mathlib	Mathlib.MeasureTheory.Integral.DivergenceTheorem	ModifiedNSE.DimensionInitial	-
 mathlib	Mathlib.MeasureTheory.Integral.DominatedConvergence	PriorityIdentities.FouriermanRestart, PriorityIdentities.FouriermanWholeSpace, QFASafeH1Restart.DuhamelContinuity, QuasiFeffermanB.Endpoints.PhysicalMomentum, SingularClosure.FourierLimitEquation, SingularClosure.FourierSeriesCalculus, StrongMeasuremanActionContinuity	-
 mathlib	Mathlib.MeasureTheory.Integral.IntegralEqImproper	StrongMeasuremanDecay	-
-mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	MethbokeAddon.QuasiFeffermanA.ACBudget, QFASafeH1Restart.HeatModeEnergy, QFASafeH1Restart.WeakMomentumWindow, Spine.Bridges.StokesBand	-
+mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	MethbokeAddon.QuasiFeffermanA.ACBudget, QFA.Endpoints.Energy.ProductBudget, QFASafeH1Restart.HeatModeEnergy, QFASafeH1Restart.WeakMomentumWindow, Spine.Bridges.StokesBand	-
 mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic	QFA.Endpoints.Restart.TimeTranslate, Spine.Bridges.CellHolder, Spine.Bridges.Prelude	-
 mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus	Spine.Bridges.GraphReadout	-
 mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Add	MethbokeAddon.WeakFouriermanB.FourierBudget, PriorityIdentities.FouriermanWholeSpace, SingularClosure.CriticalLimitFatou, XRegular.Action	-
@@ -136,7 +136,7 @@ mathlib	Mathlib.MeasureTheory.Integral.MeanInequalities	Spine.Bridges.CellHolder
 mathlib	Mathlib.MeasureTheory.Integral.Pi	StrongMeasuremanGaussianTailBounds	-
 mathlib	Mathlib.MeasureTheory.Integral.Prod	QFASafeH1Restart.HeatModeEnergy, Spine.Bridges.GraphReadout, XRegular.GalerkinMeasurableData	-
 mathlib	Mathlib.MeasureTheory.Measure.Count	Spine.Bridges.FourierShell	-
-mathlib	Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace	Spine.Bridges.FourierShell, Spine.Bridges.PhysicalGraph	-
+mathlib	Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace	QFA.Endpoints.Representation.EnergyProfile, Spine.Bridges.FourierShell, Spine.Bridges.PhysicalGraph	-
 mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	ModifiedNSE.Physical, QFA.Endpoints.GoodTime.Basic, QuasiFeffermanB.CriticalTimeBudget, SingularClosure.CriticalAdmissibleTimes, StrongMeasuremanGlobalForcing, XRegular.Action	-
 mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls	Spine.Bridges.EuclideanSobolev, Spine.Bridges.FourierShell, Spine.Bridges.WR05C_L5_TRACE_Native	-
 mathlib	Mathlib.MeasureTheory.Measure.Map	MeasuremanAnalyticEvents	-

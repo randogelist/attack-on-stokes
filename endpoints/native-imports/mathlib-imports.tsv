@@ -1,5 +1,5 @@
 imported_module	direct_project_importers	replaced_at
-Mathlib	14	!=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+Mathlib	12	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 Mathlib.Algebra.AddConstMap.Basic	0	-
 Mathlib.Algebra.AddConstMap.Equiv	0	-
 Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -5441,7 +5441,7 @@ Mathlib.MeasureTheory.Function.JacobianOneDim	0	-
 Mathlib.MeasureTheory.Function.L1Space.AEEqFun	0	-
 Mathlib.MeasureTheory.Function.L1Space.HasFiniteIntegral	0	-
 Mathlib.MeasureTheory.Function.L1Space.Integrable	0	-
-Mathlib.MeasureTheory.Function.L2Space	14	-
+Mathlib.MeasureTheory.Function.L2Space	15	-
 Mathlib.MeasureTheory.Function.LocallyIntegrable	1	-
 Mathlib.MeasureTheory.Function.LpOrder	0	-
 Mathlib.MeasureTheory.Function.LpSeminorm.Basic	3	-
@@ -5524,7 +5524,7 @@ Mathlib.MeasureTheory.Integral.Indicator	0	-
 Mathlib.MeasureTheory.Integral.IntegrableOn	0	-
 Mathlib.MeasureTheory.Integral.IntegralEqImproper	1	-
 Mathlib.MeasureTheory.Integral.IntervalAverage	0	-
-Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	4	-
+Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	5	-
 Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic	3	-
 Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff	0	-
 Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable	0	-
@@ -5602,7 +5602,7 @@ Mathlib.MeasureTheory.Measure.Haar.Basic	0	-
 Mathlib.MeasureTheory.Measure.Haar.Disintegration	0	-
 Mathlib.MeasureTheory.Measure.Haar.DistribChar	0	-
 Mathlib.MeasureTheory.Measure.Haar.Extension	0	-
-Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace	2	-
+Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace	3	-
 Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar	0	-
 Mathlib.MeasureTheory.Measure.Haar.NormedSpace	0	-
 Mathlib.MeasureTheory.Measure.Haar.OfBasis	0	-

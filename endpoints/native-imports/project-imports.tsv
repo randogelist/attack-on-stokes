@@ -692,7 +692,9 @@ QFA.Endpoints.Composition.GoodTimeOfEnvelope	Init	toolchain
 QFA.Endpoints.Composition.GoodTimeOfEnvelope	QFA.Endpoints.Energy.ProductBudget	project
 QFA.Endpoints.Composition.GoodTimeOfEnvelope	QFA.Endpoints.GoodTime.Cutoff	project
 QFA.Endpoints.Energy.ProductBudget	Init	toolchain
-QFA.Endpoints.Energy.ProductBudget	Mathlib	mathlib
+QFA.Endpoints.Energy.ProductBudget	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	mathlib
+QFA.Endpoints.Energy.ProductBudget	QFA.Endpoints.Energy.SquareBalance	project
+QFA.Endpoints.Energy.SquareBalance	Init	toolchain
 QFA.Endpoints.GoodTime.Basic	Init	toolchain
 QFA.Endpoints.GoodTime.Basic	Mathlib.MeasureTheory.Integral.Bochner.Set	mathlib
 QFA.Endpoints.GoodTime.Basic	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	mathlib
@@ -710,8 +712,12 @@ QFA.Endpoints.Representation.Complexification	Mathlib.MeasureTheory.Integral.Boc
 QFA.Endpoints.Representation.Complexification	Mathlib.Tactic.NormNum	mathlib
 QFA.Endpoints.Representation.Complexification	QFA.Endpoints.Agmon.Contracts	project
 QFA.Endpoints.Representation.EnergyProfile	Init	toolchain
-QFA.Endpoints.Representation.EnergyProfile	Mathlib	mathlib
-QFA.Endpoints.Representation.EnergyProfile	QFA.Endpoints.Composition.GoodTimeOfEnvelope	project
+QFA.Endpoints.Representation.EnergyProfile	Mathlib.MeasureTheory.Function.L2Space	mathlib
+QFA.Endpoints.Representation.EnergyProfile	Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace	mathlib
+QFA.Endpoints.Representation.EnergyProfile	QFA.Endpoints.Energy.ProductBudget	project
+QFA.Endpoints.Representation.EnergyProfile	QFA.Endpoints.GoodTime.Cutoff	project
+QFA.Endpoints.Representation.EnergyProfile	QFA.Endpoints.Representation.FiniteEnergy	project
+QFA.Endpoints.Representation.FiniteEnergy	Init	toolchain
 QFA.Endpoints.Restart.EnergyShift	Init	toolchain
 QFA.Endpoints.Restart.EnergyShift	QFA.Endpoints.Restart.TimeTranslate	project
 QFA.Endpoints.Restart.HilbertTrace	Init	toolchain

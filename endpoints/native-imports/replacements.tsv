@@ -42,3 +42,5 @@ mark	caller	retired_import	replacement
 !=!	Spine.M02.CriticalFixedPoint	Mathlib.Topology.MetricSpace.Contracting	Picard iteration on the complete invariant ball gives a fixed response under the strict critical gauge.
 !=!	StrongMeasuremanWindowSets	Mathlib.Data.Set.BooleanAlgebra	range_global_eq_iInter_cofinal reconstructs the global trace from witnesses at cofinal horizons, and finiteTraces_exhaust_cofinal exhausts each window from cofinal budgets
 !=!	QuasiFeffermanB.CaloricBarrier	Mathlib	below_of_no_hit controls positive heat gain, and continuity excludes the separated nonzero gains in the zero-budget case
+!=!	QFA.Endpoints.Representation.EnergyProfile	Mathlib	FiniteEnergy.sum_closed gives positivity and integrability of the spatial gradient energy over the finite axes
+!=!	QFA.Endpoints.Energy.ProductBudget	Mathlib	SquareBalance combines the diagonal derivative terms and recovers the integrated product from the initial and final squares, including zero decay rate
