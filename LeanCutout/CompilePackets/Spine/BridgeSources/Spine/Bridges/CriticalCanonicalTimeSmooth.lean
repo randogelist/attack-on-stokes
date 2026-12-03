@@ -11,11 +11,15 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 variable {d : ℕ} {G : Type*} [MeasurableSpace G]
 
-/-- Smooth time evolution of each Fourier velocity curve with its physical spatial weight. -/
-def SmoothMoments (μ : Measure G) (freq : G → EuclideanSpace ℝ (Fin d)) (a b : ℝ)
+/-- A common physical-frequency convention for arbitrary time sets, including the initial endpoint. -/
+def SmoothOnMoments (μ : Measure G) (freq : G → EuclideanSpace ℝ (Fin d)) (O : Set ℝ)
     (f : ℝ → G → Velocity d) : Prop :=
-  ∀ j : ℕ, ∃ U : ℝ → Lp (Velocity d) 1 μ, ContDiffOn ℝ ∞ U (Ioo a b) ∧
-    ∀ t ∈ Ioo a b, ⇑(U t) =ᵐ[μ] fun ξ => (1+‖freq ξ‖)^j • f t ξ
+  ∀ j : ℕ, ∃ U : ℝ → Lp (Velocity d) 1 μ, ContDiffOn ℝ ∞ U O ∧
+    ∀ t ∈ O, ⇑(U t) =ᵐ[μ] fun ξ => (1+‖freq ξ‖)^j • f t ξ
+
+/-- Smooth time evolution of each Fourier velocity curve on the open slab. -/
+abbrev SmoothMoments (μ : Measure G) (freq : G → EuclideanSpace ℝ (Fin d)) (a b : ℝ)
+    (f : ℝ → G → Velocity d) := SmoothOnMoments μ freq (Ioo a b) f
 
 variable (μ : Measure G)
 local notation "E" => Lp (Velocity d) 1 μ
@@ -67,6 +71,50 @@ private theorem affine_smooth {O : Set ℝ} (α β : ℝ) (U : ℕ → ℝ → E
 /-- The measured physical wave uses a constant frequency scale. The positive-slab velocity
 moment families and the single physical evolution identity yield smooth temporal moments
 in the original unscaled frequency convention. -/
+theorem of_evolution_closed [AddCommGroup G] [MeasurableAdd₂ G] [MeasurableNeg G]
+    [SFinite μ] [μ.IsAddRightInvariant] (freq : G → EuclideanSpace ℝ (Fin d))
+    (wave : G → Velocity d) (hw : Measurable wave) {c : ℝ} (hc : 0 < c)
+    (hn : ∀ ξ, ‖wave ξ‖ = c * ‖freq ξ‖)
+    (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖) (ν : ℝ)
+    {a b : ℝ} (hab : a < b) (f : ℝ → G → Velocity d)
+    (hf : ∀ j : ℕ, UniformL1 μ a b (fun t ξ => (1+‖freq ξ‖)^j • f t ξ))
+    (F R : ℝ → E) (rep : ∀ t ∈ Icc a b, ⇑(F t) =ᵐ[μ] f t)
+    (rate : ∀ t ∈ Icc a b, ⇑(R t) =ᵐ[μ] fouriermanMomentumRate μ wave ν (F t))
+    (dF : ∀ t ∈ Icc a b, HasDerivWithinAt F (R t) (Icc a b) t) :
+    SmoothOnMoments μ freq (Icc a b) f := by
+  classical
+  choose v C cv hv using hf
+  let V (j : ℕ) (t : ℝ) := if ht : t ∈ Icc a b then v j ⟨t,ht⟩ else 0
+  have vat (j : ℕ) {t : ℝ} (ht : t ∈ Icc a b) : V j t = v j ⟨t,ht⟩ := dif_pos ht
+  have vC (j : ℕ) : ContinuousOn (V j) (Icc a b) := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    apply (cv j).congr
+    intro t
+    exact (vat j t.property).symm
+  have vr (j : ℕ) (t : ℝ) (h : t ∈ Icc a b) : ⇑(V j t) =ᵐ[μ] fun ξ =>
+      (1+‖freq ξ‖)^j • F t ξ := by
+    have hc := h
+    filter_upwards [(hv j ⟨t,hc⟩).2,rep t hc] with ξ he hF
+    rw [vat j hc,hF]; exact he
+  let W (j : ℕ) := affine μ c (-c) V j 0
+  have wr (j : ℕ) (t : ℝ) (ht : t ∈ Icc a b) : ⇑(W j t) =ᵐ[μ] fun ξ =>
+      ‖wave ξ‖^j • F t ξ := by
+    apply (affine_rep μ (fun ξ => 1+‖freq ξ‖) c (-c) F V vr j 0 t ht).trans
+    apply Filter.Eventually.of_forall
+    intro ξ
+    simp only [pow_zero,mul_one,hn]
+    rw [show c*(1+‖freq ξ‖) + -c = c*‖freq ξ‖ by ring]
+  have sm := CriticalMomentumTimeSmooth.onSlab μ wave hw hab hsub ν F W
+    (fun j => affine_cont μ c (-c) V vC j 0) wr (fun t ht =>
+      ⟨R t,dF t ht,
+       rate t ht⟩)
+  intro j
+  refine ⟨affine μ c⁻¹ 1 W j 0,affine_smooth μ c⁻¹ 1 W sm j 0,?_⟩
+  intro t ht
+  filter_upwards [affine_rep μ (fun ξ => ‖wave ξ‖) c⁻¹ 1 F W wr j 0 t ht,
+    rep t ht] with ξ he hF
+  rw [he,hF,hn,← mul_assoc,inv_mul_cancel₀ hc.ne',one_mul,pow_zero,mul_one,add_comm]
+
 theorem of_evolution [AddCommGroup G] [MeasurableAdd₂ G] [MeasurableNeg G]
     [SFinite μ] [μ.IsAddRightInvariant] (freq : G → EuclideanSpace ℝ (Fin d))
     (wave : G → Velocity d) (hw : Measurable wave) {c : ℝ} (hc : 0 < c)
@@ -78,39 +126,14 @@ theorem of_evolution [AddCommGroup G] [MeasurableAdd₂ G] [MeasurableNeg G]
     (rate : ∀ t ∈ Icc a b, ⇑(R t) =ᵐ[μ] fouriermanMomentumRate μ wave ν (F t))
     (dF : ∀ t ∈ Icc a b, HasDerivWithinAt F (R t) (Icc a b) t) :
     SmoothMoments μ freq a b f := by
-  classical
-  choose v C cv hv using hf
-  let V (j : ℕ) (t : ℝ) := if ht : t ∈ Icc a b then v j ⟨t,ht⟩ else 0
-  have vat (j : ℕ) {t : ℝ} (ht : t ∈ Icc a b) : V j t = v j ⟨t,ht⟩ := dif_pos ht
-  have vC (j : ℕ) : ContinuousOn (V j) (Ioo a b) := by
-    apply ContinuousOn.mono (s := Icc a b) _ Ioo_subset_Icc_self
-    rw [continuousOn_iff_continuous_domRestrict]
-    apply (cv j).congr
-    intro t
-    exact (vat j t.property).symm
-  have vr (j : ℕ) (t : ℝ) (h : t ∈ Ioo a b) : ⇑(V j t) =ᵐ[μ] fun ξ =>
-      (1+‖freq ξ‖)^j • F t ξ := by
-    have hc := Ioo_subset_Icc_self h
-    filter_upwards [(hv j ⟨t,hc⟩).2,rep t hc] with ξ he hF
-    rw [vat j hc,hF]; exact he
-  let W (j : ℕ) := affine μ c (-c) V j 0
-  have wr (j : ℕ) (t : ℝ) (ht : t ∈ Ioo a b) : ⇑(W j t) =ᵐ[μ] fun ξ =>
-      ‖wave ξ‖^j • F t ξ := by
-    apply (affine_rep μ (fun ξ => 1+‖freq ξ‖) c (-c) F V vr j 0 t ht).trans
-    apply Filter.Eventually.of_forall
-    intro ξ
-    simp only [pow_zero,mul_one,hn]
-    rw [show c*(1+‖freq ξ‖) + -c = c*‖freq ξ‖ by ring]
-  have sm := CriticalMomentumTimeSmooth.physical μ wave hw hsub ν F W
-    (fun j => affine_cont μ c (-c) V vC j 0) wr (fun t ht =>
-      ⟨R t,(dF t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2),
-       rate t (Ioo_subset_Icc_self ht)⟩)
-  intro j
-  refine ⟨affine μ c⁻¹ 1 W j 0,affine_smooth μ c⁻¹ 1 W sm j 0,?_⟩
-  intro t ht
-  filter_upwards [affine_rep μ (fun ξ => ‖wave ξ‖) c⁻¹ 1 F W wr j 0 t ht,
-    rep t (Ioo_subset_Icc_self ht)] with ξ he hF
-  rw [he,hF,hn,← mul_assoc,inv_mul_cancel₀ hc.ne',one_mul,pow_zero,mul_one,add_comm]
+  by_cases hab : a < b
+  · intro j
+    obtain ⟨U,cs,repU⟩ := of_evolution_closed μ freq wave hw hc hn hsub ν hab f hf F R rep rate dF j
+    exact ⟨U,cs.mono Ioo_subset_Icc_self,fun t ht => repU t (Ioo_subset_Icc_self ht)⟩
+  · intro j
+    refine ⟨fun _ => 0,contDiffOn_const,?_⟩
+    intro t ht
+    exact (hab (ht.1.trans ht.2)).elim
 
 /-- The actual critical small-data whole-space velocity is time-smooth in every
 polynomial-weighted Fourier L¹ norm on each positive open time slab. -/

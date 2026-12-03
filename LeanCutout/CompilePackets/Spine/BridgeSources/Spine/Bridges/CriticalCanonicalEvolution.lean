@@ -51,6 +51,42 @@ private theorem fromState (hw : Measurable wave) (sub : ∀ x y, ‖wave x‖ �
     funext fun t => congrArg (fun z : Modes μ d => (⇑z : G → Velocity d)) (extend_at U t.property)
   exact ⟨extend U,extend S,extend_cont cu,extend_cont cs,F,R,HH.symm ▸ hm,time _ _ (extend_cont cs) F R⟩
 
+/-- The strong derivative on interior positive slabs extends to the initial endpoint when
+the actual Fourier state and its moments are continuous up to the initial time. -/
+theorem of_initial_state (hT : 0 < T) (hw : Measurable wave)
+    (sub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖)
+    (state : CriticalCanonicalRate.State μ wave 0 T f)
+    (localSol : ∀ b, 0<b → b<T → Evolution μ wave ν b T f) :
+    Evolution μ wave ν 0 T f := by
+  apply fromState μ wave ν 0 T f hw sub state
+  intro F R cr hf hr
+  obtain ⟨U,cu,hu,_⟩ := state
+  have cf : ContinuousOn F (Icc 0 T) := continuousOn_iff_continuous_domRestrict.mpr
+    (cu.congr fun t => Lp.ext ((hu t).trans (hf t t.property).symm))
+  have interior (t : ℝ) (ht : t ∈ Ioo 0 T) : HasDerivAt F (R t) t := by
+    obtain ⟨b,hb,hbt⟩ := exists_between ht.1
+    obtain ⟨V,S,_,_,hv,hs,_,der⟩ := localSol b hb (hbt.trans ht.2)
+    have eq (z : ℝ) (hz : z ∈ Icc b T) : F z = V z :=
+      Lp.ext ((hf z ⟨hb.le.trans hz.1,hz.2⟩).trans (hv z hz).symm)
+    have hti : t ∈ Icc b T := ⟨hbt.le,ht.2.le⟩
+    have d := (der t hti).hasDerivAt (Icc_mem_nhds hbt ht.2)
+    have near : F =ᶠ[𝓝 t] V := by
+      filter_upwards [Icc_mem_nhds hbt ht.2] with z hz
+      exact eq z hz
+    apply (d.congr_of_eventuallyEq near).congr_deriv
+    apply Lp.ext
+    have r := hr t (Ioo_subset_Icc_self ht)
+    rw [eq t hti] at r
+    exact (hs t hti).trans r.symm
+  apply GraphReadout.derivativeOfZeroResidual hT F R cr (0 : ℝ) rfl (fun _ _ => 0) (fun _ => rfl)
+  intro t ht
+  have hi := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht.1
+    (cf.mono (Icc_subset_Icc_right ht.2))
+    (fun z hz => interior z ⟨hz.1,hz.2.trans_le ht.2⟩)
+    ((cr.mono (Icc_subset_Icc_right ht.2)).intervalIntegrable_of_Icc ht.1)
+  rw [hi]
+  abel
+
 private theorem standardWave (z : EuclideanSpace ℝ (Fin d)) : fouriermanWave z.ofLp = FluxEnergy.wave z := by
   ext i; simp [fouriermanWave,FluxEnergy.wave,Complex.real_smul]
 
