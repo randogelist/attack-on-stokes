@@ -75,6 +75,71 @@ structure ContinuationEdges : Prop where
   restart : Comparison3 → RestartCover3
   energyFuture : RestartCover3 → C05Kinetic → Comparison3 →
     SubcriticalEnergyFuture3
+/-- R01 receiving edge, now supplied by the actual elapsed-zero
+calibrated recurrence in QFACalibratedContinuation. -/
+theorem edge_R01 : Comparison3 → RestartCover3 := by
+  intro cmp ν hν d small u G hu
+  exact subcritical_uniform_restart_cover hν (cmp ν hν) d small hu
+
+/-- R02 uses exactly the matched native windows. The kinetic identity
+is still the C05 hypothesis; no new energy equality is postulated.
+Actual weak-gradient uniqueness transports dissipation from the mild
+graph to the original G, and the uniform recurrence joins the intervals. -/
+theorem edge_R02 : RestartCover3 → C05Kinetic → Comparison3 →
+    SubcriticalEnergyFuture3 := by
+  intro cover kinetic cmp ν hν d small u G hu δ hδ
+  obtain ⟨h,hh,M,hM,windows⟩ := cover ν hν d small u G hu
+  have localEnergy : ∀ s ≥ (0 : ℝ), ∀ t ∈ Icc (0 : ℝ) h,
+      velocityEnergy (u (s+t)) +
+        2*ν*(∫ q in s..s+t, gradientEnergy (G q)) = velocityEnergy (u s) := by
+    intro s hs t ht
+    rcases eq_or_lt_of_le ht.1 with hzero | hp
+    · subst t
+      simp
+    obtain ⟨start,e,w,he,_,wh,agree⟩ := windows s hs
+    have ht' : t ∈ Icc (0 : ℝ) w.duration := ⟨ht.1,by simpa only [wh] using ht.2⟩
+    have hkin := kinetic ν hν e w t ⟨hp,ht'.2⟩
+    have shifted := hu.timeTranslate hs start
+    have grads := shifted.spatial_weak_gradient w.duration w.duration_pos
+    rw [restrict_Ioo_eq_restrict_Ioc] at grads
+    have intEq : (∫ q in (0 : ℝ)..t, gradientEnergy (grad w q)) =
+        ∫ q in s..s+t, gradientEnergy (G q) := by
+      calc
+        _ = ∫ q in (0 : ℝ)..t, gradientEnergy (G (q+s)) := by
+          apply intervalIntegral.integral_congr_ae_restrict
+          rw [uIoc_of_le ht'.1]
+          have gr := ae_restrict_of_ae_restrict_of_subset
+            (Ioc_subset_Ioc (le_refl 0) ht'.2) grads
+          filter_upwards [gr,ae_restrict_mem measurableSet_Ioc] with q hg hq
+          have hq' : q ∈ Icc 0 w.duration := ⟨hq.1.le,hq.2.trans ht'.2⟩
+          change SpatialWeakGradient (u (q+s)) (G (q+s)) at hg
+          have hv : u (q+s) = (w.path.val.1 ⟨q,hq'⟩).val 0 := by
+            simpa only [add_comm q s] using agree ⟨q,hq'⟩
+          rw [hv] at hg
+          have hgrad := spatialWeakGradient_unique hg (physicalH1Sigma_weakGradient _)
+          change gradientEnergy (fun j => (restartWindowState w.path q).val j.succ) =
+            gradientEnergy (G (q+s))
+          rw [restartWindowState,dif_pos hq',hgrad]
+        _ = _ := by
+          rw [intervalIntegral.integral_comp_add_right
+            (f := fun q => gradientEnergy (G q)) s,zero_add,add_comm t s]
+    have hv : vel w t = u (s+t) := by
+      change (restartWindowState w.path t).val 0 = u (s+t)
+      rw [restartWindowState,dif_pos ht']
+      exact (agree ⟨t,ht'⟩).symm
+    rw [hv,intEq,he] at hkin
+    exact hkin
+  refine ⟨tailEnergyEquality_of_uniform_local_energy hh hδ.le hu localEnergy,?_⟩
+  apply uniqueFuture_of_uniform_restart_cover hν (cmp ν hν) hh hδ.le hu
+  intro s hs
+  obtain ⟨_,e,w,he,_,wh,agree⟩ := windows s hs
+  exact ⟨e,w,he,wh,agree⟩
+
+/-- The two continuation implications are constructed without assuming
+the mild kinetic identity or finite-window comparison themselves. -/
+theorem nativeContinuationEdges : ContinuationEdges :=
+  ⟨edge_R01,edge_R02⟩
+
 /-- S04 is deliberately a separate edge, since merged smooth recovery
 does not need native Fourierman gluing. -/
 def SmoothGluing3 : Prop :=
