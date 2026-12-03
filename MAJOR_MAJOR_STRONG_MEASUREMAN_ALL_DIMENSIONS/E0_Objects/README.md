@@ -4,6 +4,8 @@ Both routes use the same selected trace and the same law. The common mass-transf
 
 Public module [MMObjects.lean](MMObjects.lean) · Lean declaration [full_of_null_gap](../dependencies/MMObjects.lean)
 
+[E0 B-Tier instructions and project endpoint index](B-Tier/INSTRUCTIONS.md)
+
 ## Local proof and handoff
 
 1. For a fixed case `i = (d, Ω)`, instantiate the measurable data space `D i` and probability law `μ i`. Record its covariance and support theorem. The periodic 3D specialization supplies `fieldLaw_fourier_covariance` and `fieldLaw_support`. [Fixed torus law](../../B-Tier-Major-Major/StrongMeasuremanFixedLaw.lean) · [Full support](../../B-Tier-Major-Major/StrongMeasuremanFullSupport.lean)
