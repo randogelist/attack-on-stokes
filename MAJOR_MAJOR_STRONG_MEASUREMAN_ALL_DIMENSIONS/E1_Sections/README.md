@@ -6,6 +6,10 @@ Public module [MMSections.lean](MMSections.lean) · Lean declaration [finiteTrac
 
 The least-cost witness and the full interval of successful budgets now build with the pinned Lean distribution alone. The public set-valued interface preserves membership, inclusion, intersection, union and difference. It still loads 218 Mathlib modules, down from 1,431. [Native proof](FiniteTraceCore.lean) · [Window sets](../../B-Tier-Major-Major/StrongMeasuremanWindowSets.lean)
 
+The remaining interface uses Mathlib’s set order for inferred monotonicity and its indexed union for rewriting. The client check also exercises set field notation and mixed set operations. [Compatibility check](../../ci/FiniteTraceClient.lean)
+
+[E1 B-Tier instructions and project endpoint index](B-Tier/INSTRUCTIONS.md)
+
 ## Local proof and handoff
 
 1. Instantiate `W : Windows D` for the chosen case and viscosity. Prove `W.shorten` by restricting each longer witness to a valid shorter witness with the same initial trace, then use `W.admitted_antitone`. Separately restrict the selected global witnesses to obtain `M.admitted ⊆ ⋂ m, W.admitted m`. [Window restrictions](../../B-Tier-Major-Major/StrongMeasuremanWindowCore.lean) · [Admitted events](../../B-Tier-Major-Major/StrongMeasuremanWindowSets.lean)

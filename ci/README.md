@@ -33,6 +33,8 @@ python3 ci/native_only.py MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.Main \
   StrongMeasuremanRegisteredTorus StrongMeasuremanResolvedFieldTail
 ```
 
+The E1 client check exercises the original set-valued exhaustion and monotonicity statements, mixed set operations, and rewriting through the public module. From `PriorityBase/CanonicalIdentities` run `lake env lean ../../ci/FiniteTraceClient.lean` after building the window and E1 modules.
+
 ## Source checks and shared cache
 
 From a project checkout inside `Leaner`, inspect the bridge schedule with the following command. The Python runner can also prepare source packets. Its `--jobs` setting controls processes in one checkout. Keep native endpoint output directories separate during parallel builds. [Bridge preparation guide](../parallel-bridge-workflow/README.md) · [Static import records for the ten historical packages](../LeanCutout/BATCH_71_IMPORT_CLOSURE.json)
