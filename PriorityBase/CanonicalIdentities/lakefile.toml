@@ -435,4 +435,10 @@ globs = [
 # Opt-in source candidate. The default audited assembly is unchanged.
 [[lean_lib]]
 name = "XRegular"
-globs = ["XRegular", "XRegular.Action", "XRegular.Comparison", "XRegular.Terminal"]
+globs = ["XRegular", "XRegular.Action", "XRegular.Comparison", "XRegular.Terminal", "XRegular.StrongMeasuremanBudget"]
+
+[[lean_lib]]
+name = "StrongMeasuremanTorus"
+srcDir = "../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanTorus"]
+globs = ["StrongMeasuremanTorus", "StrongMeasuremanFiniteSections"]
