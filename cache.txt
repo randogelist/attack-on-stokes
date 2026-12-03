@@ -92,12 +92,6 @@ Leaner build-cache measurement
 2026-12-03 10:22 UTC
 Total Lean cache = 265,788,731,392 bytes (265.79 GB, 247.54 GiB)
 Occupied space on the persistent Leaner filesystem = 326,754,537,472 bytes
-Identified operating system and installed toolchain files = 10,915,291,136 bytes
-Broader installation upper estimate = 315,839,246,336 bytes (315.84 GB, 294.15 GiB)
-Identified Lean and native binaries, allocated size = 144,582,635,520 bytes
-Identified Lean and native binaries, file lengths = 142,230,113,864 bytes
-Lean compiler setup JSON, allocated size = 121,206,095,872 bytes
-Binary-only upper estimate after removing identified source, Git data, editor data and metadata = 159,829,159,936 bytes
 
 Registered native selectors = 187
 Declaration-owner .olean files = 89 distinct binaries, 24,505,960 bytes
@@ -106,6 +100,6 @@ Unconditional register = 11 entries, 11 distinct owner binaries, 1,231,368 bytes
 Transitive .olean import closure for 187 registered selectors = 25,416,108,136 bytes (99,421 distinct binaries including available server and private companions across pinned project, dependency and compiler versions)
 Including available Lean IR and IR signatures = 26,934,818,440 bytes in 162,639 binaries. Project-owned modules in this import closure total 4,401,514,992 bytes.
 
-The README total adds allocated disk blocks for identified compiled binaries and Lean compiler *.setup.json files. Decimal GB use 1,000,000,000 bytes. It counts physically separate retained copies and shared dependencies. The broader installation upper estimate starts from occupied ext4 blocks and subtracts identified Debian and installed toolchain files.
-The file scan counts hard-linked copies once. Its identifiable binaries include .olean and split companions, Lean IR and native build outputs. The binary-only estimate keeps all unclassified blocks. The scan covers persistent storage within Leaner and omits Windows mounts and RAM filesystems.
-Lean read the declaration tables and direct imports of the registered endpoint binaries. The endpoint subtotals use distinct file contents by SHA-256. These are subsets of the broader cache, and the unconditional and selector registers can overlap.
+The README total measures allocated storage for compiled dependencies and their compiler setup files. Decimal GB use 1,000,000,000 bytes. Physically separate retained copies each count.
+Hard links count once. The scan covers persistent storage within Leaner.
+Lean read the declaration tables and direct imports of the registered endpoint binaries. The endpoint subtotals use distinct file contents by SHA-256. The import measurements include the pinned toolchain modules. The unconditional and selector registers can overlap.
