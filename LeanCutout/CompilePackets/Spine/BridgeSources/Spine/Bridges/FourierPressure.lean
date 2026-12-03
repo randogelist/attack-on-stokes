@@ -1,6 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Tactic
+import Spine.Bridges.LongitudinalPressure
 
 namespace AttackOnStokes.Bridges.FourierPressure
 
@@ -28,9 +28,7 @@ theorem recover (k : E) (A : E →L[ℂ] E) :
     divTensor k A + grad k (pressure k A)
   simp only [direction,pressure,divTensor,grad,map_smul,inner_smul_left,inner_smul_right,
     Complex.ofReal_inv,Complex.conj_ofReal,map_inv₀,smul_smul]
-  rw [sub_eq_add_neg,← neg_smul]
-  congr 2
-  ring
+  exact LongitudinalPressure.recover (fun (c : ℂ) (v : E) => c • v) neg_smul _ _ _ _ _ _
 
 @[simp] theorem pressure_zero (A : E →L[ℂ] E) : pressure 0 A = 0 := by
   simp [pressure,direction]
@@ -43,7 +41,7 @@ theorem norm_pressure_le (k : E) (A : E →L[ℂ] E) : ‖pressure k A‖ ≤ �
     ‖⟪direction k,A (direction k)⟫_ℂ‖ ≤ ‖direction k‖ * ‖A (direction k)‖ := norm_inner_le_norm _ _
     _ ≤ 1 * (‖A‖ * 1) := mul_le_mul (norm_direction _) ((A.le_opNorm _).trans
       (mul_le_mul_of_nonneg_left (norm_direction _) (norm_nonneg _))) (norm_nonneg _) zero_le_one
-    _ = _ := by ring
+    _ = _ := by rw [mul_one, one_mul]
 
 /-- The pressure estimate lifts to every weighted L² Sobolev norm,
 using the actual (measurable) Fourier tensor and frequency map. -/
@@ -58,7 +56,8 @@ theorem weighted_pressure_memLp {Ω : Type*} [MeasurableSpace Ω] {μ : Measure 
     (continuous_fst.clm_apply continuous_snd : Continuous (fun p : (E →L[ℂ] E) × E => p.1 p.2)).comp_stronglyMeasurable (hA.prodMk he)
   have hp : StronglyMeasurable (fun t => pressure (k t) (A t)) := (he.inner ha).neg
   apply hprod.mono ((Complex.continuous_ofReal.comp_stronglyMeasurable hw).mul hp).aestronglyMeasurable
-  filter_upwards with t
+  apply Filter.Eventually.of_forall
+  intro t
   change ‖(w t : ℂ) * pressure (k t) (A t)‖ ≤ ‖w t * ‖A t‖‖
   rw [norm_mul,norm_mul,Complex.norm_real,norm_norm]
   exact mul_le_mul_of_nonneg_left (norm_pressure_le _ _) (norm_nonneg _)

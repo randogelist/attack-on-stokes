@@ -478,6 +478,7 @@ name = "HorizonContracts"
 srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
 roots = []
 globs = [
+  "Spine.Bridges.LongitudinalPressure",
   "Spine.Bridges.FourierPressure",
   "Spine.Bridges.GraphFourierOrbits",
   "Spine.Bridges.GraphReadout",
