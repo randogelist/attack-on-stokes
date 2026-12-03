@@ -1,5 +1,6 @@
 import Spine.Bridges.CH01_DATA
 import Spine.Bridges.D1_TRANSFER
+import Spine.Bridges.D1GGHClosure
 import Spine.Bridges.D2_TORUS
 import Spine.Bridges.D3_QFB
 import Spine.Bridges.DissipationCutoff
