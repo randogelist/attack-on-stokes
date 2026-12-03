@@ -1,0 +1,13 @@
+{
+  "repository": "randogelist/AHVRPNT",
+  "upstream_revision": "b6290a8cedb69f9bb6aa27a824e7b10eca322d89",
+  "endpoints": [
+    {
+      "id": "AHVR01",
+      "declaration": "SemiNativeGRH.factorialProductLower",
+      "module": "SemiNativeGRH",
+      "selector_module": "RemoteAHVRChecks",
+      "selector_path": "RemoteAHVRChecks.lean"
+    }
+  ]
+}
