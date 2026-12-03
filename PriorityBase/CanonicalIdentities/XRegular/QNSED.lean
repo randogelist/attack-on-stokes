@@ -1,4 +1,6 @@
-import XRegular.QFAMod
+import XRegular.QFAFromQFB
+import XRegular.QFAFiniteHorizon
+import XRegular.QFAEnergyApproximation
 import XRegular.QNSEDCompactness
 import XRegular.QNSEDRestartClosure
 

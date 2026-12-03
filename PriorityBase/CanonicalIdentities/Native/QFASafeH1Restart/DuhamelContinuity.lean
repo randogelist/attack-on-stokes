@@ -281,7 +281,8 @@ theorem norm_restartDuhamelPath_sub_le {ν T R : ℝ} (hν : 0 < ν)
     rw [restartDuhamelPath_sub_apply (T := T) hν x y t₀]
     exact (h x y hx hy t.val t.property).2 j
 
-private theorem exists_unique_sub_half_contraction {P : Type*} [NormedAddCommGroup P]
+/-- A half-contractive correction to a free path has a unique fixed point in the doubled ball. -/
+theorem exists_unique_sub_half_contraction {P : Type*} [NormedAddCommGroup P]
     [CompleteSpace P] (L : ℝ) (hL : 0 ≤ L) (v : P) (hv : ‖v‖ ≤ L)
     (D : P → P) (hzero : D 0 = 0)
     (hh : ∀ x y, ‖x‖ ≤ 2*L → ‖y‖ ≤ 2*L → ‖D x - D y‖ ≤ (1/2 : ℝ)*‖x-y‖) :
