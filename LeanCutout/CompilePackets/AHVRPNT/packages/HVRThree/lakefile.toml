@@ -1,0 +1,31 @@
+name = "HVRThree"
+srcDir = "../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-three-4330-v1/project/src"
+defaultTargets = ["HVRThree"]
+moreLeanArgs = ["--tstack=400000"]
+
+[[require]]
+name = "GRH"
+path = "../GRH"
+
+[[lean_lib]]
+name = "HVRThree"
+roots = [
+  "CayleyConstruction",
+  "CayleyGRHClosure",
+  "CayleyGolPhi.CayleyCore",
+  "CayleyGolPhi.GolPhiSlice",
+  "CayleyGolPhi.ZeroEquivalence",
+  "CayleyRHClosure",
+  "CompletedDirichletBridge",
+  "CompletedPairCayleyAnalytic",
+  "CompletedPairCayleyCoverage",
+  "CompletedPairLogDerivativeTotality",
+  "CompletedPairSquareSlitGeometry",
+  "GeneralizedCharacter",
+  "HausdorffKernel",
+  "PrimitiveCompletedPair",
+  "ScaleGeometry",
+  "StandardCayleyLoss",
+  "StrongGRHClosure",
+  "TextbookDirichletGRH",
+]
