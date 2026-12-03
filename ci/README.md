@@ -12,6 +12,25 @@ Dispatch **PriorityBase native certification** in `randogelist/attack-on-stokes`
 
 The earlier 12-slot pool and its cache probes ran in `randogelist/test`. Those runs remain historical evidence for their tested revisions. [12-slot routing test](https://github.com/randogelist/test/actions/runs/46830966324)
 
+## Native-only import and compilation check
+
+Use Python 3.11 or later in Leaner to rebuild selected modules of the active `PriorityBase/CanonicalIdentities` package using only checkout sources and the pinned Lean distribution. Run this from the repository root.
+
+```sh
+python3 ci/native_only.py Spine.M07.Readout StrongMeasuremanWindowCore StrongMeasuremanNullSets \
+  MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.ConditionalCore
+```
+
+The check resolves module names from the active Lake library declarations, reads their import headers with `lean --deps-json`, and compiles the full local closure in a temporary directory with an isolated `LEAN_PATH`. Each rejected external import reports a source file and the chain from the requested module. The command exits with status 1 if any root fails. Use `--repo PATH` for another checkout or `--lean PATH` for another installation of the pinned compiler. Package certification and theorem axiom audits have separate checks.
+
+To check the published entrypoints themselves, run the following command.
+
+```sh
+python3 ci/native_only.py MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.Main \
+  MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.ConditionalClosure \
+  StrongMeasuremanRegisteredTorus StrongMeasuremanResolvedFieldTail
+```
+
 ## Source checks and shared cache
 
 From a project checkout inside `Leaner`, inspect the bridge schedule with the following command. The Python runner can also prepare source packets. Its `--jobs` setting controls processes in one checkout. Keep native endpoint output directories separate during parallel builds. [Bridge preparation guide](../parallel-bridge-workflow/README.md) · [Static import records for the ten historical packages](../LeanCutout/BATCH_71_IMPORT_CLOSURE.json)
