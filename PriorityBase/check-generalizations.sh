@@ -17,6 +17,7 @@ build PriorityBase/H0108 \
   +PriorityBase.DimensionalSafeH1:leanArts \
   +PriorityBase.DimensionalEnstrophy:leanArts
 build PriorityBase/CanonicalIdentities \
+  +XRegular.QFAEquivalence3:leanArts \
   +XRegular.QFBEquivalence3:leanArts \
   +PriorityIdentities.DimensionalH1Sectors:leanArts \
   +PriorityIdentities.H1SectorThree:leanArts \

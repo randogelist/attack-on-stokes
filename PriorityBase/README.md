@@ -19,6 +19,8 @@ The [firstFour theorem](../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/B
 
 In dimension three, the native H0108 and PO07 theorems use the same torus datum. At each fixed ν > 0, the whole-space and periodic solvability statements are equivalent exactly when existence of a whole-space obstruction is equivalent to existence of a periodic maximal classical front ending at or before its datum’s QFB cutoff. Every Leray–Hopf path from that datum has a smooth tail, energy equality and a unique future after each strictly later time. The two cross-domain obstruction transfers remain open. [Three-dimensional QFB equivalence](CanonicalIdentities/XRegular/QFBEquivalence3.lean)
 
+The three-dimensional whole-space QFA target quantifies over every divergence-free finite-energy datum on ℝ³ and every Leray–Hopf path from it. Its strict cutoff is 8‖a‖₂⁴/(27π⁴ν⁵). The zero datum satisfies the target. For every path from a nonzero datum, Lean constructs an H¹ restart strictly before that cutoff. Given the smooth-data NSE_A ↔ NSE_B equivalence at each positive viscosity, QFA is equivalent to transferring a whole-space tail failure to a periodic PO07 failure at the same viscosity. PO07 rules out the periodic failure. Constructing that transfer for the original weak paths remains open. [QFA equivalence and sharp-cutoff restart](CanonicalIdentities/XRegular/QFAEquivalence3.lean) · [Pinned physical QFA statement](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/PhysicalRoot.lean)
+
 From a checkout with the pinned Lean toolchain and package dependencies, run the [family check](check-generalizations.sh) from the repository root. Each target uses the Lake package that owns its inputs.
 
 ```sh
