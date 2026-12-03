@@ -45,10 +45,11 @@ Still-open C03/C04/C05/R01/R02/S/U bridges are explicit hypotheses. -/
 theorem conditional_QFA3_from_native_edges
     (comparisonEdges : ComparisonEdges concreteTestGraph)
     (continuationEdges : ContinuationEdges)
-    (localSmooth : LocalSmoothWindow3) (existsPath : WeakExistence3) :
+    (glue : SmoothGluing3) (localSmooth : LocalSmoothWindow3)
+    (existsPath : WeakExistence3) :
     PhysicalRoot.QuasiFeffermanA :=
   conditional_QFA3_native concreteTestGraph edge_C01 comparisonEdges
-    continuationEdges localSmooth existsPath
+    continuationEdges glue localSmooth existsPath
 
 /-- Merged conditional closure: after the native energy/future lane,
 smoothness may be supplied by the periodic recovery or native Fourierman
