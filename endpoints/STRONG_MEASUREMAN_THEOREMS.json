@@ -12,9 +12,10 @@
     "conditional": "B-Tier implication derived under the listed hypotheses.",
     "native_bridge": "Domain realization required. Existing inputs or source candidates cover only part of the statement.",
     "open_input": "Open analytical or measurability obligation.",
-    "open_goal": "Open conclusion. The listed dependencies describe sufficient routes."
+    "open_goal": "Open conclusion. The listed dependencies describe sufficient routes.",
+    "lean_checked": "Compiled on Lean 4.33.0 with the stated hypotheses. A conditional theorem retains its analytical premises."
   },
-  "verified_entries": 0,
+  "verified_entries": 3,
   "lean_target": null,
   "entries": [
     {
@@ -36,10 +37,18 @@
     {
       "id": "SM03",
       "name": "STRONG_MEASUREMAN_3D_FROM_GGH_WINDOWS",
-      "status": "conditional",
+      "status": "lean_checked",
       "statement": "With measurable sound quotient readout, trace-preserving restriction and native realization of compatible families, A = ⋂_m A_m. Strong iff every A_m has full measure. Reg ∖ A = ⋃_m (Reg ∖ A_m).",
       "routes": [],
-      "anchor": "§9"
+      "anchor": "§9",
+      "lean": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanWindows.lean",
+        "declarations": [
+          "StrongMeasureman.Windows.range_global_eq_iInter",
+          "StrongMeasureman.Windows.full_measure_iff_all_windows",
+          "StrongMeasureman.Windows.measure_regular_gap_eq_iSup"
+        ]
+      }
     },
     {
       "id": "SM04",
@@ -64,10 +73,17 @@
     {
       "id": "SM-T02",
       "name": "T3_NATIVE_ACTION_DICHOTOMY",
-      "status": "native_bridge",
+      "status": "lean_checked",
       "statement": "For every datum, Reg iff T* = ∞. Every finite cutoff action is finite. For H < T* the sequence is bounded. For H ≥ T* it eventually exceeds every finite threshold. Use spherical n+1 and prove the strict QFB restart τ_Q < T* ⇒ T* = ∞.",
       "routes": [],
-      "anchor": "§3"
+      "anchor": "§3",
+      "lean": {
+        "source": "PriorityBase/CanonicalIdentities/XRegular/StrongMeasuremanBudget.lean",
+        "declarations": [
+          "AttackOnStokes.XRegular.T3_NATIVE_ACTION_DICHOTOMY",
+          "AttackOnStokes.XRegular.T3_REGULAR_IFF_QFB_SUP_ACTION_LT_TOP"
+        ]
+      }
     },
     {
       "id": "SM-T03",
@@ -149,7 +165,7 @@
     {
       "id": "SM-T10",
       "name": "T3_STRONG_MEASUREMAN_FINITE_SECTION_IDENTITY",
-      "status": "conditional",
+      "status": "lean_checked",
       "statement": "For S_M = {K_T ≤ M}, δ_T = lim_M μ_T(K_T > M) + lim_M μ_T(S_M ∖ A_T). Strong_T iff for every ε > 0 some finite M gives μ_T(S_M ∩ A_T) ≥ 1−ε.",
       "routes": [
         [
@@ -159,7 +175,14 @@
           "SM-T03"
         ]
       ],
-      "anchor": "§3"
+      "anchor": "§3",
+      "lean": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanFiniteSections.lean",
+        "declarations": [
+          "StrongMeasureman.finiteSection_failure_identity",
+          "StrongMeasureman.admission_iff_finiteSection_coverage"
+        ]
+      }
     },
     {
       "id": "SM-T09",
@@ -181,7 +204,16 @@
           "SM-T08"
         ]
       ],
-      "anchor": "§3"
+      "anchor": "§3",
+      "conditional_reduction": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanTorus.lean",
+        "declaration": "StrongMeasureman.torus_admission_iff_tight_and_null_gap",
+        "open_inputs": [
+          "SM-T07",
+          "SM-T08"
+        ],
+        "requires": "Native trace soundness, measurable cutoff actions and a null-measurable original-trace event for the same fixed law."
+      }
     },
     {
       "id": "SM-R01",
@@ -374,5 +406,6 @@
       ],
       "anchor": "§§2,5"
     }
-  ]
+  ],
+  "closure_plan": "endpoints/T3_STRONG_MEASUREMAN_PLAN.md"
 }

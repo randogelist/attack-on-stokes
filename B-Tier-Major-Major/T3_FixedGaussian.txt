@@ -1,0 +1,271 @@
+T³ strong Measureman · A fixed Gaussian and a positive finite-budget sector
+
+Fix ν > 0 on T³ = (ℝ/ℤ)³ with Haar volume one. Use the real space
+X = C∞_{σ,0}(T³;ℝ³) of divergence-free, mean-zero fields with its smooth
+topology. Sections 1–3 give a fixed law and Borel events on X. Section 4
+bounds the probability of a set of globally regular data on which one
+finite budget works for every spherical Galerkin cutoff. The
+probability-one budget and original-trace GGH admission remain open.
+
+1. One explicit law
+
+Let Λ contain the nonzero k ∈ ℤ³ whose first nonzero coordinate is
+positive. For each k ∈ Λ, take the first standard coordinate vector e_i
+that is not parallel to k. Normalize its orthogonal projection onto k⊥
+to get p₁(k), and put p₂(k) = (k/|k|) × p₁(k). Use the four real fields
+
+  φ_{k,l,c}(x) = √2 p_l(k) cos(2πk·x),
+  φ_{k,l,s}(x) = √2 p_l(k) sin(2πk·x),           l = 1,2.
+
+These are a real orthonormal basis of mean-zero solenoidal L², indexed by
+j = (k,l,c or s). Write k_j = k. For independent standard real normals
+Z_j set
+
+  σ_j = exp(−|k_j|²),             a = Σ_j σ_j Z_j φ_j.
+
+Use the same probability law μ = Law(a) for every budget, horizon and
+cutoff, and for every ν. In L² its covariance sends φ_j to σ_j² φ_j.
+The Sobolev norm convention is ‖a‖²_{H^m} = Σ_j w_{m,j}|⟨a,φ_j⟩|²,
+where w_{m,j} = (1+4π²|k_j|²)^m. For each integer m ≥ 0,
+
+  E Σ_j w_{m,j} σ_j² Z_j² = Σ_j w_{m,j} exp(−2|k_j|²) < ∞.
+
+Indeed each lattice shell has polynomially many points. Almost surely
+the sum is finite for every m at once. The spherical partial sums
+therefore converge in all H^m, giving a real smooth solenoidal field.
+On the measurable exceptional set assign a = 0. Finite sums are
+measurable into the separable Fréchet space X, so their almost-sure
+limit with this convention defines a Borel probability law.
+
+For any continuous real linear functional ℓ on X there are m and C
+with |ℓ(u)| ≤ C‖u‖_{H^m}. The partial sums converge in L²(probability;
+H^m), so ℓ(a) is an L² limit of centered real Gaussian sums. Its
+characteristic function is exp(−t²Σ_j σ_j²ℓ(φ_j)²/2). A nonzero ℓ is
+nonzero on some φ_j because the finite Fourier fields are dense in X.
+Thus every nonzero continuous linear observable has positive variance.
+
+Every neighborhood of b ∈ X contains an H^m ball about b intersected
+with X, of some radius η > 0. Truncate at a radius L so the H^m norm
+of the tail of b is < η/3 and the expected squared norm of the
+Gaussian tail is < η²/18. Markov's inequality gives probability > 1/2
+that the latter norm is < η/3. The finite normal vector has a strictly
+positive density, hence there is positive probability that the finite
+parts are within η/3. The two events are independent, which proves
+full support.
+
+2. Spherical cutoffs at the QFB waiting time
+
+For n ≥ 0 let P_n be orthogonal projection onto the solenoidal modes
+of Euclidean lattice radius at most n+1, the convention of §3 of
+Strong_measureman.txt. Let u_n^a solve the finite-dimensional projected
+equation with viscosity ν and initial value P_n a. Its vector field is
+the sum of the Stokes linear term and a quadratic polynomial. Integration
+by parts and orthogonality of P_n give
+
+  ½ d/dt ‖u_n‖₂² + ν‖∇u_n‖₂² = 0.
+
+A finite-dimensional solution in a bounded ball continues across every
+finite time. On every bounded set of initial values the same energy
+bound confines all forward paths to a common ball, on which the vector
+field is Lipschitz. Grönwall's inequality gives continuous dependence
+on the initial vector uniformly on compact time intervals. In particular
+(a,t) ↦ ‖∇u_n^a(t)‖₂⁴ is jointly continuous for t ≥ 0, since P_n is
+continuous on X and differentiation on the cutoff space is bounded.
+
+With τ(a) = ‖a‖₂⁴/(8π²ν⁵), define
+
+  B_n(a,H) = ν⁻³ ∫₀ᴴ ‖∇u_n^a(t)‖₂⁴ dt,       K(a) = sup_n B_n(a,τ(a)).
+
+For data tending to a in X and endpoints tending to H ≥ 0, all relevant
+times lie in one compact interval. The integrands converge uniformly
+there and the endpoint change tends to zero. This proves joint
+continuity of B_n, also at H = 0. As τ is continuous, each datum-dependent
+action is finite and continuous. The countable supremum K into [0,∞]
+is lower semicontinuous. Each S_M = {K ≤ M} is closed, {K < ∞} is Borel,
+and lim_{M→∞} μ(K > M) = μ(K = ∞).
+
+3. Ordinary lifetime and the native interface
+
+For the ordinary periodic strong solution let T_*(a) denote its maximal
+lifetime. In the H³ local theory, the integral equation on C([0,h];H³)
+has a bilinear bound C√(h/ν) times the two path norms. This follows
+from the H³ product inequality, the bounded Leray projection and the
+heat-derivative multiplier bound C(νt)⁻¹ᐟ². The contraction on a ball
+gives a common existence time and continuous solution map on bounded
+initial H³ balls for that time. For smooth data, differentiating the
+equation gives the higher-order energy bound
+d‖u‖²_{H^m}/dt ≤ C_m‖∇u‖∞‖u‖²_{H^m} for m ≥ 3: the leading transport
+term integrates to zero, and the Sobolev commutator estimate bounds the
+remaining terms. H³ controls ‖∇u‖∞ in dimension three. Hence higher
+smoothness persists on compact subintervals of the H³ lifespan.
+
+For h < T_*(a), choose h' with h < h' < T_*(a). Cover [0,h'] by
+finitely many local steps using a ball slightly larger than the maximum
+H³ norm of the solution there. Continuous dependence, iterated through
+those steps, takes sufficiently close smooth data past h. Thus {T_*>h}
+is open in X and Reg = {T_*=∞} = ⋂_{m≥1}{T_*>m} is Borel. This proves
+measurability for a native lifetime once its solutions and maximal times
+are identified with the ordinary maximal classical front. Measurability
+of the trace image of the selected native global GGH space requires
+its own representation or measurable-image argument.
+
+4. An explicit positive probability bound
+
+Let C be a common constant in the unit-torus bound
+
+  |⟨(u·∇)u,−Δu⟩| ≤ C‖∇u‖₂ ‖Δu‖₂²
+
+for smooth mean-zero solenoidal u. Such a constant follows from Hölder
+with exponents (6,3,2), the mean-zero H¹ Sobolev inequality applied
+to u and to ∇u, ‖∇u‖₃ ≤ ‖∇u‖₆ on unit volume, and
+‖D²u‖₂ = ‖Δu‖₂ by Parseval. The constant also works on every Galerkin
+space because −Δu_n is in that space. Put
+
+  W(a) = Σ_{k≠0} |â(k)|/|k|,          q = ν(2π)²/(18π),
+  C_W² = Σ_{k≠0} |k|⁻² (1+4π²|k|²)⁻²,
+  ρ = min{ν/(4C), q/(2C_W)},         U = {‖a‖_{H²} < ρ}.
+
+Here |â(k)| is the Euclidean vector norm. Cauchy–Schwarz gives
+W(a) ≤ C_W ‖a‖_{H²}. Every a ∈ U satisfies the small inverse Fourier
+mass hypothesis of Measureman.torus_global_front_of_small_inverseNorm,
+which supplies a global ordinary velocity-pressure front for the
+original data. See B-Tier-Mejor/MeasuremanTorusFront.lean, with
+torusFrequencyNorm(k) = |k| in B-Tier-Mejor/MeasuremanTorus.lean.
+
+Testing the Galerkin equation by −Δu_n shows
+
+  ½ d/dt ‖∇u_n‖₂² + (ν−C‖∇u_n‖₂)‖Δu_n‖₂² ≤ 0.
+
+For a ∈ U the initial gradient norm is < ρ. A first crossing of ρ is
+impossible since that norm is nonincreasing while it is ≤ ρ. Thus it
+is bounded by ρ at all times and cutoffs. Poincaré gives
+‖a‖₂ ≤ ρ/(2π). In particular U ⊆ Reg ∩ S_M for the single integer
+
+  M = max{1, ⌈ρ⁸ / (8π²(2π)⁴ν⁸)⌉}.
+
+To bound μ(U) from below, denote v_j = w_{2,j}σ_j² and fix a finite
+nonempty spherical prefix J with Σ_{j∉J} v_j ≤ ρ²/8. Put V=Σ_{j∈J} v_j.
+The event |Z_j| ≤ ρ/(2√V) for all j ∈ J bounds the squared H² norm
+of the finite part by ρ²/4. Independently, the squared H² tail is
+< ρ²/2 with probability at least 3/4 by Markov. Orthogonality gives
+
+  μ(Reg ∩ S_M) ≥ μ(U) ≥ (3/4) [2Φ(ρ/(2√V))−1]^{#J} > 0,
+
+where Φ is the standard normal distribution function. Full support
+also gives μ(U) < 1 since {‖a‖_{H²} > ρ} is a nonempty open set. Data
+outside U may likewise be regular. No estimate here identifies the
+probability of that rest, or supplies global native GGH admission on U.
+
+5. Why changing the law cannot transfer this coverage by equivalence
+
+The varying-law event E_{ν,R} in B-Tier-Mejor/measureman_B.txt requires
+‖a‖₂² > R as well as regularity and a critical norm bound from below.
+For any family satisfying μ_R(E_{ν,R}) → 1 put H_R = {‖a‖₂² > R}.
+Then μ_R(H_R) → 1, whereas μ(H_R) → 0 for every fixed law on X. Thus
+sup_E |μ_R(E)−μ(E)| → 1, even if each μ_R is equivalent to μ. Testing
+H_R and its complement rules out uniform transfer of vanishing
+probabilities in either direction. In particular, uniform integrability
+of dμ/dμ_R under the varying μ_R would transfer μ_R(H_Rᶜ) → 0 to
+μ(H_Rᶜ) → 0 by truncating the densities. The latter tends to one.
+
+For a fixed-law budget proof, suppose the native pathwise action
+dichotomy of SM-T02 has been established. On {K=∞} the random-horizon
+actions then eventually exceed every threshold. Fatou on indicator
+functions gives, for every M,
+
+  μ(K=∞) ≤ liminf_n μ(B_n(a,τ(a)) > M).
+
+Thus tightness along even one subsequence of these random-horizon
+actions suffices for SM-T08. A bounded subsequence of expectations of
+an unbounded increasing nonnegative function of the actions also
+suffices by Markov. This leaves an analytic estimate for the specified
+law and the separate original-trace admission obligation SM-T07.
+
+6. A positive fixed-law sector near each large first-mode shear
+
+Fix the real unit L² mode φ(x) = √2 e₁ cos(2πx₂). Its mean and
+divergence vanish and (φ·∇)φ = 0. For every real A the velocity
+
+  U(t,x) = A exp(−4π²νt) φ(x)
+
+solves the unforced equation with zero pressure. This is the single
+harmonic case of the finite Fourier shear construction in
+LeanCutout/Library/FINITE_FOURIER_SHEAR_GLOBAL_REGULARITY_433_v0_1_4_CMD_ONLY_FIX4_construction.
+Every spherical cutoff of radius n+1 contains φ and hence contains U.
+
+Let v_n = u_n^a − U, y = ‖∇v_n‖₂² and Z = ‖Δv_n‖₂². Both v_n and
+−Δv_n belong to the same solenoidal cutoff space. Orthogonality thus
+removes the projection when the difference equation is tested against
+−Δv_n. The quadratic term in v_n is bounded by C√y Z with the
+positive constant C of §4. Write tensor norms pointwise as Euclidean
+norms. Integration by parts on the torus gives the two cross bounds
+
+  |⟨(U·∇)v_n,−Δv_n⟩| ≤ ‖∇U‖∞ y,
+  |⟨(v_n·∇)U,−Δv_n⟩| ≤ (‖∇U‖∞ + ‖D²U‖∞/(2π)) y.
+
+Indeed, in the first pairing, differentiating U gives the product
+∂ₖUⱼ ∂ⱼvᵢ ∂ₖvᵢ (summed over i,j,k). The other term integrates to zero
+by div U = 0. In the second pairing, differentiating v gives
+∂ₖvⱼ ∂ⱼUᵢ ∂ₖvᵢ. Differentiating ∇U gives vⱼ ∂ₖ∂ⱼUᵢ ∂ₖvᵢ, whose
+integral is bounded by ‖D²U‖∞ ‖v_n‖₂ √y. Mean-zero Poincaré gives
+‖v_n‖₂ ≤ √y/(2π). Consequently, for cφ = 2‖∇φ‖∞ + ‖D²φ‖∞/(2π)
+= 6π√2,
+
+  ½ y′ + (ν−C√y)Z ≤ cφ |A| exp(−4π²νt) y.
+
+Set b = ν/(2C) and ε_A = b exp(−cφ |A|/(4π²ν)). Consider the open
+neighborhood V_A = {a ∈ X : ‖∇(a−Aφ)‖₂ < ε_A}. Its center can have
+arbitrary amplitude. The initial gradient of v_n is the orthogonal
+Fourier truncation of the gradient of a−Aφ, so √y(0) < ε_A. Until
+√y first reaches b, the coefficient of Z is at least ν/2. Grönwall
+then gives √y(t) ≤ √y(0) exp(cφ |A|/(4π²ν)) < b. This excludes a
+first crossing for every cutoff. Since ‖∇φ‖₂ = 2π, on V_A
+
+  sup_{n,t≥0} ‖∇u_n^a(t)‖₂ ≤ 2π|A| + b,
+  ‖a‖₂ ≤ |A| + ε_A/(2π).
+
+The kinetic energy identity also gives ∫₀ᴴ ‖∇u_n^a‖₂² dt ≤ ‖a‖₂²/(2ν)
+for every finite H. Multiplication by the squared uniform gradient
+bound therefore controls the fourth-power action at all such H,
+including τ(a). In particular V_A ⊆ S_{M_A} for the finite integer
+
+  M_A = max{1, ⌈(2π|A|+b)² (|A|+ε_A/(2π))² / (2ν⁴)⌉}.
+
+For any desired L² floor R take |A| > R + b/(2π). The reverse triangle
+inequality gives ‖a‖₂ > R throughout V_A. Full support of the same
+fixed Gaussian gives μ(V_A) > 0. Thus one budget M_A works for all
+these data and all cutoffs, and §3 gives their ordinary regularity.
+The bound may grow with R. The exact shear subspace alone has Gaussian
+measure zero; the open perturbation neighborhood gives the positive mass.
+
+In fact every single finite budget imposes an L² bound. Put λ₁ = 4π²,
+E_n(t) = ‖u_n^a(t)‖₂² and D_n(t) = ‖∇u_n^a(t)‖₂². From D_n ≥ λ₁ E_n
+and E_n′ = −2νD_n, one has E_n(H) ≤ E_n(0)exp(−2νλ₁H) and
+
+  ν⁻³ ∫₀ᴴ D_n² dt ≥ λ₁(E_n(0)²−E_n(H)²)/(4ν⁴)
+                  ≥ λ₁ E_n(0)²(1−exp(−4νλ₁H))/(4ν⁴).
+
+Take H = τ(a), use E_n(0) → ‖a‖₂², and take the supremum in n. This
+gives K(a) ≥ π²‖a‖₂⁴ (1−exp(−2‖a‖₂⁴/ν⁴))/ν⁴, with equality for Aφ.
+Since μ has unbounded L² support, μ(S_M) < 1 for every finite M.
+Whether μ(S_M) tends to one as M increases remains the coverage
+question. The neighborhoods above establish positive mass even at
+arbitrarily large L² floors and provide no estimate on that limit or
+on the probability of admission with the original trace.
+
+7. Projected horizons and further fixed-law estimates
+
+T3_CylinderActions.txt gives the error from using the projected
+datum's QFB time. The resulting finite-dimensional Gaussian tail
+integrals recover μ(K=∞) by either iterated cutoff/threshold limit.
+StrongMeasuremanCylinderBounds.lean and StrongMeasuremanCylinderMass.lean
+prove the native comparison and the two-limit criterion. The last
+section of T3_CylinderActions.txt computes the sharp first-cutoff
+logarithmic tail.
+
+T3_HelicalCoverage.txt proves a common finite action budget on a
+positive-probability neighborhood of three-dimensional ABC fields
+outside every planar tube of the stated radius. T3_GaussianTransport.txt
+gives a finite-dimensional obstruction to estimating action tails
+by uniform Lᵖ control of one-time Gaussian pushforward densities.
+The fixed-law coverage estimate required for SM-T08 remains open.

@@ -432,7 +432,73 @@ globs = [
   "PriorityIdentities.FouriermanReality",
 ]
 
+[[lean_lib]]
+name = "StrongMeasuremanCylinderMass"
+srcDir = "../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanCylinderMass"]
+globs = ["StrongMeasuremanCylinderBounds", "StrongMeasuremanCylinderMass"]
+
 # Opt-in source candidate. The default audited assembly is unchanged.
 [[lean_lib]]
 name = "XRegular"
-globs = ["XRegular", "XRegular.Action", "XRegular.Comparison", "XRegular.Terminal"]
+globs = [
+  "XRegular",
+  "XRegular.Action",
+  "XRegular.Comparison",
+  "XRegular.Terminal",
+  "XRegular.StrongMeasuremanBudget",
+  "XRegular.GalerkinFlowMeasurability",
+  "XRegular.GalerkinFlowContinuity",
+  "XRegular.GalerkinMeasurableData",
+]
+
+[[lean_lib]]
+name = "StrongMeasuremanAnalyticInput"
+srcDir = "../../B-Tier-Mejor"
+roots = []
+globs = ["MeasuremanAnalyticEvents"]
+
+[[lean_lib]]
+name = "StrongMeasuremanGlobalTrace"
+srcDir = "../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanDecay", "StrongMeasuremanSelectedTrace"]
+globs = ["StrongMeasuremanDecay", "StrongMeasuremanTraceMeasurability", "StrongMeasuremanSelectedTrace"]
+
+[[lean_lib]]
+name = "StrongMeasuremanTorus"
+srcDir = "../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanTorus"]
+globs = [
+  "StrongMeasuremanTorus",
+  "StrongMeasuremanFiniteSections",
+  "StrongMeasuremanAction",
+  "StrongMeasuremanDatum",
+  "StrongMeasuremanActionContinuity",
+]
+
+[[lean_lib]]
+name = "PeriodicSmoothDataInputs"
+srcDir = "../../B-Tier-Mejor"
+roots = []
+globs = ["MeasuremanPeriodicData", "MeasuremanSmoothFields"]
+
+[[lean_lib]]
+name = "PeriodicFourierInputs"
+srcDir = "../../LeanCutout/Library/Modified-NSE-4330-v2.25/src"
+roots = []
+globs = [
+  "ModifiedNSE.CutoffBounds",
+  "ModifiedNSE.DimensionInitial",
+  "ModifiedNSE.Dynamics",
+  "ModifiedNSE.EnergyCancellation",
+  "ModifiedNSE.Fourier",
+  "ModifiedNSE.InitialEnergy",
+  "ModifiedNSE.Kinetic",
+  "ModifiedNSE.KineticDerivative",
+  "ModifiedNSE.LatticeMoments",
+  "ModifiedNSE.Periodic",
+  "ModifiedNSE.Physical",
+  "ModifiedNSE.PhysicalFourierDerivatives",
+  "ModifiedNSE.PhysicalFourierSynthesis",
+  "ModifiedNSE.WindowComparison",
+]

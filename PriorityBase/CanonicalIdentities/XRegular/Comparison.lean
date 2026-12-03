@@ -105,7 +105,8 @@ private theorem projected_dissipation_sum (N : ℕ) (c : FourierCoeff) :
     intro h
     exact ((mem_cutoffModes_iff N 0).mp h).2.1 rfl
   unfold sobolevCutoffIndices sobolevCutoffModes
-  rw [Finset.sum_product, Finset.sum_insert hz]
+  erw [Finset.sum_product (insert 0 (cutoffModes N)) (Finset.univ : Finset (Fin 3))
+    (FourierEnstrophyTerm c), Finset.sum_insert hz]
   simp only [fourierEnstrophyTerm_zero_frequency, Finset.sum_const_zero, zero_add]
   unfold coefficientDissipation
   rw [Finset.mul_sum]
