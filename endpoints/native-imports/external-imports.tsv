@@ -7713,7 +7713,7 @@ open	mathlib	Mathlib.Tactic.FieldSimp	3	-
 open	mathlib	Mathlib.Tactic.FieldSimp.Attr	0	-
 open	mathlib	Mathlib.Tactic.FieldSimp.Discharger	0	-
 open	mathlib	Mathlib.Tactic.FieldSimp.Lemmas	0	-
-open	mathlib	Mathlib.Tactic.FinCases	4	-
+open	mathlib	Mathlib.Tactic.FinCases	2	!=! StrongMeasuremanGaussianDecay, !=! StrongMeasuremanGaussianModes
 open	mathlib	Mathlib.Tactic.Find	0	-
 open	mathlib	Mathlib.Tactic.FindSyntax	0	-
 open	mathlib	Mathlib.Tactic.Finiteness	0	-

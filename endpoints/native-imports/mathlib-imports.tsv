@@ -7361,7 +7361,7 @@ Mathlib.Tactic.FieldSimp	3	-
 Mathlib.Tactic.FieldSimp.Attr	0	-
 Mathlib.Tactic.FieldSimp.Discharger	0	-
 Mathlib.Tactic.FieldSimp.Lemmas	0	-
-Mathlib.Tactic.FinCases	4	-
+Mathlib.Tactic.FinCases	2	!=! StrongMeasuremanGaussianDecay, !=! StrongMeasuremanGaussianModes
 Mathlib.Tactic.Find	0	-
 Mathlib.Tactic.FindSyntax	0	-
 Mathlib.Tactic.Finiteness	0	-
