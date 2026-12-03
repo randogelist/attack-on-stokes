@@ -3894,7 +3894,7 @@ Mathlib.Data.Fin.Tuple.Embedding	0	-
 Mathlib.Data.Fin.Tuple.Finset	0	-
 Mathlib.Data.Fin.Tuple.NatAntidiagonal	0	-
 Mathlib.Data.Fin.Tuple.Reflection	0	-
-Mathlib.Data.Fin.Tuple.Sort	1	-
+Mathlib.Data.Fin.Tuple.Sort	0	!=! PriorityIdentities.H1SectorPartition
 Mathlib.Data.Fin.Tuple.Take	0	-
 Mathlib.Data.Fin.VecNotation	0	-
 Mathlib.Data.FinEnum	0	-

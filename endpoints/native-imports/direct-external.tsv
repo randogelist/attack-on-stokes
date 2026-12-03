@@ -91,7 +91,6 @@ mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	QFA.Endpoints.Good
 mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds	MethbokeAddon.FDSN.Phase	-
 mathlib	Mathlib.Analysis.SpecificLimits.Basic	MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound, SingularClosure.CriticalAdmissibleTimes	-
 mathlib	Mathlib.Analysis.SumIntegralComparisons	PriorityIdentities.FouriermanLattice	-
-mathlib	Mathlib.Data.Fin.Tuple.Sort	PriorityIdentities.H1SectorPartition	-
 mathlib	Mathlib.Data.Fintype.Perm	PriorityIdentities.H1SectorPartition	-
 mathlib	Mathlib.Data.Pi.Interval	PriorityIdentities.FouriermanLattice	-
 mathlib	Mathlib.Data.Real.Basic	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects, Spine.M02.CriticalAdmission	-

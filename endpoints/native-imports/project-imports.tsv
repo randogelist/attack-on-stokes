@@ -544,6 +544,7 @@ PriorityIdentities.EuclideanH1Sectors	Init	toolchain
 PriorityIdentities.EuclideanH1Sectors	Mathlib.MeasureTheory.Function.LpSeminorm.Indicator	mathlib
 PriorityIdentities.EuclideanH1Sectors	PriorityIdentities.H1SectorPartition	project
 PriorityIdentities.EuclideanH1Sectors	Spine.Bridges.EuclideanSobolev	project
+PriorityIdentities.FiniteAxisOrder	Init	toolchain
 PriorityIdentities.FourierPhasePower	Init	toolchain
 PriorityIdentities.FourierPhasePower	Mathlib.Analysis.Fourier.AddCircleMulti	mathlib
 PriorityIdentities.FourierPhasePower	MethbokeAddon.FDSNR3.SchwartzPhase	project
@@ -625,11 +626,11 @@ PriorityIdentities.FouriermanWholeSpace	Mathlib.MeasureTheory.Integral.Lebesgue.
 PriorityIdentities.FouriermanWholeSpace	MethbokeAddon.QuasiFeffermanA.H1Spectral	project
 PriorityIdentities.FouriermanWholeSpace	MethbokeAddon.QuasiFeffermanA.LeraySolenoidal	project
 PriorityIdentities.H1SectorPartition	Init	toolchain
-PriorityIdentities.H1SectorPartition	Mathlib.Data.Fin.Tuple.Sort	mathlib
 PriorityIdentities.H1SectorPartition	Mathlib.Data.Fintype.Perm	mathlib
 PriorityIdentities.H1SectorPartition	Mathlib.MeasureTheory.Function.L2Space	mathlib
 PriorityIdentities.H1SectorPartition	Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm	mathlib
 PriorityIdentities.H1SectorPartition	Mathlib.MeasureTheory.Integral.Bochner.Set	mathlib
+PriorityIdentities.H1SectorPartition	PriorityIdentities.FiniteAxisOrder	project
 PriorityIdentities.H1SectorThree	Init	toolchain
 PriorityIdentities.H1SectorThree	MethbokeAddon.QuasiFeffermanA.SixSectors	project
 PriorityIdentities.H1SectorThree	PriorityIdentities.H1SectorPartition	project
