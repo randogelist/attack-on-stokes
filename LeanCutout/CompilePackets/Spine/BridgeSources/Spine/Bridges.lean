@@ -73,7 +73,7 @@ import Spine.Bridges.HomogeneousDiagonal
 import Spine.Bridges.CriticalAbsorption
 import Spine.Bridges.CriticalBarrier
 import Spine.Bridges.CriticalDomainBudget
-import Spine.Bridges.CriticalContinuation
+import Spine.Bridges.CriticalGlobal
 import Spine.Bridges.CriticalExtension
 import Spine.Bridges.CriticalInhomogeneous
 import Spine.Bridges.CriticalLocalEquation
