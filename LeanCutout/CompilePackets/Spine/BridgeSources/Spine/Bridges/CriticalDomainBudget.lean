@@ -75,6 +75,54 @@ theorem periodic (q : ℕ) (hom : Bool) {T ν : ℝ} (hT : 0<T) (x : slab (Criti
     | succ d => exact CriticalPeriodic.critical hom d u
   · cases q <;> first | exact le_rfl | exact Real.sqrt_nonneg _
 
+/-- The diagonal of the bilinear convection map is even, while its pairing
+with the field is odd. The one-sided absorption estimate therefore bounds
+the absolute value with exactly the same domain constant. -/
+private theorem two_sided (W : Radius M) (B : Bilinear M) (D : ℝ)
+    (bound : ∀ u : H M, -⟪Q W q (B (middle M u) (middle M u)), Q W q u⟫_ℝ ≤
+      D * ‖Q W q (J M u)‖ * ‖G M b (Q W q u)‖^2) (u : H M) :
+    |⟪Q W q (B (middle M u) (middle M u)), Q W q u⟫_ℝ| ≤
+      D * ‖Q W q (J M u)‖ * ‖G M b (Q W q u)‖^2 := by
+  apply abs_le.mpr
+  constructor
+  · linarith only [bound u]
+  · simpa only [map_neg, neg_apply, neg_neg, inner_neg_right, norm_neg] using bound (-u)
+
+/-- Absolute homogeneous convection bound for all d≥2 on Euclidean space.
+In two dimensions the calibrated constant vanishes by kinetic cancellation. -/
+theorem euclidean_diagonal (n : ℕ) (u : H (CriticalEuclidean.M n)) :
+    let M := CriticalEuclidean.M n
+    let W := physical M true
+    |⟪Q W n (CriticalEuclidean.adv n u), Q W n u⟫_ℝ| ≤
+      euclideanD n * ‖Q W n (J M u)‖ * ‖G M true (Q W n u)‖^2 := by
+  apply two_sided _ n true _ (SpatialFlux.Euclidean.B n)
+  intro v
+  cases n with
+  | zero =>
+    rw [zero_order (physical _ true) (CriticalMetric.kinetic _) _, zero_order (physical _ true) (CriticalMetric.kinetic _) v,
+      CriticalEuclidean.cancellation]
+    simp [euclideanD]
+  | succ d => exact CriticalEuclidean.critical d v
+
+/-- Absolute homogeneous convection bound on the mean-zero unit lattice,
+retaining its calibrated periodic constant and physical Fourier normalization. -/
+theorem periodic_diagonal (n : ℕ) (hom : Bool) (u : H (CriticalPeriodic.M n hom)) :
+    let M := CriticalPeriodic.M n hom
+    let W := physical M (!hom)
+    |⟪Q W n (CriticalPeriodic.adv n hom u), Q W n u⟫_ℝ| ≤
+      periodicD n * ‖Q W n (J M u)‖ * ‖G M (!hom) (Q W n u)‖^2 := by
+  apply two_sided _ n (!hom) _ (SpatialFlux.Periodic.B n hom)
+  intro v
+  cases n with
+  | zero =>
+    rw [zero_order (physical _ (!hom)) (CriticalMetric.kinetic _) _, zero_order (physical _ (!hom)) (CriticalMetric.kinetic _) v,
+      CriticalPeriodic.cancellation]
+    simp [periodicD]
+  | succ d => exact CriticalPeriodic.critical hom d v
+
+#print axioms euclidean_diagonal
+#print axioms periodic_diagonal
+
 #print axioms euclidean
 #print axioms periodic
 end
