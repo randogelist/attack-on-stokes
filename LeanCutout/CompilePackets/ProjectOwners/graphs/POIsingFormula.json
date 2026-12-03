@@ -1,0 +1,170 @@
+{
+  "schema": "PINNED_PROJECT_ROOT_IMPORT_GRAPH_V1",
+  "repository": "randogelist/ISING_CRITICALITY",
+  "revision": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "lean_repository": "leanprover/lean4",
+    "lean_revision": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+    "mathlib_repository": "leanprover-community/mathlib4",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "lean_options": {},
+    "basis": "The root lakefile pins Mathlib directly. Its pinned Mathlib manifest supplies the eight transitive dependencies. The reused lock matches those package revisions and the declared direct Git requirement.",
+    "configuration": [
+      {
+        "upstream_path": "lean-toolchain",
+        "upstream_blob": "025e59548e48cf71f2744154e2890beefe30a258"
+      },
+      {
+        "upstream_path": "lakefile.toml",
+        "upstream_blob": "6cf060f09fe021fceb8a4fe1cb3a929ede89ccff"
+      }
+    ]
+  },
+  "roots": {
+    "PCD.Q3Aggregate": 1,
+    "IsingCriticality.Irrationality": 1
+  },
+  "nodes": {
+    "IsingCriticality.Approximants": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Approximants.lean",
+      "upstream_path": "IsingCriticality/Approximants.lean",
+      "upstream_blob": "7fa00bfee564e057be7009982b060693fc63e929",
+      "imports": [
+        "PCD.Q3Defs"
+      ]
+    },
+    "IsingCriticality.Irrationality": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Irrationality.lean",
+      "upstream_path": "IsingCriticality/Irrationality.lean",
+      "upstream_blob": "2e1e6430664a4a0e50e969084df17f6cbea5c882",
+      "imports": [
+        "IsingCriticality.Approximants",
+        "Mathlib.NumberTheory.Real.Irrational",
+        "Mathlib.Data.Nat.Factorial.Basic"
+      ]
+    },
+    "PCD.Q3Aggregate": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3Aggregate.lean",
+      "upstream_path": "PCD/Q3Aggregate.lean",
+      "upstream_blob": "4e507ae9c7e9f8d3d1e121d4246eb673212bfc83",
+      "imports": [
+        "PCD.Q3D3",
+        "PCD.Q3D4",
+        "PCD.Q3D5",
+        "PCD.Q3D6",
+        "PCD.Q3D7",
+        "PCD.Q3D8",
+        "PCD.Q3D9",
+        "PCD.Q3D10",
+        "PCD.Q3D11"
+      ]
+    },
+    "PCD.Q3BaseBounds": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3BaseBounds.lean",
+      "upstream_path": "PCD/Q3BaseBounds.lean",
+      "upstream_blob": "822ca21179c7107a015cece700dd0ca848ae940f",
+      "imports": [
+        "PCD.Q3Defs"
+      ]
+    },
+    "PCD.Q3D10": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3D10.lean",
+      "upstream_path": "PCD/Q3D10.lean",
+      "upstream_blob": "14b80b352fd5b57726d8a7364a8e1f531756a6dd",
+      "imports": [
+        "PCD.Q3BaseBounds"
+      ]
+    },
+    "PCD.Q3D11": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3D11.lean",
+      "upstream_path": "PCD/Q3D11.lean",
+      "upstream_blob": "9b05723312ce1eae537c1cba2436647bd77952a2",
+      "imports": [
+        "PCD.Q3BaseBounds"
+      ]
+    },
+    "PCD.Q3D3": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3D3.lean",
+      "upstream_path": "PCD/Q3D3.lean",
+      "upstream_blob": "d3efd097b2d5dd9afa3d6daf26274531bc12ad6d",
+      "imports": [
+        "PCD.Q3BaseBounds"
+      ]
+    },
+    "PCD.Q3D4": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3D4.lean",
+      "upstream_path": "PCD/Q3D4.lean",
+      "upstream_blob": "14492aba04ee54fe94ec6e44cff5c7e5d3c2431d",
+      "imports": [
+        "PCD.Q3BaseBounds"
+      ]
+    },
+    "PCD.Q3D5": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3D5.lean",
+      "upstream_path": "PCD/Q3D5.lean",
+      "upstream_blob": "eb71540511d61d30393a80cd948e495f49c2da7c",
+      "imports": [
+        "PCD.Q3BaseBounds"
+      ]
+    },
+    "PCD.Q3D6": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3D6.lean",
+      "upstream_path": "PCD/Q3D6.lean",
+      "upstream_blob": "f2792c66ad5cd7500b1881e3bf2841da8c029d3e",
+      "imports": [
+        "PCD.Q3BaseBounds"
+      ]
+    },
+    "PCD.Q3D7": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3D7.lean",
+      "upstream_path": "PCD/Q3D7.lean",
+      "upstream_blob": "408cde07a886b836415f3a5f9658f2afea3d5925",
+      "imports": [
+        "PCD.Q3BaseBounds"
+      ]
+    },
+    "PCD.Q3D8": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3D8.lean",
+      "upstream_path": "PCD/Q3D8.lean",
+      "upstream_blob": "24d93718b2216ee91d9cdc64fdc6c2f1c67ff84f",
+      "imports": [
+        "PCD.Q3BaseBounds"
+      ]
+    },
+    "PCD.Q3D9": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3D9.lean",
+      "upstream_path": "PCD/Q3D9.lean",
+      "upstream_blob": "b64ec084416fdabf15f002ca9a1710dcb1df5d1b",
+      "imports": [
+        "PCD.Q3BaseBounds"
+      ]
+    },
+    "PCD.Q3Defs": {
+      "path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3Defs.lean",
+      "upstream_path": "PCD/Q3Defs.lean",
+      "upstream_blob": "c06e851b327a8732126927f4529015922f13520b",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ]
+    }
+  },
+  "external_mathlib": [
+    "Mathlib.Analysis.SpecialFunctions.Exp",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Data.Nat.Factorial.Basic",
+    "Mathlib.NumberTheory.Real.Irrational",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "external_lean": []
+}
