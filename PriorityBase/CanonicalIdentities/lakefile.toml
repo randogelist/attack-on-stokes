@@ -656,14 +656,16 @@ globs = [
 [[lean_lib]]
 name = "StrongMeasuremanPhysical"
 srcDir = "../../B-Tier-Major-Major"
-roots = ["StrongMeasuremanPhysicalData", "StrongMeasuremanPhysicalEvolution", "StrongMeasuremanPhysicalForce", "StrongMeasuremanPhysicalGraph", "StrongMeasuremanPhysicalHit", "StrongMeasuremanPhysicalSelection", "StrongMeasuremanDU03Comparison", "StrongMeasuremanPhysicalFamily"]
+roots = ["StrongMeasuremanPhysicalData", "StrongMeasuremanPhysicalEvolution", "StrongMeasuremanPhysicalForce", "StrongMeasuremanPhysicalGraph", "StrongMeasuremanPhysicalHit", "StrongMeasuremanPhysicalSelection", "StrongMeasuremanDU03Comparison", "StrongMeasuremanPhysicalFamily", "StrongMeasuremanPhysicalWindowLaw"]
 globs = [
   "StrongMeasuremanGlobalForcing",
   "StrongMeasuremanHalfLineResponse",
   "StrongMeasuremanHorizonResponse",
   "StrongMeasuremanPhysicalCoordinate",
   "StrongMeasuremanPhysicalFamily",
+  "StrongMeasuremanRegisteredTorus",
   "StrongMeasuremanPhysicalFamilyLaw",
+  "StrongMeasuremanPhysicalWindowLaw",
   "StrongMeasuremanWindows",
   "StrongMeasuremanAtlas",
   "StrongMeasuremanDU03Comparison",

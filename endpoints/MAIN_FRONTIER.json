@@ -1544,6 +1544,18 @@
     "scope": "Common Galerkin action and physical Ehrenfest record junction; two complementary open closure hypotheses for existing M7/M8. No goal or canonical target-count change."
   },
   "checkpoint_major_major": {
+    "all_dimensions": {
+      "endpoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS",
+      "document": "B-Tier-Major-Major/README.md",
+      "spine": "endpoints/MAJOR_MAJOR_SPINE.json",
+      "scope": "Every d ≥ 2, both domains, every ν > 0. The law is independent of ν. The successful route may depend on the triple.",
+      "status": "OPEN_B_TIER",
+      "assembly": "StrongMeasureman.AllDimensions.MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes",
+      "source": "B-Tier-Major-Major/stage_5/MMFrontier.lean",
+      "candidate_status": "uncompiled",
+      "verified": false,
+      "changes_master_counts": false
+    },
     "name": "Checkpoint_Major_Major",
     "kind": "B_TIER_RESEARCH_PRIORITY",
     "endpoint": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN",
@@ -1555,7 +1567,6 @@
     "open_inputs": [
       "Periodic fixed-law budget coverage",
       "Whole-space fixed-law budget coverage on each integer horizon",
-      "Periodic almost-sure native admission",
       "Whole-space almost-sure native admission",
       "Periodic to whole-space budget transfer",
       "Whole-space to periodic budget transfer"
@@ -1570,7 +1581,7 @@
         "T^3",
         "R^3"
       ],
-      "status": "B_TIER_CONDITIONAL_NATIVE_REALIZATION_OPEN",
+      "status": "T3_PHYSICAL_FAMILY_LEAN_CHECKED_R3_NATIVE_REALIZATION_OPEN",
       "assumptions": [
         "Measurable admitted trace images and sound unique ordinary solutions",
         "Trace-preserving restriction on admitted quotient classes",
@@ -1585,7 +1596,7 @@
       "first_target": "SM-T09",
       "first_identity": "SM-T10",
       "equivalence": "SM-IFF",
-      "verified": 3,
+      "verified": 9,
       "closure_plan": "endpoints/T3_STRONG_MEASUREMAN_PLAN.md"
     }
   }

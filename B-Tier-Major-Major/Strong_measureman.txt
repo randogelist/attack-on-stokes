@@ -32,6 +32,16 @@ lifespan T_* is infinite exactly on Reg_D.
 
   Strong_D(ν,μ_D)  ⇔  μ_D(A_D) = 1.
 
+For SM-T09 select the §9 compatible-family construction on T³.
+G_{T,ν} is StrongMeasureman.PhysicalFamily.Global hν and tr₀ is
+StrongMeasureman.PhysicalFamily.trace. Each positive integer window has
+a strict M7 representative centered on the actual physical graph with
+zero correction and the original H½ readout. Global membership includes
+a common ordinary unforced orbit. The velocity and mean-zero pressure
+agree on every closed window. The law on smooth fields is
+StrongMeasureman.TorusGaussian.fieldLaw with real Fourier variances
+exp(−2|k|²). RegisteredTorus.strong ν hν is the probability-one claim.
+
 The Major-Major objective is Strong_T(ν,μ_T) ⇔ Strong_R(ν,μ_R).
 Proving this equivalence alone would leave both truth values undecided.
 
@@ -70,10 +80,14 @@ By continuity of probability from above and below,
 
   δ_T = lim_m μ_T(K_T > m) + lim_m μ_T(S_m ∖ A_T).
 
-First analytical obligations
+Budget and lift for the selected periodic model
 
   (T-budget)  lim_m μ_T(K_T > m) = 0.
   (T-lift)    μ_T(S_m ∖ A_T) = 0 for every positive integer m.
+
+The lift now holds pointwise on Reg_T by PhysicalFamily.exists_of_orbit.
+RegisteredTorus.tendsto_budget_tail_failure proves
+δ_T = lim_m μ_T(K_T > m). Its vanishing remains the open T-budget input.
 
 Together these are necessary and sufficient for T3_STRONG_MEASUREMAN.
 Equivalently, ∀ ε > 0 ∃ finite m, μ_T(S_m ∩ A_T) ≥ 1−ε.
@@ -185,7 +199,8 @@ proof of both endpoints would also settle the equivalence.
 
 The opt-in XRegular target proves the native torus action dichotomy.
 SM-T10 and SM03 also compile with their stated assumptions. Fixed-law
-coverage, global native admission and unconditional transfer remain open.
+budget coverage, probability-one admission and unconditional transfer remain open.
+The original-trace lift is proved for the selected periodic family in §1.
 
 9. Shared 3D GGH realization on the two domains
 
