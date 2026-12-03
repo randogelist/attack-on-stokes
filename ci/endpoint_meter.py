@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import graphlib
 from collections import defaultdict
 import subprocess
 import sys
@@ -24,8 +25,20 @@ def rows(path):
 
 def render(repo, lean=None):
     imports = repo / "endpoints/native-imports"
-    current = {(r["importing_module"], r["imported_module"]) for r in rows(imports / "project-imports.tsv")
-               if r["provider"] == "mathlib"}
+    package = ActivePackage(repo)
+    graph = {name: set() for name in package.glob_modules()}
+    external_callers = set()
+    current = set()
+    for row in rows(imports / "project-imports.tsv"):
+        caller, dep, provider = row["importing_module"], row["imported_module"], row["provider"]
+        local_deps = graph.setdefault(caller, set())
+        if provider == "project":
+            graph.setdefault(dep, set())
+            local_deps.add(dep)
+        elif provider != "toolchain":
+            external_callers.add(caller)
+            if provider == "mathlib":
+                current.add((caller, dep))
     retired = {(r["caller"], r["retired_import"]) for r in rows(imports / "replacements.tsv")
                if r["mark"] == "!=!" and r["retired_import"].split(".")[0] == "Mathlib"}
     if current & retired:
@@ -33,11 +46,18 @@ def render(repo, lean=None):
 
     current_names = {name for _, name in current}
     retired_names = {name for _, name in retired} - current_names
-    native = endpoint_results(ENTRYPOINTS, ActivePackage(repo), lean)
+    candidates = set()
+    for name in graphlib.TopologicalSorter(graph).static_order():
+        if name not in external_callers and graph[name] <= candidates:
+            candidates.add(name)
+    builds = endpoint_results([*sorted(candidates), *ENTRYPOINTS], package, lean)
+    native_modules = sum(builds[name] for name in candidates)
+    native_entrypoints = sum(builds[name] for name in ENTRYPOINTS)
     tracks = [
         ("Direct Mathlib import sites", len(retired), len(current)),
         ("Distinct direct Mathlib import names", len(retired_names), len(current_names)),
-        ("Published Lean entrypoints building without external imports", sum(native.values()), len(native) - sum(native.values())),
+        ("Active project modules building without external imports", native_modules, len(graph) - native_modules),
+        ("Published entrypoints building without external imports", native_entrypoints, len(ENTRYPOINTS) - native_entrypoints),
     ]
     lines = ["| Nativization | Closed | Open | Complete |", "| --- | ---: | ---: | ---: |"]
     for label, done, remaining in tracks:
@@ -59,7 +79,7 @@ def render(repo, lean=None):
         "# Mathlib import index", "", "## Nativization meter", "", meter, "",
         "A closed site is a reviewed replacement of one import in one project caller. "
         "A distinct import name closes when it has a verified replacement and no current direct callers. "
-        "An entrypoint closes when its full source closure builds in isolation with only the pinned Lean distribution.", "",
+        "A project module or entrypoint closes when its full source closure builds in isolation with only the pinned Lean distribution.", "",
         "[Every transitive Mathlib import](endpoints/native-imports/mathlib-imports.tsv) · "
         "[Current callers by import](endpoints/native-imports/direct-external.tsv) · "
         "[Replacement proofs](endpoints/native-imports/README.md#verified-replacements)", "",

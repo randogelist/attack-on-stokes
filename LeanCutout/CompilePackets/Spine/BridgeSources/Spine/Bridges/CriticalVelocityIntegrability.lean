@@ -1,3 +1,4 @@
+import Spine.Bridges.FourierScale
 import Spine.Bridges.CriticalInteriorPhysical
 import PriorityIdentities.FouriermanLattice
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
@@ -73,7 +74,9 @@ theorem euclidean_weights (d : ℕ) :
     ∃ N : ℕ, MemLp (fun ξ => ((1+(physical (FourierTrace.euclidean d) true).ρ ξ)^N)⁻¹) 2 volume := by
   let W := physical (FourierTrace.euclidean d) true
   have bounds (ξ : Euclidean d) : ‖ξ‖ ∈ Icc 0 (W.ρ ξ) :=
-    ⟨norm_nonneg _,by rw [euclidean_wave]; nlinarith [mul_nonneg (show 0 ≤ 2*Real.pi-1 by linarith [Real.pi_gt_three]) (norm_nonneg ξ)]⟩
+    ⟨norm_nonneg _, by
+      rw [euclidean_wave]
+      exact le_mul_of_one_le_left (norm_nonneg ξ) FourierScale.one_le_two_pi⟩
   refine ⟨bounds, d+1, ?_⟩
   apply inv_memLp
   · have H := integrable_one_add_norm (μ := (volume : Measure (Euclidean d))) (r := ((d+1:ℕ):ℝ))
@@ -125,7 +128,7 @@ theorem periodic_weights (d : ℕ) (hom : Bool) :
   have bounds (k : Lattice d) : ‖latticeFrequency k.val‖ ∈ Icc 0 (W.ρ k) := by
     refine ⟨norm_nonneg _, ?_⟩
     rw [periodic_wave, lattice_length]
-    nlinarith [mul_nonneg (show 0 ≤ 2*Real.pi-1 by linarith [Real.pi_gt_three]) (norm_nonneg (latticeFrequency k.val))]
+    exact le_mul_of_one_le_left (norm_nonneg _) FourierScale.one_le_two_pi
   refine ⟨bounds, 2*N, ?_⟩
   apply inv_memLp
   · apply integrable_count_iff.mpr

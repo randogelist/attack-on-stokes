@@ -19,8 +19,8 @@ private theorem inequality {W : Radius M} (D : Fin d → Direction W)
     (v : Ω → Velocity d) (w : Field M) (g : Fin d → Field M)
     (hw : ⇑w =ᵐ[M.μ] fun ξ => W.ρ ξ^(j+1) • v ξ)
     (hg : ∀ i, ⇑(g i) =ᵐ[M.μ] fun ξ => (((D i).q ξ : ℂ)*Complex.I)^(j+1) • v ξ) :
-    ‖w‖^2 ≤ (d:ℝ)^j * ∑ i, ‖g i‖^2 := by
-  let C := (d:ℝ)^j
+    ‖w‖^2 ≤ (d : ℝ) ^ (j + 1) * ∑ i, ‖g i‖^2 := by
+  let C := (d : ℝ) ^ (j + 1)
   have int (i : Fin d) : Integrable (fun ξ => ‖g i ξ‖^2) M.μ := (Lp.memLp (g i)).integrable_norm_pow (p:=2) (by decide)
   have hc : Integrable (fun ξ => C*(∑ i, ‖g i ξ‖^2)) M.μ := (integrable_finsetSum _ (fun i _ => int i)).const_mul C
   have e : (∫ ξ, C*(∑ i, ‖g i ξ‖^2) ∂M.μ) = C*∑ i, ‖g i‖^2 := by
@@ -29,8 +29,8 @@ private theorem inequality {W : Radius M} (D : Fin d → Direction W)
   rw [square,←e]
   apply integral_mono_ae ((Lp.memLp w).integrable_norm_pow (p:=2) (by decide)) hc
   filter_upwards [hw,ae_all_iff.mpr hg] with ξ h hh
-  have base := pow_sum_le_card_mul_sum_pow (s:=Finset.univ) (f:=fun i => (D i).q ξ^2)
-    (fun i _ => sq_nonneg _) j
+  have base := GraphFourierOrbits.coordinateMomentBound (fun i => (D i).q ξ ^ 2)
+    (fun i => sq_nonneg _) j
   have rs : W.ρ ξ ^2 = ∑ i, (D i).q ξ^2 := by
     rw [radius,Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
   have gNorm (i : Fin d) : ‖g i ξ‖^2 = (((D i).q ξ)^2)^(j+1)*‖v ξ‖^2 := by
@@ -54,7 +54,7 @@ private theorem fromCoordinates {τ : Type*} [TopologicalSpace τ] {W : Radius M
     (hw : ∀ t, ⇑(w t) =ᵐ[M.μ] fun ξ => W.ρ ξ^(j+1) • u t ξ)
     (hg : ∀ i t, ⇑(g i t) =ᵐ[M.μ] fun ξ => (((D i).q ξ : ℂ)*Complex.I)^(j+1) • u t ξ) :
     Continuous w := by
-  have dist (s t : τ) : ‖w s - w t‖^2 ≤ (d:ℝ)^j*∑ i, ‖g i s - g i t‖^2 := by
+  have dist (s t : τ) : ‖w s - w t‖^2 ≤ (d : ℝ) ^ (j + 1) * ∑ i, ‖g i s - g i t‖^2 := by
     apply inequality D radius j (fun ξ => u s ξ - u t ξ) _ (fun i => g i s - g i t)
     · filter_upwards [Lp.coeFn_sub (w s) (w t),hw s,hw t] with ξ h₁ hs ht
       rw [h₁]; change w s ξ - w t ξ = _; rw [hs,ht,smul_sub]
@@ -64,8 +64,8 @@ private theorem fromCoordinates {τ : Type*} [TopologicalSpace τ] {W : Radius M
   apply continuous_iff_continuousAt.mpr
   intro t
   rw [ContinuousAt,tendsto_iff_norm_sub_tendsto_zero]
-  have lim : Tendsto (fun s => (d:ℝ)^j*∑ i, ‖g i s-g i t‖^2) (𝓝 t) (𝓝 0) := by
-    have c : Continuous (fun s => (d:ℝ)^j*∑ i, ‖g i s-g i t‖^2) := by fun_prop (disch := assumption)
+  have lim : Tendsto (fun s => (d : ℝ) ^ (j + 1) * ∑ i, ‖g i s-g i t‖^2) (𝓝 t) (𝓝 0) := by
+    have c : Continuous (fun s => (d : ℝ) ^ (j + 1) * ∑ i, ‖g i s-g i t‖^2) := by fun_prop (disch := assumption)
     simpa using (c.continuousAt (x:=t)).tendsto
   have sq := squeeze_zero' (Eventually.of_forall fun s => sq_nonneg ‖w s - w t‖)
     (Eventually.of_forall fun s => dist s t) lim

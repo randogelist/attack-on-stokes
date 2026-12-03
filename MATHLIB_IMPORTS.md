@@ -4,13 +4,14 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 3 | 419 | 0.7% |
-| Distinct direct Mathlib import names | 0 | 193 | 0% |
-| Published Lean entrypoints building without external imports | 0 | 4 | 0% |
+| Direct Mathlib import sites | 10 | 413 | 2.4% |
+| Distinct direct Mathlib import names | 4 | 189 | 2.1% |
+| Active project modules building without external imports | 5 | 588 | 0.8% |
+| Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
 
-A closed site is a reviewed replacement of one import in one project caller. A distinct import name closes when it has a verified replacement and no current direct callers. An entrypoint closes when its full source closure builds in isolation with only the pinned Lean distribution.
+A closed site is a reviewed replacement of one import in one project caller. A distinct import name closes when it has a verified replacement and no current direct callers. A project module or entrypoint closes when its full source closure builds in isolation with only the pinned Lean distribution.
 
 [Every transitive Mathlib import](endpoints/native-imports/mathlib-imports.tsv) · [Current callers by import](endpoints/native-imports/direct-external.tsv) · [Replacement proofs](endpoints/native-imports/README.md#verified-replacements)
 
@@ -26,7 +27,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Algebra.MonoidAlgebra.Basic` | 1 | — |
 | `Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset` | 1 | — |
 | `Mathlib.Algebra.Order.BigOperators.Ring.Finset` | 1 | — |
-| `Mathlib.Algebra.Order.Chebyshev` | 1 | — |
+| `Mathlib.Algebra.Order.Chebyshev` | 0 | `!=!` `Spine.Bridges.GraphFourierOrbits` |
 | `Mathlib.Algebra.Order.Floor.Semiring` | 1 | — |
 | `Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension` | 2 | — |
 | `Mathlib.Analysis.Calculus.BumpFunction.InnerProduct` | 2 | — |
@@ -94,7 +95,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.ODE.Gronwall` | 2 | — |
 | `Mathlib.Analysis.ODE.PicardLindelof` | 1 | — |
 | `Mathlib.Analysis.PSeries` | 2 | — |
-| `Mathlib.Analysis.Real.Pi.Bounds` | 3 | `!=!` `PriorityIdentities.FouriermanLattice` |
+| `Mathlib.Analysis.Real.Pi.Bounds` | 0 | `!=!` `PriorityIdentities.FouriermanLattice`, `!=!` `Spine.Bridges.EuclideanSobolev`, `!=!` `Spine.Bridges.SobolevProduct`, `!=!` `Spine.Bridges.WR05C_L5_TRACE_Native` |
 | `Mathlib.Analysis.Real.Sqrt` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Complex.Log` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Exp` | 1 | — |
@@ -111,7 +112,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.SpecialFunctions.Pow.NNReal` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Pow.Real` | 4 | — |
 | `Mathlib.Analysis.SpecialFunctions.SmoothTransition` | 1 | — |
-| `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | 1 | — |
+| `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | 2 | — |
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` | 1 | — |
 | `Mathlib.Analysis.SpecificLimits.Basic` | 1 | — |
 | `Mathlib.Analysis.SumIntegralComparisons` | 1 | — |
@@ -211,5 +212,5 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Semicontinuity.Basic` | 1 | — |
 | `Mathlib.Topology.Separation.Hausdorff` | 1 | — |
 | `Mathlib.Topology.Sequences` | 4 | — |
-| `Mathlib.Topology.UniformSpace.CompactConvergence` | 2 | — |
-| `Mathlib.Topology.UniformSpace.UniformConvergence` | 1 | — |
+| `Mathlib.Topology.UniformSpace.CompactConvergence` | 0 | `!=!` `MeasuremanSmoothFields`, `!=!` `StrongMeasuremanSynthesis` |
+| `Mathlib.Topology.UniformSpace.UniformConvergence` | 0 | `!=!` `QuasiFeffermanB.EnergyWeakContinuity` |

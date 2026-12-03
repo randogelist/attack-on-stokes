@@ -1,3 +1,4 @@
+import Spine.Bridges.FourierScale
 import Spine.Bridges.WR05C_L5_TRACE_Native
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 namespace AttackOnStokes.Bridges.FourierWeight
@@ -21,7 +22,7 @@ theorem pointwise {δ q : ℝ} (hδ : 0 ≤ δ) (hq : 0 ≤ q) (hn : 0 < δ+q) (
     a^(r/2) ≤ (2*Real.pi)^|r| * b^(r/2) ∧ b^(r/2) ≤ (2*Real.pi)^|r| * a^(r/2) := by
   let a := δ+4*Real.pi^2*q
   let b := δ+q
-  have hπ : 1 ≤ 4*Real.pi^2 := by nlinarith [Real.pi_gt_three,sq_nonneg (Real.pi-3)]
+  have hπ := FourierScale.one_le_four_pi_sq
   have lo : b ≤ a := by dsimp [a,b]; nlinarith [mul_nonneg (sub_nonneg.mpr hπ) hq]
   have hi : a ≤ (2*Real.pi)^2*b := by dsimp [a,b]; nlinarith [mul_nonneg (sub_nonneg.mpr hπ) hδ]
   have hb : 0 < b := hn

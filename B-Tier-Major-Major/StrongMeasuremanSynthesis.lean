@@ -1,6 +1,5 @@
 import StrongMeasuremanDatum
 import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Topology.UniformSpace.CompactConvergence
 
 /-! Synthesis in the smooth periodic data code. The sum is taken in the
 original Fréchet topology, simultaneously on the physical torus field,
@@ -18,10 +17,11 @@ private theorem summable_continuousMaps {ι D V : Type*} [TopologicalSpace D]
     (hb : Summable b) (hbound : ∀ i x, ‖f i x‖ ≤ b i) : Summable f := by
   let s : C(D,V) := ⟨fun x => ∑' i, f i x,
     continuous_tsum (fun i => (f i).continuous) hb hbound⟩
-  refine ⟨s, ContinuousMap.tendsto_of_tendstoLocallyUniformly ?_⟩
-  simpa only [s, ContinuousMap.coe_mk, ContinuousMap.coe_sum, Finset.sum_apply,
-    SummationFilter.unconditional_filter] using
-    (tendstoUniformly_tsum hb hbound).tendstoLocallyUniformly
+  refine ⟨s, tendsto_field_of_compact_bounds ?_⟩
+  intro K _ δ hδ
+  filter_upwards [Metric.tendstoUniformly_iff.mp (tendstoUniformly_tsum hb hbound) δ hδ]
+    with S hS x _
+  simpa only [s, ContinuousMap.coe_mk, ContinuousMap.coe_sum, Finset.sum_apply] using hS x
 
 /-- A summable majorant for the physical fields and for each order of the
 lifted jets gives convergence to a smooth, mean-zero, solenoidal field. -/
