@@ -42,3 +42,5 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.restartGradient_time_L2
 #print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_energy
 #print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_dissipation
+#print axioms MethbokeAddon.QuasiFeffermanA.measurable_forcedHeatMode
+#print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_spectral_budget
