@@ -69,6 +69,8 @@ import Spine.Bridges.M6_7
 import Spine.Bridges.D4_CRITICAL
 import Spine.Bridges.HomogeneousDiagonal
 import Spine.Bridges.CriticalAbsorption
+import Spine.Bridges.CriticalBarrier
+import Spine.Bridges.KineticFourier
 import Spine.Bridges.CriticalLocalPrefix
 import Spine.Bridges.StokesJoin
 import Spine.Bridges.EH03
