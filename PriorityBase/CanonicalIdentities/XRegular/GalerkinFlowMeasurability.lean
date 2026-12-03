@@ -114,5 +114,39 @@ theorem measurable_galerkinState {α : Type*} [m : MeasurableSpace α] {ν : ℝ
 
 #print axioms measurable_galerkinState
 
+/-- The finite energy estimate controls nearby initial states uniformly on bounded time
+intervals. Consequently the native Galerkin state is jointly continuous in datum and time. -/
+theorem continuous_galerkinState_joint {P : Type*} [TopologicalSpace P] {ν : ℝ}
+    (hν : 0 ≤ ν) {N : ℕ} {datum : P → Field}
+    (g : ∀ a, GalerkinSolution ν (datum a) N)
+    (hinit : Continuous (fun a => restrictFiniteState N ((g a).coeff 0))) :
+    Continuous (fun p : P × ℝ≥0 => restrictFiniteState N ((g p.1).coeff (p.2 : ℝ))) := by
+  apply continuous_iff_continuousAt.mpr
+  intro p
+  let E := stateEnergy N (state (g p.1) 0) + 1
+  have hE : stateEnergy N (state (g p.1) 0) < E := lt_add_one _
+  have near : ∀ᶠ q : P × ℝ≥0 in 𝓝 p, stateEnergy N (state (g q.1) 0) < E :=
+    (((continuous_stateEnergy N).comp hinit).comp continuous_fst).continuousAt.eventually_lt
+      continuousAt_const hE
+  obtain ⟨K, hK⟩ := stateEstimate hν N E
+  have htime : Continuous (fun t : ℝ≥0 => state (g p.1) t) :=
+    (g p.1).finite_continuousOn.comp_continuous continuous_subtype_val (fun t => t.property)
+  have he : Continuous (fun q : P × ℝ≥0 => Real.exp ((K : ℝ) * (q.2 : ℝ))) :=
+    Real.continuous_exp.comp (continuous_const.mul (continuous_subtype_val.comp continuous_snd))
+  rw [ContinuousAt, tendsto_iff_dist_tendsto_zero]
+  refine squeeze_zero' (g := fun q : P × ℝ≥0 =>
+      dist (state (g q.1) 0) (state (g p.1) 0) * Real.exp ((K : ℝ) * (q.2 : ℝ)) +
+        dist (state (g p.1) q.2) (state (g p.1) p.2))
+    (Eventually.of_forall fun _ => dist_nonneg) ?_ ?_
+  · filter_upwards [near] with q hq
+    have bound := hK (g q.1) (g p.1) hq.le hE.le q.2
+    exact (dist_triangle (state (g q.1) q.2) (state (g p.1) q.2) (state (g p.1) p.2)).trans
+      (add_le_add bound le_rfl)
+  · have hi := tendsto_iff_dist_tendsto_zero.mp ((hinit.comp continuous_fst).tendsto p)
+    have ht := tendsto_iff_dist_tendsto_zero.mp ((htime.comp continuous_snd).tendsto p)
+    simpa [Function.comp_def] using (hi.mul (he.tendsto p)).add ht
+
+#print axioms continuous_galerkinState_joint
+
 end
 end AttackOnStokes.XRegular

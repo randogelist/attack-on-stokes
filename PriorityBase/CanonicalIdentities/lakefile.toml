@@ -448,6 +448,7 @@ globs = [
   "XRegular.Terminal",
   "XRegular.StrongMeasuremanBudget",
   "XRegular.GalerkinFlowMeasurability",
+  "XRegular.GalerkinFlowContinuity",
   "XRegular.GalerkinMeasurableData",
 ]
 
@@ -472,6 +473,7 @@ globs = [
   "StrongMeasuremanFiniteSections",
   "StrongMeasuremanAction",
   "StrongMeasuremanDatum",
+  "StrongMeasuremanActionContinuity",
 ]
 
 [[lean_lib]]
