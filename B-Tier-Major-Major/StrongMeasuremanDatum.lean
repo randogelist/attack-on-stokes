@@ -110,4 +110,40 @@ theorem measurable_sample_periodicCodeBudgetAction {Ω : Type*} [MeasurableSpace
     Measurable (torusBudgetAction ν hν n ∘ periodicCodeDatum ∘ code) :=
   (measurable_periodicCodeBudgetAction ν hν n).comp hcode
 
+open scoped ENNReal
+
+/-- The countable supremum of the native cutoff actions is Borel on the original code. -/
+theorem measurable_periodicCodeSupBudget (ν : ℝ) (hν : 0 < ν) :
+    @Measurable (Measureman.periodicSmoothData 3) ℝ≥0∞ (borel _) _
+      (fun z => ⨆ n, torusBudgetAction ν hν n (periodicCodeDatum z)) := by
+  borelize ↥(Measureman.periodicSmoothData 3)
+  exact Measurable.iSup (measurable_periodicCodeBudgetAction ν hν)
+
+/-- A finite budget threshold selects a Borel set of the original smooth fields. -/
+theorem measurableSet_periodicCodeBudgetSection (ν : ℝ) (hν : 0 < ν) (M : ℕ) :
+    @MeasurableSet (Measureman.periodicSmoothData 3) (borel _)
+      {z | (⨆ n, torusBudgetAction ν hν n (periodicCodeDatum z)) ≤ (M : ℝ≥0∞)} := by
+  borelize ↥(Measureman.periodicSmoothData 3)
+  exact measurableSet_le (measurable_periodicCodeSupBudget ν hν) measurable_const
+
+/-- Pullback of the supremum along the original sample-to-code map. -/
+theorem measurable_sample_periodicCodeSupBudget {Ω : Type*} [MeasurableSpace Ω]
+    (code : Ω → Measureman.periodicSmoothData 3)
+    (hcode : @Measurable Ω _ _ (borel _) code) (ν : ℝ) (hν : 0 < ν) :
+    Measurable (fun s => ⨆ n, torusBudgetAction ν hν n (periodicCodeDatum (code s))) :=
+  (measurable_periodicCodeSupBudget ν hν).comp hcode
+
+/-- The original samples satisfying a finite budget threshold form a measurable event. -/
+theorem measurableSet_sample_periodicCodeBudgetSection {Ω : Type*} [MeasurableSpace Ω]
+    (code : Ω → Measureman.periodicSmoothData 3)
+    (hcode : @Measurable Ω _ _ (borel _) code) (ν : ℝ) (hν : 0 < ν) (M : ℕ) :
+    MeasurableSet {s | (⨆ n, torusBudgetAction ν hν n (periodicCodeDatum (code s))) ≤
+      (M : ℝ≥0∞)} :=
+  hcode (measurableSet_periodicCodeBudgetSection ν hν M)
+
+#print axioms measurable_periodicCodeSupBudget
+#print axioms measurableSet_periodicCodeBudgetSection
+#print axioms measurable_sample_periodicCodeSupBudget
+#print axioms measurableSet_sample_periodicCodeBudgetSection
+
 end StrongMeasureman
