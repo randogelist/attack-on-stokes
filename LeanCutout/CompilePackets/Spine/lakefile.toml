@@ -187,8 +187,8 @@ globs = [
 [[lean_lib]]
 name = "StrongMeasuremanGlobalResponse"
 srcDir = "../../../B-Tier-Major-Major"
-roots = ["StrongMeasuremanGlobalForcing"]
-globs = ["StrongMeasuremanGlobalForcing"]
+roots = ["StrongMeasuremanGlobalForcing", "StrongMeasuremanHorizonResponse", "StrongMeasuremanHalfLineResponse"]
+globs = ["StrongMeasuremanGlobalForcing", "StrongMeasuremanHorizonResponse", "StrongMeasuremanHalfLineResponse"]
 
 [[lean_lib]]
 name = "StrongMeasuremanAtlas"
