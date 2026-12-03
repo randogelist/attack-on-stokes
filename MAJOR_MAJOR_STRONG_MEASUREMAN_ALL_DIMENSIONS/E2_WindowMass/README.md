@@ -4,6 +4,8 @@ For measurable sections, the all-window mass is the infimum over horizons of the
 
 Public module [MMWindowMass.lean](MMWindowMass.lean) · Lean declaration [window_mass](../dependencies/MMWindowMass.lean)
 
+[E2 B-Tier instructions and project endpoint index](B-Tier/INSTRUCTIONS.md)
+
 ## Local proof and handoff
 
 1. Apply `window_mass μ W c hS` to E1’s sections. For each horizon `m` and tolerance `ε > 0`, bound the mass of one finite union of valid chart tests inside a section. Allow its budget to depend on both parameters. Deduce `hcover : ∀ m, (⨆ k, μ (finiteTraces W c m k)) = 1`. [Window-mass identity](../dependencies/MMWindowMass.lean)
