@@ -529,6 +529,8 @@ globs = [
   "XRegular.QFAComparisonEdges",
   "XRegular.QFAMovingTestEdges",
   "XRegular.QFAStressWorkEdges",
+  "XRegular.QFAFiniteWorkLimit",
+  "XRegular.QFAKineticSignedEdges",
   "XRegular.QFAClosureEdges",
   "XRegular.QFAEdgeClosurePacket",
   "XRegular.GalerkinFlowMeasurability",
