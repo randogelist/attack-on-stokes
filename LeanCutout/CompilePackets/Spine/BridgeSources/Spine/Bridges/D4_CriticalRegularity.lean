@@ -1,5 +1,5 @@
 import Spine.Bridges.M3_1
-import Spine.Bridges.CriticalGraphCovariance
+import Spine.Bridges.CriticalGraphOrbit
 import Spine.Bridges.CriticalTraceReadout
 import Spine.Bridges.CriticalRestartRestriction
 import Spine.Bridges.CriticalRadialContinuity
