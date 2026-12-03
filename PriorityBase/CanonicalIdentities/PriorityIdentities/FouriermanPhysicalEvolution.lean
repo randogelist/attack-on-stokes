@@ -63,7 +63,8 @@ def fouriermanMomentumRate (ν : ℝ) (F : Lp V 1 μ) (ξ : G) : V :=
      (Complex.I * fouriermanPressureAmplitude μ wave F F ξ) • wave ξ)
 
 include hw in
-private theorem pressure_split (F : Lp V 1 μ) :
+/-- The conservative and normalized-pressure formula is the projected bare convection. -/
+theorem fourierman_bare_pressure_split (F : Lp V 1 μ) :
     fouriermanBareConvection μ wave F F =ᵐ[μ] fun ξ =>
       (∫ y, (Complex.I * inner ℂ (wave ξ) (F y)) • F (ξ-y) ∂μ) +
         (Complex.I * fouriermanPressureAmplitude μ wave F F ξ) • wave ξ := by
@@ -86,7 +87,7 @@ private theorem physical_rate {Y : Type*} [NormedAddCommGroup Y] [NormedSpace �
   refine ⟨fun t => Z t - D t,S.continuous.comp_continuousOn (hZ.sub hD),?_,fun t ht =>
     S.hasFDerivAt.comp_hasDerivAt t (hd t ht)⟩
   intro t ht
-  filter_upwards [Lp.coeFn_sub (Z t) (D t),(he t ht).1,(he t ht).2,pressure_split μ wave hw (F t)]
+  filter_upwards [Lp.coeFn_sub (Z t) (D t),(he t ht).1,(he t ht).2,fourierman_bare_pressure_split μ wave hw (F t)]
     with ξ hr hz hd hp
   rw [hr,Pi.sub_apply,hz,hd,hp]
   rfl

@@ -15,7 +15,7 @@ def fouriermanBareConvection (F H : Lp V 1 μ) (x : G) : V :=
 
 omit [μ.IsAddRightInvariant] in
 include hw in
-private theorem bare_measurable (F H : Lp V 1 μ) :
+theorem fourierman_bare_measurable (F H : Lp V 1 μ) :
     StronglyMeasurable (fouriermanBareConvection μ wave F H) := by
   apply StronglyMeasurable.integral_prod_right' (f := fun z : G × G =>
     (Complex.I * inner ℂ (wave z.1) (F z.2)) • (ℂ ∙ wave z.1)ᗮ.starProjection (H (z.1-z.2)))
@@ -31,6 +31,54 @@ private theorem lag_eq (F H : Lp V 1 μ) {b : ℝ} (hb : 0 < b) :
   rfl
 
 include hw in
+/-- A weighted Young inequality for the actual unlagged projected convection.
+The two input weights absorb the one spatial derivative in its Fourier symbol. -/
+theorem fourierman_bare_weight_estimate (qWeight w : G → ℝ)
+    (hqWeight : Measurable qWeight) (hn : ∀ x, 0 ≤ qWeight x)
+    (kernel : ∀ x y, qWeight x * ‖wave x‖ ≤ w y * w (x-y))
+    (F H : Lp V 1 μ) (hF : Integrable (fun y => w y * ‖F y‖) μ)
+    (hH : Integrable (fun y => w y * ‖H y‖) μ) :
+    let q := fun x => qWeight x * ‖fouriermanBareConvection μ wave F H x‖
+    Integrable q μ ∧ (∫ x, q x ∂μ) ≤
+      (∫ y, w y * ‖F y‖ ∂μ) * ∫ y, w y * ‖H y‖ ∂μ := by
+  intro q
+  let L := ContinuousLinearMap.mul ℝ ℝ
+  let f := fun y => w y * ‖F y‖
+  let g := fun y => w y * ‖H y‖
+  let B := convolution f g L μ
+  have hb : Integrable B μ := hF.integrable_convolution L hH
+  have he : ∀ᵐ x ∂μ, q x ≤ B x := by
+    filter_upwards [hF.ae_convolution_exists L hH] with x hi
+    have hx := hn x
+    let P := (ℂ ∙ wave x)ᗮ
+    let k := fun y => (Complex.I * inner ℂ (wave x) (F y)) • P.starProjection (H (x-y))
+    change qWeight x * ‖∫ y, k y ∂μ‖ ≤ B x
+    refine (mul_le_mul_of_nonneg_left (norm_integral_le_integral_norm _) (by positivity)).trans ?_
+    rw [← integral_const_mul]
+    apply integral_mono_of_nonneg (Eventually.of_forall (fun _ => mul_nonneg (by positivity) (norm_nonneg _))) hi
+    apply Eventually.of_forall
+    intro y
+    have hP := (P.starProjection.le_opNorm (H (x-y))).trans
+      ((mul_le_mul_of_nonneg_right P.starProjection_norm_le (norm_nonneg _)).trans_eq (one_mul _))
+    dsimp only [k]
+    rw [norm_smul,norm_mul,Complex.norm_I,one_mul]
+    calc
+      _ ≤ qWeight x * ((‖wave x‖*‖F y‖)*‖H (x-y)‖) := by
+        gcongr
+        exact norm_inner_le_norm _ _
+      _ = (qWeight x*‖wave x‖) * (‖F y‖*‖H (x-y)‖) := by ring
+      _ ≤ (w y*w (x-y)) * (‖F y‖*‖H (x-y)‖) := mul_le_mul_of_nonneg_right (kernel x y) (by positivity)
+      _ = _ := by change _ = (w y * ‖F y‖) * (w (x-y) * ‖H (x-y)‖); ring
+  have hq : Integrable q μ := by
+    apply hb.mono' (by
+      dsimp only [q]
+      exact hqWeight.aestronglyMeasurable.mul
+        (fourierman_bare_measurable μ wave hw F H).norm.aestronglyMeasurable)
+    filter_upwards [he] with x hx
+    simpa only [q, Real.norm_of_nonneg (mul_nonneg (hn x) (norm_nonneg _))] using hx
+  exact ⟨hq,(integral_mono_ae hq hb he).trans_eq (integral_convolution L hF hH)⟩
+
+include hw in
 /-- Two sixth half-moments bound the bare convection and its second
 wave moment, uniformly as the heat lag goes to zero. -/
 theorem fourierman_bare_convection_moment (hsub : ∀ x y, ‖wave x‖ ≤ ‖wave y‖ + ‖wave (x-y)‖)
@@ -42,11 +90,6 @@ theorem fourierman_bare_convection_moment (hsub : ∀ x y, ‖wave x‖ ≤ ‖w
       (∫ ξ, fouriermanWienerWeight wave 6 ξ * ‖F ξ‖ ∂μ) * ∫ ξ, fouriermanWienerWeight wave 6 ξ * ‖H ξ‖ ∂μ := by
   intro q
   let w := fouriermanWienerWeight wave 6
-  let L := ContinuousLinearMap.mul ℝ ℝ
-  let f := fun y => w y * ‖F y‖
-  let g := fun y => w y * ‖H y‖
-  let B := convolution f g L μ
-  have hb : Integrable B μ := hF.integrable_convolution L hH
   have wk (x : G) : (1+‖wave x‖)^3 ≤ w x := by
     change _ ≤ (1+Real.sqrt ‖wave x‖)^6
     rw [show (6:ℕ) = 2*3 by decide,pow_mul]
@@ -59,35 +102,8 @@ theorem fourierman_bare_convection_moment (hsub : ∀ x y, ‖wave x‖ ≤ ‖w
         apply pow_le_pow_left₀ (by positivity)
         nlinarith only [hsub x y,mul_nonneg (norm_nonneg (wave y)) (norm_nonneg (wave (x-y)))]
       _ ≤ _ := by rw [mul_pow]; exact mul_le_mul (wk y) (wk (x-y)) (by positivity) ((by positivity : 0 ≤ (1+‖wave y‖)^3).trans (wk y))
-  have he : ∀ᵐ x ∂μ, q x ≤ B x := by
-    filter_upwards [hF.ae_convolution_exists L hH] with x hi
-    let P := (ℂ ∙ wave x)ᗮ
-    let k := fun y => (Complex.I * inner ℂ (wave x) (F y)) • P.starProjection (H (x-y))
-    change (1+‖wave x‖^2) * ‖∫ y, k y ∂μ‖ ≤ B x
-    refine (mul_le_mul_of_nonneg_left (norm_integral_le_integral_norm _) (by positivity)).trans ?_
-    rw [← integral_const_mul]
-    apply integral_mono_of_nonneg (Eventually.of_forall (fun _ => mul_nonneg (by positivity) (norm_nonneg _))) hi
-    apply Eventually.of_forall
-    intro y
-    have hP := (P.starProjection.le_opNorm (H (x-y))).trans
-      ((mul_le_mul_of_nonneg_right P.starProjection_norm_le (norm_nonneg _)).trans_eq (one_mul _))
-    dsimp only [k]
-    rw [norm_smul,norm_mul,Complex.norm_I,one_mul]
-    calc
-      _ ≤ (1+‖wave x‖^2) * ((‖wave x‖*‖F y‖)*‖H (x-y)‖) := by
-        gcongr
-        exact norm_inner_le_norm _ _
-      _ = ((1+‖wave x‖^2)*‖wave x‖) * (‖F y‖*‖H (x-y)‖) := by ring
-      _ ≤ (w y*w (x-y)) * (‖F y‖*‖H (x-y)‖) := mul_le_mul_of_nonneg_right (kernel x y) (by positivity)
-      _ = _ := by change _ = (w y * ‖F y‖) * (w (x-y) * ‖H (x-y)‖); ring
-  have hq : Integrable q μ := by
-    apply hb.mono' (by
-      dsimp only [q]
-      exact (measurable_const.add (hw.norm.pow_const 2)).aestronglyMeasurable.mul
-        (bare_measurable μ wave hw F H).norm.aestronglyMeasurable)
-    filter_upwards [he] with x hx
-    simpa only [q, Real.norm_of_nonneg (mul_nonneg (by positivity : 0 ≤ 1+‖wave x‖^2) (norm_nonneg _))] using hx
-  exact ⟨hq,(integral_mono_ae hq hb he).trans_eq (integral_convolution L hF hH)⟩
+  exact fourierman_bare_weight_estimate μ wave hw (fun ξ => 1+‖wave ξ‖^2) w
+    (measurable_const.add (hw.norm.pow_const 2)) (fun ξ => add_nonneg zero_le_one (sq_nonneg _)) kernel F H hF hH
 
 /-- Quantitative removal of the heat factor in the actual nonlinear
 amplitude. The estimate uses its integrable second wave moment. -/
@@ -139,7 +155,7 @@ theorem fourierman_mild_bare_convection (hsub : ∀ x y, ‖wave x‖ ≤ ‖wav
     positivity
   have hi (t : ℝ) (ht : t ∈ Ioc 0 h) : Integrable (raw t) μ := by
     obtain ⟨_,_,H⟩ := Bq t ht
-    apply (H t ⟨le_rfl,ht.2⟩).1.mono' (bare_measurable μ wave hw _ _).aestronglyMeasurable
+    apply (H t ⟨le_rfl,ht.2⟩).1.mono' (fourierman_bare_measurable μ wave hw _ _).aestronglyMeasurable
     exact Eventually.of_forall (fun ξ => le_mul_of_one_le_left (norm_nonneg _) (le_add_of_nonneg_right (sq_nonneg _)))
   let Z := fun t => if ht : t ∈ Ioc 0 h then (hi t ht).toL1 (raw t) else 0
   have he (t : ℝ) (ht : t ∈ Ioc 0 h) : ⇑(Z t) =ᵐ[μ] raw t := by
