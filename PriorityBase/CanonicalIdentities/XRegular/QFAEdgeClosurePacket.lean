@@ -1,5 +1,6 @@
 import XRegular.QFACompactH1Edge
 import XRegular.QFAClosureEdges
+import XRegular.QFAStressWorkEdges
 
 /-! The concrete C01 graph plugs into both conditional root routes.
 Keep this integration module independent of the default audited package.
@@ -91,6 +92,34 @@ theorem conditional_QFA3_reduced_merged
   conditional_QFA3_from_merged_edges
     (comparisonEdges_of_remaining concreteTestGraph moving work kinetic signed)
     nativeContinuationEdges smooth existsPath
+
+/-- Batch 03: C03 uses the native projected heat lift. Only the finite
+work limit and the remaining kinetic/signed identities feed C06.
+C04 integrability, C05p, R01 and R02 are supplied by source candidates. -/
+theorem conditional_QFA3_heat_native
+    (work : C04WorkLimit concreteTestGraph)
+    (kinetic : C05Kinetic) (signed : C05Signed)
+    (glue : SmoothGluing3) (localSmooth : LocalSmoothWindow3)
+    (existsPath : WeakExistence3) :
+    PhysicalRoot.QuasiFeffermanA :=
+  conditional_QFA3_reduced_native
+    (edge_C03 concreteTestGraph)
+    (fun _ => edge_C04_of_work_limit concreteTestGraph work)
+    (fun _ _ => kinetic) (fun _ => signed)
+    glue localSmooth existsPath
+
+/-- Keep Top-Down/QNSED readout as a per-path alternative to native
+Fourierman smoothing. No additional domain equivalence is assumed. -/
+theorem conditional_QFA3_heat_merged
+    (work : C04WorkLimit concreteTestGraph)
+    (kinetic : C05Kinetic) (signed : C05Signed)
+    (smooth : SharpSmooth3) (existsPath : WeakExistence3) :
+    PhysicalRoot.QuasiFeffermanA :=
+  conditional_QFA3_reduced_merged
+    (edge_C03 concreteTestGraph)
+    (fun _ => edge_C04_of_work_limit concreteTestGraph work)
+    (fun _ _ => kinetic) (fun _ => signed)
+    smooth existsPath
 
 end
 end AttackOnStokes.QFAEquivalence3.BottomUp
