@@ -21,6 +21,8 @@ From a checkout, Python and Git can stage the native configuration and committed
 python3 LeanCutout/CompilePackets/AHVRPNT/materialize.py --checkout . --commit "$(git rev-parse HEAD)" --output /tmp/ahvrpnt-source
 ```
 
+Pass `--reduced` to apply the Leaner source and Lake configuration changes after the materializer verifies and exports the pinned release. The reduced A01 selector reaches 59 local project sources. It exposes the same 36 release declarations and the PriorityBase check. Both editions use the same pinned external dependencies. For the complete reduced package, run `lake build +AHVRPNTChecks +AHVRPNTChecks.PriorityBase` in the exported package directory.
+
 On an **authorized build host** using the pinned toolchain and dependency cache, enter the staged `LeanCutout/CompilePackets/AHVRPNT` directory. One or several selectors can share the same Lake invocation. For example, `lake build +AHVRPNTChecks.A01 +AHVRPNTChecks.A02` requests two selectors. `lake build AHVRPNTChecks` requests the complete release. Build dispatch and receipts are governed by the [project CI policy](../../../ci/README.md).
 
 The package and selectors received static source and configuration checks. Lean compilation at this consumer revision and theorem-level audits have separate evidence requirements.

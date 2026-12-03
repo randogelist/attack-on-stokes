@@ -110,6 +110,25 @@ already supplies its own coefficient and closed tail independently. In
 d = 4 the native critical continuation and comparison are still required
 on each domain, with low-frequency calibration for any inhomogeneous norm.
 
+Local continuation and comparison on R³
+
+For the selected H¹ solenoidal trace and ν > 0, the projected heat integral
+equation has a mild solution v on some [0,T], T > 0. Its value at time zero
+is the selected trace. The contraction proves uniqueness among fixed points
+in the constructed ball of restart paths.
+
+Let (u,G) be a Leray–Hopf pair with the same initial L² trace as v. Write
+w = u − v and W = G − ∇v. The finite-interval comparison theorem proves
+u(t) = v(t) in L² for every t ∈ [0,T] if, for every 0 < t ≤ T,
+
+  ‖w(t)‖₂² + 2ν ∫₀ᵗ ∑ⱼ ‖Wⱼ(s)‖₂² ds
+    ≤ −2 ∫₀ᵗ ∫_{R³} ((w(s) · ∇)v(s)) · w(s) dx ds.
+
+Deriving this inequality for the constructed mild solution and extending
+it through the full tail remain open. The native PriorityIdentities.SafeH1Restart
+check at e7ac0f991131 covers SafeH1Restart.exists_local_mild_future,
+exists_unique_mild_restart_in_ball and LerayHopf.eq_restart_on_Icc_of_relative_balance.
+
 Additional periodic cutoff from the spectral gap
 
 On mean-zero T^d for d = 3 or 4 take λ₁ = 4π² in this normalization.
@@ -177,6 +196,8 @@ LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/Qu
 LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean
 PriorityBase/CanonicalIdentities/PriorityIdentities/SafeH1Restart.lean
 PriorityBase/CanonicalIdentities/Native/QFASafeH1Restart/Endpoint.lean
+PriorityBase/CanonicalIdentities/Native/QFASafeH1Restart/DuhamelContinuity.lean
+PriorityBase/CanonicalIdentities/Native/QFASafeH1Restart/RelativeTransport.lean
 PriorityBase/CanonicalIdentities/Native/MethbokeAddon/QuasiFeffermanA/Cutoff.lean
 PriorityBase/CanonicalIdentities/Native/MethbokeAddon/QuasiFeffermanA/Energy.lean
 PriorityBase/CanonicalIdentities/Native/MethbokeAddon/QuasiFeffermanA/Integration.lean
