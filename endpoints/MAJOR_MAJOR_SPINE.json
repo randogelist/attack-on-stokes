@@ -56,7 +56,7 @@
         "03"
       ],
       "claim": "Full mass passes from W to A when W ∖ A is null. Match the model and law to the original data and selected global traces.",
-      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMObjects.lean",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E0_Objects/MMObjects.lean",
       "compatibility_import": "B-Tier-Major-Major/stage_0/MMObjects.lean"
     },
     {
@@ -75,7 +75,7 @@
         "05"
       ],
       "claim": "Every window witness has a finite cost. Its bounded-cost trace images increase to the whole window image.",
-      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMSections.lean",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E1_Sections/MMSections.lean",
       "compatibility_import": "B-Tier-Major-Major/stage_1/MMSections.lean"
     },
     {
@@ -93,7 +93,7 @@
         "08"
       ],
       "claim": "Measurable sections and shortening give μ(W) = infₘ supₖ μ(Aₘ,ₖ). The separate lemma null_gap_of_realization accepts an exact realization.",
-      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMWindowMass.lean",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E2_WindowMass/MMWindowMass.lean",
       "compatibility_import": "B-Tier-Major-Major/stage_2/MMWindowMass.lean"
     },
     {
@@ -109,7 +109,7 @@
         "09"
       ],
       "claim": "Combine full mass on each window with a null realization gap, measurable global admission and soundness.",
-      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMWindowRoute.lean",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E3_WindowRoute/MMWindowRoute.lean",
       "compatibility_import": "B-Tier-Major-Major/stage_3/MMWindowRoute.lean"
     },
     {
@@ -130,7 +130,7 @@
         "15"
       ],
       "claim": "Combine measurable cutoff actions, detection of breakdown, escape, tight subsequences and a null regular-trace gap with sound, measurable admission.",
-      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMActionRoute.lean",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E4_ActionRoute/MMActionRoute.lean",
       "compatibility_import": "B-Tier-Major-Major/stage_4/MMActionRoute.lean"
     },
     {
@@ -147,7 +147,7 @@
         "16"
       ],
       "claim": "For each case and viscosity, supply common inputs and either WindowRoute or ActionRoute. The result is the abstract FrontierSchema.",
-      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMFrontier.lean",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E5_Frontier/MMFrontier.lean",
       "compatibility_import": "B-Tier-Major-Major/stage_5/MMFrontier.lean"
     },
     {
@@ -163,7 +163,7 @@
         "17"
       ],
       "claim": "From FrontierAt for one triple, deduce nullity of breakdown and of the regular-trace gap.",
-      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/MMExceptions.lean",
+      "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/MMExceptions.lean",
       "compatibility_import": "B-Tier-Major-Major/stage_6/MMExceptions.lean"
     }
   ],
