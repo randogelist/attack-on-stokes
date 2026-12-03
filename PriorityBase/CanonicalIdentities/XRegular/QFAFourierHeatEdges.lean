@@ -212,21 +212,21 @@ theorem heat_L2_to_L1_power {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t)
       wholeSpaceHeatFactor ν t ξ • F ξ) volume :=
     (show Continuous (wholeSpaceHeatFactor ν t) by unfold wholeSpaceHeatFactor; fun_prop)
       .aestronglyMeasurable.smul (Lp.aestronglyMeasurable F)
-  refine ⟨⟨hm,by
-    rw [hasFiniteIntegral_iff_norm]
-    simpa only [point] using hi.hasFiniteIntegral⟩,?_⟩
+  refine ⟨(integrable_norm_iff hm).1 (by simpa only [point] using hi),?_⟩
   simp_rw [point]
   have hp : 0 < t^(1/4 : ℝ) := Real.rpow_pos_of_pos ht _
-  apply (le_div_iff₀ hp).mp at hb
-  refine hb.trans_eq ?_
-  unfold forcingHeatConstant
-  rw [Real.sqrt_mul (by positivity : 0 ≤ 4*Real.pi^2*(ν/2)),
-    mul_inv_rev,Real.sqrt_eq_rpow,← Real.rpow_neg ht.le]
+  have hb' := (le_div_iff₀ hp).2 (by simpa only [mul_comm (t^(1/4 : ℝ))] using hb)
+  refine hb'.trans_eq ?_
+  have hroot : (Real.sqrt t)⁻¹ = t^(-(1/2) : ℝ) := by
+    rw [Real.sqrt_eq_rpow,Real.rpow_neg ht.le]
+  have hquarter : (t^(1/4 : ℝ))⁻¹ = t^(-(1/4) : ℝ) :=
+    (Real.rpow_neg ht.le _).symm
   have he : t^(-(3/4) : ℝ) =
       t^(-(1/2) : ℝ) * t^(-(1/4) : ℝ) := by
     rw [← Real.rpow_add ht]
     norm_num
-  rw [he,div_eq_mul_inv,← Real.rpow_neg ht.le]
+  rw [Real.sqrt_mul (by positivity : 0 ≤ 4*Real.pi^2*(ν/2)),
+    mul_inv_rev,hroot,div_eq_mul_inv,hquarter,forcingHeatConstant,he]
   ring
 
 /-- The forcing time kernel is integrable and its integral is the
