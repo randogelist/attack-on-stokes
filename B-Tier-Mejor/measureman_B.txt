@@ -915,10 +915,26 @@ the limit module. The build tree contains checked artifacts for all
 21 Measureman modules. The four audited limit-module theorems use only
 propext, Classical.choice and Quot.sound.
 
-The remaining deterministic step is to pass the nonlinear Fourier
-equation to this limit and reconstruct a global ordinary smooth torus
-solution with pressure. The joint probability limit for the full native
-torus event also remains open.
+The deterministic periodic bridge now holds in every finite dimension.
+MeasuremanPeriodicEvolution controls the full transport sum on a compact
+product of Fourier coefficient disks. Uniform convergence on each compact
+time window passes the projected nonlinearity to the same cofinal limit.
+The untruncated Fourier equation also holds with the right derivative at
+time zero.
+
+Measureman.periodic_regular_of_small_inverse_mass constructs the native
+ModifiedNSE.Periodic.Regular ν a under C d * periodicDatumInverseMass a < ν
+for smooth admissible data at any fixed positive viscosity. The velocity
+and normalized pressure are jointly smooth on forward spacetime, have
+zero mean, and satisfy the physical momentum equation with the given
+initial trace. Native Lean 4.33.0 compiled both periodic modules and the
+additional ModifiedNSE dependencies. All 23 Measureman build artifacts
+were present. The uniform RHS, Fourier evolution and native regularity
+theorems reported only propext, Classical.choice and Quot.sound.
+
+The full torus probability bridge still requires the fixed reference and
+admissible law changes on the smooth data space, measurability of the
+joint event, and its probability limit.
 The original T³ Gaussian and its permitted variance changes remain
 unverified against the historical source. The extension register names
 NSE_B_ASYMPTOTIC_ALMOST_EVERYWHERE. The current source search has not
