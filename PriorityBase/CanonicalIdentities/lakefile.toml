@@ -137,6 +137,8 @@ globs = [
   "QFASafeH1Restart.RelativeEnergyTests",
   "QuasiFeffermanB.Endpoints.WeakH0Limit",
   "QuasiFeffermanB.EnergyWeakContinuity",
+  "SingularClosure.DescendingSelection",
+  "SingularClosure.CriticalAdmissibleTimes",
 ]
 
 [[lean_lib]]
@@ -235,7 +237,6 @@ globs = [
   "SingularClosure.CoordinateAverageCalculus",
   "SingularClosure.CoordinateAverageOrthogonal",
   "SingularClosure.CountableCompactExtraction",
-  "SingularClosure.CriticalAdmissibleTimes",
   "SingularClosure.CriticalClassicalWeakMomentum",
   "SingularClosure.CriticalComplexSobolev",
   "SingularClosure.CriticalCubeL2",
