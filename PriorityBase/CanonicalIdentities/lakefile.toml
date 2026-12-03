@@ -437,10 +437,10 @@ name = "StrongMeasuremanCylinderMass"
 srcDir = "../../B-Tier-Major-Major"
 roots = ["StrongMeasuremanCylinderMass"]
 globs = [
+  "StrongMeasuremanGaussianTailBounds",
   "StrongMeasuremanCylinderBounds",
   "StrongMeasuremanCylinderMass",
   "StrongMeasuremanDynamicalTail",
-  "StrongMeasuremanGaussianTailBounds",
 ]
 
 # Opt-in source candidate. The default audited assembly is unchanged.
