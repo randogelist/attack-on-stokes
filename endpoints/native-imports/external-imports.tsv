@@ -4246,7 +4246,7 @@ open	mathlib	Mathlib.Data.Fin.Tuple.Embedding	0	-
 open	mathlib	Mathlib.Data.Fin.Tuple.Finset	0	-
 open	mathlib	Mathlib.Data.Fin.Tuple.NatAntidiagonal	0	-
 open	mathlib	Mathlib.Data.Fin.Tuple.Reflection	0	-
-open	mathlib	Mathlib.Data.Fin.Tuple.Sort	1	-
+open	mathlib	Mathlib.Data.Fin.Tuple.Sort	0	!=! PriorityIdentities.H1SectorPartition
 open	mathlib	Mathlib.Data.Fin.Tuple.Take	0	-
 open	mathlib	Mathlib.Data.Fin.VecNotation	0	-
 open	mathlib	Mathlib.Data.FinEnum	0	-

@@ -4,6 +4,8 @@ This route supplies `ActionRoute` for one dimension, domain and viscosity. The d
 
 Public module [MMActionRoute.lean](MMActionRoute.lean) · Lean declaration [frontier_of_actions](../dependencies/MMActionRoute.lean)
 
+[E4 B-Tier instructions and project endpoint index](B-Tier/INSTRUCTIONS.md)
+
 ## Assemble the action proof
 
 For a fixed `μ` and `M`, index the physical tests by `m` and their cutoffs by `n`. For deterministic tests, let `m` represent horizon `m + 1` so they cover every finite lifespan. The strict restart on the periodic three-torus instead allows the same datum-dependent test at every `m`. Prove its measurability after substituting the restart time.

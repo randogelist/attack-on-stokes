@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 33 | 397 | 7.7% |
-| Distinct direct Mathlib import names | 15 | 180 | 7.7% |
-| Active project modules building without external imports | 11 | 601 | 1.8% |
+| Direct Mathlib import sites | 34 | 396 | 7.9% |
+| Distinct direct Mathlib import names | 16 | 179 | 8.2% |
+| Active project modules building without external imports | 12 | 601 | 2% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -135,7 +135,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` | 1 | — |
 | `Mathlib.Analysis.SpecificLimits.Basic` | 2 | — |
 | `Mathlib.Analysis.SumIntegralComparisons` | 1 | — |
-| `Mathlib.Data.Fin.Tuple.Sort` | 1 | — |
+| `Mathlib.Data.Fin.Tuple.Sort` | 0 | `!=!` `PriorityIdentities.H1SectorPartition` |
 | `Mathlib.Data.Fintype.Perm` | 1 | — |
 | `Mathlib.Data.Pi.Interval` | 1 | — |
 | `Mathlib.Data.Real.Basic` | 2 | — |
