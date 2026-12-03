@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 10 | 413 | 2.4% |
-| Distinct direct Mathlib import names | 4 | 189 | 2.1% |
-| Active project modules building without external imports | 5 | 588 | 0.8% |
+| Direct Mathlib import sites | 14 | 411 | 3.3% |
+| Distinct direct Mathlib import names | 5 | 189 | 2.6% |
+| Active project modules building without external imports | 6 | 593 | 1% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
@@ -195,6 +195,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Algebra.Module.ClosedSubmodule` | 2 | — |
 | `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic` | 1 | — |
 | `Mathlib.Topology.Algebra.Support` | 1 | — |
+| `Mathlib.Topology.Bases` | 1 | — |
 | `Mathlib.Topology.Compactness.Compact` | 1 | — |
 | `Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli` | 2 | — |
 | `Mathlib.Topology.ContinuousMap.Compact` | 1 | — |
@@ -210,7 +211,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Order.LeftRightNhds` | 1 | — |
 | `Mathlib.Topology.Order.ProjIcc` | 1 | — |
 | `Mathlib.Topology.Semicontinuity.Basic` | 1 | — |
-| `Mathlib.Topology.Separation.Hausdorff` | 1 | — |
-| `Mathlib.Topology.Sequences` | 4 | — |
+| `Mathlib.Topology.Separation.Hausdorff` | 2 | — |
+| `Mathlib.Topology.Sequences` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `SingularClosure.CountableCompactExtraction`, `!=!` `SingularClosure.SobolevArzelaAscoli`, `!=!` `Spine.Bridges.M4_5` |
 | `Mathlib.Topology.UniformSpace.CompactConvergence` | 0 | `!=!` `MeasuremanSmoothFields`, `!=!` `StrongMeasuremanSynthesis` |
 | `Mathlib.Topology.UniformSpace.UniformConvergence` | 0 | `!=!` `QuasiFeffermanB.EnergyWeakContinuity` |

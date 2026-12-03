@@ -135,6 +135,10 @@ globs = [
   "QFASafeH1Restart.RelativeEnergyTests",
   "QuasiFeffermanB.Endpoints.WeakH0Limit",
   "QuasiFeffermanB.EnergyWeakContinuity",
+  "NativeTopology.IncreasingSelection",
+  "SingularClosure.CountableCompactExtraction",
+  "SingularClosure.SobolevArzelaAscoli",
+  "MethbokeAddon.FeffermanFamily.LocalBlowup",
 ]
 
 [[lean_lib]]
@@ -232,7 +236,6 @@ globs = [
   "SingularClosure.CoordinateAverage",
   "SingularClosure.CoordinateAverageCalculus",
   "SingularClosure.CoordinateAverageOrthogonal",
-  "SingularClosure.CountableCompactExtraction",
   "SingularClosure.CriticalAdmissibleTimes",
   "SingularClosure.CriticalClassicalWeakMomentum",
   "SingularClosure.CriticalComplexSobolev",
@@ -384,7 +387,6 @@ globs = [
   "SingularClosure.SmoothSixEnstrophy",
   "SingularClosure.SmoothSixOrthogonal",
   "SingularClosure.SmoothSixProjectionAlgebra",
-  "SingularClosure.SobolevArzelaAscoli",
   "SingularClosure.SobolevCoefficientCalculus",
   "SingularClosure.SobolevFourierConstraints",
   "SingularClosure.SobolevInterpolation",
@@ -572,7 +574,6 @@ globs = [
   "MethbokeAddon.FDSN.PhysicalPair",
   "MethbokeAddon.FDSN.TriadCancellation",
   "MethbokeAddon.FeffermanFamily.FamilyContracts",
-  "MethbokeAddon.FeffermanFamily.LocalBlowup",
 ]
 
 [[lean_lib]]

@@ -1,4 +1,3 @@
-import Mathlib.Topology.Sequences
 import Spine.Bridges.M4_5T
 import Spine.Bridges.M4_5R
 
@@ -75,15 +74,11 @@ theorem ofStokesCoordinates (ν : ℝ) (e : X ≃L[ℝ] A × F) (S : Set A) (C :
     conclusion (graphContext ν e S C P) ∧
     ∀ a b : A, ∀ f g : F, ‖e.symm (a,f) - e.symm (b,g)‖^2 =
       ‖a-b‖^2 + ‖f-g‖^2 / ν := by
-  have limits {u : X} {v : ℕ → A} {w : ℕ → F} (hv : Tendsto v atTop (𝓝 (e u).1))
-      (hw : Tendsto w atTop (𝓝 (e u).2)) :
-      Tendsto (fun n => e.symm (v n,w n)) atTop (𝓝 u) := by
-    simpa [Function.comp_def] using e.symm.continuous.continuousAt.tendsto.comp (hv.prodMk_nhds hw)
+  have coordMap : MapsTo e.symm (S ×ˢ C) P := fun ⟨a,f⟩ h => smooth a h.1 f h.2
   have pd : Dense P := by
     intro u
-    obtain ⟨v,hv,lv⟩ := mem_closure_iff_seq_limit.mp (dataDense (e u).1)
-    obtain ⟨w,hw,lw⟩ := mem_closure_iff_seq_limit.mp (forceDense (e u).2)
-    exact mem_closure_iff_seq_limit.mpr ⟨_, fun n => smooth _ (hv n) _ (hw n), limits lv lw⟩
+    simpa only [e.symm_apply_apply] using
+      coordMap.closure e.symm.continuous ((dataDense.prod forceDense) (e u))
   refine ⟨⟨⟨dataDense,forceDense⟩,⟨pd,?_⟩,?_⟩,?_⟩
   · intro a ha f hf
     exact ⟨smooth a ha f hf, congrArg Prod.fst (e.apply_symm_apply (a,f))⟩
@@ -92,13 +87,13 @@ theorem ofStokesCoordinates (ν : ℝ) (e : X ≃L[ℝ] A × F) (S : Set A) (C :
     · exact closure_minimal (fun _ hx => hx.2) (isClosed_eq (continuous_fst.comp e.continuous) continuous_const)
     · intro u hu
       have tr : (e u).1 = a := hu
-      obtain ⟨w,hw,lw⟩ := mem_closure_iff_seq_limit.mp (forceDense (e u).2)
-      refine mem_closure_iff_seq_limit.mpr ⟨fun n => e.symm (a,w n),?_,?_⟩
-      · intro n
-        exact ⟨smooth a ha _ (hw n),congrArg Prod.fst (e.apply_symm_apply (a,w n))⟩
-      · apply limits _ lw
-        rw [tr]
-        exact tendsto_const_nhds
+      have fixed : MapsTo (fun f => e.symm (a,f)) C
+          {v | v ∈ P ∧ (e v).1 = a} := fun f hf =>
+        ⟨smooth a ha f hf, congrArg Prod.fst (e.apply_symm_apply (a,f))⟩
+      have h := fixed.closure (e.symm.continuous.comp (continuous_const.prodMk continuous_id))
+        (forceDense (e u).2)
+      change u ∈ closure {v | v ∈ P ∧ (e v).1 = a}
+      simpa only [← tr, Prod.mk.eta, e.symm_apply_apply] using h
   · intro a b f g
     simpa only [map_sub,ContinuousLinearEquiv.apply_symm_apply,Prod.fst_sub,Prod.snd_sub] using
       metric (e.symm (a,f) - e.symm (b,g))

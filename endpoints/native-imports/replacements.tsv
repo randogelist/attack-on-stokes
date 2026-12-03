@@ -10,3 +10,7 @@ mark	caller	retired_import	replacement
 !=!	QuasiFeffermanB.EnergyWeakContinuity	Mathlib.Topology.UniformSpace.UniformConvergence	energy_lp_weak_tendsto_of_coordinates controls the Fourier projection error for any filter with an eventual energy bound
 !=!	StrongMeasuremanSynthesis	Mathlib.Topology.UniformSpace.CompactConvergence	summable_continuousMaps applies tendsto_field_of_compact_bounds to the series majorant
 !=!	MeasuremanSmoothFields	Mathlib.Topology.UniformSpace.CompactConvergence	polish_field_map proves complete metrizability via the closed embedding of continuous fields into UniformOnFun
+!=!	SingularClosure.CountableCompactExtraction	Mathlib.Topology.Sequences	compact_subsequence_of_countable_nhds applies the Lean-only increasing selector to a cluster point basis
+!=!	MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.Sequences	the compact blowup carrier uses the shared countable-basis subsequence
+!=!	SingularClosure.SobolevArzelaAscoli	Mathlib.Topology.Sequences	the bounded curve cluster point uses the shared countable-basis subsequence
+!=!	Spine.Bridges.M4_5	Mathlib.Topology.Sequences	continuous Stokes coordinates carry dense product and fixed-force closure directly

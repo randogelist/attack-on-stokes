@@ -221,7 +221,7 @@ MethbokeAddon.FeffermanFamily.LocalBlowup	Init	toolchain
 MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Analysis.Normed.Group.Basic	mathlib
 MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Tactic.Linarith	mathlib
 MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	mathlib
-MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.Sequences	mathlib
+MethbokeAddon.FeffermanFamily.LocalBlowup	SingularClosure.CountableCompactExtraction	project
 MethbokeAddon.QuasiFeffermanA.ACBudget	Init	toolchain
 MethbokeAddon.QuasiFeffermanA.ACBudget	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	mathlib
 MethbokeAddon.QuasiFeffermanA.ACBudget	QFA.Endpoints.Comparison.RelativeEnergy	project
@@ -311,6 +311,9 @@ MethbokeAddon.QuasiFeffermanA.SixSectors	Init	toolchain
 MethbokeAddon.QuasiFeffermanA.SixSectors	Mathlib.Tactic.FinCases	mathlib
 MethbokeAddon.QuasiFeffermanA.SixSectors	Mathlib.Tactic.Linarith	mathlib
 MethbokeAddon.QuasiFeffermanA.SixSectors	MethbokeAddon.QuasiFeffermanA.Contracts	project
+MethbokeAddon.R3Ehrenfest.Contracts	Init	toolchain
+MethbokeAddon.R3Ehrenfest.Contracts	MethbokeAddon.QuasiFeffermanA.Contracts	project
+MethbokeAddon.R3Ehrenfest.Contracts	SingularClosure.Contracts	project
 MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin	Init	toolchain
 MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin	Mathlib.MeasureTheory.Function.LpSeminorm.Basic	mathlib
 MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin	MethbokeAddon.WeakFouriermanB.LocalFront	project
@@ -497,6 +500,11 @@ ModifiedNSE.PhysicalFourierSynthesis	Mathlib.Analysis.Calculus.SmoothSeries	math
 ModifiedNSE.PhysicalFourierSynthesis	ModifiedNSE.LatticeMoments	project
 ModifiedNSE.WindowComparison	Init	toolchain
 ModifiedNSE.WindowComparison	ModifiedNSE.Fourier	project
+NSEABReduction	Init	toolchain
+NSEABReduction	MethbokeAddon.EhrenfestObstruction.Definitions	project
+NSEABReduction	MethbokeAddon.R3Ehrenfest.Contracts	project
+NSEABReduction	MethbokeAddon.WeakFouriermanB.WeakFouriermanB	project
+NativeTopology.IncreasingSelection	Init	toolchain
 PriorityBase.HorizonAssembly	Init	toolchain
 PriorityBase.HorizonAssembly	MethbokeAddon.WeakFouriermanB.FiniteCapOverlap	project
 PriorityBase.HorizonAssembly	MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness	project
@@ -807,6 +815,8 @@ QuasiFeffermanB.CriticalTimeBudget	QuasiFeffermanB.FourierEnergy	project
 QuasiFeffermanB.CriticalTimeBudget	QuasiFeffermanB.LHEnergy	project
 QuasiFeffermanB.Cutoff	Init	toolchain
 QuasiFeffermanB.Cutoff	QuasiFeffermanB.Semantics	project
+QuasiFeffermanB.Endpoints.CaloricBudget	Init	toolchain
+QuasiFeffermanB.Endpoints.CaloricBudget	QuasiFeffermanB.CaloricNumericalAdmission	project
 QuasiFeffermanB.Endpoints.FiniteTimeTest	Init	toolchain
 QuasiFeffermanB.Endpoints.FiniteTimeTest	QuasiFeffermanB.EnergyFiniteWeakPairing	project
 QuasiFeffermanB.Endpoints.FiniteTimeTest	QuasiFeffermanB.SpatialAdmission	project
@@ -836,6 +846,10 @@ QuasiFeffermanB.Endpoints.PhysicalMomentum	QuasiFeffermanB.Endpoints.TestProject
 QuasiFeffermanB.Endpoints.PhysicalMomentum	QuasiFeffermanB.Endpoints.WeakH0Limit	project
 QuasiFeffermanB.Endpoints.PhysicalMomentum	QuasiFeffermanB.EnergyGlobalLimit	project
 QuasiFeffermanB.Endpoints.PhysicalMomentum	QuasiFeffermanB.EnergyTransportContinuity	project
+QuasiFeffermanB.Endpoints.Root	Init	toolchain
+QuasiFeffermanB.Endpoints.Root	QuasiFeffermanB.Endpoints.CaloricBudget	project
+QuasiFeffermanB.Endpoints.Root	QuasiFeffermanB.Endpoints.LerayHopfExistence	project
+QuasiFeffermanB.Endpoints.Root	QuasiFeffermanB.TailChain	project
 QuasiFeffermanB.Endpoints.TestProjection	Init	toolchain
 QuasiFeffermanB.Endpoints.TestProjection	Mathlib.Analysis.Normed.Group.FunctionSeries	mathlib
 QuasiFeffermanB.Endpoints.TestProjection	Mathlib.Topology.MetricSpace.Pseudo.Basic	mathlib
@@ -1023,8 +1037,10 @@ SingularClosure.CoordinateAverageOrthogonal	Init	toolchain
 SingularClosure.CoordinateAverageOrthogonal	SingularClosure.CoordinateAverage	project
 SingularClosure.CoordinateAverageOrthogonal	SingularClosure.PhysicalEnstrophy	project
 SingularClosure.CountableCompactExtraction	Init	toolchain
+SingularClosure.CountableCompactExtraction	Mathlib.Topology.Bases	mathlib
 SingularClosure.CountableCompactExtraction	Mathlib.Topology.Compactness.Compact	mathlib
-SingularClosure.CountableCompactExtraction	Mathlib.Topology.Sequences	mathlib
+SingularClosure.CountableCompactExtraction	Mathlib.Topology.Separation.Hausdorff	mathlib
+SingularClosure.CountableCompactExtraction	NativeTopology.IncreasingSelection	project
 SingularClosure.CriticalAdmissibleTimes	Init	toolchain
 SingularClosure.CriticalAdmissibleTimes	Mathlib	mathlib
 SingularClosure.CriticalClassicalWeakMomentum	Init	toolchain
@@ -1522,8 +1538,8 @@ SingularClosure.SmoothSixProjectionAlgebra	Init	toolchain
 SingularClosure.SmoothSixProjectionAlgebra	SingularClosure.SmoothSixChannels	project
 SingularClosure.SobolevArzelaAscoli	Init	toolchain
 SingularClosure.SobolevArzelaAscoli	Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli	mathlib
-SingularClosure.SobolevArzelaAscoli	Mathlib.Topology.Sequences	mathlib
 SingularClosure.SobolevArzelaAscoli	SingularClosure.CanonicalGalerkin	project
+SingularClosure.SobolevArzelaAscoli	SingularClosure.CountableCompactExtraction	project
 SingularClosure.SobolevArzelaAscoli	SingularClosure.SobolevTimeModulus	project
 SingularClosure.SobolevArzelaAscoli	SingularClosure.StrongSobolevRealization	project
 SingularClosure.SobolevCoefficientCalculus	Init	toolchain
@@ -1732,7 +1748,6 @@ Spine.Bridges.M4_3	Spine.Bridges.PhysicalGraph	project
 Spine.Bridges.M4_4	Init	toolchain
 Spine.Bridges.M4_4	Spine.Bridges.M4_3	project
 Spine.Bridges.M4_5	Init	toolchain
-Spine.Bridges.M4_5	Mathlib.Topology.Sequences	mathlib
 Spine.Bridges.M4_5	Spine.Bridges.M4_5R	project
 Spine.Bridges.M4_5	Spine.Bridges.M4_5T	project
 Spine.Bridges.M4_5R	Init	toolchain
@@ -2137,6 +2152,10 @@ XRegular.GalerkinMeasurableData	Init	toolchain
 XRegular.GalerkinMeasurableData	Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions	mathlib
 XRegular.GalerkinMeasurableData	Mathlib.MeasureTheory.Integral.Prod	mathlib
 XRegular.GalerkinMeasurableData	XRegular	project
+XRegular.QFBEquivalence3	Init	toolchain
+XRegular.QFBEquivalence3	NSEABReduction	project
+XRegular.QFBEquivalence3	QuasiFeffermanB.Endpoints.Root	project
+XRegular.QFBEquivalence3	XRegular.StrongMeasuremanBudget	project
 XRegular.StrongMeasuremanBudget	Init	toolchain
 XRegular.StrongMeasuremanBudget	XRegular	project
 XRegular.Terminal	Init	toolchain
