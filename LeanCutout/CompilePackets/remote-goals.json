@@ -1,0 +1,178 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verification": "Fresh cache-only restore, downstream import and transitive axiom audit.",
+  "distinct_new_declarations": 23,
+  "packets": [
+    {
+      "packet": "ProjectOwners",
+      "repository": "randogelist/ISING_CRITICALITY",
+      "revision": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
+      "restored_modules": 16,
+      "local_receipt": "cutout-receipts/remote-goals-1abf239/Ising-ba79cd9/receipt.json",
+      "receipt_sha256": "01fef0b3b7fa4745a77184b0d927c788747427a2af25618ebbed820313c5097c",
+      "endpoints": [
+        {
+          "declaration": "PCD.Q3_SQUARELOOP_8DIGIT_CERTIFIED",
+          "owner": "PCD.Q3Aggregate",
+          "check": "ProjectOwners.PO10.Check"
+        },
+        {
+          "declaration": "IsingCriticality.squareLatticeAnchor_irrational_iff",
+          "owner": "IsingCriticality.Irrationality",
+          "check": "ProjectOwners.PO11.Check"
+        }
+      ]
+    },
+    {
+      "packet": "RemoteAHVR",
+      "repository": "randogelist/AHVRPNT",
+      "revision": "b6290a8cedb69f9bb6aa27a824e7b10eca322d89",
+      "restored_modules": 857,
+      "local_receipt": "cutout-receipts/remote-ahvr-b6290a8cedb69f9bb6aa27a824e7b10eca322d89/verified.json",
+      "receipt_sha256": "d91a62dbd2f0157d80018f326a375d4781321738b3304034d2d6991d51c528bc",
+      "endpoints": [
+        {
+          "declaration": "SemiNativeGRH.factorialProductLower",
+          "owner": "SemiNativeGRH",
+          "check": "RemoteAHVRChecks"
+        }
+      ]
+    },
+    {
+      "packet": "RemoteHVR",
+      "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "revision": "29249c8ff158e97b20475320323206a29626e3b5",
+      "restored_modules": 107,
+      "local_receipt": "cutout-receipts/remote-hvr-29249c8ff158e97b20475320323206a29626e3b5/verified.json",
+      "receipt_sha256": "6401286b1891114edb0bd342f47d1692804c39ac52a113b452270f8ea1869188",
+      "endpoints": [
+        {
+          "declaration": "RH_HilbertLimit.TwoRoutes.nativeRH_of_actual_hausdorff_moments",
+          "owner": "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
+          "check": "RemoteHVR.HVR01.Check"
+        },
+        {
+          "declaration": "RH_HilbertLimit.TwoRoutes.nativeRH_of_H00_route_one",
+          "owner": "RH_HilbertLimit.TwoRoutes.RouteOne",
+          "check": "RemoteHVR.HVR02.Check"
+        },
+        {
+          "declaration": "RH_HilbertLimit.TwoRoutes.H00_iff_nativeRH_route_one",
+          "owner": "RH_HilbertLimit.TwoRoutes.RouteOne",
+          "check": "RemoteHVR.HVR03.Check"
+        },
+        {
+          "declaration": "RH_HilbertLimit.TwoRoutes.nativeRH_of_H00_route_two",
+          "owner": "RH_HilbertLimit.TwoRoutes.RouteTwo",
+          "check": "RemoteHVR.HVR04.Check"
+        },
+        {
+          "declaration": "RH_HilbertLimit.TwoRoutes.H00_iff_nativeRH_route_two",
+          "owner": "RH_HilbertLimit.TwoRoutes.RouteTwo",
+          "check": "RemoteHVR.HVR05.Check"
+        }
+      ]
+    },
+    {
+      "packet": "RemoteMethboke",
+      "repository": "randogelist/Methboke",
+      "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+      "restored_modules": 316,
+      "local_receipt": "cutout-receipts/remote-methboke-fb78468d9a9e3b6586b06b3461d485a4127a37e3/verified.json",
+      "receipt_sha256": "1e3909f1e2b19aa9daa240fc3dc648c0258dd79285baec8e487d360be2b2d2fe",
+      "endpoints": [
+        {
+          "declaration": "MethbokeAddon.WeakFouriermanB.Weak_Fourierman_B",
+          "owner": "MethbokeAddon.WeakFouriermanB.WeakFouriermanB",
+          "check": "RemoteMethboke.METH01.Check"
+        },
+        {
+          "declaration": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION",
+          "owner": "MethbokeAddon.EhrenfestObstruction.Root",
+          "check": "RemoteMethboke.METH02.Check"
+        }
+      ]
+    },
+    {
+      "packet": "RemoteQQRH",
+      "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
+      "revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
+      "restored_modules": 111,
+      "local_receipt": "cutout-receipts/remote-goals-1abf239/QQRH-ae2d140/verified.json",
+      "receipt_sha256": "793f7ed0700ce8c364d1c4381c55e9eb979bc1865a8be6a7a6535cd6e0f7893c",
+      "endpoints": [
+        {
+          "declaration": "QQRH.two",
+          "owner": "QQRH",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "QQRH.ten",
+          "owner": "QQRH",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "QQRH.eleven",
+          "owner": "QQRH",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "QQRH.of_sq_lt_122",
+          "owner": "QQRH",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "QQRH.second_full_x_monotone",
+          "owner": "QQRH",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "QQRH.second_full_x_range_anchor",
+          "owner": "QQRH",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "QQRH.second_full_x_positive",
+          "owner": "QQRH",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "RHMaster.QQRH_thirteen",
+          "owner": "RHMaster.AngularCoverage",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "RHMaster.actualAngularSlope_nonnegative_on_known_region",
+          "owner": "RHMaster.AngularCoverage",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "RHMaster.native_RH_of_angularResidualNonnegative",
+          "owner": "RHMaster.AngularCoverage",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "RHMaster.native_RH_iff_angularResidualNonnegative",
+          "owner": "RHMaster.AngularCoverage",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "RHMaster.rh_iff_allSlopeQQRH",
+          "owner": "RHMaster.QQRHClosure",
+          "check": "RemoteQQRHChecks"
+        },
+        {
+          "declaration": "RHMaster.rh_iff_cofinalSlopeQQRH",
+          "owner": "RHMaster.QQRHClosure",
+          "check": "RemoteQQRHChecks"
+        }
+      ]
+    }
+  ]
+}

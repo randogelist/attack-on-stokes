@@ -1,0 +1,20 @@
+name = "RemoteAHVR"
+defaultTargets = ["RemoteAHVRChecks"]
+moreLeanArgs = ["--tstack=400000"]
+enableArtifactCache = true
+
+[leanOptions]
+maxHeartbeats = 4000000
+linter.all = false
+
+[[require]]
+name = "AHVRPNT"
+path = "../AHVRPNT"
+
+[[lean_lib]]
+name = "RemoteAHVRSources"
+srcDir = "upstream"
+roots = ["ClassCounts", "ClassEuler", "ClassPsiInput", "ClassRate", "CompactBaseline", "ConductorCorrection", "CyclotomicProduct", "DonorReciprocal", "DonorReciprocalBase", "IdentityClosure", "NativeGRHHVR", "PolarData", "PolarGrowth", "PrimePowers", "PrimitiveCharacterRate", "PrimitiveLaplace", "ProductLower", "ProductTransfer", "PublishedProductCut", "RHNative.CompactPrimeError", "RHNative.FromCompactArithmetic", "RHNative.NonprincipalCompact", "RHNative.ZeroExclusion", "RateTransfer", "RieszRoute", "SemiNativeGRH"]
+
+[[lean_lib]]
+name = "RemoteAHVRChecks"

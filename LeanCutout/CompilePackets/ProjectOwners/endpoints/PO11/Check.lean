@@ -1,0 +1,4 @@
+import IsingCriticality.Irrationality
+
+#check @IsingCriticality.squareLatticeAnchor_irrational_iff
+#print axioms IsingCriticality.squareLatticeAnchor_irrational_iff

@@ -1,0 +1,34 @@
+{
+  "upstream": "randogelist/ISING_CRITICALITY",
+  "revision": "ba79cd935b51c0025c06fd683ff482b6a984bb25",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "modules_restored": 16,
+  "cache_replay": "All targets up-to-date (2145 jobs).",
+  "downstream_imports": [
+    {
+      "selector": "PO10",
+      "declaration": "PCD.Q3_SQUARELOOP_8DIGIT_CERTIFIED",
+      "owner_blob_sha256": "c85d36869959425ba3f5c5bfa495e62cca80afe049475495158839ec6f909fb5",
+      "owner_olean_sha256": "441de2d6ce65b73e9d034a552caef8dc94ba1f25d609418f26749b15c26d5799",
+      "check_olean_sha256": "3f8995748863a0181542c5ef97ac20f540a233d2bb8aeaa6fe3900dfe4fa3b96",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "selector": "PO11",
+      "declaration": "IsingCriticality.squareLatticeAnchor_irrational_iff",
+      "owner_blob_sha256": "cc5e4a7f188d63778447405767b27acc5c53409df2f4d961cee10a08e3ead71f",
+      "owner_olean_sha256": "d1894d9c6c9b8e97e3b70556b9676de2241499b013eb60851d53cb472c8a4d29",
+      "check_olean_sha256": "af6fd6311cc69fbfb4367bd17658cada028b46cbe8a37a1bcfd7dfa0597c38a0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

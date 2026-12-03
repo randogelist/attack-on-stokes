@@ -1,8 +1,10 @@
 # Attack on Stokes
 
 <!-- leaner-cache:start -->
-**Total Lean cache on Leaner · 268.91 GB** Measured 2026-12-03 11:01 UTC. [Endpoint register and measurement](cache.txt)
+**Total Lean cache on Leaner · 265.52 GB** Measured 2026-12-03 12:00 UTC. [Endpoint register and measurement](cache.txt)
 <!-- leaner-cache:end -->
+
+The [upstream milestone register](LeanCutout/CompilePackets/README.md#compiled-upstream-milestones) lists 23 Lean declarations from QQRH, HVR, AHVRPNT, Ising Criticality and Methboke, with their hypotheses and build instructions.
 
 **GGH — A Hilbert-geometric representation of Navier–Stokes regularity**
 

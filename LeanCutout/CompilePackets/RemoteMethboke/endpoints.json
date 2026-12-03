@@ -1,0 +1,24 @@
+{
+  "repository": "randogelist/Methboke",
+  "upstream_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+  "earlier_cutout": "b730e52ca1e4a661a83a09110378db542455097b",
+  "lockfile": "LeanCutout/Library/NSEAB-Reduction-4330-v5/file_00000000da788210b3451d7929a020ca/project/lake-manifest.json",
+  "lockfile_git_blob": "6061c2e9f61f4b47cc4a230fa6d4564e70d23e16",
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "endpoints": [
+    {
+      "id": "METH01",
+      "declaration": "MethbokeAddon.WeakFouriermanB.Weak_Fourierman_B",
+      "module": "MethbokeAddon.WeakFouriermanB.WeakFouriermanB",
+      "selector_module": "RemoteMethboke.METH01.Check",
+      "selector_path": "endpoints/METH01.lean"
+    },
+    {
+      "id": "METH02",
+      "declaration": "MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION",
+      "module": "MethbokeAddon.EhrenfestObstruction.Root",
+      "selector_module": "RemoteMethboke.METH02.Check",
+      "selector_path": "endpoints/METH02.lean"
+    }
+  ]
+}

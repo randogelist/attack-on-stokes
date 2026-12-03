@@ -1,0 +1,48 @@
+{
+  "repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+  "upstream_revision": "29249c8ff158e97b20475320323206a29626e3b5",
+  "additional_source": {
+    "module": "RH_HilbertLimit.TwoRoutes.RouteTwo",
+    "upstream_path": "RH_HilbertLimit/TwoRoutes/RouteTwo.lean",
+    "local_path": "upstream/RouteTwo.lean",
+    "git_blob": "2437dd442ff5267c45274522571eeffa140871bc",
+    "sha256": "6d1d5a5aaea77647dda2d1769b9eee9cfbe5f5bacd3afead8f272b44f6177316"
+  },
+  "endpoints": [
+    {
+      "id": "HVR01",
+      "declaration": "RH_HilbertLimit.TwoRoutes.nativeRH_of_actual_hausdorff_moments",
+      "module": "RH_HilbertLimit.TwoRoutes.MeasureResolvent",
+      "selector_module": "RemoteHVR.HVR01.Check",
+      "selector_path": "endpoints/HVR01.lean"
+    },
+    {
+      "id": "HVR02",
+      "declaration": "RH_HilbertLimit.TwoRoutes.nativeRH_of_H00_route_one",
+      "module": "RH_HilbertLimit.TwoRoutes.RouteOne",
+      "selector_module": "RemoteHVR.HVR02.Check",
+      "selector_path": "endpoints/HVR02.lean"
+    },
+    {
+      "id": "HVR03",
+      "declaration": "RH_HilbertLimit.TwoRoutes.H00_iff_nativeRH_route_one",
+      "module": "RH_HilbertLimit.TwoRoutes.RouteOne",
+      "selector_module": "RemoteHVR.HVR03.Check",
+      "selector_path": "endpoints/HVR03.lean"
+    },
+    {
+      "id": "HVR04",
+      "declaration": "RH_HilbertLimit.TwoRoutes.nativeRH_of_H00_route_two",
+      "module": "RH_HilbertLimit.TwoRoutes.RouteTwo",
+      "selector_module": "RemoteHVR.HVR04.Check",
+      "selector_path": "endpoints/HVR04.lean"
+    },
+    {
+      "id": "HVR05",
+      "declaration": "RH_HilbertLimit.TwoRoutes.H00_iff_nativeRH_route_two",
+      "module": "RH_HilbertLimit.TwoRoutes.RouteTwo",
+      "selector_module": "RemoteHVR.HVR05.Check",
+      "selector_path": "endpoints/HVR05.lean"
+    }
+  ]
+}
