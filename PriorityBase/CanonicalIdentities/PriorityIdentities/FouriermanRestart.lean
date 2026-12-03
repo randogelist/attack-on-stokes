@@ -560,7 +560,7 @@ theorem fourierman_restart_time_pos {ν M : ℝ} (hν : 0 < ν) (hM : 0 ≤ M) :
   · have : 0 < M := lt_of_le_of_ne hM (Ne.symm (by assumption))
     positivity
 
-private theorem restart_time_small {ν M : ℝ} (hν : 0 < ν) (hM : 0 ≤ M) :
+theorem fourierman_restart_time_small {ν M : ℝ} (hν : 0 < ν) (hM : 0 ≤ M) :
     (fouriermanRestartTime ν M ^ (1 / 4 : ℝ) / Real.sqrt ν * Real.pi) * M ≤ 1 / 8 := by
   by_cases hm : M = 0
   · simp [hm]
@@ -644,7 +644,7 @@ private theorem restart_of_slice_bound (μ : Measure G) [SFinite μ] [μ.IsAddRi
       rw [← mul_assoc, weighted_slice_factor C D t hD ht]
       rfl)
   exact ⟨A, hA, ha, fourierman_mild_path_existsUnique μ wave hw hν
-    (fourierman_restart_time_pos hν hM).le A hA (restart_time_small hν hM)⟩
+    (fourierman_restart_time_pos hν hM).le A hA (fourierman_restart_time_small hν hM)⟩
 
 end Slices
 
@@ -711,3 +711,305 @@ end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.fourierman_periodic_restart
 #print axioms Mejor.Fourierman.fourierman_euclidean_restart
+
+namespace Mejor.Fourierman
+open MeasureTheory
+open scoped Topology
+
+/-- Recover the Fourier amplitude from the quarter-power weighted path. -/
+noncomputable def fouriermanUnweight {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {h : ℝ} (F : FouriermanPath h E) (r : ℝ) : E :=
+  if hr : r ∈ Set.Ioc 0 h then r ^ (-(1 / 4 : ℝ)) • F ⟨r, hr⟩ else 0
+
+private theorem restart_kernel_scaling {ν t z : ℝ} (hv : 0 < ν) (ht : 0 < t) (hz : z ∈ Set.Ioo 0 1) :
+    (z ^ (-(1 / 2 : ℝ)) * (1 - z) ^ (-(1 / 2 : ℝ))) * Real.sqrt (ν * (t * (1 - z))) =
+      (Real.sqrt ν * t) * ((t * z) ^ (-(1 / 4 : ℝ)) * (t * z) ^ (-(1 / 4 : ℝ))) := by
+  have htz : 0 < t * z := mul_pos ht hz.1
+  have hgap := sub_pos.mpr hz.2
+  rw [← Real.rpow_add htz]
+  norm_num
+  rw [Real.rpow_neg hz.1.le, Real.rpow_neg hgap.le, Real.rpow_neg htz.le,
+    ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow,
+    Real.sqrt_mul hv.le, Real.sqrt_mul ht.le, Real.sqrt_mul ht.le]
+  field_simp [(Real.sqrt_pos.mpr hz.1).ne', (Real.sqrt_pos.mpr ht).ne', (Real.sqrt_pos.mpr hgap).ne']
+  nlinarith [Real.sq_sqrt ht.le]
+
+section Elapsed
+variable {G : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd₂ G] [MeasurableNeg G]
+    {d : ℕ} (μ : Measure G) [SFinite μ] [μ.IsAddRightInvariant]
+local notation "Vec" n => EuclideanSpace ℂ (Fin n)
+variable [MeasurableSpace (Vec d)] [BorelSpace (Vec d)] (wave : G → Vec d) (hw : Measurable wave)
+    {ν h : ℝ} (hν : 0 < ν)
+
+/-- Projected convection at the actual elapsed lag t-r in Fourier L¹. -/
+noncomputable def fouriermanLaggedConvection (t : ℝ) (u v : ℝ → Lp (Vec d) 1 μ) (r : ℝ) : Lp (Vec d) 1 μ :=
+  if hr : r < t then fouriermanHeatL1Bilinear μ wave hw (ν * (t - r))
+    (mul_pos hν (sub_pos.mpr hr)) (u r) (v r) else 0
+
+/-- The elapsed-time convolution is Bochner integrable and represents the weighted Picard integral. -/
+theorem fourierman_elapsed_duhamel (hh : 0 ≤ h) (F H : FouriermanPath h (Lp (Vec d) 1 μ))
+    (t : Set.Ioc (0 : ℝ) h) :
+    IntervalIntegrable (fouriermanLaggedConvection μ wave hw hν t.val
+      (fouriermanUnweight F) (fouriermanUnweight H)) volume 0 t.val ∧
+    fouriermanPathDuhamel μ wave hw hν hh F H t =
+      t.val ^ (1 / 4 : ℝ) • ∫ r in (0 : ℝ)..t.val,
+        fouriermanLaggedConvection μ wave hw hν t.val (fouriermanUnweight F) (fouriermanUnweight H) r := by
+  let Z := Set.Ioo (0 : ℝ) 1
+  let : MeasureSpace Z := Measure.Subtype.measureSpace
+  let J := fouriermanLaggedConvection μ wave hw hν t.val (fouriermanUnweight F) (fouriermanUnweight H)
+  let tZ (z : Z) : Set.Ioc (0 : ℝ) h := ⟨t.val * z.val, mul_pos t.property.1 z.property.1,
+    (mul_le_of_le_one_right t.property.1.le z.property.2.le).trans t.property.2⟩
+  let lag (z : Z) := ν * (t.val * (1 - z.val))
+  have hl (z : Z) : 0 < lag z := mul_pos hν (mul_pos t.property.1 (sub_pos.mpr z.property.2))
+  let B (z : Z) := fouriermanHeatL1Bilinear μ wave hw (lag z) (hl z) (F (tZ z)) (H (tZ z))
+  let K (z : Z) := (z.val ^ (-(1 / 2 : ℝ)) * (1 - z.val) ^ (-(1 / 2 : ℝ))) •
+    ((Real.sqrt (lag z) : ℂ) • B z)
+  have he (z : Z) : K z = (Real.sqrt ν * t.val) • J (t.val * z.val) := by
+    have hr : t.val * z.val < t.val := by simpa using mul_lt_mul_of_pos_left z.property.2 t.property.1
+    have he_lag : ν * (t.val - t.val * z.val) = lag z := by dsimp [lag]; ring
+    have hm : t.val * z.val ∈ Set.Ioc (0 : ℝ) h := (tZ z).property
+    dsimp only [J]
+    rw [fouriermanLaggedConvection, dif_pos hr, fouriermanUnweight, dif_pos hm, fouriermanUnweight, dif_pos hm]
+    simp only [ContinuousLinearMap.map_smul_of_tower, smul_apply]
+    dsimp only [K, B]
+    have coeAct (a : ℝ) (v : Lp (Vec d) 1 μ) : (a : ℂ) • v = a • v := by
+      calc
+        (a : ℂ) • v = (a • (1 : ℂ)) • v := by rw [Complex.real_smul, mul_one]
+        _ = a • ((1 : ℂ) • v) := smul_assoc _ _ _
+        _ = _ := by rw [one_smul]
+    rw [coeAct]
+    simp only [smul_smul]
+    congr 1
+    · simpa only [mul_assoc] using restart_kernel_scaling hν t.property.1 z.property
+    · congr 2
+      simp only [he_lag]
+  constructor
+  · have hK : Integrable K := pathIntegrand_integrable (normalizedHeat μ wave hw hν)
+      (normalizedHeat_continuous μ wave hw hν) (normalizedHeat_bound μ wave hw hν) F H t
+    have hc : Real.sqrt ν * t.val ≠ 0 := (mul_pos (Real.sqrt_pos.mpr hν) t.property.1).ne'
+    have hJ : Integrable (fun z : Z => J (t.val * z.val)) := by
+      refine (hK.smul (Real.sqrt ν * t.val)⁻¹).congr (Filter.Eventually.of_forall fun z => ?_)
+      change (Real.sqrt ν * t.val)⁻¹ • K z = _
+      rw [he, smul_smul, inv_mul_cancel₀ hc, one_smul]
+    have hi : IntegrableOn (fun z => J (t.val * z)) (Set.Ioo 0 1) :=
+      (integrableOn_iff_comap_subtypeVal measurableSet_Ioo).2 hJ
+    apply (IntervalIntegrable.comp_mul_left_iff (c := t.val) t.property.1.ne').mp
+    rw [zero_div, div_self t.property.1.ne', intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one]
+    simpa only [IntegrableOn, restrict_Ioo_eq_restrict_Ioc] using hi
+  · change (t.val ^ (1 / 4 : ℝ) / Real.sqrt ν) • (∫ z, K z) = t.val ^ (1 / 4 : ℝ) • ∫ r in (0 : ℝ)..t.val, J r
+    have hi : (∫ z, K z) = (Real.sqrt ν * t.val) • ∫ z : Z, J (t.val * z.val) := by
+      rw [← integral_smul]
+      exact integral_congr_ae (Filter.Eventually.of_forall he)
+    rw [hi, integral_subtype measurableSet_Ioo (fun z => J (t.val * z)),
+      ← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le zero_le_one,
+      smul_smul, show t.val ^ (1 / 4 : ℝ) / Real.sqrt ν * (Real.sqrt ν * t.val) =
+        t.val ^ (1 / 4 : ℝ) * t.val by field_simp [(Real.sqrt_pos.mpr hν).ne'], ← smul_smul,
+      intervalIntegral.smul_integral_comp_mul_left, mul_zero, mul_one]
+
+
+/-- Undo the time weight and the substitution r=t z in the Picard integral. -/
+theorem fourierman_pathDuhamel_eq_elapsed (hh : 0 ≤ h) (F H : FouriermanPath h (Lp (Vec d) 1 μ))
+    (t : Set.Ioc (0 : ℝ) h) :
+    fouriermanPathDuhamel μ wave hw hν hh F H t =
+      t.val ^ (1 / 4 : ℝ) • ∫ r in (0 : ℝ)..t.val,
+        fouriermanLaggedConvection μ wave hw hν t.val (fouriermanUnweight F) (fouriermanUnweight H) r :=
+  (fourierman_elapsed_duhamel μ wave hw hν hh F H t).2
+
+/-- The weighted fixed point equation is equivalent to the usual elapsed-time
+mild equation at each positive time of the restart. -/
+theorem fourierman_mild_iff_elapsed (hh : 0 ≤ h) (A U : FouriermanPath h (Lp (Vec d) 1 μ)) :
+    U = A - fouriermanPathDuhamel μ wave hw hν hh U U ↔
+      ∀ t : Set.Ioc (0 : ℝ) h, fouriermanUnweight U t.val = fouriermanUnweight A t.val -
+        ∫ r in (0 : ℝ)..t.val, fouriermanLaggedConvection μ wave hw hν t.val
+          (fouriermanUnweight U) (fouriermanUnweight U) r := by
+  have inv (t : Set.Ioc (0 : ℝ) h) :
+      t.val ^ (-(1 / 4 : ℝ)) * t.val ^ (1 / 4 : ℝ) = 1 := by
+    rw [← Real.rpow_add t.property.1, neg_add_cancel, Real.rpow_zero]
+  constructor
+  · intro hu t
+    have e := congrArg (fun p : FouriermanPath h (Lp (Vec d) 1 μ) => p t) hu
+    change U t = A t - fouriermanPathDuhamel μ wave hw hν hh U U t at e
+    rw [fourierman_pathDuhamel_eq_elapsed] at e
+    simpa only [fouriermanUnweight, dif_pos t.property, smul_sub, smul_smul, inv, one_smul] using
+      congrArg (fun x : Lp (Vec d) 1 μ => t.val ^ (-(1 / 4 : ℝ)) • x) e
+  · intro hu
+    apply BoundedContinuousFunction.ext
+    intro t
+    change U t = A t - fouriermanPathDuhamel μ wave hw hν hh U U t
+    rw [fourierman_pathDuhamel_eq_elapsed]
+    have e := hu t
+    simp only [fouriermanUnweight, dif_pos t.property] at e
+    simpa only [smul_sub, smul_smul, mul_comm (t.val ^ (1 / 4 : ℝ)) _, inv, one_smul] using
+      congrArg (fun x : Lp (Vec d) 1 μ => t.val ^ (1 / 4 : ℝ) • x) e
+
+/-- Restrict a weighted path to a shorter initial time interval. -/
+def fouriermanPathRestrict {E : Type*} [PseudoMetricSpace E] {b h : ℝ} (hb : b ≤ h)
+    (F : FouriermanPath h E) : FouriermanPath b E :=
+  F.compContinuous ⟨Set.inclusion (Set.Ioc_subset_Ioc_right hb), continuous_inclusion _⟩
+
+theorem fourierman_restrict_norm {E : Type*} [NormedAddCommGroup E] {b h : ℝ} (hb : b ≤ h)
+    (F : FouriermanPath h E) : ‖fouriermanPathRestrict hb F‖ ≤ ‖F‖ :=
+  (BoundedContinuousFunction.norm_le (norm_nonneg F)).2 fun t => F.norm_coe_le_norm (Set.inclusion (Set.Ioc_subset_Ioc_right hb) t)
+
+/-- An elapsed-time solution in the same ball agrees with the restart
+throughout any shorter initial interval on which it is given. -/
+theorem fourierman_eq_on_mild_overlap {b M : ℝ} (hb : 0 ≤ b) (hbh : b ≤ h)
+    (A U : FouriermanPath h (Lp (Vec d) 1 μ)) (V : FouriermanPath b (Lp (Vec d) 1 μ))
+    (hA : ‖A‖ ≤ M) (hU : ‖U‖ ≤ 2 * M) (hV : ‖V‖ ≤ 2 * M)
+    (hsmall : (b ^ (1 / 4 : ℝ) / Real.sqrt ν * Real.pi) * M ≤ 1 / 8)
+    (hfix : U = A - fouriermanPathDuhamel μ wave hw hν (hb.trans hbh) U U)
+    (hmild : ∀ t : Set.Ioc (0 : ℝ) b, fouriermanUnweight V t.val =
+      fouriermanUnweight (fouriermanPathRestrict hbh A) t.val -
+        ∫ r in (0 : ℝ)..t.val, fouriermanLaggedConvection μ wave hw hν t.val
+          (fouriermanUnweight V) (fouriermanUnweight V) r) :
+    V = fouriermanPathRestrict hbh U := by
+  apply (fourierman_mild_path_existsUnique μ wave hw hν hb (fouriermanPathRestrict hbh A)
+    ((fourierman_restrict_norm hbh A).trans hA) hsmall).unique
+  · exact ⟨hV, (fourierman_mild_iff_elapsed μ wave hw hν hb _ _).2 hmild⟩
+  · refine ⟨(fourierman_restrict_norm hbh U).trans hU, ?_⟩
+    exact congrArg (fouriermanPathRestrict hbh) hfix
+
+end Elapsed
+end Mejor.Fourierman
+#print axioms Mejor.Fourierman.fourierman_pathDuhamel_eq_elapsed
+#print axioms Mejor.Fourierman.fourierman_mild_iff_elapsed
+#print axioms Mejor.Fourierman.fourierman_eq_on_mild_overlap
+
+
+namespace Mejor.Fourierman
+open MeasureTheory
+open scoped InnerProductSpace
+variable {G : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd₂ G] [MeasurableNeg G]
+    {d : ℕ}
+local notation "V" => EuclideanSpace ℂ (Fin d)
+
+/-- Frequency-moment expansion of the measured restart convection into its
+individual flux rows for counting or Lebesgue measure. -/
+theorem fourierman_heat_flux_rows (μ : Measure G) [SFinite μ] [μ.IsAddRightInvariant]
+    [MeasurableSpace V] [BorelSpace V] (wave : G → V) (hw : Measurable wave)
+    (f g : Lp V 1 μ) {b : ℝ} (hb : 0 < b) :
+    ∀ᵐ ξ ∂μ, fouriermanHeatL1Bilinear μ wave hw b hb f g ξ =
+      Real.exp (-b * ‖wave ξ‖ ^ 2) • (ℂ ∙ wave ξ)ᗮ.starProjection
+        (Complex.I • ∑ j : Fin d, (starRingEnd ℂ (wave ξ j)) •
+          ∫ y, (f y j) • g (ξ - y) ∂μ) := by
+  let B (j : Fin d) : V →L[ℂ] V →L[ℂ] V :=
+    (PiLp.proj 2 (fun _ : Fin d => ℂ) j).smulRight (ContinuousLinearMap.id ℂ V)
+  have hf := L1.integrable_coeFn f
+  have hg := L1.integrable_coeFn g
+  have hslice := ae_all_iff.mpr (fun j => hf.ae_convolution_exists (B j) hg)
+  filter_upwards [fourierman_heatL1Bilinear_ae μ wave hw b hb f g, hslice] with ξ hconv hi
+  rw [hconv]
+  let w := wave ξ
+  let P := (ℂ ∙ w)ᗮ.starProjection
+  let F (j : Fin d) (y : G) := starRingEnd ℂ (w j) • ((f y j) • (g (ξ - y)))
+  have hint (j : Fin d) : Integrable (F j) μ := Integrable.smul (starRingEnd ℂ (w j)) (hi j)
+  change (∫ y, Real.exp (-b * ‖w‖ ^ 2) •
+    ((Complex.I * inner ℂ w (f y)) • P (g (ξ - y))) ∂μ) = _
+  rw [integral_smul]
+  congr 1
+  have point (y : G) : (Complex.I * inner ℂ w (f y)) • P (g (ξ - y)) =
+      P (Complex.I • ∑ j, F j y) := by
+    rw [map_smul, map_sum, PiLp.inner_apply, mul_smul, Finset.sum_smul]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp only [F]
+    rw [map_smul, map_smul, smul_smul, RCLike.inner_apply, mul_comm]
+  simp_rw [point]
+  have hsum : Integrable (fun y => Complex.I • ∑ j, F j y) μ :=
+    Integrable.smul Complex.I (integrable_finsetSum Finset.univ (fun j _ => hint j))
+  rw [P.integral_comp_comm hsum,
+    integral_smul, integral_finsetSum _ (fun j _ => hint j)]
+  simp only [F, integral_smul]
+  rfl
+
+end Mejor.Fourierman
+
+namespace Mejor.Fourierman
+open MeasureTheory
+
+private theorem restart_first_crossing {b L : ℝ} {q : ℝ → ℝ} (hc : ContinuousOn q (Set.Icc 0 b))
+    (h₀ : q 0 < L)
+    (hkeep : ∀ t ∈ Set.Ioc 0 b, (∀ r ∈ Set.Ioc 0 t, q r ≤ L) → q t < L) :
+    ∀ t ∈ Set.Ioc 0 b, q t < L := by
+  let S := Set.Icc 0 b ∩ q ⁻¹' ({L} : Set ℝ)
+  have hcS : IsCompact S := isCompact_Icc.of_isClosed_subset
+    (hc.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton) Set.inter_subset_left
+  have hit {t : ℝ} (ht : t ∈ Set.Icc 0 b) (h : L ≤ q t) : ∃ s ∈ Set.Icc 0 t, q s = L :=
+    intermediate_value_Icc ht.1 (hc.mono (Set.Icc_subset_Icc_right ht.2)) ⟨h₀.le, h⟩
+  intro t ht
+  by_contra! h
+  obtain ⟨s, hs, hsL⟩ := hit ⟨ht.1.le, ht.2⟩ h
+  obtain ⟨m, hm, hmin⟩ := hcS.exists_isLeast ⟨s, ⟨hs.1, hs.2.trans ht.2⟩, hsL⟩
+  have hmL : q m = L := hm.2
+  have hm₀ : 0 < m := lt_of_le_of_ne hm.1.1 (by rintro rfl; exact h₀.ne hmL)
+  have hbefore (r : ℝ) (hr : r ∈ Set.Ioc 0 m) : q r ≤ L := by
+    by_contra! h
+    obtain ⟨s, hs, he⟩ := hit ⟨hr.1.le, hr.2.trans hm.1.2⟩ h.le
+    have hms := hmin (show s ∈ S from ⟨⟨hs.1, hs.2.trans (hr.2.trans hm.1.2)⟩, he⟩)
+    have heq : r = m := le_antisymm hr.2 (hms.trans hs.2)
+    exact h.ne' (heq ▸ hmL)
+  exact (hkeep m ⟨hm₀,hm.1.2⟩ hbefore).ne hmL
+
+section InitialTrace
+variable {G : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd₂ G] [MeasurableNeg G] {d : ℕ}
+local notation "Vec" n => EuclideanSpace ℂ (Fin n)
+variable (μ : Measure G) [SFinite μ] [μ.IsAddRightInvariant] [MeasurableSpace (Vec d)] [BorelSpace (Vec d)]
+  (wave : G → Vec d) (hw : Measurable wave) {ν b M : ℝ} (hν : 0 < ν)
+
+/-- On a full common interval a second fixed point whose weighted norm starts
+at zero agrees with the small restart. The quadratic bound prevents its
+norm from first reaching the boundary of the contraction ball. -/
+theorem fourierman_mild_unique_of_zero_trace (hb : 0 ≤ b) (A U W : FouriermanPath b (Lp (Vec d) 1 μ))
+    (hA : ‖A‖ ≤ M) (hU : ‖U‖ ≤ 2*M)
+    (hsmall : (b ^ (1 / 4 : ℝ) / Real.sqrt ν * Real.pi) * M ≤ 1 / 8)
+    (hfix : U = A - fouriermanPathDuhamel μ wave hw hν hb U U)
+    (hW : W = A - fouriermanPathDuhamel μ wave hw hν hb W W)
+    (q : ℝ → ℝ) (hc : ContinuousOn q (Set.Icc 0 b)) (hz : q 0 = 0)
+    (hq : ∀ t : Set.Ioc (0 : ℝ) b, q t.val = ‖W t‖) : W = U := by
+  let K := b ^ (1 / 4 : ℝ) / Real.sqrt ν * Real.pi
+  have hK : 0 ≤ K := by dsimp [K]; positivity
+  let R := max M ((1 / 8 : ℝ) / (K + 1))
+  have hR : 0 < R := lt_of_lt_of_le (by positivity : 0 < (1 / 8 : ℝ) / (K + 1)) (le_max_right _ _)
+  have hMR : M ≤ R := le_max_left _ _
+  have hKR : K * R ≤ 1/8 := by
+    dsimp only [R]
+    rw [mul_max_of_nonneg _ _ hK]
+    apply max_le hsmall
+    rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
+    linarith
+  let D := fouriermanPathDuhamel μ wave hw hν hb
+  have hD : ‖D‖ ≤ K := fourierman_weightedDuhamel_norm_le ν hb _ _ _
+  have huR := hU.trans (mul_le_mul_of_nonneg_left hMR (by norm_num : (0 : ℝ) ≤ 2))
+  have huStrict : ‖U‖ < 2*R := by
+    have hu : ‖U‖ ≤ ‖A‖ + ‖D U U‖ := (congrArg norm hfix).le.trans (norm_sub_le A (D U U))
+    have hdu : ‖D U U‖ ≤ (K * R) * (4 * R) := calc
+      _ ≤ ‖D‖ * ‖U‖ * ‖U‖ := D.le_opNorm₂ _ _
+      _ ≤ K * (2 * R) * (2 * R) := by gcongr
+      _ = _ := by ring
+    nlinarith [mul_le_mul_of_nonneg_right hKR (show 0 ≤ 4 * R by positivity), hA.trans hMR]
+  have keep (t : ℝ) (ht : t ∈ Set.Ioc 0 b) (htW : ∀ r ∈ Set.Ioc 0 t, q r ≤ 2*R) : q t < 2*R := by
+    have htK : t ^ (1 / 4 : ℝ) / Real.sqrt ν * Real.pi * R ≤ 1/8 := by
+      refine le_trans ?_ hKR
+      dsimp only [K]
+      gcongr <;> first | exact ht.1.le | exact ht.2
+    have ex := fourierman_mild_path_existsUnique μ wave hw hν ht.1.le (fouriermanPathRestrict ht.2 A)
+      ((fourierman_restrict_norm ht.2 A).trans (hA.trans hMR)) htK
+    have eq : fouriermanPathRestrict ht.2 W = fouriermanPathRestrict ht.2 U := by
+      apply ex.unique
+      · refine ⟨(BoundedContinuousFunction.norm_le (by positivity)).2 (fun r => ?_),
+          congrArg (fouriermanPathRestrict ht.2) hW⟩
+        exact (hq ⟨r.val, r.property.1, r.property.2.trans ht.2⟩).ge.trans (htW r r.property)
+      · exact ⟨(fourierman_restrict_norm ht.2 U).trans huR, congrArg (fouriermanPathRestrict ht.2) hfix⟩
+    have eqt := congrArg (fun f : FouriermanPath t (Lp (Vec d) 1 μ) => f ⟨t, ht.1, le_rfl⟩) eq
+    change W ⟨t, ht⟩ = U ⟨t, ht⟩ at eqt
+    rw [hq ⟨t, ht⟩, eqt]
+    exact (U.norm_coe_le_norm _).trans_lt huStrict
+  have hall := restart_first_crossing hc (show q 0 < 2*R by rw [hz]; positivity) keep
+  apply (fourierman_mild_path_existsUnique μ wave hw hν hb A (hA.trans hMR) hKR).unique
+  · exact ⟨(BoundedContinuousFunction.norm_le (by positivity)).2 (fun t => (hq t).ge.trans (hall t t.property).le), hW⟩
+  · exact ⟨huR, hfix⟩
+end InitialTrace
+
+end Mejor.Fourierman
+#print axioms Mejor.Fourierman.fourierman_mild_unique_of_zero_trace
