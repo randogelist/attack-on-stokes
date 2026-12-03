@@ -30,3 +30,4 @@ mark	caller	retired_import	replacement
 !=!	QFA.Endpoints.Restart.HilbertTrace	Mathlib.Analysis.Real.Sqrt	the shared Hilbert energy proof tests squared radii directly without taking a square root
 !=!	MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	joint continuity supplies a bounded product neighborhood, contradicting the proved local blowup bound
 !=!	SingularClosure.CriticalAdmissibleTimes	Mathlib	exists_strictAnti_admissible_times builds a decreasing sequence of positive admissible times using project-native descending selection
+!=!	StrongMeasuremanFiniteSections	Mathlib.Tactic.Linarith	the coverage and tightness proofs choose an intermediate mass using order density; failure mass uses additive cancellation
