@@ -1,4 +1,4 @@
-import StrongMeasuremanFixedLaw
+import StrongMeasuremanRetainsCutoff
 import StrongMeasuremanTraceMeasurability
 
 /-! The exact original-trace event for the fixed torus law. A countable dense
@@ -71,6 +71,18 @@ theorem fieldLaw_admission_iff_of_measurable_trace {G : Type*}
         (fun j => prefixBudgetAction ν hν j ∘ periodicCodeDatum) M n < ε) ∧
       fieldLaw ({z | Regular3 ν (periodicCodeDatum z).val} \ torusTraceEvent trace periodicCodeDatum) = 0 :=
   fieldLaw_admission_iff ν hν trace hsound (fieldLaw_traceEvent_nullMeasurableSet trace ht)
+
+/-- The selected trace event under the smooth-field Gaussian is characterized
+by its ordinary regular lift gap and explicit finite product Gaussian integrals. -/
+theorem fieldLaw_admission_iff_finiteGaussian {G : Type*} (ν : ℝ) (hν : 0 < ν)
+    (trace : G → SmoothDatum) (hsound : ∀ g, Regular3 ν (trace g).val)
+    (htrace : NullMeasurableSet (torusTraceEvent trace periodicCodeDatum) fieldLaw) :
+    fieldLaw (torusTraceEvent trace periodicCodeDatum) = 1 ↔
+      (∀ ε : ℝ, 0 < ε → ∃ M, ∃ᶠ n in atTop,
+        GaussianMarginals.marginalTail ν hν datum (retainedInputs n) n M < ε) ∧
+      fieldLaw ({z | Regular3 ν (periodicCodeDatum z).val} \ torusTraceEvent trace periodicCodeDatum) = 0 := by
+  rw [fieldLaw_admission_iff ν hν trace hsound htrace]
+  simp only [fieldLaw_prefixTail_eq_finiteGaussian ν hν]
 
 end
 end StrongMeasureman.TorusGaussian
