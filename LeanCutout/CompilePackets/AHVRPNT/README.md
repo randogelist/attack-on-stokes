@@ -7,6 +7,17 @@ The native Lake workspace exposes the 36 named endpoints in AHVRPNT release v12 
 | `+AHVRPNTChecks.A01` to `+AHVRPNTChecks.A36` | One selected declaration with its required imports |
 | `AHVRPNTChecks` (default) | All 36 wrappers through a single aggregate |
 
+## Replay the reduction history
+
+Local commit `295cd78b24719788f931f24051a366d74d5026d5` preserves the 38 original reduction commits, the release baseline, the audit scripts and the recorded builds. From the repository root, create a detached checkout at a fresh path and verify that both historical patches reproduce the reduced source tree.
+
+```sh
+git worktree add --detach ../attack-on-stokes-ahvrpnt-audit 295cd78b24719788f931f24051a366d74d5026d5
+(cd ../attack-on-stokes-ahvrpnt-audit && ./verify-archive-apply)
+```
+
+This check uses Git and Python. The audit checkout's `README.md` lists the pinned compiler, dependency cache and original native build artifacts used for Lean replays. The original build receipts can also be inspected directly, for example with `git show 295cd78:final-capsule-validation.log`.
+
 ## Sources and package options
 
 The source directories in the native configurations point directly to the tracked cutouts. The five packages correspond to AHVRPNT v12, AHVR v6, compact GRH, HVR Three and HVR Resolvent. The configurations relocate source directories and path dependencies. They preserve the source packages’ Lean options, including the stricter `Development` library profile and compact GRH's package-wide settings. The HVRThree target declares its 18 staged modules. The upstream HVRThree roots `HVRThreeEquivalences` and `HVRThreeFromCompact`, and the GRH `Challenge` library, fall outside the release closure and are omitted. The five locks retain their exact external Git revisions. The toolchain is Lean 4.33.0 and the Mathlib revision is `db584cd6d46c92f209a44c0f1c829460d327499d`.
@@ -29,7 +40,7 @@ The package and selectors received static source and configuration checks. Lean 
 
 ## Replay the Leaner reductions
 
-The reduced edition incorporates the Leaner project at commit `2174a7c0c4ade772339295ce0b792a1139e34386`. Its complete development history, original audit scripts and recorded build logs are available through that commit. Run `git show 2174a7c:VERIFY-REDUCTIONS.md` for the original experiment notes. The [reduction evidence](reductions/evidence/README.md) records the source measurements and native checks.
+The reduced edition incorporates the Leaner project at commit `2174a7c0c4ade772339295ce0b792a1139e34386`. The [reduction evidence](reductions/evidence/README.md) records the source measurements and native checks.
 
 From the repository root, export the reduced edition into a new directory, verify its inputs against the imported commit, and inspect its source dependencies. The inspection commands use the package's pinned Lean 4.33.0 executable on `PATH` or the path passed with `--lean`.
 
