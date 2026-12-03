@@ -1,0 +1,206 @@
+X = REGULAR · FINITE-HORIZON ACTION THEOREM
+B-Tier development · Weak_Fefferman_B · 2026-12-03
+Companion to the domain and Hilbert-section entry in PATCH.txt.
+
+Status and scope
+
+The adjacent Lean files are proof candidates. No compiler result, axiom
+report, A-Tier certification or physical witness is asserted. The Lake
+library XRegular is opt-in within PriorityBase/CanonicalIdentities.
+The entry point is +XRegular:leanArts. No worker is bound to this target.
+The default package targets and historical Lean sources are unchanged.
+
+The native candidate uses the existing package's b730e52 Ehrenfest
+modules, fb78468 physical and vendor modules, and pinned Lean 4.33.0.
+It adapts the Fatou argument of ModifiedNSE.Integrated to an affine
+comparison of actual integrands. It needs no second version of the
+physical library. All new declarations use AttackOnStokes.XRegular.
+
+
+1. Periodic endpoint
+
+Fix ν > 0 and one real smooth solenoidal mean-zero datum on the unit
+three-torus. Use the actual canonical family with physical cutoff N=n+1.
+Write D_n for the native gradient-square sum, twice canonicalEnstrophy.
+D denotes the exact physical dissipation ||∇u||₂². Both use the derivative
+factor 2π. Define
+
+  B_n(a,T) = ν⁻³ ∫₀ᵀ D_n(t)² dt,
+  X_ν = {a : ∀ integer H ≥ 1, liminf_n B_n(a,H) < ∞}.
+
+For a finite real T ≥ 0 and a maximal classical lifetime τ,
+
+  T3_ACTION_FINITE_IFF_BEFORE
+    liminf_n B_n(a,T) < ∞  ⇔  T < τ.
+
+  T3_ACTION_TOP_IFF_AT_OR_AFTER
+    liminf_n B_n(a,T) = ∞  ⇔  τ ≤ T.
+
+  T3_X_EQ_REGULAR
+    X_ν = {a : ∃ U,P, GlobalSmoothNSE ν a U P}.
+
+  T3_GLOBAL_PAIR_UNIQUE
+    Two such global pairs agree at every nonnegative time in the native
+    pressure gauge.
+
+The candidate global equality takes ν and its positivity proof only.
+The finite-horizon theorem takes the actual maximal front, supplied in
+the global assembly by smooth_datum_maximal_classical_front_exists.
+
+Comparison.lean exports EP04's eventual unit projected error, reverses
+the coefficient comparison, and exhausts the exact Fourier series.
+For each fixed t < τ the omitted tail is eventually less than one.
+Consequently
+
+  D(t) ≤ 2 D_n(t) + 3,
+  D(t)² ≤ (25ν³) [ν⁻³ D_n(t)²] + 25
+
+eventually in n. A single threshold valid up to breakdown is unnecessary.
+On a closed shorter interval EP04 bounds D_n uniformly for large n.
+Terminal.lean obtains infinite exact action at finite τ by contradiction.
+Finite action gives uniform H¹ by physical enstrophy control and permits
+strong continuation. No value at the terminal time is used.
+
+The conclusion concerns liminf finiteness and escape to infinity.
+Convergence to the exact finite value requires a stronger approximation
+estimate and is outside the periodic Lean endpoint.
+
+
+2. Transfer theorem independent of dimension and geometry
+
+Let b(t) ≥ 0 be an exact density before τ, and q_N(t) ≥ 0 the densities
+of global approximations. Their integrals may take the value +∞.
+Require
+
+  (i)   On each [0,H] with H < τ, q_N is uniformly bounded eventually.
+  (ii)  At each 0 ≤ t < τ, eventually b(t) ≤ A q_N(t) + C,
+        with A,C finite nonnegative constants independent of t,N.
+  (iii) q_N is measurable on the finite maximal interval.
+  (iv)  If τ < ∞ then ∫_[0,τ) b = ∞.
+  (v)   For global identification, ordinary regularity is equivalent
+        to τ = ∞ in the specified solution class.
+
+If T < τ, (i) bounds the action by a constant times T. Otherwise,
+a bounded subsequence of actions on [0,T] would, by (ii) and Fatou,
+give
+
+  ∫_[0,τ) b ≤ A sup_j ∫₀ᵀ q_{N_j} + Cτ < ∞.
+
+This contradicts (iv). Thus at or past τ every sufficiently large
+cutoff exceeds any prescribed finite budget. Integer horizons are
+cofinal, giving the set equality via (v). The source spells out these
+hypotheses in ActionComparison and DOMAIN_X_EQ_REGULAR_OF_COMPARISON.
+The abstract result does not manufacture domain-specific inputs.
+
+
+3. All finite dimensions on flat products
+
+Let d ≥ 2, Ω = R^(d−k) × (R^k/Λ), 0 ≤ k ≤ d, with full period lattice.
+Use finite-energy smooth solenoidal data in every H^j and zero mean on
+a compact torus. Set s = (d−1)/2 and
+
+  q_N(t) = ν⁻³ ||u_N(t)||_{Ḣ^s}⁴,    b(t) = ν⁻³ ||u(t)||_{Ḣ^s}⁴.
+
+Use a spherical Fourier cutoff, with a continuous transform in Euclidean
+directions and sums in periodic directions. In the phase exp(2πix·ξ)
+the squared spatial norm integrates (2π|ξ|)^(d−1)|û(ξ)|². Angular
+frequency conventions absorb 2π. The square is taken after spatial
+integration.
+
+The projected equation has a global band-limited solution. The vector
+field is locally Lipschitz on the band in L² by the finite frequency
+volume and bounded derivatives. Orthogonal projection and solenoidality
+give the energy identity. With continuous frequencies this space can
+be infinite-dimensional.
+
+Take integer m > d/2+1. On each shorter [0,H] the exact path and its
+tensor square have compact ranges in H^m. Their Fourier tails tend to
+zero uniformly. The H^m algebra estimate and the heat-divergence bound
+C(νt)^(-1/2) give uniform short-interval contractions for the exact and
+cutoff mild equations. Subtracting them and restarting finitely many
+times gives convergence in C([0,H];H^m). Thus (i)–(iii) hold with
+A=C=1. In this stronger B-Tier realization the regular-side budgets
+also converge to the exact budget.
+
+For (iv), Sobolev gives
+
+  ||u||_{2d} ≤ C_Ω (||u||_{Ḣ^s} + ||u||₂).
+
+Energy controls the low-frequency term. The restart argument in §4
+forces infinite L⁴_t L^(2d)_x action at a finite maximal endpoint.
+The strong solution classes agree by uniqueness and regularization.
+Hence X^Fourier_{d,Ω,ν} = REGULAR_{d,Ω,ν}. This conclusion applies
+separately to each domain. It gives no transfer of solutions between
+different domains and no uniform bound across data or geometries.
+
+
+4. General domain realizations
+
+Specify the metric, Stokes operator L, solenoidal projection P, boundary
+law, pressure gauge and trace class. Assume the Stokes semigroup S(t)
+is strongly continuous on Y = L^p_σ for some finite p > d. Require
+mild convolution and restart, agreement with the desired strong class,
+and for short times
+
+  ||S(t)||_{Y→Y} ≤ C₀,
+  ||S(t) P div_g(v ⊗ w)||_Y ≤ C₁ (νt)^(-α) ||v||_Y ||w||_Y,
+  α = 1/2 + d/(2p),    q = 1/(1−α) = 2p/(p−d).
+
+The contraction bound on a ball of radius 2C₀||u(t)||_p over length h
+is at most C ||u(t)||_p ν^(−α) h^(1−α). The restart lasts at least
+min(t₀, cν^(q−1)||u(t)||_p^(−q)). Therefore near finite breakdown
+
+  ν^(1−q)||u(t)||_p^q ≥ c/(τ−t).
+
+Every late dyadic time interval costs at least c log 2. For p=2d the
+exponent is always four. This supplies (iv) for the velocity density.
+
+Without a spatial basis, cap the nonlinearity by θ(||v_M||_Y/M), with
+a Lipschitz θ equal to one up to one, decreasing to zero at two and
+vanishing thereafter. The capped convolution is globally Lipschitz
+with integrable local kernel. Short contractions and restart give
+global paths. On each shorter exact interval all sufficiently large
+caps are inactive by uniqueness. Conditions (i)–(iii) follow with
+q_M = ν^(1−q)||v_M||_p^q. This gives the same classification using a
+norm cap. The caps and spatial cutoffs are different approximations.
+
+For spectral cutoffs additionally require a compatible nonnegative
+self-adjoint L, the embedding into L^(2d) from the norm
+||L^((d−1)/4)u||₂ + ||u||₂, finite regular-side spectral budgets,
+bounded energy, and the upper/lower comparisons or convergence.
+For smooth bounded no-slip domains use the velocity test with Dirichlet
+Stokes estimates. High spectral powers may require extra boundary data.
+Closed compact manifolds with Hodge viscosity use co-closed one-forms
+and elliptic heat and Sobolev estimates. Other geometries and boundary
+laws require their own estimates. This is a theorem under domain
+hypotheses, without an unconditional assertion for arbitrary walls.
+
+The existing ModifiedNSE.AllDimensions wrappers assume PeriodicInputs
+or WholeSpaceInputs. The Euclidean Lean data are Schwartz. The wider
+smooth Sobolev class and the domain estimates above remain analytical
+extensions until separately realized in Lean.
+
+
+5. Independent questions
+
+The Hilbert section of PATCH.txt uses a complete transported metric.
+Its tangent bracket can be compared with M5 on calibrated fibres.
+For the infinite weighted profile space the unit coefficients
+F_n(t)=At^n/((n+1)R^n), ||A||_HS=1, yield physical profiles tending
+to zero in each fixed Sobolev norm. M5.3's upper bound therefore
+precludes equivalence of that Hilbert norm with the standard critical
+tangent metric. Keep the weak native metric separate. Native GGH
+realization with compatible operations remains a constructive question.
+
+A physical pressure-impulse witness concerns exclusion of one datum.
+Neither that witness nor universal GGH coverage is a premise of the
+classification. No full regularity or probability-one assertion follows.
+
+Repository references
+
+  PATCH.txt
+  endpoints/CONJECTURAL_CLOSURE_JUNCTION.md
+  endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md
+  LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Integrated.lean
+  LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Action.lean
+  docs/UNFORCED.md
