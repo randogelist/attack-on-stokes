@@ -11,7 +11,7 @@ rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 [[lean_lib]]
 name = "PriorityBaseH0108"
 roots = []
-globs = ["PriorityBase.H0108", "PriorityBase.FouriermanPressureOverlap", "PriorityBase.FouriermanExtension", "PriorityBase.FouriermanSplice", "PriorityBase.FouriermanMatchedTail"]
+globs = ["PriorityBase.H0108", "PriorityBase.FouriermanPressureOverlap", "PriorityBase.FouriermanExtension", "PriorityBase.FouriermanSplice", "PriorityBase.FouriermanMatchedTail", "PriorityBase.DimensionalClassicalFront", "PriorityBase.DimensionalEnstrophy", "PriorityBase.DimensionalSafeH1"]
 
 [[lean_lib]]
 name = "H0108MaterialVendor"
@@ -454,7 +454,7 @@ globs = [
 name = "WienerBridgeContract"
 srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
 roots = []
-globs = ["Spine.Bridges.Prelude", "Spine.Bridges.D4_WIENER", "Spine.Bridges.D4_WIENER_READOUT", "Spine.Bridges.M4_1T", "Spine.Bridges.M4_2T", "Spine.Bridges.M4_5T", "Spine.Bridges.WR05C_L1", "Spine.Bridges.WR05C_L2T", "Spine.Bridges.WR05C_L5_TRACE"]
+globs = ["Spine.Bridges.Prelude", "Spine.Bridges.D3_QFB", "Spine.Bridges.DimensionalAdmission", "Spine.Bridges.DimensionalEnergyPath", "Spine.Bridges.D4_WIENER", "Spine.Bridges.D4_WIENER_READOUT", "Spine.Bridges.M4_1T", "Spine.Bridges.M4_2T", "Spine.Bridges.M4_5T", "Spine.Bridges.WR05C_L1", "Spine.Bridges.WR05C_L2T", "Spine.Bridges.WR05C_L5_TRACE"]
 
 [[lean_lib]]
 name = "PeriodicWienerBridge"
