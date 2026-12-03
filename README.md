@@ -53,6 +53,8 @@ To update the checklist, record the accepted proof in the goal register and run 
 
 ## Priority-Base
 
+The [dimension and domain generalizations](PriorityBase/README.md) give the theorem and hypotheses for each row.
+
 | Local pass | Endpoint | Statement | Lean sources |
 |:---:|---|---|---|
 | [☑](https://github.com/randogelist/attack-on-stokes/actions/runs/46923960498) | NSE_A ↔ NSE_B | At fixed positive viscosity, whole-space and periodic solvability are equivalent exactly when both obstruction transfers hold. Both transfers remain open. | [H0108](LeanCutout/CompilePackets/Historical/HP01/DumpEndpoints/H0108/Check.lean) · [Assembly](PriorityBase/H0108/PriorityBase/H0108.lean) · [Folder](PriorityBase/H0108) |
