@@ -1,0 +1,119 @@
+SM-T08 · The action at a projected QFB horizon
+
+Fix the law, viscosity ν > 0, normalized torus and spherical projections
+P_n of T3_FixedGaussian.txt, §§1–3. Write τ(a) = ‖a‖₂⁴/(8π²ν⁵),
+B_n(a,H) = ν⁻³ ∫₀ᴴ ‖∇u_n^a‖₂⁴ dt, and K(a) = sup_n B_n(a,τ(a)).
+The Galerkin equation starts at P_n a. Define the cylinder action
+
+  C_n(a) = B_n(a,τ(P_n a)).
+
+It uses only the Fourier coordinates of radius at most n+1, in both
+the evolution and its upper integration limit. This section gives the
+error for the specified law and the exact missing probability estimate.
+
+1. Pathwise comparison
+
+Set R=n+1, λ_R=4π²R², r=‖a‖₂, r_n=‖P_n a‖₂, d_n=‖(I−P_n)a‖₂.
+The kinetic energy identity yields ‖u_n^a(t)‖₂ ≤ r_n for all t ≥ 0.
+Parseval on this cutoff gives ‖∇u_n^a(t)‖₂² ≤ λ_R r_n². Since
+r²−r_n²=d_n², the difference of the two integration limits is
+d_n²(r²+r_n²)/(8π²ν⁵). Integration along the SAME cutoff trajectory gives
+
+  0 ≤ B_n(a,τ(a))−C_n(a)
+    ≤ λ_R² r_n⁴ d_n²(r²+r_n²)/(8π²ν⁸)
+    ≤ λ_R² r⁶ d_n²/(4π²ν⁸).                                     (1)
+
+For each H² datum, λ_R² d_n² ≤ Σ_{|k_j|>R}(4π²|k_j|²)² |a_j|² → 0.
+In particular the two sequences have the same finite-supremum event,
+and eventual escape to infinity of one is equivalent to that of the other.
+
+2. Error under the fixed Gaussian
+
+Let S=Σ_j exp(−2|k_j|²), T_R=Σ_{|k_j|>R} exp(−2|k_j|²), and
+D_R=λ_R² S³ √(3·10395) T_R/(4π²ν⁸). For Gaussian coefficients,
+r²=Σ_j σ_j² Z_j² and d_n² is the corresponding tail. Convexity
+with weights σ_j²/S and the standard normal twelfth moment 10395
+give E r¹² ≤ 10395 S⁶. The fourth moment 3 similarly gives
+E d_n⁴ ≤ 3 T_R². Cauchy–Schwarz in (1) now bounds the mean
+difference by D_R. It tends to zero exponentially in R² up to the
+factor R⁴, since T_R ≤ exp(−R²) Σ_j exp(−|k_j|²).
+
+Let γ_n be the product Gaussian on the real coordinates of P_n, with
+variances exp(−2|k_j|²). Define
+
+  I_n(M) = ∫ 1{B_n(x,‖x‖₂⁴/(8π²ν⁵)) > M} dγ_n(x).
+
+Continuous dependence for the finite polynomial Galerkin ODE makes
+the integrand Borel. For any M ≥ 0 and h > 0, (1) and Markov give
+
+  I_n(M) ≤ μ(B_n(a,τ(a)) > M),
+  μ(B_n(a,τ(a)) > M+h) ≤ I_n(M) + D_R/h.                         (2)
+
+Thus the approximation of the endpoint has a computable error bound
+independent of how large the action itself becomes.
+
+3. Exact limiting mass and the unresolved estimate
+
+On {K=∞} the native action dichotomy of StrongMeasuremanTorus.lean
+gives B_n(a,τ(a)) → ∞. By (1), C_n(a) → ∞ there as well. On every
+draw C_n(a) ≤ K(a). Fatou applied at each M therefore gives
+
+  μ(K=∞) ≤ liminf_n I_n(M) ≤ limsup_n I_n(M) ≤ μ(K>M).
+
+The last upper bound decreases to μ(K=∞) along integer M. Consequently
+
+  μ(K=∞) = lim_{M→∞} liminf_n I_n(M) = lim_{M→∞} limsup_n I_n(M).
+
+In particular SM-T08 is equivalent to the following finite-dimensional
+Gaussian integral estimate: for every ε > 0 there is one finite M such
+that arbitrarily large cutoffs n satisfy I_n(M) < ε. One may use
+different cutoffs for different thresholds here. The equalities above
+then give tightness even along the full physical sequence by (2).
+Explicitly, given ε > 0, the required new input is a finite M and
+arbitrarily large n with I_n(M) < ε/2. Fix h=1 and take n among them
+large enough that D_{n+1} < ε/2. Inequality (2) then bounds the physical
+tail at M+1 by ε. The two-limit identity turns this test at all
+tolerances into vanishing exceptional mass. Decay of D_R alone leaves
+I_n(M) uncontrolled at fixed ν and covariance.
+
+The local Lean declarations torus_prefix_tail_two_limits and
+torus_regular_ae_iff_frequently_small_prefix assume measurability of
+the original actions on the sampling space. The native action and
+horizon comparisons and prefixBudgetAction_congr require no sampling
+assumptions. torus_prefix_tail_eq_marginal transfers a prefix event to
+the retained coefficients' pushforward law when the coordinate map
+is almost-everywhere measurable, the event is measurable, and finite
+synthesis agrees on the retained modes almost surely. For the Gaussian
+in §2 the retained coordinates have the displayed product law by
+independence. The explicit Gaussian rate in §2 is a written derivation.
+
+4. A sharp tail benchmark at the first cutoff
+
+For n=0 the projected transport of every vector on the unit shell is
+zero. Sums of two unit lattice wavevectors have lengths 0, √2, or 2,
+and the mean is excluded. Thus u_0(t)=exp(−4π²νt)P_0 a, even for
+initial coefficients occupying all real polarizations. With
+Y=‖P_0 a‖₂² the original random-endpoint action is exactly
+
+  B_0(a,τ(a))=(π²/ν⁴)Y² [1−exp(−2‖a‖₂⁴/ν⁴)].
+
+For every n, put E=‖u_n‖₂² and D=‖∇u_n‖₂². Since D≥4π²E,
+E′=−2νD, and E(t)≤E(0)exp(−8π²νt), integrating D²≥4π²ED gives
+
+  B_n(a,τ(a)) ≥ (π²/ν⁴)Y² [1−exp(−2Y²/ν⁴)].
+
+The same lower bound holds for C_n, because ‖P_n a‖₂² ≥ Y.
+Here Y has law exp(−2)χ²₁₂: three wavevector pairs, each with
+two polarizations and two phases. Its density is a constant times
+y⁵ exp(−e²y/2) for y>0. For the first cutoff, the lower bound above
+and B_0≤(π²/ν⁴)Y² squeeze the logarithmic tail to
+
+  lim_{M→∞} log μ(B_0(a,τ(a))>M)/√M = −e²ν²/(2π).
+
+Indeed, above any sufficiently large y the bracket is between 1−δ
+and 1, for any δ∈(0,1). Apply the χ² tail at the two resulting
+thresholds and then decrease δ to zero. At EVERY cutoff and for every
+c>0, p>1/2, both E exp(c B_n(a,τ(a))^p) and E exp(c C_n^p) are
+infinite: above a fixed y their exponents dominate a positive multiple
+of y^{2p}. Thus an upper-tail strategy based on these moments fails
+already at one cutoff. This leaves slower tail bounds available.

@@ -252,3 +252,20 @@ Whether μ(S_M) tends to one as M increases remains the coverage
 question. The neighborhoods above establish positive mass even at
 arbitrarily large L² floors and provide no estimate on that limit or
 on the probability of admission with the original trace.
+
+7. Projected horizons and further fixed-law estimates
+
+T3_CylinderActions.txt gives the error from using the projected
+datum's QFB time. The resulting finite-dimensional Gaussian tail
+integrals recover μ(K=∞) by either iterated cutoff/threshold limit.
+StrongMeasuremanCylinderBounds.lean and StrongMeasuremanCylinderMass.lean
+prove the native comparison and the two-limit criterion. The last
+section of T3_CylinderActions.txt computes the sharp first-cutoff
+logarithmic tail.
+
+T3_HelicalCoverage.txt proves a common finite action budget on a
+positive-probability neighborhood of three-dimensional ABC fields
+outside every planar tube of the stated radius. T3_GaussianTransport.txt
+gives a finite-dimensional obstruction to estimating action tails
+by uniform Lᵖ control of one-time Gaussian pushforward densities.
+The fixed-law coverage estimate required for SM-T08 remains open.

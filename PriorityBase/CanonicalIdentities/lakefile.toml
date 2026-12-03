@@ -432,6 +432,12 @@ globs = [
   "PriorityIdentities.FouriermanReality",
 ]
 
+[[lean_lib]]
+name = "StrongMeasuremanCylinderMass"
+srcDir = "../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanCylinderMass"]
+globs = ["StrongMeasuremanCylinderBounds", "StrongMeasuremanCylinderMass"]
+
 # Opt-in source candidate. The default audited assembly is unchanged.
 [[lean_lib]]
 name = "XRegular"
