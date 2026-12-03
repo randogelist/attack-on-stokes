@@ -835,7 +835,9 @@ QuasiFeffermanB.CaloricH2	Init	toolchain
 QuasiFeffermanB.CaloricH2	QuasiFeffermanB.CaloricPhysicalControl	project
 QuasiFeffermanB.CaloricH2	QuasiFeffermanB.CaloricSmoothing	project
 QuasiFeffermanB.CaloricKernel	Init	toolchain
-QuasiFeffermanB.CaloricKernel	Mathlib	mathlib
+QuasiFeffermanB.CaloricKernel	Mathlib.Analysis.SpecialFunctions.ExpDeriv	mathlib
+QuasiFeffermanB.CaloricKernel	Mathlib.MeasureTheory.Integral.IntegralEqImproper	mathlib
+QuasiFeffermanB.CaloricKernel	Mathlib.Tactic.Ring	mathlib
 QuasiFeffermanB.CaloricMultiplier	Init	toolchain
 QuasiFeffermanB.CaloricMultiplier	Mathlib	mathlib
 QuasiFeffermanB.CaloricNumericalAdmission	Init	toolchain

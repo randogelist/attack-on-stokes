@@ -4,7 +4,7 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 48 | 405 | 10.6% |
+| Direct Mathlib import sites | 49 | 407 | 10.7% |
 | Distinct direct Mathlib import names | 17 | 184 | 8.5% |
 | Active project modules building without external imports | 17 | 617 | 2.7% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
@@ -40,7 +40,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 10 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `QuasiFeffermanB.ThetaSchur`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.LinearBudget`, `!=!` `SingularClosure.SixChannels` |
+| `Mathlib` | 9 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `QuasiFeffermanB.CaloricKernel`, `!=!` `QuasiFeffermanB.ThetaSchur`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.LinearBudget`, `!=!` `SingularClosure.SixChannels` |
 | `Mathlib.Algebra.BigOperators.Fin` | 2 | — |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
@@ -120,7 +120,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.Real.Sqrt` | 1 | `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Analysis.SpecialFunctions.Complex.Log` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Exp` | 1 | — |
-| `Mathlib.Analysis.SpecialFunctions.ExpDeriv` | 6 | — |
+| `Mathlib.Analysis.SpecialFunctions.ExpDeriv` | 7 | — |
 | `Mathlib.Analysis.SpecialFunctions.Exponential` | 2 | — |
 | `Mathlib.Analysis.SpecialFunctions.Gamma.Beta` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform` | 1 | — |
@@ -171,7 +171,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Integral.Bochner.SumMeasure` | 3 | — |
 | `Mathlib.MeasureTheory.Integral.DivergenceTheorem` | 1 | — |
 | `Mathlib.MeasureTheory.Integral.DominatedConvergence` | 7 | — |
-| `Mathlib.MeasureTheory.Integral.IntegralEqImproper` | 1 | — |
+| `Mathlib.MeasureTheory.Integral.IntegralEqImproper` | 2 | — |
 | `Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun` | 5 | — |
 | `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` | 3 | — |
 | `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` | 2 | — |
@@ -211,7 +211,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Tactic.Module` | 0 | `!=!` `Spine.Bridges.M4_3`, `!=!` `Spine.Bridges.PhysicalGraph` |
 | `Mathlib.Tactic.NormNum` | 2 | — |
 | `Mathlib.Tactic.Positivity` | 3 | `!=!` `Spine.M02.CriticalAdmission`, `!=!` `XRegular.Action` |
-| `Mathlib.Tactic.Ring` | 9 | `!=!` `Spine.M01.CriticalStokes` |
+| `Mathlib.Tactic.Ring` | 10 | `!=!` `Spine.M01.CriticalStokes` |
 | `Mathlib.Topology.Algebra.Group.Quotient` | 1 | — |
 | `Mathlib.Topology.Algebra.InfiniteSum.ENNReal` | 2 | — |
 | `Mathlib.Topology.Algebra.InfiniteSum.Order` | 1 | — |
