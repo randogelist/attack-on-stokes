@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 50 | 409 | 10.9% |
+| Direct Mathlib import sites | 51 | 408 | 11.1% |
 | Distinct direct Mathlib import names | 17 | 185 | 8.4% |
-| Active project modules building without external imports | 17 | 624 | 2.7% |
+| Active project modules building without external imports | 17 | 625 | 2.6% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -40,7 +40,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 8 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `QuasiFeffermanB.CaloricKernel`, `!=!` `QuasiFeffermanB.ThetaSchur`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.CubicBudget`, `!=!` `SingularClosure.LinearBudget`, `!=!` `SingularClosure.SixChannels` |
+| `Mathlib` | 7 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `QuasiFeffermanB.CaloricKernel`, `!=!` `QuasiFeffermanB.ThetaSchur`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.CriticalUniqueness`, `!=!` `SingularClosure.CubicBudget`, `!=!` `SingularClosure.LinearBudget`, `!=!` `SingularClosure.SixChannels` |
 | `Mathlib.Algebra.BigOperators.Fin` | 2 | — |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
