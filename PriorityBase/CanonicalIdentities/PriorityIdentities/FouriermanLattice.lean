@@ -1,5 +1,4 @@
 import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.Pi.Interval
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
@@ -222,6 +221,10 @@ theorem fourierman_lattice_resolvent_summable (d : ℕ) :
   have hC : 0 ≤ C := by dsimp [C]; positivity
   have hg : Summable g := by
     simpa [g, Function.comp_def] using (Real.summable_nat_pow_inv.mpr (by decide : 1 < 2)).comp_injective Nat.succ_injective
+  have hscale : 1 ≤ 2 * Real.pi := calc
+    1 = Real.sin (Real.pi / 2) := Real.sin_pi_div_two.symm
+    _ ≤ Real.pi / 2 := Real.sin_le Real.pi_div_two_pos.le
+    _ ≤ 2 * Real.pi := by linarith [Real.pi_pos]
   have shell (n : ℕ) : ∑ k ∈ fouriermanLatticeBox d (n+1) \ fouriermanLatticeBox d n, W k ≤ C * g n := by
     let R := (n+1 : ℝ)
     have hR : 0 < R := by dsimp [R]; positivity
@@ -229,7 +232,8 @@ theorem fourierman_lattice_resolvent_summable (d : ℕ) :
     have H (k) (hk : k ∈ S) : W k ≤ (R ^ ((d-1)+2))⁻¹ := by
       have hl := shell_le_latticeLength hk
       have hlen : 0 ≤ fouriermanLatticeLength k := Real.sqrt_nonneg _
-      have hw : R ≤ 2 * Real.pi * fouriermanLatticeLength k := hl.trans (by nlinarith [Real.pi_gt_three, mul_nonneg (show 0 ≤ 2*Real.pi-1 by linarith [Real.pi_gt_three]) hlen])
+      have hw : R ≤ 2 * Real.pi * fouriermanLatticeLength k :=
+        hl.trans (le_mul_of_one_le_left hlen hscale)
       unfold W fouriermanLatticeResolvent
       apply inv_anti₀ (pow_pos hR _)
       exact pow_le_pow_left₀ hR.le (by nlinarith [sq_nonneg (2*Real.pi*fouriermanLatticeLength k - 1/2)]) _
