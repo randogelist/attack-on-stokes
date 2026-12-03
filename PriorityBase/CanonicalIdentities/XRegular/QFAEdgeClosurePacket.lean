@@ -1,6 +1,8 @@
 import XRegular.QFACompactH1Edge
 import XRegular.QFAClosureEdges
 import XRegular.QFAStressWorkEdges
+import XRegular.QFAFiniteWorkLimit
+import XRegular.QFAKineticSignedEdges
 
 /-! The concrete C01 graph plugs into both conditional root routes.
 Keep this integration module independent of the default audited package.
@@ -119,6 +121,40 @@ theorem conditional_QFA3_heat_merged
     (edge_C03 concreteTestGraph)
     (fun _ => edge_C04_of_work_limit concreteTestGraph work)
     (fun _ _ => kinetic) (fun _ => signed)
+    smooth existsPath
+
+/-- Batch 05: all analytic comparison implications now have written
+proof candidates. C01 remains the independent compact density proof. -/
+theorem nativeComparisonEdges (g : TestGraphCalibration) : ComparisonEdges g :=
+  ⟨edge_C03 g,fun _ => edge_C04 g,
+    fun density _ => edge_C05Kinetic g density,
+    edge_C05Signed g,edge_C05Polarization⟩
+
+/-- The exact finite-window comparison is the receiving endpoint, with
+no extra moving-test, work, kinetic or signed-balance hypothesis.
+This declaration still requires matching compilation evidence. -/
+theorem native_H1WindowWeakComparison : Comparison3 :=
+  edge_conditional_comparison concreteTestGraph edge_C01
+    (nativeComparisonEdges concreteTestGraph)
+
+/-- The native conditional root now depends only on smoothing and
+weak existence; comparison and continuation are supplied by the
+constructed candidate proof chain. -/
+theorem conditional_QFA3_smoothing_existence
+    (glue : SmoothGluing3) (localSmooth : LocalSmoothWindow3)
+    (existsPath : WeakExistence3) :
+    PhysicalRoot.QuasiFeffermanA := by
+  exact conditional_QFA3_from_native_edges
+    (nativeComparisonEdges concreteTestGraph) nativeContinuationEdges
+    glue localSmooth existsPath
+
+/-- The clause-level merge needs only exact smooth coverage and
+weak existence once the native comparison chain is established. -/
+theorem conditional_QFA3_sharp_smooth_existence
+    (smooth : SharpSmooth3) (existsPath : WeakExistence3) :
+    PhysicalRoot.QuasiFeffermanA :=
+  conditional_QFA3_from_merged_edges
+    (nativeComparisonEdges concreteTestGraph) nativeContinuationEdges
     smooth existsPath
 
 end
