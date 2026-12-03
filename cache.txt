@@ -117,14 +117,14 @@ Five packets add 23 named Lean declarations through 11 selector modules. Their p
 The storage total measures the persistent Leaner filesystem on the date shown. The separate transitive import size covers the original 187 selectors at 728be16a. The 4,981-path coverage receipt is for source revision a58d7741. The five added packets have their own source and cache checks.
 
 Leaner build-cache measurement
-2026-12-03 11:01 UTC
-Total Lean cache = 268,909,387,776 bytes (268.91 GB, 250.44 GiB)
-Occupied space on the persistent Leaner filesystem = 330,034,151,424 bytes
+2026-12-03 11:50 UTC
+Total Lean cache = 265,522,802,688 bytes (265.52 GB, 247.29 GiB)
+Occupied space on the persistent Leaner filesystem = 324,669,517,824 bytes
 
-Registered native selectors = 187
-Declaration-owner .olean files = 89 distinct binaries, 24,505,960 bytes
-Selector .olean files = 187 distinct binaries, 298,952 bytes
-Unconditional register = 11 entries, 11 distinct owner binaries, 1,231,368 bytes
+Registered native selectors = 198
+Declaration-owner .olean files = 99 distinct binaries, 25,302,184 bytes
+Selector .olean files = 198 distinct binaries, 324,160 bytes
+Unconditional register = 14 entries, 16 distinct owner binaries, 1,788,944 bytes
 Verified source revision = a58d774105cc7a0b62fd3863fbb32be8a0806fee
 Tracked LeanCutout source paths with compiled cache records = 4,981 of 4,981, including the documented HP05 archive repair
 Local per-source receipt SHA-256 = 779acc7f480b1f3c537416cfb9cc3187f8343358d806862c71e091aae501aeae
