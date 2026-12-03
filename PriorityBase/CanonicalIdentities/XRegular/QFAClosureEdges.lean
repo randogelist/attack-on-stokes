@@ -75,7 +75,10 @@ structure ContinuationEdges : Prop where
   restart : Comparison3 → RestartCover3
   energyFuture : RestartCover3 → C05Kinetic → Comparison3 →
     SubcriticalEnergyFuture3
-  smoothTail : RestartCover3 → LocalSmoothWindow3 → SubcriticalSmooth3
+/-- S04 is deliberately a separate edge, since merged smooth recovery
+does not need native Fourierman gluing. -/
+def SmoothGluing3 : Prop :=
+  RestartCover3 → LocalSmoothWindow3 → SubcriticalSmooth3
 
 /-- T01. The two native tail clauses have exactly the original H¹ data,
 viscosity, weak path and elapsed start. -/
@@ -252,13 +255,14 @@ SubcriticalH1Tails or global smooth NSE hypothesis is supplied. -/
 theorem conditional_QFA3_native (g : TestGraphCalibration)
     (density : C01 g) (comparisonEdges : ComparisonEdges g)
     (continuationEdges : ContinuationEdges)
-    (localSmooth : LocalSmoothWindow3) (existsPath : WeakExistence3) :
+    (glue : SmoothGluing3) (localSmooth : LocalSmoothWindow3)
+    (existsPath : WeakExistence3) :
     PhysicalRoot.QuasiFeffermanA := by
   have cmp : Comparison3 := edge_conditional_comparison g density comparisonEdges
   have cover := continuationEdges.restart cmp
   have kinetic := comparisonEdges.kinetic density (comparisonEdges.moving density)
   have ef := continuationEdges.energyFuture cover kinetic cmp
-  have smooth := continuationEdges.smoothTail cover localSmooth
+  have smooth := glue cover localSmooth
   exact edge_native_root existsPath ef smooth
 
 /-- Goal 2, merged conditional closure. Native comparison and E/F can be
