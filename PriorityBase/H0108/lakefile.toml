@@ -476,6 +476,7 @@ globs = [
   "Spine.Bridges.GraphFourierOrbits",
   "Spine.Bridges.GraphReadout",
   "Spine.Bridges.GraphTranslation",
+  "Spine.Bridges.BilinearMidpoint",
   "Spine.Bridges.PhysicalGraph",
   "Spine.Bridges.HorizonRestart",
   "Spine.Bridges.DU03",
