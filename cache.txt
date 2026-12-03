@@ -82,6 +82,29 @@ CompactGRH
   OLean SHA   30766da4a72d7a785842cf6fa77d4150941892734901db08bbcba45f91ed4630
   Audit       VerifyCompactTypes checked the five declarations against propext, Classical.choice and Quot.sound.
 
+RemoteQQRH
+  Package     LeanCutout/CompilePackets/RemoteQQRH
+  Endpoint    RHMaster.QQRH_thirteen, QQRH.two, QQRH.ten, QQRH.eleven, QQRH.of_sq_lt_122, QQRH.second_full_x_monotone, QQRH.second_full_x_range_anchor, QQRH.second_full_x_positive, RHMaster.actualAngularSlope_nonnegative_on_known_region
+  Scope       Zero exclusion in the open critical-strip wedge of slope 13, nonnegative angular slope on the proved region, and positive profile for 0 ≤ r ≤ 255/7 on the closed angular interval.
+  Source      randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS @ ae2d1401c94fa8d4c3c2d178d8a2965df0010718
+  OLean SHA   83363b8d084610e0ea73691ca635ca82300b353a808f26d3545e06a53e47a2cd
+              ce37a269f5c0e88029024e72ff1e1f534a1d4e7221b6d26b1eec6b0ed6bb5811 (QQRH)
+
+RemoteAHVRProduct
+  Package     LeanCutout/CompilePackets/RemoteAHVR
+  Endpoint    SemiNativeGRH.factorialProductLower
+  Scope       For every natural j ≥ 3 and modulus j!, the log of the finite cyclotomic product has the stated lower bound for all natural N ≥ 1, with a constant depending on j and error power N^(1 + β), where β = 1/2 + 1/(2j).
+  Source      randogelist/AHVRPNT @ b6290a8cedb69f9bb6aa27a824e7b10eca322d89
+  OLean SHA   b84e00289195fe360817f1ebc09d289f3a3ecaa12b44a8f2c809fd285aa86d2f
+
+IsingFormula
+  Package     LeanCutout/CompilePackets/ProjectOwners
+  Endpoint    PCD.Q3_SQUARELOOP_8DIGIT_CERTIFIED, IsingCriticality.squareLatticeAnchor_irrational_iff
+  Scope       Eight-place rounding of the q = 3 square-loop approximation in dimensions 3–11, and irrationality of the square-lattice anchor exactly for nonsquare natural q.
+  Source      randogelist/ISING_CRITICALITY @ ba79cd935b51c0025c06fd683ff482b6a984bb25
+  OLean SHA   441de2d6ce65b73e9d034a552caef8dc94ba1f25d609418f26749b15c26d5799
+              d1894d9c6c9b8e97e3b70556b9676de2241499b013eb60851d53cb472c8a4d29 (IsingCriticality.Irrationality)
+
 Historical package repair
 HP05 bundled archive variant, Lean 4.33.0
   Replay      In a scratch checkout, run git apply LeanCutout/CompilePackets/Historical/repairs/HP05-bundled-NNReal.patch before staging the bundled NSE_NOH variant. The standard selector uses FIX16.
@@ -93,6 +116,9 @@ Leaner build-cache measurement
 Total Lean cache = 268,909,387,776 bytes (268.91 GB, 250.44 GiB)
 Occupied space on the persistent Leaner filesystem = 330,034,151,424 bytes
 
+Current local cutouts add 23 verified named declarations across 5 upstream packets. See LeanCutout/CompilePackets/remote-goals.json.
+
+Endpoint size subtotals for the published baseline
 Registered native selectors = 187
 Declaration-owner .olean files = 89 distinct binaries, 24,505,960 bytes
 Selector .olean files = 187 distinct binaries, 298,952 bytes
