@@ -106,8 +106,13 @@ theorem heatGraph_strong (x : PhysicalH1Sigma) :
     Tendsto (fun n => heatGraph n x) atTop (𝓝 x) := by
   have h := ((continuous_wholeSpaceHeatH1Sigma (ν := 1) (by norm_num) x).tendsto 0).comp
     smoothTime_zero
-  simpa only [Function.comp_def, max_eq_left (smoothTime_pos _).le, max_self,
-    wholeSpaceHeatH1Sigma_zero, ← heatGraph_eq] using h
+  have lim : Tendsto (fun n => wholeSpaceHeatH1Sigma (ν := 1) (by norm_num)
+      (le_max_right (smoothTime n) 0) x) atTop (𝓝 x) := by
+    simpa only [Function.comp_def,max_self,wholeSpaceHeatH1Sigma_zero] using h
+  apply lim.congr
+  intro n
+  rw [heatGraph_eq]
+  simp only [max_eq_left (smoothTime_pos n).le]
 
 theorem heatRead_contract (n : ℕ) (x : SpatialL2) :
     ‖heatRead n x‖ ≤ ‖x‖ := by
@@ -122,8 +127,13 @@ theorem heatRead_strong (x : SpatialL2) (hx : realLeray x = x) :
     RealFourier.realPartL2CLM.continuous.comp (T.symm.continuous.comp
       (continuous_wholeSpaceHeatFourier (ν := 1) (by norm_num) (𝓕 (complexifyL2 x))))
   have h := (hc.tendsto 0).comp smoothTime_zero
-  simpa only [Function.comp_def, max_eq_left (smoothTime_pos _).le, max_self,
-    realWholeSpaceHeat_zero, heatRead_eq, hx] using h
+  have lim : Tendsto (fun n => realWholeSpaceHeat (ν := 1) (by norm_num)
+      (le_max_right (smoothTime n) 0) x) atTop (𝓝 x) := by
+    simpa only [Function.comp_def,max_self,realWholeSpaceHeat_zero] using h
+  apply lim.congr
+  intro n
+  rw [heatRead_eq,hx]
+  simp only [max_eq_left (smoothTime_pos n).le]
 
 /-- Uniform strong convergence of contractions on the compact image of
 a continuous H¹ path. Same finite-net argument as SpectralSmoothing. -/
@@ -261,8 +271,16 @@ theorem edge_C03 (g : TestGraphCalibration) : C01 g → C03 g := by
     simpa only [Function.comp_def,eq,graphCoordinate_apply] using
       ((graphCoordinate 0).continuous.tendsto (V t)).comp h
   have hB (n : ℕ) : AEStronglyMeasurable (B n) μ := by
-    exact Finset.aestronglyMeasurable_sum _ fun i _ =>
-      (aestronglyMeasurable_deriv (η n i) μ).smul aestronglyMeasurable_const
+    have sum (S : Finset (Fin (count n))) :
+        AEStronglyMeasurable
+          (fun t => ∑ i ∈ S, deriv (η n i) t • (f n i).toSpatialL2) μ := by
+      induction S using Finset.induction_on with
+      | empty => simp only [Finset.sum_empty]; exact aestronglyMeasurable_const
+      | insert i S hi ih =>
+        simp only [Finset.sum_insert hi]
+        exact ((aestronglyMeasurable_deriv (η n i) μ).smul
+          aestronglyMeasurable_const).add ih
+    exact sum Finset.univ
   have he (n : ℕ) : AEStronglyMeasurable (fun t => B n t - heatRead n (q t)) μ :=
     (hB n).sub ((heatRead n).continuous.comp_aestronglyMeasurable hq.1.1)
   have hf (n : ℕ) : AEStronglyMeasurable (fun t => heatRead n (q t) - q t) μ :=
