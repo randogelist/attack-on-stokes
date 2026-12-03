@@ -563,6 +563,8 @@ name = "StrongMeasuremanPhysicalSpineInputs"
 srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
 roots = []
 globs = [
+  "Spine.Bridges.CriticalRestriction",
+  "Spine.Bridges.StokesRestriction",
   "Spine.Bridges.CellHolder",
   "Spine.Bridges.CriticalConvolution",
   "Spine.Bridges.CriticalDuhamel",
@@ -652,6 +654,12 @@ name = "StrongMeasuremanPhysical"
 srcDir = "../../B-Tier-Major-Major"
 roots = ["StrongMeasuremanPhysicalData", "StrongMeasuremanPhysicalEvolution", "StrongMeasuremanPhysicalForce", "StrongMeasuremanPhysicalGraph", "StrongMeasuremanPhysicalHit", "StrongMeasuremanPhysicalSelection", "StrongMeasuremanDU03Comparison"]
 globs = [
+  "StrongMeasuremanGlobalForcing",
+  "StrongMeasuremanHalfLineResponse",
+  "StrongMeasuremanHorizonResponse",
+  "StrongMeasuremanPhysicalCoordinate",
+  "StrongMeasuremanPhysicalFamily",
+  "StrongMeasuremanWindows",
   "StrongMeasuremanAtlas",
   "StrongMeasuremanDU03Comparison",
   "StrongMeasuremanPhysicalChart",
