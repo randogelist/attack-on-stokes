@@ -116,10 +116,12 @@ theorem coordinate_mem (b : Field d) (h : AllOrders b) (i : Fin d) :
   rw [abs_of_nonneg hw]
   exact mul_le_mul_of_nonneg_right ((PiLp.norm_apply_le k i).trans (norm_le_weight k)) (norm_nonneg _)
 
-theorem divergence_fourier_iff (a : Field d) (ha : AllOrders (fourierField a)) :
+/-- The distributional divergence test needs only the diagonal first derivatives in L². -/
+theorem divergence_fourier_iff_of_coordinate_mem (a : Field d)
+    (ha : ∀ i, MemLp (fun k : Space d => (k i : ℂ) * fourierField a i k) 2 volume) :
     divergence a = 0 ↔ Transverse (fourierField a) := by
   classical
-  let c (i : Fin d) := (coordinate_mem (fourierField a) ha i).toLp _
+  let c (i : Fin d) := (ha i).toLp _
   have hdiv : 𝓕 (divergence a) = (2 * π * Complex.I) • dist (∑ i, c i) := by
     change (fourierCLM ℂ (𝓢'(Space d, ℂ))) (∑ i : Fin d, ∂_{EuclideanSpace.single i (1 : ℝ)} (dist (a i))) = _
     rw [map_sum]
@@ -132,7 +134,7 @@ theorem divergence_fourier_iff (a : Field d) (ha : AllOrders (fourierField a)) :
     intro i hi
     have hfi : (fun k : Space d => (inner ℝ k (EuclideanSpace.single i (1 : ℝ)) : ℂ)) = fun k : Space d => (k i : ℂ) := by ext k; simp [EuclideanSpace.inner_single_right]
     rw [hfi]
-    apply weighted_regular _ _ (coordinate_mem _ ha i)
+    apply weighted_regular _ _ (ha i)
     change (fun k : Space d => Complex.ofReal ((EuclideanSpace.proj i : Space d →L[ℝ] ℝ) k)).HasTemperateGrowth
     fun_prop
   have hinj : Function.Injective (Lp.toTemperedDistributionCLM ℂ (volume : Measure (Space d)) 2) :=
@@ -140,7 +142,7 @@ theorem divergence_fourier_iff (a : Field d) (ha : AllOrders (fourierField a)) :
   have hc : (∑ i, c i) = 0 ↔ Transverse (fourierField a) := by
     rw [Lp.eq_zero_iff_ae_eq_zero]
     have hsum := Lp.coeFn_finsetSum Finset.univ c
-    have he := (ae_all_iff.mpr (fun i => (coordinate_mem _ ha i).coeFn_toLp))
+    have he := (ae_all_iff.mpr (fun i => (ha i).coeFn_toLp))
     apply eventually_congr
     filter_upwards [hsum,he] with k hk he
     change (↑↑(∑ i, c i) : Space d → ℂ) k = 0 ↔ _
@@ -159,6 +161,11 @@ theorem divergence_fourier_iff (a : Field d) (ha : AllOrders (fourierField a)) :
     · rintro rfl; ext1 φ; exact mul_zero _
   rw [hz]
   exact (map_eq_zero_iff (Lp.toTemperedDistributionCLM ℂ (volume : Measure (Space d)) 2) hinj)
+
+
+theorem divergence_fourier_iff (a : Field d) (ha : AllOrders (fourierField a)) :
+    divergence a = 0 ↔ Transverse (fourierField a) :=
+  divergence_fourier_iff_of_coordinate_mem a (coordinate_mem _ ha)
 
 
 /-- Weighted Fourier coefficients with every integer Bessel norm finite. -/

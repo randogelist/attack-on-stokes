@@ -407,9 +407,17 @@ globs = [
 ]
 
 [[lean_lib]]
+name = "NativeEuclideanSobolev"
+srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
+roots = []
+globs = ["Spine.Bridges.EuclideanSobolev"]
+
+[[lean_lib]]
 name = "PriorityIdentities"
 globs = [
   "PriorityIdentities",
+  "PriorityIdentities.DimensionalH1Sectors",
+  "PriorityIdentities.H1SectorThree",
   "PriorityIdentities.FouriermanWholeSpace",
   "PriorityIdentities.FouriermanLattice",
   "PriorityIdentities.FouriermanHeat",
