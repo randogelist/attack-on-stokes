@@ -4,6 +4,7 @@
 import argparse
 import csv
 import graphlib
+import json
 from collections import defaultdict
 import subprocess
 import sys
@@ -50,13 +51,22 @@ def render(repo, lean=None):
     for name in graphlib.TopologicalSorter(graph).static_order():
         if name not in external_callers and graph[name] <= candidates:
             candidates.add(name)
-    builds = endpoint_results([*sorted(candidates), *ENTRYPOINTS], package, lean)
+    register = json.loads((repo / "endpoints/MAJOR_MAJOR_SPINE.json").read_text())
+    stages = {row["id"]: row["entrypoint"].removesuffix(".lean").replace("/", ".")
+              for row in register["endpoints"]}
+    declarations = {stages[row["id"]]: f"{register['namespace']}.{row['declaration']}"
+                    for row in register["endpoints"]}
+    builds = endpoint_results(sorted(candidates | set(ENTRYPOINTS) | set(stages.values())),
+                              package, lean, declarations=declarations)
+    native_stages = sum(builds[name] for name in stages.values())
     native_modules = sum(builds[name] for name in candidates)
     native_entrypoints = sum(builds[name] for name in ENTRYPOINTS)
     tracks = [
         ("Direct Mathlib import sites", len(retired), len(current)),
         ("Distinct direct Mathlib import names", len(retired_names), len(current_names)),
         ("Active project modules building without external imports", native_modules, len(graph) - native_modules),
+        ("Registered E0–E6 stages building without external imports", native_stages,
+         len(stages) - native_stages),
         ("Published entrypoints building without external imports", native_entrypoints, len(ENTRYPOINTS) - native_entrypoints),
     ]
     lines = ["| Nativization | Closed | Open | Complete |", "| --- | ---: | ---: | ---: |"]
@@ -83,7 +93,13 @@ def render(repo, lean=None):
         "[Every transitive Mathlib import](endpoints/native-imports/mathlib-imports.tsv) · "
         "[Current callers by import](endpoints/native-imports/direct-external.tsv) · "
         "[Replacement proofs](endpoints/native-imports/README.md#verified-replacements)", "",
-        "## Direct Mathlib imports", "",
+        "## Registered stages", "",
+        "A stage closes after its public module builds in isolation and exports the registered "
+        "declaration using only Lean’s standard axioms.", "",
+        "| Stage | Declaration | Native build |", "| --- | --- | --- |",
+        *[f"| [{row['id']} · {row['title']}]({row['entrypoint']}) | `{row['declaration']}` | "
+          f"{'`!=!`' if builds[stages[row['id']]] else 'Open'} |" for row in register["endpoints"]],
+        "", "## Direct Mathlib imports", "",
         "Each row gives the current number of project callers. Each `!=!` identifies a caller "
         "whose former import has a verified replacement.", "",
         "| Mathlib import | Current direct callers | Verified replacements by caller |",

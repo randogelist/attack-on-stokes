@@ -7,6 +7,7 @@
 | Direct Mathlib import sites | 26 | 400 | 6.1% |
 | Distinct direct Mathlib import names | 11 | 183 | 5.7% |
 | Active project modules building without external imports | 8 | 596 | 1.3% |
+| Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
@@ -14,6 +15,20 @@ The full dependency graph still includes **8,312 Mathlib modules** and **378 mod
 A closed site is a reviewed replacement of one import in one project caller. A distinct import name closes when it has a verified replacement and no current direct callers. A project module or entrypoint closes when its full source closure builds in isolation with only the pinned Lean distribution.
 
 [Every transitive Mathlib import](endpoints/native-imports/mathlib-imports.tsv) · [Current callers by import](endpoints/native-imports/direct-external.tsv) · [Replacement proofs](endpoints/native-imports/README.md#verified-replacements)
+
+## Registered stages
+
+A stage closes after its public module builds in isolation and exports the registered declaration using only Lean’s standard axioms.
+
+| Stage | Declaration | Native build |
+| --- | --- | --- |
+| [E0 · Shared objects](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E0_Objects/MMObjects.lean) | `full_of_null_gap` | Open |
+| [E1 · Finite sections](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E1_Sections/MMSections.lean) | `finiteTraces_exhaust` | Open |
+| [E2 · Mass of all windows](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E2_WindowMass/MMWindowMass.lean) | `window_mass` | Open |
+| [E3 · Window route](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E3_WindowRoute/MMWindowRoute.lean) | `frontier_of_windows` | Open |
+| [E4 · Action route](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E4_ActionRoute/MMActionRoute.lean) | `frontier_of_actions` | Open |
+| [E5 · Conditional assembly](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E5_Frontier/MMFrontier.lean) | `MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes` | Open |
+| [E6 · Consequence](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/MMExceptions.lean) | `sparse_exceptions` | Open |
 
 ## Direct Mathlib imports
 
