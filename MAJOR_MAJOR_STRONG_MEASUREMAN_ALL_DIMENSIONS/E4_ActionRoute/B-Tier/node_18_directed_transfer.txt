@@ -1,0 +1,41 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 18   DIRECTED TRANSFER
+B-Tier   |   Stage 2   |   optional open route
+
+Inputs      (01 + 12)
+Feeds       Standalone consequence or companion
+Register    SM-TR1, SM-RT1, SM-TR2, SM-RT2, SM-IFF
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+Fix d, ν and an ordered domain pair D → E. Write p_D(h,K) = limsupₙ μ_D(Bₙ(a,h) > K),
+and analogously for E. For every target integer H ≥ 1 and ε > 0 seek a finite source
+integer h ≥ 1, finite c ≥ 0 and finite F(K) → ∞ such that p_E(H,F(K)) ≤ ε + c p_D(h,K)
+for all large K.
+
+ARGUMENT OR PROOF TASK
+Keep h and c independent of K. By node 12 and source soundness, source admission of
+full measure makes the source tail vanish. Send K to infinity and then ε to zero to
+eliminate target breakdown through H.
+
+HANDOFF
+Exhaust target horizons and add target soundness and the target null lift gap. Repeat
+with D and E interchanged to obtain equivalence for the specified pair of laws.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+Strong_measureman.txt  |  5. B-Tier conditional domain-transfer theorem
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/Strong_measureman.txt#L101
+
+FiniteFrontTransfer.lean  |  nse_equivalence_iff_finite_front_transfer
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/parallel-bridge-workflow/stage_1/D1-TRANSFER/FiniteFrontTransfer.lean#L51
+
+H0108.lean  |  nseAB_iff_two_obstruction_transfers
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/PriorityBase/H0108/PriorityBase/H0108.lean#L10
