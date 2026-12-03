@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 35 | 397 | 8.1% |
+| Direct Mathlib import sites | 35 | 402 | 8% |
 | Distinct direct Mathlib import names | 16 | 180 | 8.2% |
-| Active project modules building without external imports | 13 | 601 | 2.1% |
+| Active project modules building without external imports | 13 | 608 | 2.1% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -40,8 +40,8 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 14 | `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.SixChannels` |
-| `Mathlib.Algebra.BigOperators.Fin` | 1 | — |
+| `Mathlib` | 15 | `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.SixChannels` |
+| `Mathlib.Algebra.BigOperators.Fin` | 2 | — |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
 | `Mathlib.Algebra.MonoidAlgebra.Basic` | 1 | — |
@@ -78,7 +78,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.Complex.Basic` | 5 | — |
 | `Mathlib.Analysis.Complex.Hadamard` | 1 | — |
 | `Mathlib.Analysis.Complex.Norm` | 1 | — |
-| `Mathlib.Analysis.Complex.RealDeriv` | 1 | — |
+| `Mathlib.Analysis.Complex.RealDeriv` | 2 | — |
 | `Mathlib.Analysis.Complex.Trigonometric` | 1 | — |
 | `Mathlib.Analysis.Convolution` | 1 | — |
 | `Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff` | 3 | — |
@@ -88,7 +88,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.Fourier.AddCircleMulti` | 5 | — |
 | `Mathlib.Analysis.Fourier.Convolution` | 2 | — |
 | `Mathlib.Analysis.Fourier.FourierTransformDeriv` | 2 | — |
-| `Mathlib.Analysis.Fourier.LpSpace` | 3 | — |
+| `Mathlib.Analysis.Fourier.LpSpace` | 4 | — |
 | `Mathlib.Analysis.FunctionalSpaces.SobolevInequality` | 2 | — |
 | `Mathlib.Analysis.InnerProductSpace.Adjoint` | 2 | — |
 | `Mathlib.Analysis.InnerProductSpace.Basic` | 6 | — |
@@ -119,7 +119,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.Real.Sqrt` | 0 | `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Analysis.SpecialFunctions.Complex.Log` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Exp` | 1 | — |
-| `Mathlib.Analysis.SpecialFunctions.ExpDeriv` | 4 | — |
+| `Mathlib.Analysis.SpecialFunctions.ExpDeriv` | 5 | — |
 | `Mathlib.Analysis.SpecialFunctions.Exponential` | 2 | — |
 | `Mathlib.Analysis.SpecialFunctions.Gamma.Beta` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform` | 1 | — |
