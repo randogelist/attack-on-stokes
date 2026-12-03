@@ -326,7 +326,8 @@
       "M4.2T": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalDuhamel.lean — AttackOnStokes.Bridges.CriticalDuhamel.Periodic.native_conclusion",
       "M4.2": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalDuhamel.lean — AttackOnStokes.Bridges.CriticalDuhamel.Euclidean.aggregate and AttackOnStokes.Bridges.CriticalDuhamel.Periodic.aggregate",
       "M4.5R": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M4_5R_Native.lean — AttackOnStokes.Bridges.EuclideanHeat.euclideanConclusion",
-      "M4.5": "PriorityBase/H0108/PriorityBase/NativeStokesDensity.lean — AttackOnStokes.Bridges.M4_5.nativeConclusion"
+      "M4.5": "PriorityBase/H0108/PriorityBase/NativeStokesDensity.lean — AttackOnStokes.Bridges.M4_5.nativeConclusion",
+      "D4-CRITICAL": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalRegistered.lean — AttackOnStokes.Bridges.D4_CRITICAL.registered_euclidean and AttackOnStokes.Bridges.D4_CRITICAL.registered_periodic"
     },
     "planned_bridges": {
       "WEAK-FOURIERMAN-TORUS": {
