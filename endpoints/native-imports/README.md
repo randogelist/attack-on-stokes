@@ -48,6 +48,8 @@ The probability layer is an example of a partial replacement. The countable full
 
 The inventory starts at the module names selected by all the Lake libraries of `PriorityBase/CanonicalIdentities`. It follows imports in the project and pinned dependencies using the Lean 4.33.0 header parser. The generator verifies each external source against its pinned Git blob. The Lean distribution supplies the toolchain modules. [Active package](../../PriorityBase/CanonicalIdentities/lakefile.toml) · [Manifest](../../PriorityBase/CanonicalIdentities/lake-manifest.json)
 
+At `726246d`, all 21 libraries built together on Lean 4.33.0 (9,319 Lake jobs). A fresh import of ten declarations from the Fourier scale, radial moment, compact convergence, weak continuity and public endpoint modules reported only `propext`, `Classical.choice` and `Quot.sound`.
+
 At `747f601`, the combined build passed for all 21 registered libraries (9,318 Lake jobs). A separate import audited 13 declarations, including the Stokes energy splitting, lattice summability, window admission and the finite-Gaussian equivalence. Each used at most `propext`, `Classical.choice` and `Quot.sound`.
 
 Run these commands from the repository root with the pinned compiler on `PATH` and the manifest’s dependency checkouts available. Pass `--packages PATH` to use an existing directory of pinned checkouts in another worktree.
