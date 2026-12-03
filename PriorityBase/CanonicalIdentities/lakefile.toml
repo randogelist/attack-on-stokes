@@ -670,6 +670,8 @@ globs = [
   "StrongMeasuremanPhysicalFamilyLaw",
   "StrongMeasuremanPhysicalWindowLaw",
   "StrongMeasuremanWindows",
+  "StrongMeasuremanProbability",
+  "StrongMeasuremanNullSets",
   "StrongMeasuremanAtlas",
   "StrongMeasuremanDU03Comparison",
   "StrongMeasuremanPhysicalChart",

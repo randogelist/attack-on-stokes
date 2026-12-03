@@ -1,5 +1,5 @@
 import Spine.M07.RegularRepresentation
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import StrongMeasuremanProbability
 
 /-! # Original-trace admission from compatible windows (SM03)
 
@@ -144,13 +144,7 @@ theorem full_measure_iff_all_windows [MeasurableSpace D] (μ : Measure D)
     (hm : ∀ n, MeasurableSet (W.admitted n)) :
     μ (range globalTrace) = 1 ↔ ∀ n, μ (W.admitted n) = 1 := by
   rw [W.range_global_eq_iInter R]
-  constructor
-  · intro h n
-    exact le_antisymm prob_le_one (h ▸ measure_mono (iInter_subset W.admitted n))
-  · intro h
-    rw [W.admitted_antitone.measure_iInter (fun n ↦ (hm n).nullMeasurableSet)
-      ⟨0, measure_ne_top μ _⟩]
-    simp [h]
+  exact measure_iInter_eq_one_iff μ W.admitted hm
 
 end Windows
 end StrongMeasureman
