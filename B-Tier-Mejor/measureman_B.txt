@@ -905,10 +905,20 @@ towers, cutoffs and nonnegative times at the original viscosity. Native
 Lean 4.33.0 rechecked periodic_uniform_all_orders and the eight earlier
 estimates. Each reported only propext, Classical.choice and Quot.sound.
 
-This cutoff estimate still needs to give a global ordinary smooth
-torus solution in all dimensions and a joint probability limit for the
-native event. The existing native three-dimensional deterministic front
-and the dimension-general Galerkin estimate are separate verified results.
+MeasuremanPeriodicLimit proves membership in the native all-orders
+Fourier class at the fixed viscosity and constructs a common cofinal
+limit. Each Fourier coefficient converges uniformly on compact time
+windows, including time zero. All polynomial moments of the limit are
+absolutely summable, with bounds uniform for all forward times. Native
+Lean 4.33.0 rechecked the 27 additional ModifiedNSE dependencies and
+the limit module. The build tree contains checked artifacts for all
+21 Measureman modules. The four audited limit-module theorems use only
+propext, Classical.choice and Quot.sound.
+
+The remaining deterministic step is to pass the nonlinear Fourier
+equation to this limit and reconstruct a global ordinary smooth torus
+solution with pressure. The joint probability limit for the full native
+torus event also remains open.
 The original T³ Gaussian and its permitted variance changes remain
 unverified against the historical source. The extension register names
 NSE_B_ASYMPTOTIC_ALMOST_EVERYWHERE. The current source search has not
