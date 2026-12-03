@@ -1,5 +1,6 @@
 import Spine.Bridges.CriticalClassicalMomentum
 import Spine.Bridges.CriticalJointVelocity
+import Spine.Bridges.CriticalInitialSmooth
 import Spine.Bridges.CriticalPressurePolynomial
 
 namespace AttackOnStokes.Bridges.D4_CRITICAL
@@ -58,6 +59,54 @@ theorem periodic (n : ℕ) {ν : ℝ} (hν : 0<ν) (a : H (CriticalPeriodic.M n 
   · intro t x k
     exact ⟨CriticalClassicalMomentum.lattice_periodic _ x k,CriticalClassicalMomentum.lattice_periodic _ x k⟩
 
+
+/-- For data with all initial homogeneous Fourier moments, both canonical
+physical fields are jointly smooth up to and including the initial time. -/
+theorem euclidean_core (n : ℕ) {ν : ℝ} (hν : 0<ν) (a : H (CriticalEuclidean.M n))
+    (small : CriticalDomainBudget.euclideanD n * ‖Q (physical _ true) n a‖ < ν)
+    (smooth : CriticalInitialSmooth.SmoothData (physical _ true) a) :
+    let f := fun t => CriticalTracePressure.Euclidean.profile n
+      (velocity _ true (SpatialFlux.Euclidean.B n) hν a t)
+    let p := fun t => CriticalTracePressure.modes volume (SpatialFlux.Euclidean.k n) (f t)
+    ContDiffOn ℝ ∞ (fun z : ℝ × FourierTrace.Euclidean (n+2) => fouriermanSynthesis volume id (f z.1) z.2)
+      (Ici 0 ×ˢ univ) ∧
+    ContDiffOn ℝ ∞ (fun z : ℝ × FourierTrace.Euclidean (n+2) => fouriermanSynthesis volume id (p z.1) z.2)
+      (Ici 0 ×ˢ univ) := by
+  intro f p
+  refine ⟨CriticalInitialSmooth.euclidean_spacetime n hν a small smooth,?_⟩
+  apply CriticalInitialSmooth.closed volume id continuous_id p
+  intro T hT
+  apply CriticalPressurePolynomial.of_velocity volume (SpatialFlux.Euclidean.k n) _ id measurable_id
+    (fun _ _ => rfl) f (CriticalInitialSmooth.euclidean n hν a small smooth hT)
+  · intro t _
+    exact FluxNorm.raw_mem _ (by positivity) _
+  · unfold SpatialFlux.Euclidean.k FluxEnergy.wave
+    fun_prop
+
+theorem periodic_core (n : ℕ) {ν : ℝ} (hν : 0<ν) (a : H (CriticalPeriodic.M n false))
+    (small : CriticalDomainBudget.periodicD n * ‖Q (physical _ true) n a‖ < ν)
+    (smooth : CriticalInitialSmooth.SmoothData (physical _ true) a) :
+    let f := fun t => CriticalTracePressure.Periodic.profile n
+      (velocity _ true (SpatialFlux.Periodic.B n false) hν a t)
+    let p := fun t => CriticalTracePressure.modes Measure.count (SpatialFlux.Periodic.k n) (f t)
+    ContDiffOn ℝ ∞ (fun z : ℝ × FourierTrace.Euclidean (n+2) =>
+      fouriermanSynthesis Measure.count latticeFrequency (f z.1) z.2) (Ici 0 ×ˢ univ) ∧
+    ContDiffOn ℝ ∞ (fun z : ℝ × FourierTrace.Euclidean (n+2) =>
+      fouriermanSynthesis Measure.count latticeFrequency (p z.1) z.2) (Ici 0 ×ˢ univ) := by
+  intro f p
+  refine ⟨CriticalInitialSmooth.periodic_spacetime n hν a small smooth,?_⟩
+  apply CriticalInitialSmooth.closed Measure.count latticeFrequency continuous_of_discreteTopology p
+  intro T hT
+  apply CriticalPressurePolynomial.of_velocity Measure.count (SpatialFlux.Periodic.k n) (measurable_of_countable _)
+    latticeFrequency (measurable_of_countable _) _ f (CriticalInitialSmooth.periodic n hν a small smooth hT)
+  · intro t _
+    exact CriticalTracePressure.Periodic.profile_mem n _
+  · intro v w
+    ext i
+    exact Int.cast_sub _ _
+
+#print axioms euclidean_core
+#print axioms periodic_core
 #print axioms euclidean
 #print axioms periodic
 end
