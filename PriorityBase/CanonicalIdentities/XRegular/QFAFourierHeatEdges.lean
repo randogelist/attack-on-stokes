@@ -431,6 +431,7 @@ theorem native_mild_weighted_L1_bound {ν : ℝ} {hν : 0 < ν}
       (mul_le_mul_of_nonneg_right pow (le_max_left _ _))
   change t^(1/4 : ℝ) * (∫ ξ : Space, ‖realVelocityFourier (vel w t) ξ‖) ≤ _
   dsimp only [C,M] at hC ⊢
+  simp only [mul_add] at h
   linarith only [h,hfree,hC]
 
 end
