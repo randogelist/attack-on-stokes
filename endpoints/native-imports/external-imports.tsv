@@ -2386,7 +2386,7 @@ open	mathlib	Mathlib.Analysis.FunctionalSpaces.SobolevInequality	2	-
 open	mathlib	Mathlib.Analysis.Hofer	0	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.Adjoint	2	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.Affine	0	-
-open	mathlib	Mathlib.Analysis.InnerProductSpace.Basic	5	-
+open	mathlib	Mathlib.Analysis.InnerProductSpace.Basic	6	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.Calculus	3	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.CanonicalTensor	0	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.Coalgebra	0	-
@@ -2680,7 +2680,7 @@ open	mathlib	Mathlib.Analysis.Real.Pi.Irrational	0	-
 open	mathlib	Mathlib.Analysis.Real.Pi.Leibniz	0	-
 open	mathlib	Mathlib.Analysis.Real.Pi.Wallis	0	-
 open	mathlib	Mathlib.Analysis.Real.Spectrum	0	-
-open	mathlib	Mathlib.Analysis.Real.Sqrt	1	-
+open	mathlib	Mathlib.Analysis.Real.Sqrt	0	!=! QFA.Endpoints.Restart.HilbertTrace
 open	mathlib	Mathlib.Analysis.Seminorm	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Arcosh	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean	0	-
@@ -8429,7 +8429,7 @@ open	mathlib	Mathlib.Topology.MetricSpace.ProperSpace.Real	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Basic	1	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Constructions	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Defs	0	-
-open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	2	-
+open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	0	!=! MethbokeAddon.FeffermanFamily.LocalBlowup, !=! QFA.Endpoints.Restart.HilbertTrace
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Pi	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Real	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Sequences	0	-

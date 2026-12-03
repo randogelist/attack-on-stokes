@@ -1,7 +1,6 @@
+import NativeTopology.HilbertTrace
 import QFA.Endpoints.Restart.EnergyShift
 import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 /-!
 # QFA: strong Hilbert traces from weak pairing and an energy-start bound
@@ -52,27 +51,8 @@ theorem strong_tendsto_of_inner_and_norm_bound
     {l : Filter ι} {f : ι → E} {a : E}
     (hinner : Tendsto (fun i => inner ℝ (f i) a) l (𝓝 (‖a‖ ^ 2)))
     (hbound : ∀ᶠ i in l, ‖f i‖ ^ 2 ≤ ‖a‖ ^ 2) :
-    Tendsto f l (𝓝 a) := by
-  have hupper : Tendsto (fun i => 2 * ‖a‖ ^ 2 - 2 * inner ℝ (f i) a)
-      l (𝓝 0) := by
-    have hconst : Tendsto (fun _ : ι => 2 * ‖a‖ ^ 2) l (𝓝 (2 * ‖a‖ ^ 2)) :=
-      tendsto_const_nhds
-    have htwo : Tendsto (fun i => 2 * inner ℝ (f i) a)
-        l (𝓝 (2 * ‖a‖ ^ 2)) := tendsto_const_nhds.mul hinner
-    simpa only [sub_self] using hconst.sub htwo
-  have hsq : Tendsto (fun i => ‖f i - a‖ ^ 2) l (𝓝 (0 : ℝ)) := by
-    apply squeeze_zero' (Eventually.of_forall (fun i => sq_nonneg ‖f i - a‖))
-      ?_ hupper
-    filter_upwards [hbound] with i hi
-    -- EP030: the real Hilbert squared-distance identity supplies the bound.
-    rw [norm_sub_sq_real]
-    linarith
-  have hsqrt := Real.continuous_sqrt.continuousAt.tendsto.comp hsq
-  have hn : Tendsto (fun i => ‖f i - a‖) l (𝓝 (0 : ℝ)) := by
-    simpa only [Function.comp_def, Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero]
-      using hsqrt
-  apply tendsto_iff_dist_tendsto_zero.mpr
-  simpa only [dist_eq_norm] using hn
+    Tendsto f l (𝓝 a) :=
+  NativeTopology.tendsto_of_energy_pairing (𝕜 := ℝ) hinner hbound
 
 /-- D05.03: weak continuity of the selected pairing on the nonnegative
 time domain and the supplied energy-start inequality imply a strong right

@@ -55,6 +55,9 @@ At `SingularClosure.PeriodicFourierInjective`, the quotient proof separates a po
 
 The finite-front energy proofs both transfer a fact from `0 < t < T` to the right trace at zero. The shared proof restricts the open neighborhood `t < T` to positive times and applies the physical estimate there. The native caller still loads `Mathlib.Topology.Order.LeftRightNhds` through its dependencies. [Finite-front proofs](../../PriorityBase/CanonicalIdentities/Native/MethbokeAddon/WeakFouriermanB/LocalFront.lean)
 
+
+Both direct `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` callers have replacements. A single Hilbert-space proof compares squared distances with ε² for real and complex scalar fields. It supplies both the QFA restart trace and the QFB complex energy trace and removes the restart proof’s square-root step. In the blowup proof, a product neighborhood bounds the field and contradicts the existing local unboundedness theorem. Fresh reimports still find the metric module in both callers’ transitive environments. [Hilbert energy estimate](../../PriorityBase/CanonicalIdentities/Native/NativeTopology/HilbertTrace.lean) · [Blowup argument](../../PriorityBase/CanonicalIdentities/Native/MethbokeAddon/FeffermanFamily/LocalBlowup.lean)
+
 ## What remains open
 
 `Mathlib` and `Mathlib.Tactic` each still have 16 direct project callers. The transitive list contains 8,312 Mathlib modules, 192 Batteries modules, 132 Aesop modules, 14 Qq modules, 13 Plausible modules, 13 ProofWidgets modules, 10 ImportGraph modules and 4 LeanSearchClient modules. These totals count loaded modules. Each module may provide multiple definitions, proofs or tactics. [Names and callers](direct-external.tsv) · [Full list](external-imports.tsv)

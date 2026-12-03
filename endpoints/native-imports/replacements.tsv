@@ -26,3 +26,6 @@ mark	caller	retired_import	replacement
 !=!	Spine.Bridges.M4_3	Mathlib.Tactic.Module	the layer estimate reuses PhysicalGraph.midpointDifference on the same real bilinear graph
 !=!	Spine.Bridges.SpectralTrace	Mathlib.Topology.Order.ProjIcc	The trace and physical force share clipTime, its membership, interval identity and continuity
 !=!	MethbokeAddon.WeakFouriermanB.LocalFront	Mathlib.Topology.Order.LeftRightNhds	eventually_on_front restricts the open upper time bound to positive times for both initial-energy arguments
+!=!	QFA.Endpoints.Restart.HilbertTrace	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	tendsto_of_energy_pairing compares squared norms to epsilon squared over real or complex scalars
+!=!	QFA.Endpoints.Restart.HilbertTrace	Mathlib.Analysis.Real.Sqrt	the shared Hilbert energy proof tests squared radii directly without taking a square root
+!=!	MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	joint continuity supplies a bounded product neighborhood, contradicting the proved local blowup bound
