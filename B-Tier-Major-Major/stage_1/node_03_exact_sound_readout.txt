@@ -1,0 +1,41 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 03   EXACT SOUND READOUT
+B-Tier   |   Stage 1   |   domain realization
+
+Inputs      00
+Feeds       09, 10, 11, 14, 15
+Register    SM-T03, SM-R03
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+For H finite or infinite, π_H(w)=a ⇒ a ∈ Reg_H. Any two witnesses over a induce the
+same velocity and gauge-normalized pressure on their common interval.
+
+ARGUMENT OR PROOF TASK
+Pass from a calibrated strict chart to a solution of u=Ea+Q(u,u), with heat lift E and
+Duhamel product Q. Recover the physical equation and apply uniqueness. Verify tr₀u=a.
+
+HANDOFF
+Supply both finite and global soundness. A prescription that replaces a by another
+admitted seed cannot prove this assertion.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+NativeRetraction.lean  |  smoothQuotientReadout
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRetraction.lean#L114
+
+M3_1.lean  |  nativeGraphRegularity
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M3_1.lean#L182
+
+CriticalUniqueness.lean  |  unique
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalUniqueness.lean#L70
+
+T3_FiniteWindowLift.txt  |  2. Identification of the nonlinear graph hit
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/T3_FiniteWindowLift.txt#L39
