@@ -332,9 +332,11 @@ theorem LerayHopf.test_pairing_increment {ν : ℝ} {a₀ : SpatialL2}
     have weak := h.momentum.tested_zero_mean f ha hab.le g hg hs hz
     change (∫ t in a..b, g t * q t) = -(∫ t in a..b, k t * F t) at weak
     simp_rw [mul_sub]
+    change (∫ t in a..b, (g * q) t - (g * P) t) = 0
     rw [intervalIntegral.integral_sub
       ((hg.continuous.continuousOn.mul hq).intervalIntegrable_of_Icc hab.le)
       ((hg.continuous.continuousOn.mul hPc).intervalIntegrable_of_Icc hab.le)]
+    simp only [Pi.mul_apply]
     linarith)
   have ea := he (show a ∈ Icc a b from ⟨le_rfl, hab.le⟩)
   have eb := he (show b ∈ Icc a b from ⟨hab.le, le_rfl⟩)
