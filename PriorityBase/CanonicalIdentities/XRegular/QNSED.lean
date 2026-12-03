@@ -1,3 +1,8 @@
+import XRegular.QFACalibratedContinuation
+import XRegular.QFAFiniteTimeTests
+import XRegular.QFASpectralSmoothing
+import XRegular.QFATestGraphDensity
+import XRegular.QFATransportLimit
 import XRegular.QFAFromQFB
 import XRegular.QFAFiniteHorizon
 import XRegular.QFAEnergyApproximation
