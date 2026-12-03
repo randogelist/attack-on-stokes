@@ -420,3 +420,110 @@ availability remains unconfirmed. No CI status polling. No full QFA
 root submitted, no new branch, no changes to attack-on-stokes main,
 no local Lean/Lake/kernel run, no explicit hashing or provider-pin
 adoption. Direct compiler endpoint remains unavailable in exposed tools.
+
+=====================================================================
+BATCH 05 | C04/C05 construction and exact C06 comparison candidate
+=====================================================================
+Candidate source before this register update:
+  b7daa583b8023e8934df54693026640fbb128367
+
+New opt-in modules:
+  XRegular.QFAFiniteWorkLimit        (C04)
+  XRegular.QFAKineticSignedEdges     (C05)
+Both registered in the existing XRegular library, with unchanged
+default package target and no changes to the frozen physical root.
+
+C04    CANDIDATE  edge_C04WorkLimit, edge_C04
+  l2_pairing_tendsto: exact kinetic L² pairing limit, using eventual
+    finiteness of the L² error and actual time-L² inner product.
+  compact_dissipation_graph, compact_convection_graph:
+    calibrate every original compact momentum test against its actual
+    native H¹ gradient, not a chosen unrelated dissipation witness.
+  movingGraph, movingRate and coordinate/velocity/measurability lemmas:
+    the same C03 approximation supplies both moving factors.
+  moving_column_tendsto: fixed L¹_t L²_x column paired against a
+    uniformly convergent H¹ trajectory on each prefix; dominated
+    convergence using the compact window bound.
+  For fixed weak stress columns F_j put P_j=F_j-nu*G_j.
+    finiteTestWork tends to integral <u,q> + sum_j <P_j,partial_j v>.
+    Exact test calibration, temporal L² convergence and the fixed-column
+    limits use the original G, the same time interval and actual traces.
+  The candidate supplies the former C04WorkLimit premise; the C04
+    integrability proof from Batch 03 remains its companion provider.
+
+C05k   CANDIDATE  kineticIdentity_of_density, edge_C05Kinetic
+  No separate finite-test kinetic passage is necessary.
+  The native mild evolution already supplies AC kinetic velocity and
+    its L²-time derivative. Norm preserves AC by reverse triangle
+    inequality; squaring preserves AC on the finite interval.
+  Use the pinned scalar AC fundamental theorem:
+    AbsolutelyContinuousOnInterval.integral_deriv_eq_sub
+    from Mathlib/MeasureTheory/Integral/IntervalIntegral/
+      AbsolutelyContinuousFun.lean.
+  Calibrate actual restart convection via restartConvection_ae.
+  Evaluate the residual on the native graph itself, use C05a
+    self-cancellation and the norm-square chain rule. Integrate on
+    every positive prefix. No mild-path LerayHopf or smallness hypothesis.
+  Output is the exact existing KineticIdentity/C05Kinetic interface.
+
+C05s   CANDIDATE  signed_work_pointwise, edge_C05Signed
+  Use weak_window_energy_classes to obtain the a.e. physical weak
+    H¹ graph with original velocity and gradient coordinates.
+  Evaluate the actual mild residual on this graph, calibrate
+    convection, and apply graphTransport_relative:
+      b(u,v,u)-b(v,v,u)=b(u-v,v,u-v).
+  restartPairing_graph_difference matches precisely the native
+    restartTransportPairing. Therefore actual work equals the relative
+    transport minus twice nu times the mixed gradient term.
+  Relative transport integrability follows from the C04 work terms,
+    not from a totalized integral or an additional hypothesis.
+  Integrate and retain the actual common initial kinetic trace.
+  Output is the exact C05Signed interface.
+
+C06    CANDIDATE  BottomUp.nativeComparisonEdges,
+                  BottomUp.native_H1WindowWeakComparison
+  All comparison implications now have written proof candidates:
+    C01 -> C03; C03 -> C04; C01 -> C05k/C05s; C05p; C06 assembler.
+  native_H1WindowWeakComparison : Comparison3 has no additional
+    moving-test, work, kinetic or signed-balance hypothesis.
+  THIS IS NOT A VERIFIED Lean declaration. All dependency modules and
+    exact theorem types still need matching compiler evidence.
+
+Goal 2: reduced conditional root candidate endpoints:
+  BottomUp.conditional_QFA3_smoothing_existence
+    (glue : SmoothGluing3)
+    (localSmooth : LocalSmoothWindow3)
+    (existsPath : WeakExistence3)
+    : PhysicalRoot.QuasiFeffermanA
+
+  BottomUp.conditional_QFA3_sharp_smooth_existence
+    (smooth : SharpSmooth3)
+    (existsPath : WeakExistence3)
+    : PhysicalRoot.QuasiFeffermanA
+
+The second theorem preserves the clause-level merged route from
+Top-Down. It does not assert an actual periodic smooth recovery or
+domain equivalence. Comparison, continuation and energy/future
+identity are supplied by the written native candidate chain.
+
+Next mandatory native construction lanes:
+  S01/S02 actual weighted Fourierman realization;
+  S03 local joint smoothness, pressure and gauge;
+  S04 gluing on the uniform exact windows;
+  U01-U05 full-volume original native weak existence.
+Alternative periodic/domain-transfer edges remain open and are not
+mandatory inputs to the direct native assembler.
+
+Proposed future small module targets:
+  +XRegular.QFAFiniteWorkLimit:leanArts
+  +XRegular.QFAKineticSignedEdges:leanArts
+  +XRegular.QFAEdgeClosurePacket:leanArts
+C04 and C05 use the common stress/moving-test prerequisites but
+neither new module imports the other, so separate jobs are possible.
+No additional request was submitted this batch. The five existing
+requests remain pinned to bef2555370711e32888d7a4769fcebf52c06617b,
+which DOES NOT contain these new proofs. No status polling or new
+compiler observations. No new closure sign, no unconditional root
+verification. No new branch, main write, local Lean/Lake/kernel run,
+explicit hashing or provider-pin adoption. The direct compiler route
+remains unavailable in the exposed tools.
