@@ -1,5 +1,5 @@
 imported_module	direct_project_importers	replaced_at
-Mathlib	14	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+Mathlib	13	!=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 Mathlib.Algebra.AddConstMap.Basic	0	-
 Mathlib.Algebra.AddConstMap.Equiv	0	-
 Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -2328,7 +2328,7 @@ Mathlib.Analysis.Real.Pi.Irrational	0	-
 Mathlib.Analysis.Real.Pi.Leibniz	0	-
 Mathlib.Analysis.Real.Pi.Wallis	0	-
 Mathlib.Analysis.Real.Spectrum	0	-
-Mathlib.Analysis.Real.Sqrt	0	!=! QFA.Endpoints.Restart.HilbertTrace
+Mathlib.Analysis.Real.Sqrt	1	!=! QFA.Endpoints.Restart.HilbertTrace
 Mathlib.Analysis.Seminorm	0	-
 Mathlib.Analysis.SpecialFunctions.Arcosh	0	-
 Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean	0	-
@@ -7528,7 +7528,7 @@ Mathlib.Tactic.RenameBVar	0	-
 Mathlib.Tactic.Replace	0	-
 Mathlib.Tactic.RewriteSearch	0	-
 Mathlib.Tactic.Rify	0	-
-Mathlib.Tactic.Ring	7	!=! Spine.M01.CriticalStokes
+Mathlib.Tactic.Ring	8	!=! Spine.M01.CriticalStokes
 Mathlib.Tactic.Ring.Basic	0	-
 Mathlib.Tactic.Ring.Common	0	-
 Mathlib.Tactic.Ring.Compare	0	-
@@ -8127,7 +8127,7 @@ Mathlib.Topology.Order.Filter	0	-
 Mathlib.Topology.Order.Hom.Basic	0	-
 Mathlib.Topology.Order.Hom.Esakia	0	-
 Mathlib.Topology.Order.HullKernel	0	-
-Mathlib.Topology.Order.IntermediateValue	0	-
+Mathlib.Topology.Order.IntermediateValue	1	-
 Mathlib.Topology.Order.IsLUB	0	-
 Mathlib.Topology.Order.IsLocallyClosed	0	-
 Mathlib.Topology.Order.IsNormal	0	-

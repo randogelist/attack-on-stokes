@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	14	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+open	mathlib	Mathlib	13	!=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -2680,7 +2680,7 @@ open	mathlib	Mathlib.Analysis.Real.Pi.Irrational	0	-
 open	mathlib	Mathlib.Analysis.Real.Pi.Leibniz	0	-
 open	mathlib	Mathlib.Analysis.Real.Pi.Wallis	0	-
 open	mathlib	Mathlib.Analysis.Real.Spectrum	0	-
-open	mathlib	Mathlib.Analysis.Real.Sqrt	0	!=! QFA.Endpoints.Restart.HilbertTrace
+open	mathlib	Mathlib.Analysis.Real.Sqrt	1	!=! QFA.Endpoints.Restart.HilbertTrace
 open	mathlib	Mathlib.Analysis.Seminorm	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Arcosh	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean	0	-
@@ -7880,7 +7880,7 @@ open	mathlib	Mathlib.Tactic.RenameBVar	0	-
 open	mathlib	Mathlib.Tactic.Replace	0	-
 open	mathlib	Mathlib.Tactic.RewriteSearch	0	-
 open	mathlib	Mathlib.Tactic.Rify	0	-
-open	mathlib	Mathlib.Tactic.Ring	7	!=! Spine.M01.CriticalStokes
+open	mathlib	Mathlib.Tactic.Ring	8	!=! Spine.M01.CriticalStokes
 open	mathlib	Mathlib.Tactic.Ring.Basic	0	-
 open	mathlib	Mathlib.Tactic.Ring.Common	0	-
 open	mathlib	Mathlib.Tactic.Ring.Compare	0	-
@@ -8479,7 +8479,7 @@ open	mathlib	Mathlib.Topology.Order.Filter	0	-
 open	mathlib	Mathlib.Topology.Order.Hom.Basic	0	-
 open	mathlib	Mathlib.Topology.Order.Hom.Esakia	0	-
 open	mathlib	Mathlib.Topology.Order.HullKernel	0	-
-open	mathlib	Mathlib.Topology.Order.IntermediateValue	0	-
+open	mathlib	Mathlib.Topology.Order.IntermediateValue	1	-
 open	mathlib	Mathlib.Topology.Order.IsLUB	0	-
 open	mathlib	Mathlib.Topology.Order.IsLocallyClosed	0	-
 open	mathlib	Mathlib.Topology.Order.IsNormal	0	-

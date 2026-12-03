@@ -759,7 +759,9 @@ QuasiFeffermanB.CaloricAdmission	Init	toolchain
 QuasiFeffermanB.CaloricAdmission	SingularClosure.CriticalPositiveFlow	project
 QuasiFeffermanB.CaloricAdmission	SingularClosure.CriticalSerrinUniqueness	project
 QuasiFeffermanB.CaloricBarrier	Init	toolchain
-QuasiFeffermanB.CaloricBarrier	Mathlib	mathlib
+QuasiFeffermanB.CaloricBarrier	Mathlib.Analysis.Real.Sqrt	mathlib
+QuasiFeffermanB.CaloricBarrier	Mathlib.Tactic.Ring	mathlib
+QuasiFeffermanB.CaloricBarrier	Mathlib.Topology.Order.IntermediateValue	mathlib
 QuasiFeffermanB.CaloricBootstrap	Init	toolchain
 QuasiFeffermanB.CaloricBootstrap	QuasiFeffermanB.CaloricBarrier	project
 QuasiFeffermanB.CaloricBootstrap	QuasiFeffermanB.CaloricFiniteNorm	project
