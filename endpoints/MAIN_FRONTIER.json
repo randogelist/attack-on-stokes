@@ -261,6 +261,7 @@
     "counting_rule": "Count distinct native bridge contracts reachable from the goal roots, including the roots themselves, that have no accepted bridge evidence in this tracker. Shared bridges count once per row. Planned checkpoint contracts are included alongside the scheduled contracts. Parent obligations inside a contract and final theorem assembly are not extra bridges.",
     "checkoff_rule": "Record evidence for each exact bridge and the exact theorem at the required dimensions, domains and hypotheses. Accept a terminal goal only with its own coverage proof or obstruction witness. Counts from different goals overlap.",
     "accepted_bridge_evidence": {
+      "MEASUREMAN-EUCLID": "B-Tier-Mejor/MeasuremanEuclideanNativeEvent.lean — Measureman.measureman_euclid, every finite d ≥ 2 and ν > 0 on ℝ^d. The equivalent Gaussian laws give joint native regularity and both strict size bounds with probability tending to one.",
       "CH01-DATA": "PriorityBase/H12Small/PriorityBase/CH01Data.lean — AttackOnStokes.Bridges.CH01_DATA.native_conclusion; unit T³, original strict radius, one solution and both finite-window budgets.",
       "M6.4": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M6_4.lean — AttackOnStokes.Bridges.M6_4.ofOpenAdmitted; every exponential ray of an open admitted set.",
       "M1.1": "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/NativeRepresentation.lean — AttackOnStokes.Bridges.NativeRepresentation.smoothRepresentativeImage",
