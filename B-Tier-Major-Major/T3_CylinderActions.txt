@@ -197,3 +197,61 @@ force a prescribed low band, with a matching fixed-energy example.
 T3_PlanarGalerkins.txt controls leakage of a genuinely nonlinear
 planar core and gives a positive-mass sector strictly outside W < ν.
 The tightness of the remaining high-frequency transfer is open.
+
+7. An unconditional exponential probability bound for one physical budget
+
+Use W, w_k, S, G, E, D and c_b from §5. Write A=Σ_{k∈Λ} w_k,
+w_*=max_k w_k. For any b∈(0,ν) and s>0 with 2s w_*≤1/2,
+
+  Pr(W>b) ≤ exp[−s(b²/A−8A)].                                    (4)
+
+Indeed the weighted Cauchy–Schwarz inequality gives W² ≤ A Σ w_k X_k².
+Each X_k² has law χ²₄. By independence and the elementary Gaussian
+integral, the log of the exponential moment at s of the weighted
+sum is −2 Σ log(1−2s w_k) ≤ 8sA, using −log(1−u)≤2u for 0≤u≤1/2.
+Prove this first on each finite prefix with the same bound, and then
+apply monotone convergence. Markov gives (4).
+
+More generally for Y=Σ v_j Z_j² with independent standard normals,
+V=Σ v_j<∞ and 0<v_*≥sup v_j, the same integral at 1/(4v_*) gives
+log E exp(Y/(4v_*)) ≤ V/(2v_*). Thus for t>0,
+
+  Pr(Y>2V+4v_*t) ≤ exp(−t).
+
+Apply this to E and D with maxima e_*≥sup σ_j² and
+g_*≥sup |q_j|² σ_j². The deterministic estimate of §5 and a union
+bound imply, simultaneously for every physical cutoff and including
+the original random QFB time,
+
+  Pr(K > c_b (2S+4e_*t)(2G+4g_*t))
+     ≤ exp[−s(b²/A−8A)] + 2 exp(−t).                               (5)
+
+The events for W, E and D may be dependent. Only the original Gaussian
+coordinates used in their individual moment bounds are independent.
+
+For the specified covariance, the lattice bound L<5 in §5 gives
+A≤√2 L/(4π)<3/5. Also w_*=√2/(2π exp(1))<1/11. One may use e_*=1/7
+and g_*=6 since exp(−2)<1/7 and x exp(−2x) is decreasing for x≥1,
+with 4π² exp(−2)<6. Recall S<10 and G<400 from §5. At ν=8 take
+b=5, t=100 and s=11/4. The exponent s(b²/A−8A) exceeds
+(11/4)(125/3−24/5)>100. On the three good events one has
+
+  K ≤ c_5 E D < (3/8192)(20+400/7)(800+2400) < 92,
+
+since exp(25/24)<3 (for example exp(1)<11/4 and exp(1/24)≤24/23).
+Consequently
+
+  Pr(K>92) ≤ 3 exp(−100) < 1.12 × 10⁻⁴³.
+
+The same upper bound applies to budget 128. This is a fixed-viscosity,
+fixed-tolerance result. For any fixed ν the first error term of (5)
+need not tend to zero when the budget increases. T3_FiniteResolution.txt
+gives a separate nonlinear estimate (1) and a one-cutoff finite
+Gaussian test (2) for the residual at arbitrary requested tolerance.
+
+
+StrongMeasuremanGaussianTailBounds.lean proves the finite real Gaussian
+square moment and its weighted product bound. gaussianBlock_square_tail
+gives the Chernoff inequality for every finite block with normalized
+weights between zero and 1/4. The infinite-product passage, physical
+estimate, and numerical specialization above are written proofs.
