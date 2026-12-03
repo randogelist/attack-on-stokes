@@ -1,6 +1,6 @@
 import XRegular.QNSEDWitness
 import LocalizedDatum
-import QFASafeH1Restart.DuhamelContinuity
+import XRegular.QFAH1Window
 import QFASafeH1Restart.RelativeTransport
 
 /-! Localize a regular slice of the supplied QFB path and start the native
@@ -56,14 +56,8 @@ theorem localized_mild_window {ν R : ℝ} (hν : 0 < ν) (hR : 0 < R)
     (v : SingularClosure.Field) (hs : ContDiff ℝ ∞ v) (hd : ∀ x, divergence v x = 0) :
     Nonempty (LocalizedMildWindow ν hν v R) := by
   obtain ⟨d, hagree, hsupp⟩ := D1Transfer.Localization.exists_localized_datum v hs hd hR
-  let a := schwartzToPhysicalH1Sigma d.value (localizedDatum_solenoidal d)
-  obtain ⟨T, B, hT, _, x, ⟨hB, he⟩, hu⟩ := exists_unique_mild_restart_in_ball hν a
-  let z : Icc (0 : ℝ) T := ⟨0, le_rfl, hT.le⟩
-  have h := congrArg (fun y : PhysicalRestartPath T => y.val.1 z) he
-  change x.val.1 z = (freeHeatRestartPath hν T a).val.1 z - restartDuhamel hν x 0 at h
-  rw [freeHeatRestartPath_initial hν hT.le] at h
-  simp only [restartDuhamel, intervalIntegral.integral_same, sub_zero] at h
-  exact ⟨⟨d, hagree, hsupp, T, hT, x, h, he, B, hB, fun y hy hfix => hu y ⟨hy, hfix⟩⟩⟩
+  obtain ⟨w⟩ := qfa_h1_local hν (schwartzToPhysicalH1Sigma d.value (localizedDatum_solenoidal d))
+  exact ⟨⟨d, hagree, hsupp, w.duration, w.duration_pos, w.path, w.initial, w.mild, w.unique_in_ball⟩⟩
 
 /-- The restarted whole-space velocity and the given periodic representative
 approach one another in local L² as elapsed time tends to zero. -/
