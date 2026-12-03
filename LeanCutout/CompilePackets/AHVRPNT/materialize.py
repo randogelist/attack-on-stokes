@@ -122,6 +122,14 @@ def main():
             env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(output.parent.resolve()))
             subprocess.run(["git", "apply", str(package / "reductions/leaner.patch")],
                            cwd=output, env=env, check=True)
+            helpers = package / "reductions/replay"
+            if helpers.is_dir():
+                # The standalone replay tools resolve the LeanCutout tree from their own directory.
+                for name in ("build-local", "check-affected", "export-local", "local_sources.py"):
+                    target = output / name
+                    shutil.copyfile(helpers / name, target)
+                    if name != "local_sources.py":
+                        target.chmod(target.stat().st_mode | 0o111)
         if args.packages:
             bind_cached_packages(package, args.packages)
     except BaseException:

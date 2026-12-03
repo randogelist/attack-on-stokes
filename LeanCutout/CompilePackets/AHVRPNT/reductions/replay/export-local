@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Export the local Lean sources for named, warm native targets on Leaner."""
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+from local_sources import LocalSources
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("destination", type=Path, help="new directory for the isolated replay")
+parser.add_argument("modules", nargs="+", help="Lake module names, e.g. AHVRPNTChecks.A01")
+args = parser.parse_args()
+root = Path(__file__).resolve().parent
+packet = root / "LeanCutout/CompilePackets/AHVRPNT"
+foundation = (packet / ".lake/packages").resolve(strict=True)
+destination = args.destination.resolve()
+if destination.exists():
+    parser.error(f"destination already exists: {destination}")
+
+subprocess.run([root / "build-local", "--no-build", *args.modules], check=True)
+project = LocalSources(root)
+sources = set()
+for module in args.modules:
+    owner, objects = project.artifacts(module)
+    sources.update(project.files(module, owner, objects))
+
+files = sources | {root / "build-local", root / "check-affected", root / "local_sources.py",
+                   packet / "lean-toolchain"}
+for package in project.packages:
+    files.update([package / "lakefile.toml", package / "lake-manifest.json"])
+destination.mkdir(parents=True, exist_ok=False)
+for path in sorted(files):
+    out = destination / path.relative_to(root)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(path, out)
+lake = destination / packet.relative_to(root) / ".lake"
+lake.mkdir(exist_ok=True)
+(lake / "packages").symlink_to(foundation, target_is_directory=True)
+print(f"Exported {len(sources)} local .lean files to {destination}")
+print(f"Local source lines: {sum(len(p.read_bytes().splitlines()) for p in sources)}")

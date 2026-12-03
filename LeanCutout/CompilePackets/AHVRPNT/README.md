@@ -52,6 +52,14 @@ python3 "$packet/reductions/tools/inspect_sources.py" /tmp/ahvrpnt-reduced-expor
 python3 "$packet/reductions/tools/inspect_sources.py" /tmp/ahvrpnt-reduced-export --affected AHVRPrimeWindowCount
 ```
 
+A reduced export with the pinned package cache also includes the standalone replay tools. From the export root, use Python 3.11 or newer and the pinned Lean and Lake executables. Set `AHVRPNT_TOOLCHAIN_BIN` to their directory if needed. The last command exports the local sources for a warm target into a fresh directory for an independent build.
+
+```sh
+./build-local AHVRPNTChecks.A01
+./check-affected --list AHVRPrimeWindowCount
+./export-local ../ahvrpnt-a01-sources AHVRPNTChecks.A01
+```
+
 For the declaration audit, materialize both the original and the reduced edition with `--packages` pointing to the pinned dependency cache. Build `+AHVRPNTChecks` and `+AHVRPNTChecks.PriorityBase` in each exported packet directory. Then run the following command from the repository root with the two export roots. It checks the types and axiom sets of the 36 release declarations and the PriorityBase theorem against the original build.
 
 ```sh
@@ -63,6 +71,12 @@ For the broader library checks, use builds that contain the full compact GRH `Ma
 ```sh
 python3 "$packet/reductions/tools/audit_library.py" /tmp/ahvrpnt-original-export /tmp/ahvrpnt-reduced-export --scope noncompact
 python3 "$packet/reductions/tools/audit_library.py" /tmp/ahvrpnt-original-export /tmp/ahvrpnt-reduced-export --scope compact
+```
+
+To compare compact GRH declaration types as well as axioms, run the archived declaration check against the two built exports. It aligns the generated matcher names and checks the five compact endpoints.
+
+```sh
+python3 "$packet/reductions/tools/audit_compact_types.py" /tmp/ahvrpnt-original-export /tmp/ahvrpnt-reduced-export
 ```
 
 [Upstream release manifest](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/manifest.json) · [AHVR dependency register](../../ImportClosure69/AHVR.json)

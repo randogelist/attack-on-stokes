@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Check edited modules and every release selector that currently imports them."""
+import argparse
+from pathlib import Path
+import subprocess
+import tempfile
+
+from local_sources import LocalSources, closure, parse_sources
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--list", action="store_true", help="print the selected targets")
+parser.add_argument("--no-build", action="store_true", help="require selected outputs to be current")
+parser.add_argument("inputs", nargs="+", help="local module names or paths to .lean files")
+args = parser.parse_args()
+root = Path(__file__).resolve().parent
+project = LocalSources(root)
+modules = project.modules()
+by_path = {path: name for name, path in modules.items()}
+edited = set()
+for arg in args.inputs:
+    name = by_path.get(Path(arg).resolve()) if arg.endswith(".lean") else arg
+    if name not in modules:
+        parser.error(f"unknown local Lean source: {arg}")
+    edited.add(name)
+
+with tempfile.TemporaryDirectory() as temp:
+    graph = parse_sources(modules, Path(temp))
+selectors = {name for name in modules if name.startswith("AHVRPNTChecks.")}
+affected = sorted(name for name in selectors if closure(graph, name) & edited)
+targets = sorted(edited - set(affected)) + affected
+print(" ".join(targets), flush=True)
+if not args.list:
+    subprocess.run([root / "build-local", *(["--no-build"] if args.no_build else []), *targets],
+                   cwd=root, check=True)
