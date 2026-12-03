@@ -488,32 +488,51 @@ globs = ["PriorityBase.HorizonAssembly", "PriorityBase.NativeHorizons"]
 [[lean_lib]]
 name = "PeriodicStokesDensity"
 roots = []
-globs = ["PriorityBase.PeriodicStokesDensity"]
+globs = ["PriorityBase.PeriodicStokesDensity", "PriorityBase.NativeStokesDensity"]
 
 [[lean_lib]]
 name = "CriticalFourierInputs"
 srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
 roots = []
 globs = [
+  "Spine.Bridges.AnnularDensity",
+  "Spine.Bridges.AnnularPacket",
   "Spine.Bridges.CellHolder",
   "Spine.Bridges.CriticalConvolution",
+  "Spine.Bridges.EuclideanBessel",
+  "Spine.Bridges.EuclideanHeat",
+  "Spine.Bridges.EuclideanHeatPairing",
+  "Spine.Bridges.EuclideanHeatResponse",
+  "Spine.Bridges.EuclideanNearZero",
+  "Spine.Bridges.EuclideanRealOrder",
+  "Spine.Bridges.EuclideanSmoothPath",
+  "Spine.Bridges.EuclideanSobolev",
   "Spine.Bridges.FourierProduct",
+  "Spine.Bridges.FourierProjection",
   "Spine.Bridges.FourierShell",
   "Spine.Bridges.GraphInterpolation",
   "Spine.Bridges.LatticeProduct",
+  "Spine.Bridges.M4_1R_Native",
   "Spine.Bridges.M4_1T_Native",
+  "Spine.Bridges.M4_5R_Native",
   "Spine.Bridges.PeriodicInterpolation",
   "Spine.Bridges.PeriodicStokes",
+  "Spine.Bridges.ProjectedDensity",
   "Spine.Bridges.SobolevProduct",
   "Spine.Bridges.SpectralInterpolation",
   "Spine.Bridges.SpectralTrace",
   "Spine.Bridges.StokesBand",
+  "Spine.Bridges.StokesDuhamel",
   "Spine.Bridges.StokesEvaluation",
   "Spine.Bridges.StokesGap",
   "Spine.Bridges.StokesGraph",
+  "Spine.Bridges.StokesHeat",
   "Spine.Bridges.StokesInhomogeneous",
   "Spine.Bridges.StokesInverse",
+  "Spine.Bridges.StokesPulse",
+  "Spine.Bridges.StokesSharp",
   "Spine.Bridges.StokesSpectrum",
+  "Spine.Bridges.StokesTensor",
   "Spine.Bridges.WR05C_L5_TRACE_Native",
   "Spine.Bridges.WeakTime",
 ]
