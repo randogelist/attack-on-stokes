@@ -1,0 +1,7 @@
+# Codex discussion notes
+
+These edited notes preserve the reasoning behind project decisions. Each note names the question, explains the choice, and links to the repository snapshot that a reader can use to check the outcome. The theorem register tracks current proof status. [Theorem register](../endpoints/STRONG_MEASUREMAN_THEOREMS.md)
+
+| Date | Discussion |
+| --- | --- |
+| 2026-12-03 | [What would close the periodic Strong Measureman theorem?](2026-12-03-t3-strong-measureman.md) The A-Tier criterion, the choice of global witness, the remaining Gaussian estimate, and how the workers coordinate. |
