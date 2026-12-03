@@ -4,8 +4,8 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 31 | 399 | 7.2% |
-| Distinct direct Mathlib import names | 13 | 182 | 6.7% |
+| Direct Mathlib import sites | 32 | 398 | 7.4% |
+| Distinct direct Mathlib import names | 14 | 181 | 7.2% |
 | Active project modules building without external imports | 10 | 599 | 1.6% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
@@ -224,7 +224,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.MetricSpace.Cauchy` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Contracting` | 3 | — |
 | `Mathlib.Topology.MetricSpace.PiNat` | 1 | — |
-| `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 1 | — |
+| `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 0 | `!=!` `QuasiFeffermanB.Endpoints.TestProjection` |
 | `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Topology.Order.LeftRightNhds` | 0 | `!=!` `MethbokeAddon.WeakFouriermanB.LocalFront` |
 | `Mathlib.Topology.Order.ProjIcc` | 0 | `!=!` `Spine.Bridges.SpectralTrace` |
