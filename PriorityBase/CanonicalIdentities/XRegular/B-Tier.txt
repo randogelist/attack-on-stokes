@@ -204,3 +204,39 @@ Repository references
   LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Integrated.lean
   LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/Action.lean
   docs/UNFORCED.md
+
+6. Refinement on the common comparison record
+
+T3_ACTION_COMPARISON realizes ActionComparison using EP04 and terminal
+divergence. T3_X_EQ_REGULAR now applies DOMAIN_X_EQ_REGULAR_OF_COMPARISON.
+The original signatures are unchanged.
+
+For a finite endpoint and T at or past it, failure of eventual escape
+above a finite K would yield infinitely many actions at most K. That
+forces finite liminf, contradicting the preterminal equivalence.
+This proves ActionComparison.escape and T3_ACTION_EVENTUALLY_EXCEEDS.
+
+For any family H_i ≥ 0 cofinal among finite times, a finite lifetime
+would be reached or exceeded by some H_i. Thus passing every such test
+is equivalent to infinite lifetime. Two schemes calibrated to the same
+lifetime agree on finiteness for each H. Equality of finite values is
+outside this argument.
+
+If a native restart proves H < τ ⇒ τ = ∞, then the single test at H
+characterizes global regularity. On the unit three-torus take
+
+  τ_Q(a,ν) = ||a||₂⁴/(8π²ν⁵).
+
+The native smooth_datum_cutoff and
+maximal_classical_front_global_of_strict_cutoff give this realization.
+Hence the periodic source candidate strengthens the test to
+
+  a ∈ torusX ν hν
+    ⇔ liminf_n B_n(a,τ_Q(a,ν)) < ∞
+    ⇔ Regular3 ν a.val.
+
+This includes τ_Q=0. At a hypothetical T_*=τ_Q the action diverges.
+Other domains retain cofinal horizons until their own restart is proved.
+
+See endpoints/X_REGULAR_AMENDMENTS.txt for each related endpoint's
+remaining hypotheses, the two metrics and the separate open questions.

@@ -1,6 +1,7 @@
 import XRegular.Action
 import XRegular.Comparison
 import XRegular.Terminal
+import MethbokeAddon.WeakFouriermanB.SmoothDatum
 import Mathlib.Tactic.FieldSimp
 
 /-! Integrated action of the native spherical Galerkin family on the unit torus.
@@ -43,17 +44,16 @@ private theorem affine_square (ν x y : ℝ) (hν : 0 < ν) (hx : 0 ≤ x)
       rw [ENNReal.ofReal_add (by positivity : 0 ≤ 25 * ν ^ 3 * (x ^ 2 / ν ^ 3))
         (by positivity : (0 : ℝ) ≤ 25), ENNReal.ofReal_mul (by positivity : 0 ≤ 25 * ν ^ 3)]
 
-theorem T3_ACTION_FINITE_IFF_BEFORE
+/-- Native realization of the same record used by the general domain endpoint. -/
+theorem T3_ACTION_COMPARISON
     (ν : ℝ) (hν : 0 < ν) (a : SmoothDatum)
     (u : Velocity) (p : Pressure) (τ : ℝ≥0∞)
-    (F : MaximalClassicalFront ν a.val u p τ) (T : ℝ) (hT : 0 ≤ T) :
-    actionLimit (torusDensity ν hν a) T < ⊤ ↔ ENNReal.ofReal T < τ := by
-  refine actionLimit_lt_top_iff_before_of_affine
-    (q := torusDensity ν hν a)
-    (a := fun t => ENNReal.ofReal (physicalDissipation (u t)) ^ 2)
-    (A := ENNReal.ofReal (25 * ν ^ 3)) (C := ENNReal.ofReal 25)
-    ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top ?_ ?_ ?_
-    (terminal_action ν hν a.val u p τ F) T hT
+    (F : MaximalClassicalFront ν a.val u p τ) :
+    ActionComparison (torusDensity ν hν a)
+      (fun t => ENNReal.ofReal (physicalDissipation (u t)) ^ 2)
+      τ (ENNReal.ofReal (25 * ν ^ 3)) (ENNReal.ofReal 25) := by
+  refine ⟨ENNReal.ofReal_lt_top, ENNReal.ofReal_lt_top, ?_, ?_, ?_,
+    terminal_action ν hν a.val u p τ F⟩
   · intro H hH hbefore
     obtain ⟨S, _, hHS, hSτ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hbefore
     have hlt : H < S := (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hH).mp hHS
@@ -81,6 +81,21 @@ theorem T3_ACTION_FINITE_IFF_BEFORE
         (fun _ ht => ht.1)
     exact (ENNReal.continuous_ofReal.comp_continuousOn hc).aemeasurable measurableSet_Ico
 
+theorem T3_ACTION_FINITE_IFF_BEFORE
+    (ν : ℝ) (hν : 0 < ν) (a : SmoothDatum)
+    (u : Velocity) (p : Pressure) (τ : ℝ≥0∞)
+    (F : MaximalClassicalFront ν a.val u p τ) (T : ℝ) (hT : 0 ≤ T) :
+    actionLimit (torusDensity ν hν a) T < ⊤ ↔ ENNReal.ofReal T < τ := by
+  exact (T3_ACTION_COMPARISON ν hν a u p τ F).before T hT
+
+theorem T3_ACTION_EVENTUALLY_EXCEEDS
+    (ν : ℝ) (hν : 0 < ν) (a : SmoothDatum)
+    (u : Velocity) (p : Pressure) (τ : ℝ≥0∞)
+    (F : MaximalClassicalFront ν a.val u p τ) (T : ℝ) (hT : 0 ≤ T)
+    (hlate : τ ≤ ENNReal.ofReal T) (K : ℝ≥0∞) (hK : K < ⊤) :
+    ∀ᶠ n : ℕ in atTop, K < action (torusDensity ν hν a) T n :=
+  (T3_ACTION_COMPARISON ν hν a u p τ F).escape T hT hlate K hK
+
 /-- The borderline T equal to a finite lifetime is on the divergent side. -/
 theorem T3_ACTION_TOP_IFF_AT_OR_AFTER
     (ν : ℝ) (hν : 0 < ν) (a : SmoothDatum)
@@ -97,12 +112,42 @@ theorem T3_ACTION_TOP_IFF_AT_OR_AFTER
 
 theorem T3_X_EQ_REGULAR (ν : ℝ) (hν : 0 < ν) :
     torusX ν hν = {a : SmoothDatum | Regular3 ν a.val} := by
-  apply Set.ext
+  unfold torusX
+  refine DOMAIN_X_EQ_REGULAR_OF_COMPARISON (torusDensity ν hν)
+    (fun a : SmoothDatum => Regular3 ν a.val) ?_
   intro a
   obtain ⟨τ, u, p, F⟩ :=
     smooth_datum_maximal_classical_front_exists ν hν a.val a.property
-  exact (all_windows_iff_top (T3_ACTION_FINITE_IFF_BEFORE ν hν a u p τ F)).trans
-    (regular3_iff_lifetime_top ν hν a.val u p τ F).symm
+  exact ⟨_, τ, _, _, T3_ACTION_COMPARISON ν hν a u p τ F,
+    regular3_iff_lifetime_top ν hν a.val u p τ F⟩
+
+/-- The native strict cutoff used by the periodic continuation theorem. -/
+def torusQFBWindow (ν : ℝ) (a : SmoothDatum) : ℝ :=
+  QuasiFeffermanB.cutoff (criticalL2Representative a.val) ν
+
+theorem torusQFBWindow_eq (ν : ℝ) (a : SmoothDatum) :
+    torusQFBWindow ν a = physicalEnergy a.val ^ 2 / (8 * Real.pi ^ 2 * ν ^ 5) :=
+  smooth_datum_cutoff a.property ν
+
+/-- The single-window criterion is specific to the calibrated periodic restart. -/
+theorem T3_QFB_ACTION_IFF_REGULAR (ν : ℝ) (hν : 0 < ν) (a : SmoothDatum) :
+    actionLimit (torusDensity ν hν a) (torusQFBWindow ν a) < ⊤ ↔
+      Regular3 ν a.val := by
+  obtain ⟨τ, u, p, F⟩ :=
+    smooth_datum_maximal_classical_front_exists ν hν a.val a.property
+  have hQ : 0 ≤ torusQFBWindow ν a :=
+    QuasiFeffermanB.CUTOFF_NONNEG (criticalL2Representative a.val) hν
+  have hrestart : ENNReal.ofReal (torusQFBWindow ν a) < τ → τ = ⊤ := by
+    intro hcut
+    exact (maximal_classical_front_global_of_strict_cutoff ν a.val u p τ hν F hcut).1
+  exact ((T3_ACTION_COMPARISON ν hν a u p τ F).single_window
+    (torusQFBWindow ν a) hQ hrestart).trans (regular3_iff_lifetime_top ν hν a.val u p τ F).symm
+
+theorem T3_MEM_X_IFF_QFB_ACTION (ν : ℝ) (hν : 0 < ν) (a : SmoothDatum) :
+    a ∈ torusX ν hν ↔
+      actionLimit (torusDensity ν hν a) (torusQFBWindow ν a) < ⊤ := by
+  rw [T3_X_EQ_REGULAR ν hν]
+  exact (T3_QFB_ACTION_IFF_REGULAR ν hν a).symm
 
 /-- Uniqueness is on physical nonnegative times in the native pressure gauge. -/
 theorem T3_GLOBAL_PAIR_UNIQUE (ν : ℝ) (hν : 0 < ν) (a : SmoothDatum)
@@ -119,6 +164,26 @@ theorem T3_GLOBAL_PAIR_UNIQUE (ν : ℝ) (hν : 0 < ν) (a : SmoothDatum)
     (global_smooth_to_initial_front ν (t + 1) a.val v q hv) t hmem
   exact ⟨hu'.1.symm.trans hv'.1, hu'.2.symm.trans hv'.2⟩
 
+#check ActionComparison.before
+#print axioms ActionComparison.before
+#check ActionComparison.escape
+#print axioms ActionComparison.escape
+#check ActionComparison.same_window
+#print axioms ActionComparison.same_window
+#check ActionComparison.cofinal_windows
+#print axioms ActionComparison.cofinal_windows
+#check ActionComparison.single_window
+#print axioms ActionComparison.single_window
+#check T3_ACTION_COMPARISON
+#print axioms T3_ACTION_COMPARISON
+#check T3_ACTION_EVENTUALLY_EXCEEDS
+#print axioms T3_ACTION_EVENTUALLY_EXCEEDS
+#check torusQFBWindow_eq
+#print axioms torusQFBWindow_eq
+#check T3_QFB_ACTION_IFF_REGULAR
+#print axioms T3_QFB_ACTION_IFF_REGULAR
+#check T3_MEM_X_IFF_QFB_ACTION
+#print axioms T3_MEM_X_IFF_QFB_ACTION
 #check DOMAIN_X_EQ_REGULAR_OF_COMPARISON
 #print axioms DOMAIN_X_EQ_REGULAR_OF_COMPARISON
 #check T3_ACTION_FINITE_IFF_BEFORE

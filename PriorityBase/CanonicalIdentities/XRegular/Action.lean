@@ -115,6 +115,71 @@ structure ActionComparison (q : ℕ → ℝ → ℝ≥0∞) (a : ℝ → ℝ≥0
   measurable_cutoff : ∀ N : ℕ, AEMeasurable (q N) (volume.restrict (Ico (0 : ℝ) τ.toReal))
   terminal : τ < ⊤ → (∫⁻ t in Ico 0 τ.toReal, a t) = ⊤
 
+/-- Shared finite-horizon interface for domain-specific comparison records. -/
+theorem ActionComparison.before (h : ActionComparison q a τ A C)
+    (H : ℝ) (hH : 0 ≤ H) :
+    actionLimit q H < ⊤ ↔ ENNReal.ofReal H < τ :=
+  actionLimit_lt_top_iff_before_of_affine
+    h.factor_finite h.offset_finite h.upper h.lower h.measurable_cutoff h.terminal H hH
+
+/-- At the endpoint and beyond, every sufficiently large index exceeds each
+finite budget. Merely having a subsequence with unbounded action is weaker. -/
+theorem ActionComparison.escape (h : ActionComparison q a τ A C)
+    (H : ℝ) (hH : 0 ≤ H) (hlate : τ ≤ ENNReal.ofReal H)
+    (K : ℝ≥0∞) (hK : K < ⊤) :
+    ∀ᶠ N : ℕ in atTop, K < action q H N := by
+  classical
+  apply Classical.byContradiction
+  intro hno
+  have hsmall : ∃ᶠ N : ℕ in atTop, action q H N ≤ K := by
+    intro hlarge
+    apply hno
+    filter_upwards [hlarge] with N hN
+    exact lt_of_not_ge hN
+  have hfin : actionLimit q H < ⊤ :=
+    (liminf_le_of_frequently_le' hsmall).trans_lt hK
+  exact (not_lt_of_ge hlate) ((h.before H hH).mp hfin)
+
+/-- Two approximation schemes for the same lifetime agree on finiteness.
+They need not have the same integrands, constants or finite action values. -/
+theorem ActionComparison.same_window
+    {q' : ℕ → ℝ → ℝ≥0∞} {a' : ℝ → ℝ≥0∞} {A' C' : ℝ≥0∞}
+    (h : ActionComparison q a τ A C) (h' : ActionComparison q' a' τ A' C')
+    (H : ℝ) (hH : 0 ≤ H) :
+    actionLimit q H < ⊤ ↔ actionLimit q' H < ⊤ :=
+  (h.before H hH).trans (h'.before H hH).symm
+
+/-- Any nonnegative cofinal family of times works, with no ordering on its index. -/
+theorem ActionComparison.cofinal_windows {ι : Type*}
+    (h : ActionComparison q a τ A C) (H : ι → ℝ)
+    (hpos : ∀ i, 0 ≤ H i) (hcof : ∀ T : ℝ, 0 ≤ T → ∃ i, T ≤ H i) :
+    (∀ i, actionLimit q (H i) < ⊤) ↔ τ = ⊤ := by
+  constructor
+  · intro hall
+    by_contra hne
+    obtain ⟨i, hi⟩ := hcof τ.toReal ENNReal.toReal_nonneg
+    have hle : τ ≤ ENNReal.ofReal (H i) := by
+      calc
+        τ = ENNReal.ofReal τ.toReal := (ENNReal.ofReal_toReal hne).symm
+        _ ≤ ENNReal.ofReal (H i) := ENNReal.ofReal_le_ofReal hi
+    exact (not_lt_of_ge hle) ((h.before (H i) (hpos i)).mp (hall i))
+  · intro htop i
+    apply (h.before (H i) (hpos i)).mpr
+    rw [htop]
+    exact ENNReal.ofReal_lt_top
+
+/-- One window suffices only with a strict continuation-to-global theorem. -/
+theorem ActionComparison.single_window (h : ActionComparison q a τ A C)
+    (H : ℝ) (hH : 0 ≤ H) (restart : ENNReal.ofReal H < τ → τ = ⊤) :
+    actionLimit q H < ⊤ ↔ τ = ⊤ := by
+  constructor
+  · intro hf
+    exact restart ((h.before H hH).mp hf)
+  · intro htop
+    apply (h.before H hH).mpr
+    rw [htop]
+    exact ENNReal.ofReal_lt_top
+
 /-- The physics and geometry enter only through the comparison and lifetime facts. -/
 theorem DOMAIN_X_EQ_REGULAR_OF_COMPARISON {Data : Type*}
     (density : Data → ℕ → ℝ → ℝ≥0∞) (regular : Data → Prop)
@@ -125,9 +190,7 @@ theorem DOMAIN_X_EQ_REGULAR_OF_COMPARISON {Data : Type*}
   apply Set.ext
   intro x
   obtain ⟨b, life, factor, offset, h, hreg⟩ := inputs x
-  exact (all_windows_iff_top (actionLimit_lt_top_iff_before_of_affine
-    h.factor_finite h.offset_finite h.upper h.lower h.measurable_cutoff h.terminal)).trans
-    hreg.symm
+  exact (all_windows_iff_top h.before).trans hreg.symm
 
 end
 end AttackOnStokes.XRegular

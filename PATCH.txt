@@ -837,3 +837,27 @@ Analytic background
   https://www.sciencedirect.com/science/article/pii/S0022039620301868
   Hodge heat kernel on closed manifolds
   https://archive.intlpress.com/site/pub/files/_fulltext/journals/mrl/2012/0019/0003/MRL-2012-0019-0003-a006.pdf
+
+========================================================================
+PATCH NOTES · 2026-12-03 · XRegular refinement · B-Tier
+========================================================================
+
+The opt-in periodic Lean candidate now supplies the general comparison
+record. The added consequences are eventual action escape, arbitrary
+cofinal horizons, same-lifetime comparison of approximation schemes,
+and the single-window T³ criterion at τ_Q = ||a||₂⁴/(8π²ν⁵).
+
+Amend §9 of the domain entry. For the weighted rotation section seek
+faithful native readout and compatibility of local Lie operations.
+Retain the complete transported coefficient metric and the weaker native
+critical tangent metric separately. A unit coefficient sequence vanishes
+in every fixed physical Sobolev norm. Under the standard inclusion this
+rules out infinite-dimensional norm equivalence. The physical pressure
+obstruction remains separate from this constructive identification.
+
+Detailed obligations and unchanged scope of the existing endpoint IDs
+  endpoints/X_REGULAR_AMENDMENTS.txt
+  PriorityBase/CanonicalIdentities/XRegular/B-Tier.txt
+
+The target +XRegular:leanArts remains opt-in and unassigned. Source only.
+No new evidence or status promotion.

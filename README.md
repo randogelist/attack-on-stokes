@@ -417,6 +417,10 @@ The original physical-time three-dimensional periodic `EHRENFEST_OBSTRUCTION` is
 
 ## Conjectural closure junction
 
+[Periodic X = REGULAR candidate](PriorityBase/CanonicalIdentities/XRegular.lean) · [B-Tier derivation](PriorityBase/CanonicalIdentities/XRegular/B-Tier.txt) · [Endpoint amendments](endpoints/X_REGULAR_AMENDMENTS.txt)
+
+The opt-in `+XRegular:leanArts` target specializes a general action comparison to the unit three-torus and its strict QFB window. Compilation and the axiom audit are pending. The existing checkpoint evidence is unchanged.
+
 The existing constructive and obstructive conjectures M7/M8 now have a common proposed canonical Galerkin-action junction. CJ-C asks for bounded critical action along a cutoff subsequence at every smooth datum and required horizon; CJ-O asks for one fixed datum and finite horizon with eventual action escape. These are complementary under native calibration, not two additional conjectures. The original physical stopped Ehrenfest premise is a sufficient obstructive provider, not a proved witness.
 
 [Common junction and hypothesized closure edges →](endpoints/CONJECTURAL_CLOSURE_JUNCTION.md)
