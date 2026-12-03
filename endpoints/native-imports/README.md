@@ -1,0 +1,43 @@
+# Native import register
+
+The active theorem package directly imports **193 distinct Mathlib modules** at **419 sites in 188 project modules**. Following those imports reaches **8,690 external modules**. The four published theorem entrypoints still require Mathlib. [Direct imports and their callers](direct-external.tsv) · [Full external list](external-imports.tsv)
+
+| List | What it contains |
+| --- | --- |
+| [Direct external imports](direct-external.tsv) | One row per distinct external module named by project sources, with its current callers and any verified replacements. |
+| [Every project import](project-imports.tsv) | All 2,144 direct importer/import pairs from 592 project modules, including local imports and Lean’s implicit `Init`. |
+| [Transitive external imports](external-imports.tsv) | Every external module reached, its pinned package, its number of direct project callers, and any verified replacements. |
+| [Verified replacements](replacements.tsv) | One `!=!` for each retired caller/import pair and the proof that took its place. Retired pairs stay here after their module disappears from the current import lists. |
+
+## Verified replacements
+
+`!=!` marks the named caller’s replacement. An external module can have a `!=!` at one caller and still be `open` elsewhere. The marker in this register applies to imports. The theorem register tracks endpoint closure separately. [T³ endpoint plan](../T3_STRONG_MEASUREMAN_PLAN.md)
+
+| Mark | Retired import | Caller | Evidence |
+| --- | --- | --- | --- |
+| `!=!` | `Mathlib.Analysis.Real.Pi.Bounds` | `PriorityIdentities.FouriermanLattice` | The lattice shell proof now derives `1 ≤ 2 * Real.pi` from the sine at π/2 and `sin x ≤ x`. Lean confirmed that both `Pi.Bounds` and `Real.pi_gt_three` disappear from this caller’s entire import closure. [Proof](../../PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanLattice.lean) |
+| `!=!` | `Mathlib.Tactic.Abel` | `Spine.M01.CriticalStokes` | Four tactic calls now use project proofs of the heat splitting, its recovery identity and the bilinear remainder. The additive lemmas compile with `Init` alone. [Additive proofs](../../Spine/M01/AddSub.lean) · [Caller](../../Spine/M01/CriticalStokes.lean) |
+| `!=!` | `Mathlib.Tactic.Ring` | `Spine.M01.CriticalStokes` | In the energy splitting, orthogonality leaves a product by zero. The proof now applies the scalar multiplication-by-zero and addition-of-zero laws directly. The concrete real inner-product structure still comes through `GGH`. [Energy splitting](../../Spine/M01/CriticalStokes.lean) |
+| `!=!` | `Spine.M07.RegularRepresentation` (project import) | `StrongMeasuremanWindows` | The window proofs use a project-native trace quotient and restriction maps. Lean rebuilds their complete source closure from `StrongMeasuremanWindowCore` and `Spine.M07.Readout` alone. [Window core](../../B-Tier-Major-Major/StrongMeasuremanWindowCore.lean) · [Readout](../../Spine/M07/Readout.lean) |
+
+The Stokes import environment still loads both tactic modules through `GGH`. Its before-and-after environments contain the same 2,168 Mathlib modules. The Fourier lattice check removed `Pi.Bounds` from that caller’s environment.
+
+## What remains open
+
+`Mathlib` and `Mathlib.Tactic` each still have 16 direct project callers. The transitive list contains 8,312 Mathlib modules, 192 Batteries modules, 132 Aesop modules, 14 Qq modules, 13 Plausible modules, 13 ProofWidgets modules, 10 ImportGraph modules and 4 LeanSearchClient modules. These totals count loaded modules. Each module may provide multiple definitions, proofs or tactics. [Names and callers](direct-external.tsv) · [Full list](external-imports.tsv)
+
+The probability layer is an example of a partial replacement. The countable full-probability argument now uses `NullIdeal.conull_forall_iff`, which builds with Lean alone. `StrongMeasuremanProbability` still interprets it using Mathlib’s measure type, countable subadditivity and probability complement law. The probability import stays open. The all-dimensional conditional assembly also has a native core for finite budgets and the seven-node implication. The concrete laws and public entrypoints still require their analytic foundations. [Null ideal](../../B-Tier-Major-Major/StrongMeasuremanNullSets.lean) · [Probability adapter](../../B-Tier-Major-Major/StrongMeasuremanProbability.lean) · [Conditional core](../../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/ConditionalCore.lean)
+
+## Reproduce the lists and proofs
+
+The inventory starts at all 569 module names selected by the 21 Lake libraries of `PriorityBase/CanonicalIdentities`. It follows imports in the project and pinned dependencies using the Lean 4.33.0 header parser. The generator verifies each external source against its pinned Git blob. The Lean distribution supplies the toolchain modules. [Active package](../../PriorityBase/CanonicalIdentities/lakefile.toml) · [Manifest](../../PriorityBase/CanonicalIdentities/lake-manifest.json)
+
+Run these commands from the repository root with the pinned compiler on `PATH` and the manifest’s dependency checkouts available. Pass `--packages PATH` to use an existing directory of pinned checkouts in another worktree.
+
+```sh
+python3 ci/list_native_imports.py --check
+python3 ci/native_only.py Spine.M01.AddSub Spine.M07.Readout StrongMeasuremanWindowCore \
+  StrongMeasuremanNullSets MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.ConditionalCore
+```
+
+All five listed native modules pass isolated compilation. The same check on `StrongMeasuremanRegisteredTorus`, `StrongMeasuremanResolvedFieldTail`, and the all-dimensions `Main` and `ConditionalClosure` reports an external path to `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` in each case. The generator refreshes the tables when run without `--check`. For a new `!=!`, record the retired caller and import in `replacements.tsv` after verifying the replacement proof, then regenerate. `--check` rejects a marked import that reappears in its caller. [Entrypoint check commands](../../ci/README.md#native-only-import-and-compilation-check)

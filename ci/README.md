@@ -14,10 +14,12 @@ The earlier 12-slot pool and its cache probes ran in `randogelist/test`. Those r
 
 ## Native-only import and compilation check
 
+The active package tracks every import and marks each verified caller-level replacement with `!=!`. [Native import register](../endpoints/native-imports/README.md)
+
 Use Python 3.11 or later in Leaner to rebuild selected modules of the active `PriorityBase/CanonicalIdentities` package using only checkout sources and the pinned Lean distribution. Run this from the repository root.
 
 ```sh
-python3 ci/native_only.py Spine.M07.Readout StrongMeasuremanWindowCore StrongMeasuremanNullSets \
+python3 ci/native_only.py Spine.M01.AddSub Spine.M07.Readout StrongMeasuremanWindowCore StrongMeasuremanNullSets \
   MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.ConditionalCore
 ```
 

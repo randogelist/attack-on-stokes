@@ -1,0 +1,5 @@
+mark	caller	retired_import	replacement
+!=!	PriorityIdentities.FouriermanLattice	Mathlib.Analysis.Real.Pi.Bounds	fourierman_lattice_resolvent_summable derives its shell bound from sin(pi / 2) and sin_le
+!=!	StrongMeasuremanWindows	Spine.M07.RegularRepresentation	StrongMeasuremanWindowCore and Spine.M07.Readout implement the trace quotient and restrictions
+!=!	Spine.M01.CriticalStokes	Mathlib.Tactic.Abel	Spine.M01.AddSub proves split, recover and quadratic_remainder
+!=!	Spine.M01.CriticalStokes	Mathlib.Tactic.Ring	criticalHeat_normSq_split applies the scalar mul_zero and add_zero laws

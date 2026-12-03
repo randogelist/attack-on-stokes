@@ -1,0 +1,194 @@
+package	imported_module	importing_project_modules	replaced_at
+mathlib	Mathlib	QFA.Endpoints.Comparison.RelativeEnergy, QFA.Endpoints.Energy.ProductBudget, QFA.Endpoints.Representation.EnergyProfile, QuasiFeffermanB.CaloricBarrier, QuasiFeffermanB.CaloricConvolution, QuasiFeffermanB.CaloricKernel, QuasiFeffermanB.CaloricMultiplier, QuasiFeffermanB.ThetaGaussian, QuasiFeffermanB.ThetaSchur, SingularClosure.Contracts, SingularClosure.CriticalAdmissibleTimes, SingularClosure.CriticalTrace, SingularClosure.CriticalUniqueness, SingularClosure.CubicBudget, SingularClosure.LinearBudget, SingularClosure.SixChannels	-
+mathlib	Mathlib.Algebra.BigOperators.Ring.Finset	ModifiedNSE.LatticeMoments	-
+mathlib	Mathlib.Algebra.Module.ZLattice.Summable	SingularClosure.LatticeSobolevSummability	-
+mathlib	Mathlib.Algebra.MonoidAlgebra.Basic	Spine.Bridges.LatticeProduct	-
+mathlib	Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset	ModifiedNSE.LatticeMoments	-
+mathlib	Mathlib.Algebra.Order.BigOperators.Ring.Finset	SingularClosure.CriticalFourierInterpolation	-
+mathlib	Mathlib.Algebra.Order.Chebyshev	Spine.Bridges.GraphFourierOrbits	-
+mathlib	Mathlib.Algebra.Order.Floor.Semiring	Spine.Bridges.TimePartition	-
+mathlib	Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension	PriorityIdentities.FouriermanWholeSpace, QFALC005.Density	-
+mathlib	Mathlib.Analysis.Calculus.BumpFunction.InnerProduct	MethbokeAddon.FDSN.TimeBump, MethbokeAddon.WeakFouriermanB.FiniteFrontTest	-
+mathlib	Mathlib.Analysis.Calculus.BumpFunction.Normed	QFASafeH1Restart.WeakMomentumWindow, Spine.Bridges.WeakTime	-
+mathlib	Mathlib.Analysis.Calculus.ContDiff.Bounds	QFALC005.Density, StrongMeasuremanGaussianModes	-
+mathlib	Mathlib.Analysis.Calculus.ContDiff.Defs	GGH, QFA.Endpoints.Representation.Complexification	-
+mathlib	Mathlib.Analysis.Calculus.ContDiff.Deriv	SingularClosure.CriticalPositiveTimeSmooth, SingularClosure.SobolevScaleTimeSmooth, Spine.Bridges.GraphReadout, Spine.Bridges.StokesBand, Spine.Bridges.WeakTime	-
+mathlib	Mathlib.Analysis.Calculus.ContDiff.FiniteDimension	ModifiedNSE.PhysicalFourierSynthesis, SingularClosure.DissipativeODE, SingularClosure.FourierSeriesCalculus	-
+mathlib	Mathlib.Analysis.Calculus.ContDiff.Operations	MeasuremanSmoothFields, QFALC005.Density, SingularClosure.FourierSobolevRhs, Spine.Bridges.GraphReadout	-
+mathlib	Mathlib.Analysis.Calculus.Deriv.Basic	GGH, MethbokeAddon.WeakFouriermanB.FiniteCapGluing, MethbokeAddon.WeakFouriermanB.PressureUniqueness, ModifiedNSE.Dynamics, Spine.Bridges.Prelude	-
+mathlib	Mathlib.Analysis.Calculus.Deriv.MeanValue	MethbokeAddon.FDSN.ModalEnergy	-
+mathlib	Mathlib.Analysis.Calculus.Deriv.Slope	SingularClosure.CriticalPositiveTimeSmooth, SingularClosure.SobolevScaleTimeSmooth, Spine.Bridges.GraphFourierOrbits	-
+mathlib	Mathlib.Analysis.Calculus.Deriv.Support	MethbokeAddon.FDSN.TimePhase	-
+mathlib	Mathlib.Analysis.Calculus.FDeriv.Add	MethbokeAddon.QuasiFeffermanA.MomentumTranslation, Spine.Bridges.M4_2	-
+mathlib	Mathlib.Analysis.Calculus.FDeriv.Bilinear	Spine.Bridges.M4_2, Spine.Bridges.M4_3	-
+mathlib	Mathlib.Analysis.Calculus.FDeriv.Comp	MethbokeAddon.QuasiFeffermanA.MomentumTranslation	-
+mathlib	Mathlib.Analysis.Calculus.FDeriv.Const	MethbokeAddon.QuasiFeffermanA.MomentumTranslation, QFA.Endpoints.Representation.Complexification	-
+mathlib	Mathlib.Analysis.Calculus.FDeriv.Symmetric	MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution	-
+mathlib	Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff	Spine.Bridges.GraphTranslation	-
+mathlib	Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv	Spine.Bridges.M4_3	-
+mathlib	Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas	Spine.Bridges.GraphFourierOrbits	-
+mathlib	Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts	PriorityIdentities.FouriermanEuclideanMomentum, PriorityIdentities.FouriermanWholeSpace	-
+mathlib	Mathlib.Analysis.Calculus.MeanValue	MeasuremanSmoothFields, MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.WeakFouriermanB.LocalCubicBarrier, MethbokeAddon.WeakFouriermanB.PressureUniqueness	-
+mathlib	Mathlib.Analysis.Calculus.ParametricIntegral	PriorityIdentities.FouriermanPeriodicFlux, SingularClosure.CriticalSmoothEnergy, SingularClosure.CriticalSobolevAnalytic	-
+mathlib	Mathlib.Analysis.Calculus.SmoothSeries	ModifiedNSE.PhysicalFourierSynthesis, SingularClosure.FourierSeriesCalculus	-
+mathlib	Mathlib.Analysis.Calculus.TangentCone.Prod	MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution	-
+mathlib	Mathlib.Analysis.Calculus.TangentCone.Real	MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus, MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution	-
+mathlib	Mathlib.Analysis.Complex.Basic	PriorityIdentities.PhasePower, QFA.Endpoints.Representation.Complexification, Spine.Bridges.FourierProjection, Spine.Bridges.WR05C_L5_TRACE_Native	-
+mathlib	Mathlib.Analysis.Complex.Hadamard	SingularClosure.CriticalSobolevAnalytic	-
+mathlib	Mathlib.Analysis.Complex.Norm	MethbokeAddon.QuasiFeffermanA.H1Spectral	-
+mathlib	Mathlib.Analysis.Complex.RealDeriv	MethbokeAddon.FDSN.ModalEnergy	-
+mathlib	Mathlib.Analysis.Complex.Trigonometric	MethbokeAddon.EhrenfestObstruction.FourierL1	-
+mathlib	Mathlib.Analysis.Convolution	PriorityIdentities.FouriermanHeat	-
+mathlib	Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff	MethbokeAddon.QuasiFeffermanA.PhysicalH1, QFASafeH1Restart.WeakMomentumWindow, Spine.Bridges.WeakTime	-
+mathlib	Mathlib.Analysis.Distribution.FourierMultiplier	QFA.Endpoints.Agmon.Contracts, Spine.Bridges.EuclideanSobolev	-
+mathlib	Mathlib.Analysis.Distribution.SchwartzSpace.Deriv	MethbokeAddon.QuasiFeffermanA.PhysicalH1	-
+mathlib	Mathlib.Analysis.Distribution.SchwartzSpace.Fourier	MethbokeAddon.FDSNR3.Contracts, MethbokeAddon.FDSNR3.Fourier	-
+mathlib	Mathlib.Analysis.Fourier.AddCircleMulti	ModifiedNSE.Physical, PriorityIdentities.FourierPhasePower, PriorityIdentities.FouriermanPeriodicFlux, PriorityIdentities.PeriodicH1Sectors, SingularClosure.HilbertChannels	-
+mathlib	Mathlib.Analysis.Fourier.Convolution	PriorityIdentities.FouriermanWholeSpace, Spine.Bridges.CriticalConvolution	-
+mathlib	Mathlib.Analysis.Fourier.FourierTransformDeriv	PriorityIdentities.FouriermanSpatialRegularity, Spine.Bridges.EuclideanSobolev	-
+mathlib	Mathlib.Analysis.Fourier.LpSpace	MethbokeAddon.QuasiFeffermanA.RealFourier, QFA.Endpoints.Agmon.Contracts, Spine.Bridges.EuclideanSobolev	-
+mathlib	Mathlib.Analysis.FunctionalSpaces.SobolevInequality	PriorityIdentities.FouriermanWholeSpace, QFASafeH1Restart.ConditionalTail	-
+mathlib	Mathlib.Analysis.InnerProductSpace.Adjoint	GGH, QuasiFeffermanB.EnergyPhysicalContinuity	-
+mathlib	Mathlib.Analysis.InnerProductSpace.Basic	PriorityIdentities.PhasePower, QFA.Endpoints.Restart.HilbertTrace, QuasiFeffermanB.EnergyWeakContinuity, QuasiFeffermanB.LHRestart, Spine.Bridges.Prelude	-
+mathlib	Mathlib.Analysis.InnerProductSpace.Calculus	SingularClosure.CriticalSmoothEnergy, SingularClosure.DissipativeODE, Spine.Bridges.StokesBand	-
+mathlib	Mathlib.Analysis.InnerProductSpace.LinearMap	MethbokeAddon.QuasiFeffermanA.RealFourier	-
+mathlib	Mathlib.Analysis.InnerProductSpace.PiL2	MethbokeAddon.QuasiFeffermanA.PhysicalH1, PriorityIdentities.FouriermanHeat, QFA.Endpoints.Agmon.Contracts, Spine.Bridges.M4_5T, Spine.Bridges.WR05C_L5_TRACE_Native	-
+mathlib	Mathlib.Analysis.InnerProductSpace.Positive	Spine.Bridges.FourierPressure	-
+mathlib	Mathlib.Analysis.InnerProductSpace.ProdL2	Spine.Bridges.TimeCuts	-
+mathlib	Mathlib.Analysis.InnerProductSpace.Projection.Basic	MethbokeAddon.QuasiFeffermanA.LerayMultiplier, Spine.Bridges.ProjectedTensor	-
+mathlib	Mathlib.Analysis.InnerProductSpace.Projection.Submodule	PriorityIdentities.FouriermanHeat, Spine.Bridges.FourierProjection	-
+mathlib	Mathlib.Analysis.InnerProductSpace.l2Space	SingularClosure.TorusSobolev	-
+mathlib	Mathlib.Analysis.Normed.Group.Basic	MethbokeAddon.FeffermanFamily.LocalBlowup	-
+mathlib	Mathlib.Analysis.Normed.Group.Bounded	QFALC005.Density	-
+mathlib	Mathlib.Analysis.Normed.Group.FunctionSeries	QuasiFeffermanB.Endpoints.TestProjection, StrongMeasuremanSynthesis	-
+mathlib	Mathlib.Analysis.Normed.Lp.SmoothApprox	Spine.Bridges.M4_5T	-
+mathlib	Mathlib.Analysis.Normed.Lp.lpSpace	Spine.Bridges.M4_5T	-
+mathlib	Mathlib.Analysis.Normed.Module.Basic	MethbokeAddon.FDSNR3.Phase	-
+mathlib	Mathlib.Analysis.Normed.Module.Convex	MeasuremanSmoothFields	-
+mathlib	Mathlib.Analysis.Normed.Module.FiniteDimension	MeasuremanSmoothFields	-
+mathlib	Mathlib.Analysis.Normed.Operator.Banach	Spine.Bridges.StokesInverse, Spine.Bridges.StokesSpectrum	-
+mathlib	Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension	SingularClosure.TorusSobolev	-
+mathlib	Mathlib.Analysis.Normed.Ring.InfiniteSum	StrongMeasuremanGaussianDecay	-
+mathlib	Mathlib.Analysis.ODE.ExistUnique	SingularClosure.DissipativeODE	-
+mathlib	Mathlib.Analysis.ODE.Gronwall	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, SingularClosure.DissipativeODE	-
+mathlib	Mathlib.Analysis.ODE.PicardLindelof	SingularClosure.DissipativeODE	-
+mathlib	Mathlib.Analysis.PSeries	ModifiedNSE.LatticeMoments, PriorityIdentities.FouriermanLattice	-
+mathlib	Mathlib.Analysis.Real.Pi.Bounds	Spine.Bridges.EuclideanSobolev, Spine.Bridges.SobolevProduct, Spine.Bridges.WR05C_L5_TRACE_Native	!=! PriorityIdentities.FouriermanLattice
+mathlib	Mathlib.Analysis.Real.Sqrt	QFA.Endpoints.Restart.HilbertTrace	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Complex.Log	MethbokeAddon.FDSN.Phase	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Exp	StrongMeasuremanGaussianDecay	-
+mathlib	Mathlib.Analysis.SpecialFunctions.ExpDeriv	MethbokeAddon.FDSN.TimePhase, ModifiedNSE.DimensionInitial, QFASafeH1Restart.HeatModeEnergy, Spine.Bridges.GraphFourierOrbits	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Exponential	Spine.Bridges.StokesBand, Spine.Bridges.StokesHeat	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Gamma.Beta	PriorityIdentities.FouriermanHeat	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform	PriorityIdentities.FouriermanWholeSpace	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral	PriorityIdentities.FouriermanHeat, PriorityIdentities.FouriermanLattice	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Integrability.Basic	QFASafeH1Restart.ConditionalTail	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Integrals.Basic	PriorityIdentities.FouriermanDyadic, PriorityIdentities.FouriermanWholeSpace, QFASafeH1Restart.ConditionalTail, Spine.Bridges.StokesBand	-
+mathlib	Mathlib.Analysis.SpecialFunctions.JapaneseBracket	Spine.Bridges.EuclideanSobolev	-
+mathlib	Mathlib.Analysis.SpecialFunctions.NonIntegrable	PriorityIdentities.FouriermanWholeSpace	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Pow.Continuity	SingularClosure.CriticalSmoothLpContinuity	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Pow.NNReal	SingularClosure.CriticalYoung	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Pow.Real	SingularClosure.CriticalYoung, Spine.Bridges.FourierShell, Spine.Bridges.Prelude, Spine.Bridges.TimePartition	-
+mathlib	Mathlib.Analysis.SpecialFunctions.SmoothTransition	QuasiFeffermanB.TimeTranslate	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	QFA.Endpoints.GoodTime.Cutoff	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds	MethbokeAddon.FDSN.Phase	-
+mathlib	Mathlib.Analysis.SpecificLimits.Basic	MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound	-
+mathlib	Mathlib.Analysis.SumIntegralComparisons	PriorityIdentities.FouriermanLattice	-
+mathlib	Mathlib.Data.Fin.Tuple.Sort	PriorityIdentities.H1SectorPartition	-
+mathlib	Mathlib.Data.Fintype.Perm	PriorityIdentities.H1SectorPartition	-
+mathlib	Mathlib.Data.Pi.Interval	PriorityIdentities.FouriermanLattice	-
+mathlib	Mathlib.Data.Real.Basic	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects	-
+mathlib	Mathlib.Dynamics.Ergodic.MeasurePreserving	QFA.Endpoints.Restart.TimeTranslate, QuasiFeffermanB.TimeTranslate	-
+mathlib	Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct	StrongMeasuremanGaussianModes	-
+mathlib	Mathlib.LinearAlgebra.CrossProduct	MethbokeAddon.FDSNR3.Contracts	-
+mathlib	Mathlib.LinearAlgebra.Multilinear.FiniteDimensional	MeasuremanSmoothFields	-
+mathlib	Mathlib.MeasureTheory.Constructions.BorelSpace.Order	Spine.Bridges.Prelude, StrongMeasuremanFiniteSections	-
+mathlib	Mathlib.MeasureTheory.Constructions.Polish.Basic	MeasuremanAnalyticEvents, MeasuremanSmoothFields, StrongMeasuremanPhysicalForce	-
+mathlib	Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable	QFASafeH1Restart.FourierForcing	-
+mathlib	Mathlib.MeasureTheory.Function.ConvergenceInDistribution	StrongMeasuremanGaussianLimits	-
+mathlib	Mathlib.MeasureTheory.Function.ConvergenceInMeasure	QFASafeH1Restart.ConditionalTail, QuasiFeffermanB.Endpoints.LimitEnergy, QuasiFeffermanB.Endpoints.PhysicalMomentum, QuasiFeffermanB.EnergyLimitCompatibility, SingularClosure.CriticalPhysicalH1, Spine.Bridges.GraphFourierOrbits, Spine.Bridges.StokesHeat, Spine.Bridges.WR05C_L5_TRACE_Native	-
+mathlib	Mathlib.MeasureTheory.Function.Holder	MethbokeAddon.QuasiFeffermanA.PhysicalH1, PriorityIdentities.FouriermanSmoothing, QFASafeH1Restart.ConditionalTail, QuasiFeffermanB.EnergyTransportContinuity, Spine.Bridges.RetardedResponse, Spine.Bridges.StokesGraph, Spine.Bridges.TensorReadout, Spine.Bridges.WR05C_L5_TRACE_Native	-
+mathlib	Mathlib.MeasureTheory.Function.L2Space	MethbokeAddon.QuasiFeffermanA.PhysicalH1, PriorityIdentities.H1SectorPartition, QFALC001Reduction.NativeFromAENorms, SingularClosure.CriticalGradientEnergyBound, SingularClosure.CriticalLimitFatou, SingularClosure.SobolevTimeL2Compactness, Spine.Bridges.CellHolder, Spine.Bridges.FourierPressure, Spine.Bridges.GraphFourierOrbits, Spine.Bridges.GraphReadout, Spine.Bridges.StokesBand, Spine.Bridges.StokesInverse, Spine.Bridges.TimeCuts, StrongMeasuremanGlobalForcing	-
+mathlib	Mathlib.MeasureTheory.Function.LocallyIntegrable	QFA.Endpoints.Representation.Complexification	-
+mathlib	Mathlib.MeasureTheory.Function.LpSeminorm.Basic	MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin, ModifiedNSE.Physical, QFA.Endpoints.Restart.TimeTranslate	-
+mathlib	Mathlib.MeasureTheory.Function.LpSeminorm.Indicator	MethbokeAddon.QuasiFeffermanA.SixSectorMultipliers, PriorityIdentities.EuclideanH1Sectors	-
+mathlib	Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm	PriorityIdentities.H1SectorPartition, SingularClosure.CriticalSmoothLpContinuity, SingularClosure.CriticalSobolevDual	-
+mathlib	Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions	MeasuremanPeriodicData, XRegular.GalerkinMeasurableData	-
+mathlib	Mathlib.MeasureTheory.Function.LpSpace.Indicator	ModifiedNSE.InitialEnergy, Spine.Bridges.TimeCuts	-
+mathlib	Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum	QFASafeH1Restart.FourierForcing	-
+mathlib	Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic	XRegular.GalerkinFlowMeasurability	-
+mathlib	Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner	MethbokeAddon.QuasiFeffermanA.LerayMultiplier	-
+mathlib	Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas	QFA.Assembly.Restart	-
+mathlib	Mathlib.MeasureTheory.Group.IntegralConvolution	Spine.Bridges.FourierProduct	-
+mathlib	Mathlib.MeasureTheory.Integral.Bochner.Basic	PriorityIdentities.FouriermanWholeSpace	-
+mathlib	Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap	MethbokeAddon.FDSNR3.Fourier, QFA.Endpoints.Representation.Complexification	-
+mathlib	Mathlib.MeasureTheory.Integral.Bochner.Set	MethbokeAddon.QuasiFeffermanA.MomentumTranslation, PriorityIdentities.H1SectorPartition, QFA.Endpoints.GoodTime.Basic, QuasiFeffermanB.CriticalTimeBudget, StrongMeasuremanHelicityConcentration	-
+mathlib	Mathlib.MeasureTheory.Integral.Bochner.SumMeasure	Spine.Bridges.LatticeProduct, Spine.Bridges.PeriodicStokes, StrongMeasuremanPhysicalChart	-
+mathlib	Mathlib.MeasureTheory.Integral.DivergenceTheorem	ModifiedNSE.DimensionInitial	-
+mathlib	Mathlib.MeasureTheory.Integral.DominatedConvergence	PriorityIdentities.FouriermanRestart, PriorityIdentities.FouriermanWholeSpace, QFASafeH1Restart.DuhamelContinuity, QuasiFeffermanB.Endpoints.PhysicalMomentum, SingularClosure.FourierLimitEquation, SingularClosure.FourierSeriesCalculus, StrongMeasuremanActionContinuity	-
+mathlib	Mathlib.MeasureTheory.Integral.IntegralEqImproper	StrongMeasuremanDecay	-
+mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	MethbokeAddon.QuasiFeffermanA.ACBudget, QFASafeH1Restart.HeatModeEnergy, QFASafeH1Restart.WeakMomentumWindow, Spine.Bridges.StokesBand	-
+mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic	QFA.Endpoints.Restart.TimeTranslate, Spine.Bridges.CellHolder, Spine.Bridges.Prelude	-
+mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus	Spine.Bridges.GraphReadout	-
+mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Add	MethbokeAddon.WeakFouriermanB.FourierBudget, PriorityIdentities.FouriermanWholeSpace, SingularClosure.CriticalLimitFatou, XRegular.Action	-
+mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Basic	StrongMeasuremanGlobalForcing	-
+mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Countable	Spine.Bridges.FourierShell, Spine.Bridges.PeriodicFlux	-
+mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Markov	StrongMeasuremanCertificateProbability	-
+mathlib	Mathlib.MeasureTheory.Integral.MeanInequalities	Spine.Bridges.CellHolder, Spine.Bridges.FourierProduct, Spine.Bridges.SpectralInterpolation	-
+mathlib	Mathlib.MeasureTheory.Integral.Pi	StrongMeasuremanGaussianTailBounds	-
+mathlib	Mathlib.MeasureTheory.Integral.Prod	QFASafeH1Restart.HeatModeEnergy, Spine.Bridges.GraphReadout, XRegular.GalerkinMeasurableData	-
+mathlib	Mathlib.MeasureTheory.Measure.Count	Spine.Bridges.FourierShell	-
+mathlib	Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace	Spine.Bridges.FourierShell, Spine.Bridges.PhysicalGraph	-
+mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	ModifiedNSE.Physical, QFA.Endpoints.GoodTime.Basic, QuasiFeffermanB.CriticalTimeBudget, StrongMeasuremanGlobalForcing, XRegular.Action	-
+mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls	Spine.Bridges.EuclideanSobolev, Spine.Bridges.FourierShell, Spine.Bridges.WR05C_L5_TRACE_Native	-
+mathlib	Mathlib.MeasureTheory.Measure.Map	MeasuremanAnalyticEvents	-
+mathlib	Mathlib.MeasureTheory.Measure.NullMeasurable	MeasuremanAnalyticEvents	-
+mathlib	Mathlib.MeasureTheory.Measure.OpenPos	SingularClosure.PeriodicFourierInjective, StrongMeasuremanAtlas	-
+mathlib	Mathlib.MeasureTheory.Measure.Prod	SingularClosure.CriticalSpatialNormMeasurable, StrongMeasuremanAction	-
+mathlib	Mathlib.MeasureTheory.Measure.Real	MethbokeAddon.QuasiFeffermanA.Cutoff, StrongMeasuremanFiniteSections	-
+mathlib	Mathlib.MeasureTheory.Measure.Restrict	QuasiFeffermanB.Endpoints.LerayHopfExistence, QuasiFeffermanB.Endpoints.LimitEnergy, QuasiFeffermanB.LHRestart	-
+mathlib	Mathlib.MeasureTheory.Measure.SeparableMeasure	StrongMeasuremanPhysicalForce	-
+mathlib	Mathlib.MeasureTheory.Measure.Support	StrongMeasuremanGaussianSupport	-
+mathlib	Mathlib.MeasureTheory.Measure.Typeclasses.Probability	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects, StrongMeasuremanFiniteSections, StrongMeasuremanProbability	-
+mathlib	Mathlib.Probability.Distributions.Gaussian.Basic	StrongMeasuremanGaussianLimits	-
+mathlib	Mathlib.Probability.Distributions.Gaussian.Real	StrongMeasuremanGaussianCoefficients, StrongMeasuremanGaussianMarginals, StrongMeasuremanGaussianTailBounds	-
+mathlib	Mathlib.Probability.Independence.InfinitePi	StrongMeasuremanGaussianCoefficients	-
+mathlib	Mathlib.Probability.Moments.Covariance	StrongMeasuremanGaussianReadout	-
+mathlib	Mathlib.Probability.ProductMeasure	StrongMeasuremanGaussianMarginals	-
+mathlib	Mathlib.Tactic	MethbokeAddon.QuasiFeffermanA.LerayMultiplier, QuasiFeffermanB.CriticalTimeBudget, SingularClosure.CriticalYoung, Spine.Bridges.CellHolder, Spine.Bridges.EuclideanSobolev, Spine.Bridges.FourierPressure, Spine.Bridges.FourierProduct, Spine.Bridges.FourierShell, Spine.Bridges.GraphFourierOrbits, Spine.Bridges.GraphReadout, Spine.Bridges.GraphTranslation, Spine.Bridges.M4_2, Spine.Bridges.StokesBand, Spine.Bridges.TimePartition, StrongMeasuremanGaussianTailBounds, StrongMeasuremanHelicityConcentration	-
+mathlib	Mathlib.Tactic.Abel	MethbokeAddon.FDSNR3.Helical	!=! Spine.M01.CriticalStokes
+mathlib	Mathlib.Tactic.ByContra	Spine.M02.CriticalAdmission	-
+mathlib	Mathlib.Tactic.FieldSimp	MethbokeAddon.EhrenfestObstruction.PressureFourier, MethbokeAddon.FDSNR3.Helical, XRegular	-
+mathlib	Mathlib.Tactic.FinCases	MethbokeAddon.FDSNR3.Helical, MethbokeAddon.QuasiFeffermanA.SixSectors, StrongMeasuremanGaussianDecay, StrongMeasuremanGaussianModes	-
+mathlib	Mathlib.Tactic.Linarith	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.ModalEnergy, MethbokeAddon.FDSN.Phase, MethbokeAddon.FDSN.TimeBump, MethbokeAddon.FDSN.TriadCancellation, MethbokeAddon.FeffermanFamily.LocalBlowup, MethbokeAddon.QuasiFeffermanA.SixSectors, QFA.Endpoints.Restart.TimeTranslate, Spine.Bridges.M4_3, Spine.M02.CriticalAdmission, StrongMeasuremanFiniteSections, XRegular.Action	-
+mathlib	Mathlib.Tactic.LinearCombination	MethbokeAddon.FDSN.ForcedFourierEvolution	-
+mathlib	Mathlib.Tactic.Module	Spine.Bridges.M4_3, Spine.Bridges.PhysicalGraph	-
+mathlib	Mathlib.Tactic.NormNum	MethbokeAddon.FDSNR3.Helical, QFA.Endpoints.Representation.Complexification, XRegular.Action	-
+mathlib	Mathlib.Tactic.Positivity	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.TimeBump, QFA.Endpoints.GoodTime.Cutoff, Spine.M02.CriticalAdmission, XRegular.Action	-
+mathlib	Mathlib.Tactic.Ring	MethbokeAddon.EhrenfestObstruction.PressureFourier, MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.ModalEnergy, MethbokeAddon.FDSN.Phase, MethbokeAddon.FDSN.TriadCancellation, MethbokeAddon.FDSNR3.Helical, QFA.Endpoints.GoodTime.Cutoff	!=! Spine.M01.CriticalStokes
+mathlib	Mathlib.Topology.Algebra.Group.Quotient	ModifiedNSE.InitialEnergy	-
+mathlib	Mathlib.Topology.Algebra.InfiniteSum.ENNReal	MethbokeAddon.WeakFouriermanB.PhysicalFourier, QuasiFeffermanB.FourierEnergy	-
+mathlib	Mathlib.Topology.Algebra.InfiniteSum.Order	MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail	-
+mathlib	Mathlib.Topology.Algebra.InfiniteSum.Real	ModifiedNSE.LatticeMoments	-
+mathlib	Mathlib.Topology.Algebra.Module.ClosedSubmodule	MethbokeAddon.QuasiFeffermanA.PhysicalH1, Spine.Bridges.StokesGraph	-
+mathlib	Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic	QFALC004.CompactSchwartz	-
+mathlib	Mathlib.Topology.Algebra.Support	MethbokeAddon.QuasiFeffermanA.MomentumTranslation	-
+mathlib	Mathlib.Topology.Compactness.Compact	SingularClosure.CountableCompactExtraction	-
+mathlib	Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli	SingularClosure.CriticalLimit, SingularClosure.SobolevArzelaAscoli	-
+mathlib	Mathlib.Topology.ContinuousMap.Compact	Spine.Bridges.SpectralTrace	-
+mathlib	Mathlib.Topology.ContinuousMap.SecondCountableSpace	MeasuremanSmoothFields	-
+mathlib	Mathlib.Topology.Instances.ENNReal.Lemmas	MethbokeAddon.WeakFouriermanB.InitialFrontAdmission	-
+mathlib	Mathlib.Topology.Instances.EReal.Lemmas	Spine.Bridges.Prelude	-
+mathlib	Mathlib.Topology.Maps.Proper.Basic	MeasuremanSmoothFields	-
+mathlib	Mathlib.Topology.MetricSpace.Cauchy	Spine.Bridges.M4_3	-
+mathlib	Mathlib.Topology.MetricSpace.Contracting	PriorityIdentities.FouriermanRestart, QFASafeH1Restart.DuhamelContinuity, Spine.M02.CriticalFixedPoint	-
+mathlib	Mathlib.Topology.MetricSpace.PiNat	MeasuremanAnalyticEvents	-
+mathlib	Mathlib.Topology.MetricSpace.Pseudo.Basic	QuasiFeffermanB.Endpoints.TestProjection	-
+mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	MethbokeAddon.FeffermanFamily.LocalBlowup, QFA.Endpoints.Restart.HilbertTrace	-
+mathlib	Mathlib.Topology.Order.LeftRightNhds	MethbokeAddon.WeakFouriermanB.LocalFront	-
+mathlib	Mathlib.Topology.Order.ProjIcc	Spine.Bridges.SpectralTrace	-
+mathlib	Mathlib.Topology.Semicontinuity.Basic	StrongMeasuremanActionContinuity	-
+mathlib	Mathlib.Topology.Separation.Hausdorff	SingularClosure.PeriodicFourierInjective	-
+mathlib	Mathlib.Topology.Sequences	MethbokeAddon.FeffermanFamily.LocalBlowup, SingularClosure.CountableCompactExtraction, SingularClosure.SobolevArzelaAscoli, Spine.Bridges.M4_5	-
+mathlib	Mathlib.Topology.UniformSpace.CompactConvergence	MeasuremanSmoothFields, StrongMeasuremanSynthesis	-
+mathlib	Mathlib.Topology.UniformSpace.UniformConvergence	QuasiFeffermanB.EnergyWeakContinuity	-
