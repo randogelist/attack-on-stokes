@@ -8069,7 +8069,7 @@ Mathlib.Topology.MetricSpace.Lipschitz	0	-
 Mathlib.Topology.MetricSpace.MetricSeparated	0	-
 Mathlib.Topology.MetricSpace.PartitionOfUnity	0	-
 Mathlib.Topology.MetricSpace.Perfect	0	-
-Mathlib.Topology.MetricSpace.PiNat	1	-
+Mathlib.Topology.MetricSpace.PiNat	0	!=! MeasuremanAnalyticEvents
 Mathlib.Topology.MetricSpace.Polish	0	-
 Mathlib.Topology.MetricSpace.ProperSpace	0	-
 Mathlib.Topology.MetricSpace.ProperSpace.Lemmas	0	-
