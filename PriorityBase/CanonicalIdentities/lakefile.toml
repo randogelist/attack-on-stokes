@@ -660,6 +660,7 @@ globs = [
   "StrongMeasuremanHorizonResponse",
   "StrongMeasuremanPhysicalCoordinate",
   "StrongMeasuremanPhysicalFamily",
+  "StrongMeasuremanRegisteredTorus",
   "StrongMeasuremanPhysicalFamilyLaw",
   "StrongMeasuremanWindows",
   "StrongMeasuremanAtlas",
