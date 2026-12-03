@@ -70,6 +70,7 @@ import Spine.Bridges.D4_CRITICAL
 import Spine.Bridges.HomogeneousDiagonal
 import Spine.Bridges.CriticalAbsorption
 import Spine.Bridges.CriticalLocalPrefix
+import Spine.Bridges.StokesJoin
 import Spine.Bridges.EH03
 import Spine.Bridges.FourierEnergyObservable
 import Spine.Bridges.M1_1
