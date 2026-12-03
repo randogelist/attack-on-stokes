@@ -40,3 +40,7 @@ The verified planar periodic uniqueness theorem removes the overlap-uniqueness h
 - Earlier local declaration readbacks are recorded under /var/tmp/mejor-native-4a8238d in D1-T3-reduction.log and D1-dimensional-support-verified.log.
 
 The [combined 3D contract receipt](combined-lean-receipt.txt) verifies the conditional H0108 reduction. The local mathematical route for the remaining Fourier-moment hypothesis is in [the 3D contract notes](dimension-three-contracts.md).
+
+## Dimensions zero and one
+
+At each viscosity, both native universal regularity propositions hold for `d ≤ 1`. A one-dimensional divergence-free Schwartz velocity has zero derivative, is constant, and vanishes at infinity. Its zero evolution has finite Fourier moments on every compact time interval. On the torus the smooth mean-zero solenoidal datum also vanishes. The two independent constructions give `AttackOnStokes.Bridges.D1_TRANSFER.transfer_le_one` in [LowDimTransfer.lean](LowDimTransfer.lean). Higher dimensions remain subject to the transport and continuation requirements above.
