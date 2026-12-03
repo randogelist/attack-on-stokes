@@ -1,0 +1,112 @@
+SM-T08 · Certifying every finer Galerkin cutoff from one measured action
+
+Fix ν>0, normalized T³, κ=2π, and the original Gaussian and QFB time
+τ(a)=‖a‖₂⁴/(8π²ν⁵). Here N is a lattice radius (cutoff index n=N−1).
+We give a deterministic resolution threshold N_* and an upper bound on
+the actual probability of exceeding a single budget at ANY cutoff.
+The only unevaluated probability in the bound is a finite-dimensional
+Gaussian integral of one trajectory. All estimates below are written
+derivations.
+
+1. The finite observation and the resolution threshold
+
+Take F,M>0. Let x=P_N a and v be the exact radius-N Galerkin evolution
+from x. In the finite test use the horizon
+
+  h_N(x) = [‖x‖₂²+F/(κN)⁴]²/(8π²ν⁵),
+  I_N(x) = ν⁻³ ∫₀^{h_N(x)} ‖∇v‖₂⁴ dt.
+
+For data with ‖Δa‖₂²≤F, Parseval gives E=‖a‖₂²≤E₀=F/κ⁴,
+‖a−x‖₂²≤F/(κN)⁴ and ‖∇(a−x)‖₂²≤F/(κN)². Hence τ(a)≤h_N(x)≤H
+with H=(2E₀)²/(8π²ν⁵). This padding uses only x and the cap F.
+
+Choose a unit-torus Sobolev constant S such that ‖f‖₆≤S‖∇f‖₂ on
+mean-zero fields and their derivative tensors. Define
+A=κ⁻²(Σ_{k≠0}|k|⁻⁴)^{1/2}, L=A+S², c=2(7 S^{3/2})⁴, and
+
+  V=F exp(cM),             η=ν/(4A),
+  N_* = 1+floor( √[(F+2H L²V²/ν) exp(2L²VH/ν)]/(κη) ).
+
+For each N≥N_* the following samplewise implication holds:
+
+  ‖Δa‖₂²≤F and I_N(P_Na)≤M  imply  K(a)≤B_*,
+  B_* = E₀ max{κN√E₀, √V/κ+η}²/(2ν⁴).                         (1)
+
+Here K is the supremum of all physical actions at the original τ(a).
+In particular B_* is independent of every finer physical cutoff.
+
+2. Nonlinear production on the observed path
+
+Write D_i=‖Λ^i v‖₂², with Λ the Fourier multiplier κ|k|. Testing by
+Δ²v commutes with the spherical and Leray projectors. Expand
+Δ[(v·∇)v]; its term (v·∇)Δv contributes zero by integration by
+parts. The other terms, paired with Δv, are bounded by
+7 ‖∇v‖₂ ‖D²v‖₄²: the term (Δv·∇)v costs at most 3 and the two
+first-derivative terms at most 2√3, since pointwise |Δv|≤√3|D²v|.
+Here D²v denotes the Hessian. Interpolation between L² and L⁶ and
+Parseval bound this by 7 S^{3/2} D_1^{1/2} D_2^{1/4} D_3^{3/4}.
+Young's inequality gives D_2′ ≤ cν⁻³ D_1² D_2. Thus on a passing
+observation, throughout [0,h_N(x)], D_2 ≤ D_2(0) exp(c I_N) ≤ V.
+
+The residual of v in the full Leray equation is
+r=(I−P_N)ℙ((v·∇)v). Its L² norm is at most
+(κN)⁻¹‖∇[(v·∇)v]‖₂ ≤ L V/(κN). Indeed the differentiated product
+is bounded in L² by ‖∇v‖₄²+‖v‖∞‖D²v‖₂. On volume one
+‖∇v‖₄ ≤ ‖∇v‖₆ ≤ S‖Δv‖₂, and Fourier Cauchy–Schwarz gives
+‖v‖∞≤A‖Δv‖₂. No additional residual or trajectory test is needed.
+
+3. Transfer to physical cutoffs
+
+For any cutoff radius m≥N let w=u_m−v, y=‖∇w‖₂², Z=‖Δw‖₂², with u_m
+the actual evolution from P_m a. Testing the difference equation by
+−Δw removes all projectors in the pairing. Self-advection is at most
+A√y Z. The sum of the two mixed pairings is at most L √V √y √Z
+by ‖v‖∞≤A√V, ‖w‖₆≤S√y and ‖∇v‖₃≤S√V. The residual costs ‖r‖₂√Z.
+Up to a first crossing of √y=η, Young's inequality yields
+
+  y′ ≤ (2/ν)(L²V y+‖r‖₂²).
+
+Initially y≤F/(κN)². Grönwall and the residual bound give
+y ≤ [(F+2H L²V²/ν)/(κN)²] exp(2L²VH/ν) < η². This excludes the
+crossing up to h_N(x). Consequently ‖∇u_m‖₂ ≤ √V/κ+η. For m<N,
+energy and Bernstein give ‖∇u_m‖₂ ≤ κN√E₀. Every cutoff satisfies
+∫₀^τ ‖∇u_m‖₂² dt ≤ E₀/(2ν). Multiplying by the squared supremum
+gradient bound and by ν⁻³ proves (1).
+
+4. A single finite probability bounds the uncovered mass
+
+Let S₂=Σ_j (κ|k_j|)⁴ exp(−2|k_j|²), finite under the fixed law, and
+γ_N be the product Gaussian for the retained real Fourier modes.
+For EVERY N≥N_*(ν,F,M), the union bound and Markov imply
+
+  μ(K>B_*) ≤ S₂/F + γ_N{x : I_N(x)>M}.                            (2)
+
+The second probability is a finite Gaussian integral of the specified
+ODE at the padded horizon. It is Borel by continuous dependence.
+The amplitude cap need not be independent of this integral.
+
+In particular, for a given ε∈(0,1) take F=2S₂/ε. A finite M and
+ONE radius N≥N_* with γ_N(I_N>M)≤ε/2 suffice to certify μ(K>B_*)≤ε.
+The comparison covers smaller cutoffs as well as arbitrarily large
+ones. Formula (2) supplies the order of choices and the deterministic
+cost of nonlinear production throughout the window. Proving that the
+last Gaussian comparison passes for every ε is the remaining step.
+The potentially large threshold N_* also limits direct computation.
+
+5. A prescribed single-limit test
+
+There is no need to choose cutoffs after inspecting their probabilities
+to describe the limiting mass. For integers j≥1 set F_j=M_j=j and
+N_j≥max(j,N_*(ν,j,j),N_{j−1}+1), starting with N₀=0. Use the test
+above with these parameters. For every smooth a, eventually
+‖Δa‖₂²≤j and h_{N_j}(P_{N_j}a)→τ(a) since j/N_j⁴→0. If K=∞,
+(1) forces I_{N_j}>j eventually. If K<∞, the native QFB criterion
+gives ordinary global regularity. At the fixed finite horizon τ(a)+1
+the native action dichotomy then bounds the entire cutoff sequence
+for that datum. Its paths started at P_{N_j}a are the observed paths,
+so I_{N_j}≤j eventually. Bounded convergence now gives
+
+  μ(K=∞) = lim_{j→∞} γ_{N_j}{x : I_{N_j}(x)>j}.
+
+This identifies exactly which single sequence requires an upper tail
+estimate. No zero value for the limit or endpoint closure follows.
