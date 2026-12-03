@@ -155,7 +155,7 @@ mathlib	Mathlib.Tactic	MethbokeAddon.QuasiFeffermanA.LerayMultiplier, QuasiFeffe
 mathlib	Mathlib.Tactic.Abel	MethbokeAddon.FDSNR3.Helical	!=! Spine.M01.CriticalStokes
 mathlib	Mathlib.Tactic.FieldSimp	MethbokeAddon.EhrenfestObstruction.PressureFourier, MethbokeAddon.FDSNR3.Helical, XRegular	-
 mathlib	Mathlib.Tactic.FinCases	MethbokeAddon.FDSNR3.Helical, MethbokeAddon.QuasiFeffermanA.SixSectors	!=! StrongMeasuremanGaussianDecay, !=! StrongMeasuremanGaussianModes
-mathlib	Mathlib.Tactic.Linarith	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.ModalEnergy, MethbokeAddon.FDSN.Phase, MethbokeAddon.FDSN.TimeBump, MethbokeAddon.FDSN.TriadCancellation, MethbokeAddon.FeffermanFamily.LocalBlowup, MethbokeAddon.QuasiFeffermanA.SixSectors, QFA.Endpoints.Restart.TimeTranslate, Spine.Bridges.M4_3, StrongMeasuremanFiniteSections, XRegular.Action	!=! Spine.M02.CriticalAdmission
+mathlib	Mathlib.Tactic.Linarith	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.ModalEnergy, MethbokeAddon.FDSN.Phase, MethbokeAddon.FDSN.TimeBump, MethbokeAddon.FDSN.TriadCancellation, MethbokeAddon.FeffermanFamily.LocalBlowup, MethbokeAddon.QuasiFeffermanA.SixSectors, QFA.Endpoints.Restart.TimeTranslate, Spine.Bridges.M4_3, XRegular.Action	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections
 mathlib	Mathlib.Tactic.LinearCombination	MethbokeAddon.FDSN.ForcedFourierEvolution	-
 mathlib	Mathlib.Tactic.NormNum	MethbokeAddon.FDSNR3.Helical, QFA.Endpoints.Representation.Complexification, XRegular.Action	-
 mathlib	Mathlib.Tactic.Positivity	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.TimeBump, QFA.Endpoints.GoodTime.Cutoff, XRegular.Action	!=! Spine.M02.CriticalAdmission

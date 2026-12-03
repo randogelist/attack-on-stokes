@@ -4,7 +4,7 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 30 | 399 | 7% |
+| Direct Mathlib import sites | 31 | 398 | 7.2% |
 | Distinct direct Mathlib import names | 13 | 181 | 6.7% |
 | Active project modules building without external imports | 9 | 597 | 1.5% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
@@ -197,7 +197,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Tactic.ByContra` | 0 | `!=!` `Spine.M02.CriticalAdmission` |
 | `Mathlib.Tactic.FieldSimp` | 3 | — |
 | `Mathlib.Tactic.FinCases` | 2 | `!=!` `StrongMeasuremanGaussianDecay`, `!=!` `StrongMeasuremanGaussianModes` |
-| `Mathlib.Tactic.Linarith` | 11 | `!=!` `Spine.M02.CriticalAdmission` |
+| `Mathlib.Tactic.Linarith` | 10 | `!=!` `Spine.M02.CriticalAdmission`, `!=!` `StrongMeasuremanFiniteSections` |
 | `Mathlib.Tactic.LinearCombination` | 1 | — |
 | `Mathlib.Tactic.Module` | 0 | `!=!` `Spine.Bridges.M4_3`, `!=!` `Spine.Bridges.PhysicalGraph` |
 | `Mathlib.Tactic.NormNum` | 3 | — |

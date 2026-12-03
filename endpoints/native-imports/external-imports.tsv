@@ -7751,7 +7751,7 @@ open	mathlib	Mathlib.Tactic.IntervalCases	0	-
 open	mathlib	Mathlib.Tactic.IrreducibleDef	0	-
 open	mathlib	Mathlib.Tactic.Lemma	0	-
 open	mathlib	Mathlib.Tactic.Lift	0	-
-open	mathlib	Mathlib.Tactic.Linarith	11	!=! Spine.M02.CriticalAdmission
+open	mathlib	Mathlib.Tactic.Linarith	10	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections
 open	mathlib	Mathlib.Tactic.Linarith.Datatypes	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Frontend	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Lemmas	0	-

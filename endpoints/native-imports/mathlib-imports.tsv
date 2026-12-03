@@ -7399,7 +7399,7 @@ Mathlib.Tactic.IntervalCases	0	-
 Mathlib.Tactic.IrreducibleDef	0	-
 Mathlib.Tactic.Lemma	0	-
 Mathlib.Tactic.Lift	0	-
-Mathlib.Tactic.Linarith	11	!=! Spine.M02.CriticalAdmission
+Mathlib.Tactic.Linarith	10	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections
 Mathlib.Tactic.Linarith.Datatypes	0	-
 Mathlib.Tactic.Linarith.Frontend	0	-
 Mathlib.Tactic.Linarith.Lemmas	0	-
