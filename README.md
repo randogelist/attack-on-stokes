@@ -1,7 +1,7 @@
 # Attack on Stokes
 
 <!-- leaner-cache:start -->
-**Total Lean cache on Leaner · 271.49 GB** Measured 2026-12-03 13:01 UTC. [Endpoint register and measurement](cache.txt)
+**Total Lean cache on Leaner · 272.50 GB** Measured 2026-12-03 14:01 UTC. [Endpoint register and measurement](cache.txt)
 <!-- leaner-cache:end -->
 
 The [upstream milestone register](LeanCutout/CompilePackets/README.md#compiled-upstream-milestones) lists 23 Lean declarations from QQRH, HVR, AHVRPNT, Ising Criticality and Methboke, with their hypotheses and build instructions.
