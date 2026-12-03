@@ -196,6 +196,13 @@ theorem force_memLp (hν : 0 < ν) (H : GlobalSmoothNSE ν a u p) :
   rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), ← hn, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) hb 2
 
+/-- Restricting the global solution to a front preserves its actual forcing on the closed prefix. -/
+theorem prefixForce_global {S T : ℝ} (H : GlobalSmoothNSE ν a u p) (hT : 0 ≤ T)
+    (hTS : T < S) (t : ℝ) (ht : t ∈ Icc 0 T) :
+    prefixForce (global_front H S) hT hTS t = force H t := by
+  change forceAt (u (clip T t)) _ = forceAt (u (max t 0)) _
+  simp only [clip_self ht, max_eq_left ht.1]
+
 theorem coefficients_force (H : GlobalSmoothNSE ν a u p) (t : ℝ) (ht : 0 ≤ t)
     (k : FourierTrace.Lattice 3) (i : Fin 3) :
     FourierTrace.coefficients M (SpatialFlux.target 1) (force H t) k i =
