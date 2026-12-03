@@ -1,0 +1,178 @@
+QFA3 BOTTOM-UP | EDGE CONSTRUCTION REGISTER | Batch 01
+Authorized branch: QFA3-Bottom-Up (the only new branch)
+Base: attack-on-stokes main@627625540f98890d6f96ed88f33bee2965b2cde4
+Dossier: merged V6 + V7 polygonal route + V8 Steklov-work route
+Identity: Bottom-Up; retain Top-Down/QNSED route as an alternative.
+Frozen root: MethbokeAddon.QuasiFeffermanA.PhysicalRoot.QuasiFeffermanA
+Scope: d=3, viscosity positive, exact full-volume solenoidal L2,
+       cutoff 8||a||_2^4/(27*pi^4*nu^5), every original LH path,
+       smooth velocity/pressure, original-gradient energy and every future.
+Macro project goal and source contracts unchanged.
+
+USER GOALS (in order)
+1. All required edges constructed and verified. Only issue the closure
+   sign after matching proof evidence covers the edge and its exact type.
+2. Conditional closure of the frozen QFA3 root with the open bridges
+   and their dependency edges as visible hypotheses.
+3. Close each actual analytic bridge and record its own matching proof
+   evidence and sign; conditional assembly does not close its premises.
+
+STATUS KEY
+SOURCE = already identified native declaration, historical scope only.
+CANDIDATE = proof body written without placeholders, not compiler-checked.
+CONTRACT = exact receiving proposition or conditional edge premise;
+           the analytic proof is still to be constructed.
+DEFERRED = sub-edge not yet expressed as its own Lean receiving proposition.
+BYPASS = alternative route, not a required extra premise.
+No new node is marked PASS. There are no new compiler observations.
+Do not infer a theorem check from the earlier WSL listener probe.
+
+New modules (package PriorityBase/CanonicalIdentities, opt-in XRegular):
+  XRegular.QFACompactH1Edge
+  XRegular.QFAComparisonEdges
+  XRegular.QFAClosureEdges
+  XRegular.QFAEdgeClosurePacket
+
+I. BOTTOM-UP REGISTER
+
+ID     STATUS      PROVIDER / RECEIVING INTERFACE
+C01    CANDIDATE   CompactTestDensity.qfaTestH1, qfaTestH1_velocity,
+                   qfaTestH1_gradient_ae, qfa_fourthMoment_of_weakHessian,
+                   qfaTestH1_mem_closure_of_fourthMoment,
+                   qfaTestH1_heat_mem_closure, denseRange_qfaTestH1,
+                   BottomUp.edge_C01.
+                   Uses original weak derivatives, gradient Fourier
+                   identity twice, fourth-moment compact-test density
+                   and strong H1 heat continuity. Not a generic assumed
+                   density of solenoidal L2 representatives.
+C02    BYPASS      V8 uses Steklov time averaging; V7 polygonal proof
+                   is retained as a fallback. No band lift needed.
+C03s   CONTRACT    BottomUp.MildRate, MovingTests, C03;
+                   edge_mild_rate is an existing-residual adapter
+                   candidate; ComparisonEdges.moving is the still-open
+                   implication C01 -> C03.
+C04s   CONTRACT    BottomUp.WorkIntegrability, C04, CrossIdentity;
+                   ComparisonEdges.work: C03 -> C04.
+                   The receiving implication edge_cross_identity is a
+                   candidate proof using tendsto_finiteTestWork.
+                   Fixed weak L6 and L3 factors produce an L1_t L2 tensor
+                   paired with the uniform moving gradient.
+C05    CONTRACT    BottomUp.C05Kinetic, C05Signed, C05Polarization.
+                   Need native skew cancellation, finite kinetic-work
+                   passage, signed residual and gradient integrability.
+                   WorkIntegrability is carried into C05Signed.
+C06    CANDIDATE   edge_relative_balance, edge_comparison_of_balance,
+                   edge_conditional_comparison.
+                   The signed algebra and existing exact comparison
+                   receiver are written, with C03/C04/C05 explicit.
+                   NOT an unconditional H1WindowWeakComparison yet.
+R01    CONTRACT    RestartCover3; ContinuationEdges.restart.
+                   Expose the private calibrated cover from
+                   QFACalibratedContinuation at subcritical elapsed zero.
+R02    CONTRACT    SubcriticalEnergyFuture3;
+                   ContinuationEdges.energyFuture.
+                   Consume R01, local kinetic identity, comparison.
+S01    DEFERRED    Weighted Fourier L1 membership, continuity, zero trace.
+S02    DEFERRED    Native Duhamel equals Fourierman fixed point.
+S03    CONTRACT    LocalSmoothWindow3; consumes S01/S02, existing
+                   Fourierman moments, physical evolution, reality,
+                   pressure gauge and all time orders.
+S04    CONTRACT    SmoothGluing3: RestartCover3 -> LocalSmoothWindow3
+                   -> SubcriticalSmooth3.
+                   Not a premise of the merged clause route.
+U01    DEFERRED    Mollified transport L2 local fixed point.
+U02    DEFERRED    Global approximate energy and localized identity.
+U03    DEFERRED    Gaussian compactness and all-time weak slices.
+U04    DEFERRED    Tightness and strong spacetime L2.
+U05    CONTRACT    WeakExistence3; requires exact original native LH
+                   constructor, including almost-everywhere energy starts.
+T01    CANDIDATE   edge_subcritical_tails combines R02 and S04.
+T02    CANDIDATE   edge_native_root uses the existing
+                   physicalQFA_of_subcriticalH1_tails.
+                   conditional_QFA3_from_native_edges uses the concrete
+                   C01 proof and visible analytic bridge hypotheses.
+
+II. TOP-DOWN / QNSED INTERFACE (PRESERVED)
+
+Q0     SOURCE      QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED (PO07).
+D01    SOURCE      Exact R3Ehrenfest.NSE_A / EhrenfestObstruction.NSE_B
+                   contracts and QFBEquivalence3 obstruction reductions.
+D02    CONTRACT    PeriodicToWhole3: periodic obstruction -> whole-space.
+D03    CONTRACT    WholeToPeriodic3: whole-space obstruction -> periodic.
+D04    CANDIDATE   edge_domains, using the existing H0108 reduction.
+                   Does NOT prove either physical transfer.
+P01    DEFERRED    Initial cell energy and exact pairing.
+P02    DEFERRED    Shared spacetime subsequence and physical LH compactness.
+P03    DEFERRED    Identify the supplied original path after exact restart.
+P04    SOURCE/OPEN periodic_cutoff_covers_qfa_iff and
+                   PeriodicRestartPair.not_tendsto_initial_cell_energy.
+                   Full initial energy recovery is incompatible with the
+                   stronger sharp uniform clock. Ordinary boxes cover
+                   only the later QFB-scale cutoff. No weakening allowed.
+P05    DEFERRED    Uniform smooth periodic recovery of specified path.
+P06    DEFERRED    Exact energy-drop and dissipation limits.
+P07    DEFERRED    Matched rival futures, same probes.
+P08    CONTRACT    MatchedCover3; edge_matched_clauses is a candidate
+                   receiving proof from an actual MatchedTail.
+UQ1    DEFERRED    Selected suitable periodic approximants/local energy.
+UQ2    DEFERRED    Recover exact native LH existence by expanding boxes.
+
+III. SHARED JUNCTIONS AND TERMINAL EDGES
+
+M01    CONTRACT    WeakExistence3, U05 or proved UQ2.
+M02    CANDIDATE   edge_energyFuture_at_cutoff consumes R02 alone; native
+                   time translation of energy/future, not smoothing.
+M03    CONTRACT    SharpSmooth3, independently supplied for every strict
+                   delta and original path. edge_smooth_at_cutoff is the
+                   native receiving candidate using subcritical clauses.
+M04    CANDIDATE   edge_clause_root combines M01/M02/M03 through
+                   physicalQFA_iff_nonzero_tails; no domain-equivalence
+                   premise, no unnecessary paired-future record.
+M05    CONTRACT    HybridCover3; edge_native_cover and edge_hybrid_root
+                   are receiving candidates for the original per-path OR.
+M06    CANDIDATE   conditional_QFA3_from_merged_edges;
+                   native comparison/continuation plus independent
+                   sharp smoothness and exact weak existence.
+A2     CANDIDATE   edge_domains + RegularRecovery3 + ObstructedRecovery3
+                   -> edge_qnsed_root via existing QNSED.
+A3     CANDIDATE   edge_transfer_root: QFB + actual two D transfers +
+                   TailTransfer -> frozen physical QFA.
+                   No implication QFB alone -> NSE_A <-> NSE_B is asserted.
+
+IV. CONDITIONAL ROOT TARGETS AND TEST ORDER
+
+Namespace AttackOnStokes.QFAEquivalence3.BottomUp
+  conditional_QFA3_native
+  conditional_QFA3_merged
+  conditional_QFA3_from_native_edges
+  conditional_QFA3_from_merged_edges
+  edge_qnsed_root
+  edge_transfer_root
+
+Proposed explicit targets after authorization of a matching E: worker:
+  +XRegular.QFACompactH1Edge:leanArts
+  +XRegular.QFAComparisonEdges:leanArts
+  +XRegular.QFAClosureEdges:leanArts
+  +XRegular.QFAEdgeClosurePacket:leanArts
+
+First build the individual C01 candidate and the independent conditional
+comparison/closure modules. The last target integrates both. This list is
+a preparation plan, NOT a submitted compiler request. Exact theorem types
+and matching theorem-level evidence must be inspected on the assigned
+worker, not locally. A build exit status does not establish final
+certification. Do not poll CI. Use explicit request/worker binding,
+retaining compiled imports on E: and no artifact uploads.
+
+Batch 01 disposition:
+  Goal 1: PARTIAL; principal native and terminal edges typed, C01 and
+          several receiving proofs implemented; S01/S02/U01-U04/P01-P07
+          and other indicated sub-edges still deferred; none newly verified.
+  Goal 2: conditional closure source candidates written, not Lean checked.
+  Goal 3: no new bridge proof passes, no closure signs awarded.
+  Worker assignment: NOT ASSIGNED for compilation. Previous connectivity
+          result for leaner-e-01 is not compiler authorization.
+  Provider adopted pin: none in ci/environment.json; the observed legacy
+          provider revision is retained. No provider pin adoption.
+  Repository: only this one explicitly authorized topic branch changed.
+          No merge, main write, local Lean/Lake/kernel run, CI job or
+          explicit hashing performed in this batch.
