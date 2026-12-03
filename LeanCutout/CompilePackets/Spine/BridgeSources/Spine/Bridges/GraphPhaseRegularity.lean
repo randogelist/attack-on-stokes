@@ -29,12 +29,16 @@ private theorem phase_slope_bound {k : ℂ} (hk : k.re = 0) (h u : ℝ) :
     (mem_univ h) (mem_univ (h+u))
   simpa using B
 
-private theorem sq_norm (a : Lp (Velocity d) 2 μ) : ‖a‖^2 = ∫ ξ, ‖a ξ‖^2 ∂μ := by
+private theorem sq_norm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [CompleteSpace V] (a : Lp V 2 μ) : ‖a‖^2 = ∫ ξ, ‖a ξ‖^2 ∂μ := by
   rw [← real_inner_self_eq_norm_sq,L2.inner_def]
   exact integral_congr_ae (.of_forall fun _ => real_inner_self_eq_norm_sq _)
 
-private theorem strongLimit {ι : Type*} (l : Filter ι) [l.IsCountablyGenerated]
-    (U : ι → Lp (Velocity d) 2 μ) (b : Lp (Velocity d) 2 μ) (err : ι → Ω → Velocity d)
+/-- Strong L² convergence follows from pointwise convergence of actual error representatives
+and an integrable majorant for their squared norms. -/
+theorem strongLimit {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+    {ι : Type*} (l : Filter ι) [l.IsCountablyGenerated]
+    (U : ι → Lp V 2 μ) (b : Lp V 2 μ) (err : ι → Ω → V)
     (repr : ∀ i, ⇑(U i - b) =ᵐ[μ] err i) (bound : Ω → ℝ)
     (hbound : Integrable bound μ) (dom : ∀ᶠ i in l, ∀ᵐ ξ ∂μ, ‖err i ξ‖^2 ≤ bound ξ)
     (lim : ∀ ξ, Tendsto (fun i => err i ξ) l (𝓝 0)) : Tendsto U l (𝓝 b) := by
