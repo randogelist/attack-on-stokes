@@ -17,6 +17,39 @@ def SmoothData {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] {M : Model d Ω}
     (W : Radius M) (a : H M) : Prop :=
   ∀ j : ℕ, MemLp (fun ξ => W.ρ ξ ^ j • modes a ξ) 2 M.μ
 
+/-- Each native solenoidal Fourier truncation belongs to the all-orders initial data class. -/
+theorem cut_smooth {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] {M : Model d Ω}
+    (W : Radius M) (a : H M) (N : ℕ) : SmoothData W ((scale M).cut N a) := by
+  intro j
+  let g : Ω → ℝ := fun ξ => if M.m ξ ≤ N then W.ρ ξ^j * Real.sqrt (M.m ξ) else 0
+  have bounded : MemLp g ∞ M.μ := by
+    apply memLp_top_of_bound ((Measurable.ite (measurableSet_le M.meas measurable_const)
+      ((W.meas.pow_const j).mul M.meas.sqrt) measurable_const).aestronglyMeasurable)
+      ((Real.sqrt N)^j * Real.sqrt N)
+    apply Filter.Eventually.of_forall
+    intro ξ
+    change ‖g ξ‖ ≤ (Real.sqrt N)^j * Real.sqrt N
+    by_cases h : M.m ξ ≤ N
+    · have hq := Real.sqrt_le_sqrt h
+      rw [show g ξ = W.ρ ξ^j * Real.sqrt (M.m ξ) by simp [g,h],
+        Real.norm_of_nonneg (mul_nonneg (pow_nonneg (W.nonneg _) _) (Real.sqrt_nonneg _))]
+      exact mul_le_mul (pow_le_pow_left₀ (W.nonneg _) ((W.bound _).trans hq) j)
+        hq (Real.sqrt_nonneg _) (pow_nonneg (Real.sqrt_nonneg _) _)
+    · simp [g,h,mul_nonneg (pow_nonneg (Real.sqrt_nonneg (N:ℝ)) j) (Real.sqrt_nonneg (N:ℝ))]
+  let sym : Symbol M := ⟨g,bounded,fun ξ => by simp [g,M.even,W.even]⟩
+  refine (memLp_congr_ae ?_).mp (Lp.memLp (multiplier M sym a).val)
+  filter_upwards [multiplier_ae M sym a,multiplier_ae M (cut M N) a] with ξ h hc
+  change (multiplier M sym a).val ξ = W.ρ ξ^j • (Real.sqrt (M.m ξ) • (multiplier M (cut M N) a).val ξ)
+  rw [h,hc]
+  by_cases hn : M.m ξ ≤ N <;> simp [sym,g,cut,hn,smul_smul]
+
+/-- These smooth initial data form a dense core in the original constrained
+Hilbert space, with the original solenoidality and Hermitian symmetry preserved. -/
+theorem dense_smooth {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] {M : Model d Ω} (W : Radius M) :
+    Dense {a : H M | SmoothData W a} := by
+  intro a
+  exact mem_closure_of_tendsto ((scale M).strong a) (Filter.Eventually.of_forall (cut_smooth W a))
+
 theorem euclidean_families (n : ℕ) {ν : ℝ} (hν : 0 < ν) (a : H (CriticalEuclidean.M n))
     (small : CriticalDomainBudget.euclideanD n * ‖Q (physical _ true) n a‖ < ν)
     (smooth : SmoothData (physical _ true) a) {T : ℝ} (hT : 0 < T) (j : ℕ) :
@@ -149,6 +182,7 @@ theorem periodic_spacetime (n : ℕ) {ν : ℝ} (hν : 0 < ν) (a : H (CriticalP
   closed (Measure.count : Measure (Fin (n+2) → ℤ)) latticeFrequency continuous_of_discreteTopology _
     (fun _ hT => periodic n hν a small smooth hT)
 
+#print axioms dense_smooth
 #print axioms euclidean_evolution
 #print axioms periodic_evolution
 #print axioms euclidean_spacetime
