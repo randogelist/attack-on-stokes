@@ -108,7 +108,7 @@ variable (n : ℕ)
 
 abbrev profile := CriticalSpatialSynthesis.periodicCoefficients n
 
-private theorem mem (u : H (m n false)) : MemLp (profile n u) 2 Measure.count := by
+theorem profile_mem (u : H (m n false)) : MemLp (profile n u) 2 Measure.count := by
   apply (memLp_two_iff_integrable_sq_norm (measurable_of_countable _).aestronglyMeasurable).mpr
   apply integrable_full_lattice _ (by simp [profile,CriticalSpatialSynthesis.periodicCoefficients])
   have hi := FluxNorm.raw_mem (m n false) (r := (n:ℝ)/2) (by positivity) u
@@ -122,7 +122,7 @@ theorem smooth_pressure {T ν : ℝ} (hT : 0<T) (hν : 0<ν) (x : Slab (m n fals
     ContDiff ℝ ∞ (fun y => fouriermanSynthesis Measure.count latticeFrequency (modes Measure.count (k n)
       (profile n (trace (m n false) hT x t))) y - c) := by
   apply smooth Measure.count latticeFrequency CriticalSpatialSynthesis.lattice_embedding _
-    _ (measurable_of_countable _) _ (mem n _)
+    _ (measurable_of_countable _) _ (profile_mem n _)
   · intro j
     apply integrable_full_lattice _ (by simp [profile,CriticalSpatialSynthesis.periodicCoefficients])
     have hi := periodic_sub false (trace _ hT x t) ((n:ℝ)/2) (by positivity)
@@ -134,7 +134,7 @@ theorem smooth_pressure {T ν : ℝ} (hT : 0<T) (hν : 0<ν) (x : Slab (m n fals
 
 theorem real_trace (u : H (m n false)) :
     RealField Measure.count latticeFrequency (profile n u) (modes Measure.count (k n) (profile n u)) := by
-  apply CriticalPhysicalReality.real_pair Measure.count _ _ (k n) _ _ (mem n u)
+  apply CriticalPhysicalReality.real_pair Measure.count _ _ (k n) _ _ (profile_mem n u)
   · apply Measure.ae_count_iff.mpr
     intro z
     by_cases hz : z = 0
@@ -190,7 +190,7 @@ theorem momentum {T ν : ℝ} (hT : 0<T) (hν : 0<ν) (x : Slab (m n false) T)
       (CriticalInteriorPhysical.periodic_slab n false hT hν x hx t ht) j
     exact hi.congr (.of_forall fun z => by simp [f,profile,CriticalSpatialSynthesis.periodicCoefficients,z.2])
   have hs := physical_rate_slice (ν := ν) Measure.count latticeFrequency (measurable_of_countable _) sub
-    f (mem n _) F hF mom sol
+    f (profile_mem n _) F hF mom sol
   rw [wk] at hs
   exact hs
 
