@@ -484,7 +484,7 @@ globs = [
 [[lean_lib]]
 name = "StrongMeasuremanFixedLaw"
 srcDir = "../../B-Tier-Major-Major"
-roots = ["StrongMeasuremanFixedLaw"]
+roots = ["StrongMeasuremanFixedLaw", "StrongMeasuremanFixedTrace", "StrongMeasuremanFullSupport", "StrongMeasuremanGaussianSmallSector"]
 globs = [
   "StrongMeasuremanGaussianCoefficients",
   "StrongMeasuremanGaussianDecay",
@@ -493,6 +493,12 @@ globs = [
   "StrongMeasuremanGaussianReadout",
   "StrongMeasuremanSynthesis",
   "StrongMeasuremanFixedLaw",
+  "StrongMeasuremanFixedTrace",
+  "StrongMeasuremanGaussianExpansion",
+  "StrongMeasuremanGaussianDensity",
+  "StrongMeasuremanGaussianSupport",
+  "StrongMeasuremanFullSupport",
+  "StrongMeasuremanGaussianSmallSector",
 ]
 
 [[lean_lib]]
