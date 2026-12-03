@@ -527,3 +527,129 @@ compiler observations. No new closure sign, no unconditional root
 verification. No new branch, main write, local Lean/Lake/kernel run,
 explicit hashing or provider-pin adoption. The direct compiler route
 remains unavailable in the exposed tools.
+
+=====================================================================
+BATCH 06 | S01 Fourier heat admission and S02/S03 receiving edges
+=====================================================================
+Candidate source before register update:
+  292e63e9b8c7af415a21a5c1ee931f221d7ea831
+
+New registered opt-in modules:
+  XRegular.QFAFourierHeatEdges
+  XRegular.QFASmoothingEdges
+The frozen QFA3 root and default package target are unchanged.
+
+S01a   CANDIDATE  qfaWave_norm, native_heat_eq_wave,
+                   qfa_heatConstant_scale, qfa_heat_weighted_L1,
+                   native_free_weighted_bound, native_fourierman_free_path.
+  The actual Fourier datum of a native H1 graph has finite first
+  weighted L2 moment (H1Spectral.integrable_fourier_weighted).
+  The existing Fourierman radial heat estimate gives a uniform
+  t^(1/4) weighted L1 bound and constructs the free path on any
+  finite positive horizon. Exact 2*pi frequency normalization.
+
+S01b   CANDIDATE  heat_first_moment, heat_L2_to_L1,
+                   heat_L2_to_L1_power, qfa_fourier_duhamel_kernel.
+  Factor the positive heat lag into two half-viscosity heat steps.
+  The first gains the missing first Fourier moment in L2, at cost
+  lag^(-1/2); the second gains L1 at cost lag^(-1/4).
+  For arbitrary L2 forcing F,
+    ||exp(-4*pi^2*nu*r*|xi|^2) F||_1 <= C_nu*r^(-3/4)||F||_2.
+  Actual native projected convection obeys
+    ||N(s)||_2 <= 3||H1->L6|| ||path||^2 s^(-1/4).
+  Integral of s^(-1/4)(t-s)^(-3/4) is finite and independent of t
+  by the already existing duhamel_power_integral endpoint.
+  The paper value is B(3/4,1/4)=pi*sqrt(2); its numerical
+  evaluation is not required by the candidate bound.
+
+S01c   CANDIDATE  native_forcing_spectrum_bound,
+                   mild_spectrum_duhamel_ae,
+                   native_fourier_forcing_product_L1,
+                   native_mild_spectrum_L1,
+                   native_mild_weighted_L1_bound.
+  Reuse the jointly measurable L2 projected forcing from
+  exists_restart_forcing_fourier. The lagged Fourier forcing is
+  integrable on the time-frequency product on every positive
+  prefix. Fubini gives the L1 Duhamel slice with uniform bound.
+  The actual mild fixed point and restart_duhamel_fourier_ae
+  identify the vector Fourier spectrum at EVERY positive time.
+  The resulting actual kinetic spectrum has L1 and a uniform
+  quarter-power-weighted bound. This is not a rival solution.
+
+S01d   OPEN       S01Continuity
+  nativeFourierAmplitude is the canonical actual L1 slice.
+  native_weighted_path_of_continuity and edge_S01_of_continuity
+  construct the weighted bounded continuous path and exact free
+  path, provided positive-time L1 continuity is supplied.
+  Paper route: for t near t0>0, split at t0-epsilon. Earlier
+  integral converges by the fixed-lag heat factorization and
+  dominated convergence in L1. The terminal pieces are bounded
+  by C(t0)*epsilon^(1/4), using the integrable -3/4 lag cost
+  and bounded forcing away from elapsed zero. A fixed-lag
+  L2->L1 heat CLM plus strong L2 heat continuity proves earlier
+  integral convergence. No convergence of arbitrary pointwise
+  time representatives of the L2 forcing is needed.
+  S01 is NOT fully proved until this continuity edge is written
+  and checked.
+
+S02    PARTIAL    NativeLaggedReadout, free_unweighted_ae,
+                   edge_S02_fixed_point.
+  Explicit remaining obligation: the Fourierman elapsed
+  nonlinear convolution equals the same physical projected
+  forcing, after heat and time integration. Preserve all exact
+  a.e. frequency representatives and actual elapsed times.
+  Since the native spectrum is L1 intersect L2, inverse
+  synthesis and Plancherel identify the actual physical field.
+  Need establish product/convolution and derivative identities
+  for the H1 weak gradient, using distributional integration
+  by parts and solenoidality, then Leray projection calibration.
+  Fubini must identify the actual L1 Bochner integral with the
+  joint heat-forcing representative. A per-slice statement
+  alone does not supply the required time integral.
+  Receiving proof uses existing fourierman_mild_iff_elapsed
+  and the native vector Duhamel identity. No contraction ball
+  or already-classical front assumed. It is conditional on
+  NativeLaggedReadout.
+
+S03a   CANDIDATE  native_fourierman_moments,
+                   native_fourierman_spatial_smooth,
+                   native_fourierman_pressure_spatial_smooth,
+                   native_fourierman_time_rate.
+  Given the actual weighted path and lagged identity, reuse
+  fourierman_mild_wiener_moments for every moment on each
+  positive closed slab; existing spatial smoothness endpoints
+  for the velocity and pressure; strong evolution in L1 for
+  the first time derivative. All are receiving implications,
+  not unconditional regularity of the original path yet.
+
+S03b   OPEN
+  Higher time derivatives in weighted L1, joint C-infinity,
+  real inverse synthesis, exact physical equation, solenoidal
+  divergence and pressure-origin gauge. Native L2 Hermitian
+  spectrum supplies reality without a new contraction-ball
+  uniqueness premise. Weighted continuity follows by splitting
+  into bounded frequencies and a uniformly small tail from
+  one higher moment; generator and nonlinear/pressure estimates
+  then bootstrap the time derivatives. Do not equate spatial
+  smoothness or the first L1 derivative with joint C-infinity.
+
+S04    OPEN
+  Local exact smooth windows must agree on every overlap from
+  the original L2 readout plus continuity; pressures agree by
+  the physical momentum equation and origin gauge. A uniform
+  window cover makes every strict positive time an interior
+  point, then restrict the glued smooth pair to each closed
+  positive tail. No claim that elapsed zero is smooth.
+
+Next: S01d L1 continuity; S02 nonlinear convolution readout;
+S03b all-order joint real physical evolution; S04 gluing.
+Weak existence U01-U05 remains a distinct independent lane.
+
+Proposed later module targets (not submitted):
+  +XRegular.QFAFourierHeatEdges:leanArts
+  +XRegular.QFASmoothingEdges:leanArts
+No CI polling, new request, compiler observation, local Lean/Lake/kernel
+run, new branch, main write, provider pin adoption or explicit hashing.
+The five earlier jobs are still pinned to bef2555370711e32888d7a4769fcebf52c06617b.
+These new source candidates have no matching compiler receipt.
+No new bridge closure sign awarded.
