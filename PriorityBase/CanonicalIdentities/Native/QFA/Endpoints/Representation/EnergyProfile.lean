@@ -2,7 +2,7 @@ import QFA.Endpoints.Representation.FiniteEnergy
 import QFA.Endpoints.Energy.ProductBudget
 import QFA.Endpoints.GoodTime.Cutoff
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import Mathlib.MeasureTheory.Function.L2Space
 
 /-! Full-volume spatial L² energy of a real vector field and the three
 directional gradient fields on a positive time interval. -/
