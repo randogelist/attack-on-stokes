@@ -1,3 +1,4 @@
+import Spine.Bridges.FourierScale
 import Spine.Bridges.AnnularPacket
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
@@ -71,7 +72,7 @@ theorem euclidean (j : ℕ) (C : ℝ) (hC : 0 ≤ C) :
     filter_upwards [supp] with k hp hz
     have q := not_not.mp (mt hp hz)
     change A ≤ 2*Real.pi*‖k‖ ∧ 2*Real.pi*‖k‖ ≤ 2*Real.pi*(2*A)
-    exact ⟨(by linarith only [q.1] : A ≤ ‖k‖).trans (le_mul_of_one_le_left (norm_nonneg _) (by linarith [Real.pi_gt_three])),
+    exact ⟨(by linarith only [q.1] : A ≤ ‖k‖).trans (le_mul_of_one_le_left (norm_nonneg _) FourierScale.one_le_two_pi),
       mul_le_mul_of_nonneg_left q.2.le (by positivity)⟩
   obtain ⟨E,G,H,I⟩ := band M ρ hA (by positivity : 0≤2*Real.pi*(2*A)) (by dsimp [ρ]; fun_prop)
     (fun k => by dsimp [ρ]; positivity) u hn region j
@@ -172,7 +173,8 @@ theorem periodic (j : ℕ) (C : ℝ) (hC : 0 ≤ C) (hom : Bool) :
   have hr : A ≤ r := by
     apply (le_of_lt hN).trans
     dsimp [r]
-    nlinarith only [Real.pi_gt_three,show 0 ≤ (N:ℝ) by positivity,mul_nonneg (show 0≤2*Real.pi-1 by linarith [Real.pi_gt_three]) (show 0≤(N:ℝ) by positivity)]
+    exact (le_add_of_nonneg_right zero_le_one).trans
+      (le_mul_of_one_le_left (add_nonneg (Nat.cast_nonneg N) zero_le_one) FourierScale.one_le_two_pi)
   let i : Fin (j+5) := ⟨0,by omega⟩
   let l : Fin (j+5) := ⟨1,by omega⟩
   have il : i≠l := by intro h; exact Nat.zero_ne_one (congrArg Fin.val h)
