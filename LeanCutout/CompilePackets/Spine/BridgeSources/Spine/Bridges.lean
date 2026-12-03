@@ -74,6 +74,7 @@ import Spine.Bridges.CriticalAbsorption
 import Spine.Bridges.CriticalBarrier
 import Spine.Bridges.KineticFourier
 import Spine.Bridges.CriticalLocalPrefix
+import Spine.Bridges.CriticalUniqueness
 import Spine.Bridges.StokesJoin
 import Spine.Bridges.EH03
 import Spine.Bridges.FourierEnergyObservable
