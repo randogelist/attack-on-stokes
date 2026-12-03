@@ -220,7 +220,6 @@ MethbokeAddon.FeffermanFamily.FamilyContracts	SingularClosure.Contracts	project
 MethbokeAddon.FeffermanFamily.LocalBlowup	Init	toolchain
 MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Analysis.Normed.Group.Basic	mathlib
 MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Tactic.Linarith	mathlib
-MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	mathlib
 MethbokeAddon.FeffermanFamily.LocalBlowup	SingularClosure.CountableCompactExtraction	project
 MethbokeAddon.QuasiFeffermanA.ACBudget	Init	toolchain
 MethbokeAddon.QuasiFeffermanA.ACBudget	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	mathlib
@@ -512,6 +511,8 @@ NSEABReduction	Init	toolchain
 NSEABReduction	MethbokeAddon.EhrenfestObstruction.Definitions	project
 NSEABReduction	MethbokeAddon.R3Ehrenfest.Contracts	project
 NSEABReduction	MethbokeAddon.WeakFouriermanB.WeakFouriermanB	project
+NativeTopology.HilbertTrace	Init	toolchain
+NativeTopology.HilbertTrace	Mathlib.Analysis.InnerProductSpace.Basic	mathlib
 NativeTopology.IncreasingSelection	Init	toolchain
 PriorityBase.HorizonAssembly	Init	toolchain
 PriorityBase.HorizonAssembly	MethbokeAddon.WeakFouriermanB.FiniteCapOverlap	project
@@ -687,8 +688,7 @@ QFA.Endpoints.Restart.EnergyShift	Init	toolchain
 QFA.Endpoints.Restart.EnergyShift	QFA.Endpoints.Restart.TimeTranslate	project
 QFA.Endpoints.Restart.HilbertTrace	Init	toolchain
 QFA.Endpoints.Restart.HilbertTrace	Mathlib.Analysis.InnerProductSpace.Basic	mathlib
-QFA.Endpoints.Restart.HilbertTrace	Mathlib.Analysis.Real.Sqrt	mathlib
-QFA.Endpoints.Restart.HilbertTrace	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	mathlib
+QFA.Endpoints.Restart.HilbertTrace	NativeTopology.HilbertTrace	project
 QFA.Endpoints.Restart.HilbertTrace	QFA.Endpoints.Restart.EnergyShift	project
 QFA.Endpoints.Restart.TimeTranslate	Init	toolchain
 QFA.Endpoints.Restart.TimeTranslate	Mathlib.Dynamics.Ergodic.MeasurePreserving	mathlib
@@ -927,6 +927,7 @@ QuasiFeffermanB.EnergyTransportContinuity	Mathlib.MeasureTheory.Function.Holder	
 QuasiFeffermanB.EnergyTransportContinuity	QuasiFeffermanB.EnergyPeriodicRepresentative	project
 QuasiFeffermanB.EnergyWeakContinuity	Init	toolchain
 QuasiFeffermanB.EnergyWeakContinuity	Mathlib.Analysis.InnerProductSpace.Basic	mathlib
+QuasiFeffermanB.EnergyWeakContinuity	NativeTopology.HilbertTrace	project
 QuasiFeffermanB.EnergyWeakContinuity	SingularClosure.CriticalSpacesCutoff	project
 QuasiFeffermanB.ExactAdmission	Init	toolchain
 QuasiFeffermanB.ExactAdmission	QuasiFeffermanB.CaloricH1Regularity	project

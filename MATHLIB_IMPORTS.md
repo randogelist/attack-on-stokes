@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 22 | 404 | 5.2% |
-| Distinct direct Mathlib import names | 9 | 185 | 4.6% |
-| Active project modules building without external imports | 7 | 596 | 1.2% |
+| Direct Mathlib import sites | 25 | 402 | 5.9% |
+| Distinct direct Mathlib import names | 11 | 183 | 5.7% |
+| Active project modules building without external imports | 7 | 597 | 1.2% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
@@ -71,7 +71,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.Fourier.LpSpace` | 3 | — |
 | `Mathlib.Analysis.FunctionalSpaces.SobolevInequality` | 2 | — |
 | `Mathlib.Analysis.InnerProductSpace.Adjoint` | 2 | — |
-| `Mathlib.Analysis.InnerProductSpace.Basic` | 5 | — |
+| `Mathlib.Analysis.InnerProductSpace.Basic` | 6 | — |
 | `Mathlib.Analysis.InnerProductSpace.Calculus` | 3 | — |
 | `Mathlib.Analysis.InnerProductSpace.LinearMap` | 1 | — |
 | `Mathlib.Analysis.InnerProductSpace.PiL2` | 5 | — |
@@ -96,7 +96,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.ODE.PicardLindelof` | 1 | — |
 | `Mathlib.Analysis.PSeries` | 2 | — |
 | `Mathlib.Analysis.Real.Pi.Bounds` | 0 | `!=!` `PriorityIdentities.FouriermanLattice`, `!=!` `Spine.Bridges.EuclideanSobolev`, `!=!` `Spine.Bridges.SobolevProduct`, `!=!` `Spine.Bridges.WR05C_L5_TRACE_Native` |
-| `Mathlib.Analysis.Real.Sqrt` | 1 | — |
+| `Mathlib.Analysis.Real.Sqrt` | 0 | `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Analysis.SpecialFunctions.Complex.Log` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Exp` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.ExpDeriv` | 4 | — |
@@ -207,7 +207,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.MetricSpace.Contracting` | 3 | — |
 | `Mathlib.Topology.MetricSpace.PiNat` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 1 | — |
-| `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 2 | — |
+| `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Topology.Order.LeftRightNhds` | 1 | — |
 | `Mathlib.Topology.Order.ProjIcc` | 1 | — |
 | `Mathlib.Topology.Semicontinuity.Basic` | 0 | `!=!` `StrongMeasuremanActionContinuity` |

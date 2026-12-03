@@ -138,6 +138,7 @@ globs = [
   "QuasiFeffermanB.Endpoints.WeakH0Limit",
   "QuasiFeffermanB.EnergyWeakContinuity",
   "NativeTopology.IncreasingSelection",
+  "NativeTopology.HilbertTrace",
   "SingularClosure.CountableCompactExtraction",
   "SingularClosure.SobolevArzelaAscoli",
   "MethbokeAddon.FeffermanFamily.LocalBlowup",

@@ -48,6 +48,8 @@ The four `Mathlib.Topology.Sequences` callers now use two arguments. Three selec
 
 At `SingularClosure.PeriodicFourierInjective`, the quotient proof separates a point from the image of each closed cube subset by the minimum torus distance. The quotient, descent of continuity and injectivity theorems retain their original types. The torus dependency chain still loads Mathlib’s Hausdorff module transitively. [Cube quotient proof](../../PriorityBase/CanonicalIdentities/Native/SingularClosure/PeriodicFourierInjective.lean)
 
+Both direct `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` callers have replacements. A single Hilbert-space proof compares squared distances with ε² for real and complex scalar fields. It supplies both the QFA restart trace and the QFB complex energy trace and removes the restart proof’s square-root step. In the blowup proof, a product neighborhood bounds the field and contradicts the existing local unboundedness theorem. Fresh reimports still find the metric module in both callers’ transitive environments. [Hilbert energy estimate](../../PriorityBase/CanonicalIdentities/Native/NativeTopology/HilbertTrace.lean) · [Blowup argument](../../PriorityBase/CanonicalIdentities/Native/MethbokeAddon/FeffermanFamily/LocalBlowup.lean)
+
 ## What remains open
 
 `Mathlib` and `Mathlib.Tactic` each still have 16 direct project callers. The transitive list contains 8,312 Mathlib modules, 192 Batteries modules, 132 Aesop modules, 14 Qq modules, 13 Plausible modules, 13 ProofWidgets modules, 10 ImportGraph modules and 4 LeanSearchClient modules. These totals count loaded modules. Each module may provide multiple definitions, proofs or tactics. [Names and callers](direct-external.tsv) · [Full list](external-imports.tsv)

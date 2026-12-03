@@ -48,7 +48,7 @@ mathlib	Mathlib.Analysis.Fourier.FourierTransformDeriv	PriorityIdentities.Fourie
 mathlib	Mathlib.Analysis.Fourier.LpSpace	MethbokeAddon.QuasiFeffermanA.RealFourier, QFA.Endpoints.Agmon.Contracts, Spine.Bridges.EuclideanSobolev	-
 mathlib	Mathlib.Analysis.FunctionalSpaces.SobolevInequality	PriorityIdentities.FouriermanWholeSpace, QFASafeH1Restart.ConditionalTail	-
 mathlib	Mathlib.Analysis.InnerProductSpace.Adjoint	GGH, QuasiFeffermanB.EnergyPhysicalContinuity	-
-mathlib	Mathlib.Analysis.InnerProductSpace.Basic	PriorityIdentities.PhasePower, QFA.Endpoints.Restart.HilbertTrace, QuasiFeffermanB.EnergyWeakContinuity, QuasiFeffermanB.LHRestart, Spine.Bridges.Prelude	-
+mathlib	Mathlib.Analysis.InnerProductSpace.Basic	NativeTopology.HilbertTrace, PriorityIdentities.PhasePower, QFA.Endpoints.Restart.HilbertTrace, QuasiFeffermanB.EnergyWeakContinuity, QuasiFeffermanB.LHRestart, Spine.Bridges.Prelude	-
 mathlib	Mathlib.Analysis.InnerProductSpace.Calculus	SingularClosure.CriticalSmoothEnergy, SingularClosure.DissipativeODE, Spine.Bridges.StokesBand	-
 mathlib	Mathlib.Analysis.InnerProductSpace.LinearMap	MethbokeAddon.QuasiFeffermanA.RealFourier	-
 mathlib	Mathlib.Analysis.InnerProductSpace.PiL2	MethbokeAddon.QuasiFeffermanA.PhysicalH1, PriorityIdentities.FouriermanHeat, QFA.Endpoints.Agmon.Contracts, Spine.Bridges.M4_5T, Spine.Bridges.WR05C_L5_TRACE_Native	-
@@ -72,7 +72,6 @@ mathlib	Mathlib.Analysis.ODE.ExistUnique	SingularClosure.DissipativeODE	-
 mathlib	Mathlib.Analysis.ODE.Gronwall	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, SingularClosure.DissipativeODE	-
 mathlib	Mathlib.Analysis.ODE.PicardLindelof	SingularClosure.DissipativeODE	-
 mathlib	Mathlib.Analysis.PSeries	ModifiedNSE.LatticeMoments, PriorityIdentities.FouriermanLattice	-
-mathlib	Mathlib.Analysis.Real.Sqrt	QFA.Endpoints.Restart.HilbertTrace	-
 mathlib	Mathlib.Analysis.SpecialFunctions.Complex.Log	MethbokeAddon.FDSN.Phase	-
 mathlib	Mathlib.Analysis.SpecialFunctions.Exp	StrongMeasuremanGaussianDecay	-
 mathlib	Mathlib.Analysis.SpecialFunctions.ExpDeriv	MethbokeAddon.FDSN.TimePhase, ModifiedNSE.DimensionInitial, QFASafeH1Restart.HeatModeEnergy, Spine.Bridges.GraphFourierOrbits	-
@@ -180,7 +179,6 @@ mathlib	Mathlib.Topology.MetricSpace.Cauchy	Spine.Bridges.M4_3	-
 mathlib	Mathlib.Topology.MetricSpace.Contracting	PriorityIdentities.FouriermanRestart, QFASafeH1Restart.DuhamelContinuity, Spine.M02.CriticalFixedPoint	-
 mathlib	Mathlib.Topology.MetricSpace.PiNat	MeasuremanAnalyticEvents	-
 mathlib	Mathlib.Topology.MetricSpace.Pseudo.Basic	QuasiFeffermanB.Endpoints.TestProjection	-
-mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	MethbokeAddon.FeffermanFamily.LocalBlowup, QFA.Endpoints.Restart.HilbertTrace	-
 mathlib	Mathlib.Topology.Order.LeftRightNhds	MethbokeAddon.WeakFouriermanB.LocalFront	-
 mathlib	Mathlib.Topology.Order.ProjIcc	Spine.Bridges.SpectralTrace	-
 mathlib	Mathlib.Topology.Separation.Hausdorff	SingularClosure.CountableCompactExtraction	!=! SingularClosure.PeriodicFourierInjective
