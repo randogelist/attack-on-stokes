@@ -21,6 +21,8 @@ For E6, pass `frontier i ν`. It supplies measurable admission, soundness and pr
 
 ## B-Tier work index
 
+[Node 16 assembly instructions and project endpoint index](B-Tier/INSTRUCTIONS.md)
+
 | Paper node | Inputs | Work to do |
 |---|---|---|
 | [16 · All-dimensions frontier](B-Tier/node_16_frontier.txt) | [09](../E3_WindowRoute/B-Tier/node_09_window_assembly.txt) **or** [15](../E4_ActionRoute/B-Tier/node_15_physical_assembly.txt) | Instantiate the prescribed law and selected GGH model for each dimension and domain. For each positive viscosity, supply measurable admission, soundness and one completed route. |

@@ -21,6 +21,8 @@ For the optional topological conclusion, write breakdown as the countable union 
 
 ## B-Tier work index
 
+[Node 17 assembly instructions, companion tasks and project endpoint index](B-Tier/INSTRUCTIONS.md)
+
 | Paper node | Inputs | Work to do |
 |---|---|---|
 | [17 · Sparse exceptions](B-Tier/node_17_sparse_exceptions.txt) | [16](../E5_Frontier/B-Tier/node_16_frontier.txt) | Apply the frontier at the chosen viscosity to deduce that the breakdown set and the regular-but-unadmitted set each have measure zero. |

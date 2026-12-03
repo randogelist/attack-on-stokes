@@ -1,5 +1,5 @@
 imported_module	direct_project_importers	replaced_at
-Mathlib	14	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+Mathlib	15	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 Mathlib.Algebra.AddConstMap.Basic	0	-
 Mathlib.Algebra.AddConstMap.Equiv	0	-
 Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -57,7 +57,7 @@ Mathlib.Algebra.BigOperators.Associated	0	-
 Mathlib.Algebra.BigOperators.Balance	0	-
 Mathlib.Algebra.BigOperators.Expect	0	-
 Mathlib.Algebra.BigOperators.Field	0	-
-Mathlib.Algebra.BigOperators.Fin	1	-
+Mathlib.Algebra.BigOperators.Fin	2	-
 Mathlib.Algebra.BigOperators.Finprod	0	-
 Mathlib.Algebra.BigOperators.Finsupp.Basic	0	-
 Mathlib.Algebra.BigOperators.Finsupp.Fin	0	-
@@ -1905,7 +1905,7 @@ Mathlib.Analysis.Complex.Polynomial.GaussLucas	0	-
 Mathlib.Analysis.Complex.Polynomial.UnitTrinomial	0	-
 Mathlib.Analysis.Complex.Positivity	0	-
 Mathlib.Analysis.Complex.ReImTopology	0	-
-Mathlib.Analysis.Complex.RealDeriv	1	-
+Mathlib.Analysis.Complex.RealDeriv	2	-
 Mathlib.Analysis.Complex.RemovableSingularity	0	-
 Mathlib.Analysis.Complex.RiemannMapping	0	-
 Mathlib.Analysis.Complex.Schwarz	0	-
@@ -2025,7 +2025,7 @@ Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality	0	-
 Mathlib.Analysis.Fourier.FourierTransform	0	-
 Mathlib.Analysis.Fourier.FourierTransformDeriv	2	-
 Mathlib.Analysis.Fourier.Inversion	0	-
-Mathlib.Analysis.Fourier.LpSpace	3	-
+Mathlib.Analysis.Fourier.LpSpace	4	-
 Mathlib.Analysis.Fourier.Notation	0	-
 Mathlib.Analysis.Fourier.PoissonSummation	0	-
 Mathlib.Analysis.Fourier.RiemannLebesgueLemma	0	-
@@ -2360,7 +2360,7 @@ Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order	0	-
 Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder	0	-
 Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass	0	-
 Mathlib.Analysis.SpecialFunctions.Exp	1	-
-Mathlib.Analysis.SpecialFunctions.ExpDeriv	4	-
+Mathlib.Analysis.SpecialFunctions.ExpDeriv	5	-
 Mathlib.Analysis.SpecialFunctions.Exponential	2	-
 Mathlib.Analysis.SpecialFunctions.FrullaniIntegral	0	-
 Mathlib.Analysis.SpecialFunctions.Gamma.Basic	0	-

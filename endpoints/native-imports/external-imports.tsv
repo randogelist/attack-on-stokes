@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	14	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+open	mathlib	Mathlib	15	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -409,7 +409,7 @@ open	mathlib	Mathlib.Algebra.BigOperators.Associated	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Balance	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Expect	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Field	0	-
-open	mathlib	Mathlib.Algebra.BigOperators.Fin	1	-
+open	mathlib	Mathlib.Algebra.BigOperators.Fin	2	-
 open	mathlib	Mathlib.Algebra.BigOperators.Finprod	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Finsupp.Basic	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Finsupp.Fin	0	-
@@ -2257,7 +2257,7 @@ open	mathlib	Mathlib.Analysis.Complex.Polynomial.GaussLucas	0	-
 open	mathlib	Mathlib.Analysis.Complex.Polynomial.UnitTrinomial	0	-
 open	mathlib	Mathlib.Analysis.Complex.Positivity	0	-
 open	mathlib	Mathlib.Analysis.Complex.ReImTopology	0	-
-open	mathlib	Mathlib.Analysis.Complex.RealDeriv	1	-
+open	mathlib	Mathlib.Analysis.Complex.RealDeriv	2	-
 open	mathlib	Mathlib.Analysis.Complex.RemovableSingularity	0	-
 open	mathlib	Mathlib.Analysis.Complex.RiemannMapping	0	-
 open	mathlib	Mathlib.Analysis.Complex.Schwarz	0	-
@@ -2377,7 +2377,7 @@ open	mathlib	Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality	0	-
 open	mathlib	Mathlib.Analysis.Fourier.FourierTransform	0	-
 open	mathlib	Mathlib.Analysis.Fourier.FourierTransformDeriv	2	-
 open	mathlib	Mathlib.Analysis.Fourier.Inversion	0	-
-open	mathlib	Mathlib.Analysis.Fourier.LpSpace	3	-
+open	mathlib	Mathlib.Analysis.Fourier.LpSpace	4	-
 open	mathlib	Mathlib.Analysis.Fourier.Notation	0	-
 open	mathlib	Mathlib.Analysis.Fourier.PoissonSummation	0	-
 open	mathlib	Mathlib.Analysis.Fourier.RiemannLebesgueLemma	0	-
@@ -2712,7 +2712,7 @@ open	mathlib	Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow
 open	mathlib	Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Exp	1	-
-open	mathlib	Mathlib.Analysis.SpecialFunctions.ExpDeriv	4	-
+open	mathlib	Mathlib.Analysis.SpecialFunctions.ExpDeriv	5	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Exponential	2	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.FrullaniIntegral	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Gamma.Basic	0	-

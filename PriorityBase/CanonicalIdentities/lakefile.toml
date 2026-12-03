@@ -485,6 +485,8 @@ globs = [
   "XRegular.QFAEquivalence3",
   "XRegular.QNSED",
   "XRegular.QNSEDWitness",
+  "XRegular.QNSEDPhysicalRestart",
+  "XRegular.QNSEDRestartClosure",
   "XRegular.QNSEDCompactness",
   "XRegular.GalerkinFlowMeasurability",
   "XRegular.GalerkinFlowContinuity",
@@ -541,14 +543,23 @@ roots = []
 globs = ["MeasuremanPeriodicData", "MeasuremanSmoothFields"]
 
 [[lean_lib]]
+name = "QNSEDLocalization"
+srcDir = "../../parallel-bridge-workflow/stage_1/D1-TRANSFER"
+roots = []
+globs = ["LocalizedDatum"]
+
+[[lean_lib]]
 name = "PeriodicFourierInputs"
 srcDir = "../../LeanCutout/Library/Modified-NSE-4330-v2.25/src"
 roots = []
 globs = [
+  "ModifiedNSE.AllDimensions",
   "ModifiedNSE.CutoffBounds",
   "ModifiedNSE.DimensionInitial",
+  "ModifiedNSE.DimensionOne",
   "ModifiedNSE.Dynamics",
   "ModifiedNSE.EnergyCancellation",
+  "ModifiedNSE.Euclidean",
   "ModifiedNSE.Fourier",
   "ModifiedNSE.InitialEnergy",
   "ModifiedNSE.Kinetic",
@@ -558,6 +569,7 @@ globs = [
   "ModifiedNSE.Physical",
   "ModifiedNSE.PhysicalFourierDerivatives",
   "ModifiedNSE.PhysicalFourierSynthesis",
+  "ModifiedNSE.ShearGeneral",
   "ModifiedNSE.WindowComparison",
 ]
 
