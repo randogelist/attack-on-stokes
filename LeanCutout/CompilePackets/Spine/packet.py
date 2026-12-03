@@ -16,6 +16,10 @@ def make_plan(contexts, selectors):
     graph = read_json(REPO / graph_path)
     requested = {ep["id"] for selector in selectors for ep in selection(contexts, selector)[2]}
     endpoints = [ep for ep in contexts["Spine"]["endpoints"] if ep["id"] in requested]
+    # Stage the current CriticalStokes import in dependency order alongside the archived graph.
+    algebra = "Spine.M01.AddSub"
+    graph["nodes"][algebra] = {"path": "Spine/M01/AddSub.lean", "imports": []}
+    graph["nodes"]["Spine.M01.CriticalStokes"]["imports"] = ["GGH", algebra]
     modules = module_plan(graph, endpoints, graph["external_mathlib"], {})
     targets = {}
     for ep in endpoints:
