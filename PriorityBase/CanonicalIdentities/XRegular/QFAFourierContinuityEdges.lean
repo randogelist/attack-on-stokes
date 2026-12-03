@@ -258,7 +258,10 @@ theorem native_mild_quarter_slab {ν : ℝ} {hν : 0 < ν}
     dsimp [C,quarterForcingConstant,quarterHeatConstant,forcingHeatConstant,heatConstant3]
     positivity
   have hM : 0 ≤ M := by dsimp [M]; positivity
-  refine ⟨B,by dsimp [B]; positivity,?_⟩
+  refine ⟨B,?_,?_⟩
+  · dsimp only [B]
+    exact add_nonneg (mul_nonneg (mul_nonneg hC (Real.rpow_nonneg ha.le _)) (norm_nonneg _))
+      (mul_nonneg (mul_nonneg hC hM) (mul_nonneg (Real.rpow_nonneg ha.le _) quarterBeta_nonneg))
   intro t ht
   obtain ⟨hi,hb⟩ := native_mild_quarter_moment w ⟨ha.trans_le ht.1,ht.2⟩
   have normEq (ξ : Space) : ‖quarterWeight ξ • realVelocityFourier (vel w t) ξ‖ =
@@ -301,8 +304,11 @@ theorem L1_difference_from_L2_and_moment
   have hnorm : ‖u-v‖ = ∫ ξ, D ξ := by
     rw [L1.norm_eq_integral_norm,integral_congr_ae hDrep]
   have hS : MeasurableSet S := Metric.isClosed_closedBall.measurableSet
-  have : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr
-    (Metric.isCompact_closedBall (0 : Space) R).measure_lt_top
+  have : IsFiniteMeasure μ := by
+    apply isFiniteMeasure_restrict.mpr
+    first
+    | exact (Metric.isCompact_closedBall (0 : Space) R).measure_lt_top
+    | exact (isCompact_closedBall (0 : Space) R).measure_lt_top
   have hsub : D =ᵐ[volume] fun ξ => ‖(F-G) ξ‖ := by
     filter_upwards [Lp.coeFn_sub F G] with ξ h
     simp only [D,h,Pi.sub_apply]
@@ -339,10 +345,9 @@ theorem L1_difference_from_L2_and_moment
   have point : ∀ ξ ∈ Sᶜ, D ξ ≤ C*J ξ := by
     intro ξ hξ
     have hrad : R ≤ ‖ξ‖ := by
-      apply le_of_not_ge
-      intro hh
+      by_contra! h
       apply hξ
-      simpa only [S,Metric.mem_closedBall,dist_zero_right] using hh
+      simpa only [S,Metric.mem_closedBall,dist_zero_right] using h.le
     have hw : R^(1/4 : ℝ) ≤ quarterWeight ξ :=
       Real.rpow_le_rpow hR.le hrad (by norm_num)
     have hp : 0 < R^(1/4 : ℝ) := Real.rpow_pos_of_pos hR _
