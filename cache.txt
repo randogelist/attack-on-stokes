@@ -1,0 +1,75 @@
+Unconditional endpoint packages in the Leaner project cache
+
+Each entry gives a native endpoint with its domain and hypotheses. Unconditional means that the stated conclusion has no outstanding conjecture or bridge premise. The revision identifies the compiled source. SHA-256 identifies the local endpoint module.
+
+PriorityBase entries use Lean 4.33.0 and Mathlib db584cd6d46c92f209a44c0f1c829460d327499d. SeedProducers uses Lean 4.34.0-rc2 and Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0.
+
+PR01
+  Package     PriorityBase/PR01
+  Endpoint    PriorityBase.PR01
+  Scope       Arithmetic Fourier coordinates and unique reconstruction for smooth solenoidal mean-zero fields on the unit three-torus.
+  Source      4a8238de0ea6ab5808a249b7f8286ccd906f99a9
+  OLean SHA   741b1052407d914976a4c6b62217376217d7c80d8279e6cd0d7953de09f0eaba
+
+PO07
+  Package     PriorityBase/PO07
+  Endpoint    PriorityBase.PO07, PriorityBase.PO07_every_path
+  Scope       Every periodic three-dimensional Leray–Hopf path in the stated energy class has the proved smooth tail and restart uniqueness. The tail begins at the stated cutoff.
+  Source      4a8238de0ea6ab5808a249b7f8286ccd906f99a9
+  OLean SHA   80372acc8b7d0e0a39d6855aa3ff3985c126416fe36845587fb484cccf94bc4b
+
+H12Small
+  Package     PriorityBase/H12Small
+  Endpoint    PriorityBase.H12_sigma_0_small_initialisation
+  Scope       Global positive-time regularity and uniqueness for periodic divergence-free mean-zero data with positive viscosity and strict critical smallness.
+  Source      4a8238de0ea6ab5808a249b7f8286ccd906f99a9
+  OLean SHA   2aaccebce9bd0a087354b2e4852dd7af097276a2b668866e3f8d9442ffcb2d12
+
+AHVRPNT
+  Package     LeanCutout/CompilePackets/AHVRPNT
+  Endpoint    PriorityBase.AHVRPNT.principal_reconstruction
+  Scope       Prime-power reconstruction and convergence against compactly supported continuous real tests for the conductor-one principal character (A21 and A28).
+  Source      fde3d8002ae1b2c7186f1e597c12e3d3cfddb184
+  OLean SHA   04151575d487265abc1d822c0c0f31c0b22e84ceae5c30b4cc7e6ef1fcc69161
+
+MaximalClassicalFront
+  Package     PriorityBase/CanonicalIdentities
+  Endpoint    MethbokeAddon.WeakFouriermanB.smooth_datum_maximal_classical_front_exists
+  Scope       Existence of a maximal classical front for smooth admissible three-torus data at positive viscosity. Its lifetime can be finite.
+  Source      4a8238de0ea6ab5808a249b7f8286ccd906f99a9
+  OLean SHA   68b8faf8ba282f111f60eac8549616a8675cee7c0da2c15373e8f757cd57a35a
+
+SafeH1Restart
+  Package     PriorityBase/CanonicalIdentities
+  Endpoint    MethbokeAddon.QuasiFeffermanA.LerayHopf.exists_safe_h1_restart
+  Scope       Existence of a quantified safe H¹ restart time for the specified whole-space Leray–Hopf path and nonzero datum.
+  Source      4a8238de0ea6ab5808a249b7f8286ccd906f99a9
+  OLean SHA   4a4cc8c0eac097ad62ddeed0a37ca711f83a55a5d5d4630b7ea4a023d03da7b0
+
+PhysicalH1SigmaSectors
+  Package     PriorityBase/CanonicalIdentities
+  Endpoint    MethbokeAddon.QuasiFeffermanA.sum_norm_physicalH1SigmaSector_sq
+  Scope       Six-sector squared-norm identity for Euclidean solenoidal H¹ fields in three dimensions.
+  Source      4a8238de0ea6ab5808a249b7f8286ccd906f99a9
+  OLean SHA   f4efef0bb19145db87c45062d12bada82ab7b0a621d1c5f7877da33f57f9116c
+
+CanonicalEnstrophy
+  Package     PriorityBase/CanonicalIdentities
+  Endpoint    MethbokeAddon.EhrenfestObstruction.initial_front_eventual_canonical_enstrophy_bound
+  Scope       Uniform preterminal enstrophy control for sufficiently large canonical cutoff solutions on a given smooth periodic front.
+  Source      4a8238de0ea6ab5808a249b7f8286ccd906f99a9
+  OLean SHA   63cddc598e434ae084970d256ac2523d4141cf1cb5c0840248db1a2dcf05dcd2
+
+HelicalPower
+  Package     PriorityBase/CanonicalIdentities
+  Endpoint    MethbokeAddon.FDSNR3.phaseSlice_helicalPower
+  Scope       Frequency-wise invariance of helical powers under the stated phase transformation for real Schwartz fields in three dimensions.
+  Source      4a8238de0ea6ab5808a249b7f8286ccd906f99a9
+  OLean SHA   01743333601e7324d35f31c7e23202fde2989b7e8bf56e52fa496b62fcad3748
+
+SeedProducers
+  Package     LeanCutout/CompilePackets/SeedProducers
+  Endpoint    AttackOnStokes.Bridges.M9_4.pinnedConclusion
+  Scope       Forced whole-space and periodic singular seeds at common positive viscosity, with the original forcing and each domain’s specified competitor class.
+  Source      e2e77020471b9b73a0307aab5468b2f8a12cbd18
+  OLean SHA   bc3179404e609a6365942ede09ccece41edffac7e70491fd6df3ade6ab68226c

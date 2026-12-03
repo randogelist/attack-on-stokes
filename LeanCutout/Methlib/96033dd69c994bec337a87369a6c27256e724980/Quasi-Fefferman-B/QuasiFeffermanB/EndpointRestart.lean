@@ -32,7 +32,12 @@ theorem Q05_GOOD_RESTART_SET
     exact ⟨hspos, hs⟩
   · intro s hs
     refine ⟨hs.2.1, LH_POSITIVE_TRACE_ENERGY_SIGMA_ZERO hu ha s hs.1, ?_⟩
-    simpa only [Shift, timeTranslate, add_comm] using hs.2.2
+    have huShift : Shift s u = timeTranslate s u :=
+      funext fun t => congrArg u (add_comm s t)
+    have hGShift : (fun t => G (s + t)) = timeTranslate s G :=
+      funext fun t => congrArg G (add_comm s t)
+    rw [huShift, hGShift]
+    exact hs.2.2
 
 end
 end QuasiFeffermanB
