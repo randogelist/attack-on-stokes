@@ -129,6 +129,7 @@ globs = [
   "QFASafeH1Restart.NonlinearRestart",
   "QFASafeH1Restart.DuhamelContinuity",
   "QFASafeH1Restart.HeatModeEnergy",
+  "QFASafeH1Restart.FourierForcing",
   "QFASafeH1Restart.RelativeTransport",
   "QFASafeH1Restart.WeakMomentumWindow",
 ]
@@ -407,4 +408,4 @@ globs = [
 
 [[lean_lib]]
 name = "PriorityIdentities"
-globs = ["PriorityIdentities", "PriorityIdentities.FouriermanWholeSpace", "PriorityIdentities.FouriermanLattice", "PriorityIdentities.FouriermanHeat", "PriorityIdentities.FouriermanRestart"]
+globs = ["PriorityIdentities", "PriorityIdentities.FouriermanWholeSpace", "PriorityIdentities.FouriermanLattice", "PriorityIdentities.FouriermanHeat", "PriorityIdentities.FouriermanRestart", "PriorityIdentities.FouriermanDyadic", "PriorityIdentities.FouriermanPointwiseEndpoint", "PriorityIdentities.FouriermanReality"]
