@@ -1,0 +1,185 @@
+SM-T08 · Removing interactions with a fixed low frequency from the action test
+
+Fix ν > 0 and use the smooth mean-zero real solenoidal T³ data, the
+real Fourier Gaussian, and the spherical Galerkin paths of
+T3_FixedGaussian.txt. Write Λ = (−Δ)^{1/2}, with multiplier 2π|k|.
+For a sample a and cutoff n+1 write u = u_n^a, H = τ_Q(a), and
+B = ν⁻³ ∫₀ᴴ ‖∇u‖₂⁴ dt. All estimates below hold for any finite H ≥ 0.
+
+1. An unconditional estimate on the actual nonlinear low-mode contribution
+
+Fix any lattice radius m ≥ 1 and put v = P_m u, w = u−v. Write
+J_m = #{k ∈ ℤ³ : 0 < |k| ≤ m}, counting both signs. The critical
+transfer of a divergence-free field z is the real scalar
+T(z) = −⟨(z·∇)z, Λz⟩. Orthogonality removes the Leray and spherical
+projectors when the full Galerkin equation is paired with Λu.
+For the remainder T(u)−T(w), telescope the three arguments of
+the trilinear form. Up to their common sign the three terms are
+
+  ⟨(v·∇)u,Λu⟩,    ⟨(w·∇)v,Λu⟩,    ⟨(w·∇)w,Λv⟩.
+
+Each term contains a low frequency in a different position. Parseval
+and Cauchy–Schwarz on the J_m modes bound the pointwise norms of
+v, ∇v and Λv by √J_m times their respective L² norms, including for
+vector and tensor fields. Put that low factor in L∞ and the other
+two in L². Since ‖Λu‖₂ = ‖∇u‖₂ and Fourier projections contract
+each of these norms, every term is bounded by √J_m ‖u‖₂ ‖∇u‖₂².
+Kinetic energy bounds ‖u‖₂ by ‖a‖₂ and ∫‖∇u‖₂² by ‖a‖₂²/(2ν).
+Consequently, simultaneously over all cutoffs and horizons,
+
+  ∫₀ᴴ |T(u)−T(w)| dt ≤ L_m(a) := 3√J_m ‖a‖₂³/(2ν).                  (1)
+
+This includes arbitrarily large low-mode amplitudes and their
+interactions with any high frequencies. Under the fixed law set
+S=Σ_j exp(−2|k_j|²). The fourth Gaussian moment gives E‖a‖₂⁴ ≤ 3S².
+Thus Pr(L_m > t) ≤ [3√J_m/(2ν)] 3^{3/4} S^{3/2}/t. For fixed m
+the right side can be made smaller than any prescribed tolerance.
+This estimate bounds the terms that actually contain low frequencies.
+The high component w still evolves under the full dynamics.
+
+2. Equivalent large-action test using only three high frequencies
+
+Set Y=‖Λ^{1/2}u‖₂², Z=‖Λ^{3/2}u‖₂², Y_a=‖Λ^{1/2}a‖₂². For each n
+define the maximum of the signed cumulative transfer of w by
+
+  X = max_{0≤s≤H} ∫₀ˢ T(w(t)) dt,                G = Y_a + 2L_m(a).
+
+The maximum is nonnegative because s=0 is included. For measurability
+one can maximize over s=qH with q rational in [0,1] and take the
+supremum: the finite coefficient ODE is continuous in the projected
+initial coefficients and time, and H=τ_Q(a) is continuous.
+Testing the original Galerkin equation against Λu gives exactly
+
+  Y(s) + 2ν∫₀ˢ Z dt = Y(0) + 2∫₀ˢ T(u) dt ≤ G + 2X.                 (2)
+
+By Fourier Cauchy–Schwarz, ‖∇u‖₂⁴ ≤ YZ. Equation (2) therefore gives
+
+  B ≤ (G + 2X)²/(2ν⁴).                                               (3)
+
+Conversely, Hölder with exponents (6,2,3) and mean-zero Sobolev on T³
+give |T(w)| ≤ C ‖∇w‖₂² ‖Λ^{3/2}w‖₂. In detail let C₆ be the
+torus constant for ‖f‖₆ ≤ C₆‖Λf‖₂ on mean-zero vector fields.
+Complex interpolation of the identity from (L²₀,Ḣ¹₀) into (L²,L⁶)
+gives ‖f‖₃ ≤ C₆^{1/2}‖Λ^{1/2}f‖₂. The interpolated domain follows
+from the positive Fourier multiplier on nonzero frequencies. Apply
+this to f=Λw and take C=C₆^{3/2}.
+The projections defining w contract both Sobolev norms. Integrate and
+use Cauchy–Schwarz in time, followed by (2). For c = Cν√(B/2),
+
+  X ≤ C (ν³B)^{1/2}(∫₀ᴴ Z dt)^{1/2} ≤ c√(G+2X)
+    ≤ c√G + X/2 + c²,
+
+so X ≤ 2c√G + 2c². These inequalities hold on each actual sample.
+G is a finite cutoff-independent random variable. For any one sequence
+of cutoffs tending to infinity, B is tight along it iff X is tight
+along it. Explicitly,
+first discard a common event {G>g} of probability below ε/2. Then
+discard the relevant {X>x} or {B>b} events of probability below ε/2
+along that sequence and apply the corresponding deterministic bound.
+The same reasoning applies to uniform tightness or to eventual
+tightness along a fixed subsequence.
+
+Write X_n for the running maximum corresponding to the cutoff n+1.
+Pathwise, sup_n X_n is finite exactly when K = sup_n B_n is finite.
+On {K=∞} the native action dichotomy gives B_n → ∞. By (3),
+X_n ≥ (√(2ν⁴B_n)−G)/2 there and therefore X_n → ∞. Applying Fatou
+to the threshold indicators and bounding X_n by its own supremum
+yields the same iterated-limit test with the new observable:
+
+  μ(K=∞) = lim_{x→∞} liminf_n μ(X_n>x) = lim_{x→∞} limsup_n μ(X_n>x).
+
+Thus the remaining estimate asks whether, for every ε > 0, one finite
+x yields μ(X_n>x) < ε at arbitrarily large physical cutoffs. All
+observations still use the original QFB time. One fixed m, such as
+m=1, suffices. The factor √J_m in (1) grows with m.
+
+3. One helicity output suffices
+
+Let Π₊,Π₋ be the two helical projections of a mean-zero real
+solenoidal field, normalized by curl = Λ(Π₊−Π₋). Define
+T_±(w) = −⟨(w·∇)w, ΛΠ_±w⟩. Then T₊+T₋ = T(w). Their difference is
+−⟨(w·∇)w, curl w⟩ = 0. Indeed (w·∇)w = ∇(|w|²/2)−w×curl w;
+the gradient is orthogonal to the divergence-free curl on the torus
+and the cross product is orthogonal to curl w pointwise. Hence
+T(w)=2T₊(w)=2T₋(w), even though w is not an autonomous solution.
+The residual X is twice the maximum cumulative transfer into either
+choice of high-frequency helicity output. Both helicities of input
+remain present. Estimating this positive running maximum at arbitrary
+tolerance for the fixed Gaussian is the unresolved part of SM-T08.
+
+4. An equivalent nonnegative observable
+
+Set A_± = ΛΠ_±w. The same vector identity gives
+T(w)=⟨w×(A₊−A₋),A₊+A₋⟩=2⟨w×A₊,A₋⟩. Define
+
+  d(t) = min{‖Λ^{3/2}Π₊w(t)‖₂², ‖Λ^{3/2}Π₋w(t)‖₂²},
+  J_n = ∫₀ᴴ d(t) dt.
+
+In the last triple product put w in L⁶, one A in L² and the other
+in L³, choosing the smaller Ḣ^{3/2} norm for the L³ estimate.
+Each helical projector is orthogonal on every Sobolev space. With
+the constant C from §2 this gives |T(w)| ≤ 2C ‖∇u‖₂² √d. By Young's
+inequality, 2|T(w)| ≤ νZ + (4C²/ν)Yd. Hence F(t)=Y(t)+ν∫₀ᵗZ satisfies
+
+  F′ ≤ 2|T(u)−T(w)| + (4C²/ν) d F.
+
+Apply integral Grönwall and (1) to obtain F(t) ≤ G exp(4C²J_n/ν).
+Since Y ≤ F and ∫₀ᴴ Z ≤ F(H)/ν, this gives the one-sided action test
+
+  B ≤ ν⁻⁴ G² exp(8C² J_n/ν).                                        (4)
+
+Conversely J_n ≤ ∫₀ᴴ Z ≤ (G+2X)/(2ν). Section 2 already bounds X in
+terms of B and G. Thus tightness of J_n on any one sequence of
+cutoffs tending to infinity is equivalent to tightness of the
+original actions on that same sequence. In particular any uniform
+expectation bound for J_n along a subsequence would suffice. The
+minimum permits the smaller helical component to change with time.
+It is taken after summing all retained high frequencies in each
+helicity. No distributional bound on this minimum follows from (4).
+
+5. A fixed-energy obstruction within one frequency band
+
+The running signed transfer X has no cutoff-uniform deterministic upper
+bound in terms of just ‖a‖₂ and ν. Here is a family for which X diverges
+even on a time interval shorter than the original QFB time. Fix j ≥ 1,
+K₀=8j, physical lattice cutoff N=2K₀, and any low radius m<K₀. Write
+e_r(x)=exp(2πirx). Take u(0)=(0,U(x),Re f(x,y)) with
+
+  U = j^{−1/2} Σ_{p=K₀}^{K₀+j−1} cos(2πpx),
+  f = j^{−1/2} e_{K₀}(y) [Σ_{q=0}^{j−1} e_q(x)
+                            − i Σ_{h=K₀}^{K₀+2j−1} e_h(x)].
+
+The data are real, mean-zero, solenoidal and supported in
+K₀ ≤ |k| < 2K₀. Parseval gives ‖U‖₂²=1/2, ‖f‖₂²=3 and ‖u(0)‖₂²=2.
+In the exact projected dynamics U(t) follows the heat equation and f
+stays in the y-index K₀ block. It solves
+fₜ=νΔf−2πiK₀ P_N^{sc}(Uf), with scalar Fourier truncation. Thus
+w=u for the full evolution, ‖U(t)‖∞ ≤ √j and ‖f(t)‖₂ ≤ √3. The latter
+bound uses self-adjointness of the compressed real multiplication by U.
+Pairing the real vertical components at y indices ±K₀ gives
+
+  T(u) = ½ Re ∫ (−2πiK₀ U f) conjugate(Λf).
+
+At time zero every contributing pair joins a horizontal index
+0≤q<j to h=q+p for K₀≤p<K₀+j; no pair within either index interval can
+differ by such a p. Put λ_h=2π√(K₀²+h²). The two orders in this pair
+contribute πK₀(λ_h−λ_q)/(2j^{3/2}) together, since the low coefficient
+is real and the high one is negative imaginary. There are j² pairs
+and λ_h−λ_q ≥ 2πK₀(√2−√(65/64)). Hence T(u(0)) ≥ c K₀²√j
+with an absolute constant c>0.
+
+The finite heat multipliers give
+‖U(t)−U(0)‖∞ ≤ CνtK₀²√j. Integrating the scalar equation in L² gives
+‖f(t)−f(0)‖₂ ≤ Ct(νK₀²+K₀√j), since Λ has operator norm ≤4πK₀ on
+this cutoff. Replacing the three arguments of the transfer integral
+one at a time and using these estimates yields
+
+  |T(u(t))−T(u(0))| ≤ C K₀²√j t (νK₀²+K₀√j),
+
+with C independent of j and ν. Thus T ≥ c K₀²√j/2 up to time
+c'/[νK₀²+K₀√j] for a sufficiently small absolute c'>0. This time
+lies below τ_Q=1/(2π²ν⁵) for all sufficiently large j at fixed ν.
+Integrating gives X ≥ c''√j/(ν+√j/K₀), which tends to infinity.
+This example constrains bounds based on kinetic energy alone. The
+construction varies the datum with j and gives no positive Gaussian
+mass at K=∞.

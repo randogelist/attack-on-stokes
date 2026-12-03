@@ -185,3 +185,15 @@ covers more than two thirds of the specified draws at this viscosity,
 simultaneously for all cutoffs. In (3) the high-mode and budget errors
 can be made arbitrarily small. The low-mode residual at fixed ν still requires a
 further argument for SM-T08.
+
+6. Nonlinear evolution beyond the small-W test
+
+T3_CriticalTransfer.txt controls every critical-energy trilinear term
+with at least one mode in a fixed low band, for all data and cutoffs.
+The infinite-budget mass equals the limiting tail of a remaining
+signed transfer involving three high frequencies. T3_LowModeFeedback.txt
+bounds how much dynamically generated distant frequencies can directly
+force a prescribed low band, with a matching fixed-energy example.
+T3_PlanarGalerkins.txt controls leakage of a genuinely nonlinear
+planar core and gives a positive-mass sector strictly outside W < ν.
+The tightness of the remaining high-frequency transfer is open.
