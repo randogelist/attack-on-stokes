@@ -111,14 +111,16 @@ HP05 bundled archive variant, Lean 4.33.0
   Source SHA  899f6cd9ecbab2ce5062faf08ecbbcdad310d1fb6e47c0e1a76d884a7424b888
   Fixed SHA   1b9e6517fec0451c0432f55f05649834c138f9bdcb5b3c4946b947156e3b1588
 
+Upstream milestone coverage
+Five packets add 23 named Lean declarations through 11 selector modules. Their pinned sources, checks and receipts are listed in LeanCutout/CompilePackets/remote-goals.json. The direct binary counts below cover the original 187 selector modules plus these 11. The unconditional register now has 14 package entries.
+
+The storage total measures the persistent Leaner filesystem on the date shown. The separate transitive import size covers the original 187 selectors at 728be16a. The 4,981-path coverage receipt is for source revision a58d7741. The five added packets have their own source and cache checks.
+
 Leaner build-cache measurement
 2026-12-03 11:01 UTC
 Total Lean cache = 268,909,387,776 bytes (268.91 GB, 250.44 GiB)
 Occupied space on the persistent Leaner filesystem = 330,034,151,424 bytes
 
-Current local cutouts add 23 verified named declarations across 5 upstream packets. See LeanCutout/CompilePackets/remote-goals.json.
-
-Endpoint size subtotals for the published baseline
 Registered native selectors = 187
 Declaration-owner .olean files = 89 distinct binaries, 24,505,960 bytes
 Selector .olean files = 187 distinct binaries, 298,952 bytes

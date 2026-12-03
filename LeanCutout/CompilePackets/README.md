@@ -20,7 +20,7 @@ python3 LeanCutout/CompilePackets/ProjectOwners/packet.py stage POIsingFormula "
 lake -d "$work/ising" build
 ```
 
-## Published selector set
+## Original 187 selectors
 
 The original 187 selectors use Lean sources tracked in this checkout. Each selector imports the module that defines its declaration and issues a qualified `#check`. The selectors can be checked independently on their pinned foundation.
 
