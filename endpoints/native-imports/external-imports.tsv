@@ -8499,7 +8499,7 @@ open	mathlib	Mathlib.Topology.Order.OrderClosed	0	-
 open	mathlib	Mathlib.Topology.Order.OrderClosedExtr	0	-
 open	mathlib	Mathlib.Topology.Order.PartialSups	0	-
 open	mathlib	Mathlib.Topology.Order.Priestley	0	-
-open	mathlib	Mathlib.Topology.Order.ProjIcc	1	-
+open	mathlib	Mathlib.Topology.Order.ProjIcc	0	!=! Spine.Bridges.SpectralTrace
 open	mathlib	Mathlib.Topology.Order.Real	0	-
 open	mathlib	Mathlib.Topology.Order.Rolle	0	-
 open	mathlib	Mathlib.Topology.Order.ScottTopology	0	-

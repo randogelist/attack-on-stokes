@@ -292,6 +292,9 @@ MethbokeAddon.QuasiFeffermanA.PhysicalH1Sectors	MethbokeAddon.QuasiFeffermanA.Re
 MethbokeAddon.QuasiFeffermanA.PhysicalH1Sectors	MethbokeAddon.QuasiFeffermanA.SixChargeBudget	project
 MethbokeAddon.QuasiFeffermanA.PhysicalH1SigmaSectors	Init	toolchain
 MethbokeAddon.QuasiFeffermanA.PhysicalH1SigmaSectors	MethbokeAddon.QuasiFeffermanA.SixSectorNaturality	project
+MethbokeAddon.QuasiFeffermanA.PhysicalRoot	Init	toolchain
+MethbokeAddon.QuasiFeffermanA.PhysicalRoot	MethbokeAddon.QuasiFeffermanA.Contracts	project
+MethbokeAddon.QuasiFeffermanA.PhysicalRoot	SingularClosure.Contracts	project
 MethbokeAddon.QuasiFeffermanA.RealFourier	Init	toolchain
 MethbokeAddon.QuasiFeffermanA.RealFourier	Mathlib.Analysis.Fourier.LpSpace	mathlib
 MethbokeAddon.QuasiFeffermanA.RealFourier	Mathlib.Analysis.InnerProductSpace.LinearMap	mathlib
@@ -311,6 +314,11 @@ MethbokeAddon.QuasiFeffermanA.SixSectors	Init	toolchain
 MethbokeAddon.QuasiFeffermanA.SixSectors	Mathlib.Tactic.FinCases	mathlib
 MethbokeAddon.QuasiFeffermanA.SixSectors	Mathlib.Tactic.Linarith	mathlib
 MethbokeAddon.QuasiFeffermanA.SixSectors	MethbokeAddon.QuasiFeffermanA.Contracts	project
+MethbokeAddon.QuasiFeffermanA.ZeroDatum	Init	toolchain
+MethbokeAddon.QuasiFeffermanA.ZeroDatum	MethbokeAddon.QuasiFeffermanA.Energy	project
+MethbokeAddon.QuasiFeffermanA.ZeroDatum	MethbokeAddon.QuasiFeffermanA.LHRestart	project
+MethbokeAddon.QuasiFeffermanA.ZeroDatum	MethbokeAddon.QuasiFeffermanA.PhysicalH1	project
+MethbokeAddon.QuasiFeffermanA.ZeroDatum	MethbokeAddon.QuasiFeffermanA.PhysicalRoot	project
 MethbokeAddon.R3Ehrenfest.Contracts	Init	toolchain
 MethbokeAddon.R3Ehrenfest.Contracts	MethbokeAddon.QuasiFeffermanA.Contracts	project
 MethbokeAddon.R3Ehrenfest.Contracts	SingularClosure.Contracts	project
@@ -1809,7 +1817,6 @@ Spine.Bridges.SpectralInterpolation	Mathlib.MeasureTheory.Integral.MeanInequalit
 Spine.Bridges.SpectralInterpolation	Spine.Bridges.StokesSpectrum	project
 Spine.Bridges.SpectralTrace	Init	toolchain
 Spine.Bridges.SpectralTrace	Mathlib.Topology.ContinuousMap.Compact	mathlib
-Spine.Bridges.SpectralTrace	Mathlib.Topology.Order.ProjIcc	mathlib
 Spine.Bridges.SpectralTrace	Spine.Bridges.WeakTime	project
 Spine.Bridges.StokesBand	Init	toolchain
 Spine.Bridges.StokesBand	Mathlib.Analysis.Calculus.ContDiff.Deriv	mathlib
@@ -2072,6 +2079,7 @@ StrongMeasuremanPhysicalForce	Init	toolchain
 StrongMeasuremanPhysicalForce	Mathlib.MeasureTheory.Constructions.Polish.Basic	mathlib
 StrongMeasuremanPhysicalForce	Mathlib.MeasureTheory.Measure.SeparableMeasure	mathlib
 StrongMeasuremanPhysicalForce	MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution	project
+StrongMeasuremanPhysicalForce	Spine.Bridges.SpectralTrace	project
 StrongMeasuremanPhysicalForce	StrongMeasuremanDecay	project
 StrongMeasuremanPhysicalForce	StrongMeasuremanPhysicalChart	project
 StrongMeasuremanPhysicalForce	StrongMeasuremanPhysicalConvolution	project
@@ -2149,6 +2157,10 @@ XRegular.GalerkinMeasurableData	Init	toolchain
 XRegular.GalerkinMeasurableData	Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions	mathlib
 XRegular.GalerkinMeasurableData	Mathlib.MeasureTheory.Integral.Prod	mathlib
 XRegular.GalerkinMeasurableData	XRegular	project
+XRegular.QFAEquivalence3	Init	toolchain
+XRegular.QFAEquivalence3	MethbokeAddon.QuasiFeffermanA.ZeroDatum	project
+XRegular.QFAEquivalence3	QFASafeH1Restart.Endpoint	project
+XRegular.QFAEquivalence3	XRegular.QFBEquivalence3	project
 XRegular.QFBEquivalence3	Init	toolchain
 XRegular.QFBEquivalence3	NSEABReduction	project
 XRegular.QFBEquivalence3	QuasiFeffermanB.Endpoints.Root	project

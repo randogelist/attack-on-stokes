@@ -39,6 +39,8 @@ The active package has no direct callers left for `Mathlib.Analysis.Real.Pi.Boun
 
 The Stokes import environment still loads both tactic modules through `GGH`. Its before-and-after environments contain the same 2,168 Mathlib modules. The Fourier lattice check removed `Pi.Bounds` from that caller’s environment.
 
+`Spine.Bridges.SpectralTrace` and `StrongMeasuremanPhysicalForce` now share the time map `max 0 (min t T)`, including its values outside the window. The trace no longer calls Mathlib’s interval projection. Both callers use the same membership, identity and continuity proofs. A separate reimport still finds `Mathlib.Topology.Order.ProjIcc` in their transitive environments. [Time map](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/SpectralTrace.lean) · [Physical forcing](../../B-Tier-Major-Major/StrongMeasuremanPhysicalForce.lean)
+
 ## What remains open
 
 `Mathlib` and `Mathlib.Tactic` each still have 16 direct project callers. The transitive list contains 8,312 Mathlib modules, 192 Batteries modules, 132 Aesop modules, 14 Qq modules, 13 Plausible modules, 13 ProofWidgets modules, 10 ImportGraph modules and 4 LeanSearchClient modules. These totals count loaded modules. Each module may provide multiple definitions, proofs or tactics. [Names and callers](direct-external.tsv) · [Full list](external-imports.tsv)

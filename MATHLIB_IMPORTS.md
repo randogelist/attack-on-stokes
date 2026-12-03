@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 11 | 412 | 2.6% |
-| Distinct direct Mathlib import names | 5 | 188 | 2.6% |
-| Active project modules building without external imports | 5 | 593 | 0.8% |
+| Direct Mathlib import sites | 12 | 411 | 2.8% |
+| Distinct direct Mathlib import names | 6 | 187 | 3.1% |
+| Active project modules building without external imports | 5 | 596 | 0.8% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
@@ -208,7 +208,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 2 | — |
 | `Mathlib.Topology.Order.LeftRightNhds` | 1 | — |
-| `Mathlib.Topology.Order.ProjIcc` | 1 | — |
+| `Mathlib.Topology.Order.ProjIcc` | 0 | `!=!` `Spine.Bridges.SpectralTrace` |
 | `Mathlib.Topology.Semicontinuity.Basic` | 1 | — |
 | `Mathlib.Topology.Separation.Hausdorff` | 1 | — |
 | `Mathlib.Topology.Sequences` | 4 | — |
