@@ -62,7 +62,8 @@ theorem qfaTestH1_gradient_ae (f : SpatialMomentumTest) (j : Fin 3) :
       (fun x : Space => fderiv ℝ f.value x (coordinateVector j)) := by
   rw [qfaTestH1_gradient]
   have h := (LineDeriv.lineDerivOp (coordinateVector j) (qfaTestSchwartz f)).coeFn_toLp 2 (volume : Measure Space)
-  simpa only [SchwartzMap.lineDerivOp_apply_eq_fderiv, qfaTestSchwartz] using h
+  filter_upwards [h] with x hx
+  rw [hx, SchwartzMap.lineDerivOp_apply_eq_fderiv] <;> rfl
 
 /-- The fourth Fourier moment is supplied by the actual weak Hessian.
 This reuses exactly the first-gradient Plancherel identity twice. -/
