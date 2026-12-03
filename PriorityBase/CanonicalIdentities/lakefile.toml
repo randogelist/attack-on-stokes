@@ -629,6 +629,7 @@ globs = [
   "Spine.Bridges.PeriodicFlux",
   "Spine.Bridges.PeriodicInterpolation",
   "Spine.Bridges.PeriodicStokes",
+  "Spine.Bridges.BilinearMidpoint",
   "Spine.Bridges.PhysicalGraph",
   "Spine.Bridges.Prelude",
   "Spine.Bridges.ProjectedTensor",

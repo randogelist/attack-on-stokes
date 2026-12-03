@@ -1,7 +1,6 @@
 import Spine.Bridges.PhysicalGraph
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Tactic.Module
 import Mathlib.Topology.MetricSpace.Cauchy
 import Mathlib.Tactic.Linarith
 import Spine.Bridges.M4_2
@@ -125,9 +124,7 @@ theorem layerEstimateOfQuadraticResponse
       _ ≤ M := by linarith [norm_add_le u v]
   have hmid : L z (u - v) = ctx.graph u - ctx.graph v := by
     rw [linear, graph, graph]
-    simp only [z, map_add, map_sub, map_smul, add_apply,
-      sub_apply, smul_apply]
-    module
+    exact PhysicalGraph.midpointDifference Q u v
   rw [hu, hv] at hmid
   have inv := congrArg (L z).symm hmid
   simp only [ContinuousLinearEquiv.symm_apply_apply] at inv
