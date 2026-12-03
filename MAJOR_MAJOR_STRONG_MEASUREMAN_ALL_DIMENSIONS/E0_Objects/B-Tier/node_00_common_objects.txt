@@ -1,0 +1,39 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 00   COMMON OBJECTS
+B-Tier   |   Stage 0   |   definition required
+
+Inputs      None
+Feeds       01, 02, 03, 04, 05, 06, 12, 19, 20
+Register    SM-T09, SM-R09
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+For H ∈ {1,2,…,∞}, choose witness sets G_H and readouts π_H. Define w ∼ w′ ⇔
+π_H(w)=π_H(w′). The induced map G_H/∼ → A_H is bijective by definition.
+
+ARGUMENT OR PROOF TASK
+Write down chart validity, the half-line norm and admission test, the pressure gauge
+and the solution class. Decide whether global witnesses are compatible families or
+elements of an independently specified half-line space.
+
+HANDOFF
+Give one definition of π∞ and its domain for both proof routes. In the independent
+half-line model, realization of compatible families stays an obligation.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+PROJECT_GOAL.txt  |  1. MACRO TARGET
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/PROJECT_GOAL.txt#L9
+
+Strong_measureman.txt  |  1. Fix the objects before taking limits
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/Strong_measureman.txt#L14
+
+T3_STRONG_MEASUREMAN_PLAN.md  |  The theorem the pieces must prove
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/endpoints/T3_STRONG_MEASUREMAN_PLAN.md#L5

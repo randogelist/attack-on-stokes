@@ -1,0 +1,45 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 02   STOKES COORDINATES
+B-Tier   |   Stage 1   |   domain realization
+
+Inputs      00
+Feeds       10, 11
+Register    GGH unforced spine
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+For s_c=d/2−1, seek a Hilbert isometry I_m u = (tr₀u, ∂ₜu+νL_Ωu) from X_m onto H_c ⊕
+Y_m.
+
+ARGUMENT OR PROOF TASK
+Use the Stokes operator L_Ω and invert the coordinates by heat evolution plus the
+Duhamel integral of the force. Specify the weighted norm, low-frequency behavior and
+trace continuity.
+
+HANDOFF
+Supply an inverse on the entire product and a bounded bilinear Duhamel map Q on X_m.
+Give the domain and dimension range of each estimate.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+UNFORCED.md  |  M4 — Global Hilbert structure
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/docs/UNFORCED.md#L93
+
+GGH.txt  |  1. Construct the physical coordinates (M4.1 and M4.5)
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major/GGH.txt#L22
+
+M4_1R_Native.lean  |  native_conclusion
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/M4_1R_Native.lean#L105
+
+CriticalDuhamel.lean  |  native_conclusion
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/CriticalDuhamel.lean#L38
+
+DIMENSIONAL_BRIDGE_GRAPH.md  |  External theorem inputs by dimension and domain
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/endpoints/DIMENSIONAL_BRIDGE_GRAPH.md#L37

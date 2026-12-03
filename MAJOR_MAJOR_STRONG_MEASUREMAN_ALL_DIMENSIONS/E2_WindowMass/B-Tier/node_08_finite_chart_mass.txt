@@ -1,0 +1,39 @@
+MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS
+NODE 08   FINITE CHART MASS
+B-Tier   |   Stage 2   |   open probability input
+
+Inputs      (01 + 04)
+Feeds       09
+Register    SM-T09, SM-R09
+
+SETTING
+Unforced NSE. Fix d ≥ 2, Ω = Tᵈ or Rᵈ, and ν > 0. S is the smooth mean-zero solenoidal
+torus core or the solenoidal Schwartz core. μ is the fixed full-support Gaussian for
+(d, Ω). G_H denotes admitted witnesses, A_H = π_H(G_H) their initial traces, and Reg_H
+the regular data through H. Use completed measurable events.
+
+CLAIM
+For each m and ε>0, seek k≥2 and a finite list V of valid charts of size ≤k with
+μ(⋃_{v∈V}{γ_m(·,v)<1−1/k})>1−ε.
+
+ARGUMENT OR PROOF TASK
+Under 04 the tests are open. Second countability gives a countable subcover for each
+A_{m,k}. Continuity from below reduces full window mass to the displayed finite-list
+test.
+
+HANDOFF
+Give an overlap-aware lower bound for the union at every tolerance. A Galerkin ball
+counts only after its traces have been lifted to the chosen GGH charts.
+
+PUBLISHED ENTRY POINTS
+attack-on-stokes/main at 131f3978cfdc776f19e43a0e73ca3dad783160d2
+Source scope is preserved. These links do not certify the proposed node.
+
+GGH.txt  |  2. Obtain an ordinary solution from a strict certificate (M4.2–M4.4, M3)
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major/GGH.txt#L47
+
+T3_FixedGaussian.txt  |  4. An explicit positive probability bound
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/T3_FixedGaussian.txt#L112
+
+T3_GalerkinCover.txt  |  3. A finite Gaussian probability test
+https://github.com/randogelist/attack-on-stokes/blob/131f3978cfdc776f19e43a0e73ca3dad783160d2/B-Tier-Major-Major/T3_GalerkinCover.txt#L90
