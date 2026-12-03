@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	10	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! QuasiFeffermanB.ThetaSchur, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.LinearBudget, !=! SingularClosure.SixChannels
+open	mathlib	Mathlib	8	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! QuasiFeffermanB.CaloricKernel, !=! QuasiFeffermanB.ThetaSchur, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.CubicBudget, !=! SingularClosure.LinearBudget, !=! SingularClosure.SixChannels
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -2121,10 +2121,10 @@ open	mathlib	Mathlib.Analysis.Calculus.Deriv.AffineMap	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Basic	5	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Comp	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.CompMul	0	-
-open	mathlib	Mathlib.Analysis.Calculus.Deriv.Inv	0	-
+open	mathlib	Mathlib.Analysis.Calculus.Deriv.Inv	1	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Inverse	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Linear	0	-
-open	mathlib	Mathlib.Analysis.Calculus.Deriv.MeanValue	2	-
+open	mathlib	Mathlib.Analysis.Calculus.Deriv.MeanValue	3	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Mul	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Pi	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Polynomial	0	-
@@ -2712,7 +2712,7 @@ open	mathlib	Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow
 open	mathlib	Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Exp	1	-
-open	mathlib	Mathlib.Analysis.SpecialFunctions.ExpDeriv	6	-
+open	mathlib	Mathlib.Analysis.SpecialFunctions.ExpDeriv	7	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Exponential	2	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.FrullaniIntegral	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Gamma.Basic	0	-
@@ -5874,7 +5874,7 @@ open	mathlib	Mathlib.MeasureTheory.Integral.FinMeasAdditive	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.Gamma	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.Indicator	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntegrableOn	0	-
-open	mathlib	Mathlib.MeasureTheory.Integral.IntegralEqImproper	1	-
+open	mathlib	Mathlib.MeasureTheory.Integral.IntegralEqImproper	2	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalAverage	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun	5	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic	3	-
@@ -7751,7 +7751,7 @@ open	mathlib	Mathlib.Tactic.IntervalCases	0	-
 open	mathlib	Mathlib.Tactic.IrreducibleDef	0	-
 open	mathlib	Mathlib.Tactic.Lemma	0	-
 open	mathlib	Mathlib.Tactic.Lift	0	-
-open	mathlib	Mathlib.Tactic.Linarith	9	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections, !=! XRegular.Action
+open	mathlib	Mathlib.Tactic.Linarith	10	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections, !=! XRegular.Action
 open	mathlib	Mathlib.Tactic.Linarith.Datatypes	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Frontend	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Lemmas	0	-
@@ -7880,7 +7880,7 @@ open	mathlib	Mathlib.Tactic.RenameBVar	0	-
 open	mathlib	Mathlib.Tactic.Replace	0	-
 open	mathlib	Mathlib.Tactic.RewriteSearch	0	-
 open	mathlib	Mathlib.Tactic.Rify	0	-
-open	mathlib	Mathlib.Tactic.Ring	9	!=! Spine.M01.CriticalStokes
+open	mathlib	Mathlib.Tactic.Ring	10	!=! Spine.M01.CriticalStokes
 open	mathlib	Mathlib.Tactic.Ring.Basic	0	-
 open	mathlib	Mathlib.Tactic.Ring.Common	0	-
 open	mathlib	Mathlib.Tactic.Ring.Compare	0	-

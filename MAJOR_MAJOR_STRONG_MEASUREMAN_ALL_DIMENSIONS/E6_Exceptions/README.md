@@ -4,7 +4,7 @@ The exceptional sets may depend on viscosity. The packet’s further meagreness 
 
 Public module [MMExceptions.lean](MMExceptions.lean) · Lean declaration [sparse_exceptions](../dependencies/MMExceptions.lean)
 
-The proof of both nullities uses the project’s null ideal and the original witness readout. It compiles with Lean alone and has no axiom dependencies. The public theorem applies it to the supplied probability measure and still loads 1,431 Mathlib modules. E5 supplies a frontier in the assembled theorem. [Native proof](TraceExceptions.lean) · [Measure specialization](../dependencies/MMExceptions.lean)
+The proof of both nullities uses the project’s null ideal and the original witness readout. It compiles with Lean alone and has no axiom dependencies. The measure specialization applies it to the supplied probability law. E5 supplies a frontier in the assembled theorem. [Native proof](TraceExceptions.lean) · [Measure specialization](../dependencies/MMExceptions.lean)
 
 ## Extract both null sets
 
@@ -31,5 +31,11 @@ For the optional topological conclusion, write breakdown as the countable union 
 
 - [19 · Universal constructive admission](B-Tier/node_19_universal_constructive_admission.txt) — Independent question about admission of every datum.
 - [20 · Heisenberg–Ehrenfest witness](B-Tier/node_20_heisenberg–ehrenfest_witness.txt) — Independent question about the existence of an exceptional witness.
+
+### Conditional Lean result for node 20
+
+On the unit three-torus, `T3_HEISENBERG_EHRENFEST_OBSTRUCTION ν hν hpass` requires a single physical witness. At that viscosity, one smooth original datum must have infinite supremum of its canonical cutoff actions on one finite positive horizon. It concludes `¬ NSE_B ν` and failure of surjectivity of the selected global trace. The pointwise theorem also bounds that datum’s maximal lifespan by the same horizon. The witness assertion has the Lean name `TorusHeisenbergEhrenfestConjecture ν hν`. The theorem `torus_conjecture_iff_not_nseB` proves that its existence is equivalent to failure of universal smooth unforced periodic regularity at that viscosity. Constructing the witness remains open. A single exceptional datum is compatible with node 17’s zero-measure conclusion. [Periodic theorem](TorusHeisenbergEhrenfest.lean) · [Node 20 instructions](B-Tier/INSTRUCTIONS.md#20--heisenbergehrenfest-witness)
+
+Run `lake --no-cache build StrongMeasuremanTorusObstruction` from `PriorityBase/CanonicalIdentities` and import `MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.TorusHeisenbergEhrenfest`. The dimension-independent implication is available through the usual E6 import. [General obstruction](HeisenbergEhrenfest.lean)
 
 [All-dimensions assembly plan](../ASSEMBLY_PLAN.md) · [Seven-endpoint B-Tier index](../../B-Tier-Major-Major/README.md#seven-endpoint-spine) · [Dependency register](../../endpoints/MAJOR_MAJOR_SPINE.json)
