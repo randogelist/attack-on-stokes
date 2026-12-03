@@ -144,6 +144,43 @@ theorem continuous_of_cover {k : ℕ} {E : Type*} [TopologicalSpace E] {f : Toru
   exact (IsOpenQuotientMap.piMap (fun _ : Fin k => circ)).continuous_comp_iff.mp
     (h.comp (PiLp.continuous_toLp 2 (fun _ : Fin k => ℝ)))
 
+/-- Constant linear combinations preserve the physical data class on the torus. -/
+theorem admissible_linearCombination {c a : Physical.Field (d+1)}
+    (hc : Admissible c) (ha : Admissible a) (r s : ℝ) :
+    Admissible (r • c + s • a) := by
+  let C := fun x : Space (d+1) => c (quotientPoint x)
+  let A := fun x : Space (d+1) => a (quotientPoint x)
+  have combined : ContDiff ℝ ∞ (fun x => r • C x + s • A x) :=
+    ((contDiff_const (c := r)).smul hc.1).add ((contDiff_const (c := s)).smul ha.1)
+  refine ⟨combined, ?_, ?_⟩
+  · intro y
+    obtain ⟨x, rfl⟩ := onto y
+    have dC : DifferentiableAt ℝ C x := (hc.1.differentiable (by simp)) x
+    have dA : DifferentiableAt ℝ A x := (ha.1.differentiable (by simp)) x
+    have dx : fderiv ℝ (fun z => r • C z + s • A z) x =
+        r • fderiv ℝ C x + s • fderiv ℝ A x := by
+      exact ((dC.hasFDerivAt.const_smul r).add (dA.hasFDerivAt.const_smul s)).fderiv
+    have div : divergence (r • c + s • a) (quotientPoint x) =
+        r * divergence c (quotientPoint x) + s * divergence a (quotientPoint x) := by
+      unfold divergence
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [first (v := r • c + s • a) combined, first hc.1, first ha.1]
+      change (fderiv ℝ (fun z => r • C z + s • A z) x (coordinateVector i)) i = _
+      rw [dx]
+      rfl
+    rw [div, hc.2.1, ha.2.1, mul_zero, mul_zero, add_zero]
+  · have ic : Integrable c := (continuous_of_cover hc.1.continuous).integrable_of_hasCompactSupport
+        (HasCompactSupport.of_compactSpace c)
+    have ia : Integrable a := (continuous_of_cover ha.1.continuous).integrable_of_hasCompactSupport
+        (HasCompactSupport.of_compactSpace a)
+    have ir : Integrable (fun x => r • c x) := ic.smul r
+    have is : Integrable (fun x => s • a x) := ia.smul s
+    change (∫ x, r • c x + s • a x) = 0
+    rw [integral_add ir is, integral_smul, integral_smul, hc.2.2, ha.2.2]
+    simp
+
 /-- The native zero-mean gauge also fixes the pressure, including at the initial time. -/
 theorem pressure_eq {ν T : ℝ} (hν : 0 ≤ ν) {a : Physical.Field (d+1)}
     {u v : Physical.Velocity (d+1)} {p q : Periodic.Pressure (d+1)}

@@ -13,6 +13,10 @@ build LeanCutout/CompilePackets/Spine \
   +Spine.Bridges.PriorityBaseDimensional:leanArts \
   +PriorityIdentities.PhasePowerPeriodic:leanArts
 build PriorityBase/H0108 \
+  +PriorityBase.PeriodicWindowGluing:leanArts \
+  +PriorityBase.DimensionalAscent:leanArts \
+  +PriorityBase.DimensionalAction:leanArts \
+  +PriorityBase.AllDimensionalDomain:leanArts \
   +PriorityBase.CriticalPath:leanArts \
   +PriorityBase.EnstrophyBootstrap:leanArts \
   +PriorityBase.LowModeAction:leanArts \
