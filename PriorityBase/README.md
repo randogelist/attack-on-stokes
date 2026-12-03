@@ -17,6 +17,8 @@ The ten rows below follow the [Priority-Base table](../README.md#priority-base).
 
 The [firstFour theorem](../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/PriorityBaseDimensional.lean) collects the first four rows at a common d = q + 2 and a common positive viscosity.
 
+In dimension three, the native H0108 and PO07 theorems use the same torus datum. At each fixed ν > 0, the whole-space and periodic solvability statements are equivalent exactly when existence of a whole-space obstruction is equivalent to existence of a periodic maximal classical front ending at or before its datum’s QFB cutoff. Every Leray–Hopf path from that datum has a smooth tail, energy equality and a unique future after each strictly later time. The two cross-domain obstruction transfers remain open. [Three-dimensional QFB equivalence](CanonicalIdentities/XRegular/QFBEquivalence3.lean)
+
 From a checkout with the pinned Lean toolchain and package dependencies, run the [family check](check-generalizations.sh) from the repository root. Each target uses the Lake package that owns its inputs.
 
 ```sh

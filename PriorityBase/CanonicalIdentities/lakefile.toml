@@ -449,6 +449,22 @@ globs = [
   "StrongMeasuremanDynamicalTail",
 ]
 
+[[lean_lib]]
+name = "NativeQFBEndpoint"
+srcDir = "../../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B"
+roots = []
+globs = ["QuasiFeffermanB.Endpoints.CaloricBudget", "QuasiFeffermanB.Endpoints.Root"]
+
+[[lean_lib]]
+name = "QFBWholeSpaceContracts"
+srcDir = "../../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material"
+roots = []
+globs = ["MethbokeAddon.R3Ehrenfest.Contracts"]
+
+[[lean_lib]]
+name = "NSEABReduction"
+srcDir = "../../LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1"
+
 # Opt-in source candidate. The default audited assembly is unchanged.
 [[lean_lib]]
 name = "XRegular"
@@ -458,6 +474,7 @@ globs = [
   "XRegular.Comparison",
   "XRegular.Terminal",
   "XRegular.StrongMeasuremanBudget",
+  "XRegular.QFBEquivalence3",
   "XRegular.GalerkinFlowMeasurability",
   "XRegular.GalerkinFlowContinuity",
   "XRegular.GalerkinMeasurableData",
