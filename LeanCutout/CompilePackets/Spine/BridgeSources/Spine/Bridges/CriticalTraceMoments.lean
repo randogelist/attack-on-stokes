@@ -1,4 +1,5 @@
 import Spine.Bridges.CriticalHighMoments
+import Spine.Bridges.CriticalGraphCovariance
 
 namespace AttackOnStokes.Bridges.CriticalTraceMoments
 open MeasureTheory Set Filter FourierTrace StokesSpectrum CriticalSmoothingTrace CriticalMetric
@@ -114,6 +115,38 @@ theorem radial {W : Radius M} (D : Fin d → Direction W)
   simp_rw [weight] at w
   exact w
 
+/-- The measured derivative of every order supplied by the graph orbit has a single
+continuous representative, uniformly bounded in the original Hilbert norm on Icc 0 T. -/
+theorem continuousCoordinate {W : Radius M} (D : Direction W)
+    (x : GraphData.Data M T) (j : ℕ)
+    (smooth : ContDiffAt ℝ j (fun h => CriticalPhaseAction.data M D.q D.meas D.odd h T x) 0) :
+    ∃ (f : ℝ → H M) (C : ℝ), ContinuousOn f (Icc 0 T) ∧ ∀ t (ht : t ∈ Icc 0 T),
+      ‖f t‖ ≤ C ∧ ⇑(f t).val =ᵐ[M.μ] fun ξ =>
+        (((D.q ξ : ℂ)*Complex.I)^j) • eval M b hT hν t ht x ξ := by
+  obtain ⟨z,hz⟩ := coordinate M b hT hν D x j smooth (fun h =>
+    CriticalGraphCovariance.solve_high (b:=b) M hT hν
+      (CriticalPhaseAction.space M D.q D.meas D.odd h).toContinuousLinearMap
+      (CriticalPhaseAction.space_multiplier M D.q D.meas D.odd h) x)
+  let f := StokesEvaluation.trace (scale M) hT (GraphData.solve M b hT hν z)
+  have hc : ContinuousOn f (Icc 0 T) := StokesEvaluation.trace_cont _ _ _
+  obtain ⟨C,hC⟩ := (isCompact_Icc (a:=(0:ℝ)) (b:=T)).exists_bound_of_continuousOn hc
+  exact ⟨f,C,hc,fun t ht => ⟨hC t ht,hz t ht⟩⟩
+
+/-- All-times radial control from the physical translation differentiability alone. -/
+theorem nativeRadial {W : Radius M} (D : Fin d → Direction W)
+    (radius : ∀ ξ, W.ρ ξ = Real.sqrt (∑ i, (D i).q ξ ^ 2))
+    (x : GraphData.Data M T) (j : ℕ)
+    (smooth : ∀ i, ContDiffAt ℝ j (fun h => CriticalPhaseAction.data M (D i).q
+      (D i).meas (D i).odd h T x) 0) :
+    ∀ t ∈ Icc 0 T, moment W j
+      (StokesEvaluation.trace (scale M) hT (GraphData.solve M b hT hν x) t) :=
+  radial M b hT hν D radius x j smooth (fun i h =>
+    CriticalGraphCovariance.solve_high (b:=b) M hT hν
+      (CriticalPhaseAction.space M (D i).q (D i).meas (D i).odd h).toContinuousLinearMap
+      (CriticalPhaseAction.space_multiplier M (D i).q (D i).meas (D i).odd h) x)
+
+#print axioms nativeRadial
+#print axioms continuousCoordinate
 #print axioms coordinate
 #print axioms radial
 end
