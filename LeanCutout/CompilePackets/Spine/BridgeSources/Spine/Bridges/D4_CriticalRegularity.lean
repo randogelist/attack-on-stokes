@@ -1,6 +1,5 @@
 import Spine.Bridges.M3_1
-import Spine.Bridges.CriticalTraceReadout
-import Spine.Bridges.CriticalRestartRestriction
+import Spine.Bridges.CriticalInteriorPhysical
 
 /-! Positive-time physical regularity of one global critical trajectory from
 the native M3.1 restart calibration on arbitrarily long finite horizons. -/
