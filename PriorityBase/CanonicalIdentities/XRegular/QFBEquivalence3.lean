@@ -84,8 +84,8 @@ theorem nseAB_iff_transfer_before_qfb_cutoff (ν : ℝ) (hν : 0 < ν) :
   have before (a : SmoothDatum) (u : Velocity) (p : Pressure) (τ : ℝ≥0∞)
       (F : WeakFouriermanB.MaximalClassicalFront ν a.val u p τ) :
       qfbBudget3 ν hν a = ⊤ ↔ τ ≤ ENNReal.ofReal (torusQFBWindow ν a) := by
-    simpa only [not_lt, top_le_iff] using
-      (T3_SUP_ACTION_LT_TOP_IFF_BEFORE ν hν a u p τ F _
+    simpa only [qfbBudget3, not_lt, top_le_iff] using
+      (T3_SUP_ACTION_LT_TOP_IFF_BEFORE ν hν a u p τ F (torusQFBWindow ν a)
         (CUTOFF_NONNEG (criticalL2Representative a.val) hν)).not
   constructor
   · rintro ⟨a, h, tails⟩
