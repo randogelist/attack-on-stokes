@@ -1,7 +1,7 @@
 import Spine.Bridges.M3_1
 import Spine.Bridges.CriticalPositiveContinuity
-import Spine.Bridges.CriticalTimeRegularity
-import Spine.Bridges.CriticalPhysical
+import Spine.Bridges.CriticalCoefficientTime
+import Spine.Bridges.CriticalPhysicalReality
 import Spine.Bridges.CriticalSpatialSynthesis
 import Spine.Bridges.CriticalVelocityFamilies
 import Spine.Bridges.CriticalCanonicalRate
