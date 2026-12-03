@@ -778,7 +778,9 @@ QuasiFeffermanB.CaloricAdmission	Init	toolchain
 QuasiFeffermanB.CaloricAdmission	SingularClosure.CriticalPositiveFlow	project
 QuasiFeffermanB.CaloricAdmission	SingularClosure.CriticalSerrinUniqueness	project
 QuasiFeffermanB.CaloricBarrier	Init	toolchain
-QuasiFeffermanB.CaloricBarrier	Mathlib	mathlib
+QuasiFeffermanB.CaloricBarrier	Mathlib.Analysis.Real.Sqrt	mathlib
+QuasiFeffermanB.CaloricBarrier	Mathlib.Tactic.Ring	mathlib
+QuasiFeffermanB.CaloricBarrier	Mathlib.Topology.Order.IntermediateValue	mathlib
 QuasiFeffermanB.CaloricBootstrap	Init	toolchain
 QuasiFeffermanB.CaloricBootstrap	QuasiFeffermanB.CaloricBarrier	project
 QuasiFeffermanB.CaloricBootstrap	QuasiFeffermanB.CaloricFiniteNorm	project
@@ -2163,7 +2165,8 @@ StrongMeasuremanTraceMeasurability	MeasuremanAnalyticEvents	project
 StrongMeasuremanWindowCore	Init	toolchain
 StrongMeasuremanWindowCore	Spine.M07.Readout	project
 StrongMeasuremanWindowSets	Init	toolchain
-StrongMeasuremanWindowSets	Mathlib.Data.Set.BooleanAlgebra	mathlib
+StrongMeasuremanWindowSets	Mathlib.Data.Set.Basic	mathlib
+StrongMeasuremanWindowSets	Mathlib.Order.SetNotation	mathlib
 StrongMeasuremanWindowSets	StrongMeasuremanWindowCore	project
 StrongMeasuremanWindows	Init	toolchain
 StrongMeasuremanWindows	StrongMeasuremanProbability	project

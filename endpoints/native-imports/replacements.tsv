@@ -40,3 +40,5 @@ mark	caller	retired_import	replacement
 !=!	PriorityIdentities.FouriermanRestart	Mathlib.Topology.MetricSpace.Contracting	The complete Fourier trajectory ball contains the unique Picard fixed point of the half-Lipschitz quadratic response.
 !=!	QFASafeH1Restart.DuhamelContinuity	Mathlib.Topology.MetricSpace.Contracting	The half-Lipschitz Duhamel response preserves its closed ball; Picard iteration gives its unique fixed point there.
 !=!	Spine.M02.CriticalFixedPoint	Mathlib.Topology.MetricSpace.Contracting	Picard iteration on the complete invariant ball gives a fixed response under the strict critical gauge.
+!=!	StrongMeasuremanWindowSets	Mathlib.Data.Set.BooleanAlgebra	range_global_eq_iInter_cofinal reconstructs the global trace from witnesses at cofinal horizons, and finiteTraces_exhaust_cofinal exhausts each window from cofinal budgets
+!=!	QuasiFeffermanB.CaloricBarrier	Mathlib	below_of_no_hit controls positive heat gain, and continuity excludes the separated nonzero gains in the zero-budget case

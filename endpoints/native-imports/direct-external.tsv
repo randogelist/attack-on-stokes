@@ -1,5 +1,5 @@
 package	imported_module	importing_project_modules	replaced_at
-mathlib	Mathlib	ModifiedNSE.Euclidean, QFA.Endpoints.Comparison.RelativeEnergy, QFA.Endpoints.Energy.ProductBudget, QFA.Endpoints.Representation.EnergyProfile, QuasiFeffermanB.CaloricBarrier, QuasiFeffermanB.CaloricConvolution, QuasiFeffermanB.CaloricKernel, QuasiFeffermanB.CaloricMultiplier, QuasiFeffermanB.ThetaGaussian, QuasiFeffermanB.ThetaSchur, SingularClosure.Contracts, SingularClosure.CriticalTrace, SingularClosure.CriticalUniqueness, SingularClosure.CubicBudget, SingularClosure.LinearBudget	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+mathlib	Mathlib	ModifiedNSE.Euclidean, QFA.Endpoints.Comparison.RelativeEnergy, QFA.Endpoints.Energy.ProductBudget, QFA.Endpoints.Representation.EnergyProfile, QuasiFeffermanB.CaloricConvolution, QuasiFeffermanB.CaloricKernel, QuasiFeffermanB.CaloricMultiplier, QuasiFeffermanB.ThetaGaussian, QuasiFeffermanB.ThetaSchur, SingularClosure.Contracts, SingularClosure.CriticalTrace, SingularClosure.CriticalUniqueness, SingularClosure.CubicBudget, SingularClosure.LinearBudget	!=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 mathlib	Mathlib.Algebra.BigOperators.Fin	ModifiedNSE.DimensionOne, SingularClosure.SixChannels	-
 mathlib	Mathlib.Algebra.BigOperators.Ring.Finset	ModifiedNSE.LatticeMoments	-
 mathlib	Mathlib.Algebra.Module.ZLattice.Summable	SingularClosure.LatticeSobolevSummability	-
@@ -73,6 +73,7 @@ mathlib	Mathlib.Analysis.ODE.ExistUnique	SingularClosure.DissipativeODE	-
 mathlib	Mathlib.Analysis.ODE.Gronwall	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, SingularClosure.DissipativeODE	-
 mathlib	Mathlib.Analysis.ODE.PicardLindelof	SingularClosure.DissipativeODE	-
 mathlib	Mathlib.Analysis.PSeries	ModifiedNSE.LatticeMoments, PriorityIdentities.FouriermanLattice	-
+mathlib	Mathlib.Analysis.Real.Sqrt	QuasiFeffermanB.CaloricBarrier	!=! QFA.Endpoints.Restart.HilbertTrace
 mathlib	Mathlib.Analysis.SpecialFunctions.Complex.Log	MethbokeAddon.FDSN.Phase	-
 mathlib	Mathlib.Analysis.SpecialFunctions.Exp	StrongMeasuremanGaussianDecay	-
 mathlib	Mathlib.Analysis.SpecialFunctions.ExpDeriv	MethbokeAddon.FDSN.TimePhase, ModifiedNSE.DimensionInitial, ModifiedNSE.ShearGeneral, QFASafeH1Restart.HeatModeEnergy, Spine.Bridges.GraphFourierOrbits	-
@@ -95,7 +96,7 @@ mathlib	Mathlib.Analysis.SumIntegralComparisons	PriorityIdentities.FouriermanLat
 mathlib	Mathlib.Data.Fintype.Perm	PriorityIdentities.H1SectorPartition	-
 mathlib	Mathlib.Data.Pi.Interval	PriorityIdentities.FouriermanLattice	-
 mathlib	Mathlib.Data.Real.Basic	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects, Spine.M02.CriticalAdmission	-
-mathlib	Mathlib.Data.Set.BooleanAlgebra	StrongMeasuremanWindowSets	-
+mathlib	Mathlib.Data.Set.Basic	StrongMeasuremanWindowSets	-
 mathlib	Mathlib.Dynamics.Ergodic.MeasurePreserving	QFA.Endpoints.Restart.TimeTranslate, QuasiFeffermanB.TimeTranslate	-
 mathlib	Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct	StrongMeasuremanGaussianModes	-
 mathlib	Mathlib.LinearAlgebra.CrossProduct	MethbokeAddon.FDSNR3.Contracts	-
@@ -147,6 +148,7 @@ mathlib	Mathlib.MeasureTheory.Measure.Restrict	QuasiFeffermanB.Endpoints.LerayHo
 mathlib	Mathlib.MeasureTheory.Measure.SeparableMeasure	StrongMeasuremanPhysicalForce	-
 mathlib	Mathlib.MeasureTheory.Measure.Support	StrongMeasuremanGaussianSupport	-
 mathlib	Mathlib.MeasureTheory.Measure.Typeclasses.Probability	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects, StrongMeasuremanFiniteSections, StrongMeasuremanProbability	-
+mathlib	Mathlib.Order.SetNotation	StrongMeasuremanWindowSets	-
 mathlib	Mathlib.Probability.Distributions.Gaussian.Basic	StrongMeasuremanGaussianLimits	-
 mathlib	Mathlib.Probability.Distributions.Gaussian.Real	StrongMeasuremanGaussianCoefficients, StrongMeasuremanGaussianMarginals, StrongMeasuremanGaussianTailBounds	-
 mathlib	Mathlib.Probability.Independence.InfinitePi	StrongMeasuremanGaussianCoefficients	-
@@ -160,7 +162,7 @@ mathlib	Mathlib.Tactic.Linarith	MethbokeAddon.EhrenfestObstruction.SmallForcingB
 mathlib	Mathlib.Tactic.LinearCombination	MethbokeAddon.FDSN.ForcedFourierEvolution	-
 mathlib	Mathlib.Tactic.NormNum	MethbokeAddon.FDSNR3.Helical, QFA.Endpoints.Representation.Complexification, XRegular.Action	-
 mathlib	Mathlib.Tactic.Positivity	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.TimeBump, QFA.Endpoints.GoodTime.Cutoff, XRegular.Action	!=! Spine.M02.CriticalAdmission
-mathlib	Mathlib.Tactic.Ring	MethbokeAddon.EhrenfestObstruction.PressureFourier, MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.ModalEnergy, MethbokeAddon.FDSN.Phase, MethbokeAddon.FDSN.TriadCancellation, MethbokeAddon.FDSNR3.Helical, QFA.Endpoints.GoodTime.Cutoff	!=! Spine.M01.CriticalStokes
+mathlib	Mathlib.Tactic.Ring	MethbokeAddon.EhrenfestObstruction.PressureFourier, MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.ModalEnergy, MethbokeAddon.FDSN.Phase, MethbokeAddon.FDSN.TriadCancellation, MethbokeAddon.FDSNR3.Helical, QFA.Endpoints.GoodTime.Cutoff, QuasiFeffermanB.CaloricBarrier	!=! Spine.M01.CriticalStokes
 mathlib	Mathlib.Topology.Algebra.Group.Quotient	ModifiedNSE.InitialEnergy	-
 mathlib	Mathlib.Topology.Algebra.InfiniteSum.ENNReal	MethbokeAddon.WeakFouriermanB.PhysicalFourier, QuasiFeffermanB.FourierEnergy	-
 mathlib	Mathlib.Topology.Algebra.InfiniteSum.Order	MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail	-
@@ -178,4 +180,5 @@ mathlib	Mathlib.Topology.Instances.EReal.Lemmas	Spine.Bridges.Prelude	-
 mathlib	Mathlib.Topology.Maps.Proper.Basic	MeasuremanSmoothFields	-
 mathlib	Mathlib.Topology.MetricSpace.Cauchy	Spine.Bridges.M4_3	-
 mathlib	Mathlib.Topology.MetricSpace.Lipschitz	Spine.M02.Picard	-
+mathlib	Mathlib.Topology.Order.IntermediateValue	QuasiFeffermanB.CaloricBarrier	-
 mathlib	Mathlib.Topology.Separation.Hausdorff	SingularClosure.CountableCompactExtraction	!=! SingularClosure.PeriodicFourierInjective

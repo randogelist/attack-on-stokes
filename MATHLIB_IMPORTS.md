@@ -4,8 +4,8 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 38 | 401 | 8.7% |
-| Distinct direct Mathlib import names | 17 | 180 | 8.6% |
+| Direct Mathlib import sites | 40 | 404 | 9% |
+| Distinct direct Mathlib import names | 17 | 183 | 8.5% |
 | Active project modules building without external imports | 13 | 609 | 2.1% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
@@ -40,7 +40,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 15 | `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.SixChannels` |
+| `Mathlib` | 14 | `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.SixChannels` |
 | `Mathlib.Algebra.BigOperators.Fin` | 2 | — |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
@@ -116,7 +116,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.ODE.PicardLindelof` | 1 | — |
 | `Mathlib.Analysis.PSeries` | 2 | — |
 | `Mathlib.Analysis.Real.Pi.Bounds` | 0 | `!=!` `PriorityIdentities.FouriermanLattice`, `!=!` `Spine.Bridges.EuclideanSobolev`, `!=!` `Spine.Bridges.SobolevProduct`, `!=!` `Spine.Bridges.WR05C_L5_TRACE_Native` |
-| `Mathlib.Analysis.Real.Sqrt` | 0 | `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
+| `Mathlib.Analysis.Real.Sqrt` | 1 | `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Analysis.SpecialFunctions.Complex.Log` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Exp` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.ExpDeriv` | 5 | — |
@@ -140,7 +140,8 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Data.Fintype.Perm` | 1 | — |
 | `Mathlib.Data.Pi.Interval` | 1 | — |
 | `Mathlib.Data.Real.Basic` | 2 | — |
-| `Mathlib.Data.Set.BooleanAlgebra` | 1 | — |
+| `Mathlib.Data.Set.Basic` | 1 | — |
+| `Mathlib.Data.Set.BooleanAlgebra` | 0 | `!=!` `StrongMeasuremanWindowSets` |
 | `Mathlib.Dynamics.Ergodic.MeasurePreserving` | 2 | — |
 | `Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct` | 1 | — |
 | `Mathlib.LinearAlgebra.CrossProduct` | 1 | — |
@@ -193,6 +194,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Measure.SeparableMeasure` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.Support` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` | 3 | — |
+| `Mathlib.Order.SetNotation` | 1 | — |
 | `Mathlib.Probability.Distributions.Gaussian.Basic` | 1 | — |
 | `Mathlib.Probability.Distributions.Gaussian.Real` | 3 | — |
 | `Mathlib.Probability.Independence.InfinitePi` | 1 | — |
@@ -208,7 +210,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Tactic.Module` | 0 | `!=!` `Spine.Bridges.M4_3`, `!=!` `Spine.Bridges.PhysicalGraph` |
 | `Mathlib.Tactic.NormNum` | 3 | — |
 | `Mathlib.Tactic.Positivity` | 4 | `!=!` `Spine.M02.CriticalAdmission` |
-| `Mathlib.Tactic.Ring` | 7 | `!=!` `Spine.M01.CriticalStokes` |
+| `Mathlib.Tactic.Ring` | 8 | `!=!` `Spine.M01.CriticalStokes` |
 | `Mathlib.Topology.Algebra.Group.Quotient` | 1 | — |
 | `Mathlib.Topology.Algebra.InfiniteSum.ENNReal` | 2 | — |
 | `Mathlib.Topology.Algebra.InfiniteSum.Order` | 1 | — |
@@ -230,6 +232,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.MetricSpace.PiNat` | 0 | `!=!` `MeasuremanAnalyticEvents` |
 | `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 0 | `!=!` `QuasiFeffermanB.Endpoints.TestProjection` |
 | `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
+| `Mathlib.Topology.Order.IntermediateValue` | 1 | — |
 | `Mathlib.Topology.Order.LeftRightNhds` | 0 | `!=!` `MethbokeAddon.WeakFouriermanB.LocalFront` |
 | `Mathlib.Topology.Order.ProjIcc` | 0 | `!=!` `Spine.Bridges.SpectralTrace` |
 | `Mathlib.Topology.Semicontinuity.Basic` | 0 | `!=!` `StrongMeasuremanActionContinuity` |
