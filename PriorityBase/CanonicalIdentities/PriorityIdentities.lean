@@ -3,3 +3,4 @@ import PriorityIdentities.SafeH1Restart
 import PriorityIdentities.PhysicalH1SigmaSectors
 import PriorityIdentities.CanonicalEnstrophy
 import PriorityIdentities.HelicalPower
+import PriorityIdentities.FourierPhasePower
