@@ -1,5 +1,4 @@
 import StrongMeasuremanFixedLaw
-import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 
 /-! # Finite Gaussian prefix tests for gradient-energy certificates
 
@@ -75,6 +74,22 @@ theorem lintegral_omittedGradientEnergy (J : Finset Index) :
   · intro j
     exact (measurable_const.mul ((measurable_coefficient j).pow_const 2)).ennreal_ofReal.aemeasurable
 
+/-- Above the threshold, the omitted energy contributes at least the threshold
+times the mass of that event to its exact covariance integral. -/
+theorem omittedGradient_tail_bound (J : Finset Index) (δ : ℝ≥0∞)
+    (hδ : δ ≠ 0) (hδ' : δ ≠ ∞) :
+    standardLaw {ω | δ ≤ omittedGradientEnergy J ω} ≤ omittedGradientTrace J / δ := by
+  let S := {ω | δ ≤ omittedGradientEnergy J ω}
+  have hm : MeasurableSet S := measurableSet_le measurable_const (measurable_omittedGradientEnergy J)
+  apply (ENNReal.le_div_iff_mul_le (.inl hδ) (.inl hδ')).mpr
+  calc
+    standardLaw S * δ = ∫⁻ _ in S, δ ∂standardLaw := by
+      rw [lintegral_const, Measure.restrict_apply_univ, mul_comm]
+    _ ≤ ∫⁻ ω in S, omittedGradientEnergy J ω ∂standardLaw :=
+      lintegral_mono_ae ((ae_restrict_iff' hm).mpr (.of_forall fun _ h => h))
+    _ ≤ ∫⁻ ω, omittedGradientEnergy J ω ∂standardLaw := setLIntegral_le_lintegral _ _
+    _ = omittedGradientTrace J := lintegral_omittedGradientEnergy J
+
 /-- The probability of a finite standard-coordinate prefix event and an
 omitted-energy event factors into the finite Gaussian integral and tail mass. -/
 theorem prefix_omittedGradient_factor (J : Finset Index) (U : Set (J → ℝ)) (hU : MeasurableSet U)
@@ -136,9 +151,7 @@ theorem prefix_small_omittedGradient_probability (J : Finset Index) (U : Set (J 
       standardLaw (J.restrict ⁻¹' U ∩ omittedGradientEnergy J ⁻¹' Set.Iio δ) := by
   rw [prefix_omittedGradient_factor J U hU _ measurableSet_Iio]
   gcongr
-  have hu := meas_ge_le_lintegral_div (measurable_omittedGradientEnergy J).aemeasurable
-    (μ := standardLaw) hδ hδ'
-  rw [lintegral_omittedGradientEnergy] at hu
+  have hu := omittedGradient_tail_bound J δ hδ hδ'
   have he : omittedGradientEnergy J ⁻¹' Set.Iio δ =
       {ω | δ ≤ omittedGradientEnergy J ω}ᶜ := by
     ext ω

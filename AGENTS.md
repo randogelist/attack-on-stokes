@@ -10,4 +10,8 @@ When integrating work into local `main`, include local branch cleanup in the sam
 
 ## Mathlib nativization
 
+The goal is to rebuild every endpoint in the active `PriorityBase/CanonicalIdentities` package and its transitive project modules using original project definitions and proofs and the pinned Lean distribution alone. Preserve the registered theorem statements and their hypotheses.
+
 For work on the active package’s Mathlib imports, report closed and open import sites in progress updates. Record verified caller-level replacements with `!=!` in `endpoints/native-imports/replacements.tsv`, then run `python3 ci/list_native_imports.py` with the pinned compiler to refresh the root index and meter before publication.
+
+Publish each verified nativization to the existing GitHub `main` as it lands. After verifying the remote commit, announce `!=!` with the affected caller or endpoint, its verification scope, the published commit and the current meter.

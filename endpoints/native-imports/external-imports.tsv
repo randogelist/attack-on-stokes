@@ -5894,7 +5894,7 @@ open	mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Basic	1	-
 open	mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Countable	2	-
 open	mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Map	0	-
-open	mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Markov	1	-
+open	mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Markov	0	!=! StrongMeasuremanCertificateProbability
 open	mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Norm	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Sub	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.LebesgueNormedSpace	0	-
