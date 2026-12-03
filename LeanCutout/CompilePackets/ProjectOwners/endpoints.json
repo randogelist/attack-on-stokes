@@ -105,6 +105,32 @@
           "selector_path": "endpoints/PO09/Check.lean"
         }
       ]
+    },
+    "POIsingFormula": {
+      "graph": "LeanCutout/CompilePackets/ProjectOwners/graphs/POIsingFormula.json",
+      "lockfile": "LeanCutout/Library/NSE_LH_GP_BKQR_M7_SERRIN_LEAN_v0_1_0/lake-manifest.json",
+      "endpoints": [
+        {
+          "id": "PO10",
+          "declaration": "PCD.Q3_SQUARELOOP_8DIGIT_CERTIFIED",
+          "module": "PCD.Q3Aggregate",
+          "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/PCD/Q3Aggregate.lean",
+          "source_line": 29,
+          "selector_module": "ProjectOwners.PO10.Check",
+          "selector_path": "endpoints/PO10/Check.lean",
+          "scope": "Eight-decimal rounding of the q = 3 square-loop formula in dimensions 3 through 11. Physical critical threshold identification remains open."
+        },
+        {
+          "id": "PO11",
+          "declaration": "IsingCriticality.squareLatticeAnchor_irrational_iff",
+          "module": "IsingCriticality.Irrationality",
+          "source_path": "LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/Irrationality.lean",
+          "source_line": 44,
+          "selector_module": "ProjectOwners.PO11.Check",
+          "selector_path": "endpoints/PO11/Check.lean",
+          "scope": "For natural q, the square-lattice anchor sqrt(q)/(1 + sqrt(q)) is irrational exactly when q is not a square."
+        }
+      ]
     }
   }
 }

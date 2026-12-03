@@ -1,0 +1,9 @@
+# Dirichlet character explicit formula and count
+
+The upstream source is the Lean 4.33.1 GRH archive by Levent Alpöge with Claude, mirrored at [leanprover-community/riemann-hypothesis, revision 40e56bab026552e089d7afcfeff08d2defb9c005](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005). The upstream snapshot does not supply a root LICENSE file. The separate compact edition has its own notices.
+
+The twenty original analytic source modules and their import adjustments reproduce the source hashes in the AHVR-PNT-4330-v12 package's upstream manifest. DonorPsiCenter is the v12 minimal definition of the centered primitive-character Chebyshev sum. The explicit formula, window count and aggregate reciprocal-zero estimate have no AHVR or GRH hypothesis.
+
+DonorReciprocalBase uses three definitions from `Definitions/Foundations/RayPrimes.lean`, the ZeroCount predicate from `PublishedTheorems/AutomorphicForms₂/ZeroCount.lean`, and the window summation proofs from `Proofs/IwasawaDecomposition/SumIndicatorLeZsumR.lean` under `src/Development/AbelianVarietyTheory/` at the same revision. The two original calls to the general zero-finiteness theorem are specialized to primitive characters and obtained from the imported window and truncated explicit formula declarations. DonorReciprocal splits off the zeros below height one using the finite-sum argument in `Proofs/GlobalInterpolation/ExplicitFormulaDirichletZerosRightHalf.lean`. Its fixed-character constants absorb the low zeros without any uniform lower bound on their magnitudes.
+
+The subsequent GRH proof enters separately when the zero terms in the explicit formula are individually bounded by sqrt(x). A compiler audit of the assembled amendment is separate from the upstream compile and from the v6 receipt.
