@@ -13,7 +13,8 @@ private noncomputable def D (i : Fin 3) (f : X → ℝ) (x : X) :=
 private theorem smoothD {f : X → ℝ} (hf : ContDiff ℝ ∞ f) (i : Fin 3) :
     ContDiff ℝ ∞ (D i f) := (hf.fderiv_right (by simp)).clm_apply contDiff_const
 
-private theorem commD {f : X → ℝ} (hf : ContDiff ℝ ∞ f) (i j : Fin 3) (x : X) :
+/-- Smooth scalar fields have commuting second coordinate derivatives. -/
+theorem commD {f : X → ℝ} (hf : ContDiff ℝ ∞ f) (i j : Fin 3) (x : X) :
     D i (D j f) x = D j (D i f) x := by
   let eval (k : Fin 3) : (X →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ (Euclidean.basis k)
   have hd := ((hf.contDiffAt (x := x)).fderiv_right (m := 1) (by decide)).differentiableAt (by decide)

@@ -1,17 +1,103 @@
 Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-5d6bcb035cc4567c7885dc82c0eb6199b17d8b7585f5820cda8d5e713c707576 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/LocalizedDatum.lean
+a1372496cdc48d1457709134533ab4e9b072ddcb02501860ef38f729b9c3bf24 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/WeakMomentum.lean
+40ed2bd9cde27f0ba8f7398cd97d32f20f6fe2b05cdee072402cd191746e3e91 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/LocalizedDatum.lean
+38200b67b5e115822854f7068d3ad8deeabe375aac7662cfe8882b7c6df81527 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/VorticityComparison.lean
+a586e133b6d7dc2ecd2672f8db4e4220db8a813e688350d5a9648195b44a1b8a /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/NonlinearComparison.lean
 2f519309f9ade2de10f0a4af8653363f98c5d0880e1c5eddc49822ddeb1d7309 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/FourierMomentBounds.lean
-b4b521483ce85d303e44fd54181aa60cc5c4b348e77d89910726ce83c4633e0b /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarEnstrophy.lean
+a27012b5c228e2a4e040024183c99ac802de5d19e6db0f75766dd59a8a552adc /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarEnstrophy.lean
 522fd0e83db7e9570e97008cb5e432e3a3a0203443665ae1870c984dcd0a1222 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/EuclideanContract3D.lean
 5a521ad0eb9e70a55f65b11e1f32b5e4492cd506555ae329d52039c3012b9d1c /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PeriodicContract3D.lean
-f20debea86f9de843af82d20a36e8386beafca5adebf1e37291d53902b7b848c /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/H0108DimensionalBridge.lean
+c8d2ae5f7ad612ae555b3f2dfe5ba252b7d8a730856d27dbe6e7b635d35c6595 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarPeriodicRestart.lean
+dcc124519a4ebbd84d083596b6ed9d22c71dd2bca2c045e918494a414caba0af /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarExpandingSquares.lean
+9a83c9ee6631174b99656d2524db5a8115511ca0be9dc102903a760edba26672 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarInitialDerivatives.lean
+c2cda730bb448827c813540e6e56e2d6cbbd1d8973797cef70a8f0f9b4b4ec64 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarFourierSums.lean
+20f7fb6962a95ae06fe553a19bfaeb9c7bcfcd35846f314164ecb8c129d64948 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarFourierControl.lean
+571fe53c6ae606b75763f807ced3196acc47541a70c29cbaa4a0865b83f81747 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarLocalCompactness.lean
+c17f553c230257dcc256f83cf7ac19861d6f154c5a574673e731a006218fa11b /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarTestSeparation.lean
+3100a5a5a051714ae059fb7c83e1b00bdf9e41d76c2b44d495a7ccd0731334dd /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarTimeIntegration.lean
+c4c1c6ae500fc6646186b1a1f5cff025643c5864dc69b818e6d16abf0e660601 /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarLaplacianLimit.lean
+68607d20657b4d0623cc25abaeabe6f7fba7efc450315036ab106956ed5c8dce /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/PlanarWeakLimit.lean
+fe8e8378b0e08920deeb8ae419a256e5a324abdff9fb08c38913cf70591096ae /var/tmp/mejor-d1-transfer-start/stage_1/D1-TRANSFER/H0108DimensionalBridge.lean
+f6130867d2a5fc47ee79cbaf5dfeba57ca6bf11dc4852c71b634989e223d227d /var/tmp/mejor-native-4a8238d/dimensional-source/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/DimensionInitial.lean
 ead3fdf66cb22c3f3678abfad17c8f87a56f010d4b408f092e8aee969fded272 /var/tmp/mejor-native-4a8238d/dimensional-source/PriorityBase/H0108/.lake/build/lib/lean/ModifiedNSE/AllDimensions.olean
 365458cf9d0a493f739135709e775bafc873340be82afef76537ff9b7d9e342f /var/tmp/mejor-native-4a8238d/dimensional-source/PriorityBase/H0108/.lake/build/lib/lean/PriorityBase/H0108.olean
+/tmp/d1-contract-check-41nqy2t4/ModifiedNSE/DimensionInitial.lean:43:43: warning: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phase, Pi.single_apply, apply_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/d1-contract-check-41nqy2t4/ModifiedNSE/DimensionInitial.lean:51:4: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+/tmp/d1-contract-check-41nqy2t4/ModifiedNSE/DimensionInitial.lean:51:35: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+/tmp/d1-contract-check-41nqy2t4/ModifiedNSE/DimensionInitial.lean:175:15: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+/tmp/d1-contract-check-41nqy2t4/ModifiedNSE/DimensionInitial.lean:175:46: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+/tmp/d1-contract-check-41nqy2t4/ModifiedNSE/DimensionInitial.lean:278:25: warning: This simp argument is unused:
+  AddCircle.coe_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v, quotient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/d1-contract-check-41nqy2t4/WeakMomentum.lean:67:44: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+/tmp/d1-contract-check-41nqy2t4/WeakMomentum.lean:67:27: warning: This simp argument is unused:
+  PiLp.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Euclidean.basis, EuclideanSpace.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/d1-contract-check-41nqy2t4/WeakMomentum.lean:67:44: warning: This simp argument is unused:
+  EuclideanSpace.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Euclidean.basis, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'D1Transfer.WeakMomentum.pressure_pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.WeakMomentum.laplacian_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.WeakMomentum.convection_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.WeakMomentum.tested_terms_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.WeakMomentum.weak_momentum_of_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.WeakMomentum.euclidean_weak_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.WeakMomentum.velocityPair_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.WeakMomentum.euclidean_momentum_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.WeakMomentum.localized_momentum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.WeakMomentum.velocityPair_tendsto_locallyUniformly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'D1Transfer.Localization.exists_localized_datum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.Localization.exists_uniformly_bounded_localized_data' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'D1Transfer.Localization.localized_heat_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.Vorticity.periodic_dissipation_eq_vorticity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.Vorticity.curlTest_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.Vorticity.velocityPair_curlTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.Vorticity.dissipation_le_comparison_and_test_errors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D1Transfer.Vorticity.euclidean_cutoffEnstrophy_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.Localization.firstNonlinearPairing_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.Localization.stressPairing_eq_adjoint_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.Localization.leray_pair_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.spectralMoment_le_zero_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.spectralWindowBounds_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.fieldWindowBounds_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -102,10 +188,10 @@ ead3fdf66cb22c3f3678abfad17c8f87a56f010d4b408f092e8aee969fded272 /var/tmp/mejor-
 'D1Transfer.periodic_extend_of_local_restart_and_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_difference_energy_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_slice_ae_eq_of_difference_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-/tmp/d1-contract-check-9kibak4q/PlanarEnstrophy.lean:2629:59: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+/tmp/d1-contract-check-41nqy2t4/PlanarEnstrophy.lean:2644:59: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
 
 Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
-/tmp/d1-contract-check-9kibak4q/PlanarEnstrophy.lean:2640:2: warning: Try this: 
+/tmp/d1-contract-check-41nqy2t4/PlanarEnstrophy.lean:2655:2: warning: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -128,8 +214,16 @@ Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 'D1Transfer.planar_periodic_difference_cancellations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_periodic_difference_work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_periodic_gradient_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/d1-contract-check-41nqy2t4/PlanarEnstrophy.lean:3354:43: warning: This simp argument is unused:
+  derivWithin_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Periodic.coordinateDerivative]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'D1Transfer.planar_periodic_kinetic_le_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.planar_periodic_difference_energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-/tmp/d1-contract-check-9kibak4q/PlanarEnstrophy.lean:3349:4: warning: Unused tactic linter: `change f (V (Prod.map c c z)) = 0` does nothing
+/tmp/d1-contract-check-41nqy2t4/PlanarEnstrophy.lean:3403:4: warning: Unused tactic linter: `change f (V (Prod.map c c z)) = 0` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'D1Transfer.planar_periodic_classical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -156,6 +250,44 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'D1Transfer.periodic_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.literal_periodic_regular_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.dimensional_periodic_three_iff_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarRestart.front_shift_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarRestart.extrude_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarRestart.extruded_local_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarRestart.planar_periodic_local_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarRestart.extruded_dissipation_le_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarRestart.planar_periodic_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarRestart.planar_NSE_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.squareDatum_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.expanding_square_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_initial_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_initial_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_gradient_le_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.expanding_square_uniform_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_physical_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_enstrophy_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_laplacian_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_initial_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_fourier_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_slice_fourier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarSquares.square_fourier_window_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarCompactness.local_strong_of_translations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarCompactness.local_errors_of_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarTests.eq_of_solenoidal_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.TimeLimit.continuous_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.TimeLimit.interval_integral_of_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarLaplacianLimit.global_laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarLimit.expanding_square_test_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarLimit.square_translation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.PlanarLimit.expanding_square_test_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/d1-contract-check-41nqy2t4/PlanarWeakLimit.lean:479:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'D1Transfer.PlanarLimit.expanding_square_weak_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.dimensional_three_iff_obstruction_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.dimensional_three_A_implies_B_of_periodic_obstruction_transfer' depends on axioms: [propext,
  Classical.choice,
@@ -173,4 +305,11 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'D1Transfer.periodic_local_comparison_excludes_finite_front' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.localized_wholeSpace_heat_comparison_of_A' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D1Transfer.localized_wholeSpace_comparison_of_A' depends on axioms: [propext, Classical.choice, Quot.sound]
-Combined 3D contract bridge check passed
+'D1Transfer.localized_first_nonlinear_comparison_of_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_front_weak_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.localized_initial_acceleration_of_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.periodic_front_momentum_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.localized_velocity_difference_of_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.finite_front_localized_vorticity_budget_of_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Transfer.finite_front_forces_fixed_localized_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined D1 contract module check passed
