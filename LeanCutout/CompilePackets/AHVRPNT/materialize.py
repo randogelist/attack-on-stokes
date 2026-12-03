@@ -102,6 +102,7 @@ def main():
     parser.add_argument("--checkout", type=Path, required=True, help="Local Git checkout or bare repository")
     parser.add_argument("--commit", required=True, help="Full consumer commit containing the native packet")
     parser.add_argument("--output", type=Path, required=True, help="New directory for the shared source workspace")
+    parser.add_argument("--reduced", action="store_true", help="Apply the Leaner dependency reductions to the exported release sources")
     parser.add_argument("--packages", type=Path, help="Existing Lake packages directory with pinned compiled Mathlib")
     args = parser.parse_args()
     if not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", args.commit):
@@ -116,6 +117,11 @@ def main():
     try:
         export_blobs(args.checkout, files, output)
         package = output / PACKET
+        if args.reduced:
+            # Treat the export as a standalone tree even if it is inside a Git checkout.
+            env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(output.parent.resolve()))
+            subprocess.run(["git", "apply", str(package / "reductions/leaner.patch")],
+                           cwd=output, env=env, check=True)
         if args.packages:
             bind_cached_packages(package, args.packages)
     except BaseException:
