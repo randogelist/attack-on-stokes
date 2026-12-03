@@ -58,8 +58,8 @@ theorem forcedHeatMode_evolution {T : ℝ} (k a : ℝ) (f : ℝ → ℝ)
   have h1 : m t * Real.exp (k*t) = 1 := by
     rw [show m t = Real.exp (-k*t) from rfl, ← Real.exp_add]
     simp
-  convert (dm.mul dP) using 1
-  change f t - k * (m t * P t) = (m t * (-k)) * P t + m t * (Real.exp (k*t) * f t)
+  apply (dm.mul dP).congr_deriv
+  change (m t * (-k)) * P t + m t * (Real.exp (k*t) * f t) = f t - k * (m t * P t)
   rw [← mul_assoc (m t) (Real.exp (k*t)), h1, one_mul]
   ring
 
