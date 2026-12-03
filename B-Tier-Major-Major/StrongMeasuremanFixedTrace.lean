@@ -84,5 +84,48 @@ theorem fieldLaw_admission_iff_finiteGaussian {G : Type*} (ν : ℝ) (hν : 0 < 
   rw [fieldLaw_admission_iff ν hν trace hsound htrace]
   simp only [fieldLaw_prefixTail_eq_finiteGaussian ν hν]
 
+/-- Soundness and a null gap imply that the original trace event is measurable
+in the completed Gaussian law, even without a measurable witness selection. -/
+theorem fieldLaw_traceEvent_nullMeasurableSet_of_null_gap {G : Type*}
+    (ν : ℝ) (hν : 0 < ν) (trace : G → SmoothDatum)
+    (hsound : ∀ g, Regular3 ν (trace g).val)
+    (hgap : fieldLaw ({z | Regular3 ν (periodicCodeDatum z).val} \
+      torusTraceEvent trace periodicCodeDatum) = 0) :
+    NullMeasurableSet (torusTraceEvent trace periodicCodeDatum) fieldLaw := by
+  let R := {z | Regular3 ν (periodicCodeDatum z).val}
+  let A := torusTraceEvent trace periodicCodeDatum
+  have hr : MeasurableSet R := measurableSet_regularTorus ν hν periodicCodeDatum
+    measurable_periodicCodeDatum_eval
+  have ha : A ⊆ R := by
+    rintro z ⟨g, hg⟩
+    change Regular3 ν (periodicCodeDatum z).val
+    rw [← hg]
+    exact hsound g
+  have he : A = R \ (R \ A) := by
+    apply Set.Subset.antisymm
+    · exact fun z hz => ⟨ha hz, fun hn => hn.2 hz⟩
+    · intro z hz
+      by_contra hn
+      exact hz.2 ⟨hz.1, hn⟩
+  change NullMeasurableSet A fieldLaw
+  rw [he]
+  exact hr.nullMeasurableSet.diff (NullMeasurableSet.of_null hgap)
+
+/-- For a sound trace, the completed probability-one endpoint is equivalent
+to the finite Gaussian tail estimate and the null original-trace lift gap. -/
+theorem completed_admission_iff_finiteGaussian {G : Type*} (ν : ℝ) (hν : 0 < ν)
+    (trace : G → SmoothDatum) (hsound : ∀ g, Regular3 ν (trace g).val) :
+    (NullMeasurableSet (torusTraceEvent trace periodicCodeDatum) fieldLaw ∧
+        fieldLaw (torusTraceEvent trace periodicCodeDatum) = 1) ↔
+      (∀ ε : ℝ, 0 < ε → ∃ M, ∃ᶠ n in atTop,
+        GaussianMarginals.marginalTail ν hν datum (retainedInputs n) n M < ε) ∧
+      fieldLaw ({z | Regular3 ν (periodicCodeDatum z).val} \ torusTraceEvent trace periodicCodeDatum) = 0 := by
+  constructor
+  · rintro ⟨hm, hp⟩
+    exact (fieldLaw_admission_iff_finiteGaussian ν hν trace hsound hm).mp hp
+  · rintro ⟨ht, hg⟩
+    have hm := fieldLaw_traceEvent_nullMeasurableSet_of_null_gap ν hν trace hsound hg
+    exact ⟨hm, (fieldLaw_admission_iff_finiteGaussian ν hν trace hsound hm).mpr ⟨ht, hg⟩⟩
+
 end
 end StrongMeasureman.TorusGaussian

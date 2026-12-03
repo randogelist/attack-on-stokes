@@ -493,6 +493,7 @@ globs = [
   "StrongMeasuremanSynthesis",
   "StrongMeasuremanFixedLaw",
   "StrongMeasuremanFixedTrace",
+  "StrongMeasuremanCertificateProbability",
   "StrongMeasuremanGaussianExpansion",
   "StrongMeasuremanGaussianDensity",
   "StrongMeasuremanGaussianSupport",
