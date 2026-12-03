@@ -131,7 +131,6 @@ mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus	Spine.Br
 mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Add	MethbokeAddon.WeakFouriermanB.FourierBudget, PriorityIdentities.FouriermanWholeSpace, SingularClosure.CriticalLimitFatou, XRegular.Action	-
 mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Basic	StrongMeasuremanGlobalForcing	-
 mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Countable	Spine.Bridges.FourierShell, Spine.Bridges.PeriodicFlux	-
-mathlib	Mathlib.MeasureTheory.Integral.Lebesgue.Markov	StrongMeasuremanCertificateProbability	-
 mathlib	Mathlib.MeasureTheory.Integral.MeanInequalities	Spine.Bridges.CellHolder, Spine.Bridges.FourierProduct, Spine.Bridges.SpectralInterpolation	-
 mathlib	Mathlib.MeasureTheory.Integral.Pi	StrongMeasuremanGaussianTailBounds	-
 mathlib	Mathlib.MeasureTheory.Integral.Prod	QFASafeH1Restart.HeatModeEnergy, Spine.Bridges.GraphReadout, XRegular.GalerkinMeasurableData	-

@@ -311,6 +311,9 @@ MethbokeAddon.QuasiFeffermanA.SixSectors	Init	toolchain
 MethbokeAddon.QuasiFeffermanA.SixSectors	Mathlib.Tactic.FinCases	mathlib
 MethbokeAddon.QuasiFeffermanA.SixSectors	Mathlib.Tactic.Linarith	mathlib
 MethbokeAddon.QuasiFeffermanA.SixSectors	MethbokeAddon.QuasiFeffermanA.Contracts	project
+MethbokeAddon.R3Ehrenfest.Contracts	Init	toolchain
+MethbokeAddon.R3Ehrenfest.Contracts	MethbokeAddon.QuasiFeffermanA.Contracts	project
+MethbokeAddon.R3Ehrenfest.Contracts	SingularClosure.Contracts	project
 MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin	Init	toolchain
 MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin	Mathlib.MeasureTheory.Function.LpSeminorm.Basic	mathlib
 MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin	MethbokeAddon.WeakFouriermanB.LocalFront	project
@@ -497,6 +500,10 @@ ModifiedNSE.PhysicalFourierSynthesis	Mathlib.Analysis.Calculus.SmoothSeries	math
 ModifiedNSE.PhysicalFourierSynthesis	ModifiedNSE.LatticeMoments	project
 ModifiedNSE.WindowComparison	Init	toolchain
 ModifiedNSE.WindowComparison	ModifiedNSE.Fourier	project
+NSEABReduction	Init	toolchain
+NSEABReduction	MethbokeAddon.EhrenfestObstruction.Definitions	project
+NSEABReduction	MethbokeAddon.R3Ehrenfest.Contracts	project
+NSEABReduction	MethbokeAddon.WeakFouriermanB.WeakFouriermanB	project
 PriorityBase.HorizonAssembly	Init	toolchain
 PriorityBase.HorizonAssembly	MethbokeAddon.WeakFouriermanB.FiniteCapOverlap	project
 PriorityBase.HorizonAssembly	MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness	project
@@ -807,6 +814,8 @@ QuasiFeffermanB.CriticalTimeBudget	QuasiFeffermanB.FourierEnergy	project
 QuasiFeffermanB.CriticalTimeBudget	QuasiFeffermanB.LHEnergy	project
 QuasiFeffermanB.Cutoff	Init	toolchain
 QuasiFeffermanB.Cutoff	QuasiFeffermanB.Semantics	project
+QuasiFeffermanB.Endpoints.CaloricBudget	Init	toolchain
+QuasiFeffermanB.Endpoints.CaloricBudget	QuasiFeffermanB.CaloricNumericalAdmission	project
 QuasiFeffermanB.Endpoints.FiniteTimeTest	Init	toolchain
 QuasiFeffermanB.Endpoints.FiniteTimeTest	QuasiFeffermanB.EnergyFiniteWeakPairing	project
 QuasiFeffermanB.Endpoints.FiniteTimeTest	QuasiFeffermanB.SpatialAdmission	project
@@ -836,6 +845,10 @@ QuasiFeffermanB.Endpoints.PhysicalMomentum	QuasiFeffermanB.Endpoints.TestProject
 QuasiFeffermanB.Endpoints.PhysicalMomentum	QuasiFeffermanB.Endpoints.WeakH0Limit	project
 QuasiFeffermanB.Endpoints.PhysicalMomentum	QuasiFeffermanB.EnergyGlobalLimit	project
 QuasiFeffermanB.Endpoints.PhysicalMomentum	QuasiFeffermanB.EnergyTransportContinuity	project
+QuasiFeffermanB.Endpoints.Root	Init	toolchain
+QuasiFeffermanB.Endpoints.Root	QuasiFeffermanB.Endpoints.CaloricBudget	project
+QuasiFeffermanB.Endpoints.Root	QuasiFeffermanB.Endpoints.LerayHopfExistence	project
+QuasiFeffermanB.Endpoints.Root	QuasiFeffermanB.TailChain	project
 QuasiFeffermanB.Endpoints.TestProjection	Init	toolchain
 QuasiFeffermanB.Endpoints.TestProjection	Mathlib.Analysis.Normed.Group.FunctionSeries	mathlib
 QuasiFeffermanB.Endpoints.TestProjection	Mathlib.Topology.MetricSpace.Pseudo.Basic	mathlib
@@ -1917,7 +1930,6 @@ StrongMeasuremanAtlas	Spine.Bridges.CriticalDuhamel	project
 StrongMeasuremanAtlas	Spine.Bridges.PhysicalGraph	project
 StrongMeasuremanAtlas	Spine.M07.RegularRepresentation	project
 StrongMeasuremanCertificateProbability	Init	toolchain
-StrongMeasuremanCertificateProbability	Mathlib.MeasureTheory.Integral.Lebesgue.Markov	mathlib
 StrongMeasuremanCertificateProbability	StrongMeasuremanFixedLaw	project
 StrongMeasuremanCutoffStability	Init	toolchain
 StrongMeasuremanCutoffStability	MethbokeAddon.EhrenfestObstruction.CanonicalErrorInequality	project
@@ -2137,6 +2149,10 @@ XRegular.GalerkinMeasurableData	Init	toolchain
 XRegular.GalerkinMeasurableData	Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions	mathlib
 XRegular.GalerkinMeasurableData	Mathlib.MeasureTheory.Integral.Prod	mathlib
 XRegular.GalerkinMeasurableData	XRegular	project
+XRegular.QFBEquivalence3	Init	toolchain
+XRegular.QFBEquivalence3	NSEABReduction	project
+XRegular.QFBEquivalence3	QuasiFeffermanB.Endpoints.Root	project
+XRegular.QFBEquivalence3	XRegular.StrongMeasuremanBudget	project
 XRegular.StrongMeasuremanBudget	Init	toolchain
 XRegular.StrongMeasuremanBudget	XRegular	project
 XRegular.Terminal	Init	toolchain

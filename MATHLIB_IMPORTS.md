@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 10 | 413 | 2.4% |
-| Distinct direct Mathlib import names | 4 | 189 | 2.1% |
-| Active project modules building without external imports | 5 | 588 | 0.8% |
+| Direct Mathlib import sites | 11 | 412 | 2.6% |
+| Distinct direct Mathlib import names | 5 | 188 | 2.6% |
+| Active project modules building without external imports | 5 | 593 | 0.8% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
@@ -155,7 +155,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Integral.Lebesgue.Add` | 4 | — |
 | `Mathlib.MeasureTheory.Integral.Lebesgue.Basic` | 1 | — |
 | `Mathlib.MeasureTheory.Integral.Lebesgue.Countable` | 2 | — |
-| `Mathlib.MeasureTheory.Integral.Lebesgue.Markov` | 1 | — |
+| `Mathlib.MeasureTheory.Integral.Lebesgue.Markov` | 0 | `!=!` `StrongMeasuremanCertificateProbability` |
 | `Mathlib.MeasureTheory.Integral.MeanInequalities` | 3 | — |
 | `Mathlib.MeasureTheory.Integral.Pi` | 1 | — |
 | `Mathlib.MeasureTheory.Integral.Prod` | 3 | — |

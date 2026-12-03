@@ -10,3 +10,4 @@ mark	caller	retired_import	replacement
 !=!	QuasiFeffermanB.EnergyWeakContinuity	Mathlib.Topology.UniformSpace.UniformConvergence	energy_lp_weak_tendsto_of_coordinates controls the Fourier projection error for any filter with an eventual energy bound
 !=!	StrongMeasuremanSynthesis	Mathlib.Topology.UniformSpace.CompactConvergence	summable_continuousMaps applies tendsto_field_of_compact_bounds to the series majorant
 !=!	MeasuremanSmoothFields	Mathlib.Topology.UniformSpace.CompactConvergence	polish_field_map proves complete metrizability via the closed embedding of continuous fields into UniformOnFun
+!=!	StrongMeasuremanCertificateProbability	Mathlib.MeasureTheory.Integral.Lebesgue.Markov	omittedGradient_tail_bound bounds the constant threshold integral on the event by its full covariance trace
