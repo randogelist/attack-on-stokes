@@ -1,3 +1,5 @@
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.Pi.Interval
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
@@ -205,7 +207,55 @@ theorem fourierman_periodic_heat_fourierL1 {d : ℕ} {E : Type*} [NormedAddCommG
     fun k => mul_nonneg (Real.exp_pos _).le (norm_nonneg _)
   exact ⟨summable_of_sum_le hn hall, Real.tsum_le_of_sum_le hn hall⟩
 
+
+/-- Reciprocal elliptic multiplier used to dominate the Fourier coefficients
+of a periodic field with bounded iterated (1-Δ) derivatives. -/
+noncomputable def fouriermanLatticeResolvent {d : ℕ} (k : Fin d → ℤ) : ℝ :=
+  ((1 + (2 * Real.pi * fouriermanLatticeLength k) ^ 2) ^ ((d-1)+2))⁻¹
+
+theorem fourierman_lattice_resolvent_summable (d : ℕ) :
+    Summable (fouriermanLatticeResolvent (d := d)) := by
+  let W := fouriermanLatticeResolvent (d := d)
+  let C := 2 * (d : ℝ) * (3 : ℝ) ^ (d-1)
+  let g (n : ℕ) := ((n+1 : ℝ)^2)⁻¹
+  have hn (k : Fin d → ℤ) : 0 ≤ W k := by dsimp [W, fouriermanLatticeResolvent]; positivity
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  have hg : Summable g := by
+    simpa [g, Function.comp_def] using (Real.summable_nat_pow_inv.mpr (by decide : 1 < 2)).comp_injective Nat.succ_injective
+  have shell (n : ℕ) : ∑ k ∈ fouriermanLatticeBox d (n+1) \ fouriermanLatticeBox d n, W k ≤ C * g n := by
+    let R := (n+1 : ℝ)
+    have hR : 0 < R := by dsimp [R]; positivity
+    let S := fouriermanLatticeBox d (n+1) \ fouriermanLatticeBox d n
+    have H (k) (hk : k ∈ S) : W k ≤ (R ^ ((d-1)+2))⁻¹ := by
+      have hl := shell_le_latticeLength hk
+      have hlen : 0 ≤ fouriermanLatticeLength k := Real.sqrt_nonneg _
+      have hw : R ≤ 2 * Real.pi * fouriermanLatticeLength k := hl.trans (by nlinarith [Real.pi_gt_three, mul_nonneg (show 0 ≤ 2*Real.pi-1 by linarith [Real.pi_gt_three]) hlen])
+      unfold W fouriermanLatticeResolvent
+      apply inv_anti₀ (pow_pos hR _)
+      exact pow_le_pow_left₀ hR.le (by nlinarith [sq_nonneg (2*Real.pi*fouriermanLatticeLength k - 1/2)]) _
+    calc
+      _ ≤ (S.card : ℝ) * (R ^ ((d-1)+2))⁻¹ := by simpa [nsmul_eq_mul] using S.sum_le_card_nsmul _ _ H
+      _ ≤ (C * R^(d-1)) * (R ^ ((d-1)+2))⁻¹ := mul_le_mul_of_nonneg_right (fourierman_lattice_shell_card d n) (by positivity)
+      _ = _ := by dsimp only [g]; change _ = C * (R^2)⁻¹; rw [pow_add]; field_simp [hR.ne']
+  have box (n : ℕ) : ∑ k ∈ fouriermanLatticeBox d n, W k ≤ 1 + C * ∑ j ∈ Finset.range n, g j := by
+    induction n with
+    | zero =>
+      have he : fouriermanLatticeBox d 0 = {0} := by
+        change Finset.Icc (fun _ : Fin d => -(0 : ℤ)) (fun _ : Fin d => (0 : ℤ)) = {0}; simp; rfl
+      simp [he, W, fouriermanLatticeResolvent, fouriermanLatticeLength]
+    | succ n ih =>
+      rw [← Finset.sum_sdiff (latticeBox_mono d n), Finset.sum_range_succ, mul_add]
+      linarith [shell n]
+  apply summable_of_sum_le hn (c := 1 + C * ∑' j, g j)
+  intro F
+  obtain ⟨n,hF⟩ := lattice_boxes_exhaust F
+  refine (Finset.sum_le_sum_of_subset_of_nonneg hF (fun k _ _ => hn k)).trans ((box n).trans ?_)
+  gcongr
+  exact hg.sum_le_tsum _ (fun j _ => by dsimp [g]; positivity)
+
 end Mejor.Fourierman
 
 #print axioms Mejor.Fourierman.fourierman_lattice_heat_mass
 #print axioms Mejor.Fourierman.fourierman_periodic_heat_fourierL1
+
+#print axioms Mejor.Fourierman.fourierman_lattice_resolvent_summable
