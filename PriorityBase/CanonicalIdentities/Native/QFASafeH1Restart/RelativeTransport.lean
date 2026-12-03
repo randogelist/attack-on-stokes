@@ -540,8 +540,8 @@ theorem restartGradient_time_L2 {T : ℝ} (hT : 0 ≤ T) (v : PhysicalRestartPat
     calc
       _ ≤ (s^(-(1/4) : ℝ) * ‖v‖)^2 := pow_le_pow_left₀ (norm_nonneg _) hb 2
       _ = _ := sq_quarter_power_mul s ‖v‖ hs.1.le
-  have hsq : AEStronglyMeasurable (fun s => ‖d s‖^2) μ := by
-    simpa only [pow_two] using hm.norm.mul hm.norm
+  have hsq : AEStronglyMeasurable (fun s => ‖d s‖^2) μ :=
+    (show Continuous (fun r : ℝ => r^2) from continuous_id.pow 2).comp_aestronglyMeasurable hm.norm
   have hi : Integrable (fun s => ‖d s‖^2) μ := hpow.1.1.mono' hsq (hle.mono fun s hs => by
     simpa only [Real.norm_of_nonneg (sq_nonneg _)] using hs)
   refine ⟨d, fun _ hs => restartLpGradient_same_field v j hs, (memLp_two_iff_integrable_sq_norm hm).2 hi, ?_⟩
