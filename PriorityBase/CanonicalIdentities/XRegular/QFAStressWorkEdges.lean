@@ -343,5 +343,22 @@ theorem edge_actual_work_integrable {ν : ℝ} {hν : 0 < ν} {d : PhysicalH1Sig
     (intervalIntegrable_iff_integrableOn_Ioc_of_le w.duration_pos.le).2 hn,
     (intervalIntegrable_iff_integrableOn_Ioc_of_le w.duration_pos.le).2 hm⟩
 
+/-- The remaining C04 interface is only convergence of the calibrated
+finite-test work. Actual-work integrability is no longer an extra
+hypothesis in the reduced packet. -/
+def C04WorkLimit (g : TestGraphCalibration) : Prop :=
+  ∀ ν (hν : 0 < ν) (d : PhysicalH1Sigma) (w : H1MildWindow hν d)
+    (q : ℝ → SpatialL2), MildRate w q →
+    ∀ u G, LerayHopf ν (d.val 0) u G →
+    ∀ (m : MovingTests g w.duration (state w) q),
+      ∀ r ∈ Ioc (0 : ℝ) w.duration,
+        Tendsto (fun k => finiteTestWork ν r u G (m.tests k) (m.coeff k))
+          atTop (𝓝 (actualWork w q u G r))
+
+theorem edge_C04_of_work_limit (g : TestGraphCalibration)
+    (limit : C04WorkLimit g) : C04 g := by
+  intro ν hν d w q hq u G hu m
+  exact ⟨edge_actual_work_integrable w hq hu,limit ν hν d w q hq u G hu m⟩
+
 end
 end AttackOnStokes.QFAEquivalence3.BottomUp
