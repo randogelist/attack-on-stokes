@@ -482,6 +482,20 @@ globs = [
 ]
 
 [[lean_lib]]
+name = "StrongMeasuremanFixedLaw"
+srcDir = "../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanFixedLaw"]
+globs = [
+  "StrongMeasuremanGaussianCoefficients",
+  "StrongMeasuremanGaussianDecay",
+  "StrongMeasuremanGaussianModes",
+  "StrongMeasuremanGaussianLimits",
+  "StrongMeasuremanGaussianReadout",
+  "StrongMeasuremanSynthesis",
+  "StrongMeasuremanFixedLaw",
+]
+
+[[lean_lib]]
 name = "PeriodicSmoothDataInputs"
 srcDir = "../../B-Tier-Mejor"
 roots = []
