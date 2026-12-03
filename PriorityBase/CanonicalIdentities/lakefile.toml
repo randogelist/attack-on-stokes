@@ -439,6 +439,7 @@ roots = ["StrongMeasuremanCylinderMass"]
 globs = [
   "StrongMeasuremanGaussianTailBounds",
   "StrongMeasuremanObservedAction",
+  "StrongMeasuremanCutoffStability",
   "StrongMeasuremanCylinderBounds",
   "StrongMeasuremanCylinderMass",
   "StrongMeasuremanDynamicalTail",
