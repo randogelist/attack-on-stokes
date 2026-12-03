@@ -100,15 +100,18 @@ For arbitrary data the displayed small-gradient continuation suffices. -/
 def EnergyTails (ν : ℝ) : Prop :=
   (Nonempty (Witness S ν 0 (fun _ => 0)) ∧ ∀ (U : ℝ → Field S) (w : Witness S ν 0 U),
     ∀ t, 0 ≤ t → PhysicalRestart S w t) ∧
-  ∀ (κ : ℝ), 0 < κ → ∀ (a : Field S) (U : ℝ → Field S) (w : Witness S ν a U),
+  (∀ (κ : ℝ), 0 < κ → ∀ (a : Field S) (U : ℝ → Field S) (w : Witness S ν a U),
     ∀ t, ‖a‖ ^ 2 / (2 * ν * κ) < t →
     (∃ r ∈ Ioo 0 t, StrongStart S w r ∧ dissip S w.grad r < κ) ∧
     ((∀ r ∈ Ioo 0 t, StrongStart S w r → dissip S w.grad r < κ → PhysicalRestart S w t) →
-      PhysicalRestart S w t)
+      PhysicalRestart S w t)) ∧
+  ∀ (ε : ℝ), 0 < ε → ∀ (a : Field S) (U : ℝ → Field S) (w : Witness S ν a U),
+    ∀ t, ‖a‖ ^ 4 / (4 * ε ^ 4 * ν ^ 5) < t →
+    ∃ r ∈ Ioo 0 t, StrongStart S w r ∧ ‖U r‖ ^ 2 * dissip S w.grad r < (ε * ν) ^ 4
 
 theorem energyTails {ν : ℝ} (hν : 0 < ν) : EnergyTails S ν := by
   obtain ⟨existsZero, uniqueZero⟩ := zero_tail S hν
-  refine ⟨⟨existsZero, ?_⟩, ?_⟩
+  refine ⟨⟨existsZero, ?_⟩, ?_, ?_⟩
   · intro U w t ht
     exact ⟨zero_smooth S hν w ht, (uniqueZero U w).2 t ht⟩
   · intro κ hκ a U w t ht
@@ -116,6 +119,9 @@ theorem energyTails {ν : ℝ} (hν : 0 < ν) : EnergyTails S ν := by
     refine ⟨low, ?_⟩
     obtain ⟨r, hr, good, small⟩ := low
     exact fun restart => restart r hr good small
+  · intro ε hε a U w t ht
+    obtain ⟨r, hr, hg, small⟩ := energyProductStart S hν hε w ht
+    exact ⟨r, hr, ⟨hg, good_right_trace S hν hr.1.le hg⟩, small⟩
 
 end EnergyPaths
 

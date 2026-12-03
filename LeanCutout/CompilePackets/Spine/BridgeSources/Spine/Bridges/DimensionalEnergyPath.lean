@@ -239,10 +239,9 @@ theorem four_gradient {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpace Ω']
   obtain ⟨g,i,diss⟩ := budgets S hν h (pos.trans hδ.le)
   exact Admission.four (sq_nonneg _) hε hν hδ _ _ g i diss
 
-/-- The dissipative energy envelope gives the sharper three-dimensional
-good-time cutoff on both domains. It spends the actual initial energy
-budget and uses no differentiability of the weak kinetic energy. -/
-theorem three_gradient_sharp {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpace Ω'] (S : Space 3 Ω')
+/-- In every dimension the energy envelope bounds the product of kinetic energy
+and gradient dissipation at a good time on the original path. -/
+theorem energyProductStart {n : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpace Ω'] (S : Space n Ω')
     {ν ε : ℝ} (hν : 0 < ν) (hε : 0 < ε) {a : Field S} {U : ℝ → Field S} (h : Witness S ν a U)
     {δ : ℝ} (hδ : ‖a‖^4 / (4*ε^4*ν^5) < δ) :
     ∃ r ∈ Ioo 0 δ, good S h r ∧ ‖U r‖^2 * dissip S h.grad r < (ε*ν)^4 := by
@@ -270,6 +269,15 @@ theorem three_gradient_sharp {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpa
     rw [intervalIntegral.integral_of_le hr.1.le, ← integral_Icc_eq_integral_Ioc]
     linarith only [energy]
   exact ⟨r,hr,hg,(mul_le_mul_of_nonneg_right le (gradient_nonneg S h.grad r)).trans_lt small⟩
+
+/-- The dissipative energy envelope gives the sharper three-dimensional
+good-time cutoff on both domains. It spends the actual initial energy
+budget and uses no differentiability of the weak kinetic energy. -/
+theorem three_gradient_sharp {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpace Ω'] (S : Space 3 Ω')
+    {ν ε : ℝ} (hν : 0 < ν) (hε : 0 < ε) {a : Field S} {U : ℝ → Field S} (h : Witness S ν a U)
+    {δ : ℝ} (hδ : ‖a‖^4 / (4*ε^4*ν^5) < δ) :
+    ∃ r ∈ Ioo 0 δ, good S h r ∧ ‖U r‖^2 * dissip S h.grad r < (ε*ν)^4 :=
+  energyProductStart S hν hε h hδ
 
 /-- Dimension three: the physical kinetic energy times the physical
 dissipation density becomes smaller than the fourth power of the threshold
