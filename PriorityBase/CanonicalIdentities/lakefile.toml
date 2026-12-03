@@ -664,6 +664,7 @@ globs = [
   "StrongMeasuremanPhysicalCoordinate",
   "StrongMeasuremanPhysicalFamily",
   "StrongMeasuremanRegisteredTorus",
+  "StrongMeasuremanResolvedFieldTail",
   "StrongMeasuremanPhysicalFamilyLaw",
   "StrongMeasuremanPhysicalWindowLaw",
   "StrongMeasuremanWindows",

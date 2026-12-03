@@ -300,14 +300,11 @@ theorem prefixBudgetAction_escape_of_torus_sup_eq_top (ν : ℝ) (hν : 0 < ν)
   have hreg := (torus_regular_iff_prefix_sup_lt_top ν hν a).mpr (lt_top_iff_ne_top.mpr h)
   exact (T3_REGULAR_IFF_QFB_SUP_ACTION_LT_TOP ν hν a |>.mp hreg).ne hfull
 
-/-- Both the stopping time and integrand depend only on the indicated finite
-Fourier coordinates. Forward uniqueness is applied to the native Galerkin ODE. -/
-theorem prefixBudgetAction_congr (ν : ℝ) (hν : 0 < ν) (n : ℕ) {a b : SmoothDatum}
+/-- The action at a fixed horizon depends only on the physical Fourier
+coefficients retained by that cutoff. -/
+theorem torusAction_congr (ν : ℝ) (hν : 0 < ν) (n : ℕ) (T : ℝ) {a b : SmoothDatum}
     (hab : ∀ k ∈ cutoffModes (n + 1), datumFourierCoeff a.val k = datumFourierCoeff b.val k) :
-    prefixBudgetAction ν hν n a = prefixBudgetAction ν hν n b := by
-  have henergy : prefixEnergy a n = prefixEnergy b n := by
-    unfold prefixEnergy coefficientEnergy
-    exact Finset.sum_congr rfl fun k hk => by rw [hab k hk]
+    action (torusDensity ν hν a) T n = action (torusDensity ν hν b) T n := by
   let g := canonicalFamily ν hν a n
   let f := canonicalFamily ν hν b n
   let g' : GalerkinSolution ν b.val (n+1) :=
@@ -319,13 +316,27 @@ theorem prefixBudgetAction_congr (ν : ℝ) (hν : 0 < ν) (n : ℕ) {a b : Smoo
         · rw [hab k hk]
         · simp [hk] }
   have heq : EqOn g.coeff f.coeff (Ici 0) := g'.coeff_unique_forward f
-  unfold prefixBudgetAction prefixWindow action
-  rw [henergy]
+  unfold action
   apply lintegral_congr_ae
   filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
   change ENNReal.ofReal (coefficientDissipation _ (g.coeff t) ^ 2 / _) =
     ENNReal.ofReal (coefficientDissipation _ (f.coeff t) ^ 2 / _)
   rw [heq ht.1]
+
+/-- Both the stopping time and integrand depend only on the indicated finite
+Fourier coordinates. Forward uniqueness is applied to the native Galerkin ODE. -/
+theorem prefixBudgetAction_congr (ν : ℝ) (hν : 0 < ν) (n : ℕ) {a b : SmoothDatum}
+    (hab : ∀ k ∈ cutoffModes (n + 1), datumFourierCoeff a.val k = datumFourierCoeff b.val k) :
+    prefixBudgetAction ν hν n a = prefixBudgetAction ν hν n b := by
+  have henergy : prefixEnergy a n = prefixEnergy b n := by
+    unfold prefixEnergy coefficientEnergy
+    exact Finset.sum_congr rfl fun k hk => by rw [hab k hk]
+  unfold prefixBudgetAction
+  have hw : prefixWindow ν a n = prefixWindow ν b n := by
+    unfold prefixWindow
+    rw [henergy]
+  rw [hw]
+  exact torusAction_congr ν hν n _ hab
 
 #print axioms torusBudgetAction_le_prefix_add_tail
 #print axioms weighted_prefix_tail_bounded
