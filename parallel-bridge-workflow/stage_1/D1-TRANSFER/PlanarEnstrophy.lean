@@ -500,7 +500,7 @@ theorem planar_torus_pullback_periodic {E : Type*} (f : Periodic.Torus 2 → E) 
 #print axioms planar_torus_pullback_periodic
 
 
-private def planarPoint (x y : ℝ) : Euclidean.Space 2 := WithLp.toLp 2 ![x, y]
+def planarPoint (x y : ℝ) : Euclidean.Space 2 := WithLp.toLp 2 ![x, y]
 
 /-- Pulling a differentiable field back to the real coordinate plane
 identifies the first slice derivative with the native basis derivative. -/
@@ -668,11 +668,11 @@ theorem directional_derivatives_commute {E F : Type*}
 #print axioms directional_derivatives_commute
 
 
-private noncomputable def planarD {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+noncomputable def planarD {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (i : Fin 2) (f : Euclidean.Space 2 → F) (z : Euclidean.Space 2) : F :=
   fderiv ℝ f z (Euclidean.basis i)
 
-private theorem planarD_smooth {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem planarD_smooth {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : Euclidean.Space 2 → F} (hf : ContDiff ℝ ∞ f) (i : Fin 2) :
     ContDiff ℝ ∞ (planarD i f) :=
   (hf.fderiv_right (by simp)).clm_apply contDiff_const
@@ -691,7 +691,7 @@ private theorem planarD_comm {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
   funext (fun _z => directional_derivatives_commute hf.contDiffAt
     (Euclidean.basis i) (Euclidean.basis j))
 
-private noncomputable def planarLap {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+noncomputable def planarLap {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : Euclidean.Space 2 → F) (z : Euclidean.Space 2) : F :=
   planarD 0 (planarD 0 f) z + planarD 1 (planarD 1 f) z
 
@@ -814,13 +814,13 @@ theorem planar_vorticity_of_momentum
 #print axioms planar_vorticity_of_momentum
 
 
-private noncomputable def planarTimeD (f : ℝ × Euclidean.Space 2 → ℝ)
+noncomputable def planarTimeD (f : ℝ × Euclidean.Space 2 → ℝ)
     (z : ℝ × Euclidean.Space 2) : ℝ := fderiv ℝ f z (1, 0)
 
 private noncomputable def planarSpaceD (i : Fin 2) (f : ℝ × Euclidean.Space 2 → ℝ)
     (z : ℝ × Euclidean.Space 2) : ℝ := fderiv ℝ f z (0, Euclidean.basis i)
 
-private theorem planar_time_slice_hasDerivAt {f : ℝ × Euclidean.Space 2 → ℝ}
+theorem planar_time_slice_hasDerivAt {f : ℝ × Euclidean.Space 2 → ℝ}
     {t : ℝ} {x : Euclidean.Space 2} (hf : DifferentiableAt ℝ f (t,x)) :
     HasDerivAt (fun s => f (s,x)) (planarTimeD f (t,x)) t := by
   have hc := (hasDerivAt_id t).prodMk (hasDerivAt_const t x)
@@ -997,6 +997,13 @@ private theorem planar_torus_D (f : Periodic.Torus 2 → ℝ)
   simp_rw [← hquot]
   exact hpath.deriv
 
+theorem planar_coordinateDerivative_eq_fderiv (f : Periodic.Torus 2 → ℝ)
+    (x : Euclidean.Space 2) (j : Fin 2)
+    (hf : DifferentiableAt ℝ (fun y => f (Periodic.quotientPoint y)) x) :
+    Periodic.coordinateDerivative f j (Periodic.quotientPoint x) =
+      fderiv ℝ (fun y => f (Periodic.quotientPoint y)) x (Euclidean.basis j) :=
+  planar_torus_D f x j hf
+
 private theorem planar_torus_DD (f : Periodic.Torus 2 → ℝ)
     (x : Euclidean.Space 2) (j k : Fin 2)
     (hf : ContDiff ℝ ∞ (fun y => f (Periodic.quotientPoint y))) :
@@ -1072,10 +1079,10 @@ theorem planar_periodic_vorticity {ν T : ℝ} {a : Physical.Field 2}
 #print axioms planar_periodic_vorticity
 
 
-private noncomputable def planarPeriodicComp (u : Physical.Velocity 2) (i : Fin 2)
+noncomputable def planarPeriodicComp (u : Physical.Velocity 2) (i : Fin 2)
     (t : ℝ) (x : Euclidean.Space 2) : ℝ := u t (Periodic.quotientPoint x) i
 
-private noncomputable def planarPeriodicVort (u : Physical.Velocity 2)
+noncomputable def planarPeriodicVort (u : Physical.Velocity 2)
     (t : ℝ) (x : Euclidean.Space 2) : ℝ :=
   planarD 0 (planarPeriodicComp u 1 t) x - planarD 1 (planarPeriodicComp u 0 t) x
 
@@ -1089,7 +1096,7 @@ private theorem planar_pullback_partial_second {f : Euclidean.Space 2 → ℝ}
     HasDerivAt (fun z => f (planarPoint x z)) (planarD 1 f (planarPoint x y)) y :=
   planar_hasDerivAt_second (hf (planarPoint x y))
 
-private noncomputable abbrev planarSquareMeasure : Measure (ℝ × ℝ) :=
+noncomputable abbrev planarSquareMeasure : Measure (ℝ × ℝ) :=
   (volume.restrict (Set.Ioc 0 1)).prod (volume.restrict (Set.Ioc 0 1))
 
 /-- The native periodic vorticity equation gives spatial enstrophy
@@ -1302,15 +1309,16 @@ theorem planar_periodic_native_enstrophy_hasDerivAt {ν T : ℝ} {a : Physical.F
 /-- Spatial slice derivatives stay smooth up to a time boundary. The
 spatial direction lies in the constant-time slice, so the derivative
 within the time slab restricts to the ordinary spatial derivative. -/
-private theorem planar_spatial_derivative_on_slab {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
-    {f : ℝ × Euclidean.Space 2 → ℝ}
+theorem planar_spatial_derivative_on_slab {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
+    {f : ℝ × Euclidean.Space 2 → F}
     (hf : ContDiffOn ℝ ∞ f (J ×ˢ Set.univ)) (i : Fin 2) :
     ContDiffOn ℝ ∞ (fun q : ℝ × Euclidean.Space 2 =>
-      planarD i (fun x => f (q.1,x)) q.2) (J ×ˢ Set.univ) := by
+      fderiv ℝ (fun x => f (q.1,x)) q.2 (Euclidean.basis i)) (J ×ˢ Set.univ) := by
   let S := J ×ˢ (Set.univ : Set (Euclidean.Space 2))
   have hs : UniqueDiffOn ℝ S := hJ.prod uniqueDiffOn_univ
   have he (q : ℝ × Euclidean.Space 2) (hq : q ∈ S) :
-      planarD i (fun x => f (q.1,x)) q.2 =
+      fderiv ℝ (fun x => f (q.1,x)) q.2 (Euclidean.basis i) =
         fderivWithin ℝ f S q (0, Euclidean.basis i) := by
     have H := (hf q hq).differentiableWithinAt (by simp)
     have hline := (hasFDerivAt_const (𝕜 := ℝ) q.1 q.2).prodMk (hasFDerivAt_id q.2)
@@ -1318,11 +1326,11 @@ private theorem planar_spatial_derivative_on_slab {J : Set ℝ} (hJ : UniqueDiff
       fun x _ => ⟨hq.1, Set.mem_univ _⟩
     have hc := H.hasFDerivWithinAt.comp q.2 hline.hasFDerivWithinAt hm
     have hd := hc.hasFDerivAt (Filter.univ_mem : Set.univ ∈ nhds q.2)
-    exact congrArg (fun L : Euclidean.Space 2 →L[ℝ] ℝ => L (Euclidean.basis i)) hd.fderiv
+    exact congrArg (fun L : Euclidean.Space 2 →L[ℝ] F => L (Euclidean.basis i)) hd.fderiv
   exact ((hf.fderivWithin hs (by simp)).clm_apply contDiffOn_const).congr he
 
 
-private theorem planar_square_integral_continuousOn {H : ℝ} (F : ℝ → ℝ × ℝ → ℝ)
+theorem planar_square_integral_continuousOn {H : ℝ} (F : ℝ → ℝ × ℝ → ℝ)
     (hf : ContinuousOn (fun q : ℝ × (ℝ × ℝ) => F q.1 q.2)
       (Set.Icc 0 H ×ˢ Set.univ)) :
     ContinuousOn (fun s => ∫ z, F s z ∂planarSquareMeasure) (Set.Icc 0 H) := by
@@ -2508,7 +2516,7 @@ theorem periodic_classicalOn_recenter {d : ℕ} {ν S T : ℝ} {a : Physical.Fie
 #print axioms periodic_classicalOn_recenter
 
 
-private theorem periodic_classicalOn_restrict {d : ℕ} {ν T₀ T : ℝ} {a : Physical.Field d}
+theorem periodic_classicalOn_restrict {d : ℕ} {ν T₀ T : ℝ} {a : Physical.Field d}
     {u : Physical.Velocity d} {p : Periodic.Pressure d}
     (e : Periodic.ClassicalOn ν a u p T) (h : T₀ ≤ T) :
     Periodic.ClassicalOn ν a u p T₀ := by
@@ -2553,14 +2561,11 @@ theorem periodic_extend_of_local_restart_and_unique {d : ℕ} {ν S T δ : ℝ}
 #print axioms periodic_extend_of_local_restart_and_unique
 
 
-/-- The nonnegative difference energy vanishes on a closed comparison
-window if the interior energy inequality has a bounded coefficient. -/
-theorem planar_difference_energy_eq_zero {T C : ℝ} (hT : 0 ≤ T)
+theorem planar_weighted_energy_le_initial {T C : ℝ} (hT : 0 ≤ T)
     (E D : ℝ → ℝ) (hc : ContinuousOn E (Set.Icc 0 T))
-    (h₀ : E 0 = 0) (hn : ∀ t ∈ Set.Icc 0 T, 0 ≤ E t)
     (hd : ∀ t ∈ Set.Ioo 0 T, HasDerivAt E (D t) t)
     (hb : ∀ t ∈ Set.Ioo 0 T, D t ≤ C * E t) :
-    ∀ t ∈ Set.Icc 0 T, E t = 0 := by
+    ∀ t ∈ Set.Icc 0 T, Real.exp (-C*t) * E t ≤ E 0 := by
   let F (t : ℝ) := Real.exp (-C * t) * E t
   have hf : ContinuousOn F (Set.Icc 0 T) :=
     ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn).mul hc
@@ -2582,10 +2587,20 @@ theorem planar_difference_energy_eq_zero {T C : ℝ} (hT : 0 ≤ T)
       exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le (sub_nonpos.mpr (hb t ht))
   intro t ht
   have h := hm ⟨le_rfl,hT⟩ ht ht.1
-  have hzero : F 0 = 0 := by simp [F, h₀]
-  rw [hzero] at h
-  have hle : E t ≤ 0 := nonpos_of_mul_nonpos_right h (Real.exp_pos _)
-  exact le_antisymm hle (hn t ht)
+  simpa only [F,mul_zero,Real.exp_zero,one_mul] using h
+
+/-- The nonnegative difference energy vanishes on a closed comparison
+window if the interior energy inequality has a bounded coefficient. -/
+theorem planar_difference_energy_eq_zero {T C : ℝ} (hT : 0 ≤ T)
+    (E D : ℝ → ℝ) (hc : ContinuousOn E (Set.Icc 0 T))
+    (h₀ : E 0 = 0) (hn : ∀ t ∈ Set.Icc 0 T, 0 ≤ E t)
+    (hd : ∀ t ∈ Set.Ioo 0 T, HasDerivAt E (D t) t)
+    (hb : ∀ t ∈ Set.Ioo 0 T, D t ≤ C * E t) :
+    ∀ t ∈ Set.Icc 0 T, E t = 0 := by
+  intro t ht
+  have hb' := planar_weighted_energy_le_initial hT E D hc hd hb t ht
+  rw [h₀] at hb'
+  exact le_antisymm (nonpos_of_mul_nonpos_right hb' (Real.exp_pos _)) (hn t ht)
 
 /-- Vanishing squared difference energy implies almost-everywhere
 equality of the compared velocity slices. -/
@@ -2815,11 +2830,11 @@ theorem planar_periodic_integral_mul_partial_second
 #print axioms planar_periodic_integral_mul_partial_second
 
 
-private abbrev PlanarPeriodic (f : Euclidean.Space 2 → ℝ) : Prop :=
+abbrev PlanarPeriodic (f : Euclidean.Space 2 → ℝ) : Prop :=
   (∀ y, Function.Periodic (fun x => f (planarPoint x y)) 1) ∧
   (∀ x, Function.Periodic (fun y => f (planarPoint x y)) 1)
 
-private theorem planarPoint_continuous : Continuous (fun z : ℝ × ℝ => planarPoint z.1 z.2) := by
+theorem planarPoint_continuous : Continuous (fun z : ℝ × ℝ => planarPoint z.1 z.2) := by
   unfold planarPoint
   apply (PiLp.continuous_toLp 2 (fun _ : Fin 2 => ℝ)).comp
   apply continuous_pi
@@ -2828,7 +2843,7 @@ private theorem planarPoint_continuous : Continuous (fun z : ℝ × ℝ => plana
   · exact continuous_fst
   · exact continuous_snd
 
-private theorem PlanarPeriodic.D {f : Euclidean.Space 2 → ℝ} (hf : Differentiable ℝ f)
+theorem PlanarPeriodic.D {f : Euclidean.Space 2 → ℝ} (hf : Differentiable ℝ f)
     (hp : PlanarPeriodic f) (i : Fin 2) : PlanarPeriodic (planarD i f) := by
   let pull (g : Euclidean.Space 2 → ℝ) (z : ℝ × ℝ) := g (planarPoint z.1 z.2)
   fin_cases i
@@ -2883,10 +2898,10 @@ theorem planar_periodic_integral_mul_DD
 #print axioms planar_periodic_integral_mul_DD
 
 
-private noncomputable def planarCellIntegral (f : Euclidean.Space 2 → ℝ) : ℝ :=
+noncomputable def planarCellIntegral (f : Euclidean.Space 2 → ℝ) : ℝ :=
   ∫ z, f (planarPoint z.1 z.2) ∂planarSquareMeasure
 
-private theorem planarCellIntegral_add {f g : Euclidean.Space 2 → ℝ}
+theorem planarCellIntegral_add {f g : Euclidean.Space 2 → ℝ}
     (hf : Continuous f) (hg : Continuous g) :
     planarCellIntegral (fun x => f x + g x) = planarCellIntegral f + planarCellIntegral g := by
   have int {h : Euclidean.Space 2 → ℝ} (hc : Continuous h) :
@@ -2996,9 +3011,9 @@ private theorem planar_periodic_momentum_derivative {ν T t : ℝ} {a : Physical
 
 /-- At each interior time the native periodic velocity difference satisfies
 the linear transport equation with the reference gradient as its forcing. -/
-theorem planar_periodic_difference_momentum {ν T t : ℝ} {a : Physical.Field 2}
+theorem planar_periodic_difference_momentum {ν T t : ℝ} {a b : Physical.Field 2}
     {u v : Physical.Velocity 2} {p q : Periodic.Pressure 2}
-    (hu : Periodic.ClassicalOn ν a u p T) (hv : Periodic.ClassicalOn ν a v q T)
+    (hu : Periodic.ClassicalOn ν a u p T) (hv : Periodic.ClassicalOn ν b v q T)
     (ht : t ∈ Set.Ioo 0 T) (i : Fin 2) (x : Euclidean.Space 2) :
     let U := planarVelocityLift u t
     let V := planarVelocityLift v t
@@ -3035,9 +3050,9 @@ private theorem planar_periodic_divergence_lift {ν T t : ℝ} {a : Physical.Fie
 
 /-- Pressure work and both scalar transport contributions vanish on the
 native periodic difference, including the initial slice. -/
-theorem planar_periodic_difference_cancellations {ν T t : ℝ} {a : Physical.Field 2}
+theorem planar_periodic_difference_cancellations {ν T t : ℝ} {a b : Physical.Field 2}
     {u v : Physical.Velocity 2} {p q : Periodic.Pressure 2}
-    (hu : Periodic.ClassicalOn ν a u p T) (hv : Periodic.ClassicalOn ν a v q T)
+    (hu : Periodic.ClassicalOn ν a u p T) (hv : Periodic.ClassicalOn ν b v q T)
     (ht : t ∈ Set.Ico 0 T) :
     let U := planarVelocityLift u t
     let W (i : Fin 2) (x : Euclidean.Space 2) := U i x - planarVelocityLift v t i x
@@ -3069,7 +3084,7 @@ theorem planar_periodic_difference_cancellations {ν T t : ℝ} {a : Physical.Fi
 #print axioms planar_periodic_difference_cancellations
 
 
-private theorem planarCellIntegral_integrable {f : Euclidean.Space 2 → ℝ} (hf : Continuous f) :
+theorem planarCellIntegral_integrable {f : Euclidean.Space 2 → ℝ} (hf : Continuous f) :
     Integrable (fun z : ℝ × ℝ => f (planarPoint z.1 z.2)) planarSquareMeasure :=
   memLp_one_iff_integrable.mp (memLp_unit_square _ (hf.comp planarPoint_continuous) 1)
 
@@ -3111,9 +3126,9 @@ set_option maxHeartbeats 1500000 in
 /-- The spatial integral of the velocity difference dotted with its
 actual time derivative is bounded by the squared difference energy times
 twice a bound for the four reference gradient entries on the unit cell. -/
-theorem planar_periodic_difference_work_bound {ν T t M : ℝ} {a : Physical.Field 2}
+theorem planar_periodic_difference_work_bound {ν T t M : ℝ} {a b : Physical.Field 2}
     {u v : Physical.Velocity 2} {p q : Periodic.Pressure 2}
-    (hu : Periodic.ClassicalOn ν a u p T) (hv : Periodic.ClassicalOn ν a v q T)
+    (hu : Periodic.ClassicalOn ν a u p T) (hv : Periodic.ClassicalOn ν b v q T)
     (hν : 0 ≤ ν) (ht : t ∈ Set.Ioo 0 T)
     (hM : ∀ i j (z : ℝ × ℝ), z ∈ Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1 →
       |planarD j (planarVelocityLift v t i) (planarPoint z.1 z.2)| ≤ M) :
@@ -3235,15 +3250,16 @@ theorem planar_periodic_gradient_window_bound {ν T H : ℝ} {a : Physical.Field
 #print axioms planar_periodic_gradient_window_bound
 
 
-/-- Two native periodic solutions with common initial data have zero
-squared velocity-difference energy throughout every compact subwindow. -/
-theorem planar_periodic_difference_energy_zero {ν T H : ℝ} {a : Physical.Field 2}
+private theorem planar_periodic_weighted_difference {ν T H M : ℝ} {a b : Physical.Field 2}
     {u v : Physical.Velocity 2} {p q : Periodic.Pressure 2}
-    (hu : Periodic.ClassicalOn ν a u p T) (hv : Periodic.ClassicalOn ν a v q T)
-    (hν : 0 ≤ ν) (hH : 0 < H) (hHT : H < T) :
-    ∀ t ∈ Set.Icc 0 H, planarCellIntegral (fun x =>
+    (hu : Periodic.ClassicalOn ν a u p T) (hv : Periodic.ClassicalOn ν b v q T)
+    (hν : 0 ≤ ν) (hH : 0 < H) (hHT : H < T)
+    (hM : ∀ t ∈ Set.Icc 0 H, ∀ i j (z : ℝ × ℝ), z ∈ Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1 →
+      |planarD j (planarVelocityLift v t i) (planarPoint z.1 z.2)| ≤ M) :
+    let E (t : ℝ) := planarCellIntegral (fun x =>
       (planarVelocityLift u t 0 x - planarVelocityLift v t 0 x)^2 +
-      (planarVelocityLift u t 1 x - planarVelocityLift v t 1 x)^2) = 0 := by
+      (planarVelocityLift u t 1 x - planarVelocityLift v t 1 x)^2)
+    ∀ t ∈ Set.Icc 0 H, Real.exp (-(4*M)*t) * E t ≤ E 0 := by
   let J := Set.Icc (0 : ℝ) H
   let I := Set.Ioo (0 : ℝ) H
   let Ω := I ×ˢ (Set.univ : Set (Euclidean.Space 2))
@@ -3255,7 +3271,7 @@ theorem planar_periodic_difference_energy_zero {ν T H : ℝ} {a : Physical.Fiel
     W 1 (s,X z) * planarTimeD (W 1) (s,X z))
   have ws (i : Fin 2) : ContDiffOn ℝ ∞ (W i) (J ×ˢ Set.univ) := by
     let proj : Euclidean.Space 2 →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 2 => ℝ) i
-    have hc {w : Physical.Velocity 2} {r : Periodic.Pressure 2} (hw : Periodic.ClassicalOn ν a w r T) :
+    have hc {datum : Physical.Field 2} {w : Physical.Velocity 2} {r : Periodic.Pressure 2} (hw : Periodic.ClassicalOn ν datum w r T) :
         ContDiffOn ℝ ∞ (fun z : ℝ × Euclidean.Space 2 => planarVelocityLift w z.1 i z.2) (J ×ˢ Set.univ) :=
       proj.contDiff.comp_contDiffOn
         (hw.smooth_velocity.mono (fun _ h => ⟨⟨h.1.1, h.1.2.trans_lt hHT⟩, h.2⟩))
@@ -3281,13 +3297,9 @@ theorem planar_periodic_difference_energy_zero {ν T H : ℝ} {a : Physical.Fiel
     ((pull (hw 0)).pow 2).add ((pull (hw 1)).pow 2)
   have cg : ContinuousOn (fun z : ℝ × (ℝ × ℝ) => G z.1 z.2) (I ×ˢ Set.univ) :=
     continuousOn_const.mul (((pull (wsI 0)).mul (pull (ts 0))).add ((pull (wsI 1)).mul (pull (ts 1))))
-  obtain ⟨M,hM⟩ := planar_periodic_gradient_window_bound hv hH hHT
-  apply planar_difference_energy_eq_zero (C := 4 * M) hH.le
+  apply planar_weighted_energy_le_initial (C := 4 * M) hH.le
     (fun s => ∫ z, F s z ∂planarSquareMeasure) (fun s => ∫ z, G s z ∂planarSquareMeasure)
     (planar_square_integral_continuousOn _ (cf ws))
-  · simp [F, W, planarVelocityLift, hu.initial, hv.initial]
-  · intro s hs
-    exact integral_nonneg (fun z => add_nonneg (sq_nonneg _) (sq_nonneg _))
   · intro s hs
     apply planar_square_hasDerivAt_integral isOpen_Ioo hs F G (cf wsI) cg
     intro r hr z
@@ -3310,6 +3322,48 @@ theorem planar_periodic_difference_energy_zero {ν T H : ℝ} {a : Physical.Fiel
     rw [integral_const_mul]
     linarith only [h]
 
+/-- Two native periodic solutions with common initial data have zero
+squared velocity-difference energy throughout every compact subwindow. -/
+theorem planar_periodic_difference_energy_zero {ν T H : ℝ} {a : Physical.Field 2}
+    {u v : Physical.Velocity 2} {p q : Periodic.Pressure 2}
+    (hu : Periodic.ClassicalOn ν a u p T) (hv : Periodic.ClassicalOn ν a v q T)
+    (hν : 0 ≤ ν) (hH : 0 < H) (hHT : H < T) :
+    ∀ t ∈ Set.Icc 0 H, planarCellIntegral (fun x =>
+      (planarVelocityLift u t 0 x - planarVelocityLift v t 0 x)^2 +
+      (planarVelocityLift u t 1 x - planarVelocityLift v t 1 x)^2) = 0 := by
+  obtain ⟨M,hM⟩ := planar_periodic_gradient_window_bound hv hH hHT
+  intro t ht
+  have h := planar_periodic_weighted_difference hu hv hν hH hHT hM t ht
+  simp only [planarVelocityLift, hu.initial, hv.initial, sub_self, zero_pow (by decide : (2:ℕ) ≠ 0),
+    add_zero, planarCellIntegral, integral_zero] at h
+  exact le_antisymm (nonpos_of_mul_nonpos_right h (Real.exp_pos _))
+    (integral_nonneg (fun _ => add_nonneg (sq_nonneg _) (sq_nonneg _)))
+
+/-- The native planar periodic kinetic energy is bounded by the initial kinetic
+energy on every smooth time window. -/
+theorem planar_periodic_kinetic_le_initial {ν T t : ℝ} {a : Physical.Field 2}
+    {u : Physical.Velocity 2} {p : Periodic.Pressure 2}
+    (hu : Periodic.ClassicalOn ν a u p T) (hν : 0 ≤ ν) (ht : t ∈ Set.Ico 0 T) :
+    planarCellIntegral (fun x => ‖u t (Periodic.quotientPoint x)‖^2) ≤
+      planarCellIntegral (fun x => ‖a (Periodic.quotientPoint x)‖^2) := by
+  rcases eq_or_lt_of_le ht.1 with h0 | hpos
+  · rw [← h0, hu.initial]
+  have zeroSol : Periodic.ClassicalOn ν (0 : Physical.Field 2) 0 0 T := by
+    refine ⟨rfl,contDiffOn_const,contDiffOn_const,?_,?_,?_,?_⟩
+    · intro s hs y i
+      simp [Periodic.coordinateDerivative, derivWithin_const]
+    · intro s hs y
+      simp [Periodic.divergence,Periodic.coordinateDerivative]
+    · simp
+    · simp
+  have h := planar_periodic_weighted_difference (M := 0) hu zeroSol hν hpos ht.2
+    (by intro s hs i j z hz; change |fderiv ℝ (fun _ : Euclidean.Space 2 => (0:ℝ)) _ _| ≤ 0; simp) t ⟨hpos.le,le_rfl⟩
+  have norm2 (z : Euclidean.Space 2) : ‖z‖^2 = z 0^2+z 1^2 := by
+    simp [EuclideanSpace.norm_sq_eq,Fin.sum_univ_two,Real.norm_eq_abs]
+  simp only [norm2,← hu.initial]
+  simpa [planarVelocityLift] using h
+
+#print axioms planar_periodic_kinetic_le_initial
 #print axioms planar_periodic_difference_energy_zero
 
 
