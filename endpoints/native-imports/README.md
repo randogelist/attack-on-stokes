@@ -1,6 +1,8 @@
 # Native import register
 
-The active theorem package directly imports **193 distinct Mathlib modules** at **419 sites in 188 project modules**. Following those imports reaches **8,690 external modules**. The four published theorem entrypoints still require Mathlib. [Direct imports and their callers](direct-external.tsv) · [Full external list](external-imports.tsv)
+[**Mathlib import index and nativization meter**](../../MATHLIB_IMPORTS.md) · [Mathlib-only transitive list](mathlib-imports.tsv)
+
+The root index and meter refresh when the import lists are regenerated. To print the meter at any time, run `python3 ci/endpoint_meter.py` from the repository root.
 
 | List | What it contains |
 | --- | --- |

@@ -2,6 +2,7 @@
 """Check active CanonicalIdentities module closures using only the pinned Lean installation."""
 
 import argparse
+import csv
 import graphlib
 import json
 import os
@@ -81,6 +82,16 @@ def isolated_env():
     return {k: v for k, v in os.environ.items() if not k.startswith(("LEAN_", "LAKE_"))}
 
 
+class UnregisteredImport(ValueError):
+    def __init__(self, module: str, message: str):
+        super().__init__(message)
+        self.module = module
+
+
+class ProjectSourceFailure(ValueError):
+    """The pinned compiler diagnosed a source error."""
+
+
 def read_headers(lean: Path, sources: list[Path]) -> dict[Path, list[str]]:
     """Read direct module imports (including implicit Init) using Lean's Lake header parser."""
     if not sources:
@@ -93,7 +104,10 @@ def read_headers(lean: Path, sources: list[Path]) -> dict[Path, list[str]]:
     headers = {}
     for path, row in zip(sources, rows, strict=True):
         if row["errors"]:
-            raise ValueError("\n".join(row["errors"]))
+            errors = row["errors"]
+            if all(e.startswith(f"{path}:") for e in errors):
+                raise ProjectSourceFailure("\n".join(errors))
+            raise ValueError("\n".join(errors))
         headers[path] = list(dict.fromkeys(i["module"] for i in row["result"]["imports"]))
     return headers
 
@@ -119,8 +133,8 @@ def closure(root, package, lean, libdir):
                     chain = [dep, name]
                     while (parent := parents[chain[-1]]) is not None:
                         chain.append(parent)
-                    raise ValueError(
-                        f"{path.relative_to(package.repo)} imports {dep} outside the active package "
+                    raise UnregisteredImport(
+                        dep, f"{path.relative_to(package.repo)} imports {dep} outside the active package "
                         f"and pinned Lean distribution\n  {' -> '.join(reversed(chain))}"
                     )
                 graph[name].append(dep)
@@ -130,7 +144,7 @@ def closure(root, package, lean, libdir):
     return graph
 
 
-def check(root, package, lean, libdir, scratch, compiled):
+def check(root, package, lean, libdir, scratch, compiled, *, quiet=False):
     graph = closure(root, package, lean, libdir)
     # Stage only source bytes, using actual module names even for Lake's symlinked sources.
     # This leaves repository .lake products and ambient LEAN_PATH out of elaboration.
@@ -143,26 +157,31 @@ def check(root, package, lean, libdir, scratch, compiled):
         shutil.copyfile(package.source(name), path)
         result = subprocess.run(
             [lean, f"--root={scratch}", "-o", path.with_suffix(".olean"), path],
-            cwd=scratch, env=env,
+            cwd=scratch, env=env, capture_output=quiet, text=True,
         )
         if result.returncode:
             source = package.source(name).relative_to(package.repo)
-            raise ValueError(f"Lean exited {result.returncode} compiling {source}")
+            message = f"Lean exited {result.returncode} compiling {source}"
+            if quiet:
+                # A launcher or OS error may also exit 1, without a Lean source diagnostic.
+                diagnostics = (result.stdout + result.stderr).splitlines()
+                if not any(line.startswith(f"{path}:") and ": error" in line for line in diagnostics):
+                    raise ValueError("\n".join([message, *diagnostics]))
+            if result.returncode == 1:
+                raise ProjectSourceFailure(message)
+            raise ValueError(message)
+        if not path.with_suffix(".olean").is_file():
+            raise ValueError(f"Lean succeeded without writing the compiled module for {name}")
         compiled.add(name)
-    print(f"PASS {root}: {len(graph)} project module(s) rebuilt with pinned Lean", flush=True)
+    if not quiet:
+        print(f"PASS {root}: {len(graph)} project module(s) rebuilt with pinned Lean", flush=True)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("modules", nargs="+", help="registered module names")
-    parser.add_argument("--repo", type=Path, default=REPO, help="checkout to check")
-    parser.add_argument("--lean", help="path to the pinned lean executable")
-    args = parser.parse_args()
-    package = ActivePackage(args.repo)
+def pinned_compiler(package, lean=None):
     expected = package.pin.removeprefix("leanprover/lean4:v")
     # Prefer the pinned Leaner installation, also accept Lean on PATH elsewhere.
     installed = Path(f"/opt/lean/toolchains/lean-{expected}-linux/bin/lean")
-    binary = args.lean or (str(installed) if installed.is_file() else shutil.which("lean"))
+    binary = lean or (str(installed) if installed.is_file() else shutil.which("lean"))
     if not binary:
         raise ValueError(f"could not locate {package.pin}; pass --lean PATH")
     lean = Path(binary).absolute()
@@ -174,6 +193,51 @@ def main():
     if version != expected:
         raise ValueError(f"expected {package.pin}, found {lean} {version}")
     libdir = Path(subprocess.check_output([lean, "--print-libdir"], text=True, env=env).strip())
+    if not (libdir / "Init.olean").is_file():
+        raise ValueError(f"{lean} reported an incomplete Lean installation at {libdir}")
+    return lean, version, libdir
+
+
+def registered_external_modules(package):
+    inventory = package.repo / "endpoints/native-imports/external-imports.tsv"
+    with inventory.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        if "imported_module" not in (reader.fieldnames or ()):
+            raise ValueError(f"missing imported_module column in {inventory}")
+        return {row["imported_module"] for row in reader}
+
+
+def endpoint_results(roots, package: ActivePackage, lean=None) -> dict[str, bool]:
+    """Rebuild each root in isolation. Unrecognized imports and setup errors propagate."""
+    compiler, _, libdir = pinned_compiler(package, lean)
+    outcomes = {}
+    external_modules = None
+    with tempfile.TemporaryDirectory(prefix="lean-native-only-") as directory:
+        compiled = set()
+        for root in dict.fromkeys(roots):
+            try:
+                check(root, package, compiler, libdir, Path(directory), compiled, quiet=True)
+            except UnregisteredImport as error:
+                if external_modules is None:
+                    external_modules = registered_external_modules(package)
+                if error.module not in external_modules:
+                    raise
+                outcomes[root] = False
+            except ProjectSourceFailure:
+                outcomes[root] = False
+            else:
+                outcomes[root] = True
+    return outcomes
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("modules", nargs="+", help="registered module names")
+    parser.add_argument("--repo", type=Path, default=REPO, help="checkout to check")
+    parser.add_argument("--lean", help="path to the pinned lean executable")
+    args = parser.parse_args()
+    package = ActivePackage(args.repo)
+    lean, version, libdir = pinned_compiler(package, args.lean)
     print(f"{PACKAGE} | Lean {version} | {libdir}", flush=True)
     failed = False
     with tempfile.TemporaryDirectory(prefix="lean-native-only-") as directory:

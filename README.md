@@ -4,6 +4,8 @@
 **Total Lean cache on Leaner · 272.50 GB** Measured 2026-12-03 14:01 UTC. [Endpoint register and measurement](cache.txt)
 <!-- leaner-cache:end -->
 
+**Current work · replacing Mathlib imports with project-native Lean proofs.** [Mathlib import index and nativization meter](MATHLIB_IMPORTS.md)
+
 The [upstream milestone register](LeanCutout/CompilePackets/README.md#compiled-upstream-milestones) lists 23 Lean declarations from QQRH, HVR, AHVRPNT, Ising Criticality and Methboke, with their hypotheses and build instructions.
 
 **GGH — A Hilbert-geometric representation of Navier–Stokes regularity**

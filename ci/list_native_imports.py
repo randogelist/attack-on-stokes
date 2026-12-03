@@ -9,9 +9,11 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
+import endpoint_meter
 from native_only import ActivePackage, BUILTINS, PACKAGE, module_path, read_headers
 
 
@@ -116,6 +118,10 @@ def inventory(repo, packages, lean):
         return ", ".join(f"!=! {caller}" for caller in sorted(marks[name])) or "-"
 
     return {
+        "mathlib-imports.tsv": rows_as_tsv(
+            ("imported_module", "direct_project_importers", "replaced_at"),
+            ((name, len(project_importers.get(name, ())), marked_callers(name))
+             for pkg, name in sorted(external) if pkg == "mathlib")),
         "direct-external.tsv": rows_as_tsv(
             ("package", "imported_module", "importing_project_modules", "replaced_at"),
             ((pkg, name, ", ".join(sorted(project_importers[name])), marked_callers(name))
@@ -145,6 +151,9 @@ def main():
         else:
             path.write_text(contents)
         print(f"{filename}: {len(contents.splitlines()) - 1} rows")
+    meter, index = endpoint_meter.render(REPO, shutil.which(args.lean) or args.lean)
+    endpoint_meter.refresh(REPO, index, check=args.check)
+    print(meter)
 
 
 if __name__ == "__main__":
