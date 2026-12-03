@@ -1,4 +1,5 @@
 import QFASafeH1Restart.WeakMomentumWindow
+import QFASafeH1Restart.FourierForcing
 
 open MeasureTheory Set Filter
 open scoped BigOperators Interval Topology
@@ -44,3 +45,4 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_dissipation
 #print axioms MethbokeAddon.QuasiFeffermanA.measurable_forcedHeatMode
 #print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_spectral_budget
+#print axioms MethbokeAddon.QuasiFeffermanA.exists_restart_forcing_fourier
