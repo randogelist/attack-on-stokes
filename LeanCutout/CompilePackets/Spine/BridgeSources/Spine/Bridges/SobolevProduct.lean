@@ -1,6 +1,6 @@
 
 import Spine.Bridges.FourierProduct
-import Mathlib.Analysis.Real.Pi.Bounds
+import Spine.Bridges.FourierScale
 
 namespace AttackOnStokes.Bridges.SobolevProduct
 
@@ -69,11 +69,10 @@ private theorem bessel_bounds {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
     bessel x ≤ (1+2*Real.pi)*radius (shell x) ∧ radius (shell x) ≤ 2*bessel x := by
   have hn := (shell_le_iff x _).mp le_rfl
   have hrad := shell_one x
-  have hπ := Real.pi_gt_three
   have h0 := norm_nonneg x
   have hg : 1 ≤ bessel x := (Real.le_sqrt (by norm_num) (by positivity)).mpr (by nlinarith [sq_nonneg (Real.pi*‖x‖)])
   have hz : ‖x‖ ≤ bessel x := (Real.le_sqrt h0 (by positivity)).mpr (by
-    nlinarith [mul_nonneg (show 0 ≤ 4*Real.pi^2-1 by nlinarith [sq_nonneg (Real.pi-3)]) (sq_nonneg ‖x‖)])
+    nlinarith [mul_nonneg (sub_nonneg.mpr FourierScale.one_le_four_pi_sq) (sq_nonneg ‖x‖)])
   constructor
   · have hb : bessel x ≤ 1+2*Real.pi*‖x‖ := Real.sqrt_le_iff.mpr ⟨by positivity,by nlinarith [mul_nonneg Real.pi_pos.le h0]⟩
     exact hb.trans (by nlinarith [mul_le_mul_of_nonneg_left hn (show 0 ≤ 2*Real.pi by positivity)])
@@ -100,7 +99,6 @@ private theorem lattice_bounds {n : ℕ} (homogeneous : Bool) (x : Fin n → ℤ
   let R := radius (shell x)
   let U := ∑ i, (x i : ℝ)^2
   have hr : 1 ≤ R := shell_one x
-  have hπ := Real.pi_gt_three
   have hx (i : Fin n) : |(x i : ℝ)| ≤ R := by
     simpa only [Int.norm_eq_abs] using (norm_le_pi_norm x i).trans ((shell_le_iff x _).mp le_rfl)
   have hU : U ≤ (n:ℝ)*R^2 := by
@@ -111,8 +109,7 @@ private theorem lattice_bounds {n : ℕ} (homogeneous : Bool) (x : Fin n → ℤ
   have hs : ∀ i, (x i : ℝ)^2 ≤ U := fun i =>
     Finset.single_le_sum (fun j _ => sq_nonneg (x j : ℝ)) (Finset.mem_univ i)
   have pos : 0 ≤ U := Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have low : 1 ≤ 4*Real.pi^2 := by nlinarith [sq_nonneg (Real.pi-3)]
-  have uu : U ≤ 4*Real.pi^2*U := le_mul_of_one_le_left pos low
+  have uu : U ≤ 4*Real.pi^2*U := le_mul_of_one_le_left pos FourierScale.one_le_four_pi_sq
   have bound : 1+4*Real.pi^2*U ≤ ((1+2*Real.pi*(n+1))*R)^2 := by
     have e : (n:ℝ) ≤ ((n:ℝ)+1)^2 := by nlinarith [sq_nonneg (n:ℝ)]
     have h := mul_le_mul_of_nonneg_left (hU.trans (mul_le_mul_of_nonneg_right e (sq_nonneg _))) (show 0 ≤ 4*Real.pi^2 by positivity)

@@ -3,7 +3,7 @@ import Spine.Bridges.WR05C_L5_TRACE
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Analysis.Real.Pi.Bounds
+import Spine.Bridges.FourierScale
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -243,8 +243,7 @@ private theorem gap {d : ℕ} (k : Lattice d) : 1 ≤ latticeEigen k := by
   have hsq : (1:ℝ) ≤ (k.1 i : ℝ)^2 := by exact_mod_cast hi'
   have hg := Finset.single_le_sum (f:=fun a : Fin d => (k.1 a : ℝ)^2) (fun j _ => sq_nonneg _) (Finset.mem_univ i)
   unfold latticeEigen
-  have hpi : 1 ≤ 4 * Real.pi^2 := by nlinarith [Real.pi_gt_three,sq_nonneg (Real.pi - 3)]
-  exact one_le_mul_of_one_le_of_one_le hpi (hsq.trans hg)
+  exact one_le_mul_of_one_le_of_one_le FourierScale.one_le_four_pi_sq (hsq.trans hg)
 
 /-- Counting measure on the actual nonzero unit torus lattice. The Boolean
 selects m=λ (true) or m=1+λ (false). -/

@@ -233,6 +233,7 @@ globs = [
   "Spine.Bridges.CellHolder",
   "Spine.Bridges.CriticalConvolution",
   "Spine.Bridges.FourierProduct",
+  "Spine.Bridges.FourierScale",
   "Spine.Bridges.FourierShell",
   "Spine.Bridges.GraphInterpolation",
   "Spine.Bridges.LatticeProduct",
