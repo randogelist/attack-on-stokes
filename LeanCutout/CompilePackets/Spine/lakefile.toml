@@ -98,3 +98,9 @@ name = "PeriodicFourierInputs"
 srcDir = "../../Library/Modified-NSE-4330-v2.25/src"
 roots = []
 globs = ["ModifiedNSE.CutoffBounds", "ModifiedNSE.DimensionInitial", "ModifiedNSE.EnergyCancellation", "ModifiedNSE.InitialEnergy", "ModifiedNSE.Kinetic", "ModifiedNSE.KineticDerivative", "ModifiedNSE.LatticeMoments", "ModifiedNSE.Periodic", "ModifiedNSE.Physical", "ModifiedNSE.PhysicalFourierDerivatives", "ModifiedNSE.PhysicalFourierSynthesis", "ModifiedNSE.WindowComparison"]
+
+[[lean_lib]]
+name = "QFAEnergyBudget"
+srcDir = "../../Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor"
+roots = []
+globs = ["QFA.Endpoints.Energy.ProductBudget"]
