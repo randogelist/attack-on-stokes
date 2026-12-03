@@ -176,3 +176,77 @@ Batch 01 disposition:
   Repository: only this one explicitly authorized topic branch changed.
           No merge, main write, local Lean/Lake/kernel run, CI job or
           explicit hashing performed in this batch.
+
+=====================================================================
+BATCH 02 | C01 admission + C05p/R01/R02 construction
+=====================================================================
+The earlier Batch 01 status is historical, not overwritten evidence.
+Current candidate source packet before this register update:
+  b3cc82460c1f8ac3d0df6a1ea7acb5388f6e5b42
+
+C01-R1: request published through private randogelist/test.
+  Request: qfa3-bottom-up-c01-339a3fb4-r1
+  Source commit: 339a3fb48ee664e7ef990383c6ba307e94d90880
+  Test submission commit: 6aed17a469fd6d76ff3165fdc2244e64d07fcc73
+  Package: PriorityBase/CanonicalIdentities
+  Target: +XRegular.QFACompactH1Edge:leanArts
+  Assigned worker: leaner-e-01
+  Pinned Lean: leanprover/lean4:v4.33.0
+  Mathlib revision: db584cd6d46c92f209a44c0f1c829460d327499d
+  Requested threads: 16
+  State at submission: request publication acknowledged, not evidence
+  of remote queue admission, execution, or success.
+  No polling. New proof sources below are NOT in this pinned C01 job.
+  Request-specific compiler result and theorem-level verification needed.
+
+C05p   CANDIDATE  edge_gradient_polarization_pointwise,
+                  edge_C05Polarization.
+  Exact native gradient coordinates; restricted time-L2 supplies all
+  three integrable energy and cross terms. No unjustified integral
+  linearity. comparisonEdges_of_remaining supplies this former
+  hypothesis independently of C03, C04, C05 kinetic and signed residual.
+
+R01    CANDIDATE  subcritical_calibrated_small_budget,
+                  subcritical_uniform_restart_cover, edge_R01.
+  The existing private calibrated recurrence is exported beginning at
+  elapsed zero on any subcritical native H1 datum. Positive reciprocal
+  margin, a common positive duration, a bound on exact graph traces
+  and valid energy starts at every nonnegative time. C06 comparison
+  remains an explicit input.
+
+R02f   CANDIDATE  uniqueFuture_of_uniform_restart_cover.
+  Local comparison and the uniform windows establish the existing
+  exact future uniqueness conclusion. No energy equality hypothesis.
+
+R02e   CANDIDATE  tailEnergyEquality_of_uniform_local_energy, edge_R02.
+  On each matched window the native kinetic identity (still C05Kinetic)
+  is transported to the original G by actual weak-gradient uniqueness
+  and exact integral translation. Adjacent interval addition is justified
+  by the original energy profile's dissipation integrability.
+  A uniform-window recurrence gives energy equality for every later time.
+
+R02    CANDIDATE  nativeContinuationEdges supplies R01 and R02
+  as implications, not unconditional existence or regularity.
+  Requires finite-window comparison and mild kinetic identity.
+
+Goal 2 reduced receiving theorems:
+  BottomUp.conditional_QFA3_reduced_native
+    C03 construction, C04 work convergence, C05 kinetic,
+    C05 signed residual, S04 gluing, S03 local smoothness, U05 existence.
+  BottomUp.conditional_QFA3_reduced_merged
+    C03 construction, C04 work convergence, C05 kinetic,
+    C05 signed residual, M03 sharp per-path smoothness, M01 existence.
+  In both, C01, C05p, R01 and R02 are supplied by written proof
+  candidates rather than separate user hypotheses. No proof pass claimed.
+
+Remaining Goal 1: complete C03/C04/C05 kinetic/signed construction,
+S01-S04/U01-U05 contracts and providers, and the optional periodic
+P01-P08/D02-D03 lane. All edges are NOT yet constructed or verified.
+No new bridge has earned the user's closure sign.
+
+Policy: no new branch; no main write to attack-on-stokes; no local
+Lean/Lake/kernel run; no explicit hashing; no artifact upload.
+Provider main observed 286f544daf68c3dbb0aba5f3493f105d92157d78,
+NOTE-0051 native WSL only. No adopted provider pin in project
+configuration, no pin adoption. Direct compiler endpoint not exposed
+by available tools; use the existing private CI scheduler for C01.
