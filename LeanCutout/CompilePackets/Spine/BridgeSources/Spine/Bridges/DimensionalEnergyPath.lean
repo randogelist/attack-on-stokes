@@ -1,3 +1,4 @@
+import QFA.Endpoints.Energy.ProductBudget
 import Spine.Bridges.DimensionalAdmission
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.Fourier.AddCircle
@@ -238,6 +239,38 @@ theorem four_gradient {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpace Ω']
   obtain ⟨g,i,diss⟩ := budgets S hν h (pos.trans hδ.le)
   exact Admission.four (sq_nonneg _) hε hν hδ _ _ g i diss
 
+/-- The dissipative energy envelope gives the sharper three-dimensional
+good-time cutoff on both domains. It spends the actual initial energy
+budget and uses no differentiability of the weak kinetic energy. -/
+theorem three_gradient_sharp {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpace Ω'] (S : Space 3 Ω')
+    {ν ε : ℝ} (hν : 0 < ν) (hε : 0 < ε) {a : Field S} {U : ℝ → Field S} (h : Witness S ν a U)
+    {δ : ℝ} (hδ : ‖a‖^4 / (4*ε^4*ν^5) < δ) :
+    ∃ r ∈ Ioo 0 δ, good S h r ∧ ‖U r‖^2 * dissip S h.grad r < (ε*ν)^4 := by
+  let D := dissip S h.grad
+  let F := QFA.Energy.envelope ‖a‖ ν D
+  have pos : 0 < δ := lt_of_le_of_lt (by positivity) hδ
+  have hi : IntervalIntegrable D volume 0 δ :=
+    (intervalIntegrable_iff_integrableOn_Icc_of_le pos.le).2 (h.finiteDissipation δ pos.le)
+  have hp := QFA.Energy.envelope_product_intervalIntegrable (M := ‖a‖) (ν := ν) hi
+  have prod : IntegrableOn (fun t => F t * D t) (Ioo 0 δ) :=
+    ((intervalIntegrable_iff_integrableOn_Icc_of_le pos.le).1 hp).mono_set Ioo_subset_Icc_self
+  have eq := QFA.Energy.envelope_product_integral (M := ‖a‖) hν.ne' hi
+  rw [intervalIntegral.integral_of_le pos.le] at eq
+  have eq' : (∫ t in Ioo 0 δ, F t * D t) = (‖a‖^4 - (F δ)^2) / (4*ν) := by
+    simpa only [MeasureTheory.integral, restrict_Ioo_eq_restrict_Ioc] using eq
+  have cap : (∫ t in Ioo 0 δ, F t * D t) < δ*(ε*ν)^4 := by
+    rw [eq']
+    apply (div_lt_iff₀ (by positivity)).2
+    have cutoff := (div_lt_iff₀ (by positivity : 0 < 4*ε^4*ν^5)).1 hδ
+    nlinarith only [cutoff,sq_nonneg (F δ)]
+  obtain ⟨r, hr, hg, small⟩ := Admission.good_time pos _ _ prod (budgets S hν h pos.le).1 cap
+  have energy := h.energy r hr.1.le
+  have le : ‖U r‖^2 ≤ F r := by
+    dsimp only [F,QFA.Energy.envelope]
+    rw [intervalIntegral.integral_of_le hr.1.le, ← integral_Icc_eq_integral_Ioc]
+    linarith only [energy]
+  exact ⟨r,hr,hg,(mul_le_mul_of_nonneg_right le (gradient_nonneg S h.grad r)).trans_lt small⟩
+
 /-- Dimension three: the physical kinetic energy times the physical
 dissipation density becomes smaller than the fourth power of the threshold
 at a good time on every weak path. The Fourier interpolation bound then
@@ -247,17 +280,12 @@ theorem three_gradient {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpace Ω'
     {ν ε : ℝ} (hν : 0<ν) (hε : 0<ε) {a : Field S} {U : ℝ → Field S} (h : Witness S ν a U)
     {δ : ℝ} (hδ : Admission.threeCutoff (‖a‖^2) ε ν < δ) :
     ∃ r ∈ Ioo 0 δ, good S h r ∧ ‖U r‖^2*dissip S h.grad r < (ε*ν)^4 := by
-  let E := ‖a‖^2
-  have pos : 0 ≤ Admission.threeCutoff E ε ν := by unfold Admission.threeCutoff E; positivity
-  obtain ⟨g,i,diss⟩ := budgets S hν h (pos.trans hδ.le)
-  have cut := (div_lt_iff₀ (by positivity : 0<2*ε^4*ν^5)).mp hδ
-  have b : (∫ r in Ioo 0 δ,E*dissip S h.grad r)<δ*(ε*ν)^4 := by
-    rw [integral_const_mul]
-    apply (lt_of_mul_lt_mul_left (a:=2*ν) _ (by positivity))
-    have cap := mul_le_mul_of_nonneg_left diss (sq_nonneg ‖a‖)
-    dsimp only [E]; nlinarith only [cap,cut]
-  obtain ⟨r,hr,hg,sm⟩ := Admission.good_time (pos.trans_lt hδ) _ _ (i.const_mul E) g b
-  exact ⟨r,hr,hg,(mul_le_mul_of_nonneg_right (kinetic_le S hν h r hr.1.le) (gradient_nonneg S _ _)).trans_lt sm⟩
+  apply three_gradient_sharp S hν hε h
+  apply lt_of_le_of_lt _ hδ
+  unfold Admission.threeCutoff
+  rw [← pow_mul]
+  exact div_le_div_of_nonneg_left (by positivity) (by positivity)
+    (by nlinarith only [mul_pos (pow_pos hε 4) (pow_pos hν 5)])
 
 /-- In dimension two the critical norm is the kinetic L² norm. For an
 initial datum below the threshold every time keeps that strict bound.
@@ -277,6 +305,7 @@ theorem two_small {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpace Ω'] (S 
 #print axioms good_right_trace
 #print axioms two_small
 #print axioms three_gradient
+#print axioms three_gradient_sharp
 #print axioms four_gradient
 #print axioms zero_smooth
 #print axioms zero_tail

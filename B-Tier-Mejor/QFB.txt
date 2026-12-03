@@ -103,7 +103,11 @@ identity from δ. The shifted solution at δ is itself Leray–Hopf, and another
 weak–strong comparison gives uniqueness for every future from this trace.
 
 In d = 3 the bound is E₀²/(4ε⁴ν⁵), half the cutoff obtained by replacing
-E(s) with E₀ throughout. In d = 4 it is E₀/(2ε²ν³). The time estimate also
+E(s) with E₀ throughout. EnergyPath.three_gradient_sharp proves this
+good-time bound for the physical velocity and its weak gradient on both R³
+and T³. It applies the QFA scalar envelope identity to the dissipation
+of the given witness. The selected time has the strong right L² trace
+proved above. In d = 4 the bound is E₀/(2ε²ν³). The time estimate also
 has a direct interpretation. If all good times on an initial interval were
 at or above threshold, then (F^(q+1))′ ≤ −2ν(q+1)c almost everywhere
 there. The scalar pair F(s) = [E₀^(q+1) − 2ν(q+1)cs]^(1/(q+1)),

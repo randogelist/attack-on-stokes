@@ -104,3 +104,9 @@ name = "PeriodicPhaseCrossSpectrum"
 srcDir = "../../../PriorityBase/CanonicalIdentities"
 roots = ["PriorityIdentities.PhasePowerPeriodic"]
 globs = ["PriorityIdentities.PhasePower", "PriorityIdentities.PhasePowerPeriodic"]
+
+[[lean_lib]]
+name = "QFAEnergyBudget"
+srcDir = "../../Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor"
+roots = []
+globs = ["QFA.Endpoints.Energy.ProductBudget"]
