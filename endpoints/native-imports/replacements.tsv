@@ -15,3 +15,7 @@ mark	caller	retired_import	replacement
 !=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.ByContra	criticalAdmission_of_momentBound applies lt_of_not_ge and square monotonicity at one
 !=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.Linarith	criticalAdmission_ballMajorant and criticalAdmission_lipschitzMajorant use distributivity and ordered multiplication
 !=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.Positivity	criticalAdmission_of_momentBound supplies nonnegativity from integer casts, sq_nonneg and mul_nonneg
+!=!	SingularClosure.CountableCompactExtraction	Mathlib.Topology.Sequences	compact_subsequence_of_countable_nhds applies the Lean-only increasing selector to a cluster point basis
+!=!	MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.Sequences	the compact blowup carrier uses the shared countable-basis subsequence
+!=!	SingularClosure.SobolevArzelaAscoli	Mathlib.Topology.Sequences	the bounded curve cluster point uses the shared countable-basis subsequence
+!=!	Spine.Bridges.M4_5	Mathlib.Topology.Sequences	continuous Stokes coordinates carry dense product and fixed-force closure directly

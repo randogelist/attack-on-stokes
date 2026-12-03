@@ -7782,7 +7782,7 @@ Mathlib.Topology.Baire.BaireMeasurable	0	-
 Mathlib.Topology.Baire.CompleteMetrizable	0	-
 Mathlib.Topology.Baire.Lemmas	0	-
 Mathlib.Topology.Baire.LocallyCompactRegular	0	-
-Mathlib.Topology.Bases	0	-
+Mathlib.Topology.Bases	1	-
 Mathlib.Topology.Basic	0	-
 Mathlib.Topology.Bornology.Absorbs	0	-
 Mathlib.Topology.Bornology.Basic	0	-
@@ -8176,7 +8176,7 @@ Mathlib.Topology.Separation.Connected	0	-
 Mathlib.Topology.Separation.CountableSeparatingOn	0	-
 Mathlib.Topology.Separation.DisjointCover	0	-
 Mathlib.Topology.Separation.GDelta	0	-
-Mathlib.Topology.Separation.Hausdorff	1	-
+Mathlib.Topology.Separation.Hausdorff	2	-
 Mathlib.Topology.Separation.Lemmas	0	-
 Mathlib.Topology.Separation.LinearUpperLowerSetTopology	0	-
 Mathlib.Topology.Separation.NotNormal	0	-
@@ -8184,7 +8184,7 @@ Mathlib.Topology.Separation.PerfectlyNormal	0	-
 Mathlib.Topology.Separation.Profinite	0	-
 Mathlib.Topology.Separation.Regular	0	-
 Mathlib.Topology.Separation.SeparatedNhds	0	-
-Mathlib.Topology.Sequences	4	-
+Mathlib.Topology.Sequences	0	!=! MethbokeAddon.FeffermanFamily.LocalBlowup, !=! SingularClosure.CountableCompactExtraction, !=! SingularClosure.SobolevArzelaAscoli, !=! Spine.Bridges.M4_5
 Mathlib.Topology.Sets.BaseChangeNhds	0	-
 Mathlib.Topology.Sets.Closeds	0	-
 Mathlib.Topology.Sets.CompactOpenCovered	0	-
