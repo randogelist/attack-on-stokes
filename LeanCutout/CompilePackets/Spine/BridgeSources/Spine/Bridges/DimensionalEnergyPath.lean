@@ -171,6 +171,47 @@ omit [TopologicalSpace Ω] in
 private theorem gradient_nonneg (g : Gradient (d:=d) (Ω:=Ω)) (t : ℝ) : 0 ≤ dissip M g t :=
   integral_nonneg (fun _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
 
+/-- The later-energy inequality controls the strong trace defect and the
+accumulated physical dissipation by a single weakly continuous pairing. -/
+theorem good_trace_bound {ν : ℝ} {a : Field M} {U : ℝ → Field M}
+    {h : Witness M ν a U} {s t : ℝ} (hs : good M h s) (ht : s ≤ t) :
+    ‖U t - U s‖^2 + 2*ν*(∫ r in Icc s t, dissip M h.grad r) ≤
+      2 * (‖U s‖^2 - ⟪U t, U s⟫_ℝ) := by
+  rw [norm_sub_sq_real]
+  linarith [hs.2 t ht]
+
+/-- Every nonnegative good starting time on the original Leray–Hopf path
+is a strong right L² trace, and the original gradient spends vanishing
+energy on the shrinking restart interval. This applies to the actual
+good times selected by the dimension-three and dimension-four cutoffs. -/
+theorem good_right_trace {ν : ℝ} (hν : 0 < ν) {a : Field M} {U : ℝ → Field M}
+    {h : Witness M ν a U} {s : ℝ} (hs₀ : 0 ≤ s) (hs : good M h s) :
+    Tendsto U (𝓝[≥] s) (𝓝 (U s)) ∧
+    Tendsto (fun t => ∫ r in Icc s t, dissip M h.grad r) (𝓝[≥] s) (𝓝 0) := by
+  have pairing : Tendsto (fun t => ⟪U t, U s⟫_ℝ) (𝓝[≥] s) (𝓝 ⟪U s, U s⟫_ℝ) :=
+    ((h.weakContinuous (U s)) s hs₀).mono (Ici_subset_Ici.mpr hs₀)
+  have bound : Tendsto (fun t => 2 * (‖U s‖^2 - ⟪U t, U s⟫_ℝ)) (𝓝[≥] s) (𝓝 0) := by
+    rw [real_inner_self_eq_norm_sq] at pairing
+    rw [show (0 : ℝ) = 2 * (‖U s‖^2 - ‖U s‖^2) by ring]
+    exact
+      (tendsto_const_nhds (x := (2 : ℝ))).mul ((tendsto_const_nhds (x := ‖U s‖^2)).sub pairing)
+  have diss_nonneg (t : ℝ) : 0 ≤ ∫ r in Icc s t, dissip M h.grad r :=
+    integral_nonneg (gradient_nonneg M h.grad)
+  constructor
+  · rw [Metric.tendsto_nhds]
+    intro ε hε
+    filter_upwards [self_mem_nhdsWithin, (tendsto_order.mp bound).2 (ε^2) (by positivity)] with t ht small
+    rw [dist_eq_norm]
+    have b := good_trace_bound M hs ht
+    nlinarith only [b, small, mul_nonneg (show 0 ≤ 2*ν by positivity) (diss_nonneg t), hε,
+      norm_nonneg (U t - U s)]
+  · rw [Metric.tendsto_nhds]
+    intro ε hε
+    filter_upwards [self_mem_nhdsWithin, (tendsto_order.mp bound).2 (2*ν*ε) (by positivity)] with t ht small
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (diss_nonneg t)]
+    apply lt_of_mul_lt_mul_left (a := 2*ν) _ (by positivity)
+    linarith only [good_trace_bound M hs ht, small, sq_nonneg ‖U t - U s‖]
+
 private theorem kinetic_le {ν : ℝ} (hν : 0<ν) {a : Field M} {U : ℝ → Field M} (h : Witness M ν a U)
     (t : ℝ) (ht : 0≤t) : ‖U t‖^2 ≤ ‖a‖^2 :=
   (le_add_of_nonneg_right (mul_nonneg (show 0≤2*ν by positivity) (integral_nonneg (gradient_nonneg M h.grad)))).trans (h.energy t ht)
@@ -233,6 +274,7 @@ theorem two_small {Ω' : Type*} [MeasurableSpace Ω'] [TopologicalSpace Ω'] (S 
     (by exact integrableOn_zero) (budgets S hν h hδ.le).1 (by simpa using hδ : (∫ _ : ℝ in Ioo 0 δ,(0:ℝ)) < δ*1)
   exact ⟨r,hr,hg,sm r hr.1.le⟩
 
+#print axioms good_right_trace
 #print axioms two_small
 #print axioms three_gradient
 #print axioms four_gradient

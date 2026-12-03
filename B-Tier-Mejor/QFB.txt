@@ -23,6 +23,21 @@ The cutoff is chosen before the path. A good intermediate time s used to
 reach δ may depend on the path. For a = 0 the energy inequality forces the
 zero velocity, so τ = 0 works in each native class once existence is supplied.
 
+Strong right trace at a physical good time
+
+For any dimensional energy-path witness let s ≥ 0 be a time where its
+later-energy inequality holds and the weak gradient represents the spatial
+derivatives. Pair weak continuity with the fixed vector u(s). For t ≥ s,
+
+  ‖u(t) − u(s)‖₂² + 2ν ∫_s^t ‖G(r)‖₂² dr
+    ≤ 2 (‖u(s)‖₂² − ⟨u(t),u(s)⟩).
+
+The right side tends to zero as t decreases to s. Both nonnegative
+terms tend to zero, so the velocity has a strong right L² trace at s.
+The selected good times in dimensions three and four have this property.
+EnergyPath.good_right_trace in DimensionalEnergyPath.lean proves both
+limits on the original path throughout the energy class.
+
 Periodic dimension three · sourced conclusion
 
 PriorityBase.PO07 gives existence and the every-path assertion on T³. Its
