@@ -533,6 +533,8 @@ globs = [
   "XRegular.QFAKineticSignedEdges",
   "XRegular.QFAFourierHeatEdges",
   "XRegular.QFASmoothingEdges",
+  "XRegular.QFAFourierContinuityEdges",
+  "XRegular.QFAFourierConvolutionEdges",
   "XRegular.QFAClosureEdges",
   "XRegular.QFAEdgeClosurePacket",
   "XRegular.GalerkinFlowMeasurability",
