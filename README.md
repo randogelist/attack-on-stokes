@@ -1,7 +1,7 @@
 # Attack on Stokes
 
 <!-- leaner-cache:start -->
-**Total Lean cache on Leaner · 272.50 GB** Measured 2026-12-03 14:01 UTC. [Endpoint register and measurement](cache.txt)
+**Total Lean cache on Leaner · 258.59 GB** Measured 2026-12-03 15:01 UTC. [Endpoint register and measurement](cache.txt)
 <!-- leaner-cache:end -->
 
 **Current work · replacing Mathlib imports with project-native Lean proofs.** [Mathlib import index and nativization meter](MATHLIB_IMPORTS.md)
