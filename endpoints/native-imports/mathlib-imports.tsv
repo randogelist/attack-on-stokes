@@ -8176,7 +8176,7 @@ Mathlib.Topology.Separation.Connected	0	-
 Mathlib.Topology.Separation.CountableSeparatingOn	0	-
 Mathlib.Topology.Separation.DisjointCover	0	-
 Mathlib.Topology.Separation.GDelta	0	-
-Mathlib.Topology.Separation.Hausdorff	1	-
+Mathlib.Topology.Separation.Hausdorff	0	!=! SingularClosure.PeriodicFourierInjective
 Mathlib.Topology.Separation.Lemmas	0	-
 Mathlib.Topology.Separation.LinearUpperLowerSetTopology	0	-
 Mathlib.Topology.Separation.NotNormal	0	-

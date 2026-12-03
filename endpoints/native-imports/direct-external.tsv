@@ -185,5 +185,4 @@ mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	MethbokeAddon.FeffermanFamily
 mathlib	Mathlib.Topology.Order.LeftRightNhds	MethbokeAddon.WeakFouriermanB.LocalFront	-
 mathlib	Mathlib.Topology.Order.ProjIcc	Spine.Bridges.SpectralTrace	-
 mathlib	Mathlib.Topology.Semicontinuity.Basic	StrongMeasuremanActionContinuity	-
-mathlib	Mathlib.Topology.Separation.Hausdorff	SingularClosure.PeriodicFourierInjective	-
 mathlib	Mathlib.Topology.Sequences	MethbokeAddon.FeffermanFamily.LocalBlowup, SingularClosure.CountableCompactExtraction, SingularClosure.SobolevArzelaAscoli, Spine.Bridges.M4_5	-

@@ -39,6 +39,8 @@ The active package has no direct callers left for `Mathlib.Analysis.Real.Pi.Boun
 
 The Stokes import environment still loads both tactic modules through `GGH`. Its before-and-after environments contain the same 2,168 Mathlib modules. The Fourier lattice check removed `Pi.Bounds` from that caller’s environment.
 
+At `SingularClosure.PeriodicFourierInjective`, the quotient proof separates a point from the image of each closed cube subset by the minimum torus distance. The quotient, descent of continuity and injectivity theorems retain their original types. The torus dependency chain still loads Mathlib’s Hausdorff module transitively. [Cube quotient proof](../../PriorityBase/CanonicalIdentities/Native/SingularClosure/PeriodicFourierInjective.lean)
+
 ## What remains open
 
 `Mathlib` and `Mathlib.Tactic` each still have 16 direct project callers. The transitive list contains 8,312 Mathlib modules, 192 Batteries modules, 132 Aesop modules, 14 Qq modules, 13 Plausible modules, 13 ProofWidgets modules, 10 ImportGraph modules and 4 LeanSearchClient modules. These totals count loaded modules. Each module may provide multiple definitions, proofs or tactics. [Names and callers](direct-external.tsv) · [Full list](external-imports.tsv)

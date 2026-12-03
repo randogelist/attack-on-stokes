@@ -11,3 +11,4 @@ mark	caller	retired_import	replacement
 !=!	StrongMeasuremanSynthesis	Mathlib.Topology.UniformSpace.CompactConvergence	summable_continuousMaps applies tendsto_field_of_compact_bounds to the series majorant
 !=!	MeasuremanSmoothFields	Mathlib.Topology.UniformSpace.CompactConvergence	polish_field_map proves complete metrizability via the closed embedding of continuous fields into UniformOnFun
 !=!	StrongMeasuremanCertificateProbability	Mathlib.MeasureTheory.Integral.Lebesgue.Markov	omittedGradient_tail_bound bounds the constant threshold integral on the event by its full covariance trace
+!=!	SingularClosure.PeriodicFourierInjective	Mathlib.Topology.Separation.Hausdorff	A minimum distance on each closed part of the compact cube gives an open ball outside its torus image
