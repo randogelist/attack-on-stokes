@@ -331,4 +331,33 @@ theorem square_laplacian_window_bound {ν : ℝ} (hν : 0 < ν) (a : Euclidean.D
 
 #print axioms square_laplacian_window_bound
 
+/-- On every finite time window the rescaled absolute Fourier sums and the
+physical velocities are bounded uniformly in radius, time, and space. -/
+theorem square_fourier_window_sup {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Datum 2)
+    (H : ℝ) (hH : 0 ≤ H) :
+    ∃ B : ℝ, ∀ R ≥ 1, ∀ {u : Vel} {p : Periodic.Pressure 2},
+      (∀ T : ℝ, 0 < T → Periodic.ClassicalOn ν (squareDatum R a) u p T) →
+      ∀ t ∈ Icc 0 H, ∀ i : Fin 2,
+        let c := (k*R)⁻¹
+        let v := u (c^2*t)
+        Summable (fun m => ‖Physical.coeff v m i‖) ∧
+          (c * ∑' m, ‖Physical.coeff v m i‖)^2 ≤ B ∧
+          ∀ x : X, |squareVelocity R u t x i|^2 ≤ B := by
+  obtain ⟨C,hC⟩ := initial_H1 a
+  obtain ⟨D,hD⟩ := square_laplacian_window_bound hν a H hH
+  refine ⟨(128/k^2)*(C+D),?_⟩
+  intro R hR u p front t ht i
+  let c := (k*R)⁻¹
+  have pos : 0 < R := by linarith
+  have sm := smooth_slice front (mul_nonneg (sq_nonneg c) ht.1)
+  have en := (square_energy_le_initial hν pos front ht.1).trans (le_trans
+    (le_add_of_nonneg_right (show 0 ≤ ∫ x in cell R, gradientSquare (squareSlice R (squareDatum R a)) x from
+      integral_nonneg (fun _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _))) (hC R hR))
+  apply square_slice_absolute_bound pos sm i
+  intro s
+  exact (square_slice_fourier_bound hR sm i s).trans (mul_le_mul_of_nonneg_left
+    (add_le_add en (hD R hR front t ht)) (by positivity))
+
+#print axioms square_fourier_window_sup
+
 end D1Transfer.PlanarSquares
