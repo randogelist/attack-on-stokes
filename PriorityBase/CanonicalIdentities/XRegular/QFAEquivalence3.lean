@@ -146,6 +146,110 @@ theorem fails_iff_missing_path_or_bad_restart (ν : ℝ) (hν : 0 < ν)
     · exact hw h.1
     · exact htail (h.2 u G hu δ hδ)
 
+/-- Use a positive clock conversion to express the torus waiting time in
+whole-space time units. The resulting torus tail covers every strict QFA
+start exactly under this fourth-power condition on the original energies. -/
+theorem periodic_cutoff_covers_qfa_iff {ν c : ℝ} (hν : 0 < ν) (hc : 0 < c)
+    (a : SpatialL2) (b : SingularClosure.CriticalPhysicalL2) :
+    (∀ δ : ℝ, cutoff ν a < δ → QuasiFeffermanB.cutoff b ν < δ / c) ↔
+      27 * Real.pi ^ 2 * c * ‖b‖ ^ 4 ≤ 64 * ‖a‖ ^ 4 := by
+  have starts :
+      (∀ δ : ℝ, cutoff ν a < δ → QuasiFeffermanB.cutoff b ν < δ / c) ↔
+        c * QuasiFeffermanB.cutoff b ν ≤ cutoff ν a := by
+    constructor
+    · intro h
+      by_contra! hgap
+      obtain ⟨δ, ha, hb⟩ := exists_between hgap
+      have hh := (lt_div_iff₀ hc).mp (h δ ha)
+      linarith [mul_comm (QuasiFeffermanB.cutoff b ν) c]
+    · intro h δ hδ
+      exact (lt_div_iff₀ hc).mpr (mul_comm _ c ▸ h.trans_lt hδ)
+  rw [starts, cutoff, QuasiFeffermanB.cutoff]
+  field_simp [Real.pi_pos.ne', hν.ne']
+  constructor <;> intro h <;> nlinarith
+
+/-- The periodic theorem itself now supplies its three tail conclusions at
+the time corresponding to each requested whole-space start. The paths in
+this conclusion still live on the torus. -/
+theorem periodic_tail_at_qfa_start {ν c : ℝ} (hν : 0 < ν) (hc : 0 < c)
+    (a : SpatialL2) (b : SingularClosure.CriticalPhysicalL2) (hb : QuasiFeffermanB.EnergySigmaZero b)
+    (hscale : 27 * Real.pi ^ 2 * c * ‖b‖ ^ 4 ≤ 64 * ‖a‖ ^ 4)
+    {u : SingularClosure.Velocity} {G : QuasiFeffermanB.WeakGradientTrajectory}
+    (hu : SingularClosure.CriticalLerayHopf ν b u G) {δ : ℝ} (hδ : cutoff ν a < δ) :
+    QuasiFeffermanB.HasSmoothTail ν u (δ / c) ∧
+      QuasiFeffermanB.TailEnergyEquality ν u G (δ / c) ∧
+      QuasiFeffermanB.UniqueFuture ν u G (δ / c) :=
+  ((QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED ν hν b hb).2 u G hu).2 _
+    ((periodic_cutoff_covers_qfa_iff hν hc a b).mpr hscale δ hδ)
+
+/-- Matching the two nonzero initial L² norms at the same physical time
+leaves a strictly positive interval between the sharp cutoffs. -/
+theorem qfa_cutoff_lt_periodic_of_equal_norm {ν : ℝ} (hν : 0 < ν)
+    {a : SpatialL2} (ha : a ≠ 0) {b : SingularClosure.CriticalPhysicalL2} (hb : ‖b‖ = ‖a‖) :
+    cutoff ν a < QuasiFeffermanB.cutoff b ν := by
+  unfold cutoff QuasiFeffermanB.cutoff
+  rw [hb]
+  have hnorm := pow_pos (norm_pos_iff.mpr ha) 4
+  have hπ : 64 < 27 * Real.pi ^ 2 := by nlinarith [Real.pi_gt_three, sq_nonneg (Real.pi - 3)]
+  have h := mul_lt_mul_of_pos_right hπ hnorm
+  field_simp [Real.pi_pos.ne', hν.ne']
+  nlinarith
+
+/-- A periodic trajectory and a competitor restarted from its exact trace
+at the time corresponding to the Euclidean tail start. -/
+structure PeriodicRestartPair (ν : ℝ) (a : SpatialL2) (δ : ℝ) where
+  clock : ℝ
+  clock_pos : 0 < clock
+  datum : SingularClosure.CriticalPhysicalL2
+  solenoidal : QuasiFeffermanB.EnergySigmaZero datum
+  cutoff_bound : 27 * Real.pi ^ 2 * clock * ‖datum‖ ^ 4 ≤ 64 * ‖a‖ ^ 4
+  original : SingularClosure.Velocity
+  future : SingularClosure.Velocity
+  gradient : QuasiFeffermanB.WeakGradientTrajectory
+  futureGradient : QuasiFeffermanB.WeakGradientTrajectory
+  original_lh : SingularClosure.CriticalLerayHopf ν datum original gradient
+  future_lh : SingularClosure.CriticalLerayHopf ν
+    (SingularClosure.criticalL2Representative (original (δ / clock))) future futureGradient
+
+/-- Weak limits of paired periodic futures agree whenever both are tested
+against the same periodic probes and approximate the respective Euclidean
+velocities. Each comparison uses PO07 at its own clock and original trace. -/
+theorem sameVelocity_of_periodic_probe_limits {ν : ℝ} (hν : 0 < ν)
+    {a : SpatialL2} {δ : ℝ} (hδ : cutoff ν a < δ) (u v : Velocity)
+    (pair : ℕ → PeriodicRestartPair ν a δ)
+    (probe : ℕ → SpatialL2 → SingularClosure.CriticalPhysicalL2 →L[ℝ] ℝ)
+    (hu : ∀ t : ℝ, 0 ≤ t → ∀ φ : SpatialL2,
+      Filter.Tendsto (fun n => probe n φ (SingularClosure.criticalL2Representative
+        ((pair n).original ((δ + t) / (pair n).clock)))) Filter.atTop (nhds (inner ℝ (u t) φ)))
+    (hv : ∀ t : ℝ, 0 ≤ t → ∀ φ : SpatialL2,
+      Filter.Tendsto (fun n => probe n φ (SingularClosure.criticalL2Representative
+        ((pair n).future (t / (pair n).clock)))) Filter.atTop (nhds (inner ℝ (v t) φ))) :
+    SameVelocity u v := by
+  intro t ht
+  have heq (n : ℕ) :
+      SingularClosure.criticalL2Representative ((pair n).future (t / (pair n).clock)) =
+      SingularClosure.criticalL2Representative ((pair n).original ((δ + t) / (pair n).clock)) := by
+    let p := pair n
+    have huq := (periodic_tail_at_qfa_start hν p.clock_pos a p.datum p.solenoidal
+      p.cutoff_bound p.original_lh hδ).2.2
+    have ht' := div_nonneg ht p.clock_pos.le
+    have h := huq.2 p.future p.futureGradient p.future_lh _ ht'
+    change p.future (t / p.clock) =ᵐ[MeasureTheory.volume.restrict SingularClosure.unitCube]
+      p.original (δ / p.clock + t / p.clock) at h
+    rw [← add_div] at h
+    have hδ₀ : 0 ≤ δ := le_trans (by unfold cutoff; positivity) hδ.le
+    have hf := p.future_lh.velocity_L2 _ ht'
+    have ho := p.original_lh.velocity_L2 _ (div_nonneg (add_nonneg hδ₀ ht) p.clock_pos.le)
+    exact (SingularClosure.criticalL2Representative_eq _ hf).trans
+      ((MeasureTheory.MemLp.toLp_congr hf ho h).trans (SingularClosure.criticalL2Representative_eq _ ho).symm)
+  have he (φ : SpatialL2) : inner ℝ (u t) φ = inner ℝ (v t) φ := by
+    have hh := hv t ht φ
+    simp only [heq] at hh
+    exact tendsto_nhds_unique (hu t ht φ) hh
+  have hz : inner ℝ (u t - v t) (u t - v t) = 0 := by
+    rw [inner_sub_left, he (u t - v t), sub_self]
+  exact sub_eq_zero.mp (inner_self_eq_zero.mp hz)
+
 /-- The path-level counterexample transfer needed in addition to the logical
 equivalence of the two smooth-data existence statements. Both sides use their
 own sharp cutoff and quantify over every physical Leray–Hopf path. -/
