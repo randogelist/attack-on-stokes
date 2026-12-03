@@ -132,6 +132,7 @@ globs = [
   "QFASafeH1Restart.FourierForcing",
   "QFASafeH1Restart.RelativeTransport",
   "QFASafeH1Restart.WeakMomentumWindow",
+  "QFASafeH1Restart.RelativeEnergyTests",
 ]
 
 [[lean_lib]]

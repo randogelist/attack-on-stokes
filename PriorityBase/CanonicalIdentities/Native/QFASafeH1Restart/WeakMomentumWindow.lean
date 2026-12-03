@@ -385,7 +385,7 @@ theorem exists_convection_bound (f : SpatialMomentumTest) :
 
 /-- The gradient term pairs each weak derivative in spatial L² with a fixed
 spatial L² test. This representation is valid at every time. -/
-private theorem dissipation_eq_sum (f : SpatialMomentumTest) :
+theorem dissipation_eq_sum (f : SpatialMomentumTest) :
     ∃ d : Fin 3 → SpatialL2, ∀ (G : WeakGradient) (t : ℝ),
       f.dissipation G t = ∑ j : Fin 3, inner ℝ (d j) (G t j) := by
   let D := fun (j : Fin 3) (x : Space) => fderiv ℝ f.value x (coordinateVector j)
