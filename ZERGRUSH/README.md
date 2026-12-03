@@ -2,7 +2,7 @@
 
 **Target, SM-T09.** For every fixed viscosity ν > 0, prove that a draw from the specified Gaussian on smooth, mean-zero, divergence-free fields on the unit three-torus almost surely has an exact global regular unforced GGH representative with that original trace.
 
-**Current status.** 75 checkpoints have the evidence described below. SM-T09 is open. The two outstanding mathematical obligations are a vanishing budget tail under this one law (SM-T08) and a null gap between ordinary global regularity and the selected global trace image (SM-T07). The count includes definitions, written derivations and conditional Lean theorems. The two open mathematical obligations carry most of the remaining proof difficulty.
+**Current status.** 77 checkpoints have the evidence described below. SM-T09 is open. The two outstanding mathematical obligations are a vanishing budget tail under this one law (SM-T08) and a null gap between ordinary global regularity and the selected global trace image (SM-T07). The count includes definitions, written derivations and conditional Lean theorems. The two open mathematical obligations carry most of the remaining proof difficulty.
 
 **Endpoint closure signal.** When an endpoint is verified and marked closed in the theorem register, the main worker sends `!=!` to every runner with the endpoint ID and verification commit.
 
@@ -27,7 +27,7 @@
 
 ## 11–20 · Construct the fixed Gaussian law
 
-**Main worker** · SM-T01, law and synthesis. The fixed product Gaussian, smooth-field convergence, pushforward, centered Gaussian projections and physical covariance passed the normal `StrongMeasuremanFixedLaw` build and an independent 15-declaration axiom audit at `eb6286d`. [Native field law](../B-Tier-Major-Major/StrongMeasuremanFixedLaw.lean) · [Written construction](../B-Tier-Major-Major/T3_FixedGaussian.txt)
+**Main worker** · SM-T01, law and synthesis. The fixed product Gaussian, smooth-field convergence, pushforward, centered Gaussian projections and physical covariance passed the normal `StrongMeasuremanFixedLaw` build and an independent 15-declaration axiom audit at `eb6286d`. Full support, nondegeneracy, lifetime measurability and positive small-budget sectors passed the expanded 9,061-job build and 28-declaration reimport at `1dc3537`. [Native field law](../B-Tier-Major-Major/StrongMeasuremanFixedLaw.lean) · [Written construction](../B-Tier-Major-Major/T3_FixedGaussian.txt)
 
 11. [x] Specify the half-lattice and two transverse polarizations per nonzero frequency in a real sine/cosine basis. **Written.**
 12. [x] Check orthonormality, completeness and the resulting covariance eigenvalues on the solenoidal fields. **Written.**
@@ -37,8 +37,8 @@
 16. [x] Prove nondegeneracy and positive mass for every nonempty open set in the smooth topology. **Written.**
 17. [x] Define the specified Fourier synthesis on the product Gaussian sample space in Lean, including a value on the null exceptional set. **Lean.** `TorusGaussian.synthesis` uses the totalized series in the smooth code, and `ae_hasSum_synthesis` proves genuine convergence for the fixed sample law.
 18. [x] Prove that the synthesis is measurable into the smooth periodic field code and yields the original `SmoothDatum`. **Lean.** `measurable_synthesis` and `datum_apply` identify the measurable code and its exact original physical field.
-19. [ ] Identify the Lean pushforward law with the stated covariance and prove its full support and nondegeneracy.
-20. [x] Deliver the named law, synthesis map and pushforward identity for the final theorem. **Lean.** `fieldLaw` is the pushforward by `synthesis`. `map_dual_fieldLaw`, `fieldLaw_joint_fourierReadouts` and `fieldLaw_fourier_covariance` identify its Gaussian observations. The full-support proof is tracked in 19.
+19. [x] Identify the Lean pushforward law with the stated covariance and prove its full support and nondegeneracy. **Lean.** The law `TorusGaussian.fieldLaw` has the specified physical Fourier covariance, full support in the smooth topology, and positive variance under every nonzero continuous real linear functional. [Full support and nondegeneracy](../B-Tier-Major-Major/StrongMeasuremanFullSupport.lean) · [Physical covariance](../B-Tier-Major-Major/StrongMeasuremanFixedLaw.lean)
+20. [x] Deliver the named law, synthesis map and pushforward identity for the final theorem. **Lean.** `fieldLaw` is the pushforward by `synthesis`. `map_dual_fieldLaw`, `fieldLaw_joint_fourierReadouts` and `fieldLaw_fourier_covariance` identify its Gaussian observations. Checkpoint 19 records the full-support proof.
 
 ## 21–30 · Make the native actions measurable
 
@@ -125,7 +125,7 @@
 74. [x] Construct a strict M7 chart at an exact smooth native graph hit, using the registered derivative inverse and zero correction. **Lean.**
 75. [x] Prove openness and measurability of the selected strict-atlas trace event when the heat lift is continuous. **Lean.**
 76. [x] Prove one positive critical radius gives the original trace in the zero-reference chart on every finite horizon. **Lean.**
-77. [ ] Verify the physical smooth-prefix to native graph conversion for arbitrary regular data in Lean, or an almost-sure substitute sufficient for this law.
+77. [x] Verify the physical smooth-prefix to native graph conversion for arbitrary regular data in Lean, or an almost-sure substitute sufficient for this law. **Lean.** `PhysicalHit.prefix_hit` realizes every classical front on a strictly shorter positive closed window. `orbit_hit` uses the actual global orbit at every finite horizon. [Physical graph equation](../B-Tier-Major-Major/StrongMeasuremanPhysicalHit.lean)
 78. [ ] Verify that the representatives used in the lift belong to the actually selected chart family and recover the same initial field.
 79. [ ] Supply trace-preserving restriction between the selected windows and ordinary-solution agreement on their overlap.
 80. [ ] Deliver the finite-window null gap for each positive integer horizon, or discharge the stronger direct global lift at checkpoint 90.
