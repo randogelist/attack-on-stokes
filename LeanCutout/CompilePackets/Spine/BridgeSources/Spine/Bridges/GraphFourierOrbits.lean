@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Tactic
 
 namespace AttackOnStokes.Bridges.GraphFourierOrbits
@@ -78,6 +77,24 @@ theorem frequencyMoments (U : ℝ → Lp K 2 μ) (k : Ω → ℂ) (v : Ω → K)
   have hh := inductionStep m le_rfl 0 hm
   exact (memLp_congr_ae (by simpa using hh)).mp (Lp.memLp (V m 0))
 
+/-- Bound the coordinate sum by the largest coordinate before taking its power.
+For an empty frequency vector the positive moment is zero. -/
+private theorem coordinateMomentBound {d : ℕ} (a : Fin d → ℝ) (ha : ∀ i, 0 ≤ a i) (m : ℕ) :
+    (∑ i, a i) ^ (m + 1) ≤ (d : ℝ) ^ (m + 1) * ∑ i, (a i) ^ (m + 1) := by
+  cases d with
+  | zero => simp
+  | succ d =>
+    obtain ⟨j, hj, hmax⟩ := Finset.univ.exists_max_image a Finset.univ_nonempty
+    have hsum : (∑ i, a i) ≤ ((d + 1 : ℕ) : ℝ) * a j := by
+      simpa using Finset.sum_le_sum (s := Finset.univ) hmax
+    calc
+      (∑ i, a i) ^ (m + 1) ≤ (((d + 1 : ℕ) : ℝ) * a j) ^ (m + 1) :=
+        pow_le_pow_left₀ (Finset.sum_nonneg fun i _ => ha i) hsum _
+      _ = ((d + 1 : ℕ) : ℝ) ^ (m + 1) * (a j) ^ (m + 1) := mul_pow _ _ _
+      _ ≤ _ := mul_le_mul_of_nonneg_left
+        (Finset.single_le_sum (fun i _ => pow_nonneg (ha i) (m + 1)) hj)
+        (pow_nonneg (Nat.cast_nonneg _) _)
+
 /-- Combine the coordinate derivatives, including the constant coordinate
 for an inhomogeneous low block. The radius is exactly the Euclidean
 length of the augmented frequency vector. -/
@@ -88,7 +105,7 @@ theorem radialFrequencyMoment {d : ℕ} (k : Fin d → Ω → ℂ) (v : Ω → K
   cases m with
   | zero => simpa using hv
   | succ m =>
-    let C : ℝ := ((Finset.univ : Finset (Fin d)).card : ℝ)^m
+    let C : ℝ := (d : ℝ) ^ (m + 1)
     let A := fun i ξ => ‖(k i ξ)^(m+1) • v ξ‖
     have major := (memLp_finsetSum Finset.univ (f := A) (fun i _ => (hc i).norm)).const_mul C
     have meas : Measurable (fun ξ => (Real.sqrt (∑ i, ‖k i ξ‖^2))^(m+1)) := by fun_prop (disch := assumption)
@@ -98,8 +115,7 @@ theorem radialFrequencyMoment {d : ℕ} (k : Fin d → Ω → ℂ) (v : Ω → K
       exact (Real.sqrt_le_iff.mpr ⟨Finset.sum_nonneg fun _ _ => norm_nonneg _,
         Finset.sum_sq_le_sq_sum_of_nonneg fun _ _ => norm_nonneg _⟩)
     have h := (pow_le_pow_left₀ (Real.sqrt_nonneg _) hl (m+1)).trans
-      (pow_sum_le_card_mul_sum_pow (s := Finset.univ) (f := fun i => ‖k i ξ‖)
-        (fun _ _ => norm_nonneg _) m)
+      (coordinateMomentBound (fun i => ‖k i ξ‖) (fun _ => norm_nonneg _) m)
     change ‖(Real.sqrt (∑ i, ‖k i ξ‖^2))^(m+1) • v ξ‖ ≤ ‖C * ∑ i, A i ξ‖
     simp only [A,norm_smul,norm_pow,Real.norm_of_nonneg (Real.sqrt_nonneg _)]
     rw [Real.norm_of_nonneg (mul_nonneg (pow_nonneg (Nat.cast_nonneg _) _) (Finset.sum_nonneg
