@@ -15,7 +15,30 @@
     "open_goal": "Open conclusion. The listed dependencies describe sufficient routes.",
     "lean_checked": "Compiled on Lean 4.33.0 with the stated hypotheses. A conditional theorem retains its analytical premises."
   },
-  "verified_entries": 3,
+  "verified_entries": 9,
+  "periodic_verification": {
+    "entries": [
+      "SM-T01",
+      "SM-T03",
+      "SM-T04",
+      "SM-T05",
+      "SM-T06",
+      "SM-T07"
+    ],
+    "commit": "6f0c6446ded9a8ba72bb9e4fa484101e640c6452",
+    "witness": "StrongMeasureman.PhysicalFamily.Global",
+    "trace": "StrongMeasureman.PhysicalFamily.trace",
+    "package": "PriorityBase/CanonicalIdentities",
+    "build": "lake --no-cache build StrongMeasuremanFixedLaw StrongMeasuremanPhysical +StrongMeasuremanRegisteredTorus",
+    "lean": "4.33.0",
+    "jobs": 9173,
+    "audit": "Independent import of the registered sources and original sampler-to-field admission mass comparison.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
   "lean_target": null,
   "entries": [
     {
@@ -65,10 +88,55 @@
     {
       "id": "SM-T01",
       "name": "T3_FIXED_LAW_AND_MEASURABILITY",
-      "status": "open_input",
-      "statement": "Specify one centered nondegenerate full-support Gaussian on smooth periodic solenoidal zero-mean data. Prove measurability of T*, cutoff actions including the random QFB horizon, and admitted trace images for its completion.",
+      "status": "lean_checked",
+      "statement": "The fixed centered Gaussian on smooth periodic mean-zero solenoidal fields is nondegenerate and has full support. The maximal lifetime, native cutoff actions at the original QFB time and selected finite and global trace events are measurable.",
       "routes": [],
-      "anchor": "§1"
+      "anchor": "§1",
+      "lean": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanFixedLaw.lean",
+        "declarations": [
+          "StrongMeasureman.TorusGaussian.map_dual_fieldLaw",
+          "StrongMeasureman.TorusGaussian.isGaussian_fieldLaw",
+          "StrongMeasureman.TorusGaussian.fieldLaw_fourier_covariance",
+          "StrongMeasureman.TorusGaussian.measurable_budgetAction"
+        ],
+        "supporting_sources": [
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanFullSupport.lean",
+            "declarations": [
+              "StrongMeasureman.TorusGaussian.fieldLaw_support",
+              "StrongMeasureman.TorusGaussian.dualVariance_pos"
+            ]
+          },
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanDatum.lean",
+            "declarations": [
+              "StrongMeasureman.measurable_periodicCodeBudgetAction"
+            ]
+          },
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanFixedTrace.lean",
+            "declarations": [
+              "StrongMeasureman.TorusGaussian.measurable_lifetime",
+              "StrongMeasureman.TorusGaussian.measurable_sample_lifetime"
+            ]
+          },
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalWindowLaw.lean",
+            "declarations": [
+              "StrongMeasureman.PhysicalFamily.mem_window_iff_lt_lifetime",
+              "StrongMeasureman.PhysicalFamily.measurableSet_codeWindow",
+              "StrongMeasureman.PhysicalFamily.measurableSet_sampleWindow"
+            ]
+          },
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanRegisteredTorus.lean",
+            "declarations": [
+              "StrongMeasureman.RegisteredTorus.measurableSet_admitted"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "SM-T02",
@@ -88,41 +156,106 @@
     {
       "id": "SM-T03",
       "name": "T3_GGH_TRACE_SOUNDNESS",
-      "status": "native_bridge",
-      "statement": "Global and finite-horizon admitted classes give exact regular trajectories with original trace, unique on overlap in the native pressure gauge. Equal traces identify quotient classes. Exclude retraction to a different seed.",
+      "status": "lean_checked",
+      "statement": "Each selected strict M7 witness carries its physical front, exact center and original readout. Equal traces identify quotient classes, and their velocities and mean-zero pressures agree on the overlap. Every global trace is ordinarily regular.",
       "routes": [],
-      "anchor": "§9"
+      "anchor": "§9",
+      "lean": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalFamily.lean",
+        "declarations": [
+          "StrongMeasureman.PhysicalFamily.Witness",
+          "StrongMeasureman.PhysicalFamily.ofFront",
+          "StrongMeasureman.PhysicalFamily.agrees",
+          "StrongMeasureman.PhysicalFamily.center_decodes",
+          "StrongMeasureman.PhysicalFamily.range_trace_eq_regular"
+        ],
+        "supporting_sources": [
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalSelection.lean",
+            "declarations": [
+              "StrongMeasureman.PhysicalSelection.agree_on_overlap"
+            ]
+          },
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanWindows.lean",
+            "declarations": [
+              "StrongMeasureman.Windows.read_injective"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "SM-T04",
       "name": "T3_GGH_HORIZON_RESTRICTION",
-      "status": "native_bridge",
-      "statement": "For n ≥ m, the admitted quotient class at n restricts to an admitted class at m with the same trace and restricted trajectory. Restrictions compose.",
+      "status": "lean_checked",
+      "statement": "Restricting a selected window class preserves the original readout and physical trajectory. Restrictions compose, and the normalized forcing agrees on the shorter slab.",
       "routes": [
         [
           "SM-T03"
         ]
       ],
-      "anchor": "§9"
+      "anchor": "§9",
+      "lean": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalFamily.lean",
+        "declarations": [
+          "StrongMeasureman.PhysicalFamily.windows"
+        ],
+        "supporting_sources": [
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalSelection.lean",
+            "declarations": [
+              "StrongMeasureman.PhysicalSelection.prefixData_restrict"
+            ]
+          },
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanWindows.lean",
+            "declarations": [
+              "StrongMeasureman.Windows.read_restrict",
+              "StrongMeasureman.Windows.restrict_comp"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "SM-T05",
       "name": "T3_GGH_GLOBAL_REALIZATION",
-      "status": "native_bridge",
-      "statement": "Native global classes restrict to every window. Conversely each compatible family of quotient classes has a native global representative with its trace. Check any additional global norm or admission threshold.",
+      "status": "lean_checked",
+      "statement": "Every compatible family of equal-readout classes has a global representative with its glued ordinary trajectory and initial trace. Its half-line coordinate agrees with every selected center, and the global trace image is the intersection of the window images.",
       "routes": [
         [
           "SM-T03",
           "SM-T04"
         ]
       ],
-      "anchor": "§9"
+      "anchor": "§9",
+      "lean": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalFamily.lean",
+        "declarations": [
+          "StrongMeasureman.PhysicalFamily.Global",
+          "StrongMeasureman.PhysicalFamily.trace",
+          "StrongMeasureman.PhysicalFamily.family_regular",
+          "StrongMeasureman.PhysicalFamily.realization",
+          "StrongMeasureman.PhysicalFamily.coordinate_matches_center",
+          "StrongMeasureman.PhysicalFamily.range_trace_eq_iInter"
+        ],
+        "supporting_sources": [
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalCoordinate.lean",
+            "declarations": [
+              "StrongMeasureman.PhysicalCoordinate.ofOrbit",
+              "StrongMeasureman.PhysicalCoordinate.energy"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "SM-T06",
       "name": "T3_GGH_WINDOW_NULL_GAP",
-      "status": "open_input",
-      "statement": "For each integer m ≥ 1, μ(Reg ∖ A_m) = 0. Only globally regular data are tested. No universal admission of all data through m is assumed.",
+      "status": "lean_checked",
+      "statement": "For each integer m ≥ 1, every globally regular datum is admitted on window m in the selected model. The fixed field law assigns zero mass to Reg ∖ A_m.",
       "routes": [
         [
           "SM-T01",
@@ -130,13 +263,28 @@
           "SM-T03"
         ]
       ],
-      "anchor": "§9"
+      "anchor": "§9",
+      "lean": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanRegisteredTorus.lean",
+        "declarations": [
+          "StrongMeasureman.RegisteredTorus.T3_GGH_WINDOW_NULL_GAP"
+        ],
+        "supporting_sources": [
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalFamily.lean",
+            "declarations": [
+              "StrongMeasureman.PhysicalFamily.exists_of_orbit",
+              "StrongMeasureman.PhysicalFamily.range_trace_eq_iInter"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "SM-T07",
       "name": "T3_GGH_ALMOST_SURE_LIFT",
-      "status": "open_goal",
-      "statement": "μ(Reg ∖ A) = 0. Sufficient route via the countable window gaps and global realization. A direct proof of this global null-gap statement can replace that route.",
+      "status": "lean_checked",
+      "statement": "The selected global trace event equals ordinary regularity of the original field. The fixed field law assigns zero mass to Reg ∖ A.",
       "routes": [
         [
           "SM03",
@@ -147,7 +295,28 @@
           "SM-T06"
         ]
       ],
-      "anchor": "§9"
+      "anchor": "§9",
+      "lean": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanRegisteredTorus.lean",
+        "declarations": [
+          "StrongMeasureman.RegisteredTorus.T3_GGH_ALMOST_SURE_LIFT"
+        ],
+        "supporting_sources": [
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalFamily.lean",
+            "declarations": [
+              "StrongMeasureman.PhysicalFamily.exists_of_orbit",
+              "StrongMeasureman.PhysicalFamily.range_trace_eq_regular"
+            ]
+          },
+          {
+            "source": "B-Tier-Major-Major/StrongMeasuremanPhysicalFamilyLaw.lean",
+            "declarations": [
+              "StrongMeasureman.PhysicalFamily.field_event_eq_regular"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "SM-T08",
@@ -202,6 +371,9 @@
           "SM-T10",
           "SM-T07",
           "SM-T08"
+        ],
+        [
+          "SM-T08"
         ]
       ],
       "anchor": "§3",
@@ -213,6 +385,15 @@
           "SM-T08"
         ],
         "requires": "Native trace soundness, measurable cutoff actions and a null-measurable original-trace event for the same fixed law."
+      },
+      "lean_reduction": {
+        "source": "B-Tier-Major-Major/StrongMeasuremanRegisteredTorus.lean",
+        "declarations": [
+          "StrongMeasureman.RegisteredTorus.failure_eq_infinite_budget",
+          "StrongMeasureman.RegisteredTorus.tendsto_budget_tail_failure",
+          "StrongMeasureman.RegisteredTorus.strong_iff_budget_coverage",
+          "StrongMeasureman.RegisteredTorus.strong_iff_finiteGaussian"
+        ]
       }
     },
     {

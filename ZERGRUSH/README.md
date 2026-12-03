@@ -2,7 +2,7 @@
 
 **Target, SM-T09.** For every fixed viscosity ν > 0, prove that a draw from the specified Gaussian on smooth, mean-zero, divergence-free fields on the unit three-torus almost surely has an exact global regular unforced GGH representative with that original trace.
 
-**Current status.** 77 checkpoints have the evidence described below. SM-T09 is open. The two outstanding mathematical obligations are a vanishing budget tail under this one law (SM-T08) and a null gap between ordinary global regularity and the selected global trace image (SM-T07). The count includes definitions, written derivations and conditional Lean theorems. The two open mathematical obligations carry most of the remaining proof difficulty.
+**Current status.** 88/100 checkpoints have the evidence described below. SM-T09 remains open. For the selected periodic family, Lean proves that its failure probability equals the limiting probability of exceeding the native action budget. SM-T08 must show that this limit is zero for each fixed positive viscosity under the specified Gaussian. The count includes definitions, written derivations and conditional results. [Registered torus equivalence](../B-Tier-Major-Major/StrongMeasuremanRegisteredTorus.lean)
 
 **Endpoint closure signal.** When an endpoint is verified and marked closed in the theorem register, the main worker sends `!=!` to every runner with the endpoint ID and verification commit.
 
@@ -107,8 +107,8 @@
 61. [x] Choose a route for the missing upper bound on the failure mass. Either control native actions directly or produce high-mass certified lists. **Written and Lean.** The direct route uses physical finite-cutoff actions evaluated at the projected waiting time.
 62. [x] For that route, specify the measurable finite-dimensional event being estimated and its dependence on n and the original draw. **Written and Lean.** `torus_prefix_tail_eq_marginal` specifies the finite-coordinate event, with a matching-coordinate hypothesis for computing its marginal.
 63. [x] Bound the error from omitted modes, including any change from a projected datum’s QFB time to the original time. **Lean.** `tendsto_torusBudgetAction_sub_prefix` gives vanishing error on each smooth datum.
-64. [ ] Control nonlinear production of modes during the physical observation window, or account for it by validated full residuals.
-65. [x] Give a bound on the probability of the uncovered low-mode configurations under the one fixed Gaussian. **Written.** The finite Gaussian low-mode probability bounds the uncovered mass. At ν = 8 the resulting estimate gives μ(K > 128) < 1/3. Its fixed-viscosity residual remains positive.
+64. [ ] Control nonlinear production of modes during the physical observation window, or account for it by validated full residuals. **Partial, Lean.** A passing coarse action and an explicit resolution inequality control all finer cutoffs on the observed window under initial energy and Sobolev caps. The fixed Gaussian passing probability at that resolution remains open. [Coarse-to-fine stability](../B-Tier-Major-Major/StrongMeasuremanCutoffStability.lean)
+65. [x] Give a bound on the probability of the uncovered low-mode configurations under the one fixed Gaussian. **Written.** The finite Gaussian low-mode probability bounds the uncovered mass. At ν = 8 the written estimate gives μ(K > 92) ≤ 3 exp(−100). An arbitrary tolerance at every positive viscosity is still required. [Fixed Gaussian estimate, §7](../B-Tier-Major-Major/T3_CylinderActions.txt)
 66. [ ] Combine the low- and high-mode errors at an arbitrary requested ε > 0, with explicit order of choices.
 67. [ ] Obtain a finite threshold independent of all sufficiently late indices of the chosen subsequence, or a certified union with mass above 1−ε.
 68. [x] Check that the quantifiers give one increasing subsequence valid for all tolerances, or apply the equivalent mass-exhaustion theorem. **Lean.** `TorusGaussian.regular_ae_iff_frequently_small_prefix` proves the equivalent quantifier test on the fixed sampler. Proving the small probabilities required by this test is checkpoint 69.
@@ -126,33 +126,33 @@
 75. [x] Prove openness and measurability of the selected strict-atlas trace event when the heat lift is continuous. **Lean.**
 76. [x] Prove one positive critical radius gives the original trace in the zero-reference chart on every finite horizon. **Lean.**
 77. [x] Verify the physical smooth-prefix to native graph conversion for arbitrary regular data in Lean, or an almost-sure substitute sufficient for this law. **Lean.** `PhysicalHit.prefix_hit` realizes every classical front on a strictly shorter positive closed window. `orbit_hit` uses the actual global orbit at every finite horizon. [Physical graph equation](../B-Tier-Major-Major/StrongMeasuremanPhysicalHit.lean)
-78. [ ] Verify that the representatives used in the lift belong to the actually selected chart family and recover the same initial field.
-79. [ ] Supply trace-preserving restriction between the selected windows and ordinary-solution agreement on their overlap.
-80. [ ] Deliver the finite-window null gap for each positive integer horizon, or discharge the stronger direct global lift at checkpoint 90.
+78. [x] Verify that the representatives used in the lift belong to the actually selected chart family and recover the same initial field. **Lean.** PhysicalFamily.ofFront constructs a strict representative centered on the actual prefix, with zero correction and the original readout.
+79. [x] Supply trace-preserving restriction between the selected windows and ordinary-solution agreement on their overlap. **Lean.** PhysicalFamily.windows shortens the same front. Windows.read_restrict and restrict_comp preserve the quotient readout. PhysicalSelection.agree_on_overlap gives equality of velocity and normalized pressure.
+80. [x] Deliver the finite-window null gap for each positive integer horizon, or discharge the stronger direct global lift at checkpoint 90. **Lean.** RegisteredTorus.T3_GGH_WINDOW_NULL_GAP proves this for each horizon and every positive viscosity.
 
 ## 81–90 · Produce the selected global witness
 
-**Helper 2** · SM-T05 and SM-T07, global realization. Local `StrongMeasuremanWindows.lean` supplies the conditional assembly. Helper 2 owns its realization in the selected space on `bridge/t3-global-realization`. A direct global lift can bypass the finite-window construction.
+**Helper 2 and main worker** · SM-T05 and SM-T07. The selected family carries a single ordinary unforced trajectory through the compatible strict M7 classes. [Physical family](../B-Tier-Major-Major/StrongMeasuremanPhysicalFamily.lean) · [Window events](../B-Tier-Major-Major/StrongMeasuremanPhysicalWindowLaw.lean)
 
-81. [ ] Identify the precise global GGH witness type used for SM-T09 and its trace into smooth torus fields.
+81. [x] Identify the precise global GGH witness type used for SM-T09 and its trace into smooth torus fields. **Lean.** The selected §9 model is PhysicalFamily.Global hν with PhysicalFamily.trace. Its windows are indexed by n ≥ 0 and end at n+1.
 82. [x] Formalize the quotient by equality of the initial readout and prove that its trace is injective. **Lean.**
 83. [x] Construct a compatible quotient family from membership in every window trace image and prove composition of restrictions. **Lean.**
 84. [x] Prove that a separately selected global space satisfying `Windows.Realization` has precisely the intersection of window trace images. **Lean.**
 85. [x] Under that realization, prove the regular global gap is the union of the regular window gaps. **Lean.**
-86. [ ] Discharge the selected model’s global membership conditions, including any required half-line norm or raw-witness compatibility.
-87. [ ] Construct a global witness for the relevant compatible families in that model, or prove a direct almost-sure global realization.
-88. [ ] Prove that every selected global representative reads out to an ordinary regular solution with its original trace.
-89. [ ] Supply null-measurability of the selected global trace event for the fixed law using its verified realization or a direct proof.
-90. [ ] Deliver `hgap`: the mass of globally regular draws without a selected global representative is zero.
+86. [x] Discharge the selected model’s global membership conditions, including any required half-line norm or raw-witness compatibility. **Lean.** PhysicalFamily.coordinate_matches_center identifies every selected center with the same half-line Stokes trace and force. PhysicalCoordinate.ofOrbit supplies the physical coordinate.
+87. [x] Construct a global witness for the relevant compatible families in that model, or prove a direct almost-sure global realization. **Lean.** PhysicalFamily.realization constructs a global witness for every compatible family. PhysicalFamily.agrees identifies its trajectory on each closed window.
+88. [x] Prove that every selected global representative reads out to an ordinary regular solution with its original trace. **Lean.** PhysicalFamily.Global.solution and PhysicalFamily.trace give an ordinary global solution with the common initial field. PhysicalFamily.center_decodes identifies its velocity in every selected chart.
+89. [x] Supply null-measurability of the selected global trace event for the fixed law using its verified realization or a direct proof. **Lean.** RegisteredTorus.measurableSet_admitted proves Borel measurability on the smooth-field space carrying fieldLaw.
+90. [x] Deliver `hgap`: the mass of globally regular draws without a selected global representative is zero. **Lean.** RegisteredTorus.T3_GGH_ALMOST_SURE_LIFT proves the required zero mass. PhysicalFamily.range_trace_eq_regular proves equality of the underlying sets.
 
 ## 91–100 · Close and register SM-T09
 
-**Main worker** · Assembly and acceptance. Local integration branch `bridge/t3-strong-measureman`. The endpoint remains open until checkpoint 100 has reviewable evidence.
+**Main worker** · Assembly and acceptance. The endpoint remains open until checkpoint 100 has reviewable evidence.
 
 91. [x] Verify Helper 1’s measurable-action theorem on the exact sample space and synthesis used in the endpoint statement. **Lean.** The concrete `measurable_budgetAction` with `TorusGaussian.datum` passed the normal Lake build and independent axiom audit at `eb6286d`.
 92. [ ] Verify Helper 3’s tightness or mass-exhaustion theorem for that identical law, viscosity and QFB time.
-93. [ ] Verify Helper 2’s trace soundness, event measurability and null-gap outputs for the same selected global witness type.
-94. [ ] Check all data conversions preserve the original smooth field, through both Gaussian synthesis and the GGH readout.
+93. [x] Verify Helper 2’s trace soundness, event measurability and null-gap outputs for the same selected global witness type. **Lean.** RegisteredTorus.strong_iff_budget_coverage discharges the trace and measurability inputs at each positive viscosity.
+94. [x] Check all data conversions preserve the original smooth field, through both Gaussian synthesis and the GGH readout. **Lean.** PhysicalFamily.field_event_eq_regular uses periodicCodeDatum on both sides. RegisteredTorus.strong_iff_finiteGaussian uses the actual synthesis, retained Fourier coordinates and fixed Gaussian law.
 95. [ ] Instantiate `torus_admission_iff_tight_and_null_gap` with the concrete proofs and derive probability one for the sample trace event.
 96. [ ] Transport that conclusion along the proved Gaussian synthesis law to probability one on smooth periodic fields.
 97. [ ] Expose the final native declaration with the fixed covariance and the registered viscosity quantifier.

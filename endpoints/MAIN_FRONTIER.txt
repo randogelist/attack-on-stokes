@@ -406,9 +406,9 @@ Major-Major theorem register · B-Tier
   endpoints/STRONG_MEASUREMAN_THEOREMS.md
   endpoints/STRONG_MEASUREMAN_THEOREMS.json
 
-SM-T10 gives the finite-section identity. SM-T07 and SM-T08 are the
-admission and coverage obligations for the first endpoint SM-T09.
-SM-TR2 and SM-RT2 are conditional arrows. SM-IFF remains open.
-Lean verifies SM-T02 and the implications SM-T10 and SM03 with their
-stated hypotheses. See endpoints/T3_STRONG_MEASUREMAN_PLAN.md for the
-three remaining assignments toward the probability-one endpoint.
+For the selected periodic PhysicalFamily.Global, SM-T01–07 and SM-T10
+are Lean checked. The trace image equals the ordinarily regular data.
+SM-T09 is equivalent to SM-T08, vanishing of the fixed-law native
+budget tail. That estimate, the whole-space endpoint and SM-IFF remain
+open. See endpoints/T3_STRONG_MEASUREMAN_PLAN.md and the supplementary
+register for the declarations, model and verification commit.
