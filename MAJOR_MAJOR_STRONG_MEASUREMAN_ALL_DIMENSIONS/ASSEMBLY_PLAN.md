@@ -2,6 +2,10 @@
 
 The seven Lean endpoints already give a conditional closure. The work below is to supply its physical inputs. For every dimension `d ≥ 2`, domain `Ω ∈ {𝕋ᵈ, ℝᵈ}` and viscosity `ν > 0`, the target is a measurable set of original traces of selected global GGH witnesses, contained in the ordinary global regularity set and of measure one for the prescribed Gaussian law. The first specialization is the unit three-torus. [Conditional closure](ConditionalClosure.lean) · [Frozen target and paper register](../B-Tier-Major-Major/README.md) · [Three-torus plan](../endpoints/T3_STRONG_MEASUREMAN_PLAN.md)
 
+## Companion analytic architecture
+
+[FRONTIERMAN / sectioned GGH / Heisenberg–Ehrenfest (B-Tier)](FRONTIERMAN_GGH_EH_SECTIONED_ARCHITECTURE_B_TIER.txt) gives a common proof route for both domains and every fixed dimension, with exact finite-window trace correspondence, measurable cutoff actions, and a stopped log-amplitude flux test. The required fixed-law coverage/tightness and native realization are still separate obligations. It is a paper companion to E0–E6, not a replacement of the conditional assembly or the registered T3 test.
+
 ## Order of assembly
 
 | Step | Work and handoff | Ready to advance when |

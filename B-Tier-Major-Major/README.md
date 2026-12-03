@@ -13,6 +13,8 @@ Here $A_\infty$ is the original-trace image of the selected globally admitted GG
 
 <a id="lean-prerequisites--7-uncompiled-candidates"></a>
 
+**B-Tier companion — FRONTIERMAN / sectioned GGH / Heisenberg–Ehrenfest:** [Common analytic architecture](../MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/FRONTIERMAN_GGH_EH_SECTIONED_ARCHITECTURE_B_TIER.txt). Supplies candidate E1 window sections, E4 eventual-escape actions, and a stopped-flux test for E2 coverage. The prescribed-law mass estimate and selected global native realization remain open. No frozen statement or Lean evidence is changed.
+
 ## Seven-endpoint spine
 
 E0–E6 expose the seven conditional Lean endpoints in `StrongMeasureman.AllDimensions`. Each work index links the endpoint declaration to the paper tasks for its physical application. Two-digit numbers identify paper tasks. A task can be scheduled earlier than the endpoint it supports.
