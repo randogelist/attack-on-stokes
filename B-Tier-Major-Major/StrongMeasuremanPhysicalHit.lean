@@ -157,6 +157,31 @@ theorem prefix_hit (hT : 0 < T) (hν : 0 < ν) (H : InitialClassicalFront ν S a
     x - Periodic.product hT hν x x = Periodic.heat (T:=T) hν (PhysicalData.initial a ha) :=
   hit_of_mid hT hν H hTS ha rfl (prefix_mid hT hν H hTS ha)
 
+set_option maxHeartbeats 260000
+
+/-- The coherent data restricted from the single half-line physical orbit satisfy
+the registered signed equation on every positive finite horizon. -/
+theorem orbit_hit (hT : 0 < T) (hν : 0 < ν) (H : GlobalSmoothNSE ν a u p) :
+    let x := PhysicalData.orbitData hν H T
+    x - Periodic.product hT hν x x = Periodic.heat (T:=T) hν (PhysicalData.initial a (PhysicalData.smooth_initial H)) := by
+  let f (z : Periodic.Window T) := z - Periodic.product hT hν z z
+  exact (congrArg f (PhysicalData.prefixData_eq_orbitData hν H hT).symm).trans
+    (prefix_hit hT hν (global_front H (T + 1)) (lt_add_one T) (PhysicalData.smooth_initial H))
+
+/-- A zero-correction M7 representative for the actual orbit under the
+supplied finite-window smooth predicates. Selection of this chart in an
+independently specified subfamily is an additional condition. -/
+theorem orbit_reference (hT : 0 < T) (hν : 0 < ν) (H : GlobalSmoothNSE ν a u p)
+    (smoothData : StokesSpectrum.H M → Prop) (smoothRef : Periodic.Window T → Prop)
+    (hd : smoothData (PhysicalData.initial a (PhysicalData.smooth_initial H)))
+    (hr : smoothRef (PhysicalData.orbitData hν H T)) :
+    ∃ w : GGHRegularRepresentative (Periodic.product hT hν) (Periodic.heat hν) Periodic.trace smoothData smoothRef,
+      w.chart.reference = PhysicalData.orbitData hν H T ∧ w.correction = 0 ∧
+        w.readout = PhysicalData.initial a (PhysicalData.smooth_initial H) :=
+  Periodic.representative_of_smooth_hit hT hν _ _ _ _ hr hd (orbit_hit hT hν H)
+
+#print axioms orbit_hit
+#print axioms orbit_reference
 #print axioms prefix_hit
 #print axioms mid_eq_of_readout
 #print axioms hit_of_mid
