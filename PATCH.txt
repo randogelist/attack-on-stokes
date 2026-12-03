@@ -530,3 +530,310 @@ Repository anchors
   PROJECT_GOAL.txt
   docs/CHARACTERISATION.md
   endpoints/MAIN_FRONTIER.json
+
+
+========================================================================
+PATCH NOTES · 2026-12-03 · B-Tier
+NSE_DOMAIN_X_EQ_REGULAR_AND_LOCAL_LIE_SECTION
+========================================================================
+
+Summary
+
+For each admissible domain and viscosity, a test on globally defined
+approximations characterizes exactly the data of global regular
+solutions. Local volume coordinates supply a Hilbert Lie algebra of
+initial variations. A small-data estimate realizes a section of exact
+global trajectories. Two independent open questions appear in §§8–9.
+
+Notation is local to this entry. S_D denotes the ambient smooth data
+space (called X in the preceding Strong_measureman entry). X_D is the
+subset defined by the cutoff test below. Neither the earlier patch nor
+the project goals, native theorem declarations or evidence are changed.
+
+
+1. Domain assumptions
+
+Fix a finite integer d ≥ 2 and ν > 0. A domain realization D specifies
+Ω, its metric and volume, the viscous Stokes operator A, the solenoidal
+projection P, the boundary conditions and the strong solution class.
+Write
+
+  ∂_t u + νAu + B(u,u) = 0,    B(v,w) = P div_g(v ⊗ w).
+
+Choose a solenoidal Banach phase space Y and smooth compatible data
+S_D ⊂ Y. Use finite energy, and zero mean where required on a torus.
+REGULAR_D consists of data admitting a unique global strong unforced
+solution with the prescribed initial trace, pressure and boundary law.
+Viscosity is fixed in X_D and REGULAR_D.
+
+Required for the cutoff theorem
+
+  (i)   S(t) = exp(−νtA) is a strongly continuous semigroup on Y.
+  (ii)  The mild convolution is continuous in time, obeys restart, and
+        ||S(t)B(v,w)||_Y ≤ k_T(t) ||v||_Y ||w||_Y,
+        with k_T ≥ 0 integrable on (0,T) for each finite T.
+  (iii) On admissible data the local mild and strong solutions agree,
+        including pressure recovery, positive-time smoothness and
+        continuation in the stated class. Strong solutions are
+        continuous in Y through every regular finite horizon.
+
+The operator on B may be interpreted on an extrapolation space. At
+walls, higher compatibility at t = 0 must be imposed if the chosen
+strong class requires it. Constants may depend on D, d and ν.
+
+
+2. NSE_DOMAIN_X_EQ_REGULAR
+
+Take a Lipschitz θ with values in [0,1], equal to 1 up to 1 and to 0
+from 2 onward. For each positive integer M construct
+
+  v_M(t) = S(t)a − ∫₀ᵗ S(t−s) θ(||v_M(s)||_Y/M)
+                              B(v_M(s),v_M(s)) ds.
+
+Set H_M(a,T) = sup_{0≤t≤T} ||v_M(t)||_Y and define
+
+  X_D = {a ∈ S_D : ∀ integer n ≥ 1, liminf_{M→∞} H_M(a,n) < ∞}.
+
+THEOREM. For every finite T > 0 and maximal strong lifespan T_*(a),
+
+  T < T_*(a)  ⇔  ∃ M ≥ 1, H_M(a,T) < M.
+
+Consequently
+
+  X_D = REGULAR_D ⊆ S_D.
+
+Proof. At semigroup time t the capped diagonal is bounded by
+4M² k_T(t) and is globally Lipschitz with constant C_θ M k_T(t).
+Expand differences inside the ball of radius 2M. For arguments across
+its boundary use the Lipschitz cutoff, which vanishes on the boundary.
+Short-interval contraction and restart give global v_M. For the exact
+equation the same estimates on bounded balls give a uniform local
+restart time for bounded Y data.
+
+If the solution continues through T, any M above its maximum norm
+reproduces it exactly on [0,T] by uniqueness. If H_M < M, the cutoff
+was inactive throughout [0,T] and the solution can restart at T.
+Thus for T ≥ T_* every M has H_M ≥ M. Taking integer horizons proves
+the equality. A numerical use of the test requires rigorous norm bounds.
+
+
+3. Critical budget and Fourier identification
+
+Assume Y = L^p_σ, d < p < ∞, and for 0 < t ≤ t₀
+
+  ||S(t)||_{Y→Y} ≤ C₀,    k(t) ≤ C₁(νt)^(−α),
+  α = 1/2 + d/(2p),      q = 1/(1−α) = 2p/(p−d).
+
+Then the cutoff budget has the following extended-real limit.
+
+  lim_{M→∞} ν^(1−q) ∫₀ᵀ ||v_M||_p^q dt
+    = ν^(1−q) ∫₀ᵀ ||u||_p^q dt       if T < T_*,
+    = +∞                               if T ≥ T_*.
+
+Indeed, at speed norm V = ||u(t)||_p > 0, contraction in a ball of
+radius 2C₀V yields a lifespan ≥ min(t₀, c ν^(q−1) V^(−q)).
+At a finite maximal endpoint this gives, sufficiently near T_*,
+
+  ν^(1−q) ||u(t)||_p^q ≥ c/(T_*−t).
+
+Every sufficiently late interval (T_*−2h,T_*−h) costs at least c log 2.
+The capped paths agree with the exact solution on each shorter interval
+for all sufficiently large M. Monotonicity in the integration horizon
+then forces divergence of the entire sequence at or past T_*.
+
+The choice p = 2d yields q = 4 for all d. For the original spatial
+cutoffs u_N and a compatible nonnegative self-adjoint order-two A, set
+
+  B_N(a,T) = ν^(−3) ∫₀ᵀ ||A^((d−1)/4) u_N(t)||₂⁴ dt.
+
+Identification requires global approximants, bounded exact energy,
+finite exact spectral budget through regular horizons, convergence of
+B_N on every shorter classical interval, and
+
+  ||u||_{2d} ≤ C_D (||A^((d−1)/4)u||₂ + ||u||₂).
+
+Under these hypotheses the same two-case limit holds for B_N with the
+exact spectral budget in the first case. Therefore
+
+  {a ∈ S_D : ∀ n ≥ 1, liminf_N B_N(a,n) < ∞} = X_D.
+
+The norm cap M and the spatial cutoff N define different equations.
+On flat products take A = −Δ and the spherical Fourier projector.
+Orthogonality gives the energy identity and a global band-limited ODE
+even with continuous frequencies. Uniform mild contraction in H^m,
+m > d/2 + 1, and uniform projection tails on the compact ranges of
+u and u ⊗ u give convergence on every shorter interval by restart.
+In d = 3 the spectral integrand is ||∇u_N||₂⁴. No dimensional
+extrapolation of the periodic QFB horizon is used.
+
+
+4. A trial-path certificate on a finite horizon
+
+Let F_a be the exact Duhamel map and z ∈ C([0,T];Y) a trial path.
+Write R = sup ||z||_Y and δ = sup ||z − F_a(z)||_Y. It suffices to find
+λ > 0 such that
+
+  (2R+2) ∫₀ᵀ exp(−λs) k_T(s) ds ≤ 1/2,
+  δ < exp(−λT)/2.
+
+In the time-weighted supremum norm with factor exp(−λt), the ball of
+radius exp(−λT) about z has ordinary norm bounded by R+1. F_a contracts
+there and maps the ball into itself. Its fixed point can restart at T.
+Conversely a regular path has uniformly convergent polygonal trials
+with bounded norms and defects tending to zero. One sufficiently large
+λ works for their common norm bound. This is an analytic certificate.
+
+
+5. Hilbert Lie algebra and smooth Fréchet closure
+
+One smooth interior chart with positive volume density suffices. For
+density f(y) dy set z₁ = ∫₀^{y₁} f(s,y₂,…,y_d) ds and keep the other
+coordinates. The Jacobian is f. Center a small ball in these volume
+coordinates and choose a smooth radial bump b of range [0,1] supported
+strictly inside. In flat periodic coordinates use a centered ball so
+the fields below have zero mean.
+
+  F(t) = Σ_{n≥1} A_n t^n,    A_n ∈ so(d),    h_F(z) = F(b(z)) z,
+  ||h_F||²_H = Σ_{n≥1} (1+n)² R^(2n) ||A_n||²_HS,    R > 1.
+
+Map the fields back by the inverse coordinate differential and extend
+by zero. Skew symmetry gives div h_F = 0 and h_F · ∇b = 0. Evaluation
+on spheres gives injectivity. The exponential weight controls every
+derivative. Thus the coefficient space H is a complete Hilbert model
+of smooth solenoidal fields. For the ordinary vector-field bracket,
+
+  [h_F,h_G] = h_{GF−FG},    ||[h_F,h_G]||_H ≤ C ||h_F||_H ||h_G||_H.
+
+The bound follows from weighted sequence convolution. Split 1+n
+between the two factors and use summability of (1+n)^(−2). Coordinate
+changes preserve the bracket. H is nonabelian for d ≥ 3 and abelian
+for d = 2. Its closure f_D in the smooth topology on the fixed compact
+support is a Fréchet Lie algebra by continuity of the bracket.
+
+
+6. Global regular section and local tangent Lie isomorphism
+
+Require admissibility of the smooth profile closure, energy decay or
+conservation, and
+||S(τ)||_{L²_σ→Y} ≤ C₂ for some τ > 0. Let C₀ ≥ 1 bound S on Y up to τ,
+K = ∫₀^τ k_τ(s) ds, and choose R₀ > 0 with KR₀ < 1/4. If
+
+  C₀ ||a||_Y < R₀/4,    C₂ ||a||₂ < R₀/4,
+
+a first hit of R₀ in Y is impossible. Restart at time zero for an early
+hit and from τ before the hit otherwise. Energy bounds the linear term
+in the latter case. Duhamel gives a norm ≤ R₀/4 + K R₀² < R₀/2.
+Hence the exact solution is global.
+
+Take a continuous Hilbert norm Q on the profile space controlling both
+data norms, e.g. a sufficiently high Sobolev norm on the support.
+For sufficiently small ε > 0 define
+
+  χ(h) = h / sqrt(1 + Q(h)²/ε²),
+  Σ = χ(H) ⊆ X_D,
+  Φ = Γ_ν ∘ χ,    Φ⁻¹ = χ⁻¹ ∘ tr₀,
+
+where Γ_ν maps a datum to its exact global ordinary trajectory.
+The inverse chart is χ⁻¹(a) = a / sqrt(1 − Q(a)²/ε²). Give the image
+the complete Hilbert metric and operations transported by Φ.
+The general trace image Σ is nonlinear. No ambient linearity or
+ordinary bracket closure of the small-data image is required.
+
+The chart also acts on f_D. At a regular section datum a use physical
+initial variations h,k ∈ f_D and J_a = DΓ_ν(a). Differentiation of
+local contractions and compatible restarts gives the linearized flow.
+Give the tangent image the topology of smooth initial trace and
+finite-horizon convergence in C_t Y. Then
+
+  tr₀ J_a = I,    [J_a h,J_a k]_a := J_a[h,k].
+
+This is the local Fréchet Lie isomorphism with continuous inverse
+trace, compatible with M5 in its calibrated setting. DΦ includes Dχ.
+The transported tangent bracket need not be a pointwise commutator of
+trajectories. The chosen metric is not certified as the native GGH norm.
+
+
+7. Domain scope and larger sections
+
+• Flat products R^(d−k) × (R^k/Λ), 0 ≤ k ≤ d, with a full period
+  lattice. Fourier, velocity and norm-cap characterizations agree.
+
+• Smooth bounded Euclidean domains with homogeneous no-slip walls.
+  Use the Dirichlet Stokes evolution and admissible mild initial
+  traces. Smooth-domain W^(2,p′) Stokes estimates, interpolation and
+  duality give the short-time exponent in §3. The velocity test avoids
+  the extra wall compatibility of high powers of the Stokes operator.
+
+• Smooth closed compact Riemannian manifolds with Hodge viscosity on
+  co-closed one-forms. Elliptic heat smoothing and the Hodge projection
+  supply the local bounds. Harmonic modes are controlled by energy.
+  Spectral convergence on classical intervals uses the corresponding
+  elliptic Sobolev scales.
+
+• Other wall laws, rough or exterior domains and noncompact curved
+  metrics require verification of the stated assumptions and available
+  exponent range. An interior Lie algebra alone gives no global PDE
+  estimate. There is no uniform constant across all geometries.
+
+All-amplitude linear models include the finite-z semidirect section on
+the unit T³ and radial quaternionic rotations on R^(4q), q ≥ 1.
+A curved example with optional no-slip walls is SU(2) × M^(d−3), d ≥ 4,
+with a bi-invariant group metric, compact smooth base and deformation
+viscosity 2ν div Def. Let K_i be a left-invariant Killing frame and
+u = Σ f_i(y) K_i with y on the base. The product connection gives
+∇_{K_i}K_j = [K_i,K_j]/2, so convection vanishes. Only the mixed
+deformation components remain. Thus ∂_t f_i = νΔ_M f_i, with Dirichlet
+heat flow at walls and constant pressure. The bracket is
+[fK,gL] = fg[K,L]. Weighted analytic profiles of an interior base
+bump give an infinite-dimensional nonabelian linear Hilbert section
+at arbitrary amplitude. This viscosity differs from Hodge viscosity.
+
+
+8. Independent physical obstruction · open witness
+
+On flat products choose a unit direction e and a weight W evolving
+backward from a terminal ball cutoff of radius r, bounded between 0 and 1, by
+
+  (∂_t + u·∇ + νΔ) W = 0.
+
+Weighting the exact momentum equation on I = [s,t] gives
+
+  [∫ W e·u]ₛᵗ = −∫_I ∫ W e·∇p.
+
+A strictly positive liminf of the right side divided by ν r^(d−1)
+along disjoint intervals approaching finite T with r ↓ 0 excludes
+continuation. Indeed continued velocity is bounded and the endpoint
+difference is O(r^d) by preservation of cutoff mass. Producing one
+such exact trajectory is open. At walls include traction and on curved
+spaces account for viscosity and the lack of a global parallel direction.
+This uses physical time. The historical stopped Galerkin obstruction
+and the GGH log-amplitude commutator retain their separate premises.
+
+
+9. Independent constructive GGH conjecture · open identification
+
+Realize the ordinary section with native GGH representatives and prove
+that the independently defined metric and local operations agree with
+the section identification. Transport through trace or χ supplies a
+chosen model only. This conjecture and §8 are both unnecessary for
+X_D = REGULAR_D and for the regularity of Σ under the stated estimates.
+
+No assertion of X_D = S_D, Lie closure of all X_D, probability-one
+coverage, singular witness, Lean verification or certification.
+
+Project anchors
+
+  PROJECT_GOAL.txt
+  docs/UNFORCED.md (M5 and the separate amplitude obstruction)
+  B-Tier-Mejor/Weak_Fourierman_B.txt
+  endpoints/CONJECTURAL_CLOSURE_JUNCTION.md
+  endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md
+
+Analytic background
+
+  Smooth-domain Stokes theory
+  https://www.numdam.org/articles/10.24033/asens.2251/
+  Exterior Lipschitz domains and exponent restrictions
+  https://www.sciencedirect.com/science/article/pii/S0022039620301868
+  Hodge heat kernel on closed manifolds
+  https://archive.intlpress.com/site/pub/files/_fulltext/journals/mrl/2012/0019/0003/MRL-2012-0019-0003-a006.pdf
