@@ -1,7 +1,7 @@
 import Spine.Bridges.M3_1
 import Spine.Bridges.CriticalPositiveContinuity
-import Spine.Bridges.CriticalTimeRegularity
-import Spine.Bridges.CriticalPhysical
+import Spine.Bridges.CriticalCoefficientTime
+import Spine.Bridges.CriticalPhysicalReality
 import Spine.Bridges.CriticalSpatialSynthesis
 
 /-! Positive-time physical regularity of one global critical trajectory from

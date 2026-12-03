@@ -77,6 +77,15 @@ private theorem conv_inputs {f : G → Velocity n} {F : Lp (Velocity n) 1 μ}
   exact eq.and (pres.quasiMeasurePreserving.ae eq)
 
 omit [SecondCountableTopology G] [SFinite μ] [μ.IsAddRightInvariant] in
+/-- The order-zero scalar multiplier of the raw profile agrees at every frequency
+with the native Helmholtz pressure, including the zero mode. -/
+theorem pressure_amplitude_raw (k : G → Velocity n) {f : G → Velocity n}
+    (hf : MemLp f 2 μ) (z : G) :
+    fouriermanPressureAmplitude μ k f f z = pressure (k z) (divergence μ k f f z) := by
+  rw [divergence,pressure_pull μ _ _ _ _ (CriticalPressure.integrable_div μ hf hf (k z) z)]
+  rfl
+
+omit [SecondCountableTopology G] [SFinite μ] [μ.IsAddRightInvariant] in
 /-- The native Helmholtz pressure equals the scalar convolution used in Fourier inversion. -/
 theorem pressure_amplitude (k : G → Velocity n) {f : G → Velocity n} {F : Lp (Velocity n) 1 μ}
     (eq : ⇑F =ᵐ[μ] f) (hf : MemLp f 2 μ) (z : G) :
@@ -99,6 +108,41 @@ private theorem weight_mono (x a : ℝ) (hx : 0 ≤ x) (ha : 0 ≤ a) (j : ℕ) 
     ‖x^j * a‖ ≤ (1+x)^j * a := by
   rw [Real.norm_of_nonneg (mul_nonneg (pow_nonneg hx _) ha)]
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx (by linarith) _) ha
+
+omit [μ.IsAddLeftInvariant] [μ.IsNegInvariant] in
+include hm hsub in
+/-- The order-zero pressure convolution preserves every polynomial spatial L¹ weight. -/
+theorem pressure_weighted (k : G → Velocity n) (hw : Measurable k)
+    (F : Lp (Velocity n) 1 μ) {j : ℕ}
+    (mom : Integrable (fun ξ => (1 + ‖freq ξ‖)^j * ‖F ξ‖) μ) :
+    Integrable (fun ξ => (1 + ‖freq ξ‖)^j * ‖fouriermanPressureAmplitude μ k F F ξ‖) μ := by
+  let w := fun ξ => (1 + ‖freq ξ‖)^j
+  have hwm : Measurable w := (measurable_const.add hm.norm).pow_const _
+  have submul : ∀ a b, w a ≤ w b * w (a-b) := by
+    intro a b
+    dsimp only [w]
+    rw [← mul_pow]
+    apply pow_le_pow_left₀ (by positivity)
+    have he : freq a = freq b + freq (a-b) := by rw [hsub]; abel
+    have hh := norm_add_le (freq b) (freq (a-b))
+    rw [← he] at hh
+    nlinarith [mul_nonneg (norm_nonneg (freq b)) (norm_nonneg (freq (a-b)))]
+  exact (fourierman_pressure_weighted μ k hw F F w hwm (fun ξ => by dsimp [w]; positivity) submul mom mom).1
+
+include hm hsub in
+/-- All velocity moments control the actual graph pressure, with the same weights. -/
+theorem raw_pressure_weighted (k : G → Velocity n) (hw : Measurable k) (f : G → Velocity n)
+    (hf : MemLp f 2 μ) (mom : ∀ j : ℕ, Integrable (fun ξ => (1 + ‖freq ξ‖)^j * ‖f ξ‖) μ) (j : ℕ) :
+    Integrable (fun ξ => (1 + ‖freq ξ‖)^j * ‖pressure (k ξ) (divergence μ k f f ξ)‖) μ := by
+  have int : Integrable f μ := (integrable_norm_iff hf.1).mp (by simpa using mom 0)
+  let F := int.toL1 f
+  have hF : ⇑F =ᵐ[μ] f := int.coeFn_toL1
+  have hi := pressure_weighted μ freq hm hsub k hw F (j := j) ((mom j).congr (by
+    filter_upwards [hF] with ξ eq
+    rw [eq]))
+  apply hi.congr
+  filter_upwards with ξ
+  rw [pressure_amplitude μ k hF hf ξ]
 
 include hm hsub in
 /-- Synthesis of the native spectral balance on a spatial slice. The only
@@ -142,18 +186,7 @@ theorem slice {ν : ℝ} (f r : G → Velocity n)
     filter_upwards with ξ
     exact weight_mono _ _ (norm_nonneg _) (norm_nonneg _) j
   · intro j
-    let w := fun ξ => (1 + ‖freq ξ‖)^j
-    have hwm : Measurable w := (measurable_const.add hm.norm).pow_const _
-    have submul : ∀ a b, w a ≤ w b * w (a-b) := by
-      intro a b
-      dsimp only [w]
-      rw [← mul_pow]
-      apply pow_le_pow_left₀ (by positivity)
-      have he : freq a = freq b + freq (a-b) := by rw [hsub]; abel
-      have hh := norm_add_le (freq b) (freq (a-b))
-      rw [← he] at hh
-      nlinarith [mul_nonneg (norm_nonneg (freq b)) (norm_nonneg (freq (a-b)))]
-    have hi := (fourierman_pressure_weighted μ k hw F F w hwm (fun ξ => by dsimp [w]; positivity) submul (mom j) (mom j)).1
+    have hi := pressure_weighted μ freq hm hsub k hw F (mom j)
     have hp := (fourierman_pressure_L1 μ k hw F F).1.aestronglyMeasurable
     apply hi.mono' ((hm.norm.pow_const j).aestronglyMeasurable.mul hp.norm)
     filter_upwards with ξ
