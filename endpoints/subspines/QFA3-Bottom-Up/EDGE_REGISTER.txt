@@ -653,3 +653,94 @@ run, new branch, main write, provider pin adoption or explicit hashing.
 The five earlier jobs are still pinned to bef2555370711e32888d7a4769fcebf52c06617b.
 These new source candidates have no matching compiler receipt.
 No new bridge closure sign awarded.
+
+=====================================================================
+BATCH 07 | S01d Fourier continuity and S02 time-integral adapter
+=====================================================================
+Candidate source before this register update:
+  5214989f2428f6e22697f2067c2b2564f035d5b0
+
+New registered opt-in modules:
+  XRegular.QFAFourierContinuityEdges
+  XRegular.QFAFourierConvolutionEdges
+No changes to the frozen root or default package target.
+
+S01d   CANDIDATE  quarter_heat_factor, heat_quarter_L2_to_L1,
+                   quarter_duhamel_kernel, quarter_forcing_product,
+                   native_mild_quarter_moment, native_mild_quarter_slab,
+                   L1_difference_from_L2_and_moment, edge_S01Continuity.
+  Alternative to splitting a moving time integral: gain a small extra
+  frequency moment and use native L2 continuity. Put alpha=1/4 and
+  W(xi)=|xi|^alpha. Split the heat factor into two half-viscosity
+  factors. With H the half-viscosity heat factor, 0<H<=1 and
+      W H <= (|xi| H)^alpha <= C_nu t^(-alpha/2).
+  The remaining half heat factor maps L2 into Fourier L1 at cost
+  t^(-3/4). Consequently the weighted forcing costs t^(-7/8).
+  Combined with the actual convection s^(-1/4) estimate, the
+  integrated kernel has total exponent 1-7/8-1/4=-1/8.
+  Both endpoints are integrable; the existing duhamel_power_integral
+  supplies its value as t^(-1/8) times a fixed finite unit integral.
+  The free term can use the same L2 estimate t^(-7/8), since only
+  uniformity on positive slabs is needed.
+  Fubini gives the quarter moment of the original spectrum at every
+  positive time, with one finite bound B(a) on [a,T], a>0.
+  If u,v are the corresponding L1 spectra and F,G their L2 classes,
+      ||u-v||_1 <= sqrt(volume(closedBall(0,R))) ||F-G||_2
+                   + R^(-1/4)(M_1/4(F)+M_1/4(G)).
+  First choose R so the uniformly bounded tail is small, then use
+  strong native L2 continuity in the fixed finite-frequency ball.
+  The conclusion is actual L1 continuity on (0,T], including the
+  right endpoint. No pointwise temporal continuity of arbitrary
+  representative functions is assumed.
+  This proof deliberately uses a fractional moment rather than the
+  earlier moving-terminal-lag splitting proof.
+
+S01    CANDIDATE  edge_S01.
+  The former S01Continuity hypothesis now has a written proof body.
+  Output is Nonempty (NativeFourierWindow w): the weighted bounded
+  continuous path of the original mild spectrum and its exact free
+  Fourierman path. No new fixed-point solution is manufactured.
+  Entire S01 is a source candidate, not a compiled theorem export.
+
+S02a   OPEN       NativeSpatialConvolution3
+  For each actual positive native H1 mild slice, establish
+      Fourier(P[(v dot grad)v]) = FouriermanBareConvection(F,F)
+  almost everywhere, with F the canonical nativeFourierAmplitude.
+  This is the remaining spatial product/convolution, weak derivative,
+  transverse-frequency and exact Leray projection calibration.
+  The unheated identity is sufficient; it does not assume full
+  time-integrated Duhamel or smoothness.
+
+S02b   CANDIDATE  coe_integral_L1_family,
+                   native_lagged_from_spatial,
+                   edge_S02_readout_of_spatial,
+                   edge_S02_of_spatial.
+  The L1 Bochner integral commutes a.e. with integration of a jointly
+  integrable representative. Prove this by equality of all finite
+  measurable set integrals; use the actual pinned Mathlib
+  LpToLpRestrictCLM composed with L1.integralCLM.
+  This avoids illegal point evaluation of L1 classes.
+  A bare spatial convolution identity at every positive slice implies
+  the lagged equality by heat normalization and constant extraction.
+  Combine the joint native forcing witness, native product
+  integrability, existing Fourierman elapsed-time Bochner integrability
+  and the new L1 Fubini theorem on every positive prefix.
+  The same joint forcing serves all prefixes. The previous
+  NativeLaggedReadout hypothesis is thus reduced to the single spatial
+  identity NativeSpatialConvolution3. The exact existing fixed point
+  follows via edge_S02_fixed_point.
+
+S03a consumers remain as recorded in Batch 06.
+S03b joint all-order physical evolution and S04 overlap gluing
+remain open, as does the independent U01-U05 existence lane.
+
+Additional prepared module targets (not submitted):
+  +XRegular.QFAFourierContinuityEdges:leanArts
+  +XRegular.QFAFourierConvolutionEdges:leanArts
+
+No new CI job, no CI status polling, no compiler observations.
+The five earlier verification requests remain pinned to their own
+source commit and do not cover Batch 05, 06 or 07.
+No new branch, main write, local Lean/Lake/kernel run, explicit hashing
+or provider-pin adoption. The direct compiler route remains unavailable
+in exposed tools. No new closure sign awarded.
