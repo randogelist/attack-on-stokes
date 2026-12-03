@@ -7,7 +7,8 @@ noncomputable section
 
 variable {β : Type*} [MeasurableSpace β] [MeasurableSingletonClass β] [Zero β]
 
-private theorem omit_zero (g : β → ℝ≥0∞) (hg : g 0=0) :
+/-- Omit the zero atom of a counting measure when the integrand vanishes there. -/
+theorem omit_zero (g : β → ℝ≥0∞) (hg : g 0=0) :
     ∫⁻ x, g x ∂Measure.count = ∫⁻ x : {x : β // x ≠ 0}, g x.1 ∂Measure.count := by
   classical
   rw [lintegral_count,lintegral_count]

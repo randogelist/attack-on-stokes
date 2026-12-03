@@ -41,7 +41,8 @@ def divergence (k u v : G → Velocity n) (z : G) : Velocity n :=
   ∫ η, (Complex.I * ⟪k z,u η⟫_ℂ) • v (z-η) ∂μ
 
 omit [SecondCountableTopology G] [SFinite μ] [μ.IsAddRightInvariant] in
-private theorem integrable_div {u v : G → Velocity n} (hu : MemLp u 2 μ) (hv : MemLp v 2 μ) (k : Velocity n) (z : G) :
+/-- Two square-integrable velocity profiles define the unprojected convection at every frequency. -/
+theorem integrable_div {u v : G → Velocity n} (hu : MemLp u 2 μ) (hv : MemLp v 2 μ) (k : Velocity n) (z : G) :
     Integrable (fun η => (Complex.I * ⟪k,u η⟫_ℂ) • v (z-η)) μ := by
   have pres : MeasurePreserving (fun η => z-η) μ μ := by
     simpa only [Function.comp_def,sub_eq_add_neg] using (measurePreserving_add_left μ z).comp (Measure.measurePreserving_neg μ)

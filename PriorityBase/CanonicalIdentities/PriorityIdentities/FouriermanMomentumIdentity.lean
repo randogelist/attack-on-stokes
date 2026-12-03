@@ -223,8 +223,8 @@ private theorem synth_divergence (F : Lp V 1 μ) (H : ∀ n : ℕ, Integrable (f
 include hm hsub in
 /-- Pointwise physical momentum and incompressibility for the same Fourier
 slice. Subtracting a spatial constant permits either pressure gauge. -/
-theorem fourierman_synthesis_momentum {ν : ℝ} (F R : Lp V 1 μ)
-    (rate : ⇑R =ᵐ[μ] fouriermanMomentumRate μ (fun ξ => fouriermanWave (freq ξ).ofLp) ν F)
+theorem fourierman_synthesis_momentum_of_rate {ν : ℝ} (F : Lp V 1 μ) (R : G → V)
+    (rate : R =ᵐ[μ] fouriermanMomentumRate μ (fun ξ => fouriermanWave (freq ξ).ofLp) ν F)
     (H : ∀ n : ℕ, Integrable (fun ξ => ‖freq ξ‖^n * ‖F ξ‖) μ)
     (Pmom : ∀ n : ℕ, Integrable (fun ξ => ‖freq ξ‖^n *
       ‖fouriermanPressureAmplitude μ (fun ξ => fouriermanWave (freq ξ).ofLp) F F ξ‖) μ)
@@ -232,7 +232,7 @@ theorem fourierman_synthesis_momentum {ν : ℝ} (F R : Lp V 1 μ)
     let u := fouriermanSynthesis μ freq (⇑F)
     let p := fun z => fouriermanSynthesis μ freq (fouriermanPressureAmplitude μ (fun ξ => fouriermanWave (freq ξ).ofLp) F F) z - c
     (∑ j, fouriermanPartial j u x j) = 0 ∧
-      ∀ i : Fin d, fouriermanSynthesis μ freq (⇑R) x i +
+      ∀ i : Fin d, fouriermanSynthesis μ freq R x i +
         (∑ j, u x j • fouriermanPartial j u x) i + fouriermanPartial i p x =
         ν • (∑ j, fouriermanPartial j (fouriermanPartial j u) x) i := by
   intro u p
@@ -268,7 +268,7 @@ theorem fourierman_synthesis_momentum {ν : ℝ} (F R : Lp V 1 μ)
     dsimp only [wave]
     rw [fourierman_wave_norm,← EuclideanSpace.real_norm_sq_eq,Real.sqrt_sq (norm_nonneg _)]
     exact le_of_eq (by ring)
-  have link : fouriermanSynthesis μ freq (⇑R) x =
+  have link : fouriermanSynthesis μ freq R x =
       ν • fouriermanSynthesis μ freq lap x - (fouriermanSynthesis μ freq adv x + fouriermanSynthesis μ freq grad x) := by
     let χ := fun ξ => 𝐞 (inner ℝ (freq ξ) x)
     have hL := fourierman_phase_integrable μ freq hm hlap x
@@ -295,6 +295,23 @@ theorem fourierman_synthesis_momentum {ν : ℝ} (F R : Lp V 1 μ)
   simp only [PiLp.sub_apply,PiLp.add_apply,PiLp.smul_apply] at e
   rw [← pg]
   linear_combination e
+
+include hm hsub in
+/-- Pointwise physical momentum and incompressibility for the same Fourier
+slice. Subtracting a spatial constant permits either pressure gauge. -/
+theorem fourierman_synthesis_momentum {ν : ℝ} (F R : Lp V 1 μ)
+    (rate : ⇑R =ᵐ[μ] fouriermanMomentumRate μ (fun ξ => fouriermanWave (freq ξ).ofLp) ν F)
+    (H : ∀ n : ℕ, Integrable (fun ξ => ‖freq ξ‖^n * ‖F ξ‖) μ)
+    (Pmom : ∀ n : ℕ, Integrable (fun ξ => ‖freq ξ‖^n *
+      ‖fouriermanPressureAmplitude μ (fun ξ => fouriermanWave (freq ξ).ofLp) F F ξ‖) μ)
+    (divfree : ∀ᵐ ξ ∂μ, inner ℂ (fouriermanWave (freq ξ).ofLp) (F ξ) = 0) (c : ℂ) (x : X) :
+    let u := fouriermanSynthesis μ freq (⇑F)
+    let p := fun z => fouriermanSynthesis μ freq (fouriermanPressureAmplitude μ (fun ξ => fouriermanWave (freq ξ).ofLp) F F) z - c
+    (∑ j, fouriermanPartial j u x j) = 0 ∧
+      ∀ i : Fin d, fouriermanSynthesis μ freq (⇑R) x i +
+        (∑ j, u x j • fouriermanPartial j u x) i + fouriermanPartial i p x =
+        ν • (∑ j, fouriermanPartial j (fouriermanPartial j u) x) i :=
+  fourierman_synthesis_momentum_of_rate μ freq hm hsub F R rate H Pmom divfree c x
 
 end Equation
 end
