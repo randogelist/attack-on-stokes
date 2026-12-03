@@ -4,8 +4,8 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 32 | 398 | 7.4% |
-| Distinct direct Mathlib import names | 14 | 181 | 7.2% |
+| Direct Mathlib import sites | 33 | 397 | 7.7% |
+| Distinct direct Mathlib import names | 15 | 180 | 7.7% |
 | Active project modules building without external imports | 10 | 599 | 1.6% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
@@ -223,7 +223,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Maps.Proper.Basic` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Cauchy` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Contracting` | 3 | — |
-| `Mathlib.Topology.MetricSpace.PiNat` | 1 | — |
+| `Mathlib.Topology.MetricSpace.PiNat` | 0 | `!=!` `MeasuremanAnalyticEvents` |
 | `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 0 | `!=!` `QuasiFeffermanB.Endpoints.TestProjection` |
 | `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Topology.Order.LeftRightNhds` | 0 | `!=!` `MethbokeAddon.WeakFouriermanB.LocalFront` |

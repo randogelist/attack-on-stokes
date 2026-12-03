@@ -178,5 +178,4 @@ mathlib	Mathlib.Topology.Instances.EReal.Lemmas	Spine.Bridges.Prelude	-
 mathlib	Mathlib.Topology.Maps.Proper.Basic	MeasuremanSmoothFields	-
 mathlib	Mathlib.Topology.MetricSpace.Cauchy	Spine.Bridges.M4_3	-
 mathlib	Mathlib.Topology.MetricSpace.Contracting	PriorityIdentities.FouriermanRestart, QFASafeH1Restart.DuhamelContinuity, Spine.M02.CriticalFixedPoint	-
-mathlib	Mathlib.Topology.MetricSpace.PiNat	MeasuremanAnalyticEvents	-
 mathlib	Mathlib.Topology.Separation.Hausdorff	SingularClosure.CountableCompactExtraction	!=! SingularClosure.PeriodicFourierInjective

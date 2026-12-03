@@ -33,3 +33,4 @@ mark	caller	retired_import	replacement
 !=!	StrongMeasuremanFiniteSections	Mathlib.Tactic.Linarith	the coverage and tightness proofs choose an intermediate mass using order density; failure mass uses additive cancellation
 !=!	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMSections	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects	TraceSections.least_cost proves exact budget admission for a least-cost witness and implies exhaustion without the probability model
 !=!	QuasiFeffermanB.Endpoints.TestProjection	Mathlib.Topology.MetricSpace.Pseudo.Basic	The nine Fourier derivative entries, each controlled at one eighteenth of an operator entourage radius, place the cutoff derivative in that entourage uniformly on the slab.
+!=!	MeasuremanAnalyticEvents	Mathlib.Topology.MetricSpace.PiNat	Every open neighborhood contains all extensions of some prefix because a counterexample for each length would converge coordinatewise to its point.

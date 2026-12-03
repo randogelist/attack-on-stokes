@@ -63,7 +63,6 @@ MeasuremanAnalyticEvents	Init	toolchain
 MeasuremanAnalyticEvents	Mathlib.MeasureTheory.Constructions.Polish.Basic	mathlib
 MeasuremanAnalyticEvents	Mathlib.MeasureTheory.Measure.Map	mathlib
 MeasuremanAnalyticEvents	Mathlib.MeasureTheory.Measure.NullMeasurable	mathlib
-MeasuremanAnalyticEvents	Mathlib.Topology.MetricSpace.PiNat	mathlib
 MeasuremanPeriodicData	Init	toolchain
 MeasuremanPeriodicData	Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions	mathlib
 MeasuremanPeriodicData	MeasuremanSmoothFields	project
