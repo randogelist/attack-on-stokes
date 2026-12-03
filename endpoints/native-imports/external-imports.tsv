@@ -7807,7 +7807,7 @@ open	mathlib	Mathlib.Tactic.Measurability.Init	0	-
 open	mathlib	Mathlib.Tactic.MinImports	0	-
 open	mathlib	Mathlib.Tactic.MkIffOfInductiveProp	0	-
 open	mathlib	Mathlib.Tactic.ModCases	0	-
-open	mathlib	Mathlib.Tactic.Module	2	-
+open	mathlib	Mathlib.Tactic.Module	0	!=! Spine.Bridges.M4_3, !=! Spine.Bridges.PhysicalGraph
 open	mathlib	Mathlib.Tactic.Monotonicity	0	-
 open	mathlib	Mathlib.Tactic.Monotonicity.Attr	0	-
 open	mathlib	Mathlib.Tactic.Monotonicity.Basic	0	-
@@ -8134,7 +8134,7 @@ open	mathlib	Mathlib.Topology.Baire.BaireMeasurable	0	-
 open	mathlib	Mathlib.Topology.Baire.CompleteMetrizable	0	-
 open	mathlib	Mathlib.Topology.Baire.Lemmas	0	-
 open	mathlib	Mathlib.Topology.Baire.LocallyCompactRegular	0	-
-open	mathlib	Mathlib.Topology.Bases	0	-
+open	mathlib	Mathlib.Topology.Bases	1	-
 open	mathlib	Mathlib.Topology.Basic	0	-
 open	mathlib	Mathlib.Topology.Bornology.Absorbs	0	-
 open	mathlib	Mathlib.Topology.Bornology.Basic	0	-
@@ -8528,7 +8528,7 @@ open	mathlib	Mathlib.Topology.Separation.Connected	0	-
 open	mathlib	Mathlib.Topology.Separation.CountableSeparatingOn	0	-
 open	mathlib	Mathlib.Topology.Separation.DisjointCover	0	-
 open	mathlib	Mathlib.Topology.Separation.GDelta	0	-
-open	mathlib	Mathlib.Topology.Separation.Hausdorff	1	-
+open	mathlib	Mathlib.Topology.Separation.Hausdorff	1	!=! SingularClosure.PeriodicFourierInjective
 open	mathlib	Mathlib.Topology.Separation.Lemmas	0	-
 open	mathlib	Mathlib.Topology.Separation.LinearUpperLowerSetTopology	0	-
 open	mathlib	Mathlib.Topology.Separation.NotNormal	0	-
@@ -8536,7 +8536,7 @@ open	mathlib	Mathlib.Topology.Separation.PerfectlyNormal	0	-
 open	mathlib	Mathlib.Topology.Separation.Profinite	0	-
 open	mathlib	Mathlib.Topology.Separation.Regular	0	-
 open	mathlib	Mathlib.Topology.Separation.SeparatedNhds	0	-
-open	mathlib	Mathlib.Topology.Sequences	4	-
+open	mathlib	Mathlib.Topology.Sequences	0	!=! MethbokeAddon.FeffermanFamily.LocalBlowup, !=! SingularClosure.CountableCompactExtraction, !=! SingularClosure.SobolevArzelaAscoli, !=! Spine.Bridges.M4_5
 open	mathlib	Mathlib.Topology.Sets.BaseChangeNhds	0	-
 open	mathlib	Mathlib.Topology.Sets.Closeds	0	-
 open	mathlib	Mathlib.Topology.Sets.CompactOpenCovered	0	-
