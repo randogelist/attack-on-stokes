@@ -1,0 +1,176 @@
+X = REGULAR · ENDPOINT AMENDMENTS · 2026-12-03
+B-Tier · source base 5ae0829 · opt-in Lean candidates · no worker assigned
+
+Purpose
+
+This supplement maps the new action results to the existing endpoints.
+It changes no frozen theorem, evidence checkbox, coverage goal or provider
+pin. "Added" means a source declaration or mathematical refinement only.
+"Remaining" names the additional proposition needed for the wider reading.
+
+Notation
+
+S_D is the chosen smooth data class for a specified dimension, metric,
+viscosity, boundary law and pressure gauge. It is the ambient X in the
+first Strong_measureman patch. X_D is the regularity class defined by
+the approximation test. X_T is the M4 trajectory graph space. D_T is
+the set of admitted initial traces at a fixed horizon. Distinguish the
+ordinary solution map from the M1 selection of a GGH representative.
+
+
+1. Lean endpoints in PriorityBase/CanonicalIdentities
+
+Namespace AttackOnStokes.XRegular. Target +XRegular:leanArts.
+All existing public theorem signatures and the default build are retained.
+
+DOMAIN_X_EQ_REGULAR_OF_COMPARISON
+  Added a common ActionComparison.before interface. The periodic proof
+  now constructs T3_ACTION_COMPARISON and instantiates the general set
+  equality directly. Exact and cutoff densities can differ by finite
+  affine factors. Constants may depend on the datum and geometry.
+  Remaining for each new realization: native density, maximal lifetime,
+  eventual slab upper bound, pointwise eventual lower comparison, cutoff
+  measurability, terminal divergence and regular iff lifetime infinite.
+
+T3_ACTION_FINITE_IFF_BEFORE / T3_ACTION_TOP_IFF_AT_OR_AFTER
+  T3_ACTION_EVENTUALLY_EXCEEDS expresses the divergent side as
+  ∀ finite K, ∀ sufficiently large n, action_n > K. Equality T = T_*
+  belongs to this side. The approximation index n means cutoff n+1.
+  Remaining for a finite-value limit: prove vanishing projected error and
+  convergence of the action integrals on shorter slabs. A unit error alone
+  proves the classification.
+
+T3_X_EQ_REGULAR / T3_GLOBAL_PAIR_UNIQUE
+  T3_MEM_X_IFF_QFB_ACTION and T3_QFB_ACTION_IFF_REGULAR reduce all
+  integer horizons to τ_Q = ||a||₂⁴/(8π²ν⁵) on the unit three-torus.
+  The strict test τ_Q < T_* invokes the existing maximal-front restart.
+  The zero datum has τ_Q = 0 and positive lifetime. The selected doubled
+  horizon T_Q = 2τ_Q remains a distinct convention.
+  Uniqueness is for nonnegative physical times in the fixed native gauge.
+  A new domain must give its own pressure normalization and uniqueness.
+
+ActionComparison.cofinal_windows / same_window / single_window / escape
+  Any cofinal nonnegative horizons work. Two comparisons for one lifetime
+  give equivalent finiteness on each window. Neither equality of finite
+  action values nor any transfer between different domains follows.
+  A single window requires the additional implication H < T_* ⇒ T_* = ∞.
+  Without it retain the cofinal test. Escape concerns all large indices.
+
+
+2. Canonical junction and historical Ehrenfest endpoints
+
+CJ01 · GGH_CANONICAL_GALERKIN_ADMISSION_JUNCTION_T3
+  The periodic candidate addresses the ordinary action/lifetime part.
+  Identify the integrated charge with the registered action (including
+  ν⁻³), prove the peak and supremum clauses and connect ordinary traces
+  to the native admitted set. Supply individual finite-cutoff bounds
+  before replacing eventual bounds with a supremum over every index.
+
+CJ02 · GGH_PHYSICAL_EHRENFEST_RECORD_CHARGE_JUNCTION_T3
+  Connect integrated action escape to the record maximum of the same
+  canonical half-enstrophy. Keep signed nonlinear power, dissipation,
+  stopping times and record normalization explicit. No stopped premise
+  or singular datum follows from the characterization alone.
+
+CJ03 · GGH_DIMENSIONAL_CANONICAL_ACTION_JUNCTION
+  Instantiate ActionComparison separately for each native family.
+  The cutoff derivative order is (d−1)/2. The critical data order is
+  d/2−1. Require a calibration to native GGH for the admission assertion.
+  Agreement of two schemes requires a common exact datum and lifetime.
+
+CJ-C / CJ-O and EP01–EP09
+  Preserve the fixed datum, horizon, viscosity and canonical family.
+  Universal boundedness and existence of an escaping datum are separate
+  hypotheses. The original stopped obstruction is sufficient on T³.
+  A pressure impulse is a separate physical test. Extending it to walls
+  requires traction terms. Curvature also affects viscosity and direction.
+
+
+3. Dimensional bridge register
+
+D1-TRANSFER
+  A common theorem schema on two domains supplies neither directional
+  obstruction transfer. Preserve both premises of the fixed-ν reduction.
+
+D2-TORUS / D2-EUCLID
+  Keep discrete periodic coefficients separate from continuous Fourier
+  classes modulo almost-everywhere equality. Specify real symmetry,
+  transversality, zero-mode convention, Fourier phase and measure.
+  WholeSpaceInputs uses Schwartz data. To cover all smooth finite-energy
+  Sobolev data, prove the wider physical realization and approximation.
+
+D3-QFB
+  Use the single-window theorem only after proving same-path restart,
+  regular-prefix overlap, strict endpoint and pressure agreement.
+  The 3D constant is not a waiting-time formula for arbitrary d or Ω.
+
+D4-WIENER / D4-WIENER-READOUT / D4-CRITICAL
+  For fixed ν prove Θ_d(χ(h)) < ν or the calibrated critical smallness
+  inequality. Existence of some viscosity for each datum does not prove
+  this. Lift the same ordinary solution for strict native readout.
+
+Weak_Fourierman_B
+  Match Fourier normalization and the exact solution on the observed
+  interval. Preserve the square of the spatial integral before time
+  integration. Distinguish the exact, capped and spatial-cutoff actions.
+
+measureman_B / T3_STRONG_MEASUREMAN
+  Varying equivalent laws do not supply probability one under a fixed law.
+  Require measurability and fixed-law coverage separately. X = REGULAR
+  alone assigns no probability and constructs no GGH lift.
+
+Beyond the registered unit torus and whole space
+  Mixed products need the joint lattice/integral transform and cutoff
+  convergence. For walls specify the Stokes operator, boundary trace,
+  short-time estimates and high spectral compatibility. For closed
+  manifolds choose the viscosity, handle the kernel and establish
+  elliptic Sobolev estimates. For each L^p velocity realization use
+  p>d, q=2p/(p−d) and ν^(1−q)∫||u||_p^q. The p=2d test has q=4.
+  Norm caps need global capped evolution, agreement and restart.
+  These analytic realizations remain separate from the scalar Lean lemma.
+
+
+4. Hilbert section and public master theorems
+
+M1–M3 / CH01-DATA / CH01
+  Ordinary regularity supplies a physical solution. Prove faithful native
+  graph realization and a representative with that trace. CH01-DATA
+  supplies the periodic small-data solution. CH01 readout requires
+  calibration on every positive horizon, with consistent representatives.
+
+M4 / M5.1 / M5.2 / M5.3
+  Construct the weighted coefficient Hilbert space and bounded convolution.
+  Embed the localized rotation fields in the ambient solenoidal core.
+  Prove [h_F,h_G]=h_(GF−FG), smooth closure, chart smallness,
+  derivative compatibility and continuous inverse initial trace.
+  Restrict the ambient Lie bracket. Closure under the full advective
+  product is unnecessary for the profiles. The chart derivative is
+  DΦ(h)=J_(χ(h)) Dχ(h). Use physical tangent variations in the bracket.
+
+  Amendment to PATCH.txt §9 on metric matching
+  Retain the complete transported coefficient metric. Seek a faithful
+  continuous native realization and compatible local Lie operations.
+  Under the standard critical inclusion the native tangent metric is
+  weaker. Unit profiles F_n(t)=At^n/((n+1)R^n), ||A||_HS=1, R>1,
+  vanish in every fixed Sobolev norm after spatial realization.
+  M5.3 then sends their native tangent norms to zero at the origin.
+  Global two-sided norm equivalence for this infinite section is therefore
+  excluded under that inclusion. On each fixed finite-dimensional slice
+  injectivity gives equivalence, with constants depending on the slice.
+  Polynomial-degree slices need not be closed under the field bracket.
+
+M6 / M7 / M8 / M9–M11
+  Density, measure and full coverage each need separate propositions.
+  M7 is the ambient constructive conjecture. Section realization is a
+  narrower goal. M8 concerns a log-amplitude endpoint, distinct from
+  physical time. The forced and optional arithmetic branches supply
+  no unconditional unforced coverage.
+
+
+5. Acceptance
+
+First check the opt-in target and the printed types and axiom dependencies
+of every advertised endpoint on an authorized compiler. Match the exact
+source and imports. Then record only the endpoints with matching evidence.
+No work pass, certification, provider adoption, or branch closure is made
+by this supplement.

@@ -141,6 +141,30 @@ private theorem eval_le_absolute_sum {v : Physical.Field 2} (hv : Continuous v) 
   rw [h.tsum_eq] at hn
   simpa [f,Real.norm_eq_abs] using hn
 
+/-- Any uniform bound on the rescaled finite Fourier sums controls the full
+absolute Fourier series and the physical velocity at each point. -/
+theorem square_slice_absolute_bound {R B : ℝ} (hR : 0 < R) {v : Physical.Field 2}
+    (sm : ContDiff ℝ ∞ (fun x : X => v (Periodic.quotientPoint x))) (i : Fin 2)
+    (fin : ∀ s : Finset (Mode 2), ((K*R)⁻¹ * ∑ k ∈ s, ‖Physical.coeff v k i‖)^2 ≤ B) :
+    Summable (fun k => ‖Physical.coeff v k i‖) ∧
+      ((K*R)⁻¹ * ∑' k, ‖Physical.coeff v k i‖)^2 ≤ B ∧
+      ∀ x : X, |squareSlice R v x i|^2 ≤ B := by
+  let c := (K*R)⁻¹
+  have hc : 0 < c := by dsimp [c,K]; positivity
+  have nn (k : Mode 2) : 0 ≤ ‖Physical.coeff v k i‖ := norm_nonneg _
+  have bound (s : Finset (Mode 2)) : ∑ k ∈ s, ‖Physical.coeff v k i‖ ≤ Real.sqrt (B) / c := by
+    apply (le_div_iff₀ hc).mpr
+    rw [mul_comm]
+    exact Real.le_sqrt_of_sq_le (fin s)
+  have hs := summable_of_sum_le nn bound
+  have absSum : (c * ∑' k, ‖Physical.coeff v k i‖)^2 ≤ B :=
+    le_of_tendsto ((tendsto_const_nhds.mul hs.hasSum).pow 2) (Filter.Eventually.of_forall fin)
+  refine ⟨hs,absSum,fun x => ?_⟩
+  change |c * v (Periodic.quotientPoint (c • x)) i|^2 ≤ B
+  rw [abs_mul,abs_of_pos hc]
+  exact (pow_le_pow_left₀ (mul_nonneg hc.le (abs_nonneg _)) (mul_le_mul_of_nonneg_left
+    (eval_le_absolute_sum (torus_cont sm.continuous) i hs _) hc.le) 2).trans absSum
+
 /-- At fixed viscosity one integrable time majorant bounds the squared absolute
 Fourier sum and each squared physical velocity component everywhere. Its integral
 on [0,H] is bounded by the same affine function of H on all expanding squares. -/
@@ -162,7 +186,6 @@ theorem square_fourier_window_budget {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Da
   intro R hR u p front
   let c := (K*R)⁻¹
   have pos : 0 < R := by linarith
-  have hc : 0 < c := by dsimp [c,K]; positivity
   let J (t : ℝ) := ∫ x in cell R, ‖Euclidean.laplacian (squareVelocity R u t) x‖^2
   let G (t : ℝ) := L * (C + J t)
   refine ⟨G,?_,?_⟩
@@ -183,19 +206,7 @@ theorem square_fourier_window_budget {ν : ℝ} (hν : 0 < ν) (a : Euclidean.Da
         integral_nonneg (fun _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _))) (hC R hR))
     have fin (s : Finset (Mode 2)) : (c * ∑ k ∈ s, ‖Physical.coeff v k i‖)^2 ≤ G t :=
       (square_slice_fourier_bound hR sm i s).trans (mul_le_mul_of_nonneg_left (add_le_add en (le_refl (J t))) hL)
-    have nn (k : Mode 2) : 0 ≤ ‖Physical.coeff v k i‖ := norm_nonneg _
-    have bound (s : Finset (Mode 2)) : ∑ k ∈ s, ‖Physical.coeff v k i‖ ≤ Real.sqrt (G t) / c := by
-      apply (le_div_iff₀ hc).mpr
-      rw [mul_comm]
-      exact Real.le_sqrt_of_sq_le (fin s)
-    have hs := summable_of_sum_le nn bound
-    have absSum : (c * ∑' k, ‖Physical.coeff v k i‖)^2 ≤ G t :=
-      le_of_tendsto ((tendsto_const_nhds.mul hs.hasSum).pow 2) (Filter.Eventually.of_forall fin)
-    refine ⟨hs,absSum,fun x => ?_⟩
-    change |c * v (Periodic.quotientPoint (c • x)) i|^2 ≤ G t
-    rw [abs_mul,abs_of_pos hc]
-    exact (pow_le_pow_left₀ (mul_nonneg hc.le (abs_nonneg _)) (mul_le_mul_of_nonneg_left
-      (eval_le_absolute_sum (torus_cont sm.continuous) i hs _) hc.le) 2).trans absSum
+    exact square_slice_absolute_bound pos sm i fin
 
 #print axioms square_fourier_window_budget
 

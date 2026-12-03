@@ -132,6 +132,7 @@ globs = [
   "QFASafeH1Restart.FourierForcing",
   "QFASafeH1Restart.RelativeTransport",
   "QFASafeH1Restart.WeakMomentumWindow",
+  "QFASafeH1Restart.RelativeEnergyTests",
 ]
 
 [[lean_lib]]
@@ -430,3 +431,8 @@ globs = [
   "PriorityIdentities.FouriermanPointwiseEndpoint",
   "PriorityIdentities.FouriermanReality",
 ]
+
+# Opt-in source candidate. The default audited assembly is unchanged.
+[[lean_lib]]
+name = "XRegular"
+globs = ["XRegular", "XRegular.Action", "XRegular.Comparison", "XRegular.Terminal"]

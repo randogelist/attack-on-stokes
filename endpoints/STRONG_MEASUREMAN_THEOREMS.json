@@ -1,0 +1,378 @@
+{
+  "schema": "strong-measureman-theorems-v1",
+  "checkpoint": "Checkpoint_Major_Major",
+  "tier": "B-Tier",
+  "first_target": "SM-T09",
+  "first_identity": "SM-T10",
+  "domain_equivalence": "SM-IFF",
+  "source": "B-Tier-Major-Major/Strong_measureman.txt",
+  "scope": "Fixed positive viscosity, fixed Gaussian pair in d=3, unforced NSE. T denotes the unit torus and R the whole space. The symbols p_D and K_T follow §§3–5 of the source.",
+  "route_semantics": "Each inner list is a conjunction. Outer alternatives are sufficient routes for derived goals. On open inputs the listed dependencies provide context only. An empty list means no indexed prerequisite. Hypotheses in the statement still apply. No status is inferred automatically.",
+  "status_key": {
+    "conditional": "B-Tier implication derived under the listed hypotheses.",
+    "native_bridge": "Domain realization required. Existing inputs or source candidates cover only part of the statement.",
+    "open_input": "Open analytical or measurability obligation.",
+    "open_goal": "Open conclusion. The listed dependencies describe sufficient routes."
+  },
+  "verified_entries": 0,
+  "lean_target": null,
+  "entries": [
+    {
+      "id": "SM01",
+      "name": "STRONG_MEASUREMAN_3D_FAILURE_SPLIT",
+      "status": "conditional",
+      "statement": "For measurable A ⊆ Reg, δ = μ(S ∖ A) = μ(T* < ∞) + μ(Reg ∖ A). Strong holds iff both terms vanish. Assume Reg = {T* = ∞}.",
+      "routes": [],
+      "anchor": "§2"
+    },
+    {
+      "id": "SM02",
+      "name": "STRONG_MEASUREMAN_3D_ACTION_TAIL_IDENTITY",
+      "status": "conditional",
+      "statement": "For finite H, lim_{K→∞} limsup_n μ(B_n(H) > K) = μ(T* ≤ H). Require measurable finite cutoff actions, boundedness before T* and eventual escape at or after it.",
+      "routes": [],
+      "anchor": "§5"
+    },
+    {
+      "id": "SM03",
+      "name": "STRONG_MEASUREMAN_3D_FROM_GGH_WINDOWS",
+      "status": "conditional",
+      "statement": "With measurable sound quotient readout, trace-preserving restriction and native realization of compatible families, A = ⋂_m A_m. Strong iff every A_m has full measure. Reg ∖ A = ⋃_m (Reg ∖ A_m).",
+      "routes": [],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM04",
+      "name": "STRONG_MEASUREMAN_3D_SPARSE_EXCEPTIONS",
+      "status": "conditional",
+      "statement": "Assume Strong and full support. Breakdown is null. If T* is lower semicontinuous, each {T* ≤ m} is closed nowhere dense and their union is meagre. If Reg is open, the union itself is closed nowhere dense. Existence is undecided.",
+      "routes": [
+        [
+          "SM01"
+        ]
+      ],
+      "anchor": "§7"
+    },
+    {
+      "id": "SM-T01",
+      "name": "T3_FIXED_LAW_AND_MEASURABILITY",
+      "status": "open_input",
+      "statement": "Specify one centered nondegenerate full-support Gaussian on smooth periodic solenoidal zero-mean data. Prove measurability of T*, cutoff actions including the random QFB horizon, and admitted trace images for its completion.",
+      "routes": [],
+      "anchor": "§1"
+    },
+    {
+      "id": "SM-T02",
+      "name": "T3_NATIVE_ACTION_DICHOTOMY",
+      "status": "native_bridge",
+      "statement": "For every datum, Reg iff T* = ∞. Every finite cutoff action is finite. For H < T* the sequence is bounded. For H ≥ T* it eventually exceeds every finite threshold. Use spherical n+1 and prove the strict QFB restart τ_Q < T* ⇒ T* = ∞.",
+      "routes": [],
+      "anchor": "§3"
+    },
+    {
+      "id": "SM-T03",
+      "name": "T3_GGH_TRACE_SOUNDNESS",
+      "status": "native_bridge",
+      "statement": "Global and finite-horizon admitted classes give exact regular trajectories with original trace, unique on overlap in the native pressure gauge. Equal traces identify quotient classes. Exclude retraction to a different seed.",
+      "routes": [],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-T04",
+      "name": "T3_GGH_HORIZON_RESTRICTION",
+      "status": "native_bridge",
+      "statement": "For n ≥ m, the admitted quotient class at n restricts to an admitted class at m with the same trace and restricted trajectory. Restrictions compose.",
+      "routes": [
+        [
+          "SM-T03"
+        ]
+      ],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-T05",
+      "name": "T3_GGH_GLOBAL_REALIZATION",
+      "status": "native_bridge",
+      "statement": "Native global classes restrict to every window. Conversely each compatible family of quotient classes has a native global representative with its trace. Check any additional global norm or admission threshold.",
+      "routes": [
+        [
+          "SM-T03",
+          "SM-T04"
+        ]
+      ],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-T06",
+      "name": "T3_GGH_WINDOW_NULL_GAP",
+      "status": "open_input",
+      "statement": "For each integer m ≥ 1, μ(Reg ∖ A_m) = 0. Only globally regular data are tested. No universal admission of all data through m is assumed.",
+      "routes": [
+        [
+          "SM-T01",
+          "SM-T02",
+          "SM-T03"
+        ]
+      ],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-T07",
+      "name": "T3_GGH_ALMOST_SURE_LIFT",
+      "status": "open_goal",
+      "statement": "μ(Reg ∖ A) = 0. Sufficient route via the countable window gaps and global realization. A direct proof of this global null-gap statement can replace that route.",
+      "routes": [
+        [
+          "SM03",
+          "SM-T01",
+          "SM-T03",
+          "SM-T04",
+          "SM-T05",
+          "SM-T06"
+        ]
+      ],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-T08",
+      "name": "T3_FIXED_LAW_BUDGET_COVERAGE",
+      "status": "open_input",
+      "statement": "K_T = sup_n B_{T,n}(a,τ_Q(a,ν)). Prove lim_{M→∞} μ_T(K_T > M) = 0.",
+      "routes": [
+        [
+          "SM-T01",
+          "SM-T02"
+        ]
+      ],
+      "anchor": "§3"
+    },
+    {
+      "id": "SM-T10",
+      "name": "T3_STRONG_MEASUREMAN_FINITE_SECTION_IDENTITY",
+      "status": "conditional",
+      "statement": "For S_M = {K_T ≤ M}, δ_T = lim_M μ_T(K_T > M) + lim_M μ_T(S_M ∖ A_T). Strong_T iff for every ε > 0 some finite M gives μ_T(S_M ∩ A_T) ≥ 1−ε.",
+      "routes": [
+        [
+          "SM01",
+          "SM-T01",
+          "SM-T02",
+          "SM-T03"
+        ]
+      ],
+      "anchor": "§3"
+    },
+    {
+      "id": "SM-T09",
+      "name": "T3_STRONG_MEASUREMAN",
+      "status": "open_goal",
+      "statement": "μ_T(A_T) = 1. The listed route is independent of the other domain. It permits a nonempty null exceptional set.",
+      "routes": [
+        [
+          "SM01",
+          "SM-T01",
+          "SM-T02",
+          "SM-T03",
+          "SM-T07",
+          "SM-T08"
+        ],
+        [
+          "SM-T10",
+          "SM-T07",
+          "SM-T08"
+        ]
+      ],
+      "anchor": "§3"
+    },
+    {
+      "id": "SM-R01",
+      "name": "R3_FIXED_LAW_AND_MEASURABILITY",
+      "status": "open_input",
+      "statement": "Specify one centered nondegenerate full-support Gaussian on solenoidal Schwartz data. Prove measurability of T*, cutoff actions, and admitted trace images for its completion.",
+      "routes": [],
+      "anchor": "§1"
+    },
+    {
+      "id": "SM-R02",
+      "name": "R3_NATIVE_ACTION_DICHOTOMY",
+      "status": "native_bridge",
+      "statement": "For every datum, Reg iff T* = ∞. Every finite cutoff action is finite. For H < T* the sequence is bounded. For H ≥ T* it eventually exceeds every finite threshold. Use the native Friedrichs family on every integer horizon. Supply WholeSpaceInputs.",
+      "routes": [],
+      "anchor": "§4"
+    },
+    {
+      "id": "SM-R03",
+      "name": "R3_GGH_TRACE_SOUNDNESS",
+      "status": "native_bridge",
+      "statement": "Global and finite-horizon admitted classes give exact regular trajectories with original trace, unique on overlap in the native pressure gauge. Equal traces identify quotient classes. Exclude retraction to a different seed.",
+      "routes": [],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-R04",
+      "name": "R3_GGH_HORIZON_RESTRICTION",
+      "status": "native_bridge",
+      "statement": "For n ≥ m, the admitted quotient class at n restricts to an admitted class at m with the same trace and restricted trajectory. Restrictions compose.",
+      "routes": [
+        [
+          "SM-R03"
+        ]
+      ],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-R05",
+      "name": "R3_GGH_GLOBAL_REALIZATION",
+      "status": "native_bridge",
+      "statement": "Native global classes restrict to every window. Conversely each compatible family of quotient classes has a native global representative with its trace. Check any additional global norm or admission threshold.",
+      "routes": [
+        [
+          "SM-R03",
+          "SM-R04"
+        ]
+      ],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-R06",
+      "name": "R3_GGH_WINDOW_NULL_GAP",
+      "status": "open_input",
+      "statement": "For each integer m ≥ 1, μ(Reg ∖ A_m) = 0. Only globally regular data are tested. No universal admission of all data through m is assumed.",
+      "routes": [
+        [
+          "SM-R01",
+          "SM-R02",
+          "SM-R03"
+        ]
+      ],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-R07",
+      "name": "R3_GGH_ALMOST_SURE_LIFT",
+      "status": "open_goal",
+      "statement": "μ(Reg ∖ A) = 0. Sufficient route via the countable window gaps and global realization. A direct proof of this global null-gap statement can replace that route.",
+      "routes": [
+        [
+          "SM03",
+          "SM-R01",
+          "SM-R03",
+          "SM-R04",
+          "SM-R05",
+          "SM-R06"
+        ]
+      ],
+      "anchor": "§9"
+    },
+    {
+      "id": "SM-R08",
+      "name": "R3_FIXED_LAW_BUDGET_COVERAGE",
+      "status": "open_input",
+      "statement": "For each integer H ≥ 1, prove lim_{M→∞} μ_R(sup_n B_{R,n}(a,H) > M) = 0. Thresholds may depend on H.",
+      "routes": [
+        [
+          "SM-R01",
+          "SM-R02"
+        ]
+      ],
+      "anchor": "§4"
+    },
+    {
+      "id": "SM-R09",
+      "name": "R3_STRONG_MEASUREMAN",
+      "status": "open_goal",
+      "statement": "μ_R(A_R) = 1. The listed route is independent of the other domain. It permits a nonempty null exceptional set.",
+      "routes": [
+        [
+          "SM01",
+          "SM-R01",
+          "SM-R02",
+          "SM-R03",
+          "SM-R07",
+          "SM-R08"
+        ]
+      ],
+      "anchor": "§4"
+    },
+    {
+      "id": "SM-TR1",
+      "name": "T3_TO_R3_FIXED_LAW_TAIL_COMPARISON",
+      "status": "open_input",
+      "statement": "For every target H and ε > 0, choose source h, finite c ≥ 0 and finite F(K) → ∞ such that p_R(H,F(K)) ≤ ε + c p_T(h,K) for all large K. Choose c,h independently of K.",
+      "routes": [
+        [
+          "SM-T01",
+          "SM-R01",
+          "SM-T02",
+          "SM-R02"
+        ]
+      ],
+      "anchor": "§§5–6"
+    },
+    {
+      "id": "SM-TR2",
+      "name": "T3_TO_R3_STRONG_MEASUREMAN",
+      "status": "conditional",
+      "statement": "Assuming Strong_T, conclude Strong_R from the directed estimate and the target almost-sure lift. Source Strong is a logical premise.",
+      "routes": [
+        [
+          "SM01",
+          "SM02",
+          "SM-TR1",
+          "SM-T03",
+          "SM-R03",
+          "SM-R07"
+        ]
+      ],
+      "anchor": "§5"
+    },
+    {
+      "id": "SM-RT1",
+      "name": "R3_TO_T3_FIXED_LAW_TAIL_COMPARISON",
+      "status": "open_input",
+      "statement": "For every target H and ε > 0, choose source h, finite c ≥ 0 and finite F(K) → ∞ such that p_T(H,F(K)) ≤ ε + c p_R(h,K) for all large K. Choose c,h independently of K.",
+      "routes": [
+        [
+          "SM-T01",
+          "SM-R01",
+          "SM-T02",
+          "SM-R02"
+        ]
+      ],
+      "anchor": "§§5–6"
+    },
+    {
+      "id": "SM-RT2",
+      "name": "R3_TO_T3_STRONG_MEASUREMAN",
+      "status": "conditional",
+      "statement": "Assuming Strong_R, conclude Strong_T from the directed estimate and the target almost-sure lift. Source Strong is a logical premise.",
+      "routes": [
+        [
+          "SM01",
+          "SM02",
+          "SM-RT1",
+          "SM-R03",
+          "SM-T03",
+          "SM-T07"
+        ]
+      ],
+      "anchor": "§5"
+    },
+    {
+      "id": "SM-IFF",
+      "name": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN",
+      "status": "open_goal",
+      "statement": "Strong_T ⇔ Strong_R at fixed ν and fixed Gaussian pair. Equivalently δ_T > 0 ⇔ δ_R > 0. Prove both directional implications with their inputs discharged, or prove both endpoints independently.",
+      "routes": [
+        [
+          "SM-TR2",
+          "SM-RT2"
+        ],
+        [
+          "SM-T09",
+          "SM-R09"
+        ]
+      ],
+      "anchor": "§§2,5"
+    }
+  ]
+}
