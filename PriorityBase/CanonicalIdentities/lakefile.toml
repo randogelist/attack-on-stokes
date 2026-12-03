@@ -408,4 +408,13 @@ globs = [
 
 [[lean_lib]]
 name = "PriorityIdentities"
-globs = ["PriorityIdentities", "PriorityIdentities.FouriermanWholeSpace", "PriorityIdentities.FouriermanLattice", "PriorityIdentities.FouriermanHeat", "PriorityIdentities.FouriermanRestart", "PriorityIdentities.FouriermanDyadic", "PriorityIdentities.FouriermanPointwiseEndpoint", "PriorityIdentities.FouriermanReality"]
+globs = [
+  "PriorityIdentities",
+  "PriorityIdentities.FouriermanWholeSpace",
+  "PriorityIdentities.FouriermanLattice",
+  "PriorityIdentities.FouriermanHeat",
+  "PriorityIdentities.FouriermanRestart",
+  "PriorityIdentities.FouriermanDyadic",
+  "PriorityIdentities.FouriermanPointwiseEndpoint",
+  "PriorityIdentities.FouriermanReality",
+]
