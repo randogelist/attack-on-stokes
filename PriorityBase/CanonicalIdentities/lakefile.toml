@@ -482,6 +482,7 @@ globs = [
   "XRegular.StrongMeasuremanBudget",
   "XRegular.QFBEquivalence3",
   "XRegular.QFAEquivalence3",
+  "XRegular.QNSED",
   "XRegular.GalerkinFlowMeasurability",
   "XRegular.GalerkinFlowContinuity",
   "XRegular.GalerkinMeasurableData",

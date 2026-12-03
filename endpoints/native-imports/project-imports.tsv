@@ -2166,6 +2166,8 @@ XRegular.QFBEquivalence3	Init	toolchain
 XRegular.QFBEquivalence3	NSEABReduction	project
 XRegular.QFBEquivalence3	QuasiFeffermanB.Endpoints.Root	project
 XRegular.QFBEquivalence3	XRegular.StrongMeasuremanBudget	project
+XRegular.QNSED	Init	toolchain
+XRegular.QNSED	XRegular.QFAEquivalence3	project
 XRegular.StrongMeasuremanBudget	Init	toolchain
 XRegular.StrongMeasuremanBudget	XRegular	project
 XRegular.Terminal	Init	toolchain
