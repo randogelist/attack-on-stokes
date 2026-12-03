@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	15	!=! SingularClosure.CriticalAdmissibleTimes
+open	mathlib	Mathlib	14	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -409,7 +409,7 @@ open	mathlib	Mathlib.Algebra.BigOperators.Associated	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Balance	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Expect	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Field	0	-
-open	mathlib	Mathlib.Algebra.BigOperators.Fin	0	-
+open	mathlib	Mathlib.Algebra.BigOperators.Fin	1	-
 open	mathlib	Mathlib.Algebra.BigOperators.Finprod	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Finsupp.Basic	0	-
 open	mathlib	Mathlib.Algebra.BigOperators.Finsupp.Fin	0	-
@@ -2219,7 +2219,7 @@ open	mathlib	Mathlib.Analysis.Complex.AbsMax	0	-
 open	mathlib	Mathlib.Analysis.Complex.Angle	0	-
 open	mathlib	Mathlib.Analysis.Complex.Arg	0	-
 open	mathlib	Mathlib.Analysis.Complex.Asymptotics	0	-
-open	mathlib	Mathlib.Analysis.Complex.Basic	4	-
+open	mathlib	Mathlib.Analysis.Complex.Basic	5	-
 open	mathlib	Mathlib.Analysis.Complex.BorelCaratheodory	0	-
 open	mathlib	Mathlib.Analysis.Complex.BranchLogRoot	0	-
 open	mathlib	Mathlib.Analysis.Complex.CanonicalDecomposition	0	-

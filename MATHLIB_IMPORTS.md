@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 34 | 396 | 7.9% |
-| Distinct direct Mathlib import names | 16 | 179 | 8.2% |
-| Active project modules building without external imports | 12 | 601 | 2% |
+| Direct Mathlib import sites | 35 | 397 | 8.1% |
+| Distinct direct Mathlib import names | 16 | 180 | 8.2% |
+| Active project modules building without external imports | 13 | 601 | 2.1% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -40,7 +40,8 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 15 | `!=!` `SingularClosure.CriticalAdmissibleTimes` |
+| `Mathlib` | 14 | `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.SixChannels` |
+| `Mathlib.Algebra.BigOperators.Fin` | 1 | — |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
 | `Mathlib.Algebra.MonoidAlgebra.Basic` | 1 | — |
@@ -74,7 +75,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.Calculus.SmoothSeries` | 2 | — |
 | `Mathlib.Analysis.Calculus.TangentCone.Prod` | 1 | — |
 | `Mathlib.Analysis.Calculus.TangentCone.Real` | 2 | — |
-| `Mathlib.Analysis.Complex.Basic` | 4 | — |
+| `Mathlib.Analysis.Complex.Basic` | 5 | — |
 | `Mathlib.Analysis.Complex.Hadamard` | 1 | — |
 | `Mathlib.Analysis.Complex.Norm` | 1 | — |
 | `Mathlib.Analysis.Complex.RealDeriv` | 1 | — |

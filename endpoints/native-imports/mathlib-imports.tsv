@@ -1,5 +1,5 @@
 imported_module	direct_project_importers	replaced_at
-Mathlib	15	!=! SingularClosure.CriticalAdmissibleTimes
+Mathlib	14	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 Mathlib.Algebra.AddConstMap.Basic	0	-
 Mathlib.Algebra.AddConstMap.Equiv	0	-
 Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -57,7 +57,7 @@ Mathlib.Algebra.BigOperators.Associated	0	-
 Mathlib.Algebra.BigOperators.Balance	0	-
 Mathlib.Algebra.BigOperators.Expect	0	-
 Mathlib.Algebra.BigOperators.Field	0	-
-Mathlib.Algebra.BigOperators.Fin	0	-
+Mathlib.Algebra.BigOperators.Fin	1	-
 Mathlib.Algebra.BigOperators.Finprod	0	-
 Mathlib.Algebra.BigOperators.Finsupp.Basic	0	-
 Mathlib.Algebra.BigOperators.Finsupp.Fin	0	-
@@ -1867,7 +1867,7 @@ Mathlib.Analysis.Complex.AbsMax	0	-
 Mathlib.Analysis.Complex.Angle	0	-
 Mathlib.Analysis.Complex.Arg	0	-
 Mathlib.Analysis.Complex.Asymptotics	0	-
-Mathlib.Analysis.Complex.Basic	4	-
+Mathlib.Analysis.Complex.Basic	5	-
 Mathlib.Analysis.Complex.BorelCaratheodory	0	-
 Mathlib.Analysis.Complex.BranchLogRoot	0	-
 Mathlib.Analysis.Complex.CanonicalDecomposition	0	-

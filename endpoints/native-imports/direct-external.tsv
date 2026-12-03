@@ -1,5 +1,6 @@
 package	imported_module	importing_project_modules	replaced_at
-mathlib	Mathlib	QFA.Endpoints.Comparison.RelativeEnergy, QFA.Endpoints.Energy.ProductBudget, QFA.Endpoints.Representation.EnergyProfile, QuasiFeffermanB.CaloricBarrier, QuasiFeffermanB.CaloricConvolution, QuasiFeffermanB.CaloricKernel, QuasiFeffermanB.CaloricMultiplier, QuasiFeffermanB.ThetaGaussian, QuasiFeffermanB.ThetaSchur, SingularClosure.Contracts, SingularClosure.CriticalTrace, SingularClosure.CriticalUniqueness, SingularClosure.CubicBudget, SingularClosure.LinearBudget, SingularClosure.SixChannels	!=! SingularClosure.CriticalAdmissibleTimes
+mathlib	Mathlib	QFA.Endpoints.Comparison.RelativeEnergy, QFA.Endpoints.Energy.ProductBudget, QFA.Endpoints.Representation.EnergyProfile, QuasiFeffermanB.CaloricBarrier, QuasiFeffermanB.CaloricConvolution, QuasiFeffermanB.CaloricKernel, QuasiFeffermanB.CaloricMultiplier, QuasiFeffermanB.ThetaGaussian, QuasiFeffermanB.ThetaSchur, SingularClosure.Contracts, SingularClosure.CriticalTrace, SingularClosure.CriticalUniqueness, SingularClosure.CubicBudget, SingularClosure.LinearBudget	!=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+mathlib	Mathlib.Algebra.BigOperators.Fin	SingularClosure.SixChannels	-
 mathlib	Mathlib.Algebra.BigOperators.Ring.Finset	ModifiedNSE.LatticeMoments	-
 mathlib	Mathlib.Algebra.Module.ZLattice.Summable	SingularClosure.LatticeSobolevSummability	-
 mathlib	Mathlib.Algebra.MonoidAlgebra.Basic	Spine.Bridges.LatticeProduct	-
@@ -32,7 +33,7 @@ mathlib	Mathlib.Analysis.Calculus.ParametricIntegral	PriorityIdentities.Fourierm
 mathlib	Mathlib.Analysis.Calculus.SmoothSeries	ModifiedNSE.PhysicalFourierSynthesis, SingularClosure.FourierSeriesCalculus	-
 mathlib	Mathlib.Analysis.Calculus.TangentCone.Prod	MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution	-
 mathlib	Mathlib.Analysis.Calculus.TangentCone.Real	MethbokeAddon.WeakFouriermanB.LocalSobolevCalculus, MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution	-
-mathlib	Mathlib.Analysis.Complex.Basic	PriorityIdentities.PhasePower, QFA.Endpoints.Representation.Complexification, Spine.Bridges.FourierProjection, Spine.Bridges.WR05C_L5_TRACE_Native	-
+mathlib	Mathlib.Analysis.Complex.Basic	PriorityIdentities.PhasePower, QFA.Endpoints.Representation.Complexification, SingularClosure.SixChannels, Spine.Bridges.FourierProjection, Spine.Bridges.WR05C_L5_TRACE_Native	-
 mathlib	Mathlib.Analysis.Complex.Hadamard	SingularClosure.CriticalSobolevAnalytic	-
 mathlib	Mathlib.Analysis.Complex.Norm	MethbokeAddon.QuasiFeffermanA.H1Spectral	-
 mathlib	Mathlib.Analysis.Complex.RealDeriv	MethbokeAddon.FDSN.ModalEnergy	-

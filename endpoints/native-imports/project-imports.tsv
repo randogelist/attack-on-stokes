@@ -1042,6 +1042,7 @@ SingularClosure.CanonicalRhsSobolev	Init	toolchain
 SingularClosure.CanonicalRhsSobolev	SingularClosure.FourierLimitEquation	project
 SingularClosure.CanonicalRhsSobolev	SingularClosure.HighOrderTimeModulus	project
 SingularClosure.CanonicalRhsSobolev	SingularClosure.SobolevCoefficientCalculus	project
+SingularClosure.ChannelProjection	Init	toolchain
 SingularClosure.Contracts	Init	toolchain
 SingularClosure.Contracts	Mathlib	mathlib
 SingularClosure.ConvectionBound	Init	toolchain
@@ -1525,7 +1526,9 @@ SingularClosure.PhysicalTimeDerivative	Init	toolchain
 SingularClosure.PhysicalTimeDerivative	SingularClosure.CanonicalRhsSobolev	project
 SingularClosure.PhysicalTimeDerivative	SingularClosure.SmoothEvaluation	project
 SingularClosure.SixChannels	Init	toolchain
-SingularClosure.SixChannels	Mathlib	mathlib
+SingularClosure.SixChannels	Mathlib.Algebra.BigOperators.Fin	mathlib
+SingularClosure.SixChannels	Mathlib.Analysis.Complex.Basic	mathlib
+SingularClosure.SixChannels	SingularClosure.ChannelProjection	project
 SingularClosure.SmallDataAX6	Init	toolchain
 SingularClosure.SmallDataAX6	SingularClosure.Ax6ExactBudget	project
 SingularClosure.SmallDataAX6	SingularClosure.CriticalDissipation	project
