@@ -1,0 +1,65 @@
+import XRegular.QFACompactH1Edge
+import XRegular.QFAClosureEdges
+
+/-! The concrete C01 graph plugs into both conditional root routes.
+Keep this integration module independent of the default audited package.
+The remaining analytic bridges are explicit theorem premises. -/
+
+namespace AttackOnStokes.QFAEquivalence3.BottomUp
+
+open Set Filter MeasureTheory MethbokeAddon QuasiFeffermanA
+open QFA.Representation CompactTestDensity
+open scoped ContDiff
+
+noncomputable section
+
+def zeroMomentumTest : SpatialMomentumTest where
+  value := fun _ => 0
+  smooth := contDiff_const
+  compact_support := HasCompactSupport.zero
+  solenoidal := by intro x; simp
+
+theorem qfaTestH1_zero : qfaTestH1 zeroMomentumTest = 0 := by
+  apply physicalH1Sigma_velocity_injective
+  rw [qfaTestH1_velocity]
+  change zeroMomentumTest.toSpatialL2 = (0 : SpatialL2)
+  apply Lp.ext
+  have h := (zeroMomentumTest.smooth.continuous.memLp_of_hasCompactSupport
+    (p := 2) zeroMomentumTest.compact_support).coeFn_toLp
+  filter_upwards [h,Lp.coeFn_zero Space 2 (volume : Measure Space)] with x hx hz
+  change zeroMomentumTest.toSpatialL2 x = zeroMomentumTest.value x at hx
+  rw [hx,hz] <;> rfl
+
+/-- The actual compact tests and their physical gradients, not an
+abstract choice of dense vectors in an unspecified graph. -/
+def concreteTestGraph : TestGraphCalibration where
+  graph := qfaTestH1
+  velocity := qfaTestH1_velocity
+  gradient := qfaTestH1_gradient_ae
+
+theorem edge_C01 : C01 concreteTestGraph :=
+  ⟨denseRange_qfaTestH1, ⟨zeroMomentumTest,qfaTestH1_zero⟩⟩
+
+/-- Native conditional closure with C01 supplied by the actual test graph.
+Still-open C03/C04/C05/R01/R02/S/U bridges are explicit hypotheses. -/
+theorem conditional_QFA3_from_native_edges
+    (comparisonEdges : ComparisonEdges concreteTestGraph)
+    (continuationEdges : ContinuationEdges)
+    (localSmooth : LocalSmoothWindow3) (existsPath : WeakExistence3) :
+    PhysicalRoot.QuasiFeffermanA :=
+  conditional_QFA3_native concreteTestGraph edge_C01 comparisonEdges
+    continuationEdges localSmooth existsPath
+
+/-- Merged conditional closure: after the native energy/future lane,
+smoothness may be supplied by the periodic recovery or native Fourierman
+lane on each individual strict tail. -/
+theorem conditional_QFA3_from_merged_edges
+    (comparisonEdges : ComparisonEdges concreteTestGraph)
+    (continuationEdges : ContinuationEdges)
+    (smooth : SharpSmooth3) (existsPath : WeakExistence3) :
+    PhysicalRoot.QuasiFeffermanA :=
+  conditional_QFA3_merged concreteTestGraph edge_C01 comparisonEdges
+    continuationEdges smooth existsPath
+
+end
+end AttackOnStokes.QFAEquivalence3.BottomUp
