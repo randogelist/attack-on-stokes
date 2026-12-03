@@ -250,3 +250,100 @@ Provider main observed 286f544daf68c3dbb0aba5f3493f105d92157d78,
 NOTE-0051 native WSL only. No adopted provider pin in project
 configuration, no pin adoption. Direct compiler endpoint not exposed
 by available tools; use the existing private CI scheduler for C01.
+
+=====================================================================
+BATCH 03 | C03 heat lift + C04 fixed stress + C05a cancellation
+=====================================================================
+Candidate source before this register update:
+  84ffa029b422d6424b741aa35ce1e8e
+
+C03 route refinement:
+  The earlier polygonal and Steklov arguments remain fallback proofs.
+  Use the shorter native spatial regularization route now that the
+  actual projected heat lift and finite-time test theorem have been
+  inspected at the pinned project source. No additional unproved C02
+  spectral-band proposition is required. The actual derivative is only
+  in kinetic L², never assumed H¹.
+
+C03    CANDIDATE  XRegular.QFAMovingTestEdges
+  graphCoordinate, state_continuousOn, state_velocity_eq, state_initial:
+    exact graph and clamped mild-velocity calibration.
+  mildRate_leray_fixed:
+    differentiate the Leray fixed-point identity of the actual mild
+    velocity to establish that its L²-time derivative is fixed a.e.
+  heatLift, heatGraph, heatRead:
+    bounded projected heat lift at lag 1/(n+1), exact graph and kinetic
+    readouts, contractions and strong limits.
+  heatGraph_uniform, heatRead_tendsto_L2:
+    uniform convergence on compact H¹ path image, L² convergence of the
+    kinetic rate by dominated convergence (projection fixed a.e.).
+  finite_tests_at_heatScale, edge_C03:
+    apply exists_finite_time_tests to the lifted derivative primitive,
+    read out the kinetic rate, combine errors and restrict the AC
+    coefficients to each finite prefix. Same moving-test family in both
+    norms. C01 remains an input to this candidate implication.
+
+C04a   CANDIDATE  XRegular.QFAStressWorkEdges
+  graph_velocity_L3_bound, graphL3, graphL3_ae:
+    genuine H¹ -> L³ continuous linear readout of the actual velocity,
+    using native L²/L⁶ interpolation and the existing lift pattern.
+  stressColumn, stressColumn_ae, stressColumn_norm:
+    real L² stress (b_j)c, with b,c in the native graph.
+  transport_eq_stress, continuous_graphTransport:
+    exact transport contraction and continuity on H¹ graphs.
+  stressColumn_time_integrable, weak_stress_family:
+    both weak velocity factors fixed in time L² graph classes;
+    three physical L¹_t L²_x columns, a.e. contraction for EVERY moving
+    spatial L² gradient. No moving L³ derivative requirement.
+
+C04b   CANDIDATE  fixed_column_work_error
+  Fixed integrable tensor and uniform gradient error epsilon imply
+    |work(X)-work(Y)| <= epsilon * integral ||F||_2 dt.
+  edge_actual_work_integrable:
+    actual temporal, convective and viscous terms are integrable;
+    no additional integrability premise in the reduced C04 packet.
+
+C04    PARTIAL
+  C04WorkLimit g remains an explicit finite-test convergence hypothesis.
+  Need exact finiteTestWork calibration for derivative/convective/viscous
+  terms, convergence of temporal pairings from the L² derivative, and
+  application of the fixed-column estimate to every prefix. Do not mark
+  C04 closed from integrability or the stress estimates alone.
+  edge_C04_of_work_limit supplies the already constructed integrability
+  candidate and preserves the exact original finite-work contract.
+
+C05a   CANDIDATE  graphTransport_compact, graphTransport_self_cancel,
+                  graphTransport_sub_left, graphTransport_sub_right,
+                  graphTransport_relative.
+  Reuse compact test self-cancellation and extend via C01 density and
+  continuous graph transport. Signed nonlinear spatial cancellation:
+    b(u,v,u)-b(v,v,u) = b(u-v,v,u-v).
+  C05 kinetic AC chain rule and the integrated signed residual remain
+  separate open proof constructions. No unconditional C06 yet.
+
+Goal 2: new reduced receiving theorems:
+  BottomUp.conditional_QFA3_heat_native
+    C04WorkLimit, C05Kinetic, C05Signed, S04 gluing,
+    S03 local smoothness, U05 existence.
+  BottomUp.conditional_QFA3_heat_merged
+    C04WorkLimit, C05Kinetic, C05Signed, M03 sharp smoothness,
+    M01 existence.
+  C01/C03/C04 integrability/C05p/R01/R02 supplied by written source
+  candidates. These are not verified theorem exports.
+
+New opt-in build targets (not submitted):
+  +XRegular.QFAMovingTestEdges:leanArts
+  +XRegular.QFAStressWorkEdges:leanArts
+  +XRegular.QFAEdgeClosurePacket:leanArts
+  Default package target remains unchanged.
+
+C01-R1 remains bound to its original source commit and assigned E worker.
+No status polling or additional compilation submission this batch.
+No new compiler evidence was received for any bridge. No closure sign
+awarded. No new branch, main write, local Lean/Lake/kernel run, explicit
+hashing or provider-pin adoption. The direct compiler route remains
+unavailable in the exposed tool set.
+
+Next: finish finite-test work calibration and limit (C04), use graph
+self-cancellation in the kinetic AC chain rule and integrated signed
+residual (C05), assemble the exact C06 comparison. Then S/U lanes.
