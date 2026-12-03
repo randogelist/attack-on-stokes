@@ -488,6 +488,8 @@ globs = [
   "XRegular.QNSED",
   "XRegular.QNSEDWitness",
   "XRegular.QNSEDPhysicalRestart",
+  "XRegular.QNSEDTraceComparison",
+  "XRegular.QFAMod",
   "XRegular.QNSEDRestartClosure",
   "XRegular.QNSEDCompactness",
   "XRegular.GalerkinFlowMeasurability",
