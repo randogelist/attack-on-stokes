@@ -48,3 +48,4 @@ mark	caller	retired_import	replacement
 !=!	XRegular.Action	Mathlib.Tactic.Linarith	cofinal_test_iff_top dominates every finite lifetime level and integer windows reach the required levels by order transitivity
 !=!	XRegular.Action	Mathlib.Tactic.Positivity	all_windows_iff_top establishes nonnegativity of the integer horizons by addition of two nonnegative terms
 !=!	XRegular	Mathlib.Tactic.FieldSimp	affine_square cancels the positive viscosity cube directly and bounds the remaining polynomial by a sum of squares
+!=!	QuasiFeffermanB.ThetaSchur	Mathlib	FINITE_WEIGHTED_SCHUR_DIAGONAL bounds the symmetric kernel quadratic form using nonnegative squared differences

@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 46 | 400 | 10.3% |
+| Direct Mathlib import sites | 47 | 402 | 10.5% |
 | Distinct direct Mathlib import names | 17 | 183 | 8.5% |
-| Active project modules building without external imports | 16 | 611 | 2.6% |
+| Active project modules building without external imports | 16 | 617 | 2.5% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -40,13 +40,13 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 12 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.SixChannels` |
+| `Mathlib` | 11 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `QuasiFeffermanB.ThetaSchur`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.SixChannels` |
 | `Mathlib.Algebra.BigOperators.Fin` | 2 | — |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
 | `Mathlib.Algebra.MonoidAlgebra.Basic` | 1 | — |
 | `Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset` | 1 | — |
-| `Mathlib.Algebra.Order.BigOperators.Ring.Finset` | 1 | — |
+| `Mathlib.Algebra.Order.BigOperators.Ring.Finset` | 2 | — |
 | `Mathlib.Algebra.Order.Chebyshev` | 0 | `!=!` `Spine.Bridges.GraphFourierOrbits` |
 | `Mathlib.Algebra.Order.Floor.Semiring` | 1 | — |
 | `Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension` | 2 | — |
@@ -132,7 +132,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.SpecialFunctions.Pow.NNReal` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Pow.Real` | 4 | — |
 | `Mathlib.Analysis.SpecialFunctions.SmoothTransition` | 1 | — |
-| `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | 2 | — |
+| `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | 3 | — |
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` | 1 | — |
 | `Mathlib.Analysis.SpecificLimits.Basic` | 3 | — |
 | `Mathlib.Analysis.SumIntegralComparisons` | 1 | — |
@@ -210,7 +210,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Tactic.Module` | 0 | `!=!` `Spine.Bridges.M4_3`, `!=!` `Spine.Bridges.PhysicalGraph` |
 | `Mathlib.Tactic.NormNum` | 2 | — |
 | `Mathlib.Tactic.Positivity` | 3 | `!=!` `Spine.M02.CriticalAdmission`, `!=!` `XRegular.Action` |
-| `Mathlib.Tactic.Ring` | 8 | `!=!` `Spine.M01.CriticalStokes` |
+| `Mathlib.Tactic.Ring` | 9 | `!=!` `Spine.M01.CriticalStokes` |
 | `Mathlib.Topology.Algebra.Group.Quotient` | 1 | — |
 | `Mathlib.Topology.Algebra.InfiniteSum.ENNReal` | 2 | — |
 | `Mathlib.Topology.Algebra.InfiniteSum.Order` | 1 | — |

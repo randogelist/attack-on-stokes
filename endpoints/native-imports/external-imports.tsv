@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	12	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+open	mathlib	Mathlib	11	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! QuasiFeffermanB.ThetaSchur, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -1297,7 +1297,7 @@ open	mathlib	Mathlib.Algebra.Order.BigOperators.Group.Multiset	0	-
 open	mathlib	Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset	1	-
 open	mathlib	Mathlib.Algebra.Order.BigOperators.GroupWithZero.List	0	-
 open	mathlib	Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset	0	-
-open	mathlib	Mathlib.Algebra.Order.BigOperators.Ring.Finset	1	-
+open	mathlib	Mathlib.Algebra.Order.BigOperators.Ring.Finset	2	-
 open	mathlib	Mathlib.Algebra.Order.BigOperators.Ring.List	0	-
 open	mathlib	Mathlib.Algebra.Order.BigOperators.Ring.Multiset	0	-
 open	mathlib	Mathlib.Algebra.Order.CauSeq.Basic	0	-
@@ -2766,7 +2766,7 @@ open	mathlib	Mathlib.Analysis.SpecialFunctions.Stirling	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv	0	-
-open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	2	-
+open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	3	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds	1	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss	0	-
@@ -7880,7 +7880,7 @@ open	mathlib	Mathlib.Tactic.RenameBVar	0	-
 open	mathlib	Mathlib.Tactic.Replace	0	-
 open	mathlib	Mathlib.Tactic.RewriteSearch	0	-
 open	mathlib	Mathlib.Tactic.Rify	0	-
-open	mathlib	Mathlib.Tactic.Ring	8	!=! Spine.M01.CriticalStokes
+open	mathlib	Mathlib.Tactic.Ring	9	!=! Spine.M01.CriticalStokes
 open	mathlib	Mathlib.Tactic.Ring.Basic	0	-
 open	mathlib	Mathlib.Tactic.Ring.Common	0	-
 open	mathlib	Mathlib.Tactic.Ring.Compare	0	-
