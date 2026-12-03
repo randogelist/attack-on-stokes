@@ -1,0 +1,501 @@
+{
+  "schema": "major-major-spine-v1",
+  "goal": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS",
+  "tier": "B-Tier",
+  "status": "open",
+  "candidate_status": "uncompiled",
+  "namespace": "StrongMeasureman.AllDimensions",
+  "index": "B-Tier-Major-Major/README.md",
+  "first_target": "T3_STRONG_MEASUREMAN",
+  "specialization_register": "endpoints/STRONG_MEASUREMAN_THEOREMS.json",
+  "path_base": "repository root",
+  "semantics": {
+    "local_imports": "All listed modules are required by the source. Other imports are outside the seven endpoints.",
+    "paper_nodes": "Primary work groups. The stage in each paper packet records its original work schedule.",
+    "routes": "All paper inputs in an inner list. Alternatives across lists. An empty inner list means no indexed predecessor. Inputs do not discharge the node claim.",
+    "register_context": "References to the d=3 register only. No evidence is inherited."
+  },
+  "assembly": {
+    "endpoint": "E5",
+    "requires_all": [
+      "native data and prescribed centered full-support Gaussian per case",
+      "selected global GGH trace and unforced NSE regularity",
+      "hA: measurable global trace image",
+      "hs: soundness"
+    ],
+    "requires_one_per_triple": [
+      {
+        "endpoint": "E3",
+        "premise": "WindowRoute",
+        "paper_join": "09"
+      },
+      {
+        "endpoint": "E4",
+        "premise": "ActionRoute",
+        "paper_join": "15"
+      }
+    ],
+    "scope": "Every d ≥ 2, both domains, every ν > 0. The law is independent of ν. The successful route may depend on the triple.",
+    "consequence": "E6"
+  },
+  "endpoints": [
+    {
+      "id": "E0",
+      "title": "Shared objects",
+      "source": "B-Tier-Major-Major/stage_0/MMObjects.lean",
+      "declaration": "full_of_null_gap",
+      "local_imports": [],
+      "other_imports": [
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "paper_nodes": [
+        "00",
+        "01",
+        "03"
+      ],
+      "claim": "Full mass passes from W to A when W ∖ A is null. Match the model and law to the original data and selected global traces."
+    },
+    {
+      "id": "E1",
+      "title": "Finite sections",
+      "source": "B-Tier-Major-Major/stage_1/MMSections.lean",
+      "declaration": "finiteTraces_exhaust",
+      "local_imports": [
+        "E0"
+      ],
+      "other_imports": [
+        "StrongMeasuremanWindows"
+      ],
+      "paper_nodes": [
+        "04",
+        "05"
+      ],
+      "claim": "Every window witness has a finite cost. Its bounded-cost trace images increase to the whole window image."
+    },
+    {
+      "id": "E2",
+      "title": "Mass of all windows",
+      "source": "B-Tier-Major-Major/stage_2/MMWindowMass.lean",
+      "declaration": "window_mass",
+      "local_imports": [
+        "E1"
+      ],
+      "other_imports": [],
+      "paper_nodes": [
+        "06",
+        "07",
+        "08"
+      ],
+      "claim": "Measurable sections and shortening give μ(W) = infₘ supₖ μ(Aₘ,ₖ). The separate lemma null_gap_of_realization accepts an exact realization."
+    },
+    {
+      "id": "E3",
+      "title": "Window route",
+      "source": "B-Tier-Major-Major/stage_3/MMWindowRoute.lean",
+      "declaration": "frontier_of_windows",
+      "local_imports": [
+        "E2"
+      ],
+      "other_imports": [],
+      "paper_nodes": [
+        "09"
+      ],
+      "claim": "Combine full mass on each window with a null realization gap, measurable global admission and soundness."
+    },
+    {
+      "id": "E4",
+      "title": "Action route",
+      "source": "B-Tier-Major-Major/stage_4/MMActionRoute.lean",
+      "declaration": "frontier_of_actions",
+      "local_imports": [
+        "E0"
+      ],
+      "other_imports": [
+        "StrongMeasuremanFiniteSections"
+      ],
+      "paper_nodes": [
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "claim": "Combine measurable cutoff actions, detection of breakdown, escape, tight subsequences and a null regular-trace gap with sound, measurable admission."
+    },
+    {
+      "id": "E5",
+      "title": "Conditional assembly",
+      "source": "B-Tier-Major-Major/stage_5/MMFrontier.lean",
+      "declaration": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes",
+      "local_imports": [
+        "E3",
+        "E4"
+      ],
+      "other_imports": [],
+      "paper_nodes": [
+        "16"
+      ],
+      "claim": "For each case and viscosity, supply common inputs and either WindowRoute or ActionRoute. The result is the abstract FrontierSchema."
+    },
+    {
+      "id": "E6",
+      "title": "Consequence",
+      "source": "B-Tier-Major-Major/stage_6/MMExceptions.lean",
+      "declaration": "sparse_exceptions",
+      "local_imports": [
+        "E5"
+      ],
+      "other_imports": [],
+      "paper_nodes": [
+        "17"
+      ],
+      "claim": "From FrontierAt for one triple, deduce nullity of breakdown and of the regular-trace gap."
+    }
+  ],
+  "paper_nodes": [
+    {
+      "id": "00",
+      "source": "B-Tier-Major-Major/stage_0/node_00_common_objects.txt",
+      "stage": 0,
+      "group": "E0",
+      "routes": [
+        []
+      ],
+      "register_context": [
+        "SM-T09",
+        "SM-R09"
+      ]
+    },
+    {
+      "id": "01",
+      "source": "B-Tier-Major-Major/stage_1/node_01_fixed_gaussian.txt",
+      "stage": 1,
+      "group": "E0",
+      "routes": [
+        [
+          "00"
+        ]
+      ],
+      "register_context": [
+        "SM-T01",
+        "SM-R01"
+      ]
+    },
+    {
+      "id": "02",
+      "source": "B-Tier-Major-Major/stage_1/node_02_stokes_coordinates.txt",
+      "stage": 1,
+      "group": "companion",
+      "routes": [
+        [
+          "00"
+        ]
+      ],
+      "register_context": [],
+      "role": "Stokes coordinates support 10 and 11."
+    },
+    {
+      "id": "03",
+      "source": "B-Tier-Major-Major/stage_1/node_03_exact_sound_readout.txt",
+      "stage": 1,
+      "group": "E0",
+      "routes": [
+        [
+          "00"
+        ]
+      ],
+      "register_context": [
+        "SM-T03",
+        "SM-R03"
+      ]
+    },
+    {
+      "id": "04",
+      "source": "B-Tier-Major-Major/stage_1/node_04_finite_chart_sections.txt",
+      "stage": 1,
+      "group": "E1",
+      "routes": [
+        [
+          "00"
+        ]
+      ],
+      "register_context": [
+        "SM-T01",
+        "SM-R01"
+      ]
+    },
+    {
+      "id": "05",
+      "source": "B-Tier-Major-Major/stage_1/node_05_horizon_restriction.txt",
+      "stage": 1,
+      "group": "E1",
+      "routes": [
+        [
+          "00"
+        ]
+      ],
+      "register_context": [
+        "SM-T04",
+        "SM-R04"
+      ]
+    },
+    {
+      "id": "06",
+      "source": "B-Tier-Major-Major/stage_2/node_06_selected_global_realization.txt",
+      "stage": 2,
+      "group": "E2",
+      "routes": [
+        [
+          "00",
+          "05"
+        ]
+      ],
+      "register_context": [
+        "SM-T05",
+        "SM-R05"
+      ]
+    },
+    {
+      "id": "07",
+      "source": "B-Tier-Major-Major/stage_2/node_07_almost_sure_realization.txt",
+      "stage": 2,
+      "group": "E2",
+      "routes": [
+        [
+          "01",
+          "04",
+          "05"
+        ]
+      ],
+      "register_context": [
+        "SM03",
+        "SM-T05",
+        "SM-R05"
+      ]
+    },
+    {
+      "id": "08",
+      "source": "B-Tier-Major-Major/stage_2/node_08_finite_chart_mass.txt",
+      "stage": 2,
+      "group": "E2",
+      "routes": [
+        [
+          "01",
+          "04"
+        ]
+      ],
+      "register_context": [
+        "SM-T09",
+        "SM-R09"
+      ]
+    },
+    {
+      "id": "09",
+      "source": "B-Tier-Major-Major/stage_3/node_09_window_assembly.txt",
+      "stage": 3,
+      "group": "E3",
+      "routes": [
+        [
+          "03",
+          "04",
+          "05",
+          "06",
+          "08"
+        ],
+        [
+          "03",
+          "04",
+          "05",
+          "07",
+          "08"
+        ]
+      ],
+      "register_context": [
+        "SM03"
+      ]
+    },
+    {
+      "id": "10",
+      "source": "B-Tier-Major-Major/stage_2/node_10_regular_data_on_a_window.txt",
+      "stage": 2,
+      "group": "companion",
+      "routes": [
+        [
+          "02",
+          "03"
+        ]
+      ],
+      "register_context": [
+        "SM-T06",
+        "SM-R06"
+      ],
+      "role": "Window surjectivity supports the exact alternative in 14."
+    },
+    {
+      "id": "11",
+      "source": "B-Tier-Major-Major/stage_2/node_11_smooth_tangent_lie_fibres.txt",
+      "stage": 2,
+      "group": "companion",
+      "routes": [
+        [
+          "02",
+          "03"
+        ]
+      ],
+      "register_context": [],
+      "role": "Fréchet–Lie geometry of smooth tangent fibres."
+    },
+    {
+      "id": "12",
+      "source": "B-Tier-Major-Major/stage_1/node_12_physical_cutoff_criterion.txt",
+      "stage": 1,
+      "group": "E4",
+      "routes": [
+        [
+          "00"
+        ]
+      ],
+      "register_context": [
+        "SM02",
+        "SM-T02",
+        "SM-R02"
+      ]
+    },
+    {
+      "id": "13",
+      "source": "B-Tier-Major-Major/stage_2/node_13_fixed_law_action_estimate.txt",
+      "stage": 2,
+      "group": "E4",
+      "routes": [
+        [
+          "01",
+          "12"
+        ]
+      ],
+      "register_context": [
+        "SM-T08",
+        "SM-R08"
+      ]
+    },
+    {
+      "id": "14",
+      "source": "B-Tier-Major-Major/stage_3/node_14_global_regular_trace_lift.txt",
+      "stage": 3,
+      "group": "E4",
+      "routes": [
+        [
+          "01",
+          "03"
+        ],
+        [
+          "01",
+          "03",
+          "05",
+          "06",
+          "10"
+        ]
+      ],
+      "register_context": [
+        "SM-T07",
+        "SM-R07"
+      ]
+    },
+    {
+      "id": "15",
+      "source": "B-Tier-Major-Major/stage_4/node_15_physical_assembly.txt",
+      "stage": 4,
+      "group": "E4",
+      "routes": [
+        [
+          "03",
+          "12",
+          "13",
+          "14"
+        ]
+      ],
+      "register_context": [
+        "SM01",
+        "SM-T10"
+      ]
+    },
+    {
+      "id": "16",
+      "source": "B-Tier-Major-Major/stage_5/node_16_frontier.txt",
+      "stage": 5,
+      "group": "E5",
+      "routes": [
+        [
+          "09"
+        ],
+        [
+          "15"
+        ]
+      ],
+      "register_context": [
+        "SM-T09",
+        "SM-R09"
+      ]
+    },
+    {
+      "id": "17",
+      "source": "B-Tier-Major-Major/stage_6/node_17_sparse_exceptions.txt",
+      "stage": 6,
+      "group": "E6",
+      "routes": [
+        [
+          "16"
+        ]
+      ],
+      "register_context": [
+        "SM04"
+      ]
+    },
+    {
+      "id": "18",
+      "source": "B-Tier-Major-Major/stage_2/node_18_directed_transfer.txt",
+      "stage": 2,
+      "group": "companion",
+      "routes": [
+        [
+          "01",
+          "12"
+        ]
+      ],
+      "register_context": [
+        "SM-TR1",
+        "SM-RT1",
+        "SM-TR2",
+        "SM-RT2",
+        "SM-IFF"
+      ],
+      "role": "Optional fixed-law transfer between domains."
+    },
+    {
+      "id": "19",
+      "source": "B-Tier-Major-Major/stage_1/node_19_universal_constructive_admission.txt",
+      "stage": 1,
+      "group": "companion",
+      "routes": [
+        [
+          "00"
+        ]
+      ],
+      "register_context": [],
+      "role": "Independent universal admission conjecture."
+    },
+    {
+      "id": "20",
+      "source": "B-Tier-Major-Major/stage_2/node_20_heisenberg–ehrenfest_witness.txt",
+      "stage": 2,
+      "group": "companion",
+      "routes": [
+        [
+          "00",
+          "12"
+        ]
+      ],
+      "register_context": [],
+      "role": "Independent Heisenberg–Ehrenfest obstruction."
+    }
+  ]
+}
