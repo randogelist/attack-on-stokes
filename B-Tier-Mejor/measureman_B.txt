@@ -897,6 +897,14 @@ build tree as the 19 modules above. All 20 Measureman modules passed.
 The eight torus estimates, including periodic_uniform_mass_budget,
 reported only propext, Classical.choice and Quot.sound.
 
+The same strict inverse-mass condition now propagates every polynomial
+Wiener moment. For each order a rescaled polynomial weight keeps the
+initial weighted inverse mass below the viscosity threshold and bounds
+the ordinary moment. The bound is uniform over all native Galerkin
+towers, cutoffs and nonnegative times at the original viscosity. Native
+Lean 4.33.0 rechecked periodic_uniform_all_orders and the eight earlier
+estimates. Each reported only propext, Classical.choice and Quot.sound.
+
 This cutoff estimate still needs to give a global ordinary smooth
 torus solution in all dimensions and a joint probability limit for the
 native event. The existing native three-dimensional deterministic front
