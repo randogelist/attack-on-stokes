@@ -4,6 +4,8 @@
 
 **Current status.** 62 checkpoints have the evidence described below. SM-T09 is open. The two outstanding mathematical obligations are a vanishing budget tail under this one law (SM-T08) and a null gap between ordinary global regularity and the selected global trace image (SM-T07). The count includes definitions, written derivations and conditional Lean theorems. The two open mathematical obligations carry most of the remaining proof difficulty.
 
+**Endpoint closure signal.** When an endpoint is verified and marked closed in the theorem register, the main worker sends `!=!` to every runner with the endpoint ID and verification commit.
+
 **Work in parallel.** Helper 1 owns native measurability (21–30), Helper 2 owns the global lift (71–90), and Helper 3 owns the fixed-law estimate (61–70). The main worker owns the Gaussian construction, proof interfaces, certificate route and final assembly. Each helper hands back a local commit, the exact declaration, its remaining hypotheses and the build or written proof evidence.
 
 **Reading the boxes.** A checked box records the stated deliverable at the evidence level shown. An unchecked box can include work underway on a helper branch. Sections marked **Lean** have locally checked declarations. Sections marked **written** have a mathematical derivation. The published checklist can therefore precede the proof branches it references. [Theorem register](../endpoints/STRONG_MEASUREMAN_THEOREMS.md) · [Endpoint and native-space conventions](../B-Tier-Major-Major/Strong_measureman.txt)
