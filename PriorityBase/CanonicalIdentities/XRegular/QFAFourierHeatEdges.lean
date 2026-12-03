@@ -289,5 +289,149 @@ theorem mild_spectrum_duhamel_ae {ν : ℝ} {hν : 0 < ν}
     wholeSpaceHeatFourier_ae hν.le ht.1.le A,hd] with ξ hs ha hb
   simpa only [L,B,A,Pi.sub_apply,hs,ha,hb]
 
+/-- S01c. The heat-damped native forcing has a genuine integrable
+joint representative on every positive prefix. Fubini, not an
+assumption about the L¹ velocity, provides the time-integrated spectrum. -/
+theorem native_fourier_forcing_product_L1 {ν T t : ℝ} (hν : 0 < ν)
+    (x : PhysicalRestartPath T) (ht : 0 < t) (htT : t ≤ T)
+    {f : ℝ × Space → ComplexVector} (hm : Measurable f)
+    (hrep : ∀ᵐ s ∂volume.restrict (Ioc 0 T),
+      (fun ξ => f (s,ξ)) =ᵐ[volume]
+        realVelocityFourier (LerayMultiplier.realLeray (restartConvection x x s))) :
+    let K := fun z : ℝ × Space => wholeSpaceHeatFactor ν (t-z.1) z.2 • f z
+    let C := forcingHeatConstant ν * (3 * ‖physicalH1SigmaL6‖ * ‖x‖ * ‖x‖)
+    Integrable K ((volume.restrict (Ioc 0 t)).prod volume) ∧
+      (∫ z, ‖K z‖ ∂((volume.restrict (Ioc 0 t)).prod volume)) ≤
+        C * ∫ s in (0 : ℝ)..1, s^(-(1/4) : ℝ) * (1-s)^(-(3/4) : ℝ) := by
+  intro K C
+  let μ : Measure ℝ := volume.restrict (Ioc 0 t)
+  let B := fun s : ℝ => C * (s^(-(1/4) : ℝ) * (t-s)^(-(3/4) : ℝ))
+  have hK : Measurable K := by
+    dsimp [K,wholeSpaceHeatFactor]
+    fun_prop
+  have hB : Integrable B μ :=
+    ((qfa_fourier_duhamel_kernel ht).1.const_mul C).1
+  have rep := ae_restrict_of_ae_restrict_of_subset
+    (Ioc_subset_Ioc le_rfl htT) hrep
+  have inside : ∀ᵐ s ∂μ, s ∈ Ioo (0 : ℝ) t := by
+    filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ))
+      (measurableSet_Ioc (a := (0 : ℝ)) (b := t)),
+      ae_restrict_of_ae (volume.ae_ne t)] with s hs hne
+    exact ⟨hs.1,lt_of_le_of_ne hs.2 hne⟩
+  have slices : ∀ᵐ s ∂μ, Integrable (fun ξ => K (s,ξ)) volume ∧
+      (∫ ξ, ‖K (s,ξ)‖) ≤ B s := by
+    filter_upwards [rep,inside] with s hrep' hs
+    let F := realVelocityFourier (LerayMultiplier.realLeray (restartConvection x x s))
+    obtain ⟨hi,hb⟩ := heat_L2_to_L1_power hν (sub_pos.mpr hs.2) F
+    have eq : (fun ξ : Space => wholeSpaceHeatFactor ν (t-s) ξ • F ξ) =ᵐ[volume]
+        fun ξ => K (s,ξ) := by
+      filter_upwards [hrep'] with ξ he
+      simp only [K]
+      rw [he]
+    refine ⟨hi.congr eq,?_⟩
+    rw [← integral_congr_ae (eq.fun_comp norm)]
+    apply hb.trans
+    have hpos : 0 ≤ forcingHeatConstant ν * (t-s)^(-(3/4) : ℝ) := by
+      unfold forcingHeatConstant heatConstant3
+      positivity
+    have b := mul_le_mul_of_nonneg_left
+      (native_forcing_spectrum_bound x ⟨hs.1,hs.2.le.trans htT⟩) hpos
+    exact b.trans_eq (by dsimp only [B,C]; ring)
+  have hSlice : Integrable (fun s => ∫ ξ, ‖K (s,ξ)‖) μ := by
+    apply hB.mono' hK.norm.stronglyMeasurable.integral_prod_right'.aestronglyMeasurable
+    filter_upwards [slices] with s hs
+    rw [Real.norm_of_nonneg (integral_nonneg fun _ => norm_nonneg _)]
+    exact hs.2
+  have hI : Integrable K (μ.prod volume) :=
+    (integrable_prod_iff hK.aestronglyMeasurable).2
+      ⟨slices.mono fun _ hs => hs.1,hSlice⟩
+  refine ⟨hI,?_⟩
+  rw [integral_prod _ hI.norm]
+  calc
+    _ ≤ ∫ s, B s ∂μ := integral_mono_ae hSlice hB (slices.mono fun _ hs => hs.2)
+    _ = _ := by
+      rw [← intervalIntegral.integral_of_le ht.le]
+      dsimp only [B]
+      rw [intervalIntegral.integral_const_mul,(qfa_fourier_duhamel_kernel ht).2]
+
+/-- Every positive slice of the ORIGINAL mild window is integrable
+in frequency. The constant in the Duhamel part does not grow with t. -/
+theorem native_mild_spectrum_L1 {ν : ℝ} {hν : 0 < ν}
+    {d : PhysicalH1Sigma} (w : H1MildWindow hν d)
+    {t : ℝ} (ht : t ∈ Ioc 0 w.duration) :
+    Integrable (⇑(realVelocityFourier (vel w t))) volume ∧
+      (∫ ξ : Space, ‖realVelocityFourier (vel w t) ξ‖) ≤
+        (∫ ξ : Space, wholeSpaceHeatFactor ν t ξ * ‖realVelocityFourier (d.val 0) ξ‖) +
+        (forcingHeatConstant ν * (3 * ‖physicalH1SigmaL6‖ * ‖w.path‖ * ‖w.path‖)) *
+          ∫ s in (0 : ℝ)..1, s^(-(1/4) : ℝ) * (1-s)^(-(3/4) : ℝ) := by
+  obtain ⟨f,hm,hf,hrep⟩ := exists_restart_forcing_fourier w.path
+  have rep : ∀ᵐ s ∂volume.restrict (Ioc 0 w.duration),
+      (fun ξ => f (s,ξ)) =ᵐ[volume]
+        realVelocityFourier (LerayMultiplier.realLeray (restartConvection w.path w.path s)) :=
+    hrep
+  let μ : Measure ℝ := volume.restrict (Ioc 0 t)
+  let K := fun z : ℝ × Space => wholeSpaceHeatFactor ν (t-z.1) z.2 • f z
+  let J := fun ξ : Space => ∫ s in (0 : ℝ)..t, K (s,ξ)
+  let A := fun ξ : Space => wholeSpaceHeatFactor ν t ξ • realVelocityFourier (d.val 0) ξ
+  obtain ⟨hK,hbound⟩ := native_fourier_forcing_product_L1 hν w.path ht.1 ht.2 hm rep
+  change Integrable K (μ.prod volume) at hK
+  have hiJ : Integrable J volume := by
+    simpa only [J,intervalIntegral.integral_of_le ht.1.le] using hK.integral_prod_right
+  have hj : (∫ ξ, ‖J ξ‖) ≤ ∫ z, ‖K z‖ ∂(μ.prod volume) := by
+    rw [integral_prod_symm _ hK.norm]
+    apply integral_mono_ae hiJ.norm hK.norm.integral_prod_right
+    exact .of_forall fun ξ => by
+      rw [J,intervalIntegral.integral_of_le ht.1.le]
+      exact norm_integral_le_integral_norm _
+  have normA (ξ : Space) : ‖A ξ‖ =
+      wholeSpaceHeatFactor ν t ξ * ‖realVelocityFourier (d.val 0) ξ‖ := by
+    dsimp only [A]
+    rw [norm_smul,Real.norm_of_nonneg (by unfold wholeSpaceHeatFactor; positivity)]
+  have ha := native_free_weighted_bound hν ht.1 d
+  have hmA : AEStronglyMeasurable A volume := by
+    exact (show Continuous (wholeSpaceHeatFactor ν t) by unfold wholeSpaceHeatFactor; fun_prop)
+      .aestronglyMeasurable.smul (Lp.aestronglyMeasurable _)
+  have hiA : Integrable A volume := (integrable_norm_iff hmA).1
+    (by simpa only [normA] using ha.1)
+  have eq : ⇑(realVelocityFourier (vel w t)) =ᵐ[volume] fun ξ => A ξ-J ξ :=
+    mild_spectrum_duhamel_ae w ht hm hf rep
+  refine ⟨(hiA.sub hiJ).congr eq.symm,?_⟩
+  rw [integral_congr_ae (eq.fun_comp norm)]
+  calc
+    _ ≤ ∫ ξ, ‖A ξ‖+‖J ξ‖ := integral_mono_ae (hiA.sub hiJ).norm
+      (hiA.norm.add hiJ.norm) (.of_forall fun ξ => norm_sub_le _ _)
+    _ = (∫ ξ, ‖A ξ‖) + ∫ ξ, ‖J ξ‖ := integral_add hiA.norm hiJ.norm
+    _ ≤ _ := by
+      simp only [normA]
+      exact add_le_add_left (hj.trans hbound) _
+
+/-- S01 slice admission with one uniform weighted bound. The additional
+positive-time L¹ continuity is recorded separately, so a bounded family
+of slices is never confused with a FouriermanPath. -/
+theorem native_mild_weighted_L1_bound {ν : ℝ} {hν : 0 < ν}
+    {d : PhysicalH1Sigma} (w : H1MildWindow hν d) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Ioc (0 : ℝ) w.duration,
+      Integrable (⇑(realVelocityFourier (vel w t))) volume ∧
+      t^(1/4 : ℝ) * (∫ ξ : Space, ‖realVelocityFourier (vel w t) ξ‖) ≤ B := by
+  let C := (forcingHeatConstant ν * (3 * ‖physicalH1SigmaL6‖ * ‖w.path‖ * ‖w.path‖)) *
+    ∫ s in (0 : ℝ)..1, s^(-(1/4) : ℝ) * (1-s)^(-(3/4) : ℝ)
+  let M := heatConstant3 ν *
+    Real.sqrt (∫ ξ : Space, ‖ξ‖^2 * ‖realVelocityFourier (d.val 0) ξ‖^2)
+  have hM : 0 ≤ M := by dsimp [M,heatConstant3]; positivity
+  refine ⟨M+w.duration^(1/4 : ℝ)*max 0 C,by positivity,?_⟩
+  intro t ht
+  obtain ⟨hi,hb⟩ := native_mild_spectrum_L1 w ht
+  have hfree := (native_free_weighted_bound hν ht.1 d).2
+  refine ⟨hi,?_⟩
+  have h := mul_le_mul_of_nonneg_left hb (Real.rpow_nonneg ht.1.le (1/4 : ℝ))
+  have pow : t^(1/4 : ℝ) ≤ w.duration^(1/4 : ℝ) :=
+    Real.rpow_le_rpow ht.1.le ht.2 (by norm_num)
+  have hC : t^(1/4 : ℝ)*C ≤ w.duration^(1/4 : ℝ)*max 0 C :=
+    (mul_le_mul_of_nonneg_left (le_max_right 0 C) (by positivity)).trans
+      (mul_le_mul_of_nonneg_right pow (le_max_left _ _))
+  change t^(1/4 : ℝ) * (∫ ξ : Space, ‖realVelocityFourier (vel w t) ξ‖) ≤ _
+  dsimp only [C,M] at hC ⊢
+  linarith only [h,hfree,hC]
+
 end
 end AttackOnStokes.QFAEquivalence3.BottomUp
