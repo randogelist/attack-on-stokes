@@ -347,3 +347,32 @@ unavailable in the exposed tool set.
 Next: finish finite-test work calibration and limit (C04), use graph
 self-cancellation in the kinetic AC chain rule and integrated signed
 residual (C05), assemble the exact C06 comparison. Then S/U lanes.
+
+=====================================================================
+BATCH 04A | C01-R1 completed diagnostic and repair
+=====================================================================
+C01-R1 (source 339a3fb48ee664e7ef990383c6ba307e94d90880):
+  Run 47201503893, job 144594208068, attempt 1, Leaner slot 01.
+  https://github.com/randogelist/test/actions/runs/47201503893/job/144594208068
+  Native build began 2026-12-03T20:58:36.358250+00:00.
+  Native worker finished 2026-12-03T21:05:56.287011+00:00.
+  Recorded exit 1, phase build, target +XRegular.QFACompactH1Edge:leanArts.
+  The job reached target [8776/8776]. Cache probes returned exit 3
+  (out-of-date targets), followed by an actual build. The target failed
+  at QFACompactH1Edge.lean:65:2: the Lp coercion equality to the
+  Schwartz derivative was not simplified to the pointwise fderiv of
+  the compact momentum test. No C01 pass or theorem certification.
+
+Repair candidate:
+  ba8c317ea1e5ec955fcb3e4d155e5acd686c586e
+  Same exact qfaTestH1_gradient_ae statement. Use the existing a.e.
+  Lp representative equality pointwise and rewrite
+  SchwartzMap.lineDerivOp_apply_eq_fderiv explicitly. No change to
+  the graph, root, or hypotheses.
+
+User reports restarting the CI runner. The completed R1 log is
+historical execution evidence, not proof of post-restart connectivity.
+No new compilation request or retry was triggered by the log read.
+C01 remains FAILED at R1; repaired candidate awaits a matching build.
+No polling, local Lean/Lake/kernel run, new branch, main change,
+explicit hashing or provider-pin adoption. No closure sign awarded.
