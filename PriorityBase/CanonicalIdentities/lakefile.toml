@@ -625,6 +625,7 @@ globs = [
   "Spine.Bridges.FluxEnergy",
   "Spine.Bridges.FluxMatrix",
   "Spine.Bridges.FluxNorm",
+  "Spine.Bridges.LongitudinalPressure",
   "Spine.Bridges.FourierPressure",
   "Spine.Bridges.FourierProduct",
   "Spine.Bridges.FourierProjection",
