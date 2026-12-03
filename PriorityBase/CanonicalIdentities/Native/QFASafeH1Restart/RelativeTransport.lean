@@ -508,6 +508,7 @@ theorem LerayHopf.eq_restart_on_Icc_of_relative_balance
   · have h := sub_eq_zero.mp (hz s ⟨hp, hs.2⟩)
     simpa only [restartWindowState, dif_pos hs] using h
 
+set_option maxHeartbeats 1600000 in
 /-- Each weak derivative on a restart window has an actual time-L², space-L³
 representative, with a square-integral bound through the initial time. -/
 theorem restartGradient_time_L2 {T : ℝ} (hT : 0 ≤ T) (v : PhysicalRestartPath T) (j : Fin 3) :
@@ -528,7 +529,8 @@ theorem restartGradient_time_L2 {T : ℝ} (hT : 0 ≤ T) (v : PhysicalRestartPat
       ((norm_le_pi_norm v.val.2 j).trans (norm_snd_le v.val))
     have hb : ‖d s‖ ≤ s^(-(1/4) : ℝ) * ‖v‖ := by
       change ‖restartLpGradient v j s‖ ≤ _
-      rw [restartLpGradient, dif_pos hs, norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg hs.1.le _)]
+      simp only [restartLpGradient, dif_pos hs, norm_smul,
+        Real.norm_of_nonneg (Real.rpow_nonneg hs.1.le _)]
       exact mul_le_mul_of_nonneg_left hc (Real.rpow_nonneg hs.1.le _)
     calc
       _ ≤ (s^(-(1/4) : ℝ) * ‖v‖)^2 := pow_le_pow_left₀ (norm_nonneg _) hb 2
