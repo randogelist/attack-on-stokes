@@ -32,6 +32,7 @@ import Spine.Bridges.M9_5
 import Spine.Bridges.M9_6
 import Spine.Bridges.M9_8
 import Spine.Bridges.M9_8_Collar
+import Spine.Bridges.M9_8_Transverse
 import Spine.Bridges.WR05C_L2R
 import Spine.Bridges.WR05C_L2R_Native
 import Spine.Bridges.WR05C_L2T
