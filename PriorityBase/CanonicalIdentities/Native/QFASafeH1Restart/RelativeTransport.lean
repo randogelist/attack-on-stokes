@@ -508,6 +508,11 @@ theorem LerayHopf.eq_restart_on_Icc_of_relative_balance
   · have h := sub_eq_zero.mp (hz s ⟨hp, hs.2⟩)
     simpa only [restartWindowState, dif_pos hs] using h
 
+private theorem sq_quarter_power_mul (s A : ℝ) (hs : 0 ≤ s) :
+    (s^(-(1/4) : ℝ) * A)^2 = A^2 * s^(-(1/2) : ℝ) := by
+  rw [mul_pow, ← Real.rpow_mul_natCast hs,
+    show (-(1/4) : ℝ) * (2 : ℕ) = -(1/2) by norm_num, mul_comm]
+
 set_option maxHeartbeats 1600000 in
 /-- Each weak derivative on a restart window has an actual time-L², space-L³
 representative, with a square-integral bound through the initial time. -/
@@ -534,10 +539,7 @@ theorem restartGradient_time_L2 {T : ℝ} (hT : 0 ≤ T) (v : PhysicalRestartPat
       exact mul_le_mul_of_nonneg_left hc (Real.rpow_nonneg hs.1.le _)
     calc
       _ ≤ (s^(-(1/4) : ℝ) * ‖v‖)^2 := pow_le_pow_left₀ (norm_nonneg _) hb 2
-      _ = _ := by
-        rw [mul_pow, ← Real.rpow_mul_natCast hs.1.le]
-        norm_num
-        <;> ring
+      _ = _ := sq_quarter_power_mul s ‖v‖ hs.1.le
   have hsq : AEStronglyMeasurable (fun s => ‖d s‖^2) μ := by
     simpa only [pow_two] using hm.norm.mul hm.norm
   have hi : Integrable (fun s => ‖d s‖^2) μ := hpow.1.1.mono' hsq (hle.mono fun s hs => by
