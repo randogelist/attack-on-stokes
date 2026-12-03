@@ -77,6 +77,24 @@ The Lean assembly takes the stability radius and the cofinal bounded-cost
 condition as explicit inputs. The general bounded-cost estimate is open.
 [Dimensional ascent theorem](PriorityBase/DimensionalAscent.lean)
 
+Lean now gives a quantitative result in the ascent direction. Fix a regular
+$k$-dimensional base datum, a finite positive horizon $H$, and any $D=k+r$.
+In the native maximal-front and approximation framework there is a positive
+radius around its cylinder in the full $D$-dimensional datum space. Every
+admissible datum within that radius in inverse-frequency Fourier mass has
+lifetime strictly past $H$. This includes perturbations depending on all
+added coordinates. The radius depends on the reference and the horizon.
+Arbitrary coupled target data may lie outside it.
+[Finite-horizon ascent theorem](PriorityBase/CylinderNeighborhood.lean).
+
+Averaged horizontal Fourier modes can also be reconstructed from the measured
+history of the transverse frequencies below $m$. For a retained mode $q$,
+the error through time $H$ is bounded by
+$(D+1)2\pi |q|\,\|a\|_2^2/[2\nu(2\pi m)^2]$, uniformly in the Galerkin cutoff
+and $H$. The calculation uses the native projected quadratic term and its
+heat propagator. Predicting the retained history from $B_k$ for arbitrary
+$D$-dimensional data remains open. [Transverse reconstruction](PriorityBase/TransverseResponse.lean).
+
 ### Stability calculation for smooth flows
 
 Put $p=2D$, $W=U-V$, $X=\|W\|_p$, $Y=X^p$, and
