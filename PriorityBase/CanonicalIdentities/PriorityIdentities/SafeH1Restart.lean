@@ -1,3 +1,4 @@
+import QFASafeH1Restart.FourierForcing
 import QFASafeH1Restart.WeakMomentumWindow
 
 open MeasureTheory Set Filter
@@ -44,3 +45,4 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_dissipation
 #print axioms MethbokeAddon.QuasiFeffermanA.measurable_forcedHeatMode
 #print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_spectral_budget
+#print axioms MethbokeAddon.QuasiFeffermanA.exists_restart_forcing_fourier
