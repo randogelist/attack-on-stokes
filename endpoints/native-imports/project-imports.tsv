@@ -1818,7 +1818,6 @@ Spine.Bridges.SpectralInterpolation	Mathlib.MeasureTheory.Integral.MeanInequalit
 Spine.Bridges.SpectralInterpolation	Spine.Bridges.StokesSpectrum	project
 Spine.Bridges.SpectralTrace	Init	toolchain
 Spine.Bridges.SpectralTrace	Mathlib.Topology.ContinuousMap.Compact	mathlib
-Spine.Bridges.SpectralTrace	Mathlib.Topology.Order.ProjIcc	mathlib
 Spine.Bridges.SpectralTrace	Spine.Bridges.WeakTime	project
 Spine.Bridges.StokesBand	Init	toolchain
 Spine.Bridges.StokesBand	Mathlib.Analysis.Calculus.ContDiff.Deriv	mathlib
@@ -2078,6 +2077,7 @@ StrongMeasuremanPhysicalForce	Init	toolchain
 StrongMeasuremanPhysicalForce	Mathlib.MeasureTheory.Constructions.Polish.Basic	mathlib
 StrongMeasuremanPhysicalForce	Mathlib.MeasureTheory.Measure.SeparableMeasure	mathlib
 StrongMeasuremanPhysicalForce	MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution	project
+StrongMeasuremanPhysicalForce	Spine.Bridges.SpectralTrace	project
 StrongMeasuremanPhysicalForce	StrongMeasuremanDecay	project
 StrongMeasuremanPhysicalForce	StrongMeasuremanPhysicalChart	project
 StrongMeasuremanPhysicalForce	StrongMeasuremanPhysicalConvolution	project

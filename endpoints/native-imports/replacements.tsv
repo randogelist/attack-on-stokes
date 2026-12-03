@@ -24,3 +24,4 @@ mark	caller	retired_import	replacement
 !=!	SingularClosure.PeriodicFourierInjective	Mathlib.Topology.Separation.Hausdorff	A minimum distance on each closed part of the compact cube gives an open ball outside its torus image
 !=!	Spine.Bridges.PhysicalGraph	Mathlib.Tactic.Module	midpointDifference derives the quadratic difference from BilinearMidpoint.diagonal_sub and cancellability of doubling
 !=!	Spine.Bridges.M4_3	Mathlib.Tactic.Module	the layer estimate reuses PhysicalGraph.midpointDifference on the same real bilinear graph
+!=!	Spine.Bridges.SpectralTrace	Mathlib.Topology.Order.ProjIcc	The trace and physical force share clipTime, its membership, interval identity and continuity

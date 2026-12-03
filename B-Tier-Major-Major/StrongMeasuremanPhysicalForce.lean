@@ -1,3 +1,4 @@
+import Spine.Bridges.SpectralTrace
 import StrongMeasuremanPhysicalChart
 import StrongMeasuremanPhysicalConvolution
 import StrongMeasuremanDecay
@@ -119,33 +120,27 @@ theorem coefficients_forceAt (v : Field) (hv : SmoothSigmaZero v) (k : FourierTr
   rw [smul_neg]
   exact congrArg Neg.neg eq
 
-private def clip (T t : ℝ) : ℝ := max 0 (min t T)
-
-private theorem clip_mem {T : ℝ} (hT : 0 ≤ T) (t : ℝ) : clip T t ∈ Icc 0 T :=
-  ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩
-
-private theorem clip_self {T t : ℝ} (ht : t ∈ Icc 0 T) : clip T t = t := by
-  rw [clip, min_eq_left ht.2, max_eq_right ht.1]
+open AttackOnStokes.Bridges.SpectralTrace (clipTime clipTime_mem clipTime_of_mem continuous_clipTime)
 
 /-- Force path on a closed prefix of an initial classical front; use endpoint values outside the window. -/
 def prefixForce {S T : ℝ} (H : InitialClassicalFront ν S a u p)
     (hT : 0 ≤ T) (hTS : T < S) (t : ℝ) : Chart :=
-  forceAt (u (clip T t)) (initial_front_smooth_slices ν S a u p H (clip T t)
-    ⟨(clip_mem hT t).1, (clip_mem hT t).2.trans_lt hTS⟩)
+  forceAt (u (clipTime T t)) (initial_front_smooth_slices ν S a u p H (clipTime T t)
+    ⟨(clipTime_mem hT t).1, (clipTime_mem hT t).2.trans_lt hTS⟩)
 
 /-- Inside its closed window the force uses the supplied front's actual velocity at that time. -/
 theorem prefixForce_on {S T : ℝ} (H : InitialClassicalFront ν S a u p)
     (hT : 0 ≤ T) (hTS : T < S) (t : ℝ) (ht : t ∈ Icc 0 T) :
     prefixForce H hT hTS t = forceAt (u t)
       (initial_front_smooth_slices ν S a u p H t ⟨ht.1, ht.2.trans_lt hTS⟩) := by
-  simp only [prefixForce, clip_self ht]
+  simp only [prefixForce, clipTime_of_mem ht]
 
 theorem coefficients_prefixForce {S T : ℝ} (H : InitialClassicalFront ν S a u p)
     (hT : 0 ≤ T) (hTS : T < S) (t : ℝ) (ht : t ∈ Icc 0 T) (k : FourierTrace.Lattice 3)
     (i : Fin 3) : FourierTrace.coefficients M (SpatialFlux.target 1)
       (prefixForce H hT hTS t) k i =
         -coefficientLeray k.val (datumFourierCoeff (convection (u t)) k.val) i := by
-  rw [prefixForce, coefficients_forceAt, clip_self ht]
+  rw [prefixForce, coefficients_forceAt, clipTime_of_mem ht]
 
 private theorem nonlinear_measurable (q : ℝ → Chart) (hq : StronglyMeasurable q) :
     StronglyMeasurable (fun t => -(SpatialFlux.Periodic.B 1 true (q t) (q t))) := by
@@ -155,14 +150,14 @@ private theorem nonlinear_measurable (q : ℝ → Chart) (hq : StronglyMeasurabl
 
 theorem prefixForce_memLp {S T : ℝ} (H : InitialClassicalFront ν S a u p)
     (hT : 0 ≤ T) (hTS : T < S) : MemLp (prefixForce H hT hTS) 2 (volume.restrict (Icc 0 T)) := by
-  let hs (t : ℝ) := initial_front_smooth_slices ν S a u p H (clip T t)
-    ⟨(clip_mem hT t).1, (clip_mem hT t).2.trans_lt hTS⟩
+  let hs (t : ℝ) := initial_front_smooth_slices ν S a u p H (clipTime T t)
+    ⟨(clipTime_mem hT t).1, (clipTime_mem hT t).2.trans_lt hTS⟩
   let q (t : ℝ) := PhysicalChart.chart _ (hs t)
-  have hc (k : Frequency) (i : Fin 3) : Measurable (fun t => datumFourierCoeff (u (clip T t)) k i) := by
-    have ht : Continuous (clip T) := (continuous_const.max (continuous_id.min continuous_const))
+  have hc (k : Frequency) (i : Fin 3) : Measurable (fun t => datumFourierCoeff (u (clipTime T t)) k i) := by
+    have ht := continuous_clipTime T
     apply Continuous.measurable
     exact (initial_front_datumFourierCoeff_continuousOn_Icc ν S a u p H k i T hTS).comp_continuous
-      ht (clip_mem hT)
+      ht (clipTime_mem hT)
   have hm := nonlinear_measurable q (chart_stronglyMeasurable _ hs hc)
   apply (memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable).mpr
   let C := Real.sqrt (FluxEnergy.periodic 1 true).choose.toReal
@@ -171,7 +166,7 @@ theorem prefixForce_memLp {S T : ℝ} (H : InitialClassicalFront ν S a u p)
   filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) measurableSet_Icc] with t ht
   have hn : ‖q t‖^2 = physicalDissipation (u t) := by
     change ‖PhysicalChart.chart _ _‖ ^ 2 = _
-    rw [PhysicalChart.norm_chart_sq, clip_self ht]
+    rw [PhysicalChart.norm_chart_sq, clipTime_of_mem ht]
   have hb : ‖-(SpatialFlux.Periodic.B 1 true (q t) (q t))‖ ≤ C * ‖q t‖^2 := by
     rw [norm_neg, pow_two, ← mul_assoc]
     exact SpatialFlux.Periodic.norm_B 1 true (q t) (q t)
@@ -207,8 +202,8 @@ theorem force_memLp (hν : 0 < ν) (H : GlobalSmoothNSE ν a u p) :
 theorem prefixForce_global {S T : ℝ} (H : GlobalSmoothNSE ν a u p) (hT : 0 ≤ T)
     (hTS : T < S) (t : ℝ) (ht : t ∈ Icc 0 T) :
     prefixForce (global_front H S) hT hTS t = force H t := by
-  change forceAt (u (clip T t)) _ = forceAt (u (max t 0)) _
-  simp only [clip_self ht, max_eq_left ht.1]
+  change forceAt (u (clipTime T t)) _ = forceAt (u (max t 0)) _
+  simp only [clipTime_of_mem ht, max_eq_left ht.1]
 
 theorem coefficients_force (H : GlobalSmoothNSE ν a u p) (t : ℝ) (ht : 0 ≤ t)
     (k : FourierTrace.Lattice 3) (i : Fin 3) :

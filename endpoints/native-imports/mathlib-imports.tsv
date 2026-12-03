@@ -8147,7 +8147,7 @@ Mathlib.Topology.Order.OrderClosed	0	-
 Mathlib.Topology.Order.OrderClosedExtr	0	-
 Mathlib.Topology.Order.PartialSups	0	-
 Mathlib.Topology.Order.Priestley	0	-
-Mathlib.Topology.Order.ProjIcc	1	-
+Mathlib.Topology.Order.ProjIcc	0	!=! Spine.Bridges.SpectralTrace
 Mathlib.Topology.Order.Real	0	-
 Mathlib.Topology.Order.Rolle	0	-
 Mathlib.Topology.Order.ScottTopology	0	-
