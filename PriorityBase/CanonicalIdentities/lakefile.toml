@@ -438,6 +438,18 @@ name = "XRegular"
 globs = ["XRegular", "XRegular.Action", "XRegular.Comparison", "XRegular.Terminal", "XRegular.StrongMeasuremanBudget"]
 
 [[lean_lib]]
+name = "StrongMeasuremanAnalyticInput"
+srcDir = "../../B-Tier-Mejor"
+roots = []
+globs = ["MeasuremanAnalyticEvents"]
+
+[[lean_lib]]
+name = "StrongMeasuremanGlobalTrace"
+srcDir = "../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanDecay", "StrongMeasuremanSelectedTrace"]
+globs = ["StrongMeasuremanDecay", "StrongMeasuremanTraceMeasurability", "StrongMeasuremanSelectedTrace"]
+
+[[lean_lib]]
 name = "StrongMeasuremanTorus"
 srcDir = "../../B-Tier-Major-Major"
 roots = ["StrongMeasuremanTorus"]
