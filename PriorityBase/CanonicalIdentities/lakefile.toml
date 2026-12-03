@@ -411,7 +411,7 @@ globs = [
 name = "NativeEuclideanSobolev"
 srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
 roots = []
-globs = ["Spine.Bridges.EuclideanSobolev"]
+globs = ["Spine.Bridges.EuclideanSobolev", "Spine.Bridges.FourierScale"]
 
 [[lean_lib]]
 name = "PriorityIdentities"

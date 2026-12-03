@@ -519,6 +519,7 @@ globs = [
   "Spine.Bridges.EuclideanSmoothPath",
   "Spine.Bridges.EuclideanSobolev",
   "Spine.Bridges.FourierProduct",
+  "Spine.Bridges.FourierScale",
   "Spine.Bridges.FourierProjection",
   "Spine.Bridges.FourierShell",
   "Spine.Bridges.GraphInterpolation",

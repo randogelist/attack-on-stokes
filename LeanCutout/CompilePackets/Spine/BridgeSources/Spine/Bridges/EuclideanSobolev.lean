@@ -2,7 +2,7 @@ import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.Analysis.Distribution.FourierMultiplier
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Mathlib.Analysis.Real.Pi.Bounds
+import Spine.Bridges.FourierScale
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Tactic
 /-! The all-order Bessel scale on Euclidean space, with cycle frequencies and the
@@ -77,10 +77,8 @@ abbrev inverseField (b : Field d) : Field d := fun i => 𝓕⁻ (b i)
 def weight (k : Space d) : ℝ := 1 + 4 * π ^ 2 * ‖k‖ ^ 2
 
 theorem norm_le_weight (k : Space d) : ‖k‖ ≤ weight k := by
-  have hp := Real.pi_gt_three
-  have hu : 1 ≤ 4 * π ^ 2 := by nlinarith
   unfold weight
-  nlinarith [mul_le_mul_of_nonneg_right hu (sq_nonneg ‖k‖),sq_nonneg (‖k‖ - 1)]
+  nlinarith [mul_le_mul_of_nonneg_right FourierScale.one_le_four_pi_sq (sq_nonneg ‖k‖),sq_nonneg (‖k‖ - 1)]
 
 def level (s : ℝ) (b : Scalar d) (k : Space d) : ℂ := (weight k ^ (s / 2) : ℝ) • b k
 
@@ -266,10 +264,8 @@ theorem moment_integrable (b : Spectrum d) (i : Fin d) (r : ℕ) :
   filter_upwards with k
   have hw : 1 ≤ weight k := by unfold weight; linarith [mul_nonneg (by positivity : 0 ≤ 4 * π ^ 2) (sq_nonneg ‖k‖)]
   have hw' : 1 + ‖k‖ ^ 2 ≤ weight k := by
-    have hp := Real.pi_gt_three
-    have hh : 1 ≤ 4 * π ^ 2 := by nlinarith
     unfold weight
-    linarith [mul_le_mul_of_nonneg_right hh (sq_nonneg ‖k‖)]
+    exact add_le_add (le_refl 1) (le_mul_of_one_le_left (sq_nonneg ‖k‖) FourierScale.one_le_four_pi_sq)
   have he : (↑(2 * n) : ℝ) / 2 = (n : ℝ) := by push_cast; ring
   change ‖‖k‖ ^ r * ‖b.val i k‖‖ ≤ invw k * ‖level (↑(2 * n)) (b.val i) k‖
   simp only [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (pow_nonneg (norm_nonneg k) _) (norm_nonneg _)),
