@@ -872,3 +872,9 @@ First target T3_STRONG_MEASUREMAN. Fixed ν and a fixed Gaussian pair.
 Conditional transfer theorem only. Both endpoints and the unconditional
 equivalence are open. No change to existing bridge counts, evidence or
 the project goal. See B-Tier-Major-Major/Strong_measureman.txt.
+
+Shared 3D GGH structure · B-Tier supplement
+Section 9 of B-Tier-Major-Major/Strong_measureman.txt derives the
+finite-to-global trace identity under measurable admission, restriction
+and native global realization. Apply it separately on T³ and R³.
+The probability transfer between domains remains open.

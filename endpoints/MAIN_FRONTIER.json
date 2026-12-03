@@ -1552,6 +1552,21 @@
     ],
     "lean_target": null,
     "verified": false,
-    "changes_master_counts": false
+    "changes_master_counts": false,
+    "shared_ggh_windows": {
+      "lemma": "STRONG_MEASUREMAN_3D_FROM_GGH_WINDOWS",
+      "dimension": 3,
+      "domains": [
+        "T^3",
+        "R^3"
+      ],
+      "status": "B_TIER_CONDITIONAL_NATIVE_REALIZATION_OPEN",
+      "assumptions": [
+        "Measurable admitted trace images and sound unique ordinary solutions",
+        "Trace-preserving restriction on admitted quotient classes",
+        "Global native realization and restriction of compatible classes"
+      ],
+      "section": 9
+    }
   }
 }

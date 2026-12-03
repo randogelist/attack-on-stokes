@@ -187,7 +187,94 @@ No unconditional transfer, fixed-law coverage, native probability-one
 admission, Lean pass or certification is recorded. The opt-in XRegular
 source remains unverified. The project macro goal is unchanged.
 
+9. Shared 3D GGH realization on the two domains
+
+B-Tier lemma · STRONG_MEASUREMAN_3D_FROM_GGH_WINDOWS
+Scope · unforced, d = 3, Ω ∈ {T³,R³}, one fixed ν and law μ_Ω.
+
+Use S_Ω from §1. On R³ restrict the native smooth Sobolev readout
+to Schwartz initial data for this endpoint. The later trajectory
+need not be Schwartz. Use the domain's own critical data space H_c
+of order 1/2 and Stokes trajectory Hilbert space X_{Ω,m} on [0,m].
+The critical trajectory action in §§3–4 uses order 1.
+
+At each positive integer horizon m take the smooth-readout quotient
+
+  G_{Ω,m} = {w ∈ W^∞_{Ω,m} : π_m(w) ∈ S_Ω} / equal initial trace,
+  A_{Ω,m} = π̄_m(G_{Ω,m}).
+
+W^∞ is the native admitted family. Its calibrated exact trajectory
+satisfies u − Q_{Ω,m}(u,u) = E_{Ω,m}a, with the signed symmetric
+Duhamel product Q and heat lift E. Membership in the ambient Hilbert
+graph alone does not give admission. M1's total retraction may return
+a seed for an unadmitted datum. Strong_Ω requires the original trace.
+
+Finite-to-global hypotheses
+
+  (i)   A_{Ω,m} is measurable. Each quotient class gives an ordinary
+        strong solution with its own trace, unique on common intervals
+        in the chosen pressure gauge.
+  (ii)  For n ≥ m there is a restriction from G_{Ω,n} to G_{Ω,m}
+        preserving the initial trace and the ordinary trajectory.
+        It suffices to prove admission on every shorter horizon for
+        each admitted longer horizon. Injective quotient readout then
+        defines the restriction uniquely.
+  (iii) Global native representatives restrict to these classes.
+        Every compatible family of classes is realized as a global
+        representative with the common trace in the selected G_{Ω,ν}.
+
+The third condition holds by construction if the global model is the
+space of compatible quotient families with their glued ordinary
+trajectories. For a separately defined native global space, prove
+the comparison with that model. A global norm, raw-witness coherence
+or extra admission threshold cannot be inferred from finite windows.
+
+Conclusion
+
+  A_Ω = ⋂_{m≥1} A_{Ω,m},
+  δ_Ω = sup_{m≥1} μ_Ω(S_Ω ∖ A_{Ω,m}),
+  Strong_Ω ⇔ ∀ m ≥ 1, μ_Ω(A_{Ω,m}) = 1.
+
+Proof. Global restriction gives one inclusion. For a datum in every
+trace image there is precisely one quotient class at each horizon.
+Restriction must land on that class by equality of trace. Thus the
+classes are compatible and (iii) gives the reverse inclusion.
+The trace images decrease with m. Apply continuity from below to
+their complements. This argument needs measurability of the events,
+without requiring a measurable choice of raw representatives.
+
+Admission gap
+
+  L_Ω = ⋃_{m≥1} (Reg_Ω ∖ A_{Ω,m}).
+
+Hence almost-sure native admission on globally regular data follows
+from a countable list of finite-horizon null-gap statements. Under
+the hypotheses above this replaces T-lift and R-lift in §§3–5.
+It requires no universal representation of all regular data. If a
+measurable representative map is desired, prove its measurability
+separately. The periodic QFB test shortens the physical budget
+check only. Native admission still needs compatible horizons unless
+a native global tail construction supplies them.
+
+Role in the Major-Major theorem
+
+Apply the same lemma separately to each domain. For the first target
+combine T-budget with the null gaps for each periodic GGH horizon.
+Then use §5 for transfer of physical regularity and the target's own
+null gaps for GGH admission. A common proof schema gives no map
+between the two Gaussian laws and no estimate comparing their tails.
+
+M1–M3 supply the intended quotient, readout and ordinary-solution
+interfaces. M4 supplies the ambient Hilbert graph. M5 supports local
+tangent Lie operations. Neither a global Hilbert isometry between
+domains nor a common full-measure Lie subalgebra is required.
+The two directional transfer estimates and native domain realizations
+remain open. No Lean or certification status changes.
+
 Project anchors
+
+  B-Tier-Major/GGH.txt
+  PROJECT_GOAL.txt
 
   PATCH.txt
   B-Tier-Mejor/measureman_B.txt
