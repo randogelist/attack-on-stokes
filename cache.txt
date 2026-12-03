@@ -88,10 +88,22 @@ HP05 bundled archive variant, Lean 4.33.0
   Source SHA  899f6cd9ecbab2ce5062faf08ecbbcdad310d1fb6e47c0e1a76d884a7424b888
   Fixed SHA   1b9e6517fec0451c0432f55f05649834c138f9bdcb5b3c4946b947156e3b1588
 
-Local cache measurement
-2026-12-03 09:55 UTC
-Shared project cache = 87418277888 bytes
-Runner package mirrors = 35984961536 bytes
-Retained certified build outputs = 24472981504 bytes
-Total = 147876220928 bytes
-Allocated disk space on Leaner; hard links count once across all three groups.
+Leaner build-cache measurement
+2026-12-03 10:22 UTC
+Occupied space on the persistent Leaner filesystem = 326,754,537,472 bytes
+Identified operating system and installed toolchain files = 10,915,291,136 bytes
+Full build-cache upper estimate = 315,839,246,336 bytes (315.84 GB, 294.15 GiB)
+Identified Lean and native binaries, allocated size = 144,582,635,520 bytes
+Identified Lean and native binaries, file lengths = 142,230,113,864 bytes
+Lean compiler setup JSON, allocated size = 121,206,095,872 bytes
+Binary-only upper estimate after removing identified source, Git data, editor data and metadata = 159,829,159,936 bytes
+
+Registered native selectors = 187
+Declaration-owner .olean files = 89 distinct binaries, 24,505,960 bytes
+Selector .olean files = 187 distinct binaries, 298,952 bytes
+Unconditional register = 11 entries, 11 distinct owner binaries, 1,231,368 bytes
+Transitive .olean import closure for 187 registered selectors = 25,416,108,136 bytes (99,421 distinct binaries including available server and private companions across pinned project, dependency and compiler versions)
+
+The README counter rounds the full build-cache upper estimate up to the next 10 decimal GB. It starts with occupied ext4 blocks and subtracts identified Debian and installed compiler files. It includes scratch builds, runner mirrors, shared dependencies, setup files, archives, independent copies, filesystem overhead and unclassified data.
+The file scan counts hard-linked copies once. Its identifiable binaries include .olean and split companions, Lean IR and native build outputs. The binary-only estimate keeps all unclassified blocks. The scan covers persistent storage within Leaner and omits Windows mounts and RAM filesystems.
+Lean read the declaration tables and direct imports of the registered endpoint binaries. The endpoint subtotals use distinct file contents by SHA-256. These are subsets of the broader cache, and the unconditional and selector registers can overlap.

@@ -1,7 +1,7 @@
 # Attack on Stokes
 
 <!-- leaner-cache:start -->
-**Local Lean cache on Leaner: 137.72 GiB** (147,876,220,928 bytes) · 2026-12-03 09:55 UTC · [Cached endpoints](cache.txt)
+**Compiled Lean cache on Leaner · up to 320 GB on disk** including build metadata and retained copies. Identified Lean and native binaries occupy 144.6 GB. Measured 2026-12-03 10:22 UTC. [Endpoint register and measurement](cache.txt)
 <!-- leaner-cache:end -->
 
 **GGH — A Hilbert-geometric representation of Navier–Stokes regularity**
