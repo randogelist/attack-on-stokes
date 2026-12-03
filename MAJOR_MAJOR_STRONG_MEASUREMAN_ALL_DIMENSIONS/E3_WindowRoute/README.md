@@ -4,6 +4,8 @@ This route supplies `WindowRoute` for one dimension, domain and viscosity. The f
 
 Public module [MMWindowRoute.lean](MMWindowRoute.lean) · Lean declaration [frontier_of_windows](../dependencies/MMWindowRoute.lean)
 
+[E3 B-Tier instructions and project endpoint index](B-Tier/INSTRUCTIONS.md)
+
 ## Local proof and handoff
 
 1. For one case and viscosity, assemble `hw : WindowRoute μ M` as `⟨W, c, hS, hrestrict, hcover, hgap⟩`. Use the measurable sections and global restriction from E1, then the per-window coverage and realization gap from E2. [WindowRoute fields](../dependencies/MMWindowRoute.lean)
