@@ -23,6 +23,8 @@ The three-dimensional whole-space QFA target quantifies over every divergence-fr
 
 For the uniqueness clause, two candidate whole-space futures agree if they are weak limits of periodic futures compared from the same restart trace with the same spatial probes. If whole-space time δ corresponds to torus time δ/c for c > 0, the periodic cutoff covers every strict QFA start exactly when 27π²c‖b‖₂⁴ ≤ 64‖a‖₂⁴, where b and a are the torus and whole-space data. At equal nonzero norms and c = 1, the periodic cutoff is strictly later. Constructing approximations with the required clocks and limits remains open. [Cutoff comparison and uniqueness of the limits](CanonicalIdentities/XRegular/QFAEquivalence3.lean)
 
+**QNSED** assembles physical QFA in dimension three under the smooth-data A/B equivalence and explicit analytic hypotheses. At each viscosity, the equivalence either gives smooth solvability on both domains or gives obstructions on both. In each case the assembly needs whole-space weak existence for nonzero energy data and periodic comparisons for every path and competing future. Smooth representatives, convergence of the differential terms, kinetic energy loss, accumulated dissipation, and velocity probes suffice to pass the periodic equation, energy equality, and uniqueness to the original path. With the uniform cutoff comparison, ordinary cell scaling cannot also match the full initial energy of a nonzero datum. Full QFA remains open. [QNSED and its hypotheses](CanonicalIdentities/XRegular/QNSED.lean)
+
 From a checkout with the pinned Lean toolchain and package dependencies, run the [family check](check-generalizations.sh) from the repository root. Each target uses the Lake package that owns its inputs.
 
 ```sh
