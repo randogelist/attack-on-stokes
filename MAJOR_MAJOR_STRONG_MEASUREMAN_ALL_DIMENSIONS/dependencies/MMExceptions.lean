@@ -1,9 +1,9 @@
-import MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMFrontier
+import MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects
+import MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.TraceExceptions
+import StrongMeasuremanProbability
 
-/-! B-Tier candidate · stage 6 · node 17 · uncompiled.
-Apply pointwise to a case and viscosity from FrontierSchema. Nullity does
-not preclude a witness and gives no common exceptional set across viscosities.
--/
+/-! E6 applies at a fixed case and viscosity. Both exceptional sets are measured
+under the same probability law. -/
 
 open MeasureTheory Set
 set_option autoImplicit false
@@ -15,15 +15,8 @@ theorem sparse_exceptions {D : Type} [MeasurableSpace D]
     (h : FrontierAt μ M) :
     μ M.regularᶜ = 0 ∧ μ (M.regular \ M.admitted) = 0 := by
   obtain ⟨hA, hs, hfull⟩ := h
-  have hz : μ M.admittedᶜ = 0 := by
-    rw [measure_compl hA (measure_ne_top μ _), measure_univ, hfull]
-    simp
-  constructor
-  · refine measure_mono_null ?_ hz
-    intro a ha hadm
-    exact ha (hs hadm)
-  · refine measure_mono_null ?_ hz
-    intro a ha
-    exact ha.2
+  have full : (measureNullIdeal μ).Conull M.admitted := (prob_compl_eq_zero_iff hA).2 hfull
+  exact exceptions_of_conull_trace (measureNullIdeal μ) M.trace M.regular
+    (fun w => hs ⟨w, rfl⟩) full
 
 end StrongMeasureman.AllDimensions

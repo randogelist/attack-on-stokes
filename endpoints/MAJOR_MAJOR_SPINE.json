@@ -162,15 +162,22 @@
       "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMExceptions.lean",
       "declaration": "sparse_exceptions",
       "local_imports": [
-        "E5"
+        "E0"
       ],
-      "other_imports": [],
+      "other_imports": [
+        "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.TraceExceptions",
+        "StrongMeasuremanProbability"
+      ],
       "paper_nodes": [
         "17"
       ],
       "claim": "From FrontierAt for one triple, deduce nullity of breakdown and of the regular-trace gap.",
       "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/MMExceptions.lean",
-      "compatibility_import": "B-Tier-Major-Major/stage_6/MMExceptions.lean"
+      "compatibility_import": "B-Tier-Major-Major/stage_6/MMExceptions.lean",
+      "native_proof": {
+        "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/TraceExceptions.lean",
+        "declaration": "exceptions_of_conull_trace"
+      }
     }
   ],
   "paper_nodes": [

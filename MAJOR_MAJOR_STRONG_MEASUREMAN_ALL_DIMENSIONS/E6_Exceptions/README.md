@@ -4,6 +4,8 @@ The exceptional sets may depend on viscosity. The packet’s further meagreness 
 
 Public module [MMExceptions.lean](MMExceptions.lean) · Lean declaration [sparse_exceptions](../dependencies/MMExceptions.lean)
 
+The proof of both nullities uses the project’s null ideal and the original witness readout. It compiles with Lean alone and has no axiom dependencies. The public theorem applies it to the supplied probability measure and still loads 1,431 Mathlib modules. E5 supplies a frontier in the assembled theorem. [Native proof](TraceExceptions.lean) · [Measure specialization](../dependencies/MMExceptions.lean)
+
 ## Extract both null sets
 
 Take the `FrontierSchema D μ M` from E5 and specialize it to a case `i` and positive viscosity `ν`. With the `StrongMeasureman.AllDimensions` namespace open, apply the consequence to that frontier.
