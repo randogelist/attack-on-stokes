@@ -597,7 +597,7 @@ theorem physical_eLpNorm_three_le_of_weak_gradient
       gcongr
       exact physical_eLpNorm_six_le_of_weak_gradient hG
 
-private theorem physical_convection_eLpNorm_two_le_holder
+theorem physical_convection_eLpNorm_two_le_holder
     {p q : ℝ≥0∞} [ENNReal.HolderTriple p q 2]
     (u : SpatialL2) (G : Fin 3 → SpatialL2) :
     eLpNorm (fun x : Space => ∑ j : Fin 3,
