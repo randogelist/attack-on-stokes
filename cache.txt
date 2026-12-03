@@ -89,7 +89,7 @@ HP05 bundled archive variant, Lean 4.33.0
   Fixed SHA   1b9e6517fec0451c0432f55f05649834c138f9bdcb5b3c4946b947156e3b1588
 
 Leaner build-cache measurement
-2026-12-03 10:25 UTC
+2026-12-03 10:22 UTC
 Total Lean cache = 265,788,731,392 bytes (265.79 GB, 247.54 GiB)
 Occupied space on the persistent Leaner filesystem = 326,754,537,472 bytes
 Identified operating system and installed toolchain files = 10,915,291,136 bytes
