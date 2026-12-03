@@ -11,3 +11,6 @@ mark	caller	retired_import	replacement
 !=!	StrongMeasuremanSynthesis	Mathlib.Topology.UniformSpace.CompactConvergence	summable_continuousMaps applies tendsto_field_of_compact_bounds to the series majorant
 !=!	MeasuremanSmoothFields	Mathlib.Topology.UniformSpace.CompactConvergence	polish_field_map proves complete metrizability via the closed embedding of continuous fields into UniformOnFun
 !=!	StrongMeasuremanCertificateProbability	Mathlib.MeasureTheory.Integral.Lebesgue.Markov	omittedGradient_tail_bound bounds the constant threshold integral on the event by its full covariance trace
+!=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.ByContra	criticalAdmission_of_momentBound applies lt_of_not_ge and square monotonicity at one
+!=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.Linarith	criticalAdmission_ballMajorant and criticalAdmission_lipschitzMajorant use distributivity and ordered multiplication
+!=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.Positivity	criticalAdmission_of_momentBound supplies nonnegativity from integer casts, sq_nonneg and mul_nonneg

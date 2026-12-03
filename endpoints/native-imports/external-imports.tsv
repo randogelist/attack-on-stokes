@@ -4691,7 +4691,7 @@ open	mathlib	Mathlib.Data.Rat.NatSqrt.Real	0	-
 open	mathlib	Mathlib.Data.Rat.Sqrt	0	-
 open	mathlib	Mathlib.Data.Rat.Star	0	-
 open	mathlib	Mathlib.Data.Real.Archimedean	0	-
-open	mathlib	Mathlib.Data.Real.Basic	1	-
+open	mathlib	Mathlib.Data.Real.Basic	2	-
 open	mathlib	Mathlib.Data.Real.CompleteField	0	-
 open	mathlib	Mathlib.Data.Real.ConjExponents	0	-
 open	mathlib	Mathlib.Data.Real.ENatENNReal	0	-
@@ -7612,7 +7612,7 @@ open	mathlib	Mathlib.Tactic.Bound	0	-
 open	mathlib	Mathlib.Tactic.Bound.Attribute	0	-
 open	mathlib	Mathlib.Tactic.Bound.Init	0	-
 open	mathlib	Mathlib.Tactic.ByCases	0	-
-open	mathlib	Mathlib.Tactic.ByContra	1	-
+open	mathlib	Mathlib.Tactic.ByContra	0	!=! Spine.M02.CriticalAdmission
 open	mathlib	Mathlib.Tactic.CancelDenoms	0	-
 open	mathlib	Mathlib.Tactic.CancelDenoms.Core	0	-
 open	mathlib	Mathlib.Tactic.Cases	0	-
@@ -7751,7 +7751,7 @@ open	mathlib	Mathlib.Tactic.IntervalCases	0	-
 open	mathlib	Mathlib.Tactic.IrreducibleDef	0	-
 open	mathlib	Mathlib.Tactic.Lemma	0	-
 open	mathlib	Mathlib.Tactic.Lift	0	-
-open	mathlib	Mathlib.Tactic.Linarith	12	-
+open	mathlib	Mathlib.Tactic.Linarith	11	!=! Spine.M02.CriticalAdmission
 open	mathlib	Mathlib.Tactic.Linarith.Datatypes	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Frontend	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Lemmas	0	-
@@ -7859,7 +7859,7 @@ open	mathlib	Mathlib.Tactic.Peel	0	-
 open	mathlib	Mathlib.Tactic.Polynomial.Basic	0	-
 open	mathlib	Mathlib.Tactic.Polynomial.Core	0	-
 open	mathlib	Mathlib.Tactic.Polyrith	0	-
-open	mathlib	Mathlib.Tactic.Positivity	5	-
+open	mathlib	Mathlib.Tactic.Positivity	4	!=! Spine.M02.CriticalAdmission
 open	mathlib	Mathlib.Tactic.Positivity.Basic	0	-
 open	mathlib	Mathlib.Tactic.Positivity.Core	0	-
 open	mathlib	Mathlib.Tactic.Positivity.Finset	0	-

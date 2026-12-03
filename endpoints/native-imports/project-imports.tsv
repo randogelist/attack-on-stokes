@@ -1903,12 +1903,10 @@ Spine.M01.CriticalStokes	GGH	project
 Spine.M01.CriticalStokes	Init	toolchain
 Spine.M01.CriticalStokes	Spine.M01.AddSub	project
 Spine.M02.CriticalAdmission	Init	toolchain
-Spine.M02.CriticalAdmission	Mathlib.Tactic.ByContra	mathlib
-Spine.M02.CriticalAdmission	Mathlib.Tactic.Linarith	mathlib
-Spine.M02.CriticalAdmission	Mathlib.Tactic.Positivity	mathlib
-Spine.M02.CriticalAdmission	Spine.M01.CriticalStokes	project
+Spine.M02.CriticalAdmission	Mathlib.Data.Real.Basic	mathlib
 Spine.M02.CriticalFixedPoint	Init	toolchain
 Spine.M02.CriticalFixedPoint	Mathlib.Topology.MetricSpace.Contracting	mathlib
+Spine.M02.CriticalFixedPoint	Spine.M01.CriticalStokes	project
 Spine.M02.CriticalFixedPoint	Spine.M02.CriticalAdmission	project
 Spine.M07.Readout	Init	toolchain
 Spine.M07.RegularRepresentation	Init	toolchain
