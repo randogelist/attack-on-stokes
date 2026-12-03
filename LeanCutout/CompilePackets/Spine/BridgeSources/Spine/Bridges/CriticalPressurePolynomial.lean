@@ -1,5 +1,6 @@
 import Spine.Bridges.CriticalTracePressure
 import Spine.Bridges.CriticalCanonicalTimeSmooth
+import Spine.Bridges.CriticalJointSynthesis
 import PriorityIdentities.FouriermanRatePolynomial
 
 namespace AttackOnStokes.Bridges.CriticalPressurePolynomial
@@ -196,10 +197,10 @@ include hk in
 /-- Every polynomially weighted pressure amplitude is a smooth scalar L¹
 curve whenever the velocity has the corresponding strong Fourier evolution. -/
 theorem of_velocity (freq : G → EuclideanSpace ℝ (Fin d)) (hm : Measurable freq)
-    (sub : ∀ a b, freq (a-b) = freq a-freq b) (f : ℝ → G → Velocity d) {a b : ℝ}
-    (hc : CriticalCanonicalTimeSmooth.SmoothMoments μ freq a b f)
-    (h₂ : ∀ t ∈ Ioo a b, MemLp (f t) 2 μ) :
-    ∀ j : ℕ, ∃ Q : ℝ → P, ContDiffOn ℝ ∞ Q (Ioo a b) ∧ ∀ t ∈ Ioo a b,
+    (sub : ∀ a b, freq (a-b) = freq a-freq b) (f : ℝ → G → Velocity d) {J : Set ℝ}
+    (hc : ∀ j : ℕ, ∃ U : ℝ → E, ContDiffOn ℝ ∞ U J ∧ ∀ t ∈ J, ⇑(U t) =ᵐ[μ] fun ξ => (1+‖freq ξ‖)^j • f t ξ)
+    (h₂ : ∀ t ∈ J, MemLp (f t) 2 μ) :
+    ∀ j : ℕ, ∃ Q : ℝ → P, ContDiffOn ℝ ∞ Q (J) ∧ ∀ t ∈ J,
       ⇑(Q t) =ᵐ[μ] fun z => (1 + ‖freq z‖)^j • CriticalTracePressure.modes μ k (f t) z := by
   intro j
   obtain ⟨U,hu,hr⟩ := hc j
@@ -218,6 +219,17 @@ theorem of_velocity (freq : G → EuclideanSpace ℝ (Fin d)) (hm : Measurable f
   filter_upwards [hpQ t ht] with z eq
   rw [eq,CriticalPhysical.pressure_amplitude_raw μ k (h₂ t ht) z]
   rfl
+
+include hk in
+/-- Joint smoothness of the trace pressure on an arbitrary time set, including
+closed initial intervals whenever weighted velocity evolution is smooth there. -/
+theorem joint_on (freq : G → EuclideanSpace ℝ (Fin d)) (hfreq : Continuous freq)
+    (sub : ∀ a b, freq (a-b) = freq a-freq b) (f : ℝ → G → Velocity d) (J : Set ℝ)
+    (hc : ∀ j : ℕ, ∃ U : ℝ → E, ContDiffOn ℝ ∞ U J ∧ ∀ t ∈ J, ⇑(U t) =ᵐ[μ] fun ξ => (1+‖freq ξ‖)^j • f t ξ)
+    (h₂ : ∀ t ∈ J, MemLp (f t) 2 μ) :
+    ContDiffOn ℝ ∞ (fun z : ℝ × EuclideanSpace ℝ (Fin d) =>
+      fouriermanSynthesis μ freq (CriticalTracePressure.modes μ k (f z.1)) z.2) (J ×ˢ univ) :=
+  CriticalJointSynthesis.smooth μ freq hfreq J _ (of_velocity μ k hk freq hfreq.measurable sub f hc h₂)
 
 namespace Euclidean
 open SpatialFlux.Euclidean
