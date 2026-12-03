@@ -1,5 +1,5 @@
 import Spine.Bridges.M3_1
-import Spine.Bridges.CriticalRadialContinuity
+import Spine.Bridges.CriticalPositiveContinuity
 import Spine.Bridges.CriticalSmoothingTrace
 import Spine.Bridges.CriticalRestartRestriction
 import Spine.Bridges.CriticalTraceReadout
