@@ -1,6 +1,11 @@
 measureman_B
 B-tier derivation for MEASUREMAN-TORUS and MEASUREMAN-EUCLID
 
+Native Lean build
+
+From PriorityBase/H0108 run `lake build Measureman` to compile the periodic,
+Euclidean and Gaussian probability modules in this directory.
+
 Statement
 
 Fix a finite integer d ≥ 2, viscosity ν > 0 and Ω equal to Tᵈ or ℝᵈ.

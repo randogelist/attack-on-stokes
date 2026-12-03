@@ -287,6 +287,17 @@ srcDir = "../../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Mat
 roots = []
 globs = [
   "MethbokeAddon.EhrenfestObstruction.Definitions",
+  "MethbokeAddon.EhrenfestObstruction.PressureFourier",
+  "MethbokeAddon.EhrenfestObstruction.ReferenceCoefficientEvolution",
+  "MethbokeAddon.FDSN.Contracts",
+  "MethbokeAddon.FDSN.ForcedFourierEvolution",
+  "MethbokeAddon.FDSN.FourierPair",
+  "MethbokeAddon.FDSN.ModalEnergy",
+  "MethbokeAddon.FDSN.PhysicalPair",
+  "MethbokeAddon.FDSN.TriadCancellation",
+  "MethbokeAddon.FDSN.UniformForceDecay",
+  "MethbokeAddon.FeffermanFamily.FamilyContracts",
+  "MethbokeAddon.FeffermanFamily.LocalBlowup",
   "MethbokeAddon.QuasiFeffermanA.Contracts",
   "MethbokeAddon.R3Ehrenfest.Contracts",
   "MethbokeAddon.WeakFouriermanB.CompactCylinderSerrin",
@@ -535,4 +546,35 @@ globs = [
   "Spine.Bridges.StokesTensor",
   "Spine.Bridges.WR05C_L5_TRACE_Native",
   "Spine.Bridges.WeakTime",
+]
+
+[[lean_lib]]
+name = "Measureman"
+srcDir = "../../B-Tier-Mejor"
+roots = []
+globs = [
+  "MeasuremanAnalyticEvents",
+  "MeasuremanContinuation",
+  "MeasuremanEuclidean",
+  "MeasuremanEuclideanData",
+  "MeasuremanEuclideanEnergy",
+  "MeasuremanEuclideanEvent",
+  "MeasuremanEuclideanEvolution",
+  "MeasuremanEuclideanNativeEvent",
+  "MeasuremanEuclideanPackets",
+  "MeasuremanEuclideanProbability",
+  "MeasuremanEuclideanWeakBounds",
+  "MeasuremanGaussian",
+  "MeasuremanGaussianChanges",
+  "MeasuremanGaussianSeries",
+  "MeasuremanPackets",
+  "MeasuremanPeriodicData",
+  "MeasuremanPeriodicEnergy",
+  "MeasuremanPeriodicEvolution",
+  "MeasuremanPeriodicLimit",
+  "MeasuremanPeriodicRegularity",
+  "MeasuremanSchwartzTopology",
+  "MeasuremanSmoothFields",
+  "MeasuremanTorus",
+  "MeasuremanTorusFront",
 ]
