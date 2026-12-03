@@ -233,5 +233,115 @@ theorem fixed_column_work_error {μ : Measure ℝ} {F X Y : ℝ → SpatialL2}
       exact (norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left ht (norm_nonneg _))
     _ = _ := integral_const_mul _ _
 
+/-- Compact-test transport calibration. The velocity and all gradients
+are exactly the representatives of the native test graph. -/
+theorem graphTransport_compact (g : TestGraphCalibration)
+    (b : PhysicalH1Sigma) (f : SpatialMomentumTest) :
+    graphTransport b (g.graph f) (g.graph f) =
+      f.transportWork (b.val 0) f.toSpatialL2 := by
+  rw [graphTransport_eq,g.velocity f]
+  unfold transport SpatialMomentumTest.transportWork
+  apply integral_congr_ae
+  filter_upwards [ae_all_iff.mpr (g.gradient f)] with x hx
+  rw [sum_inner]
+  apply Finset.sum_congr rfl
+  intro j _
+  have coord : inner ℝ (b.val 0 x) (coordinateVector j) = (b.val 0 x) j := by
+    simpa only [coordinateVector,EuclideanSpace.basisFun_apply] using
+      EuclideanSpace.inner_basisFun_real (Fin 3) (b.val 0 x) j
+  rw [hx j,real_inner_smul_left,coord,real_inner_comm
+    (fderiv ℝ f.value x (coordinateVector j)) (f.toSpatialL2 x)]
+
+/-- C05a: extend the existing compact-test self-cancellation to the
+entire physical H¹ graph by continuity and C01. The advecting field
+can be any native H¹ solenoidal graph. -/
+theorem graphTransport_self_cancel (g : TestGraphCalibration)
+    (density : C01 g) (b v : PhysicalH1Sigma) :
+    graphTransport b v v = 0 := by
+  have hc : Continuous (fun x : PhysicalH1Sigma => graphTransport b x x) :=
+    continuous_graphTransport.comp
+      (continuous_const.prodMk (continuous_id.prodMk continuous_id))
+  have closed : IsClosed {x : PhysicalH1Sigma | graphTransport b x x = 0} :=
+    isClosed_eq hc continuous_const
+  have sub : range g.graph ⊆ {x : PhysicalH1Sigma | graphTransport b x x = 0} := by
+    rintro x ⟨f,rfl⟩
+    change graphTransport b (g.graph f) (g.graph f) = 0
+    rw [graphTransport_compact]
+    exact f.transport_self_cancel (physicalH1Sigma_solenoidal b)
+  exact closure_minimal sub closed (density.1 v)
+
+theorem graphTransport_sub_left (b c v z : PhysicalH1Sigma) :
+    graphTransport (b-c) v z = graphTransport b v z - graphTransport c v z := by
+  simp only [graphTransport,stressColumn,map_sub,ContinuousLinearMap.sub_apply,
+    inner_sub_left,Finset.sum_sub_distrib]
+
+theorem graphTransport_sub_right (b v c z : PhysicalH1Sigma) :
+    graphTransport b v (c-z) = graphTransport b v c - graphTransport b v z := by
+  simp only [graphTransport,stressColumn,map_sub,inner_sub_left,Finset.sum_sub_distrib]
+
+/-- The signed nonlinear cancellation for the relative kinetic balance.
+No smooth solution or smallness assumption enters this identity. -/
+theorem graphTransport_relative (g : TestGraphCalibration)
+    (density : C01 g) (b v : PhysicalH1Sigma) :
+    graphTransport b v b - graphTransport v v b =
+      graphTransport (b-v) v (b-v) := by
+  rw [graphTransport_sub_right, graphTransport_self_cancel g density, sub_zero,
+    graphTransport_sub_left]
+
+/-- C04 integrability on the actual finite window. In particular the
+weak convection is an integrable scalar, not a totalized integral whose
+integrability would have to be assumed again in C05. -/
+theorem edge_actual_work_integrable {ν : ℝ} {hν : 0 < ν} {d : PhysicalH1Sigma}
+    (w : H1MildWindow hν d) {q : ℝ → SpatialL2} (hq : MildRate w q)
+    {u : Velocity} {G : WeakGradient} (hu : LerayHopf ν (d.val 0) u G) :
+    WorkIntegrability w q u G := by
+  let μ : Measure ℝ := volume.restrict (Ioc 0 w.duration)
+  have : IsFiniteMeasure μ := by dsimp [μ]; infer_instance
+  have hU : MemLp u ∞ μ := (weak_window_energy_classes hν.le w.duration_pos hu).1
+  have hU2 : MemLp u 2 μ := hU.mono_exponent (by norm_num)
+  have hstate : AEStronglyMeasurable (state w) μ :=
+    ((state_continuousOn w).mono Ioc_subset_Icc_self).aestronglyMeasurable_of_isSeparable
+      measurableSet_Ioc (.of_separableSpace _)
+  have hbound : ∀ᵐ t ∂μ, ‖state w t‖ ≤ ‖w.path‖ := by
+    filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ))
+      (measurableSet_Ioc (a := (0 : ℝ)) (b := w.duration))] with t ht
+    have ht' : t ∈ Icc 0 w.duration := ⟨ht.1.le,ht.2⟩
+    change ‖restartWindowState w.path t‖ ≤ _
+    rw [restartWindowState,dif_pos ht']
+    exact (w.path.val.1.norm_coe_le_norm ⟨t,ht'⟩).trans (norm_fst_le w.path.val)
+  have hs2 : MemLp (state w) 2 μ := MemLp.of_bound hstate ‖w.path‖ hbound
+  have hd (j : Fin 3) : MemLp (fun t => grad w t j) 2 μ :=
+    (graphCoordinate j.succ).comp_memLp' hs2
+  have hg (j : Fin 3) : MemLp (fun t => G t j) 2 μ := by
+    have H := hu.gradient_memLp w.duration w.duration_pos j
+    rw [restrict_Ioo_eq_restrict_Ioc] at H
+    exact H
+  have hi : Integrable (fun t => inner ℝ (u t) (q t)) μ := by
+    apply (hU2.norm.integrable_mul hq.1.norm).mono'
+      (hU2.1.inner hq.1.1)
+    exact .of_forall fun t => norm_inner_le_norm (u t) (q t)
+  have hm : Integrable (mixedGradient w G) μ := by
+    unfold mixedGradient
+    apply integrable_finsetSum
+    intro j _
+    apply ((hd j).norm.integrable_mul (hg j).norm).mono'
+      ((hd j).1.inner (hg j).1)
+    exact .of_forall fun t => norm_inner_le_norm (grad w t j) (G t j)
+  obtain ⟨F,hF,hrep⟩ := weak_stress_family hν.le w.duration_pos hu
+  have hpair (j : Fin 3) :
+      Integrable (fun t => inner ℝ (F j t) (grad w t j)) μ := by
+    apply ((hF j).norm.mul_const ‖w.path‖).mono'
+      ((hF j).aestronglyMeasurable.inner (hd j).1)
+    filter_upwards [hbound] with t ht
+    have le : ‖grad w t j‖ ≤ ‖w.path‖ :=
+      (graphCoordinate_contract j.succ (state w t)).trans ht
+    exact (norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left le (norm_nonneg _))
+  have hn : Integrable (fun t => transport (u t) (grad w t) (u t)) μ :=
+    (integrable_finsetSum Finset.univ (fun j _ => hpair j)).congr
+      (hrep.mono fun t ht => (ht (grad w t)).symm)
+  exact ⟨(intervalIntegrable_iff_integrableOn_Ioc_of_le w.duration_pos.le).2 hi,
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le w.duration_pos.le).2 hn,
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le w.duration_pos.le).2 hm⟩
+
 end
 end AttackOnStokes.QFAEquivalence3.BottomUp
