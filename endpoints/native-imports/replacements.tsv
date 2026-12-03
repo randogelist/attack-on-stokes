@@ -7,3 +7,6 @@ mark	caller	retired_import	replacement
 !=!	Spine.Bridges.EuclideanSobolev	Mathlib.Analysis.Real.Pi.Bounds	FourierScale.one_le_four_pi_sq uses the defining zero of cosine for the squared angular frequency estimate
 !=!	Spine.Bridges.SobolevProduct	Mathlib.Analysis.Real.Pi.Bounds	FourierScale.one_le_four_pi_sq uses the defining zero of cosine for the squared angular frequency estimate
 !=!	Spine.Bridges.WR05C_L5_TRACE_Native	Mathlib.Analysis.Real.Pi.Bounds	FourierScale.one_le_four_pi_sq uses the defining zero of cosine for the squared angular frequency estimate
+!=!	QuasiFeffermanB.EnergyWeakContinuity	Mathlib.Topology.UniformSpace.UniformConvergence	energy_lp_weak_tendsto_of_coordinates controls the Fourier projection error for any filter with an eventual energy bound
+!=!	StrongMeasuremanSynthesis	Mathlib.Topology.UniformSpace.CompactConvergence	summable_continuousMaps applies tendsto_field_of_compact_bounds to the series majorant
+!=!	MeasuremanSmoothFields	Mathlib.Topology.UniformSpace.CompactConvergence	polish_field_map proves complete metrizability via the closed embedding of continuous fields into UniformOnFun

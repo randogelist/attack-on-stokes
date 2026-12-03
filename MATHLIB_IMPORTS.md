@@ -4,8 +4,8 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 7 | 416 | 1.7% |
-| Distinct direct Mathlib import names | 2 | 191 | 1% |
+| Direct Mathlib import sites | 10 | 413 | 2.4% |
+| Distinct direct Mathlib import names | 4 | 189 | 2.1% |
 | Active project modules building without external imports | 5 | 588 | 0.8% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -212,5 +212,5 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Semicontinuity.Basic` | 1 | — |
 | `Mathlib.Topology.Separation.Hausdorff` | 1 | — |
 | `Mathlib.Topology.Sequences` | 4 | — |
-| `Mathlib.Topology.UniformSpace.CompactConvergence` | 2 | — |
-| `Mathlib.Topology.UniformSpace.UniformConvergence` | 1 | — |
+| `Mathlib.Topology.UniformSpace.CompactConvergence` | 0 | `!=!` `MeasuremanSmoothFields`, `!=!` `StrongMeasuremanSynthesis` |
+| `Mathlib.Topology.UniformSpace.UniformConvergence` | 0 | `!=!` `QuasiFeffermanB.EnergyWeakContinuity` |
