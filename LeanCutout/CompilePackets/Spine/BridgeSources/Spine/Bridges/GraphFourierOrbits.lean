@@ -79,7 +79,7 @@ theorem frequencyMoments (U : ℝ → Lp K 2 μ) (k : Ω → ℂ) (v : Ω → K)
 
 /-- Bound the coordinate sum by the largest coordinate before taking its power.
 For an empty frequency vector the positive moment is zero. -/
-private theorem coordinateMomentBound {d : ℕ} (a : Fin d → ℝ) (ha : ∀ i, 0 ≤ a i) (m : ℕ) :
+theorem coordinateMomentBound {d : ℕ} (a : Fin d → ℝ) (ha : ∀ i, 0 ≤ a i) (m : ℕ) :
     (∑ i, a i) ^ (m + 1) ≤ (d : ℝ) ^ (m + 1) * ∑ i, (a i) ^ (m + 1) := by
   cases d with
   | zero => simp
