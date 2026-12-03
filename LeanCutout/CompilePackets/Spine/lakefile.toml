@@ -183,3 +183,9 @@ globs = [
   "QFALC004.CompactSchwartz",
   "QFALC005.Density",
 ]
+
+[[lean_lib]]
+name = "StrongMeasuremanAtlas"
+srcDir = "../../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanAtlas", "StrongMeasuremanSmallAtlas", "StrongMeasuremanWindows"]
+globs = ["StrongMeasuremanAtlas", "StrongMeasuremanSmallAtlas", "StrongMeasuremanWindows"]

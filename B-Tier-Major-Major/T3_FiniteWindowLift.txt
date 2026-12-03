@@ -1,0 +1,116 @@
+T3_STRONG_MEASUREMAN
+Finite-window realization on the unit three-torus · B-Tier derivation
+
+Fix ν > 0 and T > 0. Suppose (u,p) is a real, smooth unforced periodic
+classical solution on [0,T], including smooth initial trace a, with
+div u = 0 and zero spatial mean. Normalize the pressure to mean zero.
+For MaximalClassicalFront, take any T strictly below its lifetime and
+restrict a longer classical prefix to [0,T]. No size bound on a enters.
+
+1. The native datum and forcing
+
+Use normalized Haar measure and the Fourier convention exp(−2πi k·x).
+Write U_k(t) for the coefficient of u, κ_k = 2πk, λ_k = |κ_k|²,
+and P_k = I − κ_k ⊗ κ_k / λ_k for k ≠ 0. Set U_0 = 0. For every
+nonzero k, projection of the classical equation gives
+
+  U'_k + νλ_k U_k = F_k,
+  F_k = −P_k ∑_ℓ i(κ_k · U_ℓ) U_{k−ℓ}.
+
+Periodicity gives integration by parts without boundary terms. Smoothness
+on the compact window bounds each time and space derivative uniformly.
+Applying (1−Δ)^N before taking a coefficient gives uniform rapid decay
+for each time derivative of U and of F. The Fourier products converge
+absolutely. Reality gives conjugate symmetry, and the divergence and
+projection give k·U_k = k·F_k = 0. These statements also hold for the
+initial coefficients and for every time, including the endpoints.
+
+Let M = CriticalDuhamel.Periodic.model 1 true. Its frequency measure
+counts the nonzero lattice, and its weight is m(k) = λ_k. The code
+represents an order-r coefficient array g by J_r g = (λ_k^(r/2) g_k)_k
+in H M, a real solenoidal subspace of complex ℓ². Decoding applies
+λ_k^(−r/2). Thus a₀ = J_{1/2} U(0) is the native initial datum and
+f(t) = J_{−1/2} F(t) is the native physical force. The estimates above
+give a₀ ∈ H M and f ∈ L²([0,T]; H M), with continuous representatives.
+Define S = ResponseCoordinates.coordinates M hν and take
+
+  x = S⁻¹(a₀,f) = (a₀,ν^(−1/2) f)  in GraphData.Data M T.
+
+2. Identification of the nonlinear graph hit
+
+GraphData.solve M false hT hν x is the native Stokes solution with data
+(a₀,f). Its trace at each mode is given by PeriodicGraph.mode_formula.
+The encoded formula has initial mode λ_k^(1/4)U_k(0) and forcing
+λ_k^(1/2) f_k = λ_k^(1/4)F_k under the retarded heat kernel.
+Dividing by λ_k^(1/4) gives the scalar variation-of-constants formula
+for U'_k + νλ_k U_k = F_k. This identifies the decoded trajectory with
+the given u at every time. For almost every time, StokesEvaluation.trace_ae
+identifies the trace with the order-lowering inclusion of the order-3/2
+state. The multiplier
+is λ_k^(−1/2), so decoding that state at order 3/2 again gives U.
+The order-1 middle readout therefore has the same physical coefficients.
+
+Write B for the registered window force and Q for its signed Duhamel
+product. SpatialFlux.Periodic.coefficients_B in PeriodicFlux.lean
+reads the counting-measure projected convolution of the zero-extended
+arrays. SpectralInterpolation.read_middle and NormalizedResponse.force_ae
+supply its two inputs. Symmetrizing leaves the diagonal unchanged, so
+B(x,x) decodes to −F, hence B(x,x) = −f in the force L² space.
+The heat lift E satisfies S(E a₀) = (a₀,0). By signedDuhamel_forcing,
+
+  S(x − Q(x,x)) = (a₀,f) − (0,−B(x,x)) = (a₀,0).
+
+Injectivity of S proves the exact graph equation on the original window.
+
+3. Smooth reference, trace and finite-to-global scope
+
+For the ordinary smooth periodic realization, use smoothData for native
+traces whose decoded Fourier series are smooth, real, mean-zero and
+divergence-free. Use smoothRef for graph elements whose decoded Stokes
+trajectory has a smooth periodic representative on the closed slab.
+The estimates in §1 ensure smoothData(a₀). The identification in §2
+exhibits u itself for smoothRef(x). Its pressure is recovered in the
+chosen gauge by the complementary Leray projection mode by mode.
+These are physical identifications of the supplied solution. If a
+selected implementation uses stronger predicates, it needs a comparison
+with those predicates. For a selected subfamily of reference charts,
+the exact-reference chart constructed below must belong to that subfamily
+or another selected chart must be shown to admit the same trace. The full
+M7 strict atlas includes the constructed chart.
+
+At x the native M4.2T linearized response is a two-sided inverse.
+Use it as the response of the M7 chart with reference x, and compose
+it with Q for the chart product. The zero correction has zero defect
+by §2, so the strict critical gauge is zero. Its readout is x.fst = a₀,
+and Fourier uniqueness recovers a.
+The Lean theorem representative_of_smooth_hit in StrongMeasureman.Periodic
+formalizes this chart step with the hit and smoothness as inputs. The
+preceding Fourier identification for an arbitrary ordinary classical
+prefix is given here as a B-Tier proof.
+
+For a globally regular ordinary solution the construction works at every
+positive integer horizon. Restriction gives the same trajectory and
+initial trace. The time force restricts from f|[0,n] to f|[0,m] for
+m ≤ n. Reconstructing the shorter chart therefore gives the same class
+as the chart constructed directly at m in the equal-trace
+quotients. This gives a global family in the compatible-family model.
+For a separately selected native global G_{T,ν}, SM-T05 still requires a
+realization of this family in that G with the same trace, including any
+global norm or admission condition. It also requires restriction in
+the opposite direction. The construction controls each finite window.
+SM-T08's fixed-law budget estimate is a separate obligation.
+
+Source checks in this repository
+
+  WR05C_L5_TRACE_Native.lean · FourierTrace.periodic, of_coefficients
+  GraphData.lean · solve, data_eq
+  ResponseCoordinates.lean · inverse_apply
+  PeriodicStokes.lean · PeriodicGraph.mode_formula
+  StokesEvaluation.lean · trace_ae
+  PeriodicFlux.lean · SpatialFlux.Periodic.coefficients_B
+  SpectralInterpolation.lean · read_middle
+  NormalizedResponse.lean · force_ae
+  M4_2.lean · signedDuhamel_forcing
+  CriticalDuhamel.lean · Periodic.aggregate
+  StrongMeasuremanAtlas.lean · StrongMeasureman.Periodic.representative_of_smooth_hit
+  Strong_measureman.txt §9 · selected global realization and equal-trace quotient
