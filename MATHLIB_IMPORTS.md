@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 32 | 398 | 7.4% |
-| Distinct direct Mathlib import names | 14 | 181 | 7.2% |
-| Active project modules building without external imports | 10 | 599 | 1.6% |
+| Direct Mathlib import sites | 34 | 396 | 7.9% |
+| Distinct direct Mathlib import names | 16 | 179 | 8.2% |
+| Active project modules building without external imports | 12 | 601 | 2% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -31,6 +31,8 @@ A stage closes after its public module builds in isolation and exports the regis
 | [E6 · Consequence](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/MMExceptions.lean) | `sparse_exceptions` | Open |
 
 E1 supporting proof [`TraceSections.least_cost`](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E1_Sections/FiniteTraceCore.lean) builds in isolation `!=!`.
+
+E6 supporting proof [`exceptions_of_conull_trace`](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/TraceExceptions.lean) builds in isolation `!=!`.
 
 ## Direct Mathlib imports
 
@@ -133,7 +135,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` | 1 | — |
 | `Mathlib.Analysis.SpecificLimits.Basic` | 2 | — |
 | `Mathlib.Analysis.SumIntegralComparisons` | 1 | — |
-| `Mathlib.Data.Fin.Tuple.Sort` | 1 | — |
+| `Mathlib.Data.Fin.Tuple.Sort` | 0 | `!=!` `PriorityIdentities.H1SectorPartition` |
 | `Mathlib.Data.Fintype.Perm` | 1 | — |
 | `Mathlib.Data.Pi.Interval` | 1 | — |
 | `Mathlib.Data.Real.Basic` | 2 | — |
@@ -223,7 +225,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.Maps.Proper.Basic` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Cauchy` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Contracting` | 3 | — |
-| `Mathlib.Topology.MetricSpace.PiNat` | 1 | — |
+| `Mathlib.Topology.MetricSpace.PiNat` | 0 | `!=!` `MeasuremanAnalyticEvents` |
 | `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 0 | `!=!` `QuasiFeffermanB.Endpoints.TestProjection` |
 | `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Topology.Order.LeftRightNhds` | 0 | `!=!` `MethbokeAddon.WeakFouriermanB.LocalFront` |

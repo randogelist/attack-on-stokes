@@ -4246,7 +4246,7 @@ open	mathlib	Mathlib.Data.Fin.Tuple.Embedding	0	-
 open	mathlib	Mathlib.Data.Fin.Tuple.Finset	0	-
 open	mathlib	Mathlib.Data.Fin.Tuple.NatAntidiagonal	0	-
 open	mathlib	Mathlib.Data.Fin.Tuple.Reflection	0	-
-open	mathlib	Mathlib.Data.Fin.Tuple.Sort	1	-
+open	mathlib	Mathlib.Data.Fin.Tuple.Sort	0	!=! PriorityIdentities.H1SectorPartition
 open	mathlib	Mathlib.Data.Fin.Tuple.Take	0	-
 open	mathlib	Mathlib.Data.Fin.VecNotation	0	-
 open	mathlib	Mathlib.Data.FinEnum	0	-
@@ -8421,7 +8421,7 @@ open	mathlib	Mathlib.Topology.MetricSpace.Lipschitz	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.MetricSeparated	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.PartitionOfUnity	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Perfect	0	-
-open	mathlib	Mathlib.Topology.MetricSpace.PiNat	1	-
+open	mathlib	Mathlib.Topology.MetricSpace.PiNat	0	!=! MeasuremanAnalyticEvents
 open	mathlib	Mathlib.Topology.MetricSpace.Polish	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.ProperSpace	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.ProperSpace.Lemmas	0	-

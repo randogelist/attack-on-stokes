@@ -1,7 +1,6 @@
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Measure.NullMeasurable
 import Mathlib.MeasureTheory.Measure.Map
-import Mathlib.Topology.MetricSpace.PiNat
 
 open Filter MeasureTheory Set Topology
 open scoped Topology ENNReal
@@ -19,6 +18,28 @@ private theorem hull_ae_subset {X : Type*} [MeasurableSpace X] (μ : Measure X) 
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp hn] with x hx hA
   exact not_not.mp (fun h => hx ⟨hA,h⟩)
 
+/-- The most recent coordinate is at the head of the list. -/
+private def MatchesPrefix (u : ℕ → ℕ) : List ℕ → Prop
+  | [] => True
+  | j :: l => MatchesPrefix u l ∧ u l.length = j
+
+/-- Some finite initial segment of a Baire-space point forces membership in
+each of its open neighborhoods. Otherwise a sequence of counterexamples
+converges coordinatewise to that point. -/
+private theorem open_contains_prefix {U : Set (ℕ → ℕ)} {u : ℕ → ℕ}
+    (hU : IsOpen U) (hu : u ∈ U) :
+    ∃ n : ℕ, ∀ v : ℕ → ℕ, (∀ k < n, v k = u k) → v ∈ U := by
+  by_contra! h
+  choose v hagree hout using h
+  have hconv : Tendsto v atTop (𝓝 u) := by
+    apply tendsto_pi_nhds.mpr
+    intro k
+    apply tendsto_const_nhds.congr'
+    exact (eventually_gt_atTop k).mono fun n hn => (hagree n k hn).symm
+  have eventually_mem : ∀ᶠ n in atTop, v n ∈ U := hconv (hU.mem_nhds hu)
+  obtain ⟨n, hn⟩ := eventually_mem.exists
+  exact hout n hn
+
 /-- An analytic set in a Hausdorff space is measurable for the completion
 of each finite Borel measure. -/
 theorem analytic_nullMeasurableSet {X : Type*} [TopologicalSpace X] [T2Space X]
@@ -28,12 +49,12 @@ theorem analytic_nullMeasurableSet {X : Type*} [TopologicalSpace X] [T2Space X]
   rw [AnalyticSet] at hA
   rcases hA with rfl | ⟨f, hf, rfl⟩
   · exact MeasurableSet.empty.nullMeasurableSet
-  let C (l : List ℕ) := f '' {u : ℕ → ℕ | PiNat.res u l.length = l}
+  let C (l : List ℕ) := f '' {u : ℕ → ℕ | MatchesPrefix u l}
   let H (l : List ℕ) := toMeasurable μ (C l)
-  have hroot : C [] = range f := by simp [C]
+  have hroot : C [] = range f := by simp [C, MatchesPrefix]
   have hchildren (l : List ℕ) : C l ⊆ ⋃ j : ℕ, H (j :: l) := by
     rintro _ ⟨u, hu, rfl⟩
-    exact mem_iUnion.mpr ⟨u l.length, subset_toMeasurable μ _ ⟨u, by simpa [C] using hu, rfl⟩⟩
+    exact mem_iUnion.mpr ⟨u l.length, subset_toMeasurable μ _ ⟨u, ⟨hu, rfl⟩, rfl⟩⟩
   have hstep : ∀ᵐ x ∂μ, ∀ l, x ∈ H l → ∃ j, x ∈ H (j :: l) := by
     apply ae_all_iff.mpr
     intro l
@@ -57,24 +78,27 @@ theorem analytic_nullMeasurableSet {X : Type*} [TopologicalSpace X] [T2Space X]
         change x ∈ H (next (path n) :: path n)
         simpa [next, ih] using (hstep (path n) ih).choose_spec
     let u (n : ℕ) := next (path n)
-    have hres (n) : PiNat.res u n = path n := by
+    have hlen (n) : (path n).length = n := by
       induction n with
       | zero => rfl
-      | succ n ih => simp only [PiNat.res_succ, ih]; rfl
+      | succ n ih => exact congrArg Nat.succ ih
+    have hagree (n) : ∀ v, MatchesPrefix v (path n) → ∀ k < n, v k = u k := by
+      induction n with
+      | zero => intro v hv k hk; exact (Nat.not_lt_zero k hk).elim
+      | succ n ih =>
+        intro v hv k hk
+        change MatchesPrefix v (path n) ∧ v (path n).length = next (path n) at hv
+        obtain hlt | rfl := Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hk)
+        · exact ih v hv.1 k hlt
+        · simpa only [hlen] using hv.2
     refine ⟨u, ?_⟩
     by_contra hne
     obtain ⟨U,W,hU,hW,hu,hw,hd⟩ := t2_separation hne
-    obtain ⟨_, ⟨a,n,rfl⟩, hun, hsub⟩ := (PiNat.isTopologicalBasis_cylinders (fun _ => ℕ)).exists_subset_of_mem_open
-      (show u ∈ f ⁻¹' U from hu) (hU.preimage hf)
+    obtain ⟨n, hsub⟩ := open_contains_prefix (hU.preimage hf)
+      (show u ∈ f ⁻¹' U from hu)
     have hcyl : C (path n) ⊆ U := by
-      rintro _ ⟨v,hv,rfl⟩
-      apply hsub
-      rw [PiNat.cylinder_eq_res] at hun ⊢
-      change PiNat.res v n = PiNat.res a n
-      change PiNat.res u n = PiNat.res a n at hun
-      rw [← hun]
-      rw [← hres, PiNat.res_length] at hv
-      exact hv
+      rintro _ ⟨v, hv, rfl⟩
+      exact hsub v (hagree n v hv)
     have huW : U ⊆ Wᶜ := fun _ hU => disjoint_left.mp hd hU
     have mem := closure_minimal (hcyl.trans huW) hW.isClosed_compl (hclose _ (hpath n))
     exact mem hw

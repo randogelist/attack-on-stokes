@@ -1,4 +1,4 @@
-import Mathlib.Data.Fin.Tuple.Sort
+import PriorityIdentities.FiniteAxisOrder
 import Mathlib.Data.Fintype.Perm
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Function.L2Space
@@ -21,39 +21,72 @@ namespace PriorityIdentities.H1SectorPartition
 
 variable {d : ℕ}
 
+/-- Compare magnitudes in decreasing order, then compare axis indices in increasing order. -/
+private def axisLE (x : Fin d → ℝ) (i j : Fin d) : Bool :=
+  decide (|x j| < |x i| ∨ |x j| = |x i| ∧ i ≤ j)
+
+private theorem axisLE_iff (x : Fin d → ℝ) (i j : Fin d) :
+    axisLE x i j ↔ |x j| < |x i| ∨ |x j| = |x i| ∧ i ≤ j :=
+  decide_eq_true_iff
+
+private theorem axisLE_trans (x : Fin d → ℝ) (i j k : Fin d)
+    (hij : axisLE x i j) (hjk : axisLE x j k) : axisLE x i k := by
+  apply (axisLE_iff _ _ _).mpr
+  rcases (axisLE_iff _ _ _).mp hij with hij | ⟨hij, ij⟩ <;>
+    rcases (axisLE_iff _ _ _).mp hjk with hjk | ⟨hjk, jk⟩
+  · exact Or.inl (hjk.trans hij)
+  · exact Or.inl (hjk.trans_lt hij)
+  · exact Or.inl (hjk.trans_eq hij)
+  · exact Or.inr ⟨hjk.trans hij, ij.trans jk⟩
+
+private theorem axisLE_total (x : Fin d → ℝ) (i j : Fin d) :
+    axisLE x i j || axisLE x j i := by
+  rw [Bool.or_eq_true, axisLE_iff, axisLE_iff]
+  rcases lt_trichotomy |x i| |x j| with h | h | h
+  · exact Or.inr (Or.inl h)
+  · exact (le_total i j).imp (fun hij => Or.inr ⟨h.symm, hij⟩) (fun hji => Or.inr ⟨h, hji⟩)
+  · exact Or.inl (Or.inl h)
+
+private theorem axisLE_antisymm (x : Fin d → ℝ) (i j : Fin d)
+    (hij : axisLE x i j) (hji : axisLE x j i) : i = j := by
+  rcases (axisLE_iff _ _ _).mp hij with a | ⟨a, ij⟩ <;>
+    rcases (axisLE_iff _ _ _).mp hji with b | ⟨b, ji⟩
+  · exact (a.asymm b).elim
+  · exact (a.ne b.symm).elim
+  · exact (b.ne a.symm).elim
+  · exact le_antisymm ij ji
+
 /-- The list of axes in decreasing magnitude order, with stable index ties. -/
-def sectorIndex (x : Fin d → ℝ) : Equiv.Perm (Fin d) :=
-  Tuple.sort (fun j => -|x j|)
+def sectorIndex (x : Fin d → ℝ) : Equiv.Perm (Fin d) where
+  toFun := FiniteAxisOrder.axisAt (axisLE x)
+  invFun := FiniteAxisOrder.rank (axisLE x)
+  left_inv := FiniteAxisOrder.rank_axisAt _
+  right_inv := FiniteAxisOrder.axisAt_rank _
 
 theorem sectorIndex_eq_iff (x : Fin d → ℝ) (π : Equiv.Perm (Fin d)) :
     sectorIndex x = π ↔ ∀ i j, i < j →
       (|x (π j)| < |x (π i)| ∨ (|x (π j)| = |x (π i)| ∧ π i < π j)) := by
-  rw [eq_comm, sectorIndex, Tuple.eq_sort_iff]
   constructor
-  · rintro ⟨hm, ht⟩ i j hij
-    have h : -|x (π i)| ≤ -|x (π j)| := hm hij.le
-    rcases (neg_le_neg_iff.mp h).lt_or_eq with hlt | heq
-    · exact Or.inl hlt
-    · exact Or.inr ⟨heq, ht i j hij (congrArg Neg.neg heq.symm)⟩
+  · rintro rfl i j hij
+    have h := FiniteAxisOrder.ordered _ (axisLE_trans x) (axisLE_total x) hij
+    rcases (axisLE_iff x _ _).mp h with h | ⟨h, hle⟩
+    · exact Or.inl h
+    · exact Or.inr ⟨h, lt_of_le_of_ne hle ((sectorIndex x).injective.ne hij.ne)⟩
   · intro h
-    constructor
-    · apply monotone_iff_forall_lt.mpr
-      intro i j hij
-      rcases h i j hij with hlt | ⟨heq, _⟩
-      · exact neg_le_neg hlt.le
-      · exact neg_le_neg heq.le
-    · intro i j hij heq
-      rcases h i j hij with hlt | ⟨_, ht⟩
-      · exact (hlt.ne (neg_inj.mp heq).symm).elim
-      · exact ht
+    have sorted (i j : Fin d) (hij : i < j) : axisLE x (π i) (π j) :=
+      (axisLE_iff _ _ _).mpr ((h i j hij).imp_right fun h => ⟨h.1, h.2.le⟩)
+    have same := FiniteAxisOrder.unique _ (axisLE_trans x) (axisLE_total x) (axisLE_antisymm x)
+      π (fun {_ _} he => π.injective he) π.surjective sorted
+    exact Equiv.ext (congrFun same)
 
 @[simp] theorem sectorIndex_neg (x : Fin d → ℝ) : sectorIndex (-x) = sectorIndex x := by
-  simp [sectorIndex]
+  apply (sectorIndex_eq_iff _ _).mpr
+  simpa only [Pi.neg_apply, abs_neg] using (sectorIndex_eq_iff x _).mp rfl
 
 @[simp] theorem sectorIndex_zero : sectorIndex (0 : Fin d → ℝ) = Equiv.refl _ := by
-  apply Tuple.sort_eq_refl_iff_monotone.mpr
+  apply (sectorIndex_eq_iff _ _).mpr
   intro i j hij
-  simp
+  exact Or.inr ⟨rfl, hij⟩
 
 /-- Borel measurability on Euclidean space and measurability on the lattice
 follow from the same finite collection of coordinate comparisons. -/
