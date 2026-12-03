@@ -48,14 +48,14 @@ All eight goals cover every finite $d\ge 2$ on the periodic torus $\mathbb T^d$ 
 | ☐ | Mejor | QFB | [D3-QFB](endpoints/subspines/D3-QFB.md) | 1 |
 | ☐ | Mejor | Domain equivalence | [D1-TRANSFER](endpoints/subspines/D1-TRANSFER.md) | 1 |
 | ☐ | Mejor | Fourierman | `Weak_Fourierman_B` extension | 3 |
-| ☐ | Mejor | Measureman | `measureman_B` extension | 2 |
+| ☐ | Mejor | Measureman | `measureman_B` extension | 1 |
 <!-- checkpoint-table:end -->
 
 The D1-TRANSFER checkpoint has a certified 3D reduction. Both cross-domain transfer proofs remain open. [H0108 native pass](https://github.com/randogelist/attack-on-stokes/actions/runs/46923960498)
 
 **Bridges to close** counts distinct bridge targets on that row’s route that still lack an accepted native proof in the tracker. A checked goal (☑) also has evidence for the assembled theorem at its stated scope. The two terminal rows share all 40 bridges. M8 also needs one actual obstruction witness, and M7 needs exact coverage for every datum in every required context.
 
-Fourierman follows the finite Fourier-square budget of the same maximal solution. Its two new domain bridges both use the QFB tail bridge. Measureman has two new domain bridges for a varying full-support Gaussian family under which global regularity and both large-data bounds hold with probability tending to one. In the periodic three-dimensional baseline these bounds are $\lVert a\rVert_2^2>R$ and $\lVert a\rVert_{\dot H^{1/2}}>R$ as $R\to\infty$. These four are planned checkpoint bridges outside the 69-job schedule. [Periodic Fourierman source](LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/WeakFouriermanB.lean#L53) · [Goal contracts and bridge roots](endpoints/MAIN_FRONTIER.json)
+Fourierman follows the finite Fourier-square budget of the same maximal solution. Its two new domain bridges both use the QFB tail bridge. Measureman has two new domain bridges for a varying full-support Gaussian family under which global regularity and both large-data bounds hold with probability tending to one. In the periodic three-dimensional baseline these bounds are $\lVert a\rVert_2^2>R$ and $\lVert a\rVert_{\dot H^{1/2}}>R$ as $R\to\infty$. These four domain bridges are tracked outside the 69-job schedule. The [Euclidean Measureman theorem](B-Tier-Mejor/MeasuremanEuclideanNativeEvent.lean) covers every finite dimension $d\ge 2$. The torus bridge remains open. [Periodic Fourierman source](LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/WeakFouriermanB/WeakFouriermanB.lean#L53) · [Goal contracts and bridge roots](endpoints/MAIN_FRONTIER.json)
 
 The proposed endpoints specify the shared inputs and the domain-specific hypotheses in dimensions $2$, $3$, $4$ and every $d\ge5$. The checklist command also checks that all eight goals cover both domains in each of these four cases. [Dimensional statements and assembly](endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.md) · [Coverage register](endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.json)
 
