@@ -6,7 +6,7 @@
 | --- | ---: | ---: | ---: |
 | Direct Mathlib import sites | 31 | 398 | 7.2% |
 | Distinct direct Mathlib import names | 13 | 181 | 6.7% |
-| Active project modules building without external imports | 9 | 597 | 1.5% |
+| Active project modules building without external imports | 9 | 598 | 1.5% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
