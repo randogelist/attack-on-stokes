@@ -1051,7 +1051,9 @@ SingularClosure.CountableCompactExtraction	Mathlib.Topology.Compactness.Compact	
 SingularClosure.CountableCompactExtraction	Mathlib.Topology.Separation.Hausdorff	mathlib
 SingularClosure.CountableCompactExtraction	NativeTopology.IncreasingSelection	project
 SingularClosure.CriticalAdmissibleTimes	Init	toolchain
-SingularClosure.CriticalAdmissibleTimes	Mathlib	mathlib
+SingularClosure.CriticalAdmissibleTimes	Mathlib.Analysis.SpecificLimits.Basic	mathlib
+SingularClosure.CriticalAdmissibleTimes	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	mathlib
+SingularClosure.CriticalAdmissibleTimes	SingularClosure.DescendingSelection	project
 SingularClosure.CriticalClassicalWeakMomentum	Init	toolchain
 SingularClosure.CriticalClassicalWeakMomentum	SingularClosure.CriticalPhysicalLpZero	project
 SingularClosure.CriticalClassicalWeakMomentum	SingularClosure.CriticalRoughTransport	project
@@ -1342,6 +1344,7 @@ SingularClosure.CriticalYoung	Mathlib.Analysis.SpecialFunctions.Pow.Real	mathlib
 SingularClosure.CriticalYoung	Mathlib.Tactic	mathlib
 SingularClosure.CubicBudget	Init	toolchain
 SingularClosure.CubicBudget	Mathlib	mathlib
+SingularClosure.DescendingSelection	Init	toolchain
 SingularClosure.DissipativeODE	Init	toolchain
 SingularClosure.DissipativeODE	Mathlib.Analysis.Calculus.ContDiff.FiniteDimension	mathlib
 SingularClosure.DissipativeODE	Mathlib.Analysis.InnerProductSpace.Calculus	mathlib

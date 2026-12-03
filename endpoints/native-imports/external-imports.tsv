@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	16	-
+open	mathlib	Mathlib	15	!=! SingularClosure.CriticalAdmissibleTimes
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -2785,7 +2785,7 @@ open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Meromorphic	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Series	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc	0	-
 open	mathlib	Mathlib.Analysis.SpecificLimits.ArithmeticGeometric	0	-
-open	mathlib	Mathlib.Analysis.SpecificLimits.Basic	1	-
+open	mathlib	Mathlib.Analysis.SpecificLimits.Basic	2	-
 open	mathlib	Mathlib.Analysis.SpecificLimits.Fibonacci	0	-
 open	mathlib	Mathlib.Analysis.SpecificLimits.FloorPow	0	-
 open	mathlib	Mathlib.Analysis.SpecificLimits.Normed	0	-
@@ -5964,7 +5964,7 @@ open	mathlib	Mathlib.MeasureTheory.Measure.HasOuterApproxClosed	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Hausdorff	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.IntegralCharFun	0	-
-open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	5	-
+open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	6	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Complex	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Integral	0	-

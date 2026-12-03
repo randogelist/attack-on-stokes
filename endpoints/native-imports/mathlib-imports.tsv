@@ -1,5 +1,5 @@
 imported_module	direct_project_importers	replaced_at
-Mathlib	16	-
+Mathlib	15	!=! SingularClosure.CriticalAdmissibleTimes
 Mathlib.Algebra.AddConstMap.Basic	0	-
 Mathlib.Algebra.AddConstMap.Equiv	0	-
 Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -2433,7 +2433,7 @@ Mathlib.Analysis.SpecialFunctions.Trigonometric.Meromorphic	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Series	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc	0	-
 Mathlib.Analysis.SpecificLimits.ArithmeticGeometric	0	-
-Mathlib.Analysis.SpecificLimits.Basic	1	-
+Mathlib.Analysis.SpecificLimits.Basic	2	-
 Mathlib.Analysis.SpecificLimits.Fibonacci	0	-
 Mathlib.Analysis.SpecificLimits.FloorPow	0	-
 Mathlib.Analysis.SpecificLimits.Normed	0	-
@@ -5612,7 +5612,7 @@ Mathlib.MeasureTheory.Measure.HasOuterApproxClosed	0	-
 Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd	0	-
 Mathlib.MeasureTheory.Measure.Hausdorff	0	-
 Mathlib.MeasureTheory.Measure.IntegralCharFun	0	-
-Mathlib.MeasureTheory.Measure.Lebesgue.Basic	5	-
+Mathlib.MeasureTheory.Measure.Lebesgue.Basic	6	-
 Mathlib.MeasureTheory.Measure.Lebesgue.Complex	0	-
 Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar	0	-
 Mathlib.MeasureTheory.Measure.Lebesgue.Integral	0	-

@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 26 | 400 | 6.1% |
-| Distinct direct Mathlib import names | 11 | 183 | 5.7% |
-| Active project modules building without external imports | 8 | 596 | 1.3% |
+| Direct Mathlib import sites | 30 | 399 | 7% |
+| Distinct direct Mathlib import names | 13 | 181 | 6.7% |
+| Active project modules building without external imports | 9 | 597 | 1.5% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -36,7 +36,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 16 | — |
+| `Mathlib` | 15 | `!=!` `SingularClosure.CriticalAdmissibleTimes` |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
 | `Mathlib.Algebra.MonoidAlgebra.Basic` | 1 | — |
@@ -86,7 +86,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.Fourier.LpSpace` | 3 | — |
 | `Mathlib.Analysis.FunctionalSpaces.SobolevInequality` | 2 | — |
 | `Mathlib.Analysis.InnerProductSpace.Adjoint` | 2 | — |
-| `Mathlib.Analysis.InnerProductSpace.Basic` | 5 | — |
+| `Mathlib.Analysis.InnerProductSpace.Basic` | 6 | — |
 | `Mathlib.Analysis.InnerProductSpace.Calculus` | 3 | — |
 | `Mathlib.Analysis.InnerProductSpace.LinearMap` | 1 | — |
 | `Mathlib.Analysis.InnerProductSpace.PiL2` | 5 | — |
@@ -111,7 +111,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.ODE.PicardLindelof` | 1 | — |
 | `Mathlib.Analysis.PSeries` | 2 | — |
 | `Mathlib.Analysis.Real.Pi.Bounds` | 0 | `!=!` `PriorityIdentities.FouriermanLattice`, `!=!` `Spine.Bridges.EuclideanSobolev`, `!=!` `Spine.Bridges.SobolevProduct`, `!=!` `Spine.Bridges.WR05C_L5_TRACE_Native` |
-| `Mathlib.Analysis.Real.Sqrt` | 1 | — |
+| `Mathlib.Analysis.Real.Sqrt` | 0 | `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Analysis.SpecialFunctions.Complex.Log` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Exp` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.ExpDeriv` | 4 | — |
@@ -129,7 +129,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.SpecialFunctions.SmoothTransition` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | 2 | — |
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` | 1 | — |
-| `Mathlib.Analysis.SpecificLimits.Basic` | 1 | — |
+| `Mathlib.Analysis.SpecificLimits.Basic` | 2 | — |
 | `Mathlib.Analysis.SumIntegralComparisons` | 1 | — |
 | `Mathlib.Data.Fin.Tuple.Sort` | 1 | — |
 | `Mathlib.Data.Fintype.Perm` | 1 | — |
@@ -176,7 +176,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Integral.Prod` | 3 | — |
 | `Mathlib.MeasureTheory.Measure.Count` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` | 2 | — |
-| `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` | 5 | — |
+| `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` | 6 | — |
 | `Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls` | 3 | — |
 | `Mathlib.MeasureTheory.Measure.Map` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.NullMeasurable` | 1 | — |
@@ -222,7 +222,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.MetricSpace.Contracting` | 3 | — |
 | `Mathlib.Topology.MetricSpace.PiNat` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 1 | — |
-| `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 2 | — |
+| `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Topology.Order.LeftRightNhds` | 0 | `!=!` `MethbokeAddon.WeakFouriermanB.LocalFront` |
 | `Mathlib.Topology.Order.ProjIcc` | 0 | `!=!` `Spine.Bridges.SpectralTrace` |
 | `Mathlib.Topology.Semicontinuity.Basic` | 0 | `!=!` `StrongMeasuremanActionContinuity` |
