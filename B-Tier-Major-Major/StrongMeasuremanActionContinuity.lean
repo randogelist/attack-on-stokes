@@ -1,7 +1,6 @@
 import StrongMeasuremanDatum
 import XRegular.GalerkinFlowContinuity
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Topology.Semicontinuity.Basic
 
 /-! Continuity of each cutoff action on a variable forward slab, and the
 closed finite budget sections of the original periodic smooth data. -/
@@ -57,8 +56,12 @@ theorem continuous_torusBudgetAction {P : Type*} [TopologicalSpace P] (ν : ℝ)
 /-- The supremum over all actual Galerkin cutoff actions is lower semicontinuous. -/
 theorem lowerSemicontinuous_torusBudget {P : Type*} [TopologicalSpace P] (ν : ℝ) (hν : 0 < ν)
     (a : P → SmoothDatum) (ha : Continuous (fun q : P × Vec => (a q.1).val q.2)) :
-    LowerSemicontinuous (fun p => ⨆ n, torusBudgetAction ν hν n (a p)) :=
-  lowerSemicontinuous_iSup fun n => (continuous_torusBudgetAction ν hν a ha n).lowerSemicontinuous
+    LowerSemicontinuous (fun p => ⨆ n, torusBudgetAction ν hν n (a p)) := by
+  intro p threshold hp
+  obtain ⟨n, hn⟩ := lt_iSup_iff.mp hp
+  have above : ∀ᶠ q in 𝓝 p, threshold < torusBudgetAction ν hν n (a q) :=
+    (continuous_torusBudgetAction ν hν a ha n).continuousAt (Ioi_mem_nhds hn)
+  exact above.mono fun q hq => hq.trans_le (le_iSup (fun k => torusBudgetAction ν hν k (a q)) n)
 
 theorem continuous_periodicCodeBudgetAction (ν : ℝ) (hν : 0 < ν) (n : ℕ) :
     Continuous (torusBudgetAction ν hν n ∘ periodicCodeDatum) :=
@@ -69,8 +72,16 @@ theorem lowerSemicontinuous_periodicCodeBudget (ν : ℝ) (hν : 0 < ν) :
   lowerSemicontinuous_torusBudget ν hν periodicCodeDatum continuous_periodicCodeDatum_joint
 
 theorem isClosed_periodicCodeBudgetSection (ν : ℝ) (hν : 0 < ν) (M : ℕ) :
-    IsClosed (budgetSection (fun z => ⨆ n, torusBudgetAction ν hν n (periodicCodeDatum z)) M) :=
-  (lowerSemicontinuous_periodicCodeBudget ν hν).isClosed_preimage (M : ℝ≥0∞)
+    IsClosed (budgetSection (fun z => ⨆ n, torusBudgetAction ν hν n (periodicCodeDatum z)) M) := by
+  have sections : budgetSection (fun z => ⨆ n, torusBudgetAction ν hν n (periodicCodeDatum z)) M =
+      ⋂ n, {z | torusBudgetAction ν hν n (periodicCodeDatum z) ≤ (M : ℝ≥0∞)} :=
+    Set.ext fun z => by
+      rw [mem_iInter]
+      change (⨆ n, torusBudgetAction ν hν n (periodicCodeDatum z)) ≤ (M : ℝ≥0∞) ↔
+        ∀ n, torusBudgetAction ν hν n (periodicCodeDatum z) ≤ (M : ℝ≥0∞)
+      exact iSup_le_iff
+  rw [sections]
+  exact isClosed_iInter fun n => isClosed_le (continuous_periodicCodeBudgetAction ν hν n) continuous_const
 
 #print axioms continuous_periodicCodeBudgetAction
 #print axioms lowerSemicontinuous_periodicCodeBudget
