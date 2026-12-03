@@ -1,3 +1,4 @@
+import MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.ConditionalCore
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.Data.Real.Basic
 
@@ -12,11 +13,6 @@ set_option autoImplicit false
 
 namespace StrongMeasureman.AllDimensions
 
-inductive Domain where
-  | torus
-  | wholeSpace
-
-abbrev Case := {d : ℕ // 2 ≤ d} × Domain
 abbrev Viscosity := {ν : ℝ // 0 < ν}
 
 /-- The selected global objects for one dimension, domain and viscosity. -/

@@ -61,12 +61,8 @@ theorem conditionalClosureOfNodes
     (hs : ∀ i ν, (M i ν).admitted ⊆ (M i ν).regular)
     (hr : ∀ i ν, WindowRoute (μ i) (M i ν) ∨ ActionRoute (μ i) (M i ν)) :
     FrontierSchema D μ M ∧ ∀ i ν,
-      (μ i) (M i ν).regularᶜ = 0 ∧ (μ i) ((M i ν).regular \ (M i ν).admitted) = 0 := by
-  have frontier := e5
-    (fun i ν => e3 i ν (e0 i) (e2 i (e1 i)) (hA i ν) (hs i ν))
-    (fun i ν => e4 i ν (e0 i) (hA i ν) (hs i ν))
-    hr
-  exact ⟨frontier, fun i ν => e6 i ν (frontier i ν)⟩
+      (μ i) (M i ν).regularᶜ = 0 ∧ (μ i) ((M i ν).regular \ (M i ν).admitted) = 0 :=
+  ConditionalCore.closureOfNodes e0 e1 e2 e3 e4 e5 e6 hA hs hr
 
 /-- Instantiate the seven hypotheses with the imported endpoints. Their existing
 proofs already include their predecessor lemmas. The model-specific premises

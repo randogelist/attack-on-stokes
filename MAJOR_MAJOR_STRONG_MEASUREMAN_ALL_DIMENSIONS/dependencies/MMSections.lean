@@ -17,21 +17,15 @@ variable {D : Type} (W : Windows.{0,0} D)
 abbrev Cost := ∀ m, W.Witness m → ℕ
 
 def finiteTraces (c : Cost W) (m k : ℕ) : Set D :=
-  {a | ∃ w : W.Witness m, W.trace m w = a ∧ c m w ≤ k}
+  ConditionalCore.traceWithin (W.trace m) (c m) k
 
 theorem finiteTraces_mono (c : Cost W) (m : ℕ) :
-    Monotone (finiteTraces W c m) := by
-  rintro i j hij a ⟨w, hw, hi⟩
-  exact ⟨w, hw, hi.trans hij⟩
+    Monotone (finiteTraces W c m) :=
+  fun _ _ hij _ h => ConditionalCore.traceWithin_mono hij h
 
 theorem finiteTraces_exhaust (c : Cost W) (m : ℕ) :
     (⋃ k, finiteTraces W c m k) = W.admitted m := by
   ext a
-  constructor
-  · intro h
-    obtain ⟨k, w, hw, _⟩ := mem_iUnion.mp h
-    exact ⟨w, hw⟩
-  · rintro ⟨w, hw⟩
-    exact mem_iUnion.mpr ⟨c m w, w, hw, le_refl _⟩
+  exact mem_iUnion.trans (ConditionalCore.exists_traceWithin_iff (W.trace m) (c m) a)
 
 end StrongMeasureman.AllDimensions
