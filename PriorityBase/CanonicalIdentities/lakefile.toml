@@ -444,6 +444,7 @@ globs = [
   "StrongMeasuremanCylinderMass",
   "StrongMeasuremanGaussianMarginals",
   "StrongMeasuremanRetainsCutoff",
+  "StrongMeasuremanInitialCap",
   "StrongMeasuremanDynamicalTail",
 ]
 
