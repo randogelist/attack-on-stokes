@@ -499,6 +499,7 @@ globs = [
   "StrongMeasuremanGaussianSupport",
   "StrongMeasuremanFullSupport",
   "StrongMeasuremanGaussianSmallSector",
+  "StrongMeasuremanRetainsCutoff",
 ]
 
 [[lean_lib]]
