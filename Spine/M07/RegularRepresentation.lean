@@ -1,4 +1,5 @@
 import Spine.M02.CriticalFixedPoint
+import Spine.M07.Readout
 
 /-! R01--R03: the lifted strict-admission atlas.
 
@@ -196,28 +197,12 @@ theorem gghRegularReadout_surjective
     smoothData smoothRef happrox a.val a.property
   exact ⟨w, Subtype.ext hw⟩
 
-/-- Equality of readout, not a linear kernel. -/
-def GGHReadoutSetoid {W V : Type*} (π : W → V) : Setoid W where
-  r x y := π x = π y
-  iseqv := ⟨fun _ => rfl, fun h => h.symm, fun h k => h.trans k⟩
-
-def gghQuotientReadout {W V : Type*} (π : W → V) :
-    Quotient (GGHReadoutSetoid π) → V :=
-  Quotient.lift π (fun _ _ h => h)
-
 /-- R03: the redundant representatives have a canonical set-level
 quotient bijection whenever their readout is surjective. -/
 theorem GGH_REGULAR_REPRESENTATION_QUOTIENT {W V : Type*}
     (π : W → V) (hs : Function.Surjective π) :
-    Function.Bijective (gghQuotientReadout π) := by
-  constructor
-  · intro x y
-    refine Quotient.inductionOn₂ x y ?_
-    intro a b hab
-    exact Quotient.sound hab
-  · intro v
-    obtain ⟨w, hw⟩ := hs v
-    exact ⟨Quotient.mk (GGHReadoutSetoid π) w, hw⟩
+    Function.Bijective (gghQuotientReadout π) :=
+  ⟨gghQuotientReadout_injective π, gghQuotientReadout_surjective hs⟩
 
 /-! R02c--R02f: construction of controlled reference charts.
 This extension derives the previous approximation premise from density

@@ -465,7 +465,7 @@ globs = ["PriorityBase.D4Wiener", "PriorityBase.D4WienerReadout"]
 name = "PeriodicReadoutSpine"
 srcDir = "../../LeanCutout/CompilePackets/Spine"
 roots = []
-globs = ["GGH", "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", "Spine.M02.CriticalFixedPoint", "Spine.M07.RegularRepresentation"]
+globs = ["GGH", "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", "Spine.M02.CriticalFixedPoint", "Spine.M07.Readout", "Spine.M07.RegularRepresentation"]
 
 [[lean_lib]]
 name = "HorizonContracts"

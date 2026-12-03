@@ -652,7 +652,7 @@ globs = [
   "Spine.M01.CriticalStokes",
   "Spine.M02.CriticalAdmission",
   "Spine.M02.CriticalFixedPoint",
-  "Spine.M07.RegularRepresentation",
+  "Spine.M07.Readout", "Spine.M07.RegularRepresentation",
 ]
 
 [[lean_lib]]
@@ -669,6 +669,7 @@ globs = [
   "StrongMeasuremanResolvedFieldTail",
   "StrongMeasuremanPhysicalFamilyLaw",
   "StrongMeasuremanPhysicalWindowLaw",
+  "StrongMeasuremanWindowCore",
   "StrongMeasuremanWindows",
   "StrongMeasuremanAtlas",
   "StrongMeasuremanDU03Comparison",
