@@ -49,3 +49,7 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.finite_test_relative_energy
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.two_path_test_bound
 #print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.tendsto_finiteTestWork
+#print axioms MethbokeAddon.QuasiFeffermanA.SpatialMomentumTest.uniform_comparison_energy_rate
+#print axioms MethbokeAddon.QuasiFeffermanA.uniform_initial_trace_of_test_approximation
+#print axioms MethbokeAddon.QuasiFeffermanA.SpatialMomentumTest.uniform_initial_energy_rate
+#print axioms MethbokeAddon.QuasiFeffermanA.SpatialMomentumTest.two_path_initial_rate

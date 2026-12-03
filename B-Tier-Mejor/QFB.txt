@@ -155,6 +155,23 @@ the sum of the time-derivative, convection and viscous work to the
 cross-energy increment. Identifying the individual fluxes in this limit
 for the constructed mild path is still required.
 
+For a smooth compactly supported solenoidal initial velocity a on R³, use
+a itself as a fixed test. Its bounded spatial derivative controls the
+convection work by the kinetic energy. Young’s inequality absorbs the
+pairing of its gradient with the actual weak gradient G. A constant K
+depending only on a and ν then gives, for every Leray–Hopf path from a,
+
+  ‖u(T) − a‖₂² + ν ∫₀ᵀ ‖G(s)‖₂² ds ≤ K T   (T ≥ 0).
+
+With an arbitrary L² datum b and the same fixed smooth reference a, the
+right side gains the initial distance ‖b − a‖₂² and K uses ‖b‖₂.
+Approximating b by such test fields in L² therefore gives one time window
+of strong initial continuity for all paths from b.
+
+Consequently any two paths from the original smooth trace a have squared L² distance at
+most 4 K T. The rate applies again on a translated Leray–Hopf window
+whose initial trace has this smooth compact representative.
+
 Deriving this inequality for the constructed mild solution and extending
 it through the full tail remain open. The native PriorityIdentities.SafeH1Restart
 check at e7ac0f991131 covers SafeH1Restart.exists_local_mild_future,
