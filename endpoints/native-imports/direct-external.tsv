@@ -95,7 +95,7 @@ mathlib	Mathlib.Analysis.SumIntegralComparisons	PriorityIdentities.FouriermanLat
 mathlib	Mathlib.Data.Fintype.Perm	PriorityIdentities.H1SectorPartition	-
 mathlib	Mathlib.Data.Pi.Interval	PriorityIdentities.FouriermanLattice	-
 mathlib	Mathlib.Data.Real.Basic	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects, Spine.M02.CriticalAdmission	-
-mathlib	Mathlib.Data.Set.BooleanAlgebra	StrongMeasuremanWindowSets	-
+mathlib	Mathlib.Data.Set.Basic	StrongMeasuremanWindowSets	-
 mathlib	Mathlib.Dynamics.Ergodic.MeasurePreserving	QFA.Endpoints.Restart.TimeTranslate, QuasiFeffermanB.TimeTranslate	-
 mathlib	Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct	StrongMeasuremanGaussianModes	-
 mathlib	Mathlib.LinearAlgebra.CrossProduct	MethbokeAddon.FDSNR3.Contracts	-
@@ -147,6 +147,7 @@ mathlib	Mathlib.MeasureTheory.Measure.Restrict	QuasiFeffermanB.Endpoints.LerayHo
 mathlib	Mathlib.MeasureTheory.Measure.SeparableMeasure	StrongMeasuremanPhysicalForce	-
 mathlib	Mathlib.MeasureTheory.Measure.Support	StrongMeasuremanGaussianSupport	-
 mathlib	Mathlib.MeasureTheory.Measure.Typeclasses.Probability	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects, StrongMeasuremanFiniteSections, StrongMeasuremanProbability	-
+mathlib	Mathlib.Order.SetNotation	StrongMeasuremanWindowSets	-
 mathlib	Mathlib.Probability.Distributions.Gaussian.Basic	StrongMeasuremanGaussianLimits	-
 mathlib	Mathlib.Probability.Distributions.Gaussian.Real	StrongMeasuremanGaussianCoefficients, StrongMeasuremanGaussianMarginals, StrongMeasuremanGaussianTailBounds	-
 mathlib	Mathlib.Probability.Independence.InfinitePi	StrongMeasuremanGaussianCoefficients	-

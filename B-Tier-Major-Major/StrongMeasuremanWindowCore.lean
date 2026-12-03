@@ -97,6 +97,17 @@ theorem global_iff_all_windows (r : W.Realization globalTrace) (a : D) :
     obtain ⟨g, hg⟩ := r.realize c
     exact ⟨g, (r.trace_preserved g 0).symm.trans ((congrArg (W.read 0) (hg 0)).trans (hc 0))⟩
 
+/-- Checking any cofinal collection of horizons suffices, even if they are unordered. -/
+theorem global_iff_cofinal_windows (r : W.Realization globalTrace) (a : D)
+    {I : Type _} (horizon : I → Nat) (cofinal : ∀ n, ∃ i, n ≤ horizon i) :
+    (∃ g, globalTrace g = a) ↔ ∀ i, W.HasTrace (horizon i) a := by
+  apply (W.global_iff_all_windows r a).trans
+  constructor
+  · exact fun h i => h (horizon i)
+  · intro h n
+    obtain ⟨i, hi⟩ := cofinal n
+    exact W.shorten hi (h i)
+
 theorem missing_global_iff_missing_window (r : W.Realization globalTrace) (a : D) :
     (¬ ∃ g, globalTrace g = a) ↔ ∃ n, ¬ W.HasTrace n a := by
   rw [W.global_iff_all_windows r a]

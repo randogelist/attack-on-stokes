@@ -2144,7 +2144,8 @@ StrongMeasuremanTraceMeasurability	MeasuremanAnalyticEvents	project
 StrongMeasuremanWindowCore	Init	toolchain
 StrongMeasuremanWindowCore	Spine.M07.Readout	project
 StrongMeasuremanWindowSets	Init	toolchain
-StrongMeasuremanWindowSets	Mathlib.Data.Set.BooleanAlgebra	mathlib
+StrongMeasuremanWindowSets	Mathlib.Data.Set.Basic	mathlib
+StrongMeasuremanWindowSets	Mathlib.Order.SetNotation	mathlib
 StrongMeasuremanWindowSets	StrongMeasuremanWindowCore	project
 StrongMeasuremanWindows	Init	toolchain
 StrongMeasuremanWindows	StrongMeasuremanProbability	project

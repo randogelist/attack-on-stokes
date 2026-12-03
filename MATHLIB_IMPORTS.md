@@ -4,8 +4,8 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 38 | 396 | 8.8% |
-| Distinct direct Mathlib import names | 17 | 180 | 8.6% |
+| Direct Mathlib import sites | 39 | 397 | 8.9% |
+| Distinct direct Mathlib import names | 18 | 181 | 9% |
 | Active project modules building without external imports | 13 | 602 | 2.1% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
@@ -140,7 +140,8 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Data.Fintype.Perm` | 1 | — |
 | `Mathlib.Data.Pi.Interval` | 1 | — |
 | `Mathlib.Data.Real.Basic` | 2 | — |
-| `Mathlib.Data.Set.BooleanAlgebra` | 1 | — |
+| `Mathlib.Data.Set.Basic` | 1 | — |
+| `Mathlib.Data.Set.BooleanAlgebra` | 0 | `!=!` `StrongMeasuremanWindowSets` |
 | `Mathlib.Dynamics.Ergodic.MeasurePreserving` | 2 | — |
 | `Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct` | 1 | — |
 | `Mathlib.LinearAlgebra.CrossProduct` | 1 | — |
@@ -193,6 +194,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Measure.SeparableMeasure` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.Support` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` | 3 | — |
+| `Mathlib.Order.SetNotation` | 1 | — |
 | `Mathlib.Probability.Distributions.Gaussian.Basic` | 1 | — |
 | `Mathlib.Probability.Distributions.Gaussian.Real` | 3 | — |
 | `Mathlib.Probability.Independence.InfinitePi` | 1 | — |

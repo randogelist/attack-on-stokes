@@ -4360,9 +4360,9 @@ Mathlib.Data.Seq.Computation	0	-
 Mathlib.Data.Seq.Defs	0	-
 Mathlib.Data.Seq.Parallel	0	-
 Mathlib.Data.Set.Accumulate	0	-
-Mathlib.Data.Set.Basic	0	-
+Mathlib.Data.Set.Basic	1	-
 Mathlib.Data.Set.BoolIndicator	0	-
-Mathlib.Data.Set.BooleanAlgebra	1	-
+Mathlib.Data.Set.BooleanAlgebra	0	!=! StrongMeasuremanWindowSets
 Mathlib.Data.Set.Card	0	-
 Mathlib.Data.Set.Card.Arithmetic	0	-
 Mathlib.Data.Set.CoeSort	0	-
@@ -6241,7 +6241,7 @@ Mathlib.Order.Set	0	-
 Mathlib.Order.SetAccumulate	0	-
 Mathlib.Order.SetDissipate	0	-
 Mathlib.Order.SetIsMax	0	-
-Mathlib.Order.SetNotation	0	-
+Mathlib.Order.SetNotation	1	-
 Mathlib.Order.Shrink	0	-
 Mathlib.Order.Std	0	-
 Mathlib.Order.Sublattice	0	-
