@@ -13,6 +13,9 @@ build LeanCutout/CompilePackets/Spine \
   +Spine.Bridges.PriorityBaseDimensional:leanArts \
   +PriorityIdentities.PhasePowerPeriodic:leanArts
 build PriorityBase/H0108 \
+  +PriorityBase.CriticalPath:leanArts \
+  +PriorityBase.EnstrophyBootstrap:leanArts \
+  +PriorityBase.LowModeAction:leanArts \
   +PriorityBase.PeriodicAscent:leanArts \
   +PriorityBase.PeriodicAscentInteraction:leanArts \
   +PriorityBase.DimensionalH0108:leanArts \
