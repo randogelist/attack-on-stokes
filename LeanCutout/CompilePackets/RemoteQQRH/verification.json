@@ -1,0 +1,98 @@
+{
+  "repository": "randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS",
+  "revision": "ae2d1401c94fa8d4c3c2d178d8a2965df0010718",
+  "lean_version": "4.33.0",
+  "lean_commit": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "source_register_sha256": "ec66aa7b92f1a03fbfd91ad04f1ebcbc31a85bc0ae2d22c82e91eba8849ebb90",
+  "checker_sha256": "3df703756a95a0f346ffcc41df71582e71cec8082e26ef345ab37e3bb97d589a",
+  "upstream_modules": 110,
+  "freshly_built_modules": 111,
+  "fresh_cache_restores": 111,
+  "cache_namespace": "RemoteQQRH",
+  "audited_declarations": {
+    "QQRH.two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QQRH.ten": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QQRH.eleven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QQRH.of_sq_lt_122": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QQRH.second_full_x_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QQRH.second_full_x_range_anchor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QQRH.second_full_x_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHMaster.QQRH_thirteen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHMaster.actualAngularSlope_nonnegative_on_known_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHMaster.native_RH_of_angularResidualNonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHMaster.native_RH_iff_angularResidualNonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHMaster.rh_iff_allSlopeQQRH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHMaster.rh_iff_cofinalSlopeQQRH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checked_roots": {
+    "QQRH": {
+      "depHash": "59e096d863b4b42f",
+      "olean": "989740c4e5f2ddd9.olean"
+    },
+    "RHMaster.AngularCoverage": {
+      "depHash": "e5112e68284188cf",
+      "olean": "5ad3a85ca3852e64.olean"
+    },
+    "RHMaster.QQRHClosure": {
+      "depHash": "b20a6cd85cbf8311",
+      "olean": "13ac7b32359f2150.olean"
+    },
+    "RemoteQQRHChecks": {
+      "depHash": "d85baf4703db1135",
+      "olean": "7afed2b0a3ff3ad4.olean"
+    }
+  }
+}
