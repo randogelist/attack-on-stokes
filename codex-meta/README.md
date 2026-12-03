@@ -5,3 +5,4 @@ These edited notes preserve the reasoning behind project decisions. Each note na
 | Date | Discussion |
 | --- | --- |
 | 2026-12-03 | [What would close the periodic Strong Measureman theorem?](2026-12-03-t3-strong-measureman.md) The A-Tier criterion, the choice of global witness, the remaining Gaussian estimate, and how the workers coordinate. |
+| 2026-12-03 | [What did Helper 2 contribute to ZERGRUSH?](2026-12-03-zergrush-helper-2.md) Original-trace construction, the closure signal, and the remaining high-helicity burst estimate. |
