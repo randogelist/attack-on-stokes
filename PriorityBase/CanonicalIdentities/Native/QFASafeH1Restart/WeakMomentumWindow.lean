@@ -120,6 +120,7 @@ theorem LerayHopf.continuousOn_test_pairing {ν : ℝ} {a : SpatialL2}
     f.smooth.continuous.memLp_of_hasCompactSupport f.compact_support
   apply (h.weak_continuity (hf.toLp f.value)).congr
   intro t _
+  change f.pairing u t = inner ℝ (u t) (hf.toLp f.value)
   rw [L2.inner_def]
   apply integral_congr_ae
   filter_upwards [hf.coeFn_toLp] with x hx
@@ -148,9 +149,11 @@ theorem WeakMomentum.locallyIntegrableOn_test_flux {ν : ℝ} {u : Velocity} {G 
   have hi := h.time_integrability (f.timeTest b b.contDiff b.hasCompactSupport hb)
   simp_rw [f.time_slice, f.convection_slice, f.dissipation_slice] at hi
   let U := Metric.ball t b.rIn
-  have hU : U ⊆ Ioi 0 := fun x hx =>
-    hb (by rw [b.tsupport_eq]; exact Metric.closedBall_subset_closedBall
-      b.rIn_lt_rOut.le (Metric.ball_subset_closedBall hx))
+  have hU : U ⊆ Ioi 0 := by
+    intro x hx
+    apply hb
+    rw [b.tsupport_eq]
+    exact Metric.closedBall_subset_closedBall b.rIn_lt_rOut.le (Metric.ball_subset_closedBall hx)
   have h1 : ∀ x ∈ U, b x = 1 := fun _ hx => b.one_of_mem_closedBall (Metric.ball_subset_closedBall hx)
   have hn : U ∈ 𝓝[Ioi 0] t := nhdsWithin_le_nhds (Metric.ball_mem_nhds t b.rIn_pos)
   have localize (g : ℝ → ℝ) (hg : IntegrableOn (fun x => b x * g x) (Ioi 0) volume) :
@@ -272,18 +275,19 @@ private theorem eqOn_Icc_const_of_zero_mean {a b : ℝ} (hab : a < b) (R : ℝ �
         intervalIntegral.integral_const_mul, iw]
       simp [d]
     have eq := h g hg gs mass
+    have hψR : IntervalIntegrable (fun t => ψ t * R t) volume a b :=
+      (hψ.continuous.continuousOn.mul hR).intervalIntegrable_of_Icc hab.le
+    have hwR : IntervalIntegrable (fun t => w t * R t) volume a b :=
+      (hw.continuous.continuousOn.mul hR).intervalIntegrable_of_Icc hab.le
     have eq' : (∫ t in a..b, ψ t * R t) - d * c = 0 := by
       dsimp [g] at eq
       simp_rw [sub_mul, mul_assoc] at eq
-      rwa [intervalIntegral.integral_sub
-        ((hψ.continuous.continuousOn.mul hR).intervalIntegrable_of_Icc hab.le)
-        (((hw.continuous.continuousOn.mul hR).intervalIntegrable_of_Icc hab.le).const_mul d),
+      rwa [intervalIntegral.integral_sub hψR (hwR.const_mul d),
         intervalIntegral.integral_const_mul] at eq
     change (∫ t, ψ t * (R t - c)) = 0
     rw [← win _ (fun t ht => hψs (fun he => ht (by simp [he])))]
     simp_rw [mul_sub]
-    rw [intervalIntegral.integral_sub
-      ((hψ.continuous.continuousOn.mul hR).intervalIntegrable_of_Icc hab.le)
+    rw [intervalIntegral.integral_sub hψR
       ((hψ.continuous.intervalIntegrable _ _).mul_const c), intervalIntegral.integral_mul_const]
     exact eq'
   apply Measure.eqOn_Icc_of_ae_eq volume hab.ne _ hR continuousOn_const
@@ -311,7 +315,7 @@ theorem LerayHopf.test_pairing_increment {ν : ℝ} {a₀ : SpatialL2}
     hF.absolutelyContinuousOnInterval_intervalIntegral (c := a) (by simp)
   have hPc : ContinuousOn P (Icc a b) := (uIcc_of_le hab.le) ▸ hP.continuousOn
   have hq : ContinuousOn q (Icc a b) := (h.continuousOn_test_pairing f).mono
-    (fun _ hx => (hpos hx).le)
+    (fun t ht => show 0 ≤ t from ha.le.trans ht.1)
   obtain ⟨c, he⟩ := eqOn_Icc_const_of_zero_mean hab (fun t => q t - P t) (hq.sub hPc) (by
     intro g hg hs hz
     let k := fun t => ∫ r in a..t, g r
