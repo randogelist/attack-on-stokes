@@ -1,0 +1,26 @@
+{
+  "endpoint": "QNSED unconditional QFA anchors in dimension three",
+  "source_revision": "37fdf3fe60a8f55f75f226c61307581a4bdb5058",
+  "compiler": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "runner": "WSL Leaner",
+  "package": "PriorityBase/CanonicalIdentities",
+  "build": "lake --no-cache build +XRegular.QNSED:leanArts",
+  "verification": "Successful Lake build and independent Lean import of XRegular.QNSED with declaration and axiom checks.",
+  "artifact": "XRegular/QNSED.olean",
+  "artifact_sha256": "72c5805e1fec13b969059094102498c55a31808cc02376e5b8bc21dab041a7e2",
+  "declarations": [
+    "AttackOnStokes.QFAEquivalence3.QFA_finite_horizon",
+    "AttackOnStokes.QFAEquivalence3.exists_nonzero_qfa_finite_horizon",
+    "AttackOnStokes.QFAEquivalence3.exists_ne_zero_physicalH1Sigma",
+    "AttackOnStokes.QFAEquivalence3.qfa_h1_local",
+    "AttackOnStokes.QFAEquivalence3.qfa_energy_approximation",
+    "AttackOnStokes.QFAEquivalence3.qfa_from_qfb_datum",
+    "AttackOnStokes.QFAEquivalence3.small_data_mild_on_horizon"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,6 +1,6 @@
 # PriorityBase in dimension d
 
-The ten rows below follow the [Priority-Base table](../README.md#priority-base). In the PDE statements, the two domains are Euclidean space ℝᵈ and the unit torus 𝕋ᵈ. The viscosity ν is fixed when comparing domains. Each theorem uses the native datum or solution class indicated in its statement.
+The table below gives dimensional extensions of the [Priority-Base entries](../README.md#priority-base). The [unconditional QFA anchors](#unconditional-qfa-anchors) apply in dimension three. In the PDE statements, the two domains are Euclidean space ℝᵈ and the unit torus 𝕋ᵈ. The viscosity ν is fixed when comparing domains. Each theorem uses the native datum or solution class indicated in its statement.
 
 | Original endpoint | Generalized statement | Scope of the proof |
 |---|---|---|
@@ -37,11 +37,15 @@ For the uniqueness clause, two candidate whole-space futures agree if they are w
 
 In the direction T³ → ℝ³, `qfb_to_wholeSpace_mild` starts with **any supplied admissible QFB path**. At a slice of its regular tail, Piola localization gives smooth, compactly supported, divergence-free data agreeing with the periodic representative throughout any prescribed ball. The native QFA fixed point evolves those data at the same viscosity on a positive time interval. The local L² error against the periodic continuation tends to zero as elapsed time tends to zero. The window can depend on the ball and the slice. Under the A/B equivalence and all-data periodic smooth solvability, the same localized datum also admits a global finite-energy classical evolution. [Torus slices and physical mild restarts](CanonicalIdentities/XRegular/QNSEDPhysicalRestart.lean)
 
+### Unconditional QFA anchors
+
 Given any ν > 0 and H > 0, `QFA_finite_horizon` gives a positive H¹ radius. Every whole-space solenoidal datum in that ball starts its own nonlinear mild solution on [0, H + 1], and its sharp physical cutoff is less than 1. This leaves more than H units of evolution beyond the cutoff. The solution is unique in a common path ball. Lean also constructs a nonzero datum in the admissible class for each H. The data radius can decrease as H grows. [Finite-horizon theorem](CanonicalIdentities/XRegular/QFAFiniteHorizon.lean)
 
 Every solenoidal H¹ datum has a positive mild interval from its exact velocity and gradient. For arbitrary solenoidal L² data, the heat-regularized initial velocities converge to the original datum in full-volume L². For each tolerance, their nonlinear mild solutions stay within that tolerance on positive intervals whose lengths may shrink with regularization. [Exact H¹ data](CanonicalIdentities/XRegular/QFAH1Window.lean) · [L² approximation](CanonicalIdentities/XRegular/QFAEnergyApproximation.lean)
 
 Starting with the torus datum alone, `qfa_from_qfb_datum` chooses one periodic weak path for all strict tail times. Every later slice gives a localized whole-space mild window, and the same conclusion holds for every admissible periodic path from that datum. [Datum-only QFB transfer](CanonicalIdentities/XRegular/QFAFromQFB.lean)
+
+### Comparison with whole-space weak paths
 
 In `QFA_mod`, the localized QFB solution and every supplied Euclidean Leray–Hopf path from its datum approach each other in full-volume L² at elapsed time zero. If the datum is nonzero, each such weak path has a positive native H¹ restart before its physical QFA cutoff and a mild evolution from that exact state. The zero datum satisfies full QFA. Under relative-energy balance, the two H¹ states agree at any native restart inside the localized window. [Merged QFA endpoint](CanonicalIdentities/XRegular/QFAMod.lean) · [Trace comparison](CanonicalIdentities/XRegular/QNSEDTraceComparison.lean)
 
