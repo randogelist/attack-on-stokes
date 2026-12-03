@@ -177,3 +177,7 @@ The five CJ edges are additive: two common mathematical bridge candidates, one c
 [Machine-readable junction register](CONJECTURAL_CLOSURE_JUNCTION.json) · [Constructive entrypoints](CONSTRUCTIVE_ENTRYPOINTS.md) · [Original periodic Ehrenfest](EHRENFEST_T3_PHYSICAL_INDEX.md)
 
 **Native source references:** extracted module links now resolve to [LeanCutout/](../LeanCutout/README.md). Exact upstream source identities remain in [the cutout manifest](../LeanCutout/MANIFEST.json) and the machine-readable source records; historical audit links remain unchanged. Extracted source is not newly verified.
+
+## XRegular source supplement
+
+The [periodic action candidate](../PriorityBase/CanonicalIdentities/XRegular.lean) and [endpoint amendment notes](X_REGULAR_AMENDMENTS.txt) address the ordinary lifetime part of CJ01 and the conditional comparison in CJ03. Native admission, record-charge calibration, and the two terminal hypotheses retain their registered status. No new pass is recorded.

@@ -1,4 +1,4 @@
-import QFASafeH1Restart.WeakMomentumWindow
+import QFASafeH1Restart.RelativeEnergyTests
 import QFASafeH1Restart.FourierForcing
 
 open MeasureTheory Set Filter
@@ -46,3 +46,10 @@ end MethbokeAddon.QuasiFeffermanA
 #print axioms MethbokeAddon.QuasiFeffermanA.measurable_forcedHeatMode
 #print axioms MethbokeAddon.QuasiFeffermanA.forcedHeatMode_spectral_budget
 #print axioms MethbokeAddon.QuasiFeffermanA.exists_restart_forcing_fourier
+#print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.finite_test_relative_energy
+#print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.two_path_test_bound
+#print axioms MethbokeAddon.QuasiFeffermanA.LerayHopf.tendsto_finiteTestWork
+#print axioms MethbokeAddon.QuasiFeffermanA.SpatialMomentumTest.uniform_comparison_energy_rate
+#print axioms MethbokeAddon.QuasiFeffermanA.uniform_initial_trace_of_test_approximation
+#print axioms MethbokeAddon.QuasiFeffermanA.SpatialMomentumTest.uniform_initial_energy_rate
+#print axioms MethbokeAddon.QuasiFeffermanA.SpatialMomentumTest.two_path_initial_rate

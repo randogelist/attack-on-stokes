@@ -1,5 +1,9 @@
 # Attack on Stokes
 
+<!-- leaner-cache:start -->
+**Local Lean cache on Leaner: 137.72 GiB** (147,876,220,928 bytes) · 2026-12-03 09:55 UTC · [Cached endpoints](cache.txt)
+<!-- leaner-cache:end -->
+
 **GGH — A Hilbert-geometric representation of Navier–Stokes regularity**
 
 The objective is to represent ordinary NSE regularity through a geometric Hilbert space, with smooth readout, local Lie structure and compatible density. The common representation theorem is independent of the two alternative terminal conjectures.
@@ -16,6 +20,16 @@ The objective is to represent ordinary NSE regularity through a geometric Hilber
 **Status:** B-Tier theorem architecture. Native PDE realization remains in progress; neither terminal conjecture has been resolved.
 
 [Project goal](PROJECT_GOAL.txt) · [Unforced statements](docs/UNFORCED.md) · [Forced statements](docs/FORCED.md) · [CI on WSL-Leaner](ci/README.md) · [Formalization and evidence](docs/FORMALIZATION.md) · [Bridge source index](endpoints/BRIDGE_SOURCE_INDEX.md) · [Detailed bridge dossiers](endpoints/BRIDGE_DETAIL_INDEX.md) · [Local Lean endpoints by bridge step](endpoints/SUBSPINE_CUTOUT_ENDPOINTS.md) · [Native source refinements](endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md) · [Bridge interface and acceptance index](endpoints/BRIDGE_INTERFACE_INDEX.md) · [GGH characterisation](docs/CHARACTERISATION.md)
+
+<a id="checkpoint_major_major"></a>
+
+## Checkpoint_Major_Major · B-Tier
+
+**First target** · `T3_STRONG_MEASUREMAN` · [Theorem register and open dependencies](endpoints/STRONG_MEASUREMAN_THEOREMS.md)
+
+[**T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN**](B-Tier-Major-Major/Strong_measureman.txt) asks whether probability-one global GGH admission on the unit three-torus is equivalent to admission on the whole space at the same viscosity, with one fixed Gaussian law per domain. The derivation gives sufficient conditions for each direction. Fixed-law budget coverage, native admission and the unconditional equivalence remain open. A nonempty null set of physical counterexamples is permitted.
+
+The shared 3D GGH lemma in §9 reduces global admission to countably many trace-preserving horizon tests, conditional on restriction and global realization. The cross-domain probability estimates remain separate.
 
 <a id="checkpoint_major"></a>
 <a id="checkpoint_mejor"></a>
@@ -416,6 +430,10 @@ The original physical-time three-dimensional periodic `EHRENFEST_OBSTRUCTION` is
 ---
 
 ## Conjectural closure junction
+
+[Periodic X = REGULAR candidate](PriorityBase/CanonicalIdentities/XRegular.lean) · [B-Tier derivation](PriorityBase/CanonicalIdentities/XRegular/B-Tier.txt) · [Endpoint amendments](endpoints/X_REGULAR_AMENDMENTS.txt)
+
+The opt-in `+XRegular:leanArts` target specializes a general action comparison to the unit three-torus and its strict QFB window. Compilation and the axiom audit are pending. The existing checkpoint evidence is unchanged.
 
 The existing constructive and obstructive conjectures M7/M8 now have a common proposed canonical Galerkin-action junction. CJ-C asks for bounded critical action along a cutoff subsequence at every smooth datum and required horizon; CJ-O asks for one fixed datum and finite horizon with eventual action escape. These are complementary under native calibration, not two additional conjectures. The original physical stopped Ehrenfest premise is a sufficient obstructive provider, not a proved witness.
 
