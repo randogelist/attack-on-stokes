@@ -107,6 +107,14 @@ def actualWork {ν : ℝ} {hν : 0 < ν} {d : PhysicalH1Sigma}
     inner ℝ (u t) (q t) + transport (u t) (grad w t) (u t) -
       ν * mixedGradient w G t
 
+/-- Actual time-integrability of the three weak work terms. -/
+def WorkIntegrability {ν : ℝ} {hν : 0 < ν} {d : PhysicalH1Sigma}
+    (w : H1MildWindow hν d) (q : ℝ → SpatialL2)
+    (u : Velocity) (G : WeakGradient) : Prop :=
+  (IntervalIntegrable (fun t => inner ℝ (u t) (q t)) volume 0 w.duration) ∧
+  (IntervalIntegrable (fun t => transport (u t) (grad w t) (u t)) volume 0 w.duration) ∧
+  IntervalIntegrable (mixedGradient w G) volume 0 w.duration
+
 /-- C04s. Genuine integrability and convergence of the moving-test work
 to the actual work, rather than only convergence to endpoint pairings. -/
 def C04 (g : TestGraphCalibration) : Prop :=
@@ -114,11 +122,7 @@ def C04 (g : TestGraphCalibration) : Prop :=
     (q : ℝ → SpatialL2), MildRate w q →
     ∀ u G, LerayHopf ν (d.val 0) u G →
     ∀ (m : MovingTests g w.duration (state w) q),
-      (IntervalIntegrable
-        (fun t => inner ℝ (u t) (q t)) volume 0 w.duration) ∧
-      (IntervalIntegrable
-        (fun t => transport (u t) (grad w t) (u t)) volume 0 w.duration) ∧
-      (IntervalIntegrable (mixedGradient w G) volume 0 w.duration) ∧
+      WorkIntegrability w q u G ∧
       ∀ r ∈ Ioc (0 : ℝ) w.duration,
         Tendsto (fun k => finiteTestWork ν r u G (m.tests k) (m.coeff k))
           atTop (𝓝 (actualWork w q u G r))
@@ -176,7 +180,7 @@ def C05Signed : Prop :=
   ∀ ν (hν : 0 < ν) (d : PhysicalH1Sigma) (w : H1MildWindow hν d)
     (q : ℝ → SpatialL2), MildRate w q →
       ∀ u G, LerayHopf ν (d.val 0) u G →
-        CrossIdentity w q u G → SignedCrossIdentity w u G
+        WorkIntegrability w q u G → CrossIdentity w q u G → SignedCrossIdentity w u G
 
 /-- Keep the integrated gradient polarization explicit; its proof must
 supply integrability and is a separate elementary analytic adapter. -/
@@ -249,10 +253,10 @@ theorem edge_conditional_comparison (g : TestGraphCalibration)
   intro d w u G hu
   obtain ⟨q,hq⟩ := edge_mild_rate w
   obtain ⟨m⟩ := moving ν hν d w q hq
-  have lim := (work ν hν d w q hq u G hu m).2.2.2
+  obtain ⟨intg,lim⟩ := work ν hν d w q hq u G hu m
   have cross := edge_cross_identity w q hu m lim
   exact edge_relative_balance w hu (kinetic ν hν d w)
-    (signed ν hν d w q hq u G hu cross) (edges.polarization ν hν d w u G hu)
+    (signed ν hν d w q hq u G hu intg cross) (edges.polarization ν hν d w u G hu)
 
 end
 end AttackOnStokes.QFAEquivalence3.BottomUp
