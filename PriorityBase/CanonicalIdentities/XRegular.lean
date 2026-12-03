@@ -2,7 +2,6 @@ import XRegular.Action
 import XRegular.Comparison
 import XRegular.Terminal
 import MethbokeAddon.WeakFouriermanB.SmoothDatum
-import Mathlib.Tactic.FieldSimp
 
 /-! Integrated action of the native spherical Galerkin family on the unit torus.
 No assumed Galerkin approximation, regularity, or GGH admission. -/
@@ -28,12 +27,18 @@ private theorem affine_square (ν x y : ℝ) (hν : 0 < ν) (hx : 0 ≤ x)
     ENNReal.ofReal y ^ 2 ≤
       ENNReal.ofReal (25 * ν ^ 3) * ENNReal.ofReal (x ^ 2 / ν ^ 3) +
         ENNReal.ofReal 25 := by
-  have hb : 0 ≤ 2 * x + 3 := by linarith
+  have hν3 : 0 < ν ^ 3 := pow_pos hν 3
+  have hb : 0 ≤ 2 * x + 3 := add_nonneg (mul_nonneg zero_le_two hx) (Nat.cast_nonneg 3)
   have he : 25 * ν ^ 3 * (x ^ 2 / ν ^ 3) = 25 * x ^ 2 := by
-    field_simp [ne_of_gt hν] <;> ring
+    rw [mul_assoc, mul_div_cancel₀ _ hν3.ne']
   have hs : (2 * x + 3) ^ 2 ≤ 25 * ν ^ 3 * (x ^ 2 / ν ^ 3) + 25 := by
     rw [he]
-    nlinarith [sq_nonneg (x - 1)]
+    -- Completing the square leaves (3x − 2)² plus twelve times (x² + 1).
+    calc
+      (2 * x + 3) ^ 2 ≤ (2 * x + 3) ^ 2 + (3 * x - 2) ^ 2 + 12 * (x ^ 2 + 1) :=
+        (le_add_of_nonneg_right (sq_nonneg _)).trans
+          (le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg 12) (add_nonneg (sq_nonneg x) zero_le_one)))
+      _ = 25 * x ^ 2 + 25 := by ring
   calc
     ENNReal.ofReal y ^ 2 ≤ ENNReal.ofReal (2 * x + 3) ^ 2 :=
       pow_le_pow_left' (ENNReal.ofReal_le_ofReal hy) 2
@@ -41,8 +46,10 @@ private theorem affine_square (ν x y : ℝ) (hν : 0 < ν) (hx : 0 ≤ x)
     _ ≤ ENNReal.ofReal (25 * ν ^ 3 * (x ^ 2 / ν ^ 3) + 25) :=
       ENNReal.ofReal_le_ofReal hs
     _ = _ := by
-      rw [ENNReal.ofReal_add (by positivity : 0 ≤ 25 * ν ^ 3 * (x ^ 2 / ν ^ 3))
-        (by positivity : (0 : ℝ) ≤ 25), ENNReal.ofReal_mul (by positivity : 0 ≤ 25 * ν ^ 3)]
+      have h25 : (0 : ℝ) ≤ 25 := Nat.cast_nonneg 25
+      have hfactor := mul_nonneg h25 hν3.le
+      rw [ENNReal.ofReal_add (mul_nonneg hfactor (div_nonneg (sq_nonneg x) hν3.le)) h25,
+        ENNReal.ofReal_mul hfactor]
 
 /-- Native realization of the same record used by the general domain endpoint. -/
 theorem T3_ACTION_COMPARISON
@@ -64,7 +71,7 @@ theorem T3_ACTION_COMPARISON
     intro t ht
     unfold torusDensity
     apply ENNReal.ofReal_le_ofReal
-    apply div_le_div_of_nonneg_right _ (by positivity)
+    apply div_le_div_of_nonneg_right _ (pow_nonneg hν.le 3)
     exact pow_le_pow_left₀ (canonicalD_nonneg ν hν a n t) (hn t ht) 2
   · intro t ht hbefore
     obtain ⟨S, _, htS, hSτ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hbefore
@@ -156,8 +163,9 @@ theorem T3_GLOBAL_PAIR_UNIQUE (ν : ℝ) (hν : 0 < ν) (a : SmoothDatum)
     (t : ℝ) (ht : 0 ≤ t) : u t = v t ∧ p t = q t := by
   obtain ⟨τ, U, P, F⟩ :=
     smooth_datum_maximal_classical_front_exists ν hν a.val a.property
-  have hT : 0 < t + 1 := by linarith
-  have hmem : t ∈ Ico (0 : ℝ) (t + 1) := ⟨ht, by linarith⟩
+  have hnext : t < t + 1 := lt_add_of_pos_right t zero_lt_one
+  have hT : 0 < t + 1 := ht.trans_lt hnext
+  have hmem : t ∈ Ico (0 : ℝ) (t + 1) := ⟨ht, hnext⟩
   have hu' := F.agreement (t + 1) u p hT
     (global_smooth_to_initial_front ν (t + 1) a.val u p hu) t hmem
   have hv' := F.agreement (t + 1) v q hT
