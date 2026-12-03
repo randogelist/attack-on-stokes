@@ -87,7 +87,6 @@ globs = [
   "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
   "MethbokeAddon.WeakFouriermanB.LocalCubicBarrier",
   "MethbokeAddon.WeakFouriermanB.LocalExistence",
-  "MethbokeAddon.WeakFouriermanB.LocalFront",
   "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification",
   "MethbokeAddon.WeakFouriermanB.LocalGalerkinBounds",
   "MethbokeAddon.WeakFouriermanB.LocalGalerkinCompactness",
@@ -138,10 +137,14 @@ globs = [
   "QuasiFeffermanB.Endpoints.WeakH0Limit",
   "QuasiFeffermanB.EnergyWeakContinuity",
   "NativeTopology.IncreasingSelection",
+  "NativeTopology.HilbertTrace",
   "SingularClosure.CountableCompactExtraction",
+  "SingularClosure.DescendingSelection",
+  "SingularClosure.CriticalAdmissibleTimes",
   "SingularClosure.SobolevArzelaAscoli",
   "MethbokeAddon.FeffermanFamily.LocalBlowup",
   "SingularClosure.PeriodicFourierInjective",
+  "MethbokeAddon.WeakFouriermanB.LocalFront",
 ]
 
 [[lean_lib]]
@@ -239,7 +242,6 @@ globs = [
   "SingularClosure.CoordinateAverage",
   "SingularClosure.CoordinateAverageCalculus",
   "SingularClosure.CoordinateAverageOrthogonal",
-  "SingularClosure.CriticalAdmissibleTimes",
   "SingularClosure.CriticalClassicalWeakMomentum",
   "SingularClosure.CriticalComplexSobolev",
   "SingularClosure.CriticalCubeL2",
@@ -480,6 +482,7 @@ globs = [
   "XRegular.StrongMeasuremanBudget",
   "XRegular.QFBEquivalence3",
   "XRegular.QFAEquivalence3",
+  "XRegular.QNSED",
   "XRegular.GalerkinFlowMeasurability",
   "XRegular.GalerkinFlowContinuity",
   "XRegular.GalerkinMeasurableData",
@@ -563,6 +566,7 @@ globs = [
   "StrongMeasuremanGaussianCoefficients",
   "StrongMeasuremanGaussianDecay",
   "StrongMeasuremanGaussianModes",
+  "GaussianCoordinates",
 ]
 
 [[lean_lib]]
@@ -693,6 +697,7 @@ globs = [
   "StrongMeasuremanPhysicalFamilyLaw",
   "StrongMeasuremanPhysicalWindowLaw",
   "StrongMeasuremanWindowCore",
+  "StrongMeasuremanWindowSets",
   "StrongMeasuremanWindows",
   "StrongMeasuremanProbability",
   "StrongMeasuremanNullSets",
@@ -717,6 +722,7 @@ globs = [
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.ConditionalClosure",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E0_Objects.MMObjects",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E1_Sections.MMSections",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E1_Sections.FiniteTraceCore",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E2_WindowMass.MMWindowMass",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E3_WindowRoute.MMWindowRoute",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E4_ActionRoute.MMActionRoute",

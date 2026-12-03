@@ -194,4 +194,4 @@ globs = ["StrongMeasuremanGlobalForcing", "StrongMeasuremanHorizonResponse", "St
 name = "StrongMeasuremanAtlas"
 srcDir = "../../../B-Tier-Major-Major"
 roots = ["StrongMeasuremanAtlas", "StrongMeasuremanSmallAtlas", "StrongMeasuremanWindows"]
-globs = ["StrongMeasuremanAtlas", "StrongMeasuremanSmallAtlas", "StrongMeasuremanWindowCore", "StrongMeasuremanWindows", "StrongMeasuremanProbability", "StrongMeasuremanNullSets"]
+globs = ["StrongMeasuremanAtlas", "StrongMeasuremanSmallAtlas", "StrongMeasuremanWindowCore", "StrongMeasuremanWindowSets", "StrongMeasuremanWindows", "StrongMeasuremanProbability", "StrongMeasuremanNullSets"]

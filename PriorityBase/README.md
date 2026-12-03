@@ -17,11 +17,25 @@ The ten rows below follow the [Priority-Base table](../README.md#priority-base).
 
 The [firstFour theorem](../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/PriorityBaseDimensional.lean) collects the first four rows at a common d = q + 2 and a common positive viscosity.
 
+## QNSED
+
+**QNSED** is the shared tag for three statements in dimension three at fixed positive viscosity.
+
+| Statement | Role and proof status | Lean source |
+| --- | --- | --- |
+| NSE_A ↔ NSE_B | Whole-space and periodic smooth-data solvability. H0108 proves the reduction to two obstruction transfers. The transfers remain open. | [H0108 reduction](H0108/PriorityBase/H0108.lean) |
+| QFB | Periodic smooth tails, energy equality and future uniqueness on the unit three-torus. PO07 is proved. | [PO07 theorem](../LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean) |
+| QFA | The corresponding physical smooth-tail statement on ℝ³. The assembly is verified under its hypotheses. The all-data theorem remains open. | [Physical QFA statement](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/PhysicalRoot.lean) |
+
 In dimension three, the native H0108 and PO07 theorems use the same torus datum. At each fixed ν > 0, the whole-space and periodic solvability statements are equivalent exactly when existence of a whole-space obstruction is equivalent to existence of a periodic maximal classical front ending at or before its datum’s QFB cutoff. Every Leray–Hopf path from that datum has a smooth tail, energy equality and a unique future after each strictly later time. The two cross-domain obstruction transfers remain open. [Three-dimensional QFB equivalence](CanonicalIdentities/XRegular/QFBEquivalence3.lean)
 
 The three-dimensional whole-space QFA target quantifies over every divergence-free finite-energy datum on ℝ³ and every Leray–Hopf path from it. Its strict cutoff is 8‖a‖₂⁴/(27π⁴ν⁵). The zero datum satisfies the target. For every path from a nonzero datum, Lean constructs an H¹ restart strictly before that cutoff. Given the smooth-data NSE_A ↔ NSE_B equivalence at each positive viscosity, QFA is equivalent to transferring a whole-space tail failure to a periodic PO07 failure at the same viscosity. PO07 rules out the periodic failure. Constructing that transfer for the original weak paths remains open. [QFA equivalence and sharp-cutoff restart](CanonicalIdentities/XRegular/QFAEquivalence3.lean) · [Pinned physical QFA statement](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/PhysicalRoot.lean)
 
 For the uniqueness clause, two candidate whole-space futures agree if they are weak limits of periodic futures compared from the same restart trace with the same spatial probes. If whole-space time δ corresponds to torus time δ/c for c > 0, the periodic cutoff covers every strict QFA start exactly when 27π²c‖b‖₂⁴ ≤ 64‖a‖₂⁴, where b and a are the torus and whole-space data. At equal nonzero norms and c = 1, the periodic cutoff is strictly later. Constructing approximations with the required clocks and limits remains open. [Cutoff comparison and uniqueness of the limits](CanonicalIdentities/XRegular/QFAEquivalence3.lean)
+
+The Lean theorem `QNSED` assembles physical QFA in dimension three under the smooth-data A/B equivalence and explicit analytic hypotheses. At each viscosity, the equivalence either gives smooth solvability on both domains or gives obstructions on both. In each case the assembly needs whole-space weak existence for nonzero energy data and periodic comparisons for every path and competing future. Smooth representatives, convergence of the differential terms, kinetic energy loss, accumulated dissipation, and velocity probes suffice to pass the periodic equation, energy equality, and uniqueness to the original path. With the uniform cutoff comparison, ordinary cell scaling cannot also match the full initial energy of a nonzero datum. Full QFA remains open. [QNSED and its hypotheses](CanonicalIdentities/XRegular/QNSED.lean)
+
+## Verification
 
 From a checkout with the pinned Lean toolchain and package dependencies, run the [family check](check-generalizations.sh) from the repository root. Each target uses the Lake package that owns its inputs.
 

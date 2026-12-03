@@ -207,7 +207,25 @@ def registered_external_modules(package):
         return {row["imported_module"] for row in reader}
 
 
-def endpoint_results(roots, package: ActivePackage, lean=None) -> dict[str, bool]:
+def audit_declaration(compiler, scratch, module, declaration):
+    # A facade must export the registered proof in this same isolated environment.
+    probe = f"""import {module}
+import Lean
+open Lean in
+run_cmd do
+  let axioms ← collectAxioms ``{declaration}
+  for axiomName in axioms do
+    unless #[`propext, `Classical.choice, `Quot.sound].contains axiomName do
+      throwError "unexpected proof axiom: {{axiomName}}"
+"""
+    result = subprocess.run([compiler, "--stdin"], input=probe, text=True, capture_output=True,
+                            cwd=scratch, env=isolated_env() | {"LEAN_PATH": str(scratch)})
+    if result.returncode:
+        raise ValueError(f"{module} failed its isolated proof audit for {declaration}\n"
+                         + result.stdout + result.stderr)
+
+
+def endpoint_results(roots, package: ActivePackage, lean=None, *, declarations=None) -> dict[str, bool]:
     """Rebuild each root in isolation. Unrecognized imports and setup errors propagate."""
     compiler, _, libdir = pinned_compiler(package, lean)
     outcomes = {}
@@ -226,6 +244,8 @@ def endpoint_results(roots, package: ActivePackage, lean=None) -> dict[str, bool
             except ProjectSourceFailure:
                 outcomes[root] = False
             else:
+                if declarations and root in declarations:
+                    audit_declaration(compiler, directory, root, declarations[root])
                 outcomes[root] = True
     return outcomes
 

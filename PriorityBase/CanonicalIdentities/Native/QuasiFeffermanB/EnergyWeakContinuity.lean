@@ -1,3 +1,4 @@
+import NativeTopology.HilbertTrace
 import SingularClosure.CriticalSpacesCutoff
 import Mathlib.Analysis.InnerProductSpace.Basic
 
@@ -118,28 +119,8 @@ theorem energy_complex_strong_tendsto_of_inner_and_norm_bound
     {l : Filter ι} {f : ι → E} {a : E}
     (hinner : Tendsto (fun i => Complex.re (inner ℂ (f i) a)) l (𝓝 (‖a‖ ^ 2)))
     (hbound : ∀ᶠ i in l, ‖f i‖ ^ 2 ≤ ‖a‖ ^ 2) :
-    Tendsto f l (𝓝 a) := by
-  have hupper : Tendsto
-      (fun i => 2 * ‖a‖ ^ 2 - 2 * Complex.re (inner ℂ (f i) a)) l (𝓝 0) := by
-    have hc : Tendsto (fun _ : ι => 2 * ‖a‖ ^ 2) l (𝓝 (2 * ‖a‖ ^ 2)) :=
-      tendsto_const_nhds
-    have ht : Tendsto (fun i => 2 * Complex.re (inner ℂ (f i) a))
-        l (𝓝 (2 * ‖a‖ ^ 2)) := tendsto_const_nhds.mul hinner
-    simpa only [sub_self] using hc.sub ht
-  have hsquare : Tendsto (fun i => ‖f i - a‖ ^ 2) l (𝓝 (0 : ℝ)) := by
-    apply squeeze_zero' (Eventually.of_forall (fun i => sq_nonneg ‖f i - a‖))
-      ?_ hupper
-    filter_upwards [hbound] with i hi
-    rw [norm_sub_sq (𝕜 := ℂ)]
-    change ‖f i‖ ^ 2 - 2 * Complex.re (inner ℂ (f i) a) + ‖a‖ ^ 2 ≤
-      2 * ‖a‖ ^ 2 - 2 * Complex.re (inner ℂ (f i) a)
-    linarith
-  have hsqrt := Real.continuous_sqrt.continuousAt.tendsto.comp hsquare
-  have hn : Tendsto (fun i => ‖f i - a‖) l (𝓝 (0 : ℝ)) := by
-    simpa only [Function.comp_def, Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero]
-      using hsqrt
-  apply tendsto_iff_dist_tendsto_zero.mpr
-  simpa only [dist_eq_norm] using hn
+    Tendsto f l (𝓝 a) :=
+  NativeTopology.tendsto_of_energy_pairing (𝕜 := ℂ) hinner hbound
 
 theorem ENERGY_H0_STRONG_INITIAL_TRACE
     (U : ℝ → TorusSobolev 0)

@@ -1,5 +1,4 @@
 import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import SingularClosure.CountableCompactExtraction
 import Mathlib.Tactic.Linarith
 
@@ -66,19 +65,23 @@ theorem not_locally_bounded (hU : LocalVelocityBlowup U a T) :
 theorem not_continuousAt (hU : LocalVelocityBlowup U a T) :
     ¬ ContinuousAt (fun z : ℝ × X => U z.1 z.2) (T, a) := by
   intro hcont
-  obtain ⟨r, hr, hsmall⟩ := Metric.continuousAt_iff.mp hcont 1 zero_lt_one
-  have hM : 0 < ‖U T a‖ + 1 := by linarith [norm_nonneg (U T a)]
-  obtain ⟨t, x, ht, htT, hrt, hrx, hlarge⟩ := hU (‖U T a‖ + 1) hM r hr r hr
-  have htime : dist t T < r := by
-    rw [Real.dist_eq, abs_of_neg (sub_neg.mpr htT)]
-    linarith
-  have hpair : dist (t, x) (T, a) < r := by
-    simpa only [Prod.dist_eq, max_lt_iff] using And.intro htime hrx
+  apply hU.not_locally_bounded
+  let C := ‖U T a‖ + 1
+  have near : {z : ℝ × X | U z.1 z.2 ∈ Metric.ball (U T a) 1} ∈ 𝓝 (T, a) :=
+    hcont (Metric.ball_mem_nhds _ zero_lt_one)
+  rw [nhds_prod_eq] at near
+  obtain ⟨A, hA, B, hB, hab⟩ := Filter.mem_prod_iff.mp near
+  obtain ⟨δ, hδ, htime⟩ := Metric.mem_nhds_iff.mp hA
+  obtain ⟨ε, hε, hspace⟩ := Metric.mem_nhds_iff.mp hB
+  refine ⟨ε, hε, δ, hδ, C, ?_⟩
+  intro t x _ hlt ht hx
+  have hdist : dist t T < δ := by
+    simpa [Real.dist_eq, abs_of_neg (sub_neg.mpr hlt)] using ht
   have hdiff : ‖U t x - U T a‖ < 1 := by
-    simpa only [dist_eq_norm] using hsmall hpair
-  have hnorm : ‖U t x‖ ≤ ‖U t x - U T a‖ + ‖U T a‖ :=
-    norm_le_norm_sub_add (U t x) (U T a)
-  linarith
+    have hball : U t x ∈ Metric.ball (U T a) 1 := hab (Set.mk_mem_prod (htime hdist) (hspace hx))
+    simpa only [Metric.mem_ball, dist_eq_norm] using hball
+  dsimp [C]
+  linarith [norm_le_norm_sub_add (U t x) (U T a)]
 
 /-- Any competing field that agrees at all positive preterminal times fails
 to be jointly continuous at the blowup point. Same-force NSE uniqueness is a
@@ -98,15 +101,14 @@ theorem of_sequence (t : ℕ → ℝ) (x : ℕ → X)
     (hlarge : Tendsto (fun n => ‖U (t n) (x n)‖) atTop atTop) :
     LocalVelocityBlowup U a T := by
   intro M hM ε hε δ hδ
-  have htnear : ∀ᶠ n in atTop, dist (t n) T < δ :=
-    Metric.tendsto_nhds.mp htend δ hδ
-  have hxnear : ∀ᶠ n in atTop, dist (x n) a < ε :=
-    Metric.tendsto_nhds.mp hxend ε hε
+  have htnear : ∀ᶠ n in atTop, T - δ < t n :=
+    htend.eventually (Ioi_mem_nhds (sub_lt_self T hδ))
+  have hxnear : ∀ᶠ n in atTop, x n ∈ Metric.ball a ε :=
+    hxend.eventually (Metric.ball_mem_nhds a hε)
   have hnorm : ∀ᶠ n in atTop, M < ‖U (t n) (x n)‖ :=
     hlarge.eventually (eventually_gt_atTop M)
   obtain ⟨n, htn, hxn, hnormn⟩ := (htnear.and (hxnear.and hnorm)).exists
   refine ⟨t n, x n, (ht n).1, (ht n).2, ?_, hxn, hnormn⟩
-  rw [Real.dist_eq, abs_of_neg (sub_neg.mpr (ht n).2)] at htn
   linarith
 
 end LocalVelocityBlowup

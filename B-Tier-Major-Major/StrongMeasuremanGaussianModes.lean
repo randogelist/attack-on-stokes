@@ -2,7 +2,7 @@ import StrongMeasuremanGaussianCoefficients
 import MeasuremanPeriodicData
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct
-import Mathlib.Tactic.FinCases
+import GaussianCoordinates
 
 /-! The two real transverse polarizations and their trigonometric waves on
 the period-one physical three-torus. -/
@@ -77,7 +77,7 @@ private theorem cross_perp_right (v w : Vector) : ⟪w, cross v w⟫ = 0 := by
   simp [cross, EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct_comm]
 
 theorem direction_perp (k : Frequency) (p : Fin 2) : ⟪direction k, polarization k p⟫ = 0 := by
-  fin_cases p
+  refine GaussianCoordinates.polarization_cases (P := fun i => ⟪direction k, polarization k i⟫ = 0) ?_ ?_ p
   · exact perp_first k
   · by_cases hk : k = 0
     · subst k
@@ -103,7 +103,8 @@ theorem orthonormal_polarization (k : Frequency) (hk : k ≠ 0) :
   change ⟪first k, second k⟫ = 0 at hp
   rw [orthonormal_iff_ite]
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [polarization,
+  induction i using GaussianCoordinates.polarization_cases <;>
+    induction j using GaussianCoordinates.polarization_cases <;> simp [polarization,
     h₁, h₂, hp, real_inner_comm (first k) (second k)]
 
 /-- False selects cosine (the real part), true selects sine (the imaginary

@@ -1,5 +1,5 @@
 imported_module	direct_project_importers	replaced_at
-Mathlib	16	-
+Mathlib	15	!=! SingularClosure.CriticalAdmissibleTimes
 Mathlib.Algebra.AddConstMap.Basic	0	-
 Mathlib.Algebra.AddConstMap.Equiv	0	-
 Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -2034,7 +2034,7 @@ Mathlib.Analysis.FunctionalSpaces.SobolevInequality	2	-
 Mathlib.Analysis.Hofer	0	-
 Mathlib.Analysis.InnerProductSpace.Adjoint	2	-
 Mathlib.Analysis.InnerProductSpace.Affine	0	-
-Mathlib.Analysis.InnerProductSpace.Basic	5	-
+Mathlib.Analysis.InnerProductSpace.Basic	6	-
 Mathlib.Analysis.InnerProductSpace.Calculus	3	-
 Mathlib.Analysis.InnerProductSpace.CanonicalTensor	0	-
 Mathlib.Analysis.InnerProductSpace.Coalgebra	0	-
@@ -2328,7 +2328,7 @@ Mathlib.Analysis.Real.Pi.Irrational	0	-
 Mathlib.Analysis.Real.Pi.Leibniz	0	-
 Mathlib.Analysis.Real.Pi.Wallis	0	-
 Mathlib.Analysis.Real.Spectrum	0	-
-Mathlib.Analysis.Real.Sqrt	1	-
+Mathlib.Analysis.Real.Sqrt	0	!=! QFA.Endpoints.Restart.HilbertTrace
 Mathlib.Analysis.Seminorm	0	-
 Mathlib.Analysis.SpecialFunctions.Arcosh	0	-
 Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean	0	-
@@ -2433,7 +2433,7 @@ Mathlib.Analysis.SpecialFunctions.Trigonometric.Meromorphic	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Series	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc	0	-
 Mathlib.Analysis.SpecificLimits.ArithmeticGeometric	0	-
-Mathlib.Analysis.SpecificLimits.Basic	1	-
+Mathlib.Analysis.SpecificLimits.Basic	2	-
 Mathlib.Analysis.SpecificLimits.Fibonacci	0	-
 Mathlib.Analysis.SpecificLimits.FloorPow	0	-
 Mathlib.Analysis.SpecificLimits.Normed	0	-
@@ -4362,7 +4362,7 @@ Mathlib.Data.Seq.Parallel	0	-
 Mathlib.Data.Set.Accumulate	0	-
 Mathlib.Data.Set.Basic	0	-
 Mathlib.Data.Set.BoolIndicator	0	-
-Mathlib.Data.Set.BooleanAlgebra	0	-
+Mathlib.Data.Set.BooleanAlgebra	1	-
 Mathlib.Data.Set.Card	0	-
 Mathlib.Data.Set.Card.Arithmetic	0	-
 Mathlib.Data.Set.CoeSort	0	-
@@ -5612,7 +5612,7 @@ Mathlib.MeasureTheory.Measure.HasOuterApproxClosed	0	-
 Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd	0	-
 Mathlib.MeasureTheory.Measure.Hausdorff	0	-
 Mathlib.MeasureTheory.Measure.IntegralCharFun	0	-
-Mathlib.MeasureTheory.Measure.Lebesgue.Basic	5	-
+Mathlib.MeasureTheory.Measure.Lebesgue.Basic	6	-
 Mathlib.MeasureTheory.Measure.Lebesgue.Complex	0	-
 Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar	0	-
 Mathlib.MeasureTheory.Measure.Lebesgue.Integral	0	-
@@ -7361,7 +7361,7 @@ Mathlib.Tactic.FieldSimp	3	-
 Mathlib.Tactic.FieldSimp.Attr	0	-
 Mathlib.Tactic.FieldSimp.Discharger	0	-
 Mathlib.Tactic.FieldSimp.Lemmas	0	-
-Mathlib.Tactic.FinCases	4	-
+Mathlib.Tactic.FinCases	2	!=! StrongMeasuremanGaussianDecay, !=! StrongMeasuremanGaussianModes
 Mathlib.Tactic.Find	0	-
 Mathlib.Tactic.FindSyntax	0	-
 Mathlib.Tactic.Finiteness	0	-
@@ -7399,7 +7399,7 @@ Mathlib.Tactic.IntervalCases	0	-
 Mathlib.Tactic.IrreducibleDef	0	-
 Mathlib.Tactic.Lemma	0	-
 Mathlib.Tactic.Lift	0	-
-Mathlib.Tactic.Linarith	11	!=! Spine.M02.CriticalAdmission
+Mathlib.Tactic.Linarith	10	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections
 Mathlib.Tactic.Linarith.Datatypes	0	-
 Mathlib.Tactic.Linarith.Frontend	0	-
 Mathlib.Tactic.Linarith.Lemmas	0	-
@@ -8077,7 +8077,7 @@ Mathlib.Topology.MetricSpace.ProperSpace.Real	0	-
 Mathlib.Topology.MetricSpace.Pseudo.Basic	1	-
 Mathlib.Topology.MetricSpace.Pseudo.Constructions	0	-
 Mathlib.Topology.MetricSpace.Pseudo.Defs	0	-
-Mathlib.Topology.MetricSpace.Pseudo.Lemmas	2	-
+Mathlib.Topology.MetricSpace.Pseudo.Lemmas	0	!=! MethbokeAddon.FeffermanFamily.LocalBlowup, !=! QFA.Endpoints.Restart.HilbertTrace
 Mathlib.Topology.MetricSpace.Pseudo.Pi	0	-
 Mathlib.Topology.MetricSpace.Pseudo.Real	0	-
 Mathlib.Topology.MetricSpace.Sequences	0	-
@@ -8135,7 +8135,7 @@ Mathlib.Topology.Order.Lattice	0	-
 Mathlib.Topology.Order.LawsonTopology	0	-
 Mathlib.Topology.Order.LeftRight	0	-
 Mathlib.Topology.Order.LeftRightLim	0	-
-Mathlib.Topology.Order.LeftRightNhds	1	-
+Mathlib.Topology.Order.LeftRightNhds	0	!=! MethbokeAddon.WeakFouriermanB.LocalFront
 Mathlib.Topology.Order.LiminfLimsup	0	-
 Mathlib.Topology.Order.LocalExtr	0	-
 Mathlib.Topology.Order.LowerUpperTopology	0	-
@@ -8147,7 +8147,7 @@ Mathlib.Topology.Order.OrderClosed	0	-
 Mathlib.Topology.Order.OrderClosedExtr	0	-
 Mathlib.Topology.Order.PartialSups	0	-
 Mathlib.Topology.Order.Priestley	0	-
-Mathlib.Topology.Order.ProjIcc	1	-
+Mathlib.Topology.Order.ProjIcc	0	!=! Spine.Bridges.SpectralTrace
 Mathlib.Topology.Order.Real	0	-
 Mathlib.Topology.Order.Rolle	0	-
 Mathlib.Topology.Order.ScottTopology	0	-

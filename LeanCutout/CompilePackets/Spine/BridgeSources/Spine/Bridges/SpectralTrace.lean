@@ -1,6 +1,5 @@
 import Spine.Bridges.WeakTime
 import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Order.ProjIcc
 
 namespace AttackOnStokes.Bridges.SpectralTrace
 
@@ -8,6 +7,18 @@ open Set Filter MeasureTheory
 open scoped ENNReal Interval Topology InnerProductSpace
 
 noncomputable section
+
+/-- Physical time with the endpoint values continued outside the closed window. -/
+def clipTime (T t : ℝ) : ℝ := max 0 (min t T)
+
+theorem clipTime_mem {T : ℝ} (hT : 0 ≤ T) (t : ℝ) : clipTime T t ∈ Icc 0 T :=
+  ⟨le_max_left _ _, max_le hT (min_le_right _ _)⟩
+
+theorem clipTime_of_mem {T t : ℝ} (ht : t ∈ Icc 0 T) : clipTime T t = t := by
+  rw [clipTime, min_eq_left ht.2, max_eq_right ht.1]
+
+theorem continuous_clipTime (T : ℝ) : Continuous (clipTime T) :=
+  continuous_const.max (continuous_id.min continuous_const)
 
 def timeSq {H : Type*} [NormedAddCommGroup H] (T : ℝ) (u : ℝ → H) := ∫ r in Icc 0 T, ‖u r‖^2
 
@@ -175,10 +186,12 @@ theorem exists_trace {T : ℝ} (hT : 0 < T) {u v : ℝ → H}
     exact (Real.le_sqrt (norm_nonneg _) (by
       unfold bound timeSq; positivity)).mpr (he nm.1 nm.2 x x.property)
   obtain ⟨p,hp⟩ := cauchySeq_tendsto_of_complete cz
-  let p' : ℝ → H := fun r => p (projIcc 0 T hT.le r)
-  have hp' : Continuous p' := p.continuous.comp continuous_projIcc
+  let time (r : ℝ) : Icc 0 T := ⟨clipTime T r, clipTime_mem hT.le r⟩
+  let p' : ℝ → H := fun r => p (time r)
+  have hp' : Continuous p' := p.continuous.comp ((continuous_clipTime T).subtype_mk _)
   have hpoint (r : ℝ) (hr : r ∈ Icc 0 T) : Tendsto (fun n => z n r) atTop (𝓝 (p' r)) := by
-    dsimp only [p']; rw [projIcc_of_mem hT.le hr]
+    have ht : time r = ⟨r, hr⟩ := Subtype.ext (clipTime_of_mem hr)
+    dsimp only [p']; rw [ht]
     exact (continuous_eval_const (⟨r,hr⟩ : Icc 0 T)).continuousAt.tendsto.comp hp
   have hrep : p' =ᵐ[μ] a := by
     filter_upwards [hze,ae_restrict_mem measurableSet_Icc] with r he hr

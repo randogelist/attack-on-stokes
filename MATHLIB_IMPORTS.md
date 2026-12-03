@@ -4,9 +4,10 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 22 | 404 | 5.2% |
-| Distinct direct Mathlib import names | 9 | 185 | 4.6% |
-| Active project modules building without external imports | 7 | 596 | 1.2% |
+| Direct Mathlib import sites | 31 | 399 | 7.2% |
+| Distinct direct Mathlib import names | 13 | 182 | 6.7% |
+| Active project modules building without external imports | 10 | 599 | 1.6% |
+| Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
 The full dependency graph still includes **8,312 Mathlib modules** and **378 modules from other external packages**.
@@ -15,13 +16,29 @@ A closed site is a reviewed replacement of one import in one project caller. A d
 
 [Every transitive Mathlib import](endpoints/native-imports/mathlib-imports.tsv) · [Current callers by import](endpoints/native-imports/direct-external.tsv) · [Replacement proofs](endpoints/native-imports/README.md#verified-replacements)
 
+## Registered stages
+
+A stage closes after its public module builds in isolation and exports the registered declaration using only Lean’s standard axioms.
+
+| Stage | Declaration | Native build |
+| --- | --- | --- |
+| [E0 · Shared objects](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E0_Objects/MMObjects.lean) | `full_of_null_gap` | Open |
+| [E1 · Finite sections](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E1_Sections/MMSections.lean) | `finiteTraces_exhaust` | Open |
+| [E2 · Mass of all windows](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E2_WindowMass/MMWindowMass.lean) | `window_mass` | Open |
+| [E3 · Window route](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E3_WindowRoute/MMWindowRoute.lean) | `frontier_of_windows` | Open |
+| [E4 · Action route](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E4_ActionRoute/MMActionRoute.lean) | `frontier_of_actions` | Open |
+| [E5 · Conditional assembly](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E5_Frontier/MMFrontier.lean) | `MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes` | Open |
+| [E6 · Consequence](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/MMExceptions.lean) | `sparse_exceptions` | Open |
+
+E1 supporting proof [`TraceSections.least_cost`](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E1_Sections/FiniteTraceCore.lean) builds in isolation `!=!`.
+
 ## Direct Mathlib imports
 
 Each row gives the current number of project callers. Each `!=!` identifies a caller whose former import has a verified replacement.
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 16 | — |
+| `Mathlib` | 15 | `!=!` `SingularClosure.CriticalAdmissibleTimes` |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |
 | `Mathlib.Algebra.MonoidAlgebra.Basic` | 1 | — |
@@ -71,7 +88,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.Fourier.LpSpace` | 3 | — |
 | `Mathlib.Analysis.FunctionalSpaces.SobolevInequality` | 2 | — |
 | `Mathlib.Analysis.InnerProductSpace.Adjoint` | 2 | — |
-| `Mathlib.Analysis.InnerProductSpace.Basic` | 5 | — |
+| `Mathlib.Analysis.InnerProductSpace.Basic` | 6 | — |
 | `Mathlib.Analysis.InnerProductSpace.Calculus` | 3 | — |
 | `Mathlib.Analysis.InnerProductSpace.LinearMap` | 1 | — |
 | `Mathlib.Analysis.InnerProductSpace.PiL2` | 5 | — |
@@ -96,7 +113,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.ODE.PicardLindelof` | 1 | — |
 | `Mathlib.Analysis.PSeries` | 2 | — |
 | `Mathlib.Analysis.Real.Pi.Bounds` | 0 | `!=!` `PriorityIdentities.FouriermanLattice`, `!=!` `Spine.Bridges.EuclideanSobolev`, `!=!` `Spine.Bridges.SobolevProduct`, `!=!` `Spine.Bridges.WR05C_L5_TRACE_Native` |
-| `Mathlib.Analysis.Real.Sqrt` | 1 | — |
+| `Mathlib.Analysis.Real.Sqrt` | 0 | `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
 | `Mathlib.Analysis.SpecialFunctions.Complex.Log` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Exp` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.ExpDeriv` | 4 | — |
@@ -114,12 +131,13 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.SpecialFunctions.SmoothTransition` | 1 | — |
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` | 2 | — |
 | `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` | 1 | — |
-| `Mathlib.Analysis.SpecificLimits.Basic` | 1 | — |
+| `Mathlib.Analysis.SpecificLimits.Basic` | 2 | — |
 | `Mathlib.Analysis.SumIntegralComparisons` | 1 | — |
 | `Mathlib.Data.Fin.Tuple.Sort` | 1 | — |
 | `Mathlib.Data.Fintype.Perm` | 1 | — |
 | `Mathlib.Data.Pi.Interval` | 1 | — |
 | `Mathlib.Data.Real.Basic` | 2 | — |
+| `Mathlib.Data.Set.BooleanAlgebra` | 1 | — |
 | `Mathlib.Dynamics.Ergodic.MeasurePreserving` | 2 | — |
 | `Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct` | 1 | — |
 | `Mathlib.LinearAlgebra.CrossProduct` | 1 | — |
@@ -161,7 +179,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.MeasureTheory.Integral.Prod` | 3 | — |
 | `Mathlib.MeasureTheory.Measure.Count` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` | 2 | — |
-| `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` | 5 | — |
+| `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` | 6 | — |
 | `Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls` | 3 | — |
 | `Mathlib.MeasureTheory.Measure.Map` | 1 | — |
 | `Mathlib.MeasureTheory.Measure.NullMeasurable` | 1 | — |
@@ -181,8 +199,8 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Tactic.Abel` | 1 | `!=!` `Spine.M01.CriticalStokes` |
 | `Mathlib.Tactic.ByContra` | 0 | `!=!` `Spine.M02.CriticalAdmission` |
 | `Mathlib.Tactic.FieldSimp` | 3 | — |
-| `Mathlib.Tactic.FinCases` | 4 | — |
-| `Mathlib.Tactic.Linarith` | 11 | `!=!` `Spine.M02.CriticalAdmission` |
+| `Mathlib.Tactic.FinCases` | 2 | `!=!` `StrongMeasuremanGaussianDecay`, `!=!` `StrongMeasuremanGaussianModes` |
+| `Mathlib.Tactic.Linarith` | 10 | `!=!` `Spine.M02.CriticalAdmission`, `!=!` `StrongMeasuremanFiniteSections` |
 | `Mathlib.Tactic.LinearCombination` | 1 | — |
 | `Mathlib.Tactic.Module` | 0 | `!=!` `Spine.Bridges.M4_3`, `!=!` `Spine.Bridges.PhysicalGraph` |
 | `Mathlib.Tactic.NormNum` | 3 | — |
@@ -207,9 +225,9 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.MetricSpace.Contracting` | 3 | — |
 | `Mathlib.Topology.MetricSpace.PiNat` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 1 | — |
-| `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 2 | — |
-| `Mathlib.Topology.Order.LeftRightNhds` | 1 | — |
-| `Mathlib.Topology.Order.ProjIcc` | 1 | — |
+| `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `QFA.Endpoints.Restart.HilbertTrace` |
+| `Mathlib.Topology.Order.LeftRightNhds` | 0 | `!=!` `MethbokeAddon.WeakFouriermanB.LocalFront` |
+| `Mathlib.Topology.Order.ProjIcc` | 0 | `!=!` `Spine.Bridges.SpectralTrace` |
 | `Mathlib.Topology.Semicontinuity.Basic` | 0 | `!=!` `StrongMeasuremanActionContinuity` |
 | `Mathlib.Topology.Separation.Hausdorff` | 1 | `!=!` `SingularClosure.PeriodicFourierInjective` |
 | `Mathlib.Topology.Sequences` | 0 | `!=!` `MethbokeAddon.FeffermanFamily.LocalBlowup`, `!=!` `SingularClosure.CountableCompactExtraction`, `!=!` `SingularClosure.SobolevArzelaAscoli`, `!=!` `Spine.Bridges.M4_5` |

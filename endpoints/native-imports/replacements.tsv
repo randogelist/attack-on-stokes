@@ -15,6 +15,8 @@ mark	caller	retired_import	replacement
 !=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.ByContra	criticalAdmission_of_momentBound applies lt_of_not_ge and square monotonicity at one
 !=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.Linarith	criticalAdmission_ballMajorant and criticalAdmission_lipschitzMajorant use distributivity and ordered multiplication
 !=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.Positivity	criticalAdmission_of_momentBound supplies nonnegativity from integer casts, sq_nonneg and mul_nonneg
+!=!	StrongMeasuremanGaussianModes	Mathlib.Tactic.FinCases	GaussianCoordinates.polarization_cases proves the two polarization cases for orthogonality and orthonormality
+!=!	StrongMeasuremanGaussianDecay	Mathlib.Tactic.FinCases	GaussianCoordinates.frequency_ext recovers each frequency from its three coordinates in the summability proof
 !=!	SingularClosure.CountableCompactExtraction	Mathlib.Topology.Sequences	compact_subsequence_of_countable_nhds applies the Lean-only increasing selector to a cluster point basis
 !=!	MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.Sequences	the compact blowup carrier uses the shared countable-basis subsequence
 !=!	SingularClosure.SobolevArzelaAscoli	Mathlib.Topology.Sequences	the bounded curve cluster point uses the shared countable-basis subsequence
@@ -22,3 +24,11 @@ mark	caller	retired_import	replacement
 !=!	SingularClosure.PeriodicFourierInjective	Mathlib.Topology.Separation.Hausdorff	A minimum distance on each closed part of the compact cube gives an open ball outside its torus image
 !=!	Spine.Bridges.PhysicalGraph	Mathlib.Tactic.Module	midpointDifference derives the quadratic difference from BilinearMidpoint.diagonal_sub and cancellability of doubling
 !=!	Spine.Bridges.M4_3	Mathlib.Tactic.Module	the layer estimate reuses PhysicalGraph.midpointDifference on the same real bilinear graph
+!=!	Spine.Bridges.SpectralTrace	Mathlib.Topology.Order.ProjIcc	The trace and physical force share clipTime, its membership, interval identity and continuity
+!=!	MethbokeAddon.WeakFouriermanB.LocalFront	Mathlib.Topology.Order.LeftRightNhds	eventually_on_front restricts the open upper time bound to positive times for both initial-energy arguments
+!=!	QFA.Endpoints.Restart.HilbertTrace	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	tendsto_of_energy_pairing compares squared norms to epsilon squared over real or complex scalars
+!=!	QFA.Endpoints.Restart.HilbertTrace	Mathlib.Analysis.Real.Sqrt	the shared Hilbert energy proof tests squared radii directly without taking a square root
+!=!	MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	joint continuity supplies a bounded product neighborhood, contradicting the proved local blowup bound
+!=!	SingularClosure.CriticalAdmissibleTimes	Mathlib	exists_strictAnti_admissible_times builds a decreasing sequence of positive admissible times using project-native descending selection
+!=!	StrongMeasuremanFiniteSections	Mathlib.Tactic.Linarith	the coverage and tightness proofs choose an intermediate mass using order density; failure mass uses additive cancellation
+!=!	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMSections	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects	TraceSections.least_cost proves exact budget admission for a least-cost witness and implies exhaustion without the probability model

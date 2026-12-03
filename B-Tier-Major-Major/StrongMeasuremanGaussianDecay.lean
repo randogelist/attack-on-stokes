@@ -1,7 +1,7 @@
 import StrongMeasuremanGaussianCoefficients
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.FinCases
+import GaussianCoordinates
 
 /-! Gaussian spectral weights on the two polarizations and sine/cosine
 components of the real positive half-lattice. -/
@@ -30,11 +30,9 @@ private theorem summable_lattice_gaussian :
   let coords : Frequency → ℤ × (ℤ × ℤ) := fun k ↦ (k 0, k 1, k 2)
   have hinj : Function.Injective coords := by
     intro k l h
-    funext j
-    fin_cases j
-    · exact congrArg Prod.fst h
-    · exact congrArg (fun z : ℤ × (ℤ × ℤ) ↦ z.2.1) h
-    · exact congrArg (fun z : ℤ × (ℤ × ℤ) ↦ z.2.2) h
+    exact GaussianCoordinates.frequency_ext (congrArg Prod.fst h)
+      (congrArg (fun z : ℤ × (ℤ × ℤ) ↦ z.2.1) h)
+      (congrArg (fun z : ℤ × (ℤ × ℤ) ↦ z.2.2) h)
   refine (htriple.comp_injective hinj).congr fun k ↦ ?_
   simp only [Function.comp_apply, coords, f, ← Real.exp_add, normSq, Fin.sum_univ_three]
   congr 1; ring

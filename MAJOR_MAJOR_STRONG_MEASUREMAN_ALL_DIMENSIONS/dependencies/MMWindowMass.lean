@@ -1,4 +1,6 @@
 import MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMSections
+import StrongMeasuremanWindows
+import MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects
 
 /-! B-Tier candidate · stage 2 · nodes 06–08 · uncompiled.
 Mass of the intersection is computed before any global realization claim.

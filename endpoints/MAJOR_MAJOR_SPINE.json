@@ -64,11 +64,10 @@
       "title": "Finite sections",
       "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMSections.lean",
       "declaration": "finiteTraces_exhaust",
-      "local_imports": [
-        "E0"
-      ],
+      "local_imports": [],
       "other_imports": [
-        "StrongMeasuremanWindows"
+        "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E1_Sections.FiniteTraceCore",
+        "StrongMeasuremanWindowSets"
       ],
       "paper_nodes": [
         "04",
@@ -76,7 +75,11 @@
       ],
       "claim": "Every window witness has a finite cost. Its bounded-cost trace images increase to the whole window image.",
       "entrypoint": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E1_Sections/MMSections.lean",
-      "compatibility_import": "B-Tier-Major-Major/stage_1/MMSections.lean"
+      "compatibility_import": "B-Tier-Major-Major/stage_1/MMSections.lean",
+      "native_proof": {
+        "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E1_Sections/FiniteTraceCore.lean",
+        "declaration": "TraceSections.least_cost"
+      }
     },
     {
       "id": "E2",
@@ -84,9 +87,12 @@
       "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/MMWindowMass.lean",
       "declaration": "window_mass",
       "local_imports": [
+        "E0",
         "E1"
       ],
-      "other_imports": [],
+      "other_imports": [
+        "StrongMeasuremanWindows"
+      ],
       "paper_nodes": [
         "06",
         "07",

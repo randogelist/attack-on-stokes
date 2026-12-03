@@ -1,7 +1,6 @@
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.Tactic.Linarith
 
 /-! # Finite budget sections for a fixed probability law
 
@@ -70,8 +69,7 @@ theorem finiteSection_failure_identity (μ : Measure α) [IsProbabilityMeasure �
     simpa only [← iUnion_sdiff, iUnion_budgetSection] using tendsto_mass_of_increasing μ hm
   · rw [← hc, measureReal_compl hF, measureReal_compl hA, measureReal_sdiff hsound hA,
       probReal_univ]
-    dsimp [F]
-    linarith
+    exact (sub_add_sub_cancel _ _ _).symm
 
 /-- Almost-sure native admission is equivalent to covering arbitrarily close to unit
 probability by admitted data on a single positive finite budget section. -/
@@ -89,16 +87,17 @@ theorem admission_iff_finiteSection_coverage (μ : Measure α) [IsProbabilityMea
   constructor
   · intro h ε hε
     rw [h] at hlim
-    have hev := hlim.eventually (eventually_gt_nhds (show 1 - ε < 1 by linarith))
+    have hev := hlim.eventually (eventually_gt_nhds (sub_lt_self 1 hε))
     obtain ⟨M, hM, hprob⟩ := ((eventually_gt_atTop 0).and hev).exists
     exact ⟨M, hM, hprob.le⟩
   · intro h
     apply le_antisymm measureReal_le_one
-    by_contra! hlt
-    obtain ⟨M, _, hM⟩ := h ((1 - μ.real A) / 2) (by linarith)
-    have hbound : μ.real (budgetSection K M ∩ A) ≤ μ.real A :=
-      measureReal_mono inter_subset_right
-    linarith
+    apply le_of_not_gt
+    intro hlt
+    obtain ⟨r, hr, hr₁⟩ := exists_between hlt
+    obtain ⟨M, _, hM⟩ := h (1 - r) (sub_pos.mpr hr₁)
+    rw [sub_sub_cancel] at hM
+    exact hr.not_ge (hM.trans (measureReal_mono inter_subset_right))
 
 
 /-- The probability in the tail of any measurable extended budget tends to its mass at infinity. -/
@@ -148,8 +147,10 @@ theorem infiniteBudget_null_iff_exists_tight_subsequence
   · rintro ⟨φ, hφ, htight⟩
     apply (measureReal_eq_zero_iff).mp
     apply le_antisymm _ measureReal_nonneg
-    by_contra! hpos
-    obtain ⟨M, hM⟩ := htight (μ.real {a | K a = ∞} / 2) (by linarith)
+    apply le_of_not_gt
+    intro hpos
+    obtain ⟨δ, hδ, hgap⟩ := exists_between hpos
+    obtain ⟨M, hM⟩ := htight δ hδ
     let D (N : ℕ) : Set α := {a | ∀ j ≥ N, (M : ℝ≥0∞) < B (φ j) a}
     have hD : Monotone D := fun _ _ h _ ha j hj ↦ ha j (h.trans hj)
     have hincl : {a | K a = ∞} ⊆ ⋃ N, D N := by
@@ -157,13 +158,12 @@ theorem infiniteBudget_null_iff_exists_tight_subsequence
       have hev := ((hescape a ha).comp hφ.tendsto_atTop).eventually
         (eventually_gt_nhds (ENNReal.natCast_lt_top M))
       exact mem_iUnion.mpr (eventually_atTop.1 hev)
-    have hbound (N : ℕ) : μ.real (D N) ≤ μ.real {a | K a = ∞} / 2 := by
+    have hbound (N : ℕ) : μ.real (D N) ≤ δ := by
       obtain ⟨j, hj, hsmall⟩ := ((eventually_ge_atTop N).and hM).exists
       have hsub : D N ⊆ {a | (M : ℝ≥0∞) < B (φ j) a} := fun a ha ↦ ha j hj
       exact (measureReal_mono hsub).trans hsmall
     have hlim := le_of_tendsto (tendsto_mass_of_increasing μ hD) (Eventually.of_forall hbound)
-    have hle := (measureReal_mono (μ := μ) hincl).trans hlim
-    linarith
+    exact hgap.not_ge ((measureReal_mono (μ := μ) hincl).trans hlim)
 
 /-- SM-T08's vanishing supremum tail is equivalent to one asymptotically tight
 subsequence, given measurability and pathwise escape for the actual cutoff actions. -/

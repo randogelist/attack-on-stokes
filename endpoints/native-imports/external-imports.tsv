@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	16	-
+open	mathlib	Mathlib	15	!=! SingularClosure.CriticalAdmissibleTimes
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -2386,7 +2386,7 @@ open	mathlib	Mathlib.Analysis.FunctionalSpaces.SobolevInequality	2	-
 open	mathlib	Mathlib.Analysis.Hofer	0	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.Adjoint	2	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.Affine	0	-
-open	mathlib	Mathlib.Analysis.InnerProductSpace.Basic	5	-
+open	mathlib	Mathlib.Analysis.InnerProductSpace.Basic	6	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.Calculus	3	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.CanonicalTensor	0	-
 open	mathlib	Mathlib.Analysis.InnerProductSpace.Coalgebra	0	-
@@ -2680,7 +2680,7 @@ open	mathlib	Mathlib.Analysis.Real.Pi.Irrational	0	-
 open	mathlib	Mathlib.Analysis.Real.Pi.Leibniz	0	-
 open	mathlib	Mathlib.Analysis.Real.Pi.Wallis	0	-
 open	mathlib	Mathlib.Analysis.Real.Spectrum	0	-
-open	mathlib	Mathlib.Analysis.Real.Sqrt	1	-
+open	mathlib	Mathlib.Analysis.Real.Sqrt	0	!=! QFA.Endpoints.Restart.HilbertTrace
 open	mathlib	Mathlib.Analysis.Seminorm	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Arcosh	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean	0	-
@@ -2785,7 +2785,7 @@ open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Meromorphic	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Series	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc	0	-
 open	mathlib	Mathlib.Analysis.SpecificLimits.ArithmeticGeometric	0	-
-open	mathlib	Mathlib.Analysis.SpecificLimits.Basic	1	-
+open	mathlib	Mathlib.Analysis.SpecificLimits.Basic	2	-
 open	mathlib	Mathlib.Analysis.SpecificLimits.Fibonacci	0	-
 open	mathlib	Mathlib.Analysis.SpecificLimits.FloorPow	0	-
 open	mathlib	Mathlib.Analysis.SpecificLimits.Normed	0	-
@@ -4714,7 +4714,7 @@ open	mathlib	Mathlib.Data.Seq.Parallel	0	-
 open	mathlib	Mathlib.Data.Set.Accumulate	0	-
 open	mathlib	Mathlib.Data.Set.Basic	0	-
 open	mathlib	Mathlib.Data.Set.BoolIndicator	0	-
-open	mathlib	Mathlib.Data.Set.BooleanAlgebra	0	-
+open	mathlib	Mathlib.Data.Set.BooleanAlgebra	1	-
 open	mathlib	Mathlib.Data.Set.Card	0	-
 open	mathlib	Mathlib.Data.Set.Card.Arithmetic	0	-
 open	mathlib	Mathlib.Data.Set.CoeSort	0	-
@@ -5964,7 +5964,7 @@ open	mathlib	Mathlib.MeasureTheory.Measure.HasOuterApproxClosed	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Hausdorff	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.IntegralCharFun	0	-
-open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	5	-
+open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	6	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Complex	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar	0	-
 open	mathlib	Mathlib.MeasureTheory.Measure.Lebesgue.Integral	0	-
@@ -7713,7 +7713,7 @@ open	mathlib	Mathlib.Tactic.FieldSimp	3	-
 open	mathlib	Mathlib.Tactic.FieldSimp.Attr	0	-
 open	mathlib	Mathlib.Tactic.FieldSimp.Discharger	0	-
 open	mathlib	Mathlib.Tactic.FieldSimp.Lemmas	0	-
-open	mathlib	Mathlib.Tactic.FinCases	4	-
+open	mathlib	Mathlib.Tactic.FinCases	2	!=! StrongMeasuremanGaussianDecay, !=! StrongMeasuremanGaussianModes
 open	mathlib	Mathlib.Tactic.Find	0	-
 open	mathlib	Mathlib.Tactic.FindSyntax	0	-
 open	mathlib	Mathlib.Tactic.Finiteness	0	-
@@ -7751,7 +7751,7 @@ open	mathlib	Mathlib.Tactic.IntervalCases	0	-
 open	mathlib	Mathlib.Tactic.IrreducibleDef	0	-
 open	mathlib	Mathlib.Tactic.Lemma	0	-
 open	mathlib	Mathlib.Tactic.Lift	0	-
-open	mathlib	Mathlib.Tactic.Linarith	11	!=! Spine.M02.CriticalAdmission
+open	mathlib	Mathlib.Tactic.Linarith	10	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections
 open	mathlib	Mathlib.Tactic.Linarith.Datatypes	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Frontend	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Lemmas	0	-
@@ -8429,7 +8429,7 @@ open	mathlib	Mathlib.Topology.MetricSpace.ProperSpace.Real	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Basic	1	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Constructions	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Defs	0	-
-open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	2	-
+open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	0	!=! MethbokeAddon.FeffermanFamily.LocalBlowup, !=! QFA.Endpoints.Restart.HilbertTrace
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Pi	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Real	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Sequences	0	-
@@ -8487,7 +8487,7 @@ open	mathlib	Mathlib.Topology.Order.Lattice	0	-
 open	mathlib	Mathlib.Topology.Order.LawsonTopology	0	-
 open	mathlib	Mathlib.Topology.Order.LeftRight	0	-
 open	mathlib	Mathlib.Topology.Order.LeftRightLim	0	-
-open	mathlib	Mathlib.Topology.Order.LeftRightNhds	1	-
+open	mathlib	Mathlib.Topology.Order.LeftRightNhds	0	!=! MethbokeAddon.WeakFouriermanB.LocalFront
 open	mathlib	Mathlib.Topology.Order.LiminfLimsup	0	-
 open	mathlib	Mathlib.Topology.Order.LocalExtr	0	-
 open	mathlib	Mathlib.Topology.Order.LowerUpperTopology	0	-
@@ -8499,7 +8499,7 @@ open	mathlib	Mathlib.Topology.Order.OrderClosed	0	-
 open	mathlib	Mathlib.Topology.Order.OrderClosedExtr	0	-
 open	mathlib	Mathlib.Topology.Order.PartialSups	0	-
 open	mathlib	Mathlib.Topology.Order.Priestley	0	-
-open	mathlib	Mathlib.Topology.Order.ProjIcc	1	-
+open	mathlib	Mathlib.Topology.Order.ProjIcc	0	!=! Spine.Bridges.SpectralTrace
 open	mathlib	Mathlib.Topology.Order.Real	0	-
 open	mathlib	Mathlib.Topology.Order.Rolle	0	-
 open	mathlib	Mathlib.Topology.Order.ScottTopology	0	-

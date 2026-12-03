@@ -81,7 +81,7 @@ M1–M6 develop representation, Hilbert trajectory coordinates and local Fréche
 
 ## Priority-Base
 
-[Dimension and domain statements](PriorityBase/README.md) · [Constructive entry points](endpoints/CONSTRUCTIVE_ENTRYPOINTS.md#priority-base)
+[Dimension and domain statements](PriorityBase/README.md) · [QNSED · NSE_A ↔ NSE_B, QFB, QFA](PriorityBase/README.md#qnsed) · [Constructive entry points](endpoints/CONSTRUCTIVE_ENTRYPOINTS.md#priority-base)
 
 <details>
 <summary>Native endpoint statements and local passes</summary>
@@ -108,7 +108,7 @@ The five canonical declarations have historical Lean passes. The [combined assem
 ## Formalization status
 
 <!-- leaner-cache:start -->
-**Total Lean cache on Leaner · 258.59 GB** Measured 2026-12-03 15:01 UTC. [Endpoint register and measurement](cache.txt)
+**Total Lean cache on Leaner · 264.44 GB** Measured 2026-12-03 16:01 UTC. [Endpoint register and measurement](cache.txt)
 <!-- leaner-cache:end -->
 
 [Evidence and scope](docs/FORMALIZATION.md) · [Mathlib import index](MATHLIB_IMPORTS.md) · [Upstream milestones](LeanCutout/CompilePackets/README.md#compiled-upstream-milestones) · [WSL-Leaner workflow](ci/README.md)
