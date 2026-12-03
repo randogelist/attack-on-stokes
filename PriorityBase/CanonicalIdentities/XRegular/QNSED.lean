@@ -1,3 +1,4 @@
+import XRegular.QFAMod
 import XRegular.QNSEDCompactness
 import XRegular.QNSEDRestartClosure
 
@@ -160,28 +161,66 @@ structure PeriodicRecovery (ν : ℝ) (hν : 0 < ν) : Prop where
     ∀ u G, LerayHopf ν a.val u G → ∀ δ (hδ : cutoff ν a.val < δ),
     ∀ v H, LerayHopf ν (u δ) v H → Nonempty (MatchedTail hν hδ u G v)
 
+/-- A calibrated restart of this path before the physical cutoff, with
+continuation and comparison for its H¹ datum at the requested elapsed time. -/
+def NativeRestartTailsAt (ν : ℝ) (a : SpatialL2) (u : Velocity) (G : WeakGradient) (δ : ℝ) : Prop :=
+  ∃ r : SafeH1Restart restartParameter ν a u G, r.time < cutoff ν a ∧
+    let v := fun t => u (t + r.time)
+    let H := fun t => G (t + r.time)
+    HasSmoothTail ν v (δ - r.time) ∧ TailEnergyEquality ν v H (δ - r.time) ∧
+      UniqueFuture ν v H (δ - r.time)
+
+/-- The native subcritical theorem supplies the local alternative on the
+exact restart selected from each original Euclidean path. -/
+theorem nativeRestartTailsAt_of_subcriticalH1_tails {ν δ : ℝ} (hν : 0 < ν)
+    {a : SpatialL2} (ha : a ≠ 0) {u : Velocity} {G : WeakGradient}
+    (hu : LerayHopf ν a u G) (hδ : cutoff ν a < δ) (tail : SubcriticalH1Tails ν) :
+    NativeRestartTailsAt ν a u G δ := by
+  obtain ⟨r, hr⟩ := restart_before_physical_cutoff hν ha hu
+  have hshift := r.shifted_leray_hopf
+  rw [← r.datum_velocity] at hshift
+  exact ⟨r, hr, tail r.datum r.datum_small_product _ _ hshift (δ - r.time)
+    (sub_pos.mpr (hr.trans hδ))⟩
+
+/-- At each strict tail start of each original path, either matched periodic
+limits or native continuation from its calibrated H¹ restart suffice for
+the sharp physical QFA statement. Both routes use the original gradient. -/
+theorem physicalQFA_of_periodic_or_native_tails
+    (existsPath : ∀ ν : ℝ, 0 < ν → ∀ a : EnergyDatum, a.val ≠ 0 →
+      ∃ u G, LerayHopf ν a.val u G)
+    (cover : ∀ ν (hν : 0 < ν) (a : EnergyDatum), a.val ≠ 0 →
+      ∀ u G, LerayHopf ν a.val u G → ∀ δ (hδ : cutoff ν a.val < δ),
+        (∀ v H, LerayHopf ν (u δ) v H → Nonempty (MatchedTail hν hδ u G v)) ∨
+          NativeRestartTailsAt ν a.val u G δ) : PhysicalRoot.QuasiFeffermanA := by
+  apply physicalQFA_iff_nonzero_tails.mpr
+  intro ν hν a ha
+  refine ⟨existsPath ν hν a ha, ?_⟩
+  intro u G hu δ hδ
+  rcases cover ν hν a ha u G hu δ hδ with matched | ⟨r, hr, native⟩
+  · have hδ₀ : 0 ≤ δ := le_trans (by unfold cutoff; positivity) hδ.le
+    let b : EnergyDatum := ⟨u δ, hu.solenoidal δ hδ₀⟩
+    have hb : ∃ v H, LerayHopf ν b.val v H := by
+      by_cases hz : b.val = 0
+      · rw [hz]
+        exact (ZeroDatum.datumConclusion_zero ν hν).1
+      exact existsPath ν hν b hz
+    obtain ⟨w, J, hw⟩ := hb
+    obtain ⟨m⟩ := matched w J hw
+    obtain ⟨hs, he⟩ := m.limits.smooth_and_energy
+    refine ⟨hs, he, ?_⟩
+    intro v H hv
+    obtain ⟨p⟩ := matched v H hv
+    exact sameVelocity_of_periodic_probe_limits hν hδ _ _ p.pair p.probe p.original_limit p.future_limit
+  · obtain ⟨hs, he, hf⟩ := native
+    obtain ⟨hs', he', hf'⟩ := tails_of_elapsed_time r.time_pos.le (hr.trans hδ) hs he hf
+    exact ⟨hs', he', hf'.2⟩
+
 /-- PO07 transfers the equation, energy equality and future uniqueness under
 the indicated limits. The zero-datum case uses the native whole-space theorem. -/
 theorem physicalQFA_of_periodic_recovery (input : ∀ ν hν, PeriodicRecovery ν hν) :
-    PhysicalRoot.QuasiFeffermanA := by
-  apply physicalQFA_iff_nonzero_tails.mpr
-  intro ν hν a ha
-  refine ⟨(input ν hν).existsPath a ha, ?_⟩
-  intro u G hu δ hδ
-  have hδ₀ : 0 ≤ δ := le_trans (by unfold cutoff; positivity) hδ.le
-  let b : EnergyDatum := ⟨u δ, hu.solenoidal δ hδ₀⟩
-  have hb : ∃ v H, LerayHopf ν b.val v H := by
-    by_cases hz : b.val = 0
-    · rw [hz]
-      exact (ZeroDatum.datumConclusion_zero ν hν).1
-    exact (input ν hν).existsPath b hz
-  obtain ⟨w, J, hw⟩ := hb
-  obtain ⟨m⟩ := (input ν hν).recover a ha u G hu δ hδ w J hw
-  obtain ⟨hs, he⟩ := m.limits.smooth_and_energy
-  refine ⟨hs, he, ?_⟩
-  intro v H hv
-  obtain ⟨r⟩ := (input ν hν).recover a ha u G hu δ hδ v H hv
-  exact sameVelocity_of_periodic_probe_limits hν hδ _ _ r.pair r.probe r.original_limit r.future_limit
+    PhysicalRoot.QuasiFeffermanA :=
+  physicalQFA_of_periodic_or_native_tails (fun ν hν => (input ν hν).existsPath)
+    (fun ν hν a ha u G hu δ hδ => Or.inl ((input ν hν).recover a ha u G hu δ hδ))
 
 /-- QNSED joins the literal A/B equivalence to the QFB tail assembly at
 each positive viscosity. The equivalence permits two cases: both smooth
