@@ -97,8 +97,7 @@ theorem native_lagged_from_spatial {ν : ℝ} {hν : 0 < ν}
     (ν*(t-s)) (mul_pos hν (sub_pos.mpr hst))
     (fouriermanUnweight W.U s) (fouriermanUnweight W.U s),h s hs] with ξ he hb
   rw [he,hb,fouriermanProjectedHeatConvolution,integral_smul]
-  rw [native_heat_eq_wave,fouriermanBareConvection]
-  ring_nf
+  rw [native_heat_eq_wave,fouriermanBareConvection] <;> congr 2 <;> ring
 
 /-- The time-integral part of S02 follows from the per-slice spatial
 convolution identity, the existing elapsed Fourierman integrability,
