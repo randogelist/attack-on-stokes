@@ -117,3 +117,71 @@ c>0, p>1/2, both E exp(c B_n(a,τ(a))^p) and E exp(c C_n^p) are
 infinite: above a fixed y their exponents dominate a positive multiple
 of y^{2p}. Thus an upper-tail strategy based on these moments fails
 already at one cutoff. This leaves slower tail bounds available.
+
+5. A cutoff-uniform upper bound from finite Gaussian coordinates (written)
+
+Use physical frequencies q_k = 2πk and define
+A_s(v) = Σ_{k≠0} |q_k|^s |v̂(k)|. Put W = A_{−1}(a),
+E = ‖a‖₂² and D = ‖∇a‖₂². For each 0 < b < ν set
+
+  c_b = exp(b²/[ν(ν−b)]) / (2ν⁴).
+
+On {W ≤ b}, every spherical cutoff and every finite horizon satisfy
+B_n(a,H) ≤ c_b E D. Write u for the cutoff path.
+In divergence form the Fourier coefficient of its projected convection
+has norm at most |q_k| Σ_{l+m=k} |û(l)| |û(m)| because the Leray projection
+is a contraction and the spherical projection just discards modes.
+Taking the derivative of each coefficient norm gives, almost everywhere,
+
+  dA_{−1}(u)/dt + ν A_1(u) ≤ A_0(u)² ≤ A_{−1}(u) A_1(u).
+
+The last step is Cauchy–Schwarz. The finite sums are locally absolutely
+continuous, including through coefficient zeros. Initially A_{−1}(u) ≤ b.
+Up to a first crossing of any intermediate level in (b,ν) the norm is
+nonincreasing, excluding that crossing. Integrating the inequality gives
+∫ A_1(u) dt ≤ b/(ν−b) and ∫ A_0(u)² dt ≤ b²/(ν−b) on every window.
+Set D_u = ‖∇u‖₂² and Z_u = ‖Δu‖₂². Testing against −Δu, the convection
+term is at most A_0(u) √D_u √Z_u since ‖u‖∞ ≤ A_0(u). Young's inequality
+then gives D_u′ ≤ A_0(u)² D_u/ν. Grönwall yields
+sup_t D_u(t) ≤ D exp(b²/[ν(ν−b)]). The energy identity bounds ∫ D_u dt
+by E/(2ν). Multiplying these bounds proves the claim, also at the
+original datum's QFB time. It follows that K ≤ c_b E D on this event.
+
+For each k in the half-lattice let X_k be the Euclidean norm of its four
+independent standard normals. The X_k are independent χ₄ variables.
+The real orthonormal sine/cosine convention gives
+|â(k)| = |â(−k)| = exp(−|k|²) X_k/√2. Hence, with both signs included in W,
+
+  W = Σ_{k∈Λ} w_k X_k,    w_k = √2 exp(−|k|²)/(2π|k|).
+
+Write S = Σ_j σ_j² and G = Σ_j |q_{k_j}|² σ_j² in the real basis.
+Gaussian fourth moments give E_μ[E D] = S G + 2Σ_j |q_{k_j}|² σ_j⁴ ≤ 3 S G.
+For any finite spherical prefix J of the half-lattice, margin 0 < h < b,
+and M > 0, the union bound and Markov's inequality give
+
+  μ(K > M) ≤ Pr(Σ_{k∈J} w_k X_k > b−h)
+              + (2/h) Σ_{k∉J} w_k + 3 c_b S G/M.                   (3)
+
+Indeed E_μ[X_k] ≤ √E_μ[X_k²] = 2. The first term integrates a product of χ₄
+densities, with density x³ exp(−x²/2)/2 per coordinate on x > 0. For a fixed
+b and any error tolerance, first take h small, then take J large enough
+that its omitted-weight term is below tolerance, and increase M to control
+the last term. The right side approaches μ(W > b) in these limits. W has
+no atom at b because one χ₄ coordinate has a density independently of
+the remaining sum. This residual is strictly positive by the unbounded
+first coordinate. It bounds the unresolved failure mass from above.
+
+For example, at ν=8 take b=4 and M=128. Write
+L = Σ_{k≠0} exp(−|k|²). Since exp(−1) < 3/8 and successive positive
+squares differ by at least 3, L ≤ (1+2(3/8)/(1−(3/8)³))³−1 < 5.
+Counting the four real coordinates per half-lattice point gives
+S ≤ 2L < 10 and G ≤ 8π²L < 400, using x exp(−x) ≤ 1 for x ≥ 0.
+Also E_μ[W] ≤ √2 L/(2π) < 6/5. Markov on the full W and on E D gives
+
+  μ(K > 128) < 3/10 + 12000/(4096·128) < 1/3,
+
+because c_4 = exp(1/2)/(2·8⁴) < 1/4096. Thus a single budget of 128
+covers more than two thirds of the specified draws at this viscosity,
+simultaneously for all cutoffs. In (3) the high-mode and budget errors
+can be made arbitrarily small. The low-mode residual at fixed ν still requires a
+further argument for SM-T08.
