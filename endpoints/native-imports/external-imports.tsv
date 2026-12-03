@@ -7709,7 +7709,7 @@ open	mathlib	Mathlib.Tactic.FBinop	0	-
 open	mathlib	Mathlib.Tactic.FailIfNoProgress	0	-
 open	mathlib	Mathlib.Tactic.FastInstance	0	-
 open	mathlib	Mathlib.Tactic.Field	0	-
-open	mathlib	Mathlib.Tactic.FieldSimp	3	-
+open	mathlib	Mathlib.Tactic.FieldSimp	2	!=! XRegular
 open	mathlib	Mathlib.Tactic.FieldSimp.Attr	0	-
 open	mathlib	Mathlib.Tactic.FieldSimp.Discharger	0	-
 open	mathlib	Mathlib.Tactic.FieldSimp.Lemmas	0	-
@@ -7751,7 +7751,7 @@ open	mathlib	Mathlib.Tactic.IntervalCases	0	-
 open	mathlib	Mathlib.Tactic.IrreducibleDef	0	-
 open	mathlib	Mathlib.Tactic.Lemma	0	-
 open	mathlib	Mathlib.Tactic.Lift	0	-
-open	mathlib	Mathlib.Tactic.Linarith	10	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections
+open	mathlib	Mathlib.Tactic.Linarith	9	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections, !=! XRegular.Action
 open	mathlib	Mathlib.Tactic.Linarith.Datatypes	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Frontend	0	-
 open	mathlib	Mathlib.Tactic.Linarith.Lemmas	0	-
@@ -7817,7 +7817,7 @@ open	mathlib	Mathlib.Tactic.NoncommRing	0	-
 open	mathlib	Mathlib.Tactic.Nontriviality	0	-
 open	mathlib	Mathlib.Tactic.Nontriviality.Core	0	-
 open	mathlib	Mathlib.Tactic.NormDet	0	-
-open	mathlib	Mathlib.Tactic.NormNum	3	-
+open	mathlib	Mathlib.Tactic.NormNum	2	-
 open	mathlib	Mathlib.Tactic.NormNum.Abs	0	-
 open	mathlib	Mathlib.Tactic.NormNum.Basic	0	-
 open	mathlib	Mathlib.Tactic.NormNum.BigOperators	0	-
@@ -7859,7 +7859,7 @@ open	mathlib	Mathlib.Tactic.Peel	0	-
 open	mathlib	Mathlib.Tactic.Polynomial.Basic	0	-
 open	mathlib	Mathlib.Tactic.Polynomial.Core	0	-
 open	mathlib	Mathlib.Tactic.Polyrith	0	-
-open	mathlib	Mathlib.Tactic.Positivity	4	!=! Spine.M02.CriticalAdmission
+open	mathlib	Mathlib.Tactic.Positivity	3	!=! Spine.M02.CriticalAdmission, !=! XRegular.Action
 open	mathlib	Mathlib.Tactic.Positivity.Basic	0	-
 open	mathlib	Mathlib.Tactic.Positivity.Core	0	-
 open	mathlib	Mathlib.Tactic.Positivity.Finset	0	-

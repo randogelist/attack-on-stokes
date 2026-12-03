@@ -2178,7 +2178,6 @@ StrongMeasuremanWindows	Init	toolchain
 StrongMeasuremanWindows	StrongMeasuremanProbability	project
 StrongMeasuremanWindows	StrongMeasuremanWindowSets	project
 XRegular	Init	toolchain
-XRegular	Mathlib.Tactic.FieldSimp	mathlib
 XRegular	MethbokeAddon.WeakFouriermanB.SmoothDatum	project
 XRegular	XRegular.Action	project
 XRegular	XRegular.Comparison	project
@@ -2186,9 +2185,6 @@ XRegular	XRegular.Terminal	project
 XRegular.Action	Init	toolchain
 XRegular.Action	Mathlib.MeasureTheory.Integral.Lebesgue.Add	mathlib
 XRegular.Action	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	mathlib
-XRegular.Action	Mathlib.Tactic.Linarith	mathlib
-XRegular.Action	Mathlib.Tactic.NormNum	mathlib
-XRegular.Action	Mathlib.Tactic.Positivity	mathlib
 XRegular.Comparison	Init	toolchain
 XRegular.Comparison	MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound	project
 XRegular.Comparison	MethbokeAddon.WeakFouriermanB.PhysicalFourier	project
@@ -2207,11 +2203,14 @@ XRegular.QFAEquivalence3	Init	toolchain
 XRegular.QFAEquivalence3	MethbokeAddon.QuasiFeffermanA.ZeroDatum	project
 XRegular.QFAEquivalence3	QFASafeH1Restart.Endpoint	project
 XRegular.QFAEquivalence3	XRegular.QFBEquivalence3	project
+XRegular.QFAMod	Init	toolchain
+XRegular.QFAMod	XRegular.QNSEDTraceComparison	project
 XRegular.QFBEquivalence3	Init	toolchain
 XRegular.QFBEquivalence3	NSEABReduction	project
 XRegular.QFBEquivalence3	QuasiFeffermanB.Endpoints.Root	project
 XRegular.QFBEquivalence3	XRegular.StrongMeasuremanBudget	project
 XRegular.QNSED	Init	toolchain
+XRegular.QNSED	XRegular.QFAMod	project
 XRegular.QNSED	XRegular.QNSEDCompactness	project
 XRegular.QNSED	XRegular.QNSEDRestartClosure	project
 XRegular.QNSEDCompactness	Init	toolchain
@@ -2223,6 +2222,8 @@ XRegular.QNSEDPhysicalRestart	QFASafeH1Restart.RelativeTransport	project
 XRegular.QNSEDPhysicalRestart	XRegular.QNSEDWitness	project
 XRegular.QNSEDRestartClosure	Init	toolchain
 XRegular.QNSEDRestartClosure	XRegular.QNSEDPhysicalRestart	project
+XRegular.QNSEDTraceComparison	Init	toolchain
+XRegular.QNSEDTraceComparison	XRegular.QNSEDPhysicalRestart	project
 XRegular.QNSEDWitness	Init	toolchain
 XRegular.QNSEDWitness	XRegular.QFAEquivalence3	project
 XRegular.StrongMeasuremanBudget	Init	toolchain

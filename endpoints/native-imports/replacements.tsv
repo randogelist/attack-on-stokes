@@ -44,3 +44,6 @@ mark	caller	retired_import	replacement
 !=!	QuasiFeffermanB.CaloricBarrier	Mathlib	below_of_no_hit controls positive heat gain, and continuity excludes the separated nonzero gains in the zero-budget case
 !=!	QFA.Endpoints.Representation.EnergyProfile	Mathlib	FiniteEnergy.sum_closed gives positivity and integrability of the spatial gradient energy over the finite axes
 !=!	QFA.Endpoints.Energy.ProductBudget	Mathlib	SquareBalance combines the diagonal derivative terms and recovers the integrated product from the initial and final squares, including zero decay rate
+!=!	XRegular.Action	Mathlib.Tactic.Linarith	cofinal_test_iff_top dominates every finite lifetime level and integer windows reach the required levels by order transitivity
+!=!	XRegular.Action	Mathlib.Tactic.Positivity	all_windows_iff_top establishes nonnegativity of the integer horizons by addition of two nonnegative terms
+!=!	XRegular	Mathlib.Tactic.FieldSimp	affine_square cancels the positive viscosity cube directly and bounds the remaining polynomial by a sum of squares

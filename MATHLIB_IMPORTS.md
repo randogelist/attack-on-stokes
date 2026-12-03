@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 42 | 405 | 9.4% |
+| Direct Mathlib import sites | 45 | 401 | 10.1% |
 | Distinct direct Mathlib import names | 17 | 183 | 8.5% |
-| Active project modules building without external imports | 15 | 609 | 2.4% |
+| Active project modules building without external imports | 15 | 611 | 2.4% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -203,13 +203,13 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Tactic` | 16 | — |
 | `Mathlib.Tactic.Abel` | 1 | `!=!` `Spine.M01.CriticalStokes` |
 | `Mathlib.Tactic.ByContra` | 0 | `!=!` `Spine.M02.CriticalAdmission` |
-| `Mathlib.Tactic.FieldSimp` | 3 | — |
+| `Mathlib.Tactic.FieldSimp` | 2 | `!=!` `XRegular` |
 | `Mathlib.Tactic.FinCases` | 2 | `!=!` `StrongMeasuremanGaussianDecay`, `!=!` `StrongMeasuremanGaussianModes` |
-| `Mathlib.Tactic.Linarith` | 10 | `!=!` `Spine.M02.CriticalAdmission`, `!=!` `StrongMeasuremanFiniteSections` |
+| `Mathlib.Tactic.Linarith` | 9 | `!=!` `Spine.M02.CriticalAdmission`, `!=!` `StrongMeasuremanFiniteSections`, `!=!` `XRegular.Action` |
 | `Mathlib.Tactic.LinearCombination` | 1 | — |
 | `Mathlib.Tactic.Module` | 0 | `!=!` `Spine.Bridges.M4_3`, `!=!` `Spine.Bridges.PhysicalGraph` |
-| `Mathlib.Tactic.NormNum` | 3 | — |
-| `Mathlib.Tactic.Positivity` | 4 | `!=!` `Spine.M02.CriticalAdmission` |
+| `Mathlib.Tactic.NormNum` | 2 | — |
+| `Mathlib.Tactic.Positivity` | 3 | `!=!` `Spine.M02.CriticalAdmission`, `!=!` `XRegular.Action` |
 | `Mathlib.Tactic.Ring` | 8 | `!=!` `Spine.M01.CriticalStokes` |
 | `Mathlib.Topology.Algebra.Group.Quotient` | 1 | — |
 | `Mathlib.Topology.Algebra.InfiniteSum.ENNReal` | 2 | — |
