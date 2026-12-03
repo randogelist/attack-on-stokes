@@ -27,4 +27,31 @@ On an **authorized build host** using the pinned toolchain and dependency cache,
 
 The package and selectors received static source and configuration checks. Lean compilation at this consumer revision and theorem-level audits have separate evidence requirements.
 
+## Replay the Leaner reductions
+
+The reduced edition incorporates the Leaner project at commit `2174a7c0c4ade772339295ce0b792a1139e34386`. Its complete development history, original audit scripts and recorded build logs are available through that commit. Run `git show 2174a7c:VERIFY-REDUCTIONS.md` for the original experiment notes. The [reduction evidence](reductions/evidence/README.md) records the source measurements and native checks.
+
+From the repository root, export the reduced edition into a new directory, verify its inputs against the imported commit, and inspect its source dependencies. The inspection commands use the package's pinned Lean 4.33.0 executable on `PATH` or the path passed with `--lean`.
+
+```sh
+packet=LeanCutout/CompilePackets/AHVRPNT
+python3 "$packet/materialize.py" --checkout . --commit "$(git rev-parse HEAD)" --reduced --output /tmp/ahvrpnt-reduced-export
+python3 "$packet/reductions/verify_export.py" /tmp/ahvrpnt-reduced-export
+python3 "$packet/reductions/tools/inspect_sources.py" /tmp/ahvrpnt-reduced-export
+python3 "$packet/reductions/tools/inspect_sources.py" /tmp/ahvrpnt-reduced-export --affected AHVRPrimeWindowCount
+```
+
+For the declaration audit, materialize both the original and the reduced edition with `--packages` pointing to the pinned dependency cache. Build `+AHVRPNTChecks` and `+AHVRPNTChecks.PriorityBase` in each exported packet directory. Then run the following command from the repository root with the two export roots. It checks the types and axiom sets of the 36 release declarations and the PriorityBase theorem against the original build.
+
+```sh
+python3 "$packet/reductions/tools/audit_endpoints.py" /tmp/ahvrpnt-original-export /tmp/ahvrpnt-reduced-export
+```
+
+For the broader library checks, use builds that contain the full compact GRH `Main` module and all 173 original noncompact modules on both sides. Some of these modules sit outside the reduced release target. Pass `--list-targets` to the audit command to print the Lake build targets for both exports. The noncompact check compares public declaration types, definition bodies and axioms. The compact check compares axiom sets using the recorded matcher renames.
+
+```sh
+python3 "$packet/reductions/tools/audit_library.py" /tmp/ahvrpnt-original-export /tmp/ahvrpnt-reduced-export --scope noncompact
+python3 "$packet/reductions/tools/audit_library.py" /tmp/ahvrpnt-original-export /tmp/ahvrpnt-reduced-export --scope compact
+```
+
 [Upstream release manifest](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/manifest.json) · [AHVR dependency register](../../ImportClosure69/AHVR.json)
