@@ -133,6 +133,13 @@ def prefixForce {S T : ℝ} (H : InitialClassicalFront ν S a u p)
   forceAt (u (clip T t)) (initial_front_smooth_slices ν S a u p H (clip T t)
     ⟨(clip_mem hT t).1, (clip_mem hT t).2.trans_lt hTS⟩)
 
+/-- Inside its closed window the force uses the supplied front's actual velocity at that time. -/
+theorem prefixForce_on {S T : ℝ} (H : InitialClassicalFront ν S a u p)
+    (hT : 0 ≤ T) (hTS : T < S) (t : ℝ) (ht : t ∈ Icc 0 T) :
+    prefixForce H hT hTS t = forceAt (u t)
+      (initial_front_smooth_slices ν S a u p H t ⟨ht.1, ht.2.trans_lt hTS⟩) := by
+  simp only [prefixForce, clip_self ht]
+
 theorem coefficients_prefixForce {S T : ℝ} (H : InitialClassicalFront ν S a u p)
     (hT : 0 ≤ T) (hTS : T < S) (t : ℝ) (ht : t ∈ Icc 0 T) (k : FourierTrace.Lattice 3)
     (i : Fin 3) : FourierTrace.coefficients M (SpatialFlux.target 1)

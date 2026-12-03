@@ -554,7 +554,7 @@ globs = [
 [[lean_lib]]
 name = "StrongMeasuremanPhysical"
 srcDir = "../../B-Tier-Major-Major"
-roots = ["StrongMeasuremanPhysicalData", "StrongMeasuremanPhysicalEvolution", "StrongMeasuremanPhysicalForce", "StrongMeasuremanPhysicalGraph", "StrongMeasuremanPhysicalHit"]
+roots = ["StrongMeasuremanPhysicalData", "StrongMeasuremanPhysicalEvolution", "StrongMeasuremanPhysicalForce", "StrongMeasuremanPhysicalGraph", "StrongMeasuremanPhysicalHit", "StrongMeasuremanPhysicalSelection"]
 globs = [
   "StrongMeasuremanAtlas",
   "StrongMeasuremanPhysicalChart",
@@ -565,4 +565,5 @@ globs = [
   "StrongMeasuremanPhysicalGraph",
   "StrongMeasuremanPhysicalHit",
   "StrongMeasuremanPhysicalProjection",
+  "StrongMeasuremanPhysicalSelection",
 ]
