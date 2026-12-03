@@ -50,3 +50,4 @@ mark	caller	retired_import	replacement
 !=!	XRegular	Mathlib.Tactic.FieldSimp	affine_square cancels the positive viscosity cube directly and bounds the remaining polynomial by a sum of squares
 !=!	QuasiFeffermanB.ThetaSchur	Mathlib	FINITE_WEIGHTED_SCHUR_DIAGONAL bounds the symmetric kernel quadratic form using nonnegative squared differences
 !=!	SingularClosure.LinearBudget	Mathlib	IntegratingFactor derives the derivative factorization and ordered dissipation inequality from native ring and order laws
+!=!	SingularClosure.CubicBudget	Mathlib	Cubic energy estimates follow from the native linear integrating factor with coefficient κ times y squared

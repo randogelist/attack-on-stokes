@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	10	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! QuasiFeffermanB.ThetaSchur, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.LinearBudget, !=! SingularClosure.SixChannels
+open	mathlib	Mathlib	9	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! QuasiFeffermanB.ThetaSchur, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.CubicBudget, !=! SingularClosure.LinearBudget, !=! SingularClosure.SixChannels
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-

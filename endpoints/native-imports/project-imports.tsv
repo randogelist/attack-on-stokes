@@ -1381,7 +1381,7 @@ SingularClosure.CriticalYoung	Mathlib.Analysis.SpecialFunctions.Pow.NNReal	mathl
 SingularClosure.CriticalYoung	Mathlib.Analysis.SpecialFunctions.Pow.Real	mathlib
 SingularClosure.CriticalYoung	Mathlib.Tactic	mathlib
 SingularClosure.CubicBudget	Init	toolchain
-SingularClosure.CubicBudget	Mathlib	mathlib
+SingularClosure.CubicBudget	SingularClosure.LinearBudget	project
 SingularClosure.DescendingSelection	Init	toolchain
 SingularClosure.DissipativeODE	Init	toolchain
 SingularClosure.DissipativeODE	Mathlib.Analysis.Calculus.ContDiff.FiniteDimension	mathlib

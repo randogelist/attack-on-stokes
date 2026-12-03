@@ -4,7 +4,7 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 48 | 405 | 10.6% |
+| Direct Mathlib import sites | 49 | 404 | 10.8% |
 | Distinct direct Mathlib import names | 17 | 184 | 8.5% |
 | Active project modules building without external imports | 17 | 617 | 2.7% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
@@ -40,7 +40,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 
 | Mathlib import | Current direct callers | Verified replacements by caller |
 | --- | ---: | --- |
-| `Mathlib` | 10 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `QuasiFeffermanB.ThetaSchur`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.LinearBudget`, `!=!` `SingularClosure.SixChannels` |
+| `Mathlib` | 9 | `!=!` `QFA.Endpoints.Energy.ProductBudget`, `!=!` `QFA.Endpoints.Representation.EnergyProfile`, `!=!` `QuasiFeffermanB.CaloricBarrier`, `!=!` `QuasiFeffermanB.ThetaSchur`, `!=!` `SingularClosure.CriticalAdmissibleTimes`, `!=!` `SingularClosure.CubicBudget`, `!=!` `SingularClosure.LinearBudget`, `!=!` `SingularClosure.SixChannels` |
 | `Mathlib.Algebra.BigOperators.Fin` | 2 | — |
 | `Mathlib.Algebra.BigOperators.Ring.Finset` | 1 | — |
 | `Mathlib.Algebra.Module.ZLattice.Summable` | 1 | — |

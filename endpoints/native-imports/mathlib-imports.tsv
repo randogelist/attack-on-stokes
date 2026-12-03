@@ -1,5 +1,5 @@
 imported_module	direct_project_importers	replaced_at
-Mathlib	10	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! QuasiFeffermanB.ThetaSchur, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.LinearBudget, !=! SingularClosure.SixChannels
+Mathlib	9	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! QuasiFeffermanB.ThetaSchur, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.CubicBudget, !=! SingularClosure.LinearBudget, !=! SingularClosure.SixChannels
 Mathlib.Algebra.AddConstMap.Basic	0	-
 Mathlib.Algebra.AddConstMap.Equiv	0	-
 Mathlib.Algebra.AddTorsor.Basic	0	-
