@@ -205,7 +205,7 @@ theorem edge_gradient_polarization_pointwise (g d : Fin 3 → SpatialL2) :
     ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro j _
-  rw [norm_sub_sq_real, real_inner_comm (g j) (d j)]
+  rw [norm_sub_sq_real, real_inner_comm (g j) (d j)] <;> ring
 
 /-- C05p, the integrated identity. The actual weak gradient and each
 mild graph coordinate are in time L² on every prefix. Consequently
