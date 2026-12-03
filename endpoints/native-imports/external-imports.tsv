@@ -8426,7 +8426,7 @@ open	mathlib	Mathlib.Topology.MetricSpace.Polish	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.ProperSpace	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.ProperSpace.Lemmas	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.ProperSpace.Real	0	-
-open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Basic	1	-
+open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Basic	0	!=! QuasiFeffermanB.Endpoints.TestProjection
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Constructions	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Defs	0	-
 open	mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	0	!=! MethbokeAddon.FeffermanFamily.LocalBlowup, !=! QFA.Endpoints.Restart.HilbertTrace

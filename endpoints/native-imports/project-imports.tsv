@@ -865,7 +865,6 @@ QuasiFeffermanB.Endpoints.Root	QuasiFeffermanB.Endpoints.LerayHopfExistence	proj
 QuasiFeffermanB.Endpoints.Root	QuasiFeffermanB.TailChain	project
 QuasiFeffermanB.Endpoints.TestProjection	Init	toolchain
 QuasiFeffermanB.Endpoints.TestProjection	Mathlib.Analysis.Normed.Group.FunctionSeries	mathlib
-QuasiFeffermanB.Endpoints.TestProjection	Mathlib.Topology.MetricSpace.Pseudo.Basic	mathlib
 QuasiFeffermanB.Endpoints.TestProjection	QuasiFeffermanB.EnergyTestDecay	project
 QuasiFeffermanB.Endpoints.TestProjection	SingularClosure.PeriodicFourierInjective	project
 QuasiFeffermanB.Endpoints.TestProjection	SingularClosure.SobolevSmoothRealization	project
