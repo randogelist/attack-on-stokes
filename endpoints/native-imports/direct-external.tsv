@@ -5,7 +5,6 @@ mathlib	Mathlib.Algebra.Module.ZLattice.Summable	SingularClosure.LatticeSobolevS
 mathlib	Mathlib.Algebra.MonoidAlgebra.Basic	Spine.Bridges.LatticeProduct	-
 mathlib	Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset	ModifiedNSE.LatticeMoments	-
 mathlib	Mathlib.Algebra.Order.BigOperators.Ring.Finset	SingularClosure.CriticalFourierInterpolation	-
-mathlib	Mathlib.Algebra.Order.Chebyshev	Spine.Bridges.GraphFourierOrbits	-
 mathlib	Mathlib.Algebra.Order.Floor.Semiring	Spine.Bridges.TimePartition	-
 mathlib	Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension	PriorityIdentities.FouriermanWholeSpace, QFALC005.Density	-
 mathlib	Mathlib.Analysis.Calculus.BumpFunction.InnerProduct	MethbokeAddon.FDSN.TimeBump, MethbokeAddon.WeakFouriermanB.FiniteFrontTest	-
@@ -73,7 +72,6 @@ mathlib	Mathlib.Analysis.ODE.ExistUnique	SingularClosure.DissipativeODE	-
 mathlib	Mathlib.Analysis.ODE.Gronwall	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, SingularClosure.DissipativeODE	-
 mathlib	Mathlib.Analysis.ODE.PicardLindelof	SingularClosure.DissipativeODE	-
 mathlib	Mathlib.Analysis.PSeries	ModifiedNSE.LatticeMoments, PriorityIdentities.FouriermanLattice	-
-mathlib	Mathlib.Analysis.Real.Pi.Bounds	Spine.Bridges.EuclideanSobolev, Spine.Bridges.SobolevProduct, Spine.Bridges.WR05C_L5_TRACE_Native	!=! PriorityIdentities.FouriermanLattice
 mathlib	Mathlib.Analysis.Real.Sqrt	QFA.Endpoints.Restart.HilbertTrace	-
 mathlib	Mathlib.Analysis.SpecialFunctions.Complex.Log	MethbokeAddon.FDSN.Phase	-
 mathlib	Mathlib.Analysis.SpecialFunctions.Exp	StrongMeasuremanGaussianDecay	-
@@ -90,7 +88,7 @@ mathlib	Mathlib.Analysis.SpecialFunctions.Pow.Continuity	SingularClosure.Critica
 mathlib	Mathlib.Analysis.SpecialFunctions.Pow.NNReal	SingularClosure.CriticalYoung	-
 mathlib	Mathlib.Analysis.SpecialFunctions.Pow.Real	SingularClosure.CriticalYoung, Spine.Bridges.FourierShell, Spine.Bridges.Prelude, Spine.Bridges.TimePartition	-
 mathlib	Mathlib.Analysis.SpecialFunctions.SmoothTransition	QuasiFeffermanB.TimeTranslate	-
-mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	QFA.Endpoints.GoodTime.Cutoff	-
+mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	QFA.Endpoints.GoodTime.Cutoff, Spine.Bridges.FourierScale	-
 mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds	MethbokeAddon.FDSN.Phase	-
 mathlib	Mathlib.Analysis.SpecificLimits.Basic	MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound	-
 mathlib	Mathlib.Analysis.SumIntegralComparisons	PriorityIdentities.FouriermanLattice	-

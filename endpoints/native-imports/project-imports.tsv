@@ -1623,10 +1623,10 @@ Spine.Bridges.EuclideanSobolev	Init	toolchain
 Spine.Bridges.EuclideanSobolev	Mathlib.Analysis.Distribution.FourierMultiplier	mathlib
 Spine.Bridges.EuclideanSobolev	Mathlib.Analysis.Fourier.FourierTransformDeriv	mathlib
 Spine.Bridges.EuclideanSobolev	Mathlib.Analysis.Fourier.LpSpace	mathlib
-Spine.Bridges.EuclideanSobolev	Mathlib.Analysis.Real.Pi.Bounds	mathlib
 Spine.Bridges.EuclideanSobolev	Mathlib.Analysis.SpecialFunctions.JapaneseBracket	mathlib
 Spine.Bridges.EuclideanSobolev	Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls	mathlib
 Spine.Bridges.EuclideanSobolev	Mathlib.Tactic	mathlib
+Spine.Bridges.EuclideanSobolev	Spine.Bridges.FourierScale	project
 Spine.Bridges.FluxAlgebra	Init	toolchain
 Spine.Bridges.FluxAlgebra	Spine.Bridges.FluxEnergy	project
 Spine.Bridges.FluxAlgebra	Spine.Bridges.FourierProjection	project
@@ -1652,6 +1652,8 @@ Spine.Bridges.FourierProjection	Init	toolchain
 Spine.Bridges.FourierProjection	Mathlib.Analysis.Complex.Basic	mathlib
 Spine.Bridges.FourierProjection	Mathlib.Analysis.InnerProductSpace.Projection.Submodule	mathlib
 Spine.Bridges.FourierProjection	Spine.Bridges.WR05C_L5_TRACE_Native	project
+Spine.Bridges.FourierScale	Init	toolchain
+Spine.Bridges.FourierScale	Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	mathlib
 Spine.Bridges.FourierShell	Init	toolchain
 Spine.Bridges.FourierShell	Mathlib.Analysis.SpecialFunctions.Pow.Real	mathlib
 Spine.Bridges.FourierShell	Mathlib.MeasureTheory.Integral.Lebesgue.Countable	mathlib
@@ -1663,7 +1665,6 @@ Spine.Bridges.GraphData	Init	toolchain
 Spine.Bridges.GraphData	Spine.Bridges.GraphInterpolation	project
 Spine.Bridges.GraphData	Spine.Bridges.TimeCuts	project
 Spine.Bridges.GraphFourierOrbits	Init	toolchain
-Spine.Bridges.GraphFourierOrbits	Mathlib.Algebra.Order.Chebyshev	mathlib
 Spine.Bridges.GraphFourierOrbits	Mathlib.Analysis.Calculus.Deriv.Slope	mathlib
 Spine.Bridges.GraphFourierOrbits	Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas	mathlib
 Spine.Bridges.GraphFourierOrbits	Mathlib.Analysis.SpecialFunctions.ExpDeriv	mathlib
@@ -1785,8 +1786,8 @@ Spine.Bridges.RetardedResponse	Spine.Bridges.GraphData	project
 Spine.Bridges.RetardedResponse	Spine.Bridges.TimeCausality	project
 Spine.Bridges.RetardedResponse	Spine.Bridges.TimeLocal	project
 Spine.Bridges.SobolevProduct	Init	toolchain
-Spine.Bridges.SobolevProduct	Mathlib.Analysis.Real.Pi.Bounds	mathlib
 Spine.Bridges.SobolevProduct	Spine.Bridges.FourierProduct	project
+Spine.Bridges.SobolevProduct	Spine.Bridges.FourierScale	project
 Spine.Bridges.SpatialFlux	Init	toolchain
 Spine.Bridges.SpatialFlux	Spine.Bridges.FluxAlgebra	project
 Spine.Bridges.SpatialFlux	Spine.Bridges.FluxChart	project
@@ -1875,10 +1876,10 @@ Spine.Bridges.WR05C_L5_TRACE	Spine.Bridges.WR05C_L1	project
 Spine.Bridges.WR05C_L5_TRACE_Native	Init	toolchain
 Spine.Bridges.WR05C_L5_TRACE_Native	Mathlib.Analysis.Complex.Basic	mathlib
 Spine.Bridges.WR05C_L5_TRACE_Native	Mathlib.Analysis.InnerProductSpace.PiL2	mathlib
-Spine.Bridges.WR05C_L5_TRACE_Native	Mathlib.Analysis.Real.Pi.Bounds	mathlib
 Spine.Bridges.WR05C_L5_TRACE_Native	Mathlib.MeasureTheory.Function.ConvergenceInMeasure	mathlib
 Spine.Bridges.WR05C_L5_TRACE_Native	Mathlib.MeasureTheory.Function.Holder	mathlib
 Spine.Bridges.WR05C_L5_TRACE_Native	Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls	mathlib
+Spine.Bridges.WR05C_L5_TRACE_Native	Spine.Bridges.FourierScale	project
 Spine.Bridges.WR05C_L5_TRACE_Native	Spine.Bridges.SpectralTrace	project
 Spine.Bridges.WR05C_L5_TRACE_Native	Spine.Bridges.WR05C_L5_TRACE	project
 Spine.Bridges.WeakTime	Init	toolchain

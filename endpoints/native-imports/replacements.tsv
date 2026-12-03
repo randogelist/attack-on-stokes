@@ -3,3 +3,7 @@ mark	caller	retired_import	replacement
 !=!	StrongMeasuremanWindows	Spine.M07.RegularRepresentation	StrongMeasuremanWindowCore and Spine.M07.Readout implement the trace quotient and restrictions
 !=!	Spine.M01.CriticalStokes	Mathlib.Tactic.Abel	Spine.M01.AddSub proves split, recover and quadratic_remainder
 !=!	Spine.M01.CriticalStokes	Mathlib.Tactic.Ring	criticalHeat_normSq_split applies the scalar mul_zero and add_zero laws
+!=!	Spine.Bridges.GraphFourierOrbits	Mathlib.Algebra.Order.Chebyshev	coordinateMomentBound uses a maximal coordinate to prove the L² majorant in radialFrequencyMoment
+!=!	Spine.Bridges.EuclideanSobolev	Mathlib.Analysis.Real.Pi.Bounds	FourierScale.one_le_four_pi_sq uses the defining zero of cosine for the squared angular frequency estimate
+!=!	Spine.Bridges.SobolevProduct	Mathlib.Analysis.Real.Pi.Bounds	FourierScale.one_le_four_pi_sq uses the defining zero of cosine for the squared angular frequency estimate
+!=!	Spine.Bridges.WR05C_L5_TRACE_Native	Mathlib.Analysis.Real.Pi.Bounds	FourierScale.one_le_four_pi_sq uses the defining zero of cosine for the squared angular frequency estimate

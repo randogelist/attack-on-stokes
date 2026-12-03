@@ -951,7 +951,7 @@ Mathlib.Algebra.Order.BigOperators.Ring.Multiset	0	-
 Mathlib.Algebra.Order.CauSeq.Basic	0	-
 Mathlib.Algebra.Order.CauSeq.BigOperators	0	-
 Mathlib.Algebra.Order.CauSeq.Completion	0	-
-Mathlib.Algebra.Order.Chebyshev	1	-
+Mathlib.Algebra.Order.Chebyshev	0	!=! Spine.Bridges.GraphFourierOrbits
 Mathlib.Algebra.Order.CompleteField	0	-
 Mathlib.Algebra.Order.Disjointed	0	-
 Mathlib.Algebra.Order.Field.Basic	0	-
@@ -2322,7 +2322,7 @@ Mathlib.Analysis.Rat.NatSqrt.Real	0	-
 Mathlib.Analysis.Real.Cardinality	0	-
 Mathlib.Analysis.Real.Hyperreal	0	-
 Mathlib.Analysis.Real.OfDigits	0	-
-Mathlib.Analysis.Real.Pi.Bounds	3	!=! PriorityIdentities.FouriermanLattice
+Mathlib.Analysis.Real.Pi.Bounds	0	!=! PriorityIdentities.FouriermanLattice, !=! Spine.Bridges.EuclideanSobolev, !=! Spine.Bridges.SobolevProduct, !=! Spine.Bridges.WR05C_L5_TRACE_Native
 Mathlib.Analysis.Real.Pi.Chudnovsky	0	-
 Mathlib.Analysis.Real.Pi.Irrational	0	-
 Mathlib.Analysis.Real.Pi.Leibniz	0	-
@@ -2414,7 +2414,7 @@ Mathlib.Analysis.SpecialFunctions.Stirling	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv	0	-
-Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	1	-
+Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	2	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds	1	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic	0	-
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss	0	-
