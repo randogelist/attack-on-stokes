@@ -1577,7 +1577,8 @@
       "first_target": "SM-T09",
       "first_identity": "SM-T10",
       "equivalence": "SM-IFF",
-      "verified": 0
+      "verified": 3,
+      "closure_plan": "endpoints/T3_STRONG_MEASUREMAN_PLAN.md"
     }
   }
 }

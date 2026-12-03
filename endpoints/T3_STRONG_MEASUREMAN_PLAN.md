@@ -18,7 +18,16 @@ The checked assembly theorem is `StrongMeasureman.torus_admission_iff_tight_and_
 | Helper 1 · `bridge/t3-action-measurability` | SM-T01. Prove measurability of `torusBudgetAction ν hν n ∘ datum` for every n. Start with dependence on the finitely many projected initial coefficients, then compose with the continuous QFB horizon. | Supply the exact `hB` argument of the assembly theorem on the fixed law's sample space. Identify the map from the smooth periodic code to `SmoothDatum` and keep its trace. Send the code and hypotheses to the main worker and Helper 3. |
 | Helper 2 · `bridge/t3-global-realization` | SM-T03–07. Identify the selected global witness type, pressure gauge, trace and restriction maps. Starting from the ordinary regular trajectory, realize its finite-window M7 classes with the same trace. | Supply trace soundness, null-measurability of the global trace event, and the null lift gap. For a separately defined global space, prove realization of the compatible family there, including its global norm or admission threshold. If the register does not select a concrete model, identify the exact comparison or selection still required. Send all three outputs to the main worker. |
 | Helper 3 · `bridge/t3-gaussian-tail` | SM-T08. Estimate the late-cutoff tail above under the fixed covariance. Track how a bound depends on cutoff, threshold, viscosity and conditioned low modes. | Deliver the quantified tight-subsequence theorem or the equivalent finite-certificate mass exhaustion. An estimate on a sector should state its mass, the uncovered event and the missing uniform estimate. Send the estimate to the main worker for assembly. |
-| Main worker · `bridge/t3-strong-measureman` | Maintain the fixed law, native regularity criterion, finite-section identity, and finite Fourier certificate route. Match the physical and GGH trace types used by the helpers. | Combine the three handoffs, audit the resulting theorem's hypotheses and axioms, run the two Lake targets, and update the register. Keep SM-T09 open until the concrete probability-one statement compiles. |
+| Main worker · `bridge/t3-strong-measureman` | Construct the named Gaussian in Lean from the independent Fourier series and prove smooth convergence, covariance and full support. Match its datum map to Helper 1’s code. Maintain the native regularity criterion and the finite Fourier certificate route. | Combine the three handoffs, audit the resulting theorem's hypotheses and axioms, run the two Lake targets, and update the register. Keep SM-T09 open until the concrete probability-one statement compiles. |
+
+The main worker can assemble the last implication as soon as these exact arguments are available:
+
+```lean
+(StrongMeasureman.torus_admission_iff_tight_and_null_gap
+  μ ν hν datum trace hsound hB htrace).2 ⟨htight, hgap⟩
+```
+
+Here `μ` is the fixed law (or its independent Gaussian sample law with the specified synthesis as `datum`), `hsound` and `htrace` come from Helper 2, `hB` from Helper 1, `htight` from Helper 3, and `hgap` from Helper 2. If the construction uses a sample law, the main worker also proves that its pushforward is the stated law on smooth fields.
 
 Helpers 2 and 3 can proceed in parallel with Helper 1. Helper 3 can parameterize an intermediate lemma by measurable actions. Helper 2 can work pointwise on regular data before introducing the law. Each branch owner should report the commit, theorem name and signature, build result, and any mathematical premise still needed.
 
