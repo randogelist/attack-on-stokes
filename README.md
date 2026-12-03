@@ -81,7 +81,7 @@ M1–M6 develop representation, Hilbert trajectory coordinates and local Fréche
 
 ## Priority-Base
 
-[Dimension and domain statements](PriorityBase/README.md) · [Constructive entry points](endpoints/CONSTRUCTIVE_ENTRYPOINTS.md#priority-base)
+[Dimension and domain statements](PriorityBase/README.md) · [QNSED · NSE_A ↔ NSE_B, QFB, QFA](PriorityBase/README.md#qnsed) · [Constructive entry points](endpoints/CONSTRUCTIVE_ENTRYPOINTS.md#priority-base)
 
 <details>
 <summary>Native endpoint statements and local passes</summary>
