@@ -1,0 +1,159 @@
+# ZERGRUSH · 100 checkpoints for T3_STRONG_MEASUREMAN
+
+**Target, SM-T09.** For every fixed viscosity ν > 0, prove that a draw from the specified Gaussian on smooth, mean-zero, divergence-free fields on the unit three-torus almost surely has an exact global regular unforced GGH representative with that original trace.
+
+**Current status.** 62 checkpoints have the evidence described below. SM-T09 is open. The two outstanding mathematical obligations are a vanishing budget tail under this one law (SM-T08) and a null gap between ordinary global regularity and the selected global trace image (SM-T07). The count includes definitions, written derivations and conditional Lean theorems. The two open mathematical obligations carry most of the remaining proof difficulty.
+
+**Work in parallel.** Helper 1 owns native measurability (21–30), Helper 2 owns the global lift (71–90), and Helper 3 owns the fixed-law estimate (61–70). The main worker owns the Gaussian construction, proof interfaces, certificate route and final assembly. Each helper hands back a local commit, the exact declaration, its remaining hypotheses and the build or written proof evidence.
+
+**Reading the boxes.** A checked box records the stated deliverable at the evidence level shown. An unchecked box can include work underway on a helper branch. Sections marked **Lean** have locally checked declarations. Sections marked **written** have a mathematical derivation. The published checklist can therefore precede the proof branches it references. [Theorem register](../endpoints/STRONG_MEASUREMAN_THEOREMS.md) · [Endpoint and native-space conventions](../B-Tier-Major-Major/Strong_measureman.txt)
+
+## 01–10 · Agree on the endpoint
+
+**Main worker** · Registry and interface. [Theorem register](../endpoints/STRONG_MEASUREMAN_THEOREMS.md) · [Endpoint definition](../B-Tier-Major-Major/Strong_measureman.txt)
+
+1. [x] Identify the target as SM-T09 in the supplementary theorem register.
+2. [x] Fix the unit three-torus, zero forcing, positive viscosity ν, and smooth real, mean-zero, solenoidal initial fields.
+3. [x] Fix the event to be measured: the initial datum of the draw equals the trace of an exact global regular GGH representative.
+4. [x] Choose the single Gaussian covariance with real Fourier coefficient variances exp(−2|k|²). Use the same law at every threshold.
+5. [x] Fix the physical cutoff convention to the sphere of radius n+1.
+6. [x] Fix the observation time to the original datum’s τ_Q(a) = ‖a‖₂⁴/(8π²ν⁵).
+7. [x] Write the nonnegative cutoff action as Bₙ(a) = ν⁻³ ∫₀^{τ_Q(a)} ‖∇uₙᵃ(t)‖₂⁴ dt.
+8. [x] Set K(a) = supₙ Bₙ(a) and record the ordinary regularity event Reg.
+9. [x] Identify the two mathematical obligations: SM-T08 for the physical budget and SM-T07 for original-trace admission.
+10. [x] Pin the final Lean interface `torus_admission_iff_tight_and_null_gap` with its measurability and trace-soundness hypotheses.
+
+## 11–20 · Construct the fixed Gaussian law
+
+**Main worker** · SM-T01, law and synthesis. The construction and its covariance are written in `T3_FixedGaussian.txt` on the local proof branch.
+
+11. [x] Specify the half-lattice and two transverse polarizations per nonzero frequency in a real sine/cosine basis. **Written.**
+12. [x] Check orthonormality, completeness and the resulting covariance eigenvalues on the solenoidal fields. **Written.**
+13. [x] Prove summability of the expected squared Gaussian Fourier coefficients at every Sobolev order. **Written.**
+14. [x] Deduce simultaneous almost-sure convergence at all integer Sobolev orders and smoothness of the synthesized field. **Written.**
+15. [x] Show each continuous linear functional has a centered Gaussian pushforward. **Written.**
+16. [x] Prove nondegeneracy and positive mass for every nonempty open set in the smooth topology. **Written.**
+17. [ ] Define the specified Fourier synthesis on the product Gaussian sample space in Lean, including a value on the null exceptional set.
+18. [ ] Prove that the synthesis is measurable into the smooth periodic field code and yields the original `SmoothDatum`.
+19. [ ] Identify the Lean pushforward law with the stated covariance and prove its full support and nondegeneracy.
+20. [ ] Deliver the named law, synthesis map and pushforward identity for the final theorem.
+
+## 21–30 · Make the native actions measurable
+
+**Helper 1** · SM-T01, action handoff to Main and Helper 3. Helper 1 owns the Lean handoff on `bridge/t3-action-measurability`. The written finite-dimensional argument appears in `T3_FixedGaussian.txt`.
+
+21. [x] Identify the projected initial coefficients for each native spherical Galerkin equation. **Written.**
+22. [x] Use the finite-dimensional energy identity to put all paths from a bounded coefficient ball in one bounded ball on a finite window. **Written.**
+23. [x] Derive continuous dependence on the projected coefficients and time from the polynomial Galerkin vector field. **Written.**
+24. [x] Prove continuity of the finite-cutoff fourth-power integrand in those coefficients and time. **Written.**
+25. [x] Prove continuity of its integral when both datum and nonnegative upper time vary, including an upper time of zero. **Written.**
+26. [x] Show the QFB time is continuous in the smooth topology and K is lower semicontinuous as a countable supremum. **Written.**
+27. [ ] Provide a compiled adapter from the chosen smooth data code to measurable physical evaluations of the original field.
+28. [ ] Verify in Lean that the measurable finite-dimensional trajectory is the canonical native path used in `torusBudgetAction`.
+29. [ ] Deliver `∀ n, Measurable (torusBudgetAction ν hν n ∘ datum)` for the chosen synthesis. Include the local commit and axiom audit.
+30. [ ] Instantiate measurability of K and its finite sections on that same sample space for the closing proof.
+
+## 31–40 · Identify ordinary regularity path by path
+
+**Main worker** · SM-T02, native Lean proofs. Local declaration `AttackOnStokes.XRegular.T3_NATIVE_ACTION_DICHOTOMY` in `XRegular/StrongMeasuremanBudget.lean`.
+
+31. [x] Produce a native maximal classical front for each smooth datum.
+32. [x] Identify infinite maximal lifetime with ordinary global regularity `Regular3`.
+33. [x] Prove each individual spherical cutoff action is finite on a finite nonnegative horizon.
+34. [x] Bound the late cutoff actions on every closed window strictly before the maximal lifetime.
+35. [x] Use finiteness of the remaining early actions to bound the supremum over all cutoffs on that window.
+36. [x] Prove eventual escape above every finite threshold for horizons at or beyond a finite maximal lifetime.
+37. [x] Apply the strict QFB restart implication at the original datum’s own waiting time.
+38. [x] Conclude `T3_REGULAR_IFF_QFB_SUP_ACTION_LT_TOP` for the native torus family.
+39. [x] Derive convergence of the actual action sequence to infinity for every infinite-budget datum.
+40. [x] Audit the assembled declaration `T3_NATIVE_ACTION_DICHOTOMY` in the pinned Lean toolchain.
+
+## 41–50 · Reduce probability one to an estimate
+
+**Main worker** · SM-T10 and the SM-T08 interface, native Lean proofs. Local declarations in `StrongMeasuremanFiniteSections.lean` and `StrongMeasuremanTorus.lean`.
+
+41. [x] Show that the increasing integer budget sections exhaust the finite-budget event.
+42. [x] Identify the limit of μ(K > M) with μ(K = ∞).
+43. [x] Identify the limit of the finite-section admission gaps with the mass of finite-budget, unadmitted data.
+44. [x] Prove that these two limiting masses add to the total failure probability for a sound measurable trace event.
+45. [x] Characterize full admission by finite sections carrying admitted mass at least 1−ε for every ε > 0.
+46. [x] Prove that almost-sure finiteness supplies one threshold controlling every cutoff at a given tolerance.
+47. [x] Prove the converse from eventual action escape and tightness along one strictly increasing subsequence.
+48. [x] Instantiate that equivalence for `Regular3` and the actual datum-dependent torus actions.
+49. [x] Define the trace event by exact equality to the draw’s smooth datum.
+50. [x] Prove the conditional assembly theorem using a tight subsequence and a null lift gap for this same event.
+
+## 51–60 · Give Helper 3 finite certificates to test
+
+**Main worker** · SM-T08, written Fourier certificate route. The estimates, exhaustion and prefix integral are derived in the local `T3_GalerkinCover.txt`. The examples are in `T3_FixedGaussian.txt`. This route is sufficient; a direct tightness proof also closes SM-T08.
+
+51. [x] Define a finite, real, divergence-free polynomial reference path and its full projected NSE residual.
+52. [x] Bound the nonlinear error pairing by an explicit torus constant independent of the cutoff.
+53. [x] Control both mixed convection terms on an H¹ neighborhood of the reference.
+54. [x] Derive a residual and initial-error inequality that excludes a first crossing of the enstrophy threshold.
+55. [x] Put the original QFB time of every datum in the ball strictly inside the certified comparison window.
+56. [x] Use the energy identity for the remaining low cutoffs to obtain one finite budget for the entire ball.
+57. [x] Show that every globally regular datum lies in a passing rational reference ball by smooth approximation on a larger window.
+58. [x] Reduce the probability of a finite union of such balls to a finite Gaussian integral and a controlled independent tail.
+59. [x] Establish positive-mass examples around zero and around arbitrarily large individual shear data, each with a stated finite budget.
+60. [x] Prove the certificate criterion: fixed-law coverage is equivalent to finite lists whose joint lower bounds approach one.
+
+## 61–70 · Prove the fixed-law budget
+
+**Helper 3** · SM-T08, open analytical estimate. Record partial estimates and their remaining error on `bridge/t3-gaussian-tail`. Finite-cutoff or single-tolerance numerical evidence is a partial result.
+
+61. [ ] Choose a route for the missing upper bound on the failure mass. Either control native actions directly or produce high-mass certified lists.
+62. [ ] For that route, specify the measurable finite-dimensional event being estimated and its dependence on n and the original draw.
+63. [ ] Bound the error from omitted modes, including any change from a projected datum’s QFB time to the original time.
+64. [ ] Control nonlinear production of modes during the physical observation window, or account for it by validated full residuals.
+65. [ ] Give a bound on the probability of the uncovered low-mode configurations under the one fixed Gaussian.
+66. [ ] Combine the low- and high-mode errors at an arbitrary requested ε > 0, with explicit order of choices.
+67. [ ] Obtain a finite threshold independent of all sufficiently late indices of the chosen subsequence, or a certified union with mass above 1−ε.
+68. [ ] Check that the quantifiers give one increasing subsequence valid for all tolerances, or apply the equivalent mass-exhaustion theorem.
+69. [ ] Deliver a verified proof of `htight` for the specified law using the actual torus cutoff actions.
+70. [ ] Apply the native probability reduction and record SM-T08 for this covariance and viscosity.
+
+## 71–80 · Admit the original trace on finite windows
+
+**Helper 2 with Main worker** · SM-T03, SM-T04 and SM-T06. Local `StrongMeasuremanAtlas.lean`, `StrongMeasuremanSmallAtlas.lean` and `T3_FiniteWindowLift.txt` distinguish exact chart proofs from the written physical identification.
+
+71. [x] Derive the projected Fourier evolution and pressure normalization for a smooth classical prefix. **Written.**
+72. [x] Encode the initial datum and physical forcing at orders 1/2 and −1/2 in the periodic Stokes coordinates. **Written.**
+73. [x] Identify the same classical prefix with the signed Duhamel graph hit on its closed window. **Written.**
+74. [x] Construct a strict M7 chart at an exact smooth native graph hit, using the registered derivative inverse and zero correction. **Lean.**
+75. [x] Prove openness and measurability of the selected strict-atlas trace event when the heat lift is continuous. **Lean.**
+76. [x] Prove one positive critical radius gives the original trace in the zero-reference chart on every finite horizon. **Lean.**
+77. [ ] Verify the physical smooth-prefix to native graph conversion for arbitrary regular data in Lean, or an almost-sure substitute sufficient for this law.
+78. [ ] Verify that the representatives used in the lift belong to the actually selected chart family and recover the same initial field.
+79. [ ] Supply trace-preserving restriction between the selected windows and ordinary-solution agreement on their overlap.
+80. [ ] Deliver the finite-window null gap for each positive integer horizon, or discharge the stronger direct global lift at checkpoint 90.
+
+## 81–90 · Produce the selected global witness
+
+**Helper 2** · SM-T05 and SM-T07, global realization. Local `StrongMeasuremanWindows.lean` supplies the conditional assembly. Helper 2 owns its realization in the selected space on `bridge/t3-global-realization`. A direct global lift can bypass the finite-window construction.
+
+81. [ ] Identify the precise global GGH witness type used for SM-T09 and its trace into smooth torus fields.
+82. [x] Formalize the quotient by equality of the initial readout and prove that its trace is injective. **Lean.**
+83. [x] Construct a compatible quotient family from membership in every window trace image and prove composition of restrictions. **Lean.**
+84. [x] Prove that a separately selected global space satisfying `Windows.Realization` has precisely the intersection of window trace images. **Lean.**
+85. [x] Under that realization, prove the regular global gap is the union of the regular window gaps. **Lean.**
+86. [ ] Discharge the selected model’s global membership conditions, including any required half-line norm or raw-witness compatibility.
+87. [ ] Construct a global witness for the relevant compatible families in that model, or prove a direct almost-sure global realization.
+88. [ ] Prove that every selected global representative reads out to an ordinary regular solution with its original trace.
+89. [ ] Supply null-measurability of the selected global trace event for the fixed law using its verified realization or a direct proof.
+90. [ ] Deliver `hgap`: the mass of globally regular draws without a selected global representative is zero.
+
+## 91–100 · Close and register SM-T09
+
+**Main worker** · Assembly and acceptance. Local integration branch `bridge/t3-strong-measureman`. The endpoint remains open until checkpoint 100 has reviewable evidence.
+
+91. [ ] Verify Helper 1’s measurable-action theorem on the exact sample space and synthesis used in the endpoint statement.
+92. [ ] Verify Helper 3’s tightness or mass-exhaustion theorem for that identical law, viscosity and QFB time.
+93. [ ] Verify Helper 2’s trace soundness, event measurability and null-gap outputs for the same selected global witness type.
+94. [ ] Check all data conversions preserve the original smooth field, through both Gaussian synthesis and the GGH readout.
+95. [ ] Instantiate `torus_admission_iff_tight_and_null_gap` with the concrete proofs and derive probability one for the sample trace event.
+96. [ ] Transport that conclusion along the proved Gaussian synthesis law to probability one on smooth periodic fields.
+97. [ ] Expose the final native declaration with the fixed covariance and the registered viscosity quantifier.
+98. [ ] Build the final declaration through its normal Lake target, then reimport it in a separate Lean check.
+99. [ ] Audit its axioms and premises, verifying that tightness, GGH realization and measurability have all been discharged.
+100. [ ] Mark SM-T09 closed in the theorem register with the verified declaration, exact commit and build evidence.
