@@ -229,6 +229,29 @@ theorem fourierman_periodic_pressure_spatial_smooth {ν h : ℝ} (hν : 0 < ν) 
   simpa only [heq] using hs.sub (g := fun _ => c) contDiff_const
 
 
+/-- Ordinary polynomial moments of the velocity and pressure of one mild
+slice in the physical frequency coordinates. -/
+theorem fourierman_velocity_pressure_moments {G : Type*} [MeasurableSpace G] [AddCommGroup G]
+    [MeasurableAdd₂ G] [MeasurableNeg G] (μ : Measure G) [SFinite μ] [μ.IsAddRightInvariant]
+    (freq : G → X) (hm : Measurable freq) (hsub : ∀ x y, freq (x-y) = freq x - freq y)
+    {ν h : ℝ} (hν : 0 < ν) (hh : 0 ≤ h) (f : G → V) (A U : FouriermanPath h (Lp V 1 μ))
+    (hfree : ∀ r : Ioc (0:ℝ) h, ⇑(A r) =ᵐ[μ] fun ξ => r.val^(1/4:ℝ) •
+      (Real.exp (-(ν*r*‖fouriermanWave (freq ξ).ofLp‖^2)) • f ξ))
+    (hfix : U = A - fouriermanPathDuhamel μ (fun ξ => fouriermanWave (freq ξ).ofLp)
+      (by unfold fouriermanWave; fun_prop) hν hh U U)
+    (t : Ioc (0:ℝ) h) :
+    let F := fouriermanUnweight U t.val
+    let P := fouriermanPressureAmplitude μ (fun ξ => fouriermanWave (freq ξ).ofLp) F F
+    ∀ n : ℕ, Integrable (fun ξ => ‖freq ξ‖^n * ‖F ξ‖) μ ∧ Integrable (fun ξ => ‖freq ξ‖^n * ‖P ξ‖) μ := by
+  intro F P n
+  have H := weighted_frequency_moments μ freq hm hsub hν hh f A U hfree hfix t
+  exact ⟨ordinary_moment hm (Lp.aestronglyMeasurable F) n (H n),pressure_moments μ freq hm hsub F H n⟩
+
+theorem fourierman_lattice_character (k : K) (x : X) :
+    (𝐞 (inner ℝ (WithLp.toLp 2 (fun j => (k j : ℝ))) x) : ℂ) = mFourier k (fun j => (x j : UnitAddCircle)) :=
+  lattice_character k x
+
+
 end
 end Mejor.Fourierman
 
