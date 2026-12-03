@@ -334,4 +334,37 @@ theorem uniqueFuture_of_uniform_restart_cover {ν δ h : ℝ} (hν : 0 < ν)
     intro t ht
     exact (agree ⟨t,ht⟩).trans (cmp e w v H hv ⟨t,ht⟩).symm
 
+/-- R02e, finite-window energy equality glues on the actual original
+gradient. The original energy profile provides interval integrability on
+every finite horizon, so addition of adjacent intervals is legitimate. -/
+theorem tailEnergyEquality_of_uniform_local_energy {ν δ h : ℝ}
+    (hh : 0 < h) (hδ : 0 ≤ δ)
+    {a : SpatialL2} {u : Velocity} {G : WeakGradient} (hu : LerayHopf ν a u G)
+    (localEnergy : ∀ s ≥ (0 : ℝ), ∀ t ∈ Icc (0 : ℝ) h,
+      velocityEnergy (u (s+t)) +
+        2*ν*(∫ q in s..s+t, gradientEnergy (G q)) = velocityEnergy (u s)) :
+    PhysicalRoot.TailEnergyEquality ν u G δ := by
+  let P (s : ℝ) := velocityEnergy (u s) +
+    2*ν*(∫ q in δ..s, gradientEnergy (G q)) = velocityEnergy (u δ)
+  have init : P δ := by simp [P]
+  have reach := cover_by_steps hh init (by
+    intro b hb hp t ht
+    have hb₀ : 0 ≤ b := hδ.trans hb
+    have hbt : b ≤ b+t := le_add_of_nonneg_right ht.1
+    have horizon : 0 < b+t+1 := by linarith only [hb₀,ht.1]
+    have all := hu.energyProfile.gradientEnergy_intervalIntegrable horizon
+    have i₁ := all.mono_set (show uIcc δ b ⊆ uIcc (0 : ℝ) (b+t+1) by
+      rw [uIcc_of_le hb, uIcc_of_le horizon.le]
+      exact Icc_subset_Icc hδ (by linarith only [ht.1]))
+    have i₂ := all.mono_set (show uIcc b (b+t) ⊆ uIcc (0 : ℝ) (b+t+1) by
+      rw [uIcc_of_le hbt, uIcc_of_le horizon.le]
+      exact Icc_subset_Icc hb₀ (by linarith))
+    have step := localEnergy b hb₀ t ht
+    have addI := intervalIntegral.integral_add_adjacent_intervals i₁ i₂
+    dsimp only [P] at hp ⊢
+    rw [← addI]
+    linarith only [hp,step])
+  intro t ht
+  exact reach t ht
+
 end AttackOnStokes.QFAEquivalence3
