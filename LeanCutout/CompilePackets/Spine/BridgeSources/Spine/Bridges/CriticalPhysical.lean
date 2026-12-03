@@ -97,7 +97,7 @@ theorem pressure_amplitude (k : G → Velocity n) {f : G → Velocity n} {F : Lp
   filter_upwards [conv_inputs μ eq z] with y he
   rw [he.1,he.2]
 
-private theorem wave_eq (ξ : EuclideanSpace ℝ (Fin n)) :
+theorem wave_eq (ξ : EuclideanSpace ℝ (Fin n)) :
     fouriermanWave ξ.ofLp = FluxEnergy.wave ξ := by
   ext i; simp [fouriermanWave,FluxEnergy.wave,Complex.real_smul]
 
@@ -150,24 +150,31 @@ abbrev FrequencyBalance (k : G → Velocity n) (ν : ℝ) (f r : G → Velocity 
     r ξ + (ν * ‖k ξ‖^2) • f ξ + q + gradient (k ξ) (pressure (k ξ) q) = 0
 
 omit [SecondCountableTopology G] [SFinite μ] [μ.IsAddRightInvariant] in
-/-- The full Wiener momentum rate is an exact representative of the native graph derivative. -/
-theorem rate_of_balance {ν : ℝ} (k : G → Velocity n) (f r : G → Velocity n) (hf : MemLp f 2 μ)
-    (F : Lp (Velocity n) 1 μ) (hF : ⇑F =ᵐ[μ] f) (bal : FrequencyBalance μ k ν f r) :
-    r =ᵐ[μ] fouriermanMomentumRate μ k ν F := by
-  filter_upwards [hF,bal] with ξ hFξ hb
+/-- The conservative momentum rate computed from an L¹ representative agrees with
+viscosity, unprojected convection and the native scalar pressure of the raw profile. -/
+theorem rate_formula (ν : ℝ) (k : G → Velocity n) (f : G → Velocity n) (hf : MemLp f 2 μ)
+    (F : Lp (Velocity n) 1 μ) (hF : ⇑F =ᵐ[μ] f) :
+    fouriermanMomentumRate μ k ν F =ᵐ[μ] fun ξ =>
+      let q := divergence μ k f f ξ; -((ν * ‖k ξ‖^2) • f ξ + q + gradient (k ξ) (pressure (k ξ) q)) := by
+  filter_upwards [hF] with ξ hFξ
   let q := divergence μ k f f ξ
   have adv : (∫ y, (Complex.I * ⟪k ξ,F y⟫_ℂ) • F (ξ-y) ∂μ) = q := by
     apply integral_congr_ae
     filter_upwards [conv_inputs μ hF ξ] with y eq
     rw [eq.1,eq.2]
-  change r ξ + (ν * ‖k ξ‖^2) • f ξ + q + gradient (k ξ) (pressure (k ξ) q) = 0 at hb
-  change r ξ = (-(ν * ‖k ξ‖^2)) • F ξ - ((∫ y, (Complex.I * ⟪k ξ,F y⟫_ℂ) • F (ξ-y) ∂μ) +
-    gradient (k ξ) (fouriermanPressureAmplitude μ k F F ξ))
+  change (-(ν * ‖k ξ‖^2)) • F ξ - ((∫ y, (Complex.I * ⟪k ξ,F y⟫_ℂ) • F (ξ-y) ∂μ) + gradient (k ξ) (fouriermanPressureAmplitude μ k F F ξ)) = _
   rw [adv,pressure_amplitude μ k hF hf ξ,hFξ,neg_smul]
-  dsimp only [q] at hb ⊢
-  calc
-    _ = -((ν * ‖k ξ‖^2) • f ξ + divergence μ k f f ξ + gradient (k ξ) (pressure (k ξ) (divergence μ k f f ξ))) := eq_neg_of_add_eq_zero_left (by simpa only [add_assoc] using hb)
-    _ = _ := by abel
+  dsimp only [q]
+  abel
+
+omit [SecondCountableTopology G] [SFinite μ] [μ.IsAddRightInvariant] in
+/-- The full Wiener momentum rate is an exact representative of the native graph derivative. -/
+theorem rate_of_balance {ν : ℝ} (k : G → Velocity n) (f r : G → Velocity n) (hf : MemLp f 2 μ)
+    (F : Lp (Velocity n) 1 μ) (hF : ⇑F =ᵐ[μ] f) (bal : FrequencyBalance μ k ν f r) :
+    r =ᵐ[μ] fouriermanMomentumRate μ k ν F := by
+  filter_upwards [rate_formula μ ν k f hf F hF,bal] with ξ hr hb
+  rw [hr]
+  exact eq_neg_of_add_eq_zero_left (by simpa only [add_assoc] using hb)
 
 include hm hsub in
 /-- Synthesis of the native spectral balance on a spatial slice. The only
@@ -249,6 +256,24 @@ theorem physical_slice {ν : ℝ} (f r : G → Velocity n)
   dsimp only [k] at press
   rw [synth,press] at S
   exact S
+
+include hm hsub in
+/-- The pointwise spatial equation at every smooth Fourier state, using the full
+(non-weak) physical momentum rate. No choice of time representative is needed. -/
+theorem physical_rate_slice {ν : ℝ} (f : G → Velocity n) (hf : MemLp f 2 μ)
+    (F : Lp (Velocity n) 1 μ) (hF : ⇑F =ᵐ[μ] f)
+    (mom : ∀ j : ℕ, Integrable (fun ξ => (1 + ‖freq ξ‖)^j * ‖f ξ‖) μ)
+    (sol : ∀ᵐ ξ ∂μ, ⟪fouriermanWave (freq ξ).ofLp, f ξ⟫_ℂ = 0) :
+    let k := fun z => fouriermanWave (freq z).ofLp
+    PhysicalBalance μ freq ν f (fouriermanMomentumRate μ k ν F)
+      (fun ξ => pressure (k ξ) (divergence μ k f f ξ)) := by
+  let k := fun z => fouriermanWave (freq z).ofLp
+  apply physical_slice μ freq hm hsub f _ hf mom sol
+  filter_upwards [rate_formula μ ν k f hf F hF] with ξ hr
+  dsimp only at hr ⊢
+  rw [hr]
+  dsimp only [k]
+  abel
 
 namespace Euclidean
 open SpatialFlux.Euclidean
@@ -344,7 +369,7 @@ private theorem balance {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n 
   by_cases hz : z = 0
   · subst z
     have hk : k n 0 = 0 := by ext i; simp [k,FluxEnergy.wave]
-    simp [hk,f,raw_zero,rateModes,divergence,CriticalPressure.gradient]
+    simp [hk,raw_zero,rateModes,divergence,CriticalPressure.gradient]
   · let j : FourierTrace.Lattice (n+2) := ⟨z,hz⟩
     have h := hb j
     have hr := Measure.ae_count_iff.mp (split_rate (m n false) true ((n:ℝ)/2) ν x t) j
@@ -392,6 +417,8 @@ theorem momentum {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (x : Slab (m n false) 
   · exact hb
 
 end Periodic
+#print axioms Euclidean.spectral_rate
+#print axioms Periodic.spectral_rate
 #print axioms Euclidean.momentum
 #print axioms Periodic.momentum
 
