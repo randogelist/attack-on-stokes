@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 31 | 398 | 7.2% |
-| Distinct direct Mathlib import names | 13 | 181 | 6.7% |
-| Active project modules building without external imports | 9 | 598 | 1.5% |
+| Direct Mathlib import sites | 31 | 399 | 7.2% |
+| Distinct direct Mathlib import names | 13 | 182 | 6.7% |
+| Active project modules building without external imports | 10 | 599 | 1.6% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -29,6 +29,8 @@ A stage closes after its public module builds in isolation and exports the regis
 | [E4 · Action route](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E4_ActionRoute/MMActionRoute.lean) | `frontier_of_actions` | Open |
 | [E5 · Conditional assembly](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E5_Frontier/MMFrontier.lean) | `MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes` | Open |
 | [E6 · Consequence](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E6_Exceptions/MMExceptions.lean) | `sparse_exceptions` | Open |
+
+E1 supporting proof [`TraceSections.least_cost`](MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/E1_Sections/FiniteTraceCore.lean) builds in isolation `!=!`.
 
 ## Direct Mathlib imports
 
@@ -135,6 +137,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Data.Fintype.Perm` | 1 | — |
 | `Mathlib.Data.Pi.Interval` | 1 | — |
 | `Mathlib.Data.Real.Basic` | 2 | — |
+| `Mathlib.Data.Set.BooleanAlgebra` | 1 | — |
 | `Mathlib.Dynamics.Ergodic.MeasurePreserving` | 2 | — |
 | `Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct` | 1 | — |
 | `Mathlib.LinearAlgebra.CrossProduct` | 1 | — |

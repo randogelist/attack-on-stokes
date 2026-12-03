@@ -4714,7 +4714,7 @@ open	mathlib	Mathlib.Data.Seq.Parallel	0	-
 open	mathlib	Mathlib.Data.Set.Accumulate	0	-
 open	mathlib	Mathlib.Data.Set.Basic	0	-
 open	mathlib	Mathlib.Data.Set.BoolIndicator	0	-
-open	mathlib	Mathlib.Data.Set.BooleanAlgebra	0	-
+open	mathlib	Mathlib.Data.Set.BooleanAlgebra	1	-
 open	mathlib	Mathlib.Data.Set.Card	0	-
 open	mathlib	Mathlib.Data.Set.Card.Arithmetic	0	-
 open	mathlib	Mathlib.Data.Set.CoeSort	0	-

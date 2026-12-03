@@ -95,6 +95,7 @@ mathlib	Mathlib.Data.Fin.Tuple.Sort	PriorityIdentities.H1SectorPartition	-
 mathlib	Mathlib.Data.Fintype.Perm	PriorityIdentities.H1SectorPartition	-
 mathlib	Mathlib.Data.Pi.Interval	PriorityIdentities.FouriermanLattice	-
 mathlib	Mathlib.Data.Real.Basic	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects, Spine.M02.CriticalAdmission	-
+mathlib	Mathlib.Data.Set.BooleanAlgebra	StrongMeasuremanWindowSets	-
 mathlib	Mathlib.Dynamics.Ergodic.MeasurePreserving	QFA.Endpoints.Restart.TimeTranslate, QuasiFeffermanB.TimeTranslate	-
 mathlib	Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct	StrongMeasuremanGaussianModes	-
 mathlib	Mathlib.LinearAlgebra.CrossProduct	MethbokeAddon.FDSNR3.Contracts	-

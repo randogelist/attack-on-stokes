@@ -4362,7 +4362,7 @@ Mathlib.Data.Seq.Parallel	0	-
 Mathlib.Data.Set.Accumulate	0	-
 Mathlib.Data.Set.Basic	0	-
 Mathlib.Data.Set.BoolIndicator	0	-
-Mathlib.Data.Set.BooleanAlgebra	0	-
+Mathlib.Data.Set.BooleanAlgebra	1	-
 Mathlib.Data.Set.Card	0	-
 Mathlib.Data.Set.Card.Arithmetic	0	-
 Mathlib.Data.Set.CoeSort	0	-
