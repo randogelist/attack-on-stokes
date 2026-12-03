@@ -15,3 +15,5 @@ mark	caller	retired_import	replacement
 !=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.ByContra	criticalAdmission_of_momentBound applies lt_of_not_ge and square monotonicity at one
 !=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.Linarith	criticalAdmission_ballMajorant and criticalAdmission_lipschitzMajorant use distributivity and ordered multiplication
 !=!	Spine.M02.CriticalAdmission	Mathlib.Tactic.Positivity	criticalAdmission_of_momentBound supplies nonnegativity from integer casts, sq_nonneg and mul_nonneg
+!=!	StrongMeasuremanGaussianModes	Mathlib.Tactic.FinCases	GaussianCoordinates.polarization_cases proves the two polarization cases for orthogonality and orthonormality
+!=!	StrongMeasuremanGaussianDecay	Mathlib.Tactic.FinCases	GaussianCoordinates.frequency_ext recovers each frequency from its three coordinates in the summability proof

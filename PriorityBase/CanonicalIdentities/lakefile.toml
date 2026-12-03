@@ -561,6 +561,7 @@ globs = [
   "StrongMeasuremanGaussianCoefficients",
   "StrongMeasuremanGaussianDecay",
   "StrongMeasuremanGaussianModes",
+  "GaussianCoordinates",
 ]
 
 [[lean_lib]]
