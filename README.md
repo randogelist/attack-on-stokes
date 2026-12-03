@@ -1,5 +1,9 @@
 # Attack on Stokes
 
+<!-- leaner-cache:start -->
+**Local Lean cache on Leaner: 137.72 GiB** (147,876,220,928 bytes) · 2026-12-03 09:55 UTC · [Cached endpoints](cache.txt)
+<!-- leaner-cache:end -->
+
 **GGH — A Hilbert-geometric representation of Navier–Stokes regularity**
 
 The objective is to represent ordinary NSE regularity through a geometric Hilbert space, with smooth readout, local Lie structure and compatible density. The common representation theorem is independent of the two alternative terminal conjectures.

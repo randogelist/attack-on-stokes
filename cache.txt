@@ -73,3 +73,11 @@ SeedProducers
   Scope       Forced whole-space and periodic singular seeds at common positive viscosity, with the original forcing and each domain’s specified competitor class.
   Source      e2e77020471b9b73a0307aab5468b2f8a12cbd18
   OLean SHA   bc3179404e609a6365942ede09ccece41edffac7e70491fd6df3ade6ab68226c
+
+Local cache measurement
+2026-12-03 09:55 UTC
+Shared project cache = 87418277888 bytes
+Runner package mirrors = 35984961536 bytes
+Retained certified build outputs = 24472981504 bytes
+Total = 147876220928 bytes
+Allocated disk space on Leaner; hard links count once across all three groups.
