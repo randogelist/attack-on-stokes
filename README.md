@@ -1,7 +1,7 @@
 # Attack on Stokes
 
 <!-- leaner-cache:start -->
-**Total Lean cache on Leaner · 265.52 GB** Measured 2026-12-03 12:00 UTC. [Endpoint register and measurement](cache.txt)
+**Total Lean cache on Leaner · 271.49 GB** Measured 2026-12-03 13:01 UTC. [Endpoint register and measurement](cache.txt)
 <!-- leaner-cache:end -->
 
 The [upstream milestone register](LeanCutout/CompilePackets/README.md#compiled-upstream-milestones) lists 23 Lean declarations from QQRH, HVR, AHVRPNT, Ising Criticality and Methboke, with their hypotheses and build instructions.
@@ -26,6 +26,10 @@ The objective is to represent ordinary NSE regularity through a geometric Hilber
 <a id="checkpoint_major_major"></a>
 
 ## Checkpoint_Major_Major · B-Tier
+
+**Frozen frontier goal · [`MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS`](B-Tier-Major-Major/README.md)** · Open
+
+The [21-node index](B-Tier-Major-Major/README.md) organizes the B-Tier argument into seven stages. The goal is sound global GGH admission with probability one on both $\mathbb T^d$ and $\mathbb R^d$ for every $d\ge2$ and $\nu>0$, under one fixed Gaussian law per dimension and domain.
 
 **First target** · `T3_STRONG_MEASUREMAN` · [Theorem register and open dependencies](endpoints/STRONG_MEASUREMAN_THEOREMS.md)
 
