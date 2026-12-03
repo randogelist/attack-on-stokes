@@ -2,6 +2,8 @@ import Spine.Bridges.CH01_DATA
 import Spine.Bridges.D1_TRANSFER
 import Spine.Bridges.D2_TORUS
 import Spine.Bridges.D3_QFB
+import Spine.Bridges.DissipationCutoff
+import Spine.Bridges.DimensionalEnergyPath
 import Spine.Bridges.D4_WIENER
 import Spine.Bridges.FDSN_PRODUCT
 import Spine.Bridges.M11_1
@@ -30,6 +32,7 @@ import Spine.Bridges.M9_5
 import Spine.Bridges.M9_6
 import Spine.Bridges.M9_8
 import Spine.Bridges.M9_8_Collar
+import Spine.Bridges.M9_8_Transverse
 import Spine.Bridges.WR05C_L2R
 import Spine.Bridges.WR05C_L2R_Native
 import Spine.Bridges.WR05C_L2T
@@ -64,6 +67,10 @@ import Spine.Bridges.M4_4
 import Spine.Bridges.HorizonRestart
 import Spine.Bridges.M6_7
 import Spine.Bridges.D4_CRITICAL
+import Spine.Bridges.HomogeneousDiagonal
+import Spine.Bridges.CriticalAbsorption
+import Spine.Bridges.CriticalLocalPrefix
+import Spine.Bridges.StokesJoin
 import Spine.Bridges.EH03
 import Spine.Bridges.FourierEnergyObservable
 import Spine.Bridges.M1_1
