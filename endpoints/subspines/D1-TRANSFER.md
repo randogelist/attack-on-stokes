@@ -78,3 +78,17 @@ The [GGH closure module](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spi
 Leaner WSL compiled the module with Lean 4.33.0 and the Spine packet's pinned Mathlib foundation. A separate Lean process imported the resulting module and checked all three declarations. Each axiom report listed only `propext`, `Classical.choice` and `Quot.sound`.
 
 A finite maximal lifetime is shorter than some integer horizon. A solution read out on that horizon contradicts maximality. Conversely, a global solution restricts to each slab and the GGH retraction fixes every admitted datum. The analytic input still needed in dimensions covered by M7 is a calibrated native family with exact readout for every required datum and horizon. Dimensions zero and one already have a separate proof in [LowDimTransfer.lean](../../parallel-bridge-workflow/stage_1/D1-TRANSFER/LowDimTransfer.lean).
+
+### A sufficient action bound on each amplitude ray
+
+Fix one datum $a$, one positive integer horizon and one domain. Vary the amplitude $x$ from zero to one. Scalar multiplication preserves the native data conditions on both domains. Write $S$ for the critical norm of $a$ and $D>0$ for the product constant on this slab. The CE08 exact-reference estimate admits a neighbour of an already admitted centre when the critical distance is strictly below its defect radius. [Native amplitude paths](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D1AmplitudeData.lean)
+
+Suppose zero is admitted and the physical action at every admitted centre on this ray is bounded by the same $B$. The minimum guaranteed radius is
+
+$$
+r_B=\frac{\nu}{4D}\exp\!\left(-\frac{108D^4}{\nu^3}B\right).
+$$
+
+Any positive integer $m$ with $m r_B>S$ suffices. For a target amplitude $0\leq\theta\leq1$, start at zero and use the points $j\theta/m$. Each step has critical distance at most $S/m<r_B$. Thus the CE08 estimate applies at every successive centre, including the last step to the target. Equivalently, if amplitude one is missing despite the local CE08 estimate and the zero seed, the action exceeds every finite bound at some admitted amplitude on this same slab. [Finite-step proof and obstruction](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D1RayContinuation.lean)
+
+In the planar specialization, let $L$ be the unscaled datum's energy norm. The slab energy inequality, integrated dissipation, and homogeneous interpolation give $V(x)\leq(xL)^4/(2\nu)$. The resulting common radius is $\nu\exp(-54D^4L^4/\nu^4)/(4D)$. The Lean statement takes these observations and their identification with the action as hypotheses. Applying the all-dimensional theorem requires the actual CE08 admission estimate and a finite bound on admitted-centre actions for each native datum and horizon. The bound can vary with both. [Planar estimate](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D1DefectRadius.lean)

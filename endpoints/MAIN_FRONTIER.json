@@ -218,6 +218,8 @@
             "module": "Spine.Bridges.D1GGHClosure",
             "transfer": "AttackOnStokes.Bridges.D1_TRANSFER.nse_equivalence_iff_m7_transfer",
             "closure": "AttackOnStokes.Bridges.D1_TRANSFER.nse_closure_of_m7",
+            "sufficient_ray_criterion": "AttackOnStokes.Bridges.D1_TRANSFER.nse_closure_of_bounded_rays",
+            "ray_obstruction": "AttackOnStokes.Bridges.D1_TRANSFER.SlabRay.unbounded_of_missing",
             "hypotheses": "Native maximal fronts for every datum and specified finite-slab GGH retractions on both domains. Closure additionally assumes M7 exact readout on both native cores."
           },
           "statement": "At the same dimension and viscosity prove the equivalence of the universal whole-space and periodic regularity assertions on their registered native classes, by establishing both physical obstruction transfers. The native whole-space Fourier criterion uses solenoidal Schwartz data; extending that data class requires a separate argument."

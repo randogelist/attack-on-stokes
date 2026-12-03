@@ -97,7 +97,7 @@ globs = ["MethbokeAddon.FDSNR3.Contracts", "MethbokeAddon.FDSNR3.CompactSchwartz
 name = "PeriodicFourierInputs"
 srcDir = "../../Library/Modified-NSE-4330-v2.25/src"
 roots = []
-globs = ["ModifiedNSE.AllDimensions", "ModifiedNSE.CutoffBounds", "ModifiedNSE.DimensionInitial", "ModifiedNSE.DimensionOne", "ModifiedNSE.EnergyCancellation", "ModifiedNSE.Euclidean", "ModifiedNSE.InitialEnergy", "ModifiedNSE.Kinetic", "ModifiedNSE.KineticDerivative", "ModifiedNSE.LatticeMoments", "ModifiedNSE.Periodic", "ModifiedNSE.Physical", "ModifiedNSE.PhysicalFourierDerivatives", "ModifiedNSE.PhysicalFourierSynthesis", "ModifiedNSE.ShearGeneral", "ModifiedNSE.WindowComparison"]
+globs = ["ModifiedNSE.AllDimensions", "ModifiedNSE.CutoffBounds", "ModifiedNSE.DimensionInitial", "ModifiedNSE.DimensionOne", "ModifiedNSE.EnergyCancellation", "ModifiedNSE.Euclidean", "ModifiedNSE.InitialEnergy", "ModifiedNSE.Kinetic", "ModifiedNSE.KineticDerivative", "ModifiedNSE.LatticeMoments", "ModifiedNSE.Periodic", "ModifiedNSE.Physical", "ModifiedNSE.PhysicalFourierDerivatives", "ModifiedNSE.PhysicalFourierSynthesis", "ModifiedNSE.PhysicalScaling", "ModifiedNSE.ShearGeneral", "ModifiedNSE.WindowComparison"]
 
 [[lean_lib]]
 name = "PeriodicPhaseCrossSpectrum"
