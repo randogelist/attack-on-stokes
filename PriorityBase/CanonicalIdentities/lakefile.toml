@@ -141,6 +141,7 @@ globs = [
   "SingularClosure.CountableCompactExtraction",
   "SingularClosure.SobolevArzelaAscoli",
   "MethbokeAddon.FeffermanFamily.LocalBlowup",
+  "SingularClosure.PeriodicFourierInjective",
 ]
 
 [[lean_lib]]
@@ -366,7 +367,6 @@ globs = [
   "SingularClosure.LerayPressure",
   "SingularClosure.LinearBudget",
   "SingularClosure.PeriodicCover",
-  "SingularClosure.PeriodicFourierInjective",
   "SingularClosure.PeriodicFourierRealization",
   "SingularClosure.PeriodicNonlinear",
   "SingularClosure.PeriodicPoincare",

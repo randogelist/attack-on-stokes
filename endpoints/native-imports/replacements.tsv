@@ -19,3 +19,4 @@ mark	caller	retired_import	replacement
 !=!	MethbokeAddon.FeffermanFamily.LocalBlowup	Mathlib.Topology.Sequences	the compact blowup carrier uses the shared countable-basis subsequence
 !=!	SingularClosure.SobolevArzelaAscoli	Mathlib.Topology.Sequences	the bounded curve cluster point uses the shared countable-basis subsequence
 !=!	Spine.Bridges.M4_5	Mathlib.Topology.Sequences	continuous Stokes coordinates carry dense product and fixed-force closure directly
+!=!	SingularClosure.PeriodicFourierInjective	Mathlib.Topology.Separation.Hausdorff	A minimum distance on each closed part of the compact cube gives an open ball outside its torus image
