@@ -435,10 +435,50 @@ globs = [
 # Opt-in source candidate. The default audited assembly is unchanged.
 [[lean_lib]]
 name = "XRegular"
-globs = ["XRegular", "XRegular.Action", "XRegular.Comparison", "XRegular.Terminal", "XRegular.StrongMeasuremanBudget"]
+globs = [
+  "XRegular",
+  "XRegular.Action",
+  "XRegular.Comparison",
+  "XRegular.Terminal",
+  "XRegular.StrongMeasuremanBudget",
+  "XRegular.GalerkinFlowMeasurability",
+  "XRegular.GalerkinMeasurableData",
+]
 
 [[lean_lib]]
 name = "StrongMeasuremanTorus"
 srcDir = "../../B-Tier-Major-Major"
 roots = ["StrongMeasuremanTorus"]
-globs = ["StrongMeasuremanTorus", "StrongMeasuremanFiniteSections"]
+globs = [
+  "StrongMeasuremanTorus",
+  "StrongMeasuremanFiniteSections",
+  "StrongMeasuremanAction",
+  "StrongMeasuremanDatum",
+]
+
+[[lean_lib]]
+name = "PeriodicSmoothDataInputs"
+srcDir = "../../B-Tier-Mejor"
+roots = []
+globs = ["MeasuremanPeriodicData", "MeasuremanSmoothFields"]
+
+[[lean_lib]]
+name = "PeriodicFourierInputs"
+srcDir = "../../LeanCutout/Library/Modified-NSE-4330-v2.25/src"
+roots = []
+globs = [
+  "ModifiedNSE.CutoffBounds",
+  "ModifiedNSE.DimensionInitial",
+  "ModifiedNSE.Dynamics",
+  "ModifiedNSE.EnergyCancellation",
+  "ModifiedNSE.Fourier",
+  "ModifiedNSE.InitialEnergy",
+  "ModifiedNSE.Kinetic",
+  "ModifiedNSE.KineticDerivative",
+  "ModifiedNSE.LatticeMoments",
+  "ModifiedNSE.Periodic",
+  "ModifiedNSE.Physical",
+  "ModifiedNSE.PhysicalFourierDerivatives",
+  "ModifiedNSE.PhysicalFourierSynthesis",
+  "ModifiedNSE.WindowComparison",
+]
