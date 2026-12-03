@@ -351,7 +351,7 @@ open	importGraph	ImportGraph.Tools.FindHome	0	-
 open	importGraph	ImportGraph.Tools.ImportDiff	0	-
 open	importGraph	ImportGraph.Tools.MinImports	0	-
 open	importGraph	ImportGraph.Tools.RedundantImports	0	-
-open	mathlib	Mathlib	11	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! QuasiFeffermanB.ThetaSchur, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.SixChannels
+open	mathlib	Mathlib	10	!=! QFA.Endpoints.Energy.ProductBudget, !=! QFA.Endpoints.Representation.EnergyProfile, !=! QuasiFeffermanB.CaloricBarrier, !=! QuasiFeffermanB.ThetaSchur, !=! SingularClosure.CriticalAdmissibleTimes, !=! SingularClosure.LinearBudget, !=! SingularClosure.SixChannels
 open	mathlib	Mathlib.Algebra.AddConstMap.Basic	0	-
 open	mathlib	Mathlib.Algebra.AddConstMap.Equiv	0	-
 open	mathlib	Mathlib.Algebra.AddTorsor.Basic	0	-
@@ -2124,11 +2124,11 @@ open	mathlib	Mathlib.Analysis.Calculus.Deriv.CompMul	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Inv	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Inverse	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Linear	0	-
-open	mathlib	Mathlib.Analysis.Calculus.Deriv.MeanValue	1	-
+open	mathlib	Mathlib.Analysis.Calculus.Deriv.MeanValue	2	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Mul	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Pi	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Polynomial	0	-
-open	mathlib	Mathlib.Analysis.Calculus.Deriv.Pow	0	-
+open	mathlib	Mathlib.Analysis.Calculus.Deriv.Pow	1	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Prod	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Shift	0	-
 open	mathlib	Mathlib.Analysis.Calculus.Deriv.Slope	3	-
@@ -2712,7 +2712,7 @@ open	mathlib	Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow
 open	mathlib	Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Exp	1	-
-open	mathlib	Mathlib.Analysis.SpecialFunctions.ExpDeriv	5	-
+open	mathlib	Mathlib.Analysis.SpecialFunctions.ExpDeriv	6	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Exponential	2	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.FrullaniIntegral	0	-
 open	mathlib	Mathlib.Analysis.SpecialFunctions.Gamma.Basic	0	-
@@ -5881,7 +5881,7 @@ open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic	3	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral	0	-
-open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus	1	-
+open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus	2	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm	0	-
 open	mathlib	Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue	0	-
