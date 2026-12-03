@@ -98,3 +98,9 @@ name = "PeriodicFourierInputs"
 srcDir = "../../Library/Modified-NSE-4330-v2.25/src"
 roots = []
 globs = ["ModifiedNSE.CutoffBounds", "ModifiedNSE.DimensionInitial", "ModifiedNSE.EnergyCancellation", "ModifiedNSE.InitialEnergy", "ModifiedNSE.Kinetic", "ModifiedNSE.KineticDerivative", "ModifiedNSE.LatticeMoments", "ModifiedNSE.Periodic", "ModifiedNSE.Physical", "ModifiedNSE.PhysicalFourierDerivatives", "ModifiedNSE.PhysicalFourierSynthesis", "ModifiedNSE.WindowComparison"]
+
+[[lean_lib]]
+name = "PeriodicPhaseCrossSpectrum"
+srcDir = "../../../PriorityBase/CanonicalIdentities"
+roots = ["PriorityIdentities.PhasePowerPeriodic"]
+globs = ["PriorityIdentities.PhasePower", "PriorityIdentities.PhasePowerPeriodic"]

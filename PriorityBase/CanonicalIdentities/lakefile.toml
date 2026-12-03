@@ -410,6 +410,10 @@ globs = [
 name = "PriorityIdentities"
 globs = [
   "PriorityIdentities",
+  "PriorityIdentities.FourierPhasePower",
+  "PriorityIdentities.PhasePower",
+  "PriorityIdentities.PhasePowerEuclidean",
+  "PriorityIdentities.HelicalCrossSpectrum",
   "PriorityIdentities.FouriermanWholeSpace",
   "PriorityIdentities.FouriermanLattice",
   "PriorityIdentities.FouriermanHeat",
