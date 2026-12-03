@@ -520,7 +520,7 @@ theorem restartGradient_time_L2 {T : ℝ} (hT : 0 ≤ T) (v : PhysicalRestartPat
   have hm : AEStronglyMeasurable d μ :=
     (restartLpGradient_continuousOn v j).aestronglyMeasurable_of_isSeparable
       measurableSet_Ioc (.of_separableSpace _)
-  have hpow := half_power_integral (‖v‖^2) T hT
+  have hpow := half_power_integral (‖v‖^2) T
   have hle : ∀ᵐ s ∂μ, ‖d s‖^2 ≤ ‖v‖^2 * s^(-(1/2) : ℝ) := by
     filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) (measurableSet_Ioc (a := 0) (b := T))]
       with s hs
