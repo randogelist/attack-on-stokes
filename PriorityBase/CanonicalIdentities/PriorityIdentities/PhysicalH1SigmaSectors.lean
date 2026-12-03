@@ -1,4 +1,6 @@
 import MethbokeAddon.QuasiFeffermanA.PhysicalH1SigmaSectors
+import PriorityIdentities.DimensionalH1Sectors
+import PriorityIdentities.H1SectorThree
 
 open scoped BigOperators
 
