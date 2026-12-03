@@ -1,6 +1,6 @@
 import Spine.M01.CriticalStokes
 import Spine.M02.CriticalAdmission
-import Mathlib.Topology.MetricSpace.Contracting
+import Spine.M02.Picard
 
 /-! Actual Banach fixed-point recovery from the strict critical gauge.
 The inverse and bounded bilinear response are supplied by native calibration,
@@ -73,14 +73,13 @@ theorem criticalResponse_fixedPoint (Q : X →L[ℝ] (X →L[ℝ] X))
           β * (‖x'‖ + ‖z'‖) ≤ β * (2 * q + 2 * q) :=
             mul_le_mul_of_nonneg_left (add_le_add hx hz) hβ
           _ = 4 * β * q := by ring
-  have hcontract : ContractingWith k (hmaps.restrict f s s) := ⟨hk, hLip⟩
-  have hcomplete : IsComplete s := isClosed_closedBall.isComplete
+  letI : CompleteSpace s := isClosed_closedBall.isComplete.completeSpace_coe
   have hstart : (0 : X) ∈ s := mem_closedBall_self (by positivity)
-  obtain ⟨h, hh, hfix, _, _⟩ :=
-    ContractingWith.exists_fixedPoint' hcomplete hmaps hcontract hstart (edist_ne_top _ _)
-  refine ⟨h, ?_, ?_⟩
-  · simpa only [s, mem_closedBall, dist_zero_right, q] using hh
-  · exact hfix.eq.symm
+  obtain ⟨h, hfix, _⟩ := Picard.existsUnique_fixedPoint (hmaps.restrict f s s)
+    (⟨0, hstart⟩ : s) hk hLip
+  refine ⟨h.val, ?_, ?_⟩
+  · simpa only [s, mem_closedBall, dist_zero_right, q] using h.property
+  · exact (congrArg Subtype.val hfix).symm
 
 /-- The reference-centered inverse solves the exact critical graph
 equation. Both the actual inverse law and bilinear calibration are explicit. -/

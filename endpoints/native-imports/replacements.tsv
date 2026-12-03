@@ -36,3 +36,6 @@ mark	caller	retired_import	replacement
 !=!	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMExceptions	MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMFrontier	exceptions_of_conull_trace derives both exceptional sets in a native null ideal; sparse_exceptions specializes it to the original measure and witnesses
 !=!	MeasuremanAnalyticEvents	Mathlib.Topology.MetricSpace.PiNat	Every open neighborhood contains all extensions of some prefix because a counterexample for each length would converge coordinatewise to its point.
 !=!	PriorityIdentities.H1SectorPartition	Mathlib.Data.Fin.Tuple.Sort	FiniteAxisOrder constructs the sorted axes and their inverse rank, with a unique ordering by decreasing magnitude and increasing index at ties
+!=!	PriorityIdentities.FouriermanRestart	Mathlib.Topology.MetricSpace.Contracting	The complete Fourier trajectory ball contains the unique Picard fixed point of the half-Lipschitz quadratic response.
+!=!	QFASafeH1Restart.DuhamelContinuity	Mathlib.Topology.MetricSpace.Contracting	The half-Lipschitz Duhamel response preserves its closed ball; Picard iteration gives its unique fixed point there.
+!=!	Spine.M02.CriticalFixedPoint	Mathlib.Topology.MetricSpace.Contracting	Picard iteration on the complete invariant ball gives a fixed response under the strict critical gauge.

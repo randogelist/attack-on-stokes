@@ -2,7 +2,7 @@ import PriorityIdentities.FouriermanHeat
 import PriorityIdentities.FouriermanWholeSpace
 import PriorityIdentities.FouriermanLattice
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Topology.MetricSpace.Contracting
+import Spine.M02.Picard
 
 namespace Mejor.Fourierman
 open MeasureTheory
@@ -381,8 +381,8 @@ theorem fourierman_quadratic_fixed_point (A : E) (B : E →L[ℂ] E →L[ℂ] E)
         _ = _ := by ring
     nlinarith [hb, mul_le_mul_of_nonneg_right hsmall (show 0 ≤ 4 * M by positivity)]
   let Φ (v : D) : D := ⟨A - B v.val v.val, maps v⟩
-  have hc : ContractingWith (1 / 2) Φ := by
-    refine ⟨by norm_num, LipschitzWith.of_dist_le_mul ?_⟩
+  have lip : LipschitzWith (1 / 2) Φ := by
+    apply LipschitzWith.of_dist_le_mul
     intro x y
     have hx := (memD _).mp x.property
     have hy := (memD _).mp y.property
@@ -396,14 +396,14 @@ theorem fourierman_quadratic_fixed_point (A : E) (B : E →L[ℂ] E →L[ℂ] E)
         apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
         nlinarith [mul_le_mul_of_nonneg_left (add_le_add hx hy) (norm_nonneg B)]
       _ = _ := by norm_num
-  have : Nonempty D := ⟨⟨0, (memD 0).mpr (by simpa using (show 0 ≤ 2 * M by positivity))⟩⟩
-  have : IsClosed D := Metric.isClosed_closedBall
-  let u := hc.fixedPoint Φ
-  refine ⟨u.val, ⟨(memD _).mp u.property, (congrArg Subtype.val hc.fixedPoint_isFixedPt).symm⟩, ?_⟩
+  let start : D := ⟨0, (memD 0).mpr (by simpa using (show 0 ≤ 2 * M by positivity))⟩
+  letI : CompleteSpace D := Metric.isClosed_closedBall.isComplete.completeSpace_coe
+  obtain ⟨u, hfix, unique⟩ := AttackOnStokes.Picard.existsUnique_fixedPoint Φ start (by norm_num) lip
+  refine ⟨u.val, ⟨(memD _).mp u.property, (congrArg Subtype.val hfix).symm⟩, ?_⟩
   rintro v ⟨hv, he⟩
   let w : D := ⟨v, (memD _).mpr hv⟩
-  have hw : Function.IsFixedPt Φ w := Subtype.ext he.symm
-  exact congrArg Subtype.val (hc.fixedPoint_unique hw)
+  have hw : Φ w = w := Subtype.ext he.symm
+  exact congrArg Subtype.val (unique w hw)
 
 end Trajectory
 

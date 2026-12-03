@@ -680,6 +680,7 @@ globs = [
   "Spine.M01.AddSub",
   "Spine.M01.CriticalStokes",
   "Spine.M02.CriticalAdmission",
+  "Spine.M02.Picard",
   "Spine.M02.CriticalFixedPoint",
   "Spine.M07.Readout", "Spine.M07.RegularRepresentation",
 ]

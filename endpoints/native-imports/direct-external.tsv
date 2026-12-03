@@ -89,7 +89,7 @@ mathlib	Mathlib.Analysis.SpecialFunctions.Pow.Real	SingularClosure.CriticalYoung
 mathlib	Mathlib.Analysis.SpecialFunctions.SmoothTransition	QuasiFeffermanB.TimeTranslate	-
 mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic	QFA.Endpoints.GoodTime.Cutoff, Spine.Bridges.FourierScale	-
 mathlib	Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds	MethbokeAddon.FDSN.Phase	-
-mathlib	Mathlib.Analysis.SpecificLimits.Basic	MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound, SingularClosure.CriticalAdmissibleTimes	-
+mathlib	Mathlib.Analysis.SpecificLimits.Basic	MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound, SingularClosure.CriticalAdmissibleTimes, Spine.M02.Picard	-
 mathlib	Mathlib.Analysis.SumIntegralComparisons	PriorityIdentities.FouriermanLattice	-
 mathlib	Mathlib.Data.Fintype.Perm	PriorityIdentities.H1SectorPartition	-
 mathlib	Mathlib.Data.Pi.Interval	PriorityIdentities.FouriermanLattice	-
@@ -176,5 +176,5 @@ mathlib	Mathlib.Topology.Instances.ENNReal.Lemmas	MethbokeAddon.WeakFouriermanB.
 mathlib	Mathlib.Topology.Instances.EReal.Lemmas	Spine.Bridges.Prelude	-
 mathlib	Mathlib.Topology.Maps.Proper.Basic	MeasuremanSmoothFields	-
 mathlib	Mathlib.Topology.MetricSpace.Cauchy	Spine.Bridges.M4_3	-
-mathlib	Mathlib.Topology.MetricSpace.Contracting	PriorityIdentities.FouriermanRestart, QFASafeH1Restart.DuhamelContinuity, Spine.M02.CriticalFixedPoint	-
+mathlib	Mathlib.Topology.MetricSpace.Lipschitz	Spine.M02.Picard	-
 mathlib	Mathlib.Topology.Separation.Hausdorff	SingularClosure.CountableCompactExtraction	!=! SingularClosure.PeriodicFourierInjective
