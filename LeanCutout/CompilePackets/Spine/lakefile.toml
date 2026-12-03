@@ -8,10 +8,6 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 
-[[require]]
-name = "PriorityBaseCanonicalIdentities"
-path = "../../../PriorityBase/CanonicalIdentities"
-
 [[lean_lib]]
 name = "NativeSpineInputs"
 roots = []
@@ -114,3 +110,76 @@ name = "QFAEnergyBudget"
 srcDir = "../../Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor"
 roots = []
 globs = ["QFA.Endpoints.Energy.ProductBudget"]
+
+[[lean_lib]]
+name = "FouriermanInputs"
+srcDir = "../../../PriorityBase/CanonicalIdentities"
+roots = []
+globs = [
+  "PriorityIdentities.FouriermanEndpoint",
+  "PriorityIdentities.FouriermanEuclideanFlux",
+  "PriorityIdentities.FouriermanEuclideanFront",
+  "PriorityIdentities.FouriermanEuclideanMomentum",
+  "PriorityIdentities.FouriermanHeat",
+  "PriorityIdentities.FouriermanHeatGenerator",
+  "PriorityIdentities.FouriermanLattice",
+  "PriorityIdentities.FouriermanMomentumIdentity",
+  "PriorityIdentities.FouriermanPeriodicFlux",
+  "PriorityIdentities.FouriermanPhysicalEvolution",
+  "PriorityIdentities.FouriermanPressure",
+  "PriorityIdentities.FouriermanRatePolynomial",
+  "PriorityIdentities.FouriermanReality",
+  "PriorityIdentities.FouriermanRestart",
+  "PriorityIdentities.FouriermanSmoothing",
+  "PriorityIdentities.FouriermanSolenoidalRestart",
+  "PriorityIdentities.FouriermanSpatialRegularity",
+  "PriorityIdentities.FouriermanStrongEvolution",
+  "PriorityIdentities.FouriermanSynthesisCalculus",
+  "PriorityIdentities.FouriermanUniformTrace",
+  "PriorityIdentities.FouriermanWeightedRate",
+  "PriorityIdentities.FouriermanWholeSpace",
+]
+
+[[lean_lib]]
+name = "FouriermanSolenoidalInputs"
+srcDir = "../../Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material"
+roots = []
+globs = [
+  "MethbokeAddon.QuasiFeffermanA.ACBudget",
+  "MethbokeAddon.QuasiFeffermanA.Contracts",
+  "MethbokeAddon.QuasiFeffermanA.FourierMultipliers",
+  "MethbokeAddon.QuasiFeffermanA.H1Fourier",
+  "MethbokeAddon.QuasiFeffermanA.H1FourierReverse",
+  "MethbokeAddon.QuasiFeffermanA.H1Spectral",
+  "MethbokeAddon.QuasiFeffermanA.LerayH1",
+  "MethbokeAddon.QuasiFeffermanA.LerayMultiplier",
+  "MethbokeAddon.QuasiFeffermanA.LeraySolenoidal",
+  "MethbokeAddon.QuasiFeffermanA.PhysicalH1",
+  "MethbokeAddon.QuasiFeffermanA.PhysicalH1Budget",
+  "MethbokeAddon.QuasiFeffermanA.PhysicalH1Divergence",
+  "MethbokeAddon.QuasiFeffermanA.PhysicalH1Sectors",
+  "MethbokeAddon.QuasiFeffermanA.PhysicalH1SigmaSectors",
+  "MethbokeAddon.QuasiFeffermanA.RealFourier",
+  "MethbokeAddon.QuasiFeffermanA.RealSectorMultipliers",
+  "MethbokeAddon.QuasiFeffermanA.SixChargeBudget",
+  "MethbokeAddon.QuasiFeffermanA.SixSectorMultipliers",
+  "MethbokeAddon.QuasiFeffermanA.SixSectorNaturality",
+  "MethbokeAddon.QuasiFeffermanA.SixSectors",
+]
+
+[[lean_lib]]
+name = "FouriermanVendorInputs"
+srcDir = "../../Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor"
+roots = []
+globs = [
+  "QFA.Endpoints.Agmon.Contracts",
+  "QFA.Endpoints.Comparison.RelativeEnergy",
+  "QFA.Endpoints.Composition.GoodTimeOfEnvelope",
+  "QFA.Endpoints.GoodTime.Basic",
+  "QFA.Endpoints.GoodTime.Cutoff",
+  "QFA.Endpoints.Representation.Complexification",
+  "QFA.Endpoints.Representation.EnergyProfile",
+  "QFALC001Reduction.NativeFromAENorms",
+  "QFALC004.CompactSchwartz",
+  "QFALC005.Density",
+]
