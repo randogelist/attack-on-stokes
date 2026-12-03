@@ -29,3 +29,28 @@ Inputs joined by + are jointly required. OR separates sufficient routes. Stage n
 | 4 | [15 · Physical assembly](stage_4/node_15_physical_assembly.txt) | (03 + 12 + 13 + 14) | conditional deduction |
 | 5 | [16 · Frontier](stage_5/node_16_frontier.txt) | 09 OR 15 | open goal |
 | 6 | [17 · Sparse exceptions](stage_6/node_17_sparse_exceptions.txt) | 16 | conditional consequence |
+
+## Lean prerequisites · 7 uncompiled candidates
+
+One source file per stage. These conditional deductions use the namespace `StrongMeasureman.AllDimensions`. The frozen endpoint remains open. No build target, worker assignment or verification status is added.
+
+| Stage | Paper nodes | Candidate declaration | Role |
+|---|---|---|---|
+| 0 | 00 | [`full_of_null_gap`](stage_0/MMObjects.lean) | Transfer full mass across a null gap. |
+| 1 | 04–05 | [`finiteTraces_exhaust`](stage_1/MMSections.lean) | Exhaust each trace image by increasing witness budgets. |
+| 2 | 06–08 | [`window_mass`](stage_2/MMWindowMass.lean) | Compute the infimum of window masses and the supremum over budgets. Exact realization gives a null gap. |
+| 3 | 09 | [`frontier_of_windows`](stage_3/MMWindowRoute.lean) | Combine coverage and almost-sure realization. |
+| 4 | 12–15 | [`frontier_of_actions`](stage_4/MMActionRoute.lean) | Combine cutoff escape, subsequence tightness and the regular-trace lift. |
+| 5 | 16 | [`MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_of_routes`](stage_5/MMFrontier.lean) | Allow either route for each dimension, domain and viscosity. |
+| 6 | 17 | [`sparse_exceptions`](stage_6/MMExceptions.lean) | Deduce separate null sets for breakdown and the lift gap. |
+
+The window branch follows **0 → 1 → 2 → 3** and reuses [StrongMeasuremanWindows](StrongMeasuremanWindows.lean). The independent action branch follows **0 → 4** and reuses [StrongMeasuremanFiniteSections](StrongMeasuremanFiniteSections.lean). Both feed **5 → 6**. Stage 5 imports both branches but needs evidence for only one per parameter triple. For future compilation, the module root is this directory. The window branch also needs the existing Spine imports.
+
+### Outstanding mathematical inputs
+
+- Instantiate the abstract data types with the prescribed solenoidal cores and one centered full-support Gaussian per dimension and domain. The law has no viscosity argument. Use the completed measurable space when necessary.
+- Identify the selected global witness, original trace and ordinary unforced regularity set. Supply trace measurability and soundness.
+- For the window branch, match witness cost to the strict chart budget. Prove section measurability, restriction, coverage and a null realization gap.
+- For the action branch, identify the native cutoff actions. Prove measurability, detection of breakdown, escape, tightness and the null lift gap.
+
+The Hilbert and Lie structure, domain transfer, universal admission and physical obstruction retain their separate paper nodes. No claim of a common conull set across viscosities is made.
