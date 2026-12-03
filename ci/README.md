@@ -33,6 +33,8 @@ python3 ci/native_only.py MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.Main \
   StrongMeasuremanRegisteredTorus StrongMeasuremanResolvedFieldTail
 ```
 
+The E1 client check exercises the original set-valued exhaustion and monotonicity statements, mixed set operations, and rewriting through the public module. From `PriorityBase/CanonicalIdentities` run `lake env lean ../../ci/FiniteTraceClient.lean` after building the window and E1 modules.
+
 ## Source checks and shared cache
 
 From a project checkout inside `Leaner`, inspect the bridge schedule with the following command. The Python runner can also prepare source packets. Its `--jobs` setting controls processes in one checkout. Keep native endpoint output directories separate during parallel builds. [Bridge preparation guide](../parallel-bridge-workflow/README.md) · [Static import records for the ten historical packages](../LeanCutout/BATCH_71_IMPORT_CLOSURE.json)
@@ -55,5 +57,3 @@ On 2 December 2026 slot 01 built the two-module `SlotCache` fixture. Slot 05 res
 | Verify that a warm build reused artifacts | Start a consumer with a clean build directory, disable rebuilding for the restore check and check a downstream import. Record the source revision, foundation, runner and result for each package. |
 
 These settings describe the package build target. PriorityBase certification uses the local completed build and the pinned Lake environment. Static import closure, a successful cache restore and an audited theorem each have separate evidence. Historical Netcup results remain available with their tested revisions. [Formalization and receipts](../docs/FORMALIZATION.md) · [Retired Netcup configuration](archive/netcup/README.md)
-
-The E1 client check exercises the original set-valued exhaustion and monotonicity statements, mixed set operations, and rewriting through the public module. From `PriorityBase/CanonicalIdentities` run `lake env lean ../../ci/FiniteTraceClient.lean` after building the window and E1 modules.
