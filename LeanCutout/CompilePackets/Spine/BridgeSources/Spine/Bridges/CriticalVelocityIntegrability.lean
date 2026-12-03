@@ -66,14 +66,15 @@ private theorem euclidean_wave (ξ : Euclidean d) : (physical (euclidean d) true
   change Real.sqrt ((1+4*Real.pi^2*‖ξ‖^2)-1) = _
   rw [show (1+4*Real.pi^2*‖ξ‖^2)-1 = (2*Real.pi*‖ξ‖)^2 by ring, Real.sqrt_sq (by positivity)]
 
-/-- Polynomial L¹ velocity moments in the whole-space Fourier convention. -/
-theorem euclidean (u : H (FourierTrace.euclidean d)) (s : ℝ) (hs : 0 ≤ s)
-    (hm : ∀ j, moment (physical _ true) j u) (j : ℕ) :
-    Integrable (fun ξ => (1+‖ξ‖)^j * ‖coefficients _ s u ξ‖) := by
+/-- Euclidean wavenumbers dominate ordinary frequencies and supply a
+square-integrable reciprocal polynomial. -/
+theorem euclidean_weights (d : ℕ) :
+    (∀ ξ : Euclidean d, ‖ξ‖ ∈ Icc 0 ((physical (FourierTrace.euclidean d) true).ρ ξ)) ∧
+    ∃ N : ℕ, MemLp (fun ξ => ((1+(physical (FourierTrace.euclidean d) true).ρ ξ)^N)⁻¹) 2 volume := by
   let W := physical (FourierTrace.euclidean d) true
   have bounds (ξ : Euclidean d) : ‖ξ‖ ∈ Icc 0 (W.ρ ξ) :=
     ⟨norm_nonneg _,by rw [euclidean_wave]; nlinarith [mul_nonneg (show 0 ≤ 2*Real.pi-1 by linarith [Real.pi_gt_three]) (norm_nonneg ξ)]⟩
-  apply weighted W _ measurable_norm bounds (d+1) _ u s hs hm j
+  refine ⟨bounds, d+1, ?_⟩
   apply inv_memLp
   · have H := integrable_one_add_norm (μ := (volume : Measure (Euclidean d))) (r := ((d+1:ℕ):ℝ))
       (by simp : (Module.finrank ℝ (Euclidean d) : ℝ) < ((d+1:ℕ):ℝ))
@@ -86,6 +87,13 @@ theorem euclidean (u : H (FourierTrace.euclidean d)) (s : ℝ) (hs : 0 ≤ s)
   · intro ξ
     have one : 1 ≤ (1+W.ρ ξ)^(d+1) := one_le_pow₀ (by linarith [W.nonneg ξ])
     exact ⟨inv_nonneg.mpr (zero_le_one.trans one),inv_le_one_of_one_le₀ one⟩
+
+/-- Polynomial L¹ velocity moments in the whole-space Fourier convention. -/
+theorem euclidean (u : H (FourierTrace.euclidean d)) (s : ℝ) (hs : 0 ≤ s)
+    (hm : ∀ j, moment (physical _ true) j u) (j : ℕ) :
+    Integrable (fun ξ => (1+‖ξ‖)^j * ‖coefficients _ s u ξ‖) := by
+  obtain ⟨bounds,N,decay⟩ := euclidean_weights d
+  exact weighted (physical _ true) _ measurable_norm bounds N decay u s hs hm j
 
 open Mejor.Fourierman
 
@@ -107,17 +115,18 @@ private theorem periodic_wave (hom : Bool) (k : Lattice d) :
   unfold latticeEigen fouriermanLatticeLength
   rw [show 4*Real.pi^2 = (2*Real.pi)^2 by ring, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]
 
-/-- Polynomial L¹ velocity moments on the nonzero lattice in both physical charts. -/
-theorem periodic_sub (hom : Bool) (u : H (FourierTrace.periodic d hom)) (s : ℝ) (hs : 0 ≤ s)
-    (hm : ∀ j, moment (physical _ (!hom)) j u) (j : ℕ) :
-    Integrable (fun k : Lattice d => (1+‖latticeFrequency k.val‖)^j * ‖coefficients _ s u k‖) Measure.count := by
+/-- The nonzero lattice has the same reciprocal-polynomial integrability
+in either Sobolev chart. -/
+theorem periodic_weights (d : ℕ) (hom : Bool) :
+    (∀ k : Lattice d, ‖latticeFrequency k.val‖ ∈ Icc 0 ((physical (FourierTrace.periodic d hom) (!hom)).ρ k)) ∧
+    ∃ N : ℕ, MemLp (fun k => ((1+(physical (FourierTrace.periodic d hom) (!hom)).ρ k)^N)⁻¹) 2 Measure.count := by
   let W := physical (FourierTrace.periodic d hom) (!hom)
   let N := (d-1)+2
   have bounds (k : Lattice d) : ‖latticeFrequency k.val‖ ∈ Icc 0 (W.ρ k) := by
     refine ⟨norm_nonneg _, ?_⟩
     rw [periodic_wave, lattice_length]
     nlinarith [mul_nonneg (show 0 ≤ 2*Real.pi-1 by linarith [Real.pi_gt_three]) (norm_nonneg (latticeFrequency k.val))]
-  apply weighted W _ (measurable_of_countable _) bounds (2*N) _ u s hs hm j
+  refine ⟨bounds, 2*N, ?_⟩
   apply inv_memLp
   · apply integrable_count_iff.mpr
     have H := (fourierman_lattice_resolvent_summable d).subtype {k | k ≠ 0}
@@ -132,6 +141,13 @@ theorem periodic_sub (hom : Bool) (u : H (FourierTrace.periodic d hom)) (s : ℝ
   · intro k
     have one : 1 ≤ (1+W.ρ k)^(2*N) := one_le_pow₀ (by linarith [W.nonneg k])
     exact ⟨inv_nonneg.mpr (zero_le_one.trans one),inv_le_one_of_one_le₀ one⟩
+
+/-- Polynomial L¹ velocity moments on the nonzero lattice in both physical charts. -/
+theorem periodic_sub (hom : Bool) (u : H (FourierTrace.periodic d hom)) (s : ℝ) (hs : 0 ≤ s)
+    (hm : ∀ j, moment (physical _ (!hom)) j u) (j : ℕ) :
+    Integrable (fun k : Lattice d => (1+‖latticeFrequency k.val‖)^j * ‖coefficients _ s u k‖) Measure.count := by
+  obtain ⟨bounds,N,decay⟩ := periodic_weights d hom
+  exact weighted (physical _ (!hom)) _ (measurable_of_countable _) bounds N decay u s hs hm j
 
 /-- Extension by the zero mean mode preserves counting-measure integrability. -/
 theorem integrable_full_lattice {E : Type*} [NormedAddCommGroup E] (f : (Fin d → ℤ) → E)
