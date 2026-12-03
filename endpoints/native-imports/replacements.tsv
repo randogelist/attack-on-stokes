@@ -20,3 +20,5 @@ mark	caller	retired_import	replacement
 !=!	SingularClosure.SobolevArzelaAscoli	Mathlib.Topology.Sequences	the bounded curve cluster point uses the shared countable-basis subsequence
 !=!	Spine.Bridges.M4_5	Mathlib.Topology.Sequences	continuous Stokes coordinates carry dense product and fixed-force closure directly
 !=!	SingularClosure.PeriodicFourierInjective	Mathlib.Topology.Separation.Hausdorff	A minimum distance on each closed part of the compact cube gives an open ball outside its torus image
+!=!	Spine.Bridges.PhysicalGraph	Mathlib.Tactic.Module	midpointDifference derives the quadratic difference from BilinearMidpoint.diagonal_sub and cancellability of doubling
+!=!	Spine.Bridges.M4_3	Mathlib.Tactic.Module	the layer estimate reuses PhysicalGraph.midpointDifference on the same real bilinear graph

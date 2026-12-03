@@ -158,7 +158,6 @@ mathlib	Mathlib.Tactic.FieldSimp	MethbokeAddon.EhrenfestObstruction.PressureFour
 mathlib	Mathlib.Tactic.FinCases	MethbokeAddon.FDSNR3.Helical, MethbokeAddon.QuasiFeffermanA.SixSectors, StrongMeasuremanGaussianDecay, StrongMeasuremanGaussianModes	-
 mathlib	Mathlib.Tactic.Linarith	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.ModalEnergy, MethbokeAddon.FDSN.Phase, MethbokeAddon.FDSN.TimeBump, MethbokeAddon.FDSN.TriadCancellation, MethbokeAddon.FeffermanFamily.LocalBlowup, MethbokeAddon.QuasiFeffermanA.SixSectors, QFA.Endpoints.Restart.TimeTranslate, Spine.Bridges.M4_3, StrongMeasuremanFiniteSections, XRegular.Action	!=! Spine.M02.CriticalAdmission
 mathlib	Mathlib.Tactic.LinearCombination	MethbokeAddon.FDSN.ForcedFourierEvolution	-
-mathlib	Mathlib.Tactic.Module	Spine.Bridges.M4_3, Spine.Bridges.PhysicalGraph	-
 mathlib	Mathlib.Tactic.NormNum	MethbokeAddon.FDSNR3.Helical, QFA.Endpoints.Representation.Complexification, XRegular.Action	-
 mathlib	Mathlib.Tactic.Positivity	MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.TimeBump, QFA.Endpoints.GoodTime.Cutoff, XRegular.Action	!=! Spine.M02.CriticalAdmission
 mathlib	Mathlib.Tactic.Ring	MethbokeAddon.EhrenfestObstruction.PressureFourier, MethbokeAddon.EhrenfestObstruction.SmallForcingBootstrap, MethbokeAddon.FDSN.ModalEnergy, MethbokeAddon.FDSN.Phase, MethbokeAddon.FDSN.TriadCancellation, MethbokeAddon.FDSNR3.Helical, QFA.Endpoints.GoodTime.Cutoff	!=! Spine.M01.CriticalStokes
@@ -169,6 +168,7 @@ mathlib	Mathlib.Topology.Algebra.InfiniteSum.Real	ModifiedNSE.LatticeMoments	-
 mathlib	Mathlib.Topology.Algebra.Module.ClosedSubmodule	MethbokeAddon.QuasiFeffermanA.PhysicalH1, Spine.Bridges.StokesGraph	-
 mathlib	Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic	QFALC004.CompactSchwartz	-
 mathlib	Mathlib.Topology.Algebra.Support	MethbokeAddon.QuasiFeffermanA.MomentumTranslation	-
+mathlib	Mathlib.Topology.Bases	SingularClosure.CountableCompactExtraction	-
 mathlib	Mathlib.Topology.Compactness.Compact	SingularClosure.CountableCompactExtraction	-
 mathlib	Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli	SingularClosure.CriticalLimit, SingularClosure.SobolevArzelaAscoli	-
 mathlib	Mathlib.Topology.ContinuousMap.Compact	Spine.Bridges.SpectralTrace	-
@@ -183,5 +183,4 @@ mathlib	Mathlib.Topology.MetricSpace.Pseudo.Basic	QuasiFeffermanB.Endpoints.Test
 mathlib	Mathlib.Topology.MetricSpace.Pseudo.Lemmas	MethbokeAddon.FeffermanFamily.LocalBlowup, QFA.Endpoints.Restart.HilbertTrace	-
 mathlib	Mathlib.Topology.Order.LeftRightNhds	MethbokeAddon.WeakFouriermanB.LocalFront	-
 mathlib	Mathlib.Topology.Order.ProjIcc	Spine.Bridges.SpectralTrace	-
-mathlib	Mathlib.Topology.Separation.Hausdorff	SingularClosure.PeriodicFourierInjective	-
-mathlib	Mathlib.Topology.Sequences	MethbokeAddon.FeffermanFamily.LocalBlowup, SingularClosure.CountableCompactExtraction, SingularClosure.SobolevArzelaAscoli, Spine.Bridges.M4_5	-
+mathlib	Mathlib.Topology.Separation.Hausdorff	SingularClosure.CountableCompactExtraction	!=! SingularClosure.PeriodicFourierInjective

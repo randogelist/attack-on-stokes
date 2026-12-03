@@ -7455,7 +7455,7 @@ Mathlib.Tactic.Measurability.Init	0	-
 Mathlib.Tactic.MinImports	0	-
 Mathlib.Tactic.MkIffOfInductiveProp	0	-
 Mathlib.Tactic.ModCases	0	-
-Mathlib.Tactic.Module	2	-
+Mathlib.Tactic.Module	0	!=! Spine.Bridges.M4_3, !=! Spine.Bridges.PhysicalGraph
 Mathlib.Tactic.Monotonicity	0	-
 Mathlib.Tactic.Monotonicity.Attr	0	-
 Mathlib.Tactic.Monotonicity.Basic	0	-
@@ -8176,7 +8176,7 @@ Mathlib.Topology.Separation.Connected	0	-
 Mathlib.Topology.Separation.CountableSeparatingOn	0	-
 Mathlib.Topology.Separation.DisjointCover	0	-
 Mathlib.Topology.Separation.GDelta	0	-
-Mathlib.Topology.Separation.Hausdorff	2	-
+Mathlib.Topology.Separation.Hausdorff	1	!=! SingularClosure.PeriodicFourierInjective
 Mathlib.Topology.Separation.Lemmas	0	-
 Mathlib.Topology.Separation.LinearUpperLowerSetTopology	0	-
 Mathlib.Topology.Separation.NotNormal	0	-
