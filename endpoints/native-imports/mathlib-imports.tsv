@@ -1769,10 +1769,10 @@ Mathlib.Analysis.Calculus.Deriv.AffineMap	0	-
 Mathlib.Analysis.Calculus.Deriv.Basic	5	-
 Mathlib.Analysis.Calculus.Deriv.Comp	0	-
 Mathlib.Analysis.Calculus.Deriv.CompMul	0	-
-Mathlib.Analysis.Calculus.Deriv.Inv	0	-
+Mathlib.Analysis.Calculus.Deriv.Inv	1	-
 Mathlib.Analysis.Calculus.Deriv.Inverse	0	-
 Mathlib.Analysis.Calculus.Deriv.Linear	0	-
-Mathlib.Analysis.Calculus.Deriv.MeanValue	2	-
+Mathlib.Analysis.Calculus.Deriv.MeanValue	3	-
 Mathlib.Analysis.Calculus.Deriv.Mul	0	-
 Mathlib.Analysis.Calculus.Deriv.Pi	0	-
 Mathlib.Analysis.Calculus.Deriv.Polynomial	0	-
@@ -7399,7 +7399,7 @@ Mathlib.Tactic.IntervalCases	0	-
 Mathlib.Tactic.IrreducibleDef	0	-
 Mathlib.Tactic.Lemma	0	-
 Mathlib.Tactic.Lift	0	-
-Mathlib.Tactic.Linarith	9	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections, !=! XRegular.Action
+Mathlib.Tactic.Linarith	10	!=! Spine.M02.CriticalAdmission, !=! StrongMeasuremanFiniteSections, !=! XRegular.Action
 Mathlib.Tactic.Linarith.Datatypes	0	-
 Mathlib.Tactic.Linarith.Frontend	0	-
 Mathlib.Tactic.Linarith.Lemmas	0	-

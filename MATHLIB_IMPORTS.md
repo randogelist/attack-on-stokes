@@ -4,9 +4,9 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 49 | 404 | 10.8% |
-| Distinct direct Mathlib import names | 17 | 184 | 8.5% |
-| Active project modules building without external imports | 17 | 617 | 2.7% |
+| Direct Mathlib import sites | 49 | 407 | 10.7% |
+| Distinct direct Mathlib import names | 17 | 185 | 8.4% |
+| Active project modules building without external imports | 17 | 624 | 2.7% |
 | Registered E0–E6 stages building without external imports | 0 | 7 | 0% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -58,7 +58,8 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` | 3 | — |
 | `Mathlib.Analysis.Calculus.ContDiff.Operations` | 4 | — |
 | `Mathlib.Analysis.Calculus.Deriv.Basic` | 5 | — |
-| `Mathlib.Analysis.Calculus.Deriv.MeanValue` | 2 | — |
+| `Mathlib.Analysis.Calculus.Deriv.Inv` | 1 | — |
+| `Mathlib.Analysis.Calculus.Deriv.MeanValue` | 3 | — |
 | `Mathlib.Analysis.Calculus.Deriv.Pow` | 1 | — |
 | `Mathlib.Analysis.Calculus.Deriv.Slope` | 3 | — |
 | `Mathlib.Analysis.Calculus.Deriv.Support` | 1 | — |
@@ -206,7 +207,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Tactic.ByContra` | 0 | `!=!` `Spine.M02.CriticalAdmission` |
 | `Mathlib.Tactic.FieldSimp` | 2 | `!=!` `XRegular` |
 | `Mathlib.Tactic.FinCases` | 2 | `!=!` `StrongMeasuremanGaussianDecay`, `!=!` `StrongMeasuremanGaussianModes` |
-| `Mathlib.Tactic.Linarith` | 9 | `!=!` `Spine.M02.CriticalAdmission`, `!=!` `StrongMeasuremanFiniteSections`, `!=!` `XRegular.Action` |
+| `Mathlib.Tactic.Linarith` | 10 | `!=!` `Spine.M02.CriticalAdmission`, `!=!` `StrongMeasuremanFiniteSections`, `!=!` `XRegular.Action` |
 | `Mathlib.Tactic.LinearCombination` | 1 | — |
 | `Mathlib.Tactic.Module` | 0 | `!=!` `Spine.Bridges.M4_3`, `!=!` `Spine.Bridges.PhysicalGraph` |
 | `Mathlib.Tactic.NormNum` | 2 | — |
