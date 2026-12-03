@@ -18682,9 +18682,11 @@
         "QuasiFeffermanB.LHRestart",
         "QuasiFeffermanB.MeanPreservation"
       ],
-      "source_status": "EXTRACTED_FULL_SOURCE_TEXT_UNCHANGED",
-      "verification": "NOT_RUN",
-      "historical_evidence_scope": "Upstream source-specific records remain external; local copy not newly compiled or audited.",
+      "source_status": "LOCAL_PROOF_REPAIR",
+      "upstream_sha256": "2c2e8ebb8ce4c14b220ee9786929b09f9dbbbfe2b02eb4667be3f3da30c9c0d7",
+      "local_sha256": "7c950a0110c614da844ceaecd40072d9cb81ca76a5820113f5092d67d03f7cd2",
+      "verification": "LEAN_4_33_0_COMPILED_AND_CACHE_RESTORED",
+      "historical_evidence_scope": "The readback records the original extraction. The local proof identifies the two time-shift conventions using commutativity of addition. Its theorem type is unchanged.",
       "batch": 25,
       "readback": {
         "status": "EXACT_RETRIEVED_TEXT_MATCH",
