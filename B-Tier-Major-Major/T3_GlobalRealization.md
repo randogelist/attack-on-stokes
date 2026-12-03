@@ -8,6 +8,21 @@ These results concern checkpoints 77–90 of ZERGRUSH. Fix positive viscosity, z
 
 `StrongMeasureman.Windows.familyRealization` supplies the original readout when the registered space is the compatible family itself. For a separately selected space, `Windows.Realization` requires restrictions, preservation of its readout and a realization map into that very space. Gluing ordinary fronts via `PriorityBase.HorizonAssembly` supplies an ordinary solution. The older `SingularClosure.CriticalRegularSolution` additionally requires a critical-energy inequality from the initial time. Ordinary global regularity alone supplies neither a selected chart nor that extra inequality.
 
+## The global predicates already present in native sources (81, 87)
+
+The periodic instance of the registered DU03 global-branch bridge stores a pair of physical velocity and pressure fields. Its `globalSolution a U` is definitionally `GlobalSmoothNSE` for that same pair and initial field. `DU03Comparison.admits_iff_regular` proves that its trace event is exactly `Regular3`. `graph_and_velocity` proves the registered nonlinear graph equation and recovers that very velocity on every closed positive horizon. `selected_reference` accepts a chart from the specified finite atlas whose reference equals the orbit data. It returns a representative using that exact chart, with zero correction and the original initial readout. [Periodic DU03 calibration](../PriorityBase/H0108/PriorityBase/HorizonAssembly.lean) and [verified comparison](StrongMeasuremanDU03Comparison.lean)
+
+The other nearby owners have different contracts.
+
+| Source | Witness or event supplied |
+| --- | --- |
+| [Root GGH endpoint](../GGH_ENDPOINT.txt) | An unforced graph solution at each finite horizon in the stated high-order space. The endpoint describes gluing these solutions by uniqueness. |
+| [CH01 characterization](../endpoints/GGH_CHARACTERISATION.json) | The global admission event is an intersection of finite trace images. |
+| [Global strong coefficient solution](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/StrongCoefficientContracts.lean) | One global Sobolev coefficient path with prescribed initial field, local time-integrability and the modal equation. The record carries no strict-chart selector. |
+| [Critical regular solution](../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/CriticalRegularityContracts.lean) | A continuous critical trace, a positive-time flow, a critical norm bounded by the initial norm and a uniform dissipation estimate. Its constructor requires those bounds. |
+
+None of these source anchors designates an independently selected global strict GGH space for SM-T09. To use one as that space requires the registered choice of global type and readout, plus a comparison that preserves actual strict admission. Section 9 separately permits choosing the compatible-family model. [Endpoint convention](Strong_measureman.txt)
+
 ## Bounds for the same solution (86)
 
 For an arbitrary supplied `GlobalSmoothNSE` on the torus, `torus_total_dissipation` gives the exact integral of physical dissipation, and `torus_global_quartic_action` proves that its square is integrable over positive time. Both use the same velocity and initial datum as the supplied classical solution. The latter proof combines the energy identity, a differential upper bound on enstrophy, and a late small-enstrophy time. `torus_global_fourier_quartic_action` specializes the result to the literal Fourier coefficients of that velocity. [Native decay and action](StrongMeasuremanDecay.lean)
