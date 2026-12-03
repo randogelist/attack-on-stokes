@@ -438,7 +438,6 @@ srcDir = "../../B-Tier-Major-Major"
 roots = ["StrongMeasuremanCylinderMass"]
 globs = [
   "StrongMeasuremanGaussianTailBounds",
-  "StrongMeasuremanCertificateProbability",
   "StrongMeasuremanCylinderBounds",
   "StrongMeasuremanCylinderMass",
   "StrongMeasuremanGaussianMarginals",
