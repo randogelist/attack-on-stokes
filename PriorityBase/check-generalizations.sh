@@ -17,6 +17,8 @@ build PriorityBase/H0108 \
   +PriorityBase.ExpandingData:leanArts \
   +PriorityBase.BoxActionScaling:leanArts \
   +PriorityBase.AscentShear:leanArts \
+  +PriorityBase.CylinderNeighborhood:leanArts \
+  +PriorityBase.TransverseResponse:leanArts \
   +PriorityBase.PeriodicWindowGluing:leanArts \
   +PriorityBase.DimensionalAscent:leanArts \
   +PriorityBase.DimensionalAction:leanArts \

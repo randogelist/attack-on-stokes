@@ -5,6 +5,8 @@ import PriorityBase.DomainLocalization
 import PriorityBase.ExpandingData
 import PriorityBase.BoxActionScaling
 import PriorityBase.AscentShear
+import PriorityBase.TransverseResponse
+import PriorityBase.CylinderNeighborhood
 
 /-! The dimensional H0108 statement for the native unforced whole-space and
 unit-torus predicates. Each direction keeps its own obstruction hypothesis. -/
