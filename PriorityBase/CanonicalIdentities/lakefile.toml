@@ -486,9 +486,6 @@ name = "StrongMeasuremanFixedLaw"
 srcDir = "../../B-Tier-Major-Major"
 roots = ["StrongMeasuremanFixedLaw"]
 globs = [
-  "StrongMeasuremanGaussianCoefficients",
-  "StrongMeasuremanGaussianDecay",
-  "StrongMeasuremanGaussianModes",
   "StrongMeasuremanGaussianLimits",
   "StrongMeasuremanGaussianReadout",
   "StrongMeasuremanSynthesis",
