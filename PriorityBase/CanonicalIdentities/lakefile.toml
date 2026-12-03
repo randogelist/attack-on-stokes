@@ -436,7 +436,7 @@ globs = [
 name = "StrongMeasuremanCylinderMass"
 srcDir = "../../B-Tier-Major-Major"
 roots = ["StrongMeasuremanCylinderMass"]
-globs = ["StrongMeasuremanCylinderBounds", "StrongMeasuremanCylinderMass"]
+globs = ["StrongMeasuremanCylinderBounds", "StrongMeasuremanCylinderMass", "StrongMeasuremanGaussianMarginals"]
 
 # Opt-in source candidate. The default audited assembly is unchanged.
 [[lean_lib]]
