@@ -45,3 +45,6 @@ mark	caller	retired_import	replacement
 !=!	QFA.Endpoints.Representation.EnergyProfile	Mathlib	FiniteEnergy.sum_closed gives positivity and integrability of the spatial gradient energy over the finite axes
 !=!	QFA.Endpoints.Energy.ProductBudget	Mathlib	SquareBalance combines the diagonal derivative terms and recovers the integrated product from the initial and final squares, including zero decay rate
 !=!	Spine.Bridges.FourierPressure	Mathlib.Tactic	LongitudinalPressure.recover proves scalar and vector pressure reconstruction with native algebra and the filter bound uses direct eventual introduction
+!=!	XRegular.Action	Mathlib.Tactic.Linarith	cofinal_test_iff_top dominates every finite lifetime level and integer windows reach the required levels by order transitivity
+!=!	XRegular.Action	Mathlib.Tactic.Positivity	all_windows_iff_top establishes nonnegativity of the integer horizons by addition of two nonnegative terms
+!=!	XRegular	Mathlib.Tactic.FieldSimp	affine_square cancels the positive viscosity cube directly and bounds the remaining polynomial by a sum of squares

@@ -2179,7 +2179,6 @@ StrongMeasuremanWindows	Init	toolchain
 StrongMeasuremanWindows	StrongMeasuremanProbability	project
 StrongMeasuremanWindows	StrongMeasuremanWindowSets	project
 XRegular	Init	toolchain
-XRegular	Mathlib.Tactic.FieldSimp	mathlib
 XRegular	MethbokeAddon.WeakFouriermanB.SmoothDatum	project
 XRegular	XRegular.Action	project
 XRegular	XRegular.Comparison	project
@@ -2187,9 +2186,6 @@ XRegular	XRegular.Terminal	project
 XRegular.Action	Init	toolchain
 XRegular.Action	Mathlib.MeasureTheory.Integral.Lebesgue.Add	mathlib
 XRegular.Action	Mathlib.MeasureTheory.Measure.Lebesgue.Basic	mathlib
-XRegular.Action	Mathlib.Tactic.Linarith	mathlib
-XRegular.Action	Mathlib.Tactic.NormNum	mathlib
-XRegular.Action	Mathlib.Tactic.Positivity	mathlib
 XRegular.Comparison	Init	toolchain
 XRegular.Comparison	MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound	project
 XRegular.Comparison	MethbokeAddon.WeakFouriermanB.PhysicalFourier	project

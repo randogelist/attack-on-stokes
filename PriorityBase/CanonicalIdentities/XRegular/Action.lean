@@ -1,8 +1,5 @@
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
 
 /-!
 Dimension-free action comparison. Adapted from ModifiedNSE.Integrated
@@ -83,24 +80,31 @@ theorem actionLimit_lt_top_iff_before_of_affine
     exact (liminf_le_of_frequently_le' hu.frequently).trans_lt
       (ENNReal.mul_lt_top hB measure_Icc_lt_top)
 
+/-- A cofinal family tests the lifetime against every finite level. -/
+private theorem cofinal_test_iff_top {ι : Type*}
+    (test : ∀ H : ℝ, 0 ≤ H → (actionLimit q H < ⊤ ↔ ENNReal.ofReal H < τ))
+    (H : ι → ℝ) (hpos : ∀ i, 0 ≤ H i)
+    (hcof : ∀ T : ℝ, 0 ≤ T → ∃ i, T ≤ H i) :
+    (∀ i, actionLimit q (H i) < ⊤) ↔ τ = ⊤ := by
+  constructor
+  · intro hall
+    apply ENNReal.eq_top_of_forall_nnreal_le
+    intro r
+    obtain ⟨i, hi⟩ := hcof r r.2
+    exact (ENNReal.coe_nnreal_eq r).le.trans
+      ((ENNReal.ofReal_le_ofReal hi).trans ((test (H i) (hpos i)).mp (hall i)).le)
+  · intro htop i
+    exact (test (H i) (hpos i)).mpr (htop ▸ ENNReal.ofReal_lt_top)
+
 /-- Integer windows suffice; the test includes the endpoint on the divergent side. -/
 theorem all_windows_iff_top
     (test : ∀ H : ℝ, 0 ≤ H → (actionLimit q H < ⊤ ↔ ENNReal.ofReal H < τ)) :
     (∀ n : ℕ, actionLimit q ((n : ℝ) + 1) < ⊤) ↔ τ = ⊤ := by
-  constructor
-  · intro hall
-    by_contra hne
-    obtain ⟨n, hn⟩ := exists_nat_gt τ.toReal
-    have hb := (test ((n : ℝ) + 1) (by positivity)).mp (hall n)
-    have hle : τ ≤ ENNReal.ofReal ((n : ℝ) + 1) := by
-      calc
-        τ = ENNReal.ofReal τ.toReal := (ENNReal.ofReal_toReal hne).symm
-        _ ≤ ENNReal.ofReal ((n : ℝ) + 1) := ENNReal.ofReal_le_ofReal (by linarith)
-    exact (not_lt_of_ge hle) hb
-  · intro htop n
-    apply (test ((n : ℝ) + 1) (by positivity)).mpr
-    rw [htop]
-    exact ENNReal.ofReal_lt_top
+  apply cofinal_test_iff_top test (fun n : ℕ => (n : ℝ) + 1)
+    (fun n => add_nonneg (Nat.cast_nonneg n) zero_le_one)
+  intro T _
+  obtain ⟨n, hn⟩ := exists_nat_ge T
+  exact ⟨n, hn.trans (le_add_of_nonneg_right zero_le_one)⟩
 
 /-- Per-datum inputs for any dimension and domain with a maximal lifetime.
 The density may already include viscosity and Fourier normalization. -/
@@ -153,20 +157,8 @@ theorem ActionComparison.same_window
 theorem ActionComparison.cofinal_windows {ι : Type*}
     (h : ActionComparison q a τ A C) (H : ι → ℝ)
     (hpos : ∀ i, 0 ≤ H i) (hcof : ∀ T : ℝ, 0 ≤ T → ∃ i, T ≤ H i) :
-    (∀ i, actionLimit q (H i) < ⊤) ↔ τ = ⊤ := by
-  constructor
-  · intro hall
-    by_contra hne
-    obtain ⟨i, hi⟩ := hcof τ.toReal ENNReal.toReal_nonneg
-    have hle : τ ≤ ENNReal.ofReal (H i) := by
-      calc
-        τ = ENNReal.ofReal τ.toReal := (ENNReal.ofReal_toReal hne).symm
-        _ ≤ ENNReal.ofReal (H i) := ENNReal.ofReal_le_ofReal hi
-    exact (not_lt_of_ge hle) ((h.before (H i) (hpos i)).mp (hall i))
-  · intro htop i
-    apply (h.before (H i) (hpos i)).mpr
-    rw [htop]
-    exact ENNReal.ofReal_lt_top
+    (∀ i, actionLimit q (H i) < ⊤) ↔ τ = ⊤ :=
+  cofinal_test_iff_top h.before H hpos hcof
 
 /-- One window suffices only with a strict continuation-to-global theorem. -/
 theorem ActionComparison.single_window (h : ActionComparison q a τ A C)
