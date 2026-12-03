@@ -440,6 +440,7 @@ globs = [
   "StrongMeasuremanCylinderBounds",
   "StrongMeasuremanCylinderMass",
   "StrongMeasuremanDynamicalTail",
+  "StrongMeasuremanGaussianMarginals",
 ]
 
 # Opt-in source candidate. The default audited assembly is unchanged.
