@@ -87,7 +87,6 @@ globs = [
   "MethbokeAddon.WeakFouriermanB.LocalClassicalUniqueness",
   "MethbokeAddon.WeakFouriermanB.LocalCubicBarrier",
   "MethbokeAddon.WeakFouriermanB.LocalExistence",
-  "MethbokeAddon.WeakFouriermanB.LocalFront",
   "MethbokeAddon.WeakFouriermanB.LocalFrontIdentification",
   "MethbokeAddon.WeakFouriermanB.LocalGalerkinBounds",
   "MethbokeAddon.WeakFouriermanB.LocalGalerkinCompactness",
@@ -137,6 +136,7 @@ globs = [
   "QFASafeH1Restart.RelativeEnergyTests",
   "QuasiFeffermanB.Endpoints.WeakH0Limit",
   "QuasiFeffermanB.EnergyWeakContinuity",
+  "MethbokeAddon.WeakFouriermanB.LocalFront",
 ]
 
 [[lean_lib]]

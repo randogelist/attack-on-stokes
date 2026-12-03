@@ -4,8 +4,8 @@
 
 | Nativization | Closed | Open | Complete |
 | --- | ---: | ---: | ---: |
-| Direct Mathlib import sites | 15 | 409 | 3.5% |
-| Distinct direct Mathlib import names | 7 | 186 | 3.6% |
+| Direct Mathlib import sites | 16 | 408 | 3.8% |
+| Distinct direct Mathlib import names | 8 | 185 | 4.1% |
 | Active project modules building without external imports | 5 | 596 | 0.8% |
 | Published entrypoints building without external imports | 0 | 4 | 0% |
 
@@ -207,7 +207,7 @@ Each row gives the current number of project callers. Each `!=!` identifies a ca
 | `Mathlib.Topology.MetricSpace.PiNat` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 1 | — |
 | `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` | 2 | — |
-| `Mathlib.Topology.Order.LeftRightNhds` | 1 | — |
+| `Mathlib.Topology.Order.LeftRightNhds` | 0 | `!=!` `MethbokeAddon.WeakFouriermanB.LocalFront` |
 | `Mathlib.Topology.Order.ProjIcc` | 1 | — |
 | `Mathlib.Topology.Semicontinuity.Basic` | 0 | `!=!` `StrongMeasuremanActionContinuity` |
 | `Mathlib.Topology.Separation.Hausdorff` | 1 | — |

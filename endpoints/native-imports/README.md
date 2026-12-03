@@ -43,6 +43,8 @@ The active package has no direct callers left for `Mathlib.Analysis.Real.Pi.Boun
 
 The Stokes import environment still loads both tactic modules through `GGH`. Its before-and-after environments contain the same 2,168 Mathlib modules. The Fourier lattice check removed `Pi.Bounds` from that caller’s environment.
 
+The finite-front energy proofs both transfer a fact from `0 < t < T` to the right trace at zero. The shared proof restricts the open neighborhood `t < T` to positive times and applies the physical estimate there. The native caller still loads `Mathlib.Topology.Order.LeftRightNhds` through its dependencies. [Finite-front proofs](../../PriorityBase/CanonicalIdentities/Native/MethbokeAddon/WeakFouriermanB/LocalFront.lean)
+
 ## What remains open
 
 `Mathlib` and `Mathlib.Tactic` each still have 16 direct project callers. The transitive list contains 8,312 Mathlib modules, 192 Batteries modules, 132 Aesop modules, 14 Qq modules, 13 Plausible modules, 13 ProofWidgets modules, 10 ImportGraph modules and 4 LeanSearchClient modules. These totals count loaded modules. Each module may provide multiple definitions, proofs or tactics. [Names and callers](direct-external.tsv) · [Full list](external-imports.tsv)
