@@ -1,19 +1,24 @@
 # Parallel bridge workflow retirement register
 
-## Completed scheduler retirement
+## Scheduler and stage retirement
 
-The former 69-job scheduler, all 15 stage plans, and every assignment record were worked through. Stages 2–15 and the active-looking root scheduler files have already been removed after their contents reached `_done` state.
+The former 69-job scheduler, all 15 plans, and every assignment record were worked through under the file-by-file protocol. Stages 2–15 and the standalone scheduler files were removed after all child files reached `_done` state.
 
-## D1 package complete
+## D1 package retired from the workflow tree
 
-Every file in `parallel-bridge-workflow/stage_1/D1-TRANSFER/` has now completed the recursive protocol:
+Every file formerly under
 
-1. complete reread;
-2. explicit migrate, retain-as-history, or retire disposition;
-3. top and bottom completion markers;
-4. `_done` filename state.
+```text
+parallel-bridge-workflow/stage_1/D1-TRANSFER/
+```
 
-The last source completed was `PlanarEnstrophy.lean`. Its canonical source preserves the full vorticity/enstrophy foundation, native domain realizations, periodic gluing and uniqueness interfaces, and final theorem `planar_periodic_classical_unique`.
+was completely reread, explicitly migrated or retired, marked at both boundaries, and renamed `_done`. The fully marked pre-deletion state is preserved at commit:
+
+```text
+78de9def2e9bb55faaf373b3b90f9a187fda4eba
+```
+
+The completed stale directory has now been deleted.
 
 Canonical replacements are:
 
@@ -24,7 +29,11 @@ Spine/bridges/D1TimeTrace.md
 endpoints/subspines/D1-TRANSFER.md
 ```
 
-The fully marked D1 directory is now eligible for deletion. After its deletion, `stage_1` can be removed because all remaining stage files are already `_done`; the workflow root can then be removed because its standalone files are already `_done`.
+The stable lateral package preserves all 22 unique Lean modules in a flat source layout, all mathematical notes, and the exact open obligations. Historical packet records, receipts, and the forbidden local compiler/hash script remain recoverable from Git history but are not current evidence.
+
+## Next recursive cleanup boundary
+
+All remaining direct files in `parallel-bridge-workflow/stage_1/` already carry `_done` filenames. After readback confirms that state, `stage_1` is eligible for deletion. Once stage 1 is removed, the workflow root contains only completed standalone `_done` records and is eligible for deletion under the same rule.
 
 ## Preserved mathematical boundary
 
@@ -37,4 +46,4 @@ The fully marked D1 directory is now eligible for deletion. After its deletion, 
 
 ## Evidence boundary
 
-This cleanup is static source organization. Historical receipts are not current verification. No Lean, Lake, kernel audit, native-worker execution, evidence promotion, final certification, database admission, or binary publication was performed.
+This cleanup is static source organization. Historical receipts do not verify the migrated package or current branch. No Lean, Lake, kernel audit, native-worker execution, evidence promotion, final certification, database admission, or binary publication was performed.
