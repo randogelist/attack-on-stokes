@@ -18,6 +18,7 @@ set_option autoImplicit false
 namespace AttackOnStokes.Bridges.D1DimensionalEquivalence
 
 open ModifiedNSE ModifiedNSE.AllDimensions
+open scoped ENNReal
 
 /-- Native families at one fixed dimension and viscosity. -/
 structure Inputs (d : ℕ) (ν : ℝ) where
@@ -122,6 +123,85 @@ theorem NSE_AB_DIMENSIONAL_EXTENSION
   exact (nse_equivalence_iff_transfers hν (I d ν hd hν)).mpr
     (transfer d ν hd hν)
 
+/-- Native viscosity-normalized peak on the whole-space window n+1. -/
+noncomputable def wholePeak (I : Inputs d ν) (a : Euclidean.Datum d)
+    (n : ℕ) : ℝ≥0∞ :=
+  WindowComparison.normalizedPeak (Euclidean.cutoffCharge (I.whole a).family)
+    ν ((n : ℝ) + 1)
+
+/-- Native viscosity-normalized peak on the periodic window n+1. -/
+noncomputable def periodicPeak (I : Inputs d ν) (b : PeriodicDatum d)
+    (n : ℕ) : ℝ≥0∞ :=
+  WindowComparison.normalizedPeak (Periodic.cutoffCharge (I.periodic b).tower)
+    ν ((n : ℝ) + 1)
+
+/-- A finite-error comparison on every target window suffices. The source
+datum and source horizon can depend on the target datum and window.
+Neither a uniform-in-horizon constant nor a common source datum is
+required. Establishing these comparisons for actual domain approximations
+is still an analytical obligation. -/
+structure WindowComparisons (I : Inputs d ν) : Prop where
+  wholeBound :
+    ∀ (a : Euclidean.Datum d) (n : ℕ),
+      ∃ (b : PeriodicDatum d) (m : ℕ) (C : ℝ≥0∞),
+        C < ⊤ ∧ wholePeak I a n ≤ periodicPeak I b m + C
+  periodicBound :
+    ∀ (b : PeriodicDatum d) (n : ℕ),
+      ∃ (a : Euclidean.Datum d) (m : ℕ) (C : ℝ≥0∞),
+        C < ⊤ ∧ periodicPeak I b n ≤ wholePeak I a m + C
+
+/-- W01: periodic regularity transfers to the whole space through its
+native window bounds. -/
+theorem nseA_of_periodic_window_bounds (hν : 0 < ν) (I : Inputs d ν)
+    (bound : ∀ (a : Euclidean.Datum d) (n : ℕ),
+      ∃ (b : PeriodicDatum d) (m : ℕ) (C : ℝ≥0∞),
+        C < ⊤ ∧ wholePeak I a n ≤ periodicPeak I b m + C)
+    (regB : NSE_B d ν) : NSE_A d ν := by
+  intro a
+  apply (wholeSpace_datum hν (I.whole a)).mpr
+  change ∀ n : ℕ, wholePeak I a n < ⊤
+  intro n
+  obtain ⟨b, m, C, hC, hle⟩ := bound a n
+  have hb : ∀ k : ℕ, periodicPeak I b k < ⊤ :=
+    (periodic_datum hν (I.periodic b)).mp (regB b)
+  exact lt_of_le_of_lt hle (ENNReal.add_lt_top.mpr ⟨hb m, hC⟩)
+
+/-- W02: whole-space regularity transfers to the torus through its
+native window bounds. -/
+theorem nseB_of_whole_window_bounds (hν : 0 < ν) (I : Inputs d ν)
+    (bound : ∀ (b : PeriodicDatum d) (n : ℕ),
+      ∃ (a : Euclidean.Datum d) (m : ℕ) (C : ℝ≥0∞),
+        C < ⊤ ∧ periodicPeak I b n ≤ wholePeak I a m + C)
+    (regA : NSE_A d ν) : NSE_B d ν := by
+  intro b
+  apply (periodic_datum hν (I.periodic b)).mpr
+  change ∀ n : ℕ, periodicPeak I b n < ⊤
+  intro n
+  obtain ⟨a, m, C, hC, hle⟩ := bound b n
+  have ha : ∀ k : ℕ, wholePeak I a k < ⊤ :=
+    (wholeSpace_datum hν (I.whole a)).mp (regA a)
+  exact lt_of_le_of_lt hle (ENNReal.add_lt_top.mpr ⟨ha m, hC⟩)
+
+/-- W03: explicit finite-error window comparisons supply both of the
+obstruction transfers in the registered conditional endpoint. -/
+theorem obstructionTransfers_of_windowComparisons (hν : 0 < ν)
+    (I : Inputs d ν) (W : WindowComparisons I) : ObstructionTransfers I :=
+  (nse_equivalence_iff_transfers hν I).mp
+    ⟨nseB_of_whole_window_bounds hν I W.periodicBound,
+      nseA_of_periodic_window_bounds hν I W.wholeBound⟩
+
+/-- Alternative all-dimensional closure using concrete native peak
+comparisons as the only additional cross-domain hypotheses. -/
+theorem NSE_AB_DIMENSIONAL_EXTENSION_OF_WINDOW_COMPARISONS
+    (I : ∀ (d : ℕ) (ν : ℝ), 2 ≤ d → 0 < ν → Inputs d ν)
+    (W : ∀ (d : ℕ) (ν : ℝ) (hd : 2 ≤ d) (hν : 0 < ν),
+      WindowComparisons (I d ν hd hν)) :
+    ∀ (d : ℕ) (ν : ℝ), 2 ≤ d → 0 < ν → (NSE_A d ν ↔ NSE_B d ν) :=
+  NSE_AB_DIMENSIONAL_EXTENSION I
+    (fun d ν hd hν =>
+      obstructionTransfers_of_windowComparisons hν (I d ν hd hν) (W d ν hd hν))
+
 #check @NSE_AB_DIMENSIONAL_EXTENSION
+#check @NSE_AB_DIMENSIONAL_EXTENSION_OF_WINDOW_COMPARISONS
 
 end AttackOnStokes.Bridges.D1DimensionalEquivalence
