@@ -298,8 +298,92 @@ theorem weakDivergencePair_translate (u : Field M)
   rw [physicalTranslation_inner,he]
   exact h _ (shiftTest_admissible M q htrans (-y) φ ht) hφ'
 
+variable (hq : Continuous q)
+
+/-- The regularizer's action on each L² test pairing is its actual
+Bochner average. This avoids applying an unbounded derivative to
+the Bochner integral itself. -/
+theorem nativeMollifier_inner (N : ℕ) (u z : Field M) :
+    ⟪nativeMollifier M.μ 2 (by norm_num) q hq N u,z⟫_ℝ =
+      ∫ y : Vec d, (shrinkingBump (Vec d) N).normed volume y *
+        ⟪physicalTranslation M.μ 2 q y u,z⟫_ℝ := by
+  let T := physicalTranslation (E:=Vec d) M.μ 2 q
+  let ρ := (shrinkingBump (Vec d) N).normed volume
+  have hi : Integrable (fun y : Vec d => ρ y • T y u) volume :=
+    bumpAverage_integrand volume T
+      (physicalTranslation_continuous M.μ 2 q hq (by norm_num))
+      (physicalTranslation_norm M.μ 2 q) N u
+  change ⟪bumpAverageL volume T _ _ N u,z⟫_ℝ = _
+  rw [bumpAverageL_apply]
+  calc
+    _ = ⟪z,∫ y : Vec d,ρ y • T y u⟫_ℝ := real_inner_comm _ _
+    _ = ∫ y : Vec d,⟪z,ρ y • T y u⟫_ℝ := (integral_inner hi z).symm
+    _ = _ := by
+      apply integral_congr_ae
+      exact Eventually.of_forall fun y => by
+        rw [real_inner_smul_right,real_inner_comm z]
+        rfl
+
+/-- Weak differentiation survives the actual symmetric regularization. -/
+theorem weakDerivativePair_mollify (N : ℕ) (i : Fin d) (u g : Field M)
+    (h : weakDerivativePair M i u g) :
+    weakDerivativePair M i
+      (nativeMollifier M.μ 2 (by norm_num) q hq N u)
+      (nativeMollifier M.μ 2 (by norm_num) q hq N g) := by
+  intro φ ht hφ hD
+  rw [nativeMollifier_inner M q hq,nativeMollifier_inner M q hq,
+    ← integral_neg]
+  apply integral_congr_ae
+  apply Eventually.of_forall
+  intro y
+  have H := weakDerivativePair_translate M q htrans i u g h y φ ht hφ hD
+  rw [H,mul_neg]
+
+/-- Solenoidality in the actual native weak test pair relation survives
+the same regularization, on every dimension and both domains. -/
+theorem weakDivergencePair_mollify (N : ℕ) (u : Field M)
+    (h : weakDivergencePair M u) :
+    weakDivergencePair M (nativeMollifier M.μ 2 (by norm_num) q hq N u) := by
+  intro φ ht hφ
+  rw [nativeMollifier_inner M q hq]
+  apply integral_eq_zero_of_ae
+  exact Eventually.of_forall fun y => by
+    rw [weakDivergencePair_translate M q htrans u h y φ ht hφ,mul_zero]
+
 end TestTranslation
 
+/-- Native periodic divergence and weak derivative pair preservation. -/
+theorem torusMollifier_preserves_pairs (d N : ℕ) (i : Fin d)
+    (u g : Field (periodic d))
+    (h : weakDerivativePair (periodic d) i u g)
+    (hs : weakDivergencePair (periodic d) u) :
+    weakDerivativePair (periodic d) i
+      (torusMollifier d (Vec d) 2 (by norm_num) N u)
+      (torusMollifier d (Vec d) 2 (by norm_num) N g) ∧
+    weakDivergencePair (periodic d)
+      (torusMollifier d (Vec d) 2 (by norm_num) N u) :=
+  ⟨weakDerivativePair_mollify (periodic d) (torusCover d)
+    (torusCover_translate d) (torusCover_continuous d) N i u g h,
+    weakDivergencePair_mollify (periodic d) (torusCover d)
+    (torusCover_translate d) (torusCover_continuous d) N u hs⟩
+
+/-- Native whole-space divergence and weak derivative pair preservation. -/
+theorem euclideanMollifier_preserves_pairs (d N : ℕ) (i : Fin d)
+    (u g : Field (euclidean d))
+    (h : weakDerivativePair (euclidean d) i u g)
+    (hs : weakDivergencePair (euclidean d) u) :
+    weakDerivativePair (euclidean d) i
+      (euclideanMollifier d (Vec d) 2 (by norm_num) N u)
+      (euclideanMollifier d (Vec d) 2 (by norm_num) N g) ∧
+    weakDivergencePair (euclidean d)
+      (euclideanMollifier d (Vec d) 2 (by norm_num) N u) :=
+  ⟨weakDerivativePair_mollify (euclidean d) (euclideanCover d)
+    (euclideanCover_translate d) (euclideanCover_continuous d) N i u g h,
+    weakDivergencePair_mollify (euclidean d) (euclideanCover d)
+    (euclideanCover_translate d) (euclideanCover_continuous d) N u hs⟩
+
+#check @torusMollifier_preserves_pairs
+#check @euclideanMollifier_preserves_pairs
 #check @torusMollifier_approx
 #check @euclideanMollifier_approx
 #check @nativeMollifier_time_tendsto
