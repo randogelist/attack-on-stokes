@@ -52,7 +52,8 @@ private theorem annulus_cover {R : ℝ} (hR : 0 < R) :
   have ex : ∃ n : ℕ, rad R n < rho x :=
     ⟨n,by
       unfold rad
-      exact (mul_comm _ _).le.trans_lt ((lt_div_iff₀ hR).mp hn)⟩
+      rw [mul_comm R]
+      exact (lt_div_iff₀ hR).mp hn⟩
   have hp : 0 < Nat.find ex := by
     by_contra! h
     have hz : Nat.find ex = 0 := by omega
@@ -105,7 +106,9 @@ private theorem annulus_moment {p q : ℕ} {R : ℝ} (hR : 0 < R)
     _ = C*ENNReal.ofReal ((2:ℝ)^q*L^p) := by
       rw [mul_left_comm,← ENNReal.ofReal_mul (by positivity : 0≤l⁻¹^q),hscale]
     _ ≤ C*ENNReal.ofReal ((2:ℝ)^q*R^p*(1/2:ℝ)^j) := by
-      gcongr
+      apply mul_le_mul_left _ _
+      apply ENNReal.ofReal_le_ofReal
+      rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left hpow (by positivity)
     _ = _ := by
       rw [ENNReal.ofReal_mul (by positivity : 0≤(2:ℝ)^q*R^p),mul_assoc]
@@ -128,15 +131,18 @@ theorem inverse_moment_bound {p q : ℕ} (hp : 0 < p)
     _ ≤ ∑' j : ℕ, C*ENNReal.ofReal ((2:ℝ)^q*R^p)*
         ENNReal.ofReal ((1/2:ℝ)^j) := by
       exact ENNReal.tsum_le_tsum (fun j => annulus_moment mu rho hR hp hrho C growth j)
-    _ = _ := by
+    _ = (C*ENNReal.ofReal ((2:ℝ)^q*R^p))*ENNReal.ofReal 2 := by
       rw [ENNReal.tsum_mul_left,← ENNReal.ofReal_tsum_of_nonneg
         (fun j : ℕ => show 0 ≤ (1/2:ℝ)^j by positivity)
         summable_geometric_two,tsum_geometric_two]
-      rw [← mul_assoc,← ENNReal.ofReal_mul (by positivity : 0≤(2:ℝ)^q*R^p)]
-      rw [← ENNReal.ofReal_mul (by positivity : 0≤(2:ℝ)^(q+1)),
-        pow_succ]
+    _ = C*ENNReal.ofReal (((2:ℝ)^q*R^p)*2) := by
+      rw [mul_assoc,← ENNReal.ofReal_mul (by positivity : 0≤(2:ℝ)^q*R^p)]
+    _ = C*ENNReal.ofReal ((2:ℝ)^(q+1)*R^p) := by
       congr 2
+      rw [pow_succ]
       ring
+    _ = _ := by
+      rw [ENNReal.ofReal_mul (by positivity : 0≤(2:ℝ)^(q+1)),← mul_assoc]
 
 end Abstract
 
@@ -147,6 +153,7 @@ This includes all radii below the unit frequency. -/
 theorem euclidean_growth (n : ℕ) (hn : 2 ≤ n) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧
       Growth (volume : Measure (Euclidean n)) CriticalKernel.length n C := by
+  letI : Nonempty (Fin n) := ⟨⟨0,by omega⟩⟩
   let C := ENNReal.ofReal (Real.sqrt Real.pi^n / Real.Gamma ((n:ℝ)/2+1))
   refine ⟨C,ENNReal.ofReal_ne_top,?_⟩
   intro R hR
@@ -156,8 +163,7 @@ theorem euclidean_growth (n : ℕ) (hn : 2 ≤ n) :
     exact (le_mul_of_one_le_left (norm_nonneg _) FourierScale.one_le_two_pi).trans hx.2
   apply (measure_mono hsub).trans
   rw [EuclideanSpace.volume_closedBall,Fintype.card_fin,
-    ← ENNReal.ofReal_pow hR.le,mul_comm]
-  exact le_rfl
+    ← ENNReal.ofReal_pow hR.le,mul_comm] <;> exact le_rfl
 
 private theorem lattice_point_ne_zero {n : ℕ} {k : Fin n → ℤ}
     (hk : k ≠ 0) : 1 ≤ ‖LatticeCriticalKernel.point k‖ := by
@@ -180,7 +186,7 @@ private theorem lattice_norm_le_point {n : ℕ} (k : Fin n → ℤ) :
   have h := PiLp.norm_apply_le (LatticeCriticalKernel.point k) i
   have he : ‖k i‖ = ‖LatticeCriticalKernel.point k i‖ := by
     change ‖k i‖ = ‖(k i:ℝ)‖
-    rw [Int.norm_eq_abs,Real.norm_eq_abs,← Int.cast_abs]
+    exact Int.norm_cast_real.symm
   exact he.le.trans h
 
 def latticeRadius {n : ℕ} (k : Fin n → ℤ) : ℝ :=
