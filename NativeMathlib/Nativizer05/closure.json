@@ -1056,5 +1056,12 @@
     "commit": "f516cb247ab7115a5586a2eabfec543da097e630",
     "matched": 80,
     "total": 80
+  },
+  "caller_proof_candidate": {
+    "path": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
+    "core": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer05/IndexedSetCore.lean",
+    "record": "NativeMathlib/Nativizer05/caller-integration.json",
+    "status": "PREPARED_UNCOMPILED",
+    "mathlib_import_retired": false
   }
 }

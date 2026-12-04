@@ -1,0 +1,27 @@
+{
+  "schema": "nativizer-caller-source-integration-v1",
+  "batch": "N5-01",
+  "classification": "PREPARED_LIVE_CALLER_PROOF_REPLACEMENT_NOT_VERIFIED",
+  "upstream_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "base_caller_commit": "3a55672e62e0e3a5318f9068bdd17bcb16c961a7",
+  "base_caller_blob": "7ea38f3b63153928311e55592340466a0a5ac538",
+  "caller": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
+  "core": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer05/IndexedSetCore.lean",
+  "core_imports": [
+    "Init"
+  ],
+  "preserved_endpoint": "BTierLeanTreeMirror.MMSM.finiteTraces_exhaust",
+  "added_endpoint": "BTierLeanTreeMirror.MMSM.Windows.mem_allAdmitted_iff",
+  "copied_source_closure": "NativeMathlib/Nativizer05/closure.json",
+  "upstream_declarations": [
+    "Set",
+    "Set.range",
+    "Set.iUnion",
+    "Set.iInter",
+    "Set.mem_iUnion",
+    "Set.mem_iInter"
+  ],
+  "boundary": "Predicate definitions specialized from pinned Mathlib source; public Mathlib set types remain, joined by definitional equality. No claim that Mathlib.Order.SetNotation disappears transitively.",
+  "native_build": "NOT_REQUESTED",
+  "verified_replacement": false
+}

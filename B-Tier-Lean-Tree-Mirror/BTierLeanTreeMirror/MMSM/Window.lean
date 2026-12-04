@@ -1,4 +1,5 @@
 import BTierLeanTreeMirror.MMSM.Common
+import BTierLeanTreeMirror.NativeImports.Nativizer05.IndexedSetCore
 
 /-!
 # MMSM finite-window endpoint
@@ -29,6 +30,12 @@ variable {D : Type u} (W : Windows.{u,v} D)
 def admitted (n : Nat) : Set D := Set.range (W.trace n)
 def allAdmitted : Set D := ⋂ n, W.admitted n
 
+/-- Membership of the all-window trace set through the native indexed-set core. -/
+theorem mem_allAdmitted_iff (a : D) : a ∈ W.allAdmitted ↔ ∀ n, a ∈ W.admitted n := by
+  change NativeImports.Nativizer05.IndexedSetCore.iInter (fun n => W.admitted n) a ↔
+    ∀ n, W.admitted n a
+  exact NativeImports.Nativizer05.IndexedSetCore.mem_iInter
+
 theorem admitted_antitone : Antitone W.admitted :=
   fun _ _ hmn _ ha => W.shorten hmn ha
 
@@ -49,14 +56,10 @@ def finiteTraces (c : Cost W) (m k : Nat) : Set D :=
 /-- Finite certificate budgets exhaust the horizon trace image. -/
 theorem finiteTraces_exhaust (c : Cost W) (m : Nat) :
     (⋃ k, finiteTraces W c m k) = W.admitted m := by
-  ext a
-  constructor
-  · intro ha
-    obtain ⟨k, hk⟩ := Set.mem_iUnion.mp ha
-    rcases hk with ⟨x, hx, _⟩
-    exact ⟨x, hx⟩
-  · rintro ⟨x, hx⟩
-    exact Set.mem_iUnion.mpr ⟨c m x, ⟨x, hx, Nat.le_refl _⟩⟩
+  change NativeImports.Nativizer05.IndexedSetCore.iUnion
+    (fun k : Nat => fun a : D => ∃ x : W.Witness m, W.trace m x = a ∧ c m x ≤ k) =
+      NativeImports.Nativizer05.IndexedSetCore.range (W.trace m)
+  exact NativeImports.Nativizer05.IndexedSetCore.finiteTraces_exhaust (W.trace m) (c m)
 
 /-- Compute all-window mass from measurable increasing finite sections. -/
 theorem window_mass [MeasurableSpace D]
