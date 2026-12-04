@@ -57,7 +57,8 @@ theorem complexify_norm (d : ℕ) (v : Vec d) : ‖complexify d v‖ = ‖v‖ :
     rw [PiLp.norm_sq_eq_of_L2 (fun _ : Fin d => ℂ),
       PiLp.norm_sq_eq_of_L2 (fun _ : Fin d => ℝ)]
     simp only [complexify_coordinate, Complex.norm_real]
-  nlinarith only [H, norm_nonneg (complexify d v), norm_nonneg v]
+  exact le_antisymm (le_of_sq_le_sq H.le (norm_nonneg v))
+    (le_of_sq_le_sq H.ge (norm_nonneg (complexify d v)))
 
 private theorem character_bound (d : ℕ) (k : Lattice d)
     (x : UnitAddTorus (Fin d)) : ‖UnitAddTorus.mFourier k x‖ ≤ 1 := by
@@ -190,8 +191,8 @@ theorem gradient_bessel (d : ℕ) (a : Field (periodic d))
       rw [waveRadius_sq, Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro i _
-      rw [G i k, norm_smul, norm_mul, Complex.norm_I, mul_one, Complex.norm_real,
-        Real.norm_eq_abs, mul_pow, sq_abs]
+      simp only [G i k, norm_smul, norm_mul, Complex.norm_I, mul_one,
+        Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs]
   unfold finiteSq
   simp_rw [eq]
   rw [Finset.sum_comm]
@@ -221,7 +222,7 @@ theorem waveRadius_one (d : ℕ) {k : Lattice d} (hk : k ≠ 0) :
   rw [Real.norm_eq_abs] at hs
   have hn : 1 ≤ ‖latticeVector d k‖ := by
     have hsq := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1) habs 2
-    nlinarith only [hsq, hs, norm_nonneg (latticeVector d k)]
+    exact le_of_sq_le_sq (hsq.trans hs) (norm_nonneg (latticeVector d k))
   exact hn.trans (le_mul_of_one_le_left (norm_nonneg _) FourierScale.one_le_two_pi)
 
 theorem lowCharge_le_gradient (d m : ℕ) (hm : m ≤ 2)
@@ -288,7 +289,7 @@ theorem O2_PERIODIC_ADMISSION_LE_FOUR_OF_GRADIENT_READOUT
   have hb : 0 < b := by dsimp [b]; positivity
   have hE : 0 ≤ E := by dsimp [E]; positivity
   have hT : 0 < T := by dsimp [T]; positivity
-  have htime : T/2*b = E+1 := by dsimp [T]; field_simp [hb.ne']; ring
+  have htime : T/2*b = E+1 := by dsimp [T]; field_simp [hb.ne'] <;> ring
   have hsmall : ENNReal.ofReal b < criticalThreshold D ν := by
     unfold criticalThreshold
     apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
