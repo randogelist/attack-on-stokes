@@ -18,27 +18,26 @@ One probability law is fixed for each dimension and domain before viscosity,
 horizon, or certificate budget is varied.
 
 ```text
-native exact-readout spine
-  → finite-window coverage OR fixed-law action coverage
-  → one frontier cell
+selected global model
+  → M4 → M3 → M1/M2 → exact-readout soundness
+  → window provider OR fixed-law action provider
+  → full selected mass
   → all dimensions, both domains, all positive viscosities
 ```
 
-The complete live B-Tier logic is now in one source file:
+The complete live B-Tier logic is in one source file:
 
 ```text
 B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
 ```
 
-Canonical import:
-
 ```lean
 import BTierLeanTreeMirror
 ```
 
-The remaining analytical obligations are native model realization, measurable
-exact-readout admission, and one discharged coverage route for every quantified
-cell. This organization does not promote proof or certification status.
+Every quantified cell still requires a native spine, measurability of the
+selected admitted image, and one fixed-law full-mass provider. This organization
+does not promote proof or certification status.
 
 ## Project references
 
