@@ -17,26 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 181,
-  "new_source_lines": 70313,
-  "mathlib_modules": 838,
-  "mathlib_source_lines": 246872,
+  "new_modules": 196,
+  "new_source_lines": 77294,
+  "mathlib_modules": 853,
+  "mathlib_source_lines": 253853,
   "pending": [
-    "Mathlib.Order.Filter.AtTopBot.Ring",
-    "Mathlib.Algebra.Field.Subfield.Defs",
-    "Mathlib.Topology.Algebra.GroupWithZero",
-    "Mathlib.Topology.Algebra.Ring.Basic",
-    "Mathlib.Topology.Order.LocalExtr",
-    "Mathlib.Topology.Algebra.Group.Defs",
-    "Mathlib.Data.Rel",
-    "Mathlib.Topology.UniformSpace.Defs",
-    "Mathlib.Algebra.Group.Subgroup.Pointwise",
-    "Mathlib.Algebra.Group.Submonoid.Units",
-    "Mathlib.Topology.Algebra.Monoid",
-    "Mathlib.Topology.Homeomorph.Lemmas",
-    "Mathlib.Topology.Order.Compact",
-    "Mathlib.Topology.MetricSpace.ProperSpace",
-    "Mathlib.Topology.EMetricSpace.Diam",
     "Mathlib.Topology.Bornology.Constructions",
     "Mathlib.Algebra.Group.Embedding",
     "Mathlib.Algebra.Ring.CharZero",
@@ -110,7 +95,38 @@
     "Mathlib.Topology.Inseparable",
     "Mathlib.Topology.Piecewise",
     "Mathlib.Topology.Separation.SeparatedNhds",
-    "Mathlib.MeasureTheory.Measure.Map"
+    "Mathlib.MeasureTheory.Measure.Map",
+    "Mathlib.Algebra.Ring.Subring.Defs",
+    "Mathlib.Algebra.Ring.Prod",
+    "Mathlib.Algebra.Ring.Subring.Basic",
+    "Mathlib.Topology.Algebra.ContinuousMonoidHom",
+    "Mathlib.Topology.Algebra.Group.GroupTopology",
+    "Mathlib.Order.Filter.Extr",
+    "Mathlib.Topology.Algebra.Monoid.Defs",
+    "Mathlib.Data.Rel.Cover",
+    "Mathlib.Topology.Order",
+    "Mathlib.Algebra.Group.Action.End",
+    "Mathlib.Algebra.Group.Pointwise.Set.Lattice",
+    "Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas",
+    "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic",
+    "Mathlib.Algebra.Group.Submonoid.Pointwise",
+    "Mathlib.GroupTheory.GroupAction.ConjAct",
+    "Mathlib.Algebra.Group.Submonoid.Operations",
+    "Mathlib.Algebra.Group.Subgroup.Lattice",
+    "Mathlib.Algebra.BigOperators.Finprod",
+    "Mathlib.Algebra.BigOperators.Pi",
+    "Mathlib.Algebra.Group.ULift",
+    "Mathlib.Order.Filter.Pointwise",
+    "Mathlib.Topology.Algebra.MulAction",
+    "Mathlib.Logic.Equiv.Fin.Basic",
+    "Mathlib.Topology.Connected.LocallyConnected",
+    "Mathlib.Topology.DenseEmbedding",
+    "Mathlib.Topology.Connected.TotallyDisconnected",
+    "Mathlib.Topology.Baire.Lemmas",
+    "Mathlib.Topology.Algebra.Support",
+    "Mathlib.Topology.Order.IntermediateValue",
+    "Mathlib.Topology.Order.IsLUB",
+    "Mathlib.Topology.EMetricSpace.Pi"
   ],
   "external_imports": [
     "Aesop",
@@ -4794,6 +4810,90 @@
       "Mathlib.Order.Interval.Set.Basic",
       "Mathlib.Algebra.Order.Monoid.Defs",
       "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Ring": [
+      "Mathlib.Algebra.Order.Ring.Defs",
+      "Mathlib.Order.Filter.AtTopBot.Group"
+    ],
+    "Mathlib.Algebra.Field.Subfield.Defs": [
+      "Mathlib.Algebra.Field.Basic",
+      "Mathlib.Algebra.Ring.Subring.Defs",
+      "Mathlib.Algebra.Order.Ring.Unbundled.Rat"
+    ],
+    "Mathlib.Topology.Algebra.GroupWithZero": [
+      "Mathlib.Algebra.Group.Pi.Lemmas",
+      "Mathlib.Algebra.GroupWithZero.Units.Equiv",
+      "Mathlib.Topology.Algebra.Monoid",
+      "Mathlib.Topology.Homeomorph.Lemmas"
+    ],
+    "Mathlib.Topology.Algebra.Ring.Basic": [
+      "Mathlib.Algebra.Order.AbsoluteValue.Basic",
+      "Mathlib.Algebra.Ring.Opposite",
+      "Mathlib.Algebra.Ring.Prod",
+      "Mathlib.Algebra.Ring.Subring.Basic",
+      "Mathlib.Topology.Algebra.ContinuousMonoidHom",
+      "Mathlib.Topology.Algebra.Group.GroupTopology"
+    ],
+    "Mathlib.Topology.Order.LocalExtr": [
+      "Mathlib.Order.Filter.Extr",
+      "Mathlib.Topology.ContinuousOn"
+    ],
+    "Mathlib.Topology.Algebra.Group.Defs": [
+      "Mathlib.Topology.Algebra.Monoid.Defs"
+    ],
+    "Mathlib.Data.Rel": [
+      "Mathlib.Data.Set.Prod",
+      "Mathlib.Order.RelIso.Basic",
+      "Mathlib.Order.SetNotation"
+    ],
+    "Mathlib.Topology.UniformSpace.Defs": [
+      "Mathlib.Data.Rel.Cover",
+      "Mathlib.Topology.Order"
+    ],
+    "Mathlib.Algebra.Group.Subgroup.Pointwise": [
+      "Mathlib.Algebra.Group.Action.End",
+      "Mathlib.Algebra.Group.Pointwise.Set.Lattice",
+      "Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas",
+      "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic",
+      "Mathlib.Algebra.Group.Submonoid.Pointwise",
+      "Mathlib.GroupTheory.GroupAction.ConjAct"
+    ],
+    "Mathlib.Algebra.Group.Submonoid.Units": [
+      "Mathlib.Algebra.Group.Submonoid.Operations",
+      "Mathlib.Algebra.Group.Submonoid.Pointwise",
+      "Mathlib.Algebra.Group.Subgroup.Lattice"
+    ],
+    "Mathlib.Topology.Algebra.Monoid": [
+      "Mathlib.Algebra.BigOperators.Finprod",
+      "Mathlib.Algebra.BigOperators.Pi",
+      "Mathlib.Algebra.Group.Submonoid.Basic",
+      "Mathlib.Algebra.Group.ULift",
+      "Mathlib.Order.Filter.Pointwise",
+      "Mathlib.Topology.Algebra.MulAction",
+      "Mathlib.Topology.ContinuousMap.Basic",
+      "Mathlib.Topology.Algebra.Monoid.Defs"
+    ],
+    "Mathlib.Topology.Homeomorph.Lemmas": [
+      "Mathlib.Logic.Equiv.Fin.Basic",
+      "Mathlib.Topology.Connected.LocallyConnected",
+      "Mathlib.Topology.DenseEmbedding",
+      "Mathlib.Topology.Connected.TotallyDisconnected",
+      "Mathlib.Topology.Baire.Lemmas"
+    ],
+    "Mathlib.Topology.Order.Compact": [
+      "Mathlib.Topology.Algebra.Support",
+      "Mathlib.Topology.Order.IntermediateValue",
+      "Mathlib.Topology.Order.IsLUB",
+      "Mathlib.Topology.Order.LocalExtr"
+    ],
+    "Mathlib.Topology.MetricSpace.ProperSpace": [
+      "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Pi",
+      "Mathlib.Topology.Order.IsLUB"
+    ],
+    "Mathlib.Topology.EMetricSpace.Diam": [
+      "Mathlib.Topology.EMetricSpace.Pi"
     ]
   },
   "compiler_run": false,
