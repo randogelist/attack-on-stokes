@@ -1,4 +1,15 @@
 {
+  "_worked_through_begin": {
+    "marker": "WORKED_THROUGH_BEGIN",
+    "disposition": "retired historical scheduler input",
+    "canonical_replacements": [
+      "endpoints/subspines/",
+      "endpoints/SUBSPINE_CUTOUT_ENDPOINTS.json",
+      "endpoints/MMSM_ENDPOINTS.json",
+      "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean"
+    ],
+    "evidence_boundary": "static reread only; no Lean, Lake, kernel, CI, or evidence promotion"
+  },
   "source_register": "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
   "cutout_endpoint_register": "endpoints/SUBSPINE_CUTOUT_ENDPOINTS.json",
   "cutout_endpoint_index": "endpoints/SUBSPINE_CUTOUT_ENDPOINTS.md",
@@ -151,5 +162,15 @@
         "EH05"
       ]
     }
-  ]
+  ],
+  "_worked_through_end": {
+    "marker": "WORKED_THROUGH_END",
+    "disposition_confirmed": true,
+    "folder_deletion_blocked_by": [
+      "parallel-bridge-workflow/stage_1/D1-TRANSFER/",
+      "parallel-bridge-workflow/run.py",
+      "parallel-bridge-workflow/cutout_endpoints.py",
+      "parallel-bridge-workflow/README.md"
+    ]
+  }
 }

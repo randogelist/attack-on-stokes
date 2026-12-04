@@ -1,3 +1,9 @@
+# WORKED_THROUGH_BEGIN
+# disposition: retired
+# reason: historical optional local text-worker adapter for the retired packet scheduler
+# canonical replacement: none; current work is direct static inspection plus explicitly assigned native E-worker compilation when authorized
+# scope: complete static reread; no subprocess or worker execution performed
+#
 """Optional stdin/stdout adapter for a user-selected B-Tier text worker."""
 
 import json
@@ -85,3 +91,6 @@ def run_text_worker(command, packet_dir, brief_path, prerequisite_dirs):
         if temporary is not None:
             temporary.unlink(missing_ok=True)
     return destination
+
+# WORKED_THROUGH_END
+# disposition confirmed: adapter retained only as marked historical source until the workflow folder is deleted

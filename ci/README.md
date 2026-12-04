@@ -39,7 +39,7 @@ Existing source inspection, import records, native-only checks and cache
 scripts remain available. Historical commands that execute Lean/Lake or
 hash artifacts are not blanket authorization for new execution. Only assigned
 native E work may compile. See [native import register](../endpoints/native-imports/README.md),
-[bridge preparation guide](../parallel-bridge-workflow/README.md),
+[parallel bridge retirement register](../endpoints/PARALLEL_BRIDGE_WORKFLOW_RETIREMENT.md),
 [formalization evidence](../docs/FORMALIZATION.md) and
 [retired Netcup configuration](archive/netcup/README.md).
 

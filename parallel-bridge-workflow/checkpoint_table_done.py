@@ -1,3 +1,9 @@
+# WORKED_THROUGH_BEGIN
+# disposition: retired
+# reason: historical checkpoint-table renderer depends on the retired scheduler and root README markers that no longer exist
+# canonical state: endpoints/MMSM_ENDPOINTS.* for MMSM; endpoints/CHECKPOINT_DIMENSIONAL_ENDPOINTS.* for the wider proposed matrix
+# scope: complete static reread; no execution
+#
 #!/usr/bin/env python3
 """Check or refresh the two goal checklists in the main README."""
 import argparse
@@ -128,3 +134,6 @@ if __name__ == "__main__":
         main()
     except (OSError, KeyError, TypeError, ValueError) as error:
         raise SystemExit(str(error))
+
+# WORKED_THROUGH_END
+# disposition confirmed: obsolete table updater retired; no evidence status changed

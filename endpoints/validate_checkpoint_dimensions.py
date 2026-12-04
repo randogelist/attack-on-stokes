@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Check dimensional coverage of the proposed checkpoint endpoints, using source metadata only."""
+"""Validate the project-wide dimensional checkpoint matrix using source metadata only.
+
+This is the canonical copy migrated from the retired parallel bridge scheduler.
+It performs no Lean, Lake, kernel, network, or hashing operation.
+"""
+
 import json
 from pathlib import Path
 import re
