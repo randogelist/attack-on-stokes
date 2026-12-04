@@ -283,10 +283,104 @@ theorem native_cap_difference {d : ℕ} {ν : ℝ} {a : Field (periodic d)}
   unfold deficitWeight
   ring
 
+/-- Restricting an absolutely summable real family by any mask
+preserves absolute summability. -/
+theorem masked_abs {ι : Type*} (f : ι → ℝ) (P : ι → Prop) [DecidablePred P]
+    (h : Summable (fun x => ‖f x‖)) :
+    Summable (fun x => ‖if P x then f x else 0‖) := by
+  apply summable_of_sum_le (c:=∑' x,‖f x‖) (fun _ => norm_nonneg _)
+  intro F
+  apply le_trans _ (sum_le_hasSum F (fun _ _ => norm_nonneg _) h.hasSum)
+  apply Finset.sum_le_sum
+  intro x _
+  by_cases hx : P x <;> simp [hx]
+
+/-- Absolute convergence of the differenced multiplier follows from
+the absolute convergence of the original weighted family and its
+reindexing. No absolute convergence of the unweighted family is used. -/
+theorem paired_difference_abs {ι : Type*} (τ : ι ≃ ι) (m T : ι → ℝ)
+    (skew : ∀ x,T (τ x) = -T x)
+    (h : Summable (fun x => ‖m x*T x‖)) :
+    Summable (fun x => ‖(1/2:ℝ)*(m x-m (τ x))*T x‖) := by
+  let f (x : ι) := m x*T x
+  have H : Summable (fun x => ‖f (τ x)‖) := τ.summable_iff.mpr h
+  let g (x : ι) := (1/2:ℝ)*(‖f x‖+‖f (τ x)‖)
+  have hg : Summable g := (h.add H).mul_left _
+  apply summable_of_sum_le (c:=∑' x,g x) (fun _ => norm_nonneg _)
+  intro F
+  apply le_trans _ (sum_le_hasSum F
+    (fun _ _ => by dsimp [g]; positivity) hg.hasSum)
+  apply Finset.sum_le_sum
+  intro x _
+  have hx : (1/2:ℝ)*(m x-m (τ x))*T x =
+      (1/2:ℝ)*(f x+f (τ x)) := by
+    dsimp [f]
+    rw [skew x]
+    ring
+  rw [hx,norm_mul,Real.norm_of_nonneg (by norm_num : (0:ℝ)≤1/2)]
+  exact mul_le_mul_of_nonneg_left (norm_add_le _ _) (by norm_num)
+
+def capDifference (d q : ℕ) (R : ℝ) (u : Field (periodic d))
+    (x : Pair d) : ℝ :=
+  (1/2:ℝ)*(capWeight q R (waveRadius d x.1)-
+    capWeight q R (waveRadius d (x.1-x.2)))*transfer d u x
+
+theorem native_cap_difference_abs {d : ℕ} {ν : ℝ} {a : Field (periodic d)}
+    (p : LHPath (periodic d) ν a) (q : ℕ) {R : ℝ} (hR : 0 ≤ R)
+    (F : Finset (Lattice d)) (cover : ∀ k ∉ F,R ≤ waveRadius d k)
+    {t : ℝ} (ht : 0 ≤ t) :
+    Summable (fun x => ‖capDifference d q R (p.1 t) x‖) := by
+  have H := paired_difference_abs (swapTriad d)
+    (fun x : Pair d => -deficitWeight q R (waveRadius d x.1))
+    (transfer d (p.1 t)) (transfer_swap p ht)
+    (cap_weighted_transfer_abs d q R hR (p.1 t) F cover)
+  apply H.congr
+  intro x
+  congr 1
+  unfold capDifference deficitWeight
+  change _ = (1/2:ℝ)*
+    (-(R^q-capWeight q R (waveRadius d x.1))-
+      (-(R^q-capWeight q R (waveRadius d (x.1-x.2)))))*transfer d (p.1 t) x
+  ring
+
+/-- The two actual disjoint masked work sums. Both have genuine
+absolute convergence by the preceding finite-support argument. -/
+def mixedCapWork (d q : ℕ) (R K : ℝ) (u : Field (periodic d)) : ℝ :=
+  ∑' x : Pair d, if mixedRegion d K x then capDifference d q R u x else 0
+
+def highCapWork (d q : ℕ) (R K : ℝ) (u : Field (periodic d)) : ℝ :=
+  ∑' x : Pair d, if mixedRegion d K x then 0 else capDifference d q R u x
+
+theorem native_cap_split {d : ℕ} {ν : ℝ} {a : Field (periodic d)}
+    (p : LHPath (periodic d) ν a) (q : ℕ) {R : ℝ} (hR : 0 ≤ R)
+    (F : Finset (Lattice d)) (cover : ∀ k ∉ F,R ≤ waveRadius d k)
+    (K : ℝ) {t : ℝ} (ht : 0 ≤ t) :
+    correctedWork p q F (capCoefficient d q R) t =
+      mixedCapWork d q R K (p.1 t)+highCapWork d q R K (p.1 t) := by
+  classical
+  let f := capDifference d q R (p.1 t)
+  let m (x : Pair d) := if mixedRegion d K x then f x else 0
+  let h (x : Pair d) := if mixedRegion d K x then 0 else f x
+  have ha := native_cap_difference_abs p q hR F cover ht
+  have hm : Summable m := Summable.of_norm (masked_abs f (mixedRegion d K) ha)
+  have hh : Summable h := by
+    apply Summable.of_norm
+    have H := masked_abs f (fun x => ¬mixedRegion d K x) ha
+    apply H.congr
+    intro x
+    by_cases hx : mixedRegion d K x <;> simp [h,hx]
+  have H := native_cap_difference p q hR F cover ht
+  have hsum : HasSum f ((∑' x,m x)+(∑' x,h x)) := by
+    apply (hm.hasSum.add hh.hasSum).congr_fun
+    intro x
+    by_cases hx : mixedRegion d K x <;> simp [m,h,hx]
+  exact H.unique hsum
+
 #check @transfer_swap
 #check @finite_rows_abs
 #check @masked_paired_difference
 #check @native_cap_difference
+#check @native_cap_split
 
 end
 end AttackOnStokes.Bridges.O2PeriodicTriadSwap
