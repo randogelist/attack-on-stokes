@@ -264,6 +264,50 @@ theorem weakGradient_of_modes (v : E d) (w : Fin d → E d)
     ← Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl (fun j _ => P j)
 
+/-- Transversality at every frequency implies the native distributional
+divergence test, even when the kinetic trace is not in H¹. -/
+theorem weakDiv_of_transverse (v : E d)
+    (transverse : ∀ k : Mode d, ∑ i : Fin d, (k i:ℂ) * (torusFourier d v k) i = 0) :
+    weakDiv (Phys d) (fun x => v x) := by
+  intro f hf
+  have P (i : Fin d) := scalar_pairing d v i (dx (Phys d) f i)
+    (dx_continuous d f hf i)
+  classical
+  have H (F : Finset (Fin d)) :
+      HasSum (fun k : Mode d => ∑ i ∈ F,
+        conj ((torusFourier d v k) i) * scalarCoeff d (dx (Phys d) f i) k)
+        (∑ i ∈ F, ((∫ x, v x i * dx (Phys d) f i x ∂(Phys d).μ : ℝ) : ℂ)) := by
+    induction F using Finset.induction_on with
+    | empty => simp
+    | insert i F hi ih =>
+      simp only [Finset.sum_insert hi]
+      exact (P i).add ih
+  have hz (k : Mode d) :
+      (∑ i : Fin d, conj ((torusFourier d v k) i) *
+        scalarCoeff d (dx (Phys d) f i) k)=0 := by
+    have hc : (∑ i : Fin d, (k i:ℂ) * conj ((torusFourier d v k) i))=0 := by
+      simpa only [map_sum,map_mul,map_intCast,map_zero] using
+        congrArg (starRingEnd ℂ) (transverse k)
+    simp_rw [scalarCoeff_dx d f hf]
+    calc
+      _ = (((2*Real.pi:ℝ):ℂ)*Complex.I) *
+            (∑ i : Fin d, (k i:ℂ)*conj ((torusFourier d v k) i)) *
+              scalarCoeff d f k := by
+        rw [Finset.mul_sum,Finset.sum_mul]
+        apply Finset.sum_congr rfl
+        intro i _
+        unfold sigma
+        push_cast <;> ring
+      _ = 0 := by rw [hc,mul_zero,zero_mul]
+  have HS := H Finset.univ
+  simp_rw [hz] at HS
+  have hsum : (∑ i : Fin d,
+      ((∫ x, v x i * dx (Phys d) f i x ∂(Phys d).μ : ℝ) : ℂ))=0 :=
+    HS.unique (by simp : HasSum (fun _ : Mode d => (0:ℂ)) 0)
+  rw [integral_finsetSum _ (fun i _ =>
+    pairing_integrable d v i _ (dx_continuous d f hf i))]
+  exact_mod_cast hsum
+
 end Pairing
 
 section Graph
@@ -279,6 +323,26 @@ theorem matched_weak_gradient (x : StokesSpectrum.H G) (v : E (q+2))
       (∑ i, ‖w i‖^2) = ‖CriticalMetric.Q (CriticalMetric.kinetic G) q x‖^2 := by
   obtain ⟨w,hw,hn⟩ := gradient_classes q x v h
   exact ⟨w,weakGradient_of_modes (q+2) v w hw,hn⟩
+
+/-- The nonzero-lattice graph constraint supplies physical weak
+divergence at every observation time, independently of gradient
+integrability. -/
+theorem matching_weakDiv (r : ℝ) (x : StokesSpectrum.H G) (v : E (q+2))
+    (h : Matches q r x v) :
+    weakDiv (Phys (q+2)) (fun y => v y) := by
+  apply weakDiv_of_transverse (q+2)
+  intro k
+  by_cases hk : k=0
+  · subst k
+    simp
+  · have eq (i : Fin (q+2)) :
+        (torusFourier (q+2) v k) i =
+          O4PeriodicPhysicalData.raw q r x k i := by
+      rw [O4PeriodicPhysicalData.raw_nonzero q r x k hk i]
+      exact congrArg (fun z : FourierTrace.Velocity (q+2) => z i)
+        (h.2 ⟨k,hk⟩)
+    simp_rw [eq]
+    exact O4PeriodicPhysicalData.raw_transverse q r x k
 
 /-- Mean-zero is already implied by the literal zero-mode calibration.
 This identifies the mean in the original weak witness, not a spectral
@@ -300,6 +364,8 @@ end Graph
 #check @scalar_weak_derivative
 #check @weakGradient_of_modes
 #check @matched_weak_gradient
+#check @weakDiv_of_transverse
+#check @matching_weakDiv
 #check @matching_mean_zero
 
 end
