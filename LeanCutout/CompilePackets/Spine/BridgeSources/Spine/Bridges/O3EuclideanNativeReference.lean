@@ -254,6 +254,99 @@ theorem reference_action_cap {D : ℝ} (hD : 0<D)
     _ ≤ _ := O3RestartAction.normalized_reference_cap hnu hD cap.1
       (fun _ => by positivity) cap.2
 
+/-- The order-(d/2-1) restart datum is in the actual native graph
+half-margin sector whenever its physical charge satisfies O3. -/
+theorem margin_of_charge {a : E} (ha : Matches n s x a)
+    {D : ℝ} (hD : 0<D) (h : wholeSq d n a < criticalThreshold D nu) :
+    D*‖CriticalMetric.Q (CriticalMetric.physical G true) n x‖<nu/2 := by
+  rw [critical_charge n ha,criticalThreshold,← ofReal_norm,
+    ← ENNReal.ofReal_pow (norm_nonneg _)] at h
+  have hn := ENNReal.toReal_strict_mono ENNReal.ofReal_ne_top h
+  rw [ENNReal.toReal_ofReal (sq_nonneg _),ENNReal.toReal_ofReal (sq_nonneg _)] at hn
+  have H := (sq_lt_sq₀ (norm_nonneg _)
+    (div_nonneg hnu.le (by positivity : 0≤2*D))).mp hn
+  have H' := (lt_div_iff₀ (show 0<2*D by positivity)).mp H
+  nlinarith only [H']
+
+section Decoded
+
+open O3BesselJetMultipliers (jetTwo jetTwo_ae symbol angular weight_pos)
+open O3BesselJetReadout (realTwo realPoint readout_native)
+open O3DecodedJetTrajectory (decoded decoded_dx)
+
+private abbrev Q (t : ℝ) :=
+  O3NativeBesselTime.targetChart n hnu x small t
+
+/-- All the Bessel jet coordinates refer to the same physical
+frequency coefficients as the native critical graph. -/
+theorem chart_jet_ae {t : ℝ} (ht : 0<t) (j : Option (Fin d)) :
+    (fun z => jetTwo d j (Q n hnu x small t).val z)=ᵐ[volume]
+      fun z => angular d j z • wholeFourier d (reference n hnu x t) z := by
+  filter_upwards [jetTwo_ae d j (Q n hnu x small t).val,
+    O3NativeBesselTime.chart_ae n hnu x small (d+2) ht,
+    reference_matches n hnu x small ht.le] with z hj hq hv
+  rw [hj,hq,hv]
+  change symbol d j z • (O3WeightedCompactCore.weight d (d+2) z •
+    FourierTrace.coefficients G s (CriticalLifetime.velocity G true A hnu x t) z) =
+    angular d j z • FourierTrace.coefficients G s
+      (CriticalLifetime.velocity G true A hnu x t) z
+  rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),smul_smul]
+  unfold symbol
+  rw [div_mul_cancel₀ _ (by exact_mod_cast (weight_pos d z).ne')]
+
+private theorem physical_jet_eq (j : Option (Fin d)) (q : O3WeightedCompactCore.Spectrum d)
+    (a : E) (he : jetTwo d j q=wholeFourier d a) :
+    realTwo d j q=a := by
+  change O3EuclideanH1Tests.invert d (jetTwo d j q)=a
+  rw [he,O3EuclideanH1Tests.invert_wholeFourier]
+
+/-- Every positive-time physical trace slice is the literal decoded
+reference. This is equality a.e. of representatives of the SAME
+L² element, not merely equality of their norms. -/
+theorem decoded_reference_ae {t : ℝ} (ht : 0<t) :
+    (fun z => reference n hnu x t z)=ᵐ[volume]
+      decoded d (O3NativeBesselTime.targetChart n hnu x small) t := by
+  have he : jetTwo d none (Q n hnu x small t).val=
+      wholeFourier d (reference n hnu x t) := by
+    apply Lp.ext
+    simpa only [angular,one_smul] using chart_jet_ae n hnu x small ht none
+  have read := readout_native d (by omega) (Q n hnu x small t) none
+  rw [physical_jet_eq n none _ _ he] at read
+  exact read
+
+/-- The exact original energy gradients agree with the classical
+decoded derivatives at almost every positive time. No derivative
+trace at the restart time is required. -/
+theorem decoded_gradient_ae (a : E)
+    (R : O6EuclideanSpatialWitness.SpatialReadout n hnu x a) :
+    ∀ᵐ t ∂volume.restrict (Ioi 0),∀ i : Fin d,
+      R.grad t i=ᵐ[volume] D3_QFB.EnergyPath.dx M
+        (decoded d (O3NativeBesselTime.targetChart n hnu x small) t) i := by
+  have sub : volume.restrict (Ioi (0:ℝ))≤volume.restrict (Ici 0) :=
+    Measure.restrict_mono Ioi_subset_Ici_self le_rfl
+  filter_upwards [ae_mono sub (O6EuclideanSpatialWitness.trace_matches_high n hnu x
+    (sym_reach n hnu x small)),ae_restrict_mem measurableSet_Ioi] with t hm ht
+  intro i
+  have he : jetTwo d (some i) (Q n hnu x small t).val =
+      wholeFourier d (O6EuclideanSpatialWitness.gradPath n hnu x i t) := by
+    apply Lp.ext
+    exact (chart_jet_ae n hnu x small ht (some i)).trans
+      ((O6EuclideanDissipation.derivativeRead_matches n i _ _ hm).symm)
+  have read := readout_native d (by omega) (Q n hnu x small t) (some i)
+  rw [physical_jet_eq n (some i) _ _ he] at read
+  have read' : (fun z => O6EuclideanSpatialWitness.gradPath n hnu x i t z)=ᵐ[volume]
+      D3_QFB.EnergyPath.dx M
+        (decoded d (O3NativeBesselTime.targetChart n hnu x small) t) i := by
+    filter_upwards [read] with z hz
+    rw [hz]
+    exact (decoded_dx d (by omega) (Q n hnu x small t) i z).symm
+  exact (R.gradRep i t).symm.trans read'
+
+end Decoded
+
+#check @decoded_reference_ae
+#check @decoded_gradient_ae
+#check @margin_of_charge
 #check @encode_exists
 #check @critical_charge
 #check @canonical_eq
