@@ -51,8 +51,7 @@ theorem rho_sq (k : Lattice (q+2)) :
     (2*Real.pi*(k.val i:ℝ))^2
   rw [zero_add,latticeEigen]
   simp_rw [mul_pow (2*Real.pi)]
-  rw [← Finset.mul_sum]
-  ring
+  rw [← Finset.mul_sum] <;> ring
 
 /-- The denominator of the bounded radial reconstruction symbol. -/
 def den (n : ℕ) (k : Lattice (q+2)) : ℝ :=
@@ -88,7 +87,10 @@ theorem ratio_even (n : ℕ) (k : Lattice (q+2)) :
     ratio q n ((model q).reflect k) = ratio q n k := by
   unfold ratio den
   rw [rho_even]
-  simp only [(Dir q _).odd,neg_sq]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [(Dir q i).odd,neg_sq]
 
 /-- The symbol acts boundedly on the original unweighted Fourier
 Hilbert carrier. Its bound is independent of time. -/
@@ -124,8 +126,7 @@ private theorem signed_moment (i : Fin (q+2)) (k : Lattice (q+2))
       (((Dir q i).q k)^2)^j := by
     rw [← mul_assoc,← mul_pow]
     norm_num
-  rw [h]
-  exact (RCLike.real_smul_eq_coe_smul (K:=ℂ) _ _).symm
+  rw [h] <;> simp only [RCLike.real_smul_eq_coe_smul (K:=ℂ)]
 
 /-- Apply the bounded radial symbol on the ambient Fourier field. -/
 private def ambientRadial (n : ℕ) : Field (model q) →L[ℝ] Field (model q) :=
@@ -172,8 +173,7 @@ private theorem radialAmbient_exists (u : Coordinate q) (n : ℕ)
       Lp.coeFn_fun_finsetSum Finset.univ (fun i => w i t)] with k hk he
     rw [he]
     simp_rw [hk]
-    rw [← Finset.sum_smul]
-    rfl
+    rw [← Finset.sum_smul] <;> rfl
   let L := ambientRadial q n
   refine ⟨L.compLp v,?_⟩
   filter_upwards [hv,L.coeFn_compLp v] with t ht hL
@@ -309,8 +309,7 @@ private theorem forceLevel_down (u : Coordinate q) (j : ℕ) {f g : Force q}
     (multiplier_ae (model q) (lower (model q)) (f t)) k
   change (J (model q) (f t)).val k = (rho q k)⁻¹ • (f t).val k at he
   rw [he,h k,smul_smul,pow_succ]
-  congr 1
-  field_simp [(rho_pos q k).ne']
+  congr 1 <;> (field_simp [(rho_pos q k).ne'] <;> ring)
 
 /-- Build the unique compatible all-order trajectory from the exact
 critical hit, with its original physical smooth trace at every level. -/
@@ -360,14 +359,64 @@ theorem chartTower_base {ν : ℝ} (hν : 0 < ν) (a : DataTower q)
 
 theorem chartTower_trace {ν : ℝ} (hν : 0 < ν) (a : DataTower q)
     (ha : a.val 0 ∈ O4PeriodicAtlas.admitted q hν) (j : ℕ) :
-    (chartTower q hν a ha).val j |>.fst = a.val j :=
+    ((chartTower q hν a ha).val j).fst = a.val j :=
   (GGH_PERIODIC_GLOBAL_TRAJECTORY_TOWER q hν a _
     (O4PeriodicAtlas.chart_hit q hν ha)).choose_spec.1.2.1 j
+
+/-- The actual Stokes trace on the coherent trajectory tower is the
+continuous linear map obtained from the original trace at each level. -/
+def towerTrace : PathTower q →L[ℝ] DataTower q :=
+  ((ContinuousLinearMap.pi fun j =>
+    (O4PeriodicGraph.trace q).comp (FrechetTower.ev (pathDown q) j))).codRestrict
+      (FrechetTower.coherent (E:=fun _ => V q) (down q)) (fun x j => by
+        change J (model q) ((x.val (j+1)).fst) = (x.val j).fst
+        exact congrArg (fun z : Coordinate q => z.fst) (x.property j))
+
+theorem towerTrace_chart {ν : ℝ} (hν : 0 < ν) (a : DataTower q)
+    (ha : a.val 0 ∈ O4PeriodicAtlas.admitted q hν) :
+    towerTrace q (chartTower q hν a ha) = a := by
+  apply Subtype.ext
+  funext j
+  exact chartTower_trace q hν a ha j
+
+theorem chartTower_force {ν : ℝ} (hν : 0 < ν) (a : DataTower q)
+    (ha : a.val 0 ∈ O4PeriodicAtlas.admitted q hν) (j : ℕ) :
+    ∀ᵐ t ∂halfMeasure, ∀ k : Lattice (q+2),
+      (((chartTower q hν a ha).val j).snd t).val k =
+        rho q k^j • ((O4PeriodicAtlas.chart q hν (a.val 0)).snd t).val k :=
+  (GGH_PERIODIC_GLOBAL_TRAJECTORY_TOWER q hν a _
+    (O4PeriodicAtlas.chart_hit q hν ha)).choose_spec.1.2.2 j
+
+/-- Open admission domain in the original cofinal smooth datum tower.
+No assertion is made that it exhausts that tower. -/
+def domain {ν : ℝ} (hν : 0 < ν) : Set (DataTower q) :=
+  FrechetTower.ev (down q) 0 ⁻¹' O4PeriodicAtlas.admitted q hν
+
+theorem domain_open {ν : ℝ} (hν : 0 < ν) : IsOpen (domain q hν) :=
+  (O4PeriodicAtlas.open_admitted q hν).preimage (FrechetTower.ev (down q) 0).continuous
+
+def solutionTower {ν : ℝ} (hν : 0 < ν) (a : DataTower q) : PathTower q :=
+  if ha : a ∈ domain q hν then chartTower q hν a ha else 0
+
+theorem solutionTower_trace {ν : ℝ} (hν : 0 < ν) (a : DataTower q)
+    (ha : a ∈ domain q hν) : towerTrace q (solutionTower q hν a) = a := by
+  rw [solutionTower,dif_pos ha]
+  exact towerTrace_chart q hν a ha
+
+theorem solutionTower_injOn {ν : ℝ} (hν : 0 < ν) :
+    InjOn (solutionTower q hν) (domain q hν) := by
+  intro a ha b hb he
+  exact (solutionTower_trace q hν a ha).symm.trans
+    ((congrArg (towerTrace q) he).trans (solutionTower_trace q hν b hb))
 
 #check @GGH_PERIODIC_RADIAL_FORCE_MOMENTS
 #check @GGH_PERIODIC_GLOBAL_TRAJECTORY_TOWER
 #check @chartTower_base
 #check @chartTower_trace
+#check @chartTower_force
+#check @towerTrace_chart
+#check @domain_open
+#check @solutionTower_injOn
 
 end
 end AttackOnStokes.Bridges.O4PeriodicTrajectoryTower
