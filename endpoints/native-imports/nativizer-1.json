@@ -1,0 +1,23 @@
+{
+  "schema": "stokes-native-import-receiver-v1",
+  "role": "Lean Nativizer 1",
+  "classification": "STATIC_MATHLIB_IMPORT_CLOSURE_RECEIVER_PREPARED_UNCOMPILED",
+  "source_repository": "leanprover-community/mathlib4",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "project_caller": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean",
+  "direct_external_import": "Mathlib.Data.Real.Basic",
+  "cutout_package": "LeanCutout/NativeMathlib/Nativizer01",
+  "target": "Nativizer01Real",
+  "source_manifest": "LeanCutout/NativeMathlib/Nativizer01/MANIFEST.json",
+  "mathlib_module_count": 504,
+  "source_lines": 132163,
+  "unresolved_mathlib_imports": [],
+  "non_mathlib_boundary_imports": 185,
+  "all_source_identities_matched": true,
+  "active_caller_replaced": false,
+  "remaining_common_import": "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+  "native_work_pass": false,
+  "final_certification": false,
+  "database_admission": false
+}

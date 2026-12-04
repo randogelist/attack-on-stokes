@@ -1,20 +1,23 @@
-# Nativizer 01 — real-number foundation source cutout
+# Nativizer 01 — Real.Basic source closure
 
-Upstream: [Mathlib at db584cd6d46c92f209a44c0f1c829460d327499d](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d), Lean 4.33.0.
-Project source input: 1cdf767848b31a3631c54f5aeb859846b1cbdd84. Initial foundational cutout: 9c419f9fd18aab8d98132565a4881bf5eab33ce8.
+Pinned source: [Mathlib db584cd6d46c92f209a44c0f1c829460d327499d](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d); Lean 4.33.0.
+Previous published checkpoint: 3a55672e62e0e3a5318f9068bdd17bcb16c961a7.
 
-## Current static scope
-
-| Measure | Count |
+| Static measure | Count |
 | --- | ---: |
-| Collected Mathlib source modules | 178 |
-| Recorded physical source lines | 51706 |
-| Fully collected Mathlib-only subroots | 84 |
-| Unresolved Mathlib imports | 79 |
-| Non-Mathlib boundary imports | 98 |
-| Directly retrieved upstream modules | 92 |
-| Reused same-pin source modules | 86 |
+| Mathlib source modules | 504 |
+| Physical Lean source lines | 132163 |
+| Unresolved Mathlib imports | 0 |
+| Non-Mathlib boundary imports | 185 |
+| Original upstream module identities matched | 504/504 |
 
-The source file for `Mathlib.Data.Real.Basic` is included, but its transitive closure is incomplete. `Mathlib.Data.Rat.Init` and `Mathlib.Tactic.FastInstance` retain their closed Mathlib-only import graphs. See MANIFEST.json for exact per-module source provenance, imports, missing frontier and external package boundary.
+All collected modules are reachable from `Mathlib.Data.Real.Basic` according to the recorded import graph. The original source paths and license are retained. The source and graph checks are not Lean compilation.
 
-Original upstream module paths, source text and Apache-2.0 license are preserved. Source reuse comes from the earlier Nativizer 01 candidate and same-pin project cutouts. This directory is deliberately isolated from active Lake resolution. It does not replace the live Mathlib dependency, and the live MMSM caller is unchanged. No Lean, Lake, kernel audit, compilation, theorem admission or certification has been performed. No closure signal is claimed for Real.Basic.
+## Isolated receiver
+
+Package: `LeanCutout/NativeMathlib/Nativizer01`. Default target: `Nativizer01Real`.
+The package supplies a local `Mathlib` library, not the remote full Mathlib dependency. External Lean/Init/Std and exact-pinned third-party packages remain outside this source closure. The Lake configuration and receiver have been prepared, not executed. The native worker must check compatibility, including external package/widget assets and module resolution, before any work-pass claim. A static source-inventory checker is included but has not been run on the full extracted tree.
+
+Do not combine this local Mathlib provider with the full Mathlib package in the live MMSM target: duplicate module identities would make that unsafe. To integrate the live common endpoint, the probability-measure import closure must also be collected or otherwise supplied through a coherent single provider. The active caller and main MMSM Lake dependency are unchanged.
+
+No local Lean/Lake/kernel execution, worker submission, certification, database admission or binary publication has occurred.
