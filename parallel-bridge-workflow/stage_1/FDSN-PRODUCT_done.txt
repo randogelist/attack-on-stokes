@@ -1,0 +1,58 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/FDSN-PRODUCT.md
+scope: compact transverse product operator and energy identity; competitor exclusion and pure Euclidean extension are separate
+
+FDSN-PRODUCT   |   FDSN_COMPACT_TRANSVERSE_PRODUCT_OPERATORS_AND_ENERGY
+Stage 1   |   Required
+
+Assignment
+Prove the pressure-form product-domain residual, trace, divergence, energy and dissipation identities
+for constant transverse extension across a compact torus.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Use a smooth pressure-form base solution on D=T³ or R³ with its own physical operators and
+integrability, and a compact transverse torus T^m of Haar mass 0<V<∞. Lift
+U(t,x,y)=(u(t,x),0), P(t,x,y)=p(t,x), F(t,x,y)=(f(t,x),0).
+
+B-Tier argument to reproduce and check
+Horizontal derivatives pull back and all transverse derivatives vanish. Advection has no vertical
+velocity, so divergence, trace and the horizontal pressure-form residual are exactly the pulled-back
+base expressions, while each vertical equation is zero. Since squared velocity and gradient norms are
+independent of y, Tonelli multiplies kinetic energy and integrated dissipation by V. A compact base
+support lifts to K×T^m and any speed witness lifts at a fixed transverse point. Replacing T^m by
+R^m makes every nonzero constant lift infinite-energy.
+
+Source declaration anchors
+  divergence
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean  (line 60)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/Contracts.lean#L60
+  unitProductMeasure_probability
+    LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean  (line 65)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean#L65
+  integral_unitCube_productMeasure
+    LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean  (line 85)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/CoordinateAverageOrthogonal.lean#L85
+
+Remaining native work
+Build the product-domain charts, operators and physical measures. The identities do not by themselves
+transfer exclusion of arbitrary target-domain competitors.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/FDSN-PRODUCT/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge FDSN-PRODUCT
+
+WORKED_THROUGH_END
+result: Zero-extension residual identity, divergence and trace preservation, exact transverse-volume energy and dissipation factors, support and witness lifting, and the infinite-volume obstruction are retained in endpoints/subspines/FDSN-PRODUCT.md.
+filename_state: _done

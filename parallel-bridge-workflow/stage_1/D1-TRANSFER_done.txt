@@ -1,0 +1,61 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/D1-TRANSFER.md
+scope: optional logical reduction and finite-horizon GGH closure package; both physical transfer directions and per-domain native analytic packages remain open
+
+D1-TRANSFER   |   NSE_AB_DIMENSIONAL_EXTENSION
+Stage 1   |   Optional
+
+Assignment
+Relate the universal whole-space and periodic propositions to the two domain-specific obstruction and
+Fourier tests. Separate the logical equivalence of questions from any physical transfer construction.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Use the actual native datum, regularity, maximal-front and obstruction contracts on each domain. The
+all-dimensional source takes WholeSpaceInputs for every solenoidal Schwartz datum and PeriodicInputs
+for every periodic datum. Extending the Euclidean quantifier to a larger H∞ core is separate.
+
+B-Tier argument to reproduce and check
+In three dimensions, negate each universal regularity statement to obtain its registered obstruction
+proposition. The source equivalences give (A↔B)↔(O_R↔O_T). In any fixed dimension, supplied per-datum
+whole-space and periodic analytic packages give separate equivalences A_d↔F_R and B_d↔F_T, so
+(F_R↔F_T)↔(A_d↔B_d). The two physical directions remain independent: O_R⇒O_T gives B⇒A and
+O_T⇒O_R gives A⇒B. Neither logical composition constructs the missing obstruction transfer. A
+finite-horizon GGH exact-readout family on all integer horizons can separately close each domain by
+contradicting a finite maximal lifetime.
+
+Source declaration anchors
+  equivalence_iff_obstruction_transfer
+    LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean  (line 98)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/NSEABReduction/file_0000000039f88210bb5e4ca0cb74beba-v1/NSEABReduction.lean#L98
+  modified_nse_dimension
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean  (line 49)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L49
+  fourier_transfer_iff
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean  (line 61)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/AllDimensions.lean#L61
+
+Remaining native work
+Construct both physical transfer directions, or prove the two universal statements independently.
+Supply the per-domain input packages at each dimension and bridge Euclidean Schwartz to any larger
+claimed data core. The embedded stage_1/D1-TRANSFER Lean source package is a separate unresolved source
+subtree and is not retired by this wrapper.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/D1-TRANSFER/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge D1-TRANSFER
+
+WORKED_THROUGH_END
+result: The three-dimensional obstruction equivalence, arbitrary-dimensional Fourier-test reductions, direction-by-direction transfer requirements, Schwartz-to-H∞ boundary, finite-horizon M7 closure, and action-ray sufficient criterion are retained in endpoints/subspines/D1-TRANSFER.md. The nested Lean source package remains separately unprocessed.
+filename_state: _done

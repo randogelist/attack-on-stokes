@@ -1,0 +1,58 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/D2-TORUS.md
+scope: optional prime-index Fourier equivalence and evolution transport; no NSE admission
+
+D2-TORUS   |   ARITHMETICAL_CINF_SIGMA_DIMENSIONAL_PERIODIC
+Stage 1   |   Optional
+
+Assignment
+Construct the all-dimensional prime-index Fourier correspondence for smooth mean-zero solenoidal
+periodic fields and transport the signed ordinary NSE convolution.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Use Haar probability and the character exp(2πik·x). Fix d distinct primes and identify k∈Z^d with
+∏p_j^{k_j}. Coefficients vanish at the group identity, obey conjugate inversion and are transverse to
+the valuation vector, with all polynomial weighted ℓ¹ moments finite.
+
+B-Tier argument to reproduce and check
+Unique prime valuations give a multiplicative reindexing of lattice addition. Reality, zero mean and
+solenoidality become b(g⁻¹)=conj b(g), b(1)=0 and v(g)·b(g)=0. Repeated integration by parts controls
+the sequence seminorms of a smooth field, while moment summability gives uniform convergence of every
+derivative of the inverse synthesis. Haar orthogonality proves the two maps are inverse. Parseval
+transports Sobolev energies. Reindexing p+(k−p)=k as hr=g gives the signed projected convection with the
+physical 2πi derivative and negative transport sign; transversality kills the zero mode.
+
+Source declaration anchors
+  ANALYTICAL_EMPORER_IDENTITY
+    LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean  (line 22)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/AnalyticalEmporerIdentity.lean#L22
+  physical_moment_summable
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/LatticeMoments.lean  (line 209)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/LatticeMoments.lean#L209
+  field_contDiff
+    LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean  (line 275)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/PhysicalFourierSynthesis.lean#L275
+
+Remaining native work
+Implement the typed general-d prime group, valuation inverse, Fréchet seminorm comparison and fully
+reindexed evolution. This coordinate result by itself establishes no NSE regularity or admission.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/D2-TORUS/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge D2-TORUS
+
+WORKED_THROUGH_END
+result: Prime valuation bijection, reality, solenoidal and zero-mode constraints, Fréchet seminorm equivalence, Parseval weights, signed convection reindexing, and remaining general-d native assembly are retained in endpoints/subspines/D2-TORUS.md.
+filename_state: _done

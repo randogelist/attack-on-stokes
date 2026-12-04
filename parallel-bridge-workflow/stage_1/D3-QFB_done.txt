@@ -1,0 +1,60 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/D3-QFB.md
+scope: optional exact T3 every-path tail and restart theorem; compatible regular prefix and every other dimension/domain remain separate obligations
+
+D3-QFB   |   QFB_DIMENSIONAL_EXTENSION
+Stage 1   |   Optional
+
+Assignment
+Record the exact unit-T³ every-Leray–Hopf tail theorem, its restart trace, energy identity and future
+uniqueness, and state what a new domain or dimension must independently supply.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Start with the source’s unit T³, ν>0 and solenoidal mean-zero L² datum. For each distinct target
+domain or dimension, separately state its energy class, Leray–Hopf existence and the estimates entering
+that target’s tail. At τ_Q=0 choose a strictly positive restart for the strict-restart conclusions.
+
+B-Tier argument to reproduce and check
+For τ_Q=‖a‖₂⁴/(8π²ν⁵), the source gives at least one Leray–Hopf pair and proves that every such pair has
+a smooth tail from 2τ_Q. For each δ>τ_Q, the same path also has a smooth tail, the energy identity from
+δ, and a unique Leray–Hopf future from its restart trace. A regular prefix yields a global ordinary
+solution only when it is the same trajectory or is identified with it on a genuine overlap; pressure
+then agrees in the normalized gauge. A finite prefix alone does not instantiate the source’s global
+future quantifier. Changing domain or dimension requires a new every-path tail theorem with its own
+cutoff and uniqueness contract.
+
+Source declaration anchors
+  QUASI_FEFFERMAN_B_COMPOSED
+    LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean  (line 15)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Endpoints/Root.lean#L15
+  QuasiFeffermanBStatement
+    LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean  (line 52)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/RootContract.lean#L52
+  cutoff
+    LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean  (line 42)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methlib/f70d495e952c952ccc87a390194dd1621643a233/Quasi-Fefferman-B/QuasiFeffermanB/Semantics.lean#L42
+
+Remaining native work
+Supply a compatible same-path regular prefix when using the tail to build a global classical
+trajectory. For every other domain or dimension prove a new energy-class every-path tail, restart
+trace, energy equality and future uniqueness theorem. The T³ cutoff is not portable by notation.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/D3-QFB/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge D3-QFB
+
+WORKED_THROUGH_END
+result: The exact T3 cutoff and safe tail, every-Leray-Hopf quantifiers, strict-restart energy equality and unique future, same-path overlap and gluing alternatives, and open non-T3 extensions are retained in endpoints/subspines/D3-QFB.md.
+filename_state: _done

@@ -1,8 +1,15 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M11.1.md
+scope: optional finite FK normalization; no uniqueness without strict monotonicity, no physical-threshold limit, and no PDE implication
+
 M11.1   |   PC_FINITE_FK_UNIT_ROOT
 Stage 1   |   Optional
 
 Assignment
-Construct a finite-volume FK unit-root criterion with the stated boundary and probability conventions.
+Construct the finite wired random-cluster observable, prove continuity at the endpoints and obtain an
+interior root with the exact partition-sum identity.
 
 Earlier bridge inputs
 Independent entrypoint
@@ -12,11 +19,11 @@ On a finite wired FK box of radius R≥1 the edge-probability observable θ_R=C_
 [0,1], with endpoints 0,1 and positive partition Z_R. For uniqueness add strict increase.
 
 B-Tier argument to reproduce and check
-Set n=R−1 to match the imported rootLevel n=1/(n+2). The intermediate value theorem supplies p_R∈(0,1)
-with θ_R(p_R)=1/(R+1). Since Z_R>0, (R+1)C_R=Z_R. The explicit imported spin identity for integer q>1
-is (R+1)q Z_center=(R+q)Z. Rearranging gives (R+1)(q Z_center−Z)/(q−1)=Z. A wired spin/FK coupling
-identifying the left numerator divided by q−1 with C_R connects the two formulas in matching
-normalization.
+For integer d≥2 and real q≥1 sum p^{|A|}(1−p)^{|E|−|A|}q^{k_w(A)} over finite edge subsets for Z_R,
+and over origin-to-wired-boundary configurations for C_R. Both are finite polynomial sums. The empty
+and full configurations show Z_R>0 at the endpoints and in the interior. At p=0 the connectivity ratio
+is zero and at p=1 it is one. The intermediate value theorem gives an interior p_R with
+C_R/Z_R=1/(R+1), hence (R+1)C_R=Z_R.
 
 Source declaration anchors
   finiteRoot_exists
@@ -27,16 +34,13 @@ Source declaration anchors
     https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/LeanCutout/ISING_CRITICALITY/ba79cd935b51c0025c06fd683ff482b6a984bb25/IsingCriticality/FinitePartition.lean#L248
 
 Remaining native work
-Identify the physical FK connectivity and partition ratios with the imported spin observable at
-integer q>1. A direct random-cluster adapter must handle q=1 and noninteger q≥1 in the general
-formulation.
+Construct the general real-q wired random-cluster sums and connectivity event in the intended finite
+box. A spin/FK identification is needed only to reuse spin-specific observables. Strict monotonicity is
+separate if uniqueness of the root is desired.
 
 Scope boundary
 This optional FK comparison has its own normalization and assumptions. Its status cannot delay a
 required GGH result or certify PDE coverage.
-
-Native mathematical acceptance
-Existence of finite root p_R and exact identity (R+1)C_R=Z_R; preserve source parameter constraints.
 
 Worker handoff
   parallel-bridge-workflow/workspace/stage_1/M11.1/notes.md
@@ -48,3 +52,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M11.1
+
+WORKED_THROUGH_END
+result: Finite wired partition sums, endpoint positivity, continuous ratio, interior root and exact partition identity, parameter constraints, and missing FK/Potts identification are retained in endpoints/subspines/M11.1.md.
+filename_state: _done

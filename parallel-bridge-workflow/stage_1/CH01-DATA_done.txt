@@ -1,0 +1,50 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/CH01-DATA.md
+scope: source extraction of one periodic T3 critical solution at the original strict radius; no current graph verification or universal coverage
+
+CH01-DATA   |   Import the periodic three-dimensional critical solution
+Stage 1   |   Required
+
+Assignment
+Expose the single SmallH12 solution and the precise trace, derivative, dissipation and projected
+equation needed for the periodic GGH adapter.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+At ν>0 take a real mean-zero solenoidal T³ datum with C_NL‖a‖Ḣ^(1/2)<ν, in the source normalization.
+
+B-Tier argument to reproduce and check
+Set μ=‖a‖Ḣ¹ᐟ² and δ=ν−C_NL μ>0. Apply the source theorem once and retain the same global solution U at
+every finite horizon. Its critical state is continuous from time zero with U(0)=a, while positive-time
+coefficients agree with the physical smooth flow. Restrict the global H³ᐟ² and H⁻¹ᐟ² time-integral
+budgets to (0,T), obtaining μ²/(2δ) and (ν+C_tr μ)²μ²/(2δ). Against finite positive-time Fourier tests,
+integrate by parts and apply the Leray projection to obtain the weak projected equation. Take the
+initial trace from critical continuity rather than differentiating at zero.
+
+Source declaration anchors
+  NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL
+    LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean  (line 18)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/Material/_vendor/SingularClosure/NSE_H12_SIGMA_ZERO_SMALL_UNCONDITIONAL.lean#L18
+
+Remaining native work
+Identify the source coefficient maps, Bochner derivative, zero mode and homogeneous norms with the
+consuming periodic graph. This packet imports source data only; strict GGH admission is downstream.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/CH01-DATA/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge CH01-DATA
+
+WORKED_THROUGH_END
+result: One same source witness, strong trace, finite-horizon dissipation and time-derivative budgets, projected equation, homogeneous coefficient normalization, and remaining consumer Bochner and graph adapters are retained in endpoints/subspines/CH01-DATA.md.
+filename_state: _done

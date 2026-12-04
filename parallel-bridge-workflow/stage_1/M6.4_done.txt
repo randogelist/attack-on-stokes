@@ -1,9 +1,15 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M6.4.md
+scope: fixed-ray accessible-endpoint countability under native openness; no endpoint existence, finite-section measurability, or ambient boundary nullity
+
 M6.4   |   GGH_OPEN_RADIAL_COMPONENTS_COUNTABLE
 Stage 1   |   Required
 
 Assignment
-For an explicitly open radial preimage, enumerate its interval components with rational anchors.
-Include infinite endpoints and repeated endpoints.
+At a fixed smooth direction, analyze the open set of admitted log-amplitudes and prove countability
+and nullity of its finite interval endpoints.
 
 Earlier bridge inputs
 Independent entrypoint
@@ -13,11 +19,10 @@ Let D be the open exact admitted set in the stated data topology. Fix a smooth u
 define Oθ={t∈ℝ : exp(t)θ∈D}. Radial composition is continuous.
 
 B-Tier argument to reproduce and check
-Oθ is open. Each connected component is an open interval, allowing infinite ends. Enumerate the
-rationals once and attach to each component the least index of a rational in it. Disjointness makes
-this assignment injective, including the two possible unbounded intervals. Taking the two finite
-endpoints of each interval gives a countable radial endpoint set. Isolated holes may be endpoints of
-two intervals and need only be counted once.
+The map t↦eᵗθ is continuous, so Oθ is open. Each nonempty connected component is an open interval,
+with either endpoint possibly infinite. Assign to each component the least index of a rational it
+contains. Distinct components receive distinct indices. Each component contributes at most two finite
+endpoints, so the endpoint set is countable and therefore Lebesgue-null.
 
 Source declaration anchors
   isPreconnected_connectedComponentIn
@@ -31,17 +36,8 @@ Source declaration anchors
     https://github.com/randogelist/attack-on-stokes/blob/9b6ec709e19b2aa56b9166269a58d09647e65f1d/Spine/M07/RegularRepresentation.lean#L50
 
 Remaining native work
-Instantiate native openness and the interval-component description. The finite-interval countability
-lemma supports the bounded case. Rational indexing handles unbounded endpoints uniformly.
-
-Scope boundary
-The abstract radial sequence M6.4 → M6.5 → M6.6 can run under stated openness. Its native application
-needs openness of the actual admission domain. The measure conclusion only concerns accessible
-endpoints.
-
-Native mathematical acceptance
-Open radial preimage A_θ has at most countably many interval components; their finite endpoints form a
-countable set, hence Lebesgue-null in ℝ.
+Instantiate native openness of D and the radial map in each claimed topology. A fixed ray may have no
+finite endpoint, and an arbitrary boundary point need not be an accessible interval endpoint.
 
 Worker handoff
   parallel-bridge-workflow/workspace/stage_1/M6.4/notes.md
@@ -53,3 +49,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M6.4
+
+WORKED_THROUGH_END
+result: Open radial preimages, rational component indexing, countable finite endpoints, singleton nullity, ray-only scope, and required native openness are retained in endpoints/subspines/M6.4.md.
+filename_state: _done

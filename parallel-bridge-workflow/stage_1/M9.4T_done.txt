@@ -1,0 +1,59 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M9.4T.md
+scope: periodic T3 forced seed source adapter; no receiving-toolchain verification or higher-dimensional conclusion
+
+M9.4T   |   FDSN_PERIODIC_THREE_DIMENSIONAL_SEED_ADAPTER
+Stage 1   |   Required
+
+Assignment
+Map the pinned periodic three-dimensional witness into the exact native Seed contract, preserving its
+force support, trace, energy, dissipation, blowup witnesses and competitor exclusion.
+
+Earlier bridge inputs
+Independent entrypoint
+
+Hypotheses for this derivation
+Use the accepted periodic_corollary at upstream f9e8bc5, including its compressed-candidate
+periodization when the support gap at time zero is needed. Match the receiving FDSN.Seed contract at
+fb78468. Both source declarations are specific to three physical dimensions.
+
+B-Tier argument to reproduce and check
+Choose the compressed R³ candidate actually used by periodic_corollary. Its compact force support lies
+strictly in positive time, and spatial periodization preserves zero time slices. Initial rest gives the
+receiving right derivative at zero. For t<1, the periodic energy identity eliminates transport and
+pressure, yielding sup‖u‖₂≤∫₀ᵗ‖f‖₂ and finite dissipation through the terminal time. Translate cofinal
+speed witnesses into the unit cell. Preserve the source exclusion of a global smooth periodic
+competitor for the same force and zero datum.
+
+Source declaration anchors
+  periodic_corollary
+    LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean  (line 155)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L155
+  of_compact_candidate
+    LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean  (line 92)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicPaperTheorem.lean#L92
+  Seed
+    LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean  (line 76)
+    https://github.com/randogelist/attack-on-stokes/blob/3ae4999d4d8ed28578532b64fe35872c38a90812/LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSN/Contracts.lean#L76
+
+Remaining native work
+Transport the actual derivatives, cell normalization, physical integrals and receiving predicates
+between the Lean 4.34.0-rc2 source and the 4.33.0 consumer foundation. No higher-dimensional seed is
+obtained here.
+
+Worker handoff
+  parallel-bridge-workflow/workspace/stage_1/M9.4T/notes.md
+Record the mathematical result you actually obtained, the source declarations used, and each remaining
+hypothesis in your own notes. Keep a proposed native statement or candidate proof clearly marked, and
+link any matching external verification receipt if available. The runner prepares packet.json and
+packet.md for this job. Leave generated packets, shared registers and other workers’ notes to their
+owners. Local work is static; Lean, Lake, kernel audits and hashing are outside this run.
+
+Generate this packet from the repository root
+  python parallel-bridge-workflow/run.py --bridge M9.4T
+
+WORKED_THROUGH_END
+result: The compressed positive-time support gap, initial rest and right derivative, finite energy and dissipation, cofinal speed witnesses, source competitor exclusion, and foundation mismatch are retained in endpoints/subspines/M9.4T.md.
+filename_state: _done
