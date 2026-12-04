@@ -1,0 +1,36 @@
+{
+  "_worked_through_begin": "WORKED_THROUGH_BEGIN",
+  "former_path": "LeanCutout/AHVR_LIBRARY_SOURCE_CUTOUTS.json",
+  "original_blob": "cbc3b044da5a734c5399deb8cb3a4403b8407016",
+  "source_parent": "3cc994d549520d1cfc85df376d99d91946eb6d55",
+  "filename_state": "_done",
+  "disposition": "retired_historical_batch_61_ahvr_archive_source_recovery_register",
+  "evidence_promotion": "none",
+  "worked_through_summary": {
+    "schema": "GGH_AHVR_LIBRARY_SOURCE_CUTOUTS_V1",
+    "former_project_goal": "GGH_REGULAR_REPRESENTATION",
+    "archive_name": "AHVR-4330-v6.zip",
+    "archive_library_version": "1",
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "recovered_modules": [
+      "AHVRAssembly",
+      "AHVRBuild",
+      "AHVRCharacter"
+    ],
+    "bundled_dependency_projects": [
+      "Compact GRH",
+      "HVR Three",
+      "HVR Resolvent"
+    ],
+    "reason_for_retirement": "The register is a completed source-provenance record from the former GGH extraction program, not a current MMSM input or active build manifest.",
+    "preserved_limits": [
+      "transitive static import closure was not assessed by this record",
+      "Lean build was not run by this record",
+      "source copies did not establish theorem audit or certification",
+      "no digest was recomputed in the cleanup pass"
+    ]
+  },
+  "recovery": "The complete original JSON remains recoverable from the original blob and Git history.",
+  "_worked_through_end": "WORKED_THROUGH_END"
+}
