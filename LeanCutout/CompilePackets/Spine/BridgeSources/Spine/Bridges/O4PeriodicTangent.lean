@@ -55,12 +55,11 @@ theorem derivativeLevel_limit {ν : ℝ} (hν : 0 < ν)
       ((solutionTower q hν (a+t • h)).val j-(solutionTower q hν a).val j))
       (𝓝[≠] 0) (𝓝 (derivativeLevel q hν a j h)) := by
   have hd := (levelMap_smooth q hν a ha j).differentiableAt
-    (by simp : (1 : ℕ∞ω) ≤ ∞)
+    (by simp : (∞ : ℕ∞ω) ≠ 0)
   have hl := hd.hasFDerivAt.hasLineDerivAt (v:=h.val (loss j))
   apply hl.tendsto_slope_zero.congr'
   filter_upwards [stays q hν a ha h] with t ht
-  rw [levelMap_calibrated q hν _ ht j,levelMap_calibrated q hν a ha j]
-  rfl
+  rw [levelMap_calibrated q hν _ ht j,levelMap_calibrated q hν a ha j] <;> rfl
 
 private theorem derivative_coherent {ν : ℝ} (hν : 0 < ν)
     (a : DataTower q) (ha : a ∈ domain q hν) (h : DataTower q) :
@@ -127,7 +126,7 @@ theorem tangent_joint {ν : ℝ} (hν : 0 < ν) :
   apply tendsto_pi_nhds.mpr
   intro j
   have h1 := (levelMap_smooth q hν z.1.val z.1.property j).continuousAt_fderiv
-    (by simp : (1 : ℕ∞ω) ≤ ∞)
+    (by simp : (∞ : ℕ∞ω) ≠ 0)
   have b : Continuous (fun w : (domain q hν) × DataTower q =>
       w.1.val.val (loss j)) :=
     (ev (down q) (loss j)).continuous.comp
@@ -244,8 +243,7 @@ def physicalLift : DataTower q →ₗ[ℝ] (Space q → Space q) where
     have h := (GGH_PERIODIC_COFINAL_DATUM_LINEAR_EQUIV q).symm.map_add a b
     change decodeTower q (a+b) = decodeTower q a+decodeTower q b at h
     funext x
-    rw [h]
-    rfl
+    rw [h] <;> rfl
   map_smul' c a := by
     have h := (GGH_PERIODIC_COFINAL_DATUM_LINEAR_EQUIV q).symm.map_smul c a
     change decodeTower q (c • a) = c • decodeTower q a at h
@@ -327,8 +325,7 @@ theorem smul_right (c : ℝ) (h k : DataTower q) :
   change VectorField.lieBracket ℝ (physicalLift q h)
     (fun y => c • physicalLift q k y) x = _
   rw [VectorField.lieBracket_smul_right (f:=fun _ => c)
-    differentiableAt_const ((physicalLift_smooth q k).differentiable (by simp) x)]
-  simp
+    differentiableAt_const ((physicalLift_smooth q k).differentiable (by simp) x)] <;> simp
 
 /-- Derive the real Lie structure from the literal physical commutator,
 not from any assumed Lie operation on the admitted nonlinear set. -/
