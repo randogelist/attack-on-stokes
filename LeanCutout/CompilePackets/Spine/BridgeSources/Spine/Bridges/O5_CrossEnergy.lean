@@ -184,7 +184,7 @@ theorem relativeEnergy_of_crossIdentity
       _ = _ := by
         rw [intervalIntegral.integral_sub (hiu.add hiv) (hic.const_mul 2),
           intervalIntegral.integral_add hiu hiv,intervalIntegral.integral_const_mul]
-  rw [norm_sub_sq_real,norm_sub_sq_real,hd]
+  rw [norm_sub_sq_real (u T) (v T),norm_sub_sq_real (u 0) (v 0),hd]
   linarith only [hu,hv,hc]
 
 /-- Integrate the pointwise Serrin absorption inequality. Only its
@@ -253,9 +253,10 @@ theorem graph_gradient_energy {S : Type*}
       (ae_mono (Measure.restrict_mono hsub le_rfl)))
   have hb : windowDissipation M n G 0 t u ≤ ENNReal.ofReal R := H.2
   rw [he] at hb
-  have hr := ENNReal.ofReal_le_ofReal_iff hR |>.mp hb
+  have hr := (ENNReal.ofReal_le_ofReal_iff hR).mp hb
   rw [intervalIntegral.integral_of_le ht.1,← integral_Icc_eq_integral_Ioc]
   change (∫ r in Icc 0 t,‖gu r‖^2) ≤ R at hr
+  dsimp [R] at hr
   have hr' := (le_div_iff₀ (show 0 < 2*ν by positivity)).mp hr
   linarith only [hr']
 
@@ -320,7 +321,7 @@ theorem GGH_PHYSICAL_PREFIX_COMPARE_OF_CROSS_BALANCE
     simpa only [e,Real.norm_eq_abs,abs_of_nonneg (he0 r)] using heBound r hr
   have hD : IntegrableOn D (Icc 0 (horizon n)) := by
     have H := (hiu.sub (hic.const_mul 2)).add hiv
-    apply H.congr_fun
+    refine H.congr_fun ?_ measurableSet_Icc
     intro r _
     simp [D,norm_sub_sq_real]
   apply GGH_PHYSICAL_PREFIX_COMPARE_OF_CROSS_TEST M datum mid G hm hν hC p u hu
