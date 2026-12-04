@@ -744,3 +744,60 @@ source commit and do not cover Batch 05, 06 or 07.
 No new branch, main write, local Lean/Lake/kernel run, explicit hashing
 or provider-pin adoption. The direct compiler route remains unavailable
 in exposed tools. No new closure sign awarded.
+
+=====================================================================
+QUALITATIVE ROOT | explicit conditional CI milestone
+=====================================================================
+User-directed target: full physical QFA, same qualitative strength as
+QFB (arbitrary L2, existence, every original path, strict-cutoff smooth
+velocity/normalized pressure, original-gradient energy equality,
+translated LH membership and every-rival future uniqueness).
+Frozen root and sharp clock 8||a||_2^4/(27*pi^4*nu^5) unchanged.
+
+Two independent opt-in receiving modules, exact candidate commit:
+  20962fc10fe4ceb527cd04cda9c4c06b02b5306f
+Package: PriorityBase/CanonicalIdentities
+Lean v4.33.0; mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
+Namespace AttackOnStokes.QFAEquivalence3.Qualitative
+
+QFA3_QUALITATIVE_CONDITIONAL (XRegular.QFAQualitativeEndpoint):
+  WeakExistence, SmoothAfterCutoff, EnergyAfterCutoff,
+  FutureAfterCutoff -> PhysicalRoot.QuasiFeffermanA.
+  Baseline receiving endpoint only. These hypotheses are the actual
+  separate clauses, not a proof of the analytic providers.
+  Imports the frozen root only.
+
+QFA3_QUALITATIVE_FROM_SUBCRITICAL (XRegular.QFAQualitativeRestart):
+  NonzeroWeakExistence, SubcriticalClause(smooth),
+  SubcriticalClause(energy), SubcriticalClause(unique future)
+  -> PhysicalRoot.QuasiFeffermanA.
+  Invokes the existing physicalQFA_of_subcriticalH1_tails;
+  the three tail premises concern only the calibrated H1 restart data,
+  every original path, and every strictly positive elapsed restart.
+  No unfinished BottomUp comparison/smoothing module imported.
+  This is the preferred stronger native conditional milestone.
+
+Both modules include #check and #print axioms of their named endpoint.
+These commands are in the remote compilation sources, not executed locally.
+No assumption is declared as an axiom; no proof pass is asserted.
+
+Private randogelist/test immutable CI requests published:
+  qfa3-qualitative-conditional-20962fc1-r1
+  +XRegular.QFAQualitativeEndpoint:leanArts | leaner-e-01
+  Test commit 4b5041fc5694b505961ecc43cfe68336e46cb4d9
+  qfa3-qualitative-subcritical-20962fc1-r1
+  +XRegular.QFAQualitativeRestart:leanArts | leaner-e-02
+  Test commit 39b30c08725d517edb4b03cdebd2fbb984dd70b8
+
+State: request publication acknowledged; worker queue/run/exit status
+UNKNOWN. No polling, no new compiler receipt, no closure sign. A successful
+baseline work build would establish only the conditional receiving
+theorem; a successful subcritical build would additionally verify the
+native restart reduction in this exact environment. Neither would
+discharge the analytic hypotheses or establish final certification.
+
+Scheduling decision: use the already designated native E pool, separate
+small targets on slots 01 and 02. No local Lean/Lake/kernel run, new
+branch, main write to attack-on-stokes, artifact upload, explicit hashing,
+provider pin adoption or weakening of the frozen statement.
+Provider NOTE-0051 native WSL only; project adopted provider pin absent.
