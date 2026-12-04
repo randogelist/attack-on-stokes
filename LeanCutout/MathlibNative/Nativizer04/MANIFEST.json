@@ -10,22 +10,28 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Data.Set.Basic"
   ],
-  "mathlib_modules": 80,
-  "mathlib_source_lines": 21831,
+  "mathlib_modules": 90,
+  "mathlib_source_lines": 23601,
   "pending": [
-    "Mathlib.Tactic.Translate.TagUnfoldBoundary",
-    "Mathlib.Order.Max",
-    "Mathlib.Order.ULift",
-    "Mathlib.Tactic.ByCases",
-    "Mathlib.Tactic.Finiteness.Attr",
-    "Mathlib.Data.Bool.Basic",
-    "Mathlib.Logic.Pairwise",
-    "Mathlib.Order.Monotone.Basic",
-    "Mathlib.Lean.Elab.Tactic.Meta",
-    "Mathlib.Data.String.Defs"
+    "Mathlib.Tactic.Translate.Core",
+    "Mathlib.Order.OrderDual",
+    "Mathlib.Logic.Function.ULift",
+    "Mathlib.Order.Basic",
+    "Mathlib.Tactic.Push",
+    "Mathlib.Order.Defs.LinearOrder",
+    "Mathlib.Data.Nat.Notation",
+    "Mathlib.Data.Nat.Basic",
+    "Mathlib.Data.Int.Order.Basic",
+    "Mathlib.Logic.Function.Iterate",
+    "Mathlib.Order.Compare",
+    "Mathlib.Order.Monotone.Defs",
+    "Mathlib.Order.RelClasses",
+    "Mathlib.Tactic.Choose",
+    "Mathlib.Tactic.Contrapose"
   ],
   "external_imports": [
     "Aesop.BuiltinRules",
+    "Aesop.Frontend",
     "Aesop.Frontend.Tactic",
     "Aesop.Main",
     "Batteries.Lean.Expr",
@@ -42,6 +48,7 @@
     "Batteries.Tactic.Lint",
     "Batteries.Tactic.Lint.Basic",
     "Batteries.Tactic.Lint.Misc",
+    "Batteries.Tactic.PermuteGoals",
     "Batteries.Tactic.Unreachable",
     "Batteries.Util.ExtendedBinder",
     "Batteries.Util.LibraryNote",
@@ -65,6 +72,7 @@
     "Lean.Elab.Exception",
     "Lean.Elab.MacroArgUtil",
     "Lean.Elab.ParseImportsFast",
+    "Lean.Elab.SyntheticMVars",
     "Lean.Elab.Tactic.Doc",
     "Lean.Elab.Tactic.ElabTerm",
     "Lean.Elab.Tactic.RCases",
@@ -564,6 +572,51 @@
     "Mathlib.Tactic.ExtendDoc": [
       "Mathlib.Init",
       "Lean.DocString"
+    ],
+    "Mathlib.Tactic.Translate.TagUnfoldBoundary": [
+      "Mathlib.Tactic.Translate.Core"
+    ],
+    "Mathlib.Order.Max": [
+      "Mathlib.Order.OrderDual"
+    ],
+    "Mathlib.Order.ULift": [
+      "Mathlib.Logic.Function.ULift",
+      "Mathlib.Order.Basic"
+    ],
+    "Mathlib.Tactic.ByCases": [
+      "Batteries.Tactic.PermuteGoals",
+      "Mathlib.Tactic.Push"
+    ],
+    "Mathlib.Tactic.Finiteness.Attr": [
+      "Mathlib.Init",
+      "Aesop.Frontend"
+    ],
+    "Mathlib.Data.Bool.Basic": [
+      "Mathlib.Logic.Basic",
+      "Mathlib.Order.Defs.LinearOrder"
+    ],
+    "Mathlib.Logic.Pairwise": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Data.Nat.Notation"
+    ],
+    "Mathlib.Order.Monotone.Basic": [
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Data.Int.Order.Basic",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Order.Compare",
+      "Mathlib.Order.Max",
+      "Mathlib.Order.Monotone.Defs",
+      "Mathlib.Order.RelClasses",
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.Contrapose"
+    ],
+    "Mathlib.Lean.Elab.Tactic.Meta": [
+      "Lean.Elab.SyntheticMVars",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Data.String.Defs": [
+      "Mathlib.Init"
     ]
   },
   "live_caller_rewired": false,
