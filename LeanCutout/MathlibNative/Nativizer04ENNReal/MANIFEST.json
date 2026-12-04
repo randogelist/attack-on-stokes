@@ -18,30 +18,21 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 63,
-  "new_source_lines": 23429,
-  "mathlib_modules": 567,
-  "mathlib_source_lines": 155592,
+  "new_modules": 77,
+  "new_source_lines": 26433,
+  "mathlib_modules": 581,
+  "mathlib_source_lines": 158596,
   "pending": [
-    "Mathlib.Data.Rat.Cast.CharZero",
-    "Mathlib.Data.Ineq",
-    "Mathlib.Tactic.FieldSimp.Attr",
-    "Mathlib.Tactic.FieldSimp.Discharger",
-    "Mathlib.Tactic.FieldSimp.Lemmas",
-    "Mathlib.Util.AtomM.Recurse",
-    "Mathlib.Util.SynthesizeUsing",
-    "Mathlib.Tactic.Ring.Basic",
-    "Mathlib.Tactic.Ring.PNat",
-    "Mathlib.Tactic.Ring.RingNF",
-    "Mathlib.Tactic.NormNum.Basic",
-    "Mathlib.Tactic.TryThis",
-    "Mathlib.Algebra.Group.Action.Pretransitive",
-    "Mathlib.Algebra.GroupWithZero.Action.Opposite",
     "Mathlib.Algebra.Ring.Opposite",
     "Mathlib.Order.CompleteBooleanAlgebra",
     "Mathlib.Tactic.Field",
     "Mathlib.Tactic.Linarith",
-    "Mathlib.Algebra.Order.Nonneg.Field"
+    "Mathlib.Algebra.Order.Nonneg.Field",
+    "Mathlib.Util.DischargerAsTactic",
+    "Mathlib.Algebra.BigOperators.Group.List.Basic",
+    "Mathlib.Tactic.Ring.Common",
+    "Mathlib.Data.PNat.Basic",
+    "Mathlib.Algebra.Group.Action.TypeTags"
   ],
   "external_imports": [
     "Aesop",
@@ -181,6 +172,7 @@
     "Lean.Meta.Tactic.Rfl",
     "Lean.Meta.Tactic.Simp",
     "Lean.Meta.Tactic.Simp.Main",
+    "Lean.Meta.Tactic.Simp.Rewrite",
     "Lean.Meta.Tactic.Simp.Types",
     "Lean.Meta.Tactic.SplitIf",
     "Lean.Meta.Tactic.Symm",
@@ -3311,6 +3303,72 @@
       "Mathlib.Algebra.Field.Rat",
       "Mathlib.Algebra.Order.Nonneg.Field",
       "Mathlib.Algebra.Order.Ring.Rat"
+    ],
+    "Mathlib.Data.Rat.Cast.CharZero": [
+      "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+      "Mathlib.Data.Rat.Cast.Defs"
+    ],
+    "Mathlib.Data.Ineq": [
+      "Mathlib.Lean.Expr.Basic"
+    ],
+    "Mathlib.Tactic.FieldSimp.Attr": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.FieldSimp.Discharger": [
+      "Lean.Meta.Tactic.Simp.Rewrite",
+      "Mathlib.Tactic.Positivity.Core",
+      "Mathlib.Util.DischargerAsTactic"
+    ],
+    "Mathlib.Tactic.FieldSimp.Lemmas": [
+      "Mathlib.Algebra.BigOperators.Group.List.Basic",
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.Order.GroupWithZero.Basic",
+      "Mathlib.Algebra.Ring.Int.Parity",
+      "Mathlib.Util.Qq"
+    ],
+    "Mathlib.Util.AtomM.Recurse": [
+      "Mathlib.Util.AtomM"
+    ],
+    "Mathlib.Util.SynthesizeUsing": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Basic",
+      "Qq",
+      "Qq.Typ"
+    ],
+    "Mathlib.Tactic.Ring.Basic": [
+      "Mathlib.Tactic.Ring.Common",
+      "Mathlib.Algebra.Order.Ring.Unbundled.Rat"
+    ],
+    "Mathlib.Tactic.Ring.PNat": [
+      "Mathlib.Tactic.Ring.Basic",
+      "Mathlib.Data.PNat.Basic"
+    ],
+    "Mathlib.Tactic.Ring.RingNF": [
+      "Mathlib.Tactic.Ring.Basic",
+      "Mathlib.Tactic.TryThis",
+      "Mathlib.Util.AtomM.Recurse"
+    ],
+    "Mathlib.Tactic.NormNum.Basic": [
+      "Mathlib.Algebra.Group.Invertible.Defs",
+      "Mathlib.Algebra.Ring.Defs",
+      "Mathlib.Algebra.Ring.Int.Defs",
+      "Mathlib.Data.Nat.Cast.Basic",
+      "Mathlib.Data.Nat.Cast.Commute",
+      "Mathlib.Tactic.HaveI",
+      "Mathlib.Tactic.NormNum.Core"
+    ],
+    "Mathlib.Tactic.TryThis": [
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.TryThis"
+    ],
+    "Mathlib.Algebra.Group.Action.Pretransitive": [
+      "Mathlib.Algebra.Group.Action.TypeTags"
+    ],
+    "Mathlib.Algebra.GroupWithZero.Action.Opposite": [
+      "Mathlib.Algebra.Group.Action.Faithful",
+      "Mathlib.Algebra.Group.Action.Opposite",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs",
+      "Mathlib.Algebra.GroupWithZero.NeZero"
     ]
   },
   "compiler_run": false,
