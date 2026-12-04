@@ -10,23 +10,9 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Data.Set.Basic"
   ],
-  "mathlib_modules": 22,
-  "mathlib_source_lines": 6810,
+  "mathlib_modules": 36,
+  "mathlib_source_lines": 10388,
   "pending": [
-    "Mathlib.Tactic.AdaptationNote",
-    "Mathlib.Tactic.Simps.Basic",
-    "Mathlib.Tactic.Simps.NotationClass",
-    "Mathlib.Tactic.ToDual",
-    "Mathlib.Util.WithWeakNamespace",
-    "Mathlib.Order.BoundedOrder.Lattice",
-    "Mathlib.Tactic.Linter.Header",
-    "Mathlib.Lean.Linter",
-    "Mathlib.Tactic.Lemma",
-    "Mathlib.Tactic.Linter.AuxLemma",
-    "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
-    "Mathlib.Tactic.Linter.DirectoryDependency",
-    "Mathlib.Tactic.Linter.DocPrime",
-    "Mathlib.Tactic.Linter.DocString",
     "Mathlib.Tactic.Linter.EmptyLine",
     "Mathlib.Tactic.Linter.GlobalAttributeIn",
     "Mathlib.Tactic.Linter.HashCommandLinter",
@@ -53,7 +39,13 @@
     "Mathlib.Logic.ExistsUnique",
     "Mathlib.Logic.Nonempty",
     "Mathlib.Logic.Nontrivial.Defs",
-    "Mathlib.Order.Defs.Unbundled"
+    "Mathlib.Order.Defs.Unbundled",
+    "Mathlib.Lean.Expr.Basic",
+    "Mathlib.Util.AddRelatedDecl",
+    "Mathlib.Tactic.Translate.Attributes",
+    "Mathlib.Tactic.Translate.ToDual",
+    "Mathlib.Order.BoundedOrder.Basic",
+    "Mathlib.Order.Lattice"
   ],
   "external_imports": [
     "Aesop.BuiltinRules",
@@ -61,6 +53,7 @@
     "Aesop.Main",
     "Batteries.Lean.Expr",
     "Batteries.Lean.Meta.UnusedNames",
+    "Batteries.Lean.NameMapAttribute",
     "Batteries.Lean.Syntax",
     "Batteries.Linter.UnreachableTactic",
     "Batteries.Tactic.Alias",
@@ -69,21 +62,35 @@
     "Batteries.Util.ExtendedBinder",
     "Batteries.Util.ProofWanted",
     "ImportGraph.Tools",
+    "Init.Core",
     "Lean.Elab.App",
+    "Lean.Elab.AssertExists",
     "Lean.Elab.AuxDef",
     "Lean.Elab.BuiltinNotation",
     "Lean.Elab.Command",
+    "Lean.Elab.ConfigEval",
+    "Lean.Elab.Exception",
     "Lean.Elab.MacroArgUtil",
+    "Lean.Elab.ParseImportsFast",
     "Lean.Elab.Tactic.RCases",
+    "Lean.Elab.Tactic.Simp",
     "Lean.Elab.Term",
     "Lean.LabelAttribute",
     "Lean.LibrarySuggestions.Default",
+    "Lean.Linter.Basic",
     "Lean.Linter.Sets",
+    "Lean.Message",
     "Lean.Meta.Tactic.Simp",
+    "Lean.Meta.Tactic.TryThis",
+    "Lean.Parser.Command",
+    "Lean.Parser.Module",
     "Lean.PrettyPrinter.Delaborator",
     "Lean.PrettyPrinter.Delaborator.Basic",
     "Lean.PrettyPrinter.Delaborator.Builtins",
-    "Qq"
+    "Qq",
+    "Std.Data.Iterators.Combinators.Zip",
+    "Std.Data.Iterators.Producers.Range",
+    "Std.Sync.Mutex"
   ],
   "graph": {
     "Mathlib.Order.SetNotation": [
@@ -233,6 +240,77 @@
       "Batteries.Tactic.Init",
       "Mathlib.Order.Defs.Unbundled",
       "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Tactic.AdaptationNote": [
+      "Lean.Meta.Tactic.TryThis",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Simps.Basic": [
+      "Lean.Elab.Tactic.Simp",
+      "Lean.Elab.App",
+      "Lean.Elab.ConfigEval",
+      "Mathlib.Lean.Expr.Basic",
+      "Mathlib.Util.AddRelatedDecl",
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.Translate.Attributes"
+    ],
+    "Mathlib.Tactic.Simps.NotationClass": [
+      "Mathlib.Init",
+      "Lean.Elab.Exception",
+      "Batteries.Lean.NameMapAttribute"
+    ],
+    "Mathlib.Tactic.ToDual": [
+      "Init.Core",
+      "Mathlib.Tactic.Translate.ToDual"
+    ],
+    "Mathlib.Util.WithWeakNamespace": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Order.BoundedOrder.Lattice": [
+      "Mathlib.Order.BoundedOrder.Basic",
+      "Mathlib.Order.Lattice"
+    ],
+    "Mathlib.Tactic.Linter.Header": [
+      "Lean.Elab.Command",
+      "Lean.Elab.ParseImportsFast",
+      "Std.Sync.Mutex",
+      "Lean.Parser.Module",
+      "Mathlib.Tactic.Linter.DirectoryDependency"
+    ],
+    "Mathlib.Lean.Linter": [
+      "Lean.Elab.Command",
+      "Lean.Linter.Basic",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Lemma": [
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Linter.AuxLemma": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command"
+    ],
+    "Mathlib.Tactic.Linter.DirectoryDependency": [
+      "Lean.Elab.Command",
+      "Lean.Elab.ParseImportsFast",
+      "Lean.Linter.Basic",
+      "Lean.Elab.AssertExists",
+      "Lean.Message"
+    ],
+    "Mathlib.Tactic.Linter.DocPrime": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command"
+    ],
+    "Mathlib.Tactic.Linter.DocString": [
+      "Mathlib.Tactic.Linter.Header",
+      "Std.Data.Iterators.Combinators.Zip",
+      "Lean.Parser.Command",
+      "Std.Data.Iterators.Producers.Range"
     ]
   },
   "live_caller_rewired": false,
