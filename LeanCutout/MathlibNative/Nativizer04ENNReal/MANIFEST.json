@@ -18,17 +18,29 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 7,
-  "new_source_lines": 3636,
-  "mathlib_modules": 511,
-  "mathlib_source_lines": 135799,
+  "new_modules": 21,
+  "new_source_lines": 10209,
+  "mathlib_modules": 525,
+  "mathlib_source_lines": 142372,
   "pending": [
-    "Mathlib.Order.Interval.Set.WithBotTop",
-    "Mathlib.Algebra.Order.Ring.Canonical",
-    "Mathlib.Algebra.Algebra.Defs",
-    "Mathlib.Algebra.Order.Archimedean.Real.Basic",
-    "Mathlib.Algebra.Order.Nonneg.Module",
-    "Mathlib.Order.ConditionallyCompleteLattice.Indexed"
+    "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+    "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed",
+    "Mathlib.Algebra.Module.NatInt",
+    "Mathlib.GroupTheory.GroupAction.Hom",
+    "Mathlib.Algebra.Group.Prod",
+    "Mathlib.Algebra.Order.Archimedean.Defs",
+    "Mathlib.Algebra.Order.Floor.Semiring",
+    "Mathlib.Data.Rat.Floor",
+    "Mathlib.Algebra.Order.Group.Basic",
+    "Mathlib.Algebra.Order.Ring.Pow",
+    "Mathlib.Data.Set.Lattice.Image",
+    "Mathlib.Order.Interval.Set.LinearOrder",
+    "Mathlib.Algebra.Order.Group.Pointwise.Bounds",
+    "Mathlib.Algebra.GroupWithZero.Action.End",
+    "Mathlib.Algebra.Module.Defs",
+    "Mathlib.Algebra.Module.Torsion.Free",
+    "Mathlib.Algebra.Order.GroupWithZero.Action.Synonym",
+    "Mathlib.Algebra.GroupWithZero.Action.Units"
   ],
   "external_imports": [
     "Aesop",
@@ -3000,6 +3012,90 @@
       "Mathlib.Algebra.Order.Archimedean.Real.Basic",
       "Mathlib.Algebra.Order.Nonneg.Module",
       "Mathlib.Order.ConditionallyCompleteLattice.Indexed"
+    ],
+    "Mathlib.Order.Interval.Set.WithBotTop": [
+      "Mathlib.Data.Set.Image",
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Order.WithBot"
+    ],
+    "Mathlib.Algebra.Order.Ring.Canonical": [
+      "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
+      "Mathlib.Algebra.Order.Ring.Defs",
+      "Mathlib.Algebra.Order.Sub.Basic",
+      "Mathlib.Algebra.Ring.Parity"
+    ],
+    "Mathlib.Algebra.Algebra.Defs": [
+      "Mathlib.Algebra.Module.LinearMap.Defs"
+    ],
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic": [
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.Algebra.Order.Archimedean.Basic",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Order.Interval.Set.Disjoint",
+      "Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice",
+      "Mathlib.Data.Int.LeastGreatest"
+    ],
+    "Mathlib.Algebra.Order.Nonneg.Module": [
+      "Mathlib.Algebra.Module.RingHom",
+      "Mathlib.Algebra.Order.Module.Defs",
+      "Mathlib.Algebra.Order.Nonneg.Basic"
+    ],
+    "Mathlib.Order.ConditionallyCompleteLattice.Indexed": [
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed"
+    ],
+    "Mathlib.Algebra.Module.LinearMap.Defs": [
+      "Mathlib.Algebra.Group.Hom.Instances",
+      "Mathlib.Algebra.Module.NatInt",
+      "Mathlib.Algebra.Module.RingHom",
+      "Mathlib.Algebra.Ring.CompTypeclasses",
+      "Mathlib.GroupTheory.GroupAction.Hom"
+    ],
+    "Mathlib.Algebra.Group.Pointwise.Set.Basic": [
+      "Mathlib.Algebra.Group.Equiv.Basic",
+      "Mathlib.Algebra.Group.Prod",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Pow",
+      "Mathlib.Data.Set.NAry"
+    ],
+    "Mathlib.Algebra.Order.Archimedean.Basic": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.Order.Archimedean.Defs",
+      "Mathlib.Algebra.Order.Floor.Semiring",
+      "Mathlib.Order.Directed",
+      "Mathlib.Data.Rat.Floor",
+      "Mathlib.Algebra.Order.Group.Basic",
+      "Mathlib.Algebra.Order.Monoid.Units",
+      "Mathlib.Algebra.Order.Ring.Pow",
+      "Mathlib.Data.Int.LeastGreatest"
+    ],
+    "Mathlib.Order.Interval.Set.Disjoint": [
+      "Mathlib.Data.Set.Lattice.Image",
+      "Mathlib.Order.Interval.Set.LinearOrder",
+      "Mathlib.Order.MinMax"
+    ],
+    "Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice": [
+      "Mathlib.Algebra.Order.Group.Pointwise.Bounds",
+      "Mathlib.Order.ConditionallyCompleteLattice.Indexed"
+    ],
+    "Mathlib.Data.Int.LeastGreatest": [
+      "Mathlib.Algebra.Order.Group.OrderIso",
+      "Mathlib.Algebra.Ring.Int.Defs",
+      "Mathlib.Data.Nat.Find",
+      "Mathlib.Order.Bounds.Defs"
+    ],
+    "Mathlib.Algebra.Module.RingHom": [
+      "Mathlib.Algebra.GroupWithZero.Action.End",
+      "Mathlib.Algebra.Module.Defs",
+      "Mathlib.Algebra.Ring.Hom.Defs"
+    ],
+    "Mathlib.Algebra.Order.Module.Defs": [
+      "Mathlib.Algebra.Module.Torsion.Free",
+      "Mathlib.Algebra.Order.Group.Basic",
+      "Mathlib.Algebra.Order.GroupWithZero.Action.Synonym",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Pow",
+      "Mathlib.Algebra.Order.Ring.Defs",
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Algebra.GroupWithZero.Action.Units"
     ]
   },
   "compiler_run": false,
