@@ -114,7 +114,7 @@ The five canonical declarations have historical Lean passes. The [combined assem
 ## Formalization status
 
 <!-- leaner-cache:start -->
-**Total Lean cache on Leaner · 295.00 GB** Measured 2026-12-04 09:01 UTC. [Endpoint register and measurement](cache.txt)
+**Total Lean cache on Leaner · 294.39 GB** Measured 2026-12-04 10:02 UTC. [Endpoint register and measurement](cache.txt)
 <!-- leaner-cache:end -->
 
 [Evidence and scope](docs/FORMALIZATION.md) · [Mathlib import index](MATHLIB_IMPORTS.md) · [Upstream milestones](LeanCutout/CompilePackets/README.md#compiled-upstream-milestones) · [WSL-Leaner workflow](CI_WORKFLOW.md) · [Machine-readable contract](ci/workflow.json) · [Project CI guide](ci/README.md)
