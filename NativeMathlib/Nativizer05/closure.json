@@ -1,7 +1,7 @@
 {
   "schema": "nativizer-source-cut-v1",
   "batch": "N5-01",
-  "classification": "STATIC_MATHLIB_MODULE_CLOSURE",
+  "classification": "STATIC_MATHLIB_MODULE_CLOSURE_RECEIVER_PREPARED",
   "upstream_repository": "leanprover-community/mathlib4",
   "upstream_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
@@ -1049,5 +1049,12 @@
   ],
   "native_build": "NOT_REQUESTED",
   "caller_replaced": false,
-  "verified_replacement": false
+  "verified_replacement": false,
+  "receiving_package": "NativeMathlib/Nativizer05",
+  "receiving_target": "Nativizer05",
+  "source_blob_readback": {
+    "commit": "f516cb247ab7115a5586a2eabfec543da097e630",
+    "matched": 80,
+    "total": 80
+  }
 }
