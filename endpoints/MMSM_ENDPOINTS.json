@@ -131,6 +131,17 @@
         ],
         "historical_example_not_sufficient": "A written estimate at viscosity 8 and one scale does not establish arbitrary tolerance at every positive viscosity."
       },
+      "codex_meta_integration": {
+        "former_folder": "codex-meta",
+        "disposition": "all four files fully reread; mathematical content merged into the canonical T3 plan, fixed-law closure record, and theorem register; historical discussion folder retired",
+        "files": {
+          "2026-12-03-helper3-finite-observation.md": "coarse-to-fine observed-action route and the remaining self-consistent pass-probability estimate",
+          "2026-12-03-t3-strong-measureman.md": "selected witness choice, historical 88/100 status, fixed-law bottleneck, and evidence boundary",
+          "2026-12-03-zergrush-helper-2.md": "capped evolved-helicity-surplus route normalized as T3_CAPPED_BURST_CONCENTRATION",
+          "README.md": "historical index only"
+        },
+        "evidence_promotion": false
+      },
       "exact_probability_endpoint": {
         "id": "T3_PREFIX_TIGHTNESS",
         "statement": "For every epsilon > 0, one finite threshold M makes the projected-horizon action tail smaller than epsilon at arbitrarily large cutoffs.",
@@ -149,6 +160,12 @@
           "statement": "Construct finite residual-certificate lists with explicit fixed-Gaussian lower bounds tending to one and a common finite native budget on every certified sample.",
           "remaining_issue": "Sound high-mass certificate construction is open; positive-mass examples and one fixed tolerance are insufficient.",
           "status": "open"
+        },
+        {
+          "id": "T3_CAPPED_BURST_CONCENTRATION",
+          "statement": "For every tolerance, choose a high-mass band, nonnegative measurable evolved-surplus observables, a cap x, and one finite budget so that sub-cap surplus implies the budget and capped expectations are at most epsilon times x at arbitrarily late cutoffs.",
+          "remaining_issue": "The historical scalar theorem converts the capped expectation to tightness, but concentration of the evolved nonlinear surplus under the fixed Gaussian remains open.",
+          "status": "open"
         }
       ],
       "current_provider_outputs": {
@@ -164,7 +181,8 @@
           "StrongMeasuremanCutoffStability.lean",
           "StrongMeasuremanInitialCap.lean",
           "StrongMeasuremanCertificateProbability.lean",
-          "StrongMeasuremanDynamicalTail.lean"
+          "StrongMeasuremanDynamicalTail.lean",
+          "StrongMeasuremanHelicityConcentration.lean"
         ],
         "evidence_promotion": false
       }

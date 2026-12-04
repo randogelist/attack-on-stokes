@@ -4,11 +4,12 @@
 **Live generic source:** [`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](../B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean)  
 **Status:** open
 
-The former `ZERGRUSH` 100-checkpoint notebook has been completely reread and
-merged into this plan. Its reported `88/100` count mixed definitions, written
-derivations, historical Lean checks, and conditional results. It is therefore
-retired as a current closure meter. The exact former text remains recoverable
-from Git history.
+The former `ZERGRUSH` 100-checkpoint notebook and the three dated T3 discussion
+notes formerly stored under `codex-meta/` have been completely reread and
+merged into this plan, the fixed-law closure record, and the theorem register.
+The reported `88/100` count mixed definitions, written derivations, historical
+Lean checks, and conditional results. It is therefore retired as a current
+closure meter. The exact former text remains recoverable from Git history.
 
 ## Exact T3 cell
 
@@ -79,11 +80,13 @@ whose load-bearing conclusion is:
 M.admitted ⊆ M.regular
 ```
 
-The former checkpoints `71–90` also describe a stronger selected-family route:
-trace-preserving windows, compatible global realization, ordinary-solution
-soundness, measurable admission, and a null regular-to-selected gap. These are
-valuable provider inputs, but their old checks do not certify a current
-`NativeSpine` or the consolidated one-file source.
+The former checkpoints `71–90` and the former Helper 2 discussion describe the
+selected physical family: exact original traces on finite windows,
+trace-preserving restrictions, compatible global realization,
+ordinary-solution soundness, measurable admission, and a null
+regular-to-selected gap. These are valuable provider inputs, but their old
+checks do not certify a current `NativeSpine` or the consolidated one-file
+source.
 
 ## T3-A · Fixed-law action coverage
 
@@ -120,6 +123,51 @@ The historical checklist reduces item 2 to the fixed-law budget theorem
 The written estimate at `ν = 8` and one fixed tolerance is a useful example,
 not the quantified theorem. Positive-mass sectors, a changing-law Measureman
 result, or finite-cutoff numerical evidence do not establish `CoverageRoute`.
+
+### Exact fixed-law endpoint and sufficient routes
+
+The precise probability endpoint is registered in
+[`T3_FIXED_LAW_CLOSURE.md`](T3_FIXED_LAW_CLOSURE.md):
+
+```text
+T3_PREFIX_TIGHTNESS(ν)
+```
+
+It asks for one finite projected-horizon action threshold whose tail is smaller
+than any requested tolerance at arbitrarily late cutoffs.
+
+Three sufficient routes are retained:
+
+```text
+T3_RESOLUTION_PASS_MASS
+```
+
+uses the coarse-to-fine theorem: one passing cutoff beyond a
+threshold-dependent resolution controls every finer original-time budget. Its
+open issue is the self-consistent probability pair `n ≥ N(M)`;
+
+```text
+T3_CERTIFICATE_MASS_EXHAUSTION
+```
+
+uses finite residual certificates, an explicit Gaussian prefix integral, and
+an independent omitted-gradient penalty. Its open issue is construction of
+sound certificate lists whose masses exhaust one;
+
+```text
+T3_CAPPED_BURST_CONCENTRATION
+```
+
+uses a high-mass band and measurable nonnegative evolved-surplus observables
+`Wₙ`. If `Wₙ < x` implies a common native budget and the capped expectations
+`∫ min(Wₙ,x)` are at most `εx` at arbitrarily late cutoffs, the historical
+capped-mean theorem gives `T3_PREFIX_TIGHTNESS`. The open issue is concentration
+of the evolved nonlinear surplus, not the scalar capped-mean deduction.
+
+The latter route is the unique mathematical contribution recovered from the
+former Helper 2 `codex-meta` note. Bounds on burst duration, transfer into low
+modes, initial Fourier coordinates, or isolated shear examples do not by
+themselves prove the required capped expectation estimate.
 
 ## Optional finite-window route
 
@@ -162,8 +210,9 @@ The old unchecked checkpoints `92` and `95–100` normalize to:
 
 ## Evidence boundary
 
-Historical periodic declarations and the former `88/100` notebook remain
-historical evidence only. They do not certify the current model adapter, the
-one-file MMSM spine, or a final T3 declaration. Keep `T3_STRONG_MEASUREMAN`
-open until the current analytical provider and specialization receive matching
-native diagnostics and the required later evidence gates.
+Historical periodic declarations, the former `88/100` notebook, and the dated
+`codex-meta` worker discussions remain historical evidence only. They do not
+certify the current model adapter, the one-file MMSM spine, or a final T3
+declaration. Keep `T3_STRONG_MEASUREMAN` open until the current analytical
+provider and specialization receive matching native diagnostics and the
+required later evidence gates.

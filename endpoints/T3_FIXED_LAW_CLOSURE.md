@@ -5,8 +5,9 @@
 **Generic conclusion:** `CoverageRoute μ M`, definitionally `μ M.admitted = 1`.
 
 This record isolates the exact mathematical content still missing after the
-former `ZERGRUSH` checklist was normalized. It does not promote any historical
-Lean check or claim a current proof.
+former `ZERGRUSH` checklist and the `codex-meta` discussion notes were
+normalized. It does not promote any historical Lean check or claim a current
+proof.
 
 ## 1. Native quantities
 
@@ -190,9 +191,61 @@ analysis into construction of sound certificate lists whose explicit Gaussian
 masses exhaust one. Positive-mass examples or one fixed tolerance are not
 enough.
 
-## 6. Canonical endpoint chain
+## 6. Alternative capped-helicity endpoint
 
-Either of the following is sufficient:
+The Helper 2 discussion and the historical
+`StrongMeasuremanHelicityConcentration` source isolate a third sufficient
+route. Define the positive transfer surplus by
+
+```text
+excess(power,dissipation) = max (power - dissipation) 0.
+```
+
+Pathwise helical estimates bound the integrated surplus on moderate-enstrophy
+time sets by kinetic-energy dissipation. That deterministic estimate does not
+supply concentration of the evolved surplus under the fixed Gaussian. The
+historical source therefore exposes the following conditional endpoint.
+
+```text
+T3_CAPPED_BURST_CONCENTRATION(ν):
+  for every ε > 0, choose
+
+    a measurable band E,
+    measurable nonnegative observables Wn,
+    a cap x > 0,
+    and one finite budget M,
+
+  such that
+
+    μ.real(Eᶜ) ≤ ε,
+
+    E ∩ {Wn < x} ⊆ {Bν,n ≤ M} for every n,
+
+  and, for arbitrarily large n,
+
+    ∫ min(Wn,x) dμ ≤ ε x.
+```
+
+The capped-mean inequality gives
+
+```text
+μ.real {x ≤ Wn} · x ≤ ∫ min(Wn,x) dμ.
+```
+
+Hence the displayed expectation bound makes the crossing event small. Together
+with the exceptional band and `Pν,n ≤ Bν,n`, it yields
+`T3_PREFIX_TIGHTNESS`. The historical theorem
+`regular_ae_of_capped_burst` formalizes exactly this implication.
+
+The open input is the capped expectation estimate for observables built from
+the **evolved** nonlinear surplus. Bounds on burst duration, transfer into low
+modes, initial Fourier coordinates, or isolated shear examples do not imply
+that estimate uniformly at arbitrarily late cutoffs. This route is therefore a
+valid reduction, not a closed provider.
+
+## 7. Canonical endpoint chain
+
+Any one of the following is sufficient:
 
 ```text
 T3_RESOLUTION_PASS_MASS
@@ -204,6 +257,14 @@ or
 
 ```text
 T3_CERTIFICATE_MASS_EXHAUSTION
+  → T3_FIXED_LAW_COVERAGE
+```
+
+or
+
+```text
+T3_CAPPED_BURST_CONCENTRATION
+  → T3_PREFIX_TIGHTNESS
   → T3_FIXED_LAW_COVERAGE.
 ```
 
@@ -221,7 +282,7 @@ T3_FIXED_LAW_COVERAGE
 
 The T3 cell alone does not close the all-dimensional, both-domain MMSM goal.
 
-## 7. Stronger sufficient estimates worth targeting
+## 8. Stronger sufficient estimates worth targeting
 
 Any one of the following would imply `T3_PREFIX_TIGHTNESS` along a cofinal
 subsequence:
@@ -243,11 +304,15 @@ subsequence:
 3. a summable family of resolution-pass failures;
 
 4. a validated residual-certificate family with explicit Gaussian mass tending
-   to one.
+   to one;
 
-No such uniform estimate is currently registered for the actual native action.
+5. a capped-burst family whose normalized capped expectations tend to zero at
+   arbitrarily late cutoffs.
 
-## 8. Historical source boundary
+No such uniform estimate is currently registered for the actual native action
+or evolved helicity surplus.
+
+## 9. Historical source boundary
 
 The deductions above were recovered from the retired selected-torus package at
 source commit `8489f784ab1e936e2b1aa74471098aa1b4250b8f`, principally:
@@ -259,9 +324,15 @@ StrongMeasuremanCutoffStability.lean
 StrongMeasuremanInitialCap.lean
 StrongMeasuremanCertificateProbability.lean
 StrongMeasuremanDynamicalTail.lean
+StrongMeasuremanHelicityConcentration.lean
 ```
 
-Those files are historical source evidence. They are not current imported
+The three dated `codex-meta` T3 discussion notes were reread against those
+sources. Their unique content has been normalized here and in the canonical T3
+plan and theorem register. The notes themselves are historical workflow and
+handoff records, not additional proof inputs.
+
+Those sources and notes are historical evidence. They are not current imported
 providers and have not received a work pass after the repository consolidation.
 No Lean, Lake, kernel audit, native-worker execution, evidence promotion, final
 certification, database admission, or publication is asserted by this record.

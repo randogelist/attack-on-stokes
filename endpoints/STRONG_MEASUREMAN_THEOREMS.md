@@ -20,11 +20,12 @@ The canonical all-dimensional endpoint register is
 `T3_STRONG_MEASUREMAN` (`SM-T09`) is the `d = 3`, unit-torus frontier for
 every positive viscosity. It remains open.
 
-The former `ZERGRUSH` 100-checkpoint notebook has been fully reread and merged
-into [`T3_STRONG_MEASUREMAN_PLAN.md`](T3_STRONG_MEASUREMAN_PLAN.md). Its
-reported `88/100` count combined definitions, written derivations, historical
-Lean checks, and conditional results. It is retired as a current closure
-metric.
+The former `ZERGRUSH` 100-checkpoint notebook and the three dated T3 discussion
+notes formerly under `codex-meta/` have been fully reread and merged into
+[`T3_STRONG_MEASUREMAN_PLAN.md`](T3_STRONG_MEASUREMAN_PLAN.md) and
+[`T3_FIXED_LAW_CLOSURE.md`](T3_FIXED_LAW_CLOSURE.md). The reported `88/100`
+count combined definitions, written derivations, historical Lean checks, and
+conditional results. It is retired as a current closure metric.
 
 ### Normalized T3 providers
 
@@ -51,7 +52,7 @@ and register-update tasks; they do not add another mathematical route.
 
 ### Exact fixed-law closure endpoint
 
-The irreducible probability statement is now recorded in
+The irreducible probability statement is recorded in
 [`T3_FIXED_LAW_CLOSURE.md`](T3_FIXED_LAW_CLOSURE.md):
 
 ```text
@@ -64,7 +65,7 @@ Under the historical measurable-action and escape interfaces, this statement
 is equivalent to ordinary torus regularity almost surely. With the null
 regular-to-selected lift gap it yields the current `CoverageRoute`.
 
-Two concrete sufficient endpoints are registered:
+Three concrete sufficient endpoints are registered.
 
 ```text
 T3_RESOLUTION_PASS_MASS
@@ -79,13 +80,26 @@ T3_CERTIFICATE_MASS_EXHAUSTION
 ```
 
 uses explicit finite Gaussian prefix certificates whose sound lower bounds
-tend to one.
+tend to one;
+
+```text
+T3_CAPPED_BURST_CONCENTRATION
+```
+
+uses a high-mass band and measurable nonnegative evolved-surplus observables.
+A common budget follows below a cap `x`, and capped expectations at most `εx`
+at arbitrarily late cutoffs force the crossing probability below `ε`. The
+historical conditional theorem `regular_ae_of_capped_burst` supplies this
+scalar reduction.
 
 The first route exposes the remaining quantifier circularity: fixed-cutoff
 finiteness gives a threshold after the cutoff is chosen, while stability
 chooses the cutoff after the threshold. A uniform probability estimate is
 needed to produce a self-consistent pair. The second route avoids that
 fixed-point but still needs sound certificate lists of mass approaching one.
+The third route moves the open input to concentration of an evolved nonlinear
+helicity surplus; pathwise burst estimates and initial Gaussian independence do
+not provide that concentration by themselves.
 
 The action route should terminate at:
 
@@ -127,10 +141,11 @@ reported checked at source commit
 ZERGRUSH notebook also cited checks at historical commits for selected law,
 measurability, action, and lift declarations.
 
-The fixed-law closure analysis additionally reread the historical selected
-T3 sources at commit `8489f784ab1e936e2b1aa74471098aa1b4250b8f`, including cylinder tightness,
+The fixed-law closure analysis reread the historical selected T3 sources at
+commit `8489f784ab1e936e2b1aa74471098aa1b4250b8f`, including cylinder tightness,
 coarse-to-fine stability, initial caps, Gaussian certificate probabilities,
-and dynamical-tail estimates.
+dynamical-tail estimates, and the capped-helicity conditional reduction. The
+three `codex-meta` notes were checked against those sources before retirement.
 
 That evidence remains attached only to those exact historical declarations.
 The former `B-Tier-Major-Major` paths are deleted and are not current source
