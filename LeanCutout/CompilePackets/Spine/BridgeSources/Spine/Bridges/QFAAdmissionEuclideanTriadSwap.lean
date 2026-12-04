@@ -385,11 +385,11 @@ theorem cap_difference_allHigh {d : ℕ} (b : CL2 d) (m : ℕ)
   have hi : Integrable (fun x => capCoefficient m L x*U x) (pairVolume d) := by
     have h := (capped_integrable b m hL).indicator (measurable_allHigh d K)
     refine h.congr (.of_forall fun x => ?_)
+    change S.indicator (fun x => capCoefficient m L x*transfer b x) x =
+      capCoefficient m L x*S.indicator (transfer b) x
     by_cases hx : x ∈ S
-    · rw [show x ∈ {x : Pair d | allHigh d K x} from hx |> indicator_of_mem,
-        U,indicator_of_mem hx]
-    · rw [indicator_of_notMem (show x ∉ {x : Pair d | allHigh d K x} from hx),
-        U,indicator_of_notMem hx,mul_zero]
+    · rw [indicator_of_mem hx,indicator_of_mem hx]
+    · rw [indicator_of_notMem hx,indicator_of_notMem hx,mul_zero]
   have H := paired_integral (capCoefficient m L) U skew hi
   have eq (x : Pair d) : capCoefficient m L x-capCoefficient m L (swapTriad d x) =
       cap m L (radius x.1)-cap m L (radius (x.1-x.2)) := by
