@@ -17,21 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 301,
-  "new_source_lines": 107556,
-  "mathlib_modules": 958,
-  "mathlib_source_lines": 284115,
+  "new_modules": 316,
+  "new_source_lines": 114688,
+  "mathlib_modules": 973,
+  "mathlib_source_lines": 291247,
   "pending": [
-    "Mathlib.Topology.EMetricSpace.Basic",
-    "Mathlib.Order.CompleteLattice.Finset",
-    "Mathlib.Algebra.Module.Torsion.Field",
-    "Mathlib.Algebra.Order.AddTorsor",
-    "Mathlib.MeasureTheory.OuterMeasure.OfFunction",
-    "Mathlib.MeasureTheory.PiSystem",
-    "Mathlib.MeasureTheory.OuterMeasure.Defs",
-    "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
-    "Mathlib.Topology.Constructions",
-    "Mathlib.Topology.Bases",
     "Mathlib.Topology.Compactness.LocallyCompact",
     "Mathlib.Topology.Compactness.LocallyFinite",
     "Mathlib.Order.Zorn",
@@ -82,13 +72,28 @@
     "Mathlib.Tactic.Continuity",
     "Mathlib.Topology.Defs.Basic",
     "Mathlib.Topology.Maps.Basic",
-    "Mathlib.Data.List.Chain",
-    "Mathlib.Algebra.Group.Subsemigroup.Defs",
-    "Mathlib.Algebra.Group.Subsemigroup.Basic",
-    "Mathlib.Order.ModularLattice",
-    "Mathlib.Data.Finset.Sigma",
     "Mathlib.Topology.Compactness.Lindelof",
-    "Mathlib.Topology.Connected.Clopen"
+    "Mathlib.Topology.Connected.Clopen",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.Interval.Finset.SuccPred",
+    "Mathlib.Data.Nat.SuccPred",
+    "Mathlib.Topology.EMetricSpace.Defs",
+    "Mathlib.Topology.UniformSpace.LocallyUniformConvergence",
+    "Mathlib.Topology.UniformSpace.UniformEmbedding",
+    "Mathlib.MeasureTheory.OuterMeasure.Operations",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Logic.Encodable.Lattice",
+    "Mathlib.Order.SetDissipate",
+    "Mathlib.Topology.Algebra.InfiniteSum.Defs",
+    "Mathlib.Data.Real.ENatENNReal",
+    "Mathlib.Data.Set.Card",
+    "Mathlib.Topology.Instances.ENNReal.Lemmas",
+    "Mathlib.Tactic.Bound",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Data.Finset.Piecewise",
+    "Mathlib.Topology.Constructions.SumProd",
+    "Mathlib.Topology.NhdsSet",
+    "Mathlib.Data.Set.Constructions"
   ],
   "external_imports": [
     "Aesop",
@@ -5393,6 +5398,95 @@
       "Mathlib.Topology.Separation.Hausdorff",
       "Mathlib.Topology.Connected.Clopen",
       "Mathlib.Tactic.CrossRefAttribute"
+    ],
+    "Mathlib.Data.List.Chain": [
+      "Mathlib.Data.List.Forall2",
+      "Mathlib.Data.List.Induction",
+      "Mathlib.Data.List.Lex",
+      "Mathlib.Data.List.Pairwise",
+      "Mathlib.Logic.Function.Iterate"
+    ],
+    "Mathlib.Algebra.Group.Subsemigroup.Defs": [
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Group.InjSurj",
+      "Mathlib.Data.SetLike.Basic",
+      "Mathlib.Tactic.FastInstance"
+    ],
+    "Mathlib.Algebra.Group.Subsemigroup.Basic": [
+      "Mathlib.Algebra.Group.Subsemigroup.Defs",
+      "Mathlib.Data.Set.Lattice.Image"
+    ],
+    "Mathlib.Data.Finset.Sigma": [
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Set.Sigma",
+      "Mathlib.Order.CompleteLattice.Finset"
+    ],
+    "Mathlib.Order.ModularLattice": [
+      "Mathlib.Data.Set.Monotone",
+      "Mathlib.Order.Cover",
+      "Mathlib.Order.LatticeIntervals",
+      "Mathlib.Order.GaloisConnection.Defs"
+    ],
+    "Mathlib.Order.CompleteLattice.Finset": [
+      "Mathlib.Data.Finset.Option",
+      "Mathlib.Data.Set.Lattice.Image"
+    ],
+    "Mathlib.Topology.EMetricSpace.Basic": [
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.Order.Interval.Finset.SuccPred",
+      "Mathlib.Data.Nat.SuccPred",
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.Topology.EMetricSpace.Defs",
+      "Mathlib.Topology.UniformSpace.Compact",
+      "Mathlib.Topology.UniformSpace.LocallyUniformConvergence",
+      "Mathlib.Topology.UniformSpace.UniformEmbedding"
+    ],
+    "Mathlib.Algebra.Module.Torsion.Field": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.GroupWithZero.Action.Units",
+      "Mathlib.Algebra.Module.Torsion.Free"
+    ],
+    "Mathlib.Algebra.Order.AddTorsor": [
+      "Mathlib.Algebra.Group.Action.Defs",
+      "Mathlib.Algebra.Order.Monoid.Defs"
+    ],
+    "Mathlib.MeasureTheory.OuterMeasure.OfFunction": [
+      "Mathlib.MeasureTheory.OuterMeasure.Operations",
+      "Mathlib.Analysis.SpecificLimits.Basic"
+    ],
+    "Mathlib.MeasureTheory.PiSystem": [
+      "Mathlib.Logic.Encodable.Lattice",
+      "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+      "Mathlib.Order.Disjointed",
+      "Mathlib.Order.SetDissipate"
+    ],
+    "Mathlib.MeasureTheory.OuterMeasure.Defs": [
+      "Mathlib.Topology.Algebra.InfiniteSum.Defs",
+      "Mathlib.Topology.Order.Real"
+    ],
+    "Mathlib.Topology.Algebra.InfiniteSum.ENNReal": [
+      "Mathlib.Data.Real.ENatENNReal",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.Topology.Instances.ENNReal.Lemmas",
+      "Mathlib.Tactic.Bound"
+    ],
+    "Mathlib.Topology.Constructions": [
+      "Mathlib.Algebra.Group.TypeTags.Basic",
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.Data.Finset.Piecewise",
+      "Mathlib.Data.SetLike.Basic",
+      "Mathlib.Order.Filter.Cofinite",
+      "Mathlib.Order.Filter.Curry",
+      "Mathlib.Topology.Constructions.SumProd",
+      "Mathlib.Topology.NhdsSet",
+      "Mathlib.Topology.WithTopology"
+    ],
+    "Mathlib.Topology.Bases": [
+      "Mathlib.Data.Set.Constructions",
+      "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
+      "Mathlib.Topology.Constructions",
+      "Mathlib.Topology.ContinuousOn",
+      "Mathlib.Topology.NhdsWithin"
     ]
   },
   "compiler_run": false,
