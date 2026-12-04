@@ -17,10 +17,10 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 241,
-  "new_source_lines": 93016,
-  "mathlib_modules": 898,
-  "mathlib_source_lines": 269575,
+  "new_modules": 256,
+  "new_source_lines": 96322,
+  "mathlib_modules": 913,
+  "mathlib_source_lines": 272881,
   "pending": [
     "Mathlib.Topology.Bornology.Constructions",
     "Mathlib.Algebra.Group.Embedding",
@@ -35,7 +35,6 @@
     "Mathlib.Order.Interval.Set.OrdConnectedComponent",
     "Mathlib.Topology.Separation.Regular",
     "Mathlib.Topology.EMetricSpace.Basic",
-    "Mathlib.Data.Multiset.Bind",
     "Mathlib.Algebra.Group.Submonoid.Defs",
     "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
     "Mathlib.Algebra.Group.Submonoid.Basic",
@@ -53,9 +52,7 @@
     "Mathlib.Data.List.Count",
     "Mathlib.Data.List.Enum",
     "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
-    "Mathlib.Data.Fintype.Sets",
     "Mathlib.Data.Fintype.Prod",
-    "Mathlib.Algebra.Order.Group.Multiset",
     "Mathlib.Algebra.Module.Torsion.Field",
     "Mathlib.Algebra.Order.AddTorsor",
     "Mathlib.MeasureTheory.OuterMeasure.OfFunction",
@@ -104,18 +101,11 @@
     "Mathlib.Topology.Order.IntermediateValue",
     "Mathlib.Topology.Order.IsLUB",
     "Mathlib.Topology.EMetricSpace.Pi",
-    "Mathlib.Data.Multiset.Lattice",
-    "Mathlib.Data.Int.DivMod",
-    "Mathlib.Data.List.Perm.Subperm",
-    "Mathlib.Data.Multiset.AddSub",
-    "Mathlib.Data.Multiset.Dedup",
-    "Mathlib.Data.List.Infix",
-    "Mathlib.Data.Multiset.UnionInter",
-    "Mathlib.Data.Finset.BooleanAlgebra",
-    "Mathlib.Data.Fintype.OfMap",
-    "Mathlib.Data.List.FinRange",
-    "Mathlib.Data.List.OfFn",
-    "Mathlib.Data.List.Induction"
+    "Mathlib.Data.Multiset.Count",
+    "Mathlib.Data.List.Dedup",
+    "Mathlib.Data.List.Perm.Lattice",
+    "Mathlib.Data.Finset.SymmDiff",
+    "Mathlib.Algebra.BigOperators.Group.Multiset.Basic"
   ],
   "external_imports": [
     "Aesop",
@@ -5118,6 +5108,78 @@
     ],
     "Mathlib.Data.Multiset.Sum": [
       "Mathlib.Algebra.Order.Group.Multiset"
+    ],
+    "Mathlib.Data.Int.DivMod": [
+      "Batteries.Tactic.Alias",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Data.List.Perm.Subperm": [
+      "Batteries.Data.List.Perm",
+      "Mathlib.Data.List.Basic",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Data.List.Perm.Basic"
+    ],
+    "Mathlib.Data.Multiset.AddSub": [
+      "Mathlib.Data.Multiset.Count",
+      "Mathlib.Data.List.Count"
+    ],
+    "Mathlib.Data.Multiset.Dedup": [
+      "Mathlib.Data.List.Dedup",
+      "Mathlib.Data.Multiset.UnionInter"
+    ],
+    "Mathlib.Data.List.Infix": [
+      "Mathlib.Data.List.TakeDrop",
+      "Mathlib.Data.List.Induction",
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Order.Basic",
+      "Mathlib.Data.List.Basic"
+    ],
+    "Mathlib.Data.Multiset.UnionInter": [
+      "Mathlib.Data.List.Perm.Lattice",
+      "Mathlib.Data.Multiset.Filter",
+      "Mathlib.Order.MinMax",
+      "Mathlib.Logic.Pairwise"
+    ],
+    "Mathlib.Data.Finset.BooleanAlgebra": [
+      "Mathlib.Data.Finset.Basic",
+      "Mathlib.Data.Finset.Image",
+      "Mathlib.Data.Fintype.Defs"
+    ],
+    "Mathlib.Data.Fintype.OfMap": [
+      "Mathlib.Data.Fintype.Defs",
+      "Mathlib.Data.Finset.Image"
+    ],
+    "Mathlib.Data.Fintype.Sets": [
+      "Mathlib.Data.Finset.BooleanAlgebra",
+      "Mathlib.Data.Finset.SymmDiff",
+      "Mathlib.Data.Fintype.OfMap"
+    ],
+    "Mathlib.Data.List.FinRange": [
+      "Mathlib.Data.List.OfFn",
+      "Batteries.Data.List.Perm",
+      "Mathlib.Data.List.Nodup"
+    ],
+    "Mathlib.Data.List.OfFn": [
+      "Mathlib.Data.Fin.Tuple.Basic"
+    ],
+    "Mathlib.Data.List.Induction": [
+      "Mathlib.Tactic.Attr.Core",
+      "Mathlib.Tactic.Common",
+      "Mathlib.Util.CompileInductive"
+    ],
+    "Mathlib.Algebra.Order.Group.Multiset": [
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Group.Nat.Defs",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE",
+      "Mathlib.Algebra.Order.Sub.Defs",
+      "Mathlib.Data.Multiset.Fold"
+    ],
+    "Mathlib.Data.Multiset.Lattice": [
+      "Mathlib.Data.Multiset.FinsetOps",
+      "Mathlib.Data.Multiset.Fold"
+    ],
+    "Mathlib.Data.Multiset.Bind": [
+      "Mathlib.Algebra.BigOperators.Group.Multiset.Basic"
     ]
   },
   "compiler_run": false,
