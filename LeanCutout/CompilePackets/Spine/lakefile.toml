@@ -195,3 +195,12 @@ name = "StrongMeasuremanAtlas"
 srcDir = "../../../B-Tier-Major-Major"
 roots = ["StrongMeasuremanAtlas", "StrongMeasuremanSmallAtlas", "StrongMeasuremanWindows"]
 globs = ["StrongMeasuremanAtlas", "StrongMeasuremanSmallAtlas", "StrongMeasuremanWindowCore", "StrongMeasuremanWindowSets", "StrongMeasuremanWindows", "StrongMeasuremanProbability", "StrongMeasuremanNullSets"]
+
+[[lean_lib]]
+name = "StrongMeasuremanAllDimensionsCore"
+srcDir = "../../.."
+roots = []
+globs = [
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.ConditionalCore",
+  "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.dependencies.MMObjects",
+]
