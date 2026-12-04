@@ -1,7 +1,7 @@
 {
   "schema": "stokes-nativizer04-ennreal-cutout-v1",
   "batch": "N04.5",
-  "status": "PARTIAL_STATIC_IMPORT_EXTRACTION_UNCOMPILED",
+  "status": "STATIC_MATHLIB_IMPORT_CLOSURE_PREPARED_UNCOMPILED",
   "source_repository": "leanprover-community/mathlib4",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "project_source_revision": "5e6f49de066ef81695189ff4c71f6958c8177b61",
@@ -18,16 +18,11 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 147,
-  "new_source_lines": 43013,
-  "mathlib_modules": 651,
-  "mathlib_source_lines": 175176,
-  "pending": [
-    "Mathlib.Order.Interval.Set.Image",
-    "Mathlib.Data.Set.Notation",
-    "Mathlib.Data.Set.Pairwise.Basic",
-    "Mathlib.Data.SetLike.Basic"
-  ],
+  "new_modules": 153,
+  "new_source_lines": 44396,
+  "mathlib_modules": 657,
+  "mathlib_source_lines": 176559,
+  "pending": [],
   "external_imports": [
     "Aesop",
     "Aesop.BuiltinRules",
@@ -127,6 +122,7 @@
     "Lean.Elab.Term.TermElabM",
     "Lean.Environment",
     "Lean.Exception",
+    "Lean.Expr",
     "Lean.HeadIndex",
     "Lean.LabelAttribute",
     "Lean.LibrarySuggestions.Default",
@@ -3735,6 +3731,35 @@
     ],
     "Mathlib.Data.Set.Order": [
       "Mathlib.Data.Set.Basic"
+    ],
+    "Mathlib.Order.Interval.Set.Image": [
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Data.Set.Function",
+      "Mathlib.Order.Directed"
+    ],
+    "Mathlib.Data.Set.Notation": [
+      "Mathlib.Util.Notation3",
+      "Mathlib.Lean.Expr.ExtraRecognizers",
+      "Mathlib.Data.Set.Operations"
+    ],
+    "Mathlib.Data.Set.Pairwise.Basic": [
+      "Mathlib.Data.Set.Function",
+      "Mathlib.Logic.Pairwise",
+      "Mathlib.Logic.Relation"
+    ],
+    "Mathlib.Data.SetLike.Basic": [
+      "Mathlib.Tactic.Monotonicity.Attr",
+      "Mathlib.Tactic.SetLike",
+      "Mathlib.Data.Set.Basic"
+    ],
+    "Mathlib.Lean.Expr.ExtraRecognizers": [
+      "Mathlib.Data.Set.CoeSort",
+      "Lean.Expr"
+    ],
+    "Mathlib.Tactic.SetLike": [
+      "Aesop.Frontend",
+      "Batteries.Util.LibraryNote",
+      "Mathlib.Init"
     ]
   },
   "compiler_run": false,
