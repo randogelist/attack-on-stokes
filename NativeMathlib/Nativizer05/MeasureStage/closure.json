@@ -10812,6 +10812,130 @@
         "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/WellFoundedSet.lean",
         "upstream_blob_verified": true
       }
+    },
+    {
+      "module": "Mathlib.Topology.Metrizable.Uniformity",
+      "path": "Mathlib/Topology/Metrizable/Uniformity.lean",
+      "upstream_blob": "4d61f3a49b177962eefd5b47b78119a96fb7107b",
+      "source_newlines": 294,
+      "imports": [
+        "Mathlib.Data.NNReal.Basic",
+        "Mathlib.Order.Lattice.Nat",
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Topology.Metrizable.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linarith.Frontend",
+      "path": "Mathlib/Tactic/Linarith/Frontend.lean",
+      "upstream_blob": "0c3ce0aac2dc7e940685a2f330acdc1051fa5c24",
+      "source_newlines": 601,
+      "imports": [
+        "Lean.Elab.ConfigEval",
+        "Mathlib.Control.Basic",
+        "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm",
+        "Mathlib.Tactic.Linarith.Preprocessing",
+        "Mathlib.Tactic.Linarith.Verification",
+        "Mathlib.Tactic.Ring.Basic",
+        "Mathlib.Util.ElabWithoutMVars"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Finset.Pi",
+      "path": "Mathlib/Data/Finset/Pi.lean",
+      "upstream_blob": "4bc2a8e1b54ebfe7aad9e2fcf92a0e20df95f072",
+      "source_newlines": 213,
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Union",
+        "Mathlib.Data.Multiset.Pi",
+        "Mathlib.Logic.Function.DependsOn"
+      ]
+    },
+    {
+      "module": "Mathlib.Logic.Function.DependsOn",
+      "path": "Mathlib/Logic/Function/DependsOn.lean",
+      "upstream_blob": "596f880fe3d231a20bd1ecfaac03e2e1c549f0dd",
+      "source_newlines": 93,
+      "imports": [
+        "Mathlib.Data.Set.Restrict",
+        "Mathlib.Util.Delaborators"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.List.Nodup",
+      "path": "Mathlib/Data/List/Nodup.lean",
+      "upstream_blob": "6679355bbc2fbf1b709053d0ff5be65bbd483ed3",
+      "source_newlines": 399,
+      "imports": [
+        "Mathlib.Data.List.Forall2"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Quotient",
+      "path": "Mathlib/Algebra/Quotient.lean",
+      "upstream_blob": "b7397073c630c7b7b9ee461c018d2d93a7e10af6",
+      "source_newlines": 53,
+      "imports": [
+        "Mathlib.Tactic.Common"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.GroupAction.Defs",
+      "path": "Mathlib/GroupTheory/GroupAction/Defs.lean",
+      "upstream_blob": "c1536f63ac54b118b29c6b150c31cbe5add4b180",
+      "source_newlines": 557,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Basic",
+        "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+        "Mathlib.Algebra.Group.Subgroup.Defs",
+        "Mathlib.Algebra.Group.Submonoid.MulAction",
+        "Mathlib.Data.Set.BooleanAlgebra",
+        "Mathlib.Tactic.ToDual"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Notation.Indicator",
+      "path": "Mathlib/Algebra/Notation/Indicator.lean",
+      "upstream_blob": "cf61481ca68c4022dec1097cf1922addad270101",
+      "source_newlines": 287,
+      "imports": [
+        "Mathlib.Algebra.Notation.Support",
+        "Mathlib.Data.Set.Piecewise"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Int.Cast.Pi",
+      "path": "Mathlib/Data/Int/Cast/Pi.lean",
+      "upstream_blob": "4108a84e3973ac1647193de660babc901ee37972",
+      "source_newlines": 44,
+      "imports": [
+        "Mathlib.Data.Int.Notation",
+        "Mathlib.Tactic.Push.Attr"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.SupClosed",
+      "path": "Mathlib/Order/SupClosed.lean",
+      "upstream_blob": "9b61fd1be774f663830d8d7d3f68acc287f53d29",
+      "source_newlines": 471,
+      "imports": [
+        "Mathlib.Data.Finset.Lattice.Prod",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Set.Finite.Basic",
+        "Mathlib.Order.Closure",
+        "Mathlib.Order.ConditionallyCompleteLattice.Finset"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.GroupAction.IterateAct",
+      "path": "Mathlib/GroupTheory/GroupAction/IterateAct.lean",
+      "upstream_blob": "62bda9ffec5a5172e9aa238344b2b4d8e1bc5439",
+      "source_newlines": 63,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Defs",
+        "Mathlib.Data.Countable.Defs"
+      ]
     }
   ],
   "reused_prior_modules": [
@@ -10897,17 +11021,6 @@
     "Mathlib.Util.WithWeakNamespace"
   ],
   "pending_mathlib_modules": [
-    "Mathlib.Topology.Metrizable.Uniformity",
-    "Mathlib.Tactic.Linarith.Frontend",
-    "Mathlib.Data.Finset.Pi",
-    "Mathlib.Logic.Function.DependsOn",
-    "Mathlib.Data.List.Nodup",
-    "Mathlib.Algebra.Quotient",
-    "Mathlib.GroupTheory.GroupAction.Defs",
-    "Mathlib.Algebra.Notation.Indicator",
-    "Mathlib.Data.Int.Cast.Pi",
-    "Mathlib.Order.SupClosed",
-    "Mathlib.GroupTheory.GroupAction.IterateAct",
     "Mathlib.Data.ZMod.Defs",
     "Mathlib.Order.PartialSups",
     "Mathlib.Order.Interval.Finset.Fin",
@@ -11079,7 +11192,18 @@
     "Mathlib.Data.Prod.Lex",
     "Mathlib.Data.Sigma.Lex",
     "Mathlib.Order.RelIso.Set",
-    "Mathlib.Order.WellQuasiOrder"
+    "Mathlib.Order.WellQuasiOrder",
+    "Mathlib.Order.Lattice.Nat",
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm",
+    "Mathlib.Tactic.Linarith.Preprocessing",
+    "Mathlib.Tactic.Linarith.Verification",
+    "Mathlib.Tactic.Ring.Basic",
+    "Mathlib.Util.ElabWithoutMVars",
+    "Mathlib.Data.Multiset.Pi",
+    "Mathlib.Data.List.Forall2",
+    "Mathlib.Data.Finset.Lattice.Prod",
+    "Mathlib.Order.Closure",
+    "Mathlib.Order.ConditionallyCompleteLattice.Finset"
   ],
   "non_mathlib_import_frontier": [
     "Aesop",
