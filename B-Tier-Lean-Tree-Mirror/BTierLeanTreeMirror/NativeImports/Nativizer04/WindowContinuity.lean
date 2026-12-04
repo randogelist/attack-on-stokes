@@ -31,6 +31,7 @@ Prepared source only; not compiler verified.
 import BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass
 import BTierLeanTreeMirror.NativeImports.Nativizer02.CountableCore
 import BTierLeanTreeMirror.NativeImports.Nativizer04.CompleteLatticeCore
+import BTierLeanTreeMirror.NativeImports.Nativizer04.ENNRealCore
 
 open Set Function MeasureTheory Measure ENNReal
 open scoped ENNReal BigOperators
@@ -108,14 +109,8 @@ theorem measure_iUnion_nat {s : ℕ → Set α}
 
 /-- The bounded branch of the pinned ENNReal.sub_iSup proof at a = 1. -/
 theorem one_sub_iSup {f : ℕ → ℝ≥0∞} (h : ∀ i, f i ≤ 1) :
-    (1 - ⨆ i, f i) = ⨅ i, 1 - f i := by
-  refine le_antisymm (CompleteLatticeCore.le_iInf fun i => tsub_le_tsub_left (CompleteLatticeCore.le_iSup f i) _) <|
-    ENNReal.le_sub_of_add_le_left (ne_top_of_le_ne_top one_ne_top <| CompleteLatticeCore.iSup_le h) <|
-    add_le_of_le_tsub_right_of_le (CompleteLatticeCore.iInf_le_of_le 0 tsub_le_self) <|
-    CompleteLatticeCore.iSup_le fun i => ?_
-  calc
-    f i = 1 - (1 - f i) := (ENNReal.sub_sub_cancel one_ne_top (h i)).symm
-    _ ≤ 1 - (⨅ j, 1 - f j) := tsub_le_tsub_left (CompleteLatticeCore.iInf_le (fun j => 1 - f j) i) _
+    (1 - ⨆ i, f i) = ⨅ i, 1 - f i :=
+  ENNRealCore.one_sub_iSup h
 
 /-- The probability complement formula in the direction needed below. -/
 theorem mass_eq_one_sub_compl [IsProbabilityMeasure μ] (t : Set α)

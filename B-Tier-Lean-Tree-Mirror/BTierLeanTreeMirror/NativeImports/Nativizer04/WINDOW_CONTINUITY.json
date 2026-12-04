@@ -53,12 +53,7 @@
       "CompleteLatticeCore.le_iSup"
     ],
     "one_sub_iSup": [
-      "ENNReal.sub_sub_cancel",
-      "ENNReal.le_sub_of_add_le_left",
-      "tsub_le_tsub_left",
-      "add_le_of_le_tsub_right_of_le",
-      "ne_top_of_le_ne_top",
-      "complete lattice order lemmas"
+      "ENNRealCore.one_sub_iSup"
     ],
     "mass_eq_one_sub_compl": [
       "Nativizer02.ProbabilityMass.prob_compl_eq_one_sub₀",
@@ -98,5 +93,36 @@
     "reference_replacements": 10,
     "statement_preserved": true,
     "compiler_run": false
+  },
+  "ennreal_foundation": {
+    "batch": "N04.5",
+    "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/ENNRealCore.lean",
+    "source_cutout": "LeanCutout/MathlibNative/Nativizer04ENNReal/",
+    "source_graph_commit": "058f9c7830b5be27d8b53df90eb23ae6094a1e24",
+    "local_declarations": [
+      "cancel_of_ne",
+      "sub_eq_top_iff",
+      "sub_ne_top",
+      "le_add_tsub",
+      "tsub_le_tsub_left",
+      "le_sub_of_add_le_left",
+      "add_le_of_le_tsub_right_of_le",
+      "sub_sub_cancel",
+      "one_sub_iSup"
+    ],
+    "statement_preserved": true,
+    "compiler_run": false,
+    "residual_core_edges": [
+      "WithTop.le_of_add_le_add_left",
+      "WithTop.sub_eq_top_iff",
+      "tsub_le_iff_left",
+      "add_le_add_right",
+      "tsub_add_cancel_of_le",
+      "AddLECancellable.tsub_tsub_cancel_of_le",
+      "ne_top_of_le_ne_top",
+      "one_ne_top",
+      "tsub_le_self",
+      "CompleteLatticeCore"
+    ]
   }
 }
