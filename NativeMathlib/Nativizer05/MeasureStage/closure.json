@@ -10936,6 +10936,142 @@
         "Mathlib.Algebra.Group.Action.Defs",
         "Mathlib.Data.Countable.Defs"
       ]
+    },
+    {
+      "module": "Mathlib.Data.ZMod.Defs",
+      "path": "Mathlib/Data/ZMod/Defs.lean",
+      "upstream_blob": "00e5d929d5bce71597e83ab248cf874af18d7818",
+      "source_newlines": 238,
+      "imports": [
+        "Mathlib.Algebra.Group.Fin.Basic",
+        "Mathlib.Algebra.NeZero",
+        "Mathlib.Algebra.Ring.Int.Defs",
+        "Mathlib.Algebra.Ring.GrindInstances",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Algebra.Ring.Nat"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.PartialSups",
+      "path": "Mathlib/Order/PartialSups.lean",
+      "upstream_blob": "a0efb70ce9a1f01f2a86e63eb3b86a5dafec0762",
+      "source_newlines": 310,
+      "imports": [
+        "Mathlib.Data.Set.Finite.Lattice",
+        "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Order.SuccPred.Basic",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Fintype.Order"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Interval.Finset.Fin",
+      "path": "Mathlib/Order/Interval/Finset/Fin.lean",
+      "upstream_blob": "83637368d5500789a5a6b7c464c845e2b8565e07",
+      "source_newlines": 1000,
+      "imports": [
+        "Mathlib.Data.Finset.Fin",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Order.Interval.Set.Fin"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Interval.Finset.SuccPred",
+      "path": "Mathlib/Order/Interval/Finset/SuccPred.lean",
+      "upstream_blob": "c9eb503c7ee8215dd215f5b05413b30ecafebd90",
+      "source_newlines": 250,
+      "imports": [
+        "Mathlib.Order.Interval.Finset.Defs",
+        "Mathlib.Order.Interval.Set.SuccPred"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed",
+      "path": "Mathlib/Order/ConditionallyCompletePartialOrder/Indexed.lean",
+      "upstream_blob": "58859320d93b60b8a9ac8449f233e8c4e4c83aa5",
+      "source_newlines": 256,
+      "imports": [
+        "Mathlib.Order.ConditionallyCompletePartialOrder.Basic",
+        "Mathlib.Order.GaloisConnection.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.AtTopBot.Disjoint",
+      "path": "Mathlib/Order/Filter/AtTopBot/Disjoint.lean",
+      "upstream_blob": "9567ca1eb588ac9bf05c1fee0bb3559d2d4b686d",
+      "source_newlines": 50,
+      "imports": [
+        "Mathlib.Order.Filter.AtTopBot.Defs",
+        "Mathlib.Order.Interval.Set.Disjoint"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.Lemmas",
+      "path": "Mathlib/Data/Set/Finite/Lemmas.lean",
+      "upstream_blob": "bb9e2c30db108e6b047e6ea0fe05ef6ef022ba27",
+      "source_newlines": 98,
+      "imports": [
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Set.Finite.Basic",
+        "Mathlib.Data.Set.Lattice",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Logic.Embedding.Set"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Finset.Prod",
+      "path": "Mathlib/Data/Finset/Prod.lean",
+      "upstream_blob": "097e44badb751d9fa93f7825f251365fb388008e",
+      "source_newlines": 381,
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Union",
+        "Mathlib.Data.List.OffDiag",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "path": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      "upstream_blob": "b7faa997208659115d93cbefa5faca923d861a09",
+      "source_newlines": 1138,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Data.Finset.Sum"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.Cofinite",
+      "path": "Mathlib/Order/Filter/Cofinite.lean",
+      "upstream_blob": "d630c290d515c6d23ecf487f0e7dc2c9af7359f1",
+      "source_newlines": 339,
+      "imports": [
+        "Mathlib.Algebra.FiniteSupport.Defs",
+        "Mathlib.Data.Finite.Prod",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Set.Finite.Lemmas",
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Order.Filter.CountablyGenerated",
+        "Mathlib.Order.Filter.Ker",
+        "Mathlib.Order.Filter.Pi",
+        "Mathlib.Order.Filter.Prod",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Heyting.Boundary"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Hom.BoundedLattice",
+      "path": "Mathlib/Order/Hom/BoundedLattice.lean",
+      "upstream_blob": "fd59ccf1fb5914c8065cea59d8c5230d57e62e5a",
+      "source_newlines": 564,
+      "imports": [
+        "Mathlib.Order.Hom.Bounded",
+        "Mathlib.Order.Hom.Lattice",
+        "Mathlib.Order.SymmDiff"
+      ]
     }
   ],
   "reused_prior_modules": [
@@ -11021,17 +11157,6 @@
     "Mathlib.Util.WithWeakNamespace"
   ],
   "pending_mathlib_modules": [
-    "Mathlib.Data.ZMod.Defs",
-    "Mathlib.Order.PartialSups",
-    "Mathlib.Order.Interval.Finset.Fin",
-    "Mathlib.Order.Interval.Finset.SuccPred",
-    "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed",
-    "Mathlib.Order.Filter.AtTopBot.Disjoint",
-    "Mathlib.Data.Set.Finite.Lemmas",
-    "Mathlib.Data.Finset.Prod",
-    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
-    "Mathlib.Order.Filter.Cofinite",
-    "Mathlib.Order.Hom.BoundedLattice",
     "Mathlib.Data.Finset.Filter",
     "Mathlib.Data.Finite.Defs",
     "Mathlib.Tactic.Measurability",
@@ -11203,7 +11328,24 @@
     "Mathlib.Data.List.Forall2",
     "Mathlib.Data.Finset.Lattice.Prod",
     "Mathlib.Order.Closure",
-    "Mathlib.Order.ConditionallyCompleteLattice.Finset"
+    "Mathlib.Order.ConditionallyCompleteLattice.Finset",
+    "Mathlib.Algebra.Group.Fin.Basic",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Data.Finset.Fin",
+    "Mathlib.Order.Interval.Set.Fin",
+    "Mathlib.Order.Interval.Set.SuccPred",
+    "Mathlib.Order.GaloisConnection.Basic",
+    "Mathlib.Logic.Embedding.Set",
+    "Mathlib.Data.List.OffDiag",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+    "Mathlib.Data.Finite.Prod",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Order.Filter.Ker",
+    "Mathlib.Order.Filter.Pi",
+    "Mathlib.Order.Heyting.Boundary",
+    "Mathlib.Order.Hom.Bounded",
+    "Mathlib.Order.Hom.Lattice"
   ],
   "non_mathlib_import_frontier": [
     "Aesop",
