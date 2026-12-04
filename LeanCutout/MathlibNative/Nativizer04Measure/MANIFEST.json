@@ -17,26 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 136,
-  "new_source_lines": 53710,
-  "mathlib_modules": 793,
-  "mathlib_source_lines": 230269,
+  "new_modules": 151,
+  "new_source_lines": 60440,
+  "mathlib_modules": 808,
+  "mathlib_source_lines": 236999,
   "pending": [
-    "Mathlib.Data.Fintype.Order",
-    "Mathlib.Data.Finset.Fin",
-    "Mathlib.Order.Interval.Set.Fin",
-    "Mathlib.Data.Countable.Basic",
-    "Mathlib.Data.Fintype.Pigeonhole",
-    "Mathlib.Logic.Encodable.Basic",
-    "Mathlib.Order.Interval.Finset.Defs",
-    "Mathlib.Order.Interval.Set.SuccPred",
-    "Mathlib.Order.Filter.AtTopBot.Defs",
-    "Mathlib.Order.Filter.Basic",
-    "Mathlib.Order.Filter.Map",
-    "Mathlib.Data.Fintype.Powerset",
-    "Mathlib.Logic.Embedding.Set",
-    "Mathlib.Order.Filter.Finite",
-    "Mathlib.Data.List.OffDiag",
     "Mathlib.Data.Nat.Choose.Basic",
     "Mathlib.Logic.Equiv.List",
     "Mathlib.Order.Preorder.Finite",
@@ -115,7 +100,19 @@
     "Mathlib.Data.Set.Finite.Powerset",
     "Mathlib.Data.Set.Finite.Range",
     "Mathlib.Data.Fintype.Option",
-    "Mathlib.Order.Interval.Multiset"
+    "Mathlib.Order.Interval.Multiset",
+    "Mathlib.Data.Finset.Order",
+    "Mathlib.Order.Atoms",
+    "Mathlib.Data.Fin.Embedding",
+    "Mathlib.Order.Fin.Basic",
+    "Mathlib.Data.Fin.Tuple.Basic",
+    "Mathlib.Data.ENat.Defs",
+    "Mathlib.Logic.Equiv.Nat",
+    "Mathlib.Data.Fin.Basic",
+    "Mathlib.Data.Finset.Preimage",
+    "Mathlib.Order.CompleteLattice.Finset",
+    "Mathlib.Data.List.Count",
+    "Mathlib.Data.List.Enum"
   ],
   "external_imports": [
     "Aesop",
@@ -4572,6 +4569,90 @@
     "Mathlib.Data.Finset.Max": [
       "Mathlib.Data.Finset.Card",
       "Mathlib.Data.Finset.Lattice.Fold"
+    ],
+    "Mathlib.Data.Fintype.Order": [
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Finset.Order",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.Data.Set.Finite.Range",
+      "Mathlib.Order.Atoms",
+      "Mathlib.Data.Finite.Prod",
+      "Mathlib.Order.ConditionallyCompleteLattice.Finset"
+    ],
+    "Mathlib.Data.Finset.Fin": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fin.Embedding"
+    ],
+    "Mathlib.Order.Interval.Set.Fin": [
+      "Mathlib.Order.Fin.Basic",
+      "Mathlib.Order.Interval.Set.UnorderedInterval"
+    ],
+    "Mathlib.Data.Countable.Basic": [
+      "Mathlib.Data.Countable.Defs",
+      "Mathlib.Data.Fin.Tuple.Basic",
+      "Mathlib.Data.ENat.Defs",
+      "Mathlib.Logic.Equiv.Nat"
+    ],
+    "Mathlib.Data.Fintype.Pigeonhole": [
+      "Mathlib.Data.Finset.Union",
+      "Mathlib.Data.Fintype.EquivFin"
+    ],
+    "Mathlib.Logic.Encodable.Basic": [
+      "Mathlib.Data.Countable.Defs",
+      "Mathlib.Data.Fin.Basic",
+      "Mathlib.Data.Nat.Find",
+      "Mathlib.Data.PNat.Equiv",
+      "Mathlib.Logic.Equiv.Nat",
+      "Mathlib.Order.Directed",
+      "Mathlib.Order.RelIso.Basic"
+    ],
+    "Mathlib.Order.Interval.Finset.Defs": [
+      "Mathlib.Data.Finset.Preimage",
+      "Mathlib.Data.Finset.Prod",
+      "Mathlib.Order.Hom.WithTopBot",
+      "Mathlib.Order.Interval.Set.UnorderedInterval"
+    ],
+    "Mathlib.Order.Interval.Set.SuccPred": [
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Order.SuccPred.Basic"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Defs": [
+      "Mathlib.Data.Set.Piecewise",
+      "Mathlib.Order.Filter.Basic"
+    ],
+    "Mathlib.Order.Filter.Basic": [
+      "Mathlib.Algebra.Group.Pi.Basic",
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Order.Filter.Defs",
+      "Mathlib.Tactic.ToFun"
+    ],
+    "Mathlib.Order.Filter.Map": [
+      "Mathlib.Control.Basic",
+      "Mathlib.Data.Set.Lattice.Image",
+      "Mathlib.Order.Filter.Basic"
+    ],
+    "Mathlib.Data.Fintype.Powerset": [
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Fintype.EquivFin"
+    ],
+    "Mathlib.Logic.Embedding.Set": [
+      "Mathlib.Data.Set.Notation",
+      "Mathlib.Order.SetNotation",
+      "Mathlib.Logic.Embedding.Basic",
+      "Mathlib.Logic.Pairwise",
+      "Mathlib.Data.Set.Image"
+    ],
+    "Mathlib.Order.Filter.Finite": [
+      "Mathlib.Data.Set.Finite.Lattice",
+      "Mathlib.Order.CompleteLattice.Finset",
+      "Mathlib.Order.Filter.Basic"
+    ],
+    "Mathlib.Data.List.OffDiag": [
+      "Mathlib.Data.List.Count",
+      "Mathlib.Data.List.Enum",
+      "Mathlib.Data.List.Nodup",
+      "Mathlib.Data.List.Perm.Basic",
+      "Mathlib.Data.Nat.Notation"
     ]
   },
   "compiler_run": false,
