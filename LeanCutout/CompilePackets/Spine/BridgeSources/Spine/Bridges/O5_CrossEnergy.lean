@@ -176,9 +176,14 @@ theorem relativeEnergy_of_crossIdentity
   have hd : (∫ r in (0:ℝ)..T,‖gu r-gv r‖^2) =
       (∫ r in (0:ℝ)..T,‖gu r‖^2) + (∫ r in (0:ℝ)..T,‖gv r‖^2)
         - 2*(∫ r in (0:ℝ)..T,⟪gu r,gv r⟫_ℝ) := by
-    simp_rw [norm_sub_sq_real]
-    rw [intervalIntegral.integral_sub (hiu.add hiv) (hic.const_mul 2),
-      intervalIntegral.integral_add hiu hiv,intervalIntegral.integral_const_mul]
+    calc
+      _ = ∫ r in (0:ℝ)..T,
+          (‖gu r‖^2+‖gv r‖^2)-2*⟪gu r,gv r⟫_ℝ := by
+        apply intervalIntegral.integral_congr_ae
+        exact Eventually.of_forall fun r _ => by rw [norm_sub_sq_real]; ring
+      _ = _ := by
+        rw [intervalIntegral.integral_sub (hiu.add hiv) (hic.const_mul 2),
+          intervalIntegral.integral_add hiu hiv,intervalIntegral.integral_const_mul]
   rw [norm_sub_sq_real,norm_sub_sq_real,hd]
   linarith only [hu,hv,hc]
 
@@ -204,6 +209,161 @@ theorem relativeEnergy_absorb
   have hnon := mul_nonneg hν (intervalIntegral.integral_nonneg_of_ae_restrict hT hD0)
   linarith only [hrel,hI,hnon]
 
+section NativeHandoff
+
+variable {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω]
+    (M : Space d Ω)
+variable [MeasurableSpace (Field M)] [BorelSpace (Field M)]
+
+private theorem cross_horizon_nonneg (n : ℕ) : 0 ≤ horizon n := by
+  unfold horizon
+  positivity
+
+/-- At every finite-action graph prefix the exact graph kinetic-energy
+bound yields the real gradient-energy inequality, once the supplied
+physical gradient agrees with its Fourier H¹ charge a.e. -/
+theorem graph_gradient_energy {S : Type*}
+    (datum : S → Field M) (G : Field M → ℝ≥0∞)
+    {ν : ℝ} (hν : 0 < ν) {a : S} {n : ℕ}
+    (u : PrefixPath M n)
+    (hu : (a,u) ∈ physicalPrefixGraph M datum ν n G)
+    {J : Type*} [NormedAddCommGroup J]
+    (gu : ℝ → J)
+    (hi : IntegrableOn (fun r => ‖gu r‖^2) (Icc 0 (horizon n)))
+    (hG : ∀ᵐ r ∂volume.restrict (Icc 0 (horizon n)),
+      G (extendPath M u r) = ENNReal.ofReal (‖gu r‖^2)) :
+    ∀ t ∈ Icc 0 (horizon n),
+      ‖extendPath M u t‖^2+2*ν*(∫ r in (0:ℝ)..t,‖gu r‖^2) ≤
+        ‖extendPath M u 0‖^2 := by
+  intro t ht
+  have henergy : (a,u) ∈ energyGraph (S:=S) M ν n G := hu.2.2.2
+  have h0 : (0:ℝ) ∈ Icc 0 (horizon n) := ⟨le_rfl,cross_horizon_nonneg n⟩
+  have H : u ∈ intervalEnergySet M n G ν 0 t := by
+    unfold energyGraph at henergy
+    exact mem_iInter.mp (mem_iInter.mp (mem_iInter.mp henergy ⟨0,h0⟩) ⟨t,ht⟩) ht.1
+  let R := (‖extendPath M u 0‖^2-‖extendPath M u t‖^2)/(2*ν)
+  have hR : 0 ≤ R := div_nonneg (sub_nonneg.mpr H.1) (by positivity)
+  have hsub : Icc (0:ℝ) t ⊆ Icc 0 (horizon n) := Icc_subset_Icc le_rfl ht.2
+  have he : windowDissipation M n G 0 t u =
+      ENNReal.ofReal (∫ r in Icc 0 t,‖gu r‖^2) := by
+    unfold windowDissipation
+    rw [ofReal_integral_eq_lintegral_ofReal (hi.mono_set hsub)
+      (Eventually.of_forall fun r => sq_nonneg ‖gu r‖)]
+    exact lintegral_congr_ae (hG.filter_mono
+      (ae_mono (Measure.restrict_mono hsub le_rfl)))
+  have hb : windowDissipation M n G 0 t u ≤ ENNReal.ofReal R := H.2
+  rw [he] at hb
+  have hr := ENNReal.ofReal_le_ofReal_iff hR |>.mp hb
+  rw [intervalIntegral.integral_of_le ht.1,← integral_Icc_eq_integral_Ioc]
+  change (∫ r in Icc 0 t,‖gu r‖^2) ≤ R at hr
+  have hr' := (le_div_iff₀ (show 0 < 2*ν by positivity)).mp hr
+  linarith only [hr']
+
+/-- The spatial cross-rate estimate, with the Sobolev embedding constant
+absorbed into K, has precisely the MMSM coefficient after Young
+absorption. This is a scalar theorem; establishing the spatial
+trilinear estimate itself remains a native analytic obligation. -/
+theorem serrin_absorb_of_midpoint {ν K U X Y N : ℝ}
+    (hν : 0 < ν) (hK : 0 ≤ K) (hU : 0 ≤ U) (hX : 0 ≤ X) (hY : 0 ≤ Y)
+    (hN : 2*N ≤ 2*K*Real.sqrt U*X*Real.sqrt (Y*X)) :
+    2*N ≤ ν*X^2+(2*K^4/ν^3)*U^2*Y^2 := by
+  have H := serrin_young_absorb hν hK (Real.sqrt_nonneg U) hX hY
+  have he : (Real.sqrt U)^4 = U^2 := by
+    calc
+      _ = ((Real.sqrt U)^2)^2 := by ring
+      _ = _ := by rw [Real.sq_sqrt hU]
+  rw [he] at H
+  exact hN.trans H
+
+/-- Direct O5 comparison handoff from the physical cross balance.
+Both gradient-energy inequalities are obtained from the existing
+graph and LH witness. The remaining analytic assumptions are the
+physical gradient calibration, integrability of the indicated
+cross terms, the cross balance and the spatial trilinear bound. -/
+theorem GGH_PHYSICAL_PREFIX_COMPARE_OF_CROSS_BALANCE
+    {S J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J]
+    (datum : S → Field M) (mid G : Field M → ℝ≥0∞)
+    (hm : Measurable mid)
+    {ν K : ℝ} (hν : 0 < ν) (hK : 0 ≤ K) {a : S} {n : ℕ}
+    (p : LHPath M ν (datum a)) (u : PrefixPath M n)
+    (hu : (a,u) ∈ finitePrefixGraph M mid ν n (physicalPrefixGraph M datum ν n G))
+    (gu gv : ℝ → J) (N : ℝ → ℝ)
+    (hiu : IntegrableOn (fun r => ‖gu r‖^2) (Icc 0 (horizon n)))
+    (hiv : IntegrableOn (fun r => ‖gv r‖^2) (Icc 0 (horizon n)))
+    (hic : IntegrableOn (fun r => ⟪gu r,gv r⟫_ℝ) (Icc 0 (horizon n)))
+    (hin : IntegrableOn N (Icc 0 (horizon n)))
+    (hgu : ∀ᵐ r ∂volume.restrict (Icc 0 (horizon n)),
+      G (extendPath M u r) = ENNReal.ofReal (‖gu r‖^2))
+    (hgv : ∀ᵐ r ∂volume.restrict (Icc 0 (horizon n)),
+      ‖gv r‖^2 = dissip M p.2.grad r)
+    (hcross : ∀ t ∈ Icc 0 (horizon n),
+      ⟪extendPath M u t,p.1 t⟫_ℝ-⟪extendPath M u 0,p.1 0⟫_ℝ =
+      -2*ν*(∫ r in (0:ℝ)..t,⟪gu r,gv r⟫_ℝ)-∫ r in (0:ℝ)..t,N r)
+    (hspatial : ∀ᵐ r ∂volume.restrict (Icc 0 (horizon n)),
+      2*N r ≤ 2*K*Real.sqrt ((mid (extendPath M u r)).toReal)*
+        ‖gu r-gv r‖*Real.sqrt (‖extendPath M u r-p.1 r‖*‖gu r-gv r‖)) :
+    ∀ t ∈ Icc 0 (horizon n), p.1 t = extendPath M u t := by
+  let C := 2*K^4
+  let b := serrinCoefficient M mid C ν u
+  let e := comparisonEnergy M p u
+  let D := fun r : ℝ => ‖gu r-gv r‖^2
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  have he0 : ∀ r : ℝ, 0 ≤ e r := by
+    intro r
+    unfold e comparisonEnergy
+    positivity
+  have hb := serrinCoefficient_integrable M mid hm C ν u hu.2
+  have heBound := comparisonEnergy_bounded_of_graph M datum G hν p u hu.1
+  have hbe : IntegrableOn (fun r => b r*e r) (Icc 0 (horizon n)) := by
+    apply hb.mul_bdd (comparisonEnergy_measurable M p u).aestronglyMeasurable
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
+    simpa only [e,Real.norm_eq_abs,abs_of_nonneg (he0 r)] using heBound r hr
+  have hD : IntegrableOn D (Icc 0 (horizon n)) := by
+    have H := (hiu.sub (hic.const_mul 2)).add hiv
+    apply H.congr_fun
+    intro r _
+    simp [D,norm_sub_sq_real]
+  apply GGH_PHYSICAL_PREFIX_COMPARE_OF_CROSS_TEST M datum mid G hm hν hC p u hu
+  intro t ht
+  have hsub : Icc (0:ℝ) t ⊆ Icc 0 (horizon n) := Icc_subset_Icc le_rfl ht.2
+  have int {f : ℝ → ℝ} (hf : IntegrableOn f (Icc 0 (horizon n))) :
+      IntervalIntegrable f volume 0 t :=
+    (intervalIntegrable_iff_integrableOn_Icc_of_le ht.1).2 (hf.mono_set hsub)
+  have hvEnergy : ‖p.1 t‖^2+2*ν*(∫ r in (0:ℝ)..t,‖gv r‖^2) ≤ ‖p.1 0‖^2 := by
+    rw [intervalIntegral.integral_of_le ht.1,← integral_Icc_eq_integral_Ioc]
+    rw [integral_congr_ae (hgv.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))),
+      p.2.initial]
+    exact p.2.energy t ht.1
+  have hrel := relativeEnergy_of_crossIdentity (extendPath M u) p.1 gu gv N ν ht.1
+    (int hiu) (int hiv) (int hic) (int hin)
+    (graph_gradient_energy M datum G hν u hu.1 gu hiu hgu t ht)
+    hvEnergy (hcross t ht)
+  have hzero : (0:ℝ) ∈ Icc 0 (horizon n) := ⟨le_rfl,cross_horizon_nonneg n⟩
+  have hread (r : ℝ) (hr : r ∈ Icc 0 (horizon n)) :
+      e r = ‖extendPath M u r-p.1 r‖^2 := by
+    rw [e,comparisonEnergy_on_window M p u r hr,norm_sub_rev]
+  have hz : e 0 = 0 := by
+    rw [hread 0 hzero,show extendPath M u 0 = datum a from hu.1.1.1,p.2.initial,sub_self,norm_zero]
+    norm_num
+  have hpoint : ∀ᵐ r ∂volume.restrict (Icc 0 t),2*N r ≤ ν*D r+b r*e r := by
+    filter_upwards [hspatial.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl)),
+      ae_restrict_mem measurableSet_Icc] with r hr hrt
+    have H := serrin_absorb_of_midpoint hν hK ENNReal.toReal_nonneg
+      (norm_nonneg (gu r-gv r)) (norm_nonneg (extendPath M u r-p.1 r)) hr
+    rw [hread r (hsub hrt)]
+    unfold D b serrinCoefficient C
+    rw [ENNReal.toReal_div,ENNReal.toReal_pow,ENNReal.toReal_ofReal (by positivity)]
+    convert H using 1 <;> ring
+  have H := relativeEnergy_absorb ht.1 hν.le (int hD) (int hin) (int hbe)
+    (Eventually.of_forall fun r => sq_nonneg ‖gu r-gv r‖) hpoint
+    (show e t+2*ν*(∫ r in (0:ℝ)..t,D r) ≤ e 0+2*(∫ r in (0:ℝ)..t,N r) by
+      rw [hread t ht,hread 0 hzero]
+      exact hrel)
+  simpa only [hz,zero_add] using H
+
+end NativeHandoff
+
+#check @GGH_PHYSICAL_PREFIX_COMPARE_OF_CROSS_BALANCE
 #check @integral_product_primitive
 #check @finite_test_cross_identity
 #check @finite_test_cross_limit
