@@ -1,0 +1,49 @@
+{
+  "_worked_through_begin": "WORKED_THROUGH_BEGIN",
+  "former_path": "LeanCutout/PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.json",
+  "original_blob": "9b2ea2ffc0da257774ad80a529876c79e4b6f30a",
+  "source_parent": "5d0d7f17e3fcee2c8c20e8d09649a245f1c3e0e6",
+  "filename_state": "_done",
+  "disposition": "merged_into_compact_methboke_snapshot_register_and_retired",
+  "evidence_promotion": "none",
+  "worked_through_summary": {
+    "schema": "GGH_PRIMARY_SNAPSHOT_SUBMODULE_READBACKS_V1",
+    "former_project_goal": "GGH_REGULAR_REPRESENTATION",
+    "batch": 58,
+    "lane": "E05",
+    "repository": "randogelist/Methboke",
+    "revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+    "submodule_path": "LeanCutout/MethbokeFull",
+    "source_records": 16,
+    "modules": [
+      "MethbokeAddon.FDSN.FamilyContracts",
+      "MethbokeAddon.FDSN.FamilySmallness",
+      "MethbokeAddon.FDSN.LocalizedFront",
+      "MethbokeAddon.FDSN.LocalizedResidual",
+      "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+      "MethbokeAddon.FDSN.ActiveTriad",
+      "MethbokeAddon.FDSN.LocalizedForceSeparation",
+      "MethbokeAddon.FDSN.LocalizedPairSeparation",
+      "MethbokeAddon.FDSN.TimeBump",
+      "MethbokeAddon.FDSNR3.CorrectionAdmission",
+      "MethbokeAddon.FDSNR3.CrossingTimePhase",
+      "MethbokeAddon.FDSNR3.FrequencyCutoff",
+      "MethbokeAddon.FDSNR3.LocalizedSeed",
+      "MethbokeAddon.FDSNR3.PhysicalFamily",
+      "MethbokeAddon.FDSNR3.TranslationRigidity",
+      "MethbokeAddon.FeffermanFamily.LocalDifferential"
+    ],
+    "merged_destination": "LeanCutout/METHBOKE_SUBMODULES.json",
+    "reason_for_retirement": "The dedicated Batch-58 record duplicated the sole retained Methboke gitlink and its Markdown companion linked to a deleted extraction dashboard. Its logical lane is now recorded in the compact current snapshot register.",
+    "preserved_limits": [
+      "16/16 meant source readback and native-path registration only",
+      "transitive import closure was not established by this lane",
+      "Lean compilation, theorem audit, and proof certification were not established",
+      "no cross-revision alias or evidence migration was adopted",
+      "source blob identities remain in the original blob and Git history",
+      "no new digest was computed"
+    ]
+  },
+  "recovery": "The complete original JSON remains recoverable from the original blob and Git history.",
+  "_worked_through_end": "WORKED_THROUGH_END"
+}

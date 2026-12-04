@@ -21,6 +21,39 @@
     "MethbokeAddon.FDSNR3",
     "SingularClosure"
   ],
+  "historical_source_readback_lane": {
+    "former_schema": "GGH_PRIMARY_SNAPSHOT_SUBMODULE_READBACKS_V1",
+    "batch": 58,
+    "lane": "E05",
+    "exact_revision": "fb78468d9a9e3b6586b06b3461d485a4127a37e3",
+    "source_records": 16,
+    "modules": [
+      "MethbokeAddon.FDSN.FamilyContracts",
+      "MethbokeAddon.FDSN.FamilySmallness",
+      "MethbokeAddon.FDSN.LocalizedFront",
+      "MethbokeAddon.FDSN.LocalizedResidual",
+      "MethbokeAddon.EhrenfestObstruction.CrossTransport",
+      "MethbokeAddon.FDSN.ActiveTriad",
+      "MethbokeAddon.FDSN.LocalizedForceSeparation",
+      "MethbokeAddon.FDSN.LocalizedPairSeparation",
+      "MethbokeAddon.FDSN.TimeBump",
+      "MethbokeAddon.FDSNR3.CorrectionAdmission",
+      "MethbokeAddon.FDSNR3.CrossingTimePhase",
+      "MethbokeAddon.FDSNR3.FrequencyCutoff",
+      "MethbokeAddon.FDSNR3.LocalizedSeed",
+      "MethbokeAddon.FDSNR3.PhysicalFamily",
+      "MethbokeAddon.FDSNR3.TranslationRigidity",
+      "MethbokeAddon.FeffermanFamily.LocalDifferential"
+    ],
+    "readback_status": "EXACT_PIN_AND_UPSTREAM_UTF8_SOURCE_READBACK_RECORDED_HISTORICALLY",
+    "verification": "NOT_RUN",
+    "import_status": "SOURCE_AVAILABLE_TRANSITIVE_CLOSURE_NOT_ESTABLISHED_BY_THIS_LANE",
+    "former_records": [
+      "LeanCutout/PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.md",
+      "LeanCutout/PRIMARY_SNAPSHOT_SUBMODULE_READBACKS.json"
+    ],
+    "source_blob_identities": "Preserved in the former JSON blob and Git history; not promoted or recomputed here."
+  },
   "retired_gitlink_sets": {
     "branch_snapshots": {
       "count": 7,
@@ -43,7 +76,8 @@
   },
   "limits": [
     "This register does not infer byte equality or theorem equivalence between the retained snapshot and any retired historical revision.",
-    "Historical exact revisions and their former source identities remain recoverable from Git history and the upstream repository.",
+    "The historical 16/16 lane established exact source readback and native-path registration only.",
+    "Historical exact revisions and former source identities remain recoverable from Git history and the upstream repository.",
     "No Lean, Lake, kernel audit, hash computation, work-pass promotion, certification, database admission, or publication was performed."
   ]
 }
