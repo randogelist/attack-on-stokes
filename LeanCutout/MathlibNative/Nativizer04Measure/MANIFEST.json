@@ -17,10 +17,10 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 196,
-  "new_source_lines": 77294,
-  "mathlib_modules": 853,
-  "mathlib_source_lines": 253853,
+  "new_modules": 211,
+  "new_source_lines": 83940,
+  "mathlib_modules": 868,
+  "mathlib_source_lines": 260499,
   "pending": [
     "Mathlib.Topology.Bornology.Constructions",
     "Mathlib.Algebra.Group.Embedding",
@@ -35,23 +35,13 @@
     "Mathlib.Order.Interval.Set.OrdConnectedComponent",
     "Mathlib.Topology.Separation.Regular",
     "Mathlib.Topology.EMetricSpace.Basic",
-    "Mathlib.Data.Finset.Basic",
-    "Mathlib.Data.Finset.Image",
-    "Mathlib.Data.Finset.Lattice.Lemmas",
-    "Mathlib.Data.Finset.Fold",
     "Mathlib.Data.Multiset.Bind",
     "Mathlib.Algebra.Group.Submonoid.Defs",
     "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
     "Mathlib.Algebra.Group.Submonoid.Basic",
-    "Mathlib.Data.Finset.Lattice.Fold",
     "Mathlib.Data.Finset.Lattice.Union",
     "Mathlib.Data.Multiset.Powerset",
     "Mathlib.Data.Set.Pairwise.Lattice",
-    "Mathlib.Data.Fin.Rev",
-    "Mathlib.Algebra.Group.ModEq",
-    "Mathlib.Data.Nat.GCD.Basic",
-    "Mathlib.Data.Fintype.Card",
-    "Mathlib.Data.List.NodupEquivFin",
     "Mathlib.Data.Set.Finite.Powerset",
     "Mathlib.Data.Set.Finite.Range",
     "Mathlib.Data.Fintype.Option",
@@ -60,16 +50,11 @@
     "Mathlib.Order.Atoms",
     "Mathlib.Data.Fin.Embedding",
     "Mathlib.Order.Fin.Basic",
-    "Mathlib.Data.Fin.Tuple.Basic",
-    "Mathlib.Data.ENat.Defs",
-    "Mathlib.Logic.Equiv.Nat",
     "Mathlib.Data.Fin.Basic",
     "Mathlib.Data.Finset.Preimage",
     "Mathlib.Order.CompleteLattice.Finset",
     "Mathlib.Data.List.Count",
     "Mathlib.Data.List.Enum",
-    "Mathlib.Logic.Denumerable",
-    "Mathlib.Order.Minimal",
     "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
     "Mathlib.Data.Fintype.Sets",
     "Mathlib.Data.Multiset.Sum",
@@ -126,7 +111,24 @@
     "Mathlib.Topology.Algebra.Support",
     "Mathlib.Topology.Order.IntermediateValue",
     "Mathlib.Topology.Order.IsLUB",
-    "Mathlib.Topology.EMetricSpace.Pi"
+    "Mathlib.Topology.EMetricSpace.Pi",
+    "Mathlib.Data.Nat.Bits",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.Data.List.Duplicate",
+    "Mathlib.Data.List.Sort",
+    "Mathlib.Data.List.MinMax",
+    "Mathlib.Data.Nat.Order.Lemmas",
+    "Mathlib.Data.Fin.SuccPred",
+    "Mathlib.Data.Multiset.Lattice",
+    "Mathlib.Data.Finset.Attach",
+    "Mathlib.Data.Finset.Disjoint",
+    "Mathlib.Data.Finset.Erase",
+    "Mathlib.Data.Finset.Range",
+    "Mathlib.Data.Finset.SDiff",
+    "Mathlib.Data.Multiset.Basic",
+    "Mathlib.Data.Finset.Insert",
+    "Mathlib.Data.Finset.Lattice.Basic",
+    "Mathlib.Data.Multiset.Fold"
   ],
   "external_imports": [
     "Aesop",
@@ -141,6 +143,7 @@
     "Batteries.CodeAction.Attr",
     "Batteries.Control.AlternativeMonad",
     "Batteries.Control.Nondet.Basic",
+    "Batteries.Data.Fin.Lemmas",
     "Batteries.Data.List.Basic",
     "Batteries.Data.List.Lemmas",
     "Batteries.Data.List.Perm",
@@ -4894,6 +4897,96 @@
     ],
     "Mathlib.Topology.EMetricSpace.Diam": [
       "Mathlib.Topology.EMetricSpace.Pi"
+    ],
+    "Mathlib.Data.Fin.Tuple.Basic": [
+      "Mathlib.Data.Fin.Rev",
+      "Mathlib.Data.Nat.Find",
+      "Mathlib.Order.Fin.Basic",
+      "Batteries.Data.Fin.Lemmas"
+    ],
+    "Mathlib.Data.ENat.Defs": [
+      "Batteries.Tactic.Alias",
+      "Mathlib.Data.Nat.Notation",
+      "Mathlib.Order.TypeTags"
+    ],
+    "Mathlib.Logic.Equiv.Nat": [
+      "Mathlib.Data.Nat.Bits",
+      "Mathlib.Data.Nat.Pairing"
+    ],
+    "Mathlib.Data.Fintype.Card": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Fintype.Basic"
+    ],
+    "Mathlib.Data.List.NodupEquivFin": [
+      "Mathlib.Data.List.Duplicate",
+      "Mathlib.Data.List.Sort"
+    ],
+    "Mathlib.Logic.Denumerable": [
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Data.List.MinMax",
+      "Mathlib.Data.Nat.Order.Lemmas",
+      "Mathlib.Logic.Encodable.Basic"
+    ],
+    "Mathlib.Order.Minimal": [
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Order.Interval.Set.Defs",
+      "Mathlib.Order.WellFounded"
+    ],
+    "Mathlib.Data.Fin.Rev": [
+      "Mathlib.Data.Fin.SuccPred"
+    ],
+    "Mathlib.Algebra.Group.ModEq": [
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Group.Torsion",
+      "Mathlib.Tactic.TermCongr",
+      "Mathlib.Tactic.Use"
+    ],
+    "Mathlib.Data.Nat.GCD.Basic": [
+      "Mathlib.Algebra.Group.Nat.Units",
+      "Mathlib.Algebra.GroupWithZero.Divisibility",
+      "Mathlib.Algebra.GroupWithZero.Nat"
+    ],
+    "Mathlib.Data.Finset.Lattice.Fold": [
+      "Mathlib.Data.Finset.Fold",
+      "Mathlib.Data.Finset.Sum",
+      "Mathlib.Data.Multiset.Lattice",
+      "Mathlib.Data.Set.BooleanAlgebra",
+      "Mathlib.Order.Hom.BoundedLattice",
+      "Mathlib.Order.Nat"
+    ],
+    "Mathlib.Data.Finset.Basic": [
+      "Mathlib.Data.Finset.Attach",
+      "Mathlib.Data.Finset.Disjoint",
+      "Mathlib.Data.Finset.Erase",
+      "Mathlib.Data.Finset.Filter",
+      "Mathlib.Data.Finset.Range",
+      "Mathlib.Data.Finset.SDiff",
+      "Mathlib.Data.Multiset.Basic",
+      "Mathlib.Logic.Equiv.Set",
+      "Mathlib.Order.Directed",
+      "Mathlib.Order.Interval.Set.Defs",
+      "Mathlib.Data.Set.SymmDiff"
+    ],
+    "Mathlib.Data.Finset.Image": [
+      "Mathlib.Algebra.NeZero",
+      "Mathlib.Data.Finset.Attach",
+      "Mathlib.Data.Finset.Disjoint",
+      "Mathlib.Data.Finset.Erase",
+      "Mathlib.Data.Finset.Filter",
+      "Mathlib.Data.Finset.Range",
+      "Mathlib.Data.Finset.Lattice.Lemmas",
+      "Mathlib.Data.Finset.SDiff",
+      "Mathlib.Data.Fintype.Defs"
+    ],
+    "Mathlib.Data.Finset.Lattice.Lemmas": [
+      "Mathlib.Data.Finset.Insert",
+      "Mathlib.Data.Finset.Lattice.Basic"
+    ],
+    "Mathlib.Data.Finset.Fold": [
+      "Mathlib.Data.Finset.Basic",
+      "Mathlib.Data.Finset.Image",
+      "Mathlib.Data.Multiset.Fold",
+      "Mathlib.Data.Finset.Lattice.Lemmas"
     ]
   },
   "compiler_run": false,
