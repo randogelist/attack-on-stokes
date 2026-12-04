@@ -537,6 +537,123 @@
         "Mathlib.Data.Finite.Defs",
         "Mathlib.Order.Lex"
       ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/Defs.lean",
+      "upstream_blob": "c56e525e1b27840c12e79a91876d6f6186d517f5",
+      "source_newlines": 570,
+      "imports": [
+        "Mathlib.Data.Set.Countable",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Tactic.FunProp.Attr",
+        "Mathlib.Tactic.Measurability"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.CountableInter",
+      "path": "Mathlib/Order/Filter/CountableInter.lean",
+      "upstream_blob": "f516d148951496b49c8dc6545ad2bd3fb3d42507",
+      "source_newlines": 310,
+      "imports": [
+        "Mathlib.Order.Filter.Curry",
+        "Mathlib.Data.Set.Countable"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
+      "path": "Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean",
+      "upstream_blob": "6218e85fbdea7e652b075eedb23be086548795fc",
+      "source_newlines": 495,
+      "imports": [
+        "Mathlib.MeasureTheory.OuterMeasure.Induced",
+        "Mathlib.MeasureTheory.OuterMeasure.AE"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Set.Function",
+      "path": "Mathlib/Data/Set/Function.lean",
+      "upstream_blob": "e7386cd4f81f6a8aea97a7fdb240c27c0bb8eaa8",
+      "source_newlines": 1368,
+      "imports": [
+        "Mathlib.Data.Set.Prod",
+        "Mathlib.Data.Set.Restrict"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Set.Lattice.Image",
+      "path": "Mathlib/Data/Set/Lattice/Image.lean",
+      "upstream_blob": "a95c83b908a0088e59aa557cfebdef9ec79f952d",
+      "source_newlines": 621,
+      "imports": [
+        "Mathlib.Data.Set.Lattice",
+        "Mathlib.Tactic.Monotonicity.Attr"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.LinearOrder",
+      "path": "Mathlib/Order/Interval/Set/LinearOrder.lean",
+      "upstream_blob": "48e7fd837fdf8584e066785207685e724d637eb7",
+      "source_newlines": 571,
+      "imports": [
+        "Mathlib.Order.Interval.Set.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.MinMax",
+      "path": "Mathlib/Order/MinMax.lean",
+      "upstream_blob": "4e12f31ceed2adf27db3763b8097cd523191c06f",
+      "source_newlines": 174,
+      "imports": [
+        "Mathlib.Logic.OpClass",
+        "Mathlib.Order.Lattice"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.SuccPred.Basic",
+      "path": "Mathlib/Order/SuccPred/Basic.lean",
+      "upstream_blob": "169c6c0dcfdd7027cbfce3c03231247ef458d9f3",
+      "source_newlines": 919,
+      "imports": [
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Order.Cover",
+        "Mathlib.Order.Iterate"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.Interval",
+      "path": "Mathlib/Order/Filter/Interval.lean",
+      "upstream_blob": "6c44be90d1d622d5fc7a327d59a838abacd3620a",
+      "source_newlines": 272,
+      "imports": [
+        "Mathlib.Order.Interval.Set.OrdConnected",
+        "Mathlib.Order.Filter.SmallSets",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Filter.Bases.Finite"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Pi",
+      "path": "Mathlib/Order/Interval/Set/Pi.lean",
+      "upstream_blob": "2ce0bf7b0c184f1c6958d48eaff2f834fdc1ef7b",
+      "source_newlines": 316,
+      "imports": [
+        "Mathlib.Algebra.Notation.Pi.Basic",
+        "Mathlib.Data.Set.BooleanAlgebra",
+        "Mathlib.Data.Set.Piecewise",
+        "Mathlib.Order.Interval.Set.Basic",
+        "Mathlib.Order.Interval.Set.UnorderedInterval"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.OrdContinuous",
+      "path": "Mathlib/Order/OrdContinuous.lean",
+      "upstream_blob": "2c7ab0a6024db41670aa211e40ad35f5b9231db0",
+      "source_newlines": 188,
+      "imports": [
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Order.RelIso.Basic"
+      ]
     }
   ],
   "reused_prior_modules": [
@@ -550,6 +667,7 @@
     "Mathlib.Lean.Linter",
     "Mathlib.Lean.Meta.Simp",
     "Mathlib.Tactic.AdaptationNote",
+    "Mathlib.Tactic.CrossRefAttribute",
     "Mathlib.Tactic.DeclarationNames",
     "Mathlib.Tactic.Eqns",
     "Mathlib.Tactic.ExtractGoal",
@@ -593,17 +711,6 @@
     "Mathlib.Util.ParseCommand"
   ],
   "pending_mathlib_modules": [
-    "Mathlib.MeasureTheory.MeasurableSpace.Defs",
-    "Mathlib.Order.Filter.CountableInter",
-    "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
-    "Mathlib.Data.Set.Function",
-    "Mathlib.Data.Set.Lattice.Image",
-    "Mathlib.Order.Interval.Set.LinearOrder",
-    "Mathlib.Order.MinMax",
-    "Mathlib.Order.SuccPred.Basic",
-    "Mathlib.Order.Filter.Interval",
-    "Mathlib.Order.Interval.Set.Pi",
-    "Mathlib.Order.OrdContinuous",
     "Mathlib.Tactic.TFAE",
     "Mathlib.Tactic.NormNum",
     "Mathlib.Topology.Order.LeftRight",
@@ -673,7 +780,25 @@
     "Mathlib.Order.Hom.BoundedLattice",
     "Mathlib.Data.Finset.Filter",
     "Mathlib.Data.Finite.Defs",
-    "Mathlib.Order.Lex"
+    "Mathlib.Order.Lex",
+    "Mathlib.Tactic.FunProp.Attr",
+    "Mathlib.Tactic.Measurability",
+    "Mathlib.Order.Filter.Curry",
+    "Mathlib.MeasureTheory.OuterMeasure.Induced",
+    "Mathlib.MeasureTheory.OuterMeasure.AE",
+    "Mathlib.Data.Set.Restrict",
+    "Mathlib.Tactic.Monotonicity.Attr",
+    "Mathlib.Order.Interval.Set.Basic",
+    "Mathlib.Logic.OpClass",
+    "Mathlib.Order.Lattice",
+    "Mathlib.Order.Cover",
+    "Mathlib.Order.Iterate",
+    "Mathlib.Order.Interval.Set.OrdConnected",
+    "Mathlib.Algebra.Notation.Pi.Basic",
+    "Mathlib.Data.Set.BooleanAlgebra",
+    "Mathlib.Data.Set.Piecewise",
+    "Mathlib.Order.Interval.Set.UnorderedInterval",
+    "Mathlib.Order.RelIso.Basic"
   ],
   "non_mathlib_import_frontier": [
     "Aesop",
