@@ -17,25 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 24,
-  "new_source_lines": 12097,
-  "mathlib_modules": 681,
-  "mathlib_source_lines": 188656,
+  "new_modules": 38,
+  "new_source_lines": 15651,
+  "mathlib_modules": 695,
+  "mathlib_source_lines": 192210,
   "pending": [
-    "Mathlib.Data.Finset.Update",
-    "Mathlib.Data.Prod.TProd",
-    "Mathlib.Data.Set.UnionLift",
-    "Mathlib.GroupTheory.Coset.Defs",
-    "Mathlib.MeasureTheory.MeasurableSpace.Basic",
-    "Mathlib.MeasureTheory.MeasurableSpace.Instances",
-    "Mathlib.Order.Disjointed",
-    "Mathlib.Order.Filter.AtTopBot.Tendsto",
-    "Mathlib.Order.Filter.AtTopBot.Finite",
-    "Mathlib.Order.Filter.AtTopBot.Prod",
-    "Mathlib.Order.Filter.CountablyGenerated",
-    "Mathlib.Order.Filter.Lift",
-    "Mathlib.Order.Filter.AtTopBot.Basic",
-    "Mathlib.Order.Filter.IsBounded",
     "Mathlib.Order.Hom.CompleteLattice",
     "Mathlib.Data.Finset.Attr",
     "Mathlib.Data.Fintype.Defs",
@@ -58,7 +44,31 @@
     "Mathlib.Topology.Instances.Int",
     "Mathlib.Topology.Order.MonotoneContinuity",
     "Mathlib.Topology.Order.Real",
-    "Mathlib.Topology.UniformSpace.Real"
+    "Mathlib.Topology.UniformSpace.Real",
+    "Mathlib.Data.Finset.Pi",
+    "Mathlib.Logic.Function.DependsOn",
+    "Mathlib.Data.List.Nodup",
+    "Mathlib.Algebra.Quotient",
+    "Mathlib.Algebra.Group.Subgroup.MulOpposite",
+    "Mathlib.GroupTheory.GroupAction.Defs",
+    "Mathlib.Algebra.Notation.Indicator",
+    "Mathlib.Order.SupClosed",
+    "Mathlib.GroupTheory.GroupAction.IterateAct",
+    "Mathlib.Data.ZMod.Defs",
+    "Mathlib.Order.PartialSups",
+    "Mathlib.Order.Interval.Finset.Fin",
+    "Mathlib.Order.SuccPred.LinearLocallyFinite",
+    "Mathlib.Order.Interval.Finset.SuccPred",
+    "Mathlib.Order.Filter.AtTopBot.Disjoint",
+    "Mathlib.Order.Filter.Tendsto",
+    "Mathlib.Data.Set.Finite.Lemmas",
+    "Mathlib.Order.Filter.Bases.Finite",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Order.Filter.Prod",
+    "Mathlib.Data.Set.Countable",
+    "Mathlib.Order.Filter.Bases.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Order.Filter.Cofinite"
   ],
   "external_imports": [
     "Aesop",
@@ -3925,6 +3935,81 @@
       "Mathlib.Topology.Order.MonotoneContinuity",
       "Mathlib.Topology.Order.Real",
       "Mathlib.Topology.UniformSpace.Real"
+    ],
+    "Mathlib.Data.Finset.Update": [
+      "Mathlib.Data.Finset.Pi",
+      "Mathlib.Data.Fintype.Defs",
+      "Mathlib.Logic.Function.DependsOn"
+    ],
+    "Mathlib.Data.Prod.TProd": [
+      "Mathlib.Data.List.Nodup",
+      "Mathlib.Data.Set.Prod"
+    ],
+    "Mathlib.Data.Set.UnionLift": [
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Order.Directed"
+    ],
+    "Mathlib.GroupTheory.Coset.Defs": [
+      "Mathlib.Algebra.Quotient",
+      "Mathlib.Algebra.Group.Action.Opposite",
+      "Mathlib.Algebra.Group.Subgroup.MulOpposite",
+      "Mathlib.GroupTheory.GroupAction.Defs",
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic"
+    ],
+    "Mathlib.MeasureTheory.MeasurableSpace.Basic": [
+      "Mathlib.Algebra.Notation.Indicator",
+      "Mathlib.Data.Int.Cast.Pi",
+      "Mathlib.Data.Nat.Cast.Basic",
+      "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+      "Mathlib.Order.SupClosed"
+    ],
+    "Mathlib.MeasureTheory.MeasurableSpace.Instances": [
+      "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+      "Mathlib.GroupTheory.GroupAction.IterateAct",
+      "Mathlib.Data.Rat.Init",
+      "Mathlib.Data.ZMod.Defs"
+    ],
+    "Mathlib.Order.Disjointed": [
+      "Mathlib.Order.PartialSups",
+      "Mathlib.Order.Interval.Finset.Fin",
+      "Mathlib.Order.SuccPred.LinearLocallyFinite",
+      "Mathlib.Order.Interval.Finset.SuccPred"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Tendsto": [
+      "Mathlib.Order.Filter.AtTopBot.Disjoint",
+      "Mathlib.Order.Filter.Tendsto"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Finite": [
+      "Mathlib.Data.Set.Finite.Lemmas",
+      "Mathlib.Order.Filter.Bases.Finite",
+      "Mathlib.Order.Filter.AtTopBot.Basic"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Prod": [
+      "Mathlib.Data.Finset.Prod",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.Filter.Prod"
+    ],
+    "Mathlib.Order.Filter.CountablyGenerated": [
+      "Mathlib.Data.Set.Countable",
+      "Mathlib.Order.Filter.Bases.Finite"
+    ],
+    "Mathlib.Order.Filter.Lift": [
+      "Mathlib.Order.Filter.Prod",
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.Filter.Bases.Basic"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Basic": [
+      "Mathlib.Order.Filter.Bases.Basic",
+      "Mathlib.Order.Filter.AtTopBot.Tendsto",
+      "Mathlib.Order.Nat",
+      "Mathlib.Tactic.Subsingleton"
+    ],
+    "Mathlib.Order.Filter.IsBounded": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+      "Mathlib.Algebra.Order.GroupWithZero.Defs",
+      "Mathlib.Algebra.Order.Monoid.Defs",
+      "Mathlib.Order.Filter.Cofinite"
     ]
   },
   "compiler_run": false,
