@@ -1,0 +1,24 @@
+{
+  "schema": "stokes-nativizer04-measure-closed-work-scope-v1",
+  "status": "PREPARED_UNCOMPILED",
+  "source_base": "b1a1339f16aa4baf266896631999483e207036ac",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "package": "LeanCutout/MathlibNative/Nativizer04Measure",
+  "target": "+Nativizer04MeasureClosed:leanArts",
+  "closed_roots": {
+    "Mathlib.MeasureTheory.MeasurableSpace.Defs": 419,
+    "Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable": 431,
+    "Mathlib.MeasureTheory.MeasurableSpace.Instances": 494,
+    "Mathlib.MeasureTheory.MeasurableSpace.Basic": 529,
+    "Mathlib.MeasureTheory.MeasurableSpace.Constructions": 631,
+    "Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated": 667
+  },
+  "distinct_mathlib_modules": 670,
+  "excluded_staged_mathlib_modules": 333,
+  "unfinished_full_root_pending": 76,
+  "isolated_local_mathlib": true,
+  "lock_donor": "LeanCutout/MathlibNative/Nativizer04ENNReal/lake-manifest.json",
+  "manifest_scope": "Original extraction records remain historical; no missing full-root imports recovered by this change.",
+  "native_pass": false
+}
