@@ -49,6 +49,44 @@ scale. It does not close the quantified theorem. Old checkpoint `92` and
 `95–100` are downstream provider binding, assembly, native work-pass, audit,
 and register-update tasks; they do not add another mathematical route.
 
+### Exact fixed-law closure endpoint
+
+The irreducible probability statement is now recorded in
+[`T3_FIXED_LAW_CLOSURE.md`](T3_FIXED_LAW_CLOSURE.md):
+
+```text
+T3_PREFIX_TIGHTNESS(ν):
+  for every ε > 0, one finite M controls the projected-horizon action
+  in probability at arbitrarily large physical cutoffs.
+```
+
+Under the historical measurable-action and escape interfaces, this statement
+is equivalent to ordinary torus regularity almost surely. With the null
+regular-to-selected lift gap it yields the current `CoverageRoute`.
+
+Two concrete sufficient endpoints are registered:
+
+```text
+T3_RESOLUTION_PASS_MASS
+```
+
+uses the existing coarse-to-fine stability theorem and asks for arbitrarily
+high mass of self-consistent pairs `n ≥ N(M)` whose cutoff-`n` action through
+the capped horizon is at most `M`;
+
+```text
+T3_CERTIFICATE_MASS_EXHAUSTION
+```
+
+uses explicit finite Gaussian prefix certificates whose sound lower bounds
+tend to one.
+
+The first route exposes the remaining quantifier circularity: fixed-cutoff
+finiteness gives a threshold after the cutoff is chosen, while stability
+chooses the cutoff after the threshold. A uniform probability estimate is
+needed to produce a self-consistent pair. The second route avoids that
+fixed-point but still needs sound certificate lists of mass approaching one.
+
 The action route should terminate at:
 
 ```lean
@@ -76,7 +114,7 @@ remains open. Its current inputs are:
 | `SM03` | Window restriction/global realization is consumed by `coverage_of_sections` or `coverage_of_realization`. |
 | `SM04` | Null exceptional sets are `MMSM-X`; additional meagreness or nowhere-dense claims are separate. |
 | `SM-T01`–`SM-T07` | Historical torus-provider evidence. Reconnect their exact current declarations before using them in the one-file spine. |
-| `SM-T08` | Open fixed-law action provider; normalized open core is recorded in the T3 plan. |
+| `SM-T08` | Open fixed-law action provider; exact closure endpoints are recorded in `T3_FIXED_LAW_CLOSURE.md`. |
 | `SM-T09` | Open T3 specialization. |
 | `SM-T10` | Historical finite-section evidence; the current generic finite-section source is prepared and uncompiled. |
 | `SM-IFF` | Lateral cross-domain transfer, not a prerequisite of direct all-cell assembly. |
@@ -88,6 +126,11 @@ reported checked at source commit
 `6f0c6446ded9a8ba72bb9e4fa484101e640c6452` with Lean 4.33.0. The retired
 ZERGRUSH notebook also cited checks at historical commits for selected law,
 measurability, action, and lift declarations.
+
+The fixed-law closure analysis additionally reread the historical selected
+T3 sources at commit `8489f784ab1e936e2b1aa74471098aa1b4250b8f`, including cylinder tightness,
+coarse-to-fine stability, initial caps, Gaussian certificate probabilities,
+and dynamical-tail estimates.
 
 That evidence remains attached only to those exact historical declarations.
 The former `B-Tier-Major-Major` paths are deleted and are not current source

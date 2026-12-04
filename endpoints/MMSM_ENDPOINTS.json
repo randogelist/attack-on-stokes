@@ -106,6 +106,7 @@
       "endpoint": "Per-cell FrontierAt at d=3 and domain=torus, for every positive viscosity; later consumed by MMSM-F.",
       "status": "open",
       "canonical_plan": "endpoints/T3_STRONG_MEASUREMAN_PLAN.md",
+      "fixed_law_closure": "endpoints/T3_FIXED_LAW_CLOSURE.md",
       "current_open_input": "A fixed-law full-mass provider, historically labelled SM-T08, plus current-source binding of the fixed law, selected model, and NativeSpine.",
       "historical_checked_components": "Historical source checks do not certify the consolidated one-file spine or a current T3 specialization.",
       "zergrush_integration": {
@@ -130,10 +131,42 @@
         ],
         "historical_example_not_sufficient": "A written estimate at viscosity 8 and one scale does not establish arbitrary tolerance at every positive viscosity."
       },
+      "exact_probability_endpoint": {
+        "id": "T3_PREFIX_TIGHTNESS",
+        "statement": "For every epsilon > 0, one finite threshold M makes the projected-horizon action tail smaller than epsilon at arbitrarily large cutoffs.",
+        "role": "Under measurable actions and eventual escape, this is equivalent to ordinary torus regularity almost surely.",
+        "status": "open"
+      },
+      "sufficient_routes": [
+        {
+          "id": "T3_RESOLUTION_PASS_MASS",
+          "statement": "For every tolerance, produce a high-mass capped event and a self-consistent pair n >= N(M) whose cutoff-n action through the capped horizon is at most M on arbitrarily high mass.",
+          "remaining_issue": "Fixed-cutoff finiteness and the deterministic resolution theorem have opposite threshold/cutoff quantifier order; a uniform probability estimate is required.",
+          "status": "open"
+        },
+        {
+          "id": "T3_CERTIFICATE_MASS_EXHAUSTION",
+          "statement": "Construct finite residual-certificate lists with explicit fixed-Gaussian lower bounds tending to one and a common finite native budget on every certified sample.",
+          "remaining_issue": "Sound high-mass certificate construction is open; positive-mass examples and one fixed tolerance are insufficient.",
+          "status": "open"
+        }
+      ],
       "current_provider_outputs": {
         "T3-C": "fixed Gaussian law, selected torus model, and measurable admitted event",
         "T3-N": "NativeSpine and exact-readout soundness",
         "T3-P": "CoverageRoute, equivalently full selected mass"
+      },
+      "historical_source_reparse": {
+        "commit": "8489f784ab1e936e2b1aa74471098aa1b4250b8f",
+        "files": [
+          "StrongMeasuremanCylinderBounds.lean",
+          "StrongMeasuremanCylinderMass.lean",
+          "StrongMeasuremanCutoffStability.lean",
+          "StrongMeasuremanInitialCap.lean",
+          "StrongMeasuremanCertificateProbability.lean",
+          "StrongMeasuremanDynamicalTail.lean"
+        ],
+        "evidence_promotion": false
       }
     },
     "R3_STRONG_MEASUREMAN": {
