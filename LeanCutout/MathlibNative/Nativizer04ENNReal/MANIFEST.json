@@ -18,26 +18,30 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 49,
-  "new_source_lines": 20208,
-  "mathlib_modules": 553,
-  "mathlib_source_lines": 152371,
+  "new_modules": 63,
+  "new_source_lines": 23429,
+  "mathlib_modules": 567,
+  "mathlib_source_lines": 155592,
   "pending": [
-    "Mathlib.Tactic.FieldSimp",
-    "Mathlib.Tactic.Ring",
-    "Mathlib.Tactic.Abel",
-    "Mathlib.Algebra.Group.Action.Hom",
-    "Mathlib.Algebra.Module.Opposite",
-    "Mathlib.Algebra.Regular.Opposite",
-    "Mathlib.Algebra.Order.Group.Action.Synonym",
-    "Mathlib.Algebra.Group.Action.Units",
-    "Mathlib.Data.Set.BooleanAlgebra",
-    "Mathlib.Order.ConditionallyCompletePartialOrder.Defs",
-    "Mathlib.Logic.Function.CompTypeclasses",
-    "Mathlib.Algebra.Group.Action.Basic",
-    "Mathlib.Algebra.Order.Floor.Ring",
-    "Mathlib.Algebra.Order.Field.Rat",
-    "Mathlib.Data.Rat.Cast.CharZero"
+    "Mathlib.Data.Rat.Cast.CharZero",
+    "Mathlib.Data.Ineq",
+    "Mathlib.Tactic.FieldSimp.Attr",
+    "Mathlib.Tactic.FieldSimp.Discharger",
+    "Mathlib.Tactic.FieldSimp.Lemmas",
+    "Mathlib.Util.AtomM.Recurse",
+    "Mathlib.Util.SynthesizeUsing",
+    "Mathlib.Tactic.Ring.Basic",
+    "Mathlib.Tactic.Ring.PNat",
+    "Mathlib.Tactic.Ring.RingNF",
+    "Mathlib.Tactic.NormNum.Basic",
+    "Mathlib.Tactic.TryThis",
+    "Mathlib.Algebra.Group.Action.Pretransitive",
+    "Mathlib.Algebra.GroupWithZero.Action.Opposite",
+    "Mathlib.Algebra.Ring.Opposite",
+    "Mathlib.Order.CompleteBooleanAlgebra",
+    "Mathlib.Tactic.Field",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Algebra.Order.Nonneg.Field"
   ],
   "external_imports": [
     "Aesop",
@@ -3237,6 +3241,76 @@
       "Mathlib.Algebra.Order.Field.Rat",
       "Mathlib.Data.Rat.Cast.CharZero",
       "Mathlib.Tactic.Positivity.Core"
+    ],
+    "Mathlib.Tactic.FieldSimp": [
+      "Mathlib.Data.Ineq",
+      "Mathlib.Tactic.FieldSimp.Attr",
+      "Mathlib.Tactic.FieldSimp.Discharger",
+      "Mathlib.Tactic.FieldSimp.Lemmas",
+      "Mathlib.Util.AtomM.Recurse",
+      "Mathlib.Util.SynthesizeUsing"
+    ],
+    "Mathlib.Tactic.Ring": [
+      "Mathlib.Tactic.Ring.Basic",
+      "Mathlib.Tactic.Ring.PNat",
+      "Mathlib.Tactic.Ring.RingNF"
+    ],
+    "Mathlib.Tactic.Abel": [
+      "Mathlib.Util.AtomM.Recurse",
+      "Mathlib.Tactic.NormNum.Basic",
+      "Mathlib.Tactic.TryThis"
+    ],
+    "Mathlib.Algebra.Group.Action.Hom": [
+      "Mathlib.Algebra.Group.Action.Pretransitive",
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Algebra.Module.Opposite": [
+      "Mathlib.Algebra.GroupWithZero.Action.Opposite",
+      "Mathlib.Algebra.Module.Defs",
+      "Mathlib.Algebra.Ring.Opposite"
+    ],
+    "Mathlib.Algebra.Regular.Opposite": [
+      "Mathlib.Algebra.Opposites"
+    ],
+    "Mathlib.Algebra.Order.Group.Action.Synonym": [
+      "Mathlib.Algebra.Group.Action.Defs",
+      "Mathlib.Algebra.Order.Group.Synonym"
+    ],
+    "Mathlib.Algebra.Group.Action.Units": [
+      "Mathlib.Algebra.Group.Action.Faithful",
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Algebra.Group.Units.Defs"
+    ],
+    "Mathlib.Data.Set.BooleanAlgebra": [
+      "Mathlib.Order.CompleteBooleanAlgebra"
+    ],
+    "Mathlib.Order.ConditionallyCompletePartialOrder.Defs": [
+      "Mathlib.Order.Bounds.Defs",
+      "Mathlib.Order.Directed",
+      "Mathlib.Order.SetNotation"
+    ],
+    "Mathlib.Logic.Function.CompTypeclasses": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Algebra.Group.Action.Basic": [
+      "Mathlib.Algebra.Group.Action.Units",
+      "Mathlib.Algebra.Group.Invertible.Basic",
+      "Mathlib.Algebra.Group.Pi.Basic",
+      "Mathlib.Logic.Embedding.Basic"
+    ],
+    "Mathlib.Algebra.Order.Floor.Ring": [
+      "Mathlib.Algebra.Order.Field.Basic",
+      "Mathlib.Algebra.Order.Floor.Semiring",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.Field",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity.Core"
+    ],
+    "Mathlib.Algebra.Order.Field.Rat": [
+      "Mathlib.Algebra.Field.Rat",
+      "Mathlib.Algebra.Order.Nonneg.Field",
+      "Mathlib.Algebra.Order.Ring.Rat"
     ]
   },
   "compiler_run": false,
