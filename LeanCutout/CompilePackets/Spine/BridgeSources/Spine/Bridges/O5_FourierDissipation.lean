@@ -158,6 +158,81 @@ theorem wholeSq_eq_gradient_energy (d : ℕ) (u : Field (euclidean d))
       intro j _
       rw [lp2_sq_lintegral, wholeFourier_norm_eq]
 
+/-- Scalar Parseval summed over the actual physical vector
+components, in the original normalized product Haar measure. -/
+theorem torusFourier_parseval (d : ℕ) (a : Field (periodic d)) :
+    (∑' k : Fin d → ℤ, ENNReal.ofReal (‖torusFourier d a k‖^2)) =
+      ENNReal.ofReal (‖a‖^2) := by
+  classical
+  let μ := (periodic d).μ
+  letI : IsProbabilityMeasure μ := by
+    change IsProbabilityMeasure (Measure.pi (fun _ : Fin d =>
+      (AddCircle.haarAddCircle : Measure (AddCircle (1:ℝ)))))
+    infer_instance
+  let b (i : Fin d) : Lp ℂ 2 μ :=
+    (Complex.ofRealCLM.comp (EuclideanSpace.proj i : Vec d →L[ℝ] ℝ)).compLp a
+  have hb (i : Fin d) : ∀ᵐ x ∂μ, b i x = (a x i : ℂ) :=
+    (Complex.ofRealCLM.comp (EuclideanSpace.proj i : Vec d →L[ℝ] ℝ)).coeFn_compLp a
+  have ha1 : Integrable (fun x => a x) μ :=
+    memLp_one_iff_integrable.mp (a.memLp.mono_exponent (by norm_num))
+  have hcoef (i : Fin d) (k : Fin d → ℤ) :
+      UnitAddTorus.mFourierCoeff (fun x => b i x) k = torusFourier d a k i := by
+    let L : CVec d →L[ℂ] ℂ := EuclideanSpace.proj i
+    let F (x : UnitAddTorus (Fin d)) : CVec d :=
+      UnitAddTorus.mFourier (-k) x • complexify d (a x)
+    have hF : Integrable F μ := by
+      apply ha1.norm.mono'
+      · exact (UnitAddTorus.mFourier (-k)).continuous.aestronglyMeasurable.smul
+          ((complexify d).continuous.comp_aestronglyMeasurable a.aestronglyMeasurable)
+      · apply Eventually.of_forall
+        intro x
+        have hK := (UnitAddTorus.mFourier (-k)).norm_coe_le_norm x
+        rw [UnitAddTorus.mFourier_norm] at hK
+        change ‖UnitAddTorus.mFourier (-k) x • complexify d (a x)‖ ≤ ‖a x‖
+        rw [norm_smul,complexify_norm_eq]
+        exact mul_le_of_le_one_left (norm_nonneg _) hK
+    change (∫ x, UnitAddTorus.mFourier (-k) x • b i x ∂μ) =
+      L (∫ x, F x ∂μ)
+    rw [← L.integral_comp_comm hF]
+    apply integral_congr_ae
+    filter_upwards [hb i] with x hx
+    simp [F,L,hx,complexify_coordinate]
+  have hscalar (i : Fin d) :
+      (∑' k : Fin d → ℤ, ENNReal.ofReal (‖torusFourier d a k i‖^2)) =
+        ∫⁻ x, ENNReal.ofReal (‖b i x‖^2) ∂μ := by
+    have H := UnitAddTorus.hasSum_sq_mFourierCoeff (b i)
+    simp_rw [← hcoef i]
+    rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ => sq_nonneg _) H.summable,
+      H.tsum_eq]
+    exact ofReal_integral_eq_lintegral_ofReal
+      ((b i).memLp.norm.integrable_sq) (Eventually.of_forall fun _ => sq_nonneg _)
+  have hAll : ∀ᵐ x ∂μ, ∀ i, b i x = (a x i : ℂ) := ae_all_iff.mpr hb
+  calc
+    _ = ∑' k : Fin d → ℤ, ∑ i : Fin d,
+        ENNReal.ofReal (‖torusFourier d a k i‖^2) := by
+      apply tsum_congr
+      intro k
+      rw [PiLp.norm_sq_eq_of_L2 (fun _ : Fin d => ℂ),
+        ENNReal.ofReal_sum_of_nonneg (fun _ _ => sq_nonneg _)]
+    _ = ∑ i : Fin d, ∑' k : Fin d → ℤ,
+        ENNReal.ofReal (‖torusFourier d a k i‖^2) := by
+      simpa only [tsum_fintype] using
+        (ENNReal.tsum_comm (f:=fun (k : Fin d → ℤ) (i : Fin d) =>
+          ENNReal.ofReal (‖torusFourier d a k i‖^2)))
+    _ = ∑ i : Fin d, ∫⁻ x, ENNReal.ofReal (‖b i x‖^2) ∂μ := by
+      simp_rw [hscalar]
+    _ = ∫⁻ x, ∑ i : Fin d, ENNReal.ofReal (‖b i x‖^2) ∂μ := by
+      symm
+      exact lintegral_finsetSum' _ (fun i _ =>
+        ((b i).aestronglyMeasurable.norm.aemeasurable.pow_const 2).ennreal_ofReal)
+    _ = ∫⁻ x, ENNReal.ofReal (‖a x‖^2) ∂μ := by
+      apply lintegral_congr_ae
+      filter_upwards [hAll] with x hx
+      rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ => sq_nonneg _),
+        PiLp.norm_sq_eq_of_L2 (fun _ : Fin d => ℝ)]
+      simp_rw [hx, Complex.norm_real]
+    _ = _ := lp2_sq_lintegral μ a
+
 /-- The periodic calculation retains the zero-mode convention of
 torusSq. A genuine derivative has zero coefficient at k=0, so no
 extra mean-zero assumption on the undifferentiated field is used.
@@ -193,6 +268,13 @@ theorem torusSq_eq_gradient_energy_of_parseval (d : ℕ)
         (ENNReal.tsum_comm (f:=fun (k : Fin d → ℤ) (j : Fin d) =>
           ENNReal.ofReal (‖torusFourier d (g j) k‖^2)))
     _ = _ := by simp_rw [parseval]
+
+theorem torusSq_eq_gradient_energy (d : ℕ)
+    (u : Field (periodic d)) (g : Fin d → Field (periodic d))
+    (h : ∀ j k, torusFourier d (g j) k =
+      derivativeSymbol d j (latticeVector d k) • torusFourier d u k) :
+    torusSq d 2 u = ∑ j, ENNReal.ofReal (‖g j‖^2) :=
+  torusSq_eq_gradient_energy_of_parseval d u g (torusFourier_parseval d) h
 
 /-- Exact native temporal dissipation once the spatial Fourier
 identification holds on the a.e. set in the original Witness.
@@ -241,8 +323,86 @@ theorem wholeFourier_derivative_distribution
       ← Lp.fourier_toTemperedDistribution_eq f, ← h]
   exact TemperedDistribution.fourier_lineDerivOp_eq _ _
 
+/-- Recover the a.e. physical Fourier symbol from equality of
+tempered distributions. Both sides are locally integrable: the
+linear symbol is bounded on each compact set. -/
+theorem wholeFourier_derivative_ae
+    (d : ℕ) (j : Fin d) (u g : Field (euclidean d))
+    (h : ∂_{EuclideanSpace.single j (1:ℝ)}
+        (((complexify d).compLp u : Lp (CVec d) 2 (volume : Measure (Vec d))) :
+          𝓢'(Vec d,CVec d)) =
+        (((complexify d).compLp g : Lp (CVec d) 2 (volume : Measure (Vec d))) :
+          𝓢'(Vec d,CVec d))) :
+    ∀ᵐ ξ ∂(volume : Measure (Vec d)),
+      wholeFourier d g ξ = derivativeSymbol d j ξ • wholeFourier d u ξ := by
+  let μ := (volume : Measure (Vec d))
+  let F := wholeFourier d u
+  let G := wholeFourier d g
+  let σ := derivativeSymbol d j
+  have hc : Continuous σ := by
+    unfold σ derivativeSymbol
+    fun_prop
+  have hFlocal : LocallyIntegrable (fun ξ => F ξ) μ :=
+    F.memLp.locallyIntegrable (by norm_num)
+  have hσlocal : LocallyIntegrable (fun ξ => σ ξ • F ξ) μ := by
+    rw [locallyIntegrable_iff]
+    intro K hK
+    exact (hFlocal.integrableOn_isCompact hK).continuousOn_smul hc.continuousOn hK
+  have hpoly : σ.HasTemperateGrowth := by
+    unfold σ derivativeSymbol
+    fun_prop
+  have hcoordinate :
+      (fun ξ : Vec d => (⟪ξ,EuclideanSpace.single j 1⟫_ℝ : ℂ)).HasTemperateGrowth := by
+    fun_prop
+  have hσ : σ = (2 * (Real.pi : ℂ) * Complex.I) •
+      (fun ξ : Vec d => (⟪ξ,EuclideanSpace.single j 1⟫_ℝ : ℂ)) := by
+    funext ξ
+    simp [σ,derivativeSymbol,EuclideanSpace.inner_single_right,smul_eq_mul]
+    <;> ring
+  have hD := wholeFourier_derivative_distribution d j u g h
+  change (G : 𝓢'(Vec d,CVec d)) = _ at hD
+  rw [← TemperedDistribution.smulLeftCLM_smul hcoordinate,
+    ← hσ] at hD
+  apply ae_eq_of_integral_contDiff_smul_eq
+    (G.memLp.locallyIntegrable (by norm_num)) hσlocal
+  intro φ hφ hcompact
+  have hcc : HasCompactSupport (Complex.ofRealCLM ∘ φ) := hcompact.comp_left rfl
+  have hs : ContDiff ℝ ∞ (Complex.ofRealCLM ∘ φ) := by fun_prop
+  let test := hcc.toSchwartzMap hs
+  have H := congrArg (fun T : 𝓢'(Vec d,CVec d) => T test) hD
+  simp only [Lp.toTemperedDistribution_apply,TemperedDistribution.smulLeftCLM_apply_apply,
+    SchwartzMap.smulLeftCLM_apply_apply hpoly] at H
+  calc
+    (∫ ξ, φ ξ • G ξ ∂μ) = ∫ ξ, test ξ • G ξ ∂μ := by
+      apply integral_congr_ae
+      exact Eventually.of_forall fun ξ => by
+        change φ ξ • G ξ = (φ ξ : ℂ) • G ξ
+        exact RCLike.real_smul_eq_coe_smul (K:=ℂ) _ _
+    _ = ∫ ξ, (σ ξ • test ξ) • F ξ ∂μ := H
+    _ = ∫ ξ, φ ξ • (σ ξ • F ξ) ∂μ := by
+      apply integral_congr_ae
+      exact Eventually.of_forall fun ξ => by
+        change (σ ξ * (φ ξ : ℂ)) • F ξ = φ ξ • (σ ξ • F ξ)
+        rw [RCLike.real_smul_eq_coe_smul (K:=ℂ),smul_smul,mul_comm]
+
+/-- Whole-space Plancherel dissipation from the actual distributional
+gradient relation, rather than a separately postulated norm equality. -/
+theorem wholeSq_eq_distributional_gradient (d : ℕ)
+    (u : Field (euclidean d)) (g : Fin d → Field (euclidean d))
+    (h : ∀ j, ∂_{EuclideanSpace.single j (1:ℝ)}
+        (((complexify d).compLp u : Lp (CVec d) 2 (volume : Measure (Vec d))) :
+          𝓢'(Vec d,CVec d)) =
+        (((complexify d).compLp (g j) : Lp (CVec d) 2 (volume : Measure (Vec d))) :
+          𝓢'(Vec d,CVec d))) :
+    wholeSq d 2 u = ∑ j, ENNReal.ofReal (‖g j‖^2) :=
+  wholeSq_eq_gradient_energy d u g
+    (fun j => wholeFourier_derivative_ae d j u (g j) (h j))
+
 end Distribution
 
+#check @wholeSq_eq_distributional_gradient
+#check @torusFourier_parseval
+#check @torusSq_eq_gradient_energy
 #check @derivativeSymbol_norm_sum
 #check @wholeSq_eq_gradient_energy
 #check @torusSq_eq_gradient_energy_of_parseval
