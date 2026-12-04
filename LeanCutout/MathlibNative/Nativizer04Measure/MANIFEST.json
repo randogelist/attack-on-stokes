@@ -17,13 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 256,
-  "new_source_lines": 96322,
-  "mathlib_modules": 913,
-  "mathlib_source_lines": 272881,
+  "new_modules": 271,
+  "new_source_lines": 98406,
+  "mathlib_modules": 928,
+  "mathlib_source_lines": 274965,
   "pending": [
-    "Mathlib.Topology.Bornology.Constructions",
-    "Mathlib.Algebra.Group.Embedding",
     "Mathlib.Algebra.Ring.CharZero",
     "Mathlib.Order.Interval.Finset.Basic",
     "Mathlib.Topology.MetricSpace.Pseudo.Basic",
@@ -38,19 +36,11 @@
     "Mathlib.Algebra.Group.Submonoid.Defs",
     "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
     "Mathlib.Algebra.Group.Submonoid.Basic",
-    "Mathlib.Data.Finset.Lattice.Union",
-    "Mathlib.Data.Multiset.Powerset",
-    "Mathlib.Data.Set.Pairwise.Lattice",
-    "Mathlib.Data.Set.Finite.Powerset",
-    "Mathlib.Data.Set.Finite.Range",
-    "Mathlib.Data.Fintype.Option",
     "Mathlib.Order.Interval.Multiset",
     "Mathlib.Data.Finset.Order",
     "Mathlib.Order.Atoms",
     "Mathlib.Data.Finset.Preimage",
     "Mathlib.Order.CompleteLattice.Finset",
-    "Mathlib.Data.List.Count",
-    "Mathlib.Data.List.Enum",
     "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
     "Mathlib.Data.Fintype.Prod",
     "Mathlib.Algebra.Module.Torsion.Field",
@@ -101,11 +91,12 @@
     "Mathlib.Topology.Order.IntermediateValue",
     "Mathlib.Topology.Order.IsLUB",
     "Mathlib.Topology.EMetricSpace.Pi",
-    "Mathlib.Data.Multiset.Count",
-    "Mathlib.Data.List.Dedup",
-    "Mathlib.Data.List.Perm.Lattice",
-    "Mathlib.Data.Finset.SymmDiff",
-    "Mathlib.Algebra.BigOperators.Group.Multiset.Basic"
+    "Mathlib.Data.List.Lattice",
+    "Mathlib.Algebra.BigOperators.Group.List.Lemmas",
+    "Mathlib.Data.List.Sublists",
+    "Mathlib.Data.List.Zip",
+    "Mathlib.Data.Finset.Option",
+    "Mathlib.Topology.Bornology.Basic"
   ],
   "external_imports": [
     "Aesop",
@@ -5180,6 +5171,74 @@
     ],
     "Mathlib.Data.Multiset.Bind": [
       "Mathlib.Algebra.BigOperators.Group.Multiset.Basic"
+    ],
+    "Mathlib.Data.Multiset.Count": [
+      "Mathlib.Data.List.Nodup",
+      "Mathlib.Data.Multiset.ZeroCons"
+    ],
+    "Mathlib.Data.List.Count": [
+      "Batteries.Data.List.Perm",
+      "Mathlib.Tactic.Common",
+      "Batteries.Data.List.Lemmas"
+    ],
+    "Mathlib.Data.List.Dedup": [
+      "Mathlib.Data.List.Nodup",
+      "Mathlib.Data.List.Lattice",
+      "Batteries.Data.List.Pairwise"
+    ],
+    "Mathlib.Data.List.Perm.Lattice": [
+      "Mathlib.Data.List.Forall2",
+      "Mathlib.Data.List.TakeDrop",
+      "Mathlib.Data.List.Lattice",
+      "Mathlib.Data.List.Nodup"
+    ],
+    "Mathlib.Data.Finset.SymmDiff": [
+      "Mathlib.Data.Finset.Image",
+      "Mathlib.Data.Set.SymmDiff"
+    ],
+    "Mathlib.Algebra.BigOperators.Group.Multiset.Basic": [
+      "Mathlib.Algebra.BigOperators.Group.List.Lemmas",
+      "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
+      "Mathlib.Algebra.Group.Prod",
+      "Mathlib.Algebra.Order.Group.Multiset",
+      "Mathlib.Algebra.Order.Sub.Unbundled.Basic"
+    ],
+    "Mathlib.Data.List.Enum": [
+      "Mathlib.Data.List.Basic"
+    ],
+    "Mathlib.Data.Finset.Lattice.Union": [
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Finset.Union"
+    ],
+    "Mathlib.Data.Multiset.Powerset": [
+      "Mathlib.Data.List.Sublists",
+      "Mathlib.Data.List.Zip",
+      "Mathlib.Data.Multiset.Bind",
+      "Mathlib.Data.Multiset.Range"
+    ],
+    "Mathlib.Data.Set.Pairwise.Lattice": [
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Data.Set.Pairwise.Basic"
+    ],
+    "Mathlib.Data.Set.Finite.Powerset": [
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Set.Finite.Basic"
+    ],
+    "Mathlib.Data.Set.Finite.Range": [
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Data.ULift"
+    ],
+    "Mathlib.Data.Fintype.Option": [
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Data.Finset.Option"
+    ],
+    "Mathlib.Topology.Bornology.Constructions": [
+      "Mathlib.Algebra.Group.TypeTags.Basic",
+      "Mathlib.Topology.Bornology.Basic"
+    ],
+    "Mathlib.Algebra.Group.Embedding": [
+      "Mathlib.Logic.Embedding.Basic",
+      "Mathlib.Algebra.Group.Defs"
     ]
   },
   "compiler_run": false,
