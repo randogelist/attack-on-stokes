@@ -1,0 +1,51 @@
+{
+  "_worked_through_begin": "WORKED_THROUGH_BEGIN",
+  "former_path": "LeanCutout/REMAINING_EXTRACTION.json",
+  "original_blob": "873a20a2d857d8da27c11bf0077f9ef688af51be",
+  "source_parent": "b656d98feec64d42593215e23015bf62cee2eeac",
+  "filename_state": "_done",
+  "disposition": "retired_completed_batch_48_extraction_queue",
+  "evidence_promotion": "none",
+  "worked_through_summary": {
+    "schema": "GGH_REMAINING_EXTRACTION_QUEUE_V1",
+    "former_project_goal": "GGH_REGULAR_REPRESENTATION",
+    "consumer_snapshot": "b3c30afc67f7b904f0b6a7635b0dbdbf25950462",
+    "former_summary": {
+      "copied_sources": 1045,
+      "statically_closed_copied_sources": 901,
+      "open_copied_source_closure": 144,
+      "missing_direct_import_identities": 91,
+      "unresolved_indexed_source_records": 2,
+      "new_lean_verified": 0
+    },
+    "former_lanes": {
+      "E01_openai_forced_seed_imports": 10,
+      "E02_h12_singularclosure": 46,
+      "E03_fdsn_r3_historical": 7,
+      "E04_fdsn_historical": 9,
+      "E05_fdsn_ehrenfest_primary": 16,
+      "E06_ahvr_external_dependency": 3
+    },
+    "later_disposition": {
+      "extraction_and_selector_program": "superseded by Batches 69 through 74 and later source-readback/provenance work",
+      "historical_methboke_gitlinks": "worked through and removed",
+      "h12_readback_family": "worked through and removed",
+      "historical_fdsn_r3_readback_family": "worked through and removed",
+      "historical_fdsn_readback_family": "worked through and removed",
+      "retained_source_snapshots": [
+        "LeanCutout/MethbokeFull",
+        "LeanCutout/NavierStokesAndEulerFull"
+      ]
+    },
+    "reason_for_retirement": "The file is a completed Batch-48 scheduling queue whose counts, missing-path states, and priorities no longer describe the repository or current MMSM target.",
+    "preserved_limits": [
+      "static source planning was not Lean compilation",
+      "source-location evidence was not transitive closure or theorem verification",
+      "closed-slice counts were exact-revision static records only",
+      "no cross-revision equivalence is inferred",
+      "no provider pin, theorem evidence, work pass, certification, database admission, or publication is promoted"
+    ]
+  },
+  "recovery": "The complete original JSON remains recoverable from the original blob and Git history.",
+  "_worked_through_end": "WORKED_THROUGH_END"
+}
