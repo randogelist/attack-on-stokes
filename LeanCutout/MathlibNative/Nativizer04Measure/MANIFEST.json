@@ -17,25 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 80,
-  "new_source_lines": 29023,
-  "mathlib_modules": 737,
-  "mathlib_source_lines": 205582,
+  "new_modules": 94,
+  "new_source_lines": 35200,
+  "mathlib_modules": 751,
+  "mathlib_source_lines": 211759,
   "pending": [
-    "Mathlib.Order.Filter.Prod",
-    "Mathlib.Data.Set.Countable",
-    "Mathlib.Order.Filter.Bases.Basic",
-    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
-    "Mathlib.Order.Filter.Cofinite",
-    "Mathlib.Order.Hom.BoundedLattice",
-    "Mathlib.Data.Finset.Filter",
-    "Mathlib.Data.Finite.Defs",
-    "Mathlib.Tactic.Measurability",
-    "Mathlib.Order.Filter.Curry",
-    "Mathlib.MeasureTheory.OuterMeasure.Induced",
-    "Mathlib.MeasureTheory.OuterMeasure.AE",
-    "Mathlib.Order.Cover",
-    "Mathlib.Order.Iterate",
     "Mathlib.Topology.ContinuousOn",
     "Mathlib.Topology.Separation.Hausdorff",
     "Mathlib.Order.Filter.AtTopBot.Map",
@@ -93,7 +79,28 @@
     "Mathlib.Logic.Embedding.Set",
     "Mathlib.Order.Filter.Finite",
     "Mathlib.Data.List.OffDiag",
-    "Mathlib.Data.Nat.Choose.Basic"
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Logic.Equiv.List",
+    "Mathlib.Order.Preorder.Finite",
+    "Mathlib.Data.Set.Sigma",
+    "Mathlib.Order.Filter.Defs",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+    "Mathlib.Data.Finset.Sum",
+    "Mathlib.Algebra.FiniteSupport.Defs",
+    "Mathlib.Data.Finite.Prod",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Order.Filter.Ker",
+    "Mathlib.Order.Filter.Pi",
+    "Mathlib.Order.Heyting.Boundary",
+    "Mathlib.Order.Hom.Bounded",
+    "Mathlib.Order.Hom.Lattice",
+    "Mathlib.Data.Finset.Empty",
+    "Mathlib.Data.Multiset.Filter",
+    "Mathlib.Tactic.Measurability.Init",
+    "Mathlib.Data.ENNReal.Action",
+    "Mathlib.MeasureTheory.OuterMeasure.Caratheodory",
+    "Mathlib.MeasureTheory.OuterMeasure.Basic",
+    "Mathlib.Order.Hom.WithTopBot"
   ],
   "external_imports": [
     "Aesop",
@@ -4249,6 +4256,81 @@
       "Mathlib.Data.Finset.Union",
       "Mathlib.Data.List.OffDiag",
       "Mathlib.Data.Nat.Choose.Basic"
+    ],
+    "Mathlib.Order.Filter.Prod": [
+      "Mathlib.Order.Filter.Tendsto"
+    ],
+    "Mathlib.Data.Set.Countable": [
+      "Mathlib.Data.Countable.Basic",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.Data.Set.Subsingleton",
+      "Mathlib.Logic.Equiv.List",
+      "Mathlib.Order.Preorder.Finite"
+    ],
+    "Mathlib.Order.Filter.Bases.Basic": [
+      "Mathlib.Data.Set.Sigma",
+      "Mathlib.Order.Filter.Defs",
+      "Mathlib.Order.Filter.Map",
+      "Mathlib.Order.Interval.Set.Basic"
+    ],
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+      "Mathlib.Data.Finset.Prod",
+      "Mathlib.Data.Finset.Sum"
+    ],
+    "Mathlib.Order.Filter.Cofinite": [
+      "Mathlib.Algebra.FiniteSupport.Defs",
+      "Mathlib.Data.Finite.Prod",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Set.Finite.Lemmas",
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.Filter.CountablyGenerated",
+      "Mathlib.Order.Filter.Ker",
+      "Mathlib.Order.Filter.Pi",
+      "Mathlib.Order.Filter.Prod",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.Heyting.Boundary"
+    ],
+    "Mathlib.Order.Hom.BoundedLattice": [
+      "Mathlib.Order.Hom.Bounded",
+      "Mathlib.Order.Hom.Lattice",
+      "Mathlib.Order.SymmDiff"
+    ],
+    "Mathlib.Data.Finset.Filter": [
+      "Mathlib.Data.Finset.Empty",
+      "Mathlib.Data.Multiset.Filter"
+    ],
+    "Mathlib.Data.Finite.Defs": [
+      "Mathlib.Data.Set.CoeSort",
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Data.Nat.Notation"
+    ],
+    "Mathlib.Tactic.Measurability": [
+      "Mathlib.Tactic.FunProp.Decl",
+      "Mathlib.Tactic.Measurability.Init"
+    ],
+    "Mathlib.Order.Filter.Curry": [
+      "Mathlib.Order.Filter.Prod"
+    ],
+    "Mathlib.MeasureTheory.OuterMeasure.Induced": [
+      "Mathlib.Data.ENNReal.Action",
+      "Mathlib.MeasureTheory.MeasurableSpace.Constructions",
+      "Mathlib.MeasureTheory.OuterMeasure.Caratheodory"
+    ],
+    "Mathlib.MeasureTheory.OuterMeasure.AE": [
+      "Mathlib.MeasureTheory.OuterMeasure.Basic",
+      "Mathlib.Tactic.CrossRefAttribute"
+    ],
+    "Mathlib.Order.Cover": [
+      "Mathlib.Order.Antisymmetrization",
+      "Mathlib.Order.Hom.WithTopBot",
+      "Mathlib.Order.Interval.Set.OrdConnected",
+      "Mathlib.Order.Interval.Set.WithBotTop"
+    ],
+    "Mathlib.Order.Iterate": [
+      "Aesop",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Order.Monotone.Basic"
     ]
   },
   "compiler_run": false,
