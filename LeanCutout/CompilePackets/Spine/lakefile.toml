@@ -197,6 +197,12 @@ roots = ["StrongMeasuremanAtlas", "StrongMeasuremanSmallAtlas", "StrongMeasurema
 globs = ["StrongMeasuremanAtlas", "StrongMeasuremanSmallAtlas", "StrongMeasuremanWindowCore", "StrongMeasuremanWindowSets", "StrongMeasuremanWindows", "StrongMeasuremanProbability", "StrongMeasuremanNullSets"]
 
 [[lean_lib]]
+name = "StrongMeasuremanFiniteCoverage"
+srcDir = "../../../B-Tier-Major-Major"
+roots = ["StrongMeasuremanFiniteSections"]
+globs = ["StrongMeasuremanFiniteSections"]
+
+[[lean_lib]]
 name = "StrongMeasuremanAllDimensionsCore"
 srcDir = "../../.."
 roots = []
