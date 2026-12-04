@@ -15,22 +15,15 @@ The standalone scheduler files were reread and renamed `_done`; reusable dimensi
 
 `stage_1` remains because it contains the unresolved nested source package `stage_1/D1-TRANSFER/`.
 
-## D1 historical and generated records completed
+## Completed D1 historical and generated records
 
-The following D1 paths have completed the reread, boundary-marker, and `_done` protocol:
+The following D1 paths completed the reread, boundary-marker, and `_done` protocol:
 
-| Former path | `_done` record | Disposition |
-| --- | --- | --- |
-| `status.json` | `status_done.json` | Generated scheduler state; worker verification remained `NOT_RUN`. |
-| `packet.json` | `packet_done.json` | Generated machine packet; reduced to canonical pointers and exact historical status. |
-| `packet.md` | `packet_done.md` | Generated Markdown packet; duplicate derivation redirected to the canonical dossier. |
-| `H0108Audit.lean` | `H0108Audit_done.lean` | Three-line declaration probe; retained as an inert archival comment. |
-| `check-contract-bridges.py` | `check-contract-bridges_done.py` | Former local Lean/hash script; truncated to an inert archival description. |
-| `h0108-local-audit.txt` | `h0108-local-audit_done.txt` | Historical declaration readback; no promotion. |
-| `h0108-revision-comparison.txt` | `h0108-revision-comparison_done.txt` | Historical revision comparison; no current-source certification inferred. |
-| `finite-front-lean-receipt.txt` | `finite-front-lean-receipt_done.txt` | Historical exact-target receipt; existing hashes preserved without recomputation. |
+- generated records: `status_done.json`, `packet_done.json`, and `packet_done.md`;
+- historical probe/script: `H0108Audit_done.lean` and `check-contract-bridges_done.py`;
+- historical exact-scope records: `h0108-local-audit_done.txt`, `h0108-revision-comparison_done.txt`, `finite-front-lean-receipt_done.txt`, and `combined-lean-receipt_done.txt`.
 
-Local links were repaired. The exact former files remain in Git history. The generated packet explicitly remained `verification: NOT_RUN`.
+The combined receipt was reread across its entire 327-line body. It records a former Lean 4.33.0 run over 21 D1 modules plus the selected `DimensionInitial` source, historical warnings, theorem axiom reports limited to `propext`, `Classical.choice`, and `Quot.sound`, and a final pass signal. It does not verify the current branch or consolidated MMSM source. Existing historical hashes were not recomputed.
 
 ## D1 semantic cutoffs
 
@@ -46,7 +39,7 @@ Local links were repaired. The exact former files remain in Git history. The gen
 
 ## Remaining deletion condition
 
-The workflow root and `stage_1` must remain until every remaining D1 file has been fully reread, marked at both boundaries, assigned a migrate/retain/retire disposition, and renamed `_done`. Unique Lean modules and human-authored notes require a stable destination before their old directory can be removed. `combined-lean-receipt.txt` is the next obvious historical record but remains pending its complete reread.
+The workflow root and `stage_1` must remain until every remaining D1 file has been fully reread, marked at both boundaries, assigned a migrate/retain/retire disposition, and renamed `_done`. Unique Lean modules and human-authored notes require a stable destination before their old directory can be removed.
 
 ## Evidence boundary
 

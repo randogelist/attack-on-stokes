@@ -12,42 +12,36 @@ No literal source truncation was found. The original 24 Lean files all ended wit
 
 ## Completed historical and generated records
 
-The following files were fully reread, marked at both boundaries, renamed `_done`, and made inert or retained as exact-scope historical records:
+The following files completed the full reread, boundary-marker, and `_done` protocol:
 
-- `status_done.json` — generated scheduler status; verification remained `NOT_RUN`;
-- `packet_done.json` and `packet_done.md` — generated packet copies reduced to canonical dossier/register pointers; verification remained `NOT_RUN`;
-- `H0108Audit_done.lean` — three-line declaration probe, now an inert archival comment;
-- `check-contract-bridges_done.py` — former local Lean/hash script, now inert and forbidden as an execution route;
-- `h0108-local-audit_done.txt` — historical declaration audit;
-- `h0108-revision-comparison_done.txt` — historical source-revision comparison;
-- `finite-front-lean-receipt_done.txt` — historical exact-target Lean receipt; its existing hashes were preserved and not recomputed.
+- `status_done.json`;
+- `packet_done.json` and `packet_done.md`;
+- `H0108Audit_done.lean`;
+- `check-contract-bridges_done.py`;
+- `h0108-local-audit_done.txt`;
+- `h0108-revision-comparison_done.txt`;
+- `finite-front-lean-receipt_done.txt`;
+- `combined-lean-receipt_done.txt`.
 
-The former unmarked paths were removed only after the `_done` records were created. None of these records establishes current-branch verification.
+The combined receipt was reread in full. It historically covered 21 modules plus the selected `DimensionInitial` source, contained warnings and axiom reports, and ended with `Combined D1 contract module check passed`. Its old hashes were preserved in Git history and were not recomputed. None of these records establishes current-branch verification.
 
 ## Retained Lean source
 
-### Three-dimensional contracts and comparison obstructions
+Retain the three-dimensional contract/comparison modules, `LowDimTransfer.lean`, all thirteen `Planar*.lean` modules, `TimeTrace.lean`, `VorticityComparison.lean`, and `WeakMomentum.lean` until they have an approved stable destination.
 
-Retain `EuclideanContract3D.lean`, `PeriodicContract3D.lean`, `H0108DimensionalBridge.lean`, `FiniteFrontTransfer.lean`, `FourierMomentBounds.lean`, `LocalizedDatum.lean`, `NonlinearComparison.lean`, `VorticityComparison.lean`, `WeakMomentum.lean`, and `TimeTrace.lean`.
-
-Their strongest current cutoffs are:
+Current semantic cutoffs remain:
 
 1. the literal-to-dimensional Euclidean reconstruction still requires compact-window moment or Bessel-weighted Fourier hypotheses;
 2. the finite-endpoint argument forces divergence of a localized vorticity-test deficit but does not bound it;
 3. the scalar time-trace lemma is not assembled into equality of selected velocity representatives and the full native contract;
-4. neither physical domain-transfer implication is proved.
+4. neither physical domain-transfer implication is proved;
+5. the planar whole-space route does not yet construct `AllDimensions.NSE_A 2 ν`.
 
-### Low-dimensional and planar route
-
-Retain `LowDimTransfer.lean` and the thirteen `Planar*.lean` modules. `PlanarPeriodicRestart.lean` reaches `planar_NSE_B`. The whole-plane branch ends at weak velocity/stress and distributional-Laplacian control; it does not yet construct the native classical pair or all compact-window Fourier moments required for `AllDimensions.NSE_A 2 ν`.
+`PlanarPeriodicRestart.lean` does reach `planar_NSE_B`.
 
 ## Retained research notes
 
 Retain the human-authored Markdown records, including `notes.md`, the dimension-two and dimension-three analyses, comparison/pressure/uniqueness notes, continuation notes, and the time-trace note. They are mathematical arguments and obstruction analyses, not current Lean receipts.
-
-## Historical evidence still pending
-
-`combined-lean-receipt.txt` remains unmarked until its full evidence body is reread in this retirement phase. The completed receipts are `finite-front-lean-receipt_done.txt`, `h0108-local-audit_done.txt`, and `h0108-revision-comparison_done.txt`. `TimeTrace.lean` has no compiler receipt in this directory.
 
 ## Migration rule
 

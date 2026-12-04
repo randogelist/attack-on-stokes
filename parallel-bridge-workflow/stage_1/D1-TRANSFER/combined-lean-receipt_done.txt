@@ -1,0 +1,37 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+original_path: parallel-bridge-workflow/stage_1/D1-TRANSFER/combined-lean-receipt.txt
+original_blob: 0a77e1b9c201279a9193d33d23314fa33eb466cf
+disposition: retained compact historical combined Lean receipt; no current evidence promotion
+
+HISTORICAL_SCOPE
+- Lean version recorded by the old run: 4.33.0, x86_64-unknown-linux-gnu.
+- The historical script covered 21 D1 modules:
+  LowDimTransfer, WeakMomentum, LocalizedDatum, VorticityComparison,
+  NonlinearComparison, FourierMomentBounds, PlanarEnstrophy,
+  EuclideanContract3D, PeriodicContract3D, PlanarPeriodicRestart,
+  PlanarExpandingSquares, PlanarInitialDerivatives, PlanarFourierSums,
+  PlanarFourierControl, PlanarPalinstrophy, PlanarLocalCompactness,
+  PlanarTestSeparation, PlanarTimeIntegration, PlanarLaplacianLimit,
+  PlanarWeakLimit, and H0108DimensionalBridge.
+- It also rebuilt the then-selected ModifiedNSE.DimensionInitial source and
+  referenced historical AllDimensions and PriorityBase/H0108 compiled objects.
+- Existing source and artifact hashes appeared in the old receipt. They are
+  preserved in the original blob and were not recomputed in this retirement pass.
+
+HISTORICAL_DIAGNOSTICS
+- The receipt contains deprecation, unused-simp, unused-variable, unused-tactic,
+  and style-linter warnings. It records no historical compiler error.
+- Every printed theorem axiom report in the receipt lists only some or all of:
+  propext, Classical.choice, and Quot.sound.
+- The final historical line is: Combined D1 contract module check passed.
+
+EVIDENCE_BOUNDARY
+This compact record does not verify the current branch, the consolidated MMSM
+source, or any migrated future D1 source. It is not a native work pass, final
+certification, database admission, or published binary. The exact full output
+remains recoverable from the original blob and Git history.
+
+WORKED_THROUGH_END
+result: complete 327-line historical receipt reread; exact scope and final signal preserved
+filename_state: _done
