@@ -18,29 +18,26 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 35,
-  "new_source_lines": 15910,
-  "mathlib_modules": 539,
-  "mathlib_source_lines": 148073,
+  "new_modules": 49,
+  "new_source_lines": 20208,
+  "mathlib_modules": 553,
+  "mathlib_source_lines": 152371,
   "pending": [
-    "Mathlib.Algebra.Module.Defs",
-    "Mathlib.Algebra.Module.Torsion.Free",
-    "Mathlib.Algebra.Order.GroupWithZero.Action.Synonym",
-    "Mathlib.Algebra.GroupWithZero.Action.Units",
-    "Mathlib.Data.Set.Lattice",
-    "Mathlib.Order.ConditionallyCompleteLattice.Defs",
-    "Mathlib.Order.ConditionallyCompletePartialOrder.Basic",
-    "Mathlib.Order.GaloisConnection.Basic",
-    "Mathlib.Algebra.Group.Hom.CompTypeclasses",
-    "Mathlib.Algebra.Regular.SMul",
-    "Mathlib.Algebra.Ring.Action.Basic",
-    "Mathlib.Algebra.Order.Floor.Defs",
-    "Mathlib.Algebra.Order.Round",
-    "Mathlib.Data.Rat.Cast.Order",
     "Mathlib.Tactic.FieldSimp",
     "Mathlib.Tactic.Ring",
     "Mathlib.Tactic.Abel",
-    "Mathlib.Algebra.Group.Action.Hom"
+    "Mathlib.Algebra.Group.Action.Hom",
+    "Mathlib.Algebra.Module.Opposite",
+    "Mathlib.Algebra.Regular.Opposite",
+    "Mathlib.Algebra.Order.Group.Action.Synonym",
+    "Mathlib.Algebra.Group.Action.Units",
+    "Mathlib.Data.Set.BooleanAlgebra",
+    "Mathlib.Order.ConditionallyCompletePartialOrder.Defs",
+    "Mathlib.Logic.Function.CompTypeclasses",
+    "Mathlib.Algebra.Group.Action.Basic",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Algebra.Order.Field.Rat",
+    "Mathlib.Data.Rat.Cast.CharZero"
   ],
   "external_imports": [
     "Aesop",
@@ -3171,6 +3168,75 @@
       "Mathlib.Algebra.Group.Action.Hom",
       "Mathlib.Algebra.Group.Equiv.Defs",
       "Mathlib.Algebra.GroupWithZero.Action.Units"
+    ],
+    "Mathlib.Algebra.Module.Defs": [
+      "Mathlib.Algebra.GroupWithZero.Action.Defs",
+      "Mathlib.Algebra.Ring.Defs"
+    ],
+    "Mathlib.Algebra.Module.Torsion.Free": [
+      "Mathlib.Algebra.GroupWithZero.Regular",
+      "Mathlib.Algebra.Module.NatInt",
+      "Mathlib.Algebra.Module.Opposite",
+      "Mathlib.Algebra.Regular.Opposite",
+      "Mathlib.Algebra.Regular.SMul"
+    ],
+    "Mathlib.Algebra.Order.GroupWithZero.Action.Synonym": [
+      "Mathlib.Algebra.GroupWithZero.Action.Defs",
+      "Mathlib.Algebra.Order.Group.Action.Synonym",
+      "Mathlib.Algebra.Order.GroupWithZero.Synonym",
+      "Mathlib.Tactic.Common"
+    ],
+    "Mathlib.Algebra.GroupWithZero.Action.Units": [
+      "Mathlib.Algebra.Group.Action.Units",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs",
+      "Mathlib.Algebra.GroupWithZero.Units.Basic"
+    ],
+    "Mathlib.Data.Set.Lattice": [
+      "Mathlib.Logic.Pairwise",
+      "Mathlib.Data.Set.BooleanAlgebra"
+    ],
+    "Mathlib.Order.ConditionallyCompleteLattice.Defs": [
+      "Mathlib.Order.Bounds.Basic",
+      "Mathlib.Order.SetNotation",
+      "Mathlib.Order.WellFounded"
+    ],
+    "Mathlib.Order.ConditionallyCompletePartialOrder.Basic": [
+      "Mathlib.Order.CompleteLattice.Defs",
+      "Mathlib.Order.ConditionallyCompletePartialOrder.Defs",
+      "Mathlib.Data.Set.Lattice"
+    ],
+    "Mathlib.Order.GaloisConnection.Basic": [
+      "Mathlib.Order.Bounds.Image",
+      "Mathlib.Order.CompleteLattice.Basic",
+      "Mathlib.Order.WithBot"
+    ],
+    "Mathlib.Algebra.Group.Hom.CompTypeclasses": [
+      "Mathlib.Logic.Function.CompTypeclasses",
+      "Mathlib.Algebra.Group.Hom.Defs"
+    ],
+    "Mathlib.Algebra.Regular.SMul": [
+      "Mathlib.Algebra.Group.Units.Defs",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs",
+      "Mathlib.Tactic.Convert",
+      "Mathlib.Tactic.Push"
+    ],
+    "Mathlib.Algebra.Ring.Action.Basic": [
+      "Mathlib.Algebra.Group.Action.Basic",
+      "Mathlib.Algebra.GroupWithZero.Action.End",
+      "Mathlib.Algebra.Ring.Hom.Defs"
+    ],
+    "Mathlib.Algebra.Order.Floor.Defs": [
+      "Mathlib.Algebra.Order.Ring.Cast",
+      "Mathlib.Data.Nat.Cast.Basic",
+      "Mathlib.Data.Int.LeastGreatest"
+    ],
+    "Mathlib.Algebra.Order.Round": [
+      "Mathlib.Algebra.Order.Floor.Ring"
+    ],
+    "Mathlib.Data.Rat.Cast.Order": [
+      "Mathlib.Algebra.Order.Field.Rat",
+      "Mathlib.Data.Rat.Cast.CharZero",
+      "Mathlib.Tactic.Positivity.Core"
     ]
   },
   "compiler_run": false,
