@@ -1,4 +1,6 @@
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Topology.Metrizable.CompletelyMetrizable
+import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Topology.Algebra.InfiniteSum.Group
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Analysis.SpecificLimits.Normed
@@ -118,9 +120,9 @@ private theorem finite_normal_sum (w : ι → ℝ) (s : Finset ι) :
     iIndepFun_infinitePi (fun _ => measurable_const.mul measurable_id')
   have hj (j : ι) : (standardLaw ι).map (X j) = gaussianReal 0 (squareVariance (w j)) := by
     change (standardLaw ι).map ((w j * ·) ∘ (fun ω : Sample ι => ω j)) = _
-    rw [← Measure.map_map (measurable_const.mul measurable_id)
-      (measurable_pi_apply j), coord_law, gaussianReal_map_const_mul, mul_zero, mul_one]
-    rfl
+    have hmul : Measurable (fun x : ℝ => w j * x) := by fun_prop
+    rw [← Measure.map_map hmul (measurable_pi_apply j), coord_law,
+      gaussianReal_map_const_mul, mul_zero, mul_one] <;> rfl
   change (standardLaw ι).map (∑ j ∈ s, X j) = _
   induction s using Finset.induction_on with
   | empty => simp [gaussianReal_zero_var, Pi.zero_def, Measure.map_const]
@@ -191,7 +193,7 @@ theorem summable_of_seminorms (p : ℕ → Seminorm ℝ E) (hp : WithSeminorms p
   intro n hn
   have hd : Disjoint K (J n) := hdis.mono_right (Finset.subset_biUnion_of_mem J hn)
   have hsmall := hJ n K hd
-  have hn0 : 0 ≤ ∑ j ∈ K, p n (f j) := Finset.sum_nonneg fun _ _ => map_nonneg _ _
+  have hn0 : 0 ≤ ∑ j ∈ K, p n (f j) := Finset.sum_nonneg fun _ _ => apply_nonneg _ _
   have hs : ∑ j ∈ K, p n (f j) < ε := by
     simpa [Metric.mem_ball, Real.dist_eq, abs_of_nonneg hn0] using hsmall
   have hsum (A : Finset ι) : p n (∑ j ∈ A, f j) ≤ ∑ j ∈ A, p n (f j) := by
@@ -199,12 +201,15 @@ theorem summable_of_seminorms (p : ℕ → Seminorm ℝ E) (hp : WithSeminorms p
     | empty => simp
     | insert j A hj ih =>
       rw [Finset.sum_insert hj, Finset.sum_insert hj]
-      exact (map_add_le_add (p n) _ _).trans (add_le_add_left ih _)
+      exact (map_add_le_add (p n) _ _).trans (add_le_add le_rfl ih)
   exact (hsum K).trans_lt hs
 
 def synthesis (v : ι → E) (ω : Sample ι) : E := ∑' j, (ω j) • v j
 
 theorem measurable_synthesis (v : ι → E) : Measurable (synthesis v) := by
+  haveI : (𝓝 (0 : E)).IsCountablyGenerated := inferInstance
+  haveI : (uniformity E).IsCountablyGenerated := IsUniformAddGroup.uniformity_countably_generated
+  haveI : TopologicalSpace.IsCompletelyPseudoMetrizableSpace E := inferInstance
   letI : MeasurableAdd₂ E := ⟨continuous_add.measurable⟩
   exact Measurable.tsum (fun j => (measurable_pi_apply j).smul measurable_const)
 
@@ -214,7 +219,7 @@ theorem ae_hasSum_synthesis (p : ℕ → Seminorm ℝ E) (hp : WithSeminorms p)
   have h : ∀ᵐ ω ∂standardLaw ι, ∀ n : ℕ,
       Summable (fun j => p n (v j) * |ω j|) :=
     ae_all_iff.mpr (fun n => ae_summable_weighted_abs
-      (fun j => p n (v j)) (fun _ => map_nonneg _ _) (hv n))
+      (fun j => p n (v j)) (fun _ => apply_nonneg _ _) (hv n))
   filter_upwards [h] with ω hω
   apply (summable_of_seminorms p hp _ ?_).hasSum
   intro n
@@ -312,18 +317,18 @@ def shiftCoordinate (i : ι) (r : ℝ) (ω : Sample ι) : Sample ι := by
   exact Function.update ω i (ω i + r)
 
 theorem quasiMeasurePreserving_shift (i : ι) (r : ℝ) :
-    QuasiMeasurePreserving (shiftCoordinate i r) (standardLaw ι) (standardLaw ι) := by
+    Measure.QuasiMeasurePreserving (shiftCoordinate i r) (standardLaw ι) (standardLaw ι) := by
   classical
   have hm : Measurable (shiftCoordinate i r) := by
     change Measurable ((resample i) ∘ (fun ω : Sample ι => (ω i + r, ω)))
     exact (measurable_resample i).comp (((measurable_pi_apply i).add measurable_const).prodMk measurable_id)
-  have hc : QuasiMeasurePreserving (fun x : ℝ => x + r) (gaussianReal 0 1) (gaussianReal 0 1) := by
+  have hc : Measure.QuasiMeasurePreserving (fun x : ℝ => x + r) (gaussianReal 0 1) (gaussianReal 0 1) := by
     refine ⟨by fun_prop, ?_⟩
     rw [gaussianReal_map_add_const, zero_add]
     exact (gaussianReal_absolutelyContinuous r one_ne_zero).trans
       (gaussianReal_absolutelyContinuous' 0 one_ne_zero)
   have hp := resample_preserving i
-  have hprod := QuasiMeasurePreserving.prodMap hc (Measure.QuasiMeasurePreserving.id (standardLaw ι))
+  have hprod := hc.prodMap (Measure.QuasiMeasurePreserving.id (standardLaw ι))
   have he : (shiftCoordinate i r) ∘ resample i =
       (resample i) ∘ Prod.map (fun x : ℝ => x + r) id := by
     funext p j
@@ -430,7 +435,7 @@ theorem rapidScale_pos (p : ℕ → Seminorm ℝ E) (e : ℕ → E) (j : ℕ) :
     0 < rapidScale p e j := by
   unfold rapidScale
   have hn : 0 ≤ ∑ n ∈ Finset.range (j + 1), p n (e j) :=
-    Finset.sum_nonneg (fun _ _ => map_nonneg _ _)
+    Finset.sum_nonneg (fun _ _ => apply_nonneg _ _)
   exact div_pos (pow_pos (by norm_num) _) (by linarith)
 
 def rapidModes (p : ℕ → Seminorm ℝ E) (e : ℕ → E) (j : ℕ) : E :=
@@ -441,10 +446,10 @@ theorem rapidModes_bound (p : ℕ → Seminorm ℝ E) (e : ℕ → E)
     {n j : ℕ} (hn : n ≤ j) :
     p n (rapidModes p e j) ≤ (1 / 2 : ℝ)^j := by
   have hsum : p n (e j) ≤ ∑ k ∈ Finset.range (j + 1), p k (e j) :=
-    Finset.single_le_sum (fun k _ => map_nonneg (p k) (e j))
+    Finset.single_le_sum (fun k _ => apply_nonneg (p k) (e j))
       (Finset.mem_range.mpr (Nat.lt_succ_of_le hn))
   have hd : 0 < 1 + ∑ k ∈ Finset.range (j + 1), p k (e j) := by
-    linarith [map_nonneg (p n) (e j)]
+    linarith [apply_nonneg (p n) (e j)]
   rw [rapidModes, map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos (rapidScale_pos p e j)]
   unfold rapidScale
   rw [div_mul_eq_mul_div]
@@ -457,7 +462,7 @@ theorem summable_rapidModes (p : ℕ → Seminorm ℝ E) (e : ℕ → E) (n : �
     summable_geometric_of_norm_lt_one (by norm_num)
   apply (summable_nat_add_iff n).1
   refine ((summable_nat_add_iff n).2 hg).of_nonneg_of_le
-    (fun j => map_nonneg _ _) (fun j => rapidModes_bound p e (by omega))
+    (fun j => apply_nonneg _ _) (fun j => rapidModes_bound p e (by omega))
 
 theorem dense_span_rapidModes (p : ℕ → Seminorm ℝ E) (e : ℕ → E)
     (hd : Dense (range e)) :
