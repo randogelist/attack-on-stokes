@@ -1,12 +1,11 @@
 import BTierLeanTreeMirror.MMSM.Core
 
 /-!
-# Canonical finite-window route
+# Finite-window MMSM route
 
-This module manually merges the former finite-trace core, E1 sections, E2
-window mass, and E3 window closure.  It keeps only the trace-level structure
-needed by MMSM; raw-witness quotient machinery remains in the selected native
-source tree.
+Finite certificate sections exhaust each admitted horizon.  Full mass on every
+horizon, together with a null gap from all compatible windows to the selected
+global trace image, closes one MMSM cell.
 -/
 
 open MeasureTheory Set
@@ -32,18 +31,20 @@ def HasTrace (n : Nat) (a : D) : Prop := ∃ w, W.trace n w = a
 
 def admitted (n : Nat) : Set D := Set.range (W.trace n)
 
+def allAdmitted : Set D := ⋂ n, W.admitted n
+
 theorem admitted_antitone : Antitone W.admitted :=
   fun _ _ hmn _ ha => W.shorten hmn ha
 
 /-- Exact selected realization of every compatible common trace. -/
-structure Realization {G : Type w} (globalTrace : G → D) where
+structure Realization {G : Type w} (globalTrace : G → D) : Prop where
   atWindow : ∀ g n, W.HasTrace n (globalTrace g)
   realize : ∀ a, (∀ n, W.HasTrace n a) → ∃ g, globalTrace g = a
 
 variable {G : Type w} {globalTrace : G → D}
 
-theorem range_global_eq_iInter (R : W.Realization globalTrace) :
-    Set.range globalTrace = ⋂ n, W.admitted n := by
+theorem range_global_eq_allAdmitted (R : W.Realization globalTrace) :
+    Set.range globalTrace = W.allAdmitted := by
   ext a
   constructor
   · rintro ⟨g, rfl⟩
@@ -52,6 +53,17 @@ theorem range_global_eq_iInter (R : W.Realization globalTrace) :
     exact R.realize a (fun n => Set.mem_iInter.mp ha n)
 
 end Windows
+
+/-- A raw witness realizes a datum within a finite certificate budget. -/
+def traceWithin {W : Type u} {D : Type v}
+    (read : W → D) (cost : W → Nat) (budget : Nat) (datum : D) : Prop :=
+  ∃ w, read w = datum ∧ cost w ≤ budget
+
+theorem traceWithin_mono {W : Type u} {D : Type v}
+    {read : W → D} {cost : W → Nat} {i j : Nat} {datum : D}
+    (hij : i ≤ j) :
+    traceWithin read cost i datum → traceWithin read cost j datum :=
+  fun ⟨w, hw, hi⟩ => ⟨w, hw, Nat.le_trans hi hij⟩
 
 namespace TraceSections
 
@@ -119,7 +131,7 @@ theorem finiteTraces_exhaust (c : Cost W) (m : Nat) :
 theorem window_mass [MeasurableSpace D]
     (μ : Measure D) [IsProbabilityMeasure μ]
     (c : Cost W) (hS : ∀ m k, MeasurableSet (finiteTraces W c m k)) :
-    μ (⋂ m, W.admitted m) = ⨅ m, ⨆ k, μ (finiteTraces W c m k) := by
+    μ W.allAdmitted = ⨅ m, ⨆ k, μ (finiteTraces W c m k) := by
   have hm (m : Nat) : MeasurableSet (W.admitted m) := by
     rw [← finiteTraces_exhaust W c m]
     exact MeasurableSet.iUnion (hS m)
@@ -127,29 +139,47 @@ theorem window_mass [MeasurableSpace D]
     rw [← finiteTraces_exhaust W c m]
     apply Monotone.measure_iUnion
     exact finiteTraces_mono W c m
+  unfold Windows.allAdmitted
   rw [W.admitted_antitone.measure_iInter
     (fun m => (hm m).nullMeasurableSet) ⟨0, measure_ne_top μ _⟩]
   simp_rw [hmass]
 
-/-- Complete finite-window route: full mass on each horizon and a null
-realization gap to the selected global witness image. -/
-def WindowRoute [MeasurableSpace D]
-    (μ : Measure D) (M : Model D) : Prop :=
-  ∃ (W : Windows.{u,v} D) (c : Cost W),
-    (∀ m k, MeasurableSet (finiteTraces W c m k)) ∧
-    M.admitted ⊆ (⋂ m, W.admitted m) ∧
-    (∀ m, (⨆ k, μ (finiteTraces W c m k)) = 1) ∧
-    μ ((⋂ m, W.admitted m) \ M.admitted) = 0
+/-- Minimal conclusion of the finite-window branch. -/
+structure WindowRoute [MeasurableSpace D]
+    (μ : Measure D) (M : Model D) : Prop where
+  support : Set D
+  full : μ support = 1
+  gap : μ (support \ M.admitted) = 0
 
+/-- Build the route from the finite-section calculation. -/
+theorem windowRoute_of_sections [MeasurableSpace D]
+    (μ : Measure D) [IsProbabilityMeasure μ] (M : Model D)
+    (c : Cost W)
+    (hS : ∀ m k, MeasurableSet (finiteTraces W c m k))
+    (hcover : ∀ m, (⨆ k, μ (finiteTraces W c m k)) = 1)
+    (hgap : μ (W.allAdmitted \ M.admitted) = 0) :
+    WindowRoute μ M := by
+  refine ⟨W.allAdmitted, ?_, hgap⟩
+  rw [window_mass W μ c hS]
+  simp [hcover]
+
+/-- Exact compatible-family realization makes the realization gap empty. -/
+theorem null_gap_of_realization [MeasurableSpace D]
+    (μ : Measure D) (M : Model.{u,w} D)
+    (R : W.Realization M.trace) :
+    μ (W.allAdmitted \ M.admitted) = 0 := by
+  have hEq : W.allAdmitted = M.admitted := by
+    symm
+    simpa [Model.admitted] using W.range_global_eq_allAdmitted R
+  rw [hEq]
+  simp
+
+/-- Close one MMSM cell through finite windows. -/
 theorem frontier_of_windows [MeasurableSpace D]
     (μ : Measure D) [IsProbabilityMeasure μ] (M : Model D)
     (hA : MeasurableSet M.admitted)
     (hs : M.admitted ⊆ M.regular)
-    (h : WindowRoute μ M) : FrontierAt μ M := by
-  obtain ⟨W, c, hS, _, hcover, hgap⟩ := h
-  have hW : μ (⋂ m, W.admitted m) = 1 := by
-    rw [window_mass W μ c hS]
-    simp [hcover]
-  exact ⟨hA, hs, full_of_null_gap μ hW hgap⟩
+    (h : WindowRoute μ M) : FrontierAt μ M :=
+  ⟨hA, hs, full_of_null_gap μ h.full h.gap⟩
 
 end BTierLeanTreeMirror.MMSM

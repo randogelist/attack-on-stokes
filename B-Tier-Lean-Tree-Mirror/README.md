@@ -1,6 +1,6 @@
 # B-Tier-Lean-Tree-Mirror
 
-Canonical B-Tier tree for the final goal
+One live Lean tree for the MMSM goal:
 
 \[
 \forall d\ge2,\quad \Omega\in\{\mathbb T^d,\mathbb R^d\},\quad
@@ -9,24 +9,27 @@ A_\infty\subseteq\operatorname{Reg}_\infty,
 \quad \mu_{d,\Omega}(A_\infty)=1.
 \]
 
-The repository previously carried this logic in several parallel roots.  They
-are now incorporated below this folder so that the MMSM goal has one tree.
+One centered probability law is fixed for each dimension and domain before
+viscosity, horizons, or certificate budgets are varied.
 
-## Canonical Lean chain
+## Live spine
 
 ```text
-BTierLeanTreeMirror/MMSM/Core.lean
-    model + fixed-law frontier + common null-gap lemma
+MMSM/Core.lean
+  context, selected model, frontier, null-gap lemmas
         ↓
-BTierLeanTreeMirror/MMSM/Windows.lean
-    finite sections + all-window mass + window route
-        ↘
-BTierLeanTreeMirror/MMSM/Actions.lean
-    physical failure nullity + regular-trace lift
-        ↙
-BTierLeanTreeMirror/MMSM/Frontier.lean
-    route choice for every (d, domain, viscosity)
-    + two null exceptional sets
+MMSM/Native.lean
+  M4 → M3 → M1/M2 → compatible global representation
+  M5/M6 attached as geometry
+        ↓
+        ├── MMSM/Windows.lean
+        │     finite sections → all-window mass → null realization gap
+        │
+        └── MMSM/Actions.lean
+              physical failure null → regular-trace gap null
+        ↓
+MMSM/Frontier.lean
+  one route per (dimension, domain, viscosity) → MMSM
 ```
 
 Single import:
@@ -35,43 +38,33 @@ Single import:
 import BTierLeanTreeMirror
 ```
 
-The abstract planning contracts remain in `Core.lean`, `Native.lean`,
-`Routes.lean`, and `Assembly.lean`.  The `MMSM` subtree is the manually merged
-measure-theoretic E0--E6 implementation.
+The capstone declaration is:
 
-## Incorporated source trees
-
-| New location | Former root | Role |
-|---|---|---|
-| `Derivations/NativeRepresentation` | `B-Tier-Major` | M4 → M3 → M1/M2, geometry, M7/M8 and forced derivations |
-| `Sources/DeterministicSupply` | `B-Tier-Mejor` | QFB, Fourierman, domain transfer and Measureman supplies |
-| `Sources/SelectedTorus3` | `B-Tier-Major-Major` | selected T3 law, witnesses, windows, action and first cell |
-| `History/AllDimensionsOriginal` | `MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS` | exact pre-merge E0--E6 source for provenance |
-
-The old top-level roots are retired by the consolidation commit.  Their exact
-contents remain reachable here and in Git history.
-
-## Canonical dependency policy
-
-The load-bearing native order is
-
-```text
-M4 ambient Stokes graph
-  → M3 exact ordinary readout
-  → M1/M2 representation of the already-regular domain
-  → compatible selected global representation
-  → window route OR action route
-  → per-cell frontier
-  → all-dimensional assembly
+```lean
+BTierLeanTreeMirror.MMSM.MMSM_of_routes
 ```
 
-M5/M6 remain the geometric rib.  M7/M8, DU/EH, domain transfer, changing-law
-Measureman, M9/M10 and M11 remain visible but lateral unless a concrete cell
-explicitly uses them.
+It requires, for every quantified cell:
 
-## Status boundary
+1. a native `NativeSpine` supplying exact-readout soundness;
+2. measurability of the selected admitted trace image;
+3. either a `WindowRoute` or an `ActionRoute` under the same fixed law.
 
-This consolidation is source preparation and static organization.  It does
-not claim that every analytical cell is discharged.  No assistant-local Lean,
-Lake or kernel audit was performed.  A future work pass requires an explicitly
-assigned native E-worker and remains distinct from final certification.
+## Simplification
+
+The former planning stack (`Core`, `Native`, `Routes`, `Assembly`) duplicated
+the live MMSM modules and has been removed.  Copied source and history trees
+have also been removed from the working tree; their exact contents remain in
+Git history.  The repository now carries one canonical logical path rather
+than a live tree plus internal archives of earlier trees.
+
+M7/M8, DU/EH, domain transfer, changing-law Measureman, and the forced branch
+remain lateral research questions.  They are not silently promoted into MMSM
+premises.
+
+## Status
+
+This is B-Tier source organization and logical assembly.  It does not discharge
+the native PDE or fixed-law probability estimates.  No assistant-local Lean,
+Lake, or kernel execution was performed, and no theorem evidence or
+certification status is promoted by this tree.
