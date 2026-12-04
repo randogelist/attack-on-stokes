@@ -14,14 +14,20 @@ A_\infty\subseteq\operatorname{Reg}_\infty,
 \quad \mu_{d,\Omega}(A_\infty)=1.
 \]
 
-One centered probability law is fixed for each dimension and domain before
-viscosity, horizon, or certificate budget is varied.
+One probability law is fixed for each dimension and domain before viscosity,
+horizon, or certificate budget is varied.
 
 ```text
 native exact-readout spine
-  → finite-window route OR fixed-law action route
+  → finite-window coverage OR fixed-law action coverage
   → one frontier cell
   → all dimensions, both domains, all positive viscosities
+```
+
+The complete live B-Tier logic is now in one source file:
+
+```text
+B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
 ```
 
 Canonical import:
@@ -30,14 +36,9 @@ Canonical import:
 import BTierLeanTreeMirror
 ```
 
-The live B-Tier logic is assembled in
-`BTierLeanTreeMirror/MMSM.lean`. Earlier Major, Mejor, Major-Major, staged E0–E6,
-source-copy, and history-copy layouts were merged and removed from the working
-tree. Their prior forms remain recoverable from Git history.
-
-The analytical obligations remain open per cell: native model realization,
-measurable exact-readout admission, and one discharged coverage route. This
-organization does not promote proof or certification status.
+The remaining analytical obligations are native model realization, measurable
+exact-readout admission, and one discharged coverage route for every quantified
+cell. This organization does not promote proof or certification status.
 
 ## Project references
 
