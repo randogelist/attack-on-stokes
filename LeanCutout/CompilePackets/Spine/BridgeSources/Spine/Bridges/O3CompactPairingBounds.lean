@@ -214,8 +214,7 @@ theorem work_bound (h : Witness M nu a U) (hnu : 0 < nu)
         (hsInt.const_mul _),
         integral_add ((hu.const_mul _).add hdtInt) (hgInt.const_mul _),
         integral_add (hu.const_mul _) hdtInt,
-        integral_const_mul,integral_const_mul,integral_const_mul,raw_energy M h ht]
-      rfl
+        integral_const_mul,integral_const_mul,integral_const_mul,raw_energy M h ht] <;> rfl
     _ ≤ _ := by
       have hcoef : 0 ≤ 1+(d:ℝ)*K := by positivity
       linarith only [mul_le_mul_of_nonneg_left hvel hcoef,hdt,
@@ -247,7 +246,58 @@ theorem timeWork_integrable (h : Witness M nu a U) (hnu : 0 < nu)
   dsimp only [C]
   linarith only [H]
 
+/-- Only geometric compact-test bounds and measurability remain.
+The time work is not assumed integrable, nor is a localized momentum
+identity assumed. The fields below are verified separately on each domain. -/
+structure CompactTestInputs (h : Witness M nu a U) : Prop where
+  trace : ∀ phi : Velocity (d:=d) (Ω:=Omega), weakTest M phi →
+    ∃ v : ℝ → Field M, ContinuousOn v (Ici 0) ∧
+      ∀ t, 0 ≤ t → (fun x => v t x) =ᵐ[M.μ] phi t
+  slab : ∀ phi : Velocity (d:=d) (Ω:=Omega), weakTest M phi →
+    ∀ T : ℝ, 0 ≤ T → ∃ K : ℝ, 0 ≤ K ∧
+      ∀ t ∈ Icc 0 T,
+        MemLp (phi t) 2 M.μ ∧
+        MemLp (fun x => deriv (fun s => phi s x) t) 2 M.μ ∧
+        (∀ i, MemLp (fun x => dx M (phi t) i x) 2 M.μ) ∧
+        (∀ i x, ‖dx M (phi t) i x‖ ≤ K) ∧
+        (∫ x, ‖deriv (fun s => phi s x) t‖^2 ∂M.μ) ≤ K ∧
+        (∀ i, (∫ x, ‖dx M (phi t) i x‖^2 ∂M.μ) ≤ K)
+  measurableWork : ∀ phi : Velocity (d:=d) (Ω:=Omega), weakTest M phi →
+    ∀ T : ℝ, 0 ≤ T →
+      AEStronglyMeasurable (work M nu h.raw h.grad phi)
+        (volume.restrict (Icc 0 T))
+
+theorem regular_pairings_of_test_bounds (h : Witness M nu a U)
+    (hnu : 0 < nu) (B : CompactTestInputs M h) :
+    PairingRegularity M h := by
+  constructor
+  · intro phi hphi
+    obtain ⟨v,hv,rep⟩ := B.trace phi hphi
+    exact pairing_continuous M h hnu phi v hv rep
+  · intro phi hphi T hT
+    obtain ⟨K,hK,bounds⟩ := B.slab phi hphi T hT
+    exact timeWork_integrable M h hnu phi hT hK
+      (B.measurableWork phi hphi T hT) bounds
+  · intro phi hphi
+    filter_upwards [h.gradient,ae_restrict_mem (μ:=volume)
+      (measurableSet_Ici (a:= (0:ℝ)))] with t hg ht
+    obtain ⟨K,_,bounds⟩ := B.slab phi hphi t ht
+    obtain ⟨hp,hd,hs,hb,_,_⟩ := bounds t ⟨ht,le_rfl⟩
+    exact spatial_integrability M h phi ht hg.1 hp hd hs K hb
+
+theorem restart_from_compact_tests [SFinite M.μ]
+    (origin : ∀ x : Omega, M.translate x 0 = x)
+    (h : Witness M nu a U) (hnu : 0 < nu) (B : CompactTestInputs M h)
+    {s : ℝ} (hs : 0 ≤ s)
+    (hE : O3PhysicalRestart.EnergyStart M h s) :
+    ∃ h' : Witness M nu (U s) (fun t => U (t+s)),
+      h'.grad = fun t => h.grad (t+s) :=
+  restart_of_regular_pairings M origin h
+    (regular_pairings_of_test_bounds M h hnu B) hnu hs hE
+
 end Physical
+#check @restart_from_compact_tests
+#check @regular_pairings_of_test_bounds
 #check @pairing_continuous
 #check @spatial_integrability
 #check @work_bound
