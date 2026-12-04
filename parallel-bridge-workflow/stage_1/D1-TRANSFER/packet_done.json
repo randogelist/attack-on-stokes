@@ -1,0 +1,25 @@
+{
+  "_WORKED_THROUGH_BEGIN": {
+    "reread_on": "2026-12-04",
+    "original_path": "parallel-bridge-workflow/stage_1/D1-TRANSFER/packet.json",
+    "original_blob": "aa817e106c4cb32d1bc814edcf9ec7de9d1de228",
+    "disposition": "retired and truncated generated machine packet"
+  },
+  "id": "D1-TRANSFER",
+  "name": "NSE_AB_DIMENSIONAL_EXTENSION",
+  "required": false,
+  "scope": "LOCAL_STATIC_PREPARATION",
+  "verification": "NOT_RUN",
+  "historical_source_snapshot": "3ae4999d4d8ed28578532b64fe35872c38a90812",
+  "historical_readback_counts": {
+    "checked": 6
+  },
+  "canonical_dossier": "endpoints/subspines/D1-TRANSFER.md",
+  "canonical_endpoint_register": "endpoints/SUBSPINE_CUTOUT_ENDPOINTS.json",
+  "closure": "Both physical transfer directions, missing per-domain analytic packages, and any Schwartz-to-H-infinity extension remain open.",
+  "evidence_note": "This was a generated static-preparation packet. No text worker or compiler verification was run, and no evidence status is promoted.",
+  "_WORKED_THROUGH_END": {
+    "result": "complete machine packet reread; duplicate fields reduced to canonical pointers and exact status",
+    "filename_state": "_done"
+  }
+}

@@ -1,6 +1,6 @@
 # D1-TRANSFER working notes
 
-[Static preparation packet](packet.md)
+[Retired static preparation packet](packet_done.md)
 
 ## Dimension two
 
