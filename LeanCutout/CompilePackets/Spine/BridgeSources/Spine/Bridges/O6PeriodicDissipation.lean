@@ -209,8 +209,7 @@ theorem derivative_field_exists (x : H G) (v : E)
     change torusFourier (q+2) w z.val =
       derivativeSymbol q i z.val • torusFourier (q+2) v z.val
     rw [hw.2 z,modeRead_apply,Measure.ae_count_iff.mp hy z,
-      h.2 z,lower_read,modeRead_apply]
-    rfl
+      h.2 z,lower_read,modeRead_apply] <;> rfl
 
 /-- Parseval for each derivative class gives the exact physical total
 dissipation. No estimate that drops a zero frequency or converts an
