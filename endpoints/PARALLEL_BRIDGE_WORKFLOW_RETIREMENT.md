@@ -1,58 +1,40 @@
 # Parallel bridge workflow retirement register
 
-This is the canonical disposition record for the former `parallel-bridge-workflow` scheduler and stage tree.
+## Completed scheduler cleanup
 
-## Status
+All 69 stage assignments and 15 plans were worked through. Stages 2–15 were deleted after every child file was `_done`. The standalone scheduler files were also retired and renamed `_done`.
 
-- The 69 stage assignments and all 15 stage plans were reread against their canonical dossiers in `endpoints/subspines/`.
-- Completed files receive top and bottom `WORKED_THROUGH` markers and the `_done` suffix before their containing folder is eligible for deletion.
-- Stages 2–15 were deleted only after all 70 child files were confirmed `_done`.
-- The live MMSM target is `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`; the former scheduler is not a proof or execution route.
+## D1 stable migration
 
-## D1 cleanup completed so far
-
-Completed generated/historical records are:
+The unique D1 research package now has a stable lateral-spine home:
 
 ```text
-status_done.json
-packet_done.json
-packet_done.md
-H0108Audit_done.lean
-check-contract-bridges_done.py
-h0108-local-audit_done.txt
-h0108-revision-comparison_done.txt
-finite-front-lean-receipt_done.txt
-combined-lean-receipt_done.txt
+Spine/lateral/D1-TRANSFER/
 ```
 
-The first unique source migration is complete:
+It contains unchanged copies of the 22 remaining Lean modules and canonical copies of all fully reread mathematical notes. The flat layout preserves the historical internal import shape. The package is lateral to MMSM and is not a load-bearing Frontier dependency.
 
-```text
-TimeTrace.lean
-  → LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D1TimeTrace.lean
+The reusable scalar time-trace theorem was separately migrated to `LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D1TimeTrace.lean`, with its note in `Spine/bridges/D1TimeTrace.md`.
 
-time-trace.md
-  → Spine/bridges/D1TimeTrace.md
-```
+## Old workflow-directory state
 
-The stale copies are now `TimeTrace_done.lean` and `time-trace_done.md`, with top and bottom markers. The theorem name `D1Transfer.eqOn_closed_prefix_of_ae_eq` is preserved. The canonical note records that scalar probe equality still needs representative selection, a separating family, and native-contract assembly.
+Completed old records now include:
 
-## D1 semantic cutoffs
+- generated packet/status records;
+- historical probe, local compiler script, and receipts;
+- time-trace source and note;
+- all twelve remaining human-authored notes.
 
-| Route | Current endpoint | Open endpoint |
-| --- | --- | --- |
-| Planar whole-space | Weak velocity/stress, local strong convergence, and distributional Laplacian control | Native global classical velocity-pressure pair, smoothness, pressure regularity, and all compact-window Fourier moments; no `AllDimensions.NSE_A 2 ν` yet |
-| Three-dimensional literal-to-dimensional contract | Reconstruction under supplied compact Fourier-moment or Bessel-weighted hypotheses | Native derivation of those moment hypotheses from the literal H0108 witness |
-| Physical obstruction transfer | Finite endpoint forces divergence of a fixed localized vorticity-test deficit | A bound or other contradiction excluding the endpoint |
-| Time trace | Canonical scalar almost-everywhere-to-every-time theorem | Assembly over spatial probes to equality of selected velocity representatives and the full native contract |
-| General-dimensional comparison | Conditional compactness, pressure, uniqueness, smooth-prefix, and Serrin-continuation arguments | Uniform comparison estimates and native assembly for either physical transfer direction |
+Each completed file has top and bottom markers and an `_done` suffix. The old D1 directory still contains 22 unmarked Lean source files. Those source files have stable copies, but the original files must still be fully reread and explicitly classified before the old directory and `stage_1` can be deleted.
 
-`PlanarPeriodicRestart.lean` reaches `planar_NSE_B`.
+## Preserved semantic cutoffs
 
-## Remaining deletion condition
-
-The workflow root and `stage_1` remain because the D1 directory still contains unique unworked Lean modules and human-authored notes. Every remaining file must be fully reread, migrated or explicitly retired, marked at both boundaries, and renamed `_done` before the old directory can be removed.
+- `PlanarPeriodicRestart.lean` reaches `planar_NSE_B`.
+- The whole-plane route does not yet reach a native classical pair or `AllDimensions.NSE_A 2 ν`.
+- The reverse three-dimensional Euclidean contract still needs its moment upgrade.
+- Neither physical domain-transfer implication is proved.
+- The finite-endpoint vorticity deficit still lacks a bound.
 
 ## Evidence boundary
 
-This retirement work is static source organization. It does not execute Lean or Lake, perform a kernel audit, submit a native-worker request, promote historical evidence, certify MMSM, admit a result to a database, or publish a binary.
+This is static source organization. No Lean, Lake, kernel audit, native-worker execution, evidence promotion, final certification, database admission, or binary publication was performed.
