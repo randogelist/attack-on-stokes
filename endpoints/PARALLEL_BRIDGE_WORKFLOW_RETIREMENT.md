@@ -2,25 +2,22 @@
 
 ## Scheduler and stage retirement
 
-The former 69-job scheduler, all 15 plans, and every assignment record were worked through under the file-by-file protocol. Stages 2–15 and the standalone scheduler files were removed after all child files reached `_done` state.
+The former 69-job scheduler, all 15 plans, and every assignment record were worked through under the file-by-file protocol.
 
-## D1 package retired from the workflow tree
+Stages 2–15 were removed after all child files were `_done`. Stage 1 was removed after:
 
-Every file formerly under
+1. its unique nested `D1-TRANSFER` package was fully reread and migrated;
+2. every file in that package was marked at both boundaries and renamed `_done`;
+3. the completed package was deleted; and
+4. readback confirmed that every remaining direct stage-1 file was `_done`.
+
+The completed stage-1 state before deletion is preserved at commit:
 
 ```text
-parallel-bridge-workflow/stage_1/D1-TRANSFER/
+7d2ffe488518f187c5cab283dd7f7ec07eb05f99
 ```
 
-was completely reread, explicitly migrated or retired, marked at both boundaries, and renamed `_done`. The fully marked pre-deletion state is preserved at commit:
-
-```text
-78de9def2e9bb55faaf373b3b90f9a187fda4eba
-```
-
-The completed stale directory has now been deleted.
-
-Canonical replacements are:
+## Canonical D1 replacements
 
 ```text
 Spine/lateral/D1-TRANSFER/
@@ -29,11 +26,11 @@ Spine/bridges/D1TimeTrace.md
 endpoints/subspines/D1-TRANSFER.md
 ```
 
-The stable lateral package preserves all 22 unique Lean modules in a flat source layout, all mathematical notes, and the exact open obligations. Historical packet records, receipts, and the forbidden local compiler/hash script remain recoverable from Git history but are not current evidence.
+These locations preserve all unique source and notes, together with the exact open obligations. Historical packet records, receipts, and the forbidden local compiler/hash script remain recoverable from Git history but are not current evidence.
 
-## Next recursive cleanup boundary
+## Final workflow-root boundary
 
-All remaining direct files in `parallel-bridge-workflow/stage_1/` already carry `_done` filenames. After readback confirms that state, `stage_1` is eligible for deletion. Once stage 1 is removed, the workflow root contains only completed standalone `_done` records and is eligible for deletion under the same rule.
+All stage directories are now gone. The only remaining children of `parallel-bridge-workflow/` are standalone records that already carry `_done` filenames. After final root readback, the workflow directory itself is eligible for deletion under the recursive cleanup rule.
 
 ## Preserved mathematical boundary
 
