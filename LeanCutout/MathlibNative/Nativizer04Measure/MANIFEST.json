@@ -17,20 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 271,
-  "new_source_lines": 98406,
-  "mathlib_modules": 928,
-  "mathlib_source_lines": 274965,
+  "new_modules": 286,
+  "new_source_lines": 102448,
+  "mathlib_modules": 943,
+  "mathlib_source_lines": 279007,
   "pending": [
-    "Mathlib.Algebra.Ring.CharZero",
-    "Mathlib.Order.Interval.Finset.Basic",
-    "Mathlib.Topology.MetricSpace.Pseudo.Basic",
-    "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
-    "Mathlib.Topology.MetricSpace.Pseudo.Pi",
-    "Mathlib.Topology.MetricSpace.Defs",
-    "Mathlib.Topology.ContinuousMap.Defs",
-    "Mathlib.Topology.Maps.OpenQuotient",
-    "Mathlib.Order.Interval.Set.OrdConnectedComponent",
     "Mathlib.Topology.Separation.Regular",
     "Mathlib.Topology.EMetricSpace.Basic",
     "Mathlib.Algebra.Group.Submonoid.Defs",
@@ -41,7 +32,6 @@
     "Mathlib.Order.Atoms",
     "Mathlib.Data.Finset.Preimage",
     "Mathlib.Order.CompleteLattice.Finset",
-    "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
     "Mathlib.Data.Fintype.Prod",
     "Mathlib.Algebra.Module.Torsion.Field",
     "Mathlib.Algebra.Order.AddTorsor",
@@ -91,12 +81,22 @@
     "Mathlib.Topology.Order.IntermediateValue",
     "Mathlib.Topology.Order.IsLUB",
     "Mathlib.Topology.EMetricSpace.Pi",
-    "Mathlib.Data.List.Lattice",
-    "Mathlib.Algebra.BigOperators.Group.List.Lemmas",
-    "Mathlib.Data.List.Sublists",
-    "Mathlib.Data.List.Zip",
-    "Mathlib.Data.Finset.Option",
-    "Mathlib.Topology.Bornology.Basic"
+    "Mathlib.Topology.Bornology.Basic",
+    "Mathlib.Data.List.Flatten",
+    "Mathlib.Data.List.Pairwise",
+    "Mathlib.Data.List.Range",
+    "Mathlib.Data.List.Rotate",
+    "Mathlib.Data.List.ProdSigma",
+    "Mathlib.Data.List.Lex",
+    "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+    "Mathlib.Topology.Metrizable.Basic",
+    "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
+    "Mathlib.Topology.Order.DenselyOrdered",
+    "Mathlib.Topology.UniformSpace.Compact",
+    "Mathlib.Data.ENNReal.Lemmas",
+    "Mathlib.Tactic.Continuity",
+    "Mathlib.Topology.Defs.Basic",
+    "Mathlib.Topology.Maps.Basic"
   ],
   "external_imports": [
     "Aesop",
@@ -5239,6 +5239,92 @@
     "Mathlib.Algebra.Group.Embedding": [
       "Mathlib.Logic.Embedding.Basic",
       "Mathlib.Algebra.Group.Defs"
+    ],
+    "Mathlib.Data.List.Lattice": [
+      "Mathlib.Data.List.Basic"
+    ],
+    "Mathlib.Algebra.BigOperators.Group.List.Lemmas": [
+      "Mathlib.Algebra.BigOperators.Group.List.Basic",
+      "Mathlib.Algebra.Divisibility.Basic",
+      "Mathlib.Algebra.Group.Int.Units",
+      "Mathlib.Data.List.Dedup",
+      "Mathlib.Data.List.Flatten",
+      "Mathlib.Data.List.Pairwise",
+      "Mathlib.Data.List.Perm.Basic",
+      "Mathlib.Data.List.Range",
+      "Mathlib.Data.List.Rotate",
+      "Mathlib.Data.List.ProdSigma",
+      "Mathlib.Algebra.Group.Opposite"
+    ],
+    "Mathlib.Algebra.BigOperators.Group.Multiset.Defs": [
+      "Mathlib.Algebra.BigOperators.Group.List.Defs",
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Data.Multiset.Basic",
+      "Mathlib.Data.Multiset.Filter"
+    ],
+    "Mathlib.Data.List.Sublists": [
+      "Mathlib.Data.Nat.Choose.Basic",
+      "Mathlib.Data.List.Perm.Basic",
+      "Mathlib.Data.List.Perm.Subperm",
+      "Mathlib.Data.List.Lex",
+      "Mathlib.Data.List.Induction",
+      "Mathlib.Data.List.Nodup",
+      "Mathlib.Data.Prod.Basic",
+      "Mathlib.Tactic.Finiteness.Attr"
+    ],
+    "Mathlib.Data.List.Zip": [
+      "Mathlib.Data.List.Forall2",
+      "Mathlib.Data.Nat.Basic"
+    ],
+    "Mathlib.Data.Finset.Option": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Union"
+    ],
+    "Mathlib.Algebra.Ring.CharZero": [
+      "Mathlib.Algebra.GroupWithZero.Units.Basic",
+      "Mathlib.Algebra.Notation.Support",
+      "Mathlib.Algebra.Ring.Units",
+      "Mathlib.Data.Nat.Cast.Basic",
+      "Mathlib.Logic.Embedding.Basic"
+    ],
+    "Mathlib.Order.Interval.Finset.Basic": [
+      "Mathlib.Order.Cover",
+      "Mathlib.Order.Interval.Finset.Defs",
+      "Mathlib.Order.Preorder.Finite"
+    ],
+    "Mathlib.Topology.MetricSpace.Pseudo.Basic": [
+      "Mathlib.Data.ENNReal.Real",
+      "Mathlib.Tactic.Bound.Attribute",
+      "Mathlib.Topology.EMetricSpace.Basic",
+      "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+      "Mathlib.Topology.Metrizable.Basic"
+    ],
+    "Mathlib.Topology.MetricSpace.Pseudo.Lemmas": [
+      "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
+      "Mathlib.Topology.Order.DenselyOrdered",
+      "Mathlib.Topology.UniformSpace.Compact"
+    ],
+    "Mathlib.Topology.MetricSpace.Pseudo.Pi": [
+      "Mathlib.Data.ENNReal.Lemmas",
+      "Mathlib.Topology.Bornology.Constructions",
+      "Mathlib.Topology.EMetricSpace.Pi",
+      "Mathlib.Topology.MetricSpace.Pseudo.Defs"
+    ],
+    "Mathlib.Topology.MetricSpace.Defs": [
+      "Mathlib.Topology.MetricSpace.Pseudo.Defs"
+    ],
+    "Mathlib.Topology.ContinuousMap.Defs": [
+      "Mathlib.Data.FunLike.Basic",
+      "Mathlib.Tactic.Continuity",
+      "Mathlib.Tactic.Lift",
+      "Mathlib.Topology.Defs.Basic"
+    ],
+    "Mathlib.Topology.Maps.OpenQuotient": [
+      "Mathlib.Topology.Maps.Basic"
+    ],
+    "Mathlib.Order.Interval.Set.OrdConnectedComponent": [
+      "Mathlib.Order.Interval.Set.OrdConnected",
+      "Mathlib.Data.Set.Lattice.Image"
     ]
   },
   "compiler_run": false,
