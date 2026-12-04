@@ -17,26 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 166,
-  "new_source_lines": 65362,
-  "mathlib_modules": 823,
-  "mathlib_source_lines": 241921,
+  "new_modules": 181,
+  "new_source_lines": 70313,
+  "mathlib_modules": 838,
+  "mathlib_source_lines": 246872,
   "pending": [
-    "Mathlib.Data.Finset.Empty",
-    "Mathlib.Data.Multiset.Filter",
-    "Mathlib.Tactic.Measurability.Init",
-    "Mathlib.Data.ENNReal.Action",
-    "Mathlib.MeasureTheory.OuterMeasure.Caratheodory",
-    "Mathlib.MeasureTheory.OuterMeasure.Basic",
-    "Mathlib.Order.Hom.WithTopBot",
-    "Mathlib.Topology.NhdsWithin",
-    "Mathlib.Topology.Compactness.SigmaCompact",
-    "Mathlib.Topology.Irreducible",
-    "Mathlib.Topology.Separation.Basic",
-    "Mathlib.Order.Interval.Set.OrderIso",
-    "Mathlib.MeasureTheory.Measure.AbsolutelyContinuous",
-    "Mathlib.MeasureTheory.OuterMeasure.BorelCantelli",
-    "Mathlib.Algebra.Order.Interval.Set.Monoid",
     "Mathlib.Order.Filter.AtTopBot.Ring",
     "Mathlib.Algebra.Field.Subfield.Defs",
     "Mathlib.Topology.Algebra.GroupWithZero",
@@ -105,7 +90,27 @@
     "Mathlib.Data.Multiset.Sum",
     "Mathlib.Data.Fintype.Prod",
     "Mathlib.Algebra.Order.Group.Multiset",
-    "Mathlib.Data.Fintype.Basic"
+    "Mathlib.Data.Fintype.Basic",
+    "Mathlib.Data.Finset.Defs",
+    "Mathlib.Data.Multiset.ZeroCons",
+    "Mathlib.Data.Multiset.MapFold",
+    "Mathlib.Algebra.Module.Torsion.Field",
+    "Mathlib.Algebra.Order.AddTorsor",
+    "Mathlib.MeasureTheory.OuterMeasure.OfFunction",
+    "Mathlib.MeasureTheory.PiSystem",
+    "Mathlib.MeasureTheory.OuterMeasure.Defs",
+    "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+    "Mathlib.Topology.Constructions",
+    "Mathlib.Topology.Bases",
+    "Mathlib.Topology.Compactness.LocallyCompact",
+    "Mathlib.Topology.Compactness.LocallyFinite",
+    "Mathlib.Order.Zorn",
+    "Mathlib.Topology.DiscreteSubset",
+    "Mathlib.Topology.WithTopology",
+    "Mathlib.Topology.Inseparable",
+    "Mathlib.Topology.Piecewise",
+    "Mathlib.Topology.Separation.SeparatedNhds",
+    "Mathlib.MeasureTheory.Measure.Map"
   ],
   "external_imports": [
     "Aesop",
@@ -4716,6 +4721,79 @@
     ],
     "Mathlib.Order.Hom.Lattice": [
       "Mathlib.Order.Hom.Basic"
+    ],
+    "Mathlib.Data.Finset.Empty": [
+      "Mathlib.Data.Finset.Defs",
+      "Mathlib.Data.Multiset.ZeroCons",
+      "Aesop"
+    ],
+    "Mathlib.Data.Multiset.Filter": [
+      "Mathlib.Data.Multiset.MapFold",
+      "Mathlib.Data.Set.Function",
+      "Mathlib.Order.Hom.Basic"
+    ],
+    "Mathlib.Tactic.Measurability.Init": [
+      "Mathlib.Init",
+      "Aesop"
+    ],
+    "Mathlib.Data.ENNReal.Action": [
+      "Mathlib.Algebra.Module.Torsion.Field",
+      "Mathlib.Algebra.Order.AddTorsor",
+      "Mathlib.Data.ENNReal.Operations"
+    ],
+    "Mathlib.MeasureTheory.OuterMeasure.Caratheodory": [
+      "Mathlib.MeasureTheory.OuterMeasure.OfFunction",
+      "Mathlib.MeasureTheory.PiSystem"
+    ],
+    "Mathlib.MeasureTheory.OuterMeasure.Basic": [
+      "Mathlib.MeasureTheory.OuterMeasure.Defs",
+      "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+    ],
+    "Mathlib.Order.Hom.WithTopBot": [
+      "Mathlib.Order.Hom.BoundedLattice",
+      "Mathlib.Order.WithBot"
+    ],
+    "Mathlib.Topology.NhdsWithin": [
+      "Mathlib.Topology.Constructions"
+    ],
+    "Mathlib.Topology.Compactness.SigmaCompact": [
+      "Mathlib.Topology.Bases",
+      "Mathlib.Topology.Compactness.LocallyCompact",
+      "Mathlib.Topology.Compactness.LocallyFinite"
+    ],
+    "Mathlib.Topology.Irreducible": [
+      "Mathlib.Order.Minimal",
+      "Mathlib.Order.Zorn",
+      "Mathlib.Topology.ContinuousOn",
+      "Mathlib.Topology.DiscreteSubset",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Topology.WithTopology"
+    ],
+    "Mathlib.Topology.Separation.Basic": [
+      "Mathlib.Algebra.Notation.Support",
+      "Mathlib.Topology.Inseparable",
+      "Mathlib.Topology.Piecewise",
+      "Mathlib.Topology.Separation.SeparatedNhds",
+      "Mathlib.Topology.Compactness.LocallyCompact",
+      "Mathlib.Topology.Bases",
+      "Mathlib.Tactic.CrossRefAttribute"
+    ],
+    "Mathlib.Order.Interval.Set.OrderIso": [
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Order.Hom.Set"
+    ],
+    "Mathlib.MeasureTheory.Measure.AbsolutelyContinuous": [
+      "Mathlib.MeasureTheory.Measure.Map"
+    ],
+    "Mathlib.MeasureTheory.OuterMeasure.BorelCantelli": [
+      "Mathlib.MeasureTheory.OuterMeasure.AE"
+    ],
+    "Mathlib.Algebra.Order.Interval.Set.Monoid": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Data.Set.Function",
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Algebra.Order.Monoid.Defs",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE"
     ]
   },
   "compiler_run": false,
