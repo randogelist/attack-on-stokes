@@ -192,8 +192,7 @@ theorem weighted_coefficient_bound (a : V q) (j : ℕ)
         pow_le_pow_left₀ (by positivity) hw _
       _ = _ := by
         rw [mul_pow,Real.sqrt_eq_rpow,← Real.rpow_mul_natCast hp.le]
-        congr 2
-        ring
+        congr 2 <;> ring
   have hn : ‖raw q (levelOrder q j) a k i‖ ≤
       m^(-(levelOrder q j)/2) * ‖a‖ := by
     rw [raw_nonzero q _ a k hk i]
@@ -207,11 +206,11 @@ theorem weighted_coefficient_bound (a : V q) (j : ℕ)
         (m^(-(levelOrder q j)/2)*‖a‖) :=
       mul_le_mul hpow hn (norm_nonneg _) (by positivity)
     _ = ((q:ℝ)+3)^j * m^(-order q/2) * ‖a‖ := by
-      rw [mul_assoc,← mul_assoc (m^((j:ℝ)/2)),
-        ← Real.rpow_add hp]
-      congr 2
-      unfold levelOrder
-      ring
+      calc
+        _ = ((q:ℝ)+3)^j * (m^((j:ℝ)/2)*m^(-(levelOrder q j)/2)) * ‖a‖ := by ring
+        _ = _ := by
+          rw [← Real.rpow_add hp]
+          congr 2 <;> (unfold levelOrder; ring)
     _ ≤ _ := by
       have h : m^(-order q/2) ≤ 1 := by
         rw [← Real.rpow_zero m]
@@ -328,7 +327,112 @@ theorem jet_bound (a : DataTower q) (w : List (Fin (q+2))) (i : Fin (q+2)) :
   rw [decodeTower_coeff]
   exact moment_bound q a w.length i
 
+/-- Linearity is established on literal coefficients, not by choosing
+an arbitrary identification of the two infinite-dimensional spaces. -/
+theorem raw_add (r : ℝ) (a b : V q) :
+    raw q r (a+b) = raw q r a + raw q r b := by
+  funext k i
+  by_cases hk : k = 0
+  · subst k
+    simp
+  · let l : Lattice (q+2) := ⟨k,hk⟩
+    have e := Measure.ae_count_iff.mp (Lp.coeFn_add a.val b.val) l
+    change (a+b).val l = a.val l+b.val l at e
+    simp only [Pi.add_apply,raw_nonzero q r _ k hk i,coefficients]
+    rw [e,smul_add,PiLp.add_apply]
+
+theorem raw_smul (r c : ℝ) (a : V q) :
+    raw q r (c • a) = c • raw q r a := by
+  funext k i
+  by_cases hk : k = 0
+  · subst k
+    simp
+  · let l : Lattice (q+2) := ⟨k,hk⟩
+    have e := Measure.ae_count_iff.mp (Lp.coeFn_smul c a.val) l
+    change (c • a).val l = c • a.val l at e
+    simp only [Pi.smul_apply,raw_nonzero q r _ k hk i,coefficients]
+    rw [e,smul_comm ((model q).m l^(-r/2)) c,PiLp.smul_apply]
+
+private abbrev primes := DomainFrechetIsomorphism.coordinatePrimes (q+2)
+
+private theorem physical_coeff_add (v w : PhysicalData q) :
+    ModifiedNSE.Physical.coeff (v+w).val =
+      ModifiedNSE.Physical.coeff v.val + ModifiedNSE.Physical.coeff w.val := by
+  funext k i
+  let p := primes q
+  have h := congrArg (fun b : D2_TORUS.constrainedSpace p => b.val (p.index k) i)
+    ((D2_TORUS.fourierLinearEquiv p).map_add v w)
+  change ModifiedNSE.Physical.coeff (v+w).val (p.valuation (p.index k)) i =
+    ModifiedNSE.Physical.coeff v.val (p.valuation (p.index k)) i +
+      ModifiedNSE.Physical.coeff w.val (p.valuation (p.index k)) i at h
+  simpa only [D2_TORUS.Primes.valuation_index,Pi.add_apply] using h
+
+private theorem physical_coeff_smul (c : ℝ) (v : PhysicalData q) :
+    ModifiedNSE.Physical.coeff (c • v).val = c • ModifiedNSE.Physical.coeff v.val := by
+  funext k i
+  let p := primes q
+  have h := congrArg (fun b : D2_TORUS.constrainedSpace p => b.val (p.index k) i)
+    ((D2_TORUS.fourierLinearEquiv p).map_smul c v)
+  change ModifiedNSE.Physical.coeff (c • v).val (p.valuation (p.index k)) i =
+    c • ModifiedNSE.Physical.coeff v.val (p.valuation (p.index k)) i at h
+  simpa only [D2_TORUS.Primes.valuation_index,Pi.smul_apply] using h
+
+/-- This is the actual real-linear equivalence of the smooth physical
+datum with its coherent weighted Hilbert coordinates. -/
+def GGH_PERIODIC_COFINAL_DATUM_LINEAR_EQUIV : PhysicalData q ≃ₗ[ℝ] DataTower q where
+  toEquiv := GGH_PERIODIC_COFINAL_DATUM_EQUIV q
+  map_add' v w := by
+    apply Subtype.ext
+    funext j
+    apply raw_injective q (levelOrder q j)
+    change raw q (levelOrder q j) (encodeLevel q j (v+w)) =
+      raw q (levelOrder q j) (encodeLevel q j v + encodeLevel q j w)
+    rw [raw_add,encodeLevel_coeff,encodeLevel_coeff,encodeLevel_coeff]
+    exact physical_coeff_add q v w
+  map_smul' c v := by
+    apply Subtype.ext
+    funext j
+    apply raw_injective q (levelOrder q j)
+    change raw q (levelOrder q j) (encodeLevel q j (c • v)) =
+      raw q (levelOrder q j) (c • encodeLevel q j v)
+    rw [raw_smul,encodeLevel_coeff,encodeLevel_coeff]
+    exact physical_coeff_smul q c v
+
+theorem decodeTower_sub (a b : DataTower q) :
+    decodeTower q (a-b) = decodeTower q a-decodeTower q b :=
+  (GGH_PERIODIC_COFINAL_DATUM_LINEAR_EQUIV q).symm.map_sub a b
+
+/-- Continuity from the complete cofinal Hilbert tower into the original
+D2 uniform-jet topology follows from the actual Fourier moment bound. -/
+theorem continuous_decodeTower :
+    Continuous[inferInstance,D2_TORUS.physicalTopology (q+2)] (decodeTower q) := by
+  letI : TopologicalSpace (PhysicalData q) := D2_TORUS.physicalTopology (q+2)
+  have hi : Topology.IsInducing (fun v : PhysicalData q =>
+      fun w i => D2_TORUS.jetMap v w i) := ⟨rfl⟩
+  apply continuous_iff_continuousAt.mpr
+  intro a
+  apply hi.tendsto_nhds_iff.mpr
+  rw [tendsto_pi_nhds]
+  intro w
+  rw [tendsto_pi_nhds]
+  intro i
+  apply tendsto_iff_norm_sub_tendsto_zero.mpr
+  let j := w.length+(q+2+1)
+  have hzero : Tendsto (fun b : DataTower q => ‖(b-a).val j‖) (𝓝 a) (𝓝 0) := by
+    have h := ((FrechetTower.ev (down q) j).continuous.continuousAt (x:=a)).tendsto
+    have h' := (h.sub_const ((FrechetTower.ev (down q) j) a)).norm
+    simpa only [← map_sub,sub_self,norm_zero] using h'
+  apply squeeze_zero (fun b => norm_nonneg _)
+  · intro b
+    rw [← D2_TORUS.jetMap_sub (primes q),← decodeTower_sub q]
+    exact jet_bound q (b-a) w i
+  · simpa only [mul_zero,zero_mul] using
+      (((hzero.const_mul (((q:ℝ)+3)^j)).mul_const
+        (D2_TORUS.inverseWeightMass (q+2))).const_mul ((2*Real.pi)^w.length))
+
 #check @GGH_PERIODIC_COFINAL_DATUM_EQUIV
+#check @GGH_PERIODIC_COFINAL_DATUM_LINEAR_EQUIV
+#check @continuous_decodeTower
 #check @tower_complete
 #check @tower_trace_injective
 #check @jet_bound
