@@ -10,27 +10,19 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Data.Set.Basic"
   ],
-  "mathlib_modules": 116,
-  "mathlib_source_lines": 32704,
+  "mathlib_modules": 130,
+  "mathlib_source_lines": 36027,
   "pending": [
-    "Mathlib.Tactic.Conv",
-    "Mathlib.Util.AtLocation",
-    "Mathlib.Data.Ordering.Basic",
-    "Mathlib.Tactic.SplitIfs",
-    "Mathlib.Order.Defs.PartialOrder",
-    "Mathlib.Data.Nat.Init",
-    "Mathlib.Data.Int.Notation",
-    "Mathlib.Logic.Function.Conjugate",
-    "Mathlib.Tactic.Coe",
-    "Mathlib.Logic.IsEmpty.Basic",
-    "Mathlib.Tactic.MkIffOfInductiveProp",
-    "Mathlib.Data.FunLike.Equiv",
-    "Mathlib.Data.Quot",
-    "Mathlib.Logic.Unique",
     "Mathlib.Tactic.Substs",
     "Mathlib.Tactic.CongrExclamation",
     "Mathlib.Tactic.Core",
-    "Mathlib.Tactic.GCongr.ForwardAttr"
+    "Mathlib.Tactic.GCongr.ForwardAttr",
+    "Mathlib.Logic.IsEmpty.Defs",
+    "Mathlib.Logic.Relator",
+    "Mathlib.Lean.Meta",
+    "Mathlib.Lean.Name",
+    "Mathlib.Data.FunLike.Embedding",
+    "Mathlib.Logic.Relation"
   ],
   "external_imports": [
     "Aesop.BuiltinRules",
@@ -38,6 +30,7 @@
     "Aesop.Frontend.Tactic",
     "Aesop.Main",
     "Batteries.Classes.Order",
+    "Batteries.Data.Nat.Lemmas",
     "Batteries.Lean.Except",
     "Batteries.Lean.Expr",
     "Batteries.Lean.Meta.Inaccessible",
@@ -83,9 +76,11 @@
     "Lean.Elab.MacroArgUtil",
     "Lean.Elab.ParseImportsFast",
     "Lean.Elab.SyntheticMVars",
+    "Lean.Elab.Tactic.Conv.Basic",
     "Lean.Elab.Tactic.Conv.Simp",
     "Lean.Elab.Tactic.Doc",
     "Lean.Elab.Tactic.ElabTerm",
+    "Lean.Elab.Tactic.Location",
     "Lean.Elab.Tactic.RCases",
     "Lean.Elab.Tactic.Simp",
     "Lean.Elab.Term",
@@ -105,11 +100,14 @@
     "Lean.Meta.Eqns",
     "Lean.Meta.Hint",
     "Lean.Meta.Match.MatcherInfo",
+    "Lean.Meta.Tactic.Cases",
     "Lean.Meta.Tactic.Cleanup",
     "Lean.Meta.Tactic.Delta",
     "Lean.Meta.Tactic.Ext",
     "Lean.Meta.Tactic.Rfl",
     "Lean.Meta.Tactic.Simp",
+    "Lean.Meta.Tactic.Simp.Main",
+    "Lean.Meta.Tactic.SplitIf",
     "Lean.Meta.Tactic.Symm",
     "Lean.Meta.Tactic.TryThis",
     "Lean.Meta.Transform",
@@ -785,6 +783,70 @@
     ],
     "Mathlib.Tactic.FastInstance": [
       "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Conv": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Conv.Basic",
+      "Lean.Elab.Command"
+    ],
+    "Mathlib.Util.AtLocation": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Location",
+      "Lean.Meta.Tactic.Simp.Main"
+    ],
+    "Mathlib.Data.Ordering.Basic": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.SplitIfs": [
+      "Lean.Elab.Tactic.Location",
+      "Lean.Meta.Tactic.SplitIf",
+      "Lean.Elab.Tactic.Simp",
+      "Mathlib.Tactic.Core"
+    ],
+    "Mathlib.Order.Defs.PartialOrder": [
+      "Batteries.Tactic.Alias",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Data.Nat.Init": [
+      "Batteries.Data.Nat.Lemmas",
+      "Batteries.Util.LibraryNote",
+      "Mathlib.Data.Int.Notation",
+      "Mathlib.Data.Nat.Notation"
+    ],
+    "Mathlib.Data.Int.Notation": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Function.Conjugate": [
+      "Mathlib.Logic.Function.Basic"
+    ],
+    "Mathlib.Tactic.Coe": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.IsEmpty.Basic": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.IsEmpty.Defs",
+      "Mathlib.Logic.Relator"
+    ],
+    "Mathlib.Tactic.MkIffOfInductiveProp": [
+      "Lean.Elab.DeclarationRange",
+      "Lean.Meta.Tactic.Cases",
+      "Mathlib.Lean.Meta",
+      "Mathlib.Lean.Name"
+    ],
+    "Mathlib.Data.FunLike.Equiv": [
+      "Mathlib.Data.FunLike.Embedding"
+    ],
+    "Mathlib.Data.Quot": [
+      "Mathlib.Logic.Relation",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Util.Notation3"
+    ],
+    "Mathlib.Logic.Unique": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.IsEmpty.Defs",
+      "Mathlib.Tactic.Inhabit"
     ]
   },
   "live_caller_rewired": false,
