@@ -7,16 +7,16 @@ Upstream: [Mathlib at db584cd6d46c92f209a44c0f1c829460d327499d](https://github.c
 Copyright headers and original source text are retained. The Apache 2.0 LICENSE is
 in the parent Nativizer06 directory.
 
-This checkpoint contains 207 additional Mathlib source modules
-and 76075 source lines, including 101 modules and 36315 lines
+This checkpoint contains 309 additional Mathlib source modules
+and 112643 source lines, including 102 modules and 36568 lines
 added since the previous checkpoint. The parent cutout already contains
 75 modules and 19166 source lines; the two inventories do not overlap.
 All previously published source blob references were preserved.
 
-There are 167 distinct currently discovered unresolved Mathlib imports.
+There are 271 distinct currently discovered unresolved Mathlib imports.
 This is a frontier count, not the total number of missing transitive modules.
 The manifest records all fetched headers, the exact unresolved frontier, and
-35 closed subroots relative to the parent cutout.
+52 closed subroots relative to the parent cutout.
 
 This directory is intentionally outside the parent package's Mathlib module
 root. Do not treat it as a Lake package or change MMSM callers until its source
