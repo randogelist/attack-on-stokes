@@ -1,0 +1,14 @@
+WORKED_THROUGH_BEGIN
+former_path: LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583
+gitlink_sha: 572fd9ee69a6b641f435cbfb2ef74e034809c583
+external_repository: randogelist/Methboke
+pointed_commit_message: fix: make Schwartz Fourier audit coercion explicit
+pointed_scope: historical accepted FDSN_R3 source revision and audit repair; its exact evidence remains source-bound
+ancestry: exact ancestor of LeanCutout/MethbokeFull at fb78468d9a9e3b6586b06b3461d485a4127a37e3
+active_source_replacement: later full Methboke snapshot plus copied FDSN_R3 cutout sources, selectors, and import-closure registers
+mmsm_role: historical FDSN_R3 provider provenance only
+disposition: redundant historical gitlink retired; exact commit and its source-specific evidence remain recoverable
+evidence_promotion: none
+
+filename_state: _done
+WORKED_THROUGH_END

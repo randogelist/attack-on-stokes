@@ -1,0 +1,14 @@
+WORKED_THROUGH_BEGIN
+former_path: LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857
+gitlink_sha: 5a44e985c15a302110fd91d064431f1183e55857
+external_repository: randogelist/Methboke
+pointed_commit_message: Integrate accepted AC resources with FDSN main
+pointed_scope: historical AC/FDSN integration candidate; later accepted integration records and additional QFA/R3 resources are descendants of this exact revision
+ancestry: exact ancestor of LeanCutout/MethbokeFull at fb78468d9a9e3b6586b06b3461d485a4127a37e3
+active_source_replacement: later full Methboke snapshot plus copied library/cutout sources and historical-package registers
+mmsm_role: historical integration provenance only
+disposition: redundant historical gitlink retired; exact commit and its source-specific evidence remain recoverable
+evidence_promotion: none
+
+filename_state: _done
+WORKED_THROUGH_END

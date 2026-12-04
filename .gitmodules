@@ -1,18 +1,6 @@
 [submodule "LeanCutout/MethbokeFull"]
 	path = LeanCutout/MethbokeFull
 	url = https://github.com/randogelist/Methboke.git
-[submodule "LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857"]
-	path = LeanCutout/MethbokeHistorical/5a44e985c15a302110fd91d064431f1183e55857
-	url = https://github.com/randogelist/Methboke.git
-[submodule "LeanCutout/MethbokeHistorical/b730e52ca1e4a661a83a09110378db542455097b"]
-	path = LeanCutout/MethbokeHistorical/b730e52ca1e4a661a83a09110378db542455097b
-	url = https://github.com/randogelist/Methboke.git
-[submodule "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583"]
-	path = LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583
-	url = https://github.com/randogelist/Methboke.git
-[submodule "LeanCutout/MethbokeHistorical/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef"]
-	path = LeanCutout/MethbokeHistorical/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef
-	url = https://github.com/randogelist/Methboke.git
 [submodule "LeanCutout/NavierStokesAndEulerFull"]
 	path = LeanCutout/NavierStokesAndEulerFull
 	url = https://github.com/openai/NavierStokesAndEuler.git

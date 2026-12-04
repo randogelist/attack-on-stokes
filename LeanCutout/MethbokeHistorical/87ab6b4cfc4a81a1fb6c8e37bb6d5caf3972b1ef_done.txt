@@ -1,0 +1,14 @@
+WORKED_THROUGH_BEGIN
+former_path: LeanCutout/MethbokeHistorical/87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef
+gitlink_sha: 87ab6b4cfc4a81a1fb6c8e37bb6d5caf3972b1ef
+external_repository: randogelist/Methboke
+pointed_commit_message: Make the FDSN compact force-correction assembly explicit
+pointed_scope: historical FDSN compact force-correction repair with source-specific acceptance remaining scoped to its exact revision
+ancestry: exact ancestor of LeanCutout/MethbokeFull at fb78468d9a9e3b6586b06b3461d485a4127a37e3
+active_source_replacement: later full Methboke snapshot plus copied FDSN cutout sources and registers
+mmsm_role: historical FDSN provider provenance only
+disposition: redundant historical gitlink retired; exact commit remains remotely and in Git history
+evidence_promotion: none
+
+filename_state: _done
+WORKED_THROUGH_END
