@@ -1,7 +1,7 @@
 {
   "schema": "nativizer-source-cut-v1",
   "batch": "N5-01",
-  "classification": "PARTIAL_STATIC_SOURCE_EXTRACTION",
+  "classification": "STATIC_MATHLIB_MODULE_CLOSURE",
   "upstream_repository": "leanprover-community/mathlib4",
   "upstream_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
@@ -918,13 +918,42 @@
         "Lean.Elab.SyntheticMVars",
         "Mathlib.Tactic.Linter.Header"
       ]
+    },
+    {
+      "module": "Mathlib.Tactic.Eqns",
+      "path": "Mathlib/Tactic/Eqns.lean",
+      "upstream_blob": "c3818eeba945b4a39093984b386309a4109886ae",
+      "source_newlines": 54,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Meta.Eqns",
+        "Batteries.Lean.NameMapAttribute",
+        "Lean.Elab.Exception",
+        "Lean.Elab.InfoTree.Main"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Translate.Reorder",
+      "path": "Mathlib/Tactic/Translate/Reorder.lean",
+      "upstream_blob": "185afe8d94720a2f21e2e0847be0ad2aa9b09475",
+      "source_newlines": 417,
+      "imports": [
+        "Mathlib.Init"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Translate.UnfoldBoundary",
+      "path": "Mathlib/Tactic/Translate/UnfoldBoundary.lean",
+      "upstream_blob": "8060ca80a7d736f20b65e6c736a3a7f74e567b2a",
+      "source_newlines": 185,
+      "imports": [
+        "Lean.Meta.Tactic.Delta",
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Simp"
+      ]
     }
   ],
-  "pending_mathlib_modules": [
-    "Mathlib.Tactic.Eqns",
-    "Mathlib.Tactic.Translate.Reorder",
-    "Mathlib.Tactic.Translate.UnfoldBoundary"
-  ],
+  "pending_mathlib_modules": [],
   "non_mathlib_import_frontier": [
     "Aesop.BuiltinRules",
     "Aesop.Frontend.Tactic",
@@ -964,6 +993,7 @@
     "Lean.Elab.DeclarationRange",
     "Lean.Elab.DefView",
     "Lean.Elab.Exception",
+    "Lean.Elab.InfoTree.Main",
     "Lean.Elab.MacroArgUtil",
     "Lean.Elab.ParseImportsFast",
     "Lean.Elab.SyntheticMVars",
@@ -984,9 +1014,11 @@
     "Lean.Meta.AppBuilder",
     "Lean.Meta.CoeAttr",
     "Lean.Meta.DiscrTree",
+    "Lean.Meta.Eqns",
     "Lean.Meta.Hint",
     "Lean.Meta.Match.MatcherInfo",
     "Lean.Meta.Tactic.Cleanup",
+    "Lean.Meta.Tactic.Delta",
     "Lean.Meta.Tactic.Ext",
     "Lean.Meta.Tactic.Rfl",
     "Lean.Meta.Tactic.Simp",
