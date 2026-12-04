@@ -149,8 +149,7 @@ theorem native_convolution_eq (N : ℕ) (c : ModifiedNSE.Coeff d)
           (Complex.I*⟪angular k,vec c p⟫_ℂ) • vec c (k-p)) := by
     rw [map_sum]
     rfl
-  rw [hsum,finite_transport N c divfree,project_eq_leray k hk]
-  rfl
+  rw [hsum,finite_transport N c divfree,project_eq_leray k hk] <;> rfl
 
 end Algebra
 
@@ -228,6 +227,107 @@ theorem tower_modal_derivative {ν : ℝ} {a : ModifiedNSE.Coeff (q+2)}
 
 end Native
 
+section Slice
+
+variable (q : ℕ) (hom : Bool)
+local notation "G" => FourierTrace.periodic (q+2) hom
+local notation "s" => ((q:ℝ)/2)
+
+/-- A finite real solenoidal coefficient array has its actual weighted
+Hilbert representative at any real order. The proof uses finite support
+in the nonzero counting lattice, not a regularity assumption on a limit. -/
+theorem finite_weighted_slice (r : ℝ) (N : ℕ)
+    (c : ModifiedNSE.Coeff (q+2))
+    (support : ∀ k, k ∉ ModifiedNSE.unitModes (q+2) N → ∀ i, c k i = 0)
+    (reality : ∀ k i, c (-k) i = star (c k i))
+    (divfree : ∀ k, ∑ j : Fin (q+2), (k j:ℂ)*c k j = 0) :
+    ∃ u : H G, ∀ k : FourierTrace.Lattice (q+2),
+      coefficients G r u k = vec c k.val := by
+  classical
+  let E : Set (FourierTrace.Lattice (q+2)) :=
+    {k | k.val ∈ ModifiedNSE.unitModes (q+2) N}
+  have hf : E.Finite := Set.Finite.of_injOn (f:=Subtype.val)
+    (t:=(ModifiedNSE.unitModes (q+2) N : Set (ModifiedNSE.Mode (q+2))))
+    (fun _ hk => hk) Subtype.val_injective.injOn
+    (ModifiedNSE.unitModes (q+2) N).finite_toSet
+  let raw (k : FourierTrace.Lattice (q+2)) := vec c k.val
+  let w (k : FourierTrace.Lattice (q+2)) := G.m k^(r/2) • raw k
+  have hw : MemLp w 2 G.μ := by
+    apply (memLp_two_iff_integrable_sq_norm
+      (measurable_of_countable w).aestronglyMeasurable).mpr
+    change Integrable (fun k => ‖w k‖^2) Measure.count
+    apply integrable_count_iff.mpr
+    apply summable_of_ne_finset_zero (s:=hf.toFinset)
+    intro k hk
+    have h : k.val ∉ ModifiedNSE.unitModes (q+2) N := by
+      intro hi
+      apply hk
+      exact hf.mem_toFinset.mpr hi
+    have hz : raw k = 0 := by
+      apply PiLp.ext
+      intro i
+      simp [raw,vec,support k.val h i]
+    simp [w,hz]
+  have hr : ∀ᵐ k ∂G.μ,
+      (∀ i, raw (G.reflect k) i = conj (raw k i)) ∧
+        ∑ i, (G.coord k i:ℂ)*raw k i=0 := by
+    apply ae_of_all
+    intro k
+    constructor
+    · intro i
+      simpa [raw,vec,FourierTrace.periodic,Complex.star_def] using reality k.val i
+    · simpa [raw,vec,FourierTrace.periodic] using divfree k.val
+  obtain ⟨u,hu⟩ := FourierTrace.of_coefficients G r raw hw hr
+  exact ⟨u,fun k => Measure.ae_count_iff.mp hu k⟩
+
+/-- The order s+1 representation of every actual tower slice exists. -/
+theorem towerHigh_exists {ν : ℝ} {a : ModifiedNSE.Coeff (q+2)}
+    (g : ModifiedNSE.PeriodicGalerkinTower ν a) (N : ℕ) {t : ℝ} (ht : 0 ≤ t) :
+    ∃ u : H G, CriticalPeriodic.raw q hom u = vec (g.coeff N t) := by
+  obtain ⟨u,hu⟩ := finite_weighted_slice q hom (s+1) N (g.coeff N t)
+    (g.support N t ht) (g.reality N t ht) (g.solenoidal N t ht)
+  refine ⟨u,?_⟩
+  funext k
+  by_cases hk : k=0
+  · subst k
+    rw [CriticalPeriodic.raw_zero]
+    apply PiLp.ext
+    intro i
+    have h0 : (0 : ModifiedNSE.Mode (q+2)) ∉ ModifiedNSE.unitModes (q+2) N := by
+      intro h
+      exact ((mem_unitModes_iff (d:=q+2) (N:=N) 0).mp h).1 rfl
+    simp [vec,g.support N t ht 0 h0 i]
+  · exact (CriticalPeriodic.raw_sub q hom u ⟨k,hk⟩).trans (hu ⟨k,hk⟩)
+
+def towerHigh {ν : ℝ} {a : ModifiedNSE.Coeff (q+2)}
+    (g : ModifiedNSE.PeriodicGalerkinTower ν a) (N : ℕ) (t : ℝ) : H G :=
+  if ht : 0 ≤ t then (towerHigh_exists q hom g N ht).choose else 0
+
+theorem towerHigh_readout {ν : ℝ} {a : ModifiedNSE.Coeff (q+2)}
+    (g : ModifiedNSE.PeriodicGalerkinTower ν a) (N : ℕ) {t : ℝ} (ht : 0 ≤ t) :
+    CriticalPeriodic.raw q hom (towerHigh q hom g N t) = vec (g.coeff N t) := by
+  rw [towerHigh,dif_pos ht]
+  exact (towerHigh_exists q hom g N ht).choose_spec
+
+/-- No independent spectral slice needs to be supplied by the caller:
+the actual Galerkin curve itself determines the native modal derivative. -/
+theorem tower_native_modal_equation {ν : ℝ} {a : ModifiedNSE.Coeff (q+2)}
+    (g : ModifiedNSE.PeriodicGalerkinTower ν a) (N : ℕ)
+    {t : ℝ} (ht : 0 ≤ t) (k : FourierTrace.Lattice (q+2))
+    (hk : k.val ∈ ModifiedNSE.unitModes (q+2) N) (i : Fin (q+2)) :
+    HasDerivWithinAt (fun z : ℝ => g.coeff N z k.val i)
+      (-((ν*FourierTrace.latticeEigen k:ℝ):ℂ)*g.coeff N t k.val i -
+        coefficients G (s-1)
+          (StokesSpectrum.P G (bandIndex hom N)
+            (CriticalPeriodic.adv q hom (towerHigh q hom g N t))) k i)
+      (Ici 0) t :=
+  tower_modal_derivative q hom g N ht (towerHigh q hom g N t)
+    (towerHigh_readout q hom g N ht) k hk i
+
+end Slice
+
+#check @tower_native_modal_equation
+#check @finite_weighted_slice
 #check @native_convolution_eq
 #check @native_projected_adv_coeff
 #check @tower_modal_derivative
