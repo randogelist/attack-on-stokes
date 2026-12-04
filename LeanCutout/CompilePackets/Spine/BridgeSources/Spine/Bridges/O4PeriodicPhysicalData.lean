@@ -109,8 +109,7 @@ theorem raw_finite {a : V q} (ha : a ∈ O4PeriodicReference.dataCore q)
   · refine ⟨⟨k,hz⟩,?_,rfl⟩
     intro he
     apply hk
-    rw [raw_nonzero q r a k hz i,he]
-    rfl
+    rw [raw_nonzero q r a k hz i,he] <;> rfl
 
 theorem finite_constraint {a : V q} (ha : a ∈ O4PeriodicReference.dataCore q)
     (r : ℝ) : D2_TORUS.Primes.Constraint (raw q r a) := by
@@ -124,7 +123,7 @@ theorem finite_constraint {a : V q} (ha : a ∈ O4PeriodicReference.dataCore q)
     by_contra hn
     apply hk
     change k ∈ (raw_finite q ha r i).toFinset
-    exact (Set.Finite.mem_toFinset _).2 hn
+    simpa only [Set.Finite.mem_toFinset,Function.mem_support] using hn
   simp [hz]
 
 /-- This predicate has no artificial regularity requirement: by D2
@@ -162,7 +161,8 @@ private theorem encoding_exists (v : PhysicalData q) :
     exact (h.congr_fun (fun k => by
       simp [D2_TORUS.multiplier,Finset.mul_sum])).summable
   have hsub : Summable (fun k : Lattice (q+2) => M.m k^q * ‖g k‖^2) := by
-    have h := hfull.comp_injective (f:=Subtype.val) Subtype.val_injective
+    have h := hfull.comp_injective (show Function.Injective
+      ((↑) : Lattice (q+2) → Freq q) from Subtype.val_injective)
     simpa only [Function.comp_def, M,model,CriticalDuhamel.Periodic.model,
       FourierTrace.periodic,if_true,zero_add,latticeEigen,
       D2_TORUS.Primes.squaredRadius,EuclideanSpace.norm_sq_eq,
@@ -203,8 +203,7 @@ private theorem encoding_exists (v : PhysicalData q) :
   · subst k
     rw [raw_zero,hv.2.1]
   · have e := Measure.ae_count_iff.mp ha (⟨k,hk⟩ : Lattice (q+2))
-    rw [raw_nonzero q (order q) a k hk i,e]
-    rfl
+    rw [raw_nonzero q (order q) a k hk i,e] <;> rfl
 
 def encode (v : PhysicalData q) : V q := (encoding_exists q v).choose
 
