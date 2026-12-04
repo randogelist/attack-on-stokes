@@ -49,7 +49,7 @@ theorem le_add_tsub (a b : ℝ≥0∞) : a ≤ b + (a - b) :=
 theorem tsub_le_tsub_left {a b : ℝ≥0∞} (h : a ≤ b) (c : ℝ≥0∞) :
     c - b ≤ c - a := by
   apply tsub_le_iff_left.mpr
-  exact (ENNRealCore.le_add_tsub c a).trans (add_le_add_right h _)
+  exact (ENNRealCore.le_add_tsub c a).trans (add_le_add_left h _)
 
 /-- Pinned cancellation-based inequality, with the local cancellation proof. -/
 theorem le_sub_of_add_le_left {a b c : ℝ≥0∞} (ha : a ≠ ∞) :
@@ -60,7 +60,7 @@ theorem le_sub_of_add_le_left {a b c : ℝ≥0∞} (ha : a ≠ ∞) :
 theorem add_le_of_le_tsub_right_of_le {a b c : ℝ≥0∞}
     (h : b ≤ c) (h2 : a ≤ c - b) : a + b ≤ c := by
   calc
-    a + b ≤ (c - b) + b := add_le_add_right h2 b
+    a + b ≤ (c - b) + b := add_le_add_left h2 b
     _ = c := tsub_add_cancel_of_le h
 
 /-- Pinned ENNReal.sub_sub_cancel using the two local finite-input lemmas. -/

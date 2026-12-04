@@ -244,6 +244,7 @@ theorem subcritical_calibrated_small_budget {ν : ℝ} (hν : 0 < ν)
   field_simp [Real.pi_pos.ne', hν.ne'] at small ⊢
   nlinarith only [small, mul_pos (pow_pos Real.pi_pos 4) (pow_pos hν 4)]
 
+set_option maxHeartbeats 1000000 in
 /-- R01. Given finite-window comparison, one common duration suffices at
 every nonnegative elapsed time of the supplied original LH trajectory.
 The trace is an actual native graph, the energy start is valid, and
@@ -279,7 +280,6 @@ theorem subcritical_uniform_restart_cover {ν : ℝ} (hν : 0 < ν)
       rw [hu.initial]
       exact hu.energy_initial t ht
     · rw [hu.initial]
-      exact le_rfl
   have nextW (s : ℝ) (hs : 0 ≤ s) (hP : P s) :
       ∃ (e : PhysicalH1Sigma) (w : H1MildWindow hν e),
         w.duration = h ∧ e.val 0 = u s ∧ ‖e‖ ≤ N ∧
@@ -320,13 +320,15 @@ theorem uniqueFuture_of_uniform_restart_cover {ν δ h : ℝ} (hν : 0 < ν)
   · apply continuousOn_tail_of_uniform_windows hh
     intro s hs
     obtain ⟨e,w,_,wh,agree⟩ := cover s (hδ.trans hs)
-    apply ((continuous_elapsedVelocity w).comp (continuous_id.sub continuous_const)).continuousOn.congr
+    have hc : Continuous (fun t : ℝ => elapsedVelocity w (t - s)) :=
+      (continuous_elapsedVelocity w).comp (continuous_id.sub continuous_const)
+    apply hc.continuousOn.congr
     intro t ht
     have i : t - s ∈ Icc 0 w.duration :=
       ⟨sub_nonneg.mpr ht.1, by rw [wh]; linarith only [ht.2]⟩
-    have eq := agree ⟨t-s,i⟩
-    simpa only [elapsedVelocity, projIcc_of_mem _ i, add_sub_cancel,
-      add_sub_cancel_left, Function.comp_apply, Pi.sub_apply, id_eq] using eq
+    have hs' : s + (t - s) = t := by ring
+    change u t = elapsedVelocity w (t - s)
+    simpa only [elapsedVelocity, projIcc_of_mem _ i, hs'] using agree ⟨t-s,i⟩
   · intro s hs v H hv
     obtain ⟨e,w,he,_,agree⟩ := cover s (hδ.trans hs)
     rw [← he] at hv
