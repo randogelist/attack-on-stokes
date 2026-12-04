@@ -1,0 +1,13 @@
+WORKED_THROUGH_BEGIN
+former_path: LeanCutout/MethbokeBranches/integration/r3-initial-state-main
+gitlink_sha: e5ba1a095a985a2b8e9c2caab03feceecdf98ed4
+external_repository: randogelist/Methboke
+pointed_commit_message: Remove normalized R3 InitialState dispatcher
+pointed_scope: integration-branch head whose final change removed a temporary normalized InitialState Material dispatcher
+disposition: retired external integration-branch pointer; no active source or workflow is stored at this path
+live_references: none found on current attack-on-stokes main outside .gitmodules
+mmsm_role: historical provider integration provenance only
+evidence_promotion: none
+
+filename_state: _done
+WORKED_THROUGH_END

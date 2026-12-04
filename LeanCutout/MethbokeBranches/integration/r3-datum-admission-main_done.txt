@@ -1,0 +1,13 @@
+WORKED_THROUGH_BEGIN
+former_path: LeanCutout/MethbokeBranches/integration/r3-datum-admission-main
+gitlink_sha: d8bb7f051174034a21e63e0d1d5de6db42c5ab95
+external_repository: randogelist/Methboke
+pointed_commit_message: Remove temporary R3 datum verification dispatcher
+pointed_scope: integration-branch head whose final change removed a one-shot GitHub Actions dispatcher after R3 datum verification scheduling
+disposition: retired external integration-branch pointer; no active source or workflow is stored at this path
+live_references: none found on current attack-on-stokes main outside .gitmodules
+mmsm_role: historical provider integration provenance only
+evidence_promotion: none
+
+filename_state: _done
+WORKED_THROUGH_END

@@ -1,0 +1,13 @@
+WORKED_THROUGH_BEGIN
+former_path: LeanCutout/MethbokeBranches/codex/qfa
+gitlink_sha: 5f03b3f02582e99d6225bff8d6476a9376f2645c
+external_repository: randogelist/Methboke
+pointed_commit_message: ci(qfa): verify repaired source-test calculus
+pointed_scope: historical QFA topic-branch status update for a repaired source-test pairing; no theorem source is stored in this repository path
+disposition: retired external topic-branch pointer; the external commit remains recoverable
+live_references: none found on current attack-on-stokes main outside .gitmodules
+mmsm_role: none; QFA is supporting or lateral material rather than a routine MMSM input
+evidence_promotion: none
+
+filename_state: _done
+WORKED_THROUGH_END

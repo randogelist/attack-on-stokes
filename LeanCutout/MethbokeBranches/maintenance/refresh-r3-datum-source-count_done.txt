@@ -1,0 +1,13 @@
+WORKED_THROUGH_BEGIN
+former_path: LeanCutout/MethbokeBranches/maintenance/refresh-r3-datum-source-count
+gitlink_sha: 893a49b6a301772334fe99909bd787db0c777856
+external_repository: randogelist/Methboke
+pointed_commit_message: Refresh Lean source count after R3 datum admission
+pointed_scope: maintenance-only branch that removed a one-shot source-count workflow and refreshed generated README counts
+disposition: retired external maintenance-branch pointer; generated line counts are not theorem evidence or an MMSM input
+live_references: none found on current attack-on-stokes main outside .gitmodules
+mmsm_role: none
+evidence_promotion: none
+
+filename_state: _done
+WORKED_THROUGH_END

@@ -1,0 +1,13 @@
+WORKED_THROUGH_BEGIN
+former_path: LeanCutout/MethbokeBranches/codex/nse-a-r3-ehrenfest
+gitlink_sha: 00165d8d16770e2cb383a232249334200cd4bcca
+external_repository: randogelist/Methboke
+pointed_commit_message: Remove one-shot R3 manifest refresh workflow
+pointed_scope: branch-era R3 Ehrenfest snapshot whose head removed a temporary owned-source manifest refresh workflow
+disposition: retired external topic-branch pointer; no source is vendored at this path and the external commit remains recoverable
+live_references: none found on current attack-on-stokes main outside .gitmodules
+mmsm_role: none
+evidence_promotion: none
+
+filename_state: _done
+WORKED_THROUGH_END
