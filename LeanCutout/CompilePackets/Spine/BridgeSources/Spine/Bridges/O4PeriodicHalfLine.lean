@@ -130,9 +130,15 @@ theorem separated {x y : Coordinate q}
   · apply Lp.ext
     apply StrongMeasureman.GlobalForcing.ae_of_windows
     intro n
-    exact (restriction_ae q (horizon n) x).symm.trans
-      ((congrArg (fun z : Window q (horizon n) => z.snd) (h n) ▸
-        (restriction_ae q (horizon n) y)))
+    have e := congrArg (fun z : Window q (horizon n) => z.snd) (h n)
+    calc
+      (x.snd : ℝ → V q) =ᵐ[volume.restrict (StrongMeasureman.GlobalForcing.window n)]
+          (restriction q (horizon n) x).snd :=
+        (restriction_ae q (horizon n) x).symm
+      _ =ᵐ[volume.restrict (StrongMeasureman.GlobalForcing.window n)]
+          (restriction q (horizon n) y).snd := by rw [e]
+      _ =ᵐ[volume.restrict (StrongMeasureman.GlobalForcing.window n)] y.snd :=
+        restriction_ae q (horizon n) y
 
 /-- The actual native middle field commutes with restriction. Both
 Stokes solutions have the same normalized forcing and initial trace.
@@ -307,8 +313,7 @@ theorem GGH_PERIODIC_HALF_LINE_RESPONSE
     change cut q (horizon_mono hij) ((ctx q (horizon_pos j) hν).inverse
       (restriction q (horizon j) u) (restriction q (horizon j) e)) = w i
     rw [cut_inverse q (horizon_pos i) (horizon_mono hij) hν,
-      cut_restriction q, cut_restriction q]
-    rfl
+      cut_restriction q, cut_restriction q] <;> rfl
   have hb (n : ℕ) : ‖w n‖ ≤ |gain q ν ‖u‖| * ‖e‖ := by
     let R := (ctx q (horizon_pos n) hν).inverse (restriction q (horizon n) u)
     have hR : ‖R‖ ≤ gain q ν ‖u‖ :=
