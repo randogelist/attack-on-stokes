@@ -237,6 +237,26 @@ theorem native_weighted_dense (d m : ℕ) (hd : 0<d)
     (continuous_subtype_val.continuousAt.tendsto.comp lim)
     (.of_forall fun k => core (v k) (hv k))
 
+/-- Direct approximation form: at any positive error tolerance
+produce a literal compact smooth solenoidal field in the very
+normalization used by the order-2m native Hilbert chart. -/
+theorem native_weighted_approximation (d m : ℕ) (hd : 0<d)
+    (u : FourierTrace.solenoidal (FourierTrace.euclidean d))
+    {eps : ℝ} (he : 0<eps) :
+    ∃ f : RTest d, test (D3_QFB.EnergyPath.euclidean d) (f : Vec d → Vec d) ∧
+      (∀ x : Vec d, (∑ i : Fin d,dx (D3_QFB.EnergyPath.euclidean d) f i x i)=0) ∧
+      ‖normalized d m f-u.val‖<eps := by
+  obtain ⟨y,hy,hnear⟩ := Metric.mem_closure_iff.mp
+    (native_weighted_dense d m hd u) eps he
+  change y∈(spatialCore d).map (normalized d m).toLinearMap at hy
+  obtain ⟨f,hf,hEq⟩ := hy
+  have H := native_test (⟨f,hf⟩ : spatialCore d)
+  refine ⟨f,H.1,H.2,?_⟩
+  have e : normalized d m f=y := hEq
+  rw [e]
+  simpa only [dist_eq_norm,dist_comm,norm_sub_rev] using hnear
+
+#check @native_weighted_approximation
 #check @normalized_ae
 #check @native_test
 #check @native_weighted_dense
