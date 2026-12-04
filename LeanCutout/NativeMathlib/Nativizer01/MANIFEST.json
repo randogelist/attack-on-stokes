@@ -1,0 +1,3776 @@
+{
+  "schema": "nativizer01-real-foundation-v2",
+  "status": "PARTIAL_STATIC_SOURCE_EXTRACTION",
+  "upstream_repository": "leanprover-community/mathlib4",
+  "upstream_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "project_input_commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+  "roots": [
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Rat.Init",
+    "Mathlib.Tactic.FastInstance"
+  ],
+  "modules": {
+    "Mathlib.Data.Real.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Order.CauSeq.Completion",
+        "Mathlib.Algebra.Order.Ring.Rat",
+        "Mathlib.Data.Rat.Cast.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Data/Real/Basic.lean"
+      },
+      "lines": 596
+    },
+    "Mathlib.Data.Rat.Init": {
+      "imports": [
+        "Mathlib.Data.Nat.Notation",
+        "Batteries.Classes.RatCast"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Data/Rat/Init.lean"
+      },
+      "lines": 85
+    },
+    "Mathlib.Tactic.FastInstance": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/FastInstance.lean"
+      },
+      "lines": 156
+    },
+    "Mathlib.Algebra.Order.CauSeq.Completion": {
+      "imports": [
+        "Mathlib.Algebra.Order.CauSeq.Basic",
+        "Mathlib.Algebra.Ring.Action.Rat",
+        "Mathlib.Tactic.FastInstance"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/CauSeq/Completion.lean"
+      },
+      "lines": 415
+    },
+    "Mathlib.Algebra.Order.Ring.Rat": {
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Defs",
+        "Mathlib.Algebra.Order.Ring.Unbundled.Rat",
+        "Mathlib.Algebra.Ring.Rat"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Ring/Rat.lean"
+      },
+      "lines": 37
+    },
+    "Mathlib.Data.Rat.Cast.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Field.Basic",
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Algebra.Group.Commute.Basic",
+        "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+        "Mathlib.Data.Int.Cast.Lemmas",
+        "Mathlib.Data.Rat.Lemmas",
+        "Mathlib.Order.Nat"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Data/Rat/Cast/Defs.lean"
+      },
+      "lines": 299
+    },
+    "Mathlib.Data.Nat.Notation": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Data/Nat/Notation.lean"
+      },
+      "lines": 16
+    },
+    "Mathlib.Init": {
+      "imports": [
+        "Lean.Linter.Sets",
+        "Lean.LibrarySuggestions.Default",
+        "Mathlib.Lean.Linter",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.Lemma",
+        "Mathlib.Tactic.Linter.AuxLemma",
+        "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+        "Mathlib.Tactic.Linter.DirectoryDependency",
+        "Mathlib.Tactic.Linter.DocPrime",
+        "Mathlib.Tactic.Linter.DocString",
+        "Mathlib.Tactic.Linter.EmptyLine",
+        "Mathlib.Tactic.Linter.GlobalAttributeIn",
+        "Mathlib.Tactic.Linter.HashCommandLinter",
+        "Mathlib.Tactic.Linter.HaveILetI",
+        "Mathlib.Tactic.Linter.Header",
+        "Mathlib.Tactic.Linter.FlexibleLinter",
+        "Mathlib.Tactic.Linter.Multigoal",
+        "Mathlib.Tactic.Linter.OldObtain",
+        "Mathlib.Tactic.Linter.OverlappingInstances",
+        "Mathlib.Tactic.Linter.PrivateModule",
+        "Mathlib.Tactic.Linter.TacticDocumentation",
+        "Mathlib.Tactic.Linter.UnusedTacticExtension",
+        "Mathlib.Tactic.Linter.UnusedTactic",
+        "Mathlib.Tactic.Linter.UnusedInstancesInType",
+        "Mathlib.Tactic.Linter.Style",
+        "Mathlib.Tactic.Linter.Whitespace",
+        "Mathlib.Tactic.TacticAnalysis.Declarations",
+        "Mathlib.Tactic.TypeStar",
+        "Batteries.Tactic.HelpCmd",
+        "Batteries.Util.ProofWanted",
+        "ImportGraph.Tools",
+        "Mathlib.Tactic.Linter.Lint",
+        "Mathlib.Tactic.MinImports",
+        "Mathlib.Util.CodeActions"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Init.lean"
+      },
+      "lines": 153
+    },
+    "Mathlib.Algebra.Order.CauSeq.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Pi",
+        "Mathlib.Algebra.Order.AbsoluteValue.Basic",
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Algebra.Order.Group.MinMax",
+        "Mathlib.Algebra.Ring.Pi",
+        "Mathlib.Data.Setoid.Basic",
+        "Mathlib.GroupTheory.GroupAction.Ring",
+        "Mathlib.Tactic.GCongr"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/CauSeq/Basic.lean"
+      },
+      "lines": 860
+    },
+    "Mathlib.Algebra.Ring.Action.Rat": {
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.GroupWithZero.Action.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Ring/Action/Rat.lean"
+      },
+      "lines": 45
+    },
+    "Mathlib.Algebra.Order.Ring.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Unbundled.Basic",
+        "Mathlib.Algebra.CharZero.Defs",
+        "Mathlib.Algebra.Order.Group.Defs",
+        "Mathlib.Algebra.Order.GroupWithZero.Basic",
+        "Mathlib.Algebra.Order.Monoid.NatCast",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.MinMax",
+        "Mathlib.Algebra.Ring.Defs",
+        "Mathlib.Algebra.Ring.GrindInstances",
+        "Mathlib.Tactic.Tauto",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Ring/Defs.lean"
+      },
+      "lines": 198
+    },
+    "Mathlib.Algebra.Order.Ring.Unbundled.Rat": {
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+        "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+        "Mathlib.Algebra.Order.Group.Unbundled.Int",
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Algebra.Ring.Int.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Ring/Unbundled/Rat.lean"
+      },
+      "lines": 157
+    },
+    "Mathlib.Lean.Linter": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Linter.Basic",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Linter.lean"
+      },
+      "lines": 73
+    },
+    "Mathlib.Tactic.AdaptationNote": {
+      "imports": [
+        "Lean.Meta.Tactic.TryThis",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/AdaptationNote.lean"
+      },
+      "lines": 80
+    },
+    "Mathlib.Tactic.Lemma": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Lemma.lean"
+      },
+      "lines": 30
+    },
+    "Mathlib.Tactic.Linter.AuxLemma": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/AuxLemma.lean"
+      },
+      "lines": 73
+    },
+    "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/DeprecatedSyntaxLinter.lean"
+      },
+      "lines": 238
+    },
+    "Mathlib.Tactic.Linter.DirectoryDependency": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Elab.ParseImportsFast",
+        "Lean.Linter.Basic",
+        "Lean.Elab.AssertExists",
+        "Lean.Message"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/DirectoryDependency.lean"
+      },
+      "lines": 714
+    },
+    "Mathlib.Tactic.Linter.DocPrime": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/DocPrime.lean"
+      },
+      "lines": 86
+    },
+    "Mathlib.Tactic.Linter.DocString": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Std.Data.Iterators.Combinators.Zip",
+        "Lean.Parser.Command",
+        "Std.Data.Iterators.Producers.Range"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/DocString.lean"
+      },
+      "lines": 220
+    },
+    "Mathlib.Tactic.Linter.EmptyLine": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/EmptyLine.lean"
+      },
+      "lines": 162
+    },
+    "Mathlib.Tactic.Linter.FlexibleLinter": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Meta.Tactic.TryThis",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Term"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/FlexibleLinter.lean"
+      },
+      "lines": 561
+    },
+    "Mathlib.Tactic.Linter.GlobalAttributeIn": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/GlobalAttributeIn.lean"
+      },
+      "lines": 138
+    },
+    "Mathlib.Tactic.Linter.HashCommandLinter": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/HashCommandLinter.lean"
+      },
+      "lines": 85
+    },
+    "Mathlib.Tactic.Linter.HaveILetI": {
+      "imports": [
+        "Lean.Meta.Hint",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/HaveILetI.lean"
+      },
+      "lines": 78
+    },
+    "Mathlib.Tactic.Linter.Header": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Elab.ParseImportsFast",
+        "Std.Sync.Mutex",
+        "Lean.Parser.Module",
+        "Mathlib.Tactic.Linter.DirectoryDependency"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Header.lean"
+      },
+      "lines": 464
+    },
+    "Mathlib.Tactic.Linter.Lint": {
+      "imports": [
+        "Batteries.Tactic.Lint",
+        "Lean.Linter.Deprecated",
+        "Mathlib.Tactic.DeclarationNames"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Lint.lean"
+      },
+      "lines": 116
+    },
+    "Mathlib.Tactic.Linter.Multigoal": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Term"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Multigoal.lean"
+      },
+      "lines": 201
+    },
+    "Mathlib.Tactic.Linter.OldObtain": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/OldObtain.lean"
+      },
+      "lines": 86
+    },
+    "Mathlib.Tactic.Linter.OverlappingInstances": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Lean.ContextInfo",
+        "Batteries.Lean.Position",
+        "Mathlib.Tactic.Linter.UnusedInstancesInType"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/OverlappingInstances.lean"
+      },
+      "lines": 236
+    },
+    "Mathlib.Tactic.Linter.PrivateModule": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Environment",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/PrivateModule.lean"
+      },
+      "lines": 99
+    },
+    "Mathlib.Tactic.Linter.Style": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command",
+        "Mathlib.Tactic.DeclarationNames",
+        "Batteries.Tactic.Lint.Basic"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Style.lean"
+      },
+      "lines": 660
+    },
+    "Mathlib.Tactic.Linter.TacticDocumentation": {
+      "imports": [
+        "Lean.Elab.Tactic.Doc",
+        "Lean.Parser.Tactic.Doc",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/TacticDocumentation.lean"
+      },
+      "lines": 55
+    },
+    "Mathlib.Tactic.Linter.UnusedInstancesInType": {
+      "imports": [
+        "Mathlib.Lean.Expr.Basic",
+        "Mathlib.Lean.Environment",
+        "Mathlib.Lean.Elab.InfoTree",
+        "Lean.Linter.Basic",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic",
+        "Batteries.Tactic.Lint.Misc"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/UnusedInstancesInType.lean"
+      },
+      "lines": 394
+    },
+    "Mathlib.Tactic.Linter.UnusedTactic": {
+      "imports": [
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Unreachable",
+        "Lean.Parser.Syntax",
+        "Mathlib.Tactic.Linter.UnusedTacticExtension"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/UnusedTactic.lean"
+      },
+      "lines": 199
+    },
+    "Mathlib.Tactic.Linter.UnusedTacticExtension": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Exception"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/UnusedTacticExtension.lean"
+      },
+      "lines": 122
+    },
+    "Mathlib.Tactic.Linter.Whitespace": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Whitespace.lean"
+      },
+      "lines": 385
+    },
+    "Mathlib.Tactic.MinImports": {
+      "imports": [
+        "Lean.Elab.DefView",
+        "Lean.Util.CollectAxioms",
+        "ImportGraph.Imports.Redundant",
+        "ImportGraph.Imports.RequiredModules",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Elab.DeclModifiers"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/MinImports.lean"
+      },
+      "lines": 284
+    },
+    "Mathlib.Tactic.TacticAnalysis.Declarations": {
+      "imports": [
+        "Mathlib.Tactic.TacticAnalysis",
+        "Lean.Elab.Command",
+        "Mathlib.Lean.Elab.InfoTree",
+        "Lean.Meta.Tactic.TryThis",
+        "Mathlib.Tactic.ExtractGoal",
+        "Mathlib.Util.ParseCommand"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/TacticAnalysis/Declarations.lean"
+      },
+      "lines": 726
+    },
+    "Mathlib.Tactic.TypeStar": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/TypeStar.lean"
+      },
+      "lines": 65
+    },
+    "Mathlib.Util.CodeActions": {
+      "imports": [
+        "Mathlib.Util.CodeActions.BinderPlicity"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Util/CodeActions.lean"
+      },
+      "lines": 8
+    },
+    "Mathlib.Tactic.DeclarationNames": {
+      "imports": [
+        "Lean.DeclarationRange",
+        "Lean.ResolveName",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/DeclarationNames.lean"
+      },
+      "lines": 59
+    },
+    "Mathlib.Lean.ContextInfo": {
+      "imports": [
+        "Mathlib.Lean.Elab.Tactic.Meta",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/ContextInfo.lean"
+      },
+      "lines": 144
+    },
+    "Mathlib.Lean.Expr.Basic": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Meta.AppBuilder",
+        "Lean.Meta.Match.MatcherInfo",
+        "Lean.Meta.Transform",
+        "Lean.Structure"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Expr/Basic.lean"
+      },
+      "lines": 558
+    },
+    "Mathlib.Lean.Environment": {
+      "imports": [
+        "Lean.Environment",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Environment.lean"
+      },
+      "lines": 56
+    },
+    "Mathlib.Lean.Elab.InfoTree": {
+      "imports": [
+        "Mathlib.Lean.Environment",
+        "Lean.Server.InfoUtils",
+        "Lean.Meta.TryThis",
+        "Batteries.Tactic.Lint.Misc",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic",
+        "Lean.Elab.Term.TermElabM"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Elab/InfoTree.lean"
+      },
+      "lines": 174
+    },
+    "Mathlib.Tactic.TacticAnalysis": {
+      "imports": [
+        "Lean.Util.Heartbeats",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Lean.Elab.Tactic.Meta",
+        "Lean.Compiler.IR.CompilerM",
+        "Lean.Elab.Command",
+        "Mathlib.Lean.ContextInfo"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/TacticAnalysis.lean"
+      },
+      "lines": 377
+    },
+    "Mathlib.Tactic.ExtractGoal": {
+      "imports": [
+        "Lean.Elab.Term",
+        "Lean.Elab.Tactic.ElabTerm",
+        "Lean.Meta.Tactic.Cleanup",
+        "Lean.PrettyPrinter",
+        "Batteries.Lean.Meta.Inaccessible",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.MinImports"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/ExtractGoal.lean"
+      },
+      "lines": 225
+    },
+    "Mathlib.Util.ParseCommand": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Util/ParseCommand.lean"
+      },
+      "lines": 77
+    },
+    "Mathlib.Util.CodeActions.BinderPlicity": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Server.CodeActions.Basic"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Util/CodeActions/BinderPlicity.lean"
+      },
+      "lines": 61
+    },
+    "Mathlib.Lean.Elab.Tactic.Meta": {
+      "imports": [
+        "Lean.Elab.SyntheticMVars",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Elab/Tactic/Meta.lean"
+      },
+      "lines": 33
+    },
+    "Mathlib.Algebra.CharZero.Defs": {
+      "imports": [
+        "Mathlib.Data.Int.Cast.Defs",
+        "Mathlib.Logic.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/CharZero/Defs.lean"
+      },
+      "lines": 125
+    },
+    "Mathlib.Algebra.Field.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Ring.GrindInstances",
+        "Mathlib.Algebra.Ring.Commute",
+        "Mathlib.Algebra.Ring.Invertible",
+        "Mathlib.Order.OrderDual",
+        "Mathlib.Order.Lex",
+        "Mathlib.Algebra.Order.Ring.Synonym",
+        "Mathlib.Algebra.Order.GroupWithZero.Synonym",
+        "Mathlib.Tactic.Tauto"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Field/Basic.lean"
+      },
+      "lines": 324
+    },
+    "Mathlib.Algebra.Field.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Ring.Defs",
+        "Mathlib.Data.Rat.Init"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Field/Defs.lean"
+      },
+      "lines": 220
+    },
+    "Mathlib.Algebra.Field.Rat": {
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Data.NNRat.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Field/Rat.lean"
+      },
+      "lines": 118
+    },
+    "Mathlib.Algebra.Group.Action.Pi": {
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Faithful",
+        "Mathlib.Algebra.Group.Pi.Basic",
+        "Mathlib.Data.Set.Piecewise"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Action/Pi.lean"
+      },
+      "lines": 150
+    },
+    "Mathlib.Algebra.Group.Commute.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Commute.Defs",
+        "Mathlib.Algebra.Group.Semiconj.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Commute/Basic.lean"
+      },
+      "lines": 132
+    },
+    "Mathlib.Algebra.GroupWithZero.Action.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Opposite",
+        "Mathlib.Algebra.GroupWithZero.Hom",
+        "Mathlib.Algebra.GroupWithZero.Opposite",
+        "Mathlib.Algebra.Notation.Pi.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Action/Defs.lean"
+      },
+      "lines": 449
+    },
+    "Mathlib.Algebra.GroupWithZero.Units.Lemmas": {
+      "imports": [
+        "Mathlib.Algebra.Group.Units.Hom",
+        "Mathlib.Algebra.GroupWithZero.Commute",
+        "Mathlib.Algebra.GroupWithZero.Hom"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Units/Lemmas.lean"
+      },
+      "lines": 152
+    },
+    "Mathlib.Algebra.Order.AbsoluteValue.Basic": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Regular",
+        "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+        "Mathlib.Algebra.Order.Hom.Basic",
+        "Mathlib.Algebra.Order.Ring.Abs",
+        "Mathlib.Tactic.Positivity.Core"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/AbsoluteValue/Basic.lean"
+      },
+      "lines": 568
+    },
+    "Mathlib.Algebra.Order.Field.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Field.Basic",
+        "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+        "Mathlib.Algebra.Order.GroupWithZero.OrderIso",
+        "Mathlib.Algebra.Order.Ring.Abs",
+        "Mathlib.Data.Set.Monotone",
+        "Mathlib.Order.Bounds.OrderIso",
+        "Mathlib.Tactic.Positivity.Core"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Field/Basic.lean"
+      },
+      "lines": 812
+    },
+    "Mathlib.Algebra.Order.Group.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+        "Mathlib.Algebra.Order.Monoid.Defs",
+        "Mathlib.Algebra.Order.Sub.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Group/Defs.lean"
+      },
+      "lines": 155
+    },
+    "Mathlib.Algebra.Order.Group.MinMax": {
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Abs",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.MinMax"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Group/MinMax.lean"
+      },
+      "lines": 97
+    },
+    "Mathlib.Logic.Basic": {
+      "imports": [
+        "Mathlib.Lean.Meta.Simp",
+        "Batteries.Logic",
+        "Batteries.Util.LibraryNote",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Basic.lean"
+      },
+      "lines": 1086
+    },
+    "Mathlib.Lean.Meta.Simp": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Meta.DiscrTree"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Lean/Meta/Simp.lean"
+      },
+      "lines": 190
+    },
+    "Mathlib.Tactic.Attr.Register": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.LabelAttribute",
+        "Lean.Meta.Tactic.Simp"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Attr/Register.lean"
+      },
+      "lines": 179
+    },
+    "Mathlib.Algebra.Group.Action.Faithful": {
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Action/Faithful.lean"
+      },
+      "lines": 144
+    },
+    "Mathlib.Algebra.Group.Action.Opposite": {
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Defs",
+        "Mathlib.Algebra.Group.Opposite"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Action/Opposite.lean"
+      },
+      "lines": 180
+    },
+    "Mathlib.Algebra.Group.Commute.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Semiconj.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Commute/Defs.lean"
+      },
+      "lines": 212
+    },
+    "Mathlib.Algebra.Group.Pi.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Algebra.Notation.Pi.Basic",
+        "Mathlib.Data.Sum.Basic",
+        "Mathlib.Logic.Unique",
+        "Mathlib.Tactic.Spread"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Pi/Basic.lean"
+      },
+      "lines": 244
+    },
+    "Mathlib.Algebra.Group.Semiconj.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Semiconj.Defs",
+        "Mathlib.Algebra.Group.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Semiconj/Basic.lean"
+      },
+      "lines": 59
+    },
+    "Mathlib.Algebra.Group.Units.Hom": {
+      "imports": [
+        "Mathlib.Algebra.Group.Equiv.Defs",
+        "Mathlib.Algebra.Group.Hom.Basic",
+        "Mathlib.Algebra.Group.Units.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Units/Hom.lean"
+      },
+      "lines": 305
+    },
+    "Mathlib.Algebra.GroupWithZero.Commute": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Semiconj",
+        "Mathlib.Algebra.Group.Commute.Units",
+        "Mathlib.Tactic.Nontriviality"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Commute.lean"
+      },
+      "lines": 102
+    },
+    "Mathlib.Algebra.GroupWithZero.Hom": {
+      "imports": [
+        "Mathlib.Algebra.Group.Hom.Basic",
+        "Mathlib.Algebra.GroupWithZero.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Hom.lean"
+      },
+      "lines": 268
+    },
+    "Mathlib.Algebra.GroupWithZero.Opposite": {
+      "imports": [
+        "Mathlib.Algebra.Group.Opposite",
+        "Mathlib.Algebra.GroupWithZero.InjSurj",
+        "Mathlib.Algebra.GroupWithZero.NeZero"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Opposite.lean"
+      },
+      "lines": 109
+    },
+    "Mathlib.Algebra.GroupWithZero.Regular": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Defs",
+        "Mathlib.Tactic.Push"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Regular.lean"
+      },
+      "lines": 111
+    },
+    "Mathlib.Algebra.Notation.Pi.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Notation.Pi.Defs",
+        "Mathlib.Logic.Function.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Notation/Pi/Basic.lean"
+      },
+      "lines": 131
+    },
+    "Mathlib.Algebra.Order.Group.Abs": {
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Defs",
+        "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Pow"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Group/Abs.lean"
+      },
+      "lines": 263
+    },
+    "Mathlib.Logic.Function.Basic": {
+      "imports": [
+        "Mathlib.Data.Set.Defs",
+        "Mathlib.Logic.Basic",
+        "Mathlib.Logic.Function.Defs",
+        "Mathlib.Logic.ExistsUnique",
+        "Mathlib.Logic.Nonempty",
+        "Mathlib.Logic.Nontrivial.Defs",
+        "Batteries.Tactic.Init",
+        "Mathlib.Order.Defs.Unbundled",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Function/Basic.lean"
+      },
+      "lines": 1251
+    },
+    "Mathlib.Data.Set.Defs": {
+      "imports": [
+        "Batteries.Tactic.Alias",
+        "Batteries.Util.ExtendedBinder",
+        "Mathlib.Tactic.SetNotationForOrder",
+        "Mathlib.Tactic.ToDual"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/Set/Defs.lean"
+      },
+      "lines": 283
+    },
+    "Mathlib.Logic.Function.Defs": {
+      "imports": [
+        "Mathlib.Init",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Function/Defs.lean"
+      },
+      "lines": 250
+    },
+    "Mathlib.Logic.ExistsUnique": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/ExistsUnique.lean"
+      },
+      "lines": 161
+    },
+    "Mathlib.Logic.Nonempty": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Nonempty.lean"
+      },
+      "lines": 149
+    },
+    "Mathlib.Logic.Nontrivial.Defs": {
+      "imports": [
+        "Mathlib.Tactic.Push.Attr"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Nontrivial/Defs.lean"
+      },
+      "lines": 137
+    },
+    "Mathlib.Order.Defs.Unbundled": {
+      "imports": [
+        "Mathlib.Data.Set.Defs",
+        "Batteries.Tactic.Alias",
+        "Mathlib.Tactic.ExtendDoc",
+        "Mathlib.Tactic.ToDual"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Order/Defs/Unbundled.lean"
+      },
+      "lines": 469
+    },
+    "Mathlib.Tactic.SetNotationForOrder": {
+      "imports": [
+        "Batteries.Lean.NameMapAttribute",
+        "Lean.Elab.App",
+        "Mathlib.Lean.PrettyPrinter.Delaborator",
+        "Mathlib.Tactic.Translate.GuessName",
+        "Mathlib.Util.AddRelatedDecl"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/SetNotationForOrder.lean"
+      },
+      "lines": 305
+    },
+    "Mathlib.Tactic.ToDual": {
+      "imports": [
+        "Init.Core",
+        "Mathlib.Tactic.Translate.ToDual"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/ToDual.lean"
+      },
+      "lines": 60
+    },
+    "Mathlib.Tactic.Push.Attr": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Simp"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Push/Attr.lean"
+      },
+      "lines": 131
+    },
+    "Mathlib.Tactic.ExtendDoc": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.DocString"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/ExtendDoc.lean"
+      },
+      "lines": 45
+    },
+    "Mathlib.Lean.PrettyPrinter.Delaborator": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.PrettyPrinter.Delaborator.Basic"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Lean/PrettyPrinter/Delaborator.lean"
+      },
+      "lines": 51
+    },
+    "Mathlib.Tactic.Translate.GuessName": {
+      "imports": [
+        "Std.Data.TreeMap.Basic",
+        "Mathlib.Data.String.Defs",
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/GuessName.lean"
+      },
+      "lines": 203
+    },
+    "Mathlib.Util.AddRelatedDecl": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.DeclarationRange",
+        "Lean.Linter.TacticTypeCheck"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Util/AddRelatedDecl.lean"
+      },
+      "lines": 147
+    },
+    "Mathlib.Tactic.Translate.ToDual": {
+      "imports": [
+        "Mathlib.Tactic.Translate.TagUnfoldBoundary"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/ToDual.lean"
+      },
+      "lines": 320
+    },
+    "Mathlib.Data.String.Defs": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/String/Defs.lean"
+      },
+      "lines": 61
+    },
+    "Mathlib.Tactic.Translate.TagUnfoldBoundary": {
+      "imports": [
+        "Mathlib.Tactic.Translate.Core"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/TagUnfoldBoundary.lean"
+      },
+      "lines": 132
+    },
+    "Mathlib.Tactic.Translate.Core": {
+      "imports": [
+        "Lean.Compiler.NoncomputableAttr",
+        "Lean.Elab.App",
+        "Lean.Meta.Tactic.Ext",
+        "Lean.Meta.Tactic.Rfl",
+        "Lean.Meta.Tactic.Symm",
+        "Lean.Meta.CoeAttr",
+        "Mathlib.Lean.Meta.Simp",
+        "Batteries.Lean.NameMapAttribute",
+        "Batteries.Tactic.Alias",
+        "Batteries.Tactic.Trans",
+        "Mathlib.Tactic.Eqns",
+        "Mathlib.Tactic.Translate.Attributes",
+        "Mathlib.Tactic.Translate.GuessName",
+        "Mathlib.Tactic.Translate.Reorder",
+        "Mathlib.Tactic.Translate.UnfoldBoundary"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/Core.lean"
+      },
+      "lines": 1301
+    },
+    "Mathlib.Tactic.Eqns": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Meta.Eqns",
+        "Batteries.Lean.NameMapAttribute",
+        "Lean.Elab.Exception",
+        "Lean.Elab.InfoTree.Main"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Eqns.lean"
+      },
+      "lines": 54
+    },
+    "Mathlib.Tactic.Translate.Attributes": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/Attributes.lean"
+      },
+      "lines": 34
+    },
+    "Mathlib.Tactic.Translate.Reorder": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/Reorder.lean"
+      },
+      "lines": 417
+    },
+    "Mathlib.Tactic.Translate.UnfoldBoundary": {
+      "imports": [
+        "Lean.Meta.Tactic.Delta",
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Simp"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/UnfoldBoundary.lean"
+      },
+      "lines": 185
+    },
+    "Mathlib.Algebra.Group.Action.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Commute.Defs",
+        "Mathlib.Algebra.Opposites",
+        "Mathlib.Tactic.Spread",
+        "Mathlib.Logic.Function.Iterate"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Action/Defs.lean"
+      },
+      "lines": 719
+    },
+    "Mathlib.Algebra.Group.Basic": {
+      "imports": [
+        "Aesop",
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Data.Int.Init",
+        "Mathlib.Logic.Function.Iterate",
+        "Mathlib.Tactic.SimpRw",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Basic.lean"
+      },
+      "lines": 1096
+    },
+    "Mathlib.Algebra.Group.Commute.Units": {
+      "imports": [
+        "Mathlib.Algebra.Group.Commute.Defs",
+        "Mathlib.Algebra.Group.Semiconj.Units"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Commute/Units.lean"
+      },
+      "lines": 165
+    },
+    "Mathlib.Algebra.Group.Defs": {
+      "imports": [
+        "Batteries.Logic",
+        "Batteries.Util.LibraryNote",
+        "Mathlib.Algebra.Notation.Defs",
+        "Mathlib.Algebra.Regular.Defs",
+        "Mathlib.Data.Int.Notation",
+        "Mathlib.Data.Nat.BinaryRec",
+        "Mathlib.Tactic.MkIffOfInductiveProp",
+        "Mathlib.Tactic.OfNat",
+        "Mathlib.Data.Nat.Notation",
+        "Mathlib.Tactic.Simps.Basic",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.CrossRefAttribute"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Defs.lean"
+      },
+      "lines": 1483
+    },
+    "Mathlib.Algebra.Group.Equiv.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Hom.Defs",
+        "Mathlib.Logic.Equiv.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Equiv/Defs.lean"
+      },
+      "lines": 597
+    },
+    "Mathlib.Algebra.Group.Hom.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Algebra.Group.Hom.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Hom/Basic.lean"
+      },
+      "lines": 316
+    },
+    "Mathlib.Algebra.Group.Opposite": {
+      "imports": [
+        "Mathlib.Algebra.Group.Commute.Defs",
+        "Mathlib.Algebra.Group.InjSurj",
+        "Mathlib.Algebra.Group.Torsion",
+        "Mathlib.Algebra.Opposites",
+        "Mathlib.Tactic.Conv"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Opposite.lean"
+      },
+      "lines": 299
+    },
+    "Mathlib.Algebra.Group.Semiconj.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Order.Defs.Unbundled"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Semiconj/Defs.lean"
+      },
+      "lines": 148
+    },
+    "Mathlib.Algebra.Group.Units.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Algebra.Group.Commute.Defs",
+        "Mathlib.Algebra.Group.Units.Defs",
+        "Mathlib.Logic.Unique",
+        "Mathlib.Tactic.Lift",
+        "Mathlib.Tactic.Subsingleton",
+        "Mathlib.Tactic.Attr.Core",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Units/Basic.lean"
+      },
+      "lines": 484
+    },
+    "Mathlib.Algebra.GroupWithZero.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Algebra.GroupWithZero.NeZero",
+        "Mathlib.Logic.Unique",
+        "Mathlib.Tactic.Conv",
+        "Batteries.Tactic.SeqFocus"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Basic.lean"
+      },
+      "lines": 544
+    },
+    "Mathlib.Algebra.GroupWithZero.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Logic.Nontrivial.Defs",
+        "Mathlib.Logic.Basic",
+        "Batteries.Tactic.SeqFocus"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Defs.lean"
+      },
+      "lines": 342
+    },
+    "Mathlib.Algebra.GroupWithZero.InjSurj": {
+      "imports": [
+        "Mathlib.Algebra.Group.InjSurj",
+        "Mathlib.Algebra.GroupWithZero.NeZero"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/InjSurj.lean"
+      },
+      "lines": 213
+    },
+    "Mathlib.Tactic.Simps.Basic": {
+      "imports": [
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Elab.App",
+        "Lean.Elab.ConfigEval",
+        "Mathlib.Lean.Expr.Basic",
+        "Mathlib.Util.AddRelatedDecl",
+        "Mathlib.Tactic.Simps.NotationClass",
+        "Mathlib.Tactic.Translate.Attributes"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Simps/Basic.lean"
+      },
+      "lines": 1272
+    },
+    "Mathlib.Tactic.CrossRefAttribute": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/CrossRefAttribute.lean"
+      },
+      "lines": 421
+    },
+    "Mathlib.Tactic.Lift": {
+      "imports": [
+        "Batteries.Lean.Expr",
+        "Batteries.Lean.Meta.UnusedNames",
+        "Lean.Elab.Tactic.RCases",
+        "Mathlib.Tactic.TypeStar"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Tactic/Lift.lean"
+      },
+      "lines": 215
+    },
+    "Mathlib.Tactic.Simps.NotationClass": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.Exception",
+        "Batteries.Lean.NameMapAttribute"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Simps/NotationClass.lean"
+      },
+      "lines": 129
+    },
+    "Mathlib.Algebra.Group.Hom.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Algebra.Notation.Pi.Defs",
+        "Mathlib.Data.FunLike.Basic",
+        "Mathlib.Logic.Function.Iterate"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Hom/Defs.lean"
+      },
+      "lines": 1108
+    },
+    "Mathlib.Algebra.Group.InjSurj": {
+      "imports": [
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Tactic.Spread"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/InjSurj.lean"
+      },
+      "lines": 434
+    },
+    "Mathlib.Algebra.Group.Semiconj.Units": {
+      "imports": [
+        "Mathlib.Algebra.Group.Semiconj.Defs",
+        "Mathlib.Algebra.Group.Units.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Semiconj/Units.lean"
+      },
+      "lines": 105
+    },
+    "Mathlib.Algebra.Group.Torsion": {
+      "imports": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Tactic.MkIffOfInductiveProp"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Torsion.lean"
+      },
+      "lines": 95
+    },
+    "Mathlib.Algebra.Group.Units.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Commute.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Units/Defs.lean"
+      },
+      "lines": 661
+    },
+    "Mathlib.Algebra.GroupWithZero.NeZero": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Defs",
+        "Mathlib.Algebra.NeZero"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/NeZero.lean"
+      },
+      "lines": 58
+    },
+    "Mathlib.Algebra.GroupWithZero.Semiconj": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Units.Basic",
+        "Mathlib.Algebra.Group.Semiconj.Units"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Semiconj.lean"
+      },
+      "lines": 85
+    },
+    "Mathlib.Algebra.Notation.Defs": {
+      "imports": [
+        "Mathlib.Tactic.Simps.NotationClass",
+        "Mathlib.Tactic.ToAdditive"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Notation/Defs.lean"
+      },
+      "lines": 181
+    },
+    "Mathlib.Algebra.Notation.Pi.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Notation.Defs",
+        "Mathlib.Tactic.Push.Attr",
+        "Mathlib.Logic.Function.Defs",
+        "Batteries.Tactic.Alias"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Notation/Pi/Defs.lean"
+      },
+      "lines": 165
+    },
+    "Mathlib.Algebra.Opposites": {
+      "imports": [
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Logic.Equiv.Defs",
+        "Batteries.Tactic.Lint.Simp"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Opposites.lean"
+      },
+      "lines": 300
+    },
+    "Mathlib.Algebra.Order.Group.Unbundled.Abs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Even",
+        "Mathlib.Algebra.Group.Pi.Basic",
+        "Mathlib.Algebra.Order.Group.Lattice",
+        "Mathlib.Tactic.ToDual"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Group/Unbundled/Abs.lean"
+      },
+      "lines": 314
+    },
+    "Mathlib.Algebra.Order.Group.Unbundled.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+        "Mathlib.Algebra.Order.Sub.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Group/Unbundled/Basic.lean"
+      },
+      "lines": 798
+    },
+    "Mathlib.Algebra.Group.Even": {
+      "imports": [
+        "Mathlib.Algebra.Group.Equiv.Basic",
+        "Mathlib.Algebra.Group.Equiv.Opposite",
+        "Mathlib.Algebra.Group.TypeTags.Basic",
+        "Mathlib.Data.Set.Operations"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Even.lean"
+      },
+      "lines": 179
+    },
+    "Mathlib.Algebra.GroupWithZero.Units.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Units.Basic",
+        "Mathlib.Algebra.GroupWithZero.Basic",
+        "Mathlib.Data.Nat.Basic",
+        "Mathlib.Lean.Meta.CongrTheorems",
+        "Mathlib.Tactic.Contrapose",
+        "Mathlib.Tactic.Spread",
+        "Mathlib.Tactic.Convert",
+        "Mathlib.Tactic.Nontriviality"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Units/Basic.lean"
+      },
+      "lines": 531
+    },
+    "Mathlib.Algebra.NeZero": {
+      "imports": [
+        "Mathlib.Logic.Basic",
+        "Mathlib.Order.Defs.PartialOrder"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/NeZero.lean"
+      },
+      "lines": 62
+    },
+    "Mathlib.Algebra.Order.Group.Lattice": {
+      "imports": [
+        "Mathlib.Algebra.Order.Group.OrderIso"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Group/Lattice.lean"
+      },
+      "lines": 133
+    },
+    "Mathlib.Algebra.Order.Group.Unbundled.Int": {
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+        "Mathlib.Algebra.Group.Int.Defs",
+        "Mathlib.Data.Int.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Group/Unbundled/Int.lean"
+      },
+      "lines": 143
+    },
+    "Mathlib.Algebra.Order.GroupWithZero.Basic": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Units.Basic",
+        "Mathlib.Algebra.Notation.Pi.Defs",
+        "Mathlib.Algebra.Order.GroupWithZero.Defs",
+        "Mathlib.Algebra.Order.ZeroLEOne",
+        "Mathlib.Tactic.Bound.Attribute",
+        "Mathlib.Tactic.Monotonicity.Attr",
+        "Mathlib.Data.Set.Function",
+        "Mathlib.Data.Int.Order.Basic",
+        "Mathlib.Util.CompileInductive"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/GroupWithZero/Basic.lean"
+      },
+      "lines": 1480
+    },
+    "Mathlib.Algebra.Order.GroupWithZero.OrderIso": {
+      "imports": [
+        "Mathlib.Algebra.Order.GroupWithZero.Basic",
+        "Mathlib.Algebra.GroupWithZero.Units.Equiv",
+        "Mathlib.Order.Hom.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/GroupWithZero/OrderIso.lean"
+      },
+      "lines": 91
+    },
+    "Mathlib.Algebra.Order.GroupWithZero.Synonym": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Defs",
+        "Mathlib.Algebra.Order.Group.Synonym"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/GroupWithZero/Synonym.lean"
+      },
+      "lines": 89
+    },
+    "Mathlib.Algebra.Order.Hom.Basic": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Hom",
+        "Mathlib.Algebra.Order.Group.Abs",
+        "Mathlib.Algebra.Ring.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Hom/Basic.lean"
+      },
+      "lines": 324
+    },
+    "Mathlib.Algebra.Order.Monoid.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Monoid/Defs.lean"
+      },
+      "lines": 127
+    },
+    "Mathlib.Algebra.Order.Monoid.NatCast": {
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+        "Mathlib.Algebra.Order.ZeroLEOne",
+        "Mathlib.Data.Nat.Cast.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Monoid/NatCast.lean"
+      },
+      "lines": 105
+    },
+    "Mathlib.Algebra.Order.Monoid.Unbundled.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Defs",
+        "Mathlib.Algebra.Order.IsBotOne",
+        "Mathlib.Data.Ordering.Basic",
+        "Mathlib.Order.MinMax",
+        "Mathlib.Tactic.Contrapose",
+        "Mathlib.Tactic.Use",
+        "Mathlib.Tactic.GRewrite"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Monoid/Unbundled/Basic.lean"
+      },
+      "lines": 1471
+    },
+    "Mathlib.Data.Set.Operations": {
+      "imports": [
+        "Mathlib.Data.Set.CoeSort",
+        "Mathlib.Data.SProd",
+        "Mathlib.Data.Subtype",
+        "Mathlib.Order.Notation",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Tactic.Push.Attr",
+        "Mathlib.Tactic.Attr.Register",
+        "Aesop.BuiltinRules",
+        "Aesop.Frontend.Tactic",
+        "Aesop.Main"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/Set/Operations.lean"
+      },
+      "lines": 360
+    },
+    "Mathlib.Data.Set.CoeSort": {
+      "imports": [
+        "Mathlib.Data.Set.Defs"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/Set/CoeSort.lean"
+      },
+      "lines": 46
+    },
+    "Mathlib.Data.SProd": {
+      "imports": [
+        "Mathlib.Tactic.FBinop"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/SProd.lean"
+      },
+      "lines": 37
+    },
+    "Mathlib.Data.Subtype": {
+      "imports": [
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.Simps.Basic"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/Subtype.lean"
+      },
+      "lines": 217
+    },
+    "Mathlib.Order.Notation": {
+      "imports": [
+        "Qq",
+        "Mathlib.Lean.PrettyPrinter.Delaborator",
+        "Mathlib.Tactic.Simps.NotationClass",
+        "Mathlib.Tactic.ToDual",
+        "Lean.PrettyPrinter.Delaborator.Builtins"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Order/Notation.lean"
+      },
+      "lines": 218
+    },
+    "Mathlib.Tactic.FBinop": {
+      "imports": [
+        "Lean.Elab.App",
+        "Lean.Elab.BuiltinNotation",
+        "Mathlib.Tactic.ToExpr"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/FBinop.lean"
+      },
+      "lines": 249
+    },
+    "Mathlib.Tactic.ToExpr": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/ToExpr.lean"
+      },
+      "lines": 61
+    },
+    "Mathlib.Algebra.Group.Equiv.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Equiv.Defs",
+        "Mathlib.Algebra.Group.Hom.Basic",
+        "Mathlib.Logic.Equiv.Basic",
+        "Mathlib.Tactic.Spread"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Equiv/Basic.lean"
+      },
+      "lines": 252
+    },
+    "Mathlib.Algebra.Group.Equiv.Opposite": {
+      "imports": [
+        "Mathlib.Algebra.Group.Equiv.Basic",
+        "Mathlib.Algebra.Group.Opposite"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Equiv/Opposite.lean"
+      },
+      "lines": 242
+    },
+    "Mathlib.Algebra.Group.Int.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/Int/Defs.lean"
+      },
+      "lines": 94
+    },
+    "Mathlib.Algebra.Group.TypeTags.Basic": {
+      "imports": [
+        "Mathlib.Algebra.Group.Torsion",
+        "Mathlib.Algebra.Notation.Pi.Basic",
+        "Mathlib.Data.FunLike.Basic",
+        "Mathlib.Logic.Function.Iterate",
+        "Mathlib.Logic.Equiv.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Group/TypeTags/Basic.lean"
+      },
+      "lines": 520
+    },
+    "Mathlib.Algebra.GroupWithZero.Units.Equiv": {
+      "imports": [
+        "Mathlib.Algebra.Group.Units.Equiv",
+        "Mathlib.Algebra.GroupWithZero.Units.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/GroupWithZero/Units/Equiv.lean"
+      },
+      "lines": 73
+    },
+    "Mathlib.Algebra.Order.Group.OrderIso": {
+      "imports": [
+        "Mathlib.Algebra.Group.Units.Equiv",
+        "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+        "Mathlib.Order.Hom.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Group/OrderIso.lean"
+      },
+      "lines": 117
+    },
+    "Mathlib.Algebra.Order.Group.Synonym": {
+      "imports": [
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Order.OrderDual",
+        "Mathlib.Order.Lex"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Group/Synonym.lean"
+      },
+      "lines": 489
+    },
+    "Mathlib.Algebra.Order.GroupWithZero.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Defs",
+        "Mathlib.Tactic.MkIffOfInductiveProp",
+        "Mathlib.Util.Notation3"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/GroupWithZero/Defs.lean"
+      },
+      "lines": 472
+    },
+    "Mathlib.Algebra.Order.IsBotOne": {
+      "imports": [
+        "Mathlib.Algebra.Order.ZeroLEOne",
+        "Mathlib.Order.BoundedOrder.Lattice"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/IsBotOne.lean"
+      },
+      "lines": 169
+    },
+    "Mathlib.Algebra.Order.Monoid.Unbundled.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Order.Basic",
+        "Mathlib.Order.Monotone.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Monoid/Unbundled/Defs.lean"
+      },
+      "lines": 578
+    },
+    "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE": {
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+        "Mathlib.Order.MinMax"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Monoid/Unbundled/ExistsOfLE.lean"
+      },
+      "lines": 94
+    },
+    "Mathlib.Algebra.Order.Monoid.Unbundled.MinMax": {
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Monoid/Unbundled/MinMax.lean"
+      },
+      "lines": 134
+    },
+    "Mathlib.Util.Notation3": {
+      "imports": [
+        "Lean.Elab.MacroArgUtil",
+        "Lean.PrettyPrinter.Delaborator",
+        "Mathlib.Lean.PrettyPrinter.Delaborator",
+        "Batteries.Lean.Syntax",
+        "Lean.PrettyPrinter.Delaborator.Builtins",
+        "Batteries.Linter.UnreachableTactic",
+        "Batteries.Util.ExtendedBinder",
+        "Lean.Elab.AuxDef",
+        "Mathlib.Lean.Elab.Term",
+        "Mathlib.Tactic.ScopedNS"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Util/Notation3.lean"
+      },
+      "lines": 690
+    },
+    "Mathlib.Order.BoundedOrder.Lattice": {
+      "imports": [
+        "Mathlib.Order.BoundedOrder.Basic",
+        "Mathlib.Order.Lattice"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Order/BoundedOrder/Lattice.lean"
+      },
+      "lines": 95
+    },
+    "Mathlib.Lean.Elab.Term": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.Term"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Lean/Elab/Term.lean"
+      },
+      "lines": 30
+    },
+    "Mathlib.Tactic.ScopedNS": {
+      "imports": [
+        "Mathlib.Util.WithWeakNamespace"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Tactic/ScopedNS.lean"
+      },
+      "lines": 61
+    },
+    "Mathlib.Order.BoundedOrder.Basic": {
+      "imports": [
+        "Mathlib.Order.Max",
+        "Mathlib.Order.ULift",
+        "Mathlib.Tactic.ByCases",
+        "Mathlib.Tactic.Finiteness.Attr"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Order/BoundedOrder/Basic.lean"
+      },
+      "lines": 478
+    },
+    "Mathlib.Order.Lattice": {
+      "imports": [
+        "Mathlib.Data.Bool.Basic",
+        "Mathlib.Logic.Pairwise",
+        "Mathlib.Order.Monotone.Basic",
+        "Mathlib.Order.ULift"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Order/Lattice.lean"
+      },
+      "lines": 1082
+    },
+    "Mathlib.Util.WithWeakNamespace": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Util/WithWeakNamespace.lean"
+      },
+      "lines": 44
+    },
+    "Mathlib.Algebra.Order.Ring.Synonym": {
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Synonym",
+        "Mathlib.Algebra.Ring.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Order/Ring/Synonym.lean"
+      },
+      "lines": 183
+    },
+    "Mathlib.Algebra.Regular.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Notation.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Regular/Defs.lean"
+      },
+      "lines": 61
+    },
+    "Mathlib.Algebra.Ring.Commute": {
+      "imports": [
+        "Mathlib.Algebra.Ring.Semiconj",
+        "Mathlib.Algebra.Ring.Units",
+        "Mathlib.Algebra.Group.Commute.Defs",
+        "Mathlib.Data.Bracket"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Ring/Commute.lean"
+      },
+      "lines": 265
+    },
+    "Mathlib.Algebra.Ring.Defs": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Defs",
+        "Mathlib.Data.Int.Cast.Defs",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Tactic.Spread"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Ring/Defs.lean"
+      },
+      "lines": 531
+    },
+    "Mathlib.Algebra.Ring.GrindInstances": {
+      "imports": [
+        "Mathlib.Algebra.Ring.Defs",
+        "Mathlib.Data.Int.Cast.Basic"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Ring/GrindInstances.lean"
+      },
+      "lines": 111
+    },
+    "Mathlib.Algebra.Ring.Invertible": {
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Invertible",
+        "Mathlib.Algebra.Ring.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Algebra/Ring/Invertible.lean"
+      },
+      "lines": 145
+    },
+    "Mathlib.Data.FunLike.Basic": {
+      "imports": [
+        "Lean.Meta.CoeAttr",
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Logic.Unique",
+        "Mathlib.Util.CompileInductive",
+        "Mathlib.Tactic.Simps.NotationClass",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Data/FunLike/Basic.lean"
+      },
+      "lines": 243
+    },
+    "Mathlib.Data.Int.Cast.Lemmas": {
+      "imports": [
+        "Mathlib.Algebra.Group.TypeTags.Hom",
+        "Mathlib.Algebra.Ring.Int.Defs",
+        "Mathlib.Algebra.Ring.Parity"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Data/Int/Cast/Lemmas.lean"
+      },
+      "lines": 360
+    },
+    "Mathlib.Data.Int.Init": {
+      "imports": [
+        "Batteries.Logic",
+        "Mathlib.Data.Int.Notation",
+        "Mathlib.Data.Nat.Notation",
+        "Mathlib.Tactic.DepRewrite"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Data/Int/Init.lean"
+      },
+      "lines": 362
+    },
+    "Mathlib.Data.Int.Notation": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Data/Int/Notation.lean"
+      },
+      "lines": 15
+    },
+    "Mathlib.Data.NNRat.Defs": {
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Unbundled.Int",
+        "Mathlib.Algebra.Order.Nonneg.Basic",
+        "Mathlib.Algebra.Order.Ring.Unbundled.Rat",
+        "Mathlib.Algebra.Ring.Rat",
+        "Mathlib.Data.Set.Operations",
+        "Mathlib.Order.Bounds.Defs",
+        "Mathlib.Order.GaloisConnection.Defs"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Data/NNRat/Defs.lean"
+      },
+      "lines": 430
+    },
+    "Mathlib.Data.Nat.Basic": {
+      "imports": [
+        "Mathlib.Data.Nat.Init",
+        "Mathlib.Logic.Basic",
+        "Mathlib.Logic.Nontrivial.Defs",
+        "Mathlib.Order.Defs.LinearOrder",
+        "Mathlib.Tactic.GCongr.Core"
+      ],
+      "origin": {
+        "commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+        "path": "Mathlib/Data/Nat/Basic.lean"
+      },
+      "lines": 166
+    }
+  },
+  "pending_mathlib_modules": [
+    "Mathlib.Algebra.Group.TypeTags.Hom",
+    "Mathlib.Algebra.Group.Units.Equiv",
+    "Mathlib.Algebra.GroupWithZero.Invertible",
+    "Mathlib.Algebra.Order.Monoid.Unbundled.Pow",
+    "Mathlib.Algebra.Order.Nonneg.Basic",
+    "Mathlib.Algebra.Order.Ring.Abs",
+    "Mathlib.Algebra.Order.Ring.Unbundled.Basic",
+    "Mathlib.Algebra.Order.Sub.Defs",
+    "Mathlib.Algebra.Order.ZeroLEOne",
+    "Mathlib.Algebra.Ring.Int.Defs",
+    "Mathlib.Algebra.Ring.Parity",
+    "Mathlib.Algebra.Ring.Pi",
+    "Mathlib.Algebra.Ring.Rat",
+    "Mathlib.Algebra.Ring.Semiconj",
+    "Mathlib.Algebra.Ring.Units",
+    "Mathlib.Data.Bool.Basic",
+    "Mathlib.Data.Bracket",
+    "Mathlib.Data.Int.Basic",
+    "Mathlib.Data.Int.Cast.Basic",
+    "Mathlib.Data.Int.Cast.Defs",
+    "Mathlib.Data.Int.Order.Basic",
+    "Mathlib.Data.Nat.BinaryRec",
+    "Mathlib.Data.Nat.Cast.Defs",
+    "Mathlib.Data.Nat.Init",
+    "Mathlib.Data.Ordering.Basic",
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.Data.Rat.Lemmas",
+    "Mathlib.Data.Set.Function",
+    "Mathlib.Data.Set.Monotone",
+    "Mathlib.Data.Set.Piecewise",
+    "Mathlib.Data.Setoid.Basic",
+    "Mathlib.Data.Sum.Basic",
+    "Mathlib.GroupTheory.GroupAction.Ring",
+    "Mathlib.Lean.Meta.CongrTheorems",
+    "Mathlib.Logic.Equiv.Basic",
+    "Mathlib.Logic.Equiv.Defs",
+    "Mathlib.Logic.Function.Iterate",
+    "Mathlib.Logic.Pairwise",
+    "Mathlib.Logic.Unique",
+    "Mathlib.Order.Basic",
+    "Mathlib.Order.Bounds.Defs",
+    "Mathlib.Order.Bounds.OrderIso",
+    "Mathlib.Order.Defs.LinearOrder",
+    "Mathlib.Order.Defs.PartialOrder",
+    "Mathlib.Order.GaloisConnection.Defs",
+    "Mathlib.Order.Hom.Basic",
+    "Mathlib.Order.Lex",
+    "Mathlib.Order.Max",
+    "Mathlib.Order.MinMax",
+    "Mathlib.Order.Monotone.Basic",
+    "Mathlib.Order.Monotone.Defs",
+    "Mathlib.Order.Nat",
+    "Mathlib.Order.OrderDual",
+    "Mathlib.Order.ULift",
+    "Mathlib.Tactic.Attr.Core",
+    "Mathlib.Tactic.Bound.Attribute",
+    "Mathlib.Tactic.ByCases",
+    "Mathlib.Tactic.Contrapose",
+    "Mathlib.Tactic.Conv",
+    "Mathlib.Tactic.Convert",
+    "Mathlib.Tactic.DepRewrite",
+    "Mathlib.Tactic.Finiteness.Attr",
+    "Mathlib.Tactic.GCongr",
+    "Mathlib.Tactic.GCongr.Core",
+    "Mathlib.Tactic.GRewrite",
+    "Mathlib.Tactic.MkIffOfInductiveProp",
+    "Mathlib.Tactic.Monotonicity.Attr",
+    "Mathlib.Tactic.Nontriviality",
+    "Mathlib.Tactic.OfNat",
+    "Mathlib.Tactic.Positivity.Core",
+    "Mathlib.Tactic.Push",
+    "Mathlib.Tactic.SimpRw",
+    "Mathlib.Tactic.SplitIfs",
+    "Mathlib.Tactic.Spread",
+    "Mathlib.Tactic.Subsingleton",
+    "Mathlib.Tactic.Tauto",
+    "Mathlib.Tactic.ToAdditive",
+    "Mathlib.Tactic.Use",
+    "Mathlib.Util.CompileInductive"
+  ],
+  "failures": [],
+  "external_imports": [
+    "Aesop",
+    "Aesop.BuiltinRules",
+    "Aesop.Frontend.Tactic",
+    "Aesop.Main",
+    "Batteries.Classes.RatCast",
+    "Batteries.Lean.Expr",
+    "Batteries.Lean.Meta.Inaccessible",
+    "Batteries.Lean.Meta.UnusedNames",
+    "Batteries.Lean.NameMapAttribute",
+    "Batteries.Lean.Position",
+    "Batteries.Lean.Syntax",
+    "Batteries.Linter.UnreachableTactic",
+    "Batteries.Logic",
+    "Batteries.Tactic.Alias",
+    "Batteries.Tactic.HelpCmd",
+    "Batteries.Tactic.Init",
+    "Batteries.Tactic.Lint",
+    "Batteries.Tactic.Lint.Basic",
+    "Batteries.Tactic.Lint.Misc",
+    "Batteries.Tactic.Lint.Simp",
+    "Batteries.Tactic.SeqFocus",
+    "Batteries.Tactic.Trans",
+    "Batteries.Tactic.Unreachable",
+    "Batteries.Util.ExtendedBinder",
+    "Batteries.Util.LibraryNote",
+    "Batteries.Util.ProofWanted",
+    "ImportGraph.Imports.Redundant",
+    "ImportGraph.Imports.RequiredModules",
+    "ImportGraph.Tools",
+    "Init.Core",
+    "Lean.Compiler.IR.CompilerM",
+    "Lean.Compiler.NoncomputableAttr",
+    "Lean.DeclarationRange",
+    "Lean.DocString",
+    "Lean.Elab.App",
+    "Lean.Elab.AssertExists",
+    "Lean.Elab.AuxDef",
+    "Lean.Elab.BuiltinNotation",
+    "Lean.Elab.Command",
+    "Lean.Elab.ConfigEval",
+    "Lean.Elab.DeclModifiers",
+    "Lean.Elab.DeclarationRange",
+    "Lean.Elab.DefView",
+    "Lean.Elab.Exception",
+    "Lean.Elab.InfoTree.Main",
+    "Lean.Elab.MacroArgUtil",
+    "Lean.Elab.ParseImportsFast",
+    "Lean.Elab.SyntheticMVars",
+    "Lean.Elab.Tactic.Doc",
+    "Lean.Elab.Tactic.ElabTerm",
+    "Lean.Elab.Tactic.RCases",
+    "Lean.Elab.Tactic.Simp",
+    "Lean.Elab.Term",
+    "Lean.Elab.Term.TermElabM",
+    "Lean.Environment",
+    "Lean.Exception",
+    "Lean.LabelAttribute",
+    "Lean.LibrarySuggestions.Default",
+    "Lean.Linter.Basic",
+    "Lean.Linter.Deprecated",
+    "Lean.Linter.Sets",
+    "Lean.Linter.TacticTypeCheck",
+    "Lean.Message",
+    "Lean.Meta.AppBuilder",
+    "Lean.Meta.CoeAttr",
+    "Lean.Meta.DiscrTree",
+    "Lean.Meta.Eqns",
+    "Lean.Meta.Hint",
+    "Lean.Meta.Match.MatcherInfo",
+    "Lean.Meta.Tactic.Cleanup",
+    "Lean.Meta.Tactic.Delta",
+    "Lean.Meta.Tactic.Ext",
+    "Lean.Meta.Tactic.Rfl",
+    "Lean.Meta.Tactic.Simp",
+    "Lean.Meta.Tactic.Symm",
+    "Lean.Meta.Tactic.TryThis",
+    "Lean.Meta.Transform",
+    "Lean.Meta.TryThis",
+    "Lean.Parser.Command",
+    "Lean.Parser.Module",
+    "Lean.Parser.Syntax",
+    "Lean.Parser.Tactic.Doc",
+    "Lean.Parser.Term",
+    "Lean.PrettyPrinter",
+    "Lean.PrettyPrinter.Delaborator",
+    "Lean.PrettyPrinter.Delaborator.Basic",
+    "Lean.PrettyPrinter.Delaborator.Builtins",
+    "Lean.ResolveName",
+    "Lean.Server.CodeActions.Basic",
+    "Lean.Server.InfoUtils",
+    "Lean.Structure",
+    "Lean.Util.CollectAxioms",
+    "Lean.Util.Heartbeats",
+    "Qq",
+    "Std.Data.Iterators.Combinators.Zip",
+    "Std.Data.Iterators.Producers.Range",
+    "Std.Data.TreeMap.Basic",
+    "Std.Sync.Mutex"
+  ],
+  "source_catalog": {
+    "Mathlib.Data.Nat.Notation": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "blob": "8c1377e5825805cd867fdbcd9ab8b8d95b4c1ddd",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Data/Nat/Notation.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Data.Rat.Init": {
+      "imports": [
+        "Mathlib.Data.Nat.Notation",
+        "Batteries.Classes.RatCast"
+      ],
+      "blob": "1583d46e237792c89bf490d4b1684ce8f4b73054",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Data/Rat/Init.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Init": {
+      "imports": [
+        "Lean.Linter.Sets",
+        "Lean.LibrarySuggestions.Default",
+        "Mathlib.Lean.Linter",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.Lemma",
+        "Mathlib.Tactic.Linter.AuxLemma",
+        "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+        "Mathlib.Tactic.Linter.DirectoryDependency",
+        "Mathlib.Tactic.Linter.DocPrime",
+        "Mathlib.Tactic.Linter.DocString",
+        "Mathlib.Tactic.Linter.EmptyLine",
+        "Mathlib.Tactic.Linter.GlobalAttributeIn",
+        "Mathlib.Tactic.Linter.HashCommandLinter",
+        "Mathlib.Tactic.Linter.HaveILetI",
+        "Mathlib.Tactic.Linter.Header",
+        "Mathlib.Tactic.Linter.FlexibleLinter",
+        "Mathlib.Tactic.Linter.Multigoal",
+        "Mathlib.Tactic.Linter.OldObtain",
+        "Mathlib.Tactic.Linter.OverlappingInstances",
+        "Mathlib.Tactic.Linter.PrivateModule",
+        "Mathlib.Tactic.Linter.TacticDocumentation",
+        "Mathlib.Tactic.Linter.UnusedTacticExtension",
+        "Mathlib.Tactic.Linter.UnusedTactic",
+        "Mathlib.Tactic.Linter.UnusedInstancesInType",
+        "Mathlib.Tactic.Linter.Style",
+        "Mathlib.Tactic.Linter.Whitespace",
+        "Mathlib.Tactic.TacticAnalysis.Declarations",
+        "Mathlib.Tactic.TypeStar",
+        "Batteries.Tactic.HelpCmd",
+        "Batteries.Util.ProofWanted",
+        "ImportGraph.Tools",
+        "Mathlib.Tactic.Linter.Lint",
+        "Mathlib.Tactic.MinImports",
+        "Mathlib.Util.CodeActions"
+      ],
+      "blob": "f80c0643d8d9d6441f28d1c1f0a81860a9faac8b",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Init.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Lean.ContextInfo": {
+      "imports": [
+        "Mathlib.Lean.Elab.Tactic.Meta",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "417a65ba56dfdaf1173a259378823644e37dede1",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/ContextInfo.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Lean.Elab.InfoTree": {
+      "imports": [
+        "Mathlib.Lean.Environment",
+        "Lean.Server.InfoUtils",
+        "Lean.Meta.TryThis",
+        "Batteries.Tactic.Lint.Misc",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic",
+        "Lean.Elab.Term.TermElabM"
+      ],
+      "blob": "cca33050a3b0e24bdf9d38db681e754bac560240",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Elab/InfoTree.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Lean.Elab.Tactic.Meta": {
+      "imports": [
+        "Lean.Elab.SyntheticMVars",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "40e28036c7412cecb3913c75f83e9ca2974d9e80",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Elab/Tactic/Meta.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Lean.Environment": {
+      "imports": [
+        "Lean.Environment",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "5afff12cfbe4587b64e3f91c1d89f4708fdb41d3",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Environment.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Lean.Expr.Basic": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Meta.AppBuilder",
+        "Lean.Meta.Match.MatcherInfo",
+        "Lean.Meta.Transform",
+        "Lean.Structure"
+      ],
+      "blob": "0be1b3683d9f16207a4e96dc8bdc61b880424144",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Expr/Basic.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Lean.Linter": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Linter.Basic",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "639695de86e7880b53915d652a23b2f804977e6e",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Lean/Linter.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.AdaptationNote": {
+      "imports": [
+        "Lean.Meta.Tactic.TryThis",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "dc0631f07d66e741a1237a445c425c45f731ff2f",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/AdaptationNote.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.DeclarationNames": {
+      "imports": [
+        "Lean.DeclarationRange",
+        "Lean.ResolveName",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ],
+      "blob": "fa574b2d2735122c10a98bfa9de31242a604b89e",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/DeclarationNames.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.ExtractGoal": {
+      "imports": [
+        "Lean.Elab.Term",
+        "Lean.Elab.Tactic.ElabTerm",
+        "Lean.Meta.Tactic.Cleanup",
+        "Lean.PrettyPrinter",
+        "Batteries.Lean.Meta.Inaccessible",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.MinImports"
+      ],
+      "blob": "61ef9126fd0c7b8d66dbb24748cab44c96510c68",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/ExtractGoal.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.FastInstance": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "blob": "f71b2035fb7405adb89641755dcf06ec7acc73c8",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/FastInstance.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Lemma": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "d4c77282396fb15feed3b102641a304616825c11",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Lemma.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.AuxLemma": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "964759aa94aae7f2de2a3218b2c226de6e5baa41",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/AuxLemma.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ],
+      "blob": "aad82013bae39a6b4a1e544c9fe88241c90e31ac",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/DeprecatedSyntaxLinter.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.DirectoryDependency": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Elab.ParseImportsFast",
+        "Lean.Linter.Basic",
+        "Lean.Elab.AssertExists",
+        "Lean.Message"
+      ],
+      "blob": "9e9bd3ca160442a854269f59ec6cfcbfcf876abe",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/DirectoryDependency.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.DocPrime": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ],
+      "blob": "0e1368dca7c9c6750830efd9c625a2a9bb51eca4",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/DocPrime.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.DocString": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Std.Data.Iterators.Combinators.Zip",
+        "Lean.Parser.Command",
+        "Std.Data.Iterators.Producers.Range"
+      ],
+      "blob": "2fcbff3dfc4ddb6ba27ea6ad587ade407e180089",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/DocString.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.EmptyLine": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ],
+      "blob": "2a927a380c2a544e841ac9c0c642f59ed5092744",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/EmptyLine.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.FlexibleLinter": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Meta.Tactic.TryThis",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Term"
+      ],
+      "blob": "87635d731ab53287f1b689fb80d2881c2c82adbd",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/FlexibleLinter.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.GlobalAttributeIn": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ],
+      "blob": "8faef6df8cc745a077fc3d2cc6ac6f176bb12585",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/GlobalAttributeIn.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.HashCommandLinter": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ],
+      "blob": "fab26473aa53a63f743b149699f558af44b85c34",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/HashCommandLinter.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.HaveILetI": {
+      "imports": [
+        "Lean.Meta.Hint",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "91f579fa41c4fecff29a11da83cd7c1d9138e1e6",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/HaveILetI.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.Header": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Elab.ParseImportsFast",
+        "Std.Sync.Mutex",
+        "Lean.Parser.Module",
+        "Mathlib.Tactic.Linter.DirectoryDependency"
+      ],
+      "blob": "cf0a040112910e344c19487d5c229f7ada9b7952",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Header.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.Lint": {
+      "imports": [
+        "Batteries.Tactic.Lint",
+        "Lean.Linter.Deprecated",
+        "Mathlib.Tactic.DeclarationNames"
+      ],
+      "blob": "b46f67dd8ccc4a36e77f0426966cdbd2ac155f0b",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Lint.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.Multigoal": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Term"
+      ],
+      "blob": "48f8bf73adc9ff0d87e12db3d8eb87562a9e7bab",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Multigoal.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.OldObtain": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ],
+      "blob": "f70f2da1a9fedaf36a70efb561305b343cd14be9",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/OldObtain.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.OverlappingInstances": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Lean.ContextInfo",
+        "Batteries.Lean.Position",
+        "Mathlib.Tactic.Linter.UnusedInstancesInType"
+      ],
+      "blob": "4bfd16a8ee01df50bfb716eb02162bcc13587726",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/OverlappingInstances.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.PrivateModule": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Environment",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "bf5a2aa6a32502618fcafc66ea7472ba82a4d725",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/PrivateModule.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.Style": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command",
+        "Mathlib.Tactic.DeclarationNames",
+        "Batteries.Tactic.Lint.Basic"
+      ],
+      "blob": "fdf363f002d7df0e713a886af5d75fb99c278a64",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Style.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.TacticDocumentation": {
+      "imports": [
+        "Lean.Elab.Tactic.Doc",
+        "Lean.Parser.Tactic.Doc",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic"
+      ],
+      "blob": "bd0874afb9d4806bc91940e534088136297f254e",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/TacticDocumentation.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.UnusedInstancesInType": {
+      "imports": [
+        "Mathlib.Lean.Expr.Basic",
+        "Mathlib.Lean.Environment",
+        "Mathlib.Lean.Elab.InfoTree",
+        "Lean.Linter.Basic",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic",
+        "Batteries.Tactic.Lint.Misc"
+      ],
+      "blob": "4a6ec648aff16806dff16b2f355a9c18be06a417",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/UnusedInstancesInType.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.UnusedTactic": {
+      "imports": [
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Unreachable",
+        "Lean.Parser.Syntax",
+        "Mathlib.Tactic.Linter.UnusedTacticExtension"
+      ],
+      "blob": "b2a8fad95429b89650c4567fd5868a41830efbab",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/UnusedTactic.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.UnusedTacticExtension": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Exception"
+      ],
+      "blob": "364c00bbb849aabf99e6b1bc304d4d125bbf1426",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/UnusedTacticExtension.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Linter.Whitespace": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "0ba87d4e2b148f3877d077f5ad739058f698f1ec",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/Linter/Whitespace.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.MinImports": {
+      "imports": [
+        "Lean.Elab.DefView",
+        "Lean.Util.CollectAxioms",
+        "ImportGraph.Imports.Redundant",
+        "ImportGraph.Imports.RequiredModules",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Elab.DeclModifiers"
+      ],
+      "blob": "96d4e88a0a62a2afceae3a4aaa2d95bb6a95144a",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/MinImports.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.TacticAnalysis": {
+      "imports": [
+        "Lean.Util.Heartbeats",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Lean.Elab.Tactic.Meta",
+        "Lean.Compiler.IR.CompilerM",
+        "Lean.Elab.Command",
+        "Mathlib.Lean.ContextInfo"
+      ],
+      "blob": "500c78dc92e34d6b1abe62c938a21737ee959047",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/TacticAnalysis.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.TacticAnalysis.Declarations": {
+      "imports": [
+        "Mathlib.Tactic.TacticAnalysis",
+        "Lean.Elab.Command",
+        "Mathlib.Lean.Elab.InfoTree",
+        "Lean.Meta.Tactic.TryThis",
+        "Mathlib.Tactic.ExtractGoal",
+        "Mathlib.Util.ParseCommand"
+      ],
+      "blob": "16e41e534055f6522c9d94fcb822c05d7ecf12b5",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/TacticAnalysis/Declarations.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.TypeStar": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "9ad0340489994df097c9e41a6636511233b7becf",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Tactic/TypeStar.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Util.CodeActions": {
+      "imports": [
+        "Mathlib.Util.CodeActions.BinderPlicity"
+      ],
+      "blob": "5ce386109c0a07f63878b673fa71fe900d27bebb",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Util/CodeActions.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Util.CodeActions.BinderPlicity": {
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Server.CodeActions.Basic"
+      ],
+      "blob": "1a7883d36f89192af6d4d5081d9c3e9a8c1e4479",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Util/CodeActions/BinderPlicity.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Util.ParseCommand": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header"
+      ],
+      "blob": "3feb0438ac9028c3c5cc04237782db63e93e373b",
+      "origin": {
+        "commit": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+        "path": "LeanCutout/NativeMathlib/Batch01/Mathlib/Util/ParseCommand.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Data.Set.CoeSort": {
+      "imports": [
+        "Mathlib.Data.Set.Defs"
+      ],
+      "blob": "63cb1599c16d2b83491af12463401ac21a3eb49d",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/Set/CoeSort.lean"
+      },
+      "lines": 46
+    },
+    "Mathlib.Data.Set.Defs": {
+      "imports": [
+        "Batteries.Tactic.Alias",
+        "Batteries.Util.ExtendedBinder",
+        "Mathlib.Tactic.SetNotationForOrder",
+        "Mathlib.Tactic.ToDual"
+      ],
+      "blob": "6aa0379aaef8ce78670359dc886ec3a76c6b2400",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/Set/Defs.lean"
+      },
+      "lines": 283
+    },
+    "Mathlib.Data.Set.Operations": {
+      "imports": [
+        "Mathlib.Data.Set.CoeSort",
+        "Mathlib.Data.SProd",
+        "Mathlib.Data.Subtype",
+        "Mathlib.Order.Notation",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Tactic.Push.Attr",
+        "Mathlib.Tactic.Attr.Register",
+        "Aesop.BuiltinRules",
+        "Aesop.Frontend.Tactic",
+        "Aesop.Main"
+      ],
+      "blob": "61b806b37f6981c31218e23322f948a506595581",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/Set/Operations.lean"
+      },
+      "lines": 360
+    },
+    "Mathlib.Data.SProd": {
+      "imports": [
+        "Mathlib.Tactic.FBinop"
+      ],
+      "blob": "e69e918107300b51bba4e373c0b2b42e403ff19f",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/SProd.lean"
+      },
+      "lines": 37
+    },
+    "Mathlib.Data.String.Defs": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "blob": "62312b529a0fe33c5d7dd7f1a3c6a8512531f35d",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/String/Defs.lean"
+      },
+      "lines": 61
+    },
+    "Mathlib.Data.Subtype": {
+      "imports": [
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.Simps.Basic"
+      ],
+      "blob": "abce50412ff81611b012543dd09c11ba1309232c",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Data/Subtype.lean"
+      },
+      "lines": 217
+    },
+    "Mathlib.Lean.Meta.Simp": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Meta.DiscrTree"
+      ],
+      "blob": "211b162736fc901f7a0bc4d33617948c70c8d942",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Lean/Meta/Simp.lean"
+      },
+      "lines": 190
+    },
+    "Mathlib.Lean.PrettyPrinter.Delaborator": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.PrettyPrinter.Delaborator.Basic"
+      ],
+      "blob": "dc24edb67b1598fc67f4dd415f19f210e7fa3927",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Lean/PrettyPrinter/Delaborator.lean"
+      },
+      "lines": 51
+    },
+    "Mathlib.Logic.Basic": {
+      "imports": [
+        "Mathlib.Lean.Meta.Simp",
+        "Batteries.Logic",
+        "Batteries.Util.LibraryNote",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "blob": "25b21d2024a9ec3f396e80fc9642b4ad53563558",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Basic.lean"
+      },
+      "lines": 1086
+    },
+    "Mathlib.Logic.ExistsUnique": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "blob": "38390ccddabb67867daf1e607b9c7bc473757d81",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/ExistsUnique.lean"
+      },
+      "lines": 161
+    },
+    "Mathlib.Logic.Function.Basic": {
+      "imports": [
+        "Mathlib.Data.Set.Defs",
+        "Mathlib.Logic.Basic",
+        "Mathlib.Logic.Function.Defs",
+        "Mathlib.Logic.ExistsUnique",
+        "Mathlib.Logic.Nonempty",
+        "Mathlib.Logic.Nontrivial.Defs",
+        "Batteries.Tactic.Init",
+        "Mathlib.Order.Defs.Unbundled",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "blob": "55aa858a0fb15eabfbe4df19f7808cc0a39374c3",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Function/Basic.lean"
+      },
+      "lines": 1251
+    },
+    "Mathlib.Logic.Function.Defs": {
+      "imports": [
+        "Mathlib.Init",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "blob": "4d7d04b3821653931fd3e74b9aeb14d857fdb839",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Function/Defs.lean"
+      },
+      "lines": 250
+    },
+    "Mathlib.Logic.Nonempty": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "blob": "84389a535001b9182a8281be6e57b0b247ca8e40",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Nonempty.lean"
+      },
+      "lines": 149
+    },
+    "Mathlib.Logic.Nontrivial.Defs": {
+      "imports": [
+        "Mathlib.Tactic.Push.Attr"
+      ],
+      "blob": "a5ff722873525576189c55422990145d0f816c07",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Logic/Nontrivial/Defs.lean"
+      },
+      "lines": 137
+    },
+    "Mathlib.Order.Defs.Unbundled": {
+      "imports": [
+        "Mathlib.Data.Set.Defs",
+        "Batteries.Tactic.Alias",
+        "Mathlib.Tactic.ExtendDoc",
+        "Mathlib.Tactic.ToDual"
+      ],
+      "blob": "6515efb649d119dcb51b040a95fabd8ff87e9020",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Order/Defs/Unbundled.lean"
+      },
+      "lines": 469
+    },
+    "Mathlib.Order.Notation": {
+      "imports": [
+        "Qq",
+        "Mathlib.Lean.PrettyPrinter.Delaborator",
+        "Mathlib.Tactic.Simps.NotationClass",
+        "Mathlib.Tactic.ToDual",
+        "Lean.PrettyPrinter.Delaborator.Builtins"
+      ],
+      "blob": "f63f62501b3d163345af8737bc2e316a12337ce0",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Order/Notation.lean"
+      },
+      "lines": 218
+    },
+    "Mathlib.Tactic.Attr.Register": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.LabelAttribute",
+        "Lean.Meta.Tactic.Simp"
+      ],
+      "blob": "398d3ac0d58735663789a338f83042db4567db22",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Attr/Register.lean"
+      },
+      "lines": 179
+    },
+    "Mathlib.Tactic.CrossRefAttribute": {
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Init"
+      ],
+      "blob": "699b1acad9a119ad6e11905a1336ebe2f4ad5c9a",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/CrossRefAttribute.lean"
+      },
+      "lines": 421
+    },
+    "Mathlib.Tactic.Eqns": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Meta.Eqns",
+        "Batteries.Lean.NameMapAttribute",
+        "Lean.Elab.Exception",
+        "Lean.Elab.InfoTree.Main"
+      ],
+      "blob": "c3818eeba945b4a39093984b386309a4109886ae",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Eqns.lean"
+      },
+      "lines": 54
+    },
+    "Mathlib.Tactic.ExtendDoc": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.DocString"
+      ],
+      "blob": "fe914e16c5021f15a325f2da2e9101a97c1c6641",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/ExtendDoc.lean"
+      },
+      "lines": 45
+    },
+    "Mathlib.Tactic.FBinop": {
+      "imports": [
+        "Lean.Elab.App",
+        "Lean.Elab.BuiltinNotation",
+        "Mathlib.Tactic.ToExpr"
+      ],
+      "blob": "efec4aa82ef5694b8ba63ba29f41995a952e98e2",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/FBinop.lean"
+      },
+      "lines": 249
+    },
+    "Mathlib.Tactic.Push.Attr": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Simp"
+      ],
+      "blob": "76a433900c3cf4360611babde1dd3c5332fde3b8",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Push/Attr.lean"
+      },
+      "lines": 131
+    },
+    "Mathlib.Tactic.SetNotationForOrder": {
+      "imports": [
+        "Batteries.Lean.NameMapAttribute",
+        "Lean.Elab.App",
+        "Mathlib.Lean.PrettyPrinter.Delaborator",
+        "Mathlib.Tactic.Translate.GuessName",
+        "Mathlib.Util.AddRelatedDecl"
+      ],
+      "blob": "48c149854bc08b69990e9c953bf414cc1a31e397",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/SetNotationForOrder.lean"
+      },
+      "lines": 305
+    },
+    "Mathlib.Tactic.Simps.Basic": {
+      "imports": [
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Elab.App",
+        "Lean.Elab.ConfigEval",
+        "Mathlib.Lean.Expr.Basic",
+        "Mathlib.Util.AddRelatedDecl",
+        "Mathlib.Tactic.Simps.NotationClass",
+        "Mathlib.Tactic.Translate.Attributes"
+      ],
+      "blob": "88d658e5cd308417ff55b9b8eecb131c83972c2e",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Simps/Basic.lean"
+      },
+      "lines": 1272
+    },
+    "Mathlib.Tactic.Simps.NotationClass": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.Exception",
+        "Batteries.Lean.NameMapAttribute"
+      ],
+      "blob": "a9141a5f50f1272082d9f961783dc3ca01c69533",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Simps/NotationClass.lean"
+      },
+      "lines": 129
+    },
+    "Mathlib.Tactic.ToDual": {
+      "imports": [
+        "Init.Core",
+        "Mathlib.Tactic.Translate.ToDual"
+      ],
+      "blob": "f4c84763a825d9d3569842373a6a42edd8ffa94a",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/ToDual.lean"
+      },
+      "lines": 60
+    },
+    "Mathlib.Tactic.ToExpr": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "blob": "2f2b6a339bcb45e9c1af94b4d5ff58a98bc674e3",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/ToExpr.lean"
+      },
+      "lines": 61
+    },
+    "Mathlib.Tactic.Translate.Attributes": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "blob": "292fc8123b28974943900f39b3ba086fcedc6f44",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/Attributes.lean"
+      },
+      "lines": 34
+    },
+    "Mathlib.Tactic.Translate.Core": {
+      "imports": [
+        "Lean.Compiler.NoncomputableAttr",
+        "Lean.Elab.App",
+        "Lean.Meta.Tactic.Ext",
+        "Lean.Meta.Tactic.Rfl",
+        "Lean.Meta.Tactic.Symm",
+        "Lean.Meta.CoeAttr",
+        "Mathlib.Lean.Meta.Simp",
+        "Batteries.Lean.NameMapAttribute",
+        "Batteries.Tactic.Alias",
+        "Batteries.Tactic.Trans",
+        "Mathlib.Tactic.Eqns",
+        "Mathlib.Tactic.Translate.Attributes",
+        "Mathlib.Tactic.Translate.GuessName",
+        "Mathlib.Tactic.Translate.Reorder",
+        "Mathlib.Tactic.Translate.UnfoldBoundary"
+      ],
+      "blob": "aedaa43e71627b0bd26bc08bbe09668ce9dd7531",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/Core.lean"
+      },
+      "lines": 1301
+    },
+    "Mathlib.Tactic.Translate.GuessName": {
+      "imports": [
+        "Std.Data.TreeMap.Basic",
+        "Mathlib.Data.String.Defs",
+        "Mathlib.Init"
+      ],
+      "blob": "5f466e2572a47d0aad36d629d40d6f2dc819d369",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/GuessName.lean"
+      },
+      "lines": 203
+    },
+    "Mathlib.Tactic.Translate.Reorder": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "blob": "185afe8d94720a2f21e2e0847be0ad2aa9b09475",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/Reorder.lean"
+      },
+      "lines": 417
+    },
+    "Mathlib.Tactic.Translate.TagUnfoldBoundary": {
+      "imports": [
+        "Mathlib.Tactic.Translate.Core"
+      ],
+      "blob": "17ce76d5153440f58e9f87ddbc8d95bfe39ffcae",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/TagUnfoldBoundary.lean"
+      },
+      "lines": 132
+    },
+    "Mathlib.Tactic.Translate.ToDual": {
+      "imports": [
+        "Mathlib.Tactic.Translate.TagUnfoldBoundary"
+      ],
+      "blob": "39f34ddc4893c3a3f8cd93fbcfa1839eb7eba7c3",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/ToDual.lean"
+      },
+      "lines": 320
+    },
+    "Mathlib.Tactic.Translate.UnfoldBoundary": {
+      "imports": [
+        "Lean.Meta.Tactic.Delta",
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Simp"
+      ],
+      "blob": "8060ca80a7d736f20b65e6c736a3a7f74e567b2a",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Tactic/Translate/UnfoldBoundary.lean"
+      },
+      "lines": 185
+    },
+    "Mathlib.Util.AddRelatedDecl": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.DeclarationRange",
+        "Lean.Linter.TacticTypeCheck"
+      ],
+      "blob": "0f07b618931dfce1468b894748f43dbb126cea9e",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/Nativizer06/Mathlib/Util/AddRelatedDecl.lean"
+      },
+      "lines": 147
+    },
+    "Mathlib.Order.SetNotation": {
+      "imports": [
+        "Mathlib.Data.Set.Operations",
+        "Mathlib.Util.Notation3"
+      ],
+      "blob": "7704edbb335989410bd491805f6bbad58a10a1a4",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Order/SetNotation.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Data.Set.Basic": {
+      "imports": [
+        "Mathlib.Order.PropInstances",
+        "Mathlib.Tactic.Lift",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "blob": "958e231c1ac3136c352b28f6b7f4f2d0c373ff26",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Data/Set/Basic.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Util.Notation3": {
+      "imports": [
+        "Lean.Elab.MacroArgUtil",
+        "Lean.PrettyPrinter.Delaborator",
+        "Mathlib.Lean.PrettyPrinter.Delaborator",
+        "Batteries.Lean.Syntax",
+        "Lean.PrettyPrinter.Delaborator.Builtins",
+        "Batteries.Linter.UnreachableTactic",
+        "Batteries.Util.ExtendedBinder",
+        "Lean.Elab.AuxDef",
+        "Mathlib.Lean.Elab.Term",
+        "Mathlib.Tactic.ScopedNS"
+      ],
+      "blob": "4f967ae8a7477ad78bdd20d928d7af3f6219184b",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Util/Notation3.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Order.PropInstances": {
+      "imports": [
+        "Mathlib.Order.Disjoint"
+      ],
+      "blob": "9437e3a7f57aae1da358eba67529cd703aae678f",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Order/PropInstances.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.Lift": {
+      "imports": [
+        "Batteries.Lean.Expr",
+        "Batteries.Lean.Meta.UnusedNames",
+        "Lean.Elab.Tactic.RCases",
+        "Mathlib.Tactic.TypeStar"
+      ],
+      "blob": "c8746ed165379fa9cfd78d4700be56dca9114150",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Tactic/Lift.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Lean.Elab.Term": {
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.Term"
+      ],
+      "blob": "e76ba684dc817b653119f1234260df29381d9ed1",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Lean/Elab/Term.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Tactic.ScopedNS": {
+      "imports": [
+        "Mathlib.Util.WithWeakNamespace"
+      ],
+      "blob": "3131962483678e9d95c1751ab1f38a4240162e65",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Tactic/ScopedNS.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Order.Disjoint": {
+      "imports": [
+        "Mathlib.Order.BoundedOrder.Lattice"
+      ],
+      "blob": "7d5339050bb81a9d325ca7536bbe37dba409813f",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Order/Disjoint.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Util.WithWeakNamespace": {
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "blob": "e00c00ef521060f8d8780983000cd1c50fd933f9",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Util/WithWeakNamespace.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Order.BoundedOrder.Lattice": {
+      "imports": [
+        "Mathlib.Order.BoundedOrder.Basic",
+        "Mathlib.Order.Lattice"
+      ],
+      "blob": "7f56c2b15491cf32c889e7e3add680610a753add",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Order/BoundedOrder/Lattice.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Order.BoundedOrder.Basic": {
+      "imports": [
+        "Mathlib.Order.Max",
+        "Mathlib.Order.ULift",
+        "Mathlib.Tactic.ByCases",
+        "Mathlib.Tactic.Finiteness.Attr"
+      ],
+      "blob": "c2a53f60429ece5e25a0ca105a5462b8a94ee363",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Order/BoundedOrder/Basic.lean"
+      },
+      "lines": null
+    },
+    "Mathlib.Order.Lattice": {
+      "imports": [
+        "Mathlib.Data.Bool.Basic",
+        "Mathlib.Logic.Pairwise",
+        "Mathlib.Order.Monotone.Basic",
+        "Mathlib.Order.ULift"
+      ],
+      "blob": "f700ba1a0d8ffa38d1907140e5f6755b02b0db88",
+      "origin": {
+        "commit": "1cdf767848b31a3631c54f5aeb859846b1cbdd84",
+        "path": "LeanCutout/MathlibNative/Nativizer04/Mathlib/Order/Lattice.lean"
+      },
+      "lines": null
+    }
+  },
+  "compiled": false,
+  "active_caller_replaced": false,
+  "module_count": 178,
+  "source_lines": 51706,
+  "source_bytes": 2075049,
+  "closed_mathlib_subroots": [
+    "Mathlib.Data.Int.Notation",
+    "Mathlib.Data.Nat.Notation",
+    "Mathlib.Data.Rat.Init",
+    "Mathlib.Data.SProd",
+    "Mathlib.Data.Set.CoeSort",
+    "Mathlib.Data.Set.Defs",
+    "Mathlib.Data.Set.Operations",
+    "Mathlib.Data.String.Defs",
+    "Mathlib.Data.Subtype",
+    "Mathlib.Init",
+    "Mathlib.Lean.ContextInfo",
+    "Mathlib.Lean.Elab.InfoTree",
+    "Mathlib.Lean.Elab.Tactic.Meta",
+    "Mathlib.Lean.Elab.Term",
+    "Mathlib.Lean.Environment",
+    "Mathlib.Lean.Expr.Basic",
+    "Mathlib.Lean.Linter",
+    "Mathlib.Lean.Meta.Simp",
+    "Mathlib.Lean.PrettyPrinter.Delaborator",
+    "Mathlib.Logic.Basic",
+    "Mathlib.Logic.ExistsUnique",
+    "Mathlib.Logic.Function.Basic",
+    "Mathlib.Logic.Function.Defs",
+    "Mathlib.Logic.Nonempty",
+    "Mathlib.Logic.Nontrivial.Defs",
+    "Mathlib.Order.Defs.Unbundled",
+    "Mathlib.Order.Notation",
+    "Mathlib.Tactic.AdaptationNote",
+    "Mathlib.Tactic.Attr.Register",
+    "Mathlib.Tactic.CrossRefAttribute",
+    "Mathlib.Tactic.DeclarationNames",
+    "Mathlib.Tactic.Eqns",
+    "Mathlib.Tactic.ExtendDoc",
+    "Mathlib.Tactic.ExtractGoal",
+    "Mathlib.Tactic.FBinop",
+    "Mathlib.Tactic.FastInstance",
+    "Mathlib.Tactic.Lemma",
+    "Mathlib.Tactic.Lift",
+    "Mathlib.Tactic.Linter.AuxLemma",
+    "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+    "Mathlib.Tactic.Linter.DirectoryDependency",
+    "Mathlib.Tactic.Linter.DocPrime",
+    "Mathlib.Tactic.Linter.DocString",
+    "Mathlib.Tactic.Linter.EmptyLine",
+    "Mathlib.Tactic.Linter.FlexibleLinter",
+    "Mathlib.Tactic.Linter.GlobalAttributeIn",
+    "Mathlib.Tactic.Linter.HashCommandLinter",
+    "Mathlib.Tactic.Linter.HaveILetI",
+    "Mathlib.Tactic.Linter.Header",
+    "Mathlib.Tactic.Linter.Lint",
+    "Mathlib.Tactic.Linter.Multigoal",
+    "Mathlib.Tactic.Linter.OldObtain",
+    "Mathlib.Tactic.Linter.OverlappingInstances",
+    "Mathlib.Tactic.Linter.PrivateModule",
+    "Mathlib.Tactic.Linter.Style",
+    "Mathlib.Tactic.Linter.TacticDocumentation",
+    "Mathlib.Tactic.Linter.UnusedInstancesInType",
+    "Mathlib.Tactic.Linter.UnusedTactic",
+    "Mathlib.Tactic.Linter.UnusedTacticExtension",
+    "Mathlib.Tactic.Linter.Whitespace",
+    "Mathlib.Tactic.MinImports",
+    "Mathlib.Tactic.Push.Attr",
+    "Mathlib.Tactic.ScopedNS",
+    "Mathlib.Tactic.SetNotationForOrder",
+    "Mathlib.Tactic.Simps.Basic",
+    "Mathlib.Tactic.Simps.NotationClass",
+    "Mathlib.Tactic.TacticAnalysis",
+    "Mathlib.Tactic.TacticAnalysis.Declarations",
+    "Mathlib.Tactic.ToDual",
+    "Mathlib.Tactic.ToExpr",
+    "Mathlib.Tactic.Translate.Attributes",
+    "Mathlib.Tactic.Translate.Core",
+    "Mathlib.Tactic.Translate.GuessName",
+    "Mathlib.Tactic.Translate.Reorder",
+    "Mathlib.Tactic.Translate.TagUnfoldBoundary",
+    "Mathlib.Tactic.Translate.ToDual",
+    "Mathlib.Tactic.Translate.UnfoldBoundary",
+    "Mathlib.Tactic.TypeStar",
+    "Mathlib.Util.AddRelatedDecl",
+    "Mathlib.Util.CodeActions",
+    "Mathlib.Util.CodeActions.BinderPlicity",
+    "Mathlib.Util.Notation3",
+    "Mathlib.Util.ParseCommand",
+    "Mathlib.Util.WithWeakNamespace"
+  ],
+  "root_states": [
+    {
+      "module": "Mathlib.Data.Real.Basic",
+      "collected": 178,
+      "unresolved": 79
+    },
+    {
+      "module": "Mathlib.Data.Rat.Init",
+      "collected": 42,
+      "unresolved": 0
+    },
+    {
+      "module": "Mathlib.Tactic.FastInstance",
+      "collected": 41,
+      "unresolved": 0
+    }
+  ],
+  "prior_cutout": "9c419f9fd18aab8d98132565a4881bf5eab33ce8",
+  "source_reuse_count": 86,
+  "new_upstream_source_count": 92,
+  "line_count_method": "physical source lines from original extraction records and exact staged-file readbacks; GitHub large diff counts not used",
+  "active_lake_dependency_changed": false,
+  "final_certification": false
+}
