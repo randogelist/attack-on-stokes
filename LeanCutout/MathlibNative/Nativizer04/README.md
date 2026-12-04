@@ -31,3 +31,7 @@ No Lean, Lake, kernel audit, caller replacement, certification, or binary public
 has occurred. Static closure is not declaration-level minimality, a compilation
 result, or a proof of the larger MMSM theorem. Live imports and the shared native
 replacement register are unchanged.
+
+## Nativizer 05 compatibility (prepared source only)
+
+The live Window caller at `5a7780be02e755a23730e97b15d2655b14717964` now uses Nativizer05.IndexedSetCore, an Init-only predicate implementation. Nativizer04 deliberately preserves that change. The separate `Nativizer04Compatibility` Lake target imports the original baseline receiver and a verbatim copy of that native core. It prepares five definitional equalities (range, sUnion, sInter, iUnion, iInter), two membership bridges, and the two live proof bodies. The existing `Nativizer04` target remains unchanged. The live comparison module is `BTierLeanTreeMirror.NativeImports.Nativizer04.SetCompatibility`; it is not inserted into the live caller. See `COMPATIBILITY.json`. Both targets remain uncompiled, and no replacement/certification marker is issued.

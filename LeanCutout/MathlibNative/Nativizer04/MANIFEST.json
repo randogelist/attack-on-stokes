@@ -1,6 +1,6 @@
 {
   "schema": "stokes-mathlib-native-cutout-v1",
-  "status": "STATIC_MATHLIB_IMPORT_CLOSURE_WITH_RECEIVER_PREPARED_UNCOMPILED",
+  "status": "STATIC_MATHLIB_IMPORT_CLOSURE_WITH_COMPATIBILITY_TARGET_PREPARED_UNCOMPILED",
   "source_repository": "leanprover-community/mathlib4",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "project_source_revision": "ecc2d9409efcdfa1883197f1e5c3114f87b63eb6",
@@ -984,5 +984,47 @@
       "BTierLeanTreeMirror.MMSM.coverage_of_sections",
       "BTierLeanTreeMirror.MMSM.coverage_of_realization"
     ]
-  }
+  },
+  "compatibility_candidate": {
+    "schema": "stokes-nativizer04-set-compatibility-v1",
+    "status": "PREPARED_UNCOMPILED",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "upstream_source_cutout": "LeanCutout/MathlibNative/Nativizer04/",
+    "upstream_source_readback": {
+      "revision": "98ee265e6760f4c2a3d8aef71f873afd812bdd64",
+      "method": "existing Git blob identity comparison, no independently calculated hashes",
+      "upstream_modules_matched": 144,
+      "upstream_license_matched": true,
+      "missing_mathlib_edges": 0
+    },
+    "live_native_core": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer05/IndexedSetCore.lean",
+    "live_native_core_source_commit": "5a7780be02e755a23730e97b15d2655b14717964",
+    "live_caller": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
+    "live_caller_source_commit": "5a7780be02e755a23730e97b15d2655b14717964",
+    "live_caller_modified_by_nativizer04": false,
+    "live_bridge": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/SetCompatibility.lean",
+    "isolated_core_copy": "LeanCutout/MathlibNative/Nativizer04/Nativizer04Compatibility/IndexedSetCore.lean",
+    "isolated_core_copy_verbatim": true,
+    "isolated_bridge": "LeanCutout/MathlibNative/Nativizer04/Nativizer04Compatibility/SetCompatibility.lean",
+    "isolated_target": "Nativizer04Compatibility",
+    "isolated_receiver": "LeanCutout/MathlibNative/Nativizer04/Nativizer04Compatibility.lean",
+    "compatibility_declarations": [
+      "range_eq",
+      "sUnion_eq",
+      "sInter_eq",
+      "iUnion_eq",
+      "iInter_eq",
+      "mem_iUnion",
+      "mem_iInter"
+    ],
+    "isolated_live_proof_declarations": [
+      "BTierLeanTreeMirror.MMSM.Windows.mem_allAdmitted_iff",
+      "BTierLeanTreeMirror.MMSM.finiteTraces_exhaust_native05"
+    ],
+    "original_baseline_unchanged": true,
+    "live_proof_bodies_copied": true,
+    "compiler_run": false,
+    "verified_replacement": false
+  },
+  "live_caller_rewired_scope": "Nativizer04 did not rewire the live caller. Nativizer05 concurrently installed an Init-only source candidate; the new isolated compatibility target checks that interface."
 }

@@ -34,3 +34,6 @@ leanOptions = { pp.unicode.fun = true, autoImplicit = false, maxSynthPendingDept
 
 [[lean_lib]]
 name = "Nativizer04"
+
+[[lean_lib]]
+name = "Nativizer04Compatibility"
