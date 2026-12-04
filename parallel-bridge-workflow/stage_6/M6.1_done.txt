@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M6.1.md
+scope: ambient Stokes-reference and heat-image density; pure heat is dense only in its closed image and does not provide nonlinear coverage
+
 M6.1   |   GGH_SMOOTH_REFERENCE_HILBERT_DENSITY
 Stage 6   |   Required
 
@@ -47,3 +53,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M6.1
+
+WORKED_THROUGH_END
+result: The product-coordinate approximation, Stokes isometry, heat projection, closed heat range, smooth data/force density, and remaining domain-specific smooth-lift adapters are retained in endpoints/subspines/M6.1.md.
+filename_state: _done

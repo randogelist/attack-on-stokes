@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M10.1.md
+scope: forced critical energy identity; separate from the unforced MMSM spine and still requiring continuum pivot and low-frequency calibration
+
 M10.1   |   FORCED_CRITICAL_DIRECTIONAL_ENERGY
 Stage 6   |   Required
 
@@ -44,3 +50,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M10.1
+
+WORKED_THROUGH_END
+result: The homogeneous pivot calculation, directional rate identity, zero-state convention, Young inequality, pressure removal, and continuum/low-frequency obligations are retained in endpoints/subspines/M10.1.md.
+filename_state: _done
