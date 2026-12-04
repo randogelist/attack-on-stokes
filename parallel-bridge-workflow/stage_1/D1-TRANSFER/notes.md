@@ -33,13 +33,13 @@ The verified planar periodic uniqueness theorem removes the overlap-uniqueness h
 
 ## Evidence
 
-- [Local Lean receipt](finite-front-lean-receipt.txt) checks [FiniteFrontTransfer.lean](FiniteFrontTransfer.lean) against the pinned dimensional build. It certifies the reduction under per-datum maximal-front existence.
-- [H0108 revision comparison](h0108-revision-comparison.txt) checks the source scope of the existing native pass against the queued rerun.
+- [Historical finite-front Lean receipt](finite-front-lean-receipt_done.txt) records the earlier exact-target check of [FiniteFrontTransfer.lean](FiniteFrontTransfer.lean) against its pinned dimensional build. It is not current-branch evidence.
+- [Historical H0108 revision comparison](h0108-revision-comparison_done.txt) records the earlier source-scope comparison against a queued replay. It is not current certification.
 - [H0108 3D obstruction reduction native certification](https://github.com/randogelist/attack-on-stokes/actions/runs/46923960498)
 - [H0108 replay passed on Leaner-03](https://github.com/randogelist/test/actions/runs/46927561984)
 - Earlier local declaration readbacks are recorded under /var/tmp/mejor-native-4a8238d in D1-T3-reduction.log and D1-dimensional-support-verified.log.
 
-The [combined 3D contract receipt](combined-lean-receipt.txt) verifies the conditional H0108 reduction. The local mathematical route for the remaining Fourier-moment hypothesis is in [the 3D contract notes](dimension-three-contracts.md).
+The [combined 3D contract receipt](combined-lean-receipt.txt) is historical evidence for the conditional H0108 reduction. The local mathematical route for the remaining Fourier-moment hypothesis is in [the 3D contract notes](dimension-three-contracts.md).
 
 ## Dimensions zero and one
 

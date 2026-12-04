@@ -1,3 +1,10 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+original_path: parallel-bridge-workflow/stage_1/D1-TRANSFER/finite-front-lean-receipt.txt
+original_blob: e166eddc2b9519279e33e8537beb2ce3ed540206
+disposition: retained historical external Lean receipt; hashes preserved, not recomputed; no current evidence promotion
+
+HISTORICAL_CONTENT_BEGIN
 Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
 ac28b494251bd292da82a54babea40d0af953f48b2606a63d296cdc8023064be  FiniteFrontTransfer.lean
 ead3fdf66cb22c3f3678abfad17c8f87a56f010d4b408f092e8aee969fded272  /var/tmp/bridge-d1-build-BZC8XH6o/snapshot/PriorityBase/H0108/.lake/build/lib/lean/ModifiedNSE/AllDimensions.olean
@@ -16,3 +23,8 @@ Command: lean -j1 FiniteFrontTransfer.lean
  Classical.choice,
  Quot.sound]
 Lean exit code 0
+HISTORICAL_CONTENT_END
+
+WORKED_THROUGH_END
+result: complete receipt reread and preserved as historical exact-target output
+filename_state: _done
