@@ -34,7 +34,7 @@ def Model.admitted {D : Type u} (M : Model D) : Set D := Set.range M.trace
 
 /-- Load-bearing native order inside the selected global model:
 M4 → M3 → M1/M2, with soundness supplied by the exact readout. -/
-structure NativeSpine {D : Type u} (M : Model.{u,v} D) : Prop where
+structure NativeSpine {D : Type u} (M : Model.{u,v} D) where
   m4 : Prop
   m3 : Prop
   m1m2 : Prop
