@@ -46,11 +46,11 @@ theorem periodicCharacter_lift (d : ℕ) (k : TorusMode d)
     UnitAddTorus.mFourier k ((periodic d).translate x y) =
       Complex.exp (periodicPhase d k r y) := by
   rw [periodicPhase,Complex.exp_sum]
-  change (∏ i : Fin d, AddCircle.fourier (k i)
+  change (∏ i : Fin d, fourier (k i)
       (x i + (y i : AddCircle (1:ℝ)))) = _
   apply Finset.prod_congr rfl
   intro i _
-  rw [← hr i,← AddCircle.coe_add,AddCircle.fourier_coe_apply]
+  rw [← hr i,← AddCircle.coe_add,fourier_coe_apply]
   simp
 
 /-- Smoothness is established through the actual native lift at
