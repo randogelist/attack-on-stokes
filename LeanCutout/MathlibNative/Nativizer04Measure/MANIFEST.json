@@ -17,25 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 38,
-  "new_source_lines": 15651,
-  "mathlib_modules": 695,
-  "mathlib_source_lines": 192210,
+  "new_modules": 52,
+  "new_source_lines": 21008,
+  "mathlib_modules": 709,
+  "mathlib_source_lines": 197567,
   "pending": [
-    "Mathlib.Order.Hom.CompleteLattice",
-    "Mathlib.Data.Finset.Attr",
-    "Mathlib.Data.Fintype.Defs",
-    "Mathlib.MeasureTheory.MeasurableSpace.Defs",
-    "Mathlib.Order.Filter.CountableInter",
-    "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
-    "Mathlib.Order.SuccPred.Basic",
-    "Mathlib.Order.Filter.Interval",
-    "Mathlib.Order.Interval.Set.Pi",
-    "Mathlib.Order.OrdContinuous",
-    "Mathlib.Topology.Order.LeftRight",
-    "Mathlib.Topology.Order.OrderClosed",
-    "Mathlib.Order.Filter.AtTopBot.Group",
-    "Mathlib.MeasureTheory.Measure.Comap",
     "Mathlib.Algebra.Ring.Regular",
     "Mathlib.Data.EReal.Operations",
     "Mathlib.Topology.Algebra.Order.Field",
@@ -68,7 +54,21 @@
     "Mathlib.Data.Set.Countable",
     "Mathlib.Order.Filter.Bases.Basic",
     "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
-    "Mathlib.Order.Filter.Cofinite"
+    "Mathlib.Order.Filter.Cofinite",
+    "Mathlib.Order.Hom.BoundedLattice",
+    "Mathlib.Data.Finset.Filter",
+    "Mathlib.Data.Finite.Defs",
+    "Mathlib.Tactic.Measurability",
+    "Mathlib.Order.Filter.Curry",
+    "Mathlib.MeasureTheory.OuterMeasure.Induced",
+    "Mathlib.MeasureTheory.OuterMeasure.AE",
+    "Mathlib.Order.Cover",
+    "Mathlib.Order.Iterate",
+    "Mathlib.Topology.ContinuousOn",
+    "Mathlib.Topology.Separation.Hausdorff",
+    "Mathlib.Order.Filter.AtTopBot.Map",
+    "Mathlib.Order.Filter.AtTopBot.Monoid",
+    "Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving"
   ],
   "external_imports": [
     "Aesop",
@@ -4010,6 +4010,73 @@
       "Mathlib.Algebra.Order.GroupWithZero.Defs",
       "Mathlib.Algebra.Order.Monoid.Defs",
       "Mathlib.Order.Filter.Cofinite"
+    ],
+    "Mathlib.Order.Hom.CompleteLattice": [
+      "Mathlib.Data.Set.Lattice.Image",
+      "Mathlib.Order.Hom.BoundedLattice"
+    ],
+    "Mathlib.Data.Finset.Attr": [
+      "Mathlib.Init",
+      "Aesop.Frontend"
+    ],
+    "Mathlib.Data.Fintype.Defs": [
+      "Mathlib.Data.Finset.Filter",
+      "Mathlib.Data.Finite.Defs",
+      "Mathlib.Order.Lex"
+    ],
+    "Mathlib.MeasureTheory.MeasurableSpace.Defs": [
+      "Mathlib.Data.Set.Countable",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.FunProp.Attr",
+      "Mathlib.Tactic.Measurability"
+    ],
+    "Mathlib.Order.Filter.CountableInter": [
+      "Mathlib.Order.Filter.Curry",
+      "Mathlib.Data.Set.Countable"
+    ],
+    "Mathlib.MeasureTheory.Measure.MeasureSpaceDef": [
+      "Mathlib.MeasureTheory.OuterMeasure.Induced",
+      "Mathlib.MeasureTheory.OuterMeasure.AE"
+    ],
+    "Mathlib.Order.SuccPred.Basic": [
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.Cover",
+      "Mathlib.Order.Iterate"
+    ],
+    "Mathlib.Order.Filter.Interval": [
+      "Mathlib.Order.Interval.Set.OrdConnected",
+      "Mathlib.Order.Filter.SmallSets",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.Filter.Bases.Finite"
+    ],
+    "Mathlib.Order.Interval.Set.Pi": [
+      "Mathlib.Algebra.Notation.Pi.Basic",
+      "Mathlib.Data.Set.BooleanAlgebra",
+      "Mathlib.Data.Set.Piecewise",
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Order.Interval.Set.UnorderedInterval"
+    ],
+    "Mathlib.Order.OrdContinuous": [
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.RelIso.Basic"
+    ],
+    "Mathlib.Topology.Order.LeftRight": [
+      "Mathlib.Order.Antichain",
+      "Mathlib.Topology.ContinuousOn",
+      "Mathlib.Order.Interval.Set.UnorderedInterval"
+    ],
+    "Mathlib.Topology.Order.OrderClosed": [
+      "Mathlib.Topology.Order.LeftRight",
+      "Mathlib.Topology.Separation.Hausdorff"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Group": [
+      "Mathlib.Algebra.Order.Group.MinMax",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.Filter.AtTopBot.Map",
+      "Mathlib.Order.Filter.AtTopBot.Monoid"
+    ],
+    "Mathlib.MeasureTheory.Measure.Comap": [
+      "Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving"
     ]
   },
   "compiler_run": false,
