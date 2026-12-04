@@ -1,0 +1,300 @@
+import Spine.Bridges.O3PeriodicTransportSkew
+import Spine.Bridges.O3PeriodicCrossTest
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+
+/-!
+# O3.4: periodic physical signed rate
+
+The only reference inputs are the positive-time classical momentum
+equation, its actual L² velocity readout and identification of its
+classical first derivatives with its physical energy gradient.
+Pressure elimination and viscous integration by parts use the native
+weak tests. The H¹ transport skew identity retains the original
+error gradient.
+
+No weak trajectory is assumed smooth. This is a proof candidate;
+neither the imports nor this file have a new native work-pass receipt.
+-/
+namespace AttackOnStokes.Bridges.O3PeriodicSignedRate
+open MeasureTheory Set Filter Function
+open scoped ENNReal InnerProductSpace ContDiff Topology BigOperators
+open D3_QFB.EnergyPath O3TestGeometry O3CrossEnergy
+open O3MomentumLocalization O3CrossBoundaryLimit O3PeriodicCrossTest
+open O2PeriodicKineticCalibration O2PeriodicGradientReadout
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+
+private abbrev M (d : ℕ) := periodic d
+local instance (d : ℕ) : IsFiniteMeasure (M d).μ := by
+  change IsFiniteMeasure (Measure.pi (fun _ : Fin d =>
+    (AddCircle.haarAddCircle : Measure (AddCircle (1:ℝ)))))
+  infer_instance
+
+section SpatialTests
+variable {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+private theorem chart_smooth {f : Torus d → F} (hf : test (M d) f) :
+    ContDiff ℝ ∞ (fun x : Vec d => f ((periodicCover d).q x)) := by
+  let C := periodicCover d
+  simpa only [C.translate_eq,zero_add] using hf.2 (C.q 0)
+
+private theorem test_continuous {f : Torus d → F} (hf : test (M d) f) :
+    Continuous f :=
+  (periodicCover d).openQuotient.isQuotientMap.continuous_iff.mpr
+    (chart_smooth hf).continuous
+
+private theorem test_mem {f : Torus d → F} (hf : test (M d) f) (p : ℝ≥0∞) :
+    MemLp f p (M d).μ :=
+  (test_continuous hf).memLp_of_hasCompactSupport hf.1
+
+/-- Smooth derivatives are again genuine compact spatial tests. -/
+theorem derivative_test {f : Torus d → F} (hf : test (M d) f) (i : Fin d) :
+    test (M d) (dx (M d) f i) := by
+  let C := periodicCover d
+  let e : Vec d := EuclideanSpace.single i 1
+  let g := fun x : Vec d => f (C.q x)
+  have hc : ContDiff ℝ ∞ g := chart_smooth hf
+  have read (x : Vec d) : dx (M d) f i (C.q x) = fderiv ℝ g x e := by
+    have H : HasDerivAt (fun r : ℝ => x+r • e) e 0 := by
+      simpa only [zero_add] using (hasDerivAt_const (0:ℝ) x).add
+        ((hasDerivAt_id (0:ℝ)).smul_const e)
+    have h := (hc.differentiable (by simp) x).hasFDerivAt.comp_hasDerivAt_of_eq H (by simp)
+    simpa only [dx,C.translate_eq,Function.comp_def,g,e] using h.deriv
+  refine ⟨HasCompactSupport.of_compactSpace _,?_⟩
+  intro x
+  obtain ⟨y,rfl⟩ := C.openQuotient.surjective x
+  have hd : ContDiff ℝ ∞ (fun z : Vec d => fderiv ℝ g z e) :=
+    (hc.fderiv_right (by simp)).clm_apply contDiff_const
+  convert hd.comp (contDiff_const.add contDiff_id) using 1
+  funext z
+  rw [C.translate_eq,read]
+
+/-- Every positive-time smooth spatial slice is a native compact test. -/
+theorem slice_test (b : ℝ → Torus d → F)
+    (smooth : ∀ x : Torus d, ContDiffOn ℝ ∞
+      (fun z : ℝ × Vec d => b z.1 ((M d).translate x z.2)) (Ioi 0 ×ˢ univ))
+    {t : ℝ} (ht : 0 < t) : test (M d) (b t) := by
+  refine ⟨HasCompactSupport.of_compactSpace _,?_⟩
+  intro x
+  rw [← contDiffOn_univ]
+  exact (smooth x).comp (contDiff_const.prodMk contDiff_id).contDiffOn
+    (fun z _ => ⟨ht,mem_univ z⟩)
+end SpatialTests
+
+section Spatial
+variable {d : ℕ}
+private abbrev Raw := Torus d → Vec d
+private abbrev Grad := Fin d → Torus d → Vec d
+
+private theorem inner_integrable {u v : Raw (d:=d)}
+    (hu : MemLp u 2 (M d).μ) (hv : MemLp v 2 (M d).μ) :
+    Integrable (fun x => ⟪u x,v x⟫_ℝ) (M d).μ :=
+  (hu.norm.integrable_mul hv.norm).mono'
+    (hu.aestronglyMeasurable.inner hv.aestronglyMeasurable)
+    (.of_forall fun x => norm_inner_le_norm _ _)
+
+private theorem coord_mem {u : Raw (d:=d)} (hu : MemLp u 2 (M d).μ) (i : Fin d) :
+    MemLp (fun x => u x i) 2 (M d).μ :=
+  hu.continuousLinearMap_comp (PiLp.proj 2 (fun _ : Fin d => ℝ) i)
+
+def transportDensity (a u : Raw (d:=d)) (g : Grad (d:=d)) (x : Torus d) : ℝ :=
+  ∑ i, a x i*⟪u x,g i x⟫_ℝ
+
+/-- The two energy factors and a bounded test derivative suffice for
+the transport work; no totalized spatial integral is used. -/
+theorem transport_integrable (a u : Raw (d:=d)) (g : Grad (d:=d))
+    (ha : MemLp a 2 (M d).μ) (hu : MemLp u 2 (M d).μ)
+    (hg : ∀ i, MemLp (g i) ∞ (M d).μ) :
+    Integrable (transportDensity a u g) (M d).μ := by
+  unfold transportDensity
+  apply integrable_finsetSum
+  intro i _
+  have hL : MemLp (fun x => ‖u x‖*‖g i x‖) 2 (M d).μ :=
+    (hg i).norm.mul' hu.norm
+  apply (ha.norm.integrable_mul hL).mono'
+    ((coord_mem ha i).aestronglyMeasurable.mul
+      (hu.aestronglyMeasurable.inner (hg i).aestronglyMeasurable))
+  filter_upwards with x
+  rw [norm_mul,Real.norm_of_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _))]
+  exact mul_le_mul (PiLp.norm_apply_le (a x) i) (norm_inner_le_norm _ _)
+    (norm_nonneg _) (norm_nonneg _)
+
+private theorem div_term_integrable {u : Raw (d:=d)}
+    (hu : MemLp u 2 (M d).μ) {p : Torus d → ℝ} (hp : test (M d) p) :
+    Integrable (fun x => ∑ i : Fin d,u x i*dx (M d) p i x) (M d).μ :=
+  integrable_finsetSum Finset.univ (fun i _ =>
+    (coord_mem hu i).integrable_mul (test_mem (derivative_test hp i) 2))
+
+theorem weakDiv_sub (u v : Raw (d:=d))
+    (hu : MemLp u 2 (M d).μ) (hv : MemLp v 2 (M d).μ)
+    (du : weakDiv (M d) u) (dv : weakDiv (M d) v) :
+    weakDiv (M d) (fun x => u x-v x) := by
+  intro p hp
+  have h := integral_sub (div_term_integrable hu hp) (div_term_integrable hv hp)
+  calc
+    _ = ∫ x, (∑ i : Fin d,u x i*dx (M d) p i x)-
+        (∑ i : Fin d,v x i*dx (M d) p i x) ∂(M d).μ := by
+      apply integral_congr_ae
+      exact .of_forall fun x => by
+        simp only [PiLp.sub_apply,sub_mul,Finset.sum_sub_distrib]
+    _ = 0 := by rw [h,du p hp,dv p hp,sub_zero]
+
+theorem weakDiv_congr {u v : Raw (d:=d)} (he : u=ᵐ[(M d).μ] v)
+    (h : weakDiv (M d) u) : weakDiv (M d) v := by
+  intro p hp
+  rw [← h p hp]
+  apply integral_congr_ae
+  filter_upwards [he] with x hx
+  rw [hx]
+
+private theorem self_test {b : Raw (d:=d)} (hb : test (M d) b) :
+    test (M d) (fun x => ⟪b x,b x⟫_ℝ) :=
+  ⟨HasCompactSupport.of_compactSpace _,fun x => (hb.2 x).inner ℝ (hb.2 x)⟩
+
+private theorem self_dx {b : Raw (d:=d)} (hb : test (M d) b)
+    (i : Fin d) (x : Torus d) :
+    dx (M d) (fun x => ⟪b x,b x⟫_ℝ) i x =
+      2*⟪b x,dx (M d) b i x⟫_ℝ := by
+  let f := fun r : ℝ => b ((M d).translate x (r • EuclideanSpace.single i 1))
+  have hd : DifferentiableAt ℝ f 0 :=
+    ((hb.2 x).comp (contDiff_id.smul contDiff_const)).differentiable (by simp) _
+  change deriv (fun r : ℝ => ⟪f r,f r⟫_ℝ) 0 = _
+  rw [deriv_inner_apply ℝ hd hd,show f 0=b x from by
+    simp [f,O3TestGeometry.origin (M d) (periodicCover d)]]
+  change ⟪b x,dx (M d) b i x⟫_ℝ+⟪dx (M d) b i x,b x⟫_ℝ=_
+  rw [real_inner_comm (dx (M d) b i x)]
+  ring
+
+/-- The classical self-transport term cancels against the actual
+weak divergence; neither advector nor error needs pointwise derivatives. -/
+theorem self_transport_zero (w b : Raw (d:=d))
+    (hb : test (M d) b) (div : weakDiv (M d) w) :
+    (∫ x,transportDensity w b (fun i => dx (M d) b i) x ∂(M d).μ)=0 := by
+  have H := div _ (self_test hb)
+  have he : (∫ x, ∑ i : Fin d,w x i*
+      dx (M d) (fun y => ⟪b y,b y⟫_ℝ) i x ∂(M d).μ) =
+      2*(∫ x,transportDensity w b (fun i => dx (M d) b i) x ∂(M d).μ) := by
+    rw [← integral_const_mul]
+    apply integral_congr_ae
+    exact .of_forall fun x => by
+      unfold transportDensity
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [self_dx hb i x]
+      ring
+  linarith only [H,he]
+
+/-- Viscosity is paired against the original weak gradient, not a
+pointwise derivative of the weak velocity. -/
+theorem laplace_pairing (u b : Raw (d:=d)) (g : Grad (d:=d))
+    (hu : MemLp u 2 (M d).μ) (hg : ∀ i, MemLp (g i) 2 (M d).μ)
+    (hb : test (M d) b) (weak : weakGradient (M d) u g) :
+    (∫ x,∑ i : Fin d,⟪u x,dx (M d) (dx (M d) b i) i x⟫_ℝ ∂(M d).μ) =
+      -(∫ x,∑ i : Fin d,⟪g i x,dx (M d) b i x⟫_ℝ ∂(M d).μ) := by
+  rw [integral_finsetSum Finset.univ (fun i _ => inner_integrable hu
+      (test_mem (derivative_test (derivative_test hb i) i) 2)),
+    integral_finsetSum Finset.univ (fun i _ => inner_integrable (hg i)
+      (test_mem (derivative_test hb i) 2)),← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  linarith only [weak i (dx (M d) b i) (derivative_test hb i)]
+
+/-- Integrated signed-rate calculation on a single genuine slice.
+The skew input is the physical H¹ transport identity proved by
+O3PeriodicTransportSkew, not an equality of solutions. -/
+theorem signed_slice (nu : ℝ) (u b bt : Raw (d:=d))
+    (g : Grad (d:=d)) (p : Torus d → ℝ)
+    (hu : MemLp u 2 (M d).μ) (hg : ∀ i, MemLp (g i) 2 (M d).μ)
+    (hb : test (M d) b) (hp : test (M d) p)
+    (divu : weakDiv (M d) u) (divw : weakDiv (M d) (fun x => u x-b x))
+    (weak : weakGradient (M d) u g)
+    (momentum : ∀ x, bt x+(∑ i : Fin d,b x i • dx (M d) b i x)+
+      (∑ i : Fin d,dx (M d) p i x • EuclideanSpace.single i 1) =
+      nu • (∑ i : Fin d,dx (M d) (dx (M d) b i) i x))
+    (skew : Integrable (fun x => ∑ i : Fin d,(u x-b x) i*
+      (⟪g i x-dx (M d) b i x,b x⟫_ℝ+
+        ⟪u x-b x,dx (M d) b i x⟫_ℝ)) (M d).μ ∧
+      (∫ x,∑ i : Fin d,(u x-b x) i*
+      (⟪g i x-dx (M d) b i x,b x⟫_ℝ+
+        ⟪u x-b x,dx (M d) b i x⟫_ℝ) ∂(M d).μ)=0) :
+    (∫ x,⟪u x,bt x⟫_ℝ+transportDensity u u (fun i => dx (M d) b i) x-
+      nu*(∑ i : Fin d,⟪g i x,dx (M d) b i x⟫_ℝ) ∂(M d).μ) =
+    -(∫ x,∑ i : Fin d,(u x-b x) i*⟪g i x-dx (M d) b i x,b x⟫_ℝ
+      ∂(M d).μ)-
+      2*nu*(∫ x,∑ i : Fin d,⟪g i x,dx (M d) b i x⟫_ℝ ∂(M d).μ) := by
+  let w := fun x => u x-b x
+  let D := fun i => dx (M d) b i
+  let A := transportDensity w w D
+  let B := transportDensity w b D
+  let P := fun x => ∑ i : Fin d,u x i*dx (M d) p i x
+  let L := fun x => ∑ i : Fin d,⟪u x,dx (M d) (D i) i x⟫_ℝ
+  let J := fun x => ∑ i : Fin d,⟪g i x,D i x⟫_ℝ
+  let R := fun x => ∑ i : Fin d,w x i*⟪g i x-D i x,b x⟫_ℝ
+  have hB := test_mem hb 2
+  have hW : MemLp w 2 (M d).μ := hu.sub hB
+  have hD (i : Fin d) := derivative_test hb i
+  have iA : Integrable A (M d).μ :=
+    transport_integrable w w D hW hW (fun i => test_mem (hD i) ∞)
+  have iB : Integrable B (M d).μ :=
+    transport_integrable w b D hW hB (fun i => test_mem (hD i) ∞)
+  have iP : Integrable P (M d).μ := div_term_integrable hu hp
+  have iL : Integrable L (M d).μ := integrable_finsetSum Finset.univ
+    (fun i _ => inner_integrable hu (test_mem (derivative_test (hD i) i) 2))
+  have iJ : Integrable J (M d).μ := integrable_finsetSum Finset.univ
+    (fun i _ => inner_integrable (hg i) (test_mem (hD i) 2))
+  have eSkew (x : Torus d) :
+      (∑ i : Fin d,(u x-b x) i*
+        (⟪g i x-D i x,b x⟫_ℝ+⟪u x-b x,D i x⟫_ℝ)) = R x+A x := by
+    simp only [R,A,transportDensity,w,mul_add,Finset.sum_add_distrib]
+  have iRA : Integrable (fun x => R x+A x) (M d).μ :=
+    skew.1.congr (.of_forall eSkew)
+  have iR : Integrable R (M d).μ :=
+    (iRA.sub iA).congr (.of_forall fun x => by simp)
+  have eRA : (∫ x,R x ∂(M d).μ)+(∫ x,A x ∂(M d).μ)=0 := by
+    rw [← integral_add iR iA,← integral_congr_ae (.of_forall eSkew)]
+    exact skew.2
+  have eB : (∫ x,B x ∂(M d).μ)=0 := self_transport_zero w b hb divw
+  have eP : (∫ x,P x ∂(M d).μ)=0 := divu p hp
+  have eL : (∫ x,L x ∂(M d).μ)=-(∫ x,J x ∂(M d).μ) :=
+    laplace_pairing u b g hu hg hb weak
+  have e (x : Torus d) :
+      ⟪u x,bt x⟫_ℝ+transportDensity u u D x-nu*J x =
+        A x+B x-P x+nu*L x-nu*J x := by
+    have H := congrArg (fun z : Vec d => ⟪u x,z⟫_ℝ) (momentum x)
+    simp only [inner_add_right,inner_sum,real_inner_smul_right,
+      EuclideanSpace.inner_single_right, RCLike.conj_to_real,
+      mul_one] at H
+    have eC : (∑ i : Fin d,b x i*⟪u x,D i x⟫_ℝ)+A x+B x =
+        transportDensity u u D x := by
+      unfold A B transportDensity w
+      simp only [PiLp.sub_apply,inner_sub_left,← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    have hP : (∑ i : Fin d,dx (M d) p i x*u x i)=P x := by
+      unfold P
+      exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+    change ⟪u x,bt x⟫_ℝ+(∑ i : Fin d,b x i*⟪u x,D i x⟫_ℝ)+
+      (∑ i : Fin d,dx (M d) p i x*u x i)=nu*L x at H
+    rw [hP] at H
+    linarith only [H,eC]
+  change (∫ x,⟪u x,bt x⟫_ℝ+transportDensity u u D x-nu*J x ∂(M d).μ) =
+    -(∫ x,R x ∂(M d).μ)-2*nu*(∫ x,J x ∂(M d).μ)
+  rw [integral_congr_ae (.of_forall e),
+    integral_sub (((iA.add iB).sub iP).add (iL.const_mul nu)) (iJ.const_mul nu),
+    integral_add ((iA.add iB).sub iP) (iL.const_mul nu),
+    integral_sub (iA.add iB) iP,integral_add iA iB,
+    integral_const_mul,integral_const_mul]
+  linarith only [eRA,eB,eP,eL]
+end Spatial
+
+#check @derivative_test
+#check @self_transport_zero
+#check @laplace_pairing
+#check @signed_slice
+end
+end AttackOnStokes.Bridges.O3PeriodicSignedRate
