@@ -17,25 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 122,
-  "new_source_lines": 48023,
-  "mathlib_modules": 779,
-  "mathlib_source_lines": 224582,
+  "new_modules": 136,
+  "new_source_lines": 53710,
+  "mathlib_modules": 793,
+  "mathlib_source_lines": 230269,
   "pending": [
-    "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
-    "Mathlib.Algebra.Group.Submonoid.MulAction",
-    "Mathlib.Data.Finset.Lattice.Prod",
-    "Mathlib.Data.Finset.Powerset",
-    "Mathlib.Data.Set.Finite.Basic",
-    "Mathlib.Order.Closure",
-    "Mathlib.Order.ConditionallyCompleteLattice.Finset",
-    "Mathlib.Data.Countable.Defs",
-    "Mathlib.Algebra.Group.Fin.Basic",
-    "Mathlib.Data.Nat.ModEq",
-    "Mathlib.Data.Fintype.EquivFin",
-    "Mathlib.Data.Set.Finite.Lattice",
-    "Mathlib.Order.Interval.Finset.Nat",
-    "Mathlib.Data.Finset.Max",
     "Mathlib.Data.Fintype.Order",
     "Mathlib.Data.Finset.Fin",
     "Mathlib.Order.Interval.Set.Fin",
@@ -116,7 +102,20 @@
     "Mathlib.Data.Multiset.Bind",
     "Mathlib.Algebra.Group.Submonoid.Defs",
     "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
-    "Mathlib.Algebra.Group.Submonoid.Basic"
+    "Mathlib.Algebra.Group.Submonoid.Basic",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Finset.Lattice.Union",
+    "Mathlib.Data.Multiset.Powerset",
+    "Mathlib.Data.Set.Pairwise.Lattice",
+    "Mathlib.Data.Fin.Rev",
+    "Mathlib.Algebra.Group.ModEq",
+    "Mathlib.Data.Nat.GCD.Basic",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.List.NodupEquivFin",
+    "Mathlib.Data.Set.Finite.Powerset",
+    "Mathlib.Data.Set.Finite.Range",
+    "Mathlib.Data.Fintype.Option",
+    "Mathlib.Order.Interval.Multiset"
   ],
   "external_imports": [
     "Aesop",
@@ -4500,6 +4499,79 @@
       "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
       "Mathlib.Algebra.Group.Submonoid.Basic",
       "Mathlib.Algebra.Group.Opposite"
+    ],
+    "Mathlib.Algebra.Group.Pointwise.Set.Scalar": [
+      "Mathlib.Algebra.Opposites",
+      "Mathlib.Algebra.Notation.Pi.Defs",
+      "Mathlib.Data.Set.NAry",
+      "Mathlib.Tactic.Monotonicity.Attr"
+    ],
+    "Mathlib.Algebra.Group.Submonoid.MulAction": [
+      "Mathlib.Algebra.Group.Submonoid.Defs",
+      "Mathlib.Algebra.Group.Action.Defs"
+    ],
+    "Mathlib.Data.Finset.Lattice.Prod": [
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Finset.Prod"
+    ],
+    "Mathlib.Data.Finset.Powerset": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Lattice.Union",
+      "Mathlib.Data.Multiset.Powerset",
+      "Mathlib.Data.Set.Pairwise.Lattice"
+    ],
+    "Mathlib.Data.Set.Finite.Basic": [
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Tactic.Nontriviality"
+    ],
+    "Mathlib.Order.Closure": [
+      "Mathlib.Data.Set.BooleanAlgebra",
+      "Mathlib.Data.SetLike.Basic",
+      "Mathlib.Order.Hom.Basic"
+    ],
+    "Mathlib.Order.ConditionallyCompleteLattice.Finset": [
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Set.Finite.Lattice",
+      "Mathlib.Order.ConditionallyCompleteLattice.Indexed"
+    ],
+    "Mathlib.Data.Countable.Defs": [
+      "Mathlib.Data.Finite.Defs",
+      "Mathlib.Data.Bool.Basic",
+      "Mathlib.Data.Subtype",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.MkIffOfInductiveProp"
+    ],
+    "Mathlib.Algebra.Group.Fin.Basic": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Algebra.NeZero",
+      "Mathlib.Data.Nat.Cast.Defs",
+      "Mathlib.Data.Fin.Rev"
+    ],
+    "Mathlib.Data.Nat.ModEq": [
+      "Mathlib.Algebra.Order.Group.Unbundled.Int",
+      "Mathlib.Algebra.Group.ModEq",
+      "Mathlib.Data.Int.GCD",
+      "Mathlib.Data.Nat.GCD.Basic",
+      "Mathlib.Data.Nat.Cast.Basic",
+      "Mathlib.Algebra.CharZero.Defs"
+    ],
+    "Mathlib.Data.Fintype.EquivFin": [
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.List.NodupEquivFin"
+    ],
+    "Mathlib.Data.Set.Finite.Lattice": [
+      "Mathlib.Data.Set.Finite.Powerset",
+      "Mathlib.Data.Set.Finite.Range",
+      "Mathlib.Data.Set.Lattice.Image",
+      "Mathlib.Data.Fintype.Option"
+    ],
+    "Mathlib.Order.Interval.Finset.Nat": [
+      "Mathlib.Algebra.Group.Embedding",
+      "Mathlib.Order.Interval.Multiset"
+    ],
+    "Mathlib.Data.Finset.Max": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Lattice.Fold"
     ]
   },
   "compiler_run": false,
