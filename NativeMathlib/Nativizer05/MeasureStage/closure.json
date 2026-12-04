@@ -125,16 +125,74 @@
         "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
         "Mathlib.Order.Filter.AtTopBot.Tendsto"
       ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
+      "path": "Mathlib/Order/Filter/AtTopBot/CountablyGenerated.lean",
+      "upstream_blob": "32660ad46b46a8291af11e934f59a4ad28ed9105",
+      "source_newlines": 165,
+      "imports": [
+        "Mathlib.Order.Filter.AtTopBot.Finite",
+        "Mathlib.Order.Filter.AtTopBot.Prod",
+        "Mathlib.Order.Filter.CountablyGenerated"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.SmallSets",
+      "path": "Mathlib/Order/Filter/SmallSets.lean",
+      "upstream_blob": "41b1ae5bc0499109eda2aacb24c7cda188f5a0c1",
+      "source_newlines": 206,
+      "imports": [
+        "Mathlib.Order.Filter.Lift",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.LiminfLimsup",
+      "path": "Mathlib/Order/LiminfLimsup.lean",
+      "upstream_blob": "d641dd5a6a1f61e69930ddbe3e1d9e2d2e1e3604",
+      "source_newlines": 1223,
+      "imports": [
+        "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+        "Mathlib.Order.Filter.IsBounded",
+        "Mathlib.Order.Hom.CompleteLattice"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.FinCases",
+      "path": "Mathlib/Tactic/FinCases.lean",
+      "upstream_blob": "4bde599f6304524655d51697966261aed3af3c88",
+      "source_newlines": 139,
+      "imports": [
+        "Mathlib.Tactic.Core",
+        "Mathlib.Lean.Expr.Basic",
+        "Mathlib.Data.Finset.Attr",
+        "Mathlib.Data.Fintype.Defs",
+        "Mathlib.Tactic.ToDual"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/EventuallyMeasurable.lean",
+      "upstream_blob": "8b3c28066e7e00e89f8ec732682b7afcfdf1890e",
+      "source_newlines": 121,
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+        "Mathlib.Order.Filter.CountableInter"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.AEDisjoint",
+      "path": "Mathlib/MeasureTheory/Measure/AEDisjoint.lean",
+      "upstream_blob": "564050c6820771c1dd018ecebbfc83eb22c95369",
+      "source_newlines": 155,
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
+      ]
     }
   ],
   "reused_prior_modules": [],
   "pending_mathlib_modules": [
-    "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
-    "Mathlib.Order.Filter.SmallSets",
-    "Mathlib.Order.LiminfLimsup",
-    "Mathlib.Tactic.FinCases",
-    "Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable",
-    "Mathlib.MeasureTheory.Measure.AEDisjoint",
     "Mathlib.Data.Set.Monotone",
     "Mathlib.Order.Interval.Set.Disjoint",
     "Mathlib.Order.SuccPred.Archimedean",
@@ -155,7 +213,22 @@
     "Mathlib.MeasureTheory.MeasurableSpace.Instances",
     "Mathlib.Order.Disjointed",
     "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
-    "Mathlib.Order.Filter.AtTopBot.Tendsto"
+    "Mathlib.Order.Filter.AtTopBot.Tendsto",
+    "Mathlib.Order.Filter.AtTopBot.Finite",
+    "Mathlib.Order.Filter.AtTopBot.Prod",
+    "Mathlib.Order.Filter.CountablyGenerated",
+    "Mathlib.Order.Filter.Lift",
+    "Mathlib.Order.Filter.AtTopBot.Basic",
+    "Mathlib.Order.Filter.IsBounded",
+    "Mathlib.Order.Hom.CompleteLattice",
+    "Mathlib.Tactic.Core",
+    "Mathlib.Lean.Expr.Basic",
+    "Mathlib.Data.Finset.Attr",
+    "Mathlib.Data.Fintype.Defs",
+    "Mathlib.Tactic.ToDual",
+    "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+    "Mathlib.Order.Filter.CountableInter",
+    "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
   ],
   "non_mathlib_import_frontier": [],
   "native_build": "NOT_REQUESTED",
