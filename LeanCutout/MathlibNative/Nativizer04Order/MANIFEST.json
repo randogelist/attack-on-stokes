@@ -16,24 +16,28 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 10,
-  "new_source_lines": 5648,
-  "mathlib_modules": 154,
-  "mathlib_source_lines": 45615,
+  "new_modules": 24,
+  "new_source_lines": 13669,
+  "mathlib_modules": 168,
+  "mathlib_source_lines": 53636,
   "pending": [
-    "Mathlib.Logic.Equiv.Set",
-    "Mathlib.Order.Hom.Basic",
-    "Mathlib.Order.Interval.Set.Defs",
-    "Mathlib.Order.WellFounded",
-    "Mathlib.Data.Set.Image",
-    "Mathlib.Data.Sum.Basic",
-    "Mathlib.Logic.Equiv.Option",
-    "Mathlib.Logic.Equiv.Sum",
-    "Mathlib.Order.Antisymmetrization",
-    "Mathlib.Order.Bounds.Defs",
-    "Mathlib.Order.Directed",
-    "Mathlib.Order.BoundedOrder.Monotone",
-    "Mathlib.Order.Interval.Set.Basic"
+    "Mathlib.Order.RelIso.Basic",
+    "Mathlib.Tactic.Monotonicity.Attr",
+    "Mathlib.Tactic.PPWithUniv",
+    "Mathlib.Data.Option.Basic",
+    "Mathlib.Data.Prod.Basic",
+    "Mathlib.Data.Set.Subsingleton",
+    "Mathlib.Data.Set.SymmDiff",
+    "Mathlib.Data.Set.Inclusion",
+    "Mathlib.Control.EquivFunctor",
+    "Mathlib.Data.Option.Defs",
+    "Mathlib.Data.Sigma.Basic",
+    "Mathlib.Logic.Equiv.Prod",
+    "Mathlib.Tactic.Tauto",
+    "Mathlib.Util.Delaborators",
+    "Mathlib.Algebra.Order.IsBotOne",
+    "Mathlib.Order.BooleanAlgebra.Set",
+    "Mathlib.Data.Set.Restrict"
   ],
   "external_imports": [
     "Aesop.BuiltinRules",
@@ -52,6 +56,7 @@
     "Batteries.Linter.UnreachableTactic",
     "Batteries.Logic",
     "Batteries.Tactic.Alias",
+    "Batteries.Tactic.Congr",
     "Batteries.Tactic.Exact",
     "Batteries.Tactic.HelpCmd",
     "Batteries.Tactic.Init",
@@ -995,6 +1000,76 @@
       "Mathlib.Order.Directed",
       "Mathlib.Order.BoundedOrder.Monotone",
       "Mathlib.Order.Interval.Set.Basic"
+    ],
+    "Mathlib.Logic.Equiv.Set": [
+      "Mathlib.Data.Set.Function",
+      "Mathlib.Logic.Equiv.Defs"
+    ],
+    "Mathlib.Order.Hom.Basic": [
+      "Mathlib.Order.Disjoint",
+      "Mathlib.Order.RelIso.Basic",
+      "Mathlib.Tactic.Monotonicity.Attr",
+      "Mathlib.Tactic.PPWithUniv"
+    ],
+    "Mathlib.Order.Interval.Set.Defs": [
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Order.Defs.PartialOrder",
+      "Mathlib.Tactic.Push.Attr"
+    ],
+    "Mathlib.Order.WellFounded": [
+      "Mathlib.Data.Set.Function",
+      "Mathlib.Order.Bounds.Defs"
+    ],
+    "Mathlib.Data.Set.Image": [
+      "Batteries.Tactic.Congr",
+      "Mathlib.Data.Option.Basic",
+      "Mathlib.Data.Prod.Basic",
+      "Mathlib.Data.Set.Subsingleton",
+      "Mathlib.Data.Set.SymmDiff",
+      "Mathlib.Data.Set.Inclusion"
+    ],
+    "Mathlib.Data.Sum.Basic": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Tactic.MkIffOfInductiveProp"
+    ],
+    "Mathlib.Logic.Equiv.Option": [
+      "Mathlib.Control.EquivFunctor",
+      "Mathlib.Data.Option.Basic",
+      "Mathlib.Data.Subtype",
+      "Mathlib.Logic.Equiv.Defs"
+    ],
+    "Mathlib.Logic.Equiv.Sum": [
+      "Mathlib.Data.Option.Defs",
+      "Mathlib.Data.Sigma.Basic",
+      "Mathlib.Logic.Equiv.Prod",
+      "Mathlib.Tactic.Coe"
+    ],
+    "Mathlib.Order.Antisymmetrization": [
+      "Mathlib.Logic.Relation",
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Tactic.Tauto"
+    ],
+    "Mathlib.Order.Bounds.Defs": [
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Order.Directed": [
+      "Mathlib.Data.Set.Image",
+      "Mathlib.Util.Delaborators"
+    ],
+    "Mathlib.Order.BoundedOrder.Monotone": [
+      "Mathlib.Order.BoundedOrder.Basic",
+      "Mathlib.Order.Monotone.Basic"
+    ],
+    "Mathlib.Order.Interval.Set.Basic": [
+      "Mathlib.Algebra.Order.IsBotOne",
+      "Mathlib.Data.Set.Subsingleton",
+      "Mathlib.Order.BooleanAlgebra.Set",
+      "Mathlib.Order.Interval.Set.Defs"
+    ],
+    "Mathlib.Data.Set.Function": [
+      "Mathlib.Data.Set.Prod",
+      "Mathlib.Data.Set.Restrict"
     ]
   },
   "compiler_run": false,
