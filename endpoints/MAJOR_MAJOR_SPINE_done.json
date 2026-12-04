@@ -1,4 +1,10 @@
 {
+  "worked_through_begin": {
+    "marker": "WORKED_THROUGH_BEGIN",
+    "reread_on": "2026-12-04",
+    "canonical_replacement": "endpoints/MMSM_ENDPOINTS.json",
+    "disposition": "retired compatibility alias"
+  },
   "schema": "major-major-spine-retired-v2",
   "status": "retired_compatibility_alias",
   "tier": "B-Tier",
@@ -12,31 +18,50 @@
   "endpoint_aliases": {
     "E0": {
       "replacement": "MMSM-C",
-      "declarations": ["Model", "FrontierAt", "full_of_null_gap"]
+      "declarations": [
+        "Model",
+        "FrontierAt",
+        "full_of_null_gap"
+      ]
     },
     "E1": {
       "replacement": "MMSM-W",
-      "declarations": ["finiteTraces_exhaust"]
+      "declarations": [
+        "finiteTraces_exhaust"
+      ]
     },
     "E2": {
       "replacement": "MMSM-W",
-      "declarations": ["window_mass"]
+      "declarations": [
+        "window_mass"
+      ]
     },
     "E3": {
       "replacement": "MMSM-W",
-      "declarations": ["coverage_of_sections", "coverage_of_realization"]
+      "declarations": [
+        "coverage_of_sections",
+        "coverage_of_realization"
+      ]
     },
     "E4": {
       "replacement": "MMSM-A",
-      "declarations": ["coverage_of_cutoffs"]
+      "declarations": [
+        "coverage_of_cutoffs"
+      ]
     },
     "E5": {
       "replacement": "MMSM-F",
-      "declarations": ["MMSM", "MMSM_of_routes"]
+      "declarations": [
+        "MMSM",
+        "MMSM_of_routes"
+      ]
     },
     "E6": {
       "replacement": "MMSM-X",
-      "declarations": ["frontier_null_exceptions", "MMSM_with_exceptions"]
+      "declarations": [
+        "frontier_null_exceptions",
+        "MMSM_with_exceptions"
+      ]
     }
   },
   "deleted_paths": [
@@ -47,5 +72,10 @@
     "current_source_checked": false,
     "historical_records": "Recoverable from Git history and the specialization register.",
     "status_promotion": false
+  },
+  "worked_through_end": {
+    "marker": "WORKED_THROUGH_END",
+    "result": "All former E0-E6 meanings were mapped to the canonical MMSM endpoints; no unresolved content remains in this compatibility alias.",
+    "filename_state": "_done"
   }
 }
