@@ -259,11 +259,12 @@ theorem force_phase (u : Coordinate q) (i : Fin (q+2)) (h : ℝ) :
 /-- Keep the derivative representative in the entire half-line Bochner
 space. This strengthens the native slice-moment extraction by retaining
 its actual iterated derivative as the witness. -/
-private theorem nested_moment_witness (u : Coordinate q)
+theorem nested_moment_derivative (u : Coordinate q)
     (i : Fin (q+2)) (m : ℕ)
     (smooth : ContDiffAt ℝ m (fun h => readForce q (phase q i h u)) 0) :
-    ∃ z : ForceField q, ∀ᵐ t ∂halfMeasure, ⇑(z t) =ᵐ[(model q).μ]
-      fun k => (frequency q i k)^m • (u.snd t).val k := by
+    ∀ᵐ t ∂halfMeasure,
+      ⇑(iteratedDeriv m (fun h => readForce q (phase q i h u)) 0 t) =ᵐ[(model q).μ]
+        fun k => (frequency q i k)^m • (u.snd t).val k := by
   let U := fun h => readForce q (phase q i h u)
   let k := frequency q i
   let v := fun t ξ => (u.snd t).val ξ
@@ -294,7 +295,11 @@ private theorem nested_moment_witness (u : Coordinate q)
         convert de using 1 <;> first | rfl | (congr 1; simp; ring)
       · filter_upwards [ho.mem_nhds hh] with y hy
         exact ih (Nat.le_of_succ_le hj) y hy
-  exact ⟨V m 0,by simpa [k,v] using step m le_rfl 0 hm⟩
+  have e : V m 0 = iteratedDeriv m U 0 :=
+    iteratedDerivWithin_eq_iteratedDeriv ho.uniqueDiffOn smooth hm
+  have hh := step m le_rfl 0 hm
+  rw [e] at hh
+  simpa [U,k,v] using hh
 
 theorem GGH_PERIODIC_GLOBAL_FORCE_MOMENTS {ν : ℝ} (hν : 0 < ν)
     (a : DataTower q) (u : Coordinate q)
@@ -302,9 +307,12 @@ theorem GGH_PERIODIC_GLOBAL_FORCE_MOMENTS {ν : ℝ} (hν : 0 < ν)
       O4PeriodicGraph.heat q (a.val 0)) (i : Fin (q+2)) (m : ℕ) :
     ∃ z : ForceField q, ∀ᵐ t ∂halfMeasure, ⇑(z t) =ᵐ[(model q).μ]
       fun k => (frequency q i k)^m • (u.snd t).val k :=
-  nested_moment_witness q u i m
-    ((readForce q).contDiff.contDiffAt.comp 0 (GGH_PERIODIC_GLOBAL_ORBIT q hν a u hit i m))
+  ⟨iteratedDeriv m (fun h => readForce q (phase q i h u)) 0,
+    nested_moment_derivative q u i m
+      ((readForce q).contDiff.contDiffAt.comp 0
+        (GGH_PERIODIC_GLOBAL_ORBIT q hν a u hit i m))⟩
 
+#check @nested_moment_derivative
 #check @product_covariant
 #check @GGH_PERIODIC_GLOBAL_ORBIT
 #check @chart_orbit
