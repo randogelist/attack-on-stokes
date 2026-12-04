@@ -209,7 +209,8 @@ end Physical
 The planar whole-space case uses a critical L² restart input, not a
 claim that the previous d>=3 Wiener theorem covered that endpoint. -/
 theorem QFB_GGH_DIMENSIONAL_EXTENSION
-    (D : ℕ → ℝ) (existsPath : ∀ d : ℕ, 2 ≤ d → ∀ ν : ℝ, 0 < ν →
+    (D : ℕ → ℝ) (hD : ∀ d : ℕ, 2 ≤ d → 0 < D d)
+    (existsPath : ∀ d : ℕ, 2 ≤ d → ∀ ν : ℝ, 0 < ν →
       WeakExistence (periodic d) ν)
     (admission : ∀ d : ℕ, 2 ≤ d → ∀ ν : ℝ, 0 < ν →
       HilbertAdmission (periodic d) (torusSq d (d-2)) (D d) ν)
@@ -221,7 +222,8 @@ theorem QFB_GGH_DIMENSIONAL_EXTENSION
     (existsPath d hd ν hν) (admission d hd ν hν) (restart d hd ν hν)
 
 theorem QFA_GGH_DIMENSIONAL_EXTENSION
-    (D : ℕ → ℝ) (existsPath : ∀ d : ℕ, 2 ≤ d → ∀ ν : ℝ, 0 < ν →
+    (D : ℕ → ℝ) (hD : ∀ d : ℕ, 2 ≤ d → 0 < D d)
+    (existsPath : ∀ d : ℕ, 2 ≤ d → ∀ ν : ℝ, 0 < ν →
       WeakExistence (euclidean d) ν)
     (admission : ∀ d : ℕ, 2 ≤ d → ∀ ν : ℝ, 0 < ν →
       HilbertAdmission (euclidean d) (wholeSq d (d-2)) (D d) ν)
@@ -256,7 +258,9 @@ structure NativeModel where
   incl : S →L[ℝ] H
   inclInjective : Function.Injective incl
   energy : H → Field M
+  energyInjective : Function.Injective energy
   observe : X → ℝ → Field M
+  observeInitial : ∀ u, observe u 0 = energy (stokes.trace u)
   view : Z →L[ℝ] X
   viewInjective : Function.Injective view
   read : Z →L[ℝ] S
@@ -315,8 +319,9 @@ structure NativeInputs (mid : Field M → ℝ≥0∞) (ν : ℝ) : Prop where
 
 theorem graph_trace {a : S} {u : X} (h : GraphHit M C a u) :
     C.stokes.trace u = C.incl a := by
+  change criticalDuhamelGraph C.stokes.circle u = C.stokes.heat (C.incl a) at h
   have e := congrArg C.stokes.trace h
-  simpa [GraphHit, criticalDuhamelGraph, C.stokes.circle_trace,
+  simpa [criticalDuhamelGraph, C.stokes.circle_trace,
     C.stokes.trace_heat] using e
 
 theorem admitted_sound {mid : Field M → ℝ≥0∞} {ν : ℝ}
@@ -438,12 +443,20 @@ theorem tangent_completion {mid : Field M → ℝ≥0∞} {ν : ℝ}
 
 def ArchitectureAt (charge mid : Field M → ℝ≥0∞) (D ν : ℝ) : Prop :=
   (∃ e : X ≃L[ℝ] GlobalTarget H F, ∀ u, ‖e u‖ = ‖u‖) ∧
-  (∀ n k : ℕ, Nonempty
-    (sectionSet M (datum M C) charge mid D ν n k ≃ₜ
-      (C.solution '' sectionSet M (datum M C) charge mid D ν n k))) ∧
+  (∀ n k : ℕ,
+    let s := sectionSet M (datum M C) charge mid D ν n k
+    ∃ e : s ≃ₜ (C.solution '' s),
+      (∀ a : s, (e a).1 = C.solution a.1) ∧
+      (∀ z : C.solution '' s, (e.symm z).1 = C.read z.1) ∧
+      ∀ z : Z, z ∈ C.solution '' s ↔ ∃ a ∈ s, GraphHit M C a (C.view z)) ∧
   M5_3.conclusion (M5_3.smoothContext C.stokes (admitted M C) C.incl (J M C)) ∧
-  ∀ a ∈ admitted M C, Nonempty (S ≃L[ℝ] (C.tangent a).range) ∧
-    closure (J M C a '' range C.incl) = range (J M C a) ∧ IsClosed (range (J M C a))
+  ∀ a ∈ admitted M C,
+    ∃ e : S ≃L[ℝ] (C.tangent a).range,
+      (∀ h : S, (e h).1 = C.tangent a h) ∧
+      (∀ z : (C.tangent a).range, e.symm z = C.read z.1) ∧
+      (Continuous (fun p : (C.tangent a).range × (C.tangent a).range =>
+        e ⁅e.symm p.1,e.symm p.2⁆)) ∧
+      closure (J M C a '' range C.incl) = range (J M C a) ∧ IsClosed (range (J M C a))
 
 theorem GGH_ARCHITECTURE_OF_NATIVE_INPUTS
     {charge mid : Field M → ℝ≥0∞} {D ν : ℝ}
@@ -452,11 +465,14 @@ theorem GGH_ARCHITECTURE_OF_NATIVE_INPUTS
   refine ⟨⟨C.stokes.stokes, C.stokes.stokes_norm⟩, ?_, local_lie_metric M C N, ?_⟩
   · intro n k
     have hs := section_admitted M C restart N n k
-    exact ⟨imageHomeomorph C.solution C.read _ (N.chartContinuous.mono hs)
-      C.read.continuous (fun a ha => chart_read M C N (hs ha))⟩
+    let e := imageHomeomorph C.solution C.read _ (N.chartContinuous.mono hs)
+      C.read.continuous (fun a ha => chart_read M C N (hs ha))
+    exact ⟨e, fun _ => rfl, fun _ => rfl, solution_image_iff M C N _ hs⟩
   · intro a ha
     obtain ⟨hcl, hclosed⟩ := tangent_completion M C N a ha
-    exact ⟨⟨tangentEquiv M C N a ha⟩, hcl, hclosed⟩
+    let e := tangentEquiv M C N a ha
+    have hl := M5_3.smoothAdjointTransport e.toHomeomorph N.bracketContinuous
+    exact ⟨e, fun _ => rfl, fun _ => rfl, hl.1, hcl, hclosed⟩
 
 /-- MMSM with the soundness and the two null exception classes, measured
 under the same fixed law on S. -/
@@ -484,8 +500,11 @@ theorem frontier_of_sections [MeasurableSpace S]
     exact section_admitted M C restart N n k hk
   have hmass := section_mass_one M μ (datum M C) charge mid D ν
     qf admissible hS prefix
-  have hfull : μ (admitted M C) = 1 := le_antisymm prob_le_one
-    (hmass ▸ measure_mono hsub)
+  have hfull : μ (admitted M C) = 1 := by
+    apply le_antisymm prob_le_one
+    calc
+      1 = μ (sectionUnion M (datum M C) charge mid D ν) := hmass.symm
+      _ ≤ μ (admitted M C) := measure_mono hsub
   have sound := admitted_sound M C N
   have hnull : μ (admitted M C)ᶜ = 0 := (prob_compl_eq_zero_iff hA).2 hfull
   refine ⟨GGH_ARCHITECTURE_OF_NATIVE_INPUTS M C restart N,
@@ -557,18 +576,21 @@ theorem MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_CONDITIONAL
     [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
     (μ : Measure S) [IsProbabilityMeasure μ] (D : ℝ) (hD : 0 < D)
+    (physicalDatum : S → Field (model d Ω))
+    (physicalInjective : Function.Injective physicalDatum)
     (C : ℝ → NativeModel (model d Ω) (S:=S) (H:=H) (X:=X) (F:=F) (Z:=Z))
+    (sameData : ∀ ν : ℝ, 0 < ν → datum (model d Ω) (C ν) = physicalDatum)
     (existsPath : ∀ ν : ℝ, 0 < ν → WeakExistence (model d Ω) ν)
     (admission : ∀ ν : ℝ, 0 < ν → HilbertAdmission (model d Ω) (charge d Ω) D ν)
     (restart : ∀ ν : ℝ, 0 < ν →
       HilbertRestartInputs (model d Ω) (charge d Ω) (midpoint d Ω) D ν)
     (native : ∀ ν : ℝ, 0 < ν → NativeInputs (model d Ω) (C ν) (midpoint d Ω) ν)
-    (admissible : ∀ ν : ℝ, 0 < ν → ∀ a : S, Admissible (model d Ω) (datum (model d Ω) (C ν) a))
+    (admissible : ∀ a : S, Admissible (model d Ω) (physicalDatum a))
     (hA : ∀ ν : ℝ, 0 < ν → MeasurableSet (admitted (model d Ω) (C ν)))
     (hS : ∀ ν : ℝ, 0 < ν → ∀ n k : ℕ, MeasurableSet
-      (sectionSet (model d Ω) (datum (model d Ω) (C ν)) (charge d Ω) (midpoint d Ω) D ν n k))
+      (sectionSet (model d Ω) physicalDatum (charge d Ω) (midpoint d Ω) D ν n k))
     (prefix : ∀ ν : ℝ, 0 < ν → ∀ᵐ a ∂μ, ∀ n : ℕ,
-      ∃ p : LHPath (model d Ω) ν (datum (model d Ω) (C ν) a),
+      ∃ p : LHPath (model d Ω) ν (physicalDatum a),
         action (model d Ω) (midpoint d Ω) ν p.1 (Icc 0 (horizon n)) < ⊤) :
     ∀ ν : ℝ, 0 < ν →
       ArchitectureAt (model d Ω) (C ν) (charge d Ω) (midpoint d Ω) D ν ∧
@@ -576,8 +598,14 @@ theorem MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_CONDITIONAL
   intro ν hν
   have qf := hilbertConclusion_of_admission (model d Ω) (charge d Ω) (midpoint d Ω)
     D ν (existsPath ν hν) (admission ν hν) (restart ν hν)
+  have dataOK : ∀ a : S, Admissible (model d Ω) (datum (model d Ω) (C ν) a) := by
+    rw [sameData ν hν]
+    exact admissible
+  have sectionsOK := hS ν hν
+  have prefixOK := prefix ν hν
+  rw [← sameData ν hν] at sectionsOK prefixOK
   exact frontier_of_sections (model d Ω) (C ν) μ qf (restart ν hν)
-    (native ν hν) (admissible ν hν) (hA ν hν) (hS ν hν) (prefix ν hν)
+    (native ν hν) dataOK (hA ν hν) sectionsOK prefixOK
 
 #check @QFB_GGH_DIMENSIONAL_EXTENSION
 #check @QFA_GGH_DIMENSIONAL_EXTENSION
