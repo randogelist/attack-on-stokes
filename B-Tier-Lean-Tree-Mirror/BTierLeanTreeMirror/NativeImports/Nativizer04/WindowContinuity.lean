@@ -73,7 +73,15 @@ theorem measure_biUnion_finset {I : Finset ℕ} {f : ℕ → Set α}
     (hd : Pairwise (Disjoint on f)) (hm : ∀ i, MeasurableSet (f i)) :
     μ (⋃ i ∈ I, f i) = ∑ i ∈ I, μ (f i) := by
   rw [← Finset.sum_attach, Finset.attach_eq_univ, ← tsum_fintype (L := .unconditional I)]
-  rw [biUnion_eq_iUnion]
+  have hu : (⋃ i ∈ I, f i) = ⋃ i : ↥I, f i.val := by
+    ext x
+    simp only [Set.mem_iUnion]
+    constructor
+    · rintro ⟨i, hi, hx⟩
+      exact ⟨⟨i, hi⟩, hx⟩
+    · rintro ⟨i, hx⟩
+      exact ⟨i.val, i.property, hx⟩
+  rw [hu]
   apply Nativizer02.MeasureFoundation.measure_iUnion
   · intro i j hij
     exact hd (fun h => hij (Subtype.ext h))

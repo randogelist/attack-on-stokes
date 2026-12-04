@@ -207,6 +207,7 @@ theorem edge_gradient_polarization_pointwise (g d : Fin 3 → SpatialL2) :
   intro j _
   rw [norm_sub_sq_real, real_inner_comm (g j) (d j)] <;> ring
 
+set_option maxHeartbeats 1000000 in
 /-- C05p, the integrated identity. The actual weak gradient and each
 mild graph coordinate are in time L² on every prefix. Consequently
 the mixed inner products and both energy terms are integrable; no
