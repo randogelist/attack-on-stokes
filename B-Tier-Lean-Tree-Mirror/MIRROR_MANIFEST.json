@@ -1,87 +1,52 @@
 {
-  "schema": "b-tier-lean-tree-mirror-v1",
-  "target": "MMSM_ALL_DIMENSIONS_ALL_DOMAINS",
-  "classification": "B_TIER_STATIC_SOURCE_MIRROR_NOT_COMPILED",
-  "quantifiers": {
-    "dimension": "every finite integer d >= 2",
+  "schema": "b-tier-lean-tree-mirror-v2",
+  "goal": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS",
+  "scope": {
+    "dimensions": "every finite d >= 2",
     "domains": ["T^d", "R^d"],
-    "viscosity": "every positive viscosity",
-    "law": "one fixed centered full-support Gaussian per dimension and domain"
+    "viscosity": "every nu > 0",
+    "conclusion": [
+      "selected global exact-readout admission is sound",
+      "the fixed law gives the admitted trace image probability one"
+    ]
   },
-  "conclusion": [
-    "A_infinity(d,Omega,nu) subset Reg_infinity(d,Omega,nu)",
-    "mu_(d,Omega)(A_infinity(d,Omega,nu)) = 1"
+  "canonical_modules": [
+    "BTierLeanTreeMirror.MMSM.Core",
+    "BTierLeanTreeMirror.MMSM.Windows",
+    "BTierLeanTreeMirror.MMSM.Actions",
+    "BTierLeanTreeMirror.MMSM.Frontier"
   ],
-  "source_roots": [
-    "B-Tier-Major",
-    "B-Tier-Mejor",
-    "B-Tier-Major-Major",
-    "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS",
-    "Spine",
-    "LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges",
-    "endpoints"
+  "incorporated_roots": {
+    "B-Tier-Major": "Derivations/NativeRepresentation",
+    "B-Tier-Mejor": "Sources/DeterministicSupply",
+    "B-Tier-Major-Major": "Sources/SelectedTorus3",
+    "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS": "manual MMSM merge; exact source retained in History/AllDimensionsOriginal"
+  },
+  "load_bearing_order": [
+    "common fixed-law objects",
+    "M4 ambient Stokes graph",
+    "M3 exact ordinary readout",
+    "M1-M2 regular-domain representation",
+    "compatible global selected model",
+    "window route OR action route",
+    "per-cell frontier",
+    "all-dimensional assembly"
   ],
-  "load_bearing_chain": [
-    "common_objects_and_fixed_law",
-    "M4_ambient_critical_Stokes_graph",
-    "M3_exact_ordinary_readout",
-    "M1_M2_regular_domain_representation",
-    "compatible_selected_global_model",
-    "window_route_or_action_route",
-    "per_cell_frontier",
-    "all_dimensions_all_domains_assembly"
+  "lateral": [
+    "M5-M6 geometry",
+    "M7 universal exact admission",
+    "M8 accessible endpoint witness",
+    "DU-EH duality",
+    "domain transfer",
+    "changing-law Measureman",
+    "M9-M10 forced frontier",
+    "M11 threshold comparison"
   ],
-  "nodes": [
-    {"id": "00", "name": "commonObjects", "requires": []},
-    {"id": "01", "name": "fixedGaussian", "requires": ["00"]},
-    {"id": "02", "name": "stokesCoordinates", "requires": ["00"]},
-    {"id": "03", "name": "exactSoundReadout", "requires": ["00", "02"]},
-    {"id": "04", "name": "finiteChartSections", "requires": ["00", "03"]},
-    {"id": "05", "name": "horizonRestriction", "requires": ["00", "03"]},
-    {"id": "06", "name": "selectedGlobalRealization", "requires": ["00", "03", "05"]},
-    {"id": "07", "name": "almostSureRealization", "requires": ["01", "04", "05"]},
-    {"id": "08", "name": "finiteChartMass", "requires": ["01", "04"]},
-    {
-      "id": "09",
-      "name": "windowAssembly",
-      "one_of": [
-        ["03", "04", "05", "06", "08"],
-        ["03", "04", "05", "07", "08"]
-      ]
-    },
-    {"id": "10", "name": "regularDataOnWindow", "requires": ["02", "03"]},
-    {"id": "11", "name": "smoothTangentLieFibres", "requires": ["02", "03", "10"], "lateral": true},
-    {"id": "12", "name": "physicalCutoffCriterion", "requires": ["00"]},
-    {"id": "13", "name": "fixedLawActionEstimate", "requires": ["01", "12"]},
-    {
-      "id": "14",
-      "name": "globalRegularTraceLift",
-      "one_of": [
-        ["01", "03"],
-        ["01", "03", "05", "06", "10"]
-      ]
-    },
-    {"id": "15", "name": "physicalAssembly", "requires": ["03", "12", "13", "14"]},
-    {"id": "16", "name": "frontier", "one_of": [["09"], ["15"]]},
-    {"id": "17", "name": "sparseExceptions", "requires": ["16"]},
-    {"id": "18", "name": "directedTransfer", "requires": ["01", "12"], "lateral": true},
-    {"id": "19", "name": "universalConstructiveAdmission", "requires": ["10"], "lateral": true},
-    {"id": "20", "name": "ehrenfestWitness", "requires": ["12", "11"], "lateral": true}
-  ],
-  "separate_branches": [
-    "M7_universal_exact_admission",
-    "M8_accessible_endpoint_obstruction",
-    "M9_M10_forced_frontier",
-    "M11_optional_threshold_comparison",
-    "changing_law_Measureman",
-    "optional_domain_and_dimension_transfer"
-  ],
-  "evidence": {
-    "assistant_local_lean_execution": false,
-    "assistant_local_kernel_audit": false,
-    "remote_worker_assigned": false,
-    "ci_submitted": false,
-    "proof_status_promoted": false,
-    "provider_pin_changed": false
+  "status": {
+    "classification": "B_TIER_SOURCE_PREPARATION",
+    "local_lean_execution": false,
+    "remote_work_pass": false,
+    "theorem_audit": false,
+    "final_certification": false
   }
 }
