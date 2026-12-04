@@ -16,7 +16,7 @@ namespace AttackOnStokes.Bridges.O4PeriodicFrechetDatum
 
 open MeasureTheory Set Filter FourierTrace
 open O4PeriodicHalfLine O4PeriodicPhysicalData O4PeriodicDataTower
-open scoped ENNReal InnerProductSpace Topology BigOperators
+open scoped ENNReal InnerProductSpace Topology BigOperators ContDiff
 
 noncomputable section
 set_option autoImplicit false
@@ -233,7 +233,7 @@ theorem continuous_encode :
   have h := (FrechetTower.ev (down q) 0).continuous.comp (continuous_encodeTower q)
   apply h.congr
   intro a
-  exact (encodeLevel_zero q a).symm
+  exact encodeLevel_zero q a
 
 /-- Pull the native critical admission domain back to the original
 physical data space. This is an open domain, not the whole data space. -/
@@ -256,11 +256,62 @@ theorem physicalChart_continuous {ν : ℝ} (hν : 0 < ν) :
   exact (O4PeriodicAtlas.chart_continuous q hν).comp
     (continuous_encode q).continuousOn (fun _ ha => ha)
 
+/-- Continuous real-linear inclusion of the exact physical smooth
+datum into its original critical Fourier Hilbert space. -/
+def encodeCLM :
+    letI : TopologicalSpace (PhysicalData q) := D2_TORUS.physicalTopology (q+2)
+    PhysicalData q →L[ℝ] V q := by
+  letI : TopologicalSpace (PhysicalData q) := D2_TORUS.physicalTopology (q+2)
+  exact (FrechetTower.ev (down q) 0).comp
+    (GGH_PERIODIC_COFINAL_DATUM_FRECHET_EQUIV q).toContinuousLinearMap
+
+theorem encodeCLM_apply (a : PhysicalData q) :
+    letI : TopologicalSpace (PhysicalData q) := D2_TORUS.physicalTopology (q+2)
+    encodeCLM q a = encode q a :=
+  encodeLevel_zero q a
+
+theorem encode_line (a h : PhysicalData q) (t : ℝ) :
+    encode q (a+t • h) = encode q a+t • encode q h := by
+  letI : TopologicalSpace (PhysicalData q) := D2_TORUS.physicalTopology (q+2)
+  have e := (encodeCLM q).map_add a (t • h)
+  simpa only [map_smul,encodeCLM_apply] using e
+
+/-- The selected critical trajectory has exactly the original physical
+datum as trace, whenever that datum is admitted. -/
+theorem physicalChart_trace {ν : ℝ} (hν : 0 < ν)
+    (a : PhysicalData q) (ha : a ∈ physicalAdmitted q hν) :
+    O4PeriodicGraph.trace q (O4PeriodicAtlas.chart q hν (encode q a)) =
+      encode q a :=
+  O4PeriodicAtlas.chart_trace q hν ha
+
+/-- The actual directional derivative for a smooth physical perturbation,
+with limit in the original critical trajectory graph norm.
+This is not yet a derivative limit in all higher graph norms. -/
+theorem physicalChart_critical_derivative {ν : ℝ} (hν : 0 < ν)
+    (a : PhysicalData q) (ha : a ∈ physicalAdmitted q hν) (h : PhysicalData q) :
+    Tendsto (fun t : ℝ => t⁻¹ •
+      (O4PeriodicAtlas.chart q hν (encode q (a+t • h)) -
+        O4PeriodicAtlas.chart q hν (encode q a))) (𝓝[≠] 0)
+      (𝓝 (O4PeriodicAtlas.tangent q hν (encode q a) (encode q h))) := by
+  have H := ((O4PeriodicAtlas.GGH_PERIODIC_HALF_LINE_LOCAL_ATLAS q hν).2
+    (encode q a) ha).2.1
+  simpa only [encode_line] using
+    (H.hasLineDerivAt (encode q h)).tendsto_slope_zero
+
+theorem physicalTangent_trace {ν : ℝ} (hν : 0 < ν)
+    (a : PhysicalData q) (ha : a ∈ physicalAdmitted q hν) (h : PhysicalData q) :
+    O4PeriodicGraph.trace q
+      (O4PeriodicAtlas.tangent q hν (encode q a) (encode q h)) = encode q h :=
+  ((O4PeriodicAtlas.GGH_PERIODIC_HALF_LINE_LOCAL_ATLAS q hν).2
+    (encode q a) ha).2.2.2 (encode q h)
+
 #check @encodeLevel_energy_bound
 #check @encodeLevel_jet_bound
 #check @GGH_PERIODIC_COFINAL_DATUM_FRECHET_EQUIV
 #check @physicalAdmitted_open
 #check @physicalChart_continuous
+#check @physicalChart_critical_derivative
+#check @physicalTangent_trace
 
 end
 end AttackOnStokes.Bridges.O4PeriodicFrechetDatum
