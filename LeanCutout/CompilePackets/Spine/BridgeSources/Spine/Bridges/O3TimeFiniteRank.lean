@@ -42,7 +42,7 @@ theorem smooth_finite_rank {a b : ℝ} (hab : a ≤ b) (f : ℝ → E)
     (dense : ∀ t ∈ Icc a b, ∀ e > (0:ℝ),
       ∃ z : S, ‖(z:E)-f t‖ ≤ e)
     {e : ℝ} (he : 0<e) :
-    ∃ (J : Type) (_ : Fintype J) (z : J → S) (w : J → ℝ → ℝ),
+    ∃ (m : ℕ) (z : Fin m → S) (w : Fin m → ℝ → ℝ),
       (∀ j, ContDiff ℝ ∞ (w j)) ∧
       ∀ t ∈ Icc a b, ‖(∑ j, w j t • (z j:E))-f t‖ ≤ 3*e := by
   classical
@@ -57,7 +57,7 @@ theorem smooth_finite_rank {a b : ℝ} (hab : a ≤ b) (f : ℝ → E)
   obtain ⟨A,hA⟩ := (isCompact_Icc : IsCompact I).elim_finite_subcover
     (fun c : I => ball (c:ℝ) (r/2)) (fun _ => isOpen_ball) cover
   let J := {c : I // c ∈ A}
-  letI : Fintype J := Finset.fintypeCoeSort A
+  letI : Fintype J := inferInstanceAs (Fintype {x : I // x ∈ A})
   let c (j : J) : I := j.1
   have hcover (t : ℝ) (ht : t∈I) :
       ∃ j : J, t∈ball (c j:ℝ) (r/2) := by
@@ -86,62 +86,69 @@ theorem smooth_finite_rank {a b : ℝ} (hab : a ≤ b) (f : ℝ → E)
     contDiff_const.add (ContDiff.sum fun j _ => (bump (c j)).contDiff)
   have hw (j : J) : ContDiff ℝ ∞ (w j) :=
     (bump (c j)).contDiff.div hD (fun t => (Dpos t).ne')
-  refine ⟨J,inferInstance,z,w,hw,?_⟩
+  have Hrank : ∀ t∈Icc a b,
+      ‖(∑ j : J,w j t • (z j:E))-f t‖≤3*e := by
+    intro t ht
+    have err (j : J) :
+        ‖bump (c j) t • ((z j:E)-f t)‖ ≤
+          bump (c j) t*(2*e) := by
+      by_cases h : bump (c j) t=0
+      · simp [h]
+      have hball : t∈ball (c j:ℝ) r := by
+        have hh : t∈Function.support (bump (c j)) := h
+        rw [(bump (c j)).support_eq] at hh
+        exact hh
+      have hd : ‖f (c j)-f t‖ ≤ e := by
+        have H := near (c j) (c j).2 t ht
+          (by simpa only [dist_comm] using hball)
+        simpa only [dist_eq_norm] using H.le
+      have hz' : ‖(z j:E)-f t‖ ≤ 2*e := by
+        have H := norm_add_le ((z j:E)-f (c j)) (f (c j)-f t)
+        rw [sub_add_sub_cancel] at H
+        linarith only [H,hz j,hd]
+      rw [norm_smul,Real.norm_of_nonneg (bump (c j)).nonneg]
+      exact mul_le_mul_of_nonneg_left hz' (bump (c j)).nonneg
+    have hsum : ‖∑ j : J,bump (c j) t • ((z j:E)-f t)‖ ≤
+        (∑ j : J,bump (c j) t)*(2*e) := by
+      calc
+        _ ≤ ∑ j : J,‖bump (c j) t • ((z j:E)-f t)‖ := norm_sum_le _ _
+        _ ≤ ∑ j : J,bump (c j) t*(2*e) := Finset.sum_le_sum (fun j _ => err j)
+        _ = _ := (Finset.sum_mul _ _ _).symm
+    have hsmall : sigma*‖f t‖ ≤ e := by
+      have H := (hK t ht).trans (le_max_left K 0)
+      calc
+        _ ≤ sigma*L := mul_le_mul_of_nonneg_left H hs.le
+        _ ≤ sigma*(L+1) := mul_le_mul_of_nonneg_left (by linarith) hs.le
+        _ = e := by dsimp [sigma]; field_simp
+    have read :
+        D t • ((∑ j : J,w j t • (z j:E))-f t) =
+          (∑ j : J,bump (c j) t • ((z j:E)-f t))-sigma • f t := by
+      rw [smul_sub,Finset.smul_sum]
+      have H (j : J) : D t • (w j t • (z j:E))=bump (c j) t • (z j:E) := by
+        rw [smul_smul]
+        congr 1
+        dsimp [w]
+        field_simp [(Dpos t).ne']
+      simp_rw [H,smul_sub,Finset.sum_sub_distrib,← Finset.sum_smul]
+      dsimp [D]
+      rw [add_smul]
+      abel
+    have H := norm_sub_le (∑ j : J,bump (c j) t • ((z j:E)-f t)) (sigma • f t)
+    rw [← read,norm_smul,Real.norm_of_nonneg (Dpos t).le,
+      norm_smul,Real.norm_of_nonneg hs.le] at H
+    have hd : D t*‖(∑ j : J,w j t • (z j:E))-f t‖ ≤ D t*(3*e) := by
+      have H1 : (∑ j : J,bump (c j) t) ≤ D t := by
+        unfold D; linarith
+      have H2 := mul_le_mul_of_nonneg_right H1 (show 0≤2*e by positivity)
+      have H3 := mul_le_mul_of_nonneg_right (Done t ht) he.le
+      linarith only [H,hsum,hsmall,H2,H3]
+    exact (mul_le_mul_left (Dpos t)).mp hd
+  let eJ := (Fintype.equivFin J).symm
+  refine ⟨Fintype.card J,z ∘ eJ,w ∘ eJ,fun j => hw (eJ j),?_⟩
   intro t ht
-  have err (j : J) :
-      ‖bump (c j) t • ((z j:E)-f t)‖ ≤
-        bump (c j) t*(2*e) := by
-    by_cases h : bump (c j) t=0
-    · simp [h]
-    have hball : t∈ball (c j:ℝ) r := by
-      have hh : t∈Function.support (bump (c j)) := h
-      rw [(bump (c j)).support_eq] at hh
-      exact hh
-    have hd : ‖f (c j)-f t‖ ≤ e := by
-      have H := near (c j) (c j).2 t ht
-        (by simpa only [dist_comm] using hball)
-      simpa only [dist_eq_norm] using H.le
-    have hz' : ‖(z j:E)-f t‖ ≤ 2*e := by
-      have H := norm_add_le ((z j:E)-f (c j)) (f (c j)-f t)
-      rw [sub_add_sub_cancel] at H
-      linarith only [H,hz j,hd]
-    rw [norm_smul,Real.norm_of_nonneg (bump (c j)).nonneg]
-    exact mul_le_mul_of_nonneg_left hz' (bump (c j)).nonneg
-  have hsum : ‖∑ j : J,bump (c j) t • ((z j:E)-f t)‖ ≤
-      (∑ j : J,bump (c j) t)*(2*e) := by
-    calc
-      _ ≤ ∑ j : J,‖bump (c j) t • ((z j:E)-f t)‖ := norm_sum_le _ _
-      _ ≤ ∑ j : J,bump (c j) t*(2*e) := Finset.sum_le_sum (fun j _ => err j)
-      _ = _ := (Finset.sum_mul _ _ _).symm
-  have hsmall : sigma*‖f t‖ ≤ e := by
-    have H := (hK t ht).trans (le_max_left K 0)
-    calc
-      _ ≤ sigma*L := mul_le_mul_of_nonneg_left H hs.le
-      _ ≤ sigma*(L+1) := mul_le_mul_of_nonneg_left (by linarith) hs.le
-      _ = e := by dsimp [sigma]; field_simp
-  have read :
-      D t • ((∑ j : J,w j t • (z j:E))-f t) =
-        (∑ j : J,bump (c j) t • ((z j:E)-f t))-sigma • f t := by
-    rw [smul_sub,Finset.smul_sum]
-    have H (j : J) : D t • (w j t • (z j:E))=bump (c j) t • (z j:E) := by
-      rw [smul_smul]
-      congr 1
-      dsimp [w]
-      field_simp [(Dpos t).ne']
-    simp_rw [H,smul_sub,Finset.sum_sub_distrib,← Finset.sum_smul]
-    dsimp [D]
-    rw [add_smul]
-    abel
-  have H := norm_sub_le (∑ j : J,bump (c j) t • ((z j:E)-f t)) (sigma • f t)
-  rw [← read,norm_smul,Real.norm_of_nonneg (Dpos t).le,
-    norm_smul,Real.norm_of_nonneg hs.le] at H
-  have hd : D t*‖(∑ j : J,w j t • (z j:E))-f t‖ ≤ D t*(3*e) := by
-    have H1 : (∑ j : J,bump (c j) t) ≤ D t := by
-      unfold D; linarith
-    have H2 := mul_le_mul_of_nonneg_right H1 (show 0≤2*e by positivity)
-    have H3 := mul_le_mul_of_nonneg_right (Done t ht) he.le
-    linarith only [H,hsum,hsmall,H2,H3]
-  exact (mul_le_mul_left (Dpos t)).mp hd
+  change ‖(∑ j : Fin (Fintype.card J),w (eJ j) t • (z (eJ j):E))-f t‖≤3*e
+  rw [eJ.sum_comp (fun j => w j t • (z j:E))]
+  exact Hrank t ht
 
 private theorem primitive_smooth (w : ℝ → ℝ) (hw : ContDiff ℝ ∞ w) (a : ℝ) :
     ContDiff ℝ ∞ (fun t => ∫ r in a..t,w r) := by
@@ -162,15 +169,15 @@ theorem finite_rank_C1 {a b : ℝ} (hab : a≤b) (f f' : ℝ → E)
     (dense0 : ∀ e> (0:ℝ),∃ z : S,‖(z:E)-f a‖≤e)
     (dense1 : ∀ t∈Icc a b,∀ e>(0:ℝ),∃ z:S,‖(z:E)-f' t‖≤e)
     {e : ℝ} (he : 0<e) :
-    ∃ (J : Type) (_ : Fintype J) (z0 : S) (z : J → S) (w : J → ℝ → ℝ),
+    ∃ (m : ℕ) (z0 : S) (z : Fin m → S) (w : Fin m → ℝ → ℝ),
       (∀ j, ContDiff ℝ ∞ (w j)) ∧
       let g := fun t => (z0:E)+∑ j, w j t • (z j:E)
       (∀ t∈Icc a b, ‖g t-f t‖≤e*(1+3*(b-a))) ∧
       ∀ t∈Icc a b,‖deriv g t-f' t‖≤3*e := by
   classical
   obtain ⟨z0,h0⟩ := dense0 e he
-  obtain ⟨J,inst,z,w,hw,approx⟩ := smooth_finite_rank S hab f' cont dense1 he
-  letI := inst
+  obtain ⟨m,z,w,hw,approx⟩ := smooth_finite_rank S hab f' cont dense1 he
+  let J := Fin m
   let A (j : J) (t : ℝ) := ∫ r in a..t,w j r
   let g (t : ℝ) := (z0:E)+∑ j : J,A j t • (z j:E)
   let dg (t : ℝ) := ∑ j : J,w j t • (z j:E)
@@ -189,7 +196,7 @@ theorem finite_rank_C1 {a b : ℝ} (hab : a≤b) (f f' : ℝ → E)
     have tri := norm_add_le ((g t-f t)-(g a-f a)) (g a-f a)
     rw [sub_add_cancel,ga] at tri
     nlinarith only [H,tri,h0,mul_le_mul_of_nonneg_left ht.2 he.le]
-  refine ⟨J,inst,z0,z,A,fun j => primitive_smooth _ (hw j) a,hval,?_⟩
+  refine ⟨m,z0,z,A,fun j => primitive_smooth _ (hw j) a,hval,?_⟩
   intro t ht
   change ‖deriv g t-f' t‖≤3*e
   rw [(hder t).deriv]
