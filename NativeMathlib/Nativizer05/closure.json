@@ -461,20 +461,134 @@
         "Lean.Elab.Command",
         "Mathlib.Tactic.Linter.Header"
       ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+      "path": "Mathlib/Tactic/Linter/DeprecatedSyntaxLinter.lean",
+      "upstream_blob": "aad82013bae39a6b4a1e544c9fe88241c90e31ac",
+      "source_newlines": 238,
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.DirectoryDependency",
+      "path": "Mathlib/Tactic/Linter/DirectoryDependency.lean",
+      "upstream_blob": "9e9bd3ca160442a854269f59ec6cfcbfcf876abe",
+      "source_newlines": 714,
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Elab.ParseImportsFast",
+        "Lean.Linter.Basic",
+        "Lean.Elab.AssertExists",
+        "Lean.Message"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.DocPrime",
+      "path": "Mathlib/Tactic/Linter/DocPrime.lean",
+      "upstream_blob": "0e1368dca7c9c6750830efd9c625a2a9bb51eca4",
+      "source_newlines": 86,
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.DocString",
+      "path": "Mathlib/Tactic/Linter/DocString.lean",
+      "upstream_blob": "2fcbff3dfc4ddb6ba27ea6ad587ade407e180089",
+      "source_newlines": 220,
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Std.Data.Iterators.Combinators.Zip",
+        "Lean.Parser.Command",
+        "Std.Data.Iterators.Producers.Range"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.EmptyLine",
+      "path": "Mathlib/Tactic/Linter/EmptyLine.lean",
+      "upstream_blob": "2a927a380c2a544e841ac9c0c642f59ed5092744",
+      "source_newlines": 162,
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.GlobalAttributeIn",
+      "path": "Mathlib/Tactic/Linter/GlobalAttributeIn.lean",
+      "upstream_blob": "8faef6df8cc745a077fc3d2cc6ac6f176bb12585",
+      "source_newlines": 138,
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.HashCommandLinter",
+      "path": "Mathlib/Tactic/Linter/HashCommandLinter.lean",
+      "upstream_blob": "fab26473aa53a63f743b149699f558af44b85c34",
+      "source_newlines": 85,
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.HaveILetI",
+      "path": "Mathlib/Tactic/Linter/HaveILetI.lean",
+      "upstream_blob": "91f579fa41c4fecff29a11da83cd7c1d9138e1e6",
+      "source_newlines": 78,
+      "imports": [
+        "Lean.Meta.Hint",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.FlexibleLinter",
+      "path": "Mathlib/Tactic/Linter/FlexibleLinter.lean",
+      "upstream_blob": "87635d731ab53287f1b689fb80d2881c2c82adbd",
+      "source_newlines": 561,
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Meta.Tactic.TryThis",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Term"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.Multigoal",
+      "path": "Mathlib/Tactic/Linter/Multigoal.lean",
+      "upstream_blob": "48f8bf73adc9ff0d87e12db3d8eb87562a9e7bab",
+      "source_newlines": 201,
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Term"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.OldObtain",
+      "path": "Mathlib/Tactic/Linter/OldObtain.lean",
+      "upstream_blob": "f70f2da1a9fedaf36a70efb561305b343cd14be9",
+      "source_newlines": 86,
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ]
     }
   ],
   "pending_mathlib_modules": [
-    "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
-    "Mathlib.Tactic.Linter.DirectoryDependency",
-    "Mathlib.Tactic.Linter.DocPrime",
-    "Mathlib.Tactic.Linter.DocString",
-    "Mathlib.Tactic.Linter.EmptyLine",
-    "Mathlib.Tactic.Linter.GlobalAttributeIn",
-    "Mathlib.Tactic.Linter.HashCommandLinter",
-    "Mathlib.Tactic.Linter.HaveILetI",
-    "Mathlib.Tactic.Linter.FlexibleLinter",
-    "Mathlib.Tactic.Linter.Multigoal",
-    "Mathlib.Tactic.Linter.OldObtain",
     "Mathlib.Tactic.Linter.OverlappingInstances",
     "Mathlib.Tactic.Linter.PrivateModule",
     "Mathlib.Tactic.Linter.TacticDocumentation",
@@ -510,6 +624,7 @@
     "ImportGraph.Tools",
     "Init.Core",
     "Lean.Elab.App",
+    "Lean.Elab.AssertExists",
     "Lean.Elab.AuxDef",
     "Lean.Elab.BuiltinNotation",
     "Lean.Elab.Command",
@@ -525,17 +640,24 @@
     "Lean.Linter.Basic",
     "Lean.Linter.Sets",
     "Lean.Linter.TacticTypeCheck",
+    "Lean.Message",
     "Lean.Meta.AppBuilder",
+    "Lean.Meta.Hint",
     "Lean.Meta.Match.MatcherInfo",
     "Lean.Meta.Tactic.Simp",
     "Lean.Meta.Tactic.TryThis",
     "Lean.Meta.Transform",
+    "Lean.Parser.Command",
     "Lean.Parser.Module",
+    "Lean.Parser.Term",
     "Lean.PrettyPrinter.Delaborator",
     "Lean.PrettyPrinter.Delaborator.Basic",
     "Lean.PrettyPrinter.Delaborator.Builtins",
+    "Lean.Server.InfoUtils",
     "Lean.Structure",
     "Qq",
+    "Std.Data.Iterators.Combinators.Zip",
+    "Std.Data.Iterators.Producers.Range",
     "Std.Sync.Mutex"
   ],
   "native_build": "NOT_REQUESTED",
