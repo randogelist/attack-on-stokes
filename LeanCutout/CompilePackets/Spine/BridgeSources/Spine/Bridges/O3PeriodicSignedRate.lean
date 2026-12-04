@@ -86,8 +86,8 @@ end SpatialTests
 
 section Spatial
 variable {d : ℕ}
-private abbrev Raw := Torus d → Vec d
-private abbrev Grad := Fin d → Torus d → Vec d
+private abbrev Raw {d : ℕ} := Torus d → Vec d
+private abbrev Grad {d : ℕ} := Fin d → Torus d → Vec d
 
 private theorem inner_integrable {u v : Raw (d:=d)}
     (hu : MemLp u 2 (M d).μ) (hv : MemLp v 2 (M d).μ) :
@@ -292,6 +292,94 @@ theorem signed_slice (nu : ℝ) (u b bt : Raw (d:=d))
   linarith only [eRA,eB,eP,eL]
 end Spatial
 
+section Path
+variable {d : ℕ} {nu : ℝ} {a : Field (M d)}
+variable {U V : ℝ → Field (M d)}
+variable (h : Witness (M d) nu a U) (v : Witness (M d) nu a V)
+
+/-- The positive-time reference uses the actual classical pressure,
+velocity and the gradient already present in the physical witness.
+The time-zero gradient need not have a classical representative. -/
+structure ClassicalReadout (b : Velocity (d:=d) (Ω:=Torus d))
+    (p : ℝ → Torus d → ℝ) : Prop where
+  smooth : PositiveSmooth (M d) b
+  pressureSmooth : ∀ x : Torus d, ContDiffOn ℝ ∞
+    (fun z : ℝ × Vec d => p z.1 ((M d).translate x z.2)) (Ioi 0 ×ˢ univ)
+  solenoidal : PositiveDivFree (M d) b
+  velocity : ∀ t, 0 < t → (fun x => V t x) =ᵐ[(M d).μ] b t
+  gradient : ∀ᵐ t ∂volume.restrict (Ioi 0),
+    ∀ i, v.grad t i =ᵐ[(M d).μ] dx (M d) (b t) i
+  momentum : ∀ t, 0 < t → ∀ x,
+    deriv (fun s => b s x) t+(∑ i : Fin d,b t x i • dx (M d) (b t) i x)+
+      (∑ i : Fin d,dx (M d) (p t) i x • EuclideanSpace.single i 1) =
+      nu • (∑ i : Fin d,dx (M d) (dx (M d) (b t) i) i x)
+
+theorem positive_cancellation (b : Velocity (d:=d) (Ω:=Torus d))
+    (p : ℝ → Torus d → ℝ) (ref : ClassicalReadout v b p) :
+    PositiveCancellation (M d) h v b := by
+  have sub : volume.restrict (Ioi (0:ℝ)) ≤ volume.restrict (Ici 0) :=
+    Measure.restrict_mono Ioi_subset_Ici_self le_rfl
+  filter_upwards [ae_mono sub h.gradient,
+    ae_mono sub (O3ErrorGradient.original_error_gradient (M d) (periodicCover d) h v),
+    ref.gradient,ae_restrict_mem (μ:=volume) (measurableSet_Ioi (a:=(0:ℝ)))]
+    with t hg he hgrad ht
+  let w := U t-V t
+  let g : Fin d → Field (M d) :=
+    fun i => (he.2.1 i).toLp (fun x => h.grad t i x-v.grad t i x)
+  have gr (i : Fin d) : (fun x => g i x) =ᵐ[(M d).μ]
+      fun x => h.grad t i x-v.grad t i x :=
+    (he.2.1 i).coeFn_toLp
+  have vr : v.raw t =ᵐ[(M d).μ] b t :=
+    (v.represents t ht.le).symm.trans (ref.velocity t ht)
+  have wr : (fun x => w x) =ᵐ[(M d).μ] fun x => h.raw t x-b t x := by
+    filter_upwards [he.1,vr] with x hx hy
+    rw [show w x=h.raw t x-v.raw t x from hx,hy]
+  have gg (i : Fin d) : (fun x => g i x) =ᵐ[(M d).μ]
+      fun x => h.grad t i x-dx (M d) (b t) i x := by
+    filter_upwards [gr i,hgrad i] with x hx hy
+    rw [hx,hy]
+  have hu : MemLp (h.raw t) 2 (M d).μ :=
+    (Lp.memLp (U t)).ae_eq (h.represents t ht.le)
+  have hb : test (M d) (b t) := slice_test b ref.smooth ht
+  have hp : test (M d) (p t) := slice_test p ref.pressureSmooth ht
+  have divb := weakDiv_congr vr (v.divFree t ht.le)
+  have divw := weakDiv_sub (h.raw t) (b t) hu (test_mem hb 2)
+    (h.divFree t ht.le) divb
+  have divW := weakDiv_congr wr.symm divw
+  have rd := gradient_readout_of_weak d w g
+    (weakGradient_congr d w g (fun x => h.raw t x-v.raw t x)
+      (fun i x => h.grad t i x-v.grad t i x) he.1 gr he.2.2)
+  have sk := O3PeriodicTransportSkew.vector_transport_skew d w w g rd divW (b t) hb
+  have skEq : (fun x => ∑ i : Fin d,w x i*
+      (⟪g i x,b t x⟫_ℝ+⟪w x,dx (M d) (b t) i x⟫_ℝ)) =ᵐ[(M d).μ]
+      (fun x => ∑ i : Fin d,(h.raw t x-b t x) i*
+      (⟪h.grad t i x-dx (M d) (b t) i x,b t x⟫_ℝ+
+        ⟪h.raw t x-b t x,dx (M d) (b t) i x⟫_ℝ)) := by
+    filter_upwards [wr,ae_all_iff.mpr gg] with x hx hy
+    simp only [hx,hy]
+  have H := signed_slice nu (h.raw t) (b t) (fun x => deriv (fun s => b s x) t)
+    (h.grad t) (p t) hu hg.1 hb hp (h.divFree t ht.le) divw hg.2
+    (ref.momentum t ht) ⟨sk.1.congr skEq,(integral_congr_ae skEq).symm.trans sk.2⟩
+  have rel : (∫ x,∑ i : Fin d,(h.raw t x-b t x) i*
+      ⟪h.grad t i x-dx (M d) (b t) i x,b t x⟫_ℝ ∂(M d).μ) =
+      relativeWork (M d) h v t := by
+    unfold relativeWork relativeDensity
+    apply integral_congr_ae
+    filter_upwards [vr,ae_all_iff.mpr hgrad] with x hx hy
+    simp only [hx,hy]
+  have cross : (∫ x,∑ i : Fin d,⟪h.grad t i x,dx (M d) (b t) i x⟫_ℝ ∂(M d).μ) =
+      gradientCross (M d) h.grad v.grad t := by
+    unfold gradientCross
+    apply integral_congr_ae
+    filter_upwards [ae_all_iff.mpr hgrad] with x hx
+    simp only [hx]
+  unfold signedRate work momentumDensity
+  rw [← rel,← cross]
+  exact H
+
+end Path
+
+#check @positive_cancellation
 #check @derivative_test
 #check @self_transport_zero
 #check @laplace_pairing
