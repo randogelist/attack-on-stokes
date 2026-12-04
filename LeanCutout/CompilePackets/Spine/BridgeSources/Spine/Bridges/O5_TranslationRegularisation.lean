@@ -197,9 +197,11 @@ theorem bumpAverage_symmetric (N : ℕ) (x z : E) :
     ⟪bumpAverage m T N x,z⟫_ℝ = ⟪x,bumpAverage m T N z⟫_ℝ := by
   let f := shrinkingBump P N
   calc
-    _ = ∫ y, ⟪f.normed m y • T y x,z⟫_ℝ ∂m := by
-      have h := integral_inner (bumpAverage_integrand m T hT hiso N x) z
-      simpa only [real_inner_comm z, bumpAverage, f] using h.symm
+    _ = ⟪z,bumpAverage m T N x⟫_ℝ := real_inner_comm _ _
+    _ = ∫ y, ⟪z,f.normed m y • T y x⟫_ℝ ∂m :=
+      (integral_inner (bumpAverage_integrand m T hT hiso N x) z).symm
+    _ = ∫ y, ⟪f.normed m y • T y x,z⟫_ℝ ∂m :=
+      integral_congr_ae (Eventually.of_forall fun _ => real_inner_comm _ _)
     _ = ∫ y, ⟪x,f.normed m (-y) • T (-y) z⟫_ℝ ∂m := by
       apply integral_congr_ae
       exact Eventually.of_forall fun y => by
@@ -281,6 +283,43 @@ theorem physicalTranslation_continuous (hp : p ≠ ∞) (u : Lp E p μ) :
 
 end PhysicalTranslation
 
+section PhysicalAdjoint
+
+variable {P G E : Type*} [TopologicalSpace P] [AddCommGroup P]
+    [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [R1Space G]
+    [MeasurableSpace G] [BorelSpace G] [MeasurableAdd₂ G]
+    (μ : Measure G) [IsAddLeftInvariant μ]
+    [μ.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure μ]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (q : P →+ G)
+
+theorem physicalTranslation_inverse (y : P) (u : Lp E 2 μ) :
+    physicalTranslation μ 2 q y (physicalTranslation μ 2 q (-y) u) = u := by
+  let f : G → G := fun x => q (-y)+x
+  let g : G → G := fun x => q y+x
+  have hf : MeasurePreserving f μ μ := measurePreserving_add_left μ _
+  have hg : MeasurePreserving g μ μ := measurePreserving_add_left μ _
+  have hfg : f ∘ g = id := by
+    funext x
+    simp [f,g,Function.comp_def,← add_assoc]
+  change Lp.compMeasurePreserving g hg (Lp.compMeasurePreserving f hf u) = u
+  rw [← Lp.compMeasurePreserving_comp_apply u hf hg]
+  simp [hfg]
+
+/-- At p=2 the inverse spatial translation is precisely the adjoint. -/
+theorem physicalTranslation_inner (y : P) (u v : Lp E 2 μ) :
+    ⟪physicalTranslation μ 2 q y u,v⟫_ℝ =
+      ⟪u,physicalTranslation μ 2 q (-y) v⟫_ℝ := by
+  let L : Lp E 2 μ →ₗᵢ[ℝ] Lp E 2 μ :=
+    Lp.compMeasurePreservingₗᵢ ℝ (fun x : G => q y+x)
+      (measurePreserving_add_left μ (q y))
+  have h := L.inner_map_map u (physicalTranslation μ 2 q (-y) v)
+  change ⟪physicalTranslation μ 2 q y u,
+    physicalTranslation μ 2 q y (physicalTranslation μ 2 q (-y) v)⟫_ℝ = _ at h
+  simpa only [physicalTranslation_inverse] using h
+
+end PhysicalAdjoint
+
 section TimeLift
 
 variable {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -353,6 +392,7 @@ end TimeLift
 #check @bumpAverage_symmetric
 #check @square_strong_tendsto
 #check @bumpAverage_strong_tendsto
+#check @physicalTranslation_inner
 #check @physicalTranslation_continuous
 #check @strong_tendsto_compLpL
 
