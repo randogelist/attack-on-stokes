@@ -16,7 +16,7 @@ are separate obligations.
 
 namespace AttackOnStokes.Bridges.O4PeriodicPhysicalReference
 
-open MeasureTheory Set Filter FourierTrace
+open MeasureTheory Set Filter FourierTrace StokesSpectrum
 open O4PeriodicHalfLine O4PeriodicPhysicalData
 open scoped ENNReal Interval Topology ContDiff BigOperators
 
@@ -133,11 +133,9 @@ theorem modal_eq_velocity {ν : ℝ} (hν : 0 < ν)
   have hex : Real.exp (-(ν*latticeEigen k)*t)*Real.exp ((ν*latticeEigen k)*r) =
       Real.exp (-(ν*latticeEigen k)*(t-r)) := by
     rw [← Real.exp_add]
-    congr 1
-    ring
+    congr 1 <;> ring
   rw [← hex]
-  congr 1
-  ring
+  congr 1 <;> ring
 
 /-- A linear Stokes path cannot create frequencies outside the union
 of the initial and forcing bands. -/
@@ -210,8 +208,7 @@ theorem coefficientCurve_eq {ν : ℝ} (hν : 0 < ν)
   by_cases hk : k = 0
   · simp [coefficientCurve,raw,hk]
   · rw [coefficientCurve,dif_pos hk,raw_nonzero q _ _ k hk i]
-    rw [← modal_eq_velocity q hν x g hg ⟨k,hk⟩ ht]
-    rfl
+    rw [← modal_eq_velocity q hν x g hg ⟨k,hk⟩ ht] <;> rfl
 
 /-- The actual native periodic field attached to a half-line coordinate.
 It is smooth for the reference core by the finite-mode argument below. -/
@@ -255,8 +252,7 @@ theorem core_physical {ν : ℝ} (hν : 0 < ν) (x : Coordinate q)
         apply hk
         exact (Set.Finite.mem_toFinset hB).2 ⟨⟨k,hz⟩,h,rfl⟩
       simp only [coefficientCurve,dif_pos hz,
-        modal_zero q ν x.fst g ha hg ⟨k,hz⟩ hnot t,smul_zero]
-      rfl
+        modal_zero q ν x.fst g ha hg ⟨k,hz⟩ hnot t,smul_zero] <;> rfl
   let U (z : ℝ × Space q) : ModifiedNSE.Periodic.Space (q+2) :=
     WithLp.toLp 2 (fun i => (∑ k ∈ S,
       ModifiedNSE.PhysicalFourierSynthesis.fourierCharacter k z.2 *
@@ -287,8 +283,7 @@ theorem physical_reference_initial {ν : ℝ} (hν : 0 < ν) (x : Coordinate q)
     physicalVelocity q hν x 0 =
       (decode q x.fst (dataCore_smooth q hx.1)).val := by
   unfold physicalVelocity decode
-  rw [O4PeriodicAtlas.velocity_initial]
-  rfl
+  rw [O4PeriodicAtlas.velocity_initial] <;> rfl
 
 /-- Physical smooth reference density in the original half-line graph.
 The formerly abstract smooth-reference premise is discharged by actual
