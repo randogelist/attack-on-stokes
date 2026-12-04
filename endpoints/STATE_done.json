@@ -1,0 +1,84 @@
+{
+  "worked_through_begin": {
+    "marker": "WORKED_THROUGH_BEGIN",
+    "reread_on": "2026-12-04",
+    "original_file": "endpoints/STATE.json",
+    "original_schema": "ggh-b-tier-preparation-v1",
+    "disposition": "historical state snapshot; merged and retired"
+  },
+  "original_scope": {
+    "project_goal": "GGH_REGULAR_REPRESENTATION",
+    "root": "GGH",
+    "active_bridge": "GGH_REGULAR_REPRESENTATION_SURJ",
+    "main_edges": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07"
+    ],
+    "historical_native_obligation": "O07",
+    "historical_next_batch": "WR05C_STOKES_PRIMITIVES_HILBERT_COMPLETION_AND_NATIVE_TRACE"
+  },
+  "content_disposition": {
+    "project_goal": {
+      "result": "retained unchanged",
+      "canonical_record": "PROJECT_GOAL.txt"
+    },
+    "m1_m11_architecture": {
+      "result": "retained as wider-project architecture",
+      "canonical_records": [
+        "endpoints/MAIN_FRONTIER.json",
+        "endpoints/MAIN_FRONTIER.txt"
+      ]
+    },
+    "mmsm_scope": {
+      "result": "separated into the canonical B-Tier endpoint spine",
+      "canonical_records": [
+        "endpoints/MMSM_ENDPOINTS.json",
+        "endpoints/MMSM_ENDPOINTS.md"
+      ],
+      "canonical_source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean"
+    },
+    "historical_work_evidence": {
+      "result": "retained as exact-source historical evidence only",
+      "source_commits": [
+        "bf74ecb0636edbbbac47e8626a85629649b7c3ab",
+        "5287a726f615b4f0b42bfabe63a116936ed5b26b",
+        "bb6d99b915ffdac787f5f8a8fad8a8e7f1cb3791",
+        "0828341ed4f743f20d8f1aa45308a203eb13e738",
+        "5e649cac572b1bcceb8283f5014ef50253b5a395"
+      ],
+      "status_promotion": false
+    },
+    "forced_and_optional_branches": {
+      "result": "retained as lateral project branches",
+      "records": [
+        "endpoints/FORCED_FRONTIER.txt",
+        "endpoints/MAIN_FRONTIER.json"
+      ]
+    },
+    "characterisation_target": {
+      "result": "retained",
+      "record": "endpoints/GGH_CHARACTERISATION.json"
+    }
+  },
+  "stale_items_retired": [
+    "NETCUP execution and runner fields as current workflow",
+    "Netcup workflow paths as active scheduling authority",
+    "the old next-batch pointer as the active MMSM work item",
+    "the old state file's presentation of GGH preparation as the only active scope"
+  ],
+  "evidence_boundary": {
+    "consolidated_mmsm_source_checked": false,
+    "historical_checks_reused_as_current": false,
+    "final_certification": false
+  },
+  "worked_through_end": {
+    "marker": "WORKED_THROUGH_END",
+    "result": "Every section of the original state snapshot was classified as retained history, live wider-project architecture, canonical MMSM state, or retired workflow metadata.",
+    "filename_state": "_done"
+  }
+}
