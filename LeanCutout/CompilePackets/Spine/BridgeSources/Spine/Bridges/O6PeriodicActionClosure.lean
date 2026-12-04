@@ -55,8 +55,7 @@ theorem physical_radius (k : FourierTrace.Lattice (q+2)) :
   rw [Real.sq_sqrt (StokesSpectrum.wave_nonneg G (!hom) k),
     O6PeriodicGraphLift.wave_eq q hom,O2PeriodicSignedWork.waveRadius,mul_pow,hn]
   unfold latticeEigen ModifiedNSE.latticeSq
-  push_cast
-  ring
+  push_cast <;> ring
 
 section Cutoff
 variable {ν : ℝ} {a : ModifiedNSE.Coeff (q+2)}
@@ -143,8 +142,7 @@ theorem tower_slabAction_eq (u : Data G T)
   unfold GraphData.mid
   rw [he,tower_midpoint_eq q hom g N t ht.1,
     ENNReal.ofReal_div_of_pos (pow_pos hν 3),
-    ENNReal.ofReal_pow (norm_nonneg _),ofReal_norm,← pow_mul]
-  norm_num
+    ENNReal.ofReal_pow (norm_nonneg _),ofReal_norm,← pow_mul] <;> norm_num
 
 end Cutoff
 
@@ -243,7 +241,7 @@ def budgets (n N : ℕ) (a : S) : ℝ≥0∞ :=
 transfer; no global weak Galerkin limit is needed. -/
 theorem periodic_local_transfer
     (initial : ∀ a k, modeRead q hom s k (datum a)=vec (coeff a) k.val) :
-    LocalActionTransfer G (!hom) B hν q datum (budgets tower) := by
+    LocalActionTransfer G (!hom) B hν q datum (budgets q coeff tower) := by
   intro a n T hTN reach
   have conv := periodic_local_action_tendsto q hom hν
     (tower a) (datum a) (initial a) reach
@@ -265,12 +263,12 @@ LH path or an unconditional fixed-law estimate. -/
 theorem O6_PERIODIC_GRAPH_REACH_OF_TIGHTNESS
     (μ : Measure S) [IsProbabilityMeasure μ]
     (initial : ∀ a k, modeRead q hom s k (datum a)=vec (coeff a) k.val)
-    (tight : ∀ n, CofinalTight μ (budgets tower n)) :
+    (tight : ∀ n, CofinalTight μ (budgets q coeff tower n)) :
     ∀ᵐ a ∂μ, ∀ T, 0<T → Reaches G (!hom) B hν (datum a) T := by
-  have hb : ∀ᵐ a ∂μ, ∀ n, CofinalBound (budgets tower n) a :=
+  have hb : ∀ᵐ a ∂μ, ∀ n, CofinalBound (budgets q coeff tower n) a :=
     ae_all_iff.mpr (fun n => ae_cofinalBound_of_cofinalTight μ _ (tight n))
   filter_upwards [hb] with a ha
-  exact reaches_of_cofinal_local_action G (!hom) B hν q datum (budgets tower)
+  exact reaches_of_cofinal_local_action G (!hom) B hν q datum (budgets q coeff tower)
     (periodic_embeddings q hom hν) (periodic_cancel q hom)
     (periodic_local_transfer q hom hν datum coeff tower initial) a ha
 
@@ -286,11 +284,11 @@ theorem O6_PERIODIC_PREFIX_OF_TOWER_TIGHTNESS
       ∃ p : D3_QFB.EnergyPath.LHPath M ν (physicalDatum a), ∀ n : ℕ,
         action M (torusSq (q+2) (q+1)) ν p.1 (Icc 0 (horizon n)) ≤
           graphAction G (!hom) B hν q (datum a) (horizon n))
-    (tight : ∀ n, CofinalTight μ (budgets tower n)) :
+    (tight : ∀ n, CofinalTight μ (budgets q coeff tower n)) :
     ∀ᵐ a ∂μ, ∃ p : D3_QFB.EnergyPath.LHPath M ν (physicalDatum a),
       ∀ n : ℕ, action M (torusSq (q+2) (q+1)) ν p.1
         (Icc 0 (horizon n)) < ⊤ := by
-  have hb : ∀ᵐ a ∂μ, ∀ n, CofinalBound (budgets tower n) a :=
+  have hb : ∀ᵐ a ∂μ, ∀ n, CofinalBound (budgets q coeff tower n) a :=
     ae_all_iff.mpr (fun n => ae_cofinalBound_of_cofinalTight μ _ (tight n))
   have hr := O6_PERIODIC_GRAPH_REACH_OF_TIGHTNESS q hom hν datum coeff tower μ
     initial tight
