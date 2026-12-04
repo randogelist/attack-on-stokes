@@ -1,0 +1,3 @@
+# Nativizer 04 — measure-space foundation
+
+Batch N04.6. Separate source staging tree extending the pinned 657-module ENNReal cutout with `Mathlib.MeasureTheory.Measure.MeasureSpace` and `Mathlib.MeasureTheory.Measure.Typeclasses.Probability`. The latter root supplies the exact probability-measure setting of the MMSM window receiver. The manifest distinguishes newly copied source from reused modules. Upstream names, proof text and license are retained. The graph is partial until its pending list is empty; non-Mathlib imports remain external. No build configuration, compiler execution, live caller change or evidence promotion is asserted during partial extraction.
