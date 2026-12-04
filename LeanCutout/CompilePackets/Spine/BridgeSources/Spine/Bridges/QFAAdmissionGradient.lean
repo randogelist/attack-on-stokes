@@ -70,8 +70,10 @@ theorem complexifyLp_norm (v : Field (euclidean d)) :
     rw [hx, complexify_norm]
 
 theorem wholeFourier_norm (v : Field (euclidean d)) : ‖wholeFourier d v‖ = ‖v‖ := by
-  unfold wholeFourier
-  rw [LinearIsometryEquiv.norm_map, complexifyLp_norm]
+  calc
+    ‖wholeFourier d v‖ = ‖(complexify d).compLp v‖ :=
+      (Lp.fourierTransformₗᵢ (Vec d) (CVec d)).norm_map _
+    _ = ‖v‖ := complexifyLp_norm v
 
 private theorem integral_complexify (v : Field (euclidean d)) (ψ : Vec d → ℝ)
     (hi : Integrable (fun x => ψ x • v x) volume) :
@@ -483,12 +485,14 @@ theorem QFA4_GGH_DIMENSIONAL_ADMISSION {D ν : ℝ}
   have hT : 0 < T := by dsimp [T]; positivity
   refine ⟨T, hT, (QFA4_OPERATOR hν hT a).trans_lt ?_⟩
   unfold criticalThreshold
-  apply ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)
-    |>.mpr
+  apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
   apply (div_lt_iff₀ (by positivity : 0 < 2*ν*T)).mpr
-  dsimp [T]
-  field_simp [hD.ne', hν.ne']
-  nlinarith only [mul_pos (pow_pos hν 3) (by norm_num : (0:ℝ)<1)]
+  have eq : (ν / (2 * D))^2 * (2*ν*T) =
+      ‖a‖^2 + ν^3 / (2*D^2) := by
+    dsimp [T]
+    field_simp [hD.ne', hν.ne'] <;> ring
+  rw [eq]
+  exact lt_add_of_pos_right _ (by positivity)
 
 #check @wholeSq_zero
 #check @gradientCalibration
