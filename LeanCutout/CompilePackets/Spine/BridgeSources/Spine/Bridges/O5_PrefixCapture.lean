@@ -50,7 +50,7 @@ theorem prefix_agreement_of_ae {ν : ℝ} {a : Field M} {n : ℕ}
   have H (b : Field M) :
       EqOn (fun r => ⟪p.1 r,b⟫_ℝ)
         (fun r => ⟪extendPath M u r,b⟫_ℝ) (Icc 0 (horizon n)) := by
-    apply Measure.eqOn_Icc_of_ae_eq (μ:=volume) (capture_horizon_pos n).ne'
+    apply Measure.eqOn_Icc_of_ae_eq (μ:=volume) (capture_horizon_pos n).ne
     · exact hae.mono fun r hr => congrArg (fun x : Field M => ⟪x,b⟫_ℝ) hr
     · exact (p.2.weakContinuous b).mono Icc_subset_Ici_self
     · exact ((continuous_prefix_time M n u).inner continuous_const).continuousOn
@@ -120,7 +120,7 @@ theorem allStartEnergy_of_continuous {ν : ℝ} {a : Field M} {n : ℕ}
       ‖extendPath M u r‖^2 at h
     rw [hsplit r hr] at h
     exact max_eq_right (sub_nonpos.mpr h)
-  have H := Measure.eqOn_Icc_of_ae_eq (μ:=volume) htpos.ne'
+  have H := Measure.eqOn_Icc_of_ae_eq (μ:=volume) htpos.ne
     hz (hR.max continuousOn_const) continuousOn_const
   have hRs : R s ≤ 0 := (le_max_left _ _).trans_eq (H ⟨hs.1,hst⟩)
   rw [hsplit s ⟨hs.1,hst⟩]
