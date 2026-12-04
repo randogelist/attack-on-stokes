@@ -296,20 +296,129 @@
         "Mathlib.SetTheory.Cardinal.Finite",
         "Mathlib.Data.Set.Finite.Powerset"
       ]
+    },
+    {
+      "module": "Mathlib.Topology.Instances.ENNReal.Lemmas",
+      "path": "Mathlib/Topology/Instances/ENNReal/Lemmas.lean",
+      "upstream_blob": "21abe387b6a04a87a115c205a4446593a87e1f53",
+      "source_newlines": 942,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Data.ENNReal.BigOperators",
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "Mathlib.Topology.EMetricSpace.Lipschitz",
+        "Mathlib.Topology.Instances.NNReal.Lemmas",
+        "Mathlib.Topology.MetricSpace.Pseudo.Real",
+        "Mathlib.Topology.MetricSpace.ProperSpace.Real",
+        "Mathlib.Topology.Metrizable.Uniformity"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Bound",
+      "path": "Mathlib/Tactic/Bound.lean",
+      "upstream_blob": "3179e36a78b5c36041bfc3ee01a07b673b9c4118",
+      "source_newlines": 262,
+      "imports": [
+        "Aesop",
+        "Mathlib.Tactic.Bound.Attribute",
+        "Mathlib.Tactic.NormNum.Core",
+        "Mathlib.Tactic.Linarith.Frontend"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Finset.Update",
+      "path": "Mathlib/Data/Finset/Update.lean",
+      "upstream_blob": "2554f50ab5598beb6ffea78d388dd7955d80aae4",
+      "source_newlines": 126,
+      "imports": [
+        "Mathlib.Data.Finset.Pi",
+        "Mathlib.Data.Fintype.Defs",
+        "Mathlib.Logic.Function.DependsOn"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Prod.TProd",
+      "path": "Mathlib/Data/Prod/TProd.lean",
+      "upstream_blob": "5188a52ccf1468b11fe4f8a0566dd4114542b239",
+      "source_newlines": 164,
+      "imports": [
+        "Mathlib.Data.List.Nodup",
+        "Mathlib.Data.Set.Prod"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Set.UnionLift",
+      "path": "Mathlib/Data/Set/UnionLift.lean",
+      "upstream_blob": "85d18856b04edf854ba12869d90159f1f539a087",
+      "source_newlines": 173,
+      "imports": [
+        "Mathlib.Data.Set.Lattice",
+        "Mathlib.Order.Directed"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.Coset.Defs",
+      "path": "Mathlib/GroupTheory/Coset/Defs.lean",
+      "upstream_blob": "e50fde599d2ed370315e8ffdee6d70756451746d",
+      "source_newlines": 276,
+      "imports": [
+        "Mathlib.Algebra.Quotient",
+        "Mathlib.Algebra.Group.Action.Opposite",
+        "Mathlib.Algebra.Group.Subgroup.MulOpposite",
+        "Mathlib.GroupTheory.GroupAction.Defs",
+        "Mathlib.Algebra.Group.Pointwise.Set.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.MeasurableSpace.Basic",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/Basic.lean",
+      "upstream_blob": "4a14c61761e21644f115059459c770576fd08d05",
+      "source_newlines": 380,
+      "imports": [
+        "Mathlib.Algebra.Notation.Indicator",
+        "Mathlib.Data.Int.Cast.Pi",
+        "Mathlib.Data.Nat.Cast.Basic",
+        "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+        "Mathlib.Order.SupClosed"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.MeasurableSpace.Instances",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/Instances.lean",
+      "upstream_blob": "6c939e5717ea9810438a7f42f5593b9bf857f3d4",
+      "source_newlines": 74,
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+        "Mathlib.GroupTheory.GroupAction.IterateAct",
+        "Mathlib.Data.Rat.Init",
+        "Mathlib.Data.ZMod.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Disjointed",
+      "path": "Mathlib/Order/Disjointed.lean",
+      "upstream_blob": "9b50a1305c087e71c24dd68910f082e7df0df1c1",
+      "source_newlines": 348,
+      "imports": [
+        "Mathlib.Order.PartialSups",
+        "Mathlib.Order.Interval.Finset.Fin",
+        "Mathlib.Order.SuccPred.LinearLocallyFinite",
+        "Mathlib.Order.Interval.Finset.SuccPred"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+      "path": "Mathlib/Order/ConditionallyCompleteLattice/Indexed.lean",
+      "upstream_blob": "c3f5582bb7a2bc7ccfdc67c99d0e27ade1da7996",
+      "source_newlines": 711,
+      "imports": [
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed"
+      ]
     }
   ],
   "reused_prior_modules": [],
   "pending_mathlib_modules": [
-    "Mathlib.Topology.Instances.ENNReal.Lemmas",
-    "Mathlib.Tactic.Bound",
-    "Mathlib.Data.Finset.Update",
-    "Mathlib.Data.Prod.TProd",
-    "Mathlib.Data.Set.UnionLift",
-    "Mathlib.GroupTheory.Coset.Defs",
-    "Mathlib.MeasureTheory.MeasurableSpace.Basic",
-    "Mathlib.MeasureTheory.MeasurableSpace.Instances",
-    "Mathlib.Order.Disjointed",
-    "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
     "Mathlib.Order.Filter.AtTopBot.Tendsto",
     "Mathlib.Order.Filter.AtTopBot.Finite",
     "Mathlib.Order.Filter.AtTopBot.Prod",
@@ -349,9 +458,46 @@
     "Mathlib.Data.ENat.Basic",
     "Mathlib.Data.ENNReal.Basic",
     "Mathlib.SetTheory.Cardinal.Finite",
-    "Mathlib.Data.Set.Finite.Powerset"
+    "Mathlib.Data.Set.Finite.Powerset",
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Data.ENNReal.BigOperators",
+    "Mathlib.Topology.Order.LiminfLimsup",
+    "Mathlib.Topology.EMetricSpace.Lipschitz",
+    "Mathlib.Topology.Instances.NNReal.Lemmas",
+    "Mathlib.Topology.MetricSpace.Pseudo.Real",
+    "Mathlib.Topology.MetricSpace.ProperSpace.Real",
+    "Mathlib.Topology.Metrizable.Uniformity",
+    "Mathlib.Tactic.Bound.Attribute",
+    "Mathlib.Tactic.NormNum.Core",
+    "Mathlib.Tactic.Linarith.Frontend",
+    "Mathlib.Data.Finset.Pi",
+    "Mathlib.Logic.Function.DependsOn",
+    "Mathlib.Data.List.Nodup",
+    "Mathlib.Data.Set.Prod",
+    "Mathlib.Data.Set.Lattice",
+    "Mathlib.Order.Directed",
+    "Mathlib.Algebra.Quotient",
+    "Mathlib.Algebra.Group.Action.Opposite",
+    "Mathlib.Algebra.Group.Subgroup.MulOpposite",
+    "Mathlib.GroupTheory.GroupAction.Defs",
+    "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+    "Mathlib.Algebra.Notation.Indicator",
+    "Mathlib.Data.Int.Cast.Pi",
+    "Mathlib.Data.Nat.Cast.Basic",
+    "Mathlib.Order.SupClosed",
+    "Mathlib.GroupTheory.GroupAction.IterateAct",
+    "Mathlib.Data.Rat.Init",
+    "Mathlib.Data.ZMod.Defs",
+    "Mathlib.Order.PartialSups",
+    "Mathlib.Order.Interval.Finset.Fin",
+    "Mathlib.Order.SuccPred.LinearLocallyFinite",
+    "Mathlib.Order.Interval.Finset.SuccPred",
+    "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+    "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed"
   ],
-  "non_mathlib_import_frontier": [],
+  "non_mathlib_import_frontier": [
+    "Aesop"
+  ],
   "native_build": "NOT_REQUESTED",
   "live_caller_replacement": "NOT_VERIFIED",
   "caller_candidate": {
