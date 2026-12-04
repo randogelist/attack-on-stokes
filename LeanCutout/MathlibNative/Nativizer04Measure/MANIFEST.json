@@ -17,25 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 52,
-  "new_source_lines": 21008,
-  "mathlib_modules": 709,
-  "mathlib_source_lines": 197567,
+  "new_modules": 66,
+  "new_source_lines": 24462,
+  "mathlib_modules": 723,
+  "mathlib_source_lines": 201021,
   "pending": [
-    "Mathlib.Algebra.Ring.Regular",
-    "Mathlib.Data.EReal.Operations",
-    "Mathlib.Topology.Algebra.Order.Field",
-    "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
-    "Mathlib.Topology.Bornology.Real",
-    "Mathlib.Topology.Instances.Int",
-    "Mathlib.Topology.Order.MonotoneContinuity",
-    "Mathlib.Topology.Order.Real",
-    "Mathlib.Topology.UniformSpace.Real",
-    "Mathlib.Data.Finset.Pi",
-    "Mathlib.Logic.Function.DependsOn",
-    "Mathlib.Data.List.Nodup",
-    "Mathlib.Algebra.Quotient",
-    "Mathlib.Algebra.Group.Subgroup.MulOpposite",
     "Mathlib.GroupTheory.GroupAction.Defs",
     "Mathlib.Algebra.Notation.Indicator",
     "Mathlib.Order.SupClosed",
@@ -68,7 +54,30 @@
     "Mathlib.Topology.Separation.Hausdorff",
     "Mathlib.Order.Filter.AtTopBot.Map",
     "Mathlib.Order.Filter.AtTopBot.Monoid",
-    "Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving"
+    "Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving",
+    "Mathlib.Data.EReal.Basic",
+    "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+    "Mathlib.Order.Filter.AtTopBot.Field",
+    "Mathlib.Topology.Algebra.Field",
+    "Mathlib.Topology.Algebra.Order.Group",
+    "Mathlib.Topology.UniformSpace.Basic",
+    "Mathlib.Topology.Algebra.Group.Basic",
+    "Mathlib.Topology.MetricSpace.Bounded",
+    "Mathlib.Topology.Order.Bornology",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Data.Int.ConditionallyCompleteOrder",
+    "Mathlib.Topology.Instances.Discrete",
+    "Mathlib.Order.Filter.AtTopBot.Archimedean",
+    "Mathlib.Topology.MetricSpace.Basic",
+    "Mathlib.Topology.Homeomorph.Defs",
+    "Mathlib.Topology.Order.T5",
+    "Mathlib.Topology.ContinuousMap.Basic",
+    "Mathlib.Topology.MetricSpace.Cauchy",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Union",
+    "Mathlib.Data.Multiset.Pi",
+    "Mathlib.Algebra.Group.Subgroup.Defs",
+    "Mathlib.Algebra.Group.Submonoid.MulOpposite"
   ],
   "external_imports": [
     "Aesop",
@@ -4077,6 +4086,70 @@
     ],
     "Mathlib.MeasureTheory.Measure.Comap": [
       "Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving"
+    ],
+    "Mathlib.Algebra.Ring.Regular": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Algebra.GroupWithZero.Regular",
+      "Mathlib.Algebra.Ring.Defs"
+    ],
+    "Mathlib.Data.EReal.Operations": [
+      "Mathlib.Data.EReal.Basic",
+      "Batteries.Util.ProofWanted"
+    ],
+    "Mathlib.Topology.Algebra.Order.Field": [
+      "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+      "Mathlib.Order.Filter.AtTopBot.Field",
+      "Mathlib.Topology.Algebra.Field",
+      "Mathlib.Topology.Algebra.Order.Group"
+    ],
+    "Mathlib.Topology.Algebra.IsUniformGroup.Defs": [
+      "Mathlib.Topology.UniformSpace.Basic",
+      "Mathlib.Topology.Algebra.Group.Basic"
+    ],
+    "Mathlib.Topology.Bornology.Real": [
+      "Mathlib.Topology.MetricSpace.Bounded",
+      "Mathlib.Topology.Order.Bornology"
+    ],
+    "Mathlib.Topology.Instances.Int": [
+      "Mathlib.Data.Int.Interval",
+      "Mathlib.Data.Int.ConditionallyCompleteOrder",
+      "Mathlib.Topology.Instances.Discrete",
+      "Mathlib.Topology.MetricSpace.Bounded",
+      "Mathlib.Order.Filter.AtTopBot.Archimedean",
+      "Mathlib.Topology.MetricSpace.Basic",
+      "Mathlib.Topology.Order.Bornology"
+    ],
+    "Mathlib.Topology.Order.MonotoneContinuity": [
+      "Mathlib.Topology.Homeomorph.Defs",
+      "Mathlib.Topology.Order.LeftRightNhds"
+    ],
+    "Mathlib.Topology.Order.Real": [
+      "Mathlib.Data.EReal.Basic",
+      "Mathlib.Topology.Order.T5"
+    ],
+    "Mathlib.Topology.UniformSpace.Real": [
+      "Mathlib.Topology.ContinuousMap.Basic",
+      "Mathlib.Topology.MetricSpace.Cauchy"
+    ],
+    "Mathlib.Data.Finset.Pi": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Union",
+      "Mathlib.Data.Multiset.Pi",
+      "Mathlib.Logic.Function.DependsOn"
+    ],
+    "Mathlib.Logic.Function.DependsOn": [
+      "Mathlib.Data.Set.Restrict",
+      "Mathlib.Util.Delaborators"
+    ],
+    "Mathlib.Data.List.Nodup": [
+      "Mathlib.Data.List.Forall2"
+    ],
+    "Mathlib.Algebra.Quotient": [
+      "Mathlib.Tactic.Common"
+    ],
+    "Mathlib.Algebra.Group.Subgroup.MulOpposite": [
+      "Mathlib.Algebra.Group.Subgroup.Defs",
+      "Mathlib.Algebra.Group.Submonoid.MulOpposite"
     ]
   },
   "compiler_run": false,
