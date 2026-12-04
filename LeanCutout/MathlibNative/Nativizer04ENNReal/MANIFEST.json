@@ -18,29 +18,29 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 21,
-  "new_source_lines": 10209,
-  "mathlib_modules": 525,
-  "mathlib_source_lines": 142372,
+  "new_modules": 35,
+  "new_source_lines": 15910,
+  "mathlib_modules": 539,
+  "mathlib_source_lines": 148073,
   "pending": [
-    "Mathlib.Order.ConditionallyCompleteLattice.Basic",
-    "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed",
-    "Mathlib.Algebra.Module.NatInt",
-    "Mathlib.GroupTheory.GroupAction.Hom",
-    "Mathlib.Algebra.Group.Prod",
-    "Mathlib.Algebra.Order.Archimedean.Defs",
-    "Mathlib.Algebra.Order.Floor.Semiring",
-    "Mathlib.Data.Rat.Floor",
-    "Mathlib.Algebra.Order.Group.Basic",
-    "Mathlib.Algebra.Order.Ring.Pow",
-    "Mathlib.Data.Set.Lattice.Image",
-    "Mathlib.Order.Interval.Set.LinearOrder",
-    "Mathlib.Algebra.Order.Group.Pointwise.Bounds",
-    "Mathlib.Algebra.GroupWithZero.Action.End",
     "Mathlib.Algebra.Module.Defs",
     "Mathlib.Algebra.Module.Torsion.Free",
     "Mathlib.Algebra.Order.GroupWithZero.Action.Synonym",
-    "Mathlib.Algebra.GroupWithZero.Action.Units"
+    "Mathlib.Algebra.GroupWithZero.Action.Units",
+    "Mathlib.Data.Set.Lattice",
+    "Mathlib.Order.ConditionallyCompleteLattice.Defs",
+    "Mathlib.Order.ConditionallyCompletePartialOrder.Basic",
+    "Mathlib.Order.GaloisConnection.Basic",
+    "Mathlib.Algebra.Group.Hom.CompTypeclasses",
+    "Mathlib.Algebra.Regular.SMul",
+    "Mathlib.Algebra.Ring.Action.Basic",
+    "Mathlib.Algebra.Order.Floor.Defs",
+    "Mathlib.Algebra.Order.Round",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Algebra.Group.Action.Hom"
   ],
   "external_imports": [
     "Aesop",
@@ -3095,6 +3095,81 @@
       "Mathlib.Algebra.Order.Monoid.Unbundled.Pow",
       "Mathlib.Algebra.Order.Ring.Defs",
       "Mathlib.Order.Hom.Basic",
+      "Mathlib.Algebra.GroupWithZero.Action.Units"
+    ],
+    "Mathlib.Order.ConditionallyCompleteLattice.Basic": [
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Order.ConditionallyCompleteLattice.Defs",
+      "Mathlib.Order.ConditionallyCompletePartialOrder.Basic"
+    ],
+    "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed": [
+      "Mathlib.Order.ConditionallyCompletePartialOrder.Basic",
+      "Mathlib.Order.GaloisConnection.Basic"
+    ],
+    "Mathlib.Algebra.Module.NatInt": [
+      "Mathlib.Algebra.Module.Defs",
+      "Mathlib.Data.Int.Cast.Lemmas"
+    ],
+    "Mathlib.GroupTheory.GroupAction.Hom": [
+      "Mathlib.Algebra.Group.Hom.CompTypeclasses",
+      "Mathlib.Algebra.Module.Defs",
+      "Mathlib.Algebra.Notation.Prod",
+      "Mathlib.Algebra.Regular.SMul",
+      "Mathlib.Algebra.Ring.Action.Basic"
+    ],
+    "Mathlib.Algebra.Group.Prod": [
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Group.Hom.Basic",
+      "Mathlib.Algebra.Group.Opposite",
+      "Mathlib.Algebra.Group.Torsion",
+      "Mathlib.Algebra.Group.Units.Hom",
+      "Mathlib.Algebra.Notation.Pi.Defs",
+      "Mathlib.Algebra.Notation.Prod",
+      "Mathlib.Logic.Equiv.Prod",
+      "Mathlib.Tactic.TermCongr"
+    ],
+    "Mathlib.Algebra.Order.Archimedean.Defs": [
+      "Mathlib.Algebra.Order.Ring.Defs",
+      "Mathlib.Algebra.Order.Group.OrderIso",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Pow"
+    ],
+    "Mathlib.Algebra.Order.Floor.Semiring": [
+      "Mathlib.Algebra.Order.Floor.Defs",
+      "Mathlib.Order.Interval.Set.Defs"
+    ],
+    "Mathlib.Data.Rat.Floor": [
+      "Mathlib.Algebra.Order.Round",
+      "Mathlib.Data.Rat.Cast.Order",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Mathlib.Algebra.Order.Group.Basic": [
+      "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+      "Mathlib.Algebra.Order.Monoid.Defs",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Pow"
+    ],
+    "Mathlib.Algebra.Order.Ring.Pow": [
+      "Mathlib.Data.Nat.Cast.Commute",
+      "Mathlib.Data.Nat.Cast.Order.Ring",
+      "Mathlib.Tactic.Abel"
+    ],
+    "Mathlib.Data.Set.Lattice.Image": [
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Tactic.Monotonicity.Attr"
+    ],
+    "Mathlib.Order.Interval.Set.LinearOrder": [
+      "Mathlib.Order.Interval.Set.Basic"
+    ],
+    "Mathlib.Algebra.Order.Group.Pointwise.Bounds": [
+      "Mathlib.Algebra.Order.Group.OrderIso",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual",
+      "Mathlib.Order.Bounds.OrderIso",
+      "Mathlib.Order.GaloisConnection.Basic",
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic"
+    ],
+    "Mathlib.Algebra.GroupWithZero.Action.End": [
+      "Mathlib.Algebra.Group.Action.Hom",
+      "Mathlib.Algebra.Group.Equiv.Defs",
       "Mathlib.Algebra.GroupWithZero.Action.Units"
     ]
   },
