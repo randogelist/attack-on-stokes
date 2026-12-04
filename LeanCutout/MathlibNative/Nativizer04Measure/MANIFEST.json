@@ -17,22 +17,13 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 286,
-  "new_source_lines": 102448,
-  "mathlib_modules": 943,
-  "mathlib_source_lines": 279007,
+  "new_modules": 301,
+  "new_source_lines": 107556,
+  "mathlib_modules": 958,
+  "mathlib_source_lines": 284115,
   "pending": [
-    "Mathlib.Topology.Separation.Regular",
     "Mathlib.Topology.EMetricSpace.Basic",
-    "Mathlib.Algebra.Group.Submonoid.Defs",
-    "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
-    "Mathlib.Algebra.Group.Submonoid.Basic",
-    "Mathlib.Order.Interval.Multiset",
-    "Mathlib.Data.Finset.Order",
-    "Mathlib.Order.Atoms",
-    "Mathlib.Data.Finset.Preimage",
     "Mathlib.Order.CompleteLattice.Finset",
-    "Mathlib.Data.Fintype.Prod",
     "Mathlib.Algebra.Module.Torsion.Field",
     "Mathlib.Algebra.Order.AddTorsor",
     "Mathlib.MeasureTheory.OuterMeasure.OfFunction",
@@ -82,12 +73,6 @@
     "Mathlib.Topology.Order.IsLUB",
     "Mathlib.Topology.EMetricSpace.Pi",
     "Mathlib.Topology.Bornology.Basic",
-    "Mathlib.Data.List.Flatten",
-    "Mathlib.Data.List.Pairwise",
-    "Mathlib.Data.List.Range",
-    "Mathlib.Data.List.Rotate",
-    "Mathlib.Data.List.ProdSigma",
-    "Mathlib.Data.List.Lex",
     "Mathlib.Topology.MetricSpace.Pseudo.Defs",
     "Mathlib.Topology.Metrizable.Basic",
     "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
@@ -96,7 +81,14 @@
     "Mathlib.Data.ENNReal.Lemmas",
     "Mathlib.Tactic.Continuity",
     "Mathlib.Topology.Defs.Basic",
-    "Mathlib.Topology.Maps.Basic"
+    "Mathlib.Topology.Maps.Basic",
+    "Mathlib.Data.List.Chain",
+    "Mathlib.Algebra.Group.Subsemigroup.Defs",
+    "Mathlib.Algebra.Group.Subsemigroup.Basic",
+    "Mathlib.Order.ModularLattice",
+    "Mathlib.Data.Finset.Sigma",
+    "Mathlib.Topology.Compactness.Lindelof",
+    "Mathlib.Topology.Connected.Clopen"
   ],
   "external_imports": [
     "Aesop",
@@ -5325,6 +5317,82 @@
     "Mathlib.Order.Interval.Set.OrdConnectedComponent": [
       "Mathlib.Order.Interval.Set.OrdConnected",
       "Mathlib.Data.Set.Lattice.Image"
+    ],
+    "Mathlib.Data.List.Flatten": [
+      "Mathlib.Tactic.GCongr.Core"
+    ],
+    "Mathlib.Data.List.Pairwise": [
+      "Batteries.Data.List.Pairwise",
+      "Mathlib.Logic.Pairwise",
+      "Mathlib.Logic.Relation",
+      "Batteries.Data.List.Lemmas"
+    ],
+    "Mathlib.Data.List.Range": [
+      "Mathlib.Data.List.Chain"
+    ],
+    "Mathlib.Data.List.Rotate": [
+      "Mathlib.Data.List.Nodup",
+      "Mathlib.Data.List.Infix",
+      "Mathlib.Data.Quot"
+    ],
+    "Mathlib.Data.List.ProdSigma": [
+      "Mathlib.Data.List.Defs",
+      "Mathlib.Tactic.Attr.Core",
+      "Mathlib.Tactic.Common"
+    ],
+    "Mathlib.Data.List.Lex": [
+      "Mathlib.Data.List.Basic",
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Order.RelClasses"
+    ],
+    "Mathlib.Algebra.Group.Submonoid.Defs": [
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Group.Subsemigroup.Defs",
+      "Mathlib.Tactic.FastInstance",
+      "Mathlib.Data.Set.Insert"
+    ],
+    "Mathlib.Algebra.Group.Subsemigroup.MulOpposite": [
+      "Mathlib.Algebra.Group.Subsemigroup.Basic",
+      "Mathlib.Algebra.Opposites"
+    ],
+    "Mathlib.Algebra.Group.Submonoid.Basic": [
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Group.Submonoid.Defs",
+      "Mathlib.Algebra.Group.Subsemigroup.Basic",
+      "Mathlib.Algebra.Group.Units.Defs"
+    ],
+    "Mathlib.Order.Interval.Multiset": [
+      "Mathlib.Order.Interval.Finset.Basic"
+    ],
+    "Mathlib.Data.Finset.Order": [
+      "Mathlib.Data.Finset.Defs",
+      "Mathlib.Data.Multiset.ZeroCons",
+      "Mathlib.Order.Directed"
+    ],
+    "Mathlib.Order.Atoms": [
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Data.SetLike.Basic",
+      "Mathlib.Order.ModularLattice",
+      "Mathlib.Order.SuccPred.Basic",
+      "Mathlib.Order.WellFounded",
+      "Mathlib.Tactic.Nontriviality",
+      "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+      "Mathlib.Tactic.Attr.Core"
+    ],
+    "Mathlib.Data.Fintype.Prod": [
+      "Mathlib.Data.Finset.Prod",
+      "Mathlib.Data.Fintype.EquivFin"
+    ],
+    "Mathlib.Data.Finset.Preimage": [
+      "Mathlib.Data.Finset.Pi",
+      "Mathlib.Data.Finset.Sigma",
+      "Mathlib.Data.Set.Finite.Basic"
+    ],
+    "Mathlib.Topology.Separation.Regular": [
+      "Mathlib.Topology.Compactness.Lindelof",
+      "Mathlib.Topology.Separation.Hausdorff",
+      "Mathlib.Topology.Connected.Clopen",
+      "Mathlib.Tactic.CrossRefAttribute"
     ]
   },
   "compiler_run": false,
