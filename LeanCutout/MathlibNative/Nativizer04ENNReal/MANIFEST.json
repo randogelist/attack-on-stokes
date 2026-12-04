@@ -18,31 +18,28 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 91,
-  "new_source_lines": 31006,
-  "mathlib_modules": 595,
-  "mathlib_source_lines": 163169,
+  "new_modules": 105,
+  "new_source_lines": 33566,
+  "mathlib_modules": 609,
+  "mathlib_source_lines": 165729,
   "pending": [
-    "Mathlib.Algebra.Order.Nonneg.Ring",
-    "Mathlib.Algebra.Order.Positive.Ring",
-    "Mathlib.Algebra.BigOperators.Group.List.Defs",
-    "Mathlib.Data.List.TakeDrop",
-    "Mathlib.Data.List.Forall2",
-    "Mathlib.Data.List.Perm.Basic",
-    "Mathlib.Tactic.NormNum.Inv",
-    "Mathlib.Tactic.NormNum.Pow",
-    "Mathlib.Data.PNat.Equiv",
-    "Mathlib.Data.Bool.Set",
-    "Mathlib.Data.Nat.Set",
-    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm",
-    "Mathlib.Tactic.Linarith.Preprocessing",
-    "Mathlib.Tactic.Linarith.Verification",
     "Mathlib.Util.ElabWithoutMVars",
     "Mathlib.Tactic.NormNum.Abs",
     "Mathlib.Tactic.NormNum.DivMod",
     "Mathlib.Tactic.NormNum.Eq",
     "Mathlib.Tactic.NormNum.Ineq",
-    "Mathlib.Tactic.NormNum.OfScientific"
+    "Mathlib.Tactic.NormNum.OfScientific",
+    "Mathlib.Algebra.Order.Nonneg.Lattice",
+    "Mathlib.Algebra.Order.Ring.InjSurj",
+    "Mathlib.Data.List.Defs",
+    "Mathlib.Data.List.Basic",
+    "Mathlib.Data.List.InsertIdx",
+    "Mathlib.Tactic.Linarith.Datatypes",
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.PositiveVector",
+    "Mathlib.Lean.Meta.Tactic.Rewrite",
+    "Mathlib.Tactic.CancelDenoms.Core",
+    "Mathlib.Tactic.Zify",
+    "Mathlib.Tactic.Linarith.Parsing"
   ],
   "external_imports": [
     "Aesop",
@@ -57,6 +54,8 @@
     "Batteries.CodeAction.Attr",
     "Batteries.Control.Nondet.Basic",
     "Batteries.Data.List.Basic",
+    "Batteries.Data.List.Lemmas",
+    "Batteries.Data.List.Perm",
     "Batteries.Data.Nat.Lemmas",
     "Batteries.Lean.Except",
     "Batteries.Lean.Expr",
@@ -3471,6 +3470,72 @@
       "Mathlib.Algebra.Field.Defs",
       "Mathlib.Algebra.Order.GroupWithZero.Canonical",
       "Mathlib.Algebra.Order.Ring.Canonical"
+    ],
+    "Mathlib.Algebra.Order.Nonneg.Ring": [
+      "Mathlib.Algebra.Order.GroupWithZero.Canonical",
+      "Mathlib.Algebra.Order.Nonneg.Basic",
+      "Mathlib.Algebra.Order.Nonneg.Lattice",
+      "Mathlib.Algebra.Order.Ring.InjSurj",
+      "Mathlib.Tactic.FastInstance"
+    ],
+    "Mathlib.Algebra.Order.Positive.Ring": [
+      "Mathlib.Algebra.Order.Ring.Defs",
+      "Mathlib.Algebra.Ring.InjSurj",
+      "Mathlib.Tactic.FastInstance"
+    ],
+    "Mathlib.Algebra.BigOperators.Group.List.Defs": [
+      "Mathlib.Algebra.Group.Defs",
+      "Batteries.Data.List.Lemmas"
+    ],
+    "Mathlib.Data.List.TakeDrop": [
+      "Mathlib.Data.List.Defs",
+      "Mathlib.Tactic.Common",
+      "Mathlib.Logic.Function.Iterate"
+    ],
+    "Mathlib.Data.List.Forall2": [
+      "Mathlib.Data.List.Basic",
+      "Mathlib.Logic.Relator"
+    ],
+    "Mathlib.Data.List.Perm.Basic": [
+      "Batteries.Data.List.Perm",
+      "Mathlib.Logic.Relation",
+      "Mathlib.Data.List.Forall2",
+      "Mathlib.Data.List.InsertIdx"
+    ],
+    "Mathlib.Tactic.NormNum.Inv": [
+      "Mathlib.Data.Rat.Cast.CharZero",
+      "Mathlib.Tactic.NormNum.Basic"
+    ],
+    "Mathlib.Tactic.NormNum.Pow": [
+      "Mathlib.Data.Int.Cast.Lemmas",
+      "Mathlib.Tactic.NormNum.Basic"
+    ],
+    "Mathlib.Data.PNat.Equiv": [
+      "Mathlib.Data.PNat.Defs",
+      "Mathlib.Logic.Equiv.Defs"
+    ],
+    "Mathlib.Data.Bool.Set": [
+      "Mathlib.Data.Set.Insert"
+    ],
+    "Mathlib.Data.Nat.Set": [
+      "Mathlib.Data.Set.Image"
+    ],
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm": [
+      "Mathlib.Tactic.Linarith.Datatypes",
+      "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.PositiveVector"
+    ],
+    "Mathlib.Tactic.Linarith.Preprocessing": [
+      "Mathlib.Control.Basic",
+      "Mathlib.Lean.Meta.Tactic.Rewrite",
+      "Mathlib.Tactic.Linarith.Datatypes",
+      "Mathlib.Util.AtomM",
+      "Mathlib.Tactic.CancelDenoms.Core",
+      "Mathlib.Tactic.Zify"
+    ],
+    "Mathlib.Tactic.Linarith.Verification": [
+      "Mathlib.Util.Qq",
+      "Mathlib.Tactic.Linarith.Datatypes",
+      "Mathlib.Tactic.Linarith.Parsing"
     ]
   },
   "compiler_run": false,
