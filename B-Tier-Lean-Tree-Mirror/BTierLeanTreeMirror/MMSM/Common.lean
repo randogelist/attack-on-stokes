@@ -1,5 +1,6 @@
 import BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass
 import Mathlib.Data.Real.Basic
+import BTierLeanTreeMirror.NativeImports.Nativizer05.IndexedSetCore
 
 /-!
 # MMSM common and native endpoint
@@ -30,7 +31,7 @@ structure Model (D : Type u) where
   trace : Witness → D
   regular : Set D
 
-def Model.admitted {D : Type u} (M : Model D) : Set D := Set.range M.trace
+def Model.admitted {D : Type u} (M : Model D) : Set D := NativeImports.Nativizer05.IndexedSetCore.range M.trace
 
 /-- Load-bearing native order inside the selected global model:
 M4 → M3 → M1/M2, with soundness supplied by the exact readout. -/
@@ -62,11 +63,8 @@ theorem full_of_null_gap {D : Type u} [MeasurableSpace D]
     (μ : Measure D) [IsProbabilityMeasure μ] {W A : Set D}
     (hW : μ W = 1) (hgap : μ (W \ A) = 0) : μ A = 1 := by
   classical
-  have hsub : W ⊆ A ∪ (W \ A) := by
-    intro x hx
-    by_cases ha : x ∈ A
-    · exact Or.inl ha
-    · exact Or.inr ⟨hx, ha⟩
+  have hsub : W ⊆ A ∪ (W \ A) :=
+    NativeImports.Nativizer05.IndexedSetCore.subset_union_diff W A
   apply le_antisymm NativeImports.Nativizer02.ProbabilityMass.prob_le_one
   calc
     1 = μ W := hW.symm
@@ -82,11 +80,9 @@ theorem frontier_null_exceptions {D : Type u} [MeasurableSpace D]
   obtain ⟨hA, hs, hfull⟩ := h
   have hcompl : μ M.admittedᶜ = 0 := (NativeImports.Nativizer02.ProbabilityMass.prob_compl_eq_zero_iff hA).2 hfull
   constructor
-  · apply measure_mono_null _ hcompl
-    intro a ha hadmitted
-    exact ha (hs hadmitted)
-  · apply measure_mono_null _ hcompl
-    intro a ha
-    exact ha.2
+  · exact measure_mono_null
+      (NativeImports.Nativizer05.IndexedSetCore.compl_subset_compl hs) hcompl
+  · exact measure_mono_null
+      (NativeImports.Nativizer05.IndexedSetCore.diff_subset_compl M.regular M.admitted) hcompl
 
 end BTierLeanTreeMirror.MMSM

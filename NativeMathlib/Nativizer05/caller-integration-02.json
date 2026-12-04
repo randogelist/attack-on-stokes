@@ -1,0 +1,54 @@
+{
+  "schema": "nativizer-caller-source-integration-v1",
+  "batch": "N5-02",
+  "classification": "PREPARED_LIVE_CALLER_SET_LAYER_NOT_VERIFIED",
+  "upstream_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "base_caller_commit": "44cb193ef2b9a3d8b3095b53399b3d1ba9b6e409",
+  "core": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer05/IndexedSetCore.lean",
+  "core_imports": [
+    "Init"
+  ],
+  "source_modules": [
+    "Mathlib.Data.Set.Defs",
+    "Mathlib.Data.Set.Operations",
+    "Mathlib.Order.SetNotation"
+  ],
+  "source_closure": "NativeMathlib/Nativizer05/closure.json",
+  "changed_callers": [
+    {
+      "path": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean",
+      "base_blob": "3c3066dccd53e2ecbf4e98a72c9527c2e9bc8fb6",
+      "endpoints": [
+        "Model.admitted",
+        "full_of_null_gap",
+        "frontier_null_exceptions"
+      ]
+    },
+    {
+      "path": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
+      "base_blob": "9eb223839922a4871c0cbb63f3d49b8ec74fee2e",
+      "endpoints": [
+        "Windows.admitted",
+        "Windows.allAdmitted",
+        "Windows.admitted_antitone"
+      ]
+    },
+    {
+      "path": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Action.lean",
+      "base_blob": "0d7a9ac0a8633719bbb65bce98fc08b405fd4dea",
+      "endpoints": [
+        "coverage_of_cutoffs"
+      ]
+    }
+  ],
+  "new_native_theorems": [
+    "subset_union_diff",
+    "compl_subset_compl",
+    "diff_subset_compl",
+    "univ_diff_eq_compl",
+    "range_subset_of_lift"
+  ],
+  "boundary": "Native predicate definitions and proofs are definitionally intended to agree with the canonical Mathlib set API; public mathematical types and measure machinery remain unchanged. No Mathlib module retirement or proof pass is asserted.",
+  "native_build": "NOT_REQUESTED",
+  "verified_replacement": false
+}

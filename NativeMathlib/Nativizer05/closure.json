@@ -1063,5 +1063,10 @@
     "record": "NativeMathlib/Nativizer05/caller-integration.json",
     "status": "PREPARED_UNCOMPILED",
     "mathlib_import_retired": false
+  },
+  "caller_set_layer_candidate": {
+    "record": "NativeMathlib/Nativizer05/caller-integration-02.json",
+    "status": "PREPARED_UNCOMPILED",
+    "mathlib_import_retired": false
   }
 }

@@ -27,8 +27,8 @@ namespace Windows
 
 variable {D : Type u} (W : Windows.{u,v} D)
 
-def admitted (n : Nat) : Set D := Set.range (W.trace n)
-def allAdmitted : Set D := ⋂ n, W.admitted n
+def admitted (n : Nat) : Set D := NativeImports.Nativizer05.IndexedSetCore.range (W.trace n)
+def allAdmitted : Set D := NativeImports.Nativizer05.IndexedSetCore.iInter W.admitted
 
 /-- Membership of the all-window trace set through the native indexed-set core. -/
 theorem mem_allAdmitted_iff (a : D) : a ∈ W.allAdmitted ↔ ∀ n, a ∈ W.admitted n := by
@@ -37,7 +37,8 @@ theorem mem_allAdmitted_iff (a : D) : a ∈ W.allAdmitted ↔ ∀ n, a ∈ W.adm
   exact NativeImports.Nativizer05.IndexedSetCore.mem_iInter
 
 theorem admitted_antitone : Antitone W.admitted :=
-  fun _ _ hmn _ ha => W.shorten hmn ha
+  fun m n hmn =>
+    NativeImports.Nativizer05.IndexedSetCore.range_subset_of_lift (W.trace n) (W.trace m) (W.shorten hmn)
 
 /-- Exact selected realization at the trace-image boundary. -/
 abbrev Realizes (M : Model.{u,w} D) : Prop :=

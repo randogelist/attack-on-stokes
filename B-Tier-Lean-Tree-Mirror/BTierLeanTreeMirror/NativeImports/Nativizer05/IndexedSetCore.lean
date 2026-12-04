@@ -78,4 +78,57 @@ theorem finiteTraces_exhaust {D : Type u} {W : Type v}
     | intro x hx =>
       exact mem_iUnion.mpr ⟨cost x, x, hx, Nat.le_refl _⟩
 
+/-- Source-derived pointwise inclusion (Mathlib `Set.Subset`). -/
+def subset {D : Type u} (A B : Pred D) : Prop :=
+  ∀ ⦃x : D⦄, A x → B x
+
+/-- Source-derived binary union (Mathlib `Set.union`). -/
+def union {D : Type u} (A B : Pred D) : Pred D :=
+  fun x => A x ∨ B x
+
+/-- Source-derived relative complement (Mathlib `Set.diff`). -/
+def diff {D : Type u} (A B : Pred D) : Pred D :=
+  fun x => A x ∧ ¬ B x
+
+/-- Source-derived complement (Mathlib `Set.compl`). -/
+def compl {D : Type u} (A : Pred D) : Pred D :=
+  fun x => ¬ A x
+
+/-- Source-derived universal predicate (Mathlib `Set.univ`). -/
+def univ (D : Type u) : Pred D := fun _ => True
+
+/-- A set lies in the union of an arbitrary target and its own residual. -/
+theorem subset_union_diff {D : Type u} (W A : Pred D) :
+    subset W (union A (diff W A)) := by
+  intro x hx
+  classical
+  by_cases ha : A x
+  · exact Or.inl ha
+  · exact Or.inr ⟨hx, ha⟩
+
+/-- Sound admission reverses inclusion of complements. -/
+theorem compl_subset_compl {D : Type u} {A R : Pred D}
+    (h : subset A R) : subset (compl R) (compl A) :=
+  fun hx ha => hx (h ha)
+
+/-- The regular-to-admitted gap lies in the complement of admission. -/
+theorem diff_subset_compl {D : Type u} (R A : Pred D) :
+    subset (diff R A) (compl A) :=
+  fun hx => hx.2
+
+/-- Universal set difference is exactly complement. -/
+theorem univ_diff_eq_compl {D : Type u} (A : Pred D) :
+    diff (univ D) A = compl A := by
+  apply funext
+  intro x
+  apply propext
+  exact ⟨fun h => h.2, fun h => ⟨True.intro, h⟩⟩
+
+/-- Source-derived trace range inclusion from a shortening law. -/
+theorem range_subset_of_lift {D : Type u} {X Y : Type v}
+    (f : X → D) (g : Y → D)
+    (lift : ∀ ⦃a : D⦄, (∃ x, f x = a) → ∃ y, g y = a) :
+    subset (range f) (range g) :=
+  fun h => lift h
+
 end BTierLeanTreeMirror.NativeImports.Nativizer05.IndexedSetCore

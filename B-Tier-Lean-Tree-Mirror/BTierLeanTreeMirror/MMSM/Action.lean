@@ -26,9 +26,8 @@ theorem coverage_of_cutoffs {D : Type u} [MeasurableSpace D]
   have hfailure : μ M.regularᶜ = 0 :=
     measure_mono_null hbreak (measure_iUnion_null hnull)
   have hgap : μ (Set.univ \ M.regular) = 0 := by
-    have hset : Set.univ \ M.regular = M.regularᶜ := by
-      ext a
-      simp
+    have hset : Set.univ \ M.regular = M.regularᶜ :=
+      NativeImports.Nativizer05.IndexedSetCore.univ_diff_eq_compl M.regular
     rw [hset]
     exact hfailure
   have hregular : μ M.regular = 1 :=
