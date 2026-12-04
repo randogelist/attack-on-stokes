@@ -18,16 +18,15 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 133,
-  "new_source_lines": 39788,
-  "mathlib_modules": 637,
-  "mathlib_source_lines": 171951,
+  "new_modules": 147,
+  "new_source_lines": 43013,
+  "mathlib_modules": 651,
+  "mathlib_source_lines": 175176,
   "pending": [
-    "Mathlib.Order.Interval.Set.OrdConnected",
-    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes",
-    "Mathlib.Algebra.Order.Group.PosPart",
-    "Mathlib.Data.Nat.Factorial.Basic",
-    "Mathlib.Data.Int.CharZero"
+    "Mathlib.Order.Interval.Set.Image",
+    "Mathlib.Data.Set.Notation",
+    "Mathlib.Data.Set.Pairwise.Basic",
+    "Mathlib.Data.SetLike.Basic"
   ],
   "external_imports": [
     "Aesop",
@@ -3670,6 +3669,72 @@
       "Mathlib.Algebra.Order.Hom.Basic",
       "Mathlib.Data.NNRat.Defs",
       "Mathlib.Tactic.Positivity.Core"
+    ],
+    "Mathlib.Order.Interval.Set.OrdConnected": [
+      "Mathlib.Order.Interval.Set.OrderEmbedding",
+      "Mathlib.Order.Antichain",
+      "Mathlib.Order.SetNotation"
+    ],
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Algebra.Order.Group.PosPart": [
+      "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+      "Mathlib.Algebra.Notation"
+    ],
+    "Mathlib.Data.Nat.Factorial.Basic": [
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Tactic.Common",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.Monotonicity.Attr"
+    ],
+    "Mathlib.Data.Int.CharZero": [
+      "Mathlib.Algebra.Notation.Support",
+      "Mathlib.Data.Int.Cast.Field",
+      "Mathlib.Data.Int.Cast.Lemmas",
+      "Mathlib.Data.Int.Cast.Pi"
+    ],
+    "Mathlib.Order.Interval.Set.OrderEmbedding": [
+      "Mathlib.Order.Interval.Set.UnorderedInterval",
+      "Mathlib.Order.Hom.Basic"
+    ],
+    "Mathlib.Order.Antichain": [
+      "Mathlib.Order.Bounds.Basic",
+      "Mathlib.Order.Preorder.Chain"
+    ],
+    "Mathlib.Algebra.Notation": [
+      "Mathlib.Tactic.Translate.ToAdditive"
+    ],
+    "Mathlib.Algebra.Notation.Support": [
+      "Mathlib.Algebra.Notation.Pi.Basic",
+      "Mathlib.Algebra.Notation.Prod",
+      "Mathlib.Data.Set.Image"
+    ],
+    "Mathlib.Data.Int.Cast.Field": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.Ring.Int.Defs"
+    ],
+    "Mathlib.Data.Int.Cast.Pi": [
+      "Mathlib.Data.Int.Notation",
+      "Mathlib.Tactic.Push.Attr"
+    ],
+    "Mathlib.Order.Interval.Set.UnorderedInterval": [
+      "Mathlib.Data.Set.Order",
+      "Mathlib.Order.Bounds.Basic",
+      "Mathlib.Order.Interval.Set.Image",
+      "Mathlib.Order.Interval.Set.LinearOrder",
+      "Mathlib.Tactic.Common",
+      "Mathlib.Order.MinMax"
+    ],
+    "Mathlib.Order.Preorder.Chain": [
+      "Mathlib.Data.Set.Notation",
+      "Mathlib.Data.Set.Pairwise.Basic",
+      "Mathlib.Data.SetLike.Basic",
+      "Mathlib.Order.Directed",
+      "Mathlib.Order.Hom.Set"
+    ],
+    "Mathlib.Data.Set.Order": [
+      "Mathlib.Data.Set.Basic"
     ]
   },
   "compiler_run": false,
