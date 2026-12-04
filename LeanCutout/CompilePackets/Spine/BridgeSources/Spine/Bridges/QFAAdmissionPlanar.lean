@@ -105,6 +105,7 @@ theorem planar_lowSq_small (a : Field (euclidean 2)) {ε : ℝ}
     constructor
     · intro h
       by_contra hn
+      have hnorm : 0 < ‖ξ‖ := norm_pos_iff.mpr hn
       have hp : 0 < radius ξ ^ 2 := by
         unfold radius
         positivity
@@ -125,7 +126,9 @@ theorem planar_lowSq_small (a : Field (euclidean 2)) {ε : ℝ}
   have ev : ∀ᶠ n : ℕ in atTop, μ (L n) < ENNReal.ofReal ε :=
     (tendsto_order.mp tend).2 _ (ENNReal.ofReal_pos.mpr hε)
   obtain ⟨n, hn⟩ := eventually_atTop.mp ev
-  exact ⟨k n, hk n, (hμ n) ▸ hn n le_rfl⟩
+  have hs : μ (L n) < ENNReal.ofReal ε := hn n le_rfl
+  rw [hμ] at hs
+  exact ⟨k n, hk n, hs⟩
 
 /-- The outstanding native weak-momentum estimate on every original
 planar energy path. The constant may depend on the initial datum and
@@ -268,9 +271,9 @@ theorem QFA2_operator_of_small_clock {ν : ℝ} (hν : 0 < ν)
     dsimp [T]
     rw [Real.log_exp]
     field_simp [hc.ne']
-  have contradiction := bound.trans (sub.trans total)
-  rw [exactIntegral] at contradiction
-  linarith only [contradiction]
+  have hcontra := bound.trans (sub.trans total)
+  rw [exactIntegral] at hcontra
+  linarith only [hcontra]
 
 /-- Receiving bridge for the remaining planar momentum port.
 The threshold and the quantifiers are the frozen MMSM ones. -/
