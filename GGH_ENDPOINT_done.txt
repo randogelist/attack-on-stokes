@@ -1,0 +1,7 @@
+WORKED_THROUGH_BEGIN
+former_path: GGH_ENDPOINT.txt
+original_blob: e06a7f519523a0f05c8e7de9c08d663af0dd5240
+disposition: moved byte-for-byte to endpoints/GGH_ENDPOINT.txt
+role: supporting frozen GGH endpoint; not routine MMSM input
+evidence_promotion: none
+WORKED_THROUGH_END

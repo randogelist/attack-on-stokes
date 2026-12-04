@@ -1,0 +1,7 @@
+WORKED_THROUGH_BEGIN
+former_path: PROJECT_GOAL.txt
+original_blob: 3f4a6094c96fb327b241d1c8c1d326d98ba27922
+disposition: reduced without changing GGH_REGULAR_REPRESENTATION; MMSM named as active B-Tier scope
+exact_original: docs/archive/PROJECT_GOAL_2026-12-01.txt
+evidence_promotion: none
+WORKED_THROUGH_END
