@@ -1,6 +1,6 @@
 {
   "schema": "stokes-mathlib-native-cutout-v1",
-  "status": "PARTIAL_STATIC_IMPORT_EXTRACTION_UNCOMPILED",
+  "status": "STATIC_MATHLIB_IMPORT_CLOSURE_PREPARED_UNCOMPILED",
   "source_repository": "leanprover-community/mathlib4",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "project_source_revision": "ecc2d9409efcdfa1883197f1e5c3114f87b63eb6",
@@ -10,20 +10,9 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Data.Set.Basic"
   ],
-  "mathlib_modules": 130,
-  "mathlib_source_lines": 36027,
-  "pending": [
-    "Mathlib.Tactic.Substs",
-    "Mathlib.Tactic.CongrExclamation",
-    "Mathlib.Tactic.Core",
-    "Mathlib.Tactic.GCongr.ForwardAttr",
-    "Mathlib.Logic.IsEmpty.Defs",
-    "Mathlib.Logic.Relator",
-    "Mathlib.Lean.Meta",
-    "Mathlib.Lean.Name",
-    "Mathlib.Data.FunLike.Embedding",
-    "Mathlib.Logic.Relation"
-  ],
+  "mathlib_modules": 144,
+  "mathlib_source_lines": 39967,
+  "pending": [],
   "external_imports": [
     "Aesop.BuiltinRules",
     "Aesop.Frontend",
@@ -57,8 +46,10 @@
     "ImportGraph.Imports.RequiredModules",
     "ImportGraph.Tools",
     "Init.Core",
+    "Lean.Compiler.CSimpAttr",
     "Lean.Compiler.IR.CompilerM",
     "Lean.Compiler.NoncomputableAttr",
+    "Lean.Data.AssocList",
     "Lean.DeclarationRange",
     "Lean.DocString",
     "Lean.Elab.App",
@@ -75,7 +66,9 @@
     "Lean.Elab.InfoTree.Main",
     "Lean.Elab.MacroArgUtil",
     "Lean.Elab.ParseImportsFast",
+    "Lean.Elab.PreDefinition.Basic",
     "Lean.Elab.SyntheticMVars",
+    "Lean.Elab.Tactic.Basic",
     "Lean.Elab.Tactic.Conv.Basic",
     "Lean.Elab.Tactic.Conv.Simp",
     "Lean.Elab.Tactic.Doc",
@@ -100,16 +93,21 @@
     "Lean.Meta.Eqns",
     "Lean.Meta.Hint",
     "Lean.Meta.Match.MatcherInfo",
+    "Lean.Meta.Tactic.Assert",
+    "Lean.Meta.Tactic.Assumption",
     "Lean.Meta.Tactic.Cases",
     "Lean.Meta.Tactic.Cleanup",
+    "Lean.Meta.Tactic.Clear",
     "Lean.Meta.Tactic.Delta",
     "Lean.Meta.Tactic.Ext",
+    "Lean.Meta.Tactic.Refl",
     "Lean.Meta.Tactic.Rfl",
     "Lean.Meta.Tactic.Simp",
     "Lean.Meta.Tactic.Simp.Main",
     "Lean.Meta.Tactic.SplitIf",
     "Lean.Meta.Tactic.Symm",
     "Lean.Meta.Tactic.TryThis",
+    "Lean.Meta.Tactic.Util",
     "Lean.Meta.Transform",
     "Lean.Meta.TryThis",
     "Lean.Parser.Command",
@@ -126,6 +124,7 @@
     "Lean.Server.InfoUtils",
     "Lean.Structure",
     "Lean.Util.CollectAxioms",
+    "Lean.Util.FoldConsts",
     "Lean.Util.Heartbeats",
     "Qq",
     "Std.Data.Iterators.Combinators.Zip",
@@ -847,6 +846,82 @@
       "Mathlib.Logic.Function.Basic",
       "Mathlib.Logic.IsEmpty.Defs",
       "Mathlib.Tactic.Inhabit"
+    ],
+    "Mathlib.Tactic.Substs": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.CongrExclamation": [
+      "Lean.Elab.ConfigEval",
+      "Lean.Elab.Tactic.RCases",
+      "Lean.Meta.Tactic.Assumption",
+      "Lean.Meta.Tactic.Rfl",
+      "Mathlib.Lean.Meta.CongrTheorems",
+      "Mathlib.Logic.Basic"
+    ],
+    "Mathlib.Tactic.Core": [
+      "Lean.Elab.PreDefinition.Basic",
+      "Lean.Elab.Tactic.ElabTerm",
+      "Lean.Elab.Tactic.RCases",
+      "Batteries.Lean.Expr",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.GCongr.ForwardAttr": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.IsEmpty.Defs": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Relator": [
+      "Mathlib.Logic.Function.Defs"
+    ],
+    "Mathlib.Lean.Meta": [
+      "Mathlib.Init",
+      "Lean.Elab.Term",
+      "Lean.Elab.Tactic.Basic",
+      "Lean.Meta.Tactic.Assert",
+      "Lean.Meta.Tactic.Clear"
+    ],
+    "Mathlib.Lean.Name": [
+      "Mathlib.Init",
+      "Lean.Meta.Match.MatcherInfo"
+    ],
+    "Mathlib.Data.FunLike.Embedding": [
+      "Mathlib.Data.FunLike.Basic"
+    ],
+    "Mathlib.Logic.Relation": [
+      "Mathlib.Logic.Relator",
+      "Mathlib.Tactic.Use",
+      "Mathlib.Tactic.MkIffOfInductiveProp",
+      "Mathlib.Tactic.SimpRw",
+      "Mathlib.Order.Defs.Prop",
+      "Mathlib.Order.Defs.Unbundled",
+      "Batteries.Logic",
+      "Batteries.Tactic.Trans"
+    ],
+    "Mathlib.Lean.Meta.CongrTheorems": [
+      "Lean.Meta.Tactic.Cleanup",
+      "Lean.Meta.Tactic.Refl",
+      "Mathlib.Logic.IsEmpty.Defs"
+    ],
+    "Mathlib.Data.FunLike.Basic": [
+      "Lean.Meta.CoeAttr",
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Util.CompileInductive",
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.SplitIfs"
+    ],
+    "Mathlib.Tactic.Use": [
+      "Lean.Meta.Tactic.Util",
+      "Lean.Elab.Tactic.Basic",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Util.CompileInductive": [
+      "Mathlib.Init",
+      "Lean.Elab.Command",
+      "Lean.Compiler.CSimpAttr",
+      "Lean.Util.FoldConsts",
+      "Lean.Data.AssocList"
     ]
   },
   "live_caller_rewired": false,
