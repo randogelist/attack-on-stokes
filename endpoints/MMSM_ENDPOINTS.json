@@ -1,0 +1,112 @@
+{
+  "schema": "mmsm-endpoints-v1",
+  "goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "tier": "B-Tier",
+  "status": "open",
+  "candidate_status": "prepared_uncompiled",
+  "branch": "main",
+  "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
+  "namespace": "BTierLeanTreeMirror.MMSM",
+  "statement": {
+    "scope": "Every finite integer d >= 2, both domains T^d and R^d, and every positive viscosity.",
+    "law": "One probability measure is indexed only by dimension and domain and is fixed before viscosity, horizon, or certificate budget varies.",
+    "conclusion": "The selected global trace image is measurable, is contained in the ordinary global regularity set, and has measure one.",
+    "native_law_gap": "The generic Lean spine accepts a probability measure. Construction of the prescribed centered full-support Gaussian on each native data space remains a provider obligation."
+  },
+  "live_endpoints": [
+    {
+      "id": "MMSM-C",
+      "title": "Common cell",
+      "declarations": ["Model", "Model.admitted", "FrontierAt", "full_of_null_gap"],
+      "role": "Fix the selected global witness model, exact trace image, ordinary regularity set, and common measure transfer.",
+      "status": "prepared_uncompiled"
+    },
+    {
+      "id": "MMSM-N",
+      "title": "Native soundness",
+      "declarations": ["NativeSpine", "NativeSpine.soundness"],
+      "role": "Expose the load-bearing M4 -> M3 -> M1/M2 chain and prove that every selected exact trace is ordinarily regular.",
+      "status": "provider_open"
+    },
+    {
+      "id": "MMSM-W",
+      "title": "Finite-window coverage",
+      "declarations": ["Windows", "finiteTraces", "finiteTraces_exhaust", "window_mass", "coverage_of_sections", "coverage_of_realization"],
+      "role": "Turn measurable finite certificate sections plus full horizon mass and a null realization gap into full selected global mass.",
+      "status": "provider_open"
+    },
+    {
+      "id": "MMSM-A",
+      "title": "Fixed-law action coverage",
+      "declarations": ["coverage_of_cutoffs"],
+      "role": "Turn null physical failure and a null regular-to-selected trace gap under the same fixed law into full selected mass.",
+      "status": "provider_open"
+    },
+    {
+      "id": "MMSM-F",
+      "title": "All-dimensional frontier",
+      "declarations": ["MMSM", "MMSM_of_routes"],
+      "role": "Assemble one measurable native cell and one full-mass provider for every dimension, domain, and positive viscosity.",
+      "status": "open_goal"
+    },
+    {
+      "id": "MMSM-X",
+      "title": "Exceptional-set consequence",
+      "declarations": ["frontier_null_exceptions", "MMSM_with_exceptions"],
+      "role": "After the frontier is proved, separate physical nonregularity and regular data without a selected trace as null sets.",
+      "status": "conditional_consequence"
+    }
+  ],
+  "retired_aliases": {
+    "E0": "MMSM-C",
+    "E1": "MMSM-W",
+    "E2": "MMSM-W",
+    "E3": "MMSM-W",
+    "E4": "MMSM-A",
+    "E5": "MMSM-F",
+    "E6": "MMSM-X"
+  },
+  "paper_node_disposition": {
+    "00-03": "merged into MMSM-C and MMSM-N",
+    "04-09": "merged into MMSM-W",
+    "10": "optional native provider support",
+    "11": "lateral M5/M6 geometry",
+    "12-15": "merged into MMSM-A",
+    "16": "merged into MMSM-F",
+    "17": "merged into MMSM-X",
+    "18": "lateral directed transfer",
+    "19": "lateral M7 universal admission",
+    "20": "lateral M8 obstruction witness"
+  },
+  "specializations": {
+    "T3_STRONG_MEASUREMAN": {
+      "endpoint": "MMSM-F at d=3 and domain=torus",
+      "status": "open",
+      "current_open_input": "A fixed-law full-mass provider, historically labelled SM-T08/SM-T09.",
+      "historical_checked_components": "Historical source checks do not certify the consolidated one-file spine."
+    },
+    "R3_STRONG_MEASUREMAN": {
+      "endpoint": "MMSM-F at d=3 and domain=wholeSpace",
+      "status": "open",
+      "current_open_inputs": [
+        "prescribed fixed law and measurability",
+        "native exact-readout soundness",
+        "one full-mass coverage provider"
+      ]
+    }
+  },
+  "lateral": [
+    "M5/M6 geometric refinements beyond soundness",
+    "M7 universal exact admission",
+    "M8 accessible obstruction witness and DU/EH",
+    "directed domain transfer and SM-IFF",
+    "changing-law Measureman",
+    "forced M9/M10 and optional M11"
+  ],
+  "evidence_policy": {
+    "current_live_source_checked": false,
+    "historical_checks": "Retained only at their exact historical source commits; deleted source paths are not current endpoints.",
+    "remote_work_pass_requested": false,
+    "final_certification": false
+  }
+}

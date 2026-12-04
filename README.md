@@ -25,7 +25,7 @@ selected global model
   → all dimensions, both domains, all positive viscosities
 ```
 
-The complete live B-Tier logic is in one source file:
+The complete live B-Tier logic is in:
 
 ```text
 B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
@@ -36,20 +36,28 @@ import BTierLeanTreeMirror
 ```
 
 Every quantified cell still requires a native spine, measurability of the
-selected admitted image, and one fixed-law full-mass provider. This organization
-does not promote proof or certification status.
+selected admitted image, and one fixed-law full-mass provider. This
+organization does not promote proof or certification status.
+
+## Endpoint registers
+
+[MMSM canonical endpoints](endpoints/MMSM_ENDPOINTS.md) ·
+[MMSM machine register](endpoints/MMSM_ENDPOINTS.json) ·
+[3D specialization register](endpoints/STRONG_MEASUREMAN_THEOREMS.md) ·
+[broader M1–M11 frontier](endpoints/MAIN_FRONTIER.json)
+
+The old E0–E6 and Major-Major paths are retired compatibility labels. The
+canonical register records their replacements.
 
 ## Project references
 
 [Project goal](PROJECT_GOAL.txt) ·
 [Unforced GGH](docs/UNFORCED.md) ·
 [GGH characterisation](docs/CHARACTERISATION.md) ·
-[Endpoint graph](endpoints/MAIN_FRONTIER.json) ·
-[3D Strong Measureman register](endpoints/STRONG_MEASUREMAN_THEOREMS.md) ·
 [PriorityBase](PriorityBase/README.md)
 
 ## Verification boundary
 
 New Lean work checks require an explicitly assigned native E-worker through
-[CI_WORKFLOW.md](CI_WORKFLOW.md). A work pass, theorem audit, final certification,
-database admission, and publication are distinct states.
+[CI_WORKFLOW.md](CI_WORKFLOW.md). A work pass, theorem audit, final
+certification, database admission, and publication are distinct states.

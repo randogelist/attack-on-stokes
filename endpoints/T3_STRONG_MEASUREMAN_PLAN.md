@@ -1,36 +1,102 @@
-# Closing T3_STRONG_MEASUREMAN
+# T3 Strong Measureman provider plan
 
-**SM-T09 is open.** Fix any viscosity ν > 0 on the unit three-torus. The finish line is a proof that one specified Gaussian law gives probability one to the original traces of the selected exact, global, regular, unforced GGH representatives. The principal source and the 28-entry theorem register give the definitions. [Theorem register](STRONG_MEASUREMAN_THEOREMS.md) · [Endpoint definition, §§1–3 and 9](../B-Tier-Major-Major/Strong_measureman.txt)
+**Canonical endpoint:** `MMSM-F` specialized to `d = 3` and the unit torus  
+**Live source:** [`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](../B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean)  
+**Status:** open
 
-## The theorem the pieces must prove
+The old helper layout and links into `B-Tier-Major-Major` are retired. The
+current finish line is an application of:
 
-Use the real solenoidal Fourier law with independent coefficients of variance `exp(−2|k|²)`, fixed once on smooth mean-zero fields. Write `datum ω` for the resulting smooth field and `trace g` for the original smooth field represented by a global witness. Use spherical cutoff radius `n+1` and the same datum's QFB horizon `τ_Q = ‖a‖₂⁴/(8π²ν⁵)`. A proof for this covariance establishes this instance. A statement for every covariance would need the corresponding estimates for each law. [Law and conventions](../B-Tier-Major-Major/T3_FixedGaussian.txt)
+```lean
+BTierLeanTreeMirror.MMSM.MMSM_of_routes
+```
 
-The selected periodic witness is `PhysicalFamily.Global hν` with `PhysicalFamily.trace`. Every ordinary global solution gives genuine strict M7 representatives on its own orbit, and compatible quotient classes recover that solution with its original datum. This proves SM-T07 for this model. [Physical family](../B-Tier-Major-Major/StrongMeasuremanPhysicalFamily.lean)
+to the torus cell for every positive viscosity.
 
-**SM-T08 is the remaining mathematical input.** At every fixed positive viscosity, prove that the probability under the specified smooth-field law of the event `supₙ Bₙ(a,τ_Q(a)) > M` tends to zero as M grows. Lean identifies that limit with the probability of failing global GGH admission. The equivalent finite Gaussian test asks, for every ε > 0, for a single finite M with tail mass below ε at arbitrarily late cutoffs. Either estimate would prove SM-T09. [Registered equivalences](../B-Tier-Major-Major/StrongMeasuremanRegisteredTorus.lean)
+## Required providers
 
-## Assignments and handoffs
+### T3-C · Cell and fixed law
 
-| Owner and local branch | First deliverable | Acceptance and handoff |
-| --- | --- | --- |
-| Helper 1 · `bridge/t3-action-measurability` | SM-T01. Prove measurability of `torusBudgetAction ν hν n ∘ datum` for every n. Start with dependence on the finitely many projected initial coefficients, then compose with the continuous QFB horizon. | Supply the exact `hB` argument of the assembly theorem on the fixed law's sample space. Identify the map from the smooth periodic code to `SmoothDatum` and keep its trace. Send the code and hypotheses to the main worker and Helper 3. |
-| Helper 2 · `bridge/t3-global-realization` | SM-T03–07. Identify the selected global witness type, pressure gauge, trace and restriction maps. Starting from the ordinary regular trajectory, realize its finite-window M7 classes with the same trace. | Supply trace soundness, null-measurability of the global trace event, and the null lift gap. For a separately defined global space, prove realization of the compatible family there, including its global norm or admission threshold. If the register does not select a concrete model, identify the exact comparison or selection still required. Send all three outputs to the main worker. |
-| Helper 3 · `bridge/t3-gaussian-tail` | SM-T08. Estimate the late-cutoff tail above under the fixed covariance. Track how a bound depends on cutoff, threshold, viscosity and conditioned low modes. | Deliver the quantified tight-subsequence theorem or the equivalent finite-certificate mass exhaustion. An estimate on a sector should state its mass, the uncovered event and the missing uniform estimate. Send the estimate to the main worker for assembly. |
-| Main worker · `bridge/t3-strong-measureman` | Construct the named Gaussian in Lean from the independent Fourier series and prove smooth convergence, covariance and full support. Match its datum map to Helper 1’s code. Maintain the native regularity criterion and the finite Fourier certificate route. | Combine the three handoffs, audit the resulting theorem's hypotheses and axioms, run the two Lake targets, and update the register. Keep SM-T09 open until the concrete probability-one statement compiles. |
+Instantiate:
 
-For final assembly, apply `RegisteredTorus.strong_iff_budget_coverage` or `RegisteredTorus.strong_iff_finiteGaussian` to an unconditional proof of its right hand side. The current Lean declarations take the fixed viscosity and its positivity proof. The final theorem must quantify over every such viscosity and conclude measure one.
+- the smooth mean-zero solenoidal periodic data space;
+- the selected exact global GGH witness model and original trace;
+- the ordinary global regularity set;
+- one prescribed centered full-support Gaussian, fixed independently of
+  viscosity, horizon, and certificate budget;
+- measurability of the selected admitted trace image.
 
-## Results to reuse
+The generic one-file spine does not construct Gaussianity or full support.
 
-- **SM-T02.** The native action dichotomy includes finiteness of each individual cutoff, boundedness before the maximal lifetime, eventual escape at breakdown, and strict QFB restart. `T3_REGULAR_IFF_QFB_SUP_ACTION_LT_TOP` identifies finite supremum with ordinary global regularity. [Native XRegular theorems](../PriorityBase/CanonicalIdentities/XRegular/StrongMeasuremanBudget.lean)
-- **SM-T10.** The fixed-law finite-section identity and its ε characterization are available. The conditional SM-T09 assembly already instantiates them with the native torus actions. [Finite sections](../B-Tier-Major-Major/StrongMeasuremanFiniteSections.lean) · [Torus specialization](../B-Tier-Major-Major/StrongMeasuremanTorus.lean)
-- **Finite-window GGH admission.** An exact smooth native graph hit is an M7 reference with zero correction and its original trace. One fixed critical radius gives all finite windows for small data. The selected periodic family constructs this strict representative from the physical prefix. Its finite-window event is exactly the Borel set of original fields whose maximal lifetime extends strictly past the endpoint. [Native atlas](../B-Tier-Major-Major/StrongMeasuremanAtlas.lean) · [Small-data sector](../B-Tier-Major-Major/StrongMeasuremanSmallAtlas.lean) · [Classical prefix to graph](../B-Tier-Major-Major/T3_FiniteWindowLift.txt)
-- **SM03.** Equal-trace quotient classes determine a compatible family. `Windows.Realization` states exactly what a separate global space must supply. Under it, the global trace image equals the intersection of window images and each window gap suffices if it is null. [Compatible windows and realization](../B-Tier-Major-Major/StrongMeasuremanWindows.lean)
-- **An alternative test for SM-T08.** A passing polynomial reference and residual bound cover a whole H¹ ball, uniformly in the cutoff. The B-Tier exhaustion proof gives a specific target for Helper 3. For each ε > 0, exhibit a finite list whose joint Gaussian lower bound exceeds 1−ε. One passing ball or a list at one fixed tolerance gives partial coverage. [Galerkin certificates and finite Gaussian integrals](../B-Tier-Major-Major/T3_GalerkinCover.txt)
+### T3-N · Native exact-readout soundness
 
-## Final verification
+Construct a `NativeSpine` for the selected torus model. Its load-bearing output
+is:
 
-Build the final declaration through its registered target in `PriorityBase/CanonicalIdentities`, then import it in a separate Lean run. Audit the final declaration with `#print axioms`. Its statement must use the specified law, physical datum and selected global trace, and conclude that the trace event has measure one. The final declaration must discharge the tightness estimate, global comparison and measurability premises. The R³ transfer is independent of this torus target.
+```lean
+M.admitted ⊆ M.regular
+```
 
-Work in the local project worktrees. When integrating into local `main`, check branch ancestry and close merged, idle branches according to the project Git rules. Publication, when requested, goes to the existing remote `main` only.
+Historical selected-family, restriction, and realization declarations may be
+reused only after their current source paths and hypotheses are re-established.
+Their old compile evidence does not certify this new application.
+
+### T3-P · Full-mass provider
+
+Produce:
+
+```lean
+CoverageRoute μ M
+```
+
+which is definitionally:
+
+```lean
+μ M.admitted = 1
+```
+
+Either provider route is sufficient.
+
+#### Fixed-law action route
+
+Apply `coverage_of_cutoffs` by proving, under the same fixed law:
+
+1. physical nonregularity is detected by the countable cutoff-action events;
+2. every such infinite-action event is null;
+3. the regular-to-selected trace gap is null.
+
+The unresolved fixed-law tail estimate historically called `SM-T08` remains
+the principal analytical input. Its closure gives the historical goal
+`SM-T09`.
+
+#### Finite-window route
+
+Apply `coverage_of_sections` or `coverage_of_realization` by proving:
+
+1. finite certificate sections are measurable;
+2. their masses exhaust one on every integer horizon;
+3. the all-window trace image differs from the selected global trace image by
+   a null set, or the two images are exactly equal.
+
+This route is independent of the action route.
+
+## Final assembly
+
+For every `ν : RealViscosity`, supply:
+
+```text
+T3-C + T3-N + T3-P
+```
+
+and instantiate `MMSM_of_routes` at the torus case. The result must use the
+prescribed law and original selected trace. A changing-law Measureman theorem,
+a positive-mass sector, or cross-domain equivalence does not discharge the
+fixed-law full-mass provider.
+
+## Evidence boundary
+
+Historical periodic declarations were checked at their historical source
+commit. The consolidated one-file spine and this specialization have not
+received a matching native E-worker pass. Keep `T3_STRONG_MEASUREMAN` open
+until the current source, exact provider application, and final declaration
+receive matching diagnostics and evidence.

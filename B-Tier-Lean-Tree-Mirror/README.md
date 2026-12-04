@@ -1,6 +1,6 @@
 # B-Tier-Lean-Tree-Mirror
 
-One source file carries the MMSM B-Tier spine:
+One Lean source file carries the MMSM B-Tier spine:
 
 ```text
 selected global model
@@ -20,9 +20,19 @@ Capstone:
 BTierLeanTreeMirror.MMSM.MMSM_of_routes
 ```
 
-Each quantified cell supplies a `NativeSpine`, measurable admitted trace image,
-and a `CoverageRoute`. The window and action constructions are normalized to the
-same proposition: the selected admitted image has mass one under the fixed law.
+Canonical endpoint register:
 
-This remains a conditional B-Tier assembly. Native PDE and fixed-law probability
-providers are not discharged or certified here.
+- [`endpoints/MMSM_ENDPOINTS.md`](../endpoints/MMSM_ENDPOINTS.md)
+- [`endpoints/MMSM_ENDPOINTS.json`](../endpoints/MMSM_ENDPOINTS.json)
+
+Each quantified cell supplies a `NativeSpine`, a measurable admitted trace
+image, and a `CoverageRoute`. The window and action constructions are normalized
+to the same proposition: the selected admitted image has mass one under the
+fixed law.
+
+Former E0–E6 endpoints and `SM-*` identifiers are compatibility or
+specialization labels. Their current dispositions are recorded in the
+canonical endpoint register; deleted source paths are not live endpoints.
+
+This remains a conditional B-Tier assembly. Native PDE and fixed-law
+probability providers are not discharged or certified here.
