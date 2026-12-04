@@ -39,12 +39,11 @@ private theorem root_sq (d : ℕ) (x : Vec d) : root d x^2=base d x :=
 
 theorem inverse_symbol (d : ℕ) (x : Vec d) :
     EuclideanSobolev.symbol (-1:ℝ) x = (↑((root d x)⁻¹) : ℂ) := by
-  unfold EuclideanSobolev.symbol root
+  change (↑(base d x^((-1:ℝ)/2)) : ℂ) = (↑((root d x)⁻¹) : ℂ)
+  congr 1
+  unfold root
   rw [Real.sqrt_eq_rpow,← Real.rpow_neg (base_pos d x).le]
-  congr 1
-  change (base d x)^((-1:ℝ)/2)=(base d x)^(-(1/2:ℝ))
-  congr 1
-  ring
+  norm_num
 
 /-- All actual value and first-derivative symbols divided by the
 order-one Bessel weight have norm at most one. -/
@@ -69,9 +68,15 @@ def symbol (d : ℕ) (j : Option (Fin d)) (x : Vec d) : ℂ :=
 
 theorem symbol_mem (d : ℕ) (j : Option (Fin d)) :
     MemLp (symbol d j) ∞ volume := by
+  have hinv : Continuous (fun x : Vec d => (root d x)⁻¹) :=
+    ((base_continuous d).sqrt).inv₀ (fun x => (root_pos d x).ne')
+  have hs : Continuous (EuclideanSobolev.symbol (d:=d) (-1:ℝ)) := by
+    have eq : EuclideanSobolev.symbol (d:=d) (-1:ℝ) =
+        fun x => (↑((root d x)⁻¹) : ℂ) := funext (inverse_symbol d)
+    rw [eq]
+    exact Complex.continuous_ofReal.comp hinv
   apply memLp_top_of_bound
-    ((angular_continuous d j).measurable.mul
-      (EuclideanSobolev.symbol_growth (d:=d) (-1)).continuous.measurable).aestronglyMeasurable 1
+    ((angular_continuous d j).mul hs).aestronglyMeasurable 1
   exact .of_forall fun x => by
     rw [symbol,inverse_symbol,norm_mul,Complex.norm_real,
       Real.norm_of_nonneg (inv_nonneg.mpr (root_pos d x).le)]
@@ -152,7 +157,7 @@ theorem read_normalized (d : ℕ) (u : Field (euclidean d))
     filter_upwards [spectralJet_ae d j q,(normalized_mem d u G grad).coeFn_toLp,grad]
       with x h hq hg
     rw [h,show q x=root d x • wholeFourier d u x from hq,symbol,inverse_symbol,
-      RCLike.real_smul_eq_coe_smul (K:=ℂ),smul_smul,← mul_assoc,
+      RCLike.real_smul_eq_coe_smul (K:=ℂ),smul_smul,mul_assoc,
       ← Complex.ofReal_mul,inv_mul_cancel₀ (root_pos d x).ne',
       Complex.ofReal_one,mul_one]
     cases j with
