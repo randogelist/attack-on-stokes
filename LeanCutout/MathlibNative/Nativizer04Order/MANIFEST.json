@@ -16,30 +16,24 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 24,
-  "new_source_lines": 13669,
-  "mathlib_modules": 168,
-  "mathlib_source_lines": 53636,
+  "new_modules": 38,
+  "new_source_lines": 17205,
+  "mathlib_modules": 182,
+  "mathlib_source_lines": 57172,
   "pending": [
-    "Mathlib.Order.RelIso.Basic",
-    "Mathlib.Tactic.Monotonicity.Attr",
-    "Mathlib.Tactic.PPWithUniv",
-    "Mathlib.Data.Option.Basic",
-    "Mathlib.Data.Prod.Basic",
-    "Mathlib.Data.Set.Subsingleton",
-    "Mathlib.Data.Set.SymmDiff",
-    "Mathlib.Data.Set.Inclusion",
-    "Mathlib.Control.EquivFunctor",
-    "Mathlib.Data.Option.Defs",
-    "Mathlib.Data.Sigma.Basic",
-    "Mathlib.Logic.Equiv.Prod",
-    "Mathlib.Tactic.Tauto",
-    "Mathlib.Util.Delaborators",
     "Mathlib.Algebra.Order.IsBotOne",
     "Mathlib.Order.BooleanAlgebra.Set",
-    "Mathlib.Data.Set.Restrict"
+    "Mathlib.Data.Set.Restrict",
+    "Mathlib.Logic.Embedding.Basic",
+    "Mathlib.Control.Combinators",
+    "Mathlib.Data.Set.Insert",
+    "Mathlib.Tactic.ByContra",
+    "Mathlib.Order.SymmDiff",
+    "Mathlib.Tactic.CasesM",
+    "Mathlib.Util.PPOptions"
   ],
   "external_imports": [
+    "Aesop",
     "Aesop.BuiltinRules",
     "Aesop.Frontend",
     "Aesop.Frontend.Tactic",
@@ -63,6 +57,7 @@
     "Batteries.Tactic.Lint",
     "Batteries.Tactic.Lint.Basic",
     "Batteries.Tactic.Lint.Misc",
+    "Batteries.Tactic.Lint.Simp",
     "Batteries.Tactic.PermuteGoals",
     "Batteries.Tactic.Trans",
     "Batteries.Tactic.Unreachable",
@@ -96,6 +91,8 @@
     "Lean.Elab.PreDefinition.Basic",
     "Lean.Elab.SyntheticMVars",
     "Lean.Elab.Tactic.Basic",
+    "Lean.Elab.Tactic.Classical",
+    "Lean.Elab.Tactic.Config",
     "Lean.Elab.Tactic.Conv.Basic",
     "Lean.Elab.Tactic.Conv.Simp",
     "Lean.Elab.Tactic.Doc",
@@ -1070,6 +1067,75 @@
     "Mathlib.Data.Set.Function": [
       "Mathlib.Data.Set.Prod",
       "Mathlib.Data.Set.Restrict"
+    ],
+    "Mathlib.Order.RelIso.Basic": [
+      "Mathlib.Logic.Embedding.Basic",
+      "Mathlib.Order.RelClasses"
+    ],
+    "Mathlib.Tactic.Monotonicity.Attr": [
+      "Mathlib.Init",
+      "Lean.LabelAttribute"
+    ],
+    "Mathlib.Tactic.PPWithUniv": [
+      "Mathlib.Init",
+      "Lean.PrettyPrinter.Delaborator.Builtins"
+    ],
+    "Mathlib.Data.Option.Basic": [
+      "Mathlib.Control.Combinators",
+      "Mathlib.Data.Option.Defs",
+      "Mathlib.Logic.IsEmpty.Basic",
+      "Mathlib.Logic.Relator",
+      "Mathlib.Util.CompileInductive",
+      "Aesop",
+      "Batteries.Tactic.Lint.Simp"
+    ],
+    "Mathlib.Data.Prod.Basic": [
+      "Lean.PrettyPrinter.Delaborator.Builtins",
+      "Mathlib.Logic.Function.Defs",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Tactic.Inhabit",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Data.Set.Subsingleton": [
+      "Mathlib.Data.Set.Insert",
+      "Mathlib.Tactic.ByContra"
+    ],
+    "Mathlib.Data.Set.SymmDiff": [
+      "Mathlib.Order.BooleanAlgebra.Set",
+      "Mathlib.Order.SymmDiff"
+    ],
+    "Mathlib.Data.Set.Inclusion": [
+      "Mathlib.Data.Set.Basic"
+    ],
+    "Mathlib.Control.EquivFunctor": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Tactic.Convert"
+    ],
+    "Mathlib.Data.Option.Defs": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Data.Sigma.Basic": [
+      "Mathlib.Logic.Function.Defs",
+      "Mathlib.Logic.Function.Basic"
+    ],
+    "Mathlib.Logic.Equiv.Prod": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Tactic.Contrapose"
+    ],
+    "Mathlib.Tactic.Tauto": [
+      "Lean.Elab.Tactic.Classical",
+      "Lean.Elab.Tactic.Config",
+      "Mathlib.Logic.Basic",
+      "Qq",
+      "Mathlib.Lean.Meta",
+      "Mathlib.Tactic.CasesM",
+      "Mathlib.Tactic.Core"
+    ],
+    "Mathlib.Util.Delaborators": [
+      "Mathlib.Init",
+      "Lean.PrettyPrinter.Delaborator.Builtins",
+      "Mathlib.Util.PPOptions"
     ]
   },
   "compiler_run": false,
