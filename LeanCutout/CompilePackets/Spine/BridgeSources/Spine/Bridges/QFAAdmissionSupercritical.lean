@@ -86,7 +86,7 @@ theorem critical_split_ae (hd : 4 ≤ d)
         highMoment d (d-2) (p.1 t) K := by
   have he := (gradientCalibration d ν a p).filter_mono
     (ae_mono (Measure.restrict_mono
-      (fun _ ht => ht.1.le : Ioo (0:ℝ) T ⊆ Ici 0) le_rfl))
+      (show Ioo (0:ℝ) T ⊆ Ici 0 from fun _ ht => ht.1.le) le_rfl))
   filter_upwards [he] with t ht
   have h := wholeSq_le_cutoff d (d-4) (p.1 t) hK
   rw [show d-4+2 = d-2 by omega] at h
@@ -177,7 +177,9 @@ theorem concentration_three_quarters (hd : 5 ≤ d) (hν : 0 < ν)
   obtain ⟨hm,hc⟩ := hp K hK
   refine ⟨p,hm.trans (ENNReal.ofReal_le_ofReal ?_),hc⟩
   apply (div_le_iff₀ (mul_pos hν hη)).mpr
-  linarith only [cutoff]
+  calc
+    K^(d-4)*‖a‖^2 ≤ ν*η*T/4 := cutoff
+    _ = (T/4)*(ν*η) := by ring
 
 end Physical
 
