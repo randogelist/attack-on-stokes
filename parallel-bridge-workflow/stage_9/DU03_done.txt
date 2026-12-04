@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/DU03.md
+scope: conditional global assembly from cofinal same-datum fronts or an exact matched periodic tail; no existence of those providers is inferred
+
 DU03   |   GGH_GLOBAL_BRANCH_ASSEMBLY
 Stage 9   |   Required
 
@@ -56,3 +62,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge DU03
+
+WORKED_THROUGH_END
+result: The cofinal same-datum gluing proof, exact periodic matched-tail alternative, pressure/uniqueness requirements, and missing provider availability are retained in endpoints/subspines/DU03.md. No global existence is inferred without those inputs.
+filename_state: _done

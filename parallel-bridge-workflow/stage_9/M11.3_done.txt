@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M11.3.md
+scope: optional structural scalar-unit comparison only; no FK–PDE map, implication, or core dependency
+
 M11.3   |   PC_GGH_STRUCTURAL_UNIT_GATE
 Stage 9   |   Optional
 
@@ -49,3 +55,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M11.3
+
+WORKED_THROUGH_END
+result: The separate FK, forced terminal-mass, and forced budget normalizations, shared scalar value, absence of any parameter/trajectory map, and optional status are retained in endpoints/subspines/M11.3.md.
+filename_state: _done

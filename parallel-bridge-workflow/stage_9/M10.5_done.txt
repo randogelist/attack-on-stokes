@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M10.5.md
+scope: forced/lateral terminal-measure invariance; not an unforced MMSM dependency
+
 M10.5   |   FORCED_FDSN_TERMINAL_HERGLOTZ_INVARIANCE
 Stage 9   |   Required
 
@@ -47,3 +53,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M10.5
+
+WORKED_THROUGH_END
+result: The restarted-tail invariance, operator/scalar transform comparison, moment equality, support and moment-root conclusion, kernel-sign mismatch, and direct operator-integral obligation are retained in endpoints/subspines/M10.5.md.
+filename_state: _done

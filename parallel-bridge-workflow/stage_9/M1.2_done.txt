@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M1.2.md
+scope: set-theoretic quotient/retraction surjection; outside data are sent to a seed and receive no exact same-datum witness
+
 M1.2   |   GGH_QUOTIENT_RETRACTION_SURJECTION
 Stage 9   |   Required
 
@@ -46,3 +52,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M1.2
+
+WORKED_THROUGH_END
+result: The equal-readout quotient, seed retraction, total surjection, exact fibre description, and nonconstructive membership boundary are retained in endpoints/subspines/M1.2.md. This construction does not admit outside data at their own trace.
+filename_state: _done
