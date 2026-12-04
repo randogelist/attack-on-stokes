@@ -41,8 +41,7 @@ theorem exponents (d : ℕ) (hd : 2 ≤ d) :
   unfold errorExponent referenceExponent
   rw [← ENNReal.ofReal_inv_of_pos hp,← ENNReal.ofReal_inv_of_pos hq,
     ← ENNReal.ofReal_add (inv_nonneg.mpr hp.le) (inv_nonneg.mpr hq.le),he,
-    ENNReal.ofReal_inv_of_pos (by norm_num : (0:ℝ)<2)]
-  norm_num
+    ENNReal.ofReal_inv_of_pos (by norm_num : (0:ℝ)<2)] <;> norm_num
 
 section Holder
 variable {A : Type*} [MeasurableSpace A] (mu : Measure A)
@@ -140,7 +139,7 @@ theorem spatial_holder (hd : 2 ≤ d) (w v : Omega → Vec d)
   letI : ENNReal.HolderTriple (errorExponent d) (referenceExponent d) 2 :=
     exponents d hd
   let f : Omega → ℝ := fun x => ‖w x‖*‖v x‖
-  obtain ⟨hf,hfv⟩ := norm_product mu hw hv
+  obtain ⟨hf,hfv⟩ := norm_product (r:=2) mu hw hv
   change MemLp f 2 mu at hf
   change N mu 2 f ≤ _ at hfv
   have hn (i : Fin d) : N mu 2 (g i) ≤ Real.sqrt (gradSq mu g) := by
@@ -218,6 +217,56 @@ theorem spatial_quartic (hd : 2 ≤ d) (w v : Omega → Vec d)
 
 end Spatial
 
+section Physical
+open O3CrossEnergy
+variable {d : ℕ} {Omega : Type*} [MeasurableSpace Omega] [TopologicalSpace Omega]
+    (M : Space d Omega)
+variable {nu : ℝ} {a : Field M} {U V : ℝ → Field M}
+variable (h : Witness M nu a U) (v : Witness M nu a V)
+
+/-- The remaining Sobolev obligations concern the exact raw physical
+fields at almost every time. F is the native reference midpoint charge
+to be identified by the Fourier calibration. The gradient difference
+is the one already supplied by the two energy witnesses. -/
+def SobolevSlices (A B : ℝ) (F : ℝ → ℝ) : Prop :=
+  ∀ᵐ r ∂volume.restrict (Ici 0),
+    MemLp (fun x => h.raw r x-v.raw r x) (errorExponent d) M.μ ∧
+    MemLp (v.raw r) (referenceExponent d) M.μ ∧
+    N M.μ (errorExponent d) (fun x => h.raw r x-v.raw r x)^4 ≤
+      A^4*‖U r-V r‖^2*gradientGap M h.grad v.grad r ∧
+    N M.μ (referenceExponent d) (v.raw r)^4 ≤ B^4*F r
+
+theorem spatialEstimate_of_sobolev (hd : 2 ≤ d) (A B : ℝ) (F : ℝ → ℝ)
+    (Fpos : ∀ t, 0 ≤ t → 0 ≤ F t)
+    (sob : SobolevSlices M h v A B F) :
+    SpatialEstimate M h v ((d:ℝ)*A*B) F := by
+  filter_upwards [sob,h.gradient,v.gradient,
+    ae_restrict_mem (μ:=volume) (measurableSet_Ici (a:=(0:ℝ)))]
+    with r hr hg hv ht
+  exact spatial_quartic M.μ hd
+    (fun x => h.raw r x-v.raw r x) (v.raw r)
+    (fun i x => h.grad r i x-v.grad r i x)
+    hr.1 hr.2.1 (fun i => (hg.1 i).sub (hv.1 i))
+    (Fpos r ht) (sq_nonneg ‖U r-V r‖)
+    hr.2.2.1 hr.2.2.2
+
+/-- Original-path weak-strong comparison with the physical Holder
+step discharged. This is not a claim that the two fractional
+Sobolev embeddings or the compact cross-test limit are yet verified. -/
+theorem same_path_of_sobolev [SFinite M.μ] (hd : 2 ≤ d)
+    (hnu : 0 < nu) (A B : ℝ) (F : ℝ → ℝ)
+    (Fpos : ∀ t, 0 ≤ t → 0 ≤ F t)
+    (Fint : ∀ T, 0 ≤ T → IntegrableOn F (Icc 0 T))
+    (strong : ReferenceEnergy M v)
+    (cross : CrossIdentity M h v)
+    (sob : SobolevSlices M h v A B F) :
+    ∀ t, 0 ≤ t → U t = V t :=
+  same_path_of_cross_and_midpoint M h v hnu ((d:ℝ)*A*B) F Fpos Fint
+    strong cross (spatialEstimate_of_sobolev M h v hd A B F Fpos sob)
+
+end Physical
+
+#check @same_path_of_sobolev
 #check @exponents
 #check @spatial_holder
 #check @spatial_quartic
