@@ -197,9 +197,10 @@ theorem single_window_identity {d : ℕ} {ν : ℝ} {a : Field (periodic d)}
     change HasDerivAt A _ t at HA
     rw [HA.deriv,← hy ht0]
     have K := modal_energy_pair p q k hk ht0.1
+    have Kw := congrArg (fun x : ℝ => momentWeight q 1 (t-S)*x) K
     dsimp only [R,V,W,w]
-    simp only [modeSq,hk,if_false] at K ⊢
-    nlinarith only [K]
+    simp only [modeSq,hk,if_false] at Kw ⊢
+    nlinarith only [Kw]
   have hFTC := hAw.integral_deriv_eq_sub
   rw [hder,hstart,sub_zero,hend] at hFTC
   rw [intervalIntegral.integral_of_le hs,← integral_Icc_eq_integral_Ioc] at hFTC
