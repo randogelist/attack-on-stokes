@@ -120,6 +120,83 @@ theorem ae_actionBound_of_logarithmic_tightness
 
 end Probability
 
+section LogarithmicEnergy
+
+/-- Deterministic scalar calculation following the integrated critical
+logarithmic energy balance. Y and Z are the squared critical and
+one-derivative-higher norms; F is the fourth power of the midpoint
+norm. A is the initial logarithmic energy plus viscous excess.
+The log cap and normalized dissipation budget follow from the
+integrated divided energy balance. This theorem establishes the
+conversion into the actual quartic action without a probabilistic
+exponential moment assumption. -/
+theorem logarithmic_action_bound
+    {ν H A : ℝ} (hν : 0 < ν)
+    (Y Z F : ℝ → ℝ)
+    (hY : ∀ t ∈ Icc 0 H, 0 ≤ Y t)
+    (hZ : ∀ t ∈ Icc 0 H, 0 ≤ Z t)
+    (hmid : ∀ t ∈ Icc 0 H, F t ≤ Y t * Z t)
+    (hlog : ∀ t ∈ Icc 0 H, Real.log (1 + Y t / ν^2) ≤ A)
+    (hi : IntegrableOn (fun t => Z t / (ν^2 + Y t)) (Icc 0 H))
+    (hbudget : ν * (∫ t in Icc 0 H, Z t / (ν^2 + Y t)) ≤ A) :
+    (∫⁻ t in Icc 0 H, ENNReal.ofReal (F t / ν^3)) ≤
+      ENNReal.ofReal (Real.exp (2*A) * A) := by
+  let D : ℝ → ℝ := fun t => Z t / (ν^2 + Y t)
+  let C : ℝ := ν * Real.exp (2*A)
+  have hc : 0 ≤ C := mul_nonneg hν.le (Real.exp_pos _).le
+  have hd (t : ℝ) (ht : t ∈ Icc 0 H) : 0 ≤ D t :=
+    div_nonneg (hZ t ht) (add_nonneg (sq_nonneg _) (hY t ht))
+  have hdom (t : ℝ) (ht : t ∈ Icc 0 H) : F t / ν^3 ≤ C * D t := by
+    have hpos : 0 < ν^2 + Y t := add_pos_of_pos_of_nonneg
+      (pow_pos hν 2) (hY t ht)
+    have hlogpos : 0 < 1 + Y t / ν^2 :=
+      add_pos_of_pos_of_nonneg (by norm_num) (div_nonneg (hY t ht) (sq_nonneg _))
+    have he := Real.exp_le_exp.mpr (hlog t ht)
+    rw [Real.exp_log hlogpos] at he
+    have hs := mul_le_mul_of_nonneg_right he (sq_nonneg ν)
+    rw [add_mul, one_mul, div_mul_cancel₀ _ (pow_ne_zero _ hν.ne')] at hs
+    have hsum : ν^2 + Y t ≤ ν^2 * Real.exp A := by
+      simpa only [mul_comm] using hs
+    have hb : Y t * (ν^2 + Y t) ≤ (ν^2 * Real.exp A)^2 := by
+      calc
+        _ ≤ (ν^2 + Y t)^2 := by
+          rw [pow_two]
+          exact mul_le_mul_of_nonneg_right (by linarith [sq_nonneg ν]) hpos.le
+        _ ≤ _ := pow_le_pow_left₀ hpos.le hsum 2
+    apply (div_le_iff₀ (pow_pos hν 3)).mpr
+    calc
+      F t ≤ Y t * Z t := hmid t ht
+      _ = (Y t * (ν^2 + Y t)) * D t := by
+        dsimp only [D]
+        field_simp [hpos.ne'] <;> ring
+      _ ≤ (ν^2 * Real.exp A)^2 * D t := mul_le_mul_of_nonneg_right hb (hd t ht)
+      _ = (C * D t) * ν^3 := by
+        dsimp only [C]
+        rw [show 2*A = A + A by ring, Real.exp_add]
+        ring
+  have hCD : IntegrableOn (fun t => C * D t) (Icc 0 H) := hi.const_mul C
+  have hnn : ∀ᵐ t ∂volume.restrict (Icc 0 H), 0 ≤ C * D t := by
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+    exact mul_nonneg hc (hd t ht)
+  calc
+    _ ≤ ∫⁻ t in Icc 0 H, ENNReal.ofReal (C * D t) := by
+      apply lintegral_mono_ae
+      filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+      exact ENNReal.ofReal_le_ofReal (hdom t ht)
+    _ = ENNReal.ofReal (∫ t in Icc 0 H, C * D t) :=
+      (ofReal_integral_eq_lintegral_ofReal hCD hnn).symm
+    _ ≤ _ := by
+      apply ENNReal.ofReal_le_ofReal
+      rw [integral_const_mul]
+      calc
+        C * (∫ t in Icc 0 H, D t) =
+            Real.exp (2*A) * (ν * (∫ t in Icc 0 H, D t)) := by
+          dsimp only [C]
+          ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left hbudget (Real.exp_pos _).le
+
+end LogarithmicEnergy
+
 section Physical
 
 variable {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω]
@@ -177,7 +254,7 @@ theorem energy_only_action_bound
         ‖a‖^2 * (∫ t in Icc 0 H, D t) ≤ ‖a‖^2 * (‖a‖^2 / (2 * ν)) :=
           mul_le_mul_of_nonneg_left hbudget (sq_nonneg _)
         _ = (‖a‖^4 / (2 * ν^4)) * ν^3 := by
-          field_simp [hν.ne']; ring
+          field_simp [hν.ne'] <;> ring
 
 end Planar
 
@@ -251,6 +328,29 @@ theorem O6_SECTION_EXHAUSTION_OF_COFINAL_TIGHTNESS
 
 end Physical
 
+/-- The planar finite-prefix input for the exact physical midpoint
+charge, for either domain, follows from weak existence and the
+Fourier/weak-gradient interpolation calibration. No probability tail
+hypothesis is required in dimension two. -/
+theorem O6_PLANAR_PREFIX_CONTROL_OF_CALIBRATION
+    (dom : Domain) {S : Type*} [MeasurableSpace S] (μ : Measure S)
+    (ν : ℝ) (hν : 0 < ν) (datum : S → Field (model 2 dom))
+    (existsPath : ∀ a : S, Nonempty (LHPath (model 2 dom) ν (datum a)))
+    (calibration : ∀ (a : S) (p : LHPath (model 2 dom) ν (datum a))
+      (H : ℝ), 0 ≤ H → ∀ᵐ t ∂volume.restrict (Icc 0 H),
+        (midpoint 2 dom (p.1 t))^2 ≤
+          ENNReal.ofReal (‖p.1 t‖^2 * dissip (model 2 dom) p.2.grad t)) :
+    ∀ᵐ a ∂μ, ∀ n : ℕ, ∃ p : LHPath (model 2 dom) ν (datum a),
+      action (model 2 dom) (midpoint 2 dom) ν p.1 (Icc 0 (horizon n)) < ⊤ := by
+  apply Eventually.of_forall
+  intro a n
+  obtain ⟨p⟩ := existsPath a
+  have hH : 0 ≤ horizon n := by unfold horizon; positivity
+  exact ⟨p, (energy_only_action_bound (model 2 dom) (midpoint 2 dom)
+    hν p hH (calibration a p (horizon n) hH)).trans_lt ENNReal.ofReal_lt_top⟩
+
+#check @logarithmic_action_bound
+#check @O6_PLANAR_PREFIX_CONTROL_OF_CALIBRATION
 #check @ae_cofinalBound_of_cofinalTight
 #check @energy_only_action_bound
 #check @O6_PREFIX_CONTROL_OF_LOG_EXCESS_TIGHTNESS
