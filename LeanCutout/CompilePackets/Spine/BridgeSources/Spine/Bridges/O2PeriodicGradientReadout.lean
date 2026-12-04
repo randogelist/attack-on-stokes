@@ -24,7 +24,7 @@ set_option maxHeartbeats 1000000
 
 namespace AttackOnStokes.Bridges.O2PeriodicGradientReadout
 
-open MeasureTheory Set Filter
+open MeasureTheory Set Filter AddCircle
 open scoped ENNReal BigOperators InnerProductSpace ContDiff Topology
 open D3_QFB.EnergyPath WeakQFDimensional DimensionalGGHMMSM
 open O2PeriodicSignedWork O2PeriodicKineticCalibration
@@ -64,12 +64,13 @@ theorem character_translate (d : ℕ) (k : Lattice d)
   change fourier ((-k) i) (x i + (z i : AddCircle (1 : ℝ))) =
     fourier ((-k) i) (x i) *
       Complex.exp ((z i : ℂ) * exponentCoeff d k i)
-  rw [fourier_input_add, fourier_coe_apply]
-  congr 2
-  simp only [exponentCoeff, angular, Pi.neg_apply, Int.cast_neg,
-    Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_intCast,
-    Complex.ofReal_one, div_one]
-  ring
+  rw [fourier_input_add]
+  have h : fourier ((-k) i) (z i : AddCircle (1 : ℝ)) =
+      Complex.exp ((z i : ℂ) * exponentCoeff d k i) := by
+    rw [fourier_coe_apply]
+    congr 1
+    simp [exponentCoeff, angular] <;> push_cast <;> ring
+  rw [h]
 
 theorem character_smooth (d : ℕ) (k : Lattice d) (x : Torus d) :
     ContDiff ℝ ∞ (fun z : Vec d => character d k ((periodic d).translate x z)) := by
@@ -239,16 +240,19 @@ theorem gradient_readout_of_weak (d : ℕ) (a : Field (periodic d))
     change (∫ x, ⟪g i x, realTest d k j x⟫_ℝ ∂(periodic d).μ) =
       -(∫ x, ⟪a x, dx (periodic d) (realTest d k j) i x⟫_ℝ
         ∂(periodic d).μ) at H
+    simp_rw [realTest_dx] at H
     simp only [realTest, pickRe, ContinuousLinearMap.smulRight_apply,
-      Complex.reCLM_apply, inner_coordinate, realTest_dx] at H
+      Complex.reCLM_apply, inner_coordinate] at H
     -- Re-express the derivative integral with a constant multiplier.
     have H' : (∫ x, (character d k x).re * g i x j ∂(periodic d).μ) =
         -(∫ x, angular d k i * ((character d k x).im * a x j)
-          ∂(periodic d).μ) := by
-      rw [← H]
-      congr 1
-      apply integral_congr_ae
-      exact .of_forall fun _ => by ring
+          ∂(periodic d).μ) := calc
+      _ = -(∫ x, (angular d k i * (character d k x).im) * a x j
+          ∂(periodic d).μ) := H
+      _ = _ := by
+        congr 1
+        apply integral_congr_ae
+        exact .of_forall fun _ => by ring
     rw [integral_const_mul, ← coefficient_im] at H'
     simpa only [coefficient_re] using H'
   have I (j : Fin d) :
@@ -258,24 +262,25 @@ theorem gradient_readout_of_weak (d : ℕ) (a : Field (periodic d))
     change (∫ x, ⟪g i x, imagTest d k j x⟫_ℝ ∂(periodic d).μ) =
       -(∫ x, ⟪a x, dx (periodic d) (imagTest d k j) i x⟫_ℝ
         ∂(periodic d).μ) at H
+    simp_rw [imagTest_dx] at H
     simp only [imagTest, pickIm, ContinuousLinearMap.smulRight_apply,
-      Complex.imCLM_apply, inner_coordinate, imagTest_dx] at H
+      Complex.imCLM_apply, inner_coordinate] at H
     have H' : (∫ x, (character d k x).im * g i x j ∂(periodic d).μ) =
         -(∫ x, (-angular d k i) * ((character d k x).re * a x j)
-          ∂(periodic d).μ) := by
-      rw [← H]
-      congr 1
-      apply integral_congr_ae
-      exact .of_forall fun _ => by ring
+          ∂(periodic d).μ) := calc
+      _ = -(∫ x, -(angular d k i * (character d k x).re) * a x j
+          ∂(periodic d).μ) := H
+      _ = _ := by
+        congr 1
+        apply integral_congr_ae
+        exact .of_forall fun _ => by ring
     rw [integral_const_mul, ← coefficient_re] at H'
     simpa only [coefficient_im, neg_mul, neg_neg] using H'
   ext j
-  · rw [PiLp.smul_apply, smul_eq_mul, ← show (2 * Real.pi * (k i : ℝ)) =
-      angular d k i from rfl, R j]
-    simp [Complex.mul_re, Complex.mul_im, angular]
-  · rw [PiLp.smul_apply, smul_eq_mul, ← show (2 * Real.pi * (k i : ℝ)) =
-      angular d k i from rfl, I j]
-    simp [Complex.mul_re, Complex.mul_im, angular]
+  · rw [R j]
+    simp [PiLp.smul_apply, smul_eq_mul, Complex.mul_re, Complex.mul_im, angular]
+  · rw [I j]
+    simp [PiLp.smul_apply, smul_eq_mul, Complex.mul_re, Complex.mul_im, angular]
 
 /-- No replacement path or external derivative witness is used. -/
 theorem native_gradient_readout (d : ℕ) (ν : ℝ) :
