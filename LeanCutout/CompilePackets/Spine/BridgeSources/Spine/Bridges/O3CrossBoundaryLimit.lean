@@ -79,7 +79,7 @@ variable {d : ℕ} {Omega : Type*} [MeasurableSpace Omega] [TopologicalSpace Ome
 variable {nu : ℝ} {a : Field M} {U V : ℝ → Field M}
 variable (h : Witness M nu a U) (v : Witness M nu a V)
 
-def crossPair (t : ℝ) : ℝ := ⟪U t,V t⟫_ℝ
+def crossPair (_h : Witness M nu a U) (_v : Witness M nu a V) (t : ℝ) : ℝ := ⟪U t,V t⟫_ℝ
 
 /-- b is the actual smooth positive-time representative of V, not
 necessarily the particular raw representative chosen in the witness. -/
