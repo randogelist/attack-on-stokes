@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M2.3.md
+scope: admitted quotient/retraction algebra; ambient injectivity remains equivalent to unresolved exact coverage
+
 M2.3   |   GGH_ADMITTED_INJECTIVITY
 Stage 12   |   Required
 
@@ -45,3 +51,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M2.3
+
+WORKED_THROUGH_END
+result: The admitted restriction bijection, collision argument, left-inverse proof, required native retraction, and unresolved equivalence with D_T=S are retained in endpoints/subspines/M2.3.md. No exact coverage is inferred.
+filename_state: _done

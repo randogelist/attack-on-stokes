@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M6.2.md
+scope: M6 tangent-density geometry; not full ambient regularity density or MMSM coverage
+
 M6.2   |   GGH_LOCAL_TANGENT_HILBERT_DENSITY
 Stage 12   |   Required
 
@@ -45,3 +51,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M6.2
+
+WORKED_THROUGH_END
+result: The trace-left-inverse identity, closed-range projection, smooth-to-critical tangent density, norm estimate, and unresolved physical chart identification are retained in endpoints/subspines/M6.2.md.
+filename_state: _done

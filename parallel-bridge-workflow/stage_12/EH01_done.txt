@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/EH01.md
+scope: lateral log-amplitude generator identity, not physical-time evolution or MMSM coverage
+
 EH01   |   GGH_NORMALIZED_EHRENFEST_GENERATOR
 Stage 12   |   Required
 
@@ -48,3 +54,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge EH01
+
+WORKED_THROUGH_END
+result: The derivative identities, skew-adjoint decomposition, log-amplitude scope, inverse/C¹ hypotheses, and separation from physical-time dynamics are retained in endpoints/subspines/EH01.md.
+filename_state: _done

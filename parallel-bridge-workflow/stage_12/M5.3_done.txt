@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M5.3.md
+scope: M5 tangent-geometry rib; not a full-mass or universal-coverage provider
+
 M5.3   |   GGH_TRANSPORTED_TANGENT_LIE_METRIC
 Stage 12   |   Required
 
@@ -44,3 +50,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M5.3
+
+WORKED_THROUGH_END
+result: The transported bracket, adjoint identity, graph-metric pullback, positive lower/upper bounds, smooth-topology scope, and remaining native chart/bracket adapters are retained in endpoints/subspines/M5.3.md.
+filename_state: _done
