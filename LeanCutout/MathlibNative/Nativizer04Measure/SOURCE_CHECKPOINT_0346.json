@@ -1,0 +1,50 @@
+{
+  "schema": "stokes-native-import-source-checkpoint-v1",
+  "batch": "N04.6",
+  "status": "PARTIAL_STATIC_IMPORT_EXTRACTION_UNCOMPILED",
+  "source_revision": "737a16e8e70bdb9e85f80937a6c472ae2b7df0f1",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "source_readback": {
+    "method": "comparison of existing Git blob identifiers; no independently calculated hashes",
+    "copied_mathlib_modules": 1003,
+    "upstream_source_modules_matched": 1003,
+    "source_mismatches": [],
+    "mathlib_source_lines": 302601,
+    "reused_modules": 657,
+    "new_modules": 346,
+    "new_source_lines": 126042,
+    "increment_since_checkpoint_0108": {
+      "modules": 238,
+      "source_lines": 82711
+    }
+  },
+  "graph_check": {
+    "unresolved_mathlib_modules": 76,
+    "pending_matches_unresolved_edges": true,
+    "copied_subgraph_acyclic": true,
+    "closed_subgraph_modules": 906,
+    "new_closed_subgraph_modules": 249,
+    "root_closure": {
+      "Mathlib.MeasureTheory.Measure.MeasureSpace": {
+        "closed": false,
+        "pending": 35
+      },
+      "Mathlib.MeasureTheory.Measure.Typeclasses.Probability": {
+        "closed": false,
+        "pending": 69
+      }
+    },
+    "closed_measurable_space_subroots": {
+      "Mathlib.MeasureTheory.MeasurableSpace.Defs": 419,
+      "Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable": 431,
+      "Mathlib.MeasureTheory.MeasurableSpace.Instances": 494,
+      "Mathlib.MeasureTheory.MeasurableSpace.Basic": 529,
+      "Mathlib.MeasureTheory.MeasurableSpace.Constructions": 631,
+      "Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated": 667
+    }
+  },
+  "compiler_run": false,
+  "live_caller_rewired": false,
+  "package_configured": false,
+  "verified_replacement": false
+}

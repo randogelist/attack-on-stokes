@@ -27,7 +27,7 @@ theorem window_mass_native04 [MeasurableSpace D]
     μ W.allAdmitted = ⨅ m, ⨆ k, μ (finiteTraces W c m k) := by
   have hm (m : Nat) : MeasurableSet (W.admitted m) := by
     rw [← finiteTraces_exhaust W c m]
-    exact MeasurableSet.iUnion (hS m)
+    exact NativeImports.Nativizer04.MeasurableSetCore.iUnion_nat (hS m)
   have hmass (m : Nat) : μ (W.admitted m) = ⨆ k, μ (finiteTraces W c m k) := by
     rw [← finiteTraces_exhaust W c m]
     apply NativeImports.Nativizer04.WindowContinuity.measure_iUnion_nat

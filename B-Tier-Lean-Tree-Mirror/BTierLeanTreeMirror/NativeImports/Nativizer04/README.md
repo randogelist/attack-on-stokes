@@ -21,3 +21,7 @@ The separate `LeanCutout/MathlibNative/Nativizer04Order` package contains 208 pi
 ## N04.5 — ENNReal arithmetic source closure
 
 The separate `LeanCutout/MathlibNative/Nativizer04ENNReal` package contains 657 pinned upstream Mathlib modules, reusing Nativizer01's 504-module real foundation and adding 153 modules. `ENNRealCore.lean` supplies nine local arithmetic declarations. The bounded complement theorem in our alternate continuity chain now calls that core. All live MMSM caller statements remain unchanged; shared arithmetic/measure foundations and native compiler verification remain open.
+
+## N04.6 — measurable-space subroot extraction
+
+`MeasurableSetCore.lean` supplies nine local sigma-algebra closure declarations, adapted from the pinned Mathlib `MeasurableSpace.Defs` source. The direct Nat union law uses the canonical class field; countable union, complement, intersection and set difference use that local chain. Six references in our alternate continuity proof/receiver now call these local declarations. The larger measure-space cutout contains 1,003 source-identity-matched upstream modules; the six measurable-space subroots are statically closed, while 76 discovered imports remain pending for the full roots. All live MMSM caller declarations remain unchanged. Prepared source only.

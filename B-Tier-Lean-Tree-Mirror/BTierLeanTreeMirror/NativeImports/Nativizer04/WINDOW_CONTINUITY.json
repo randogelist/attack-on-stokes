@@ -28,8 +28,8 @@
   "dependency_edges": {
     "measurable_disjointedNat": [
       "Nativizer02.CountableCore.disjointedNat",
-      "MeasurableSet.diff",
-      "MeasurableSet.iUnion"
+      "MeasurableSetCore.diff",
+      "MeasurableSetCore.iUnion_countable"
     ],
     "measure_biUnion_finset": [
       "Nativizer02.MeasureFoundation.measure_iUnion",
@@ -57,7 +57,9 @@
     ],
     "mass_eq_one_sub_compl": [
       "Nativizer02.ProbabilityMass.prob_compl_eq_one_sub₀",
-      "compl_compl"
+      "compl_compl",
+      "MeasurableSetCore.compl",
+      "MeasurableSet.nullMeasurableSet"
     ],
     "measure_iInter_nat": [
       "measure_iUnion_nat",
@@ -65,8 +67,9 @@
       "mass_eq_one_sub_compl",
       "Nativizer02.ProbabilityMass.prob_le_one",
       "Set.compl_iInter",
-      "MeasurableSet.iInter",
-      "CompleteLatticeCore.iInf_congr"
+      "MeasurableSetCore.iInter_nat",
+      "CompleteLatticeCore.iInf_congr",
+      "MeasurableSetCore.compl"
     ]
   },
   "upstream_general_continuity_calls_removed_from_local_proofs": true,
@@ -124,5 +127,26 @@
       "tsub_le_self",
       "CompleteLatticeCore"
     ]
+  },
+  "measurable_set_foundation": {
+    "batch": "N04.6",
+    "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/MeasurableSetCore.lean",
+    "source_cutout": "LeanCutout/MathlibNative/Nativizer04Measure/",
+    "source_graph_commit": "737a16e8e70bdb9e85f80937a6c472ae2b7df0f1",
+    "local_declarations": [
+      "empty",
+      "compl",
+      "of_compl",
+      "iUnion_nat",
+      "iUnion_countable",
+      "iInter_nat",
+      "union",
+      "inter",
+      "diff"
+    ],
+    "source_root_closed": true,
+    "reference_replacements": 6,
+    "statement_preserved": true,
+    "compiler_run": false
   }
 }

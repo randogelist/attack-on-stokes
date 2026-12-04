@@ -5648,5 +5648,35 @@
     ]
   },
   "compiler_run": false,
-  "live_caller_rewired": false
+  "live_caller_rewired": false,
+  "source_checkpoint": {
+    "record": "SOURCE_CHECKPOINT_0346.json",
+    "source_revision": "737a16e8e70bdb9e85f80937a6c472ae2b7df0f1",
+    "verified_existing_git_objects": 1003,
+    "closed_subgraph_modules": 906,
+    "pending": 76
+  },
+  "measurable_set_candidate": {
+    "status": "PREPARED_UNCOMPILED",
+    "source": "LeanCutout/MathlibNative/Nativizer04Measure/MeasurableSetCore.lean",
+    "live_source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/MeasurableSetCore.lean",
+    "upstream_source": "Mathlib/MeasureTheory/MeasurableSpace/Defs.lean",
+    "local_declarations": [
+      "empty",
+      "compl",
+      "of_compl",
+      "iUnion_nat",
+      "iUnion_countable",
+      "iInter_nat",
+      "union",
+      "inter",
+      "diff"
+    ],
+    "source_root_closed": true,
+    "source_root_closure_modules": 419,
+    "canonical_types_retained": true,
+    "alternate_window_integration": true,
+    "live_MMSM_caller_unchanged": true,
+    "compiler_run": false
+  }
 }

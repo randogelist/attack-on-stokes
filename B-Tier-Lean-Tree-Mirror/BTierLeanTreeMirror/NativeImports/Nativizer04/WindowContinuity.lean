@@ -32,6 +32,7 @@ import BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass
 import BTierLeanTreeMirror.NativeImports.Nativizer02.CountableCore
 import BTierLeanTreeMirror.NativeImports.Nativizer04.CompleteLatticeCore
 import BTierLeanTreeMirror.NativeImports.Nativizer04.ENNRealCore
+import BTierLeanTreeMirror.NativeImports.Nativizer04.MeasurableSetCore
 
 open Set Function MeasureTheory Measure ENNReal
 open scoped ENNReal BigOperators
@@ -64,7 +65,7 @@ theorem measurable_disjointedNat {s : ℕ → Set α}
       intro j hj h
       exact hnot (Set.mem_iUnion.mpr ⟨⟨j, hj⟩, h⟩)
   rw [heq]
-  exact (hm n).diff (MeasurableSet.iUnion fun j => hm j.val)
+  exact MeasurableSetCore.diff (hm n) (MeasurableSetCore.iUnion_countable fun j => hm j.val)
 
 /-- Finite disjoint additivity, specialized from the pinned finite-union proof.
 The countable additivity step is supplied by the existing Nativizer02 core. -/
@@ -117,7 +118,7 @@ theorem mass_eq_one_sub_compl [IsProbabilityMeasure μ] (t : Set α)
     (ht : MeasurableSet t) : μ t = 1 - μ (tᶜ) := by
   simpa only [compl_compl] using
     (Nativizer02.ProbabilityMass.prob_compl_eq_one_sub₀
-      (μ := μ) (s := tᶜ) ht.compl.nullMeasurableSet)
+      (μ := μ) (s := tᶜ) (MeasurableSetCore.compl ht).nullMeasurableSet)
 
 /-- Continuity from above for measurable decreasing natural-number windows
 under the one fixed probability law. -/
@@ -132,9 +133,9 @@ theorem measure_iInter_nat [IsProbabilityMeasure μ] {s : ℕ → Set α}
   calc
     μ (⋂ n, s n) = 1 - μ (⋃ n, (s n)ᶜ) := by
       rw [← Set.compl_iInter]
-      exact mass_eq_one_sub_compl (μ := μ) _ (MeasurableSet.iInter hm)
+      exact mass_eq_one_sub_compl (μ := μ) _ (MeasurableSetCore.iInter_nat hm)
     _ = 1 - (⨆ n, μ ((s n)ᶜ)) := by
-      rw [measure_iUnion_nat (μ := μ) hc (fun n => (hm n).compl)]
+      rw [measure_iUnion_nat (μ := μ) hc (fun n => MeasurableSetCore.compl (hm n))]
     _ = ⨅ n, 1 - μ ((s n)ᶜ) := one_sub_iSup hbound
     _ = ⨅ n, μ (s n) := CompleteLatticeCore.iInf_congr fun n =>
       (mass_eq_one_sub_compl (μ := μ) (s n) (hm n)).symm
