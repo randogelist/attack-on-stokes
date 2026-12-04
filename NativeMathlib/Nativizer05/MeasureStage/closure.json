@@ -189,20 +189,117 @@
       "imports": [
         "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
       ]
+    },
+    {
+      "module": "Mathlib.Data.Set.Monotone",
+      "path": "Mathlib/Data/Set/Monotone.lean",
+      "upstream_blob": "693f62507ec01d42604112c7018e78d0f3ac1f88",
+      "source_newlines": 213,
+      "imports": [
+        "Mathlib.Data.Set.Function"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Disjoint",
+      "path": "Mathlib/Order/Interval/Set/Disjoint.lean",
+      "upstream_blob": "acc9039263b9712320db7648acd846fb57187f2d",
+      "source_newlines": 254,
+      "imports": [
+        "Mathlib.Data.Set.Lattice.Image",
+        "Mathlib.Order.Interval.Set.LinearOrder",
+        "Mathlib.Order.MinMax"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.SuccPred.Archimedean",
+      "path": "Mathlib/Order/SuccPred/Archimedean.lean",
+      "upstream_blob": "22890a86d2dd18ef7fb32fc7eaf4c617fdbc3be9",
+      "source_newlines": 467,
+      "imports": [
+        "Mathlib.Order.SuccPred.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Order.Basic",
+      "path": "Mathlib/Topology/Order/Basic.lean",
+      "upstream_blob": "66db37930cd711f538d839f3639b6241e5d17892",
+      "source_newlines": 829,
+      "imports": [
+        "Mathlib.Order.Filter.Interval",
+        "Mathlib.Order.Interval.Set.Pi",
+        "Mathlib.Order.OrdContinuous",
+        "Mathlib.Tactic.TFAE",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Topology.Order.LeftRight",
+        "Mathlib.Topology.Order.OrderClosed"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.SuccPred.Limit",
+      "path": "Mathlib/Order/SuccPred/Limit.lean",
+      "upstream_blob": "1a90f86fa04ee42828ec6907cdb0e4cd4ba55146",
+      "source_newlines": 764,
+      "imports": [
+        "Mathlib.Order.SuccPred.Archimedean",
+        "Mathlib.Order.BoundedOrder.Lattice"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Order.LeftRightNhds",
+      "path": "Mathlib/Topology/Order/LeftRightNhds.lean",
+      "upstream_blob": "d9f3fa22d3613b9574ae74888d2eeacba112e800",
+      "source_newlines": 508,
+      "imports": [
+        "Mathlib.Order.Filter.AtTopBot.CompleteLattice",
+        "Mathlib.Order.Filter.AtTopBot.Group",
+        "Mathlib.Topology.Order.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.InfiniteSum.Defs",
+      "path": "Mathlib/Topology/Algebra/InfiniteSum/Defs.lean",
+      "upstream_blob": "e53ce4e397d95c44ea06b46e2f790d7dc1553723",
+      "source_newlines": 350,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Finprod",
+        "Mathlib.Topology.Algebra.InfiniteSum.SummationFilter",
+        "Mathlib.Topology.Separation.Hausdorff",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Preimage"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Order.Real",
+      "path": "Mathlib/Topology/Order/Real.lean",
+      "upstream_blob": "d259b1119c67e63913b9aa3a5c94ffae547c2378",
+      "source_newlines": 62,
+      "imports": [
+        "Mathlib.Data.EReal.Basic",
+        "Mathlib.Topology.Order.T5"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Real.ENatENNReal",
+      "path": "Mathlib/Data/Real/ENatENNReal.lean",
+      "upstream_blob": "9883f52e698c25698307f837076af1202f5cd85f",
+      "source_newlines": 120,
+      "imports": [
+        "Mathlib.Data.ENat.Basic",
+        "Mathlib.Data.ENNReal.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Set.Card",
+      "path": "Mathlib/Data/Set/Card.lean",
+      "upstream_blob": "52b8f13cd2f2771eea51f0245b429be27be8ecc6",
+      "source_newlines": 1435,
+      "imports": [
+        "Mathlib.SetTheory.Cardinal.Finite",
+        "Mathlib.Data.Set.Finite.Powerset"
+      ]
     }
   ],
   "reused_prior_modules": [],
   "pending_mathlib_modules": [
-    "Mathlib.Data.Set.Monotone",
-    "Mathlib.Order.Interval.Set.Disjoint",
-    "Mathlib.Order.SuccPred.Archimedean",
-    "Mathlib.Topology.Order.Basic",
-    "Mathlib.Order.SuccPred.Limit",
-    "Mathlib.Topology.Order.LeftRightNhds",
-    "Mathlib.Topology.Algebra.InfiniteSum.Defs",
-    "Mathlib.Topology.Order.Real",
-    "Mathlib.Data.Real.ENatENNReal",
-    "Mathlib.Data.Set.Card",
     "Mathlib.Topology.Instances.ENNReal.Lemmas",
     "Mathlib.Tactic.Bound",
     "Mathlib.Data.Finset.Update",
@@ -228,7 +325,31 @@
     "Mathlib.Tactic.ToDual",
     "Mathlib.MeasureTheory.MeasurableSpace.Defs",
     "Mathlib.Order.Filter.CountableInter",
-    "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
+    "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
+    "Mathlib.Data.Set.Function",
+    "Mathlib.Data.Set.Lattice.Image",
+    "Mathlib.Order.Interval.Set.LinearOrder",
+    "Mathlib.Order.MinMax",
+    "Mathlib.Order.SuccPred.Basic",
+    "Mathlib.Order.Filter.Interval",
+    "Mathlib.Order.Interval.Set.Pi",
+    "Mathlib.Order.OrdContinuous",
+    "Mathlib.Tactic.TFAE",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Topology.Order.LeftRight",
+    "Mathlib.Topology.Order.OrderClosed",
+    "Mathlib.Order.BoundedOrder.Lattice",
+    "Mathlib.Order.Filter.AtTopBot.Group",
+    "Mathlib.Algebra.BigOperators.Finprod",
+    "Mathlib.Topology.Algebra.InfiniteSum.SummationFilter",
+    "Mathlib.Topology.Separation.Hausdorff",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Preimage",
+    "Mathlib.Data.EReal.Basic",
+    "Mathlib.Topology.Order.T5",
+    "Mathlib.Data.ENat.Basic",
+    "Mathlib.Data.ENNReal.Basic",
+    "Mathlib.SetTheory.Cardinal.Finite",
+    "Mathlib.Data.Set.Finite.Powerset"
   ],
   "non_mathlib_import_frontier": [],
   "native_build": "NOT_REQUESTED",
