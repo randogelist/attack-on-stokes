@@ -17,25 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 94,
-  "new_source_lines": 35200,
-  "mathlib_modules": 751,
-  "mathlib_source_lines": 211759,
+  "new_modules": 108,
+  "new_source_lines": 43331,
+  "mathlib_modules": 765,
+  "mathlib_source_lines": 219890,
   "pending": [
-    "Mathlib.Topology.ContinuousOn",
-    "Mathlib.Topology.Separation.Hausdorff",
-    "Mathlib.Order.Filter.AtTopBot.Map",
-    "Mathlib.Order.Filter.AtTopBot.Monoid",
-    "Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving",
-    "Mathlib.Data.EReal.Basic",
-    "Mathlib.Algebra.Order.Group.Pointwise.Interval",
-    "Mathlib.Order.Filter.AtTopBot.Field",
-    "Mathlib.Topology.Algebra.Field",
-    "Mathlib.Topology.Algebra.Order.Group",
-    "Mathlib.Topology.UniformSpace.Basic",
-    "Mathlib.Topology.Algebra.Group.Basic",
-    "Mathlib.Topology.MetricSpace.Bounded",
-    "Mathlib.Topology.Order.Bornology",
     "Mathlib.Data.Int.Interval",
     "Mathlib.Data.Int.ConditionallyCompleteOrder",
     "Mathlib.Topology.Instances.Discrete",
@@ -100,7 +86,31 @@
     "Mathlib.Data.ENNReal.Action",
     "Mathlib.MeasureTheory.OuterMeasure.Caratheodory",
     "Mathlib.MeasureTheory.OuterMeasure.Basic",
-    "Mathlib.Order.Hom.WithTopBot"
+    "Mathlib.Order.Hom.WithTopBot",
+    "Mathlib.Topology.NhdsWithin",
+    "Mathlib.Topology.Compactness.SigmaCompact",
+    "Mathlib.Topology.Irreducible",
+    "Mathlib.Topology.Separation.Basic",
+    "Mathlib.Order.Interval.Set.OrderIso",
+    "Mathlib.MeasureTheory.Measure.AbsolutelyContinuous",
+    "Mathlib.MeasureTheory.OuterMeasure.BorelCantelli",
+    "Mathlib.Algebra.Order.Interval.Set.Monoid",
+    "Mathlib.Order.Filter.AtTopBot.Ring",
+    "Mathlib.Algebra.Field.Subfield.Defs",
+    "Mathlib.Topology.Algebra.GroupWithZero",
+    "Mathlib.Topology.Algebra.Ring.Basic",
+    "Mathlib.Topology.Order.LocalExtr",
+    "Mathlib.Topology.Algebra.Group.Defs",
+    "Mathlib.Data.Rel",
+    "Mathlib.Topology.UniformSpace.Defs",
+    "Mathlib.Algebra.Group.Subgroup.Pointwise",
+    "Mathlib.Algebra.Group.Submonoid.Units",
+    "Mathlib.Topology.Algebra.Monoid",
+    "Mathlib.Topology.Homeomorph.Lemmas",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.MetricSpace.ProperSpace",
+    "Mathlib.Topology.EMetricSpace.Diam",
+    "Mathlib.Topology.Bornology.Constructions"
   ],
   "external_imports": [
     "Aesop",
@@ -4331,6 +4341,87 @@
       "Aesop",
       "Mathlib.Logic.Function.Iterate",
       "Mathlib.Order.Monotone.Basic"
+    ],
+    "Mathlib.Topology.ContinuousOn": [
+      "Mathlib.Topology.NhdsWithin"
+    ],
+    "Mathlib.Topology.Separation.Hausdorff": [
+      "Mathlib.Topology.Compactness.SigmaCompact",
+      "Mathlib.Topology.Irreducible",
+      "Mathlib.Topology.Separation.Basic"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Map": [
+      "Mathlib.Order.Filter.AtTopBot.Defs",
+      "Mathlib.Order.Filter.Map",
+      "Mathlib.Order.Filter.Tendsto",
+      "Mathlib.Order.Interval.Set.OrderIso"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Monoid": [
+      "Mathlib.Algebra.Order.Monoid.OrderDual",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Pow",
+      "Mathlib.Order.Filter.AtTopBot.Tendsto"
+    ],
+    "Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving": [
+      "Mathlib.MeasureTheory.Measure.AbsolutelyContinuous",
+      "Mathlib.MeasureTheory.OuterMeasure.BorelCantelli"
+    ],
+    "Mathlib.Data.EReal.Basic": [
+      "Mathlib.Data.ENNReal.Operations"
+    ],
+    "Mathlib.Algebra.Order.Group.Pointwise.Interval": [
+      "Mathlib.Algebra.Group.Action.Defs",
+      "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+      "Mathlib.Algebra.Order.Field.Basic",
+      "Mathlib.Algebra.Order.Group.MinMax",
+      "Mathlib.Algebra.Order.Interval.Set.Monoid",
+      "Mathlib.Order.Interval.Set.OrderIso",
+      "Mathlib.Order.Interval.Set.UnorderedInterval",
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Field": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Order.Filter.AtTopBot.Ring"
+    ],
+    "Mathlib.Topology.Algebra.Field": [
+      "Mathlib.Algebra.Field.Subfield.Defs",
+      "Mathlib.Algebra.GroupWithZero.Divisibility",
+      "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+      "Mathlib.Topology.Algebra.GroupWithZero",
+      "Mathlib.Topology.Algebra.Ring.Basic",
+      "Mathlib.Topology.Order.LocalExtr"
+    ],
+    "Mathlib.Topology.Algebra.Order.Group": [
+      "Mathlib.Algebra.Order.Group.Basic",
+      "Mathlib.Topology.Algebra.Group.Defs",
+      "Mathlib.Topology.Order.LeftRightNhds"
+    ],
+    "Mathlib.Topology.UniformSpace.Basic": [
+      "Mathlib.Data.Rel",
+      "Mathlib.Order.Filter.SmallSets",
+      "Mathlib.Topology.UniformSpace.Defs",
+      "Mathlib.Topology.ContinuousOn"
+    ],
+    "Mathlib.Topology.Algebra.Group.Basic": [
+      "Mathlib.Algebra.Group.Subgroup.Pointwise",
+      "Mathlib.Algebra.Group.Submonoid.Units",
+      "Mathlib.Algebra.Group.Submonoid.MulOpposite",
+      "Mathlib.Algebra.Order.Archimedean.Basic",
+      "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+      "Mathlib.Order.Filter.Bases.Finite",
+      "Mathlib.Topology.Algebra.Group.Defs",
+      "Mathlib.Topology.Algebra.Monoid",
+      "Mathlib.Topology.Homeomorph.Lemmas"
+    ],
+    "Mathlib.Topology.MetricSpace.Bounded": [
+      "Mathlib.Topology.Order.Bornology",
+      "Mathlib.Topology.Order.Compact",
+      "Mathlib.Topology.MetricSpace.ProperSpace",
+      "Mathlib.Topology.MetricSpace.Cauchy",
+      "Mathlib.Topology.MetricSpace.Basic",
+      "Mathlib.Topology.EMetricSpace.Diam"
+    ],
+    "Mathlib.Topology.Order.Bornology": [
+      "Mathlib.Topology.Bornology.Constructions"
     ]
   },
   "compiler_run": false,
