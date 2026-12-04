@@ -7,28 +7,23 @@
 
 ## Worked-through source originals
 
-Ten stale source originals have completed full reread and `_done` retirement:
+Fourteen stale source originals have completed full reread and `_done` retirement. The latest provider batch is:
 
 ```text
-LowDimTransfer.lean
-EuclideanContract3D.lean
-FiniteFrontTransfer.lean
-PlanarFourierSums.lean
-PlanarInitialDerivatives.lean
-PlanarTimeIntegration.lean
-LocalizedDatum.lean
-NonlinearComparison.lean
-VorticityComparison.lean
-WeakMomentum.lean
+PlanarFourierControl.lean
+PlanarLaplacianLimit.lean
+PlanarLocalCompactness.lean
+PlanarTestSeparation.lean
 ```
 
-The canonical copies in this directory are unchanged. Twelve source originals remain to be reread before the old workflow directory can be deleted.
+Eight source originals remain.
 
 ## Preserved scope
 
-- Piola localization and Gaussian heat convergence do not establish nonlinear trajectory transfer.
-- The nonlinear comparison controls the first quadratic heat correction only.
-- Weak-momentum and vorticity tests provide comparison and restart inequalities, but the finite-endpoint deficit is not bounded.
-- Neither physical domain-transfer implication is proved.
+- finite-window absolute Fourier and pointwise amplitude bounds are available;
+- a distributional spacetime Laplacian is available;
+- weak convergence upgrades to local strong L² under translation control;
+- compact solenoidal tests separate divergence-free planar L² fields;
+- none of these statements supplies a native classical pressure/velocity pair or whole-plane `NSE_A`.
 
 No work pass, final certification, database admission, or binary publication is asserted.
