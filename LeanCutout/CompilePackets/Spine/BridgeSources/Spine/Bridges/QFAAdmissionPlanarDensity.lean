@@ -191,7 +191,10 @@ theorem transverse_mem_closure {R : ℝ} (b : CL2 2)
   apply integral_eq_zero_of_ae
   have hzero : ∀ᵐ ξ : Plane ∂volume, ξ ≠ 0 := by
     rw [ae_iff]
-    simpa only [not_not,Set.setOf_eq_eq_singleton] using measure_singleton (0 : Plane)
+    have eq : {ξ : Plane | ¬ ξ ≠ 0} = ({0} : Set Plane) := by
+      ext ξ
+      simp
+    rw [eq,measure_singleton]
   filter_upwards [support,transverse,orthogonal_annihilator z hz,hzero] with ξ hs ht ha hξ
   by_cases hb : ξ ∈ openDisk R
   · rw [← scalarPreimage_right ξ (b ξ) hξ ht,inner_smul_left]
@@ -214,11 +217,13 @@ theorem lowPass_mem_closure {R : ℝ} (hR : 0 < R) (b : CL2 2)
     (ht : ∀ᵐ ξ : Plane ∂volume, (ξ 0 : ℂ)*b ξ 0+(ξ 1 : ℂ)*b ξ 1 = 0) :
     lowPass R b ∈ (streamRange (2*R)).topologicalClosure := by
   apply transverse_mem_closure
-  · filter_upwards [lowPass_ae R b] with ξ he hs
-    rw [he,indicator_of_notMem]
-    intro hd
-    apply hs
-    exact (mem_disk_iff.mp hd).trans_lt (by linarith)
+  · filter_upwards [lowPass_ae R b] with ξ he
+    intro hs
+    have hd : ξ ∉ disk R := by
+      intro hh
+      apply hs
+      exact (mem_disk_iff.mp hh).trans_lt (by linarith)
+    rw [he,indicator_of_notMem hd]
   · filter_upwards [lowPass_ae R b,ht] with ξ he h
     rw [he]
     by_cases hd : ξ ∈ disk R
@@ -298,9 +303,12 @@ theorem lowPass_increment {ν : ℝ} {a : Field (euclidean 2)}
   have hb : b ∈ good := closed.closure_subset sub mem
   change (⟪U,b⟫_ℂ).re - (⟪A,b⟫_ℂ).re ≤ K*‖b‖ at hb
   have hU : (⟪U,b⟫_ℂ).re = ‖b‖^2 := by
-    rw [show b = lowPass R U from rfl,lowPass_pair,← norm_sq_eq_re_inner]
+    change (⟪U,lowPass R U⟫_ℂ).re = ‖lowPass R U‖^2
+    rw [lowPass_pair]
+    exact (norm_sq_eq_re_inner _).symm
   have hA : (⟪A,b⟫_ℂ).re ≤ ‖lowPass R A‖*‖b‖ := by
-    rw [show b = lowPass R U from rfl,lowPass_pair]
+    change (⟪A,lowPass R U⟫_ℂ).re ≤ ‖lowPass R A‖*‖lowPass R U‖
+    rw [lowPass_pair]
     exact re_inner_le_norm _ _
   change ‖b‖ ≤ ‖lowPass R A‖ + K
   have hK : 0 ≤ K := by dsimp [K,C]; positivity
