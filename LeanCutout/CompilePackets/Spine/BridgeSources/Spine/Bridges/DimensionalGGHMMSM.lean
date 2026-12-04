@@ -172,13 +172,13 @@ theorem mem_sectionUnion_of_prefix {S : Type*} (datum : S → Field M)
     (charge mid : Field M → ℝ≥0∞) (D ν : ℝ)
     (qf : HilbertConclusion M charge mid D ν)
     {a : S} (ha : Admissible M (datum a))
-    (prefix : ∀ n : ℕ, ∃ p : LHPath M ν (datum a),
+    (prefixControl : ∀ n : ℕ, ∃ p : LHPath M ν (datum a),
       action M mid ν p.1 (Icc 0 (horizon n)) < ⊤) :
     a ∈ sectionUnion M datum charge mid D ν := by
   obtain ⟨T, hT, hQ, _⟩ := (qf (datum a) ha).2
   obtain ⟨n, hn⟩ := exists_nat_gt T
   have hTn : T < horizon n := by unfold horizon; linarith
-  obtain ⟨p, hp⟩ := prefix n
+  obtain ⟨p, hp⟩ := prefixControl n
   let A := action M mid ν p.1 (Icc 0 (horizon n))
   have hA : A < ⊤ := hp
   obtain ⟨k, hk⟩ := exists_nat_gt A.toReal
@@ -193,13 +193,13 @@ theorem section_mass_one {S : Type*} [MeasurableSpace S]
     (qf : HilbertConclusion M charge mid D ν)
     (admissible : ∀ a : S, Admissible M (datum a))
     (measurable : ∀ n k, MeasurableSet (sectionSet M datum charge mid D ν n k))
-    (prefix : ∀ᵐ a ∂μ, ∀ n : ℕ, ∃ p : LHPath M ν (datum a),
+    (prefixControl : ∀ᵐ a ∂μ, ∀ n : ℕ, ∃ p : LHPath M ν (datum a),
       action M mid ν p.1 (Icc 0 (horizon n)) < ⊤) :
     μ (sectionUnion M datum charge mid D ν) = 1 := by
   have hm : MeasurableSet (sectionUnion M datum charge mid D ν) :=
     MeasurableSet.iUnion (fun n => MeasurableSet.iUnion (measurable n))
   have he : ∀ᵐ a ∂μ, a ∈ sectionUnion M datum charge mid D ν := by
-    filter_upwards [prefix] with a hp
+    filter_upwards [prefixControl] with a hp
     exact mem_sectionUnion_of_prefix M datum charge mid D ν qf (admissible a) hp
   exact (mem_ae_iff_prob_eq_one₀ hm.nullMeasurableSet).mp he
 
@@ -416,9 +416,15 @@ def tangentEquiv {mid : Field M → ℝ≥0∞} {ν : ℝ}
   left_inv := tangent_read M C N a ha
   right_inv z := by
     obtain ⟨h, hh⟩ := z.property
+    have hz : C.tangent a h = z.1 := hh
     apply Subtype.ext
     change C.tangent a (C.read z.1) = z.1
-    rw [← hh, tangent_read M C N a ha]
+    calc
+      C.tangent a (C.read z.1) = C.tangent a (C.read (C.tangent a h)) :=
+        congrArg (fun w : Z => C.tangent a (C.read w)) hz.symm
+      _ = C.tangent a h :=
+        congrArg (fun b : S => C.tangent a b) (tangent_read M C N a ha h)
+      _ = z.1 := hz
   map_add' _ _ := Subtype.ext (map_add _ _ _)
   map_smul' _ _ := Subtype.ext (map_smul _ _ _)
   continuous_toFun := (C.tangent a).continuous.subtype_mk _
@@ -490,7 +496,7 @@ theorem frontier_of_sections [MeasurableSpace S]
     (admissible : ∀ a : S, Admissible M (datum M C a))
     (hA : MeasurableSet (admitted M C))
     (hS : ∀ n k, MeasurableSet (sectionSet M (datum M C) charge mid D ν n k))
-    (prefix : ∀ᵐ a ∂μ, ∀ n : ℕ, ∃ p : LHPath M ν (datum M C a),
+    (prefixControl : ∀ᵐ a ∂μ, ∀ n : ℕ, ∃ p : LHPath M ν (datum M C a),
       action M mid ν p.1 (Icc 0 (horizon n)) < ⊤) :
     ArchitectureAt M C charge mid D ν ∧ FrontierAt M C μ ν := by
   have hsub : sectionUnion M (datum M C) charge mid D ν ⊆ admitted M C := by
@@ -499,7 +505,7 @@ theorem frontier_of_sections [MeasurableSpace S]
     obtain ⟨k, hk⟩ := mem_iUnion.mp hn
     exact section_admitted M C restart N n k hk
   have hmass := section_mass_one M μ (datum M C) charge mid D ν
-    qf admissible hS prefix
+    qf admissible hS prefixControl
   have hfull : μ (admitted M C) = 1 := by
     apply le_antisymm prob_le_one
     calc
@@ -520,13 +526,13 @@ theorem constructive_of_pointwise_prefix
     (restart : HilbertRestartInputs M charge mid D ν)
     (N : NativeInputs M C mid ν)
     (admissible : ∀ a : S, Admissible M (datum M C a))
-    (prefix : ∀ a : S, ∀ n : ℕ, ∃ p : LHPath M ν (datum M C a),
+    (prefixControl : ∀ a : S, ∀ n : ℕ, ∃ p : LHPath M ν (datum M C a),
       action M mid ν p.1 (Icc 0 (horizon n)) < ⊤) :
     admitted M C = univ := by
   apply Set.eq_univ_of_forall
   intro a
   have h := mem_sectionUnion_of_prefix M (datum M C) charge mid D ν qf
-    (admissible a) (prefix a)
+    (admissible a) (prefixControl a)
   obtain ⟨n, hn⟩ := mem_iUnion.mp h
   obtain ⟨k, hk⟩ := mem_iUnion.mp hn
   exact section_admitted M C restart N n k hk
@@ -589,7 +595,7 @@ theorem MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_CONDITIONAL
     (hA : ∀ ν : ℝ, 0 < ν → MeasurableSet (admitted (model d Ω) (C ν)))
     (hS : ∀ ν : ℝ, 0 < ν → ∀ n k : ℕ, MeasurableSet
       (sectionSet (model d Ω) physicalDatum (charge d Ω) (midpoint d Ω) D ν n k))
-    (prefix : ∀ ν : ℝ, 0 < ν → ∀ᵐ a ∂μ, ∀ n : ℕ,
+    (prefixControl : ∀ ν : ℝ, 0 < ν → ∀ᵐ a ∂μ, ∀ n : ℕ,
       ∃ p : LHPath (model d Ω) ν (physicalDatum a),
         action (model d Ω) (midpoint d Ω) ν p.1 (Icc 0 (horizon n)) < ⊤) :
     ∀ ν : ℝ, 0 < ν →
@@ -602,7 +608,7 @@ theorem MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS_CONDITIONAL
     rw [sameData ν hν]
     exact admissible
   have sectionsOK := hS ν hν
-  have prefixOK := prefix ν hν
+  have prefixOK := prefixControl ν hν
   rw [← sameData ν hν] at sectionsOK prefixOK
   exact frontier_of_sections (model d Ω) (C ν) μ qf (restart ν hν)
     (native ν hν) dataOK (hA ν hν) sectionsOK prefixOK
