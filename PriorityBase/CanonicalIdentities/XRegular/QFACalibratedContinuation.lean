@@ -223,4 +223,148 @@ theorem uniqueFuture_after_cutoff_of_h1_window_comparison {ν : ℝ} (hν : 0 < 
     rw [agree t ht]
     simpa only [elapsedVelocity, projIcc_of_mem _ ht] using (cmp d w v H hv ⟨t,ht⟩).symm
 
+/-! Bottom-Up R01: export the exact calibrated restart cover, beginning
+at an arbitrary subcritical native H¹ datum. This is the same recurrence
+as the original cutoff uniqueness theorem above; no new blow-up estimate
+or regularity premise is used. -/
+
+/-- The calibrated small-product threshold supplies a positive reciprocal
+margin directly at elapsed time zero, without selecting a second restart. -/
+theorem subcritical_calibrated_small_budget {ν : ℝ} (hν : 0 < ν)
+    (d : PhysicalH1Sigma)
+    (small : velocityEnergy (d.val 0) * gradientEnergy (fun j => d.val j.succ) <
+      productThreshold restartParameter ν) :
+    27 / (32 * Real.pi ^ 4 * ν ^ 3) * (velocityEnergy (d.val 0) / (2 * ν)) *
+      gradientEnergy (fun j => d.val j.succ) < 1 := by
+  have hp : restartParameter ^ 6 = 16 / (27 * Real.pi ^ 4) := by
+    unfold restartParameter
+    rw [← Real.rpow_mul_natCast (by positivity)]
+    norm_num
+  rw [productThreshold, hp, div_div_eq_mul_div] at small
+  field_simp [Real.pi_pos.ne', hν.ne'] at small ⊢
+  nlinarith only [small, mul_pos (pow_pos Real.pi_pos 4) (pow_pos hν 4)]
+
+/-- R01. Given finite-window comparison, one common duration suffices at
+every nonnegative elapsed time of the supplied original LH trajectory.
+The trace is an actual native graph, the energy start is valid, and
+agreement includes both endpoints. No smooth-tail hypothesis. -/
+theorem subcritical_uniform_restart_cover {ν : ℝ} (hν : 0 < ν)
+    (cmp : H1WindowWeakComparison hν) (d : PhysicalH1Sigma)
+    (small : velocityEnergy (d.val 0) * gradientEnergy (fun j => d.val j.succ) <
+      productThreshold restartParameter ν)
+    {u : Velocity} {G : WeakGradient} (hu : LerayHopf ν (d.val 0) u G) :
+    ∃ h > (0 : ℝ), ∃ N : ℝ, 0 ≤ N ∧
+      ∀ s ≥ (0 : ℝ), EnergyStart ν u G s ∧
+        ∃ (e : PhysicalH1Sigma) (w : H1MildWindow hν e),
+          e.val 0 = u s ∧ ‖e‖ ≤ N ∧ w.duration = h ∧
+          ∀ t : Icc (0 : ℝ) w.duration,
+            u (s + t.val) = (w.path.val.1 t).val 0 := by
+  let M := velocityEnergy (d.val 0) / (2 * ν)
+  let d₀ := D d
+  have hnK : 0 ≤ C ν := by dsimp [C]; positivity
+  have hsmall : C ν * M * d₀ < 1 :=
+    subcritical_calibrated_small_budget hν d small
+  obtain ⟨ε,hε,margin⟩ := exists_reciprocal_margin hnK
+    (show 0 ≤ M from div_nonneg (velocityEnergy_nonneg _) (by positivity))
+    (show 0 ≤ d₀ from gradientEnergy_nonneg _) hsmall
+  let m := (d₀ + ε)⁻¹ - C ν * M
+  have hm : 0 < m := margin
+  let N := Real.sqrt (velocityEnergy (d.val 0) + m⁻¹)
+  obtain ⟨h,hh,B,_,common⟩ := bounded_h1_data_common_window hν
+    (show 0 ≤ N from Real.sqrt_nonneg _)
+  let P (s : ℝ) := EnergyStart ν u G s ∧ TraceMargin ν ε m (u s)
+  have init : P 0 := by
+    refine ⟨?_,d,hu.initial.symm,?_⟩
+    · intro t ht
+      rw [hu.initial]
+      exact hu.energy_initial t ht
+    · rw [hu.initial]
+      exact le_rfl
+  have nextW (s : ℝ) (hs : 0 ≤ s) (hP : P s) :
+      ∃ (e : PhysicalH1Sigma) (w : H1MildWindow hν e),
+        w.duration = h ∧ e.val 0 = u s ∧ ‖e‖ ≤ N ∧
+        m ≤ (D e + ε)⁻¹ - C ν * (velocityEnergy (u s)/(2*ν)) ∧
+        ∀ t ∈ Icc 0 w.duration, u (s+t) = elapsedVelocity w t := by
+    obtain ⟨e,he,gap⟩ := hP.2
+    have norm := margin_norm hν hε hm e
+      (he.symm ▸ hu.velocity_energy_le_initial hν.le hs) (he.symm ▸ gap)
+    obtain ⟨w, wh⟩ := (common e norm).window
+    exact ⟨e,w,wh,he,norm,gap,window_agreement cmp hu hs hP.1 he w⟩
+  have reach := cover_by_steps hh init (by
+    intro s hs hp t ht
+    obtain ⟨e,w,wh,_,_,gap,agree⟩ := nextW s hs hp
+    rw [← wh] at ht
+    exact ⟨restart_from_agreement hu hs hp.1 (continuous_elapsedVelocity w).continuousOn agree ht,
+      margin_on_window hε hu hs hp.1 w gap agree ht⟩)
+  refine ⟨h,hh,N,Real.sqrt_nonneg _,?_⟩
+  intro s hs
+  have hp := reach s hs
+  obtain ⟨e,w,wh,he,hn,_,agree⟩ := nextW s hs hp
+  refine ⟨hp.1,e,w,he,hn,wh,?_⟩
+  intro t
+  simpa only [elapsedVelocity, projIcc_of_mem _ t.property] using
+    agree t.val t.property
+
+/-- R02f. The original forward-uniqueness result consumes the uniform
+windows without any energy EQUALITY or joint smoothness premise.
+This isolates the future-uniqueness part of R02. -/
+theorem uniqueFuture_of_uniform_restart_cover {ν δ h : ℝ} (hν : 0 < ν)
+    (cmp : H1WindowWeakComparison hν) (hh : 0 < h) (hδ : 0 ≤ δ)
+    {a : SpatialL2} {u : Velocity} {G : WeakGradient} (hu : LerayHopf ν a u G)
+    (cover : ∀ s ≥ (0 : ℝ),
+      ∃ (e : PhysicalH1Sigma) (w : H1MildWindow hν e),
+        e.val 0 = u s ∧ w.duration = h ∧
+        ∀ t : Icc (0 : ℝ) w.duration, u (s + t.val) = (w.path.val.1 t).val 0) :
+    PhysicalRoot.UniqueFuture ν u G δ := by
+  apply hu.uniqueFuture_of_local_forward_uniqueness hν.le hδ
+  · apply continuousOn_tail_of_uniform_windows hh
+    intro s hs
+    obtain ⟨e,w,_,wh,agree⟩ := cover s (hδ.trans hs)
+    apply ((continuous_elapsedVelocity w).comp (continuous_id.sub continuous_const)).continuousOn.congr
+    intro t ht
+    have i : t - s ∈ Icc 0 w.duration :=
+      ⟨sub_nonneg.mpr ht.1, by rw [wh]; linarith only [ht.2]⟩
+    have eq := agree ⟨t-s,i⟩
+    simpa only [elapsedVelocity, projIcc_of_mem _ i, add_sub_cancel,
+      add_sub_cancel_left, Function.comp_apply, Pi.sub_apply, id_eq] using eq
+  · intro s hs v H hv
+    obtain ⟨e,w,he,_,agree⟩ := cover s (hδ.trans hs)
+    rw [← he] at hv
+    refine ⟨w.duration,w.duration_pos,?_⟩
+    intro t ht
+    exact (agree ⟨t,ht⟩).trans (cmp e w v H hv ⟨t,ht⟩).symm
+
+/-- R02e, finite-window energy equality glues on the actual original
+gradient. The original energy profile provides interval integrability on
+every finite horizon, so addition of adjacent intervals is legitimate. -/
+theorem tailEnergyEquality_of_uniform_local_energy {ν δ h : ℝ}
+    (hh : 0 < h) (hδ : 0 ≤ δ)
+    {a : SpatialL2} {u : Velocity} {G : WeakGradient} (hu : LerayHopf ν a u G)
+    (localEnergy : ∀ s ≥ (0 : ℝ), ∀ t ∈ Icc (0 : ℝ) h,
+      velocityEnergy (u (s+t)) +
+        2*ν*(∫ q in s..s+t, gradientEnergy (G q)) = velocityEnergy (u s)) :
+    PhysicalRoot.TailEnergyEquality ν u G δ := by
+  let P (s : ℝ) := velocityEnergy (u s) +
+    2*ν*(∫ q in δ..s, gradientEnergy (G q)) = velocityEnergy (u δ)
+  have init : P δ := by simp [P]
+  have reach := cover_by_steps hh init (by
+    intro b hb hp t ht
+    have hb₀ : 0 ≤ b := hδ.trans hb
+    have hbt : b ≤ b+t := le_add_of_nonneg_right ht.1
+    have horizon : 0 < b+t+1 := by linarith only [hb₀,ht.1]
+    have all := hu.energyProfile.gradientEnergy_intervalIntegrable horizon
+    have i₁ := all.mono_set (show uIcc δ b ⊆ uIcc (0 : ℝ) (b+t+1) by
+      rw [uIcc_of_le hb, uIcc_of_le horizon.le]
+      exact Icc_subset_Icc hδ (by linarith only [ht.1]))
+    have i₂ := all.mono_set (show uIcc b (b+t) ⊆ uIcc (0 : ℝ) (b+t+1) by
+      rw [uIcc_of_le hbt, uIcc_of_le horizon.le]
+      exact Icc_subset_Icc hb₀ (by linarith))
+    have step := localEnergy b hb₀ t ht
+    have addI := intervalIntegral.integral_add_adjacent_intervals i₁ i₂
+    dsimp only [P] at hp ⊢
+    rw [← addI]
+    linarith only [hp,step])
+  intro t ht
+  exact reach t ht
+
 end AttackOnStokes.QFAEquivalence3

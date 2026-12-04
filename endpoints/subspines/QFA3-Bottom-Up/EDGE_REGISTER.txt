@@ -1,0 +1,803 @@
+QFA3 BOTTOM-UP | EDGE CONSTRUCTION REGISTER | Batch 01
+Authorized branch: QFA3-Bottom-Up (the only new branch)
+Base: attack-on-stokes main@627625540f98890d6f96ed88f33bee2965b2cde4
+Dossier: merged V6 + V7 polygonal route + V8 Steklov-work route
+Identity: Bottom-Up; retain Top-Down/QNSED route as an alternative.
+Frozen root: MethbokeAddon.QuasiFeffermanA.PhysicalRoot.QuasiFeffermanA
+Scope: d=3, viscosity positive, exact full-volume solenoidal L2,
+       cutoff 8||a||_2^4/(27*pi^4*nu^5), every original LH path,
+       smooth velocity/pressure, original-gradient energy and every future.
+Macro project goal and source contracts unchanged.
+
+USER GOALS (in order)
+1. All required edges constructed and verified. Only issue the closure
+   sign after matching proof evidence covers the edge and its exact type.
+2. Conditional closure of the frozen QFA3 root with the open bridges
+   and their dependency edges as visible hypotheses.
+3. Close each actual analytic bridge and record its own matching proof
+   evidence and sign; conditional assembly does not close its premises.
+
+STATUS KEY
+SOURCE = already identified native declaration, historical scope only.
+CANDIDATE = proof body written without placeholders, not compiler-checked.
+CONTRACT = exact receiving proposition or conditional edge premise;
+           the analytic proof is still to be constructed.
+DEFERRED = sub-edge not yet expressed as its own Lean receiving proposition.
+BYPASS = alternative route, not a required extra premise.
+No new node is marked PASS. There are no new compiler observations.
+Do not infer a theorem check from the earlier WSL listener probe.
+
+New modules (package PriorityBase/CanonicalIdentities, opt-in XRegular):
+  XRegular.QFACompactH1Edge
+  XRegular.QFAComparisonEdges
+  XRegular.QFAClosureEdges
+  XRegular.QFAEdgeClosurePacket
+
+I. BOTTOM-UP REGISTER
+
+ID     STATUS      PROVIDER / RECEIVING INTERFACE
+C01    CANDIDATE   CompactTestDensity.qfaTestH1, qfaTestH1_velocity,
+                   qfaTestH1_gradient_ae, qfa_fourthMoment_of_weakHessian,
+                   qfaTestH1_mem_closure_of_fourthMoment,
+                   qfaTestH1_heat_mem_closure, denseRange_qfaTestH1,
+                   BottomUp.edge_C01.
+                   Uses original weak derivatives, gradient Fourier
+                   identity twice, fourth-moment compact-test density
+                   and strong H1 heat continuity. Not a generic assumed
+                   density of solenoidal L2 representatives.
+C02    BYPASS      V8 uses Steklov time averaging; V7 polygonal proof
+                   is retained as a fallback. No band lift needed.
+C03s   CONTRACT    BottomUp.MildRate, MovingTests, C03;
+                   edge_mild_rate is an existing-residual adapter
+                   candidate; ComparisonEdges.moving is the still-open
+                   implication C01 -> C03.
+C04s   CONTRACT    BottomUp.WorkIntegrability, C04, CrossIdentity;
+                   ComparisonEdges.work: C03 -> C04.
+                   The receiving implication edge_cross_identity is a
+                   candidate proof using tendsto_finiteTestWork.
+                   Fixed weak L6 and L3 factors produce an L1_t L2 tensor
+                   paired with the uniform moving gradient.
+C05    CONTRACT    BottomUp.C05Kinetic, C05Signed, C05Polarization.
+                   Need native skew cancellation, finite kinetic-work
+                   passage, signed residual and gradient integrability.
+                   WorkIntegrability is carried into C05Signed.
+C06    CANDIDATE   edge_relative_balance, edge_comparison_of_balance,
+                   edge_conditional_comparison.
+                   The signed algebra and existing exact comparison
+                   receiver are written, with C03/C04/C05 explicit.
+                   NOT an unconditional H1WindowWeakComparison yet.
+R01    CONTRACT    RestartCover3; ContinuationEdges.restart.
+                   Expose the private calibrated cover from
+                   QFACalibratedContinuation at subcritical elapsed zero.
+R02    CONTRACT    SubcriticalEnergyFuture3;
+                   ContinuationEdges.energyFuture.
+                   Consume R01, local kinetic identity, comparison.
+S01    DEFERRED    Weighted Fourier L1 membership, continuity, zero trace.
+S02    DEFERRED    Native Duhamel equals Fourierman fixed point.
+S03    CONTRACT    LocalSmoothWindow3; consumes S01/S02, existing
+                   Fourierman moments, physical evolution, reality,
+                   pressure gauge and all time orders.
+S04    CONTRACT    SmoothGluing3: RestartCover3 -> LocalSmoothWindow3
+                   -> SubcriticalSmooth3.
+                   Not a premise of the merged clause route.
+U01    DEFERRED    Mollified transport L2 local fixed point.
+U02    DEFERRED    Global approximate energy and localized identity.
+U03    DEFERRED    Gaussian compactness and all-time weak slices.
+U04    DEFERRED    Tightness and strong spacetime L2.
+U05    CONTRACT    WeakExistence3; requires exact original native LH
+                   constructor, including almost-everywhere energy starts.
+T01    CANDIDATE   edge_subcritical_tails combines R02 and S04.
+T02    CANDIDATE   edge_native_root uses the existing
+                   physicalQFA_of_subcriticalH1_tails.
+                   conditional_QFA3_from_native_edges uses the concrete
+                   C01 proof and visible analytic bridge hypotheses.
+
+II. TOP-DOWN / QNSED INTERFACE (PRESERVED)
+
+Q0     SOURCE      QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED (PO07).
+D01    SOURCE      Exact R3Ehrenfest.NSE_A / EhrenfestObstruction.NSE_B
+                   contracts and QFBEquivalence3 obstruction reductions.
+D02    CONTRACT    PeriodicToWhole3: periodic obstruction -> whole-space.
+D03    CONTRACT    WholeToPeriodic3: whole-space obstruction -> periodic.
+D04    CANDIDATE   edge_domains, using the existing H0108 reduction.
+                   Does NOT prove either physical transfer.
+P01    DEFERRED    Initial cell energy and exact pairing.
+P02    DEFERRED    Shared spacetime subsequence and physical LH compactness.
+P03    DEFERRED    Identify the supplied original path after exact restart.
+P04    SOURCE/OPEN periodic_cutoff_covers_qfa_iff and
+                   PeriodicRestartPair.not_tendsto_initial_cell_energy.
+                   Full initial energy recovery is incompatible with the
+                   stronger sharp uniform clock. Ordinary boxes cover
+                   only the later QFB-scale cutoff. No weakening allowed.
+P05    DEFERRED    Uniform smooth periodic recovery of specified path.
+P06    DEFERRED    Exact energy-drop and dissipation limits.
+P07    DEFERRED    Matched rival futures, same probes.
+P08    CONTRACT    MatchedCover3; edge_matched_clauses is a candidate
+                   receiving proof from an actual MatchedTail.
+UQ1    DEFERRED    Selected suitable periodic approximants/local energy.
+UQ2    DEFERRED    Recover exact native LH existence by expanding boxes.
+
+III. SHARED JUNCTIONS AND TERMINAL EDGES
+
+M01    CONTRACT    WeakExistence3, U05 or proved UQ2.
+M02    CANDIDATE   edge_energyFuture_at_cutoff consumes R02 alone; native
+                   time translation of energy/future, not smoothing.
+M03    CONTRACT    SharpSmooth3, independently supplied for every strict
+                   delta and original path. edge_smooth_at_cutoff is the
+                   native receiving candidate using subcritical clauses.
+M04    CANDIDATE   edge_clause_root combines M01/M02/M03 through
+                   physicalQFA_iff_nonzero_tails; no domain-equivalence
+                   premise, no unnecessary paired-future record.
+M05    CONTRACT    HybridCover3; edge_native_cover and edge_hybrid_root
+                   are receiving candidates for the original per-path OR.
+M06    CANDIDATE   conditional_QFA3_from_merged_edges;
+                   native comparison/continuation plus independent
+                   sharp smoothness and exact weak existence.
+A2     CANDIDATE   edge_domains + RegularRecovery3 + ObstructedRecovery3
+                   -> edge_qnsed_root via existing QNSED.
+A3     CANDIDATE   edge_transfer_root: QFB + actual two D transfers +
+                   TailTransfer -> frozen physical QFA.
+                   No implication QFB alone -> NSE_A <-> NSE_B is asserted.
+
+IV. CONDITIONAL ROOT TARGETS AND TEST ORDER
+
+Namespace AttackOnStokes.QFAEquivalence3.BottomUp
+  conditional_QFA3_native
+  conditional_QFA3_merged
+  conditional_QFA3_from_native_edges
+  conditional_QFA3_from_merged_edges
+  edge_qnsed_root
+  edge_transfer_root
+
+Proposed explicit targets after authorization of a matching E: worker:
+  +XRegular.QFACompactH1Edge:leanArts
+  +XRegular.QFAComparisonEdges:leanArts
+  +XRegular.QFAClosureEdges:leanArts
+  +XRegular.QFAEdgeClosurePacket:leanArts
+
+First build the individual C01 candidate and the independent conditional
+comparison/closure modules. The last target integrates both. This list is
+a preparation plan, NOT a submitted compiler request. Exact theorem types
+and matching theorem-level evidence must be inspected on the assigned
+worker, not locally. A build exit status does not establish final
+certification. Do not poll CI. Use explicit request/worker binding,
+retaining compiled imports on E: and no artifact uploads.
+
+Batch 01 disposition:
+  Goal 1: PARTIAL; principal native and terminal edges typed, C01 and
+          several receiving proofs implemented; S01/S02/U01-U04/P01-P07
+          and other indicated sub-edges still deferred; none newly verified.
+  Goal 2: conditional closure source candidates written, not Lean checked.
+  Goal 3: no new bridge proof passes, no closure signs awarded.
+  Worker assignment: NOT ASSIGNED for compilation. Previous connectivity
+          result for leaner-e-01 is not compiler authorization.
+  Provider adopted pin: none in ci/environment.json; the observed legacy
+          provider revision is retained. No provider pin adoption.
+  Repository: only this one explicitly authorized topic branch changed.
+          No merge, main write, local Lean/Lake/kernel run, CI job or
+          explicit hashing performed in this batch.
+
+=====================================================================
+BATCH 02 | C01 admission + C05p/R01/R02 construction
+=====================================================================
+The earlier Batch 01 status is historical, not overwritten evidence.
+Current candidate source packet before this register update:
+  b3cc82460c1f8ac3d0df6a1ea7acb5388f6e5b42
+
+C01-R1: request published through private randogelist/test.
+  Request: qfa3-bottom-up-c01-339a3fb4-r1
+  Source commit: 339a3fb48ee664e7ef990383c6ba307e94d90880
+  Test submission commit: 6aed17a469fd6d76ff3165fdc2244e64d07fcc73
+  Package: PriorityBase/CanonicalIdentities
+  Target: +XRegular.QFACompactH1Edge:leanArts
+  Assigned worker: leaner-e-01
+  Pinned Lean: leanprover/lean4:v4.33.0
+  Mathlib revision: db584cd6d46c92f209a44c0f1c829460d327499d
+  Requested threads: 16
+  State at submission: request publication acknowledged, not evidence
+  of remote queue admission, execution, or success.
+  No polling. New proof sources below are NOT in this pinned C01 job.
+  Request-specific compiler result and theorem-level verification needed.
+
+C05p   CANDIDATE  edge_gradient_polarization_pointwise,
+                  edge_C05Polarization.
+  Exact native gradient coordinates; restricted time-L2 supplies all
+  three integrable energy and cross terms. No unjustified integral
+  linearity. comparisonEdges_of_remaining supplies this former
+  hypothesis independently of C03, C04, C05 kinetic and signed residual.
+
+R01    CANDIDATE  subcritical_calibrated_small_budget,
+                  subcritical_uniform_restart_cover, edge_R01.
+  The existing private calibrated recurrence is exported beginning at
+  elapsed zero on any subcritical native H1 datum. Positive reciprocal
+  margin, a common positive duration, a bound on exact graph traces
+  and valid energy starts at every nonnegative time. C06 comparison
+  remains an explicit input.
+
+R02f   CANDIDATE  uniqueFuture_of_uniform_restart_cover.
+  Local comparison and the uniform windows establish the existing
+  exact future uniqueness conclusion. No energy equality hypothesis.
+
+R02e   CANDIDATE  tailEnergyEquality_of_uniform_local_energy, edge_R02.
+  On each matched window the native kinetic identity (still C05Kinetic)
+  is transported to the original G by actual weak-gradient uniqueness
+  and exact integral translation. Adjacent interval addition is justified
+  by the original energy profile's dissipation integrability.
+  A uniform-window recurrence gives energy equality for every later time.
+
+R02    CANDIDATE  nativeContinuationEdges supplies R01 and R02
+  as implications, not unconditional existence or regularity.
+  Requires finite-window comparison and mild kinetic identity.
+
+Goal 2 reduced receiving theorems:
+  BottomUp.conditional_QFA3_reduced_native
+    C03 construction, C04 work convergence, C05 kinetic,
+    C05 signed residual, S04 gluing, S03 local smoothness, U05 existence.
+  BottomUp.conditional_QFA3_reduced_merged
+    C03 construction, C04 work convergence, C05 kinetic,
+    C05 signed residual, M03 sharp per-path smoothness, M01 existence.
+  In both, C01, C05p, R01 and R02 are supplied by written proof
+  candidates rather than separate user hypotheses. No proof pass claimed.
+
+Remaining Goal 1: complete C03/C04/C05 kinetic/signed construction,
+S01-S04/U01-U05 contracts and providers, and the optional periodic
+P01-P08/D02-D03 lane. All edges are NOT yet constructed or verified.
+No new bridge has earned the user's closure sign.
+
+Policy: no new branch; no main write to attack-on-stokes; no local
+Lean/Lake/kernel run; no explicit hashing; no artifact upload.
+Provider main observed 286f544daf68c3dbb0aba5f3493f105d92157d78,
+NOTE-0051 native WSL only. No adopted provider pin in project
+configuration, no pin adoption. Direct compiler endpoint not exposed
+by available tools; use the existing private CI scheduler for C01.
+
+=====================================================================
+BATCH 03 | C03 heat lift + C04 fixed stress + C05a cancellation
+=====================================================================
+Candidate source before this register update:
+  84ffa029b422d6424b741aa35ce1e8e
+
+C03 route refinement:
+  The earlier polygonal and Steklov arguments remain fallback proofs.
+  Use the shorter native spatial regularization route now that the
+  actual projected heat lift and finite-time test theorem have been
+  inspected at the pinned project source. No additional unproved C02
+  spectral-band proposition is required. The actual derivative is only
+  in kinetic L², never assumed H¹.
+
+C03    CANDIDATE  XRegular.QFAMovingTestEdges
+  graphCoordinate, state_continuousOn, state_velocity_eq, state_initial:
+    exact graph and clamped mild-velocity calibration.
+  mildRate_leray_fixed:
+    differentiate the Leray fixed-point identity of the actual mild
+    velocity to establish that its L²-time derivative is fixed a.e.
+  heatLift, heatGraph, heatRead:
+    bounded projected heat lift at lag 1/(n+1), exact graph and kinetic
+    readouts, contractions and strong limits.
+  heatGraph_uniform, heatRead_tendsto_L2:
+    uniform convergence on compact H¹ path image, L² convergence of the
+    kinetic rate by dominated convergence (projection fixed a.e.).
+  finite_tests_at_heatScale, edge_C03:
+    apply exists_finite_time_tests to the lifted derivative primitive,
+    read out the kinetic rate, combine errors and restrict the AC
+    coefficients to each finite prefix. Same moving-test family in both
+    norms. C01 remains an input to this candidate implication.
+
+C04a   CANDIDATE  XRegular.QFAStressWorkEdges
+  graph_velocity_L3_bound, graphL3, graphL3_ae:
+    genuine H¹ -> L³ continuous linear readout of the actual velocity,
+    using native L²/L⁶ interpolation and the existing lift pattern.
+  stressColumn, stressColumn_ae, stressColumn_norm:
+    real L² stress (b_j)c, with b,c in the native graph.
+  transport_eq_stress, continuous_graphTransport:
+    exact transport contraction and continuity on H¹ graphs.
+  stressColumn_time_integrable, weak_stress_family:
+    both weak velocity factors fixed in time L² graph classes;
+    three physical L¹_t L²_x columns, a.e. contraction for EVERY moving
+    spatial L² gradient. No moving L³ derivative requirement.
+
+C04b   CANDIDATE  fixed_column_work_error
+  Fixed integrable tensor and uniform gradient error epsilon imply
+    |work(X)-work(Y)| <= epsilon * integral ||F||_2 dt.
+  edge_actual_work_integrable:
+    actual temporal, convective and viscous terms are integrable;
+    no additional integrability premise in the reduced C04 packet.
+
+C04    PARTIAL
+  C04WorkLimit g remains an explicit finite-test convergence hypothesis.
+  Need exact finiteTestWork calibration for derivative/convective/viscous
+  terms, convergence of temporal pairings from the L² derivative, and
+  application of the fixed-column estimate to every prefix. Do not mark
+  C04 closed from integrability or the stress estimates alone.
+  edge_C04_of_work_limit supplies the already constructed integrability
+  candidate and preserves the exact original finite-work contract.
+
+C05a   CANDIDATE  graphTransport_compact, graphTransport_self_cancel,
+                  graphTransport_sub_left, graphTransport_sub_right,
+                  graphTransport_relative.
+  Reuse compact test self-cancellation and extend via C01 density and
+  continuous graph transport. Signed nonlinear spatial cancellation:
+    b(u,v,u)-b(v,v,u) = b(u-v,v,u-v).
+  C05 kinetic AC chain rule and the integrated signed residual remain
+  separate open proof constructions. No unconditional C06 yet.
+
+Goal 2: new reduced receiving theorems:
+  BottomUp.conditional_QFA3_heat_native
+    C04WorkLimit, C05Kinetic, C05Signed, S04 gluing,
+    S03 local smoothness, U05 existence.
+  BottomUp.conditional_QFA3_heat_merged
+    C04WorkLimit, C05Kinetic, C05Signed, M03 sharp smoothness,
+    M01 existence.
+  C01/C03/C04 integrability/C05p/R01/R02 supplied by written source
+  candidates. These are not verified theorem exports.
+
+New opt-in build targets (not submitted):
+  +XRegular.QFAMovingTestEdges:leanArts
+  +XRegular.QFAStressWorkEdges:leanArts
+  +XRegular.QFAEdgeClosurePacket:leanArts
+  Default package target remains unchanged.
+
+C01-R1 remains bound to its original source commit and assigned E worker.
+No status polling or additional compilation submission this batch.
+No new compiler evidence was received for any bridge. No closure sign
+awarded. No new branch, main write, local Lean/Lake/kernel run, explicit
+hashing or provider-pin adoption. The direct compiler route remains
+unavailable in the exposed tool set.
+
+Next: finish finite-test work calibration and limit (C04), use graph
+self-cancellation in the kinetic AC chain rule and integrated signed
+residual (C05), assemble the exact C06 comparison. Then S/U lanes.
+
+=====================================================================
+BATCH 04A | C01-R1 completed diagnostic and repair
+=====================================================================
+C01-R1 (source 339a3fb48ee664e7ef990383c6ba307e94d90880):
+  Run 47201503893, job 144594208068, attempt 1, Leaner slot 01.
+  https://github.com/randogelist/test/actions/runs/47201503893/job/144594208068
+  Native build began 2026-12-03T20:58:36.358250+00:00.
+  Native worker finished 2026-12-03T21:05:56.287011+00:00.
+  Recorded exit 1, phase build, target +XRegular.QFACompactH1Edge:leanArts.
+  The job reached target [8776/8776]. Cache probes returned exit 3
+  (out-of-date targets), followed by an actual build. The target failed
+  at QFACompactH1Edge.lean:65:2: the Lp coercion equality to the
+  Schwartz derivative was not simplified to the pointwise fderiv of
+  the compact momentum test. No C01 pass or theorem certification.
+
+Repair candidate:
+  ba8c317ea1e5ec955fcb3e4d155e5acd686c586e
+  Same exact qfaTestH1_gradient_ae statement. Use the existing a.e.
+  Lp representative equality pointwise and rewrite
+  SchwartzMap.lineDerivOp_apply_eq_fderiv explicitly. No change to
+  the graph, root, or hypotheses.
+
+User reports restarting the CI runner. The completed R1 log is
+historical execution evidence, not proof of post-restart connectivity.
+No new compilation request or retry was triggered by the log read.
+C01 remains FAILED at R1; repaired candidate awaits a matching build.
+No polling, local Lean/Lake/kernel run, new branch, main change,
+explicit hashing or provider-pin adoption. No closure sign awarded.
+
+=====================================================================
+BATCH 04B | parallel module-level build requests
+=====================================================================
+User authorized C01 resubmission and multiple smaller parallel batches.
+All five requests use the same immutable repaired source:
+  bef2555370711e32888d7a4769fcebf52c06617b
+  Package: PriorityBase/CanonicalIdentities
+  Lean: leanprover/lean4:v4.33.0
+  Mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
+  Requested threads per job: 16
+  Native Debian WSL2 Leaner, E: cache only, no artifact uploads.
+
+Published atomically in private randogelist/test main:
+  889ca7676ffef419ff0867fd94be2df385737728
+  The initial ref update encountered a concurrent controller change.
+  Rebased the request-only tree on controller parent
+  76c5b0fbceebc72afeadfede354a03dd53e7d874 and published non-force.
+  No concurrent controller changes were overwritten.
+
+Slot 01  qfa3-bottom-up-c01-bef25553-r2
+  +XRegular.QFACompactH1Edge:leanArts
+Slot 02  qfa3-bottom-up-r01-r02-bef25553-r1
+  +XRegular.QFACalibratedContinuation:leanArts
+Slot 03  qfa3-bottom-up-c05p-c06-bef25553-r1
+  +XRegular.QFAComparisonEdges:leanArts
+Slot 04  qfa3-bottom-up-c03-bef25553-r1
+  +XRegular.QFAMovingTestEdges:leanArts
+Slot 05  qfa3-bottom-up-c04-c05a-bef25553-r1
+  +XRegular.QFAStressWorkEdges:leanArts
+
+Scheduling decision: five separate module targets instead of one large
+root target. The controller's matrix permits parallel execution without
+fail-fast. Slots 02-05 share some transitive imports; a failed prerequisite
+can still block downstream targets. C04/C05 remain partial constructions,
+not unconditional comparison theorems. Do not equate any successful
+module build with proof of every still-assumed analytic edge.
+
+State: request publication acknowledged. No new worker queue, execution
+or exit observation, and no new proof passes. Post-restart runner
+availability remains unconfirmed. No CI status polling. No full QFA
+root submitted, no new branch, no changes to attack-on-stokes main,
+no local Lean/Lake/kernel run, no explicit hashing or provider-pin
+adoption. Direct compiler endpoint remains unavailable in exposed tools.
+
+=====================================================================
+BATCH 05 | C04/C05 construction and exact C06 comparison candidate
+=====================================================================
+Candidate source before this register update:
+  b7daa583b8023e8934df54693026640fbb128367
+
+New opt-in modules:
+  XRegular.QFAFiniteWorkLimit        (C04)
+  XRegular.QFAKineticSignedEdges     (C05)
+Both registered in the existing XRegular library, with unchanged
+default package target and no changes to the frozen physical root.
+
+C04    CANDIDATE  edge_C04WorkLimit, edge_C04
+  l2_pairing_tendsto: exact kinetic L² pairing limit, using eventual
+    finiteness of the L² error and actual time-L² inner product.
+  compact_dissipation_graph, compact_convection_graph:
+    calibrate every original compact momentum test against its actual
+    native H¹ gradient, not a chosen unrelated dissipation witness.
+  movingGraph, movingRate and coordinate/velocity/measurability lemmas:
+    the same C03 approximation supplies both moving factors.
+  moving_column_tendsto: fixed L¹_t L²_x column paired against a
+    uniformly convergent H¹ trajectory on each prefix; dominated
+    convergence using the compact window bound.
+  For fixed weak stress columns F_j put P_j=F_j-nu*G_j.
+    finiteTestWork tends to integral <u,q> + sum_j <P_j,partial_j v>.
+    Exact test calibration, temporal L² convergence and the fixed-column
+    limits use the original G, the same time interval and actual traces.
+  The candidate supplies the former C04WorkLimit premise; the C04
+    integrability proof from Batch 03 remains its companion provider.
+
+C05k   CANDIDATE  kineticIdentity_of_density, edge_C05Kinetic
+  No separate finite-test kinetic passage is necessary.
+  The native mild evolution already supplies AC kinetic velocity and
+    its L²-time derivative. Norm preserves AC by reverse triangle
+    inequality; squaring preserves AC on the finite interval.
+  Use the pinned scalar AC fundamental theorem:
+    AbsolutelyContinuousOnInterval.integral_deriv_eq_sub
+    from Mathlib/MeasureTheory/Integral/IntervalIntegral/
+      AbsolutelyContinuousFun.lean.
+  Calibrate actual restart convection via restartConvection_ae.
+  Evaluate the residual on the native graph itself, use C05a
+    self-cancellation and the norm-square chain rule. Integrate on
+    every positive prefix. No mild-path LerayHopf or smallness hypothesis.
+  Output is the exact existing KineticIdentity/C05Kinetic interface.
+
+C05s   CANDIDATE  signed_work_pointwise, edge_C05Signed
+  Use weak_window_energy_classes to obtain the a.e. physical weak
+    H¹ graph with original velocity and gradient coordinates.
+  Evaluate the actual mild residual on this graph, calibrate
+    convection, and apply graphTransport_relative:
+      b(u,v,u)-b(v,v,u)=b(u-v,v,u-v).
+  restartPairing_graph_difference matches precisely the native
+    restartTransportPairing. Therefore actual work equals the relative
+    transport minus twice nu times the mixed gradient term.
+  Relative transport integrability follows from the C04 work terms,
+    not from a totalized integral or an additional hypothesis.
+  Integrate and retain the actual common initial kinetic trace.
+  Output is the exact C05Signed interface.
+
+C06    CANDIDATE  BottomUp.nativeComparisonEdges,
+                  BottomUp.native_H1WindowWeakComparison
+  All comparison implications now have written proof candidates:
+    C01 -> C03; C03 -> C04; C01 -> C05k/C05s; C05p; C06 assembler.
+  native_H1WindowWeakComparison : Comparison3 has no additional
+    moving-test, work, kinetic or signed-balance hypothesis.
+  THIS IS NOT A VERIFIED Lean declaration. All dependency modules and
+    exact theorem types still need matching compiler evidence.
+
+Goal 2: reduced conditional root candidate endpoints:
+  BottomUp.conditional_QFA3_smoothing_existence
+    (glue : SmoothGluing3)
+    (localSmooth : LocalSmoothWindow3)
+    (existsPath : WeakExistence3)
+    : PhysicalRoot.QuasiFeffermanA
+
+  BottomUp.conditional_QFA3_sharp_smooth_existence
+    (smooth : SharpSmooth3)
+    (existsPath : WeakExistence3)
+    : PhysicalRoot.QuasiFeffermanA
+
+The second theorem preserves the clause-level merged route from
+Top-Down. It does not assert an actual periodic smooth recovery or
+domain equivalence. Comparison, continuation and energy/future
+identity are supplied by the written native candidate chain.
+
+Next mandatory native construction lanes:
+  S01/S02 actual weighted Fourierman realization;
+  S03 local joint smoothness, pressure and gauge;
+  S04 gluing on the uniform exact windows;
+  U01-U05 full-volume original native weak existence.
+Alternative periodic/domain-transfer edges remain open and are not
+mandatory inputs to the direct native assembler.
+
+Proposed future small module targets:
+  +XRegular.QFAFiniteWorkLimit:leanArts
+  +XRegular.QFAKineticSignedEdges:leanArts
+  +XRegular.QFAEdgeClosurePacket:leanArts
+C04 and C05 use the common stress/moving-test prerequisites but
+neither new module imports the other, so separate jobs are possible.
+No additional request was submitted this batch. The five existing
+requests remain pinned to bef2555370711e32888d7a4769fcebf52c06617b,
+which DOES NOT contain these new proofs. No status polling or new
+compiler observations. No new closure sign, no unconditional root
+verification. No new branch, main write, local Lean/Lake/kernel run,
+explicit hashing or provider-pin adoption. The direct compiler route
+remains unavailable in the exposed tools.
+
+=====================================================================
+BATCH 06 | S01 Fourier heat admission and S02/S03 receiving edges
+=====================================================================
+Candidate source before register update:
+  292e63e9b8c7af415a21a5c1ee931f221d7ea831
+
+New registered opt-in modules:
+  XRegular.QFAFourierHeatEdges
+  XRegular.QFASmoothingEdges
+The frozen QFA3 root and default package target are unchanged.
+
+S01a   CANDIDATE  qfaWave_norm, native_heat_eq_wave,
+                   qfa_heatConstant_scale, qfa_heat_weighted_L1,
+                   native_free_weighted_bound, native_fourierman_free_path.
+  The actual Fourier datum of a native H1 graph has finite first
+  weighted L2 moment (H1Spectral.integrable_fourier_weighted).
+  The existing Fourierman radial heat estimate gives a uniform
+  t^(1/4) weighted L1 bound and constructs the free path on any
+  finite positive horizon. Exact 2*pi frequency normalization.
+
+S01b   CANDIDATE  heat_first_moment, heat_L2_to_L1,
+                   heat_L2_to_L1_power, qfa_fourier_duhamel_kernel.
+  Factor the positive heat lag into two half-viscosity heat steps.
+  The first gains the missing first Fourier moment in L2, at cost
+  lag^(-1/2); the second gains L1 at cost lag^(-1/4).
+  For arbitrary L2 forcing F,
+    ||exp(-4*pi^2*nu*r*|xi|^2) F||_1 <= C_nu*r^(-3/4)||F||_2.
+  Actual native projected convection obeys
+    ||N(s)||_2 <= 3||H1->L6|| ||path||^2 s^(-1/4).
+  Integral of s^(-1/4)(t-s)^(-3/4) is finite and independent of t
+  by the already existing duhamel_power_integral endpoint.
+  The paper value is B(3/4,1/4)=pi*sqrt(2); its numerical
+  evaluation is not required by the candidate bound.
+
+S01c   CANDIDATE  native_forcing_spectrum_bound,
+                   mild_spectrum_duhamel_ae,
+                   native_fourier_forcing_product_L1,
+                   native_mild_spectrum_L1,
+                   native_mild_weighted_L1_bound.
+  Reuse the jointly measurable L2 projected forcing from
+  exists_restart_forcing_fourier. The lagged Fourier forcing is
+  integrable on the time-frequency product on every positive
+  prefix. Fubini gives the L1 Duhamel slice with uniform bound.
+  The actual mild fixed point and restart_duhamel_fourier_ae
+  identify the vector Fourier spectrum at EVERY positive time.
+  The resulting actual kinetic spectrum has L1 and a uniform
+  quarter-power-weighted bound. This is not a rival solution.
+
+S01d   OPEN       S01Continuity
+  nativeFourierAmplitude is the canonical actual L1 slice.
+  native_weighted_path_of_continuity and edge_S01_of_continuity
+  construct the weighted bounded continuous path and exact free
+  path, provided positive-time L1 continuity is supplied.
+  Paper route: for t near t0>0, split at t0-epsilon. Earlier
+  integral converges by the fixed-lag heat factorization and
+  dominated convergence in L1. The terminal pieces are bounded
+  by C(t0)*epsilon^(1/4), using the integrable -3/4 lag cost
+  and bounded forcing away from elapsed zero. A fixed-lag
+  L2->L1 heat CLM plus strong L2 heat continuity proves earlier
+  integral convergence. No convergence of arbitrary pointwise
+  time representatives of the L2 forcing is needed.
+  S01 is NOT fully proved until this continuity edge is written
+  and checked.
+
+S02    PARTIAL    NativeLaggedReadout, free_unweighted_ae,
+                   edge_S02_fixed_point.
+  Explicit remaining obligation: the Fourierman elapsed
+  nonlinear convolution equals the same physical projected
+  forcing, after heat and time integration. Preserve all exact
+  a.e. frequency representatives and actual elapsed times.
+  Since the native spectrum is L1 intersect L2, inverse
+  synthesis and Plancherel identify the actual physical field.
+  Need establish product/convolution and derivative identities
+  for the H1 weak gradient, using distributional integration
+  by parts and solenoidality, then Leray projection calibration.
+  Fubini must identify the actual L1 Bochner integral with the
+  joint heat-forcing representative. A per-slice statement
+  alone does not supply the required time integral.
+  Receiving proof uses existing fourierman_mild_iff_elapsed
+  and the native vector Duhamel identity. No contraction ball
+  or already-classical front assumed. It is conditional on
+  NativeLaggedReadout.
+
+S03a   CANDIDATE  native_fourierman_moments,
+                   native_fourierman_spatial_smooth,
+                   native_fourierman_pressure_spatial_smooth,
+                   native_fourierman_time_rate.
+  Given the actual weighted path and lagged identity, reuse
+  fourierman_mild_wiener_moments for every moment on each
+  positive closed slab; existing spatial smoothness endpoints
+  for the velocity and pressure; strong evolution in L1 for
+  the first time derivative. All are receiving implications,
+  not unconditional regularity of the original path yet.
+
+S03b   OPEN
+  Higher time derivatives in weighted L1, joint C-infinity,
+  real inverse synthesis, exact physical equation, solenoidal
+  divergence and pressure-origin gauge. Native L2 Hermitian
+  spectrum supplies reality without a new contraction-ball
+  uniqueness premise. Weighted continuity follows by splitting
+  into bounded frequencies and a uniformly small tail from
+  one higher moment; generator and nonlinear/pressure estimates
+  then bootstrap the time derivatives. Do not equate spatial
+  smoothness or the first L1 derivative with joint C-infinity.
+
+S04    OPEN
+  Local exact smooth windows must agree on every overlap from
+  the original L2 readout plus continuity; pressures agree by
+  the physical momentum equation and origin gauge. A uniform
+  window cover makes every strict positive time an interior
+  point, then restrict the glued smooth pair to each closed
+  positive tail. No claim that elapsed zero is smooth.
+
+Next: S01d L1 continuity; S02 nonlinear convolution readout;
+S03b all-order joint real physical evolution; S04 gluing.
+Weak existence U01-U05 remains a distinct independent lane.
+
+Proposed later module targets (not submitted):
+  +XRegular.QFAFourierHeatEdges:leanArts
+  +XRegular.QFASmoothingEdges:leanArts
+No CI polling, new request, compiler observation, local Lean/Lake/kernel
+run, new branch, main write, provider pin adoption or explicit hashing.
+The five earlier jobs are still pinned to bef2555370711e32888d7a4769fcebf52c06617b.
+These new source candidates have no matching compiler receipt.
+No new bridge closure sign awarded.
+
+=====================================================================
+BATCH 07 | S01d Fourier continuity and S02 time-integral adapter
+=====================================================================
+Candidate source before this register update:
+  5214989f2428f6e22697f2067c2b2564f035d5b0
+
+New registered opt-in modules:
+  XRegular.QFAFourierContinuityEdges
+  XRegular.QFAFourierConvolutionEdges
+No changes to the frozen root or default package target.
+
+S01d   CANDIDATE  quarter_heat_factor, heat_quarter_L2_to_L1,
+                   quarter_duhamel_kernel, quarter_forcing_product,
+                   native_mild_quarter_moment, native_mild_quarter_slab,
+                   L1_difference_from_L2_and_moment, edge_S01Continuity.
+  Alternative to splitting a moving time integral: gain a small extra
+  frequency moment and use native L2 continuity. Put alpha=1/4 and
+  W(xi)=|xi|^alpha. Split the heat factor into two half-viscosity
+  factors. With H the half-viscosity heat factor, 0<H<=1 and
+      W H <= (|xi| H)^alpha <= C_nu t^(-alpha/2).
+  The remaining half heat factor maps L2 into Fourier L1 at cost
+  t^(-3/4). Consequently the weighted forcing costs t^(-7/8).
+  Combined with the actual convection s^(-1/4) estimate, the
+  integrated kernel has total exponent 1-7/8-1/4=-1/8.
+  Both endpoints are integrable; the existing duhamel_power_integral
+  supplies its value as t^(-1/8) times a fixed finite unit integral.
+  The free term can use the same L2 estimate t^(-7/8), since only
+  uniformity on positive slabs is needed.
+  Fubini gives the quarter moment of the original spectrum at every
+  positive time, with one finite bound B(a) on [a,T], a>0.
+  If u,v are the corresponding L1 spectra and F,G their L2 classes,
+      ||u-v||_1 <= sqrt(volume(closedBall(0,R))) ||F-G||_2
+                   + R^(-1/4)(M_1/4(F)+M_1/4(G)).
+  First choose R so the uniformly bounded tail is small, then use
+  strong native L2 continuity in the fixed finite-frequency ball.
+  The conclusion is actual L1 continuity on (0,T], including the
+  right endpoint. No pointwise temporal continuity of arbitrary
+  representative functions is assumed.
+  This proof deliberately uses a fractional moment rather than the
+  earlier moving-terminal-lag splitting proof.
+
+S01    CANDIDATE  edge_S01.
+  The former S01Continuity hypothesis now has a written proof body.
+  Output is Nonempty (NativeFourierWindow w): the weighted bounded
+  continuous path of the original mild spectrum and its exact free
+  Fourierman path. No new fixed-point solution is manufactured.
+  Entire S01 is a source candidate, not a compiled theorem export.
+
+S02a   OPEN       NativeSpatialConvolution3
+  For each actual positive native H1 mild slice, establish
+      Fourier(P[(v dot grad)v]) = FouriermanBareConvection(F,F)
+  almost everywhere, with F the canonical nativeFourierAmplitude.
+  This is the remaining spatial product/convolution, weak derivative,
+  transverse-frequency and exact Leray projection calibration.
+  The unheated identity is sufficient; it does not assume full
+  time-integrated Duhamel or smoothness.
+
+S02b   CANDIDATE  coe_integral_L1_family,
+                   native_lagged_from_spatial,
+                   edge_S02_readout_of_spatial,
+                   edge_S02_of_spatial.
+  The L1 Bochner integral commutes a.e. with integration of a jointly
+  integrable representative. Prove this by equality of all finite
+  measurable set integrals; use the actual pinned Mathlib
+  LpToLpRestrictCLM composed with L1.integralCLM.
+  This avoids illegal point evaluation of L1 classes.
+  A bare spatial convolution identity at every positive slice implies
+  the lagged equality by heat normalization and constant extraction.
+  Combine the joint native forcing witness, native product
+  integrability, existing Fourierman elapsed-time Bochner integrability
+  and the new L1 Fubini theorem on every positive prefix.
+  The same joint forcing serves all prefixes. The previous
+  NativeLaggedReadout hypothesis is thus reduced to the single spatial
+  identity NativeSpatialConvolution3. The exact existing fixed point
+  follows via edge_S02_fixed_point.
+
+S03a consumers remain as recorded in Batch 06.
+S03b joint all-order physical evolution and S04 overlap gluing
+remain open, as does the independent U01-U05 existence lane.
+
+Additional prepared module targets (not submitted):
+  +XRegular.QFAFourierContinuityEdges:leanArts
+  +XRegular.QFAFourierConvolutionEdges:leanArts
+
+No new CI job, no CI status polling, no compiler observations.
+The five earlier verification requests remain pinned to their own
+source commit and do not cover Batch 05, 06 or 07.
+No new branch, main write, local Lean/Lake/kernel run, explicit hashing
+or provider-pin adoption. The direct compiler route remains unavailable
+in exposed tools. No new closure sign awarded.
+
+=====================================================================
+QUALITATIVE ROOT | explicit conditional CI milestone
+=====================================================================
+User-directed target: full physical QFA, same qualitative strength as
+QFB (arbitrary L2, existence, every original path, strict-cutoff smooth
+velocity/normalized pressure, original-gradient energy equality,
+translated LH membership and every-rival future uniqueness).
+Frozen root and sharp clock 8||a||_2^4/(27*pi^4*nu^5) unchanged.
+
+Two independent opt-in receiving modules, exact candidate commit:
+  20962fc10fe4ceb527cd04cda9c4c06b02b5306f
+Package: PriorityBase/CanonicalIdentities
+Lean v4.33.0; mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
+Namespace AttackOnStokes.QFAEquivalence3.Qualitative
+
+QFA3_QUALITATIVE_CONDITIONAL (XRegular.QFAQualitativeEndpoint):
+  WeakExistence, SmoothAfterCutoff, EnergyAfterCutoff,
+  FutureAfterCutoff -> PhysicalRoot.QuasiFeffermanA.
+  Baseline receiving endpoint only. These hypotheses are the actual
+  separate clauses, not a proof of the analytic providers.
+  Imports the frozen root only.
+
+QFA3_QUALITATIVE_FROM_SUBCRITICAL (XRegular.QFAQualitativeRestart):
+  NonzeroWeakExistence, SubcriticalClause(smooth),
+  SubcriticalClause(energy), SubcriticalClause(unique future)
+  -> PhysicalRoot.QuasiFeffermanA.
+  Invokes the existing physicalQFA_of_subcriticalH1_tails;
+  the three tail premises concern only the calibrated H1 restart data,
+  every original path, and every strictly positive elapsed restart.
+  No unfinished BottomUp comparison/smoothing module imported.
+  This is the preferred stronger native conditional milestone.
+
+Both modules include #check and #print axioms of their named endpoint.
+These commands are in the remote compilation sources, not executed locally.
+No assumption is declared as an axiom; no proof pass is asserted.
+
+Private randogelist/test immutable CI requests published:
+  qfa3-qualitative-conditional-20962fc1-r1
+  +XRegular.QFAQualitativeEndpoint:leanArts | leaner-e-01
+  Test commit 4b5041fc5694b505961ecc43cfe68336e46cb4d9
+  qfa3-qualitative-subcritical-20962fc1-r1
+  +XRegular.QFAQualitativeRestart:leanArts | leaner-e-02
+  Test commit 39b30c08725d517edb4b03cdebd2fbb984dd70b8
+
+State: request publication acknowledged; worker queue/run/exit status
+UNKNOWN. No polling, no new compiler receipt, no closure sign. A successful
+baseline work build would establish only the conditional receiving
+theorem; a successful subcritical build would additionally verify the
+native restart reduction in this exact environment. Neither would
+discharge the analytic hypotheses or establish final certification.
+
+Scheduling decision: use the already designated native E pool, separate
+small targets on slots 01 and 02. No local Lean/Lake/kernel run, new
+branch, main write to attack-on-stokes, artifact upload, explicit hashing,
+provider pin adoption or weakening of the frozen statement.
+Provider NOTE-0051 native WSL only; project adopted provider pin absent.
