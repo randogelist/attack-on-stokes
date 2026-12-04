@@ -101,8 +101,7 @@ theorem matches_norm_le (r : ℝ) (hr : 0 ≤ r)
   have hp := O2PeriodicKineticDecay.vector_parseval (q+2) v
   have he : ENNReal.ofReal (‖v‖^2) = ∫⁻ k, f k ∂Measure.count := by
     rw [← hp.tsum_eq, ENNReal.ofReal_tsum_of_nonneg
-      (fun _ => sq_nonneg _) hp.summable,lintegral_count]
-    rfl
+      (fun _ => sq_nonneg _) hp.summable,lintegral_count] <;> rfl
   have hn : ENNReal.ofReal (‖x‖^2) =
       ∫⁻ k : FourierTrace.Lattice (q+2), ‖x.val k‖ₑ^2 ∂Measure.count := by
     change ENNReal.ofReal (‖x.val‖^2) = _
@@ -246,6 +245,96 @@ theorem physicalTrace_initial {ν T : ℝ} (hν : 0 < ν)
   rw [hz,hi]
   exact matches_unique q s (decodeL2_matches q s (by positivity) x) ha
 
+/-- The actual high coordinate and physical energy trace agree in
+the literal homogeneous midpoint. This is valid for a.e. high slices
+of a reached graph, without finite Fourier support of the solution. -/
+theorem midpoint_of_matching_high (u : H G) (v : E)
+    (matchHigh : Matches q s (J G u) v) :
+    torusSq (q+2) (q+1) v =
+      ‖CriticalMetric.Q (CriticalMetric.physical G false) (q+1)
+        (SpectralInterpolation.middle G u)‖ₑ^2 := by
+  let w := SpectralInterpolation.middle G u
+  let f (k : ModifiedNSE.Mode (q+2)) : ℝ≥0∞ :=
+    ENNReal.ofReal (O2PeriodicSignedWork.waveRadius (q+2) k^(q+1) *
+      ‖torusFourier (q+2) v k‖^2)
+  have f0 : f 0=0 := by simp [f,matchHigh.1]
+  have hm (k : FourierTrace.Lattice (q+2)) :
+      torusFourier (q+2) v k.val =
+        coefficients G (((q+1:ℕ):ℝ)/2) w k := by
+    rw [matchHigh.2 k,lower_read,modeRead_apply]
+    have h : (((q+1:ℕ):ℝ)/2) = s+1/2 := by push_cast; ring
+    rw [h]
+    exact (Measure.ae_count_iff.mp
+      (SpectralInterpolation.read_middle G s u) k).symm
+  let ρ (k : FourierTrace.Lattice (q+2)) :=
+    (CriticalMetric.physical G false).ρ k
+  let amp (k : FourierTrace.Lattice (q+2)) :=
+    ‖coefficients G (((q+1:ℕ):ℝ)/2) w k‖
+  calc
+    _ = ∫⁻ k, f k ∂Measure.count := by
+      rw [lintegral_count]
+      unfold torusSq
+      apply tsum_congr
+      intro k
+      by_cases hk : k=0
+      · subst k
+        simpa only [if_pos rfl] using f0.symm
+      · simp only [hk,if_false,f,O2PeriodicSignedWork.waveRadius]
+    _ = ∫⁻ k : FourierTrace.Lattice (q+2), f k.val ∂Measure.count :=
+      SpatialFlux.Periodic.omit_zero f f0
+    _ = ∫⁻ k : FourierTrace.Lattice (q+2),
+          ENNReal.ofReal (ρ k^(q+1)*(amp k)^2) ∂Measure.count := by
+      apply lintegral_congr
+      intro k
+      dsimp only [f,ρ,amp]
+      rw [physical_radius q true k,hm k]
+    _ = SobolevProduct.energy G.μ ρ (q+1)
+        (fun k => ENNReal.ofReal (amp k)) :=
+      O6PhysicalMidpoint.moment_eq_energy G.μ ρ amp
+        (fun k => (CriticalMetric.physical G false).nonneg k)
+        (fun k => norm_nonneg _) (q+1)
+    _ = _ := by
+      simpa only [ρ,amp,ofReal_norm,w] using
+        CriticalMetric.energy (CriticalMetric.physical G false) (q+1) w
+
+/-- The continuous physical energy trace has exactly the reached
+native graph action on every closed observation slab. -/
+theorem physicalTrace_action_eq {ν T : ℝ} (hν : 0 < ν)
+    (x : H G) (reach : CriticalLifetime.Reaches G false B hν x T) :
+    action M (torusSq (q+2) (q+1)) ν (physicalTrace q hν x) (Icc 0 T) =
+      O6LocalFrontContinuation.graphAction G false B hν q x T := by
+  obtain ⟨hT,z,hi,sol⟩ := reach
+  unfold action O6LocalFrontContinuation.graphAction
+  rw [Measure.restrict_congr_set (μ:=volume) (Ioo_ae_eq_Icc (a:=0) (b:=T))]
+  apply lintegral_congr_ae
+  filter_upwards [StokesEvaluation.trace_ae (FourierTrace.scale G) hT z,
+    reached_middle_eq q true hν x hT z hi sol,
+    ae_restrict_mem measurableSet_Icc] with t he hm ht
+  have matchHigh : Matches q s (J G (z.val.2.1 t)) (physicalTrace q hν x t) := by
+    rw [physicalTrace_on_slab q hν x hT z hi sol ht,he]
+    exact decodeL2_matches q s (by positivity) _
+  rw [midpoint_of_matching_high q _ _ matchHigh,← hm]
+  unfold CriticalEndpoint.mid
+  rw [← pow_mul,ENNReal.ofReal_div_of_pos (pow_pos hν 3),
+    ENNReal.ofReal_pow (norm_nonneg _),ofReal_norm] <;> norm_num
+
+/-- A physical weak-path witness agreeing with the reconstructed
+trace needs no separate action calibration. The equality may be
+specified pointwise on the half-line; no pressure readout is used. -/
+theorem weakPath_action_eq {ν T : ℝ} (hν : 0 < ν)
+    (x : H G) (a : E) (p : D3_QFB.EnergyPath.LHPath M ν a)
+    (same : ∀ t, 0 ≤ t → p.1 t = physicalTrace q hν x t)
+    (reach : CriticalLifetime.Reaches G false B hν x T) :
+    action M (torusSq (q+2) (q+1)) ν p.1 (Icc 0 T) =
+      O6LocalFrontContinuation.graphAction G false B hν q x T := by
+  rw [← physicalTrace_action_eq q hν x reach]
+  unfold action
+  apply lintegral_congr_ae
+  filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+  rw [same t ht.1]
+
+#check @physicalTrace_action_eq
+#check @weakPath_action_eq
 #check @matches_exists
 #check @decodeL2_lipschitz
 #check @physicalTrace_continuousOn_reached
