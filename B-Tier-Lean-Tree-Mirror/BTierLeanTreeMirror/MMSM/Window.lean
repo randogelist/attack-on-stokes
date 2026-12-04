@@ -1,0 +1,104 @@
+import BTierLeanTreeMirror.MMSM.Common
+
+/-!
+# MMSM finite-window endpoint
+
+This module turns measurable finite certificate sections, full horizon mass,
+and a null realization gap into full selected global mass.
+-/
+
+open MeasureTheory Set
+open scoped ENNReal
+set_option autoImplicit false
+
+namespace BTierLeanTreeMirror.MMSM
+
+universe u v w
+
+/-- Finite-horizon witnesses with trace-preserving shortening. -/
+structure Windows (D : Type u) where
+  Witness : Nat → Type v
+  trace : ∀ n, Witness n → D
+  shorten : ∀ {m n}, m ≤ n → ∀ ⦃a : D⦄,
+    (∃ x, trace n x = a) → ∃ x, trace m x = a
+
+namespace Windows
+
+variable {D : Type u} (W : Windows.{u,v} D)
+
+def admitted (n : Nat) : Set D := Set.range (W.trace n)
+def allAdmitted : Set D := ⋂ n, W.admitted n
+
+theorem admitted_antitone : Antitone W.admitted :=
+  fun _ _ hmn _ ha => W.shorten hmn ha
+
+/-- Exact selected realization at the trace-image boundary. -/
+abbrev Realizes (M : Model.{u,w} D) : Prop :=
+  M.admitted = W.allAdmitted
+
+end Windows
+
+variable {D : Type u} (W : Windows.{u,v} D)
+
+abbrev Cost := ∀ m, W.Witness m → Nat
+
+/-- Traces represented by a witness of finite certificate cost at most `k`. -/
+def finiteTraces (c : Cost W) (m k : Nat) : Set D :=
+  {a | ∃ x, W.trace m x = a ∧ c m x ≤ k}
+
+/-- Finite certificate budgets exhaust the horizon trace image. -/
+theorem finiteTraces_exhaust (c : Cost W) (m : Nat) :
+    (⋃ k, finiteTraces W c m k) = W.admitted m := by
+  ext a
+  constructor
+  · intro ha
+    obtain ⟨k, hk⟩ := Set.mem_iUnion.mp ha
+    rcases hk with ⟨x, hx, _⟩
+    exact ⟨x, hx⟩
+  · rintro ⟨x, hx⟩
+    exact Set.mem_iUnion.mpr ⟨c m x, ⟨x, hx, Nat.le_refl _⟩⟩
+
+/-- Compute all-window mass from measurable increasing finite sections. -/
+theorem window_mass [MeasurableSpace D]
+    (μ : Measure D) [IsProbabilityMeasure μ]
+    (c : Cost W) (hS : ∀ m k, MeasurableSet (finiteTraces W c m k)) :
+    μ W.allAdmitted = ⨅ m, ⨆ k, μ (finiteTraces W c m k) := by
+  have hm (m : Nat) : MeasurableSet (W.admitted m) := by
+    rw [← finiteTraces_exhaust W c m]
+    exact MeasurableSet.iUnion (hS m)
+  have hmass (m : Nat) : μ (W.admitted m) = ⨆ k, μ (finiteTraces W c m k) := by
+    rw [← finiteTraces_exhaust W c m]
+    apply Monotone.measure_iUnion
+    intro i j hij a
+    rintro ⟨x, hx, hk⟩
+    exact ⟨x, hx, hk.trans hij⟩
+  unfold Windows.allAdmitted
+  rw [W.admitted_antitone.measure_iInter
+    (fun m => (hm m).nullMeasurableSet) ⟨0, measure_ne_top μ _⟩]
+  simp_rw [hmass]
+
+/-- Build coverage from finite sections and a null realization gap. -/
+theorem coverage_of_sections [MeasurableSpace D]
+    (μ : Measure D) [IsProbabilityMeasure μ] (M : Model.{u,w} D)
+    (c : Cost W)
+    (hS : ∀ m k, MeasurableSet (finiteTraces W c m k))
+    (hcover : ∀ m, (⨆ k, μ (finiteTraces W c m k)) = 1)
+    (hgap : μ (W.allAdmitted \ M.admitted) = 0) :
+    CoverageRoute μ M :=
+  full_of_null_gap μ (by
+    rw [window_mass W μ c hS]
+    simp [hcover]) hgap
+
+/-- Exact trace-image realization closes the window gap. -/
+theorem coverage_of_realization [MeasurableSpace D]
+    (μ : Measure D) [IsProbabilityMeasure μ] (M : Model.{u,w} D)
+    (c : Cost W)
+    (hS : ∀ m k, MeasurableSet (finiteTraces W c m k))
+    (hcover : ∀ m, (⨆ k, μ (finiteTraces W c m k)) = 1)
+    (R : W.Realizes M) :
+    CoverageRoute μ M := by
+  apply coverage_of_sections W μ M c hS hcover
+  rw [← R]
+  simp
+
+end BTierLeanTreeMirror.MMSM
