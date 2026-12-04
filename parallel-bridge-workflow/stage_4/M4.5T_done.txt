@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M4.5T.md
+scope: periodic smooth data/reference density with the homogeneous mean-zero metric preserved for CH01; no nonlinear-solution density
+
 M4.5T   |   Periodic smooth data and trajectory density
 Stage 4   |   Required
 
@@ -36,3 +42,7 @@ Include the declaration references used and any matching verification receipt.
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M4.5T
+
+WORKED_THROUGH_END
+result: The symmetric nonzero lattice truncation, reality/transverse preservation, time-smooth finite forcing, endpoint-smooth physical synthesis, exact smooth trace fibre, graph-isometric convergence, and preservation of the CH01 metric are retained in endpoints/subspines/M4.5T.md.
+filename_state: _done

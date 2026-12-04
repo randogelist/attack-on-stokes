@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M4.2T.md
+scope: periodic critical Duhamel/response provider with homogeneous mean-zero metric preserved for CH01; no arbitrary-data admission or change of source radius
+
 M4.2T   |   Periodic critical Duhamel response
 Stage 4   |   Required
 
@@ -39,3 +45,7 @@ Include the declaration references used and any matching verification receipt.
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M4.2T
+
+WORKED_THROUGH_END
+result: The periodic lattice-shell product estimate, homogeneous/inhomogeneous graph constants, physical negative convection sign, causal trace/forcing blocks, finite nilpotent inverse, bounded-ball response estimate, and preservation of the CH01 radius are retained in endpoints/subspines/M4.2T.md.
+filename_state: _done

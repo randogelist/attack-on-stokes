@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M4.5R.md
+scope: Euclidean smooth data/reference density with the inhomogeneous low block and H∞ fixed-trace core; no nonlinear-solution density
+
 M4.5R   |   Euclidean smooth data and trajectory density
 Stage 4   |   Required
 
@@ -36,3 +42,7 @@ Include the declaration references used and any matching verification receipt.
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M4.5R
+
+WORKED_THROUGH_END
+result: The annular low/high-frequency truncation, smooth transverse Hermitian approximation, Bochner forcing density, endpoint-smooth Stokes lift, exact H∞ trace fibre, and remaining physical graph calibration are retained in endpoints/subspines/M4.5R.md.
+filename_state: _done

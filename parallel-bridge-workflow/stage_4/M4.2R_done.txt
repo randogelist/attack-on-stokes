@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M4.2R.md
+scope: Euclidean critical Duhamel/response provider with inhomogeneous low block; bounded-ball inverse control does not bound actual solution radii or prove coverage
+
 M4.2R   |   Euclidean critical Duhamel response
 Stage 4   |   Required
 
@@ -39,3 +45,7 @@ Include the declaration references used and any matching verification receipt.
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M4.2R
+
+WORKED_THROUGH_END
+result: The Euclidean low-ball and dyadic-shell product estimate, signed retarded convection, graph-to-L4 embedding, causal forcing cells, nilpotent finite-cell inverse, bounded-ball response constant, and remaining R^n native estimates are retained in endpoints/subspines/M4.2R.md.
+filename_state: _done

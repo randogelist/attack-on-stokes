@@ -1,3 +1,13 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: scheduling wrapper retired
+canonical_replacements:
+  - endpoints/subspines/M4.1.md
+  - endpoints/subspines/M4.2T.md
+  - endpoints/subspines/M4.2R.md
+  - endpoints/subspines/M4.5T.md
+  - endpoints/subspines/M4.5R.md
+
 STAGE 4   |   5 bridge jobs
 
 Work order
@@ -23,3 +33,7 @@ Prepare the stage packets from the repository root
 
 Stage handoff
 Each worker records its result in parallel-bridge-workflow/workspace/stage_4/<ID>/notes.md.
+
+WORKED_THROUGH_END
+result: The stage contributes only ordering and handoff metadata. M4.1 assembles the domain Stokes graphs; M4.2T/R and M4.5T/R remain separate periodic and Euclidean providers with their metric and low-frequency distinctions preserved. The old packet-generation instruction is retired.
+filename_state: _done
