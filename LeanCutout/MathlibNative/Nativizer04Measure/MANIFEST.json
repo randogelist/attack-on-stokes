@@ -17,10 +17,10 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 211,
-  "new_source_lines": 83940,
-  "mathlib_modules": 868,
-  "mathlib_source_lines": 260499,
+  "new_modules": 226,
+  "new_source_lines": 89196,
+  "mathlib_modules": 883,
+  "mathlib_source_lines": 265755,
   "pending": [
     "Mathlib.Topology.Bornology.Constructions",
     "Mathlib.Algebra.Group.Embedding",
@@ -49,7 +49,6 @@
     "Mathlib.Data.Finset.Order",
     "Mathlib.Order.Atoms",
     "Mathlib.Data.Fin.Embedding",
-    "Mathlib.Order.Fin.Basic",
     "Mathlib.Data.Fin.Basic",
     "Mathlib.Data.Finset.Preimage",
     "Mathlib.Order.CompleteLattice.Finset",
@@ -61,9 +60,6 @@
     "Mathlib.Data.Fintype.Prod",
     "Mathlib.Algebra.Order.Group.Multiset",
     "Mathlib.Data.Fintype.Basic",
-    "Mathlib.Data.Finset.Defs",
-    "Mathlib.Data.Multiset.ZeroCons",
-    "Mathlib.Data.Multiset.MapFold",
     "Mathlib.Algebra.Module.Torsion.Field",
     "Mathlib.Algebra.Order.AddTorsor",
     "Mathlib.MeasureTheory.OuterMeasure.OfFunction",
@@ -112,23 +108,18 @@
     "Mathlib.Topology.Order.IntermediateValue",
     "Mathlib.Topology.Order.IsLUB",
     "Mathlib.Topology.EMetricSpace.Pi",
-    "Mathlib.Data.Nat.Bits",
-    "Mathlib.Data.Nat.Pairing",
     "Mathlib.Data.List.Duplicate",
     "Mathlib.Data.List.Sort",
     "Mathlib.Data.List.MinMax",
     "Mathlib.Data.Nat.Order.Lemmas",
-    "Mathlib.Data.Fin.SuccPred",
     "Mathlib.Data.Multiset.Lattice",
-    "Mathlib.Data.Finset.Attach",
-    "Mathlib.Data.Finset.Disjoint",
-    "Mathlib.Data.Finset.Erase",
-    "Mathlib.Data.Finset.Range",
-    "Mathlib.Data.Finset.SDiff",
-    "Mathlib.Data.Multiset.Basic",
-    "Mathlib.Data.Finset.Insert",
-    "Mathlib.Data.Finset.Lattice.Basic",
-    "Mathlib.Data.Multiset.Fold"
+    "Mathlib.Data.Multiset.Fold",
+    "Mathlib.Data.Multiset.Defs",
+    "Mathlib.Data.Multiset.Replicate",
+    "Mathlib.Data.Set.List",
+    "Mathlib.Data.Multiset.Range",
+    "Mathlib.Data.Finset.Dedup",
+    "Mathlib.Data.Multiset.FinsetOps"
   ],
   "external_imports": [
     "Aesop",
@@ -4987,6 +4978,74 @@
       "Mathlib.Data.Finset.Image",
       "Mathlib.Data.Multiset.Fold",
       "Mathlib.Data.Finset.Lattice.Lemmas"
+    ],
+    "Mathlib.Data.Fin.SuccPred": [
+      "Mathlib.Data.Fin.Basic",
+      "Mathlib.Logic.Equiv.Set"
+    ],
+    "Mathlib.Order.Fin.Basic": [
+      "Mathlib.Algebra.Order.IsBotOne",
+      "Mathlib.Data.Fin.Embedding",
+      "Mathlib.Data.Fin.Rev",
+      "Mathlib.Order.Hom.Basic"
+    ],
+    "Mathlib.Data.Nat.Bits": [
+      "Mathlib.Data.Nat.BinaryRec",
+      "Mathlib.Data.List.Defs"
+    ],
+    "Mathlib.Data.Nat.Pairing": [
+      "Mathlib.Algebra.Notation.Prod",
+      "Mathlib.Data.Nat.Sqrt",
+      "Mathlib.Data.Set.Lattice.Image"
+    ],
+    "Mathlib.Data.Finset.Attach": [
+      "Mathlib.Data.Finset.Defs",
+      "Mathlib.Data.Multiset.MapFold"
+    ],
+    "Mathlib.Data.Finset.Disjoint": [
+      "Mathlib.Data.Finset.Insert"
+    ],
+    "Mathlib.Data.Finset.Erase": [
+      "Mathlib.Data.Finset.Defs",
+      "Mathlib.Data.Multiset.Filter"
+    ],
+    "Mathlib.Data.Finset.Defs": [
+      "Mathlib.Data.Multiset.Defs",
+      "Mathlib.Data.Set.Pairwise.Basic",
+      "Mathlib.Data.SetLike.Basic",
+      "Mathlib.Order.Hom.Basic"
+    ],
+    "Mathlib.Data.Multiset.ZeroCons": [
+      "Mathlib.Data.Multiset.Defs",
+      "Mathlib.Order.BoundedOrder.Basic"
+    ],
+    "Mathlib.Data.Multiset.MapFold": [
+      "Mathlib.Data.List.Perm.Basic",
+      "Mathlib.Data.Multiset.Replicate",
+      "Mathlib.Data.Set.List"
+    ],
+    "Mathlib.Data.Finset.Range": [
+      "Mathlib.Data.Finset.Insert",
+      "Mathlib.Data.Multiset.Range",
+      "Mathlib.Order.Interval.Set.Defs"
+    ],
+    "Mathlib.Data.Finset.SDiff": [
+      "Mathlib.Data.Finset.Insert",
+      "Mathlib.Data.Finset.Lattice.Basic"
+    ],
+    "Mathlib.Data.Multiset.Basic": [
+      "Mathlib.Data.Multiset.ZeroCons"
+    ],
+    "Mathlib.Data.Finset.Insert": [
+      "Mathlib.Data.Finset.Attr",
+      "Mathlib.Data.Finset.Dedup",
+      "Mathlib.Data.Finset.Empty",
+      "Mathlib.Data.Multiset.FinsetOps",
+      "Mathlib.Util.Delaborators"
+    ],
+    "Mathlib.Data.Finset.Lattice.Basic": [
+      "Mathlib.Data.Finset.Defs",
+      "Mathlib.Data.Multiset.FinsetOps"
     ]
   },
   "compiler_run": false,
