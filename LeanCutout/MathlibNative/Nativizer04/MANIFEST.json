@@ -10,23 +10,9 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Data.Set.Basic"
   ],
-  "mathlib_modules": 102,
-  "mathlib_source_lines": 28257,
+  "mathlib_modules": 116,
+  "mathlib_source_lines": 32704,
   "pending": [
-    "Mathlib.Order.RelClasses",
-    "Mathlib.Tactic.Choose",
-    "Mathlib.Tactic.Contrapose",
-    "Mathlib.Tactic.Eqns",
-    "Mathlib.Tactic.Translate.Reorder",
-    "Mathlib.Tactic.Translate.UnfoldBoundary",
-    "Mathlib.Logic.Equiv.Defs",
-    "Mathlib.Order.Defs.Prop",
-    "Mathlib.Tactic.Spread",
-    "Mathlib.Tactic.Convert",
-    "Mathlib.Tactic.Inhabit",
-    "Mathlib.Tactic.SimpRw",
-    "Mathlib.Tactic.GCongr.Core",
-    "Mathlib.Tactic.FastInstance",
     "Mathlib.Tactic.Conv",
     "Mathlib.Util.AtLocation",
     "Mathlib.Data.Ordering.Basic",
@@ -35,7 +21,16 @@
     "Mathlib.Data.Nat.Init",
     "Mathlib.Data.Int.Notation",
     "Mathlib.Logic.Function.Conjugate",
-    "Mathlib.Tactic.Coe"
+    "Mathlib.Tactic.Coe",
+    "Mathlib.Logic.IsEmpty.Basic",
+    "Mathlib.Tactic.MkIffOfInductiveProp",
+    "Mathlib.Data.FunLike.Equiv",
+    "Mathlib.Data.Quot",
+    "Mathlib.Logic.Unique",
+    "Mathlib.Tactic.Substs",
+    "Mathlib.Tactic.CongrExclamation",
+    "Mathlib.Tactic.Core",
+    "Mathlib.Tactic.GCongr.ForwardAttr"
   ],
   "external_imports": [
     "Aesop.BuiltinRules",
@@ -43,6 +38,7 @@
     "Aesop.Frontend.Tactic",
     "Aesop.Main",
     "Batteries.Classes.Order",
+    "Batteries.Lean.Except",
     "Batteries.Lean.Expr",
     "Batteries.Lean.Meta.Inaccessible",
     "Batteries.Lean.Meta.UnusedNames",
@@ -52,6 +48,7 @@
     "Batteries.Linter.UnreachableTactic",
     "Batteries.Logic",
     "Batteries.Tactic.Alias",
+    "Batteries.Tactic.Exact",
     "Batteries.Tactic.HelpCmd",
     "Batteries.Tactic.Init",
     "Batteries.Tactic.Lint",
@@ -74,6 +71,7 @@
     "Lean.Elab.App",
     "Lean.Elab.AssertExists",
     "Lean.Elab.AuxDef",
+    "Lean.Elab.Binders",
     "Lean.Elab.BuiltinNotation",
     "Lean.Elab.Command",
     "Lean.Elab.ConfigEval",
@@ -81,6 +79,7 @@
     "Lean.Elab.DeclarationRange",
     "Lean.Elab.DefView",
     "Lean.Elab.Exception",
+    "Lean.Elab.InfoTree.Main",
     "Lean.Elab.MacroArgUtil",
     "Lean.Elab.ParseImportsFast",
     "Lean.Elab.SyntheticMVars",
@@ -103,9 +102,11 @@
     "Lean.Meta.AppBuilder",
     "Lean.Meta.CoeAttr",
     "Lean.Meta.DiscrTree",
+    "Lean.Meta.Eqns",
     "Lean.Meta.Hint",
     "Lean.Meta.Match.MatcherInfo",
     "Lean.Meta.Tactic.Cleanup",
+    "Lean.Meta.Tactic.Delta",
     "Lean.Meta.Tactic.Ext",
     "Lean.Meta.Tactic.Rfl",
     "Lean.Meta.Tactic.Simp",
@@ -718,6 +719,72 @@
       "Mathlib.Logic.Function.Iterate",
       "Mathlib.Order.Basic",
       "Mathlib.Tactic.Coe"
+    ],
+    "Mathlib.Order.RelClasses": [
+      "Mathlib.Logic.IsEmpty.Basic",
+      "Mathlib.Order.OrderDual",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.MkIffOfInductiveProp"
+    ],
+    "Mathlib.Tactic.Choose": [
+      "Mathlib.Logic.Function.Basic"
+    ],
+    "Mathlib.Tactic.Contrapose": [
+      "Mathlib.Tactic.Push"
+    ],
+    "Mathlib.Tactic.Eqns": [
+      "Mathlib.Init",
+      "Lean.Meta.Eqns",
+      "Batteries.Lean.NameMapAttribute",
+      "Lean.Elab.Exception",
+      "Lean.Elab.InfoTree.Main"
+    ],
+    "Mathlib.Tactic.Translate.Reorder": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Translate.UnfoldBoundary": [
+      "Lean.Meta.Tactic.Delta",
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.Simp"
+    ],
+    "Mathlib.Logic.Equiv.Defs": [
+      "Mathlib.Data.FunLike.Equiv",
+      "Mathlib.Data.Quot",
+      "Mathlib.Data.Subtype",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Tactic.Simps.Basic",
+      "Mathlib.Tactic.Substs",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Order.Defs.Prop": [
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Tactic.Spread": [
+      "Mathlib.Init",
+      "Lean.Elab.Binders"
+    ],
+    "Mathlib.Tactic.Convert": [
+      "Mathlib.Data.Nat.Notation",
+      "Mathlib.Tactic.CongrExclamation"
+    ],
+    "Mathlib.Tactic.Inhabit": [
+      "Lean.Elab.Tactic.ElabTerm",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.SimpRw": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.GCongr.Core": [
+      "Batteries.Lean.Except",
+      "Batteries.Tactic.Exact",
+      "Lean.Meta.Tactic.Rfl",
+      "Lean.Meta.Tactic.Symm",
+      "Mathlib.Order.Defs.Unbundled",
+      "Mathlib.Tactic.Core",
+      "Mathlib.Tactic.GCongr.ForwardAttr"
+    ],
+    "Mathlib.Tactic.FastInstance": [
+      "Mathlib.Init"
     ]
   },
   "live_caller_rewired": false,
