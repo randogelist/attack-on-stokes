@@ -1,11 +1,19 @@
 {
-  "schema": "attack-on-stokes-unconditional-dimensional-objectives-v1.1",
+  "schema": "attack-on-stokes-unconditional-dimensional-objectives-v1.2",
   "branch": "main",
   "macro_goal": "GGH_REGULAR_REPRESENTATION",
   "classification": "B_TIER_ROADMAP_NOT_PROOF_EVIDENCE",
   "scope": {
-    "dimensions": ["2", "3", "4", "d>=5 finite"],
-    "domains": ["T^d", "R^d"],
+    "dimensions": [
+      "2",
+      "3",
+      "4",
+      "d>=5 finite"
+    ],
+    "domains": [
+      "T^d",
+      "R^d"
+    ],
     "viscosity": "nu>0"
   },
   "status_vocabulary": [
@@ -45,13 +53,56 @@
     {"id":"U23","name":"DOMAIN_EQUIVALENCE_DIMENSIONAL_REDUCTIONS","kind":"checkpoint_extension","depends_on":["U03","U07","U15"],"status":"OPEN"},
     {"id":"U24","name":"NATIVE_STRONG_MEASUREMAN_ASSEMBLY","kind":"checkpoint_extension","depends_on":["U02","U08","U09","U10","U12","U14","U17"],"status":"OPEN"}
   ],
+  "quarantine_record": "endpoints/MMSM_ENDPOINTS.json",
   "quarantined_frontiers": [
-    {"id":"DL18","name":"FIXED_LAW_FINITE_WINDOW_COVERAGE","status":"OPEN"},
-    {"id":"DL19","name":"PHYSICAL_CROSS_DOMAIN_OBSTRUCTION_TRANSFER","status":"OPEN"},
-    {"id":"DL20","name":"UNIVERSAL_GLOBAL_SECTION_EXHAUSTION_M7","status":"OPEN"},
-    {"id":"DL21","name":"ACTUAL_M8_OBSTRUCTION_WITNESS","status":"OPEN"},
-    {"id":"DL22","name":"REMOTE_COMPILATION_AUDIT_CERTIFICATION","status":"NOT_RUN_FOR_THIS_ROADMAP"}
+    {
+      "id": "DL18",
+      "name": "FIXED_LAW_FINITE_WINDOW_COVERAGE",
+      "status": "OPEN_PROVIDER",
+      "canonical_replacement": [
+        "MMSM-W",
+        "MMSM-A"
+      ],
+      "disposition": "load-bearing full-mass provider; not part of the unconditional substrate"
+    },
+    {
+      "id": "DL19",
+      "name": "PHYSICAL_CROSS_DOMAIN_OBSTRUCTION_TRANSFER",
+      "status": "OPEN_LATERAL",
+      "canonical_replacement": "SM-IFF / directed transfer",
+      "disposition": "optional transfer route, not a prerequisite of direct all-cell MMSM assembly"
+    },
+    {
+      "id": "DL20",
+      "name": "UNIVERSAL_GLOBAL_SECTION_EXHAUSTION_M7",
+      "status": "OPEN_LATERAL_STRONGER",
+      "canonical_replacement": "M7 / GGH_C",
+      "disposition": "stronger than measure-one MMSM because it eliminates the exceptional set"
+    },
+    {
+      "id": "DL21",
+      "name": "ACTUAL_M8_OBSTRUCTION_WITNESS",
+      "status": "OPEN_LATERAL_OBSTRUCTION",
+      "canonical_replacement": "M8 / GGH_O",
+      "disposition": "existential obstruction question; compatible with MMSM if the exceptional set is nonempty and null"
+    },
+    {
+      "id": "DL22",
+      "name": "REMOTE_COMPILATION_AUDIT_CERTIFICATION",
+      "status": "SEPARATE_EVIDENCE_STAGE",
+      "canonical_replacement": "endpoints/STATE.json",
+      "disposition": "work pass, theorem audit, certification, database admission, and publication remain distinct"
+    }
   ],
+  "retired_folder": {
+    "path": "Objectives_to_pursue/01_Unconditional_Dimensional_Extensions/03_Frontier_Quarantine",
+    "worked_through": "2026-12-04",
+    "content_retained_in": [
+      "Objectives_to_pursue/01_Unconditional_Dimensional_Extensions/README.md",
+      "Objectives_to_pursue/01_Unconditional_Dimensional_Extensions/OBJECTIVES.json",
+      "endpoints/MMSM_ENDPOINTS.md"
+    ]
+  },
   "first_target": "DIMENSIONAL_REGULAR_DOMAIN_REPRESENTATION_FOUNDATION",
   "next_source_target": "Spine/Dimensional/NativeContext.lean"
 }

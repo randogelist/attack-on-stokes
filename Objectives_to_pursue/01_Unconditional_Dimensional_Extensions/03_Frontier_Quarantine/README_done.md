@@ -1,3 +1,13 @@
+<!--
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged and retired
+canonical_replacements:
+  - Objectives_to_pursue/01_Unconditional_Dimensional_Extensions/README.md, Part V
+  - Objectives_to_pursue/01_Unconditional_Dimensional_Extensions/OBJECTIVES.json, quarantined_frontiers
+  - endpoints/MMSM_ENDPOINTS.md
+-->
+
 # Frontier quarantine
 
 These statements are important project objectives, but they must not be used as hidden premises in the unconditional dimensional substrate.
@@ -80,3 +90,9 @@ A quarantined item moves into the unconditional package only after:
 3. native project adapters are supplied;
 4. the exact source receives the required remote pass and theorem-level audit;
 5. the project’s certification policy accepts the evidence.
+
+<!--
+WORKED_THROUGH_END
+result: DL18 is the MMSM-W/MMSM-A provider frontier; DL19 is lateral transfer; DL20/M7 is stronger than MMSM; DL21/M8 is a lateral obstruction witness; higher-dimensional QFB and forced Euclidean lift remain separate open providers. No theorem or evidence status was promoted.
+filename_state: _done
+-->

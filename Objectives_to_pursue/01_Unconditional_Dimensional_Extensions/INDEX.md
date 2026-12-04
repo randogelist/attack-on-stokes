@@ -21,8 +21,6 @@ This directory separates the dimensional program into theorem packages that can 
 │   └── README.md
 ├── 02_Checkpoint_Extensions/
 │   └── README.md
-├── 03_Frontier_Quarantine/
-│   └── README.md
 ├── 04_Dimension_Packets/
 │   ├── D02/README.md
 │   ├── D03/README.md
@@ -39,16 +37,20 @@ This directory separates the dimensional program into theorem packages that can 
     └── U04_CUTOFF_REFERENCES.md
 ```
 
+The former `03_Frontier_Quarantine` folder was reread and retired. Its content
+is retained in Part V of `README.md`, the `quarantined_frontiers` entries of
+`OBJECTIVES.json`, and the canonical [`MMSM endpoint register`](../../endpoints/MMSM_ENDPOINTS.md).
+
 ## Reading order
 
-1. [`README.md`](README.md) — complete mathematical roadmap, U00–U24.
+1. [`README.md`](README.md) — complete mathematical roadmap, U00–U24, including the quarantined frontier dispositions in Part V.
 2. [`STATUS_MATRIX.md`](STATUS_MATRIX.md) — current paper/native status by package.
 3. [`00_Common_Substrate`](00_Common_Substrate/README.md) — U00–U14.
 4. [`05_Static_Theorem_Contracts`](05_Static_Theorem_Contracts/README.md) — exact source-facing contracts currently frozen for U00–U04.
 5. [`01_Native_Adapters`](01_Native_Adapters/README.md) — U15–U17.
 6. [`02_Checkpoint_Extensions`](02_Checkpoint_Extensions/README.md) — U18–U24.
 7. [`04_Dimension_Packets`](04_Dimension_Packets/D02/README.md) — dimension-specific ordering.
-8. [`03_Frontier_Quarantine`](03_Frontier_Quarantine/README.md) — statements that must not be smuggled into unconditional packages.
+8. [`MMSM_ENDPOINTS.md`](../../endpoints/MMSM_ENDPOINTS.md) — canonical provider and lateral-frontier boundary for Strong Measureman.
 9. [`NEXT_BATCH.md`](NEXT_BATCH.md) — first concrete theorem-construction batch.
 
 ## Current static-contract frontier
