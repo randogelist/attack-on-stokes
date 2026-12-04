@@ -74,7 +74,7 @@ theorem window_mass [MeasurableSpace D]
     exact ⟨x, hx, hk.trans hij⟩
   unfold Windows.allAdmitted
   rw [W.admitted_antitone.measure_iInter
-    (fun m => (hm m).nullMeasurableSet) ⟨0, measure_ne_top μ _⟩]
+    (fun m => (hm m).nullMeasurableSet) ⟨0, NativeImports.Nativizer02.ProbabilityMass.measure_ne_top μ _⟩]
   simp_rw [hmass]
 
 /-- Build coverage from finite sections and a null realization gap. -/

@@ -1,4 +1,4 @@
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass
 import Mathlib.Data.Real.Basic
 
 /-!
@@ -67,7 +67,7 @@ theorem full_of_null_gap {D : Type u} [MeasurableSpace D]
     by_cases ha : x ∈ A
     · exact Or.inl ha
     · exact Or.inr ⟨hx, ha⟩
-  apply le_antisymm prob_le_one
+  apply le_antisymm NativeImports.Nativizer02.ProbabilityMass.prob_le_one
   calc
     1 = μ W := hW.symm
     _ ≤ μ (A ∪ (W \ A)) := measure_mono hsub
@@ -80,7 +80,7 @@ theorem frontier_null_exceptions {D : Type u} [MeasurableSpace D]
     (h : FrontierAt μ M) :
     μ M.regularᶜ = 0 ∧ μ (M.regular \ M.admitted) = 0 := by
   obtain ⟨hA, hs, hfull⟩ := h
-  have hcompl : μ M.admittedᶜ = 0 := (prob_compl_eq_zero_iff hA).2 hfull
+  have hcompl : μ M.admittedᶜ = 0 := (NativeImports.Nativizer02.ProbabilityMass.prob_compl_eq_zero_iff hA).2 hfull
   constructor
   · apply measure_mono_null _ hcompl
     intro a ha hadmitted
