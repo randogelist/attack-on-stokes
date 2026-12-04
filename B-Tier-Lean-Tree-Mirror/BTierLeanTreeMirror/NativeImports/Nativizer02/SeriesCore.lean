@@ -32,7 +32,7 @@ variable {α β : Type*} {r : ℝ≥0} {f g : α → ℝ≥0∞}
 
 theorem hasSum_coe {f : α → ℝ≥0} {r : ℝ≥0} :
     HasSum (fun a => (f a : ℝ≥0∞)) ↑r ↔ HasSum f r := by
-  simp only [HasSum, ← ofNNReal_finsetSum, tendsto_coe]
+  simp only [HasSum, ← ofNNReal_finsetSum, ENNReal.tendsto_coe]
 
 theorem tsum_coe_eq {f : α → ℝ≥0} (h : HasSum f r) : (∑' a, (f a : ℝ≥0∞)) = r :=
   (SeriesCore.hasSum_coe.2 h).tsum_eq
