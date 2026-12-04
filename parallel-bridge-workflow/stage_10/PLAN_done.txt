@@ -1,3 +1,8 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: scheduling wrapper retired
+canonical_replacement: endpoints/subspines/M2.1.md
+
 STAGE 10   |   1 bridge job
 
 Work order
@@ -15,3 +20,7 @@ Prepare the stage packets from the repository root
 
 Stage handoff
 Each worker records its result in parallel-bridge-workflow/workspace/stage_10/<ID>/notes.md.
+
+WORKED_THROUGH_END
+result: The stage contains no theorem content beyond M2.1 and predecessor ordering. Its canonical mathematical record is endpoints/subspines/M2.1.md; the old packet-generation instruction is retired.
+filename_state: _done

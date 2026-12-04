@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M2.1.md
+scope: fixed-horizon set-level quotient readout; no quotient topology or unique raw witness
+
 M2.1   |   GGH_SMOOTH_QUOTIENT_READOUT
 Stage 10   |   Required
 
@@ -46,3 +52,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M2.1
+
+WORKED_THROUGH_END
+result: The quotient factorization, injectivity, exact image, inverse on the admitted subtype, fixed-horizon scope, and remaining physical-domain identification are retained in endpoints/subspines/M2.1.md.
+filename_state: _done
