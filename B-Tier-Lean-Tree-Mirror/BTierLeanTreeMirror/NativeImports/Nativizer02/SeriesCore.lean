@@ -15,6 +15,7 @@ comparison is expressed via the local finite-supremum formula.
 Canonical ENNReal, HasSum, Summable, topology and finite sums remain.
 PREPARED_UNCOMPILED.
 -/
+import BTierLeanTreeMirror.NativeImports.Nativizer02.LimitCore
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
@@ -38,7 +39,7 @@ theorem tsum_coe_eq {f : α → ℝ≥0} (h : HasSum f r) : (∑' a, (f a : ℝ�
   (SeriesCore.hasSum_coe.2 h).tsum_eq
 
 theorem hasSum : HasSum f (⨆ s : Finset α, ∑ a ∈ s, f a) :=
-  tendsto_atTop_iSup fun _ _ => Finset.sum_le_sum_of_subset
+  LimitCore.tendsto_atTop_iSup fun _ _ => Finset.sum_le_sum_of_subset
 
 theorem summable : Summable f :=
   ⟨_, SeriesCore.hasSum⟩
@@ -67,15 +68,50 @@ theorem le_tsum (a : α) : f a ≤ ∑' b, f b := by
 
 end ExtendedSums
 
+section PartialSums
+
+variable {α : Type*} {f : α → ℝ≥0∞}
+
+theorem tsum_eq_iSup_sum' {ι : Type*} (s : ι → Finset α) (hs : ∀ t, ∃ i, t ⊆ s i) :
+    ∑' a, f a = ⨆ i, ∑ a ∈ s i, f a := by
+  rw [SeriesCore.tsum_eq_iSup_sum]
+  symm
+  change ⨆ i : ι, (fun t : Finset α => ∑ a ∈ t, f a) (s i) = ⨆ s : Finset α, ∑ a ∈ s, f a
+  exact (Finset.sum_mono_set f).iSup_comp_eq hs
+
+theorem tsum_eq_iSup_nat {f : ℕ → ℝ≥0∞} :
+    ∑' i : ℕ, f i = ⨆ i : ℕ, ∑ a ∈ Finset.range i, f a :=
+  SeriesCore.tsum_eq_iSup_sum' _ Finset.exists_nat_subset_range
+
+theorem hasSum_iff_tendsto_nat_ennreal {f : ℕ → ℝ≥0∞} (r : ℝ≥0∞) :
+    HasSum f r ↔ Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, f i) atTop (𝓝 r) := by
+  refine ⟨HasSum.tendsto_sum_nat, fun h => ?_⟩
+  rw [← iSup_eq_of_tendsto _ h, ← SeriesCore.tsum_eq_iSup_nat]
+  · exact SeriesCore.summable.hasSum
+  · exact fun s t hst => Finset.sum_le_sum_of_subset (Finset.range_subset_range.2 hst)
+
+theorem hasSum_iff_tendsto_nat_nnreal {f : ℕ → ℝ≥0} {r : ℝ≥0} :
+    HasSum f r ↔ Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, f i) atTop (𝓝 r) := by
+  rw [← SeriesCore.hasSum_coe, SeriesCore.hasSum_iff_tendsto_nat_ennreal]
+  norm_cast
+
+theorem hasSum_iff_tendsto_nat_of_nonneg {f : ℕ → ℝ} (hf : ∀ i, 0 ≤ f i) (r : ℝ) :
+    HasSum f r ↔ Tendsto (fun n : ℕ => ∑ i ∈ Finset.range n, f i) atTop (𝓝 r) := by
+  lift f to ℕ → ℝ≥0 using hf
+  simp only [HasSum, ← NNReal.coe_sum, NNReal.tendsto_coe']
+  exact exists_congr fun hr => SeriesCore.hasSum_iff_tendsto_nat_nnreal
+
+end PartialSums
+
 section ErrorBudget
 
 theorem hasSum_geometric_of_lt_one {r : ℝ} (h₁ : 0 ≤ r) (h₂ : r < 1) :
     HasSum (fun n : ℕ ↦ r ^ n) (1 - r)⁻¹ :=
   have : r ≠ 1 := ne_of_lt h₂
   have : Tendsto (fun n ↦ (r ^ n - 1) * (r - 1)⁻¹) atTop (𝓝 ((0 - 1) * (r - 1)⁻¹)) :=
-    ((tendsto_pow_atTop_nhds_zero_of_lt_one h₁ h₂).sub tendsto_const_nhds).mul tendsto_const_nhds
-  (hasSum_iff_tendsto_nat_of_nonneg (pow_nonneg h₁) _).mpr <| by
-    simp_all [neg_inv, geom_sum_eq, div_eq_mul_inv]
+    ((LimitCore.tendsto_pow_atTop_nhds_zero_of_lt_one h₁ h₂).sub tendsto_const_nhds).mul tendsto_const_nhds
+  (SeriesCore.hasSum_iff_tendsto_nat_of_nonneg (pow_nonneg h₁) _).mpr <| by
+    simp_all [neg_inv, LimitCore.geom_sum_eq, div_eq_mul_inv]
 
 theorem hasSum_geometric_two' (a : ℝ) : HasSum (fun n : ℕ ↦ a / 2 / 2 ^ n) a := by
   convert!

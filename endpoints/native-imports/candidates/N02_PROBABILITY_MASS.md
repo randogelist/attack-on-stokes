@@ -328,3 +328,54 @@ foundation modules, not evidence of reduced transitive Mathlib imports.
 No native compilation, kernel audit, proof certification or evidence promotion.
 No public MMSM statement, caller source, manifest, provider pin or toolchain
 is changed.
+
+## Batch N02.7 — limits and finite geometric sums
+
+Base: `da0f0b5c7b80df34c25d15ff1645e192da593285`. Classification: **PREPARED_UNCOMPILED**.
+New module: `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean` (11 declarations). Five additional declarations
+in SeriesCore bring this batch to 16 new declarations and N02 to 114.
+
+The local limit module copies the monotone LUB, conditional supremum and
+complete-supremum convergence proofs, the positive-power growth and
+reciprocal-power decay proofs, and the finite geometric sum chain down to
+the commuting semiring identity. SeriesCore now uses the local complete
+supremum convergence proof, and its geometric series uses the project-owned
+power decay and finite geometric formula. Its new partial-sum equivalences
+connect arbitrary finite subsets, natural initial segments, ENNReal,
+NNReal and nonnegative real HasSum statements.
+
+New declaration-level inventory:
+- `tendsto_atTop_isLUB`
+- `tendsto_atTop_ciSup`
+- `tendsto_atTop_iSup`
+- `tendsto_add_one_pow_atTop_atTop_of_pos`
+- `tendsto_pow_atTop_atTop_of_one_lt`
+- `tendsto_pow_atTop_nhds_zero_of_lt_one`
+- `geom_sum₂_with_one`
+- `geom_sum₂_mul_add`
+- `geom_sum₂_mul`
+- `geom_sum_mul`
+- `geom_sum_eq`
+- `tsum_eq_iSup_sum'`
+- `tsum_eq_iSup_nat`
+- `hasSum_iff_tendsto_nat_ennreal`
+- `hasSum_iff_tendsto_nat_nnreal`
+- `hasSum_iff_tendsto_nat_of_nonneg`
+
+Pinned upstream source:
+- [Mathlib/Analysis/SpecificLimits/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecificLimits/Basic.lean)
+- [Mathlib/Topology/Order/MonotoneConvergence.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Order/MonotoneConvergence.lean)
+- [Mathlib/Algebra/Ring/GeomSum.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Ring/GeomSum.lean)
+- [Mathlib/Algebra/Field/GeomSum.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Field/GeomSum.lean)
+- [Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean)
+
+Remaining external boundaries include canonical topology and convergence
+classes, the convergence-class field, order/Archimedean lemmas, reciprocal
+limit and finite-sum arithmetic, commuting algebra infrastructure,
+`Summable.comp_injective`, `hasSum_le_inj`, generic summation-filter and
+product/addition proofs, the canonical measure and real-number structures,
+and implicit elaboration/simp dependencies. The copied source is not an
+exhaustive kernel dependency graph or a verified import reduction.
+No native compilation, kernel audit, evidence promotion or verified
+replacement entry. No public MMSM statement, caller source, manifest,
+provider pin or toolchain change.
