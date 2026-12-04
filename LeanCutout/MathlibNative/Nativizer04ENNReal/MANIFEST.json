@@ -18,23 +18,16 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 119,
-  "new_source_lines": 36750,
-  "mathlib_modules": 623,
-  "mathlib_source_lines": 168913,
+  "new_modules": 133,
+  "new_source_lines": 39788,
+  "mathlib_modules": 637,
+  "mathlib_source_lines": 171951,
   "pending": [
-    "Mathlib.Tactic.CancelDenoms.Core",
-    "Mathlib.Tactic.Zify",
-    "Mathlib.Tactic.Linarith.Parsing",
-    "Mathlib.Data.Rat.Cast.Lemmas",
-    "Mathlib.Order.CompleteLatticeIntervals",
-    "Mathlib.Order.LatticeIntervals",
-    "Mathlib.Algebra.Order.Monoid.Basic",
-    "Mathlib.Control.Functor",
-    "Mathlib.Data.List.Monad",
-    "Mathlib.Tactic.Linarith.Lemmas",
-    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss",
-    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm"
+    "Mathlib.Order.Interval.Set.OrdConnected",
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes",
+    "Mathlib.Algebra.Order.Group.PosPart",
+    "Mathlib.Data.Nat.Factorial.Basic",
+    "Mathlib.Data.Int.CharZero"
   ],
   "external_imports": [
     "Aesop",
@@ -47,6 +40,7 @@
     "Batteries.Classes.RatCast",
     "Batteries.CodeAction",
     "Batteries.CodeAction.Attr",
+    "Batteries.Control.AlternativeMonad",
     "Batteries.Control.Nondet.Basic",
     "Batteries.Data.List.Basic",
     "Batteries.Data.List.Lemmas",
@@ -3602,6 +3596,80 @@
     "Mathlib.Lean.Meta.Tactic.Rewrite": [
       "Mathlib.Init",
       "Lean.Meta.Tactic.Rewrite"
+    ],
+    "Mathlib.Tactic.CancelDenoms.Core": [
+      "Mathlib.Data.Tree.Basic",
+      "Mathlib.Algebra.Field.Basic",
+      "Mathlib.Algebra.Group.Nat.Defs",
+      "Mathlib.Algebra.Order.Ring.Defs",
+      "Mathlib.Tactic.NormNum.Core",
+      "Mathlib.Util.SynthesizeUsing"
+    ],
+    "Mathlib.Tactic.Zify": [
+      "Mathlib.Data.Int.Cast.Basic",
+      "Mathlib.Order.Basic",
+      "Mathlib.Tactic.ToAdditive",
+      "Mathlib.Tactic.ToDual",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Tactic.Linarith.Parsing": [
+      "Mathlib.Algebra.GroupWithZero.Nat",
+      "Mathlib.Algebra.Ring.Int.Defs",
+      "Mathlib.Tactic.Linarith.Datatypes"
+    ],
+    "Mathlib.Data.Rat.Cast.Lemmas": [
+      "Mathlib.Algebra.Order.Nonneg.Field",
+      "Mathlib.Data.Rat.Cast.Defs",
+      "Mathlib.Tactic.Positivity.Basic"
+    ],
+    "Mathlib.Order.CompleteLatticeIntervals": [
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Order.LatticeIntervals",
+      "Mathlib.Order.Interval.Set.OrdConnected"
+    ],
+    "Mathlib.Order.LatticeIntervals": [
+      "Mathlib.Order.Bounds.Basic"
+    ],
+    "Mathlib.Algebra.Order.Monoid.Basic": [
+      "Mathlib.Algebra.Order.Monoid.Defs",
+      "Mathlib.Order.Hom.Basic"
+    ],
+    "Mathlib.Control.Functor": [
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Data.List.Monad": [
+      "Mathlib.Init",
+      "Batteries.Control.AlternativeMonad"
+    ],
+    "Mathlib.Tactic.Linarith.Lemmas": [
+      "Batteries.Tactic.Lint.Basic",
+      "Mathlib.Data.Ineq",
+      "Mathlib.Data.Nat.Cast.Order.Ring",
+      "Mathlib.Tactic.ToAdditive"
+    ],
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss": [
+      "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes"
+    ],
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm": [
+      "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes"
+    ],
+    "Mathlib.Data.Tree.Basic": [
+      "Mathlib.Data.Nat.Notation",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Util.CompileInductive",
+      "Batteries.Tactic.Alias"
+    ],
+    "Mathlib.Tactic.Positivity.Basic": [
+      "Qq",
+      "Mathlib.Algebra.Order.Group.PosPart",
+      "Mathlib.Data.Nat.Factorial.Basic",
+      "Mathlib.Data.Int.CharZero",
+      "Mathlib.Data.PNat.Defs",
+      "Mathlib.Algebra.Order.Ring.Basic",
+      "Mathlib.Algebra.Order.Hom.Basic",
+      "Mathlib.Data.NNRat.Defs",
+      "Mathlib.Tactic.Positivity.Core"
     ]
   },
   "compiler_run": false,
