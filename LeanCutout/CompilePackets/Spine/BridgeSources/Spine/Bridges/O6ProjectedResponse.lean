@@ -176,6 +176,63 @@ theorem projectB_symm (P : V →L[ℝ] V) (B : V →L[ℝ] V →L[ℝ] V)
 
 end Spatial
 
+section L2Projection
+
+variable {α V : Type*} [MeasurableSpace α] [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V]
+
+/-- Contractive strong spatial approximation lifts to the L² time force
+of any fixed reference. Dominated convergence uses 4‖f(t)‖², not a
+uniform high-frequency bound on the evolved family of solutions. -/
+theorem compLp_tendsto_of_strong (μ : Measure α)
+    (P : ℕ → V →L[ℝ] V) (hp : ∀ j, ‖P j‖ ≤ 1)
+    (strong : ∀ v : V, Tendsto (fun j => P j v) atTop (𝓝 v))
+    (f : Lp V 2 μ) :
+    Tendsto (fun j => (P j).compLp f) atTop (𝓝 f) := by
+  let g (j : ℕ) (t : α) : ℝ := ‖P j (f t)-f t‖^2
+  have hm (j : ℕ) : AEStronglyMeasurable (g j) μ :=
+    (((P j).continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable f)).sub
+      (Lp.aestronglyMeasurable f)).norm.pow 2
+  have hI : Integrable (fun t => 4*‖f t‖^2) μ :=
+    ((Lp.memLp f).integrable_norm_pow (p:=2) (by decide)).const_mul 4
+  have hdom (j : ℕ) : ∀ᵐ t ∂μ, ‖g j t‖ ≤ 4*‖f t‖^2 := by
+    apply ae_of_all
+    intro t
+    have hP : ‖P j (f t)‖ ≤ ‖f t‖ := by
+      have h := (P j).le_opNorm (f t)
+      exact h.trans (by simpa only [one_mul] using
+        mul_le_mul_of_nonneg_right (hp j) (norm_nonneg (f t)))
+    have hd : ‖P j (f t)-f t‖ ≤ 2*‖f t‖ := by
+      have h := (norm_sub_le (P j (f t)) (f t)).trans (add_le_add_right hP _)
+      linarith
+    dsimp only [g]
+    rw [Real.norm_of_nonneg (sq_nonneg _)]
+    calc
+      _ ≤ (2*‖f t‖)^2 := pow_le_pow_left₀ (norm_nonneg _) hd 2
+      _ = _ := by ring
+  have hlim : ∀ᵐ t ∂μ, Tendsto (fun j => g j t) atTop (𝓝 (0:ℝ)) := by
+    apply ae_of_all
+    intro t
+    simpa only [g,sub_self,norm_zero,zero_pow (by decide : (2:ℕ)≠0)] using
+      (((strong (f t)).sub tendsto_const_nhds).norm.pow 2)
+  have he := tendsto_integral_of_dominated_convergence
+    (μ:=μ) (fun t => 4*‖f t‖^2) hm hI hdom hlim
+  have eq (j : ℕ) : ‖(P j).compLp f-f‖^2 = ∫ t, g j t ∂μ := by
+    rw [← real_inner_self_eq_norm_sq,L2.inner_def]
+    apply integral_congr_ae
+    filter_upwards [Lp.coeFn_sub ((P j).compLp f) f,
+      (P j).coeFn_compLp f] with t hs ht
+    rw [hs,ht,real_inner_self_eq_norm_sq]
+    rfl
+  have hs : Tendsto (fun j => ‖(P j).compLp f-f‖^2) atTop (𝓝 0) := by
+    simpa only [eq,integral_zero] using he
+  have hnorm := Real.continuous_sqrt.continuousAt.tendsto.comp hs
+  apply tendsto_iff_dist_tendsto_zero.mpr
+  simpa only [Function.comp_def,Real.sqrt_sq (norm_nonneg _),Real.sqrt_zero,dist_eq_norm]
+    using hnorm
+
+end L2Projection
+
 section Native
 
 open GraphData NormalizedResponse
@@ -229,7 +286,7 @@ theorem native_projected_hits_tendsto
   let β := kappa ν D c
   let C := max 0 (gain β ‖x‖)
   have hβ : 0 ≤ β := by
-    dsimp [β,kappa,scale,D]
+    dsimp [β,kappa,NormalizedResponse.scale,D]
     positivity
   have hC : 0 ≤ C := le_max_left _ _
   have bound (j : ℕ) (v w : Data G T) :
@@ -281,8 +338,30 @@ theorem residual_tendsto_of_trace_and_force
   change x-quadratic G emb hc B x x=C.symm (a,0) at hx
   simpa only [criticalDuhamelGraph,hx,sub_self] using h
 
+/-- Local strong consistency of native projected graph hits. Both the
+trace and forcing residual now follow from the single strongly
+convergent contraction family on the actual critical Hilbert space.
+Existence and identification of the chosen cutoff graph hits remain
+inputs; no global weak-limit or uniform evolved action is assumed. -/
+theorem native_projected_hits_of_strong
+    (sym : ∀ x y, B x y=B y x)
+    (P : ℕ → H G →L[ℝ] H G) (hp : ∀ j, ‖P j‖ ≤ 1)
+    (strong : ∀ a : H G, Tendsto (fun j => P j a) atTop (𝓝 a))
+    (a : H G) (x : Data G T) (u : ℕ → Data G T)
+    (hx : criticalDuhamelGraph (quadratic G emb hc B) x =
+      (ResponseCoordinates.coordinates G hν).symm (a,0))
+    (hit : ∀ j, criticalDuhamelGraph (quadratic G emb hc (projectB (P j) B)) (u j) =
+      (ResponseCoordinates.coordinates G hν).symm (P j a,0)) :
+    Tendsto u atTop (𝓝 x) := by
+  apply native_projected_hits_tendsto G emb hc B sym P hp x _ u hit
+  apply residual_tendsto_of_trace_and_force G emb hc B P x a hx (strong a)
+  exact compLp_tendsto_of_strong (volume.restrict (Icc 0 T)) P hp strong
+    (force G emb hc B x x)
+
 end Native
 
+#check @native_projected_hits_of_strong
+#check @compLp_tendsto_of_strong
 #check @hit_near_reference
 #check @hits_tendsto_of_residual
 #check @native_projected_hits_tendsto
