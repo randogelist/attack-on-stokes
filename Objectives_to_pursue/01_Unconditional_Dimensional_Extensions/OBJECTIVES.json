@@ -1,0 +1,54 @@
+{
+  "schema": "attack-on-stokes-unconditional-dimensional-objectives-v1",
+  "branch": "main",
+  "macro_goal": "GGH_REGULAR_REPRESENTATION",
+  "classification": "B_TIER_ROADMAP_NOT_PROOF_EVIDENCE",
+  "scope": {
+    "dimensions": ["2", "3", "4", "d>=5 finite"],
+    "domains": ["T^d", "R^d"],
+    "viscosity": "nu>0"
+  },
+  "status_vocabulary": [
+    "ON_PAPER",
+    "PREPARED",
+    "REMOTE_PASS",
+    "AXIOM_AUDITED",
+    "CERTIFIED",
+    "OPEN"
+  ],
+  "objectives": [
+    {"id":"U00","name":"DIMENSIONAL_NATIVE_CONTEXT","kind":"native_foundation","depends_on":[],"status":"OPEN"},
+    {"id":"U01","name":"DIMENSIONAL_SMOOTH_SOLENOIDAL_FOURIER_CORE","kind":"unconditional_structure","depends_on":["U00"],"status":"ON_PAPER"},
+    {"id":"U02","name":"DIMENSIONAL_FIXED_GAUSSIAN_ON_C_INF_SIGMA_0","kind":"unconditional_structure","depends_on":["U01"],"status":"ON_PAPER"},
+    {"id":"U03","name":"DIMENSIONAL_SMOOTH_MAXIMAL_CLASSICAL_FRONT","kind":"unconditional_structure","depends_on":["U00","U01"],"status":"ON_PAPER"},
+    {"id":"U04","name":"DIMENSIONAL_GLOBAL_CUTOFF_REFERENCE","kind":"unconditional_structure","depends_on":["U01","U03"],"status":"ON_PAPER"},
+    {"id":"U05","name":"DIMENSIONAL_CRITICAL_STOKES_ESTIMATES","kind":"unconditional_structure","depends_on":["U00","U01"],"status":"ON_PAPER"},
+    {"id":"U06","name":"DIMENSIONAL_CUTOFF_RESIDUAL_SUPPRESSION","kind":"unconditional_structure","depends_on":["U04","U05"],"status":"ON_PAPER"},
+    {"id":"U07","name":"DIMENSIONAL_FOURIERMAN_ACTION_DICHOTOMY","kind":"unconditional_characterization","depends_on":["U03","U04","U05","U06"],"status":"ON_PAPER"},
+    {"id":"U08","name":"DIMENSIONAL_FOURIERMAN_SECTIONS","kind":"unconditional_characterization","depends_on":["U07"],"status":"ON_PAPER"},
+    {"id":"U09","name":"DIMENSIONAL_GGH_SECTIONED_ISOMORPHISM","kind":"unconditional_representation_of_regular_domain","depends_on":["U05","U08"],"status":"ON_PAPER"},
+    {"id":"U10","name":"DIMENSIONAL_GGH_HORIZON_COMPATIBILITY","kind":"unconditional_representation_of_regular_domain","depends_on":["U03","U09"],"status":"ON_PAPER"},
+    {"id":"U11","name":"DIMENSIONAL_WEIGHTED_NET_TAIL_CHARACTERIZATION","kind":"unconditional_characterization","depends_on":["U05","U06"],"status":"ON_PAPER"},
+    {"id":"U12","name":"DIMENSIONAL_ACTION_EVENT_IDENTITY","kind":"unconditional_probability_reduction","depends_on":["U02","U07"],"status":"ON_PAPER"},
+    {"id":"U13","name":"DIMENSIONAL_GGH_EHRENFEST_ALTERNATIVE","kind":"conditional_alternative","depends_on":["U09"],"status":"ON_PAPER"},
+    {"id":"U14","name":"DIMENSIONAL_MAJOR_MAJOR_WINDOW_REDUCTION","kind":"conditional_reduction","depends_on":["U02","U08","U10","U12"],"status":"ON_PAPER"},
+    {"id":"U15","name":"NATIVE_TYPE_NORM_CUTOFF_ADAPTERS","kind":"native_adapter","depends_on":["U00","U01","U03","U04","U05"],"status":"OPEN"},
+    {"id":"U16","name":"NATIVE_QFA_GROUPED_CHARGE_COMPARISON","kind":"native_adapter","depends_on":["U11","U15"],"status":"OPEN"},
+    {"id":"U17","name":"SELECTED_GLOBAL_GGH_MODEL_IDENTIFICATION","kind":"native_adapter","depends_on":["U09","U10","U15"],"status":"OPEN"},
+    {"id":"U18","name":"COMPLETE_TWO_DIMENSIONAL_PACKAGE","kind":"checkpoint_extension","depends_on":["U00","U01","U02","U03","U04","U05","U06","U07","U08","U09","U10","U15","U17"],"status":"OPEN"},
+    {"id":"U19","name":"QFB_DIMENSIONAL_TAILS","kind":"checkpoint_extension","depends_on":["U03","U05","U15"],"status":"OPEN"},
+    {"id":"U20","name":"WEAK_FOURIERMAN_DIMENSIONAL_EXTENSION","kind":"checkpoint_extension","depends_on":["U03","U05","U19","U15"],"status":"OPEN"},
+    {"id":"U21","name":"MEASUREMAN_DIMENSIONAL_FOUNDATIONS","kind":"checkpoint_extension","depends_on":["U01","U02","U15"],"status":"OPEN"},
+    {"id":"U22","name":"FDSN_DIMENSIONAL_PACKAGE","kind":"checkpoint_extension","depends_on":["U00","U15"],"status":"OPEN"},
+    {"id":"U23","name":"DOMAIN_EQUIVALENCE_DIMENSIONAL_REDUCTIONS","kind":"checkpoint_extension","depends_on":["U03","U07","U15"],"status":"OPEN"},
+    {"id":"U24","name":"NATIVE_STRONG_MEASUREMAN_ASSEMBLY","kind":"checkpoint_extension","depends_on":["U02","U08","U09","U10","U12","U14","U17"],"status":"OPEN"}
+  ],
+  "quarantined_frontiers": [
+    {"id":"DL18","name":"FIXED_LAW_FINITE_WINDOW_COVERAGE","status":"OPEN"},
+    {"id":"DL19","name":"PHYSICAL_CROSS_DOMAIN_OBSTRUCTION_TRANSFER","status":"OPEN"},
+    {"id":"DL20","name":"UNIVERSAL_GLOBAL_SECTION_EXHAUSTION_M7","status":"OPEN"},
+    {"id":"DL21","name":"ACTUAL_M8_OBSTRUCTION_WITNESS","status":"OPEN"},
+    {"id":"DL22","name":"REMOTE_COMPILATION_AUDIT_CERTIFICATION","status":"NOT_RUN_FOR_THIS_ROADMAP"}
+  ],
+  "first_target": "DIMENSIONAL_REGULAR_DOMAIN_REPRESENTATION_FOUNDATION"
+}
