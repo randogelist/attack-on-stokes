@@ -144,7 +144,7 @@ theorem exists_null_pairwise_disjoint_sdiff [Countable ι] {s : ι → Set α}
     measurableSet_toMeasurable _ _, fun i => ?_, ?_⟩
   · simp only [measure_toMeasurable, inter_iUnion]
     exact (measure_biUnion_null_iff <| to_countable _).2 fun j hj => hd (Ne.symm hj)
-  · simp only [Pairwise, disjoint_left, onFun, mem_sdiff, not_and, and_imp, Classical.not_not]
+  · simp only [Pairwise, disjoint_left, onFun, Set.mem_sdiff, not_and, and_imp, Classical.not_not]
     intro i j hne x hi hU hj
     replace hU : x ∉ s i ∩ iUnion fun j ↦ iUnion fun _ ↦ s j :=
       fun h ↦ hU (subset_toMeasurable _ _ h)
