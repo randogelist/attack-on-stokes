@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/D4-CRITICAL.md
+scope: optional all-dimensional small-data provider; constants and native domain adapters remain open and it is not a universal regularity claim
+
 D4-CRITICAL   |   CRITICAL_SMALL_DIMENSIONAL_EXTENSION
 Stage 8   |   Optional
 
@@ -48,3 +54,7 @@ Include the declaration references used and any matching verification receipt.
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge D4-CRITICAL
+
+WORKED_THROUGH_END
+result: The dimension/domain-specific critical constant, absorption and action estimate, local-to-global continuation argument, d=2 cancellation branch, low-frequency distinctions, and remaining native adapters are retained in endpoints/subspines/D4-CRITICAL.md. No all-data coverage or constant identification is promoted.
+filename_state: _done

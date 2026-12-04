@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M1.1.md
+scope: surjection onto the already-regular smooth domain at fixed horizon; no raw-witness injectivity or universal admission
+
 M1.1   |   GGH_SMOOTH_READOUT_RESTRICTION
 Stage 8   |   Required
 
@@ -48,3 +54,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M1.1
+
+WORKED_THROUGH_END
+result: Soundness, inverse-stability approximation, strict certificate gauge, exact datum correction, fixed-horizon scope, and remaining same-graph native adapters are retained in endpoints/subspines/M1.1.md. The result represents precisely D_T, not the whole ambient data space.
+filename_state: _done

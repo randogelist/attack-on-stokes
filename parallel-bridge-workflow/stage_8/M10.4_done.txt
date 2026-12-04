@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M10.4.md
+scope: forced terminal-measure identity; actual singularity implies trace one only through the separate continuation provider M10.2
+
 M10.4   |   FORCED_TERMINAL_TRACE_ONE
 Stage 8   |   Required
 
@@ -47,3 +53,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M10.4
+
+WORKED_THROUGH_END
+result: Strong measurability, trace-norm integrability, positive countable additivity, trace formula, infinite-action equivalence, and the separate M10.2 singularity requirement are retained in endpoints/subspines/M10.4.md.
+filename_state: _done

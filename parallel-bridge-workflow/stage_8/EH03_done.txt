@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/EH03.md
+scope: endpoint-conditional graph-energy escape equivalence; no endpoint existence, arithmetic theorem, or MMSM provider
+
 EH03   |   GGH_ARITHMETIC_ESCAPE_EQUIVALENCE
 Stage 8   |   Required
 
@@ -52,3 +58,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge EH03
+
+WORKED_THROUGH_END
+result: The weighted numerator construction, energy/convolution upper bound, nonzero-trace lower bound, local comparability to inverse graph norm, and remaining domain adapters are retained in endpoints/subspines/EH03.md. The arithmetic label supplies no additional implication.
+filename_state: _done
