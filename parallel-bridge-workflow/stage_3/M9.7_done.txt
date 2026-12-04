@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M9.7.md
+scope: forced seed-to-family prefix compensation with a common terminal tail; separate from unforced MMSM and still dependent on a supplied compatible singular seed and target uniqueness/comparison
+
 M9.7   |   FDSN_PREFIX_SINGULAR_FAMILIES
 Stage 3   |   Required
 
@@ -52,3 +58,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M9.7
+
+WORKED_THROUGH_END
+result: The polynomial compensated-force family, preterminal support and exact tail equality, cofinal witness preservation, velocity and force separation, finite-energy/admissibility checks, supplied-seed dependence, and broader uniqueness boundary are retained in endpoints/subspines/M9.7.md.
+filename_state: _done

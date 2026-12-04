@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M6.6.md
+scope: finite-dimensional accessible-endpoint section nullity only; no nullity of the full boundary, whole complement, or infinite-dimensional data space
+
 M6.6   |   GGH_FINITE_SECTION_NULL_FRONTIER
 Stage 3   |   Required
 
@@ -53,3 +59,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M6.6
+
+WORKED_THROUGH_END
+result: The Borel dilation relation, countable radial fibres, Tonelli argument, scalar Haar covariance, extended-measure comparison, finite-section scope, and remaining measurable/Haar adapters are retained in endpoints/subspines/M6.6.md.
+filename_state: _done

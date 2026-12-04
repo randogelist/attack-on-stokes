@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M4.1T.md
+scope: periodic mean-zero Stokes graph with homogeneous and inhomogeneous metrics kept distinct; source constants require exact normalization matching
+
 M4.1T   |   Periodic Stokes graph and its inverse
 Stage 3   |   Required
 
@@ -34,3 +40,7 @@ Include the declaration references used and any matching verification receipt.
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M4.1T
+
+WORKED_THROUGH_END
+result: The symmetric finite-band limit, weak derivative, exact trace, zero-kernel uniqueness, retarded Stokes inverse, separate homogeneous/inhomogeneous graph metrics, completeness, and SmallH12 normalization boundary are retained in endpoints/subspines/M4.1T.md.
+filename_state: _done

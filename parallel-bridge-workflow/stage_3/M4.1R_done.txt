@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M4.1R.md
+scope: Euclidean inhomogeneous Stokes graph with genuine low-frequency annuli; no torus spectral gap, homogeneous quotient, or nonlinear conclusion
+
 M4.1R   |   Euclidean Stokes graph and its inverse
 Stage 3   |   Required
 
@@ -34,3 +40,7 @@ Include the declaration references used and any matching verification receipt.
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M4.1R
+
+WORKED_THROUGH_END
+result: The Euclidean band convergence, weak derivative and operator passage, exact trace, Duhamel inverse, uniqueness, weighted graph isometry, sharp low-frequency trace norm, and remaining Bochner/native operator adapters are retained in endpoints/subspines/M4.1R.md.
+filename_state: _done
