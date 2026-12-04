@@ -121,11 +121,15 @@ theorem bumpAverage_error_le (N : ℕ) (x : E) (ε : ℝ) (hε : 0 ≤ ε)
   have he : bumpAverage m T N x-x =
       ∫ y, f.normed m y • (T y x-x) ∂m := by
     unfold bumpAverage
-    rw [← f.integral_normed_smul m x,← integral_sub
-      (bumpAverage_integrand m T hT hiso N x)
-      ((f.integrable_normed (μ:=m)).smul_const x)]
-    apply integral_congr_ae
-    exact Eventually.of_forall fun y => (smul_sub _ _ _).symm
+    calc
+      _ = (∫ y, f.normed m y • T y x ∂m) -
+          (∫ y, f.normed m y • x ∂m) := by
+        rw [f.integral_normed_smul m x]
+      _ = _ := by
+        rw [← integral_sub (bumpAverage_integrand m T hT hiso N x)
+          ((f.integrable_normed (μ:=m)).smul_const x)]
+        apply integral_congr_ae
+        exact Eventually.of_forall fun y => (smul_sub _ _ _).symm
   rw [he]
   have H := norm_integral_le_of_norm_le
     ((f.integrable_normed (μ:=m)).mul_const ε)
@@ -152,7 +156,7 @@ theorem bumpAverage_strong_tendsto (hzero : ∀ x : E, T 0 x = x) (x : E) :
   have he := bumpAverage_error_le m T hT hiso n x (ε/2) (by positivity)
     (fun y hy => by
       have hh := hloc ((Metric.mem_ball.mp hy).trans (hN n hn))
-      rwa [dist_eq_norm,hzero] at hh
+      rw [dist_eq_norm,hzero] at hh
       exact hh.le)
   rw [dist_eq_norm,bumpAverageL_apply]
   exact he.trans_lt (by linarith)
@@ -173,6 +177,69 @@ theorem bumpAverage_commutes {F : Type*}
   exact Eventually.of_forall fun y => by rw [map_smul,hcomm]
 
 end Average
+
+section Symmetry
+
+variable {P E : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [HasContDiffBump P] [MeasurableSpace P] [BorelSpace P]
+    (m : Measure P) [IsLocallyFiniteMeasure m] [m.IsOpenPosMeasure]
+    [IsNegInvariant m]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    (T : P → E →L[ℝ] E)
+    (hT : ∀ x : E, Continuous (fun y => T y x))
+    (hiso : ∀ y x, ‖T y x‖ = ‖x‖)
+    (hadj : ∀ y x z, ⟪T y x,z⟫_ℝ = ⟪x,T (-y) z⟫_ℝ)
+
+/-- The even bump and inversion invariance give exact self-adjointness.
+No assumption of idempotence of the smoother is needed. -/
+theorem bumpAverage_symmetric (N : ℕ) (x z : E) :
+    ⟪bumpAverage m T N x,z⟫_ℝ = ⟪x,bumpAverage m T N z⟫_ℝ := by
+  let f := shrinkingBump P N
+  calc
+    _ = ∫ y, ⟪f.normed m y • T y x,z⟫_ℝ ∂m := by
+      have h := integral_inner (bumpAverage_integrand m T hT hiso N x) z
+      simpa only [real_inner_comm z, bumpAverage, f] using h.symm
+    _ = ∫ y, ⟪x,f.normed m (-y) • T (-y) z⟫_ℝ ∂m := by
+      apply integral_congr_ae
+      exact Eventually.of_forall fun y => by
+        rw [real_inner_smul_left,real_inner_smul_right,hadj,f.normed_neg]
+    _ = ∫ y, ⟪x,f.normed m y • T y z⟫_ℝ ∂m :=
+      integral_neg_eq_self _ m
+    _ = _ := integral_inner (bumpAverage_integrand m T hT hiso N z) x
+
+theorem bumpAverage_cross_pairing (N : ℕ) (x z : E) :
+    ⟪bumpAverage m T N x,bumpAverage m T N z⟫_ℝ =
+      ⟪x,bumpAverage m T N (bumpAverage m T N z)⟫_ℝ :=
+  bumpAverage_symmetric m T hT hiso hadj N x (bumpAverage m T N z)
+
+end Symmetry
+
+/-- A uniformly bounded approximate identity stays strongly
+convergent after squaring, which is the operator appearing in
+the cross-testing identity for two equally regularized paths. -/
+theorem square_strong_tendsto {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (R : ℕ → E →L[ℝ] E)
+    (K : ℝ) (hK : 0 ≤ K) (hR : ∀ n, ‖R n‖ ≤ K)
+    (hlim : ∀ x : E, Tendsto (fun n => R n x) atTop (𝓝 x)) (x : E) :
+    Tendsto (fun n => R n (R n x)) atTop (𝓝 x) := by
+  apply Metric.tendsto_atTop.mpr
+  intro ε hε
+  obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp (hlim x)
+    (ε/(K+1)) (div_pos hε (by linarith))
+  refine ⟨N,fun n hn => ?_⟩
+  have he : ‖R n x-x‖ < ε/(K+1) := by simpa [dist_eq_norm] using hN n hn
+  rw [dist_eq_norm]
+  calc
+    _ = ‖R n (R n x-x)+(R n x-x)‖ := by rw [map_sub]; congr 1; abel
+    _ ≤ ‖R n (R n x-x)‖+‖R n x-x‖ := norm_add_le _ _
+    _ ≤ K*‖R n x-x‖+‖R n x-x‖ :=
+      add_le_add_right (((R n).le_opNorm _).trans
+        (mul_le_mul_of_nonneg_right (hR n) (norm_nonneg _))) _
+    _ = (K+1)*‖R n x-x‖ := by ring
+    _ < ε := by
+      have hh := (lt_div_iff₀ (show 0 < K+1 by linarith)).mp he
+      simpa only [mul_comm] using hh
 
 section PhysicalTranslation
 
@@ -239,8 +306,9 @@ theorem strong_tendsto_compLpL (hp : p ≠ ∞)
       ((eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top hp0 hp).mp
         (Lp.eLpNorm_lt_top u)).ne
   have hm (n : ℕ) : AEMeasurable (f n) τ :=
-    (((R n).continuous.comp_aestronglyMeasurable u.aestronglyMeasurable).sub
-      u.aestronglyMeasurable).enorm.aemeasurable.pow_const _
+    ENNReal.continuous_rpow_const.measurable.comp_aemeasurable
+      (((R n).continuous.comp_aestronglyMeasurable u.aestronglyMeasurable).sub
+        u.aestronglyMeasurable).enorm.aemeasurable
   have hb (n : ℕ) : f n ≤ᵐ[τ] major := by
     apply Eventually.of_forall
     intro t
@@ -263,7 +331,7 @@ theorem strong_tendsto_compLpL (hp : p ≠ ∞)
     have h := (continuous_enorm.tendsto (0:E)).comp
       (show Tendsto (fun n => R n (u t)-u t) atTop (𝓝 0) by
         simpa using (hlim (u t)).sub tendsto_const_nhds)
-    simpa only [f,enorm_zero,ENNReal.zero_rpow_of_pos hpos] using
+    simpa only [f,Function.comp_def,enorm_zero,ENNReal.zero_rpow_of_pos hpos] using
       ((ENNReal.continuous_rpow_const (y:=p.toReal)).tendsto 0).comp h
   have hI := tendsto_lintegral_of_dominated_convergence' major hm hb hmaj hz
   have hI0 : Tendsto (fun n => ∫⁻ t,f n t ∂τ) atTop (𝓝 0) := by simpa using hI
@@ -282,6 +350,8 @@ theorem strong_tendsto_compLpL (hp : p ≠ ∞)
 
 end TimeLift
 
+#check @bumpAverage_symmetric
+#check @square_strong_tendsto
 #check @bumpAverage_strong_tendsto
 #check @physicalTranslation_continuous
 #check @strong_tendsto_compLpL
