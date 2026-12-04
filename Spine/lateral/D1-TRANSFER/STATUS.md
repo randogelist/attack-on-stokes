@@ -7,25 +7,19 @@
 
 ## Worked-through source originals
 
-Nineteen stale source originals have completed full reread and `_done` retirement. The latest batch is:
+Twenty-one stale source originals have completed full reread and `_done` retirement. The latest batch is:
 
 ```text
-FourierMomentBounds.lean
-H0108DimensionalBridge.lean
-```
-
-Three source originals remain:
-
-```text
-PlanarEnstrophy.lean
 PlanarExpandingSquares.lean
 PlanarWeakLimit.lean
 ```
 
+Only `PlanarEnstrophy.lean` remains unmarked in the old workflow source directory.
+
 ## Preserved scope
 
-- Native moments supply weighted-Fourier, inverse-transform, derivative, and pointwise control once a qualifying solution is already given.
-- The three-dimensional comparison bridge remains conditional on the moment upgrade or explicit obstruction transfers.
-- A finite endpoint forces divergence of a fixed localized vorticity-test deficit, but no bound excluding that divergence is proved.
+- The expanding-square source supplies exact rescaled PDE identities, uniform physical H¹ control, enstrophy balance, and an integrated Laplacian budget.
+- The weak-limit source supplies a whole-plane L² velocity/stress package, local strong convergence, momentum identity, and distributional Laplacians.
+- It does not supply pressure, classical smoothness, all native Fourier moments, or `AllDimensions.NSE_A 2 ν`.
 
 No work pass, final certification, database admission, or binary publication is asserted.
