@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M5.2.md
+scope: M5 smooth-atlas/tangent provider on the admitted domain; not universal coverage
+
 M5.2   |   GGH_NATIVE_SMOOTH_ATLAS_RESPONSE
 Stage 11   |   Required
 
@@ -55,3 +61,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M5.2
+
+WORKED_THROUGH_END
+result: The critical/local chart construction, projective-limit smoothness argument, tangent derivative identity, trace inverse, upstream-foundation mismatch, and remaining all-level native adapters are retained in endpoints/subspines/M5.2.md.
+filename_state: _done
