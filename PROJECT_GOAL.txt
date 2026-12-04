@@ -1,78 +1,145 @@
 ATTACK-ON-STOKES | PROJECT GOAL
-Version: 2.0.0-reduced
-Goal name: GGH_REGULAR_REPRESENTATION
-Active B-Tier scope: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+Version: 3.0.0-mmsm
+Goal name: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+Underlying representation spine: GGH_REGULAR_REPRESENTATION
 Branch: main
-Status: prepared mathematical architecture; not currently Lean-verified.
+Target tier: B-Tier
+Status: prepared logical assembly; native analytical providers remain open;
+not currently Lean-verified.
 
-1. MACRO GOAL
+1. FROZEN GOAL
 
-Represent the ordinary unforced NSE regularity domain by exact GGH witnesses:
+For every finite dimension d >= 2 and every registered unforced domain
 
-  C_INF_SIGMA_0 -> R_GGH -> REGULAR.
+  Omega in {T^d, R^d},
 
-Preserve three distinct assertions:
+choose one centered, full-support Gaussian probability law mu_(d,Omega) on
+the measured smooth solenoidal core. The law is chosen before viscosity,
+time horizon, or certificate budget and remains fixed across all of them.
+
+For every viscosity nu > 0, prove
+
+  A_infinity(d,Omega,nu) subset Reg_infinity(d,Omega,nu)
+
+and
+
+  mu_(d,Omega)(A_infinity(d,Omega,nu)) = 1.
+
+A_infinity is the initial-trace image of the selected exact global GGH
+witness family. Reg_infinity is the ordinary global regularity domain in the
+registered physical solution class. The selected event and exceptional set
+may depend on nu; the Gaussian law may not.
+
+A nonempty null exceptional set is permitted. MMSM is a measure-one theorem,
+not universal smooth-data regularity.
+
+2. RELATION TO THE GGH SPINE
+
+The GGH representation program supplies the deterministic spine beneath MMSM.
+Preserve the distinction between:
 
   R  every already-regular datum has an exact GGH representative;
   A  every smooth datum is admitted with the same initial readout;
   G  the representative is global through compatible finite horizons or an
      independently certified tail.
 
-Representation surjectivity R does not imply universal admission A or
-Globalization G.
+Representation R alone proves neither universal admission A nor globalization
+G. MMSM requires a sound selected global family and probability-one coverage;
+it does not require the stronger pointwise assertion A_infinity = the entire
+smooth core.
 
-2. ACTIVE B-TIER CAPSTONE
+M7 universal exact admission is stronger than MMSM. M8 asks for an actual
+missing endpoint and may coexist with MMSM when the exceptional set is null.
 
-For every finite d >= 2 and Omega in {T^d, R^d}, choose one centered,
-full-support Gaussian law mu_(d,Omega) before varying viscosity. For every
-nu > 0, the selected global trace event A_infinity must satisfy
+3. FINAL B-TIER SPINE
 
-  A_infinity subset Reg_infinity
-  and
-  mu_(d,Omega)(A_infinity) = 1.
-
-The exceptional set may be nonempty and null. This MMSM target is the active
-meso scope; it does not replace the macro GGH representation goal.
-
-3. CANONICAL SPINE
-
-  M4 ambient critical Stokes graph
-    -> M3 exact ordinary NSE readout
-    -> M1/M2 representation of the already-regular domain
-    -> compatible selected global model
+  M4  ambient critical Stokes graph
+    -> M3  exact ordinary NSE readout and soundness
+    -> M1/M2  representation of the already-regular domain
+    -> compatible selected global GGH model
     -> finite-window provider OR fixed-law action provider
-    -> per-cell Frontier
-    -> all d >= 2, both domains, all nu > 0.
+    -> Frontier for one (d, Omega, nu)
+    -> all finite d >= 2, both registered domains, all nu > 0.
 
-M5/M6 are the geometric rib. M7 universal exact admission and M8 an actual
-obstruction witness are lateral terminal questions. Forced M9/M10 and optional
-M11 remain separate.
+M5/M6 form the geometric rib of the represented regular domain. They do not
+supply probability-one coverage by themselves.
 
-4. OPEN NATIVE INPUTS
+Directed domain transfer, including D1-TRANSFER, is an optional way to reuse a
+provider and is not a prerequisite for direct per-domain assembly. Forced
+M9/M10 and optional M11 remain separate from the unforced MMSM dependency path.
 
-Every quantified MMSM cell still requires:
+4. PER-CELL CONTRACT
 
-- the prescribed fixed Gaussian law and measurable selected trace event;
-- a native exact-readout `NativeSpine`;
-- one fixed-law full-mass `CoverageRoute` supplied by windows or action.
+For every cell (d, Omega, nu), the final assembly consumes exactly:
 
-No all-dimensional theorem follows from one dimension or one domain.
+  a. one fixed law and a measurable selected admitted trace event;
+  b. one NativeSpine establishing exact-readout soundness;
+  c. one CoverageRoute establishing
 
-5. CANONICAL FILES
+       mu_(d,Omega)(A_infinity(d,Omega,nu)) = 1.
 
+CoverageRoute may be supplied by:
+
+  WINDOW  finite sections, trace-preserving restrictions, full finite-window
+          mass, and exact or almost-sure compatible global realization;
+
+  ACTION  physical cutoff/action nullity, a fixed-law probability estimate,
+          and a null selected-representation gap.
+
+The capstone is the all-cell assembly represented by
+
+  BTierLeanTreeMirror.MMSM.MMSM_of_routes.
+
+No theorem for one dimension, one domain, or one viscosity closes the universal
+goal.
+
+5. REDUCED ROUTINE INPUT
+
+The smallest routine project input is:
+
+  README.md
+  PROJECT_GOAL.txt
   B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
-  endpoints/MMSM_ENDPOINTS.md
   endpoints/MMSM_ENDPOINTS.json
+  ci/workflow.json
+  lean-toolchain
+
+Conditional operational inputs are:
+
+  AGENTS.md       repository-changing agent work only;
+  CI_WORKFLOW.md  compilation, worker-state, or evidence work only.
+
+Supporting records are not routine MMSM input:
+
   Spine/GGH.lean
   endpoints/GGH_ENDPOINT.txt
   endpoints/MAIN_FRONTIER.json
-  ci/workflow.json
+  Spine/lateral/D1-TRANSFER/
+  endpoints/native-imports/
 
-The earlier expanded goal record is preserved at
-`docs/archive/PROJECT_GOAL_2026-12-01.txt`.
+The precise input classification is recorded in endpoints/ROOT_INPUT.md.
 
-6. CHANGE AND EVIDENCE BOUNDARY
+6. OPEN NATIVE OBLIGATIONS
 
-Only an explicit Change command may alter the macro project goal. Workflow
-synchronization, source movement, conditional assembly, or a compiler exit zero
-does not promote theorem evidence. Prepared B-Tier code is not a verified proof.
+The logical one-file assembly does not manufacture any analytical provider.
+Every quantified cell still needs:
+
+- the prescribed fixed Gaussian law and measurable event model;
+- the measured-core to native-core interface where the two differ;
+- the exact selected global witness family and native soundness;
+- either a finite-window full-mass argument or a fixed-law action estimate;
+- assembly for every finite dimension and both registered domains.
+
+Historical T3, R3, finite-section, action, or transfer results remain scoped to
+their exact declarations and source revisions until explicitly reconnected to
+the consolidated spine.
+
+7. CHANGE AND EVIDENCE BOUNDARY
+
+This version supersedes Version 2.0.0-reduced by explicit user direction. A
+future project-goal change likewise requires explicit user direction.
+
+Source movement, structural simplification, workflow synchronization, queue
+state, cache reuse, or compiler exit zero does not promote theorem evidence.
+Prepared B-Tier code is not a verified proof. A native work pass, final
+certification, database admission, and publication remain distinct states.
