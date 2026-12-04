@@ -17,25 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 66,
-  "new_source_lines": 24462,
-  "mathlib_modules": 723,
-  "mathlib_source_lines": 201021,
+  "new_modules": 80,
+  "new_source_lines": 29023,
+  "mathlib_modules": 737,
+  "mathlib_source_lines": 205582,
   "pending": [
-    "Mathlib.GroupTheory.GroupAction.Defs",
-    "Mathlib.Algebra.Notation.Indicator",
-    "Mathlib.Order.SupClosed",
-    "Mathlib.GroupTheory.GroupAction.IterateAct",
-    "Mathlib.Data.ZMod.Defs",
-    "Mathlib.Order.PartialSups",
-    "Mathlib.Order.Interval.Finset.Fin",
-    "Mathlib.Order.SuccPred.LinearLocallyFinite",
-    "Mathlib.Order.Interval.Finset.SuccPred",
-    "Mathlib.Order.Filter.AtTopBot.Disjoint",
-    "Mathlib.Order.Filter.Tendsto",
-    "Mathlib.Data.Set.Finite.Lemmas",
-    "Mathlib.Order.Filter.Bases.Finite",
-    "Mathlib.Data.Finset.Prod",
     "Mathlib.Order.Filter.Prod",
     "Mathlib.Data.Set.Countable",
     "Mathlib.Order.Filter.Bases.Basic",
@@ -77,7 +63,37 @@
     "Mathlib.Data.Finset.Union",
     "Mathlib.Data.Multiset.Pi",
     "Mathlib.Algebra.Group.Subgroup.Defs",
-    "Mathlib.Algebra.Group.Submonoid.MulOpposite"
+    "Mathlib.Algebra.Group.Submonoid.MulOpposite",
+    "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+    "Mathlib.Algebra.Group.Submonoid.MulAction",
+    "Mathlib.Data.Finset.Lattice.Prod",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Set.Finite.Basic",
+    "Mathlib.Order.Closure",
+    "Mathlib.Order.ConditionallyCompleteLattice.Finset",
+    "Mathlib.Data.Countable.Defs",
+    "Mathlib.Algebra.Group.Fin.Basic",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Set.Finite.Lattice",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Fintype.Order",
+    "Mathlib.Data.Finset.Fin",
+    "Mathlib.Order.Interval.Set.Fin",
+    "Mathlib.Data.Countable.Basic",
+    "Mathlib.Data.Fintype.Pigeonhole",
+    "Mathlib.Logic.Encodable.Basic",
+    "Mathlib.Order.Interval.Finset.Defs",
+    "Mathlib.Order.Interval.Set.SuccPred",
+    "Mathlib.Order.Filter.AtTopBot.Defs",
+    "Mathlib.Order.Filter.Basic",
+    "Mathlib.Order.Filter.Map",
+    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Logic.Embedding.Set",
+    "Mathlib.Order.Filter.Finite",
+    "Mathlib.Data.List.OffDiag",
+    "Mathlib.Data.Nat.Choose.Basic"
   ],
   "external_imports": [
     "Aesop",
@@ -4150,6 +4166,89 @@
     "Mathlib.Algebra.Group.Subgroup.MulOpposite": [
       "Mathlib.Algebra.Group.Subgroup.Defs",
       "Mathlib.Algebra.Group.Submonoid.MulOpposite"
+    ],
+    "Mathlib.GroupTheory.GroupAction.Defs": [
+      "Mathlib.Algebra.Group.Action.Basic",
+      "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+      "Mathlib.Algebra.Group.Subgroup.Defs",
+      "Mathlib.Algebra.Group.Submonoid.MulAction",
+      "Mathlib.Data.Set.BooleanAlgebra",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Algebra.Notation.Indicator": [
+      "Mathlib.Algebra.Notation.Support",
+      "Mathlib.Data.Set.Piecewise"
+    ],
+    "Mathlib.Order.SupClosed": [
+      "Mathlib.Data.Finset.Lattice.Prod",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.Order.Closure",
+      "Mathlib.Order.ConditionallyCompleteLattice.Finset"
+    ],
+    "Mathlib.GroupTheory.GroupAction.IterateAct": [
+      "Mathlib.Algebra.Group.Action.Defs",
+      "Mathlib.Data.Countable.Defs"
+    ],
+    "Mathlib.Data.ZMod.Defs": [
+      "Mathlib.Algebra.Group.Fin.Basic",
+      "Mathlib.Algebra.NeZero",
+      "Mathlib.Algebra.Ring.Int.Defs",
+      "Mathlib.Algebra.Ring.GrindInstances",
+      "Mathlib.Data.Nat.ModEq",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Algebra.Ring.Nat"
+    ],
+    "Mathlib.Order.PartialSups": [
+      "Mathlib.Data.Set.Finite.Lattice",
+      "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.Order.SuccPred.Basic",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Fintype.Order"
+    ],
+    "Mathlib.Order.Interval.Finset.Fin": [
+      "Mathlib.Data.Finset.Fin",
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.Order.Interval.Set.Fin"
+    ],
+    "Mathlib.Order.SuccPred.LinearLocallyFinite": [
+      "Mathlib.Algebra.Order.Group.Nat",
+      "Mathlib.Data.Countable.Basic",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Fintype.Pigeonhole",
+      "Mathlib.Logic.Encodable.Basic",
+      "Mathlib.Order.Interval.Finset.Defs",
+      "Mathlib.Order.SuccPred.Archimedean"
+    ],
+    "Mathlib.Order.Interval.Finset.SuccPred": [
+      "Mathlib.Order.Interval.Finset.Defs",
+      "Mathlib.Order.Interval.Set.SuccPred"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Disjoint": [
+      "Mathlib.Order.Filter.AtTopBot.Defs",
+      "Mathlib.Order.Interval.Set.Disjoint"
+    ],
+    "Mathlib.Order.Filter.Tendsto": [
+      "Mathlib.Order.Filter.Basic",
+      "Mathlib.Order.Filter.Map"
+    ],
+    "Mathlib.Data.Set.Finite.Lemmas": [
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Logic.Embedding.Set"
+    ],
+    "Mathlib.Order.Filter.Bases.Finite": [
+      "Mathlib.Order.Filter.Bases.Basic",
+      "Mathlib.Order.Filter.Finite"
+    ],
+    "Mathlib.Data.Finset.Prod": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Union",
+      "Mathlib.Data.List.OffDiag",
+      "Mathlib.Data.Nat.Choose.Basic"
     ]
   },
   "compiler_run": false,
