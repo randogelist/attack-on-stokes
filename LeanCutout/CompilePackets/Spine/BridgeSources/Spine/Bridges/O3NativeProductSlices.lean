@@ -135,6 +135,42 @@ theorem euclidean_calibration (n : ℕ) :
   · intro w raw g G _ hw hG hg
     exact O3EuclideanVectorProduct.half_charge (n+2) w raw g G hw hG hg
 
+/-- The actual physical paths agree once the native reference supplies
+its bounded slices, calibrated midpoint action, energy equality and
+cross testing. No spatial comparison premise remains. -/
+theorem euclidean_same_path (n : ℕ) {nu : ℝ} (hnu : 0 < nu)
+    {a : Field (euclidean (n+2))}
+    {U V : ℝ → Field (euclidean (n+2))}
+    (h : Witness (euclidean (n+2)) nu a U)
+    (v : Witness (euclidean (n+2)) nu a V)
+    (F : ℝ → ℝ)
+    (Fpos : ∀ t, 0 ≤ t → 0 ≤ F t)
+    (Fint : ∀ T, 0 ≤ T → IntegrableOn F (Icc 0 T))
+    (bounded : ∀ᵐ r ∂volume.restrict (Ici 0),
+      MemLp (fun x => V r x) ∞ volume)
+    (midpoint : ∀ᵐ r ∂volume.restrict (Ici 0),
+      wholeSq (n+2) (n+1) (V r) ≠ ⊤ ∧
+        (wholeSq (n+2) (n+1) (V r)).toReal^2=F r)
+    (strong : ReferenceEnergy (euclidean (n+2)) v)
+    (cross : CrossIdentity (euclidean (n+2)) h v) :
+    ∀ t, 0 ≤ t → U t = V t := by
+  let M := euclidean (n+2)
+  letI : SFinite M.μ := by
+    change SFinite (volume : Measure (Vec (n+2)))
+    infer_instance
+  letI : IsFiniteMeasureOnCompacts M.μ := by
+    change IsFiniteMeasureOnCompacts (volume : Measure (Vec (n+2)))
+    infer_instance
+  obtain ⟨K,hK,cal⟩ := euclidean_calibration n
+  have vac : M.zeroMean=true → IsFiniteMeasure M.μ := by
+    intro he
+    change false=true at he
+    cases he
+  have ps := products_of_calibration M h v (euclideanCover (n+2)) vac
+    (wholeSq (n+2) 1) (wholeSq (n+2) (n+1)) K hK cal F bounded midpoint
+  exact same_path_of_products M h v hnu K.toReal ENNReal.toReal_nonneg F Fpos Fint
+    strong cross ps
+
 section Periodic
 local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
 local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
@@ -167,8 +203,39 @@ theorem periodic_calibration (n : ℕ) :
     rw [O2PeriodicKineticCalibration.gradient_norm_readout G g hG] at bound
     exact bound
 
+/-- The periodic physical comparison uses the original zero means
+and weak gradients, including the product's unprojected zero mode. -/
+theorem periodic_same_path (n : ℕ) {nu : ℝ} (hnu : 0 < nu)
+    {a : Field (periodic (n+2))}
+    {U V : ℝ → Field (periodic (n+2))}
+    (h : Witness (periodic (n+2)) nu a U)
+    (v : Witness (periodic (n+2)) nu a V)
+    (F : ℝ → ℝ)
+    (Fpos : ∀ t, 0 ≤ t → 0 ≤ F t)
+    (Fint : ∀ T, 0 ≤ T → IntegrableOn F (Icc 0 T))
+    (bounded : ∀ᵐ r ∂volume.restrict (Ici 0),
+      MemLp (fun x => V r x) ∞ (periodic (n+2)).μ)
+    (midpoint : ∀ᵐ r ∂volume.restrict (Ici 0),
+      torusSq (n+2) (n+1) (V r) ≠ ⊤ ∧
+        (torusSq (n+2) (n+1) (V r)).toReal^2=F r)
+    (strong : ReferenceEnergy (periodic (n+2)) v)
+    (cross : CrossIdentity (periodic (n+2)) h v) :
+    ∀ t, 0 ≤ t → U t = V t := by
+  obtain ⟨K,hK,cal⟩ := periodic_calibration n
+  let M := periodic (n+2)
+  letI : IsFiniteMeasure M.μ := by
+    change IsFiniteMeasure (periodic (n+2)).μ
+    infer_instance
+  have ps := products_of_calibration M h v (periodicCover (n+2))
+    (fun _ => inferInstance) (torusSq (n+2) 1) (torusSq (n+2) (n+1))
+    K hK cal F bounded midpoint
+  exact same_path_of_products M h v hnu K.toReal ENNReal.toReal_nonneg F Fpos Fint
+    strong cross ps
+
 end Periodic
 
+#check @euclidean_same_path
+#check @periodic_same_path
 #check @products_of_calibration
 #check @euclidean_calibration
 #check @periodic_calibration
