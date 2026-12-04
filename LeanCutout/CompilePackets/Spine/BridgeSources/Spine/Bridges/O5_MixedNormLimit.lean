@@ -26,7 +26,7 @@ set_option autoImplicit false
 namespace AttackOnStokes.Bridges.DimensionalGGHMMSM.O5
 
 open MeasureTheory Filter Set
-open scoped ENNReal Topology BigOperators
+open scoped ENNReal Topology BigOperators InnerProductSpace
 
 noncomputable section
 
@@ -61,10 +61,11 @@ theorem serrin_exponents_ge_one (d : ℕ) (hd : 2 ≤ d) :
     1 ≤ serrinP d ∧ 1 ≤ serrinQ d := by
   have hd' : (2:ℝ) ≤ (d:ℝ) := by exact_mod_cast hd
   constructor
-  · rw [← ENNReal.ofReal_one]
-    exact ENNReal.ofReal_le_ofReal (by unfold serrinP; linarith)
-  · rw [← ENNReal.ofReal_one]
-    unfold serrinQ
+  · unfold serrinP
+    rw [← ENNReal.ofReal_one]
+    exact ENNReal.ofReal_le_ofReal (by linarith)
+  · unfold serrinQ
+    rw [← ENNReal.ofReal_one]
     apply ENNReal.ofReal_le_ofReal
     apply (le_div_iff₀ (show 0 < (d:ℝ)-1 by linarith)).2
     linarith
@@ -87,7 +88,7 @@ variable {A I : Type*} [MeasurableSpace A] [MeasurableSpace I]
 
 /-- Genuine iterated Bochner Lp spaces. The measure τ may be the
 restriction of time volume to an arbitrary finite prefix. -/
-abbrev Mixed (p r : ℝ≥0∞) := Lp (Lp ℝ p μ) r τ
+abbrev Mixed (p r : ℝ≥0∞) [Fact (1 ≤ p)] := Lp (Lp ℝ p μ) r τ
 
 variable (p q : ℝ≥0∞) [ENNReal.HolderTriple p q 2]
     [Fact (1 ≤ p)] [Fact (1 ≤ q)]
@@ -108,6 +109,43 @@ def mixedPair : Mixed μ τ 2 2 →L[ℝ] Mixed μ τ 2 2 →L[ℝ] ℝ :=
 def mixedConvection (u : Mixed μ τ p 4) (v : Mixed μ τ q 4)
     (g : Mixed μ τ 2 2) : ℝ :=
   mixedPair μ τ (mixedProduct μ τ p q u v) g
+
+/-- Each spatial product is norm-bounded by the product of the
+two spatial Lp norms, with no dimension-dependent constant. -/
+theorem mixedProduct_norm_le (u : Mixed μ τ p 4) (v : Mixed μ τ q 4) :
+    ‖mixedProduct μ τ p q u v‖ ≤ ‖u‖*‖v‖ := by
+  have hs : ‖spaceProduct μ p q‖ ≤ 1 :=
+    ((ContinuousLinearMap.mul ℝ ℝ).norm_holderL_le μ p q 2).trans
+      (ContinuousLinearMap.opNorm_mul_le ℝ ℝ)
+  have ht : ‖mixedProduct μ τ p q u v‖ ≤
+      ‖spaceProduct μ p q‖ * ‖u‖ * ‖v‖ := by
+    simpa only [mixedProduct,ContinuousLinearMap.holderL_apply_apply] using
+      ((spaceProduct μ p q).norm_holder_apply_apply_le (r:=2) u v)
+  exact ht.trans (by
+    calc
+      _ ≤ 1*‖u‖*‖v‖ := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hs (norm_nonneg u)) (norm_nonneg v)
+      _ = _ := by rw [one_mul])
+
+theorem spacePair_eq_inner (f g : Lp ℝ 2 μ) :
+    spacePair μ f g = ⟪f,g⟫_ℝ := by
+  rw [spacePair,ContinuousLinearMap.lpPairing_eq_integral,L2.inner_def]
+  simp only [ContinuousLinearMap.mul_apply',Real.inner_apply]
+
+theorem mixedPair_eq_inner (f g : Mixed μ τ 2 2) :
+    mixedPair μ τ f g = ⟪f,g⟫_ℝ := by
+  rw [mixedPair,ContinuousLinearMap.lpPairing_eq_integral,L2.inner_def]
+  simp only [spacePair_eq_inner]
+
+/-- Quantitative spacetime Hölder bound for the actual scalar
+convection pairing. The finite vector-component sum is handled below. -/
+theorem mixedConvection_abs_le (u : Mixed μ τ p 4)
+    (v : Mixed μ τ q 4) (g : Mixed μ τ 2 2) :
+    |mixedConvection μ τ p q u v g| ≤ ‖u‖*‖v‖*‖g‖ := by
+  unfold mixedConvection
+  rw [mixedPair_eq_inner]
+  exact (abs_real_inner_le_norm _ _).trans
+    (mul_le_mul_of_nonneg_right (mixedProduct_norm_le μ τ p q u v) (norm_nonneg g))
 
 /-- This is the actual spatial-temporal triple integral, not merely
 an abstract continuous functional with an unspecified identification. -/
@@ -179,7 +217,7 @@ theorem finite_component_convection_tendsto {J : Type*} (s : Finset J)
     Tendsto (fun N => ∑ j ∈ s, ∫ t, ∫ x, (U N j t x)*(V N j t x)*(G N j t x) ∂μ ∂τ)
       atTop (𝓝 (∑ j ∈ s, ∫ t, ∫ x, (u j t x)*(v j t x)*(g j t x) ∂μ ∂τ)) := by
   classical
-  apply tendsto_finset_sum
+  apply tendsto_finsetSum s
   intro j hj
   exact mixedConvection_tendsto μ τ p q (fun N => U N j)
     (fun N => V N j) (fun N => G N j) (hu j hj) (hv j hj) (hg j hj)
@@ -187,6 +225,7 @@ theorem finite_component_convection_tendsto {J : Type*} (s : Finset J)
 end Mixed
 
 #check @serrin_holderTriple
+#check @mixedConvection_abs_le
 #check @mixedConvection_eq_integral
 #check @mixedConvection_tendsto
 #check @finite_component_convection_tendsto
