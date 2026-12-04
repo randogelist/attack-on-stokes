@@ -1,5 +1,6 @@
 import Spine.Bridges.QFAAdmissionFarUltraviolet
 import Spine.Bridges.QFAAdmissionTransverse
+import Spine.Bridges.FluxAlgebra
 import Mathlib.MeasureTheory.Group.Prod
 import Mathlib.MeasureTheory.Integral.Prod
 
@@ -69,8 +70,8 @@ def swapTriad (d : ℕ) : Pair d ≃ᵐ Pair d where
     invFun := fun x => (x.1-x.2,-x.2)
     left_inv := by intro x; ext <;> simp <;> abel
     right_inv := by intro x; ext <;> simp <;> abel }
-  measurable_toFun := measurable_fst.sub measurable_snd |>.prodMk measurable_snd.neg
-  measurable_invFun := measurable_fst.sub measurable_snd |>.prodMk measurable_snd.neg
+  measurable_toFun := (measurable_fst.sub measurable_snd).prodMk measurable_snd.neg
+  measurable_invFun := (measurable_fst.sub measurable_snd).prodMk measurable_snd.neg
 
 theorem swap_preserving (d : ℕ) :
     MeasurePreserving (swapTriad d) (pairVolume d) (pairVolume d) := by
@@ -259,7 +260,12 @@ theorem capped_integrable {d : ℕ} (b : CL2 d) (m : ℕ) {L : ℝ}
   have he : Integrable e volume :=
     (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable b)).mp (Lp.memLp b)
   have hm (k : Vec d) : 0 ≤ v k := by
-    by_cases hk : k ∈ B <;> simp [v,hk]
+    by_cases hk : k ∈ B
+    · change 0 ≤ B.indicator (fun k => ‖b k‖) k
+      rw [indicator_of_mem hk]
+      exact norm_nonneg _
+    · change 0 ≤ B.indicator (fun k => ‖b k‖) k
+      rw [indicator_of_notMem hk]
   have hC : 0 ≤ C := by dsimp [C]; positivity
   let major (x : Pair d) := (C*v x.1)*(e x.2+e (x.1-x.2))
   have hmv : Measurable v := by
