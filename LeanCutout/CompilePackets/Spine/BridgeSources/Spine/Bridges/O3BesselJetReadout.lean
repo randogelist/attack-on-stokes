@@ -246,6 +246,48 @@ theorem core_jet_bound (d : ℕ) :
     rw [← realJet_dx i f x,← realPoint_on_core]
     exact (H (some i) (normalized d (d+2) f)).2 x
 
+/-- The comparison form needed by the moving-reference approximation:
+the difference is between a literal compact test and the decoded
+native reference, not between two independently chosen Fourier arrays.
+The L² membership of the reference is obtained from the closure
+readout before its norm is evaluated. -/
+theorem native_jet_errors (d : ℕ) (hd : 0<d) :
+    ∃ C : ℝ, 0<C ∧
+      ∀ (q : FourierTrace.solenoidal (FourierTrace.euclidean d))
+        (f : RTest d) (j : Option (Fin d)),
+        MemLp (fun x => realPoint d j x q.val) 2 volume ∧
+        N volume 2 (fun x => realJet j f x-realPoint d j x q.val) ≤
+          C*‖normalized d (d+2) f-q.val‖ ∧
+        ∀ x : Vec d, ‖realJet j f x-realPoint d j x q.val‖ ≤
+          C*‖normalized d (d+2) f-q.val‖ := by
+  obtain ⟨C,hC,H⟩ := common_real_bound d
+  refine ⟨C,hC,?_⟩
+  intro q f j
+  have rep := readout_native d hd q j
+  have mem : MemLp (fun x => realPoint d j x q.val) 2 volume :=
+    (Lp.memLp (realTwo d j q.val)).ae_eq rep
+  let w := normalized d (d+2) f-q.val
+  have read : (fun x => realTwo d j w x) =ᵐ[volume]
+      (fun x => realJet j f x-realPoint d j x q.val) := by
+    change (fun x => realTwo d j (normalized d (d+2) f-q.val) x) =ᵐ[volume] _
+    rw [map_sub,realTwo_on_core]
+    filter_upwards [Lp.coeFn_sub ((realJet j f).toLp 2 volume) (realTwo d j q.val),
+      (realJet j f).coeFn_toLp 2 volume,rep] with x h1 h2 h3
+    rw [h1,h2,h3]
+  have normRead :
+      N volume 2 (fun x => realJet j f x-realPoint d j x q.val)=‖realTwo d j w‖ := by
+    rw [Lp.norm_def,eLpNorm_congr_ae read] <;> rfl
+  refine ⟨mem,?_,?_⟩
+  · rw [normRead]
+    exact (H j w).1
+  · intro x
+    have eq : realPoint d j x w=realJet j f x-realPoint d j x q.val := by
+      unfold w
+      rw [map_sub,realPoint_on_core]
+    rw [← eq]
+    exact (H j w).2 x
+
+#check @native_jet_errors
 #check @realTwo_on_core
 #check @readout_native
 #check @core_jet_bound
