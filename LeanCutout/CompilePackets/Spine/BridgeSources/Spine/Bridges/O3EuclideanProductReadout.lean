@@ -1,4 +1,6 @@
 import Spine.Bridges.O3HomogeneousMixedProduct
+import Spine.Bridges.DimensionalEnergyPath
+import Spine.Bridges.CriticalConvolution
 import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
@@ -157,7 +159,7 @@ theorem fourier_L1_L2 {d : ℕ} (f : Vec d → ℂ)
   let u := hf.toLp f
   let F : Vec d → ℂ := 𝓕 f
   have hc : Continuous F := by
-    have h := (Lp.fourierTransform (memLp_one_iff_integrable.mpr hi).toLp).continuous
+    have h := (Lp.fourierTransform ((memLp_one_iff_integrable.mpr hi).toLp f)).continuous
     simpa only [F,Real.fourierTransform_toLp] using h
   apply ae_eq_of_integral_contDiff_smul_eq
     ((Lp.memLp (𝓕 u : Scalar d)).locallyIntegrable (by norm_num))
@@ -195,6 +197,15 @@ theorem energy_congr {d : ℕ} (m : ℕ) {f g : Vec d → ℂ}
   apply lintegral_congr_ae
   filter_upwards [h] with x hx
   rw [hx]
+
+private theorem scalar_norm_sq {d : ℕ} (u : Scalar d) :
+    ‖u‖^2 = ∫ x, ‖u x‖^2 := by
+  have hn : 0 ≤ ∫ x, ‖u x‖^2 := integral_nonneg (fun _ => sq_nonneg _)
+  rw [Lp.norm_def,(Lp.memLp u).eLpNorm_eq_integral_rpow_norm
+    (by norm_num : (2:ℝ≥0∞)≠0) (by norm_num : (2:ℝ≥0∞)≠∞)]
+  simp only [ENNReal.toReal_ofNat,Real.rpow_natCast]
+  rw [ENNReal.toReal_ofReal (Real.rpow_nonneg hn _),
+    show (2:ℝ)⁻¹=1/2 by norm_num,← Real.sqrt_eq_rpow,Real.sq_sqrt hn]
 
 /-- Full physical L² product bound for an essentially bounded L²
 reference. The squared Fourier energy uses the actual Plancherel
@@ -238,14 +249,13 @@ theorem euclidean_scalar_product (n : ℕ) :
     simpa only [CriticalConvolution.coefficient,envelope,enorm_mul] using
       enorm_integral_le_lintegral_enorm (μ:=volume) (fun x => A x*B (z-x))
   have read : (∫ x, ‖f x*g x‖^2) = ‖h‖^2 := by
-    rw [← real_inner_self_eq_norm_sq,MeasureTheory.L2.inner_def]
+    rw [scalar_norm_sq]
     apply integral_congr_ae
     filter_upwards [MemLp.coeFn_toLp hp] with x hx
-    rw [show h x=f x*g x from hx,real_inner_self_eq_norm_sq]
+    rw [show h x=f x*g x from hx]
   have sq : ENNReal.ofReal (‖(𝓕 h : Scalar (n+2))‖^2) =
       energy volume CriticalKernel.length 0 (fun x => ‖(𝓕 h : Scalar (n+2)) x‖ₑ) := by
-    rw [← real_inner_self_eq_norm_sq,MeasureTheory.L2.inner_def]
-    simp_rw [real_inner_self_eq_norm_sq]
+    rw [scalar_norm_sq]
     rw [ofReal_integral_eq_lintegral_ofReal
       ((Lp.memLp (𝓕 h : Scalar (n+2))).integrable_norm_pow (p:=2) (by decide))
       (.of_forall fun _ => sq_nonneg _)]
