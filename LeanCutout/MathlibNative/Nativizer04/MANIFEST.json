@@ -10,21 +10,9 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Data.Set.Basic"
   ],
-  "mathlib_modules": 56,
-  "mathlib_source_lines": 15288,
+  "mathlib_modules": 68,
+  "mathlib_source_lines": 19138,
   "pending": [
-    "Mathlib.Tactic.ToExpr",
-    "Mathlib.Logic.Basic",
-    "Mathlib.Logic.Function.Defs",
-    "Mathlib.Logic.ExistsUnique",
-    "Mathlib.Logic.Nonempty",
-    "Mathlib.Logic.Nontrivial.Defs",
-    "Mathlib.Order.Defs.Unbundled",
-    "Mathlib.Lean.Expr.Basic",
-    "Mathlib.Util.AddRelatedDecl",
-    "Mathlib.Tactic.Translate.Attributes",
-    "Mathlib.Tactic.Translate.ToDual",
-    "Mathlib.Order.BoundedOrder.Basic",
     "Mathlib.Order.Lattice",
     "Mathlib.Lean.ContextInfo",
     "Mathlib.Lean.Environment",
@@ -34,7 +22,14 @@
     "Mathlib.Tactic.ExtractGoal",
     "Mathlib.Util.ParseCommand",
     "Mathlib.Util.CodeActions.BinderPlicity",
-    "Mathlib.Tactic.Translate.GuessName"
+    "Mathlib.Tactic.Translate.GuessName",
+    "Mathlib.Lean.Meta.Simp",
+    "Mathlib.Tactic.ExtendDoc",
+    "Mathlib.Tactic.Translate.TagUnfoldBoundary",
+    "Mathlib.Order.Max",
+    "Mathlib.Order.ULift",
+    "Mathlib.Tactic.ByCases",
+    "Mathlib.Tactic.Finiteness.Attr"
   ],
   "external_imports": [
     "Aesop.BuiltinRules",
@@ -46,6 +41,7 @@
     "Batteries.Lean.Position",
     "Batteries.Lean.Syntax",
     "Batteries.Linter.UnreachableTactic",
+    "Batteries.Logic",
     "Batteries.Tactic.Alias",
     "Batteries.Tactic.HelpCmd",
     "Batteries.Tactic.Init",
@@ -54,6 +50,7 @@
     "Batteries.Tactic.Lint.Misc",
     "Batteries.Tactic.Unreachable",
     "Batteries.Util.ExtendedBinder",
+    "Batteries.Util.LibraryNote",
     "Batteries.Util.ProofWanted",
     "ImportGraph.Imports.Redundant",
     "ImportGraph.Imports.RequiredModules",
@@ -66,6 +63,7 @@
     "Lean.Elab.Command",
     "Lean.Elab.ConfigEval",
     "Lean.Elab.DeclModifiers",
+    "Lean.Elab.DeclarationRange",
     "Lean.Elab.DefView",
     "Lean.Elab.Exception",
     "Lean.Elab.MacroArgUtil",
@@ -81,10 +79,14 @@
     "Lean.Linter.Basic",
     "Lean.Linter.Deprecated",
     "Lean.Linter.Sets",
+    "Lean.Linter.TacticTypeCheck",
     "Lean.Message",
+    "Lean.Meta.AppBuilder",
     "Lean.Meta.Hint",
+    "Lean.Meta.Match.MatcherInfo",
     "Lean.Meta.Tactic.Simp",
     "Lean.Meta.Tactic.TryThis",
+    "Lean.Meta.Transform",
     "Lean.Parser.Command",
     "Lean.Parser.Module",
     "Lean.Parser.Syntax",
@@ -94,6 +96,7 @@
     "Lean.PrettyPrinter.Delaborator.Basic",
     "Lean.PrettyPrinter.Delaborator.Builtins",
     "Lean.Server.InfoUtils",
+    "Lean.Structure",
     "Lean.Util.CollectAxioms",
     "Qq",
     "Std.Data.Iterators.Combinators.Zip",
@@ -434,6 +437,58 @@
       "Mathlib.Lean.PrettyPrinter.Delaborator",
       "Mathlib.Tactic.Translate.GuessName",
       "Mathlib.Util.AddRelatedDecl"
+    ],
+    "Mathlib.Tactic.ToExpr": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Basic": [
+      "Mathlib.Lean.Meta.Simp",
+      "Batteries.Logic",
+      "Batteries.Util.LibraryNote",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Logic.Function.Defs": [
+      "Mathlib.Init",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Logic.ExistsUnique": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Nonempty": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Nontrivial.Defs": [
+      "Mathlib.Tactic.Push.Attr"
+    ],
+    "Mathlib.Order.Defs.Unbundled": [
+      "Mathlib.Data.Set.Defs",
+      "Batteries.Tactic.Alias",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Lean.Expr.Basic": [
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Meta.AppBuilder",
+      "Lean.Meta.Match.MatcherInfo",
+      "Lean.Meta.Transform",
+      "Lean.Structure"
+    ],
+    "Mathlib.Util.AddRelatedDecl": [
+      "Mathlib.Init",
+      "Lean.Elab.DeclarationRange",
+      "Lean.Linter.TacticTypeCheck"
+    ],
+    "Mathlib.Tactic.Translate.Attributes": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Translate.ToDual": [
+      "Mathlib.Tactic.Translate.TagUnfoldBoundary"
+    ],
+    "Mathlib.Order.BoundedOrder.Basic": [
+      "Mathlib.Order.Max",
+      "Mathlib.Order.ULift",
+      "Mathlib.Tactic.ByCases",
+      "Mathlib.Tactic.Finiteness.Attr"
     ]
   },
   "live_caller_rewired": false,
