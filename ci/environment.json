@@ -14,14 +14,27 @@
     "pool_label": "leaner-e",
     "verified_routing_slots": 12,
     "cache_root": "/var/cache/leaner-e-attack-on-stokes",
-    "project_push_routing": "pending",
-    "fallback": null
+    "project_push_routing": "explicit_test_main_request_only",
+    "fallback": null,
+    "threads_per_worker": 16,
+    "diagnostics_root": "/var/lib/leaner-ci-diagnostics",
+    "diagnostic_reader": "/usr/local/lib/leaner-ci/native_diagnostics.py",
+    "github_polling": false,
+    "github_artifact_uploads": false,
+    "direct_remote_assistant_connected": false
   },
   "priority_base_certification": {
     "repository": "randogelist/attack-on-stokes",
     "runner_label": "leaner-stokes",
     "listeners": 1,
     "build": "local_native",
-    "certification": "warm_declaration_replay"
-  }
+    "certification": "warm_declaration_replay",
+    "active": false,
+    "scope": "HISTORICAL_DIRECT_LISTENER_RECEIPTS_ONLY",
+    "archived_workflow": "ci/archive/priority-base-certification.yml",
+    "new_certification_integration": "SEPARATE_NOT_IMPLEMENTED",
+    "explicit_hashing_requires_authorization": true
+  },
+  "workflow_specification": "CI_WORKFLOW.md",
+  "machine_contract": "ci/workflow.json"
 }

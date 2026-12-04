@@ -1,0 +1,203 @@
+{
+  "schema": "leaner-e-ci-operational-contract-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_PRODUCTION_CERTIFICATION",
+  "provider": {
+    "repository": "randogelist/workflows-paradise",
+    "observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "patch_note": "NOTE-0051",
+    "adopted_pin_changed": false,
+    "production_coordinator_connected": false
+  },
+  "scheduler": {
+    "repository": "randogelist/test",
+    "branch": "main",
+    "workflow": ".github/workflows/unified-leaner.yml",
+    "controller": "ci/build_package.py",
+    "request_path": "requests/<unique-id>.json",
+    "request_fields": [
+      "repository",
+      "commit",
+      "package",
+      "target",
+      "worker"
+    ],
+    "immutable_requests": true,
+    "max_requests_per_push": 256,
+    "fail_fast": false,
+    "project_push_auto_dispatch": false,
+    "github_hosted_lean": false,
+    "polling": false,
+    "normal_timeout_minutes": 360,
+    "cancellation_fixture_timeout_minutes": 2
+  },
+  "execution": {
+    "host": "user_windows_host",
+    "distribution": "Leaner",
+    "windows_path": "E:\\WSL\\Leaner",
+    "native_debian_wsl2": true,
+    "docker": false,
+    "netcup": false,
+    "assistant_local_lean_lake_kernel": false,
+    "explicit_worker_assignment": true,
+    "workers": [
+      {
+        "slot": "01",
+        "name": "Leaner",
+        "label": "leaner-e-01"
+      },
+      {
+        "slot": "02",
+        "name": "Leaner-02",
+        "label": "leaner-e-02"
+      },
+      {
+        "slot": "03",
+        "name": "Leaner-03",
+        "label": "leaner-e-03"
+      },
+      {
+        "slot": "04",
+        "name": "Leaner-04",
+        "label": "leaner-e-04"
+      },
+      {
+        "slot": "05",
+        "name": "Leaner-05",
+        "label": "leaner-e-05"
+      },
+      {
+        "slot": "06",
+        "name": "Leaner-06",
+        "label": "leaner-e-06"
+      },
+      {
+        "slot": "07",
+        "name": "Leaner-07",
+        "label": "leaner-e-07"
+      },
+      {
+        "slot": "08",
+        "name": "Leaner-08",
+        "label": "leaner-e-08"
+      },
+      {
+        "slot": "09",
+        "name": "Leaner-09",
+        "label": "leaner-e-09"
+      },
+      {
+        "slot": "10",
+        "name": "Leaner-10",
+        "label": "leaner-e-10"
+      },
+      {
+        "slot": "11",
+        "name": "Leaner-11",
+        "label": "leaner-e-11"
+      },
+      {
+        "slot": "12",
+        "name": "Leaner-12",
+        "label": "leaner-e-12"
+      }
+    ],
+    "threads_per_worker": 16,
+    "max_native_jobs": 12,
+    "reported_swap_gib": 256,
+    "added_ram_concurrency_cap": false,
+    "fallback": null
+  },
+  "foundations": {
+    "persistent_toolchain_root": "/opt/lean/toolchains",
+    "package_specific_exact_pins": true,
+    "qfa": {
+      "lean": "leanprover/lean4:v4.33.0",
+      "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+    },
+    "cache_root": "/var/cache/leaner-e-attack-on-stokes",
+    "compatible_cache_restore": true,
+    "private_writable_builds": true,
+    "compiled_outputs_retained_on_e": true,
+    "github_artifact_uploads": false,
+    "remote_cache_uploads": false
+  },
+  "diagnostics": {
+    "root": "/var/lib/leaner-ci-diagnostics",
+    "reader": "/usr/local/lib/leaner-ci/native_diagnostics.py",
+    "installed_revision": "5fb2b483aef777c034b8d8d726c603acff829782",
+    "record_binding": [
+      "slot",
+      "request_id",
+      "github_run_id",
+      "github_run_attempt",
+      "source_repo",
+      "source_commit",
+      "package_dir",
+      "target",
+      "runner_name"
+    ],
+    "local_os_authenticated": true,
+    "direct_remote_assistant_connected": false,
+    "states": [
+      "SUBMITTED",
+      "QUEUED",
+      "PREPARING_OR_TRANSITION",
+      "RUNNING",
+      "FINISHED",
+      "UNKNOWN"
+    ],
+    "missing_observation": "UNKNOWN",
+    "status_starts_build": false,
+    "native_log_tail_max_bytes": 65536,
+    "early_lean_output_may_be_buffered": true,
+    "explicit_cancel_requires_authorization": true,
+    "force_cancel_requires_explicit_authorization": true,
+    "explicit_cancel_verified": false,
+    "orphan_reaper": "leaner-ci-orphan-reaper.service"
+  },
+  "evidence": {
+    "load24": {
+      "run": 47291492442,
+      "requests": 24,
+      "workers": 12,
+      "success": 16,
+      "intended_lean_error": 4,
+      "timed_cancellation": 4,
+      "verified_restore_receipts": 4,
+      "verified_cancellation_leader_receipts": 4,
+      "operator_residual_fixture_processes": 0
+    },
+    "cross_worker_cache": {
+      "run": 46839246982,
+      "producer": "01",
+      "consumer": "05",
+      "restored_modules": 2
+    },
+    "native_diagnostics": {
+      "run": 47294322038,
+      "running_observed": true,
+      "expected_terminal_exit_codes": [
+        0,
+        1,
+        130
+      ],
+      "scope": "operator_native_readback"
+    },
+    "qfa12": {
+      "request_commit": "b626e060732c2d7596049af9b30ddbb312ca94d0",
+      "source_commit": "81ee01c3d945231e6afd193cea6bfef375bd74c5",
+      "count": 12,
+      "state": "SUBMITTED",
+      "results": "UNVERIFIED_IN_THIS_SPECIFICATION"
+    }
+  },
+  "gates": {
+    "work_pass_is_final_certification": false,
+    "work_pass_is_database_admission": false,
+    "work_pass_is_binary_publication": false,
+    "strict_production_dual_compiler_protocol": "SEPARATE_NOT_CONNECTED",
+    "explicit_hashing_requires_authorization": true,
+    "no_research_evidence_promotion": true,
+    "legacy_direct_stokes_certification": "HISTORICAL_ONLY"
+  }
+}
