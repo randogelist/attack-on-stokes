@@ -1,7 +1,7 @@
 {
   "schema": "stokes-nativizer04-order-cutout-v1",
   "batch": "N04.4",
-  "status": "PARTIAL_STATIC_IMPORT_EXTRACTION_UNCOMPILED",
+  "status": "STATIC_MATHLIB_IMPORT_CLOSURE_PREPARED_UNCOMPILED",
   "source_repository": "leanprover-community/mathlib4",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "project_source_revision": "c2a9c187b66e5193f86cd64d67e49d0a7c1207ec",
@@ -16,17 +16,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 52,
-  "new_source_lines": 21214,
-  "mathlib_modules": 196,
-  "mathlib_source_lines": 61181,
-  "pending": [
-    "Mathlib.Tactic.Simproc.ExistsAndEq",
-    "Mathlib.Algebra.Notation.Pi.Defs",
-    "Mathlib.Algebra.Notation.Prod",
-    "Mathlib.Order.BooleanAlgebra.Defs",
-    "Mathlib.Tactic.GRewrite"
-  ],
+  "new_modules": 64,
+  "new_source_lines": 24867,
+  "mathlib_modules": 208,
+  "mathlib_source_lines": 64834,
+  "pending": [],
   "external_imports": [
     "Aesop",
     "Aesop.BuiltinRules",
@@ -95,6 +89,7 @@
     "Lean.Elab.Tactic.ElabTerm",
     "Lean.Elab.Tactic.Location",
     "Lean.Elab.Tactic.RCases",
+    "Lean.Elab.Tactic.Rewrite",
     "Lean.Elab.Tactic.Simp",
     "Lean.Elab.Term",
     "Lean.Elab.Term.TermElabM",
@@ -121,6 +116,7 @@
     "Lean.Meta.Tactic.Delta",
     "Lean.Meta.Tactic.Ext",
     "Lean.Meta.Tactic.Refl",
+    "Lean.Meta.Tactic.Rewrite",
     "Lean.Meta.Tactic.Rfl",
     "Lean.Meta.Tactic.Simp",
     "Lean.Meta.Tactic.Simp.Main",
@@ -147,6 +143,8 @@
     "Lean.Util.FoldConsts",
     "Lean.Util.Heartbeats",
     "Qq",
+    "Qq.MatchImpl",
+    "Qq.Typ",
     "Std.Data.Iterators.Combinators.Zip",
     "Std.Data.Iterators.Producers.Range",
     "Std.Data.TreeMap.Basic",
@@ -1191,6 +1189,56 @@
     ],
     "Mathlib.Data.Set.Disjoint": [
       "Mathlib.Data.Set.Basic"
+    ],
+    "Mathlib.Tactic.Simproc.ExistsAndEq": [
+      "Mathlib.Init",
+      "Qq",
+      "Qq.MatchImpl",
+      "Qq.Typ"
+    ],
+    "Mathlib.Algebra.Notation.Pi.Defs": [
+      "Mathlib.Algebra.Notation.Defs",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Logic.Function.Defs",
+      "Batteries.Tactic.Alias"
+    ],
+    "Mathlib.Algebra.Notation.Prod": [
+      "Mathlib.Algebra.Notation.Defs",
+      "Mathlib.Data.Prod.Basic"
+    ],
+    "Mathlib.Order.BooleanAlgebra.Defs": [
+      "Aesop",
+      "Mathlib.Order.Heyting.Basic"
+    ],
+    "Mathlib.Tactic.GRewrite": [
+      "Mathlib.Tactic.GRewrite.Elab"
+    ],
+    "Mathlib.Algebra.Notation.Defs": [
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.ToAdditive"
+    ],
+    "Mathlib.Order.Heyting.Basic": [
+      "Mathlib.Order.PropInstances",
+      "Mathlib.Order.GaloisConnection.Defs"
+    ],
+    "Mathlib.Tactic.GRewrite.Elab": [
+      "Lean.Elab.Tactic.Rewrite",
+      "Lean.Elab.ConfigEval",
+      "Mathlib.Tactic.GRewrite.Core"
+    ],
+    "Mathlib.Tactic.ToAdditive": [
+      "Mathlib.Tactic.Translate.ToAdditive"
+    ],
+    "Mathlib.Order.GaloisConnection.Defs": [
+      "Mathlib.Order.BoundedOrder.Basic",
+      "Mathlib.Order.Monotone.Basic"
+    ],
+    "Mathlib.Tactic.GRewrite.Core": [
+      "Lean.Meta.Tactic.Rewrite",
+      "Mathlib.Tactic.GCongr.Core"
+    ],
+    "Mathlib.Tactic.Translate.ToAdditive": [
+      "Mathlib.Tactic.Translate.Core"
     ]
   },
   "compiler_run": false,
