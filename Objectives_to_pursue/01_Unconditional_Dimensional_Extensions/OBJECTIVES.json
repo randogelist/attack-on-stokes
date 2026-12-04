@@ -1,5 +1,5 @@
 {
-  "schema": "attack-on-stokes-unconditional-dimensional-objectives-v1",
+  "schema": "attack-on-stokes-unconditional-dimensional-objectives-v1.1",
   "branch": "main",
   "macro_goal": "GGH_REGULAR_REPRESENTATION",
   "classification": "B_TIER_ROADMAP_NOT_PROOF_EVIDENCE",
@@ -10,18 +10,20 @@
   },
   "status_vocabulary": [
     "ON_PAPER",
+    "STATIC_CONTRACT",
     "PREPARED",
     "REMOTE_PASS",
     "AXIOM_AUDITED",
     "CERTIFIED",
     "OPEN"
   ],
+  "static_contract_root": "Objectives_to_pursue/01_Unconditional_Dimensional_Extensions/05_Static_Theorem_Contracts",
   "objectives": [
-    {"id":"U00","name":"DIMENSIONAL_NATIVE_CONTEXT","kind":"native_foundation","depends_on":[],"status":"OPEN"},
-    {"id":"U01","name":"DIMENSIONAL_SMOOTH_SOLENOIDAL_FOURIER_CORE","kind":"unconditional_structure","depends_on":["U00"],"status":"ON_PAPER"},
-    {"id":"U02","name":"DIMENSIONAL_FIXED_GAUSSIAN_ON_C_INF_SIGMA_0","kind":"unconditional_structure","depends_on":["U01"],"status":"ON_PAPER"},
-    {"id":"U03","name":"DIMENSIONAL_SMOOTH_MAXIMAL_CLASSICAL_FRONT","kind":"unconditional_structure","depends_on":["U00","U01"],"status":"ON_PAPER"},
-    {"id":"U04","name":"DIMENSIONAL_GLOBAL_CUTOFF_REFERENCE","kind":"unconditional_structure","depends_on":["U01","U03"],"status":"ON_PAPER"},
+    {"id":"U00","name":"DIMENSIONAL_NATIVE_CONTEXT","kind":"native_foundation","depends_on":[],"status":"OPEN","contract_status":"STATIC_CONTRACT","contract":"05_Static_Theorem_Contracts/U00_NATIVE_CONTEXT.md"},
+    {"id":"U01","name":"DIMENSIONAL_SMOOTH_SOLENOIDAL_FOURIER_CORE","kind":"unconditional_structure","depends_on":["U00"],"status":"ON_PAPER","contract_status":"STATIC_CONTRACT","contract":"05_Static_Theorem_Contracts/U01_FOURIER_CORES.md"},
+    {"id":"U02","name":"DIMENSIONAL_FIXED_GAUSSIAN_ON_C_INF_SIGMA_0","kind":"unconditional_structure","depends_on":["U01"],"status":"ON_PAPER","contract_status":"STATIC_CONTRACT","contract":"05_Static_Theorem_Contracts/U02_GAUSSIAN_LAWS.md"},
+    {"id":"U03","name":"DIMENSIONAL_SMOOTH_MAXIMAL_CLASSICAL_FRONT","kind":"unconditional_structure","depends_on":["U00","U01"],"status":"ON_PAPER","contract_status":"STATIC_CONTRACT","contract":"05_Static_Theorem_Contracts/U03_MAXIMAL_FRONTS.md"},
+    {"id":"U04","name":"DIMENSIONAL_GLOBAL_CUTOFF_REFERENCE","kind":"unconditional_structure","depends_on":["U01","U03"],"status":"ON_PAPER","contract_status":"STATIC_CONTRACT","contract":"05_Static_Theorem_Contracts/U04_CUTOFF_REFERENCES.md"},
     {"id":"U05","name":"DIMENSIONAL_CRITICAL_STOKES_ESTIMATES","kind":"unconditional_structure","depends_on":["U00","U01"],"status":"ON_PAPER"},
     {"id":"U06","name":"DIMENSIONAL_CUTOFF_RESIDUAL_SUPPRESSION","kind":"unconditional_structure","depends_on":["U04","U05"],"status":"ON_PAPER"},
     {"id":"U07","name":"DIMENSIONAL_FOURIERMAN_ACTION_DICHOTOMY","kind":"unconditional_characterization","depends_on":["U03","U04","U05","U06"],"status":"ON_PAPER"},
@@ -50,5 +52,6 @@
     {"id":"DL21","name":"ACTUAL_M8_OBSTRUCTION_WITNESS","status":"OPEN"},
     {"id":"DL22","name":"REMOTE_COMPILATION_AUDIT_CERTIFICATION","status":"NOT_RUN_FOR_THIS_ROADMAP"}
   ],
-  "first_target": "DIMENSIONAL_REGULAR_DOMAIN_REPRESENTATION_FOUNDATION"
+  "first_target": "DIMENSIONAL_REGULAR_DOMAIN_REPRESENTATION_FOUNDATION",
+  "next_source_target": "Spine/Dimensional/NativeContext.lean"
 }

@@ -23,11 +23,20 @@ This directory separates the dimensional program into theorem packages that can 
 │   └── README.md
 ├── 03_Frontier_Quarantine/
 │   └── README.md
-└── 04_Dimension_Packets/
-    ├── D02/README.md
-    ├── D03/README.md
-    ├── D04/README.md
-    └── D05_PLUS/README.md
+├── 04_Dimension_Packets/
+│   ├── D02/README.md
+│   ├── D03/README.md
+│   ├── D04/README.md
+│   └── D05_PLUS/README.md
+└── 05_Static_Theorem_Contracts/
+    ├── README.md
+    ├── ANCHOR_MAP.md
+    ├── CONTRACTS.json
+    ├── U00_NATIVE_CONTEXT.md
+    ├── U01_FOURIER_CORES.md
+    ├── U02_GAUSSIAN_LAWS.md
+    ├── U03_MAXIMAL_FRONTS.md
+    └── U04_CUTOFF_REFERENCES.md
 ```
 
 ## Reading order
@@ -35,11 +44,27 @@ This directory separates the dimensional program into theorem packages that can 
 1. [`README.md`](README.md) — complete mathematical roadmap, U00–U24.
 2. [`STATUS_MATRIX.md`](STATUS_MATRIX.md) — current paper/native status by package.
 3. [`00_Common_Substrate`](00_Common_Substrate/README.md) — U00–U14.
-4. [`01_Native_Adapters`](01_Native_Adapters/README.md) — U15–U17.
-5. [`02_Checkpoint_Extensions`](02_Checkpoint_Extensions/README.md) — U18–U24.
-6. [`04_Dimension_Packets`](04_Dimension_Packets/D02/README.md) — dimension-specific ordering.
-7. [`03_Frontier_Quarantine`](03_Frontier_Quarantine/README.md) — statements that must not be smuggled into unconditional packages.
-8. [`NEXT_BATCH.md`](NEXT_BATCH.md) — first concrete theorem-construction batch.
+4. [`05_Static_Theorem_Contracts`](05_Static_Theorem_Contracts/README.md) — exact source-facing contracts currently frozen for U00–U04.
+5. [`01_Native_Adapters`](01_Native_Adapters/README.md) — U15–U17.
+6. [`02_Checkpoint_Extensions`](02_Checkpoint_Extensions/README.md) — U18–U24.
+7. [`04_Dimension_Packets`](04_Dimension_Packets/D02/README.md) — dimension-specific ordering.
+8. [`03_Frontier_Quarantine`](03_Frontier_Quarantine/README.md) — statements that must not be smuggled into unconditional packages.
+9. [`NEXT_BATCH.md`](NEXT_BATCH.md) — first concrete theorem-construction batch.
+
+## Current static-contract frontier
+
+The first source-facing contract packet now freezes:
+
+```text
+U00  native contexts and scope tags
+U01  periodic/Euclidean Fourier cores and the Schwartz-to-H∞ adapter
+U02  fixed full-support Gaussian laws
+U03  maximal fronts and independent d=2 globality
+U04  periodic Galerkin and Euclidean Friedrichs reference families
+```
+
+These contracts remain below `PREPARED`: no corresponding Lean source has yet
+been claimed as complete or remotely compiled.
 
 ## Package classes
 
@@ -79,6 +104,7 @@ Then perform root assembly only after each imported theorem has matching scope a
 Use the following status vocabulary:
 
 - `ON-PAPER`: mathematical derivation exists, no native Lean evidence claimed.
+- `STATIC-CONTRACT`: exact source-facing scope and target frozen in Markdown/JSON.
 - `PREPARED`: exact Lean candidate/source prepared by static inspection.
 - `REMOTE-PASS`: exact source compiled on an explicitly assigned WSL-Leaner worker.
 - `AXIOM-AUDITED`: theorem-level dependency/axiom evidence recorded.

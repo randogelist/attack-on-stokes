@@ -6,7 +6,25 @@
 DIMENSIONAL_REGULAR_DOMAIN_REPRESENTATION_FOUNDATION
 ```
 
-The first batch should build definitions and exact theorem signatures only for the unconditional common substrate. It should not attempt M7, M8, fixed-law coverage, or cross-domain transfer.
+The first batch builds definitions and exact theorem signatures only for the unconditional common substrate. It does not attempt M7, M8, fixed-law coverage, or cross-domain transfer.
+
+## Current progress
+
+The static theorem contracts for U00–U04 are now frozen in
+[`05_Static_Theorem_Contracts`](05_Static_Theorem_Contracts/README.md).
+They identify exact native scopes, existing anchors, proposed declaration
+shapes, module locations and non-conclusions.
+
+Current evidence state:
+
+```text
+U00–U04: STATIC-CONTRACT
+Lean source: not yet claimed PREPARED
+Remote compiler: not invoked
+```
+
+The next implementation step is **A1**, followed by A2/A3.  No later batch
+should introduce a competing native context.
 
 ## Batch A · Native contexts and Fourier cores
 
@@ -18,7 +36,13 @@ Proposed module:
 Spine/Dimensional/NativeContext.lean
 ```
 
-Define or collect the parameters and interfaces for dimension, domain, viscosity, horizon, data core, Fourier convention, pressure gauge, solutions and restriction.
+Contract:
+
+```text
+05_Static_Theorem_Contracts/U00_NATIVE_CONTEXT.md
+```
+
+Define or collect the parameters and interfaces for dimension, domain, viscosity, horizon, data core, Fourier convention, pressure gauge, solutions and restriction. Reuse `ModifiedNSE.Periodic` and `ModifiedNSE.Euclidean` records rather than redefining the physical equation.
 
 ### A2 · Periodic Fourier core
 
@@ -34,12 +58,19 @@ Target declaration:
 DIMENSIONAL_PERIODIC_SMOOTH_SOLENOIDAL_FOURIER_CORE
 ```
 
+Contract:
+
+```text
+05_Static_Theorem_Contracts/U01_FOURIER_CORES.md
+```
+
 ### A3 · Euclidean Fourier core
 
-Proposed module:
+Proposed modules:
 
 ```text
 Spine/Dimensional/EuclideanSmoothCore.lean
+Spine/Dimensional/DataScopeComparison.lean
 ```
 
 Targets:
@@ -51,27 +82,41 @@ DIMENSIONAL_SCHWARTZ_TO_HINF_SIGMA_DENSE
 
 ### A4 · Scope-comparison register
 
-Create a source-level table recording which theorem uses Schwartz, `H∞∩L²`, or energy data.
+Create a source-level table recording which theorem uses Schwartz, `H∞∩L²`, or energy data. The register must be imported or referenced by later root manifests, so scope changes cannot occur silently.
 
 ## Batch B · Maximal fronts and cutoff references
+
+Contracts:
+
+```text
+05_Static_Theorem_Contracts/U03_MAXIMAL_FRONTS.md
+05_Static_Theorem_Contracts/U04_CUTOFF_REFERENCES.md
+```
 
 Proposed modules:
 
 ```text
+Spine/Dimensional/PeriodicMaximalClassicalFront.lean
+Spine/Dimensional/EuclideanMaximalClassicalFront.lean
+Spine/Dimensional/TwoDimensionalGlobalRegularity.lean
 Spine/Dimensional/MaximalClassicalFront.lean
 Spine/Dimensional/PeriodicCutoffReference.lean
 Spine/Dimensional/EuclideanCutoffReference.lean
+Spine/Dimensional/CutoffAction.lean
 ```
 
 Targets:
 
 ```text
-DIMENSIONAL_SMOOTH_MAXIMAL_CLASSICAL_FRONT
+DIMENSIONAL_PERIODIC_SMOOTH_MAXIMAL_CLASSICAL_FRONT
+DIMENSIONAL_EUCLIDEAN_SMOOTH_MAXIMAL_CLASSICAL_FRONT
+DIMENSIONAL_PERIODIC_TWO_DIMENSIONAL_GLOBAL_REGULARITY
+DIMENSIONAL_EUCLIDEAN_TWO_DIMENSIONAL_GLOBAL_REGULARITY
 DIMENSIONAL_PERIODIC_GLOBAL_CUTOFF_REFERENCE
 DIMENSIONAL_EUCLIDEAN_GLOBAL_CUTOFF_REFERENCE
 ```
 
-The Euclidean theorem must not use a finite-dimensional ODE description.
+The Euclidean cutoff theorem must not use a finite-dimensional ODE description.
 
 ## Batch C · Critical estimates
 
@@ -146,4 +191,4 @@ A candidate is ready for remote submission when:
 
 ## Evidence boundary
 
-Prepared source is reported as `PREPARED`, never `!=!`. The latter requires matching remote diagnostics and the evidence scope required by the project.
+A static contract is reported as `STATIC-CONTRACT`. Prepared Lean source is reported as `PREPARED`, never `!=!`. The latter requires matching remote diagnostics and the evidence scope required by the project.

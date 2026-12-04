@@ -1,0 +1,93 @@
+{
+  "schema": "attack-on-stokes-static-dimensional-contracts-v1",
+  "branch": "main",
+  "macro_goal": "GGH_REGULAR_REPRESENTATION",
+  "active_target": "DIMENSIONAL_REGULAR_DOMAIN_REPRESENTATION_FOUNDATION",
+  "classification": "STATIC_SPECIFICATION_NOT_LEAN_EVIDENCE",
+  "contracts": [
+    {
+      "id": "U00",
+      "target": "DIMENSIONAL_NATIVE_CONTEXT",
+      "path": "U00_NATIVE_CONTEXT.md",
+      "depends_on": [],
+      "proposed_modules": ["Spine/Dimensional/NativeContext.lean"],
+      "status": "STATIC_CONTRACT_FROZEN",
+      "next_action": "prepare native context source without redefining physical models"
+    },
+    {
+      "id": "U01",
+      "target": "DIMENSIONAL_SMOOTH_SOLENOIDAL_FOURIER_CORE",
+      "path": "U01_FOURIER_CORES.md",
+      "depends_on": ["U00"],
+      "subtargets": [
+        "DIMENSIONAL_PERIODIC_SMOOTH_SOLENOIDAL_FOURIER_CORE",
+        "DIMENSIONAL_EUCLIDEAN_SCHWARTZ_SOLENOIDAL_FOURIER_CORE",
+        "DIMENSIONAL_SCHWARTZ_TO_HINF_SIGMA_DENSE"
+      ],
+      "proposed_modules": [
+        "Spine/Dimensional/PeriodicSmoothCore.lean",
+        "Spine/Dimensional/EuclideanSmoothCore.lean",
+        "Spine/Dimensional/DataScopeComparison.lean"
+      ],
+      "status": "STATIC_CONTRACT_FROZEN",
+      "next_action": "identify exact existing coefficient and transform types"
+    },
+    {
+      "id": "U02",
+      "target": "DIMENSIONAL_FIXED_GAUSSIAN_ON_C_INF_SIGMA_0",
+      "path": "U02_GAUSSIAN_LAWS.md",
+      "depends_on": ["U01"],
+      "proposed_modules": [
+        "Spine/Dimensional/PeriodicGaussianCore.lean",
+        "Spine/Dimensional/EuclideanGaussianCore.lean",
+        "Spine/Dimensional/FixedGaussian.lean"
+      ],
+      "status": "STATIC_CONTRACT_FROZEN",
+      "next_action": "select native probability-space coding and prove full support"
+    },
+    {
+      "id": "U03",
+      "target": "DIMENSIONAL_SMOOTH_MAXIMAL_CLASSICAL_FRONT",
+      "path": "U03_MAXIMAL_FRONTS.md",
+      "depends_on": ["U00", "U01"],
+      "subtargets": [
+        "DIMENSIONAL_PERIODIC_SMOOTH_MAXIMAL_CLASSICAL_FRONT",
+        "DIMENSIONAL_EUCLIDEAN_SMOOTH_MAXIMAL_CLASSICAL_FRONT",
+        "DIMENSIONAL_PERIODIC_TWO_DIMENSIONAL_GLOBAL_REGULARITY",
+        "DIMENSIONAL_EUCLIDEAN_TWO_DIMENSIONAL_GLOBAL_REGULARITY"
+      ],
+      "proposed_modules": [
+        "Spine/Dimensional/PeriodicMaximalClassicalFront.lean",
+        "Spine/Dimensional/EuclideanMaximalClassicalFront.lean",
+        "Spine/Dimensional/TwoDimensionalGlobalRegularity.lean",
+        "Spine/Dimensional/MaximalClassicalFront.lean"
+      ],
+      "status": "STATIC_CONTRACT_FROZEN",
+      "next_action": "prepare local-window existence interfaces and reuse compatible-window assembly"
+    },
+    {
+      "id": "U04",
+      "target": "DIMENSIONAL_GLOBAL_CUTOFF_REFERENCE",
+      "path": "U04_CUTOFF_REFERENCES.md",
+      "depends_on": ["U01", "U03"],
+      "subtargets": [
+        "DIMENSIONAL_PERIODIC_GLOBAL_CUTOFF_REFERENCE",
+        "DIMENSIONAL_EUCLIDEAN_GLOBAL_CUTOFF_REFERENCE"
+      ],
+      "proposed_modules": [
+        "Spine/Dimensional/PeriodicCutoffReference.lean",
+        "Spine/Dimensional/EuclideanCutoffReference.lean",
+        "Spine/Dimensional/CutoffAction.lean"
+      ],
+      "status": "STATIC_CONTRACT_FROZEN",
+      "next_action": "separate periodic finite-mode and Euclidean band-limited global existence proofs"
+    }
+  ],
+  "forbidden_promotions": [
+    "STATIC_CONTRACT_FROZEN does not imply PREPARED",
+    "PREPARED does not imply REMOTE_PASS",
+    "REMOTE_PASS does not imply CERTIFIED",
+    "cutoff globality does not imply exact full-NSE regularity",
+    "data-space density does not imply nonlinear regularity transfer"
+  ]
+}
