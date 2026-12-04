@@ -7214,6 +7214,817 @@
         "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Order/TypeTags.lean",
         "upstream_blob_verified": true
       }
+    },
+    {
+      "module": "Mathlib.Logic.OpClass",
+      "path": "Mathlib/Logic/OpClass.lean",
+      "upstream_blob": "00c35a5b3831df5b47c15c7eb0046af242db601b",
+      "source_newlines": 65,
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/OpClass.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.AtomM",
+      "path": "Mathlib/Util/AtomM.lean",
+      "upstream_blob": "3d8f8c81bae4e6e1b6d264ca884738e18ae7349a",
+      "source_newlines": 117,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Simp.Types",
+        "Qq",
+        "Qq.Typ"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/AtomM.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Expr.Rat",
+      "path": "Mathlib/Lean/Expr/Rat.lean",
+      "upstream_blob": "53550c8510e0c6cff14a51717e647c2f847aa8d7",
+      "source_newlines": 59,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.ToExpr"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/Expr/Rat.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.Qq",
+      "path": "Mathlib/Util/Qq.lean",
+      "upstream_blob": "1e5e45be9bc682ba2ab31be7ff3a307863897fb1",
+      "source_newlines": 90,
+      "imports": [
+        "Mathlib.Init",
+        "Qq",
+        "Qq.Typ"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/Qq.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Pairwise",
+      "path": "Mathlib/Logic/Pairwise.lean",
+      "upstream_blob": "fca700806c5b0a42896b73630214156d49dc217a",
+      "source_newlines": 114,
+      "imports": [
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Data.Set.Defs",
+        "Mathlib.Data.Nat.Notation"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/Pairwise.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.Delaborators",
+      "path": "Mathlib/Util/Delaborators.lean",
+      "upstream_blob": "2a6c2567120c5cbb7bcfae3cac6e69ebc176e11e",
+      "source_newlines": 179,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.PrettyPrinter.Delaborator.Builtins",
+        "Mathlib.Util.PPOptions"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/Delaborators.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Encodable.Basic",
+      "path": "Mathlib/Logic/Encodable/Basic.lean",
+      "upstream_blob": "1d367e6a4f5cd60ea6af3448d054a91e5cbafb47",
+      "source_newlines": 623,
+      "imports": [
+        "Mathlib.Data.Countable.Defs",
+        "Mathlib.Data.Fin.Basic",
+        "Mathlib.Data.Nat.Find",
+        "Mathlib.Data.PNat.Equiv",
+        "Mathlib.Logic.Equiv.Nat",
+        "Mathlib.Order.Directed",
+        "Mathlib.Order.RelIso.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/Encodable/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Defs",
+      "path": "Mathlib/Logic/Equiv/Defs.lean",
+      "upstream_blob": "63063f27c56b6500a74bd4f0a61af94837c4dceb",
+      "source_newlines": 978,
+      "imports": [
+        "Mathlib.Data.FunLike.Equiv",
+        "Mathlib.Data.Quot",
+        "Mathlib.Data.Subtype",
+        "Mathlib.Logic.Unique",
+        "Mathlib.Tactic.Simps.Basic",
+        "Mathlib.Tactic.Substs",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Logic/Equiv/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Embedding.Basic",
+      "path": "Mathlib/Logic/Embedding/Basic.lean",
+      "upstream_blob": "a116be00590261def9f3fa9f052f279edbd92876",
+      "source_newlines": 501,
+      "imports": [
+        "Mathlib.Data.Option.Basic",
+        "Mathlib.Data.Prod.Basic",
+        "Mathlib.Data.Prod.PProd",
+        "Mathlib.Data.Sum.Basic",
+        "Mathlib.Logic.Equiv.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/Embedding/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Function.Iterate",
+      "path": "Mathlib/Logic/Function/Iterate.lean",
+      "upstream_blob": "48324196626b2d62726e7e89fad332133c62e604",
+      "source_newlines": 254,
+      "imports": [
+        "Mathlib.Logic.Function.Conjugate",
+        "Mathlib.Data.Nat.Notation"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/Function/Iterate.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Basic",
+      "path": "Mathlib/Logic/Equiv/Basic.lean",
+      "upstream_blob": "15df8adf560a48e8eb5f83854967893b909b3951",
+      "source_newlines": 1079,
+      "imports": [
+        "Mathlib.Logic.Equiv.Option",
+        "Mathlib.Logic.Equiv.Sum",
+        "Mathlib.Logic.Function.Conjugate",
+        "Mathlib.Tactic.Lift",
+        "Mathlib.Data.Int.Notation"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Logic/Equiv/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Prod",
+      "path": "Mathlib/Logic/Equiv/Prod.lean",
+      "upstream_blob": "b5fceded97edfb73af734515603960ebb12942fc",
+      "source_newlines": 529,
+      "imports": [
+        "Mathlib.Logic.Equiv.Defs",
+        "Mathlib.Tactic.Contrapose"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Logic/Equiv/Prod.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Unique",
+      "path": "Mathlib/Logic/Unique.lean",
+      "upstream_blob": "dae1020bde6485f87a35392567847f5502715ed4",
+      "source_newlines": 270,
+      "imports": [
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Logic.IsEmpty.Defs",
+        "Mathlib.Tactic.Inhabit"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/Unique.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Meta",
+      "path": "Mathlib/Lean/Meta.lean",
+      "upstream_blob": "7dfd4350d64583e4c06736a75635db8d059741a6",
+      "source_newlines": 106,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.Term",
+        "Lean.Elab.Tactic.Basic",
+        "Lean.Meta.Tactic.Assert",
+        "Lean.Meta.Tactic.Clear"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Lean/Meta.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Name",
+      "path": "Mathlib/Lean/Name.lean",
+      "upstream_blob": "5043d74f7cf6d51df852e0bc2bae2e29937f1d2b",
+      "source_newlines": 99,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Meta.Match.MatcherInfo"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Lean/Name.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Meta.RefinedDiscrTree.Initialize",
+      "path": "Mathlib/Lean/Meta/RefinedDiscrTree/Initialize.lean",
+      "upstream_blob": "c7d0506df853b8b28e9a3c796421e17344325745",
+      "source_newlines": 324,
+      "imports": [
+        "Mathlib.Lean.Meta.RefinedDiscrTree.Basic",
+        "Lean.Meta.CompletionName"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/Meta/RefinedDiscrTree/Initialize.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Meta.RefinedDiscrTree.Lookup",
+      "path": "Mathlib/Lean/Meta/RefinedDiscrTree/Lookup.lean",
+      "upstream_blob": "74b492056d1aa8fdf03cd3175518788f3797819e",
+      "source_newlines": 359,
+      "imports": [
+        "Mathlib.Lean.Meta.RefinedDiscrTree.Encode"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/Meta/RefinedDiscrTree/Lookup.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Function.ULift",
+      "path": "Mathlib/Logic/Function/ULift.lean",
+      "upstream_blob": "7a548dd1625a254b7c07ba5e39fef0f2e6f5c45e",
+      "source_newlines": 28,
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Logic/Function/ULift.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Relation",
+      "path": "Mathlib/Logic/Relation.lean",
+      "upstream_blob": "4b990aaa2e420f329785fad2ab7c3f7b0ab73ef5",
+      "source_newlines": 1009,
+      "imports": [
+        "Mathlib.Logic.Relator",
+        "Mathlib.Tactic.Use",
+        "Mathlib.Tactic.MkIffOfInductiveProp",
+        "Mathlib.Tactic.SimpRw",
+        "Mathlib.Order.Defs.Prop",
+        "Mathlib.Order.Defs.Unbundled",
+        "Batteries.Logic",
+        "Batteries.Tactic.Trans"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Logic/Relation.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.CountHeartbeats",
+      "path": "Mathlib/Util/CountHeartbeats.lean",
+      "upstream_blob": "22ca20328bc9a5d060425f5d4c994ac05006f2c8",
+      "source_newlines": 308,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Util.Heartbeats",
+        "Lean.Meta.Tactic.TryThis"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/CountHeartbeats.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.PrintSorries",
+      "path": "Mathlib/Util/PrintSorries.lean",
+      "upstream_blob": "24d72cc680fa8b07f0d1062f670a5a824934a227",
+      "source_newlines": 165,
+      "imports": [
+        "Mathlib.Lean.Expr.Basic",
+        "Lean.Elab.Command",
+        "Lean.Meta.Sorry"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/PrintSorries.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.TransImports",
+      "path": "Mathlib/Util/TransImports.lean",
+      "upstream_blob": "7a5247c8510f16064e1cf03c64c74c8414be9533",
+      "source_newlines": 49,
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/TransImports.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.WhatsNew",
+      "path": "Mathlib/Util/WhatsNew.lean",
+      "upstream_blob": "10f83461a8c1d92cc539011590e38314c9054a39",
+      "source_newlines": 135,
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/WhatsNew.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.IsEmpty.Basic",
+      "path": "Mathlib/Logic/IsEmpty/Basic.lean",
+      "upstream_blob": "cbc8ac01ed972ca7af0ffc96f94a520a401674cb",
+      "source_newlines": 135,
+      "imports": [
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Logic.IsEmpty.Defs",
+        "Mathlib.Logic.Relator"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/IsEmpty/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.CompileInductive",
+      "path": "Mathlib/Util/CompileInductive.lean",
+      "upstream_blob": "5539c0fff139e525e9c9762a84f1bf184a1762ab",
+      "source_newlines": 279,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.Command",
+        "Lean.Compiler.CSimpAttr",
+        "Lean.Util.FoldConsts",
+        "Lean.Data.AssocList"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Util/CompileInductive.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Control.Combinators",
+      "path": "Mathlib/Control/Combinators.lean",
+      "upstream_blob": "60565917eac5d0b9e00d685855ee06954b6bc3de",
+      "source_newlines": 26,
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Control/Combinators.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Relator",
+      "path": "Mathlib/Logic/Relator.lean",
+      "upstream_blob": "a7ec40df903d4af1e04c1f8834a6e6b5fc25d7a1",
+      "source_newlines": 172,
+      "imports": [
+        "Mathlib.Logic.Function.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/Relator.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Meta.CongrTheorems",
+      "path": "Mathlib/Lean/Meta/CongrTheorems.lean",
+      "upstream_blob": "41b8947c10bf0a6d1853769627ecc1435bd905f5",
+      "source_newlines": 366,
+      "imports": [
+        "Lean.Meta.Tactic.Cleanup",
+        "Lean.Meta.Tactic.Refl",
+        "Mathlib.Logic.IsEmpty.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Lean/Meta/CongrTheorems.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Set",
+      "path": "Mathlib/Logic/Equiv/Set.lean",
+      "upstream_blob": "93b898d2de8102269cf33043667f308a801d780b",
+      "source_newlines": 634,
+      "imports": [
+        "Mathlib.Data.Set.Function",
+        "Mathlib.Logic.Equiv.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Logic/Equiv/Set.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.AtLocation",
+      "path": "Mathlib/Util/AtLocation.lean",
+      "upstream_blob": "1931a55fb5f20c8a12cf4c14eea85944c27d7e98",
+      "source_newlines": 144,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Elab.Tactic.Location",
+        "Lean.Meta.Tactic.Simp.Main"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Util/AtLocation.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Meta.RefinedDiscrTree.Basic",
+      "path": "Mathlib/Lean/Meta/RefinedDiscrTree/Basic.lean",
+      "upstream_blob": "82e726dac6a2cb3ff3b206cf05e7140a45da7ae8",
+      "source_newlines": 357,
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/Meta/RefinedDiscrTree/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Meta.Basic",
+      "path": "Mathlib/Lean/Meta/Basic.lean",
+      "upstream_blob": "5cc5e027a0b88370b589aeb5de355559145c324c",
+      "source_newlines": 125,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Meta.AppBuilder",
+        "Lean.Meta.Coe"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/Meta/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Meta.KAbstractPositions",
+      "path": "Mathlib/Lean/Meta/KAbstractPositions.lean",
+      "upstream_blob": "55291bb6c9111e5d561589900d47b0b831290a42",
+      "source_newlines": 94,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.HeadIndex",
+        "Lean.Meta.ExprLens",
+        "Lean.Meta.Check"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/Meta/KAbstractPositions.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.MessageData.Trace",
+      "path": "Mathlib/Lean/MessageData/Trace.lean",
+      "upstream_blob": "50cf68fcabcef7089cd824c29b1a033afd3d0d5e",
+      "source_newlines": 82,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Message"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/MessageData/Trace.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.TermReduce",
+      "path": "Mathlib/Util/TermReduce.lean",
+      "upstream_blob": "56ecde14b9b0f963ba84b9d71e9da8637c12dee3",
+      "source_newlines": 94,
+      "imports": [
+        "Lean.Meta.Tactic.Delta",
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/TermReduce.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.Tactic",
+      "path": "Mathlib/Util/Tactic.lean",
+      "upstream_blob": "e5bafd44e7ea67550bc869cea7ccf86a252531fa",
+      "source_newlines": 80,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.MetavarContext"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/Tactic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Meta.RefinedDiscrTree",
+      "path": "Mathlib/Lean/Meta/RefinedDiscrTree.lean",
+      "upstream_blob": "e51f6df86354ddaf5f7c749a7d5c522b6607111c",
+      "source_newlines": 157,
+      "imports": [
+        "Mathlib.Lean.Meta.RefinedDiscrTree.Lookup",
+        "Mathlib.Lean.Meta.RefinedDiscrTree.Initialize"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/Meta/RefinedDiscrTree.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.GoalsLocation",
+      "path": "Mathlib/Lean/GoalsLocation.lean",
+      "upstream_blob": "0a9b5029973601c653a2350a7ca35392600ab261",
+      "source_newlines": 38,
+      "imports": [
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Util",
+        "Lean.SubExpr"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/GoalsLocation.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Control.Basic",
+      "path": "Mathlib/Control/Basic.lean",
+      "upstream_blob": "64a01e338c85b4854dd3a5b25c1d57383d45cffc",
+      "source_newlines": 223,
+      "imports": [
+        "Mathlib.Control.Combinators",
+        "Mathlib.Tactic.CasesM",
+        "Mathlib.Tactic.Attr.Core",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Control/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.FoldEnvironment",
+      "path": "Mathlib/Lean/FoldEnvironment.lean",
+      "upstream_blob": "91e548801c9aea285c7a5b3f94683e53c8bee4ac",
+      "source_newlines": 109,
+      "imports": [
+        "Lean.Meta.Basic",
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/FoldEnvironment.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Nontrivial.Basic",
+      "path": "Mathlib/Logic/Nontrivial/Basic.lean",
+      "upstream_blob": "d0eec00ab8e63fcddf10419e7ff59cac105738b1",
+      "source_newlines": 89,
+      "imports": [
+        "Mathlib.Data.Prod.Basic",
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Logic.Nontrivial.Defs",
+        "Mathlib.Logic.Unique",
+        "Mathlib.Order.Defs.LinearOrder",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Logic/Nontrivial/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Util.PPOptions",
+      "path": "Mathlib/Util/PPOptions.lean",
+      "upstream_blob": "27fd8c51ebbd06a915d07334f0577a0a314f1f98",
+      "source_newlines": 34,
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Util/PPOptions.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Function.Conjugate",
+      "path": "Mathlib/Logic/Function/Conjugate.lean",
+      "upstream_blob": "14029c1b2b1306188249c505626930a6e79baef1",
+      "source_newlines": 191,
+      "imports": [
+        "Mathlib.Logic.Function.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/Function/Conjugate.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Option",
+      "path": "Mathlib/Logic/Equiv/Option.lean",
+      "upstream_blob": "613304a927d4122b1a8a5dbdb48182f1a41b8b98",
+      "source_newlines": 299,
+      "imports": [
+        "Mathlib.Control.EquivFunctor",
+        "Mathlib.Data.Option.Basic",
+        "Mathlib.Data.Subtype",
+        "Mathlib.Logic.Equiv.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Logic/Equiv/Option.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Sum",
+      "path": "Mathlib/Logic/Equiv/Sum.lean",
+      "upstream_blob": "56e58fb458c9c00a57c53acd17a552c8d5e7b3d4",
+      "source_newlines": 359,
+      "imports": [
+        "Mathlib.Data.Option.Defs",
+        "Mathlib.Data.Sigma.Basic",
+        "Mathlib.Logic.Equiv.Prod",
+        "Mathlib.Tactic.Coe"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Logic/Equiv/Sum.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Logic.IsEmpty.Defs",
+      "path": "Mathlib/Logic/IsEmpty/Defs.lean",
+      "upstream_blob": "1eedb5f3cee50a5c1611c1312f67de02ab207e0f",
+      "source_newlines": 135,
+      "imports": [
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Logic/IsEmpty/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Lean.Meta.RefinedDiscrTree.Encode",
+      "path": "Mathlib/Lean/Meta/RefinedDiscrTree/Encode.lean",
+      "upstream_blob": "eaedd01ff9c5b75dacc59ac53b2759e2ecc85967",
+      "source_newlines": 321,
+      "imports": [
+        "Mathlib.Lean.Meta.RefinedDiscrTree.Basic",
+        "Lean.Meta.DiscrTree",
+        "Lean.Meta.LazyDiscrTree"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Lean/Meta/RefinedDiscrTree/Encode.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Control.EquivFunctor",
+      "path": "Mathlib/Control/EquivFunctor.lean",
+      "upstream_blob": "0700a48ebb99dbc061c99b34931bf01644996643",
+      "source_newlines": 104,
+      "imports": [
+        "Mathlib.Logic.Equiv.Defs",
+        "Mathlib.Tactic.Convert"
+      ],
+      "source_reuse": {
+        "worker": "N1",
+        "project_commit": "6830439b6a99701fc2e58d5c8bc9348b04a72374",
+        "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Control/EquivFunctor.lean",
+        "upstream_blob_verified": true
+      }
     }
   ],
   "reused_prior_modules": [
@@ -7341,10 +8152,8 @@
     "Mathlib.Tactic.Measurability",
     "Mathlib.Order.Filter.Curry",
     "Mathlib.MeasureTheory.OuterMeasure.Induced",
-    "Mathlib.Logic.OpClass",
     "Mathlib.Order.Iterate",
     "Mathlib.Data.Set.BooleanAlgebra",
-    "Mathlib.Util.AtomM",
     "Mathlib.Data.Rat.Cast.Order",
     "Mathlib.Tactic.NormNum.Abs",
     "Mathlib.Tactic.NormNum.Basic",
@@ -7364,20 +8173,13 @@
     "Mathlib.Algebra.Module.End",
     "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
     "Mathlib.Data.Finset.Preimage",
-    "Mathlib.Lean.Expr.Rat",
-    "Mathlib.Util.Qq",
-    "Mathlib.Logic.Pairwise",
-    "Mathlib.Util.Delaborators",
-    "Mathlib.Logic.Encodable.Basic",
     "Mathlib.Data.Set.Finite.Basic",
     "Mathlib.Logic.Equiv.List",
     "Mathlib.Data.Set.Sigma",
     "Mathlib.Order.Filter.Defs",
     "Mathlib.Order.Filter.Map",
-    "Mathlib.Logic.Equiv.Defs",
     "Mathlib.Order.Hom.WithTopBot",
     "Mathlib.Order.Interval.Set.WithBotTop",
-    "Mathlib.Logic.Embedding.Basic",
     "Mathlib.Order.Filter.AtTopBot.Defs",
     "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
     "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
@@ -7395,9 +8197,6 @@
     "Mathlib.Topology.Inseparable",
     "Mathlib.Topology.Piecewise",
     "Mathlib.Topology.Separation.SeparatedNhds",
-    "Mathlib.Logic.Function.Iterate",
-    "Mathlib.Logic.Equiv.Basic",
-    "Mathlib.Logic.Equiv.Prod",
     "Mathlib.Data.Countable.Defs",
     "Mathlib.Data.Fin.Tuple.Basic",
     "Mathlib.Data.ENat.Defs",
@@ -7408,43 +8207,19 @@
     "Mathlib.Data.Fintype.EquivFin",
     "Mathlib.Order.CompleteLattice.Finset",
     "Mathlib.Order.Filter.Basic",
-    "Mathlib.Logic.Unique",
-    "Mathlib.Lean.Meta",
-    "Mathlib.Lean.Name",
-    "Mathlib.Lean.Meta.RefinedDiscrTree.Initialize",
-    "Mathlib.Lean.Meta.RefinedDiscrTree.Lookup",
-    "Mathlib.Logic.Function.ULift",
-    "Mathlib.Logic.Relation",
-    "Mathlib.Util.CountHeartbeats",
-    "Mathlib.Util.PrintSorries",
-    "Mathlib.Util.TransImports",
-    "Mathlib.Util.WhatsNew",
-    "Mathlib.Logic.IsEmpty.Basic",
     "Mathlib.Topology.Constructions",
-    "Mathlib.Util.CompileInductive",
     "Mathlib.Data.Finite.Sigma",
     "Mathlib.Data.Set.Subset",
     "Mathlib.Topology.Clopen",
     "Mathlib.Topology.Compactness.Compact",
     "Mathlib.Topology.Connected.Basic",
-    "Mathlib.Control.Combinators",
-    "Mathlib.Logic.Relator",
-    "Mathlib.Lean.Meta.CongrTheorems",
-    "Mathlib.Logic.Equiv.Set",
-    "Mathlib.Util.AtLocation",
-    "Mathlib.Lean.Meta.RefinedDiscrTree.Basic",
-    "Mathlib.Lean.Meta.Basic",
-    "Mathlib.Lean.Meta.KAbstractPositions",
-    "Mathlib.Lean.MessageData.Trace",
-    "Mathlib.Util.TermReduce",
-    "Mathlib.Util.Tactic",
-    "Mathlib.Lean.Meta.RefinedDiscrTree",
-    "Mathlib.Lean.GoalsLocation",
     "Mathlib.Lean.Expr.ExtraRecognizers",
     "Mathlib.Tactic.SetLike",
-    "Mathlib.Control.Basic",
-    "Mathlib.Lean.FoldEnvironment",
-    "Mathlib.Logic.Nontrivial.Basic"
+    "Mathlib.Data.Fin.Basic",
+    "Mathlib.Data.PNat.Equiv",
+    "Mathlib.Data.FunLike.Equiv",
+    "Mathlib.Data.Quot",
+    "Mathlib.Data.Prod.PProd"
   ],
   "non_mathlib_import_frontier": [
     "Aesop",
@@ -7496,8 +8271,10 @@
     "ImportGraph.Tools",
     "ImportGraph.Tools.FindHome",
     "Init.Core",
+    "Lean.Compiler.CSimpAttr",
     "Lean.Compiler.IR.CompilerM",
     "Lean.Compiler.NoncomputableAttr",
+    "Lean.Data.AssocList",
     "Lean.DeclarationRange",
     "Lean.DocString",
     "Lean.Elab.App",
@@ -7550,15 +8327,22 @@
     "Lean.Linter.UnusedVariables",
     "Lean.Message",
     "Lean.Meta.AppBuilder",
+    "Lean.Meta.Basic",
+    "Lean.Meta.Check",
+    "Lean.Meta.Coe",
     "Lean.Meta.CoeAttr",
+    "Lean.Meta.CompletionName",
     "Lean.Meta.DiscrTree",
     "Lean.Meta.Eqns",
     "Lean.Meta.Eval",
     "Lean.Meta.ExprLens",
     "Lean.Meta.Hint",
+    "Lean.Meta.LazyDiscrTree",
     "Lean.Meta.Match.MatcherInfo",
     "Lean.Meta.MatchUtil",
+    "Lean.Meta.Sorry",
     "Lean.Meta.Tactic.Apply",
+    "Lean.Meta.Tactic.Assert",
     "Lean.Meta.Tactic.Assumption",
     "Lean.Meta.Tactic.Cases",
     "Lean.Meta.Tactic.Cleanup",
@@ -7574,6 +8358,8 @@
     "Lean.Meta.Tactic.Rewrite",
     "Lean.Meta.Tactic.Rfl",
     "Lean.Meta.Tactic.Simp",
+    "Lean.Meta.Tactic.Simp.Main",
+    "Lean.Meta.Tactic.Simp.Types",
     "Lean.Meta.Tactic.SplitIf",
     "Lean.Meta.Tactic.Symm",
     "Lean.Meta.Tactic.TryThis",
@@ -7597,7 +8383,10 @@
     "Lean.Server.InfoUtils",
     "Lean.Server.Rpc.RequestHandling",
     "Lean.Structure",
+    "Lean.SubExpr",
+    "Lean.ToExpr",
     "Lean.Util.CollectAxioms",
+    "Lean.Util.FoldConsts",
     "Lean.Util.Heartbeats",
     "Lean.Widget.InteractiveGoal",
     "LeanSearchClient",
