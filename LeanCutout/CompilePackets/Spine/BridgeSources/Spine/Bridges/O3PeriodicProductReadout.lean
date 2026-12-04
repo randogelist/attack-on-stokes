@@ -25,7 +25,7 @@ open MeasureTheory Set Filter
 open scoped ENNReal ComplexConjugate BigOperators InnerProductSpace
 open D3_QFB.EnergyPath WeakQFDimensional DimensionalGGHMMSM
 open SobolevProduct O3RadialMoments
-open UnitAddTorus
+open UnitAddTorus AddCircle
 
 noncomputable section
 set_option autoImplicit false
@@ -59,7 +59,7 @@ def modConj {d : ℕ} (g : Scalar d) (k : Mode d) : Scalar d :=
   have hm : MemLp f 2 volume := by
     apply (Lp.memLp g).norm.mono'
       ((mFourier k).continuous.aestronglyMeasurable.mul
-        (continuous_conj.comp_aestronglyMeasurable (Lp.aestronglyMeasurable g)))
+        (Complex.continuous_conj.comp_aestronglyMeasurable (Lp.aestronglyMeasurable g)))
     exact .of_forall fun x => by
       simp [f,norm_mul,char_norm]
   hm.toLp f
@@ -76,7 +76,7 @@ theorem modConj_coeff {d : ℕ} (g : Scalar d) (k j : Mode d) :
   rw [← integral_conj]
   apply integral_congr_ae
   filter_upwards with x
-  simp only [smul_eq_mul,map_mul,← mFourier_neg,← mFourier_add]
+  simp only [smul_eq_mul,map_mul,← mFourier_neg,← mul_assoc,← mFourier_add]
   have e : -j+k = -(-(k-j)) := by abel
   rw [e]
 
