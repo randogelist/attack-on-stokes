@@ -18,21 +18,31 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 77,
-  "new_source_lines": 26433,
-  "mathlib_modules": 581,
-  "mathlib_source_lines": 158596,
+  "new_modules": 91,
+  "new_source_lines": 31006,
+  "mathlib_modules": 595,
+  "mathlib_source_lines": 163169,
   "pending": [
-    "Mathlib.Algebra.Ring.Opposite",
-    "Mathlib.Order.CompleteBooleanAlgebra",
-    "Mathlib.Tactic.Field",
-    "Mathlib.Tactic.Linarith",
-    "Mathlib.Algebra.Order.Nonneg.Field",
-    "Mathlib.Util.DischargerAsTactic",
-    "Mathlib.Algebra.BigOperators.Group.List.Basic",
-    "Mathlib.Tactic.Ring.Common",
-    "Mathlib.Data.PNat.Basic",
-    "Mathlib.Algebra.Group.Action.TypeTags"
+    "Mathlib.Algebra.Order.Nonneg.Ring",
+    "Mathlib.Algebra.Order.Positive.Ring",
+    "Mathlib.Algebra.BigOperators.Group.List.Defs",
+    "Mathlib.Data.List.TakeDrop",
+    "Mathlib.Data.List.Forall2",
+    "Mathlib.Data.List.Perm.Basic",
+    "Mathlib.Tactic.NormNum.Inv",
+    "Mathlib.Tactic.NormNum.Pow",
+    "Mathlib.Data.PNat.Equiv",
+    "Mathlib.Data.Bool.Set",
+    "Mathlib.Data.Nat.Set",
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm",
+    "Mathlib.Tactic.Linarith.Preprocessing",
+    "Mathlib.Tactic.Linarith.Verification",
+    "Mathlib.Util.ElabWithoutMVars",
+    "Mathlib.Tactic.NormNum.Abs",
+    "Mathlib.Tactic.NormNum.DivMod",
+    "Mathlib.Tactic.NormNum.Eq",
+    "Mathlib.Tactic.NormNum.Ineq",
+    "Mathlib.Tactic.NormNum.OfScientific"
   ],
   "external_imports": [
     "Aesop",
@@ -3369,6 +3379,98 @@
       "Mathlib.Algebra.Group.Action.Opposite",
       "Mathlib.Algebra.GroupWithZero.Action.Defs",
       "Mathlib.Algebra.GroupWithZero.NeZero"
+    ],
+    "Mathlib.Algebra.Ring.Opposite": [
+      "Mathlib.Algebra.Group.Equiv.Opposite",
+      "Mathlib.Algebra.GroupWithZero.Opposite",
+      "Mathlib.Algebra.Ring.Hom.Defs",
+      "Mathlib.Data.Int.Cast.Basic"
+    ],
+    "Mathlib.Order.CompleteBooleanAlgebra": [
+      "Mathlib.Logic.Equiv.Set",
+      "Mathlib.Logic.Pairwise",
+      "Mathlib.Order.CompleteLattice.Lemmas",
+      "Mathlib.Order.Directed",
+      "Mathlib.Order.GaloisConnection.Basic"
+    ],
+    "Mathlib.Tactic.Field": [
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring.Basic"
+    ],
+    "Mathlib.Tactic.Linarith": [
+      "Mathlib.Tactic.Hint",
+      "Mathlib.Tactic.Linarith.Frontend",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "Mathlib.Algebra.Order.Nonneg.Field": [
+      "Mathlib.Algebra.Field.Basic",
+      "Mathlib.Algebra.Order.Field.Canonical",
+      "Mathlib.Algebra.Order.Nonneg.Ring",
+      "Mathlib.Algebra.Order.Positive.Ring",
+      "Mathlib.Data.Nat.Cast.Order.Ring"
+    ],
+    "Mathlib.Util.DischargerAsTactic": [
+      "Mathlib.Init",
+      "Batteries.Tactic.Exact",
+      "Lean.Meta.Tactic.Simp"
+    ],
+    "Mathlib.Algebra.BigOperators.Group.List.Basic": [
+      "Mathlib.Algebra.Divisibility.Basic",
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.BigOperators.Group.List.Defs",
+      "Mathlib.Data.List.TakeDrop",
+      "Mathlib.Data.List.Forall2",
+      "Mathlib.Data.List.Perm.Basic",
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Algebra.Group.Commute.Defs",
+      "Mathlib.Algebra.Group.Nat.Defs",
+      "Mathlib.Algebra.Group.Int.Defs",
+      "Mathlib.Order.Basic"
+    ],
+    "Mathlib.Tactic.Ring.Common": [
+      "Mathlib.Tactic.NormNum.Inv",
+      "Mathlib.Tactic.NormNum.Pow"
+    ],
+    "Mathlib.Data.PNat.Basic": [
+      "Mathlib.Algebra.GroupWithZero.Divisibility",
+      "Mathlib.Algebra.Order.Positive.Ring",
+      "Mathlib.Algebra.Order.Ring.Nat",
+      "Mathlib.Algebra.Order.Sub.Basic",
+      "Mathlib.Data.PNat.Equiv"
+    ],
+    "Mathlib.Algebra.Group.Action.TypeTags": [
+      "Mathlib.Algebra.Group.Action.Defs",
+      "Mathlib.Algebra.Group.TypeTags.Basic"
+    ],
+    "Mathlib.Order.CompleteLattice.Lemmas": [
+      "Mathlib.Data.Bool.Set",
+      "Mathlib.Data.Nat.Set",
+      "Mathlib.Order.CompleteLattice.Basic"
+    ],
+    "Mathlib.Tactic.Linarith.Frontend": [
+      "Lean.Elab.ConfigEval",
+      "Mathlib.Control.Basic",
+      "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm",
+      "Mathlib.Tactic.Linarith.Preprocessing",
+      "Mathlib.Tactic.Linarith.Verification",
+      "Mathlib.Tactic.Ring.Basic",
+      "Mathlib.Util.ElabWithoutMVars"
+    ],
+    "Mathlib.Tactic.NormNum": [
+      "Mathlib.Data.Rat.Cast.Order",
+      "Mathlib.Tactic.NormNum.Abs",
+      "Mathlib.Tactic.NormNum.Basic",
+      "Mathlib.Tactic.NormNum.DivMod",
+      "Mathlib.Tactic.NormNum.Eq",
+      "Mathlib.Tactic.NormNum.Ineq",
+      "Mathlib.Tactic.NormNum.Inv",
+      "Mathlib.Tactic.NormNum.OfScientific",
+      "Mathlib.Tactic.NormNum.Pow"
+    ],
+    "Mathlib.Algebra.Order.Field.Canonical": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.Order.GroupWithZero.Canonical",
+      "Mathlib.Algebra.Order.Ring.Canonical"
     ]
   },
   "compiler_run": false,
