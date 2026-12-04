@@ -147,11 +147,11 @@ theorem bracketCoeff_moments (h k : PhysicalData q) (m : ℕ) (i : Fin (q+2)) :
       D2_TORUS.Primes.weight m l * ‖b j l‖) :=
     PhysicalFourierSynthesis.derivative_moments
       (tensorCoeff q h k j i) (tensor_moments q h k j i) j m
-  have H := summable_finset_sum (s:=Finset.univ)
-    (fun j (_ : j ∈ (Finset.univ : Finset (Fin (q+2)))) => hb j)
+  have H := (hasSum_sum (s:=Finset.univ)
+    (fun j (_ : j ∈ (Finset.univ : Finset (Fin (q+2)))) => (hb j).hasSum)).summable
   apply Summable.of_nonneg_of_le (fun l => by unfold D2_TORUS.Primes.weight; positivity) _
     (show Summable (fun l : Mode q => ∑ j : Fin (q+2),
-      D2_TORUS.Primes.weight m l * ‖b j l‖) from H)
+      D2_TORUS.Primes.weight m l * ‖b j l‖) by simpa only [Finset.sum_apply] using H)
   intro l
   rw [← Finset.mul_sum]
   exact mul_le_mul_of_nonneg_left (norm_sum_le _ _) (by
@@ -239,10 +239,138 @@ theorem bracket_lift_divergence (h k : DataTower q) (x : Space q) (i : Fin (q+2)
   rw [bracket_decode]
   exact bracketData_eval q _ _ _ _
 
+/-- Quotient coordinate derivatives agree with the derivatives of
+the actual smooth lift along the Euclidean coordinate basis. -/
+theorem coordinateDerivative_lift (f : Torus q → ℝ)
+    (hf : ContDiff ℝ ∞ (fun x : Space q => f (Periodic.quotientPoint x)))
+    (j : Fin (q+2)) (x : Space q) :
+    Periodic.coordinateDerivative f j (Periodic.quotientPoint x) =
+      fderiv ℝ (fun y : Space q => f (Periodic.quotientPoint y)) x
+        (EuclideanSpace.single j (1:ℝ)) := by
+  let v := EuclideanSpace.single j (1:ℝ)
+  let G := fun y : Space q => f (Periodic.quotientPoint y)
+  have hl : HasDerivAt (fun r : ℝ => x+r • v) v 0 := by
+    simpa using ((hasDerivAt_id (0:ℝ)).smul_const v).const_add x
+  have hg : HasFDerivAt G (fderiv ℝ G x) x :=
+    (hf.differentiable (by simp) x).hasFDerivAt
+  have hd := hg.comp_hasDerivAt_of_eq 0 hl (by simp)
+  have hquot (r : ℝ) : Periodic.quotientPoint (x+r • v) =
+      Function.update (Periodic.quotientPoint x) j
+        (Periodic.quotientPoint x j+(r:UnitAddCircle)) := by
+    funext l
+    by_cases h : l=j
+    · subst l
+      simp [v,Periodic.quotientPoint,PiLp.add_apply,PiLp.smul_apply,
+        PiLp.single_apply,AddCircle.coe_add]
+    · simp [v,Periodic.quotientPoint,PiLp.add_apply,PiLp.smul_apply,
+        PiLp.single_apply,h,Ne.symm h,Function.update_of_ne h]
+  unfold Periodic.coordinateDerivative
+  simp_rw [← hquot]
+  exact hd.deriv
+
+private abbrev lift := O4PeriodicTangent.physicalLift q
+
+private theorem component_smooth (h : DataTower q) (i : Fin (q+2)) :
+    ContDiff ℝ ∞ (fun y : Space q => lift q h y i) :=
+  (EuclideanSpace.proj (𝕜:=ℝ) i).contDiff.comp
+    (O4PeriodicTangent.physicalLift_smooth q h)
+
+private def partial (h : DataTower q) (i j : Fin (q+2)) (x : Space q) : ℝ :=
+  fderiv ℝ (fun y : Space q => lift q h y i) x
+    (EuclideanSpace.single j (1:ℝ))
+
+private theorem partial_eq (h : DataTower q) (i j : Fin (q+2)) (x : Space q) :
+    Periodic.coordinateDerivative (fun z => (decodeTower q h).val z i)
+      j (Periodic.quotientPoint x) = partial q h i j x :=
+  coordinateDerivative_lift q _ (component_smooth q h i) j x
+
+private theorem partial_trace_zero (h : DataTower q) (x : Space q) :
+    ∑ j : Fin (q+2), partial q h j j x = 0 := by
+  simp_rw [← partial_eq q h]
+  exact (decodeTower q h).property.2.1 (Periodic.quotientPoint x)
+
+private theorem basis_sum (v : Space q) :
+    (∑ j : Fin (q+2), (v j) • EuclideanSpace.single j (1:ℝ)) = v := by
+  ext i
+  change (EuclideanSpace.proj (𝕜:=ℝ) i)
+    (∑ j : Fin (q+2), (v j) • EuclideanSpace.single j (1:ℝ)) = v i
+  rw [map_sum]
+  simp [map_smul,EuclideanSpace.single_apply,smul_eq_mul,Finset.sum_ite_eq']
+
+private theorem sum_direction (h k : DataTower q) (x : Space q) (i : Fin (q+2)) :
+    (∑ j : Fin (q+2), lift q h x j * partial q k i j x) =
+      (fderiv ℝ (lift q k) x (lift q h x)) i := by
+  let L := fderiv ℝ (fun y : Space q => lift q k y i) x
+  have he : L = (EuclideanSpace.proj (𝕜:=ℝ) i).comp (fderiv ℝ (lift q k) x) := by
+    change fderiv ℝ ((EuclideanSpace.proj (𝕜:=ℝ) i) ∘ lift q k) x = _
+    rw [fderiv_comp x (EuclideanSpace.proj (𝕜:=ℝ) i).differentiableAt
+      ((O4PeriodicTangent.physicalLift_smooth q k).differentiable (by simp) x),
+      ContinuousLinearMap.fderiv]
+  calc
+    _ = L (∑ j : Fin (q+2), (lift q h x j) • EuclideanSpace.single j (1:ℝ)) := by
+      rw [map_sum]
+      simp only [partial,L,map_smul,smul_eq_mul]
+    _ = _ := by rw [basis_sum,he]; rfl
+
+/-- Differentiate the literal antisymmetric tensor by the ordinary
+product rule in the actual Euclidean lift. -/
+private theorem tensor_partial (h k : DataTower q)
+    (x : Space q) (j i : Fin (q+2)) :
+    Periodic.coordinateDerivative
+      (fun y => (decodeTower q h).val y j*(decodeTower q k).val y i-
+        (decodeTower q k).val y j*(decodeTower q h).val y i)
+      j (Periodic.quotientPoint x) =
+      lift q h x j*partial q k i j x+lift q k x i*partial q h j j x-
+        (lift q k x j*partial q h i j x+lift q h x i*partial q k j j x) := by
+  have hc := (((component_smooth q h j).mul (component_smooth q k i)).sub
+    ((component_smooth q k j).mul (component_smooth q h i)))
+  rw [coordinateDerivative_lift q _ hc]
+  change fderiv ℝ (fun y : Space q =>
+    lift q h y j*lift q k y i-lift q k y j*lift q h y i) x
+    (EuclideanSpace.single j (1:ℝ)) = _
+  have dh (l : Fin (q+2)) := (component_smooth q h l).differentiableAt (by simp)
+  have dk (l : Fin (q+2)) := (component_smooth q k l).differentiableAt (by simp)
+  rw [fderiv_fun_sub ((dh j).mul (dk i)) ((dk j).mul (dh i)),
+    fderiv_fun_mul (dh j) (dk i),fderiv_fun_mul (dk j) (dh i)]
+  simp [partial,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.smul_apply,smul_eq_mul]
+
+/-- The native Fourier bracket is precisely the physical vector-field
+Lie bracket, with the frozen sign convention. Neither projection nor
+an abstract bracket on the critical Hilbert completion is substituted. -/
+theorem GGH_PERIODIC_PHYSICAL_BRACKET_IDENTITY (h k : DataTower q) :
+    lift q (bracket q h k) = VectorField.lieBracket ℝ (lift q h) (lift q k) := by
+  funext x
+  ext i
+  rw [bracket_lift_divergence]
+  simp_rw [tensor_partial q h k x]
+  calc
+    _ = (∑ j : Fin (q+2), lift q h x j*partial q k i j x) -
+        (∑ j : Fin (q+2), lift q k x j*partial q h i j x) +
+        lift q k x i*(∑ j : Fin (q+2), partial q h j j x) -
+        lift q h x i*(∑ j : Fin (q+2), partial q k j j x) := by
+      simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.mul_sum]
+      ring
+    _ = _ := by
+      rw [partial_trace_zero,partial_trace_zero,mul_zero,mul_zero,add_zero,sub_zero,
+        sum_direction,sum_direction]
+      rfl
+
+/-- Only the native Fréchet continuity of the constructed bracket
+remains for the physical bracket structure of the tangent module. -/
+def calibratedBracket
+    (hc : Continuous (fun p : DataTower q × DataTower q => bracket q p.1 p.2)) :
+    O4PeriodicTangent.PhysicalBracket q where
+  bracket := bracket q
+  physical := GGH_PERIODIC_PHYSICAL_BRACKET_IDENTITY q
+  continuous := hc
+
 #check @GGH_PERIODIC_PHYSICAL_BRACKET_CONSTRAINT
 #check @bracketData_coeff
 #check @bracketData_eval
 #check @bracket_lift_divergence
+#check @GGH_PERIODIC_PHYSICAL_BRACKET_IDENTITY
+#check @calibratedBracket
 
 end
 end AttackOnStokes.Bridges.O4PeriodicLieCore
