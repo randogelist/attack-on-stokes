@@ -1,5 +1,5 @@
 import BTierLeanTreeMirror.MMSM.Action
-import Mathlib.MeasureTheory.Measure.Continuity
+import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Topology.Order.LiminfLimsup
 
@@ -92,7 +92,7 @@ theorem infiniteBudget_null_of_prefixTightness
       (isBoundedUnder_of_eventually_ge
         (Eventually.of_forall
           (fun n => (measureReal_nonneg : 0 ≤ cutoffTailMass μ C M n)))))
-  linarith
+  exact (not_le_of_gt (half_lt_self hpos)) hle
 
 /-- Feed one prefix-tightness provider for every outer cutoff family into the
 existing action route.  The null regular-to-selected trace gap remains a
