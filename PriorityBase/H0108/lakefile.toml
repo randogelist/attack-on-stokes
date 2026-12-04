@@ -581,6 +581,7 @@ globs = [
   "MeasuremanGaussian",
   "MeasuremanGaussianChanges",
   "MeasuremanGaussianSeries",
+  "MeasuremanO5FixedLaw",
   "MeasuremanPackets",
   "MeasuremanPeriodicData",
   "MeasuremanPeriodicEnergy",
