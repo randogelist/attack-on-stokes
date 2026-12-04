@@ -1,5 +1,7 @@
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Topology.Algebra.InfiniteSum.Group
+import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 import Mathlib.MeasureTheory.Measure.Support
 import Mathlib.Probability.Distributions.Gaussian.Basic
@@ -192,7 +194,13 @@ theorem summable_of_seminorms (p : ℕ → Seminorm ℝ E) (hp : WithSeminorms p
   have hn0 : 0 ≤ ∑ j ∈ K, p n (f j) := Finset.sum_nonneg fun _ _ => map_nonneg _ _
   have hs : ∑ j ∈ K, p n (f j) < ε := by
     simpa [Metric.mem_ball, Real.dist_eq, abs_of_nonneg hn0] using hsmall
-  exact (map_sum_le (p n) f K).trans_lt hs
+  have hsum (A : Finset ι) : p n (∑ j ∈ A, f j) ≤ ∑ j ∈ A, p n (f j) := by
+    induction A using Finset.induction_on with
+    | empty => simp
+    | insert j A hj ih =>
+      rw [Finset.sum_insert hj, Finset.sum_insert hj]
+      exact (map_add_le_add (p n) _ _).trans (add_le_add_left ih _)
+  exact (hsum K).trans_lt hs
 
 def synthesis (v : ι → E) (ω : Sample ι) : E := ∑' j, (ω j) • v j
 
@@ -251,8 +259,9 @@ section Support
 
 variable {ι : Type*} [Countable ι]
 
-private def resample (i : ι) (p : ℝ × Sample ι) : Sample ι :=
-  Function.update p.2 i p.1
+private def resample (i : ι) (p : ℝ × Sample ι) : Sample ι := by
+  classical
+  exact Function.update p.2 i p.1
 
 private theorem measurable_resample (i : ι) : Measurable (resample i) := by
   classical
@@ -298,8 +307,9 @@ private theorem resample_preserving (i : ι) :
   · simpa only [if_pos hi] using Finset.mul_prod_erase s (fun j => gaussianReal 0 1 (t j)) hi
   · simp [hi]
 
-def shiftCoordinate (i : ι) (r : ℝ) (ω : Sample ι) : Sample ι :=
-  Function.update ω i (ω i + r)
+def shiftCoordinate (i : ι) (r : ℝ) (ω : Sample ι) : Sample ι := by
+  classical
+  exact Function.update ω i (ω i + r)
 
 theorem quasiMeasurePreserving_shift (i : ι) (r : ℝ) :
     QuasiMeasurePreserving (shiftCoordinate i r) (standardLaw ι) (standardLaw ι) := by
@@ -405,7 +415,82 @@ theorem GGH_FIXED_GAUSSIAN_OF_SEMINORM_MODES
 
 end Support
 
+section DenseSequence
+
+variable {E : Type*} [AddCommGroup E] [Module ℝ E] [UniformSpace E]
+    [IsUniformAddGroup E] [CompleteSpace E] [T2Space E] [SecondCountableTopology E]
+    [ContinuousSMul ℝ E] [MeasurableSpace E] [BorelSpace E]
+
+/-- An explicit positive rescaling depending only on the chosen smooth
+core and its defining seminorms, never on viscosity or a PDE budget. -/
+def rapidScale (p : ℕ → Seminorm ℝ E) (e : ℕ → E) (j : ℕ) : ℝ :=
+  (1 / 2 : ℝ)^j / (1 + ∑ n ∈ Finset.range (j + 1), p n (e j))
+
+theorem rapidScale_pos (p : ℕ → Seminorm ℝ E) (e : ℕ → E) (j : ℕ) :
+    0 < rapidScale p e j := by
+  unfold rapidScale
+  have hn : 0 ≤ ∑ n ∈ Finset.range (j + 1), p n (e j) :=
+    Finset.sum_nonneg (fun _ _ => map_nonneg _ _)
+  exact div_pos (pow_pos (by norm_num) _) (by linarith)
+
+def rapidModes (p : ℕ → Seminorm ℝ E) (e : ℕ → E) (j : ℕ) : E :=
+  rapidScale p e j • e j
+
+/-- Beyond each fixed seminorm index the deterministic majorant is geometric. -/
+theorem rapidModes_bound (p : ℕ → Seminorm ℝ E) (e : ℕ → E)
+    {n j : ℕ} (hn : n ≤ j) :
+    p n (rapidModes p e j) ≤ (1 / 2 : ℝ)^j := by
+  have hsum : p n (e j) ≤ ∑ k ∈ Finset.range (j + 1), p k (e j) :=
+    Finset.single_le_sum (fun k _ => map_nonneg (p k) (e j))
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le hn))
+  have hd : 0 < 1 + ∑ k ∈ Finset.range (j + 1), p k (e j) := by
+    linarith [map_nonneg (p n) (e j)]
+  rw [rapidModes, map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos (rapidScale_pos p e j)]
+  unfold rapidScale
+  rw [div_mul_eq_mul_div]
+  exact (div_le_iff₀ hd).mpr
+    (mul_le_mul_of_nonneg_left (by linarith) (pow_nonneg (by norm_num) _))
+
+theorem summable_rapidModes (p : ℕ → Seminorm ℝ E) (e : ℕ → E) (n : ℕ) :
+    Summable (fun j => p n (rapidModes p e j)) := by
+  have hg : Summable (fun j : ℕ => (1 / 2 : ℝ)^j) :=
+    summable_geometric_of_norm_lt_one (by norm_num)
+  apply (summable_nat_add_iff n).1
+  refine ((summable_nat_add_iff n).2 hg).of_nonneg_of_le
+    (fun j => map_nonneg _ _) (fun j => rapidModes_bound p e (by omega))
+
+theorem dense_span_rapidModes (p : ℕ → Seminorm ℝ E) (e : ℕ → E)
+    (hd : Dense (range e)) :
+    Dense (↑(Submodule.span ℝ (range (rapidModes p e))) : Set E) := by
+  apply hd.mono
+  rintro x ⟨j, rfl⟩
+  let V := Submodule.span ℝ (range (rapidModes p e))
+  have h : rapidModes p e j ∈ V := Submodule.subset_span (mem_range_self j)
+  have he := V.smul_mem (rapidScale p e j)⁻¹ h
+  change (rapidScale p e j)⁻¹ • (rapidScale p e j • e j) ∈ V at he
+  rwa [inv_smul_smul₀ (rapidScale_pos p e j).ne'] at he
+
+/-- For any supplied dense sequence, choose the fixed full-support
+centered Gaussian without assuming a random series convergence theorem
+or the existence of an appropriate covariance. The concrete smooth
+space and its countable defining seminorms still have to be instantiated.
+The registered T3 covariance is retained via the more specific mode theorem
+above, not replaced by this optional construction. -/
+theorem GGH_FIXED_GAUSSIAN_OF_DENSE_SEQUENCE
+    (p : ℕ → Seminorm ℝ E) (hp : WithSeminorms p)
+    (e : ℕ → E) (hd : Dense (range e)) :
+    ∃ μ : Measure E, IsProbabilityMeasure μ ∧ IsGaussian μ ∧
+      μ.support = univ ∧
+      ∀ L : E →L[ℝ] ℝ, μ.map L =
+        gaussianReal 0 (∑' j : ℕ, squareVariance (L (rapidModes p e j))) :=
+  ⟨fieldLaw (rapidModes p e),
+    GGH_FIXED_GAUSSIAN_OF_SEMINORM_MODES p hp _
+      (summable_rapidModes p e) (dense_span_rapidModes p e hd)⟩
+
+end DenseSequence
+
 #check @GGH_FIXED_GAUSSIAN_OF_SEMINORM_MODES
+#check @GGH_FIXED_GAUSSIAN_OF_DENSE_SEQUENCE
 
 end
 end AttackOnStokes.Bridges.O5Gaussian
