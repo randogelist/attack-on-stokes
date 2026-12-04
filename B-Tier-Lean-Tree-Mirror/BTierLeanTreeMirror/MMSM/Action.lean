@@ -25,8 +25,14 @@ theorem coverage_of_cutoffs {D : Type u} [MeasurableSpace D]
     CoverageRoute μ M := by
   have hfailure : μ M.regularᶜ = 0 :=
     measure_mono_null hbreak (measure_iUnion_null hnull)
+  have hgap : μ (Set.univ \ M.regular) = 0 := by
+    have hset : Set.univ \ M.regular = M.regularᶜ := by
+      ext a
+      simp
+    rw [hset]
+    exact hfailure
   have hregular : μ M.regular = 1 :=
-    full_of_null_gap μ measure_univ (by simpa using hfailure)
+    full_of_null_gap μ measure_univ hgap
   exact full_of_null_gap μ hregular hlift
 
 end BTierLeanTreeMirror.MMSM
