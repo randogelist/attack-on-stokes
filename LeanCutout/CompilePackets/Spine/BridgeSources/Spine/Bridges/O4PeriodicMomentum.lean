@@ -62,7 +62,7 @@ private theorem wave_square (k : FourierTrace.Lattice (q+2)) :
     ‖FluxEnergy.wave (fun i => (k.val i:ℝ))‖^2
   rw [FluxEnergy.square_wave]
   simp [StokesSpectrum.wave,StokesSpectrum.shift,O4PeriodicHalfLine.model,
-    CriticalDuhamel.Periodic.model,FourierTrace.periodic,latticeEigen]
+    CriticalDuhamel.Periodic.model,FourierTrace.periodic,latticeEigen] <;> ring
 
 /-- The full-lattice time derivative retains exactly the graph's
 lower-order derivative coordinates, extended by a zero constant mode. -/
@@ -111,7 +111,7 @@ theorem homogeneous_frequency_balance {ν T : ℝ} (hν : 0<ν) (hT : 0<T)
       (SpatialFlux.Periodic.coefficients_B q true b b) l
     have hneg : coefficients G (s-1) (-B b b) l =
         -coefficients G (s-1) (B b b) l := by
-      simpa only [neg_one_smul] using Measure.ae_count_iff.mp
+      simpa only [Pi.smul_apply,neg_one_smul] using Measure.ae_count_iff.mp
         (FluxNorm.raw_smul G (s-1) (-1) (B b b)) l
     have hres : CriticalPressure.rate G false (s-1) ν z t l =
         -SpatialFlux.Periodic.output q true b b l := by
@@ -316,7 +316,7 @@ theorem GGH_PERIODIC_HIT_EQUATION {ν : ℝ} (hν : 0<ν)
   rw [wave_eq q] at bal
   have real := profile_real q hν x t
   intro y
-  have hx := (CriticalCanonicalEvolution.synthesis Measure.count (wave q)
+  have hx := (CriticalCanonicalEvolution.synthesis Measure.count
     (freq q) (measurable_of_countable _) hc y hf (der t hc)).hasDerivAt
       (Icc_mem_nhds ht htT)
   have rate : fouriermanSynthesis Measure.count (freq q) (R t) y =
