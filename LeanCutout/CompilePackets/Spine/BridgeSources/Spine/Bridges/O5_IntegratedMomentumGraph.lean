@@ -386,6 +386,28 @@ theorem gradientSq_lowerSemicontinuous (d : ℕ) (Ω : Domain) :
   · exact torusSq_lowerSemicontinuous d 2
   · exact wholeSq_lowerSemicontinuous d 2
 
+/-- Weak existence at the original datum and prefix comparison already
+supply realization. No choice or gluing of a global future is needed. -/
+theorem prefixCalibration_of_weakExistence
+    {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω]
+    (M : Space d Ω) {S : Type*} [MeasurableSpace S]
+    (datum : S → Field M) (mid : Field M → ℝ≥0∞) (ν : ℝ) (n : ℕ)
+    (R : Set (S × PrefixPath M n))
+    (hex : WeakExistence M ν)
+    (hadm : ∀ a : S, Admissible M (datum a))
+    (compare : ∀ a u, (a,u) ∈ finitePrefixGraph M mid ν n R →
+      ∀ (p : LHPath M ν (datum a)) (t : ℝ), t ∈ Icc 0 (horizon n) →
+        p.1 t = extendPath M u t)
+    (capture : ∀ a (p : LHPath M ν (datum a)),
+      action M mid ν p.1 (Icc 0 (horizon n)) < ⊤ →
+        ∃ u : PrefixPath M n, (a,u) ∈ R ∧
+          ∀ t ∈ Icc 0 (horizon n), p.1 t = extendPath M u t) :
+    PrefixCalibration M datum mid ν n R := by
+  refine ⟨?_, compare, capture⟩
+  intro a u hu
+  obtain ⟨p⟩ := hex (datum a) (hadm a)
+  exact ⟨p, compare a u hu p⟩
+
 /-- Exact O5 handoff with the concrete native weak-test graph.
 The graph's Borel property is proved above. Only its physical
 identification with finite-action LH prefixes remains as calibration. -/
@@ -407,6 +429,7 @@ theorem GGH_SECTION_MEASURABILITY_OF_PHYSICAL_TEST_GRAPH
     (physicalPrefixGraph_borel (model d Ω) datum hd ν n
       (gradientSq d Ω) (gradientSq_lowerSemicontinuous d Ω)) D k
 
+#check @prefixCalibration_of_weakExistence
 #check @GGH_SECTION_MEASURABILITY_OF_PHYSICAL_TEST_GRAPH
 #check @convectionPairing_eq
 #check @momentumGraph_closed
