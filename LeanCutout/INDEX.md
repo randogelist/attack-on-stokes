@@ -1,39 +1,32 @@
 # LeanCutout index
 
-## Current
+`LeanCutout/` is a supporting source, provenance, and packet workspace. It is not part of the routine MMSM reparse set. The reduced authoritative input is recorded in [`endpoints/ROOT_INPUT.md`](../endpoints/ROOT_INPUT.md), and the active theorem assembly is [`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](../B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean).
 
-- [187 curated native selectors, eight foundation references and 48 bridge-anchor mappings](BATCH_74_ENDPOINT_COVERAGE.json)
-- [Current extraction status](CURRENT_EXTRACTION.md)
-- [Current machine-readable status](CURRENT_EXTRACTION.json)
-- [Native bridge anchor import closure](BATCH_73_IMPORT_CLOSURE.json) · [Five bridge declaration checks](CompilePackets/BridgeAnchors/endpoints.json)
-- [Native AHVRPNT v12 public import closure](BATCH_72_IMPORT_CLOSURE.json) · [36 public declaration checks](CompilePackets/AHVRPNT/endpoints.json)
-- [Periodic FDSN declaration checks](CompilePackets/PeriodicFDSN/endpoints.json) · [Native selector and staging command](CompilePackets/PeriodicFDSN/packet.py)
-- [Historical declaration checks](CompilePackets/Historical/endpoints.json)
-- [Static import closure for all 314 historical Lean files](BATCH_71_IMPORT_CLOSURE.json) · [Offline static checker](ImportClosure71/check_imports.py)
-- [Ten unpacked historical Lean packages](HISTORICAL_PACKAGES.md) · [Package member register](HISTORICAL_PACKAGES.json)
-- [All 146 previously pending direct imports](BATCH_69_IMPORT_CLOSURE.json)
-- [Native FDSN gauged extension](../endpoints/FDSN_NATIVE_GAUGE.md)
-- [Native FDSN machine-readable register](../endpoints/FDSN_NATIVE_GAUGE.json)
-- [Complete native FDSN import graph](FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json)
-- [Native FDSN direct chain](FDSN_NATIVE_GAUGE_CUTOUTS.md)
-- [Native FDSN immediate support](FDSN_NATIVE_GAUGE_SUPPORT.md)
-- [Native FDSN deeper support](FDSN_NATIVE_GAUGE_DEEP_SUPPORT.md)
-- [Native FDSN third support](FDSN_NATIVE_GAUGE_THIRD_SUPPORT.md)
-- [Native FDSN third support machine register](FDSN_NATIVE_GAUGE_THIRD_SUPPORT.json)
-- [Source provenance recovery — complete](PROVENANCE_RECOVERY.md)
-- [Constructive entrypoint source recovery — 4/4](../endpoints/CONSTRUCTIVE_ENTRYPOINT_SOURCE_RECOVERY.md)
+## Retained exact source snapshots
 
-## Source registers
+- [Methboke full snapshot register](METHBOKE_SUBMODULES.json) — one retained gitlink at `fb78468d9a9e3b6586b06b3461d485a4127a37e3`.
+- [External Navier–Stokes source snapshot register](EXTERNAL_SOURCE_SNAPSHOTS.json) — the retained `NavierStokesAndEulerFull` gitlink.
 
-- [Copied-source workspace and batch history](README.md)
+These snapshots provide source availability only. They are not current compilation, theorem-audit, or certification evidence.
+
+## MMSM and Spine packets
+
+- [Compile-packet workspace](CompilePackets/README.md)
+- [Spine bridge sources](CompilePackets/Spine/BridgeSources/Spine/Bridges/)
+- [Canonical MMSM endpoint register](../endpoints/MMSM_ENDPOINTS.json)
+- [Canonical B-Tier tree](../B-Tier-Lean-Tree-Mirror/)
+
+## Retained supporting source clusters
+
+- [AHVRPNT copied source](AHVRPNT/) and [AHVRPNT packet](CompilePackets/AHVRPNT/)
+- [Historical package inventory](HISTORICAL_PACKAGES.json) and [overview](HISTORICAL_PACKAGES.md)
+- [Native FDSN gauge import closure](FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json)
 - [Copied-source manifest](MANIFEST.json)
-- [Pending endpoint register](PENDING_ENDPOINTS.md)
-- [Methboke full snapshot register](METHBOKE_SUBMODULES.json)
-- [Batch-48 reorganization](REMAINING_EXTRACTION.md)
 
-## Root import plans
+These clusters are not routine MMSM inputs. They remain until their source trees and consumers complete a coordinated file-by-file retirement or migration.
 
-- [Periodic T3 Ehrenfest plan](EHRENFEST_T3_IMPORT_PLAN.json)
-- [HVR import plan](HVR_IMPORT_PLAN.json)
+## Historical static registers
 
-All extraction and indexing records are static source evidence only unless a separate record of authorized compilation and theorem-level audit at the exact source revision says otherwise.
+`BATCH_69_IMPORT_CLOSURE.json`, `BATCH_71_IMPORT_CLOSURE.json`, `BATCH_72_IMPORT_CLOSURE.json`, `BATCH_73_IMPORT_CLOSURE.json`, and `BATCH_74_ENDPOINT_COVERAGE.json` describe completed static extraction and selector passes. They do not establish Lean compilation, bridge closure, proof certification, or publication.
+
+No extraction, source-availability, or selector record should be read as a work pass unless a separate exact source-bound native result explicitly says so.
