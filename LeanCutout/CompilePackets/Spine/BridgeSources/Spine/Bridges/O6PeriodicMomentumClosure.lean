@@ -554,6 +554,39 @@ theorem periodic_LHPath_of_reach
   exact ⟨SpatialReadout.toWitness q hν x R
     (periodic_weak_momentum_of_reach q hν x a R ha reach)⟩
 
+section FixedLawReceiver
+
+open WeakQFDimensional DimensionalGGHMMSM
+open O6PrefixExhaustion O6PeriodicActionClosure
+
+/-- Homogeneous periodic O6 receiver with the physical readout
+constructed from global native reach. The fixed-law cofinal
+tightness hypothesis remains explicit and is not proved here. -/
+theorem O6_PERIODIC_PREFIX_OF_NATIVE_TIGHTNESS
+    {S : Type*} [MeasurableSpace S] (μ : Measure S) [IsProbabilityMeasure μ]
+    (datum : S → H G) (physicalDatum : S → E)
+    (coeff : S → ModifiedNSE.Coeff d)
+    (tower : ∀ a : S, ModifiedNSE.PeriodicGalerkinTower ν (coeff a))
+    (initial : ∀ a k, O6PeriodicGraphLift.modeRead q true s k (datum a) =
+      O6PeriodicModalEquation.vec (coeff a) k.val)
+    (matching : ∀ a, Matches q s (datum a) (physicalDatum a))
+    (tight : ∀ n, CofinalTight μ (budgets q coeff tower n)) :
+    ∀ᵐ a ∂μ, ∃ p : D3_QFB.EnergyPath.LHPath M ν (physicalDatum a),
+      ∀ n : ℕ, action M (torusSq d (q+1)) ν p.1 (Icc 0 (horizon n)) < ⊤ := by
+  apply O6_PERIODIC_PREFIX_OF_TOWER_TIGHTNESS q true hν datum coeff tower μ
+    physicalDatum initial _ tight
+  intro a reach
+  obtain ⟨w⟩ := periodic_LHPath_of_reach q hν (datum a) (physicalDatum a)
+    (matching a) reach
+  refine ⟨⟨physicalTrace q hν (datum a),w⟩,?_⟩
+  intro n
+  have hn : 0<horizon n := by unfold horizon; positivity
+  exact (physicalTrace_action_eq q hν (datum a) (reach (horizon n) hn)).le
+
+end FixedLawReceiver
+
+#check @O6_PERIODIC_PREFIX_OF_NATIVE_TIGHTNESS
+
 #check @periodic_weak_momentum_of_reach
 #check @periodic_LHPath_of_reach
 
