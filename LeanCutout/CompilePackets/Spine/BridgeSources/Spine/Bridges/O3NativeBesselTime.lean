@@ -34,7 +34,8 @@ private theorem base_radial (d : ℕ) (z : Vec d) :
     base d z=1+rho d z^2 := by
   change 1+4*Real.pi^2*‖z‖^2=
     1+(Real.sqrt (1+4*Real.pi^2*‖z‖^2-1))^2
-  rw [Real.sq_sqrt (by nlinarith : 0≤1+4*Real.pi^2*‖z‖^2-1)]
+  have hp : 0≤4*Real.pi^2*‖z‖^2 := by positivity
+  rw [Real.sq_sqrt (by linarith : 0≤1+4*Real.pi^2*‖z‖^2-1)]
   ring
 
 /-- Polynomial reconstruction of all even Bessel weights from
@@ -168,14 +169,14 @@ theorem chart_raw (m : ℕ) {t : ℝ} (ht : 0<t) :
   unfold raw
   rw [h,smul_smul,inv_mul_cancel₀ (pow_ne_zero m (base_pos d z).ne'),one_smul]
 
-private abbrev q := chart n hnu a small (d+2)
-private abbrev high := chart n hnu a small (inputOrder d (d+2))
-def ratePath (t : ℝ) : Spectrum d := rate d (d+2) nu (high n hnu a small t).val
+abbrev targetChart := chart n hnu a small (d+2)
+abbrev higherChart := chart n hnu a small (inputOrder d (d+2))
+def ratePath (t : ℝ) : Spectrum d := rate d (d+2) nu (higherChart n hnu a small t).val
 
 /-- The actual canonical graph in the O3 high Bessel chart has a
 strong derivative at every strictly positive time. -/
 theorem native_derivative {t : ℝ} (ht : 0<t) :
-    HasDerivAt (fun r => (q n hnu a small r).val) (ratePath n hnu a small t) t := by
+    HasDerivAt (fun r => (targetChart n hnu a small r).val) (ratePath n hnu a small t) t := by
   let l := t/2
   let T := t+1
   have hl : 0<l := by dsimp [l]; linarith
@@ -189,15 +190,15 @@ theorem native_derivative {t : ℝ} (ht : 0<t) :
     exact CriticalPhysical.wave_eq z
   rw [wf] at hR
   have st (r : ℝ) (hr : r∈Icc l T) :
-      decodeL1 d (q n hnu a small r).val=F r := by
+      decodeL1 d (targetChart n hnu a small r).val=F r := by
     apply Lp.ext
     exact (decodeL1_ae d _).trans ((chart_raw n hnu a small (d+2)
       (hl.trans_le hr.1)).trans (hF r hr).symm)
   have rawH (r : ℝ) (hr : r∈Icc l T) :
-      (fun z => F r z)=ᵐ[volume] raw d (inputOrder d (d+2)) (high n hnu a small r).val :=
+      (fun z => F r z)=ᵐ[volume] raw d (inputOrder d (d+2)) (higherChart n hnu a small r).val :=
     (hF r hr).trans (chart_raw n hnu a small _ (hl.trans_le hr.1)).symm
   exact (lift_from_high_state d nu hwin F R
-    (fun r => (q n hnu a small r).val) (fun r => (high n hnu a small r).val)
+    (fun r => (targetChart n hnu a small r).val) (fun r => (higherChart n hnu a small r).val)
     cR (chart_continuous n hnu a small _ hl hwin.le) der st rawH hR
     t ⟨hlt.le,htr.le⟩).hasDerivAt (Icc_mem_nhds hlt htr)
 
@@ -211,7 +212,7 @@ private theorem rate_mem {t : ℝ} (ht : 0<t) :
   exact .of_forall fun r =>
     (FourierTrace.solenoidal (Model d)).smul_mem r⁻¹
       ((FourierTrace.solenoidal (Model d)).sub_mem
-        (q n hnu a small (t+r)).property (q n hnu a small t).property)
+        (targetChart n hnu a small (t+r)).property (targetChart n hnu a small t).property)
 
 def rateChart (t : ℝ) : Sol d :=
   if ht : 0<t then ⟨ratePath n hnu a small t,rate_mem n hnu a small ht⟩ else 0
@@ -223,7 +224,7 @@ theorem rateChart_val {t : ℝ} (ht : 0<t) :
 /-- The exact high-order temporal input required by
 O3EuclideanMovingTests, from the existing canonical small-data graph. -/
 theorem native_positiveC1 :
-    PositiveC1 d (q n hnu a small) (rateChart n hnu a small) := by
+    PositiveC1 d (targetChart n hnu a small) (rateChart n hnu a small) := by
   constructor
   · intro t ht
     rw [rateChart_val n hnu a small ht]
@@ -244,8 +245,28 @@ theorem native_positiveC1 :
       exact rateChart_val n hnu a small hr
     exact (ca.congr_of_eventuallyEq eq).continuousWithinAt
 
+/-- The decoded trajectory is the original canonical synthesized
+velocity, after the actual real-part readout. The normalization is
+not an abstract isomorphism carrying an unrelated trajectory. -/
+theorem decoded_native {t : ℝ} (ht : 0<t) (x : Vec d) :
+    decoded d (targetChart n hnu a small) t x =
+      O3BesselJetReadout.realPart d
+        (Mejor.Fourierman.fouriermanSynthesis volume id (profile n hnu a t) x) := by
+  unfold decoded O3BesselJetReadout.realPoint
+  rw [ContinuousLinearMap.comp_apply,physicalPoint_eq]
+  congr 1
+  unfold Mejor.Fourierman.fouriermanSynthesis
+  apply integral_congr_ae
+  filter_upwards [chart_raw n hnu a small (d+2) ht] with z h
+  have E : symbol d none z • (targetChart n hnu a small t).val z =
+      raw d (d+2) (targetChart n hnu a small t).val z := by
+    unfold symbol angular raw
+    rw [one_div,← Complex.ofReal_inv,RCLike.real_smul_eq_coe_smul (K:=ℂ)]
+  rw [E,h]
+
 end Canonical
 
+#check @decoded_native
 #check @chart_curve
 #check @native_derivative
 #check @native_positiveC1
