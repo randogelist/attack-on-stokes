@@ -73,7 +73,9 @@ private theorem dx_slice {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   have eq : (fun s : ℝ => f (t, (euclidean 2).translate x
       (s • EuclideanSpace.single i 1))) = fun s : ℝ => f (z+s • v) := by
     funext s
-    simp [z,v,spatial,e,euclidean,Prod.smul_mk,Prod.mk_add_mk]
+    congr 1
+    change (t, x + s • e i) = (t,x) + s • (0,e i)
+    simp
   unfold dx
   rw [eq]
   exact hd.deriv
@@ -109,10 +111,10 @@ theorem stream_solenoidal (ψ : Scalar) (t : ℝ) (x : Plane) :
     dx_slice (stream ψ) ((stream ψ).smooth ⊤) t x 0,
     dx_slice (stream ψ) ((stream ψ).smooth ⊤) t x 1,
     stream_derivative, stream_derivative]
-  have h := ((ψ.smooth ⊤).contDiffAt (x:=(t,x))).isSymmSndFDerivAt
-    (by simp) (spatial 0) (spatial 1)
-  simp [e, PiLp.sub_apply, PiLp.smul_apply, EuclideanSpace.single_apply,
-    smul_eq_mul, h]
+  have hs : IsSymmSndFDerivAt ℝ (ψ : Z → ℝ) (t,x) :=
+    (ψ.smooth ⊤).contDiffAt.isSymmSndFDerivAt (by simp)
+  have h := hs (spatial 0) (spatial 1)
+  simp [e, PiLp.sub_apply, PiLp.smul_apply, PiLp.single_apply, smul_eq_mul, h]
 
 /-- Compact scalar streams produce compact vector streams. Derivatives
 and multiplication by fixed vectors do not enlarge support. -/
@@ -168,6 +170,37 @@ theorem residual_zero_on_stream (R : Vector → ℝ) (hR : Continuous R)
     exact compactZero φ hφ
   exact hc.closure_subset sub (stream_mem_closure_compact ψ)
 
+
+/-- The actual weak-equation residual on a vector Schwartz test. Its
+initial term, nonlinear contraction, and original weak gradient are
+unchanged from DimensionalEnergyPath. -/
+def nativeResidual {ν : ℝ} {a : Field (euclidean 2)}
+    (p : LHPath (euclidean 2) ν a) (v : Vector) : ℝ :=
+  let φ : ℝ → Plane → Plane := fun t x => v (t,x)
+  (∫ t in Ici (0:ℝ), ∫ x : Plane,
+      ⟪p.2.raw t x, deriv (fun s => φ s x) t⟫_ℝ +
+      (∑ i : Fin 2, p.2.raw t x i *
+        ⟪p.2.raw t x, dx (euclidean 2) (φ t) i x⟫_ℝ) -
+      ν * (∑ i : Fin 2, ⟪p.2.grad t i x, dx (euclidean 2) (φ t) i x⟫_ℝ)) +
+    (∫ x : Plane, ⟪a x, φ 0 x⟫_ℝ)
+
+theorem nativeResidual_compactZero {ν : ℝ} {a : Field (euclidean 2)}
+    (p : LHPath (euclidean 2) ν a) (ψ : Scalar)
+    (hψ : HasCompactSupport (ψ : Z → ℝ)) :
+    nativeResidual p (stream ψ) = 0 :=
+  p.2.equation (fun t x => stream ψ (t,x)) (stream_weakTest ψ hψ)
+
+/-- This removes the compact-support restriction once genuine continuity
+of the native residual has been proved. That continuity is not assumed
+by the original weak-solution contract and remains to be constructed. -/
+theorem nativeResidual_stream_of_continuous {ν : ℝ} {a : Field (euclidean 2)}
+    (p : LHPath (euclidean 2) ν a) (h : Continuous (nativeResidual p))
+    (ψ : Scalar) : nativeResidual p (stream ψ) = 0 :=
+  residual_zero_on_stream (nativeResidual p) h
+    (fun q hq => nativeResidual_compactZero p q hq) ψ
+
+#check @nativeResidual_compactZero
+#check @nativeResidual_stream_of_continuous
 #check @stream_solenoidal
 #check @stream_weakTest
 #check @stream_mem_closure_compact
