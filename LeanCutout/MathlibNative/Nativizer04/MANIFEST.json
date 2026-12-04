@@ -10,23 +10,50 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Data.Set.Basic"
   ],
-  "mathlib_modules": 10,
-  "mathlib_source_lines": 3267,
+  "mathlib_modules": 22,
+  "mathlib_source_lines": 6810,
   "pending": [
-    "Mathlib.Order.Notation",
-    "Mathlib.Tactic.CrossRefAttribute",
-    "Mathlib.Tactic.Push.Attr",
-    "Mathlib.Lean.PrettyPrinter.Delaborator",
-    "Mathlib.Lean.Elab.Term",
-    "Mathlib.Tactic.ScopedNS",
-    "Mathlib.Order.Disjoint",
-    "Mathlib.Tactic.TypeStar",
-    "Mathlib.Init",
-    "Mathlib.Data.Set.Defs",
-    "Mathlib.Tactic.FBinop",
-    "Mathlib.Logic.Function.Basic",
     "Mathlib.Tactic.AdaptationNote",
-    "Mathlib.Tactic.Simps.Basic"
+    "Mathlib.Tactic.Simps.Basic",
+    "Mathlib.Tactic.Simps.NotationClass",
+    "Mathlib.Tactic.ToDual",
+    "Mathlib.Util.WithWeakNamespace",
+    "Mathlib.Order.BoundedOrder.Lattice",
+    "Mathlib.Tactic.Linter.Header",
+    "Mathlib.Lean.Linter",
+    "Mathlib.Tactic.Lemma",
+    "Mathlib.Tactic.Linter.AuxLemma",
+    "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+    "Mathlib.Tactic.Linter.DirectoryDependency",
+    "Mathlib.Tactic.Linter.DocPrime",
+    "Mathlib.Tactic.Linter.DocString",
+    "Mathlib.Tactic.Linter.EmptyLine",
+    "Mathlib.Tactic.Linter.GlobalAttributeIn",
+    "Mathlib.Tactic.Linter.HashCommandLinter",
+    "Mathlib.Tactic.Linter.HaveILetI",
+    "Mathlib.Tactic.Linter.FlexibleLinter",
+    "Mathlib.Tactic.Linter.Multigoal",
+    "Mathlib.Tactic.Linter.OldObtain",
+    "Mathlib.Tactic.Linter.OverlappingInstances",
+    "Mathlib.Tactic.Linter.PrivateModule",
+    "Mathlib.Tactic.Linter.TacticDocumentation",
+    "Mathlib.Tactic.Linter.UnusedTacticExtension",
+    "Mathlib.Tactic.Linter.UnusedTactic",
+    "Mathlib.Tactic.Linter.UnusedInstancesInType",
+    "Mathlib.Tactic.Linter.Style",
+    "Mathlib.Tactic.Linter.Whitespace",
+    "Mathlib.Tactic.TacticAnalysis.Declarations",
+    "Mathlib.Tactic.Linter.Lint",
+    "Mathlib.Tactic.MinImports",
+    "Mathlib.Util.CodeActions",
+    "Mathlib.Tactic.SetNotationForOrder",
+    "Mathlib.Tactic.ToExpr",
+    "Mathlib.Logic.Basic",
+    "Mathlib.Logic.Function.Defs",
+    "Mathlib.Logic.ExistsUnique",
+    "Mathlib.Logic.Nonempty",
+    "Mathlib.Logic.Nontrivial.Defs",
+    "Mathlib.Order.Defs.Unbundled"
   ],
   "external_imports": [
     "Aesop.BuiltinRules",
@@ -36,14 +63,27 @@
     "Batteries.Lean.Meta.UnusedNames",
     "Batteries.Lean.Syntax",
     "Batteries.Linter.UnreachableTactic",
+    "Batteries.Tactic.Alias",
+    "Batteries.Tactic.HelpCmd",
+    "Batteries.Tactic.Init",
     "Batteries.Util.ExtendedBinder",
+    "Batteries.Util.ProofWanted",
+    "ImportGraph.Tools",
+    "Lean.Elab.App",
     "Lean.Elab.AuxDef",
+    "Lean.Elab.BuiltinNotation",
+    "Lean.Elab.Command",
     "Lean.Elab.MacroArgUtil",
     "Lean.Elab.Tactic.RCases",
+    "Lean.Elab.Term",
     "Lean.LabelAttribute",
+    "Lean.LibrarySuggestions.Default",
+    "Lean.Linter.Sets",
     "Lean.Meta.Tactic.Simp",
     "Lean.PrettyPrinter.Delaborator",
-    "Lean.PrettyPrinter.Delaborator.Builtins"
+    "Lean.PrettyPrinter.Delaborator.Basic",
+    "Lean.PrettyPrinter.Delaborator.Builtins",
+    "Qq"
   ],
   "graph": {
     "Mathlib.Order.SetNotation": [
@@ -103,6 +143,96 @@
       "Mathlib.Logic.Function.Basic",
       "Mathlib.Tactic.AdaptationNote",
       "Mathlib.Tactic.Simps.Basic"
+    ],
+    "Mathlib.Order.Notation": [
+      "Qq",
+      "Mathlib.Lean.PrettyPrinter.Delaborator",
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.ToDual",
+      "Lean.PrettyPrinter.Delaborator.Builtins"
+    ],
+    "Mathlib.Tactic.CrossRefAttribute": [
+      "Lean.Elab.Command",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Push.Attr": [
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.Simp"
+    ],
+    "Mathlib.Lean.PrettyPrinter.Delaborator": [
+      "Mathlib.Init",
+      "Lean.PrettyPrinter.Delaborator.Basic"
+    ],
+    "Mathlib.Lean.Elab.Term": [
+      "Mathlib.Init",
+      "Lean.Elab.Term"
+    ],
+    "Mathlib.Tactic.ScopedNS": [
+      "Mathlib.Util.WithWeakNamespace"
+    ],
+    "Mathlib.Order.Disjoint": [
+      "Mathlib.Order.BoundedOrder.Lattice"
+    ],
+    "Mathlib.Tactic.TypeStar": [
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Init": [
+      "Lean.Linter.Sets",
+      "Lean.LibrarySuggestions.Default",
+      "Mathlib.Lean.Linter",
+      "Mathlib.Tactic.AdaptationNote",
+      "Mathlib.Tactic.Lemma",
+      "Mathlib.Tactic.Linter.AuxLemma",
+      "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+      "Mathlib.Tactic.Linter.DirectoryDependency",
+      "Mathlib.Tactic.Linter.DocPrime",
+      "Mathlib.Tactic.Linter.DocString",
+      "Mathlib.Tactic.Linter.EmptyLine",
+      "Mathlib.Tactic.Linter.GlobalAttributeIn",
+      "Mathlib.Tactic.Linter.HashCommandLinter",
+      "Mathlib.Tactic.Linter.HaveILetI",
+      "Mathlib.Tactic.Linter.Header",
+      "Mathlib.Tactic.Linter.FlexibleLinter",
+      "Mathlib.Tactic.Linter.Multigoal",
+      "Mathlib.Tactic.Linter.OldObtain",
+      "Mathlib.Tactic.Linter.OverlappingInstances",
+      "Mathlib.Tactic.Linter.PrivateModule",
+      "Mathlib.Tactic.Linter.TacticDocumentation",
+      "Mathlib.Tactic.Linter.UnusedTacticExtension",
+      "Mathlib.Tactic.Linter.UnusedTactic",
+      "Mathlib.Tactic.Linter.UnusedInstancesInType",
+      "Mathlib.Tactic.Linter.Style",
+      "Mathlib.Tactic.Linter.Whitespace",
+      "Mathlib.Tactic.TacticAnalysis.Declarations",
+      "Mathlib.Tactic.TypeStar",
+      "Batteries.Tactic.HelpCmd",
+      "Batteries.Util.ProofWanted",
+      "ImportGraph.Tools",
+      "Mathlib.Tactic.Linter.Lint",
+      "Mathlib.Tactic.MinImports",
+      "Mathlib.Util.CodeActions"
+    ],
+    "Mathlib.Data.Set.Defs": [
+      "Batteries.Tactic.Alias",
+      "Batteries.Util.ExtendedBinder",
+      "Mathlib.Tactic.SetNotationForOrder",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Tactic.FBinop": [
+      "Lean.Elab.App",
+      "Lean.Elab.BuiltinNotation",
+      "Mathlib.Tactic.ToExpr"
+    ],
+    "Mathlib.Logic.Function.Basic": [
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Logic.Basic",
+      "Mathlib.Logic.Function.Defs",
+      "Mathlib.Logic.ExistsUnique",
+      "Mathlib.Logic.Nonempty",
+      "Mathlib.Logic.Nontrivial.Defs",
+      "Batteries.Tactic.Init",
+      "Mathlib.Order.Defs.Unbundled",
+      "Mathlib.Tactic.Attr.Register"
     ]
   },
   "live_caller_rewired": false,
