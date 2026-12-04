@@ -38,7 +38,7 @@ theorem boundary_pairing {T : ℝ} (hT : 0 < T) (P F : ℝ → ℝ)
   have hcont : ContinuousOn (fun q => c + ∫ z in 0..q, F z) (Icc 0 T) := by
     simpa only [uIcc_of_le hT.le] using hac.continuousOn
   have eq := Measure.eqOn_of_ae_eq hae hP hcont (by
-    rw [interior_Icc, closure_Ioo hT.ne])
+    rw [interior_Icc, closure_Ioo hT.ne] <;> exact Subset.rfl)
   have e1 := eq (show r ∈ Icc 0 T from ⟨hr,hrt.trans ht⟩)
   have e2 := eq (show t ∈ Icc 0 T from ⟨hr.trans hrt,ht⟩)
   have hi1 := (intervalIntegrable_iff_integrableOn_Icc_of_le hr).mpr
@@ -142,7 +142,10 @@ private theorem density_timeMul (origin : ∀ x : Omega, M.translate x 0 = x)
     apply Finset.sum_congr rfl
     intro i _
     ring
-  rw [h1,← Finset.mul_sum]
+  have h2 : (∑ i, eta t * ⟪g t i x,dx M (phi t) i x⟫_ℝ) =
+      eta t * ∑ i, ⟪g t i x,dx M (phi t) i x⟫_ℝ := by
+    rw [Finset.mul_sum]
+  rw [h1,h2]
   ring
 
 /-- Genuine analytic test-pairing obligations, to be proved from
@@ -182,8 +185,7 @@ theorem pairing_weakDerivative (origin : ∀ x : Omega, M.translate x 0 = x)
     unfold work f
     simp_rw [density_timeMul M origin h.raw h.grad hphi he.1]
     rw [integral_add (hi.1.const_mul _) (hi.2.const_mul _),
-      integral_const_mul,integral_const_mul]
-    rfl
+      integral_const_mul,integral_const_mul] <;> rfl
   rw [integral_congr_ae hae] at hm
   have hs : (∫ r in Ici 0, f r) = ∫ r in Icc 0 T, f r := by
     apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ici
@@ -228,7 +230,8 @@ theorem terminal_zero (h : Witness M nu a U)
     (s : ℝ) : ∃ T : ℝ, s < T ∧ 0 < T ∧
       ∀ t, T ≤ t → pairing M h.raw phi t = 0 ∧
         work M nu h.raw h.grad phi t = 0 := by
-  obtain ⟨B,hB⟩ := (hphi.1.image continuous_fst).bddAbove
+  have hc : IsCompact (tsupport (Function.uncurry phi)) := hphi.1
+  obtain ⟨B,hB⟩ := (hc.image continuous_fst).bddAbove
   have hz (t : ℝ) (x : Omega) (ht : B < t) : phi t x = 0 := by
     by_contra hn
     have hk : (t,x) ∈ tsupport (Function.uncurry phi) :=
