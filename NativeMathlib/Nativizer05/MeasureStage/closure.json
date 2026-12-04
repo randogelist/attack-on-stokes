@@ -1,0 +1,163 @@
+{
+  "schema": "nativizer-measure-stage-v1",
+  "batch": "N5-03",
+  "classification": "PARTIAL_STATIC_SOURCE_EXTRACTION",
+  "upstream_repository": "leanprover-community/mathlib4",
+  "upstream_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "roots": [
+    "Mathlib.MeasureTheory.Measure.MeasureSpace",
+    "Mathlib.MeasureTheory.OuterMeasure.Basic"
+  ],
+  "prior_closure": "../closure.json",
+  "modules": [
+    {
+      "module": "Mathlib.MeasureTheory.Measure.MeasureSpace",
+      "path": "Mathlib/MeasureTheory/Measure/MeasureSpace.lean",
+      "upstream_blob": "4abf42905cf0021c6d874e98f5ada5c612c6064b",
+      "source_newlines": 1546,
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated",
+        "Mathlib.MeasureTheory.Measure.NullMeasurable",
+        "Mathlib.Order.Interval.Set.Monotone",
+        "Mathlib.Topology.Order.AtTopBotIxx"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.OuterMeasure.Basic",
+      "path": "Mathlib/MeasureTheory/OuterMeasure/Basic.lean",
+      "upstream_blob": "b9bf43ad126a2091696c8fe7e05b44a7e2e89908",
+      "source_newlines": 216,
+      "imports": [
+        "Mathlib.MeasureTheory.OuterMeasure.Defs",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/MeasurablyGenerated.lean",
+      "upstream_blob": "5b0ea96ad8f558e284d3056be039291109f83eb8",
+      "source_newlines": 316,
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.Constructions",
+        "Mathlib.Order.Filter.AtTopBot.CompleteLattice",
+        "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
+        "Mathlib.Order.Filter.SmallSets",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.NullMeasurable",
+      "path": "Mathlib/MeasureTheory/Measure/NullMeasurable.lean",
+      "upstream_blob": "32f7c49a57ec862ad30b89cc9562b66470894152",
+      "source_newlines": 480,
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable",
+        "Mathlib.MeasureTheory.Measure.AEDisjoint"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Monotone",
+      "path": "Mathlib/Order/Interval/Set/Monotone.lean",
+      "upstream_blob": "406941b6b3cea3bcf9159dfbd388cc267e933eea",
+      "source_newlines": 217,
+      "imports": [
+        "Mathlib.Data.Set.Monotone",
+        "Mathlib.Order.Interval.Set.Disjoint",
+        "Mathlib.Order.SuccPred.Archimedean"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Order.AtTopBotIxx",
+      "path": "Mathlib/Topology/Order/AtTopBotIxx.lean",
+      "upstream_blob": "328dd8234ab79bc523ef51977ac7f4e9248bdc9f",
+      "source_newlines": 244,
+      "imports": [
+        "Mathlib.Topology.Order.Basic",
+        "Mathlib.Order.SuccPred.Limit",
+        "Mathlib.Topology.Order.LeftRightNhds"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.OuterMeasure.Defs",
+      "path": "Mathlib/MeasureTheory/OuterMeasure/Defs.lean",
+      "upstream_blob": "b07aa11162119389cc9c0d88fc61cc4ea4225d49",
+      "source_newlines": 88,
+      "imports": [
+        "Mathlib.Topology.Algebra.InfiniteSum.Defs",
+        "Mathlib.Topology.Order.Real"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+      "path": "Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean",
+      "upstream_blob": "4ec7ec8c950bd5a381fe2d9bf0a81f717bc88756",
+      "source_newlines": 652,
+      "imports": [
+        "Mathlib.Data.Real.ENatENNReal",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Topology.Instances.ENNReal.Lemmas",
+        "Mathlib.Tactic.Bound"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.MeasurableSpace.Constructions",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean",
+      "upstream_blob": "6e3db0bada0198cf88b09c26bf929b83be719844",
+      "source_newlines": 1107,
+      "imports": [
+        "Mathlib.Data.Finset.Update",
+        "Mathlib.Data.Prod.TProd",
+        "Mathlib.Data.Set.UnionLift",
+        "Mathlib.GroupTheory.Coset.Defs",
+        "Mathlib.MeasureTheory.MeasurableSpace.Basic",
+        "Mathlib.MeasureTheory.MeasurableSpace.Instances",
+        "Mathlib.Order.Disjointed"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.AtTopBot.CompleteLattice",
+      "path": "Mathlib/Order/Filter/AtTopBot/CompleteLattice.lean",
+      "upstream_blob": "9c4b2a99ab83cfc6bd61a66957a342e5f3373a65",
+      "source_newlines": 187,
+      "imports": [
+        "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+        "Mathlib.Order.Filter.AtTopBot.Tendsto"
+      ]
+    }
+  ],
+  "reused_prior_modules": [],
+  "pending_mathlib_modules": [
+    "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
+    "Mathlib.Order.Filter.SmallSets",
+    "Mathlib.Order.LiminfLimsup",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable",
+    "Mathlib.MeasureTheory.Measure.AEDisjoint",
+    "Mathlib.Data.Set.Monotone",
+    "Mathlib.Order.Interval.Set.Disjoint",
+    "Mathlib.Order.SuccPred.Archimedean",
+    "Mathlib.Topology.Order.Basic",
+    "Mathlib.Order.SuccPred.Limit",
+    "Mathlib.Topology.Order.LeftRightNhds",
+    "Mathlib.Topology.Algebra.InfiniteSum.Defs",
+    "Mathlib.Topology.Order.Real",
+    "Mathlib.Data.Real.ENatENNReal",
+    "Mathlib.Data.Set.Card",
+    "Mathlib.Topology.Instances.ENNReal.Lemmas",
+    "Mathlib.Tactic.Bound",
+    "Mathlib.Data.Finset.Update",
+    "Mathlib.Data.Prod.TProd",
+    "Mathlib.Data.Set.UnionLift",
+    "Mathlib.GroupTheory.Coset.Defs",
+    "Mathlib.MeasureTheory.MeasurableSpace.Basic",
+    "Mathlib.MeasureTheory.MeasurableSpace.Instances",
+    "Mathlib.Order.Disjointed",
+    "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+    "Mathlib.Order.Filter.AtTopBot.Tendsto"
+  ],
+  "non_mathlib_import_frontier": [],
+  "native_build": "NOT_REQUESTED",
+  "live_caller_replacement": "NOT_VERIFIED"
+}
