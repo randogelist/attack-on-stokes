@@ -286,7 +286,7 @@ theorem torusSq_lowerSemicontinuous (d m : ℕ) :
     exact (ENNReal.continuous_ofReal.comp
       (continuous_const.mul ((torusFourier_continuous d k).norm.pow 2))).lowerSemicontinuous
 
-variable [MeasurableSpace (Field M)] [OpensMeasurableSpace (Field M)]
+variable [MeasurableSpace (Field M)] [BorelSpace (Field M)]
 
 def windowDissipation (G : Field M → ℝ≥0∞) (s t : ℝ) (u : PrefixPath M n) :
     ℝ≥0∞ := ∫⁻ r in Icc s t, G (extendPath M u r)
@@ -331,7 +331,7 @@ theorem intervalEnergySet_closed (G : Field M → ℝ≥0∞)
     (((continuous_extendPath M n).comp (continuous_id.prodMk continuous_const)).norm).pow 2
   have hcap : Continuous (fun u : PrefixPath M n =>
       ENNReal.ofReal ((‖extendPath M u s‖^2 - ‖extendPath M u t‖^2)/(2*ν))) :=
-    ENNReal.continuous_ofReal.comp ((hc s).sub (hc t)).div_const _
+    ENNReal.continuous_ofReal.comp (((hc s).sub (hc t)).div_const _)
   have hepi := (windowDissipation_lsc M n G hG s t).isClosed_epigraph
   exact (isClosed_le (hc t) (hc s)).inter
     (hepi.preimage (continuous_id.prodMk hcap))
@@ -365,6 +365,7 @@ theorem physicalPrefixGraph_closed (G : Field M → ℝ≥0∞) (hG : LowerSemic
       ((meanGraph_closed (S:=S) M n).inter (energyGraph_closed (S:=S) M ν n G hG)))
 
 variable [MeasurableSpace S] [OpensMeasurableSpace S]
+    [SecondCountableTopology (Field M)]
 
 theorem physicalPrefixGraph_borel (G : Field M → ℝ≥0∞)
     (hG : LowerSemicontinuous G) :
@@ -373,6 +374,40 @@ theorem physicalPrefixGraph_borel (G : Field M → ℝ≥0∞)
 
 end Graph
 
+/-- The full physical Fourier H¹ charge on either native domain. -/
+def gradientSq (d : ℕ) (Ω : Domain) : Field (model d Ω) → ℝ≥0∞ := by
+  cases Ω
+  · exact torusSq d 2
+  · exact wholeSq d 2
+
+theorem gradientSq_lowerSemicontinuous (d : ℕ) (Ω : Domain) :
+    LowerSemicontinuous (gradientSq d Ω) := by
+  cases Ω
+  · exact torusSq_lowerSemicontinuous d 2
+  · exact wholeSq_lowerSemicontinuous d 2
+
+/-- Exact O5 handoff with the concrete native weak-test graph.
+The graph's Borel property is proved above. Only its physical
+identification with finite-action LH prefixes remains as calibration. -/
+theorem GGH_SECTION_MEASURABILITY_OF_PHYSICAL_TEST_GRAPH
+    (d : ℕ) (Ω : Domain) {S : Type*}
+    [TopologicalSpace S] [MeasurableSpace S] [OpensMeasurableSpace S]
+    [StandardBorelSpace S] [MeasurableSpace.CountablySeparated S]
+    [MeasurableSpace (Field (model d Ω))] [BorelSpace (Field (model d Ω))]
+    [SecondCountableTopology (Field (model d Ω))]
+    (datum : S → Field (model d Ω)) (hd : Continuous datum)
+    (D ν : ℝ) (n k : ℕ)
+    (N : PrefixCalibration (model d Ω) datum (midpoint d Ω) ν n
+      (physicalPrefixGraph (model d Ω) datum ν n (gradientSq d Ω))) :
+    MeasurableSet (sectionSet (model d Ω) datum (charge d Ω)
+      (midpoint d Ω) D ν n k) := by
+  obtain ⟨hc,hm⟩ := dimensional_charges_measurable d Ω
+  exact GGH_SECTION_MEASURABILITY_OF_UNIQUE_PREFIX_GRAPH
+    (model d Ω) datum (midpoint d Ω) ν n N (charge d Ω) hc hm
+    (physicalPrefixGraph_borel (model d Ω) datum hd ν n
+      (gradientSq d Ω) (gradientSq_lowerSemicontinuous d Ω)) D k
+
+#check @GGH_SECTION_MEASURABILITY_OF_PHYSICAL_TEST_GRAPH
 #check @convectionPairing_eq
 #check @momentumGraph_closed
 #check @windowDissipation_lsc
