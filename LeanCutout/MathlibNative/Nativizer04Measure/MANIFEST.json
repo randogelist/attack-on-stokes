@@ -17,26 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 151,
-  "new_source_lines": 60440,
-  "mathlib_modules": 808,
-  "mathlib_source_lines": 236999,
+  "new_modules": 166,
+  "new_source_lines": 65362,
+  "mathlib_modules": 823,
+  "mathlib_source_lines": 241921,
   "pending": [
-    "Mathlib.Data.Nat.Choose.Basic",
-    "Mathlib.Logic.Equiv.List",
-    "Mathlib.Order.Preorder.Finite",
-    "Mathlib.Data.Set.Sigma",
-    "Mathlib.Order.Filter.Defs",
-    "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
-    "Mathlib.Data.Finset.Sum",
-    "Mathlib.Algebra.FiniteSupport.Defs",
-    "Mathlib.Data.Finite.Prod",
-    "Mathlib.Data.Fintype.Pi",
-    "Mathlib.Order.Filter.Ker",
-    "Mathlib.Order.Filter.Pi",
-    "Mathlib.Order.Heyting.Boundary",
-    "Mathlib.Order.Hom.Bounded",
-    "Mathlib.Order.Hom.Lattice",
     "Mathlib.Data.Finset.Empty",
     "Mathlib.Data.Multiset.Filter",
     "Mathlib.Tactic.Measurability.Init",
@@ -112,7 +97,15 @@
     "Mathlib.Data.Finset.Preimage",
     "Mathlib.Order.CompleteLattice.Finset",
     "Mathlib.Data.List.Count",
-    "Mathlib.Data.List.Enum"
+    "Mathlib.Data.List.Enum",
+    "Mathlib.Logic.Denumerable",
+    "Mathlib.Order.Minimal",
+    "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
+    "Mathlib.Data.Fintype.Sets",
+    "Mathlib.Data.Multiset.Sum",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Algebra.Order.Group.Multiset",
+    "Mathlib.Data.Fintype.Basic"
   ],
   "external_imports": [
     "Aesop",
@@ -4653,6 +4646,76 @@
       "Mathlib.Data.List.Nodup",
       "Mathlib.Data.List.Perm.Basic",
       "Mathlib.Data.Nat.Notation"
+    ],
+    "Mathlib.Data.Nat.Choose.Basic": [
+      "Mathlib.Data.Nat.Factorial.Basic",
+      "Mathlib.Order.Monotone.Defs"
+    ],
+    "Mathlib.Logic.Equiv.List": [
+      "Mathlib.Logic.Denumerable"
+    ],
+    "Mathlib.Order.Preorder.Finite": [
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.Order.Hom.Set",
+      "Mathlib.Order.Minimal"
+    ],
+    "Mathlib.Data.Set.Sigma": [
+      "Mathlib.Data.Set.Image",
+      "Mathlib.Data.Set.BooleanAlgebra"
+    ],
+    "Mathlib.Order.Filter.Defs": [
+      "Mathlib.Data.Set.Insert",
+      "Mathlib.Order.SetNotation",
+      "Mathlib.Order.BooleanAlgebra.Set",
+      "Mathlib.Order.Bounds.Defs"
+    ],
+    "Mathlib.Algebra.BigOperators.Group.Finset.Defs": [
+      "Mathlib.Algebra.Group.Equiv.Opposite",
+      "Mathlib.Algebra.Group.TypeTags.Basic",
+      "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
+      "Mathlib.Data.Fintype.Sets",
+      "Mathlib.Data.Multiset.Bind",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Data.Finset.Sum": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Fold",
+      "Mathlib.Data.Multiset.Sum"
+    ],
+    "Mathlib.Algebra.FiniteSupport.Defs": [
+      "Mathlib.Algebra.Notation.Support",
+      "Mathlib.Data.Set.Finite.Basic"
+    ],
+    "Mathlib.Data.Finite.Prod": [
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.Data.Fintype.Prod",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Algebra.Order.Group.Multiset",
+      "Mathlib.Data.ULift",
+      "Mathlib.Data.Set.NAry"
+    ],
+    "Mathlib.Data.Fintype.Pi": [
+      "Mathlib.Data.Finset.Pi",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Set.Finite.Basic"
+    ],
+    "Mathlib.Order.Filter.Ker": [
+      "Mathlib.Order.Filter.Map"
+    ],
+    "Mathlib.Order.Filter.Pi": [
+      "Mathlib.Data.Set.Piecewise",
+      "Mathlib.Order.Filter.Tendsto",
+      "Mathlib.Order.Filter.Bases.Finite"
+    ],
+    "Mathlib.Order.Heyting.Boundary": [
+      "Mathlib.Order.BooleanAlgebra.Basic",
+      "Mathlib.Tactic.Common"
+    ],
+    "Mathlib.Order.Hom.Bounded": [
+      "Mathlib.Order.Hom.Basic"
+    ],
+    "Mathlib.Order.Hom.Lattice": [
+      "Mathlib.Order.Hom.Basic"
     ]
   },
   "compiler_run": false,
