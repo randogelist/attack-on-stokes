@@ -1,0 +1,35 @@
+{
+  "_worked_through_begin": "WORKED_THROUGH_BEGIN",
+  "former_path": "LeanCutout/LIBRARY_SOURCE_CUTOUTS.json",
+  "original_blob": "f309d8bea61a4d6a9b27ecb5a8b0a4aa22ad2843",
+  "source_parent": "3cce7f101882a2e426f4eb965c0d007914dfc85e",
+  "filename_state": "_done",
+  "disposition": "superseded_by_consolidated_five_record_mmsm_library_provenance_register",
+  "evidence_promotion": "none",
+  "worked_through_summary": {
+    "schema": "GGH_LIBRARY_SOURCE_CUTOUTS_V1",
+    "former_project_goal": "GGH_REGULAR_REPRESENTATION",
+    "batch": 59,
+    "recovered_records": [
+      "C1 equivalence_iff_obstruction_transfer",
+      "C2 Emperor.ANALYTICAL_EMPORER_IDENTITY"
+    ],
+    "former_summary": {
+      "recovered_endpoint_source_records": 2,
+      "new_direct_lean_copies": 2,
+      "versioned_library_archive_dependency_sources": 16,
+      "remaining_provenance_blockers": 3,
+      "new_lean_verified": 0
+    },
+    "merged_destination": "LeanCutout/LIBRARY_SOURCE_CUTOUTS.json",
+    "new_consolidated_scope": "C1 and C2 plus AHVRAssembly, AHVRBuild, and AHVRCharacter; 5/5 recovered and zero provenance blockers",
+    "preserved_limits": [
+      "source recovery did not establish transitive import closure",
+      "source recovery did not establish Lean compilation or theorem audit",
+      "source recovery did not establish proof certification or publication",
+      "no digest was recomputed in the consolidation pass"
+    ]
+  },
+  "recovery": "The complete original JSON remains recoverable from the original blob and Git history.",
+  "_worked_through_end": "WORKED_THROUGH_END"
+}

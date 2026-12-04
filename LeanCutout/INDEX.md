@@ -4,7 +4,7 @@
 
 ## Retained exact source snapshots
 
-- [Methboke full snapshot register](METHBOKE_SUBMODULES.json) — one retained gitlink at `fb78468d9a9e3b6586b06b3461d485a4127a37e3`.
+- [Methboke full snapshot register](METHBOKE_SUBMODULES.json) — one retained gitlink at `fb78468d9a9e3b6586b06b3461d485a4127a37e3`, including the integrated historical 16-module source-readback lane.
 - [External Navier–Stokes source snapshot register](EXTERNAL_SOURCE_SNAPSHOTS.json) — the retained `NavierStokesAndEulerFull` gitlink.
 
 These snapshots provide source availability only. They are not current compilation, theorem-audit, or certification evidence.
@@ -18,6 +18,7 @@ These snapshots provide source availability only. They are not current compilati
 
 ## Retained supporting source clusters
 
+- [Consolidated versioned Library source provenance](LIBRARY_SOURCE_CUTOUTS.md) — C1, C2, and the three recovered AHVR roots; 5/5 provenance records recovered, zero blockers.
 - [AHVRPNT copied source](AHVRPNT/) and [AHVRPNT packet](CompilePackets/AHVRPNT/)
 - [Historical package inventory](HISTORICAL_PACKAGES.json) and [overview](HISTORICAL_PACKAGES.md)
 - [Native FDSN gauge import closure](FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json)
