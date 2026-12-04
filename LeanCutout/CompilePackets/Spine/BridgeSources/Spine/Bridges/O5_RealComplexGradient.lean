@@ -100,7 +100,8 @@ theorem realScalarGradient_of_vectorTests
         -⟪u,(vectorTestDerivative d i φ).toLp 2 volume⟫_ℝ) :
     RealScalarGradient d u v i := by
   intro φ
-  ext k
+  apply PiLp.ext
+  intro k
   let L : Vec d →L[ℝ] ℝ := EuclideanSpace.proj k
   have H := h (basisTest d k φ)
   rw [basisTest_derivative,realPair_basisTest,realPair_basisTest] at H
@@ -124,7 +125,8 @@ private theorem liftScalar_derivative (d : ℕ) (i : Fin d) (φ : RS d) :
 
 private theorem scalarTest_decompose (d : ℕ) (φ : CS d) :
     φ = liftScalar d (realTest d φ) + Complex.I • liftScalar d (imagTest d φ) := by
-  ext x
+  apply SchwartzMap.ext
+  intro x
   change φ x = ((φ x).re : ℂ) + Complex.I * ((φ x).im : ℂ)
   apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im]
 
@@ -308,7 +310,8 @@ theorem wholeDerivativeComplex_real (d : ℕ) (i : Fin d)
   rw [hC]
   change complexify d ((realifyVelocity d).compLp W x) = W x
   rw [hR]
-  ext k
+  apply PiLp.ext
+  intro k
   apply Complex.ext
   · rw [complexify_coordinate,Complex.ofReal_re]
     rfl
@@ -363,10 +366,20 @@ theorem weakGradient_of_realScalarGradient (d : ℕ)
     simpa only [Function.comp_def,SchwartzMap.postcompCLM_apply,
       ContinuousLinearMap.map_smul,EuclideanSpace.coe_proj,smul_eq_mul,D,hd] using Hk
   change (∫ x,⟪g i x,φ x⟫_ℝ) = -(∫ x,⟪u x,dx (euclidean d) φ i x⟫_ℝ)
-  simp_rw [PiLp.inner_apply,Real.inner_apply]
-  rw [integral_finsetSum _ (fun k _ => hg k),integral_finsetSum _ (fun k _ => hu k),
-    ← Finset.sum_neg_distrib]
-  exact Finset.sum_congr rfl fun k _ => hk k
+  calc
+    _ = ∫ x, ∑ k : Fin d,φ x k * g i x k := by
+      apply integral_congr_ae
+      exact Eventually.of_forall fun x => by
+        simp [PiLp.inner_apply,Real.inner_apply,mul_comm]
+    _ = -(∫ x, ∑ k : Fin d,dx (euclidean d) φ i x k * u x k) := by
+      rw [integral_finsetSum _ (fun k _ => hg k),
+        integral_finsetSum _ (fun k _ => hu k),← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun k _ => hk k
+    _ = _ := by
+      congr 1
+      apply integral_congr_ae
+      exact Eventually.of_forall fun x => by
+        simp [PiLp.inner_apply,Real.inner_apply,mul_comm]
 
 theorem wholeDerivativeReal_weakGradient (d : ℕ)
     (u : Field (euclidean d)) (h : wholeSq d 2 u < ⊤) :
