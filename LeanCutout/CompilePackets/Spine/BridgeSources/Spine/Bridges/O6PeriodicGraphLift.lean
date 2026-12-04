@@ -172,7 +172,8 @@ theorem rate_continuous : ContinuousOn (towerRate q hom g N) (Ici 0) := by
 
 theorem wave_eq (k : FourierTrace.Lattice (q+2)) :
     StokesSpectrum.wave G (!hom) k = latticeEigen k := by
-  cases hom <;> simp [StokesSpectrum.wave,StokesSpectrum.shift,FourierTrace.periodic]
+  change ((if hom then 0 else 1)+latticeEigen k) - (if !hom then 1 else 0) = _
+  cases hom <;> simp <;> ring
 
 /-- Every mode of the actual lower-order derivative, including modes
 outside the cutoff, is the native projected modal right hand side. -/
@@ -312,6 +313,127 @@ theorem tower_graph_exists {T : ℝ} (hT : 0 < T) (x : H G)
 
 end Tower
 
+section Hit
+
+open GraphData
+
+/-- Symmetrization changes no diagonal of the native convection. -/
+theorem convection_diagonal (u : H G) :
+    CriticalDuhamel.Periodic.convection q hom u u =
+      SpatialFlux.Periodic.B q hom u u := by
+  unfold CriticalDuhamel.Periodic.convection NormalizedResponse.symmetrize
+  simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.flip_apply]
+  module
+
+variable {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν)
+
+/-- Read the native slab in the original normalized initial/forcing
+coordinates, including the viscosity factor. -/
+def slabData (z : CriticalEndpoint.Slab G T) : Data G T :=
+  (ResponseCoordinates.coordinates G hν).symm
+    (graphEquiv G (!hom) hT hν z)
+
+theorem solve_slabData (z : CriticalEndpoint.Slab G T) :
+    GraphData.solve G (!hom) hT hν (slabData q hom hT hν z)=z := by
+  apply (graphEquiv G (!hom) hT hν).injective
+  rw [GraphData.data_eq]
+  change ResponseCoordinates.coordinates G hν (slabData q hom hT hν z) = _
+  exact (ResponseCoordinates.coordinates G hν).apply_symm_apply _
+
+/-- Any solution of the registered signed Stokes equation is an exact
+hit of the native normalized nonlinear graph, with its own trace. -/
+theorem hit_of_solved_slab
+    {c : ℝ} (emb : Bounded G (!hom) hT hν c) (hc : 0 ≤ c)
+    (B : H G →L[ℝ] H G →L[ℝ] H G)
+    (z : CriticalEndpoint.Slab G T)
+    (sol : CriticalEndpoint.solves G (!hom) (-B) hT hν z) :
+    criticalDuhamelGraph (quadratic G emb hc B) (slabData q hom hT hν z) =
+      (ResponseCoordinates.coordinates G hν).symm (z.val.1,0) := by
+  let C := ResponseCoordinates.coordinates (T:=T) G hν
+  let x := slabData q hom hT hν z
+  let F := NormalizedResponse.force G emb hc B x x
+  have hx : C x = graphEquiv G (!hom) hT hν z := C.apply_symm_apply _
+  have hs := solve_slabData q hom hT hν z
+  have hf : (graphEquiv G (!hom) hT hν z).2 + F = 0 := by
+    apply Lp.ext
+    filter_upwards [sol,NormalizedResponse.force_ae G emb hc B x x,
+      Lp.coeFn_add (graphEquiv G (!hom) hT hν z).2 F,
+      Lp.coeFn_zero (E:=H G) (p:=2) (μ:=volume.restrict (Icc 0 T))]
+      with t hsol hforce hadd hz
+    change ((graphEquiv G (!hom) hT hν z).2 + F) t = (0 : StokesSpectrum.F G T) t
+    rw [hadd,hz]
+    change (graphEquiv G (!hom) hT hν z).2 t + F t = 0
+    rw [hsol]
+    change (-B) (CriticalEndpoint.mid G z t) (CriticalEndpoint.mid G z t) + F t = 0
+    change F t = B (GraphData.mid G (b:=!hom) (hT:=hT) (hν:=hν) x t)
+      (GraphData.mid G (b:=!hom) (hT:=hT) (hν:=hν) x t) at hforce
+    rw [hforce]
+    unfold GraphData.mid
+    rw [show GraphData.solve G (!hom) hT hν x=z from hs]
+    simp [ContinuousLinearMap.neg_apply]
+  apply C.injective
+  change C (x-quadratic G emb hc B x x)=C (C.symm (z.val.1,0))
+  rw [map_sub,C.apply_symm_apply,hx]
+  change graphEquiv G (!hom) hT hν z -
+    C (M4_2.signedDuhamel C (NormalizedResponse.force G emb hc B) x x) = _
+  rw [M4_2.signedDuhamel_forcing]
+  apply Prod.ext
+  · simp [graphEquiv_apply]
+  · change (graphEquiv G (!hom) hT hν z).2 - (-F) = 0
+    rw [sub_neg_eq_add,hf]
+
+variable {a : ModifiedNSE.Coeff (q+2)}
+variable (g : ModifiedNSE.PeriodicGalerkinTower ν a) (N : ℕ)
+
+/-- The time-dependent lift solves the actual projected signed equation
+with the same cutoff and the same original projected datum. -/
+theorem tower_graph_solved (x : H G)
+    (initial : ∀ k : FourierTrace.Lattice (q+2), modeRead q hom s k x=vec a k.val) :
+    ∃ z : CriticalEndpoint.Slab G T,
+      z.val.1=StokesSpectrum.P G (bandIndex hom N) x ∧
+      (z.val.2.1 : ℝ → H G) =ᵐ[volume.restrict (Icc 0 T)] towerHigh q hom g N ∧
+      CriticalEndpoint.solves G (!hom)
+        (-(projectB (StokesSpectrum.P G (bandIndex hom N))
+          (CriticalDuhamel.Periodic.convection q hom))) hT hν z := by
+  obtain ⟨z,hi,hu,hv⟩ := tower_graph_exists q hom g N hT x initial
+  refine ⟨z,hi,hu,?_⟩
+  apply (CriticalEndpoint.solves_iff G (!hom) _ hT hν z).mpr
+  filter_upwards [hu,hv] with t he hd
+  unfold CriticalEndpoint.fieldEquation
+  rw [he,hd]
+  unfold towerRate CriticalPeriodic.adv
+  simp only [ContinuousLinearMap.neg_apply,projectB_apply,convection_diagonal]
+  module
+
+/-- Exact projected nonlinear hit for every horizon of the old
+finite Galerkin tower. It is not necessary to assume the time-graph
+hit as a separate condition. Its high field is the encoded tower. -/
+theorem tower_normalized_hit
+    {c : ℝ} (emb : Bounded G (!hom) hT hν c) (hc : 0 ≤ c)
+    (x : H G)
+    (initial : ∀ k : FourierTrace.Lattice (q+2), modeRead q hom s k x=vec a k.val) :
+    ∃ u : Data G T,
+      criticalDuhamelGraph
+        (quadratic G emb hc
+          (projectB (StokesSpectrum.P G (bandIndex hom N))
+            (CriticalDuhamel.Periodic.convection q hom))) u =
+        (ResponseCoordinates.coordinates G hν).symm
+          (StokesSpectrum.P G (bandIndex hom N) x,0) ∧
+      ((GraphData.solve G (!hom) hT hν u).val.2.1 : ℝ → H G)
+        =ᵐ[volume.restrict (Icc 0 T)] towerHigh q hom g N := by
+  obtain ⟨z,hi,hu,sol⟩ := tower_graph_solved q hom hT hν g N x initial
+  refine ⟨slabData q hom hT hν z,?_,?_⟩
+  · have h := hit_of_solved_slab q hom hT hν emb hc _ z sol
+    rw [hi] at h
+    exact h
+  · rw [solve_slabData]
+    exact hu
+
+end Hit
+
+#check @tower_normalized_hit
+#check @tower_graph_solved
 #check @high_continuous
 #check @tower_primitive
 #check @trace_initial
