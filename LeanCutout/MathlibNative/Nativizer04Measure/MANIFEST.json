@@ -17,16 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 316,
-  "new_source_lines": 114688,
-  "mathlib_modules": 973,
-  "mathlib_source_lines": 291247,
+  "new_modules": 331,
+  "new_source_lines": 119569,
+  "mathlib_modules": 988,
+  "mathlib_source_lines": 296128,
   "pending": [
-    "Mathlib.Topology.Compactness.LocallyCompact",
-    "Mathlib.Topology.Compactness.LocallyFinite",
-    "Mathlib.Order.Zorn",
-    "Mathlib.Topology.DiscreteSubset",
-    "Mathlib.Topology.WithTopology",
     "Mathlib.Topology.Inseparable",
     "Mathlib.Topology.Piecewise",
     "Mathlib.Topology.Separation.SeparatedNhds",
@@ -80,20 +75,28 @@
     "Mathlib.Topology.EMetricSpace.Defs",
     "Mathlib.Topology.UniformSpace.LocallyUniformConvergence",
     "Mathlib.Topology.UniformSpace.UniformEmbedding",
-    "Mathlib.MeasureTheory.OuterMeasure.Operations",
-    "Mathlib.Analysis.SpecificLimits.Basic",
-    "Mathlib.Logic.Encodable.Lattice",
-    "Mathlib.Order.SetDissipate",
-    "Mathlib.Topology.Algebra.InfiniteSum.Defs",
     "Mathlib.Data.Real.ENatENNReal",
     "Mathlib.Data.Set.Card",
     "Mathlib.Topology.Instances.ENNReal.Lemmas",
     "Mathlib.Tactic.Bound",
-    "Mathlib.Data.Fin.VecNotation",
-    "Mathlib.Data.Finset.Piecewise",
-    "Mathlib.Topology.Constructions.SumProd",
-    "Mathlib.Topology.NhdsSet",
-    "Mathlib.Data.Set.Constructions"
+    "Mathlib.Algebra.Order.Group.Indicator",
+    "Mathlib.Data.FunLike.Module",
+    "Mathlib.Algebra.Field.GeomSum",
+    "Mathlib.Data.Nat.Factorial.BigOperators",
+    "Mathlib.Topology.Algebra.Algebra",
+    "Mathlib.Topology.Algebra.InfiniteSum.Real",
+    "Mathlib.Topology.Instances.EReal.Lemmas",
+    "Mathlib.Topology.Instances.Rat",
+    "Mathlib.Order.SetAccumulate",
+    "Mathlib.Topology.Algebra.InfiniteSum.SummationFilter",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Preimage",
+    "Mathlib.Topology.Neighborhoods",
+    "Mathlib.Topology.Defs.Induced",
+    "Mathlib.Topology.Compactness.Compact",
+    "Mathlib.Topology.LocallyFinite",
+    "Mathlib.Order.CompleteLattice.Chain",
+    "Mathlib.Tactic.TautoSet",
+    "Mathlib.Data.Set.Subset"
   ],
   "external_imports": [
     "Aesop",
@@ -5487,6 +5490,75 @@
       "Mathlib.Topology.Constructions",
       "Mathlib.Topology.ContinuousOn",
       "Mathlib.Topology.NhdsWithin"
+    ],
+    "Mathlib.MeasureTheory.OuterMeasure.Operations": [
+      "Mathlib.Algebra.Order.Group.Indicator",
+      "Mathlib.MeasureTheory.OuterMeasure.Basic",
+      "Mathlib.Data.FunLike.Module"
+    ],
+    "Mathlib.Analysis.SpecificLimits.Basic": [
+      "Mathlib.Algebra.Field.GeomSum",
+      "Mathlib.Data.Nat.Factorial.BigOperators",
+      "Mathlib.Order.Filter.AtTopBot.Archimedean",
+      "Mathlib.Order.Iterate",
+      "Mathlib.Topology.Algebra.Algebra",
+      "Mathlib.Topology.Algebra.InfiniteSum.Real",
+      "Mathlib.Topology.Instances.EReal.Lemmas",
+      "Mathlib.Topology.Instances.Rat"
+    ],
+    "Mathlib.Logic.Encodable.Lattice": [
+      "Mathlib.Logic.Encodable.Basic",
+      "Mathlib.Logic.Pairwise",
+      "Mathlib.Data.Set.Subsingleton"
+    ],
+    "Mathlib.Order.SetDissipate": [
+      "Mathlib.Order.SetAccumulate"
+    ],
+    "Mathlib.Topology.Algebra.InfiniteSum.Defs": [
+      "Mathlib.Algebra.BigOperators.Finprod",
+      "Mathlib.Topology.Algebra.InfiniteSum.SummationFilter",
+      "Mathlib.Topology.Separation.Hausdorff",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Preimage"
+    ],
+    "Mathlib.Data.Fin.VecNotation": [
+      "Mathlib.Data.Fin.Tuple.Basic"
+    ],
+    "Mathlib.Data.Finset.Piecewise": [
+      "Mathlib.Data.Finset.BooleanAlgebra",
+      "Mathlib.Data.Set.Piecewise",
+      "Mathlib.Order.Interval.Set.Basic"
+    ],
+    "Mathlib.Topology.Constructions.SumProd": [
+      "Mathlib.Topology.Homeomorph.Defs",
+      "Mathlib.Topology.Maps.OpenQuotient",
+      "Mathlib.Topology.Separation.SeparatedNhds"
+    ],
+    "Mathlib.Topology.NhdsSet": [
+      "Mathlib.Topology.Neighborhoods"
+    ],
+    "Mathlib.Topology.WithTopology": [
+      "Mathlib.Topology.Defs.Induced"
+    ],
+    "Mathlib.Data.Set.Constructions": [
+      "Mathlib.Data.Finset.Insert",
+      "Mathlib.Data.Set.Lattice"
+    ],
+    "Mathlib.Topology.Compactness.LocallyCompact": [
+      "Mathlib.Topology.Compactness.Compact"
+    ],
+    "Mathlib.Topology.Compactness.LocallyFinite": [
+      "Mathlib.Topology.LocallyFinite",
+      "Mathlib.Topology.Compactness.Compact"
+    ],
+    "Mathlib.Order.Zorn": [
+      "Mathlib.Order.CompleteLattice.Chain",
+      "Mathlib.Order.Minimal"
+    ],
+    "Mathlib.Topology.DiscreteSubset": [
+      "Mathlib.Tactic.TautoSet",
+      "Mathlib.Topology.Constructions",
+      "Mathlib.Data.Set.Subset",
+      "Mathlib.Topology.Separation.Basic"
     ]
   },
   "compiler_run": false,
