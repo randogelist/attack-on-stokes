@@ -94,6 +94,6 @@ theorem measure_iUnion_null_nat {s : Nat → Set α}
   have hle : μ (⋃ i, s i) ≤ 0 := by
     simpa only [h, tsum_zero] using
       (Nativizer02.MeasureFoundation.measure_iUnion_le (μ := μ) s)
-  exact le_antisymm hle (zero_le _)
+  exact le_antisymm hle bot_le
 
 end BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow
