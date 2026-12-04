@@ -8,10 +8,12 @@ and has zero mean, before any Leray projection. Native scalar
 synthesis identifies this construction with the actual spatial
 vector-field commutator.
 
-This candidate discharges the algebraic physical bracket calibration.
-Joint continuity in the original Fréchet topology remains a separate
-jet-product estimate. It is not replaced by continuity in the weaker
-critical Hilbert norm. Source candidate, no compiler receipt.
+The algebraic physical bracket calibration and its Fréchet
+continuity are developed through actual finite jet-product
+expressions. The final receiving theorem transports the bracket
+through the actual all-order tangent derivative. The bracket is
+not extended to the weaker critical Hilbert completion.
+Source candidate, no compiler receipt.
 -/
 namespace AttackOnStokes.Bridges.O4PeriodicLieCore
 
@@ -365,12 +367,252 @@ def calibratedBracket
   physical := GGH_PERIODIC_PHYSICAL_BRACKET_IDENTITY q
   continuous := hc
 
+/-- Native scalar synthesis of every spatial jet. The higher moments
+used here are the actual Fourier moments of the original physical datum. -/
+private theorem jet_moments (v : PhysicalData q) (w : List (Fin (q+2))) (i : Fin (q+2)) :
+    ∀ m : ℕ, Summable (fun l : Mode q => LatticeMoments.wienerWeight m l *
+      ‖D2_TORUS.derived w (fun k => Physical.coeff v.val k i) l‖) := by
+  induction w with
+  | nil =>
+    intro m
+    simpa [D2_TORUS.derived,D2_TORUS.multiplier] using
+      LatticeMoments.physical_moment_summable v.val v.property m i
+  | cons j w ih =>
+    intro m
+    simpa [D2_TORUS.derived,D2_TORUS.multiplier,mul_assoc] using
+      PhysicalFourierSynthesis.derivative_moments
+        (D2_TORUS.derived w (fun k => Physical.coeff v.val k i)) ih j m
+
+private theorem jet_scalar (v : PhysicalData q) (w : List (Fin (q+2)))
+    (i : Fin (q+2)) (x : Torus q) :
+    D2_TORUS.jetMap v w i x =
+      PhysicalFourierSynthesis.scalar
+        (D2_TORUS.derived w (fun l => Physical.coeff v.val l i)) x := by
+  have hs : Summable (fun l : Mode q =>
+      ‖D2_TORUS.derived w (fun k => Physical.coeff v.val k i) l‖) := by
+    simpa [LatticeMoments.wienerWeight] using jet_moments q v w i 0
+  exact D2_TORUS.wave_apply hs x
+
+private theorem jet_lift_smooth (v : PhysicalData q) (w : List (Fin (q+2)))
+    (i : Fin (q+2)) :
+    ContDiff ℝ ∞ (fun x : Space q => D2_TORUS.jetMap v w i (Periodic.quotientPoint x)) := by
+  simp_rw [jet_scalar]
+  exact PhysicalFourierSynthesis.scalar_contDiff _ (jet_moments q v w i)
+
+private theorem jet_lift_deriv (v : PhysicalData q) (w : List (Fin (q+2)))
+    (i j : Fin (q+2)) (x : Space q) :
+    fderiv ℝ (fun y : Space q => D2_TORUS.jetMap v w i (Periodic.quotientPoint y)) x
+      (EuclideanSpace.single j (1:ℝ)) =
+        D2_TORUS.jetMap v (j::w) i (Periodic.quotientPoint x) := by
+  simp_rw [jet_scalar]
+  have H := PhysicalFourierSynthesis.scalar_lift_fderiv_single
+    (D2_TORUS.derived w (fun l => Physical.coeff v.val l i))
+    (jet_moments q v w i) x j
+  simpa [D2_TORUS.derived,D2_TORUS.multiplier,
+    PhysicalFourierSynthesis.derivativeSymbol,mul_assoc] using H
+
+/-- Finite polynomial expressions in the original physical jet maps.
+The syntax is used only to implement repeated Leibniz rules. -/
+inductive JetExpr (q : ℕ) where
+  | left (w : List (Fin (q+2))) (i : Fin (q+2))
+  | right (w : List (Fin (q+2))) (i : Fin (q+2))
+  | plus (e f : JetExpr q)
+  | minus (e f : JetExpr q)
+  | times (e f : JetExpr q)
+
+namespace JetExpr
+
+def eval (h k : PhysicalData q) : JetExpr q → CMap q
+  | .left w i => D2_TORUS.jetMap h w i
+  | .right w i => D2_TORUS.jetMap k w i
+  | .plus e f => eval h k e+eval h k f
+  | .minus e f => eval h k e-eval h k f
+  | .times e f => eval h k e*eval h k f
+
+def diff (j : Fin (q+2)) : JetExpr q → JetExpr q
+  | .left w i => .left (j::w) i
+  | .right w i => .right (j::w) i
+  | .plus e f => .plus (diff j e) (diff j f)
+  | .minus e f => .minus (diff j e) (diff j f)
+  | .times e f => .plus (.times (diff j e) f) (.times e (diff j f))
+
+def iter : List (Fin (q+2)) → JetExpr q → JetExpr q
+  | [],e => e
+  | j::w,e => diff j (iter w e)
+
+theorem eval_lift_smooth (h k : PhysicalData q) (e : JetExpr q) :
+    ContDiff ℝ ∞ (fun x : Space q => eval q h k e (Periodic.quotientPoint x)) := by
+  induction e with
+  | left w i => exact jet_lift_smooth q h w i
+  | right w i => exact jet_lift_smooth q k w i
+  | plus e f he hf => exact he.add hf
+  | minus e f he hf => exact he.sub hf
+  | times e f he hf => exact he.mul hf
+
+/-- Differentiation of each expression is the actual derivative of
+its physical lift. Thus symbolic jets introduce no extra model. -/
+theorem eval_deriv (h k : PhysicalData q) (e : JetExpr q)
+    (j : Fin (q+2)) (x : Space q) :
+    fderiv ℝ (fun y : Space q => eval q h k e (Periodic.quotientPoint y)) x
+      (EuclideanSpace.single j (1:ℝ)) =
+        eval q h k (diff q j e) (Periodic.quotientPoint x) := by
+  induction e with
+  | left w i => exact jet_lift_deriv q h w i j x
+  | right w i => exact jet_lift_deriv q k w i j x
+  | plus e f he hf =>
+    change fderiv ℝ (fun y : Space q =>
+      eval q h k e (Periodic.quotientPoint y)+eval q h k f (Periodic.quotientPoint y)) x
+      (EuclideanSpace.single j (1:ℝ)) = _
+    rw [fderiv_fun_add ((eval_lift_smooth q h k e).differentiableAt (by simp))
+      ((eval_lift_smooth q h k f).differentiableAt (by simp))]
+    simpa [eval,diff,ContinuousLinearMap.add_apply,he,hf]
+  | minus e f he hf =>
+    change fderiv ℝ (fun y : Space q =>
+      eval q h k e (Periodic.quotientPoint y)-eval q h k f (Periodic.quotientPoint y)) x
+      (EuclideanSpace.single j (1:ℝ)) = _
+    rw [fderiv_fun_sub ((eval_lift_smooth q h k e).differentiableAt (by simp))
+      ((eval_lift_smooth q h k f).differentiableAt (by simp))]
+    simpa [eval,diff,ContinuousLinearMap.sub_apply,he,hf]
+  | times e f he hf =>
+    change fderiv ℝ (fun y : Space q =>
+      eval q h k e (Periodic.quotientPoint y)*eval q h k f (Periodic.quotientPoint y)) x
+      (EuclideanSpace.single j (1:ℝ)) = _
+    rw [fderiv_fun_mul ((eval_lift_smooth q h k e).differentiableAt (by simp))
+      ((eval_lift_smooth q h k f).differentiableAt (by simp))]
+    simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,
+      he,hf,smul_eq_mul,eval,diff,ContinuousMap.add_apply,ContinuousMap.mul_apply]
+    ring
+
+end JetExpr
+
+private def bracketExpr (j i : Fin (q+2)) : JetExpr q :=
+  .minus (.times (.left [] j) (.right [j] i))
+    (.times (.right [] j) (.left [j] i))
+
+private theorem bracketJet_base (h k : DataTower q) (i : Fin (q+2)) (x : Space q) :
+    D2_TORUS.jetMap (decodeTower q (bracket q h k)) [] i (Periodic.quotientPoint x) =
+      ∑ j : Fin (q+2), JetExpr.eval q (decodeTower q h) (decodeTower q k)
+        (bracketExpr q j i) (Periodic.quotientPoint x) := by
+  have E := congrArg (fun v : Space q => v i)
+    (congrFun (GGH_PERIODIC_PHYSICAL_BRACKET_IDENTITY q h k) x)
+  change (decodeTower q (bracket q h k)).val (Periodic.quotientPoint x) i =
+    (fderiv ℝ (lift q k) x (lift q h x)) i -
+      (fderiv ℝ (lift q h) x (lift q k x)) i at E
+  have H : (decodeTower q (bracket q h k)).val (Periodic.quotientPoint x) i =
+      ∑ j : Fin (q+2), (lift q h x j*partial q k i j x-lift q k x j*partial q h i j x) := by
+    rw [E,← sum_direction q h k x i,← sum_direction q k h x i,Finset.sum_sub_distrib]
+  rw [D2_TORUS.jetMap_eq]
+  change ((decodeTower q (bracket q h k)).val (Periodic.quotientPoint x) i:ℂ) = _
+  rw [H,Complex.ofReal_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [bracketExpr,JetExpr.eval,ContinuousMap.sub_apply,ContinuousMap.mul_apply,
+    D2_TORUS.jetMap_eq,D2_TORUS.jets]
+  rw [partial_eq q k i j x,partial_eq q h i j x]
+  rfl
+
+/-- Every jet of the literal physical commutator is a finite polynomial
+in input jets. This is the native all-order Leibniz estimate underlying
+Fréchet continuity; the proof uses the actual calibrated spatial
+derivatives rather than an abstract topological bracket assumption. -/
+theorem bracketJet_lift (h k : DataTower q) (w : List (Fin (q+2)))
+    (i : Fin (q+2)) (x : Space q) :
+    D2_TORUS.jetMap (decodeTower q (bracket q h k)) w i (Periodic.quotientPoint x) =
+      ∑ j : Fin (q+2), JetExpr.eval q (decodeTower q h) (decodeTower q k)
+        (JetExpr.iter q w (bracketExpr q j i)) (Periodic.quotientPoint x) := by
+  induction w generalizing x with
+  | nil => exact bracketJet_base q h k i x
+  | cons l w ih =>
+    rw [← jet_lift_deriv q (decodeTower q (bracket q h k)) w i l x]
+    have eq : (fun y : Space q =>
+      D2_TORUS.jetMap (decodeTower q (bracket q h k)) w i (Periodic.quotientPoint y)) =
+      (fun y : Space q => ∑ j : Fin (q+2),
+        JetExpr.eval q (decodeTower q h) (decodeTower q k)
+          (JetExpr.iter q w (bracketExpr q j i)) (Periodic.quotientPoint y)) := funext ih
+    rw [eq,fderiv_fun_sum (fun j _ =>
+      (JetExpr.eval_lift_smooth q _ _ (JetExpr.iter q w (bracketExpr q j i))).differentiableAt
+        (by simp))]
+    simp only [ContinuousLinearMap.sum_apply,JetExpr.eval_deriv,JetExpr.iter]
+
+theorem bracketJet_eq (h k : DataTower q) (w : List (Fin (q+2)))
+    (i : Fin (q+2)) :
+    D2_TORUS.jetMap (decodeTower q (bracket q h k)) w i =
+      ∑ j : Fin (q+2), JetExpr.eval q (decodeTower q h) (decodeTower q k)
+        (JetExpr.iter q w (bracketExpr q j i)) := by
+  ext x
+  have hex (j : Fin (q+2)) : ∃ r : ℝ, (r:UnitAddCircle) = x j :=
+    QuotientAddGroup.mk_surjective (x j)
+  choose r hr using hex
+  let y : Space q := WithLp.toLp 2 r
+  have ey : Periodic.quotientPoint y = x := funext hr
+  simpa only [ey,ContinuousMap.sum_apply] using bracketJet_lift q h k w i y
+
+private theorem jet_on_tower_continuous (w : List (Fin (q+2))) (i : Fin (q+2)) :
+    Continuous (fun a : DataTower q => D2_TORUS.jetMap (decodeTower q a) w i) := by
+  letI : TopologicalSpace (PhysicalData q) := D2_TORUS.physicalTopology (q+2)
+  have hc : Continuous (fun a : PhysicalData q => fun w i => D2_TORUS.jetMap a w i) :=
+    continuous_induced_dom
+  exact (continuous_apply i).comp ((continuous_apply w).comp
+    (hc.comp (continuous_decodeTower q)))
+
+private theorem expr_continuous (e : JetExpr q) :
+    Continuous (fun p : DataTower q × DataTower q =>
+      JetExpr.eval q (decodeTower q p.1) (decodeTower q p.2) e) := by
+  induction e with
+  | left w i => exact (jet_on_tower_continuous q w i).comp continuous_fst
+  | right w i => exact (jet_on_tower_continuous q w i).comp continuous_snd
+  | plus e f he hf => exact he.add hf
+  | minus e f he hf => exact he.sub hf
+  | times e f he hf => exact he.mul hf
+
+/-- The actual smooth bracket is continuous in the cofinal Fréchet
+topology. This completes the native algebraic and topological
+calibration, without extending the bracket to the critical completion. -/
+theorem GGH_PERIODIC_PHYSICAL_BRACKET_CONTINUOUS :
+    Continuous (fun p : DataTower q × DataTower q => bracket q p.1 p.2) := by
+  letI : TopologicalSpace (PhysicalData q) := D2_TORUS.physicalTopology (q+2)
+  have H : Continuous (fun p : DataTower q × DataTower q =>
+      decodeTower q (bracket q p.1 p.2)) := by
+    apply continuous_induced_rng.mpr
+    apply continuous_pi
+    intro w
+    apply continuous_pi
+    intro i
+    have hc : Continuous (fun p : DataTower q × DataTower q =>
+        ∑ j : Fin (q+2), JetExpr.eval q (decodeTower q p.1) (decodeTower q p.2)
+          (JetExpr.iter q w (bracketExpr q j i))) :=
+      continuous_finset_sum _ (fun j _ => expr_continuous q _)
+    exact hc.congr (fun p => (bracketJet_eq q p.1 p.2 w i).symm)
+  exact ((O4PeriodicFrechetDatum.continuous_encodeTower q).comp H).congr
+    (fun p => encode_decodeTower q (bracket q p.1 p.2))
+
+/-- The native smooth Lie-core input for the actual Fréchet tangent
+module, with both obligations constructed on the original datum. -/
+def nativeBracket : O4PeriodicTangent.PhysicalBracket q :=
+  calibratedBracket q (GGH_PERIODIC_PHYSICAL_BRACKET_CONTINUOUS q)
+
+/-- Transport the exact physical commutator through the actual
+derivative of the admitted global solution chart. -/
+theorem GGH_PERIODIC_GLOBAL_TANGENT_LIE {ν : ℝ} (hν : 0 < ν)
+    (a : DataTower q) (ha : a ∈ O4PeriodicTrajectoryTower.domain q hν) :
+    let e := O4PeriodicTangent.tangentEquiv q hν a ha
+    let b := fun x y : O4PeriodicTangent.TangentFibre q hν a ha =>
+      e (bracket q (e.symm x) (e.symm y))
+    Continuous (fun p : O4PeriodicTangent.TangentFibre q hν a ha ×
+      O4PeriodicTangent.TangentFibre q hν a ha => b p.1 p.2) ∧
+    (∀ x y z, b x (b y z)-b y (b x z) = b (b x y) z) ∧
+    ∀ h k, b (e h) (e k) = e (bracket q h k) :=
+  O4PeriodicTangent.GGH_PERIODIC_TANGENT_LIE_TRANSPORT q hν (nativeBracket q) a ha
+
 #check @GGH_PERIODIC_PHYSICAL_BRACKET_CONSTRAINT
 #check @bracketData_coeff
 #check @bracketData_eval
 #check @bracket_lift_divergence
 #check @GGH_PERIODIC_PHYSICAL_BRACKET_IDENTITY
 #check @calibratedBracket
+#check @GGH_PERIODIC_PHYSICAL_BRACKET_CONTINUOUS
+#check @nativeBracket
+#check @GGH_PERIODIC_GLOBAL_TANGENT_LIE
 
 end
 end AttackOnStokes.Bridges.O4PeriodicLieCore
