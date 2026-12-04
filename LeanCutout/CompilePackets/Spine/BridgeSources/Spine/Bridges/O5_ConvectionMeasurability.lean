@@ -148,8 +148,11 @@ theorem clippedProductEnergy_ae (R : ℝ) (hR : 0 ≤ R)
   let b₀ := scalarClip R (h x)
   have h₁ : |a₀+b₀| ≤ 2*R := (abs_add_le _ _).trans
     (by linarith [(scalarClip_abs_le hR (f x)).1,(scalarClip_abs_le hR (h x)).1])
-  have h₂ : |a₀-b₀| ≤ 2*R := (abs_sub _ _).trans
-    (by linarith [(scalarClip_abs_le hR (f x)).1,(scalarClip_abs_le hR (h x)).1])
+  have h₂ : |a₀-b₀| ≤ 2*R := by
+    rw [sub_eq_add_neg]
+    apply (abs_add_le _ _).trans
+    rw [abs_neg]
+    linarith [(scalarClip_abs_le hR (f x)).1,(scalarClip_abs_le hR (h x)).1]
   change (1/4:ℝ)*(scalarClipSquare (2*R) (a₀+b₀)-
     scalarClipSquare (2*R) (a₀-b₀)) = a₀*b₀
   unfold scalarClipSquare
@@ -219,14 +222,16 @@ theorem realRate_aemeasurable_of_tendsto {I : Type*} [MeasurableSpace I]
     ENNReal.aemeasurable_of_tendsto (fun n => (hF n).neg.ennreal_ofReal)
       (hN.mono fun t ht => (ENNReal.continuous_ofReal.tendsto (-N t)).comp ht.neg)
   have H := hp.ennreal_toReal.sub hm.ennreal_toReal
-  convert H using 1
-  funext t
-  by_cases h : 0 ≤ N t
-  · rw [ENNReal.toReal_ofReal h,ENNReal.ofReal_eq_zero.mpr (neg_nonpos.mpr h),
-      ENNReal.toReal_zero,sub_zero]
-  · have h' : N t ≤ 0 := le_of_not_ge h
-    rw [ENNReal.ofReal_eq_zero.mpr h',ENNReal.toReal_zero,
-      ENNReal.toReal_ofReal (neg_nonneg.mpr h'),zero_sub,neg_neg]
+  have he : (fun t => (ENNReal.ofReal (N t)).toReal -
+      (ENNReal.ofReal (-N t)).toReal) = N := by
+    funext t
+    by_cases h : 0 ≤ N t
+    · rw [ENNReal.toReal_ofReal h,ENNReal.ofReal_eq_zero.mpr (neg_nonpos.mpr h),
+        ENNReal.toReal_zero,sub_zero]
+    · have h' : N t ≤ 0 := le_of_not_ge h
+      rw [ENNReal.ofReal_eq_zero.mpr h',ENNReal.toReal_zero,
+        ENNReal.toReal_ofReal (neg_nonneg.mpr h'),zero_sub,neg_neg]
+  exact he ▸ H
 
 /-- Measurable time rate from the actual scalar L² classes. No
 pointwise joint evaluation map on L² is required. -/
