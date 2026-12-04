@@ -178,7 +178,7 @@ theorem meanGraph_of_witness {ν : ℝ} {a : S} {n : ℕ}
     _ = 0 := by rw [p.2.mean hz t.1 t.2.1,inner_zero_right]
 
 /-- Supply the graph energy inequalities once the gradient charge is
-identified almost everywhere with the original physical dissipation.
+bounded above almost everywhere by the original physical dissipation.
 The calibration hypothesis is stated explicitly, without weakening
 the original energy-path predicate. -/
 theorem energyGraph_of_witness {ν : ℝ} {a : S} {n : ℕ}
@@ -186,7 +186,7 @@ theorem energyGraph_of_witness {ν : ℝ} {a : S} {n : ℕ}
     (hae : p.1 =ᵐ[volume.restrict (Icc 0 (horizon n))] extendPath M u)
     (hν : 0 < ν) (G : Field M → ℝ≥0∞)
     (hG : ∀ᵐ r ∂volume.restrict (Icc 0 (horizon n)),
-      G (p.1 r) = ENNReal.ofReal (dissip M p.2.grad r)) :
+      G (p.1 r) ≤ ENNReal.ofReal (dissip M p.2.grad r)) :
     (a,u) ∈ energyGraph (S:=S) M ν n G := by
   have agree := prefix_agreement_of_ae M p u hae
   unfold energyGraph
@@ -199,25 +199,26 @@ theorem energyGraph_of_witness {ν : ℝ} {a : S} {n : ℕ}
     (p.2.finiteDissipation t.1 t.2.1).mono_set (Icc_subset_Icc s.2.1 le_rfl)
   have hsub : Icc s.1 t.1 ⊆ Icc (0:ℝ) (horizon n) :=
     Icc_subset_Icc s.2.1 t.2.2
-  have he : windowDissipation M n G s.1 t.1 u =
+  have he : windowDissipation M n G s.1 t.1 u ≤
       ENNReal.ofReal (∫ r in Icc s.1 t.1,f r) := by
     unfold windowDissipation
     rw [ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall (dissip_nonnegative M _))]
-    apply lintegral_congr_ae
+    apply lintegral_mono_ae
     filter_upwards [hG.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl)),
       ae_restrict_mem measurableSet_Icc] with r hr hrt
-    rw [← agree r (hsub hrt),hr]
+    rw [← agree r (hsub hrt)]
+    exact hr
   refine ⟨?_,?_⟩
   · exact (le_add_of_nonneg_right (mul_nonneg (by positivity) hn)).trans h
   · change windowDissipation M n G s.1 t.1 u ≤
       ENNReal.ofReal ((‖extendPath M u s.1‖^2 - ‖extendPath M u t.1‖^2)/(2*ν))
-    rw [he]
+    apply he.trans
     apply ENNReal.ofReal_le_ofReal
     apply (le_div_iff₀ (show 0 < 2*ν by positivity)).2
     linarith only [h]
 
 /-- The remaining capture obligations are only an a.e. continuous
-prefix representative, the physical gradient identity, and time-local
+prefix representative, the physical gradient upper bound, and time-local
 integrated weak momentum. Divergence, mean, initial trace and all
 energy inequalities are supplied by the actual weak witness. -/
 theorem physicalPrefixGraph_of_witness {ν : ℝ} {a : S} {n : ℕ}
@@ -227,7 +228,7 @@ theorem physicalPrefixGraph_of_witness {ν : ℝ} {a : S} {n : ℕ}
     (hfinite : M.zeroMean = true → IsFiniteMeasure M.μ)
     (G : Field M → ℝ≥0∞)
     (hG : ∀ᵐ r ∂volume.restrict (Icc 0 (horizon n)),
-      G (p.1 r) = ENNReal.ofReal (dissip M p.2.grad r))
+      G (p.1 r) ≤ ENNReal.ofReal (dissip M p.2.grad r))
     (hmomentum : (a,u) ∈ momentumGraph M datum ν n) :
     (a,u) ∈ physicalPrefixGraph M datum ν n G := by
   have agree := prefix_agreement_of_ae M p u hae
@@ -237,6 +238,20 @@ theorem physicalPrefixGraph_of_witness {ν : ℝ} {a : S} {n : ℕ}
     meanGraph_of_witness M datum p u hae hfinite,
     energyGraph_of_witness M datum p u hae hν G hG⟩
 
+/-- Only the periodic native domain asks for a vector mean, and
+its measure is the product of probability Haar measures. -/
+theorem native_mean_finite (d : ℕ) (Ω : Domain) :
+    (model d Ω).zeroMean = true → IsFiniteMeasure (model d Ω).μ := by
+  cases Ω
+  · intro _
+    change IsFiniteMeasure (Measure.pi (fun _ : Fin d =>
+      (AddCircle.haarAddCircle : Measure (AddCircle (1:ℝ)))))
+    infer_instance
+  · intro h
+    change false = true at h
+    cases h
+
+#check @native_mean_finite
 #check @prefix_agreement_of_ae
 #check @allStartEnergy_of_continuous
 #check @physicalPrefixGraph_of_witness
