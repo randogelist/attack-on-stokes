@@ -281,3 +281,50 @@ extraction, not a fully enumerated or Mathlib-free import closure. The rfl
 compatibility proofs and adapted call sites require native elaboration;
 no compile or kernel audit was performed. No public MMSM statement,
 caller source, manifest, provider pin, toolchain or evidence state changes.
+
+## Batch N02.6 — ENNReal series and positive error budgets
+
+Base: `6488766b81028a562dbf2dc070ac3c1fd92ea1dc`. Classification: **PREPARED_UNCOMPILED**.
+New module: `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/SeriesCore.lean` (15 declarations, 98 cumulative N02 declarations).
+
+The local ENNReal series layer reproduces the pinned finite-supremum
+summability construction, NNReal coercion, product and additive sums.
+The comparison lemmas use the local finite-subset supremum formula. The
+real geometric-series proof, positive encoded sequence, NNReal budget and
+ENNReal budget are copied with project-owned dependency links. In particular,
+the countable-cover outer-measure constructor now explicitly uses the local
+positive budget and series identities; CountableCore and InducedCore also
+use the local sum comparison/summability results.
+
+New declaration-level inventory:
+- `hasSum_coe`
+- `tsum_coe_eq`
+- `hasSum`
+- `summable`
+- `tsum_eq_iSup_sum`
+- `tsum_prod`
+- `tsum_add`
+- `tsum_le_tsum`
+- `sum_le_tsum`
+- `le_tsum`
+- `hasSum_geometric_of_lt_one`
+- `hasSum_geometric_two'`
+- `posSumOfEncodable`
+- `exists_pos_sum_nnreal`
+- `exists_pos_sum_of_countable`
+
+Pinned upstream source:
+- [InfiniteSum/ENNReal.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean)
+- [SpecificLimits/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecificLimits/Basic.lean)
+
+Remaining boundaries include canonical ENNReal/NNReal/Real, HasSum,
+Summable, finite sums and topology, `tendsto_atTop_iSup`, the generic
+summable product/addition proofs, `tendsto_pow_atTop_nhds_zero_of_lt_one`,
+`hasSum_iff_tendsto_nat_of_nonneg`, `geom_sum_eq`, geometric-series scalar
+multiplication, `Summable.comp_injective`, `hasSum_le_inj`, summation-filter
+and encoding infrastructure, and the previous canonical carrier and
+compatibility dependencies. The additional explicit imports are existing
+foundation modules, not evidence of reduced transitive Mathlib imports.
+No native compilation, kernel audit, proof certification or evidence promotion.
+No public MMSM statement, caller source, manifest, provider pin or toolchain
+is changed.

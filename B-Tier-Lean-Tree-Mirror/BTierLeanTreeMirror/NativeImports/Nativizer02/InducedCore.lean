@@ -45,7 +45,7 @@ theorem le_ofFunction {μ : OuterMeasure α} :
   ⟨fun H s => le_trans (H s) (ofFunction_le s), fun H _ =>
     le_iInf fun f =>
       le_iInf fun hs =>
-        le_trans (μ.mono hs) <| le_trans (CountableCore.outerMeasure_iUnion_le μ f) <| ENNReal.tsum_le_tsum fun _ => H _⟩
+        le_trans (μ.mono hs) <| le_trans (CountableCore.outerMeasure_iUnion_le μ f) <| SeriesCore.tsum_le_tsum fun _ => H _⟩
 
 end OfFunction
 
@@ -76,7 +76,7 @@ theorem extend_iUnion_le_tsum_nat' (s : ℕ → Set α) :
     funext i
     apply extend_eq _ (h i)
   · obtain ⟨i, hi⟩ := h
-    exact le_trans (le_iInf fun h => hi.elim h) (ENNReal.le_tsum i)
+    exact le_trans (le_iInf fun h => hi.elim h) (SeriesCore.le_tsum i)
 
 include m_mono in
 theorem extend_mono' ⦃s₁ s₂ : Set α⦄ (h₁ : P s₁) (hs : s₁ ⊆ s₂) : ConstructorCore.massExtend m s₁ ≤ ConstructorCore.massExtend m s₂ := by

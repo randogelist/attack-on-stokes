@@ -19,6 +19,7 @@ using the canonical summation-filter and finite-sum interfaces. Additional sourc
 Topology/Algebra/InfiniteSum/Basic.lean and Defs.lean.
 PREPARED_UNCOMPILED.
 -/
+import BTierLeanTreeMirror.NativeImports.Nativizer02.SeriesCore
 import Mathlib.MeasureTheory.Measure.NullMeasurable
 
 open Set Function Filter Encodable MeasureTheory ENNReal
@@ -52,7 +53,7 @@ This specializes the upstream injective sum-reindexing argument. -/
 theorem tsum_eq_of_injective {γ δ : Type*} {g : γ → δ} (hg : Injective g)
     {f : δ → ℝ≥0∞} (hf : ∀ y, y ∉ Set.range g → f y = 0) :
     (∑' x, f (g x)) = ∑' y, f y := by
-  have hs : HasSum f (∑' y, f y) := ENNReal.summable.hasSum
+  have hs : HasSum f (∑' y, f y) := SeriesCore.summable.hasSum
   have hs' : HasSum (f ∘ g) (∑' y, f y) := (CountableCore.hasSum_iff hg hf).2 hs
   exact hs'.tsum_eq
 
@@ -175,7 +176,7 @@ theorem outerMeasure_iUnion_le {ι : Type*} [Countable ι]
     _ ≤ ∑' i, m (disjointedNat t i) :=
       m.iUnion_nat _ (disjoint_disjointedNat t)
     _ ≤ ∑' i, m (t i) :=
-      ENNReal.tsum_le_tsum fun i => m.mono (disjointedNat_subset t i)
+      SeriesCore.tsum_le_tsum fun i => m.mono (disjointedNat_subset t i)
 
 end NaturalDisjointification
 

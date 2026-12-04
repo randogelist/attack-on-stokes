@@ -56,21 +56,21 @@ def ofFunctionNative (m : Set α → ℝ≥0∞) (m_empty : m ∅ = 0) : OuterMe
     iUnion_nat := fun s _ =>
       ENNReal.le_of_forall_pos_le_add <| by
         intro ε hε (hb : (∑' i, μ (s i)) < ∞)
-        rcases ENNReal.exists_pos_sum_of_countable (ENNReal.coe_pos.2 hε).ne' ℕ with ⟨ε', hε', hl⟩
+        rcases SeriesCore.exists_pos_sum_of_countable (ENNReal.coe_pos.2 hε).ne' ℕ with ⟨ε', hε', hl⟩
         grw [← hl]
-        rw [← ENNReal.tsum_add]
+        rw [← SeriesCore.tsum_add]
         choose f hf using
           show ∀ i, ∃ f : ℕ → Set α, (s i ⊆ ⋃ i, f i) ∧ (∑' i, m (f i)) < μ (s i) + ε' i by
             intro i
             have : μ (s i) < μ (s i) + ε' i :=
-              ENNReal.lt_add_right (ne_top_of_le_ne_top hb.ne <| ENNReal.le_tsum _)
+              ENNReal.lt_add_right (ne_top_of_le_ne_top hb.ne <| SeriesCore.le_tsum _)
                 (by simpa using (hε' i).ne')
             rcases iInf_lt_iff.mp this with ⟨t, ht⟩
             exists t
             contrapose! ht
             exact le_iInf ht
-        refine le_trans ?_ (ENNReal.tsum_le_tsum fun i => le_of_lt (hf i).2)
-        rw [← ENNReal.tsum_prod, ← Nat.pairEquiv.symm.tsum_eq]
+        refine le_trans ?_ (SeriesCore.tsum_le_tsum fun i => le_of_lt (hf i).2)
+        rw [← SeriesCore.tsum_prod, ← Nat.pairEquiv.symm.tsum_eq]
         refine iInf_le_of_le _ (iInf_le _ ?_)
         apply iUnion_subset
         intro i
