@@ -50,20 +50,21 @@ theorem serrin_young_absorb {ν K U X Y : ℝ}
   have h1 : 2*X*b ≤ (ν/2)*X^2 + 2*c*X := by
     have H := sq_nonneg (ν*X-2*b)
     have hbc : b^2 = ν*c*X := by rw [hb,hc]; ring
-    apply (le_of_mul_le_mul_left ?_ hν)
+    apply (mul_le_mul_left₀ hν).mp
     nlinarith only [H,hbc]
   have h2 : 2*c*X ≤ (ν/2)*X^2 + (2/ν)*c^2 := by
     have H := sq_nonneg (ν*X-2*c)
-    apply (le_of_mul_le_mul_left ?_ hν)
+    apply (mul_le_mul_left₀ hν).mp
     have hdiv : ν*(2/ν*c^2) = 2*c^2 := by field_simp
     nlinarith only [H,hdiv]
   have he : (2/ν)*c^2 = (2*K^4/ν^3)*U^4*Y^2 := by
     dsimp [c]
     field_simp
     <;> ring
-  rw [← he]
-  change 2*X*b ≤ _
-  linarith only [h1,h2]
+  calc
+    2*K*U*X*Real.sqrt (Y*X) = 2*X*b := by dsimp [b]; ring
+    _ ≤ ν*X^2 + (2/ν)*c^2 := by linarith only [h1,h2]
+    _ = _ := by rw [he]
 
 private theorem primitive_continuous {f : ℝ → ℝ} {T : ℝ}
     (hT : 0 ≤ T) (hf : IntegrableOn f (Icc 0 T)) :
@@ -308,8 +309,56 @@ theorem GGH_PREFIX_COMPARISON_OF_RELATIVE_ENERGY
   rw [comparisonEnergy_on_window M p u t ht] at H
   exact sub_eq_zero.mp (norm_eq_zero.mp (by nlinarith [norm_nonneg (p.1 t-extendPath M u t)]))
 
+/-- For members of the physical test graph the relative energy is
+bounded by four times the original squared L² norm. This is obtained
+from the actual native kinetic-energy inequality on each side. -/
+theorem comparisonEnergy_bounded_of_graph {S : Type*}
+    (datum : S → Field M) (G : Field M → ℝ≥0∞)
+    {ν : ℝ} (hν : 0 < ν) {a : S} {n : ℕ}
+    (p : LHPath M ν (datum a)) (u : PrefixPath M n)
+    (hu : (a,u) ∈ physicalPrefixGraph M datum ν n G) :
+    ∀ t ∈ Icc 0 (horizon n),
+      comparisonEnergy M p u t ≤ 4*‖datum a‖^2 := by
+  intro t ht
+  have hp := p.2.energy t ht.1
+  have hg0 : 0 ≤ ∫ r in Icc 0 t, dissip M p.2.grad r :=
+    integral_nonneg (fun _ => integral_nonneg
+      (fun _ => Finset.sum_nonneg fun _ _ => sq_nonneg _))
+  have hp2 : ‖p.1 t‖^2 ≤ ‖datum a‖^2 :=
+    (le_add_of_nonneg_right (mul_nonneg (by positivity) hg0)).trans hp
+  have htrace : extendPath M u 0 = datum a := hu.1.1
+  have henergy : (a,u) ∈ energyGraph (S:=S) M ν n G := hu.2.2.2
+  have hzero : (0:ℝ) ∈ Icc 0 (horizon n) :=
+    ⟨le_rfl,comparison_horizon_nonneg n⟩
+  have huv : u ∈ intervalEnergySet M n G ν 0 t := by
+    unfold energyGraph at henergy
+    exact mem_iInter.mp (mem_iInter.mp (mem_iInter.mp henergy ⟨0,hzero⟩) ⟨t,ht⟩) ht.1
+  have hu2 : ‖extendPath M u t‖^2 ≤ ‖datum a‖^2 := by
+    simpa only [htrace] using huv.1
+  rw [comparisonEnergy_on_window M p u t ht]
+  have htri := norm_sub_le (p.1 t) (extendPath M u t)
+  have hs := pow_le_pow_left₀ (norm_nonneg _) htri 2
+  nlinarith only [hs,hp2,hu2,sq_nonneg (‖p.1 t‖-‖extendPath M u t‖)]
+
+/-- Same-datum comparison for the exact graph used by MMSM.
+All scalar, Borel, and energy-boundedness hypotheses are derived.
+Only the physical cross-testing inequality is supplied externally. -/
+theorem GGH_PHYSICAL_PREFIX_COMPARE_OF_CROSS_TEST
+    {S : Type*} (datum : S → Field M)
+    (mid G : Field M → ℝ≥0∞) (hm : Measurable mid)
+    {ν C : ℝ} (hν : 0 < ν) (hC : 0 ≤ C) {a : S} {n : ℕ}
+    (p : LHPath M ν (datum a)) (u : PrefixPath M n)
+    (hu : (a,u) ∈ finitePrefixGraph M mid ν n (physicalPrefixGraph M datum ν n G))
+    (crossTest : ∀ t ∈ Icc 0 (horizon n),
+      comparisonEnergy M p u t ≤
+        ∫ r in (0:ℝ)..t, serrinCoefficient M mid C ν u r * comparisonEnergy M p u r) :
+    ∀ t ∈ Icc 0 (horizon n), p.1 t = extendPath M u t :=
+  GGH_PREFIX_COMPARISON_OF_RELATIVE_ENERGY M mid hm hC p u hu.2
+    ⟨4*‖datum a‖^2,comparisonEnergy_bounded_of_graph M datum G hν p u hu.1⟩ crossTest
+
 end Native
 
+#check @GGH_PHYSICAL_PREFIX_COMPARE_OF_CROSS_TEST
 #check @serrin_young_absorb
 #check @integral_relativeEnergy_zero
 #check @serrinCoefficient_integral
