@@ -1,63 +1,58 @@
 # Attack on Stokes
 
+## Reduced project input
+
+Routine reparsing now uses this small set:
+
+1. [`PROJECT_GOAL.txt`](PROJECT_GOAL.txt)
+2. [`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean)
+3. [`endpoints/MMSM_ENDPOINTS.json`](endpoints/MMSM_ENDPOINTS.json)
+4. [`ci/workflow.json`](ci/workflow.json)
+5. [`lean-toolchain`](lean-toolchain)
+
+Read [`AGENTS.md`](AGENTS.md) when modifying repository source and
+[`CI_WORKFLOW.md`](CI_WORKFLOW.md) only when native execution or evidence is in
+scope.
+
 ## MMSM · canonical B-Tier spine
 
-The single B-Tier entry point is
-[`B-Tier-Lean-Tree-Mirror`](B-Tier-Lean-Tree-Mirror/).
+For every finite `d >= 2`, both `T^d` and `R^d`, and every `nu > 0`, choose one
+fixed Gaussian law per dimension and domain and prove
 
-Its target is
+```text
+A_infinity subset Reg_infinity
+mu(A_infinity) = 1
+```
 
-\[
-\forall d\ge2,\quad \Omega\in\{\mathbb T^d,\mathbb R^d\},\quad
-\forall \nu>0:\qquad
-A_\infty\subseteq\operatorname{Reg}_\infty,
-\quad \mu_{d,\Omega}(A_\infty)=1.
-\]
-
-One probability law is fixed for each dimension and domain before viscosity,
-horizon, or certificate budget is varied.
+The live logical assembly is:
 
 ```text
 selected global model
-  → M4 → M3 → M1/M2 → exact-readout soundness
-  → window provider OR fixed-law action provider
-  → full selected mass
-  → all dimensions, both domains, all positive viscosities
+  -> M4 -> M3 -> M1/M2 -> exact-readout soundness
+  -> finite-window provider OR fixed-law action provider
+  -> full selected mass
+  -> all dimensions, both domains, all positive viscosities
 ```
 
-The complete live B-Tier logic is in:
+The canonical source is
+[`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean).
+Every cell still needs native analytic providers; this organization does not
+claim proof or certification.
 
-```text
-B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
-```
+## Supporting GGH material
 
-```lean
-import BTierLeanTreeMirror
-```
+The abstract Candidate One interface now lives at [`Spine/GGH.lean`](Spine/GGH.lean),
+and its frozen endpoint statement at
+[`endpoints/GGH_ENDPOINT.txt`](endpoints/GGH_ENDPOINT.txt). They support the
+macro GGH representation goal without enlarging the routine MMSM input set.
 
-Every quantified cell still requires a native spine, measurability of the
-selected admitted image, and one fixed-law full-mass provider. This
-organization does not promote proof or certification status.
+## Registers
 
-## Endpoint registers
+[MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) ·
+[3D specialization](endpoints/STRONG_MEASUREMAN_THEOREMS.md) ·
+[broader frontier](endpoints/MAIN_FRONTIER.json) ·
+[reduced input map](endpoints/ROOT_INPUT.md)
 
-[MMSM canonical endpoints](endpoints/MMSM_ENDPOINTS.md) ·
-[MMSM machine register](endpoints/MMSM_ENDPOINTS.json) ·
-[3D specialization register](endpoints/STRONG_MEASUREMAN_THEOREMS.md) ·
-[broader M1–M11 frontier](endpoints/MAIN_FRONTIER.json)
-
-The old E0–E6 and Major-Major paths are retired compatibility labels. The
-canonical register records their replacements.
-
-## Project references
-
-[Project goal](PROJECT_GOAL.txt) ·
-[Unforced GGH](docs/UNFORCED.md) ·
-[GGH characterisation](docs/CHARACTERISATION.md) ·
-[PriorityBase](PriorityBase/README.md)
-
-## Verification boundary
-
-New Lean work checks require an explicitly assigned native E-worker through
-[CI_WORKFLOW.md](CI_WORKFLOW.md). A work pass, theorem audit, final
-certification, database admission, and publication are distinct states.
+No assistant-local Lean, Lake, kernel audit, or hashing is authorized. Native
+work requires an explicitly assigned E: worker, and a work pass remains
+separate from final certification and publication.
