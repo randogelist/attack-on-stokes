@@ -139,6 +139,38 @@ theorem reindexed_cut_strong (d : ℕ) (hom : Bool)
 
 end Index
 
+section ReindexedGraph
+open GraphData
+open AttackOnStokes
+variable (d : ℕ) (hom : Bool)
+variable {T ν c : ℝ} {hT : 0 < T} {hν : 0 < ν}
+local notation "G" => FourierTrace.periodic d hom
+variable (emb : Bounded G (!hom) hT hν c) (hc : 0 ≤ c)
+
+/-- Convergence along the exact original radius-N family, without
+identifying it with the probability law of some other subsequence.
+The remaining input is the time-dependent equation calibration of
+the original tower with these projected graph hits. -/
+theorem reindexed_band_actions_tendsto
+    (B : H G →L[ℝ] H G →L[ℝ] H G) (sym : ∀ x y, B x y = B y x)
+    (a : H G) (x : Data G T) (u : ℕ → Data G T) (r : ℕ)
+    (hx : criticalDuhamelGraph (quadratic G emb hc B) x =
+      (ResponseCoordinates.coordinates G hν).symm (a,0))
+    (hit : ∀ N, criticalDuhamelGraph
+      (quadratic G emb hc (projectB (StokesSpectrum.P G (bandIndex hom N)) B))
+        (u N) =
+      (ResponseCoordinates.coordinates G hν).symm
+        (StokesSpectrum.P G (bandIndex hom N) a,0)) :
+    Tendsto (fun N => slabAction G emb hc r (u N)) atTop
+      (𝓝 (slabAction G emb hc r x)) := by
+  apply (slabAction_continuous G emb hc r).continuousAt.tendsto.comp
+  exact native_projected_hits_of_strong G emb hc B sym
+    (fun N => StokesSpectrum.P G (bandIndex hom N))
+    (fun N => band_norm G (bandIndex hom N))
+    (reindexed_cut_strong d hom) a x u hx hit
+
+end ReindexedGraph
+
 section Physical
 
 open D3_QFB.EnergyPath
@@ -244,8 +276,7 @@ theorem towerField_charge {d : ℕ} {ν : ℝ} {a : ModifiedNSE.Coeff d}
       apply PiLp.ext
       intro i
       change (torusFourier d (towerField g N t) k) i = _
-      rw [towerField_coeff g N ht k i,g.support N t ht k hk i]
-      simp
+      rw [towerField_coeff g N ht k i,g.support N t ht k hk i] <;> simp
     simp [modeSq,he]
   rw [tsum_eq_sum (s:=S) hz,
     ← ENNReal.ofReal_sum_of_nonneg (fun k _ => modeSq_nonneg d (d-1) u k)]
@@ -279,6 +310,7 @@ theorem tower_action_eq {d : ℕ} {ν : ℝ} {a : ModifiedNSE.Coeff d}
 
 end Physical
 
+#check @reindexed_band_actions_tendsto
 #check @bandIndex_exact
 #check @reindexed_cut_strong
 #check @towerField_coeff
