@@ -10,30 +10,39 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Data.Set.Basic"
   ],
-  "mathlib_modules": 90,
-  "mathlib_source_lines": 23601,
+  "mathlib_modules": 102,
+  "mathlib_source_lines": 28257,
   "pending": [
-    "Mathlib.Tactic.Translate.Core",
-    "Mathlib.Order.OrderDual",
-    "Mathlib.Logic.Function.ULift",
-    "Mathlib.Order.Basic",
-    "Mathlib.Tactic.Push",
-    "Mathlib.Order.Defs.LinearOrder",
-    "Mathlib.Data.Nat.Notation",
-    "Mathlib.Data.Nat.Basic",
-    "Mathlib.Data.Int.Order.Basic",
-    "Mathlib.Logic.Function.Iterate",
-    "Mathlib.Order.Compare",
-    "Mathlib.Order.Monotone.Defs",
     "Mathlib.Order.RelClasses",
     "Mathlib.Tactic.Choose",
-    "Mathlib.Tactic.Contrapose"
+    "Mathlib.Tactic.Contrapose",
+    "Mathlib.Tactic.Eqns",
+    "Mathlib.Tactic.Translate.Reorder",
+    "Mathlib.Tactic.Translate.UnfoldBoundary",
+    "Mathlib.Logic.Equiv.Defs",
+    "Mathlib.Order.Defs.Prop",
+    "Mathlib.Tactic.Spread",
+    "Mathlib.Tactic.Convert",
+    "Mathlib.Tactic.Inhabit",
+    "Mathlib.Tactic.SimpRw",
+    "Mathlib.Tactic.GCongr.Core",
+    "Mathlib.Tactic.FastInstance",
+    "Mathlib.Tactic.Conv",
+    "Mathlib.Util.AtLocation",
+    "Mathlib.Data.Ordering.Basic",
+    "Mathlib.Tactic.SplitIfs",
+    "Mathlib.Order.Defs.PartialOrder",
+    "Mathlib.Data.Nat.Init",
+    "Mathlib.Data.Int.Notation",
+    "Mathlib.Logic.Function.Conjugate",
+    "Mathlib.Tactic.Coe"
   ],
   "external_imports": [
     "Aesop.BuiltinRules",
     "Aesop.Frontend",
     "Aesop.Frontend.Tactic",
     "Aesop.Main",
+    "Batteries.Classes.Order",
     "Batteries.Lean.Expr",
     "Batteries.Lean.Meta.Inaccessible",
     "Batteries.Lean.Meta.UnusedNames",
@@ -49,6 +58,7 @@
     "Batteries.Tactic.Lint.Basic",
     "Batteries.Tactic.Lint.Misc",
     "Batteries.Tactic.PermuteGoals",
+    "Batteries.Tactic.Trans",
     "Batteries.Tactic.Unreachable",
     "Batteries.Util.ExtendedBinder",
     "Batteries.Util.LibraryNote",
@@ -58,6 +68,7 @@
     "ImportGraph.Tools",
     "Init.Core",
     "Lean.Compiler.IR.CompilerM",
+    "Lean.Compiler.NoncomputableAttr",
     "Lean.DeclarationRange",
     "Lean.DocString",
     "Lean.Elab.App",
@@ -73,6 +84,7 @@
     "Lean.Elab.MacroArgUtil",
     "Lean.Elab.ParseImportsFast",
     "Lean.Elab.SyntheticMVars",
+    "Lean.Elab.Tactic.Conv.Simp",
     "Lean.Elab.Tactic.Doc",
     "Lean.Elab.Tactic.ElabTerm",
     "Lean.Elab.Tactic.RCases",
@@ -89,11 +101,15 @@
     "Lean.Linter.TacticTypeCheck",
     "Lean.Message",
     "Lean.Meta.AppBuilder",
+    "Lean.Meta.CoeAttr",
     "Lean.Meta.DiscrTree",
     "Lean.Meta.Hint",
     "Lean.Meta.Match.MatcherInfo",
     "Lean.Meta.Tactic.Cleanup",
+    "Lean.Meta.Tactic.Ext",
+    "Lean.Meta.Tactic.Rfl",
     "Lean.Meta.Tactic.Simp",
+    "Lean.Meta.Tactic.Symm",
     "Lean.Meta.Tactic.TryThis",
     "Lean.Meta.Transform",
     "Lean.Meta.TryThis",
@@ -617,6 +633,91 @@
     ],
     "Mathlib.Data.String.Defs": [
       "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Translate.Core": [
+      "Lean.Compiler.NoncomputableAttr",
+      "Lean.Elab.App",
+      "Lean.Meta.Tactic.Ext",
+      "Lean.Meta.Tactic.Rfl",
+      "Lean.Meta.Tactic.Symm",
+      "Lean.Meta.CoeAttr",
+      "Mathlib.Lean.Meta.Simp",
+      "Batteries.Lean.NameMapAttribute",
+      "Batteries.Tactic.Alias",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Tactic.Eqns",
+      "Mathlib.Tactic.Translate.Attributes",
+      "Mathlib.Tactic.Translate.GuessName",
+      "Mathlib.Tactic.Translate.Reorder",
+      "Mathlib.Tactic.Translate.UnfoldBoundary"
+    ],
+    "Mathlib.Order.OrderDual": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Order.Basic"
+    ],
+    "Mathlib.Logic.Function.ULift": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Order.Basic": [
+      "Mathlib.Data.Subtype",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Order.Defs.Prop",
+      "Mathlib.Order.Notation",
+      "Mathlib.Tactic.Spread",
+      "Mathlib.Tactic.Convert",
+      "Mathlib.Tactic.Inhabit",
+      "Mathlib.Tactic.SimpRw",
+      "Mathlib.Tactic.GCongr.Core",
+      "Mathlib.Tactic.Attr.Register",
+      "Mathlib.Tactic.FastInstance"
+    ],
+    "Mathlib.Tactic.Push": [
+      "Lean.Elab.Tactic.Conv.Simp",
+      "Lean.Elab.ConfigEval",
+      "Mathlib.Logic.Basic",
+      "Mathlib.Tactic.Conv",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Util.AtLocation"
+    ],
+    "Mathlib.Order.Defs.LinearOrder": [
+      "Batteries.Classes.Order",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Data.Ordering.Basic",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Tactic.Simps.Basic",
+      "Mathlib.Tactic.SplitIfs",
+      "Mathlib.Order.Defs.PartialOrder"
+    ],
+    "Mathlib.Data.Nat.Notation": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Data.Nat.Basic": [
+      "Mathlib.Data.Nat.Init",
+      "Mathlib.Logic.Basic",
+      "Mathlib.Logic.Nontrivial.Defs",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Tactic.GCongr.Core"
+    ],
+    "Mathlib.Data.Int.Order.Basic": [
+      "Mathlib.Data.Int.Notation",
+      "Mathlib.Data.Nat.Notation",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Tactic.ByCases"
+    ],
+    "Mathlib.Logic.Function.Iterate": [
+      "Mathlib.Logic.Function.Conjugate",
+      "Mathlib.Data.Nat.Notation"
+    ],
+    "Mathlib.Order.Compare": [
+      "Mathlib.Data.Ordering.Basic",
+      "Mathlib.Order.OrderDual"
+    ],
+    "Mathlib.Order.Monotone.Defs": [
+      "Mathlib.Data.Set.Operations",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Order.Basic",
+      "Mathlib.Tactic.Coe"
     ]
   },
   "live_caller_rewired": false,
