@@ -1,0 +1,149 @@
+[
+  {
+    "module": "Mathlib.Tactic.SplitIfs",
+    "path": "Mathlib/Tactic/SplitIfs.lean",
+    "upstream_blob": "ec22200d3fba636aca3c138e148d0636755b1b48",
+    "imports": [
+      "Lean.Elab.Tactic.Location",
+      "Lean.Meta.Tactic.SplitIf",
+      "Lean.Elab.Tactic.Simp",
+      "Mathlib.Tactic.Core"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Defs.PartialOrder",
+    "path": "Mathlib/Order/Defs/PartialOrder.lean",
+    "upstream_blob": "f458bbaa1d5ae4419ae174ccd35b0e4bb9704f2a",
+    "imports": [
+      "Batteries.Tactic.Alias",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.ToDual"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Nat.Init",
+    "path": "Mathlib/Data/Nat/Init.lean",
+    "upstream_blob": "1593364ec90cad1be4d2d5031b9a79642baf50bb",
+    "imports": [
+      "Batteries.Data.Nat.Lemmas",
+      "Batteries.Util.LibraryNote",
+      "Mathlib.Data.Int.Notation",
+      "Mathlib.Data.Nat.Notation"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Int.Notation",
+    "path": "Mathlib/Data/Int/Notation.lean",
+    "upstream_blob": "cbc8b52d1581a4de63a91c3cc7279c11b30b7420",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Function.Conjugate",
+    "path": "Mathlib/Logic/Function/Conjugate.lean",
+    "upstream_blob": "14029c1b2b1306188249c505626930a6e79baef1",
+    "imports": [
+      "Mathlib.Logic.Function.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Coe",
+    "path": "Mathlib/Tactic/Coe.lean",
+    "upstream_blob": "d3138637316646b027fd87fbc23dde545807eeaa",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.IsEmpty.Basic",
+    "path": "Mathlib/Logic/IsEmpty/Basic.lean",
+    "upstream_blob": "cbc8ac01ed972ca7af0ffc96f94a520a401674cb",
+    "imports": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.IsEmpty.Defs",
+      "Mathlib.Logic.Relator"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.MkIffOfInductiveProp",
+    "path": "Mathlib/Tactic/MkIffOfInductiveProp.lean",
+    "upstream_blob": "f3fdd04569f999850834c16a8844a87e4588ae9c",
+    "imports": [
+      "Lean.Elab.DeclarationRange",
+      "Lean.Meta.Tactic.Cases",
+      "Mathlib.Lean.Meta",
+      "Mathlib.Lean.Name"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.FunLike.Equiv",
+    "path": "Mathlib/Data/FunLike/Equiv.lean",
+    "upstream_blob": "b58da85ed7b3370c27de294e8ab1a1697286cbe8",
+    "imports": [
+      "Mathlib.Data.FunLike.Embedding"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Quot",
+    "path": "Mathlib/Data/Quot.lean",
+    "upstream_blob": "6b58acd862e27039f8883c50163134f78b4441f8",
+    "imports": [
+      "Mathlib.Logic.Relation",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Util.Notation3"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Unique",
+    "path": "Mathlib/Logic/Unique.lean",
+    "upstream_blob": "dae1020bde6485f87a35392567847f5502715ed4",
+    "imports": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.IsEmpty.Defs",
+      "Mathlib.Tactic.Inhabit"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Substs",
+    "path": "Mathlib/Tactic/Substs.lean",
+    "upstream_blob": "f68f771da7405079a2c4c282f9d25ed66e63d280",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.CongrExclamation",
+    "path": "Mathlib/Tactic/CongrExclamation.lean",
+    "upstream_blob": "fdf409fcf2fed42c318b3446086d832145a0d2a2",
+    "imports": [
+      "Lean.Elab.ConfigEval",
+      "Lean.Elab.Tactic.RCases",
+      "Lean.Meta.Tactic.Assumption",
+      "Lean.Meta.Tactic.Rfl",
+      "Mathlib.Lean.Meta.CongrTheorems",
+      "Mathlib.Logic.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Core",
+    "path": "Mathlib/Tactic/Core.lean",
+    "upstream_blob": "8a457013934b06a9743c7ee0a4061bea2f27c86a",
+    "imports": [
+      "Lean.Elab.PreDefinition.Basic",
+      "Lean.Elab.Tactic.ElabTerm",
+      "Lean.Elab.Tactic.RCases",
+      "Batteries.Lean.Expr",
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.GCongr.ForwardAttr",
+    "path": "Mathlib/Tactic/GCongr/ForwardAttr.lean",
+    "upstream_blob": "8432b8a83afa610bee8366ce45df0a7a7a372c91",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  }
+]

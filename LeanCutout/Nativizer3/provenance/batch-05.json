@@ -1,0 +1,159 @@
+[
+  {
+    "module": "Mathlib.Logic.Nonempty",
+    "path": "Mathlib/Logic/Nonempty.lean",
+    "upstream_blob": "84389a535001b9182a8281be6e57b0b247ca8e40",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Nontrivial.Defs",
+    "path": "Mathlib/Logic/Nontrivial/Defs.lean",
+    "upstream_blob": "a5ff722873525576189c55422990145d0f816c07",
+    "imports": [
+      "Mathlib.Tactic.Push.Attr"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Defs.Unbundled",
+    "path": "Mathlib/Order/Defs/Unbundled.lean",
+    "upstream_blob": "6515efb649d119dcb51b040a95fabd8ff87e9020",
+    "imports": [
+      "Mathlib.Data.Set.Defs",
+      "Batteries.Tactic.Alias",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.ToDual"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.Expr.Basic",
+    "path": "Mathlib/Lean/Expr/Basic.lean",
+    "upstream_blob": "0be1b3683d9f16207a4e96dc8bdc61b880424144",
+    "imports": [
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Meta.AppBuilder",
+      "Lean.Meta.Match.MatcherInfo",
+      "Lean.Meta.Transform",
+      "Lean.Structure"
+    ]
+  },
+  {
+    "module": "Mathlib.Util.AddRelatedDecl",
+    "path": "Mathlib/Util/AddRelatedDecl.lean",
+    "upstream_blob": "0f07b618931dfce1468b894748f43dbb126cea9e",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.DeclarationRange",
+      "Lean.Linter.TacticTypeCheck"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Translate.Attributes",
+    "path": "Mathlib/Tactic/Translate/Attributes.lean",
+    "upstream_blob": "292fc8123b28974943900f39b3ba086fcedc6f44",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Translate.ToDual",
+    "path": "Mathlib/Tactic/Translate/ToDual.lean",
+    "upstream_blob": "39f34ddc4893c3a3f8cd93fbcfa1839eb7eba7c3",
+    "imports": [
+      "Mathlib.Tactic.Translate.TagUnfoldBoundary"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.BoundedOrder.Basic",
+    "path": "Mathlib/Order/BoundedOrder/Basic.lean",
+    "upstream_blob": "c2a53f60429ece5e25a0ca105a5462b8a94ee363",
+    "imports": [
+      "Mathlib.Order.Max",
+      "Mathlib.Order.ULift",
+      "Mathlib.Tactic.ByCases",
+      "Mathlib.Tactic.Finiteness.Attr"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Lattice",
+    "path": "Mathlib/Order/Lattice.lean",
+    "upstream_blob": "f700ba1a0d8ffa38d1907140e5f6755b02b0db88",
+    "imports": [
+      "Mathlib.Data.Bool.Basic",
+      "Mathlib.Logic.Pairwise",
+      "Mathlib.Order.Monotone.Basic",
+      "Mathlib.Order.ULift"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.ContextInfo",
+    "path": "Mathlib/Lean/ContextInfo.lean",
+    "upstream_blob": "417a65ba56dfdaf1173a259378823644e37dede1",
+    "imports": [
+      "Mathlib.Lean.Elab.Tactic.Meta",
+      "Mathlib.Tactic.Linter.Header"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.Environment",
+    "path": "Mathlib/Lean/Environment.lean",
+    "upstream_blob": "5afff12cfbe4587b64e3f91c1d89f4708fdb41d3",
+    "imports": [
+      "Lean.Environment",
+      "Mathlib.Tactic.Linter.Header"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.Elab.InfoTree",
+    "path": "Mathlib/Lean/Elab/InfoTree.lean",
+    "upstream_blob": "cca33050a3b0e24bdf9d38db681e754bac560240",
+    "imports": [
+      "Mathlib.Lean.Environment",
+      "Lean.Server.InfoUtils",
+      "Lean.Meta.TryThis",
+      "Batteries.Tactic.Lint.Misc",
+      "Mathlib.Tactic.Linter.Header",
+      "Batteries.Tactic.Lint.Basic",
+      "Lean.Elab.Term.TermElabM"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.DeclarationNames",
+    "path": "Mathlib/Tactic/DeclarationNames.lean",
+    "upstream_blob": "fa574b2d2735122c10a98bfa9de31242a604b89e",
+    "imports": [
+      "Lean.DeclarationRange",
+      "Lean.ResolveName",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Message"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.TacticAnalysis",
+    "path": "Mathlib/Tactic/TacticAnalysis.lean",
+    "upstream_blob": "500c78dc92e34d6b1abe62c938a21737ee959047",
+    "imports": [
+      "Lean.Util.Heartbeats",
+      "Lean.Server.InfoUtils",
+      "Mathlib.Lean.Elab.Tactic.Meta",
+      "Lean.Compiler.IR.CompilerM",
+      "Lean.Elab.Command",
+      "Mathlib.Lean.ContextInfo"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.ExtractGoal",
+    "path": "Mathlib/Tactic/ExtractGoal.lean",
+    "upstream_blob": "61ef9126fd0c7b8d66dbb24748cab44c96510c68",
+    "imports": [
+      "Lean.Elab.Term",
+      "Lean.Elab.Tactic.ElabTerm",
+      "Lean.Meta.Tactic.Cleanup",
+      "Lean.PrettyPrinter",
+      "Batteries.Lean.Meta.Inaccessible",
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.MinImports"
+    ]
+  }
+]

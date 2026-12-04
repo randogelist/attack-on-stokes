@@ -1,0 +1,161 @@
+[
+  {
+    "module": "Mathlib.Tactic.Linter.TacticDocumentation",
+    "path": "Mathlib/Tactic/Linter/TacticDocumentation.lean",
+    "upstream_blob": "bd0874afb9d4806bc91940e534088136297f254e",
+    "imports": [
+      "Lean.Elab.Tactic.Doc",
+      "Lean.Parser.Tactic.Doc",
+      "Mathlib.Tactic.Linter.Header",
+      "Batteries.Tactic.Lint.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.UnusedTacticExtension",
+    "path": "Mathlib/Tactic/Linter/UnusedTacticExtension.lean",
+    "upstream_blob": "364c00bbb849aabf99e6b1bc304d4d125bbf1426",
+    "imports": [
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Exception"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.UnusedTactic",
+    "path": "Mathlib/Tactic/Linter/UnusedTactic.lean",
+    "upstream_blob": "b2a8fad95429b89650c4567fd5868a41830efbab",
+    "imports": [
+      "Lean.Server.InfoUtils",
+      "Mathlib.Tactic.Linter.Header",
+      "Batteries.Tactic.Unreachable",
+      "Lean.Parser.Syntax",
+      "Mathlib.Tactic.Linter.UnusedTacticExtension"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.UnusedInstancesInType",
+    "path": "Mathlib/Tactic/Linter/UnusedInstancesInType.lean",
+    "upstream_blob": "4a6ec648aff16806dff16b2f355a9c18be06a417",
+    "imports": [
+      "Mathlib.Lean.Expr.Basic",
+      "Mathlib.Lean.Environment",
+      "Mathlib.Lean.Elab.InfoTree",
+      "Lean.Linter.Basic",
+      "Mathlib.Tactic.Linter.Header",
+      "Batteries.Tactic.Lint.Basic",
+      "Batteries.Tactic.Lint.Misc"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.Style",
+    "path": "Mathlib/Tactic/Linter/Style.lean",
+    "upstream_blob": "fdf363f002d7df0e713a886af5d75fb99c278a64",
+    "imports": [
+      "Lean.Elab.Command",
+      "Lean.Server.InfoUtils",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command",
+      "Mathlib.Tactic.DeclarationNames",
+      "Batteries.Tactic.Lint.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.Whitespace",
+    "path": "Mathlib/Tactic/Linter/Whitespace.lean",
+    "upstream_blob": "0ba87d4e2b148f3877d077f5ad739058f698f1ec",
+    "imports": [
+      "Mathlib.Tactic.Linter.Header"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.TacticAnalysis.Declarations",
+    "path": "Mathlib/Tactic/TacticAnalysis/Declarations.lean",
+    "upstream_blob": "16e41e534055f6522c9d94fcb822c05d7ecf12b5",
+    "imports": [
+      "Mathlib.Tactic.TacticAnalysis",
+      "Lean.Elab.Command",
+      "Mathlib.Lean.Elab.InfoTree",
+      "Lean.Meta.Tactic.TryThis",
+      "Mathlib.Tactic.ExtractGoal",
+      "Mathlib.Util.ParseCommand"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.Lint",
+    "path": "Mathlib/Tactic/Linter/Lint.lean",
+    "upstream_blob": "b46f67dd8ccc4a36e77f0426966cdbd2ac155f0b",
+    "imports": [
+      "Batteries.Tactic.Lint",
+      "Lean.Linter.Deprecated",
+      "Mathlib.Tactic.DeclarationNames"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.MinImports",
+    "path": "Mathlib/Tactic/MinImports.lean",
+    "upstream_blob": "96d4e88a0a62a2afceae3a4aaa2d95bb6a95144a",
+    "imports": [
+      "Lean.Elab.DefView",
+      "Lean.Util.CollectAxioms",
+      "ImportGraph.Imports.Redundant",
+      "ImportGraph.Imports.RequiredModules",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Elab.DeclModifiers"
+    ]
+  },
+  {
+    "module": "Mathlib.Util.CodeActions",
+    "path": "Mathlib/Util/CodeActions.lean",
+    "upstream_blob": "5ce386109c0a07f63878b673fa71fe900d27bebb",
+    "imports": [
+      "Mathlib.Util.CodeActions.BinderPlicity"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.SetNotationForOrder",
+    "path": "Mathlib/Tactic/SetNotationForOrder.lean",
+    "upstream_blob": "48c149854bc08b69990e9c953bf414cc1a31e397",
+    "imports": [
+      "Batteries.Lean.NameMapAttribute",
+      "Lean.Elab.App",
+      "Mathlib.Lean.PrettyPrinter.Delaborator",
+      "Mathlib.Tactic.Translate.GuessName",
+      "Mathlib.Util.AddRelatedDecl"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.ToExpr",
+    "path": "Mathlib/Tactic/ToExpr.lean",
+    "upstream_blob": "2f2b6a339bcb45e9c1af94b4d5ff58a98bc674e3",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Basic",
+    "path": "Mathlib/Logic/Basic.lean",
+    "upstream_blob": "25b21d2024a9ec3f396e80fc9642b4ad53563558",
+    "imports": [
+      "Mathlib.Lean.Meta.Simp",
+      "Batteries.Logic",
+      "Batteries.Util.LibraryNote",
+      "Mathlib.Tactic.Attr.Register"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Function.Defs",
+    "path": "Mathlib/Logic/Function/Defs.lean",
+    "upstream_blob": "4d7d04b3821653931fd3e74b9aeb14d857fdb839",
+    "imports": [
+      "Mathlib.Init",
+      "Mathlib.Tactic.Attr.Register"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.ExistsUnique",
+    "path": "Mathlib/Logic/ExistsUnique.lean",
+    "upstream_blob": "38390ccddabb67867daf1e607b9c7bc473757d81",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  }
+]

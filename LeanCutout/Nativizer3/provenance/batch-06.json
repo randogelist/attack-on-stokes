@@ -1,0 +1,136 @@
+[
+  {
+    "module": "Mathlib.Util.ParseCommand",
+    "path": "Mathlib/Util/ParseCommand.lean",
+    "upstream_blob": "3feb0438ac9028c3c5cc04237782db63e93e373b",
+    "imports": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header"
+    ]
+  },
+  {
+    "module": "Mathlib.Util.CodeActions.BinderPlicity",
+    "path": "Mathlib/Util/CodeActions/BinderPlicity.lean",
+    "upstream_blob": "1a7883d36f89192af6d4d5081d9c3e9a8c1e4479",
+    "imports": [
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Server.CodeActions.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Translate.GuessName",
+    "path": "Mathlib/Tactic/Translate/GuessName.lean",
+    "upstream_blob": "5f466e2572a47d0aad36d629d40d6f2dc819d369",
+    "imports": [
+      "Std.Data.TreeMap.Basic",
+      "Mathlib.Data.String.Defs",
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.Meta.Simp",
+    "path": "Mathlib/Lean/Meta/Simp.lean",
+    "upstream_blob": "211b162736fc901f7a0bc4d33617948c70c8d942",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Simp",
+      "Lean.Meta.DiscrTree"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.ExtendDoc",
+    "path": "Mathlib/Tactic/ExtendDoc.lean",
+    "upstream_blob": "fe914e16c5021f15a325f2da2e9101a97c1c6641",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.DocString"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Translate.TagUnfoldBoundary",
+    "path": "Mathlib/Tactic/Translate/TagUnfoldBoundary.lean",
+    "upstream_blob": "17ce76d5153440f58e9f87ddbc8d95bfe39ffcae",
+    "imports": [
+      "Mathlib.Tactic.Translate.Core"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Max",
+    "path": "Mathlib/Order/Max.lean",
+    "upstream_blob": "cb806198ead00355eaf8e43a697c2d19394419ca",
+    "imports": [
+      "Mathlib.Order.OrderDual"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.ULift",
+    "path": "Mathlib/Order/ULift.lean",
+    "upstream_blob": "638cb78c7bd0f81fa08e58dde9f6b9882ffba923",
+    "imports": [
+      "Mathlib.Logic.Function.ULift",
+      "Mathlib.Order.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.ByCases",
+    "path": "Mathlib/Tactic/ByCases.lean",
+    "upstream_blob": "357b9c6c82425206fef3203af7c40fe7c758ce1d",
+    "imports": [
+      "Batteries.Tactic.PermuteGoals",
+      "Mathlib.Tactic.Push"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Finiteness.Attr",
+    "path": "Mathlib/Tactic/Finiteness/Attr.lean",
+    "upstream_blob": "226794663ee9b013b48a086893bc53199d9a24ba",
+    "imports": [
+      "Mathlib.Init",
+      "Aesop.Frontend"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Bool.Basic",
+    "path": "Mathlib/Data/Bool/Basic.lean",
+    "upstream_blob": "e5bb35b52875d1e9f776cb1569112fd1c9317ef6",
+    "imports": [
+      "Mathlib.Logic.Basic",
+      "Mathlib.Order.Defs.LinearOrder"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Pairwise",
+    "path": "Mathlib/Logic/Pairwise.lean",
+    "upstream_blob": "fca700806c5b0a42896b73630214156d49dc217a",
+    "imports": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Data.Nat.Notation"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Monotone.Basic",
+    "path": "Mathlib/Order/Monotone/Basic.lean",
+    "upstream_blob": "6f5f7842929426f3171056ea9b62bc53f51ee4a5",
+    "imports": [
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Data.Int.Order.Basic",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Order.Compare",
+      "Mathlib.Order.Max",
+      "Mathlib.Order.Monotone.Defs",
+      "Mathlib.Order.RelClasses",
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.Contrapose"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.Elab.Tactic.Meta",
+    "path": "Mathlib/Lean/Elab/Tactic/Meta.lean",
+    "upstream_blob": "40e28036c7412cecb3913c75f83e9ca2974d9e80",
+    "imports": [
+      "Lean.Elab.SyntheticMVars",
+      "Mathlib.Tactic.Linter.Header"
+    ]
+  }
+]

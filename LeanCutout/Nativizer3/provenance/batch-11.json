@@ -1,0 +1,25 @@
+[
+  {
+    "module": "Mathlib.Data.FunLike.Basic",
+    "path": "Mathlib/Data/FunLike/Basic.lean",
+    "upstream_blob": "d2162dd8f1a92f59d253a7c0b50eb22fea609b84",
+    "imports": [
+      "Lean.Meta.CoeAttr",
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Util.CompileInductive",
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.SplitIfs"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Use",
+    "path": "Mathlib/Tactic/Use.lean",
+    "upstream_blob": "b30f9545ed8b2a45a44e72a96b7f25b406815e7f",
+    "imports": [
+      "Lean.Meta.Tactic.Util",
+      "Lean.Elab.Tactic.Basic",
+      "Mathlib.Init"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "module": "Mathlib.Util.CompileInductive",
+    "path": "Mathlib/Util/CompileInductive.lean",
+    "upstream_blob": "5539c0fff139e525e9c9762a84f1bf184a1762ab",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Command",
+      "Lean.Compiler.CSimpAttr",
+      "Lean.Util.FoldConsts",
+      "Lean.Data.AssocList"
+    ]
+  }
+]

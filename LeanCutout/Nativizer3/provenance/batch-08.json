@@ -1,0 +1,147 @@
+[
+  {
+    "module": "Mathlib.Tactic.Contrapose",
+    "path": "Mathlib/Tactic/Contrapose.lean",
+    "upstream_blob": "76306f4b2e33416dd1ec0aa9a4c1bada9fc9be08",
+    "imports": [
+      "Mathlib.Tactic.Push"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Eqns",
+    "path": "Mathlib/Tactic/Eqns.lean",
+    "upstream_blob": "c3818eeba945b4a39093984b386309a4109886ae",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Meta.Eqns",
+      "Batteries.Lean.NameMapAttribute",
+      "Lean.Elab.Exception",
+      "Lean.Elab.InfoTree.Main"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Translate.Reorder",
+    "path": "Mathlib/Tactic/Translate/Reorder.lean",
+    "upstream_blob": "185afe8d94720a2f21e2e0847be0ad2aa9b09475",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Translate.UnfoldBoundary",
+    "path": "Mathlib/Tactic/Translate/UnfoldBoundary.lean",
+    "upstream_blob": "8060ca80a7d736f20b65e6c736a3a7f74e567b2a",
+    "imports": [
+      "Lean.Meta.Tactic.Delta",
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.Simp"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Equiv.Defs",
+    "path": "Mathlib/Logic/Equiv/Defs.lean",
+    "upstream_blob": "63063f27c56b6500a74bd4f0a61af94837c4dceb",
+    "imports": [
+      "Mathlib.Data.FunLike.Equiv",
+      "Mathlib.Data.Quot",
+      "Mathlib.Data.Subtype",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Tactic.Simps.Basic",
+      "Mathlib.Tactic.Substs",
+      "Mathlib.Tactic.Attr.Register"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Defs.Prop",
+    "path": "Mathlib/Order/Defs/Prop.lean",
+    "upstream_blob": "2491ab8634ff70c0d64adf5a2c9f4239828e6b48",
+    "imports": [
+      "Mathlib.Tactic.ToDual"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Spread",
+    "path": "Mathlib/Tactic/Spread.lean",
+    "upstream_blob": "704a04262e6d8702ed4cd28124f737b213b79aa0",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Binders"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Convert",
+    "path": "Mathlib/Tactic/Convert.lean",
+    "upstream_blob": "7af3d0a8cb73da676bb3c8f9781172f34783f395",
+    "imports": [
+      "Mathlib.Data.Nat.Notation",
+      "Mathlib.Tactic.CongrExclamation"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Inhabit",
+    "path": "Mathlib/Tactic/Inhabit.lean",
+    "upstream_blob": "0e3a5d77b7ee389e5b629ee482596eb305e5d70f",
+    "imports": [
+      "Lean.Elab.Tactic.ElabTerm",
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.SimpRw",
+    "path": "Mathlib/Tactic/SimpRw.lean",
+    "upstream_blob": "51987be4a337fdc578f41b5923047771d0d22429",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.GCongr.Core",
+    "path": "Mathlib/Tactic/GCongr/Core.lean",
+    "upstream_blob": "55c704e050626e75b584da4911cda8018c04d4fb",
+    "imports": [
+      "Batteries.Lean.Except",
+      "Batteries.Tactic.Exact",
+      "Lean.Meta.Tactic.Rfl",
+      "Lean.Meta.Tactic.Symm",
+      "Mathlib.Order.Defs.Unbundled",
+      "Mathlib.Tactic.Core",
+      "Mathlib.Tactic.GCongr.ForwardAttr"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.FastInstance",
+    "path": "Mathlib/Tactic/FastInstance.lean",
+    "upstream_blob": "f71b2035fb7405adb89641755dcf06ec7acc73c8",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Conv",
+    "path": "Mathlib/Tactic/Conv.lean",
+    "upstream_blob": "d3a09e8be47e5465d387fe7bd2d299df0bc2b854",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Conv.Basic",
+      "Lean.Elab.Command"
+    ]
+  },
+  {
+    "module": "Mathlib.Util.AtLocation",
+    "path": "Mathlib/Util/AtLocation.lean",
+    "upstream_blob": "1931a55fb5f20c8a12cf4c14eea85944c27d7e98",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Location",
+      "Lean.Meta.Tactic.Simp.Main"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Ordering.Basic",
+    "path": "Mathlib/Data/Ordering/Basic.lean",
+    "upstream_blob": "747282b6fe6336665975b8e4be4c293c348717e0",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  }
+]

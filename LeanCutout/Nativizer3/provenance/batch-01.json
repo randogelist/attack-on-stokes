@@ -1,0 +1,158 @@
+[
+  {
+    "module": "Mathlib.Order.SetNotation",
+    "path": "Mathlib/Order/SetNotation.lean",
+    "upstream_blob": "7704edbb335989410bd491805f6bbad58a10a1a4",
+    "imports": [
+      "Mathlib.Data.Set.Operations",
+      "Mathlib.Util.Notation3"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Set.Basic",
+    "path": "Mathlib/Data/Set/Basic.lean",
+    "upstream_blob": "958e231c1ac3136c352b28f6b7f4f2d0c373ff26",
+    "imports": [
+      "Mathlib.Order.PropInstances",
+      "Mathlib.Tactic.Lift",
+      "Mathlib.Tactic.Attr.Register"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Set.Operations",
+    "path": "Mathlib/Data/Set/Operations.lean",
+    "upstream_blob": "61b806b37f6981c31218e23322f948a506595581",
+    "imports": [
+      "Mathlib.Data.Set.CoeSort",
+      "Mathlib.Data.SProd",
+      "Mathlib.Data.Subtype",
+      "Mathlib.Order.Notation",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Tactic.Attr.Register",
+      "Aesop.BuiltinRules",
+      "Aesop.Frontend.Tactic",
+      "Aesop.Main"
+    ]
+  },
+  {
+    "module": "Mathlib.Util.Notation3",
+    "path": "Mathlib/Util/Notation3.lean",
+    "upstream_blob": "4f967ae8a7477ad78bdd20d928d7af3f6219184b",
+    "imports": [
+      "Lean.Elab.MacroArgUtil",
+      "Lean.PrettyPrinter.Delaborator",
+      "Mathlib.Lean.PrettyPrinter.Delaborator",
+      "Batteries.Lean.Syntax",
+      "Lean.PrettyPrinter.Delaborator.Builtins",
+      "Batteries.Linter.UnreachableTactic",
+      "Batteries.Util.ExtendedBinder",
+      "Lean.Elab.AuxDef",
+      "Mathlib.Lean.Elab.Term",
+      "Mathlib.Tactic.ScopedNS"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.PropInstances",
+    "path": "Mathlib/Order/PropInstances.lean",
+    "upstream_blob": "9437e3a7f57aae1da358eba67529cd703aae678f",
+    "imports": [
+      "Mathlib.Order.Disjoint"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Lift",
+    "path": "Mathlib/Tactic/Lift.lean",
+    "upstream_blob": "c8746ed165379fa9cfd78d4700be56dca9114150",
+    "imports": [
+      "Batteries.Lean.Expr",
+      "Batteries.Lean.Meta.UnusedNames",
+      "Lean.Elab.Tactic.RCases",
+      "Mathlib.Tactic.TypeStar"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Attr.Register",
+    "path": "Mathlib/Tactic/Attr/Register.lean",
+    "upstream_blob": "398d3ac0d58735663789a338f83042db4567db22",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.LabelAttribute",
+      "Lean.Meta.Tactic.Simp"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Set.CoeSort",
+    "path": "Mathlib/Data/Set/CoeSort.lean",
+    "upstream_blob": "63cb1599c16d2b83491af12463401ac21a3eb49d",
+    "imports": [
+      "Mathlib.Data.Set.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.SProd",
+    "path": "Mathlib/Data/SProd.lean",
+    "upstream_blob": "e69e918107300b51bba4e373c0b2b42e403ff19f",
+    "imports": [
+      "Mathlib.Tactic.FBinop"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Subtype",
+    "path": "Mathlib/Data/Subtype.lean",
+    "upstream_blob": "abce50412ff81611b012543dd09c11ba1309232c",
+    "imports": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Tactic.AdaptationNote",
+      "Mathlib.Tactic.Simps.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Notation",
+    "path": "Mathlib/Order/Notation.lean",
+    "upstream_blob": "f63f62501b3d163345af8737bc2e316a12337ce0",
+    "imports": [
+      "Qq",
+      "Mathlib.Lean.PrettyPrinter.Delaborator",
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.ToDual",
+      "Lean.PrettyPrinter.Delaborator.Builtins"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.CrossRefAttribute",
+    "path": "Mathlib/Tactic/CrossRefAttribute.lean",
+    "upstream_blob": "699b1acad9a119ad6e11905a1336ebe2f4ad5c9a",
+    "imports": [
+      "Lean.Elab.Command",
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Push.Attr",
+    "path": "Mathlib/Tactic/Push/Attr.lean",
+    "upstream_blob": "76a433900c3cf4360611babde1dd3c5332fde3b8",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.Simp"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.PrettyPrinter.Delaborator",
+    "path": "Mathlib/Lean/PrettyPrinter/Delaborator.lean",
+    "upstream_blob": "dc24edb67b1598fc67f4dd415f19f210e7fa3927",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.PrettyPrinter.Delaborator.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.Elab.Term",
+    "path": "Mathlib/Lean/Elab/Term.lean",
+    "upstream_blob": "e76ba684dc817b653119f1234260df29381d9ed1",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Term"
+    ]
+  }
+]

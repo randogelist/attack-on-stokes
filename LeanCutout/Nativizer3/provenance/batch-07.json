@@ -1,0 +1,174 @@
+[
+  {
+    "module": "Mathlib.Data.String.Defs",
+    "path": "Mathlib/Data/String/Defs.lean",
+    "upstream_blob": "62312b529a0fe33c5d7dd7f1a3c6a8512531f35d",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Translate.Core",
+    "path": "Mathlib/Tactic/Translate/Core.lean",
+    "upstream_blob": "aedaa43e71627b0bd26bc08bbe09668ce9dd7531",
+    "imports": [
+      "Lean.Compiler.NoncomputableAttr",
+      "Lean.Elab.App",
+      "Lean.Meta.Tactic.Ext",
+      "Lean.Meta.Tactic.Rfl",
+      "Lean.Meta.Tactic.Symm",
+      "Lean.Meta.CoeAttr",
+      "Mathlib.Lean.Meta.Simp",
+      "Batteries.Lean.NameMapAttribute",
+      "Batteries.Tactic.Alias",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Tactic.Eqns",
+      "Mathlib.Tactic.Translate.Attributes",
+      "Mathlib.Tactic.Translate.GuessName",
+      "Mathlib.Tactic.Translate.Reorder",
+      "Mathlib.Tactic.Translate.UnfoldBoundary"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.OrderDual",
+    "path": "Mathlib/Order/OrderDual.lean",
+    "upstream_blob": "b54748e384550db111eb7333907db42ad44cf8ab",
+    "imports": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Order.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Function.ULift",
+    "path": "Mathlib/Logic/Function/ULift.lean",
+    "upstream_blob": "7a548dd1625a254b7c07ba5e39fef0f2e6f5c45e",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Basic",
+    "path": "Mathlib/Order/Basic.lean",
+    "upstream_blob": "8d2b62def97f62a7b1abdef76d528eca8e1bdf65",
+    "imports": [
+      "Mathlib.Data.Subtype",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Order.Defs.Prop",
+      "Mathlib.Order.Notation",
+      "Mathlib.Tactic.Spread",
+      "Mathlib.Tactic.Convert",
+      "Mathlib.Tactic.Inhabit",
+      "Mathlib.Tactic.SimpRw",
+      "Mathlib.Tactic.GCongr.Core",
+      "Mathlib.Tactic.Attr.Register",
+      "Mathlib.Tactic.FastInstance"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Push",
+    "path": "Mathlib/Tactic/Push.lean",
+    "upstream_blob": "3ebc12e181ebcfb0579c84ade1b7b9667d040d60",
+    "imports": [
+      "Lean.Elab.Tactic.Conv.Simp",
+      "Lean.Elab.ConfigEval",
+      "Mathlib.Logic.Basic",
+      "Mathlib.Tactic.Conv",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Util.AtLocation"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Defs.LinearOrder",
+    "path": "Mathlib/Order/Defs/LinearOrder.lean",
+    "upstream_blob": "added074b7379107102edad41bac7d46fcd3b9f9",
+    "imports": [
+      "Batteries.Classes.Order",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Data.Ordering.Basic",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Tactic.Simps.Basic",
+      "Mathlib.Tactic.SplitIfs",
+      "Mathlib.Order.Defs.PartialOrder"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Nat.Notation",
+    "path": "Mathlib/Data/Nat/Notation.lean",
+    "upstream_blob": "8c1377e5825805cd867fdbcd9ab8b8d95b4c1ddd",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Nat.Basic",
+    "path": "Mathlib/Data/Nat/Basic.lean",
+    "upstream_blob": "f3999b1119c6277d03fed15593a5bc1e20834922",
+    "imports": [
+      "Mathlib.Data.Nat.Init",
+      "Mathlib.Logic.Basic",
+      "Mathlib.Logic.Nontrivial.Defs",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Tactic.GCongr.Core"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Int.Order.Basic",
+    "path": "Mathlib/Data/Int/Order/Basic.lean",
+    "upstream_blob": "916095f2a5a3236ce8223f5243629255002545db",
+    "imports": [
+      "Mathlib.Data.Int.Notation",
+      "Mathlib.Data.Nat.Notation",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Tactic.ByCases"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Function.Iterate",
+    "path": "Mathlib/Logic/Function/Iterate.lean",
+    "upstream_blob": "48324196626b2d62726e7e89fad332133c62e604",
+    "imports": [
+      "Mathlib.Logic.Function.Conjugate",
+      "Mathlib.Data.Nat.Notation"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Compare",
+    "path": "Mathlib/Order/Compare.lean",
+    "upstream_blob": "de59b5764b609635eeb1c1c7682e2ab95471284d",
+    "imports": [
+      "Mathlib.Data.Ordering.Basic",
+      "Mathlib.Order.OrderDual"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Monotone.Defs",
+    "path": "Mathlib/Order/Monotone/Defs.lean",
+    "upstream_blob": "42f482df67ff036c4f3041c4bd9bbaca9b5ea1de",
+    "imports": [
+      "Mathlib.Data.Set.Operations",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Order.Basic",
+      "Mathlib.Tactic.Coe"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.RelClasses",
+    "path": "Mathlib/Order/RelClasses.lean",
+    "upstream_blob": "ffdfdd4ad8255639d38efd32777dee0ac2055912",
+    "imports": [
+      "Mathlib.Logic.IsEmpty.Basic",
+      "Mathlib.Order.OrderDual",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.MkIffOfInductiveProp"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Choose",
+    "path": "Mathlib/Tactic/Choose.lean",
+    "upstream_blob": "7575ea37b1f770044340c8a6ecfd3672d160ed9f",
+    "imports": [
+      "Mathlib.Logic.Function.Basic"
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "module": "Mathlib.Logic.IsEmpty.Defs",
+    "path": "Mathlib/Logic/IsEmpty/Defs.lean",
+    "upstream_blob": "1eedb5f3cee50a5c1611c1312f67de02ab207e0f",
+    "imports": [
+      "Mathlib.Init"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Relator",
+    "path": "Mathlib/Logic/Relator.lean",
+    "upstream_blob": "a7ec40df903d4af1e04c1f8834a6e6b5fc25d7a1",
+    "imports": [
+      "Mathlib.Logic.Function.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.Meta",
+    "path": "Mathlib/Lean/Meta.lean",
+    "upstream_blob": "7dfd4350d64583e4c06736a75635db8d059741a6",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Term",
+      "Lean.Elab.Tactic.Basic",
+      "Lean.Meta.Tactic.Assert",
+      "Lean.Meta.Tactic.Clear"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.Name",
+    "path": "Mathlib/Lean/Name.lean",
+    "upstream_blob": "5043d74f7cf6d51df852e0bc2bae2e29937f1d2b",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Meta.Match.MatcherInfo"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.FunLike.Embedding",
+    "path": "Mathlib/Data/FunLike/Embedding.lean",
+    "upstream_blob": "5ff4a1dd49e1067ee6a48179aa8c19aaf44d913c",
+    "imports": [
+      "Mathlib.Data.FunLike.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Relation",
+    "path": "Mathlib/Logic/Relation.lean",
+    "upstream_blob": "4b990aaa2e420f329785fad2ab7c3f7b0ab73ef5",
+    "imports": [
+      "Mathlib.Logic.Relator",
+      "Mathlib.Tactic.Use",
+      "Mathlib.Tactic.MkIffOfInductiveProp",
+      "Mathlib.Tactic.SimpRw",
+      "Mathlib.Order.Defs.Prop",
+      "Mathlib.Order.Defs.Unbundled",
+      "Batteries.Logic",
+      "Batteries.Tactic.Trans"
+    ]
+  },
+  {
+    "module": "Mathlib.Lean.Meta.CongrTheorems",
+    "path": "Mathlib/Lean/Meta/CongrTheorems.lean",
+    "upstream_blob": "41b8947c10bf0a6d1853769627ecc1435bd905f5",
+    "imports": [
+      "Lean.Meta.Tactic.Cleanup",
+      "Lean.Meta.Tactic.Refl",
+      "Mathlib.Logic.IsEmpty.Defs"
+    ]
+  }
+]

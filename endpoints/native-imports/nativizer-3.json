@@ -1,0 +1,21 @@
+{
+  "schema": "native-import-source-cutout-register-v1",
+  "worker_role": "Lean Nativizer 3",
+  "classification": "prepared_static_source_cutout",
+  "package": "LeanCutout/Nativizer3",
+  "manifest": "LeanCutout/Nativizer3/MANIFEST.json",
+  "target": "Nativizer3SetOrder",
+  "roots": [
+    "Mathlib.Order.SetNotation",
+    "Mathlib.Data.Set.Basic"
+  ],
+  "upstream": "leanprover-community/mathlib4@db584cd6d46c92f209a44c0f1c829460d327499d",
+  "mathlib_modules": 144,
+  "source_newlines": 39967,
+  "internal_import_edges": 302,
+  "unresolved_mathlib_imports": 0,
+  "source_readback": "matched existing upstream Git blob identities",
+  "caller_replacement": false,
+  "native_compilation": "not_authorized_not_run",
+  "evidence_promotion": false
+}
