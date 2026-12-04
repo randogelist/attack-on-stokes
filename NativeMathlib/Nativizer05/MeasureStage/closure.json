@@ -8025,6 +8025,143 @@
         "path": "LeanCutout/NativeMathlib/Nativizer01/Mathlib/Control/EquivFunctor.lean",
         "upstream_blob_verified": true
       }
+    },
+    {
+      "module": "Mathlib.Data.ENat.Basic",
+      "path": "Mathlib/Data/ENat/Basic.lean",
+      "upstream_blob": "d7ead409489d53904174ce2c156a523558570e48",
+      "source_newlines": 759,
+      "imports": [
+        "Mathlib.Algebra.Group.Nat.Units",
+        "Mathlib.Algebra.Order.AddGroupWithTop",
+        "Mathlib.Algebra.Order.Ring.Nat",
+        "Mathlib.Algebra.Order.Ring.WithTop",
+        "Mathlib.Algebra.Order.Sub.WithTop",
+        "Mathlib.Data.ENat.Defs",
+        "Mathlib.Data.Nat.Cast.Order.Basic",
+        "Mathlib.Data.Nat.SuccPred"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.ENNReal.Basic",
+      "path": "Mathlib/Data/ENNReal/Basic.lean",
+      "upstream_blob": "1a0a1261a3c53c90472e08b08d601adaf265ee5b",
+      "source_newlines": 767,
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.WithTop",
+        "Mathlib.Algebra.Order.Sub.WithTop",
+        "Mathlib.Data.NNReal.Defs",
+        "Mathlib.Order.Interval.Set.WithBotTop"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.Finite",
+      "path": "Mathlib/SetTheory/Cardinal/Finite.lean",
+      "upstream_blob": "641e8fc54643bd267951d744a4569883eb666dd5",
+      "source_newlines": 418,
+      "imports": [
+        "Mathlib.Data.ENat.Pow",
+        "Mathlib.Data.ULift",
+        "Mathlib.Data.ZMod.Defs",
+        "Mathlib.SetTheory.Cardinal.ToNat",
+        "Mathlib.SetTheory.Cardinal.ENat"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.Powerset",
+      "path": "Mathlib/Data/Set/Finite/Powerset.lean",
+      "upstream_blob": "e35e8dfbe343b6dd15fe0090a2336e9465b3c15f",
+      "source_newlines": 59,
+      "imports": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Set.Finite.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Intervals",
+      "path": "Mathlib/Algebra/BigOperators/Intervals.lean",
+      "upstream_blob": "ca21305873a8e03b03b93fa0627dec85ea827906",
+      "source_newlines": 277,
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite",
+        "Mathlib.Algebra.Order.Interval.Finset.Basic",
+        "Mathlib.Algebra.Order.Sub.Basic",
+        "Mathlib.Data.Fintype.BigOperators"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.ENNReal.BigOperators",
+      "path": "Mathlib/Data/ENNReal/BigOperators.lean",
+      "upstream_blob": "f1043d0e20b6886f0af3f45ac6593713ebeb7387",
+      "source_newlines": 187,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+        "Mathlib.Algebra.BigOperators.WithTop",
+        "Mathlib.Data.NNReal.Basic",
+        "Mathlib.Data.ENNReal.Inv"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Order.LiminfLimsup",
+      "path": "Mathlib/Topology/Order/LiminfLimsup.lean",
+      "upstream_blob": "2b2ca1c7d3dc680ab6c45917ead062ac0e382db8",
+      "source_newlines": 672,
+      "imports": [
+        "Mathlib.Order.Filter.CountableInter",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Topology.Order.Monotone",
+        "Mathlib.Data.Fintype.Order",
+        "Mathlib.Topology.Order.MonotoneConvergence"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.EMetricSpace.Lipschitz",
+      "path": "Mathlib/Topology/EMetricSpace/Lipschitz.lean",
+      "upstream_blob": "344d98497ae0a973fa4437ad3c83b849f784c3a7",
+      "source_newlines": 532,
+      "imports": [
+        "Mathlib.Algebra.Group.End",
+        "Mathlib.Tactic.Finiteness",
+        "Mathlib.Topology.EMetricSpace.Diam"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Instances.NNReal.Lemmas",
+      "path": "Mathlib/Topology/Instances/NNReal/Lemmas.lean",
+      "upstream_blob": "cd1f53297b9ea32de2b231ce77f24a22213b760c",
+      "source_newlines": 296,
+      "imports": [
+        "Mathlib.Data.NNReal.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+        "Mathlib.Topology.Algebra.Ring.Real",
+        "Mathlib.Topology.ContinuousMap.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Real",
+      "path": "Mathlib/Topology/MetricSpace/Pseudo/Real.lean",
+      "upstream_blob": "384754d8fc1cca6698b99a8f10e33fccda08f4d1",
+      "source_newlines": 49,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+        "Mathlib.Topology.MetricSpace.Pseudo.Pi"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.ProperSpace.Real",
+      "path": "Mathlib/Topology/MetricSpace/ProperSpace/Real.lean",
+      "upstream_blob": "fb8977816a3446f7caab0f85fbadd61bdba2f56c",
+      "source_newlines": 60,
+      "imports": [
+        "Mathlib.Data.Rat.Encodable",
+        "Mathlib.Topology.MetricSpace.Isometry",
+        "Mathlib.Topology.MetricSpace.ProperSpace",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Topology.Order.MonotoneContinuity",
+        "Mathlib.Topology.Order.Real",
+        "Mathlib.Topology.UniformSpace.Real"
+      ]
     }
   ],
   "reused_prior_modules": [
@@ -8110,17 +8247,6 @@
     "Mathlib.Util.WithWeakNamespace"
   ],
   "pending_mathlib_modules": [
-    "Mathlib.Data.ENat.Basic",
-    "Mathlib.Data.ENNReal.Basic",
-    "Mathlib.SetTheory.Cardinal.Finite",
-    "Mathlib.Data.Set.Finite.Powerset",
-    "Mathlib.Algebra.BigOperators.Intervals",
-    "Mathlib.Data.ENNReal.BigOperators",
-    "Mathlib.Topology.Order.LiminfLimsup",
-    "Mathlib.Topology.EMetricSpace.Lipschitz",
-    "Mathlib.Topology.Instances.NNReal.Lemmas",
-    "Mathlib.Topology.MetricSpace.Pseudo.Real",
-    "Mathlib.Topology.MetricSpace.ProperSpace.Real",
     "Mathlib.Topology.Metrizable.Uniformity",
     "Mathlib.Tactic.Linarith.Frontend",
     "Mathlib.Data.Finset.Pi",
@@ -8219,7 +8345,41 @@
     "Mathlib.Data.PNat.Equiv",
     "Mathlib.Data.FunLike.Equiv",
     "Mathlib.Data.Quot",
-    "Mathlib.Data.Prod.PProd"
+    "Mathlib.Data.Prod.PProd",
+    "Mathlib.Algebra.Group.Nat.Units",
+    "Mathlib.Algebra.Order.Ring.WithTop",
+    "Mathlib.Algebra.Order.Sub.WithTop",
+    "Mathlib.Data.Nat.SuccPred",
+    "Mathlib.Data.NNReal.Defs",
+    "Mathlib.Data.ENat.Pow",
+    "Mathlib.Data.ULift",
+    "Mathlib.SetTheory.Cardinal.ToNat",
+    "Mathlib.SetTheory.Cardinal.ENat",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite",
+    "Mathlib.Algebra.Order.Interval.Finset.Basic",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+    "Mathlib.Algebra.BigOperators.WithTop",
+    "Mathlib.Data.NNReal.Basic",
+    "Mathlib.Data.ENNReal.Inv",
+    "Mathlib.Topology.Order.Monotone",
+    "Mathlib.Data.Fintype.Order",
+    "Mathlib.Topology.Order.MonotoneConvergence",
+    "Mathlib.Algebra.Group.End",
+    "Mathlib.Topology.EMetricSpace.Diam",
+    "Mathlib.Topology.Algebra.InfiniteSum.Order",
+    "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+    "Mathlib.Topology.Algebra.Ring.Real",
+    "Mathlib.Topology.ContinuousMap.Basic",
+    "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+    "Mathlib.Topology.MetricSpace.Pseudo.Pi",
+    "Mathlib.Data.Rat.Encodable",
+    "Mathlib.Topology.MetricSpace.Isometry",
+    "Mathlib.Topology.MetricSpace.ProperSpace",
+    "Mathlib.Topology.Order.Compact",
+    "Mathlib.Topology.Order.MonotoneContinuity",
+    "Mathlib.Topology.UniformSpace.Real"
   ],
   "non_mathlib_import_frontier": [
     "Aesop",
