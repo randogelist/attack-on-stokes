@@ -4,17 +4,16 @@ Stages 2–15 and the standalone scheduler files are retired. The unique D1 pack
 
 ## D1 progress
 
-All generated records, historical receipts, mathematical notes, and fourteen source originals are `_done`. The latest source batch preserves:
+All generated records, historical receipts, mathematical notes, and seventeen source originals are `_done`. The latest batch preserves:
 
-- finite-window planar Fourier and amplitude control;
-- a distributional spacetime Laplacian;
-- local strong compactness and product convergence;
-- separation by compact solenoidal tests.
+- the dimension-three quotient/lift periodic contract equivalence;
+- uniform finite-window physical Laplacian and absolute-Fourier control;
+- the exact periodic planar theorem `planar_NSE_B`.
 
-Eight old Lean source files remain unmarked. They have stable copies, but the old workflow directory cannot be deleted until each original receives a complete reread and explicit `_done` disposition.
+Five old Lean source files remain: `FourierMomentBounds`, `H0108DimensionalBridge`, `PlanarEnstrophy`, `PlanarExpandingSquares`, and `PlanarWeakLimit`.
 
 ## Preserved boundaries
 
-D1 is lateral to direct MMSM assembly. The periodic planar theorem is reached, but whole-plane classical regularity, the reverse three-dimensional moment upgrade, both physical transfer directions, and a finite-endpoint deficit bound remain open.
+D1 is lateral to direct MMSM assembly. Whole-plane `NSE_A`, the reverse three-dimensional moment upgrade, both physical transfer directions, and a finite-endpoint deficit bound remain open. Historical receipts do not verify the migrated package.
 
 No Lean, Lake, kernel audit, native-worker execution, evidence promotion, database admission, or binary publication was performed.

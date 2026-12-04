@@ -7,23 +7,21 @@
 
 ## Worked-through source originals
 
-Fourteen stale source originals have completed full reread and `_done` retirement. The latest provider batch is:
+Seventeen stale source originals have completed full reread and `_done` retirement. The latest periodic batch is:
 
 ```text
-PlanarFourierControl.lean
-PlanarLaplacianLimit.lean
-PlanarLocalCompactness.lean
-PlanarTestSeparation.lean
+PeriodicContract3D.lean
+PlanarPalinstrophy.lean
+PlanarPeriodicRestart.lean
 ```
 
-Eight source originals remain.
+Five source originals remain.
 
-## Preserved scope
+## Exact endpoint boundary
 
-- finite-window absolute Fourier and pointwise amplitude bounds are available;
-- a distributional spacetime Laplacian is available;
-- weak convergence upgrades to local strong L² under translation control;
-- compact solenoidal tests separate divergence-free planar L² fields;
-- none of these statements supplies a native classical pressure/velocity pair or whole-plane `NSE_A`.
+- The quotient/lift periodic contracts agree at dimension three.
+- The planar periodic source proves `planar_NSE_B` at positive viscosity.
+- Finite-window Laplacian and absolute-Fourier bounds are available on expanding squares.
+- No Euclidean planar `NSE_A`, general physical transfer, or current post-migration verification is inferred.
 
 No work pass, final certification, database admission, or binary publication is asserted.

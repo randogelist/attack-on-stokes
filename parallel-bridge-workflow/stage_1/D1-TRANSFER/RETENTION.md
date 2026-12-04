@@ -4,12 +4,20 @@ The stable lateral package is `Spine/lateral/D1-TRANSFER/`. All non-source recor
 
 ## Source originals completed
 
-Fourteen of twenty-two migrated Lean source originals are fully reread and retired. The latest four are the planar Fourier-control, Laplacian-limit, local-compactness, and test-separation modules.
-
-Their stubs preserve the distinction between quantitative providers, distributional identification, L² compactness, separation, and the still-missing native classical endpoint.
+Seventeen of twenty-two migrated Lean source originals are fully reread and retired. The latest batch preserves the three-dimensional periodic contract equivalence, the second-order expanding-square estimates, and the exact native periodic planar endpoint `planar_NSE_B`.
 
 ## Remaining blocker
 
-Eight unmarked Lean source originals remain. Each must be fully reread and explicitly classified before rename/removal. Until then, this old directory and `stage_1` cannot be deleted.
+Five unmarked Lean source originals remain:
+
+```text
+FourierMomentBounds.lean
+H0108DimensionalBridge.lean
+PlanarEnstrophy.lean
+PlanarExpandingSquares.lean
+PlanarWeakLimit.lean
+```
+
+Each must be fully reread and explicitly classified before rename/removal. Until then, this old directory and `stage_1` cannot be deleted.
 
 No Lean, Lake, kernel audit, native-worker execution, evidence promotion, final certification, database admission, or binary publication was performed.
