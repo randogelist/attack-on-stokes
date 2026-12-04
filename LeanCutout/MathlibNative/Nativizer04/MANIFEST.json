@@ -1,6 +1,6 @@
 {
   "schema": "stokes-mathlib-native-cutout-v1",
-  "status": "STATIC_MATHLIB_IMPORT_CLOSURE_PREPARED_UNCOMPILED",
+  "status": "STATIC_MATHLIB_IMPORT_CLOSURE_WITH_RECEIVER_PREPARED_UNCOMPILED",
   "source_repository": "leanprover-community/mathlib4",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "project_source_revision": "ecc2d9409efcdfa1883197f1e5c3114f87b63eb6",
@@ -925,5 +925,64 @@
     ]
   },
   "live_caller_rewired": false,
-  "compiler_run": false
+  "compiler_run": false,
+  "package": {
+    "path": "LeanCutout/MathlibNative/Nativizer04",
+    "name": "StokesNativizer04",
+    "target": "Nativizer04",
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "receiver_module": "Nativizer04.lean",
+    "receiver_imports": [
+      "Mathlib.Data.Set.Basic",
+      "Mathlib.Order.SetNotation",
+      "Mathlib.Order.Monotone.Defs"
+    ],
+    "upstream_mathlib_require": false,
+    "external_locked_packages": [
+      {
+        "name": "importGraph",
+        "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "inherited": false
+      },
+      {
+        "name": "aesop",
+        "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "inherited": false
+      },
+      {
+        "name": "Qq",
+        "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "inherited": false
+      },
+      {
+        "name": "batteries",
+        "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "inherited": false
+      },
+      {
+        "name": "Cli",
+        "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "inherited": true
+      }
+    ],
+    "isolated": true
+  },
+  "source_readback": {
+    "revision": "98ee265e6760f4c2a3d8aef71f873afd812bdd64",
+    "method": "existing Git blob identity comparison, no independently calculated hashes",
+    "upstream_modules_matched": 144,
+    "upstream_license_matched": true,
+    "missing_mathlib_edges": 0
+  },
+  "receiver_source": {
+    "original_revision": "ecc2d9409efcdfa1883197f1e5c3114f87b63eb6",
+    "live_slice_matched_at": "6006242c53ccc7ebc6f16dc181acdffc0cf51b6d",
+    "source_slice_equal": true,
+    "excluded": [
+      "BTierLeanTreeMirror.MMSM.Windows.Realizes",
+      "BTierLeanTreeMirror.MMSM.window_mass",
+      "BTierLeanTreeMirror.MMSM.coverage_of_sections",
+      "BTierLeanTreeMirror.MMSM.coverage_of_realization"
+    ]
+  }
 }
