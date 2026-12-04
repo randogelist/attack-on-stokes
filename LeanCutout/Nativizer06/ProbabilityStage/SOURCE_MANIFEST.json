@@ -5618,112 +5618,951 @@
         "Mathlib.Tactic.TFAE"
       ],
       "l": 980
+    },
+    {
+      "m": "Mathlib.Data.Fintype.Card",
+      "d": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Basic"
+      ],
+      "l": 527
+    },
+    {
+      "m": "Mathlib.GroupTheory.GroupAction.Defs",
+      "d": [
+        "Mathlib.Algebra.Group.Action.Basic",
+        "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+        "Mathlib.Algebra.Group.Subgroup.Defs",
+        "Mathlib.Algebra.Group.Submonoid.MulAction",
+        "Mathlib.Data.Set.BooleanAlgebra",
+        "Mathlib.Tactic.ToDual"
+      ],
+      "l": 557
+    },
+    {
+      "m": "Mathlib.GroupTheory.Subgroup.Centralizer",
+      "d": [
+        "Mathlib.Algebra.Group.Action.End",
+        "Mathlib.Algebra.Group.Commutator",
+        "Mathlib.GroupTheory.Subgroup.Center",
+        "Mathlib.GroupTheory.Submonoid.Centralizer"
+      ],
+      "l": 203
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Action.Faithful",
+      "d": [
+        "Mathlib.Algebra.Group.Action.Defs"
+      ],
+      "l": 144
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Submonoid.MulAction",
+      "d": [
+        "Mathlib.Algebra.Group.Submonoid.Defs",
+        "Mathlib.Algebra.Group.Action.Defs"
+      ],
+      "l": 123
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Subgroup.Defs",
+      "d": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Algebra.Group.Submonoid.Defs",
+        "Mathlib.Data.Set.Inclusion",
+        "Mathlib.Tactic.Common",
+        "Mathlib.Tactic.FastInstance"
+      ],
+      "l": 737
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Subsemigroup.Basic",
+      "d": [
+        "Mathlib.Algebra.Group.Subsemigroup.Defs",
+        "Mathlib.Data.Set.Lattice.Image"
+      ],
+      "l": 299
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Submonoid.Defs",
+      "d": [
+        "Mathlib.Algebra.Group.Hom.Defs",
+        "Mathlib.Algebra.Group.Subsemigroup.Defs",
+        "Mathlib.Tactic.FastInstance",
+        "Mathlib.Data.Set.Insert"
+      ],
+      "l": 507
+    },
+    {
+      "m": "Mathlib.Algebra.Order.Floor.Defs",
+      "d": [
+        "Mathlib.Algebra.Order.Ring.Cast",
+        "Mathlib.Data.Nat.Cast.Basic",
+        "Mathlib.Data.Int.LeastGreatest"
+      ],
+      "l": 401
+    },
+    {
+      "m": "Mathlib.Algebra.Order.Round",
+      "d": [
+        "Mathlib.Algebra.Order.Floor.Ring"
+      ],
+      "l": 231
+    },
+    {
+      "m": "Mathlib.Data.Rat.Cast.Order",
+      "d": [
+        "Mathlib.Algebra.Order.Field.Rat",
+        "Mathlib.Data.Rat.Cast.CharZero",
+        "Mathlib.Tactic.Positivity.Core"
+      ],
+      "l": 312
+    },
+    {
+      "m": "Mathlib.Tactic.FieldSimp",
+      "d": [
+        "Mathlib.Data.Ineq",
+        "Mathlib.Tactic.FieldSimp.Attr",
+        "Mathlib.Tactic.FieldSimp.Discharger",
+        "Mathlib.Tactic.FieldSimp.Lemmas",
+        "Mathlib.Util.AtomM.Recurse",
+        "Mathlib.Util.SynthesizeUsing"
+      ],
+      "l": 806
+    },
+    {
+      "m": "Mathlib.Tactic.Ring",
+      "d": [
+        "Mathlib.Tactic.Ring.Basic",
+        "Mathlib.Tactic.Ring.PNat",
+        "Mathlib.Tactic.Ring.RingNF"
+      ],
+      "l": 7
+    },
+    {
+      "m": "Mathlib.Data.Nat.Cast.Commute",
+      "d": [
+        "Mathlib.Algebra.GroupWithZero.Commute",
+        "Mathlib.Algebra.Ring.Commute"
+      ],
+      "l": 102
+    },
+    {
+      "m": "Mathlib.Tactic.Abel",
+      "d": [
+        "Mathlib.Util.AtomM.Recurse",
+        "Mathlib.Tactic.NormNum.Basic",
+        "Mathlib.Tactic.TryThis"
+      ],
+      "l": 558
+    },
+    {
+      "m": "Mathlib.Data.Set.Sigma",
+      "d": [
+        "Mathlib.Data.Set.Image",
+        "Mathlib.Data.Set.BooleanAlgebra"
+      ],
+      "l": 227
+    },
+    {
+      "m": "Mathlib.Order.Filter.Defs",
+      "d": [
+        "Mathlib.Data.Set.Insert",
+        "Mathlib.Order.SetNotation",
+        "Mathlib.Order.BooleanAlgebra.Set",
+        "Mathlib.Order.Bounds.Defs"
+      ],
+      "l": 467
+    },
+    {
+      "m": "Mathlib.Order.Filter.Map",
+      "d": [
+        "Mathlib.Control.Basic",
+        "Mathlib.Data.Set.Lattice.Image",
+        "Mathlib.Order.Filter.Basic"
+      ],
+      "l": 1020
+    },
+    {
+      "m": "Mathlib.Data.Set.Finite.Lattice",
+      "d": [
+        "Mathlib.Data.Set.Finite.Powerset",
+        "Mathlib.Data.Set.Finite.Range",
+        "Mathlib.Data.Set.Lattice.Image",
+        "Mathlib.Data.Fintype.Option"
+      ],
+      "l": 484
+    },
+    {
+      "m": "Mathlib.Order.CompleteLattice.Finset",
+      "d": [
+        "Mathlib.Data.Finset.Option",
+        "Mathlib.Data.Set.Lattice.Image"
+      ],
+      "l": 237
+    },
+    {
+      "m": "Mathlib.Order.Filter.Basic",
+      "d": [
+        "Mathlib.Algebra.Group.Pi.Basic",
+        "Mathlib.Data.Set.Lattice",
+        "Mathlib.Order.Filter.Defs",
+        "Mathlib.Tactic.ToFun"
+      ],
+      "l": 1294
+    },
+    {
+      "m": "Mathlib.Algebra.FiniteSupport.Defs",
+      "d": [
+        "Mathlib.Algebra.Notation.Support",
+        "Mathlib.Data.Set.Finite.Basic"
+      ],
+      "l": 36
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Indicator",
+      "d": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Algebra.Group.Hom.Defs",
+        "Mathlib.Algebra.Group.Pi.Basic",
+        "Mathlib.Algebra.Notation.Indicator"
+      ],
+      "l": 235
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Support",
+      "d": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Algebra.Notation.Support"
+      ],
+      "l": 63
+    },
+    {
+      "m": "Mathlib.Algebra.Module.Torsion.Free",
+      "d": [
+        "Mathlib.Algebra.GroupWithZero.Regular",
+        "Mathlib.Algebra.Module.NatInt",
+        "Mathlib.Algebra.Module.Opposite",
+        "Mathlib.Algebra.Regular.Opposite",
+        "Mathlib.Algebra.Regular.SMul"
+      ],
+      "l": 193
+    },
+    {
+      "m": "Mathlib.Algebra.Notation.FiniteSupport",
+      "d": [
+        "Mathlib.Algebra.Notation.Support",
+        "Mathlib.Algebra.FiniteSupport.Defs",
+        "Mathlib.Data.Set.Finite.Basic"
+      ],
+      "l": 28
+    },
+    {
+      "m": "Mathlib.Algebra.FiniteSupport.Basic",
+      "d": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
+        "Mathlib.Algebra.FiniteSupport.Defs",
+        "Mathlib.Algebra.Group.Action.Pi",
+        "Mathlib.Algebra.GroupWithZero.Action.Defs",
+        "Mathlib.Algebra.Order.Group.Indicator",
+        "Mathlib.Data.Set.Finite.Lattice",
+        "Mathlib.Algebra.GroupWithZero.Indicator",
+        "Mathlib.Algebra.Module.Basic"
+      ],
+      "l": 237
+    },
+    {
+      "m": "Mathlib.Algebra.Module.End",
+      "d": [
+        "Mathlib.Algebra.Group.Hom.End",
+        "Mathlib.Algebra.Module.NatInt"
+      ],
+      "l": 81
+    },
+    {
+      "m": "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+      "d": [
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.AbsoluteValue.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Multiset",
+        "Mathlib.Tactic.Ring"
+      ],
+      "l": 270
+    },
+    {
+      "m": "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
+      "d": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Group.Even",
+        "Mathlib.Algebra.Group.Pi.Lemmas",
+        "Mathlib.Algebra.Notation.Support"
+      ],
+      "l": 72
+    },
+    {
+      "m": "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+      "d": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Finset.Piecewise"
+      ],
+      "l": 330
+    },
+    {
+      "m": "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
+      "d": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.GroupWithZero.Units.Basic",
+        "Mathlib.Algebra.Notation.Indicator",
+        "Mathlib.Data.Set.Lattice"
+      ],
+      "l": 84
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Action.Pi",
+      "d": [
+        "Mathlib.Algebra.Group.Action.Faithful",
+        "Mathlib.Algebra.Group.Pi.Basic",
+        "Mathlib.Data.Set.Piecewise"
+      ],
+      "l": 150
+    },
+    {
+      "m": "Mathlib.Algebra.Notation.Indicator",
+      "d": [
+        "Mathlib.Algebra.Notation.Support",
+        "Mathlib.Data.Set.Piecewise"
+      ],
+      "l": 287
+    },
+    {
+      "m": "Mathlib.Algebra.Ring.Pi",
+      "d": [
+        "Mathlib.Algebra.Group.Pi.Lemmas",
+        "Mathlib.Algebra.GroupWithZero.Pi",
+        "Mathlib.Algebra.Ring.CompTypeclasses",
+        "Mathlib.Algebra.Ring.Hom.Defs"
+      ],
+      "l": 189
+    },
+    {
+      "m": "Mathlib.Data.Fintype.Basic",
+      "d": [
+        "Mathlib.Data.Finite.Defs",
+        "Mathlib.Data.Finset.BooleanAlgebra",
+        "Mathlib.Data.Finset.Image",
+        "Mathlib.Data.Fintype.Defs",
+        "Mathlib.Data.Fintype.OfMap",
+        "Mathlib.Data.Fintype.Sets",
+        "Mathlib.Data.List.FinRange"
+      ],
+      "l": 297
+    },
+    {
+      "m": "Mathlib.Data.FunLike.IsApply",
+      "d": [
+        "Mathlib.Algebra.Notation.Pi.Defs",
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Data.FunLike.Basic",
+        "Mathlib.Logic.Function.Iterate"
+      ],
+      "l": 285
+    },
+    {
+      "m": "Mathlib.Algebra.GroupWithZero.Action.Defs",
+      "d": [
+        "Mathlib.Algebra.Group.Action.Opposite",
+        "Mathlib.Algebra.GroupWithZero.Hom",
+        "Mathlib.Algebra.GroupWithZero.Opposite",
+        "Mathlib.Algebra.Notation.Pi.Basic"
+      ],
+      "l": 449
+    },
+    {
+      "m": "Mathlib.Order.Filter.NAry",
+      "d": [
+        "Mathlib.Order.Filter.Bases.Basic",
+        "Mathlib.Order.Filter.Prod"
+      ],
+      "l": 283
+    },
+    {
+      "m": "Mathlib.Order.Filter.Ultrafilter.Defs",
+      "d": [
+        "Mathlib.Order.Filter.Map",
+        "Mathlib.Order.ZornAtoms"
+      ],
+      "l": 397
+    },
+    {
+      "m": "Mathlib.Data.Finset.Attr",
+      "d": [
+        "Mathlib.Init",
+        "Aesop.Frontend"
+      ],
+      "l": 19
+    },
+    {
+      "m": "Mathlib.Algebra.Torsor.Defs",
+      "d": [
+        "Mathlib.Algebra.Group.Action.Defs"
+      ],
+      "l": 292
+    },
+    {
+      "m": "Mathlib.GroupTheory.GroupAction.SubMulAction",
+      "d": [
+        "Mathlib.Algebra.Group.Subgroup.Actions",
+        "Mathlib.Algebra.Module.Defs",
+        "Mathlib.Data.SetLike.Basic",
+        "Mathlib.Data.Setoid.Basic",
+        "Mathlib.GroupTheory.GroupAction.Defs",
+        "Mathlib.GroupTheory.GroupAction.Hom"
+      ],
+      "l": 617
+    },
+    {
+      "m": "Mathlib.Topology.Algebra.Constructions",
+      "d": [
+        "Mathlib.Topology.Separation.Hausdorff",
+        "Mathlib.Topology.Homeomorph.Lemmas"
+      ],
+      "l": 195
+    },
+    {
+      "m": "Mathlib.Topology.Algebra.ConstMulAction",
+      "d": [
+        "Mathlib.Algebra.Group.Pointwise.Set.Lattice",
+        "Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set",
+        "Mathlib.Algebra.Module.ULift",
+        "Mathlib.GroupTheory.GroupAction.Defs",
+        "Mathlib.Order.Filter.Pointwise",
+        "Mathlib.Topology.Algebra.Constructions",
+        "Mathlib.Topology.Algebra.Support"
+      ],
+      "l": 665
+    },
+    {
+      "m": "Mathlib.Topology.Connected.Basic",
+      "d": [
+        "Mathlib.Order.SuccPred.Relation",
+        "Mathlib.Topology.Order.OrderClosed"
+      ],
+      "l": 815
+    },
+    {
+      "m": "Mathlib.Data.Fin.VecNotation",
+      "d": [
+        "Mathlib.Data.Fin.Tuple.Basic"
+      ],
+      "l": 500
+    },
+    {
+      "m": "Mathlib.Logic.Embedding.Set",
+      "d": [
+        "Mathlib.Data.Set.Notation",
+        "Mathlib.Order.SetNotation",
+        "Mathlib.Logic.Embedding.Basic",
+        "Mathlib.Logic.Pairwise",
+        "Mathlib.Data.Set.Image"
+      ],
+      "l": 179
+    },
+    {
+      "m": "Mathlib.Logic.Equiv.Option",
+      "d": [
+        "Mathlib.Control.EquivFunctor",
+        "Mathlib.Data.Option.Basic",
+        "Mathlib.Data.Subtype",
+        "Mathlib.Logic.Equiv.Defs"
+      ],
+      "l": 299
+    },
+    {
+      "m": "Mathlib.Topology.Bases",
+      "d": [
+        "Mathlib.Data.Set.Constructions",
+        "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
+        "Mathlib.Topology.Constructions",
+        "Mathlib.Topology.ContinuousOn",
+        "Mathlib.Topology.NhdsWithin"
+      ],
+      "l": 1162
+    },
+    {
+      "m": "Mathlib.Data.Fintype.Powerset",
+      "d": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Fintype.EquivFin"
+      ],
+      "l": 69
+    },
+    {
+      "m": "Mathlib.Topology.GDelta.Basic",
+      "d": [
+        "Mathlib.Order.Filter.CountableInter",
+        "Mathlib.Topology.Defs.Induced",
+        "Mathlib.Data.Set.Notation",
+        "Mathlib.Topology.Constructions"
+      ],
+      "l": 343
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Submonoid.BigOperators",
+      "d": [
+        "Mathlib.Algebra.Group.Submonoid.Basic",
+        "Mathlib.Algebra.Group.Support",
+        "Mathlib.Data.Finset.NoncommProd"
+      ],
+      "l": 195
+    },
+    {
+      "m": "Mathlib.Algebra.GroupWithZero.Indicator",
+      "d": [
+        "Mathlib.Algebra.Group.Pi.Basic",
+        "Mathlib.Algebra.Group.Support",
+        "Mathlib.Algebra.GroupWithZero.Basic",
+        "Mathlib.Algebra.Notation.Indicator"
+      ],
+      "l": 176
+    },
+    {
+      "m": "Mathlib.Algebra.Module.Basic",
+      "d": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Group.Action.Pi",
+        "Mathlib.Algebra.GroupWithZero.Action.Units",
+        "Mathlib.Algebra.Module.Torsion.Free",
+        "Mathlib.Algebra.Notation.Indicator",
+        "Mathlib.Algebra.Ring.Invertible"
+      ],
+      "l": 173
+    },
+    {
+      "m": "Mathlib.Order.CompleteLatticeIntervals",
+      "d": [
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Order.LatticeIntervals",
+        "Mathlib.Order.Interval.Set.OrdConnected"
+      ],
+      "l": 257
+    },
+    {
+      "m": "Mathlib.Topology.Order.Monotone",
+      "d": [
+        "Mathlib.Tactic.Order",
+        "Mathlib.Topology.Order.IsLUB"
+      ],
+      "l": 539
+    },
+    {
+      "m": "Mathlib.Order.Filter.CountableInter",
+      "d": [
+        "Mathlib.Order.Filter.Curry",
+        "Mathlib.Data.Set.Countable"
+      ],
+      "l": 310
+    },
+    {
+      "m": "Mathlib.Topology.UniformSpace.Pi",
+      "d": [
+        "Mathlib.Topology.UniformSpace.UniformEmbedding"
+      ],
+      "l": 141
+    },
+    {
+      "m": "Mathlib.Algebra.Notation.Pi.Basic",
+      "d": [
+        "Mathlib.Algebra.Notation.Pi.Defs",
+        "Mathlib.Logic.Function.Basic"
+      ],
+      "l": 131
+    },
+    {
+      "m": "Mathlib.Order.Filter.Cofinite",
+      "d": [
+        "Mathlib.Algebra.FiniteSupport.Defs",
+        "Mathlib.Data.Finite.Prod",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Set.Finite.Lemmas",
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Order.Filter.CountablyGenerated",
+        "Mathlib.Order.Filter.Ker",
+        "Mathlib.Order.Filter.Pi",
+        "Mathlib.Order.Filter.Prod",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Heyting.Boundary"
+      ],
+      "l": 339
+    },
+    {
+      "m": "Mathlib.Data.Prod.PProd",
+      "d": [
+        "Batteries.Logic",
+        "Mathlib.Init"
+      ],
+      "l": 54
+    },
+    {
+      "m": "Mathlib.Algebra.Ring.InjSurj",
+      "d": [
+        "Mathlib.Algebra.Ring.Defs",
+        "Mathlib.Algebra.Opposites",
+        "Mathlib.Algebra.GroupWithZero.InjSurj",
+        "Mathlib.Data.Int.Cast.Basic"
+      ],
+      "l": 523
+    },
+    {
+      "m": "Mathlib.Algebra.Divisibility.Hom",
+      "d": [
+        "Mathlib.Algebra.Divisibility.Basic",
+        "Mathlib.Algebra.Group.Hom.Defs"
+      ],
+      "l": 39
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Even",
+      "d": [
+        "Mathlib.Algebra.Group.Equiv.Basic",
+        "Mathlib.Algebra.Group.Equiv.Opposite",
+        "Mathlib.Algebra.Group.TypeTags.Basic",
+        "Mathlib.Data.Set.Operations"
+      ],
+      "l": 179
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Nat.Hom",
+      "d": [
+        "Mathlib.Algebra.Group.Nat.Defs",
+        "Mathlib.Algebra.Group.TypeTags.Hom",
+        "Mathlib.Tactic.Spread"
+      ],
+      "l": 122
+    },
+    {
+      "m": "Mathlib.Algebra.Ring.Nat",
+      "d": [
+        "Mathlib.Algebra.CharZero.Defs",
+        "Mathlib.Algebra.GroupWithZero.Nat",
+        "Mathlib.Algebra.Ring.Defs",
+        "Mathlib.Data.Nat.Basic"
+      ],
+      "l": 65
+    },
+    {
+      "m": "Mathlib.Algebra.Order.Group.Lattice",
+      "d": [
+        "Mathlib.Algebra.Order.Group.OrderIso"
+      ],
+      "l": 133
+    },
+    {
+      "m": "Mathlib.Order.Hom.WithTopBot",
+      "d": [
+        "Mathlib.Order.Hom.BoundedLattice",
+        "Mathlib.Order.WithBot"
+      ],
+      "l": 328
+    },
+    {
+      "m": "Mathlib.Order.Interval.Set.WithBotTop",
+      "d": [
+        "Mathlib.Data.Set.Image",
+        "Mathlib.Order.Interval.Set.Basic",
+        "Mathlib.Order.WithBot"
+      ],
+      "l": 143
+    },
+    {
+      "m": "Mathlib.Data.Finset.Preimage",
+      "d": [
+        "Mathlib.Data.Finset.Pi",
+        "Mathlib.Data.Finset.Sigma",
+        "Mathlib.Data.Set.Finite.Basic"
+      ],
+      "l": 225
+    },
+    {
+      "m": "Mathlib.Data.Finset.Prod",
+      "d": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Union",
+        "Mathlib.Data.List.OffDiag",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ],
+      "l": 381
+    },
+    {
+      "m": "Mathlib.Order.Minimal",
+      "d": [
+        "Mathlib.Order.Hom.Basic",
+        "Mathlib.Order.Interval.Set.Defs",
+        "Mathlib.Order.WellFounded"
+      ],
+      "l": 633
+    },
+    {
+      "m": "Mathlib.Data.Set.BooleanAlgebra",
+      "d": [
+        "Mathlib.Order.CompleteBooleanAlgebra"
+      ],
+      "l": 41
+    },
+    {
+      "m": "Mathlib.Util.AtomM",
+      "d": [
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Simp.Types",
+        "Qq",
+        "Qq.Typ"
+      ],
+      "l": 117
+    },
+    {
+      "m": "Mathlib.Data.List.TFAE",
+      "d": [
+        "Batteries.Tactic.Alias",
+        "Batteries.Data.List.Basic",
+        "Mathlib.Init"
+      ],
+      "l": 119
+    },
+    {
+      "m": "Mathlib.Tactic.NormNum.Abs",
+      "d": [
+        "Mathlib.Data.Nat.Cast.Order.Ring",
+        "Mathlib.Tactic.NormNum.Basic"
+      ],
+      "l": 82
+    },
+    {
+      "m": "Mathlib.Tactic.NormNum.Basic",
+      "d": [
+        "Mathlib.Algebra.Group.Invertible.Defs",
+        "Mathlib.Algebra.Ring.Defs",
+        "Mathlib.Algebra.Ring.Int.Defs",
+        "Mathlib.Data.Nat.Cast.Basic",
+        "Mathlib.Data.Nat.Cast.Commute",
+        "Mathlib.Tactic.HaveI",
+        "Mathlib.Tactic.NormNum.Core"
+      ],
+      "l": 738
+    },
+    {
+      "m": "Mathlib.Tactic.NormNum.DivMod",
+      "d": [
+        "Mathlib.Tactic.NormNum.Ineq"
+      ],
+      "l": 179
+    },
+    {
+      "m": "Mathlib.Tactic.NormNum.Eq",
+      "d": [
+        "Mathlib.Tactic.NormNum.Inv"
+      ],
+      "l": 129
+    },
+    {
+      "m": "Mathlib.Tactic.NormNum.Ineq",
+      "d": [
+        "Mathlib.Algebra.Order.Invertible",
+        "Mathlib.Algebra.Order.Ring.Cast",
+        "Mathlib.Tactic.NormNum.Eq",
+        "Mathlib.Tactic.NormNum.Result"
+      ],
+      "l": 326
+    },
+    {
+      "m": "Mathlib.Tactic.NormNum.Inv",
+      "d": [
+        "Mathlib.Data.Rat.Cast.CharZero",
+        "Mathlib.Tactic.NormNum.Basic"
+      ],
+      "l": 254
+    },
+    {
+      "m": "Mathlib.Tactic.NormNum.OfScientific",
+      "d": [
+        "Mathlib.Data.Rat.Cast.Lemmas",
+        "Mathlib.Tactic.NormNum.Basic"
+      ],
+      "l": 69
+    },
+    {
+      "m": "Mathlib.Tactic.NormNum.Pow",
+      "d": [
+        "Mathlib.Data.Int.Cast.Lemmas",
+        "Mathlib.Tactic.NormNum.Basic"
+      ],
+      "l": 330
+    },
+    {
+      "m": "Mathlib.Algebra.Group.Nat.Defs",
+      "d": [
+        "Mathlib.Algebra.Group.Defs"
+      ],
+      "l": 87
+    },
+    {
+      "m": "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
+      "d": [
+        "Mathlib.Algebra.Group.Units.Basic",
+        "Mathlib.Algebra.Order.Monoid.Defs",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE",
+        "Mathlib.Algebra.NeZero",
+        "Mathlib.Order.BoundedOrder.Basic",
+        "Mathlib.Order.Interval.Set.Defs"
+      ],
+      "l": 239
+    },
+    {
+      "m": "Mathlib.Data.Countable.Defs",
+      "d": [
+        "Mathlib.Data.Finite.Defs",
+        "Mathlib.Data.Bool.Basic",
+        "Mathlib.Data.Subtype",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Tactic.MkIffOfInductiveProp"
+      ],
+      "l": 173
+    },
+    {
+      "m": "Mathlib.Data.Fin.Tuple.Basic",
+      "d": [
+        "Mathlib.Data.Fin.Rev",
+        "Mathlib.Data.Nat.Find",
+        "Mathlib.Order.Fin.Basic",
+        "Batteries.Data.Fin.Lemmas"
+      ],
+      "l": 1333
+    },
+    {
+      "m": "Mathlib.Data.ENat.Defs",
+      "d": [
+        "Batteries.Tactic.Alias",
+        "Mathlib.Data.Nat.Notation",
+        "Mathlib.Order.TypeTags"
+      ],
+      "l": 43
+    },
+    {
+      "m": "Mathlib.Logic.Equiv.Nat",
+      "d": [
+        "Mathlib.Data.Nat.Bits",
+        "Mathlib.Data.Nat.Pairing"
+      ],
+      "l": 61
+    },
+    {
+      "m": "Mathlib.Data.Finset.Card",
+      "d": [
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Data.Finset.Image",
+        "Mathlib.Data.Finset.Lattice.Lemmas"
+      ],
+      "l": 974
+    },
+    {
+      "m": "Mathlib.Data.Finset.Union",
+      "d": [
+        "Mathlib.Data.Finset.Fold",
+        "Mathlib.Data.Multiset.Bind",
+        "Mathlib.Order.SetNotation"
+      ],
+      "l": 318
+    },
+    {
+      "m": "Mathlib.Data.Fintype.EquivFin",
+      "d": [
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.List.NodupEquivFin"
+      ],
+      "l": 594
+    },
+    {
+      "m": "Mathlib.Data.Fin.Basic",
+      "d": [
+        "Mathlib.Data.Int.DivMod",
+        "Mathlib.Order.Lattice",
+        "Mathlib.Tactic.Common",
+        "Batteries.Data.Fin.Basic"
+      ],
+      "l": 559
+    },
+    {
+      "m": "Mathlib.Data.PNat.Equiv",
+      "d": [
+        "Mathlib.Data.PNat.Defs",
+        "Mathlib.Logic.Equiv.Defs"
+      ],
+      "l": 23
+    },
+    {
+      "m": "Mathlib.Order.SuccPred.Basic",
+      "d": [
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Order.Cover",
+        "Mathlib.Order.Iterate"
+      ],
+      "l": 919
+    },
+    {
+      "m": "Mathlib.Order.Filter.AtTopBot.Defs",
+      "d": [
+        "Mathlib.Data.Set.Piecewise",
+        "Mathlib.Order.Filter.Basic"
+      ],
+      "l": 127
+    },
+    {
+      "m": "Mathlib.Algebra.Order.Monoid.OrderDual",
+      "d": [
+        "Mathlib.Algebra.Order.Group.Synonym",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual",
+        "Mathlib.Algebra.Order.Monoid.Defs"
+      ],
+      "l": 34
+    },
+    {
+      "m": "Mathlib.Logic.Equiv.List",
+      "d": [
+        "Mathlib.Logic.Denumerable"
+      ],
+      "l": 189
+    },
+    {
+      "m": "Mathlib.Topology.Compactness.Compact",
+      "d": [
+        "Mathlib.Order.Filter.Tendsto",
+        "Mathlib.Order.SetAccumulate",
+        "Mathlib.Topology.Bornology.Basic",
+        "Mathlib.Topology.ContinuousOn",
+        "Mathlib.Topology.Ultrafilter",
+        "Mathlib.Topology.Defs.Ultrafilter"
+      ],
+      "l": 1263
+    },
+    {
+      "m": "Mathlib.Tactic.Continuity.Init",
+      "d": [
+        "Mathlib.Init",
+        "Aesop"
+      ],
+      "l": 19
+    },
+    {
+      "m": "Mathlib.Util.DelabNonCanonical",
+      "d": [
+        "Mathlib.Init",
+        "Lean.PrettyPrinter.Delaborator.Builtins"
+      ],
+      "l": 58
     }
   ],
   "errors": [],
   "pending": [
-    "Mathlib.Data.Fintype.Card",
-    "Mathlib.GroupTheory.GroupAction.Defs",
-    "Mathlib.GroupTheory.Subgroup.Centralizer",
-    "Mathlib.Algebra.Group.Action.Faithful",
-    "Mathlib.Algebra.Group.Submonoid.MulAction",
-    "Mathlib.Algebra.Group.Subgroup.Defs",
-    "Mathlib.Algebra.Group.Subsemigroup.Basic",
-    "Mathlib.Algebra.Group.Submonoid.Defs",
-    "Mathlib.Algebra.Order.Floor.Defs",
-    "Mathlib.Algebra.Order.Round",
-    "Mathlib.Data.Rat.Cast.Order",
-    "Mathlib.Tactic.FieldSimp",
-    "Mathlib.Tactic.Ring",
-    "Mathlib.Data.Nat.Cast.Commute",
-    "Mathlib.Tactic.Abel",
-    "Mathlib.Data.Set.Sigma",
-    "Mathlib.Order.Filter.Defs",
-    "Mathlib.Order.Filter.Map",
-    "Mathlib.Data.Set.Finite.Lattice",
-    "Mathlib.Order.CompleteLattice.Finset",
-    "Mathlib.Order.Filter.Basic",
-    "Mathlib.Algebra.FiniteSupport.Defs",
-    "Mathlib.Algebra.Group.Indicator",
-    "Mathlib.Algebra.Group.Support",
-    "Mathlib.Algebra.Module.Torsion.Free",
-    "Mathlib.Algebra.Notation.FiniteSupport",
-    "Mathlib.Algebra.FiniteSupport.Basic",
-    "Mathlib.Algebra.Module.End",
-    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
-    "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
-    "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
-    "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
-    "Mathlib.Algebra.Group.Action.Pi",
-    "Mathlib.Algebra.Notation.Indicator",
-    "Mathlib.Algebra.Ring.Pi",
-    "Mathlib.Data.Fintype.Basic",
-    "Mathlib.Data.FunLike.IsApply",
-    "Mathlib.Algebra.GroupWithZero.Action.Defs",
-    "Mathlib.Order.Filter.NAry",
-    "Mathlib.Order.Filter.Ultrafilter.Defs",
-    "Mathlib.Data.Finset.Attr",
-    "Mathlib.Algebra.Torsor.Defs",
-    "Mathlib.GroupTheory.GroupAction.SubMulAction",
-    "Mathlib.Topology.Algebra.Constructions",
-    "Mathlib.Topology.Algebra.ConstMulAction",
-    "Mathlib.Topology.Connected.Basic",
-    "Mathlib.Data.Fin.VecNotation",
-    "Mathlib.Logic.Embedding.Set",
-    "Mathlib.Logic.Equiv.Option",
-    "Mathlib.Topology.Bases",
-    "Mathlib.Data.Fintype.Powerset",
-    "Mathlib.Topology.GDelta.Basic",
-    "Mathlib.Algebra.Group.Submonoid.BigOperators",
-    "Mathlib.Algebra.GroupWithZero.Indicator",
-    "Mathlib.Algebra.Module.Basic",
-    "Mathlib.Order.CompleteLatticeIntervals",
-    "Mathlib.Topology.Order.Monotone",
-    "Mathlib.Order.Filter.CountableInter",
-    "Mathlib.Topology.UniformSpace.Pi",
-    "Mathlib.Algebra.Notation.Pi.Basic",
-    "Mathlib.Order.Filter.Cofinite",
-    "Mathlib.Data.Prod.PProd",
-    "Mathlib.Algebra.Ring.InjSurj",
-    "Mathlib.Algebra.Divisibility.Hom",
-    "Mathlib.Algebra.Group.Even",
-    "Mathlib.Algebra.Group.Nat.Hom",
-    "Mathlib.Algebra.Ring.Nat",
-    "Mathlib.Algebra.Order.Group.Lattice",
-    "Mathlib.Order.Hom.WithTopBot",
-    "Mathlib.Order.Interval.Set.WithBotTop",
-    "Mathlib.Data.Finset.Preimage",
-    "Mathlib.Data.Finset.Prod",
-    "Mathlib.Order.Minimal",
-    "Mathlib.Data.Set.BooleanAlgebra",
-    "Mathlib.Util.AtomM",
-    "Mathlib.Data.List.TFAE",
-    "Mathlib.Tactic.NormNum.Abs",
-    "Mathlib.Tactic.NormNum.Basic",
-    "Mathlib.Tactic.NormNum.DivMod",
-    "Mathlib.Tactic.NormNum.Eq",
-    "Mathlib.Tactic.NormNum.Ineq",
-    "Mathlib.Tactic.NormNum.Inv",
-    "Mathlib.Tactic.NormNum.OfScientific",
-    "Mathlib.Tactic.NormNum.Pow",
-    "Mathlib.Algebra.Group.Nat.Defs",
-    "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
-    "Mathlib.Data.Countable.Defs",
-    "Mathlib.Data.Fin.Tuple.Basic",
-    "Mathlib.Data.ENat.Defs",
-    "Mathlib.Logic.Equiv.Nat",
-    "Mathlib.Data.Finset.Card",
-    "Mathlib.Data.Finset.Union",
-    "Mathlib.Data.Fintype.EquivFin",
-    "Mathlib.Data.Fin.Basic",
-    "Mathlib.Data.PNat.Equiv",
-    "Mathlib.Order.SuccPred.Basic",
-    "Mathlib.Order.Filter.AtTopBot.Defs",
-    "Mathlib.Algebra.Order.Monoid.OrderDual",
-    "Mathlib.Logic.Equiv.List",
-    "Mathlib.Topology.Compactness.Compact",
-    "Mathlib.Tactic.Continuity.Init",
-    "Mathlib.Util.DelabNonCanonical",
     "Mathlib.Topology.NhdsSet",
     "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed",
     "Mathlib.Order.Filter.AtTopBot.Disjoint",
@@ -5848,140 +6687,222 @@
     "Mathlib.Data.Prod.Lex",
     "Mathlib.Data.Sigma.Lex",
     "Mathlib.Order.RelIso.Set",
-    "Mathlib.Order.WellQuasiOrder"
+    "Mathlib.Order.WellQuasiOrder",
+    "Mathlib.Algebra.Group.Commutator",
+    "Mathlib.GroupTheory.Subgroup.Center",
+    "Mathlib.Algebra.Group.Subsemigroup.Defs",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Algebra.Order.Field.Rat",
+    "Mathlib.Data.Rat.Cast.CharZero",
+    "Mathlib.Data.Ineq",
+    "Mathlib.Tactic.FieldSimp.Attr",
+    "Mathlib.Tactic.FieldSimp.Discharger",
+    "Mathlib.Tactic.FieldSimp.Lemmas",
+    "Mathlib.Util.AtomM.Recurse",
+    "Mathlib.Util.SynthesizeUsing",
+    "Mathlib.Tactic.Ring.Basic",
+    "Mathlib.Tactic.Ring.PNat",
+    "Mathlib.Tactic.Ring.RingNF",
+    "Mathlib.Tactic.TryThis",
+    "Mathlib.Data.Set.Finite.Powerset",
+    "Mathlib.Data.Set.Finite.Range",
+    "Mathlib.Data.Fintype.Option",
+    "Mathlib.Data.Finset.Option",
+    "Mathlib.Algebra.Module.NatInt",
+    "Mathlib.Algebra.Module.Opposite",
+    "Mathlib.Algebra.Regular.Opposite",
+    "Mathlib.Algebra.Regular.SMul",
+    "Mathlib.Algebra.Order.Group.Indicator",
+    "Mathlib.Algebra.Group.Hom.End",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Multiset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.GroupWithZero.Pi",
+    "Mathlib.Data.Finite.Defs",
+    "Mathlib.Data.Finset.BooleanAlgebra",
+    "Mathlib.Data.Finset.Image",
+    "Mathlib.Data.Fintype.Defs",
+    "Mathlib.Data.Fintype.OfMap",
+    "Mathlib.Data.Fintype.Sets",
+    "Mathlib.Data.List.FinRange",
+    "Mathlib.Order.ZornAtoms",
+    "Mathlib.Algebra.Group.Subgroup.Actions",
+    "Mathlib.Data.Setoid.Basic",
+    "Mathlib.GroupTheory.GroupAction.Hom",
+    "Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set",
+    "Mathlib.Algebra.Module.ULift",
+    "Mathlib.Order.SuccPred.Relation",
+    "Mathlib.Control.EquivFunctor",
+    "Mathlib.Data.Set.Constructions",
+    "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Finset.NoncommProd",
+    "Mathlib.Algebra.GroupWithZero.Action.Units",
+    "Mathlib.Order.LatticeIntervals",
+    "Mathlib.Tactic.Order",
+    "Mathlib.Data.Finite.Prod",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Data.Set.Finite.Lemmas",
+    "Mathlib.Order.Filter.Ker",
+    "Mathlib.Order.Filter.Pi",
+    "Mathlib.Order.Heyting.Boundary",
+    "Mathlib.Algebra.GroupWithZero.Nat",
+    "Mathlib.Order.WithBot",
+    "Mathlib.Data.Finset.Pi",
+    "Mathlib.Data.Finset.Sigma",
+    "Mathlib.Data.List.OffDiag",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Order.CompleteBooleanAlgebra",
+    "Mathlib.Algebra.Group.Invertible.Defs",
+    "Mathlib.Data.Rat.Cast.Lemmas",
+    "Mathlib.Data.Int.Cast.Lemmas",
+    "Mathlib.Data.Fin.Rev",
+    "Mathlib.Order.Fin.Basic",
+    "Mathlib.Order.TypeTags",
+    "Mathlib.Data.Nat.Bits",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.Data.Finset.Basic",
+    "Mathlib.Data.Finset.Lattice.Lemmas",
+    "Mathlib.Data.Multiset.Bind",
+    "Mathlib.Data.List.NodupEquivFin",
+    "Mathlib.Data.Int.DivMod",
+    "Mathlib.Data.PNat.Defs",
+    "Mathlib.Order.Iterate",
+    "Mathlib.Logic.Denumerable",
+    "Mathlib.Order.SetAccumulate",
+    "Mathlib.Topology.Ultrafilter",
+    "Mathlib.Topology.Defs.Ultrafilter"
   ],
   "schema": "nativizer06-probability-staging-v1",
   "status": "PARTIAL_STATIC_IMPORT_EXTRACTION_UNCOMPILED",
   "root": "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
   "upstream_repository": "leanprover-community/mathlib4",
   "prior_source_commit": "0ca6a67e06d39255887391531893885e84f91f0c",
-  "previous_probability_checkpoint": "d3279eba6c15816f6bcd8469a71e03ff93bd839e",
+  "previous_probability_checkpoint": "a0100beb15204b950876be92e703e2099e783cd9",
   "prior_source_manifest": "../SOURCE_MANIFEST.json",
-  "new_source_modules": 513,
-  "new_source_lines": 181571,
+  "new_source_modules": 615,
+  "new_source_lines": 214418,
   "checkpoint_added_modules": 102,
-  "checkpoint_added_lines": 33140,
+  "checkpoint_added_lines": 32847,
   "prior_modules": 75,
   "prior_source_lines": 19166,
-  "known_distinct_modules": 588,
-  "total_source_lines": 200737,
+  "known_distinct_modules": 690,
+  "total_source_lines": 233584,
   "prior_modules_reachable_so_far": 75,
   "unresolved_discovered_imports": [
-    "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
-    "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
     "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
     "Mathlib.Algebra.BigOperators.Group.List.Basic",
     "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
-    "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
-    "Mathlib.Algebra.Divisibility.Hom",
-    "Mathlib.Algebra.FiniteSupport.Basic",
-    "Mathlib.Algebra.FiniteSupport.Defs",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
     "Mathlib.Algebra.FreeMonoid.Basic",
-    "Mathlib.Algebra.Group.Action.Faithful",
     "Mathlib.Algebra.Group.Action.Opposite",
-    "Mathlib.Algebra.Group.Action.Pi",
     "Mathlib.Algebra.Group.Action.Pretransitive",
     "Mathlib.Algebra.Group.Action.Units",
+    "Mathlib.Algebra.Group.Commutator",
     "Mathlib.Algebra.Group.Commute.Units",
     "Mathlib.Algebra.Group.Conj",
     "Mathlib.Algebra.Group.Equiv.TypeTags",
-    "Mathlib.Algebra.Group.Even",
+    "Mathlib.Algebra.Group.Hom.End",
     "Mathlib.Algebra.Group.Idempotent",
-    "Mathlib.Algebra.Group.Indicator",
     "Mathlib.Algebra.Group.Int.Units",
     "Mathlib.Algebra.Group.Invertible.Basic",
-    "Mathlib.Algebra.Group.Nat.Defs",
-    "Mathlib.Algebra.Group.Nat.Hom",
-    "Mathlib.Algebra.Group.Subgroup.Defs",
+    "Mathlib.Algebra.Group.Invertible.Defs",
+    "Mathlib.Algebra.Group.Subgroup.Actions",
     "Mathlib.Algebra.Group.Subgroup.Ker",
-    "Mathlib.Algebra.Group.Submonoid.BigOperators",
-    "Mathlib.Algebra.Group.Submonoid.Defs",
-    "Mathlib.Algebra.Group.Submonoid.MulAction",
-    "Mathlib.Algebra.Group.Subsemigroup.Basic",
-    "Mathlib.Algebra.Group.Support",
+    "Mathlib.Algebra.Group.Subsemigroup.Defs",
     "Mathlib.Algebra.Group.TypeTags.Hom",
-    "Mathlib.Algebra.GroupWithZero.Action.Defs",
+    "Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set",
+    "Mathlib.Algebra.GroupWithZero.Action.Units",
     "Mathlib.Algebra.GroupWithZero.Equiv",
-    "Mathlib.Algebra.GroupWithZero.Indicator",
     "Mathlib.Algebra.GroupWithZero.Invertible",
+    "Mathlib.Algebra.GroupWithZero.Nat",
+    "Mathlib.Algebra.GroupWithZero.Pi",
     "Mathlib.Algebra.GroupWithZero.Semiconj",
     "Mathlib.Algebra.GroupWithZero.WithZero",
-    "Mathlib.Algebra.Module.Basic",
     "Mathlib.Algebra.Module.Defs",
-    "Mathlib.Algebra.Module.End",
-    "Mathlib.Algebra.Module.Torsion.Free",
-    "Mathlib.Algebra.Notation.FiniteSupport",
-    "Mathlib.Algebra.Notation.Indicator",
-    "Mathlib.Algebra.Notation.Pi.Basic",
+    "Mathlib.Algebra.Module.NatInt",
+    "Mathlib.Algebra.Module.Opposite",
+    "Mathlib.Algebra.Module.ULift",
     "Mathlib.Algebra.Order.BigOperators.Group.Multiset",
-    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
-    "Mathlib.Algebra.Order.Floor.Defs",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Multiset",
+    "Mathlib.Algebra.Order.Field.Rat",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Algebra.Order.Group.Indicator",
     "Mathlib.Algebra.Order.Group.Int",
-    "Mathlib.Algebra.Order.Group.Lattice",
     "Mathlib.Algebra.Order.Group.Synonym",
-    "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
-    "Mathlib.Algebra.Order.Monoid.OrderDual",
     "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
     "Mathlib.Algebra.Order.Ring.Nat",
     "Mathlib.Algebra.Order.Ring.WithTop",
-    "Mathlib.Algebra.Order.Round",
     "Mathlib.Algebra.Order.Sub.Basic",
     "Mathlib.Algebra.Order.Sub.Unbundled.Basic",
     "Mathlib.Algebra.Order.Sub.WithTop",
     "Mathlib.Algebra.Order.SuccPred",
+    "Mathlib.Algebra.Regular.Opposite",
+    "Mathlib.Algebra.Regular.SMul",
     "Mathlib.Algebra.Ring.Action.Subobjects",
     "Mathlib.Algebra.Ring.Basic",
-    "Mathlib.Algebra.Ring.InjSurj",
     "Mathlib.Algebra.Ring.Int.Parity",
-    "Mathlib.Algebra.Ring.Nat",
     "Mathlib.Algebra.Ring.Parity",
-    "Mathlib.Algebra.Ring.Pi",
     "Mathlib.Algebra.Ring.Semiconj",
-    "Mathlib.Algebra.Torsor.Defs",
+    "Mathlib.Control.EquivFunctor",
     "Mathlib.Data.Bracket",
-    "Mathlib.Data.Countable.Defs",
     "Mathlib.Data.ENNReal.Inv",
-    "Mathlib.Data.ENat.Defs",
-    "Mathlib.Data.Fin.Basic",
-    "Mathlib.Data.Fin.Tuple.Basic",
-    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Data.Fin.Rev",
+    "Mathlib.Data.Finite.Defs",
+    "Mathlib.Data.Finite.Prod",
     "Mathlib.Data.Finite.Sigma",
-    "Mathlib.Data.Finset.Attr",
-    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Basic",
+    "Mathlib.Data.Finset.BooleanAlgebra",
     "Mathlib.Data.Finset.Fold",
+    "Mathlib.Data.Finset.Image",
+    "Mathlib.Data.Finset.Lattice.Lemmas",
+    "Mathlib.Data.Finset.NoncommProd",
+    "Mathlib.Data.Finset.Option",
+    "Mathlib.Data.Finset.Pi",
     "Mathlib.Data.Finset.Piecewise",
-    "Mathlib.Data.Finset.Preimage",
-    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Finset.Sigma",
     "Mathlib.Data.Finset.Sum",
-    "Mathlib.Data.Finset.Union",
-    "Mathlib.Data.Fintype.Basic",
-    "Mathlib.Data.Fintype.Card",
-    "Mathlib.Data.Fintype.EquivFin",
-    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Data.Fintype.Defs",
+    "Mathlib.Data.Fintype.OfMap",
+    "Mathlib.Data.Fintype.Option",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Data.Fintype.Sets",
     "Mathlib.Data.FunLike.Equiv",
-    "Mathlib.Data.FunLike.IsApply",
+    "Mathlib.Data.Ineq",
+    "Mathlib.Data.Int.Cast.Lemmas",
+    "Mathlib.Data.Int.DivMod",
     "Mathlib.Data.Int.GCD",
-    "Mathlib.Data.List.TFAE",
+    "Mathlib.Data.List.FinRange",
+    "Mathlib.Data.List.NodupEquivFin",
+    "Mathlib.Data.List.OffDiag",
+    "Mathlib.Data.Multiset.Bind",
     "Mathlib.Data.Multiset.Lattice",
     "Mathlib.Data.Multiset.OrderedMonoid",
     "Mathlib.Data.Multiset.Powerset",
     "Mathlib.Data.NNReal.Defs",
-    "Mathlib.Data.Nat.Cast.Commute",
+    "Mathlib.Data.Nat.Bits",
     "Mathlib.Data.Nat.Cast.Order.Basic",
     "Mathlib.Data.Nat.Cast.Prod",
-    "Mathlib.Data.PNat.Equiv",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Mathlib.Data.Nat.Pairing",
+    "Mathlib.Data.PNat.Defs",
     "Mathlib.Data.Prod.Lex",
-    "Mathlib.Data.Prod.PProd",
     "Mathlib.Data.Quot",
-    "Mathlib.Data.Rat.Cast.Order",
-    "Mathlib.Data.Set.BooleanAlgebra",
-    "Mathlib.Data.Set.Finite.Lattice",
-    "Mathlib.Data.Set.Sigma",
+    "Mathlib.Data.Rat.Cast.CharZero",
+    "Mathlib.Data.Rat.Cast.Lemmas",
+    "Mathlib.Data.Set.Constructions",
+    "Mathlib.Data.Set.Finite.Lemmas",
+    "Mathlib.Data.Set.Finite.Powerset",
+    "Mathlib.Data.Set.Finite.Range",
     "Mathlib.Data.Set.Subset",
+    "Mathlib.Data.Setoid.Basic",
     "Mathlib.Data.Sigma.Lex",
-    "Mathlib.GroupTheory.GroupAction.Defs",
-    "Mathlib.GroupTheory.GroupAction.SubMulAction",
-    "Mathlib.GroupTheory.Subgroup.Centralizer",
+    "Mathlib.GroupTheory.GroupAction.Hom",
+    "Mathlib.GroupTheory.Subgroup.Center",
     "Mathlib.GroupTheory.Submonoid.Centralizer",
     "Mathlib.GroupTheory.Subsemigroup.Center",
     "Mathlib.Lean.Expr.Rat",
@@ -5990,10 +6911,7 @@
     "Mathlib.Lean.Meta.Basic",
     "Mathlib.Lean.Meta.KAbstractPositions",
     "Mathlib.Lean.Meta.RefinedDiscrTree",
-    "Mathlib.Logic.Embedding.Set",
-    "Mathlib.Logic.Equiv.List",
-    "Mathlib.Logic.Equiv.Nat",
-    "Mathlib.Logic.Equiv.Option",
+    "Mathlib.Logic.Denumerable",
     "Mathlib.Logic.Equiv.Sum",
     "Mathlib.Logic.Function.ULift",
     "Mathlib.Logic.Nontrivial.Basic",
@@ -6002,41 +6920,40 @@
     "Mathlib.MeasureTheory.Measure.NullMeasurable",
     "Mathlib.MeasureTheory.OuterMeasure.Defs",
     "Mathlib.Order.Compare",
-    "Mathlib.Order.CompleteLattice.Finset",
-    "Mathlib.Order.CompleteLatticeIntervals",
+    "Mathlib.Order.CompleteBooleanAlgebra",
     "Mathlib.Order.ConditionallyCompletePartialOrder.Basic",
     "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed",
-    "Mathlib.Order.Filter.AtTopBot.Defs",
+    "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
     "Mathlib.Order.Filter.AtTopBot.Disjoint",
-    "Mathlib.Order.Filter.Basic",
-    "Mathlib.Order.Filter.Cofinite",
-    "Mathlib.Order.Filter.CountableInter",
     "Mathlib.Order.Filter.Curry",
-    "Mathlib.Order.Filter.Defs",
-    "Mathlib.Order.Filter.Map",
-    "Mathlib.Order.Filter.NAry",
-    "Mathlib.Order.Filter.Ultrafilter.Defs",
+    "Mathlib.Order.Filter.Ker",
+    "Mathlib.Order.Filter.Pi",
+    "Mathlib.Order.Fin.Basic",
     "Mathlib.Order.GaloisConnection.Defs",
+    "Mathlib.Order.Heyting.Boundary",
     "Mathlib.Order.Hom.BoundedLattice",
-    "Mathlib.Order.Hom.WithTopBot",
     "Mathlib.Order.Interval.Finset.SuccPred",
     "Mathlib.Order.Interval.Multiset",
     "Mathlib.Order.Interval.Set.Monotone",
-    "Mathlib.Order.Interval.Set.WithBotTop",
-    "Mathlib.Order.Minimal",
+    "Mathlib.Order.Iterate",
+    "Mathlib.Order.LatticeIntervals",
     "Mathlib.Order.PropInstances",
     "Mathlib.Order.RelIso.Set",
-    "Mathlib.Order.SuccPred.Basic",
+    "Mathlib.Order.SetAccumulate",
+    "Mathlib.Order.SuccPred.Relation",
     "Mathlib.Order.SuccPred.WithBot",
+    "Mathlib.Order.TypeTags",
     "Mathlib.Order.WellQuasiOrder",
+    "Mathlib.Order.WithBot",
     "Mathlib.Order.Zorn",
+    "Mathlib.Order.ZornAtoms",
     "Mathlib.RingTheory.NonUnitalSubsemiring.Basic",
     "Mathlib.RingTheory.NonUnitalSubsemiring.Defs",
-    "Mathlib.Tactic.Abel",
     "Mathlib.Tactic.ClickSuggestions.TryPremises",
     "Mathlib.Tactic.ClickSuggestions.Unfold",
-    "Mathlib.Tactic.Continuity.Init",
-    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.FieldSimp.Attr",
+    "Mathlib.Tactic.FieldSimp.Discharger",
+    "Mathlib.Tactic.FieldSimp.Lemmas",
     "Mathlib.Tactic.FunProp.Attr",
     "Mathlib.Tactic.FunProp.Core",
     "Mathlib.Tactic.FunProp.Decl",
@@ -6052,46 +6969,36 @@
     "Mathlib.Tactic.Linter.MinImports",
     "Mathlib.Tactic.Linter.PPRoundtrip",
     "Mathlib.Tactic.Linter.UpstreamableDecl",
-    "Mathlib.Tactic.NormNum.Abs",
-    "Mathlib.Tactic.NormNum.Basic",
-    "Mathlib.Tactic.NormNum.DivMod",
-    "Mathlib.Tactic.NormNum.Eq",
-    "Mathlib.Tactic.NormNum.Ineq",
-    "Mathlib.Tactic.NormNum.Inv",
-    "Mathlib.Tactic.NormNum.OfScientific",
-    "Mathlib.Tactic.NormNum.Pow",
     "Mathlib.Tactic.NormNum.Result",
-    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Order",
+    "Mathlib.Tactic.Ring.Basic",
+    "Mathlib.Tactic.Ring.PNat",
+    "Mathlib.Tactic.Ring.RingNF",
+    "Mathlib.Tactic.TryThis",
     "Mathlib.Tactic.Widget.SelectPanelUtils",
-    "Mathlib.Topology.Algebra.ConstMulAction",
-    "Mathlib.Topology.Algebra.Constructions",
     "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
-    "Mathlib.Topology.Bases",
     "Mathlib.Topology.Basic",
     "Mathlib.Topology.Clopen",
     "Mathlib.Topology.ClusterPt",
-    "Mathlib.Topology.Compactness.Compact",
     "Mathlib.Topology.Compactness.LocallyCompact",
     "Mathlib.Topology.Compactness.LocallyFinite",
-    "Mathlib.Topology.Connected.Basic",
+    "Mathlib.Topology.Defs.Ultrafilter",
     "Mathlib.Topology.DiscreteSubset",
-    "Mathlib.Topology.GDelta.Basic",
     "Mathlib.Topology.Inseparable",
     "Mathlib.Topology.NhdsSet",
     "Mathlib.Topology.Order.AtTopBotIxx",
-    "Mathlib.Topology.Order.Monotone",
     "Mathlib.Topology.Piecewise",
     "Mathlib.Topology.Separation.SeparatedNhds",
+    "Mathlib.Topology.Ultrafilter",
     "Mathlib.Topology.UniformSpace.Cauchy",
     "Mathlib.Topology.UniformSpace.OfFun",
-    "Mathlib.Topology.UniformSpace.Pi",
     "Mathlib.Topology.UniformSpace.Separation",
     "Mathlib.Topology.UniformSpace.UniformConvergence",
     "Mathlib.Topology.WithTopology",
-    "Mathlib.Util.AtomM",
-    "Mathlib.Util.DelabNonCanonical",
+    "Mathlib.Util.AtomM.Recurse",
     "Mathlib.Util.PPOptions",
     "Mathlib.Util.Qq",
+    "Mathlib.Util.SynthesizeUsing",
     "Mathlib.Util.Tactic",
     "Mathlib.Util.TermReduce"
   ],
@@ -6103,8 +7010,11 @@
     "Mathlib.Algebra.Group.Defs",
     "Mathlib.Algebra.Group.Hom.Basic",
     "Mathlib.Algebra.Group.Hom.Defs",
+    "Mathlib.Algebra.Group.Hom.Instances",
     "Mathlib.Algebra.Group.InjSurj",
     "Mathlib.Algebra.Group.Int.Defs",
+    "Mathlib.Algebra.Group.Nat.Defs",
+    "Mathlib.Algebra.Group.Pi.Basic",
     "Mathlib.Algebra.Group.Semiconj.Defs",
     "Mathlib.Algebra.Group.Torsion",
     "Mathlib.Algebra.Group.Units.Basic",
@@ -6117,6 +7027,7 @@
     "Mathlib.Algebra.GroupWithZero.Regular",
     "Mathlib.Algebra.NeZero",
     "Mathlib.Algebra.Notation.Defs",
+    "Mathlib.Algebra.Notation.Pi.Basic",
     "Mathlib.Algebra.Notation.Pi.Defs",
     "Mathlib.Algebra.Notation.Prod",
     "Mathlib.Algebra.Regular.Defs",
@@ -6125,11 +7036,14 @@
     "Mathlib.Control.Basic",
     "Mathlib.Control.Combinators",
     "Mathlib.Data.Bool.Basic",
+    "Mathlib.Data.Finset.Attr",
     "Mathlib.Data.FunLike.Basic",
+    "Mathlib.Data.FunLike.IsApply",
     "Mathlib.Data.Int.Cast.Defs",
     "Mathlib.Data.Int.Init",
     "Mathlib.Data.Int.Notation",
     "Mathlib.Data.Int.Order.Basic",
+    "Mathlib.Data.List.TFAE",
     "Mathlib.Data.Nat.BinaryRec",
     "Mathlib.Data.Nat.Cast.Defs",
     "Mathlib.Data.Nat.Init",
@@ -6138,6 +7052,7 @@
     "Mathlib.Data.Option.Defs",
     "Mathlib.Data.Ordering.Basic",
     "Mathlib.Data.Prod.Basic",
+    "Mathlib.Data.Prod.PProd",
     "Mathlib.Data.Rat.Init",
     "Mathlib.Data.Set.Notation",
     "Mathlib.Data.Sum.Basic",
@@ -6179,6 +7094,8 @@
     "Mathlib.Tactic.CongrExclamation",
     "Mathlib.Tactic.CongrM",
     "Mathlib.Tactic.Constructor",
+    "Mathlib.Tactic.Continuity",
+    "Mathlib.Tactic.Continuity.Init",
     "Mathlib.Tactic.Contrapose",
     "Mathlib.Tactic.Conv",
     "Mathlib.Tactic.Convert",
@@ -6227,6 +7144,7 @@
     "Mathlib.Tactic.SuccessIfFailWithMsg",
     "Mathlib.Tactic.SudoSetOption",
     "Mathlib.Tactic.SwapVar",
+    "Mathlib.Tactic.TFAE",
     "Mathlib.Tactic.Tauto",
     "Mathlib.Tactic.TermCongr",
     "Mathlib.Tactic.ToAdditive",
@@ -6239,8 +7157,10 @@
     "Mathlib.Tactic.Variable",
     "Mathlib.Tactic.WLOG",
     "Mathlib.Util.AtLocation",
+    "Mathlib.Util.AtomM",
     "Mathlib.Util.CompileInductive",
     "Mathlib.Util.CountHeartbeats",
+    "Mathlib.Util.DelabNonCanonical",
     "Mathlib.Util.Notation3",
     "Mathlib.Util.PrintSorries",
     "Mathlib.Util.TransImports",
@@ -6259,7 +7179,9 @@
     "Batteries.CodeAction",
     "Batteries.CodeAction.Attr",
     "Batteries.Control.Nondet.Basic",
+    "Batteries.Data.Fin.Basic",
     "Batteries.Data.Fin.Lemmas",
+    "Batteries.Data.List.Basic",
     "Batteries.Data.Nat.Lemmas",
     "Batteries.Lean.Except",
     "Batteries.Lean.Expr",
@@ -6375,6 +7297,7 @@
     "Lean.Meta.Tactic.Rfl",
     "Lean.Meta.Tactic.Simp",
     "Lean.Meta.Tactic.Simp.Main",
+    "Lean.Meta.Tactic.Simp.Types",
     "Lean.Meta.Tactic.SplitIf",
     "Lean.Meta.Tactic.Symm",
     "Lean.Meta.Tactic.TryThis",
