@@ -17,25 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 10,
-  "new_source_lines": 5578,
-  "mathlib_modules": 667,
-  "mathlib_source_lines": 182137,
+  "new_modules": 24,
+  "new_source_lines": 12097,
+  "mathlib_modules": 681,
+  "mathlib_source_lines": 188656,
   "pending": [
-    "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
-    "Mathlib.Order.Filter.SmallSets",
-    "Mathlib.Order.LiminfLimsup",
-    "Mathlib.Tactic.FinCases",
-    "Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable",
-    "Mathlib.MeasureTheory.Measure.AEDisjoint",
-    "Mathlib.Order.SuccPred.Archimedean",
-    "Mathlib.Topology.Order.Basic",
-    "Mathlib.Order.SuccPred.Limit",
-    "Mathlib.Topology.Order.LeftRightNhds",
-    "Mathlib.MeasureTheory.Measure.Restrict",
-    "Mathlib.Algebra.Order.Interval.Set.Instances",
-    "Mathlib.Order.Interval.Set.ProjIcc",
-    "Mathlib.Topology.Algebra.Ring.Real",
     "Mathlib.Data.Finset.Update",
     "Mathlib.Data.Prod.TProd",
     "Mathlib.Data.Set.UnionLift",
@@ -43,7 +29,36 @@
     "Mathlib.MeasureTheory.MeasurableSpace.Basic",
     "Mathlib.MeasureTheory.MeasurableSpace.Instances",
     "Mathlib.Order.Disjointed",
-    "Mathlib.Order.Filter.AtTopBot.Tendsto"
+    "Mathlib.Order.Filter.AtTopBot.Tendsto",
+    "Mathlib.Order.Filter.AtTopBot.Finite",
+    "Mathlib.Order.Filter.AtTopBot.Prod",
+    "Mathlib.Order.Filter.CountablyGenerated",
+    "Mathlib.Order.Filter.Lift",
+    "Mathlib.Order.Filter.AtTopBot.Basic",
+    "Mathlib.Order.Filter.IsBounded",
+    "Mathlib.Order.Hom.CompleteLattice",
+    "Mathlib.Data.Finset.Attr",
+    "Mathlib.Data.Fintype.Defs",
+    "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+    "Mathlib.Order.Filter.CountableInter",
+    "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
+    "Mathlib.Order.SuccPred.Basic",
+    "Mathlib.Order.Filter.Interval",
+    "Mathlib.Order.Interval.Set.Pi",
+    "Mathlib.Order.OrdContinuous",
+    "Mathlib.Topology.Order.LeftRight",
+    "Mathlib.Topology.Order.OrderClosed",
+    "Mathlib.Order.Filter.AtTopBot.Group",
+    "Mathlib.MeasureTheory.Measure.Comap",
+    "Mathlib.Algebra.Ring.Regular",
+    "Mathlib.Data.EReal.Operations",
+    "Mathlib.Topology.Algebra.Order.Field",
+    "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
+    "Mathlib.Topology.Bornology.Real",
+    "Mathlib.Topology.Instances.Int",
+    "Mathlib.Topology.Order.MonotoneContinuity",
+    "Mathlib.Topology.Order.Real",
+    "Mathlib.Topology.UniformSpace.Real"
   ],
   "external_imports": [
     "Aesop",
@@ -3835,6 +3850,81 @@
     "Mathlib.Order.Filter.AtTopBot.CompleteLattice": [
       "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
       "Mathlib.Order.Filter.AtTopBot.Tendsto"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.CountablyGenerated": [
+      "Mathlib.Order.Filter.AtTopBot.Finite",
+      "Mathlib.Order.Filter.AtTopBot.Prod",
+      "Mathlib.Order.Filter.CountablyGenerated"
+    ],
+    "Mathlib.Order.Filter.SmallSets": [
+      "Mathlib.Order.Filter.Lift",
+      "Mathlib.Order.Filter.AtTopBot.Basic"
+    ],
+    "Mathlib.Order.LiminfLimsup": [
+      "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+      "Mathlib.Order.Filter.IsBounded",
+      "Mathlib.Order.Hom.CompleteLattice"
+    ],
+    "Mathlib.Tactic.FinCases": [
+      "Mathlib.Tactic.Core",
+      "Mathlib.Lean.Expr.Basic",
+      "Mathlib.Data.Finset.Attr",
+      "Mathlib.Data.Fintype.Defs",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable": [
+      "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+      "Mathlib.Order.Filter.CountableInter"
+    ],
+    "Mathlib.MeasureTheory.Measure.AEDisjoint": [
+      "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
+    ],
+    "Mathlib.Order.SuccPred.Archimedean": [
+      "Mathlib.Order.SuccPred.Basic"
+    ],
+    "Mathlib.Topology.Order.Basic": [
+      "Mathlib.Order.Filter.Interval",
+      "Mathlib.Order.Interval.Set.Pi",
+      "Mathlib.Order.OrdContinuous",
+      "Mathlib.Tactic.TFAE",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Topology.Order.LeftRight",
+      "Mathlib.Topology.Order.OrderClosed"
+    ],
+    "Mathlib.Order.SuccPred.Limit": [
+      "Mathlib.Order.SuccPred.Archimedean",
+      "Mathlib.Order.BoundedOrder.Lattice"
+    ],
+    "Mathlib.Topology.Order.LeftRightNhds": [
+      "Mathlib.Order.Filter.AtTopBot.CompleteLattice",
+      "Mathlib.Order.Filter.AtTopBot.Group",
+      "Mathlib.Topology.Order.Basic"
+    ],
+    "Mathlib.MeasureTheory.Measure.Restrict": [
+      "Mathlib.MeasureTheory.Measure.Comap"
+    ],
+    "Mathlib.Algebra.Order.Interval.Set.Instances": [
+      "Mathlib.Algebra.GroupWithZero.InjSurj",
+      "Mathlib.Algebra.GroupWithZero.Hom",
+      "Mathlib.Algebra.Order.Ring.Defs",
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Ring.Regular",
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Tactic.FastInstance"
+    ],
+    "Mathlib.Order.Interval.Set.ProjIcc": [
+      "Mathlib.Data.Set.Function",
+      "Mathlib.Order.Interval.Set.OrdConnected"
+    ],
+    "Mathlib.Topology.Algebra.Ring.Real": [
+      "Mathlib.Data.EReal.Operations",
+      "Mathlib.Topology.Algebra.Order.Field",
+      "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
+      "Mathlib.Topology.Bornology.Real",
+      "Mathlib.Topology.Instances.Int",
+      "Mathlib.Topology.Order.MonotoneContinuity",
+      "Mathlib.Topology.Order.Real",
+      "Mathlib.Topology.UniformSpace.Real"
     ]
   },
   "compiler_run": false,
