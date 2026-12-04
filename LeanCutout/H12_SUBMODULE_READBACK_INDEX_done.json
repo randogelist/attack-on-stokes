@@ -1,0 +1,29 @@
+{
+  "_worked_through_begin": "WORKED_THROUGH_BEGIN",
+  "former_path": "LeanCutout/H12_SUBMODULE_READBACK_INDEX.json",
+  "original_blob": "fc1588d796bfc0f49aceb85f8388e868c83c5ad8",
+  "source_parent": "6e863cc34f1c182b4333bd2954fe5d616887146e",
+  "filename_state": "_done",
+  "disposition": "retired_orphaned_h12_source_readback_index",
+  "evidence_promotion": "none",
+  "worked_through_summary": {
+    "schema": "GGH_H12_SUBMODULE_READBACK_INDEX_V1",
+    "former_project_goal": "GGH_REGULAR_REPRESENTATION",
+    "repository": "randogelist/Methboke",
+    "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+    "former_source_root": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
+    "lane": "E02",
+    "batches": [50, 51, 52, 53, 54, 55],
+    "source_records": 46,
+    "former_status": "COMPLETE_EXACT_SUBMODULE_SOURCE_READBACK",
+    "reason_for_retirement": "The complete index and all batch registers point to a historical source root that completed the _done protocol and was removed.",
+    "preserved_limits": [
+      "46/46 meant exact source readback and native-path registration only",
+      "it was not copied-source transitive closure, compilation, theorem audit, or proof certification",
+      "no cross-revision source equivalence was inferred",
+      "no local Lean, Lake, kernel audit, or hash computation was performed"
+    ]
+  },
+  "recovery": "The complete original JSON remains recoverable from the original blob and Git history.",
+  "_worked_through_end": "WORKED_THROUGH_END"
+}

@@ -1,0 +1,36 @@
+{
+  "_worked_through_begin": "WORKED_THROUGH_BEGIN",
+  "former_path": "LeanCutout/H12_SUBMODULE_READBACKS_BATCH53.json",
+  "original_blob": "2297b6f7f3b33e22e18aae14a9a41a12a9b640ef",
+  "source_parent": "6e863cc34f1c182b4333bd2954fe5d616887146e",
+  "filename_state": "_done",
+  "disposition": "retired_orphaned_h12_readback_batch_53",
+  "evidence_promotion": "none",
+  "worked_through_summary": {
+    "schema": "GGH_H12_SUBMODULE_READBACK_BATCH_V1",
+    "former_project_goal": "GGH_REGULAR_REPRESENTATION",
+    "batch": 53,
+    "lane": "E02",
+    "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+    "former_submodule_path": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
+    "source_records": 7,
+    "recorded_modules": [
+      "SingularClosure.CriticalLimitUniform",
+      "SingularClosure.CriticalQuantitative",
+      "SingularClosure.CriticalSmoothParseval",
+      "SingularClosure.CriticalTrace",
+      "SingularClosure.CriticalTraceFourier",
+      "SingularClosure.CriticalTraceTail",
+      "SingularClosure.SobolevTimeL2Compactness"
+    ],
+    "reason_for_retirement": "Every active reference pointed into the removed historical gitlink.",
+    "preserved_limits": [
+      "source readback was not transitive closure or compilation",
+      "blocker counts were scheduling indicators only",
+      "no theorem audit or certification was established",
+      "no local Lean, Lake, or kernel audit was performed"
+    ]
+  },
+  "recovery": "The complete original JSON remains recoverable from the original blob and Git history.",
+  "_worked_through_end": "WORKED_THROUGH_END"
+}
