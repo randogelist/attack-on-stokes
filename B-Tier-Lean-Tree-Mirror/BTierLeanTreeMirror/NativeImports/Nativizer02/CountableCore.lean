@@ -13,6 +13,9 @@ MeasureTheory/OuterMeasure/Basic.lean and Order/Disjointed.lean.
 The countable sum proof is the ENNReal additive specialization of the
 upstream to_additive construction. The natural disjointification is a
 direct set-level least-index proof, not an alias of Mathlib.disjointed.
+Batch N02.4 adds the local ENNReal reindexing and zero-extension proofs,
+using the upstream HasSum reindexing interface. Additional source:
+Topology/Algebra/InfiniteSum/Basic.lean and Defs.lean.
 PREPARED_UNCOMPILED.
 -/
 import Mathlib.MeasureTheory.Measure.NullMeasurable
@@ -23,6 +26,28 @@ open scoped ENNReal Function BigOperators
 set_option autoImplicit false
 
 namespace BTierLeanTreeMirror.NativeImports.Nativizer02.CountableCore
+
+/-- Additive reindexing at ENNReal, using the summability of every ENNReal family.
+This specializes the upstream injective sum-reindexing argument. -/
+theorem tsum_eq_of_injective {γ δ : Type*} {g : γ → δ} (hg : Injective g)
+    {f : δ → ℝ≥0∞} (hf : ∀ y, y ∉ Set.range g → f y = 0) :
+    (∑' x, f (g x)) = ∑' y, f y := by
+  have hs : HasSum f (∑' y, f y) := ENNReal.summable.hasSum
+  have hs' : HasSum (f ∘ g) (∑' y, f y) := (hg.hasSum_iff hf).2 hs
+  exact hs'.tsum_eq
+
+/-- ENNReal specialization of Basic.tprod_extend_one's additive counterpart.
+All indices outside the image contribute zero. -/
+theorem tsum_extend_zero {γ δ : Type*} {g : γ → δ} (hg : Injective g)
+    (f : γ → ℝ≥0∞) :
+    (∑' y, Function.extend g f 0 y) = ∑' x, f x := by
+  have hz : ∀ y, y ∉ Set.range g → Function.extend g f 0 y = 0 := by
+    intro y hy
+    exact Function.extend_apply' f 0 y hy
+  calc
+    (∑' y, Function.extend g f 0 y) =
+        ∑' x, Function.extend g f 0 (g x) := (tsum_eq_of_injective hg hz).symm
+    _ = ∑' x, f x := tsum_congr fun x => hg.extend_apply f 0 x
 
 section Encoding
 
@@ -58,7 +83,7 @@ theorem iUnion_decode₂_disjoint_on {f : β → Set α} (hd : Pairwise (Disjoin
 theorem tsum_iSup_decode₂ [CompleteLattice α] (m : α → ℝ≥0∞)
     (m0 : m ⊥ = 0) (s : β → α) :
     ∑' i : ℕ, m (⨆ b ∈ decode₂ β i, s b) = ∑' b : β, m (s b) := by
-  rw [← tsum_extend_zero (@encode_injective β _)]
+  rw [← CountableCore.tsum_extend_zero (@encode_injective β _)]
   refine tsum_congr fun n ↦ ?_
   rcases em (n ∈ Set.range (encode : β → ℕ)) with ⟨a, rfl⟩ | hn
   · simp [encode_injective.extend_apply]

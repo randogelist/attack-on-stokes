@@ -25,6 +25,7 @@ import BTierLeanTreeMirror.NativeImports.Nativizer02.HullCore
 open Set Filter Function MeasureTheory Measure ENNReal Encodable
 open scoped ENNReal Function BigOperators
 
+noncomputable section
 set_option autoImplicit false
 
 namespace BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation
@@ -157,7 +158,8 @@ section Extend
 variable {α : Type*} {P : α → Prop}
 variable (m : ∀ s : α, P s → ℝ≥0∞)
 
-theorem extend_eq {s : α} (h : P s) : MeasureTheory.extend m s = m s h := by simp [MeasureTheory.extend, h]
+theorem extend_eq {s : α} (h : P s) : MeasureTheory.extend m s = m s h :=
+  InducedCore.extend_eq m h
 
 end Extend
 

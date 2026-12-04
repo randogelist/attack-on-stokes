@@ -185,3 +185,48 @@ MeasureFoundation hull lemmas are internal candidates; their statements now
 refer to the project-owned hull function. MMSM public statements and callers
 remain unchanged. No compiler request, local Lean/Lake/kernel audit, verified
 replacement entry or evidence promotion.
+
+## Batch N02.4 — induced outer measure and infinite-sum reindexing
+
+Base: `0595385365edde349710a67877ba009ad03adcc4`. Classification: **PREPARED_UNCOMPILED**.
+New module: `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/InducedCore.lean` (10 declarations). Two additional declarations
+in CountableCore bring this batch to 12 new declarations and N02 to 71.
+
+The local induced-measure proof chain now reproduces the pinned upper-bound,
+maximality, extension subadditivity/monotonicity, equality on the defining
+class, and infimum formulas. HullCore refers explicitly to the local
+`le_inducedOuterMeasure` and `inducedOuterMeasure_eq_iInf` proofs.
+CountableCore replaces its call to upstream `tsum_extend_zero` with an
+ENNReal-specialized local proof through the canonical HasSum reindexing
+interface. MeasureFoundation reuses the local extension equality and now
+explicitly enables the noncomputable section for its classical hull choice.
+
+New declaration-level inventory:
+- `ofFunction_le`
+- `ofFunction_eq`
+- `le_ofFunction`
+- `extend_eq`
+- `extend_iUnion_le_tsum_nat'`
+- `extend_mono'`
+- `le_inducedOuterMeasure`
+- `inducedOuterMeasure_eq_extend'`
+- `inducedOuterMeasure_eq'`
+- `inducedOuterMeasure_eq_iInf`
+- `tsum_eq_of_injective`
+- `tsum_extend_zero`
+
+Pinned upstream source:
+- [OfFunction.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/OuterMeasure/OfFunction.lean)
+- [Induced.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/OuterMeasure/Induced.lean)
+- [InfiniteSum/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/Basic.lean)
+- [InfiniteSum/Defs.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/Defs.lean)
+
+The canonical `OuterMeasure.ofFunction`, `inducedOuterMeasure`,
+`OuterMeasure.trim`, `MeasureTheory.extend`, `Injective.hasSum_iff`,
+`ENNReal.summable`, finite-sum and lattice lemmas, foundational measure types
+and typeclass instances, and elaboration dependencies remain external.
+This is a deeper source extraction, not a fully enumerated kernel dependency
+closure. The local proof bodies do not themselves establish compile success.
+No MMSM public statement, caller source, lake manifest, toolchain or provider
+pin is changed. No compiler request, local Lean/Lake/kernel audit, verified
+replacement entry or evidence promotion.

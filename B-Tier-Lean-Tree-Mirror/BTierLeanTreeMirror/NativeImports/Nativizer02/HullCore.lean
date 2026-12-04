@@ -9,10 +9,11 @@ Sources: MeasureTheory/OuterMeasure/Induced.lean and
 MeasureTheory/Measure/MeasureSpaceDef.lean.
 The measurable-hull approximation and trim reduction are copied proof
 bodies, with the local countable subadditivity proof as an input.
-Canonical inducedOuterMeasure and trim remain foundational.
+Batch N02.4 uses local induced-measure comparison and infimum proofs.
+Canonical inducedOuterMeasure and trim constructors remain foundational.
 PREPARED_UNCOMPILED.
 -/
-import BTierLeanTreeMirror.NativeImports.Nativizer02.CountableCore
+import BTierLeanTreeMirror.NativeImports.Nativizer02.InducedCore
 
 open Set Filter Function MeasureTheory Measure ENNReal
 open scoped ENNReal Topology Function BigOperators
@@ -24,14 +25,14 @@ namespace BTierLeanTreeMirror.NativeImports.Nativizer02.HullCore
 variable {α : Type*} [MeasurableSpace α]
 
 theorem outerMeasure_le_trim (m : OuterMeasure α) : m ≤ m.trim :=
-  OuterMeasure.le_trim_iff.2 fun _ _ ↦ le_rfl
+  InducedCore.le_inducedOuterMeasure.2 fun _ _ ↦ le_rfl
 
 /-- Pinned OuterMeasure.trim_eq_iInf, with local subadditivity. -/
 theorem outerMeasure_trim_eq_iInf (m : OuterMeasure α) (s : Set α) :
     m.trim s = ⨅ (t) (_ : s ⊆ t) (_ : MeasurableSet t), m t := by
   simp +singlePass only [iInf_comm]
   exact
-    inducedOuterMeasure_eq_iInf MeasurableSet.iUnion
+    InducedCore.inducedOuterMeasure_eq_iInf MeasurableSet.iUnion
       (fun f _ => CountableCore.outerMeasure_iUnion_le m f)
       (fun _ _ _ _ h => m.mono h) s
 
