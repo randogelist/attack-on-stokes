@@ -1,0 +1,38 @@
+{
+  "_worked_through_begin": "WORKED_THROUGH_BEGIN",
+  "former_path": "LeanCutout/FDSNR3_SUBMODULE_READBACKS.json",
+  "original_blob": "b5f57692576a1f3a9f34739388390dac8d525851",
+  "source_parent": "09c4dc67dd5c7fd3538746fddf0e773ad97d9fa2",
+  "filename_state": "_done",
+  "disposition": "retired_orphaned_fdsn_r3_historical_source_readback_register",
+  "evidence_promotion": "none",
+  "worked_through_summary": {
+    "schema": "GGH_FDSNR3_SUBMODULE_READBACKS_V1",
+    "former_project_goal": "GGH_REGULAR_REPRESENTATION",
+    "batch": 56,
+    "lane": "E03",
+    "repository": "randogelist/Methboke",
+    "revision": "572fd9ee69a6b641f435cbfb2ef74e034809c583",
+    "former_submodule_path": "LeanCutout/MethbokeHistorical/572fd9ee69a6b641f435cbfb2ef74e034809c583",
+    "source_records": 7,
+    "recorded_modules": [
+      "MethbokeAddon.FDSN.TimePhase",
+      "MethbokeAddon.FDSNR3.ForwardFourierSmooth",
+      "MethbokeAddon.FDSN.Phase",
+      "MethbokeAddon.FDSNR3.ForceSeparation",
+      "MethbokeAddon.FDSNR3.ParametricFourier",
+      "MethbokeAddon.FDSNR3.Realization",
+      "MethbokeAddon.FDSNR3.SchwartzJets"
+    ],
+    "reason_for_retirement": "Every active_reference pointed into the removed historical gitlink. Exact revision history remains available externally and in Git history; newer retained snapshots and copied cutouts cover continuing source-availability needs.",
+    "preserved_limits": [
+      "the register recorded source readback only",
+      "it did not establish transitive import closure or compilation",
+      "it did not establish theorem audit or proof certification",
+      "it inferred no cross-revision source equivalence",
+      "no local Lean, Lake, or kernel audit was performed"
+    ]
+  },
+  "recovery": "The complete original JSON remains recoverable from the original blob and Git history.",
+  "_worked_through_end": "WORKED_THROUGH_END"
+}
