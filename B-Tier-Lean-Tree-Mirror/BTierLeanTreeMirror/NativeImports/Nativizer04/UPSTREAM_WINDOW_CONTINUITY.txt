@@ -1,0 +1,140 @@
+Pinned Mathlib source excerpts (not an imported Lean module).
+Revision: db584cd6d46c92f209a44c0f1c829460d327499d
+
+Mathlib/MeasureTheory/Measure/MeasureSpace.lean
+
+/-
+Copyright (c) 2017 Johannes Hölzl. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Johannes Hölzl, Mario Carneiro
+-/
+
+/-
+Copyright (c) 2017 Johannes Hölzl. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Johannes Hölzl, Yury Kudryashov
+-/
+
+theorem measure_biUnion₀ {s : Set β} {f : β → Set α} (hs : s.Countable)
+    (hd : s.Pairwise (AEDisjoint μ on f)) (h : ∀ b ∈ s, NullMeasurableSet (f b) μ) :
+    μ (⋃ b ∈ s, f b) = ∑' p : s, μ (f p) := by
+  have := hs.toEncodable
+  rw [biUnion_eq_iUnion]
+  exact measure_iUnion₀ (hd.on_injective Subtype.coe_injective fun x => x.2) fun x => h x x.2
+
+theorem measure_biUnion {s : Set β} {f : β → Set α} (hs : s.Countable) (hd : s.PairwiseDisjoint f)
+    (h : ∀ b ∈ s, MeasurableSet (f b)) : μ (⋃ b ∈ s, f b) = ∑' p : s, μ (f p) :=
+  measure_biUnion₀ hs hd.aedisjoint fun b hb => (h b hb).nullMeasurableSet
+
+theorem measure_sUnion₀ {S : Set (Set α)} (hs : S.Countable) (hd : S.Pairwise (AEDisjoint μ))
+    (h : ∀ s ∈ S, NullMeasurableSet s μ) : μ (⋃₀ S) = ∑' s : S, μ s := by
+  rw [sUnion_eq_biUnion, measure_biUnion₀ hs hd h]
+
+theorem measure_sUnion {S : Set (Set α)} (hs : S.Countable) (hd : S.Pairwise Disjoint)
+    (h : ∀ s ∈ S, MeasurableSet s) : μ (⋃₀ S) = ∑' s : S, μ s := by
+  rw [sUnion_eq_biUnion, measure_biUnion hs hd h]
+
+theorem measure_biUnion_finset₀ {s : Finset ι} {f : ι → Set α}
+    (hd : Set.Pairwise (↑s) (AEDisjoint μ on f)) (hm : ∀ b ∈ s, NullMeasurableSet (f b) μ) :
+    μ (⋃ b ∈ s, f b) = ∑ p ∈ s, μ (f p) := by
+  rw [← Finset.sum_attach, Finset.attach_eq_univ, ← tsum_fintype (L := .unconditional s)]
+  exact measure_biUnion₀ s.countable_toSet hd hm
+
+theorem measure_biUnion_finset {s : Finset ι} {f : ι → Set α} (hd : PairwiseDisjoint (↑s) f)
+    (hm : ∀ b ∈ s, MeasurableSet (f b)) : μ (⋃ b ∈ s, f b) = ∑ p ∈ s, μ (f p) :=
+  measure_biUnion_finset₀ hd.aedisjoint fun b hb => (hm b hb).nullMeasurableSet
+
+
+/-- Continuity from below:
+the measure of the union of a directed sequence of (not necessarily measurable) sets
+is the supremum of the measures. -/
+theorem _root_.Directed.measure_iUnion [Countable ι] {s : ι → Set α} (hd : Directed (· ⊆ ·) s) :
+    μ (⋃ i, s i) = ⨆ i, μ (s i) := by
+  -- WLOG, `ι = ℕ`
+  rcases Countable.exists_injective_nat ι with ⟨e, he⟩
+  generalize ht : Function.extend e s ⊥ = t
+  replace hd : Directed (· ⊆ ·) t := ht ▸ hd.extend_bot he
+  suffices μ (⋃ n, t n) = ⨆ n, μ (t n) by
+    simp only [← ht, Function.apply_extend μ, ← iSup_eq_iUnion, iSup_extend_bot he,
+      Function.comp_def, Pi.bot_apply, bot_eq_empty, measure_empty] at this
+    exact this.trans (iSup_extend_bot he _)
+  clear! ι
+  -- The `≥` inequality is trivial
+  refine le_antisymm ?_ (iSup_le fun i ↦ measure_mono <| subset_iUnion _ _)
+  -- Choose `T n ⊇ t n` of the same measure, put `Td n = disjointed T`
+  set T : ℕ → Set α := fun n => toMeasurable μ (t n)
+  set Td : ℕ → Set α := disjointed T
+  have hm : ∀ n, MeasurableSet (Td n) := .disjointed fun n ↦ measurableSet_toMeasurable _ _
+  calc
+    μ (⋃ n, t n) = μ (⋃ n, Td n) := by rw [iUnion_disjointed, measure_iUnion_toMeasurable]
+    _ ≤ ∑' n, μ (Td n) := measure_iUnion_le _
+    _ = ⨆ I : Finset ℕ, ∑ n ∈ I, μ (Td n) := ENNReal.tsum_eq_iSup_sum
+    _ ≤ ⨆ n, μ (t n) := iSup_le fun I => by
+      rcases hd.finset_le I with ⟨N, hN⟩
+      calc
+        (∑ n ∈ I, μ (Td n)) = μ (⋃ n ∈ I, Td n) :=
+          (measure_biUnion_finset ((disjoint_disjointed T).set_pairwise I) fun n _ => hm n).symm
+        _ ≤ μ (⋃ n ∈ I, T n) := measure_mono (iUnion₂_mono fun n _hn => disjointed_subset _ _)
+        _ = μ (⋃ n ∈ I, t n) := measure_biUnion_toMeasurable I.countable_toSet _
+        _ ≤ μ (t N) := measure_mono (iUnion₂_subset hN)
+        _ ≤ ⨆ n, μ (t n) := le_iSup (μ ∘ t) N
+
+/-- Continuity from below:
+the measure of the union of a monotone family of sets is equal to the supremum of their measures.
+The theorem assumes that the `atTop` filter on the index set is countably generated,
+so it works for a family indexed by a countable type, as well as `ℝ`. -/
+theorem _root_.Monotone.measure_iUnion [Preorder ι] [IsDirectedOrder ι]
+    [(atTop : Filter ι).IsCountablyGenerated] {s : ι → Set α} (hs : Monotone s) :
+    μ (⋃ i, s i) = ⨆ i, μ (s i) := by
+  cases isEmpty_or_nonempty ι with
+  | inl _ => simp
+  | inr _ =>
+    rcases exists_seq_monotone_tendsto_atTop_atTop ι with ⟨x, hxm, hx⟩
+    rw [← hs.iUnion_comp_tendsto_atTop hx, ← Monotone.iSup_comp_tendsto_atTop _ hx]
+    exacts [(hs.comp hxm).directed_le.measure_iUnion, fun _ _ h ↦ measure_mono (hs h)]
+
+/-- **Continuity from above**:
+the measure of the intersection of a directed downwards countable family of measurable sets
+is the infimum of the measures. -/
+theorem _root_.Directed.measure_iInter [Countable ι] {s : ι → Set α}
+    (h : ∀ i, NullMeasurableSet (s i) μ) (hd : Directed (· ⊇ ·) s) (hfin : ∃ i, μ (s i) ≠ ∞) :
+    μ (⋂ i, s i) = ⨅ i, μ (s i) := by
+  rcases hfin with ⟨k, hk⟩
+  have : ∀ t ⊆ s k, μ t ≠ ∞ := fun t ht => ne_top_of_le_ne_top hk (measure_mono ht)
+  rw [← ENNReal.sub_sub_cancel hk (iInf_le (fun i => μ (s i)) k), ENNReal.sub_iInf, ←
+    ENNReal.sub_sub_cancel hk (measure_mono (iInter_subset _ k)), ←
+    measure_sdiff (iInter_subset _ k) (.iInter h) (this _ (iInter_subset _ k)),
+    sdiff_iInter, Directed.measure_iUnion]
+  · congr 1
+    refine le_antisymm (iSup_mono' fun i => ?_) (iSup_mono fun i => le_measure_sdiff)
+    rcases hd i k with ⟨j, hji, hjk⟩
+    use j
+    rw [← measure_sdiff hjk (h _) (this _ hjk)]
+    gcongr
+  · exact hd.mono_comp _ fun _ _ => sdiff_subset_sdiff_right
+
+the measure of the intersection of an antitone family of measurable sets
+indexed by a type with countably generated `atTop` filter
+is equal to the infimum of the measures. -/
+theorem _root_.Antitone.measure_iInter [Preorder ι] [IsDirectedOrder ι]
+    [(atTop : Filter ι).IsCountablyGenerated] {s : ι → Set α} (hs : Antitone s)
+    (hsm : ∀ i, NullMeasurableSet (s i) μ) (hfin : ∃ i, μ (s i) ≠ ∞) :
+    μ (⋂ i, s i) = ⨅ i, μ (s i) :=
+  hs.dual_left.measure_iInter hsm hfin
+
+
+Mathlib/Data/ENNReal/Operations.lean
+
+lemma sub_iSup [Nonempty ι] (ha : a ≠ ∞) : a - ⨆ i, f i = ⨅ i, a - f i := by
+  obtain ⟨i, hi⟩ | h := em (∃ i, a < f i)
+  · rw [tsub_eq_zero_iff_le.2 <| le_iSup_of_le _ hi.le, iInf_eq_bot.2, bot_eq_zero]
+    exact fun x hx ↦ ⟨i, by simpa [hi.le, tsub_eq_zero_of_le]⟩
+  simp_rw [not_exists, not_lt] at h
+  refine le_antisymm (le_iInf fun i ↦ tsub_le_tsub_left (le_iSup ..) _) <|
+    ENNReal.le_sub_of_add_le_left (ne_top_of_le_ne_top ha <| iSup_le h) <|
+    add_le_of_le_tsub_right_of_le (iInf_le_of_le (Classical.arbitrary _) tsub_le_self) <|
+    iSup_le fun i ↦ ?_
+  rw [← sub_sub_cancel ha (h _)]
+  exact tsub_le_tsub_left (iInf_le (a - f ·) i) _
+
+@[simp] lemma iSup_lt_eq_self (a : ℝ≥0∞) : ⨆ b, ⨆ _ : b < a, b = a := by

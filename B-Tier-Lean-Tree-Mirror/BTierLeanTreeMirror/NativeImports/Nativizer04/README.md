@@ -1,3 +1,7 @@
 # Nativizer 04 — pinned set compatibility
 
 This additive candidate compares the existing Init-only Nativizer05 predicate core with the exact Mathlib set definitions at db584cd6d46c92f209a44c0f1c829460d327499d. It contains five definitional equalities and two membership bridges. The live caller is not changed. The separately isolated Nativizer04Compatibility target contains the same candidate and both live finite-window proof bodies, with the complete 144-module Mathlib source cutout. No compiler result, verified import replacement, or evidence promotion is claimed. See MANIFEST.json.
+
+## N04.3 — measurable window continuity
+
+`WindowContinuity.lean` specializes the pinned Mathlib continuity-from-below and continuity-from-above proofs to the exact MMSM window setting (Nat-indexed measurable sets and a probability law). It uses the project-owned Nativizer02 first-occurrence decomposition and measure-additivity interfaces. The six local declarations and residual dependency edges are recorded in `WINDOW_CONTINUITY.json`; upstream theorem excerpts are retained in `UPSTREAM_WINDOW_CONTINUITY.txt`. A concurrent caller edit prevented safe rewiring; the local candidate is retained separately. This is declaration-level extraction/adaptation, not a second complete Mathlib module cutout. The shared Mathlib structures remain. Uncompiled; no verified replacement marker.

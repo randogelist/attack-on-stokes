@@ -1,0 +1,82 @@
+{
+  "schema": "stokes-native-import-candidate-v1",
+  "batch": "N04.3",
+  "status": "PREPARED_UNCOMPILED",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "project_source_revision": "9632dd11133969ec5a50e267a78c385bde8f1e04",
+  "live_caller": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
+  "live_caller_rewired": false,
+  "original_theorem_statement_preserved": false,
+  "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/WindowContinuity.lean",
+  "source_excerpts": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/UPSTREAM_WINDOW_CONTINUITY.txt",
+  "upstream_endpoints": [
+    "Directed.measure_iUnion",
+    "Monotone.measure_iUnion",
+    "Directed.measure_iInter",
+    "Antitone.measure_iInter",
+    "MeasureTheory.measure_biUnion_finset",
+    "ENNReal.sub_iSup"
+  ],
+  "local_declarations": [
+    "measurable_disjointedNat",
+    "measure_biUnion_finset",
+    "measure_iUnion_nat",
+    "one_sub_iSup",
+    "mass_eq_one_sub_compl",
+    "measure_iInter_nat"
+  ],
+  "dependency_edges": {
+    "measurable_disjointedNat": [
+      "Nativizer02.CountableCore.disjointedNat",
+      "MeasurableSet.diff",
+      "MeasurableSet.iUnion"
+    ],
+    "measure_biUnion_finset": [
+      "Nativizer02.MeasureFoundation.measure_iUnion",
+      "Finset.sum_attach",
+      "Finset.attach_eq_univ",
+      "tsum_fintype",
+      "biUnion_eq_iUnion"
+    ],
+    "measure_iUnion_nat": [
+      "measurable_disjointedNat",
+      "measure_biUnion_finset",
+      "Nativizer02.CountableCore.disjoint_disjointedNat",
+      "Nativizer02.CountableCore.iUnion_disjointedNat",
+      "Nativizer02.CountableCore.disjointedNat_subset",
+      "Nativizer02.MeasureFoundation.measure_iUnion",
+      "Nativizer02.MeasureFoundation.measure_mono",
+      "ENNReal.tsum_eq_iSup_sum",
+      "Finset.le_sup",
+      "iUnion₂_subset",
+      "iSup_le",
+      "le_iSup"
+    ],
+    "one_sub_iSup": [
+      "ENNReal.sub_sub_cancel",
+      "ENNReal.le_sub_of_add_le_left",
+      "tsub_le_tsub_left",
+      "add_le_of_le_tsub_right_of_le",
+      "ne_top_of_le_ne_top",
+      "complete lattice order lemmas"
+    ],
+    "mass_eq_one_sub_compl": [
+      "Nativizer02.ProbabilityMass.prob_compl_eq_one_sub₀",
+      "compl_compl"
+    ],
+    "measure_iInter_nat": [
+      "measure_iUnion_nat",
+      "one_sub_iSup",
+      "mass_eq_one_sub_compl",
+      "Nativizer02.ProbabilityMass.prob_le_one",
+      "Set.compl_iInter",
+      "MeasurableSet.iInter",
+      "iInf_congr"
+    ]
+  },
+  "upstream_general_continuity_calls_removed_from_local_proofs": true,
+  "shared_mathlib_foundations_retained": true,
+  "whole_module_import_closure_for_new_measure_cluster": false,
+  "compiler_run": false,
+  "verified_replacement": false
+}
