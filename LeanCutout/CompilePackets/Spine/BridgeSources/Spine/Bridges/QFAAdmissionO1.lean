@@ -54,10 +54,9 @@ theorem wholeSq_le_cutoff (d q : ℕ) (a : Field (euclidean d))
   have split : wholeSq d (q+2) a =
       (∫⁻ ξ in L, density d (q+2) a ξ) + highMoment d (q+2) a K := by
     change (∫⁻ ξ, density d (q+2) a ξ) = _
-    rw [← lintegral_add_compl (density d (q+2) a) hm, hc]
-    rfl
+    rw [← lintegral_add_compl (density d (q+2) a) hm, hc] <;> rfl
   rw [split]
-  apply add_le_add_right
+  refine add_le_add ?_ le_rfl
   calc
     (∫⁻ ξ in L, density d (q+2) a ξ) ≤
         ∫⁻ ξ in L, ENNReal.ofReal (K^q) * density d 2 a ξ := by
