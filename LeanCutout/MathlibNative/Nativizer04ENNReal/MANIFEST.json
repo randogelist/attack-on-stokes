@@ -18,28 +18,23 @@
     "nativizer04_order_overlap": 208,
     "overlap_existing_git_objects_matched": 208
   },
-  "new_modules": 105,
-  "new_source_lines": 33566,
-  "mathlib_modules": 609,
-  "mathlib_source_lines": 165729,
+  "new_modules": 119,
+  "new_source_lines": 36750,
+  "mathlib_modules": 623,
+  "mathlib_source_lines": 168913,
   "pending": [
-    "Mathlib.Util.ElabWithoutMVars",
-    "Mathlib.Tactic.NormNum.Abs",
-    "Mathlib.Tactic.NormNum.DivMod",
-    "Mathlib.Tactic.NormNum.Eq",
-    "Mathlib.Tactic.NormNum.Ineq",
-    "Mathlib.Tactic.NormNum.OfScientific",
-    "Mathlib.Algebra.Order.Nonneg.Lattice",
-    "Mathlib.Algebra.Order.Ring.InjSurj",
-    "Mathlib.Data.List.Defs",
-    "Mathlib.Data.List.Basic",
-    "Mathlib.Data.List.InsertIdx",
-    "Mathlib.Tactic.Linarith.Datatypes",
-    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.PositiveVector",
-    "Mathlib.Lean.Meta.Tactic.Rewrite",
     "Mathlib.Tactic.CancelDenoms.Core",
     "Mathlib.Tactic.Zify",
-    "Mathlib.Tactic.Linarith.Parsing"
+    "Mathlib.Tactic.Linarith.Parsing",
+    "Mathlib.Data.Rat.Cast.Lemmas",
+    "Mathlib.Order.CompleteLatticeIntervals",
+    "Mathlib.Order.LatticeIntervals",
+    "Mathlib.Algebra.Order.Monoid.Basic",
+    "Mathlib.Control.Functor",
+    "Mathlib.Data.List.Monad",
+    "Mathlib.Tactic.Linarith.Lemmas",
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss",
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm"
   ],
   "external_imports": [
     "Aesop",
@@ -3536,6 +3531,77 @@
       "Mathlib.Util.Qq",
       "Mathlib.Tactic.Linarith.Datatypes",
       "Mathlib.Tactic.Linarith.Parsing"
+    ],
+    "Mathlib.Util.ElabWithoutMVars": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.NormNum.Abs": [
+      "Mathlib.Data.Nat.Cast.Order.Ring",
+      "Mathlib.Tactic.NormNum.Basic"
+    ],
+    "Mathlib.Tactic.NormNum.DivMod": [
+      "Mathlib.Tactic.NormNum.Ineq"
+    ],
+    "Mathlib.Tactic.NormNum.Eq": [
+      "Mathlib.Tactic.NormNum.Inv"
+    ],
+    "Mathlib.Tactic.NormNum.Ineq": [
+      "Mathlib.Algebra.Order.Invertible",
+      "Mathlib.Algebra.Order.Ring.Cast",
+      "Mathlib.Tactic.NormNum.Eq",
+      "Mathlib.Tactic.NormNum.Result"
+    ],
+    "Mathlib.Tactic.NormNum.OfScientific": [
+      "Mathlib.Data.Rat.Cast.Lemmas",
+      "Mathlib.Tactic.NormNum.Basic"
+    ],
+    "Mathlib.Algebra.Order.Nonneg.Lattice": [
+      "Mathlib.Order.CompleteLatticeIntervals",
+      "Mathlib.Order.LatticeIntervals"
+    ],
+    "Mathlib.Algebra.Order.Ring.InjSurj": [
+      "Mathlib.Algebra.Order.Monoid.Basic",
+      "Mathlib.Algebra.Order.Ring.Defs"
+    ],
+    "Mathlib.Data.List.Defs": [
+      "Mathlib.Data.Nat.Notation",
+      "Mathlib.Control.Functor",
+      "Mathlib.Data.SProd",
+      "Mathlib.Util.CompileInductive",
+      "Batteries.Tactic.Lint.Basic",
+      "Batteries.Data.List.Basic",
+      "Batteries.Logic"
+    ],
+    "Mathlib.Data.List.Basic": [
+      "Mathlib.Data.List.Defs",
+      "Mathlib.Data.List.Monad",
+      "Mathlib.Logic.OpClass",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Tactic.Common",
+      "Batteries.Data.List.Lemmas",
+      "Batteries.Tactic.Lint.Simp",
+      "Batteries.Tactic.SeqFocus",
+      "Mathlib.Data.Subtype",
+      "Mathlib.Tactic.Attr.Core"
+    ],
+    "Mathlib.Data.List.InsertIdx": [
+      "Mathlib.Tactic.Attr.Core",
+      "Mathlib.Tactic.Common",
+      "Mathlib.Util.CompileInductive"
+    ],
+    "Mathlib.Tactic.Linarith.Datatypes": [
+      "Mathlib.Tactic.Linarith.Lemmas",
+      "Mathlib.Tactic.NormNum.Basic",
+      "Mathlib.Util.SynthesizeUsing"
+    ],
+    "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.PositiveVector": [
+      "Lean.Meta.Basic",
+      "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss",
+      "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm"
+    ],
+    "Mathlib.Lean.Meta.Tactic.Rewrite": [
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.Rewrite"
     ]
   },
   "compiler_run": false,
