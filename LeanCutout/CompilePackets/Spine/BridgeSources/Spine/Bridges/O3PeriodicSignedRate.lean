@@ -377,8 +377,93 @@ theorem positive_cancellation (b : Velocity (d:=d) (Ω:=Torus d))
   rw [← rel,← cross]
   exact H
 
+/-- The self-cross identity gives kinetic energy equality for the
+reference. This is derived from the two original physical pairings,
+rather than added as another assumption to the comparison. -/
+theorem reference_energy_of_classical (hnu : 0 < nu)
+    (b : Velocity (d:=d) (Ω:=Torus d)) (p : ℝ → Torus d → ℝ)
+    (ref : ClassicalReadout v b p) :
+    ReferenceEnergy (M d) v := by
+  have zeroDensity (t : ℝ) :
+      relativeDensity (M d) v v t = fun _ => 0 := by
+    funext x
+    simp [relativeDensity]
+  have zeroWork (t : ℝ) : relativeWork (M d) v v t=0 := by
+    unfold relativeWork
+    rw [zeroDensity]
+    simp
+  have sp : SpatialEstimate (M d) v v 0 (fun _ => 0) := by
+    apply Filter.Eventually.of_forall
+    intro t
+    rw [zeroDensity,zeroWork]
+    simp
+  have cross := cross_of_positive_windows (M d) v v hnu 0 (fun _ => 0)
+    (fun _ _ => le_rfl) (fun _ _ => integrableOn_zero) sp b
+    (periodic_positive_boundary d hnu v v b ref.smooth ref.solenoidal ref.velocity)
+    (positive_cancellation v v b p ref)
+  intro t ht
+  have H := cross t ht
+  have same (r : ℝ) : gradientCross (M d) v.grad v.grad r=dissip (M d) v.grad r := by
+    simp only [gradientCross,dissip,real_inner_self_eq_norm_sq]
+  simp only [real_inner_self_eq_norm_sq,zeroWork,integral_zero,sub_zero,same] at H
+  linarith only [H]
+
+/-- Every positive-time periodic classical slice is bounded, because
+the actual spatial domain is compact. A single time-zero exceptional
+slice is harmless for the time integral. -/
+theorem reference_bounded
+    (b : Velocity (d:=d) (Ω:=Torus d)) (p : ℝ → Torus d → ℝ)
+    (ref : ClassicalReadout v b p) :
+    ∀ᵐ r ∂volume.restrict (Ici 0), MemLp (fun x => V r x) ∞ (M d).μ := by
+  have pos : ∀ᵐ r ∂volume.restrict (Ici (0:ℝ)), 0<r := by
+    rw [ae_iff]
+    have eq : {r : ℝ | ¬ 0<r}=Iic 0 := by ext r; simp
+    rw [eq,Measure.restrict_apply measurableSet_Iic]
+    have he : Iic (0:ℝ) ∩ Ici 0 = ({0}:Set ℝ) := by
+      ext r
+      simp only [mem_inter_iff,mem_Iic,mem_Ici,mem_singleton_iff]
+      exact ⟨fun h => le_antisymm h.1 h.2,fun h => h ▸ ⟨le_rfl,le_rfl⟩⟩
+    rw [he,measure_singleton]
+  filter_upwards [pos] with t ht
+  exact (test_mem (slice_test b ref.smooth ht) ∞).ae_eq
+    (ref.velocity t ht).symm
+
 end Path
 
+/-- All periodic physical cross-testing and comparison are assembled
+on the genuine reference energy witness. Only the native graph's
+realization as that witness and the finite midpoint charge remain
+as inputs; no signed-rate, spatial bound, cross identity or kinetic
+energy equality premise is supplied. -/
+theorem periodic_same_path_of_classical (n : ℕ) {nu : ℝ} (hnu : 0<nu)
+    {a : Field (M (n+2))} {U V : ℝ → Field (M (n+2))}
+    (h : Witness (M (n+2)) nu a U) (v : Witness (M (n+2)) nu a V)
+    (b : Velocity (d:=n+2) (Ω:=Torus (n+2)))
+    (p : ℝ → Torus (n+2) → ℝ) (ref : ClassicalReadout v b p)
+    (F : ℝ → ℝ) (Fpos : ∀ t, 0≤t → 0≤F t)
+    (Fint : ∀ T, 0≤T → IntegrableOn F (Icc 0 T))
+    (midpoint : ∀ᵐ r ∂volume.restrict (Ici 0),
+      DimensionalGGHMMSM.torusSq (n+2) (n+1) (V r) ≠ ⊤ ∧
+        (DimensionalGGHMMSM.torusSq (n+2) (n+1) (V r)).toReal^2=F r) :
+    (∀ t, 0≤t → U t=V t) ∧ ReferenceEnergy (M (n+2)) v := by
+  let d := n+2
+  obtain ⟨K,hK,cal⟩ := O3NativeProductSlices.periodic_calibration n
+  have prod := O3NativeProductSlices.products_of_calibration (M d) h v
+    (periodicCover d) (fun _ => inferInstance)
+    (DimensionalGGHMMSM.torusSq d 1) (DimensionalGGHMMSM.torusSq d (n+1))
+    K hK cal F (reference_bounded v b p ref) midpoint
+  have space := O3PhysicalProductWork.spatialEstimate_of_products (M d) h v
+    K.toReal ENNReal.toReal_nonneg F prod
+  have cross := cross_of_positive_windows (M d) h v hnu
+    ((d:ℝ)*Real.sqrt K.toReal) F Fpos Fint space b
+    (periodic_positive_boundary d hnu h v b ref.smooth ref.solenoidal ref.velocity)
+    (positive_cancellation h v b p ref)
+  have energy := reference_energy_of_classical v hnu b p ref
+  exact ⟨same_path_of_cross_and_midpoint (M d) h v hnu
+    ((d:ℝ)*Real.sqrt K.toReal) F Fpos Fint energy cross space,energy⟩
+
+#check @periodic_same_path_of_classical
+#check @reference_energy_of_classical
 #check @positive_cancellation
 #check @derivative_test
 #check @self_transport_zero
