@@ -117,9 +117,9 @@ Five packets add 23 named Lean declarations through 11 selector modules. Their p
 The storage total measures the persistent Leaner filesystem on the date shown. The separate transitive import size covers the original 187 selectors at 728be16a. The 4,981-path coverage receipt is for source revision a58d7741. The five added packets have their own source and cache checks.
 
 Leaner build-cache measurement
-2026-12-03 22:03 UTC
-Total Lean cache = 293,878,575,104 bytes (293.88 GB, 273.70 GiB)
-Occupied space on the persistent Leaner filesystem = 354,395,881,472 bytes
+2026-12-04 06:02 UTC
+Total Lean cache = 295,698,436,096 bytes (295.70 GB, 275.39 GiB)
+Occupied space on the persistent Leaner filesystem = 356,539,564,032 bytes
 
 Registered native selectors = 198
 Declaration-owner .olean files = 99 distinct binaries, 25,302,184 bytes
