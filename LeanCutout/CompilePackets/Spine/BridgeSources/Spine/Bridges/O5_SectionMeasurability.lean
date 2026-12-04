@@ -224,10 +224,56 @@ theorem sectionSet_measurable [MeasurableSpace S] [OpensMeasurableSpace S]
   rw [sectionSet_eq_entry_inter_budget M W D k]
   exact (entrySet_isOpen M W D).measurableSet.inter (budgetSet_measurable M W k)
 
+/-- Stronger topological readout: the exact physical section is the
+intersection of an open set and a closed set of the data space. -/
+theorem sectionSet_locallyClosed (D : ℝ) (k : ℕ) :
+    ∃ U V : Set S, IsOpen U ∧ IsClosed V ∧
+      sectionSet M datum charge mid D ν n k = U ∩ V := by
+  obtain ⟨V, hV, he⟩ := continuousOn_iff_isClosed.mp W.budgetContinuous
+    (Iic (ENNReal.ofReal (k : ℝ))) isClosed_Iic
+  have hb : budgetSet M W k = V ∩ W.domain := by
+    unfold budgetSet
+    rw [inter_comm, he]
+  refine ⟨entrySet M W D ∩ W.domain, V,
+    (entrySet_isOpen M W D).inter W.domainOpen, hV, ?_⟩
+  rw [sectionSet_eq_entry_inter_budget M W D k, hb]
+  ext a
+  simp only [mem_inter_iff]
+  tauto
+
 end Window
 
+section Handoff
+
+variable {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω]
+    (M : Space d Ω)
+variable {S H X F Z : Type*}
+    [TopologicalSpace S] [MeasurableSpace S] [OpensMeasurableSpace S]
+    [LieRing S] [Module ℝ S]
+    [TopologicalSpace Z] [AddCommGroup Z] [Module ℝ Z]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+    (C : NativeModel M (S:=S) (H:=H) (X:=X) (F:=F) (Z:=Z))
+
+/-- The two exact measurability arguments of the compiled dimensional MMSM
+assembly, at any fixed physical domain, dimension and viscosity.  This is
+a conditional handoff; the finite-front inputs and concrete data/law
+realizations are not proved by the statement itself. -/
+theorem GGH_SECTION_MEASURABILITY_OF_FINITE_FRONTS
+    (charge mid : Field M → ℝ≥0∞) (D ν : ℝ)
+    (front : ∀ n : ℕ, FiniteFrontInputs M (datum M C) charge mid ν n) :
+    MeasurableSet (admitted M C) ∧
+      ∀ n k : ℕ, MeasurableSet (sectionSet M (datum M C) charge mid D ν n k) :=
+  ⟨admitted_measurable M C, fun n k => sectionSet_measurable M (front n) D k⟩
+
+end Handoff
+
+#check @admitted_isOpen
 #check @admitted_measurable
 #check @sectionSet_measurable
+#check @sectionSet_locallyClosed
+#check @GGH_SECTION_MEASURABILITY_OF_FINITE_FRONTS
 
 end
 end AttackOnStokes.Bridges.DimensionalGGHMMSM.O5
