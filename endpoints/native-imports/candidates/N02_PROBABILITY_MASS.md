@@ -230,3 +230,54 @@ closure. The local proof bodies do not themselves establish compile success.
 No MMSM public statement, caller source, lake manifest, toolchain or provider
 pin is changed. No compiler request, local Lean/Lake/kernel audit, verified
 replacement entry or evidence promotion.
+
+## Batch N02.5 — outer-measure constructors and summation-filter reindexing
+
+Base: `22fee2ae2ccac5feb0413cc3b0d825c699322963`. Classification: **PREPARED_UNCOMPILED**.
+New module: `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/ConstructorCore.lean` (10 declarations). Two new CountableCore proof
+declarations make 12 additional declarations, 83 cumulative N02 declarations.
+
+The full pinned `OuterMeasure.ofFunction` body, including empty mass,
+monotonicity and countable-subadditivity fields, is copied into the project
+rather than merely wrapped. The extension, induced outer measure and trim
+value functions now use local definitions. The local copies retain the
+canonical Mathlib outer-measure carrier. Four definitional equality bridges
+express compatibility with the canonical constructors. InducedCore uses the
+local constructors, and HullCore uses the explicit trim compatibility bridge
+at its existing canonical interface. MeasureFoundation uses the local mass
+extension in its internal lemmas; MMSM's public caller types remain unchanged.
+CountableCore also uses the local additive versions of the pinned summation
+filter comap and unconditional reindexing proofs, replacing its explicit
+call to upstream `Injective.hasSum_iff`.
+
+New declaration-level inventory:
+- `massExtend`
+- `massExtend_eq`
+- `massExtend_eq_mathlib`
+- `ofFunctionNative`
+- `ofFunctionNative_eq_mathlib`
+- `ofFunctionNative_apply`
+- `inducedNative`
+- `inducedNative_eq_mathlib`
+- `trimNative`
+- `trimNative_eq_mathlib`
+- `hasSum_comap_iff`
+- `hasSum_iff`
+
+Pinned upstream sources:
+- [OfFunction.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/OuterMeasure/OfFunction.lean)
+- [Induced.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/OuterMeasure/Induced.lean)
+- [InfiniteSum/Defs.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/Defs.lean)
+
+Remaining external boundaries include canonical Measure, OuterMeasure and
+MeasurableSpace types, canonical probability instances and ENNReal; the
+canonical definitions referenced by the four compatibility lemmas; the
+positive error-budget family `ENNReal.exists_pos_sum_of_countable`,
+`ENNReal.tsum_prod`, `ENNReal.tsum_add`, pair-equivalence reindexing,
+`SummationFilter.comap_filter`, `SummationFilter.comap_unconditional`,
+`Finset.sum_preimage`, ENNReal summability, limit/lattice facts and
+elaboration dependencies. The source remains a partial declaration-level
+extraction, not a fully enumerated or Mathlib-free import closure. The rfl
+compatibility proofs and adapted call sites require native elaboration;
+no compile or kernel audit was performed. No public MMSM statement,
+caller source, manifest, provider pin, toolchain or evidence state changes.

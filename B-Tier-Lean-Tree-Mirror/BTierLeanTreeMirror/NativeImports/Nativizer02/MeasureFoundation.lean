@@ -158,7 +158,7 @@ section Extend
 variable {α : Type*} {P : α → Prop}
 variable (m : ∀ s : α, P s → ℝ≥0∞)
 
-theorem extend_eq {s : α} (h : P s) : MeasureTheory.extend m s = m s h :=
+theorem extend_eq {s : α} (h : P s) : ConstructorCore.massExtend m s = m s h :=
   InducedCore.extend_eq m h
 
 end Extend
@@ -176,19 +176,19 @@ variable
 
 theorem extend_iUnion_nat {f : ℕ → Set α} (hm : ∀ i, P (f i))
     (mU : m (⋃ i, f i) (PU hm) = ∑' i, m (f i) (hm i)) :
-    MeasureTheory.extend m (⋃ i, f i) = ∑' i, MeasureTheory.extend m (f i) :=
+    ConstructorCore.massExtend m (⋃ i, f i) = ∑' i, ConstructorCore.massExtend m (f i) :=
   (extend_eq _ _).trans <|
     mU.trans <| by
       congr with i
       rw [extend_eq]
 
 include P0 m0 in
-theorem extend_empty : MeasureTheory.extend m ∅ = 0 :=
+theorem extend_empty : ConstructorCore.massExtend m ∅ = 0 :=
   (extend_eq _ P0).trans m0
 
 include P0 m0 PU mU in
 theorem extend_iUnion {β} [Countable β] {f : β → Set α} (hd : Pairwise (Disjoint on f))
-    (hm : ∀ i, P (f i)) : MeasureTheory.extend m (⋃ i, f i) = ∑' i, MeasureTheory.extend m (f i) := by
+    (hm : ∀ i, P (f i)) : ConstructorCore.massExtend m (⋃ i, f i) = ∑' i, ConstructorCore.massExtend m (f i) := by
   cases nonempty_encodable β
   rw [← CountableCore.iUnion_decode₂, ← CountableCore.tsum_iUnion_decode₂]
   · exact
@@ -203,7 +203,7 @@ section CountableAdditivity
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α} {s : Set α}
 
 theorem measure_eq_extend (hs : MeasurableSet s) :
-    μ s = MeasureTheory.extend (fun t (_ht : MeasurableSet t) => μ t) s := by
+    μ s = ConstructorCore.massExtend (fun t (_ht : MeasurableSet t) => μ t) s := by
   rw [extend_eq]
   exact hs
 

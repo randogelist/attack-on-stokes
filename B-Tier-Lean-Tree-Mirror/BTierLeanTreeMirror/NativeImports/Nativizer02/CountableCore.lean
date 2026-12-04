@@ -14,7 +14,8 @@ The countable sum proof is the ENNReal additive specialization of the
 upstream to_additive construction. The natural disjointification is a
 direct set-level least-index proof, not an alias of Mathlib.disjointed.
 Batch N02.4 adds the local ENNReal reindexing and zero-extension proofs,
-using the upstream HasSum reindexing interface. Additional source:
+Batch N02.5 copies the HasSum comap and unconditional reindexing proofs,
+using the canonical summation-filter and finite-sum interfaces. Additional source:
 Topology/Algebra/InfiniteSum/Basic.lean and Defs.lean.
 PREPARED_UNCOMPILED.
 -/
@@ -27,13 +28,32 @@ set_option autoImplicit false
 
 namespace BTierLeanTreeMirror.NativeImports.Nativizer02.CountableCore
 
+/-- Additive specialization of the pinned Defs.hasProd_comap_iff proof:
+finite sums over the preimage agree when the excluded terms vanish. -/
+theorem hasSum_comap_iff {γ δ : Type*} {g : γ → δ} (hg : Injective g)
+    {f : δ → ℝ≥0∞} {a : ℝ≥0∞} {L : SummationFilter δ}
+    (hf : ∀ x, x ∉ Set.range g → f x = 0) :
+    HasSum (f ∘ g) a (L.comap ⟨g, hg⟩) ↔ HasSum f a L := by
+  simp only [HasSum, SummationFilter.comap_filter, tendsto_map'_iff, comp_apply,
+    Embedding.coeFn_mk, Function.comp_def]
+  refine tendsto_congr fun s ↦ ?_
+  rw [s.sum_preimage]
+  exact fun x _ h ↦ hf x h
+
+/-- Pinned unconditional reindexing obtained by specializing the comap. -/
+theorem hasSum_iff {γ δ : Type*} {g : γ → δ} (hg : Injective g)
+    {f : δ → ℝ≥0∞} {a : ℝ≥0∞}
+    (hf : ∀ x, x ∉ Set.range g → f x = 0) :
+    HasSum (f ∘ g) a ↔ HasSum f a := by
+  rw [← CountableCore.hasSum_comap_iff hg hf, SummationFilter.comap_unconditional]
+
 /-- Additive reindexing at ENNReal, using the summability of every ENNReal family.
 This specializes the upstream injective sum-reindexing argument. -/
 theorem tsum_eq_of_injective {γ δ : Type*} {g : γ → δ} (hg : Injective g)
     {f : δ → ℝ≥0∞} (hf : ∀ y, y ∉ Set.range g → f y = 0) :
     (∑' x, f (g x)) = ∑' y, f y := by
   have hs : HasSum f (∑' y, f y) := ENNReal.summable.hasSum
-  have hs' : HasSum (f ∘ g) (∑' y, f y) := (hg.hasSum_iff hf).2 hs
+  have hs' : HasSum (f ∘ g) (∑' y, f y) := (CountableCore.hasSum_iff hg hf).2 hs
   exact hs'.tsum_eq
 
 /-- ENNReal specialization of Basic.tprod_extend_one's additive counterpart.

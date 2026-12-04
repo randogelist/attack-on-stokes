@@ -10,7 +10,8 @@ MeasureTheory/Measure/MeasureSpaceDef.lean.
 The measurable-hull approximation and trim reduction are copied proof
 bodies, with the local countable subadditivity proof as an input.
 Batch N02.4 uses local induced-measure comparison and infimum proofs.
-Canonical inducedOuterMeasure and trim constructors remain foundational.
+Batch N02.5 routes the trim proofs through local constructors, with explicit
+compatibility at the canonical measure interface.
 PREPARED_UNCOMPILED.
 -/
 import BTierLeanTreeMirror.NativeImports.Nativizer02.InducedCore
@@ -24,12 +25,14 @@ namespace BTierLeanTreeMirror.NativeImports.Nativizer02.HullCore
 
 variable {α : Type*} [MeasurableSpace α]
 
-theorem outerMeasure_le_trim (m : OuterMeasure α) : m ≤ m.trim :=
-  InducedCore.le_inducedOuterMeasure.2 fun _ _ ↦ le_rfl
+theorem outerMeasure_le_trim (m : OuterMeasure α) : m ≤ m.trim := by
+  rw [← ConstructorCore.trimNative_eq_mathlib m]
+  exact InducedCore.le_inducedOuterMeasure.2 fun _ _ ↦ le_rfl
 
 /-- Pinned OuterMeasure.trim_eq_iInf, with local subadditivity. -/
 theorem outerMeasure_trim_eq_iInf (m : OuterMeasure α) (s : Set α) :
     m.trim s = ⨅ (t) (_ : s ⊆ t) (_ : MeasurableSet t), m t := by
+  rw [← ConstructorCore.trimNative_eq_mathlib m]
   simp +singlePass only [iInf_comm]
   exact
     InducedCore.inducedOuterMeasure_eq_iInf MeasurableSet.iUnion
