@@ -1,102 +1,169 @@
 # T3 Strong Measureman provider plan
 
 **Canonical endpoint:** `MMSM-F` specialized to `d = 3` and the unit torus  
-**Live source:** [`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](../B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean)  
+**Live generic source:** [`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](../B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean)  
 **Status:** open
 
-The old helper layout and links into `B-Tier-Major-Major` are retired. The
-current finish line is an application of:
+The former `ZERGRUSH` 100-checkpoint notebook has been completely reread and
+merged into this plan. Its reported `88/100` count mixed definitions, written
+derivations, historical Lean checks, and conditional results. It is therefore
+retired as a current closure meter. The exact former text remains recoverable
+from Git history.
 
-```lean
-BTierLeanTreeMirror.MMSM.MMSM_of_routes
+## Exact T3 cell
+
+For the unit three-torus and each positive viscosity `ν`, use the smooth real,
+mean-zero, solenoidal data space and one Gaussian law whose real Fourier-mode
+variances are `exp (-2 |k|²)`. The law is fixed before `ν`, the horizon, and the
+certificate budget vary.
+
+The selected global model must expose:
+
+```text
+M.admitted = exact original traces of selected global GGH witnesses
+M.regular  = ordinary global regularity in the registered torus class
 ```
 
-to the torus cell for every positive viscosity.
+The historical action route used
 
-## Required providers
+```text
+τ_Q(a) = ‖a‖₂⁴ / (8 π² ν⁵)
+Bₙ(a)  = ν⁻³ ∫₀^{τ_Q(a)} ‖∇uₙᵃ(t)‖₂⁴ dt
+K(a)   = supₙ Bₙ(a)
+```
 
-### T3-C · Cell and fixed law
+with spherical cutoff radius `n + 1`. These choices are retained as the
+canonical T3 action-provider candidate. They do not by themselves establish
+full mass.
 
-Instantiate:
+## Normalized checkpoint map
 
-- the smooth mean-zero solenoidal periodic data space;
-- the selected exact global GGH witness model and original trace;
-- the ordinary global regularity set;
-- one prescribed centered full-support Gaussian, fixed independently of
-  viscosity, horizon, and certificate budget;
-- measurability of the selected admitted trace image.
+| Former checkpoints | Canonical owner | Current disposition |
+|---|---|---|
+| `01–20` | `T3-C` | Fixed endpoint, covariance, synthesis, and law contracts. Historical source/evidence must be reconnected to current paths. |
+| `21–30` | `T3-C` / `T3-A` | Measurability of the native cutoff actions and budget sections. Historical declarations are supporting inputs, not current certification. |
+| `31–40` | `T3-N` / `T3-A` | Pathwise action dichotomy and regularity detection. Reconnect the exact declaration and hypotheses before use. |
+| `41–50` | `T3-A` | Probability-one reduction to fixed-law action tightness plus a null selected-lift gap. This is the conceptual bridge to `CoverageRoute`. |
+| `51–60` | `T3-A` support | Finite reference certificates and Gaussian cylinder estimates. They support, but do not close, the full-mass estimate. |
+| `61–70` | `T3-A` | The unresolved analytical core historically called `SM-T08`. |
+| `71–90` | `T3-N` and lift gap | Selected finite-window/global witnesses, trace preservation, soundness, event measurability, and the regular-to-selected gap. Historical results require current-source reconnection. |
+| `91–100` | T3 specialization and evidence | Current-provider assembly, native work pass, theorem audit, and register closure. |
 
-The generic one-file spine does not construct Gaussianity or full support.
+## T3-C · Cell, fixed law, and measurable event
 
-### T3-N · Native exact-readout soundness
+Instantiate the generic `Model` with:
 
-Construct a `NativeSpine` for the selected torus model. Its load-bearing output
-is:
+- the selected exact global torus witness type;
+- its original initial trace;
+- the ordinary global torus regularity set;
+- the fixed Gaussian above;
+- measurability of `M.admitted` under that law.
+
+The old checklist records substantial historical construction of the Gaussian,
+synthesis, covariance, full support, action measurability, and selected event.
+Those claims remain scoped to their exact historical declarations and commits.
+The deleted `B-Tier-Major-Major` paths are not live inputs. A current adapter or
+migration must name the actual declarations now used by the T3 cell.
+
+## T3-N · Native exact-readout soundness
+
+Construct:
+
+```lean
+NativeSpine M
+```
+
+whose load-bearing conclusion is:
 
 ```lean
 M.admitted ⊆ M.regular
 ```
 
-Historical selected-family, restriction, and realization declarations may be
-reused only after their current source paths and hypotheses are re-established.
-Their old compile evidence does not certify this new application.
+The former checkpoints `71–90` also describe a stronger selected-family route:
+trace-preserving windows, compatible global realization, ordinary-solution
+soundness, measurable admission, and a null regular-to-selected gap. These are
+valuable provider inputs, but their old checks do not certify a current
+`NativeSpine` or the consolidated one-file source.
 
-### T3-P · Full-mass provider
+## T3-A · Fixed-law action coverage
 
-Produce:
+The canonical conclusion is exactly:
 
 ```lean
 CoverageRoute μ M
 ```
 
-which is definitionally:
+that is:
 
 ```lean
 μ M.admitted = 1
 ```
 
-Either provider route is sufficient.
+The intended action implementation is `coverage_of_cutoffs`. It needs:
 
-#### Fixed-law action route
+1. physical nonregularity contained in a countable union of infinite-action
+   events;
+2. nullity of every such event under the same fixed Gaussian law;
+3. nullity of `M.regular \ M.admitted`.
 
-Apply `coverage_of_cutoffs` by proving, under the same fixed law:
+The historical checklist reduces item 2 to the fixed-law budget theorem
+`SM-T08`. The genuinely open analytical checkpoints are:
 
-1. physical nonregularity is detected by the countable cutoff-action events;
-2. every such infinite-action event is null;
-3. the regular-to-selected trace gap is null.
+| Old ID | Remaining obligation |
+|---|---|
+| `64` | Control nonlinear production of modes on the observation window, or replace it by validated full-residual certificates. |
+| `66` | Combine low- and high-mode errors for arbitrary `ε > 0`, in a valid order of choices. |
+| `67` | Obtain a cofinal finite threshold, subsequence, or certified finite union that works at the requested tolerance. |
+| `69` | Prove the actual fixed-law tightness or mass-exhaustion statement for the native cutoff actions. |
+| `70` | Apply the probability reduction and record the fixed-law full-mass provider for every positive viscosity. |
 
-The unresolved fixed-law tail estimate historically called `SM-T08` remains
-the principal analytical input. Its closure gives the historical goal
-`SM-T09`.
+The written estimate at `ν = 8` and one fixed tolerance is a useful example,
+not the quantified theorem. Positive-mass sectors, a changing-law Measureman
+result, or finite-cutoff numerical evidence do not establish `CoverageRoute`.
 
-#### Finite-window route
+## Optional finite-window route
 
-Apply `coverage_of_sections` or `coverage_of_realization` by proving:
+The former finite-window and selected-realization work may instead feed
+`coverage_of_sections` or `coverage_of_realization`. That route still needs
+full mass of the measurable finite sections on every horizon. A null window
+lift gap alone does not provide window mass one.
 
-1. finite certificate sections are measurable;
-2. their masses exhaust one on every integer horizon;
-3. the all-window trace image differs from the selected global trace image by
-   a null set, or the two images are exactly equal.
+## T3 specialization
 
-This route is independent of the action route.
-
-## Final assembly
-
-For every `ν : RealViscosity`, supply:
+Once `T3-C`, `T3-N`, and one full-mass route are current, the per-cell result is
 
 ```text
-T3-C + T3-N + T3-P
+∀ ν > 0, FrontierAt μ (M ν)
 ```
 
-and instantiate `MMSM_of_routes` at the torus case. The result must use the
-prescribed law and original selected trace. A changing-law Measureman theorem,
-a positive-mass sector, or cross-domain equivalence does not discharge the
-fixed-law full-mass provider.
+constructed from:
+
+```text
+measurable admitted event
++ NativeSpine.soundness
++ CoverageRoute
+```
+
+This T3 frontier is an input to the all-dimensional family consumed by
+`MMSM_of_routes`; a T3 theorem alone does not instantiate the universal MMSM
+capstone.
+
+## Remaining assembly and evidence items
+
+The old unchecked checkpoints `92` and `95–100` normalize to:
+
+1. bind the fixed-law full-mass theorem to the identical law, viscosity,
+   observation time, cutoff family, and selected global model;
+2. construct the current T3 `CoverageRoute` and `FrontierAt` declaration;
+3. expose the exact positive-viscosity specialization;
+4. obtain an explicitly assigned native E-worker pass for the current source;
+5. perform any separately authorized reimport and theorem-level audit;
+6. update the theorem register only with matching source-bound evidence.
 
 ## Evidence boundary
 
-Historical periodic declarations were checked at their historical source
-commit. The consolidated one-file spine and this specialization have not
-received a matching native E-worker pass. Keep `T3_STRONG_MEASUREMAN` open
-until the current source, exact provider application, and final declaration
-receive matching diagnostics and evidence.
+Historical periodic declarations and the former `88/100` notebook remain
+historical evidence only. They do not certify the current model adapter, the
+one-file MMSM spine, or a final T3 declaration. Keep `T3_STRONG_MEASUREMAN`
+open until the current analytical provider and specialization receive matching
+native diagnostics and the required later evidence gates.

@@ -17,42 +17,65 @@
     {
       "id": "MMSM-C",
       "title": "Common cell",
-      "declarations": ["Model", "Model.admitted", "FrontierAt", "full_of_null_gap"],
+      "declarations": [
+        "Model",
+        "Model.admitted",
+        "FrontierAt",
+        "full_of_null_gap"
+      ],
       "role": "Fix the selected global witness model, exact trace image, ordinary regularity set, and common measure transfer.",
       "status": "prepared_uncompiled"
     },
     {
       "id": "MMSM-N",
       "title": "Native soundness",
-      "declarations": ["NativeSpine", "NativeSpine.soundness"],
+      "declarations": [
+        "NativeSpine",
+        "NativeSpine.soundness"
+      ],
       "role": "Expose the load-bearing M4 -> M3 -> M1/M2 chain and prove that every selected exact trace is ordinarily regular.",
       "status": "provider_open"
     },
     {
       "id": "MMSM-W",
       "title": "Finite-window coverage",
-      "declarations": ["Windows", "finiteTraces", "finiteTraces_exhaust", "window_mass", "coverage_of_sections", "coverage_of_realization"],
+      "declarations": [
+        "Windows",
+        "finiteTraces",
+        "finiteTraces_exhaust",
+        "window_mass",
+        "coverage_of_sections",
+        "coverage_of_realization"
+      ],
       "role": "Turn measurable finite certificate sections plus full horizon mass and a null realization gap into full selected global mass.",
       "status": "provider_open"
     },
     {
       "id": "MMSM-A",
       "title": "Fixed-law action coverage",
-      "declarations": ["coverage_of_cutoffs"],
+      "declarations": [
+        "coverage_of_cutoffs"
+      ],
       "role": "Turn null physical failure and a null regular-to-selected trace gap under the same fixed law into full selected mass.",
       "status": "provider_open"
     },
     {
       "id": "MMSM-F",
       "title": "All-dimensional frontier",
-      "declarations": ["MMSM", "MMSM_of_routes"],
+      "declarations": [
+        "MMSM",
+        "MMSM_of_routes"
+      ],
       "role": "Assemble one measurable native cell and one full-mass provider for every dimension, domain, and positive viscosity.",
       "status": "open_goal"
     },
     {
       "id": "MMSM-X",
       "title": "Exceptional-set consequence",
-      "declarations": ["frontier_null_exceptions", "MMSM_with_exceptions"],
+      "declarations": [
+        "frontier_null_exceptions",
+        "MMSM_with_exceptions"
+      ],
       "role": "After the frontier is proved, separate physical nonregularity and regular data without a selected trace as null sets.",
       "status": "conditional_consequence"
     }
@@ -80,13 +103,41 @@
   },
   "specializations": {
     "T3_STRONG_MEASUREMAN": {
-      "endpoint": "MMSM-F at d=3 and domain=torus",
+      "endpoint": "Per-cell FrontierAt at d=3 and domain=torus, for every positive viscosity; later consumed by MMSM-F.",
       "status": "open",
-      "current_open_input": "A fixed-law full-mass provider, historically labelled SM-T08/SM-T09.",
-      "historical_checked_components": "Historical source checks do not certify the consolidated one-file spine."
+      "canonical_plan": "endpoints/T3_STRONG_MEASUREMAN_PLAN.md",
+      "current_open_input": "A fixed-law full-mass provider, historically labelled SM-T08, plus current-source binding of the fixed law, selected model, and NativeSpine.",
+      "historical_checked_components": "Historical source checks do not certify the consolidated one-file spine or a current T3 specialization.",
+      "zergrush_integration": {
+        "former_path": "ZERGRUSH/README.md",
+        "disposition": "fully reread, normalized into the canonical T3 plan and specialization register, then retired",
+        "historical_progress": "88/100 mixed definitions, written derivations, historical Lean checks, and conditional results; not a current closure metric",
+        "open_analytical_checkpoints": [
+          64,
+          66,
+          67,
+          69,
+          70
+        ],
+        "dependent_assembly_and_evidence_checkpoints": [
+          92,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "historical_example_not_sufficient": "A written estimate at viscosity 8 and one scale does not establish arbitrary tolerance at every positive viscosity."
+      },
+      "current_provider_outputs": {
+        "T3-C": "fixed Gaussian law, selected torus model, and measurable admitted event",
+        "T3-N": "NativeSpine and exact-readout soundness",
+        "T3-P": "CoverageRoute, equivalently full selected mass"
+      }
     },
     "R3_STRONG_MEASUREMAN": {
-      "endpoint": "MMSM-F at d=3 and domain=wholeSpace",
+      "endpoint": "Per-cell FrontierAt at d=3 and domain=wholeSpace, for every positive viscosity; later consumed by MMSM-F.",
       "status": "open",
       "current_open_inputs": [
         "prescribed fixed law and measurability",

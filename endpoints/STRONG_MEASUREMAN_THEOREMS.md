@@ -17,23 +17,52 @@ The canonical all-dimensional endpoint register is
 
 ## T3 specialization
 
-`T3_STRONG_MEASUREMAN` (`SM-T09`) is `MMSM-F` at `d = 3` and the torus.
-It remains open.
+`T3_STRONG_MEASUREMAN` (`SM-T09`) is the `d = 3`, unit-torus frontier for
+every positive viscosity. It remains open.
 
-The principal action-route input is still the fixed-law coverage estimate
-historically labelled `SM-T08`. In the canonical spine its required output is:
+The former `ZERGRUSH` 100-checkpoint notebook has been fully reread and merged
+into [`T3_STRONG_MEASUREMAN_PLAN.md`](T3_STRONG_MEASUREMAN_PLAN.md). Its
+reported `88/100` count combined definitions, written derivations, historical
+Lean checks, and conditional results. It is retired as a current closure
+metric.
+
+### Normalized T3 providers
+
+| Provider | Required current output | Status after integration |
+|---|---|---|
+| `T3-C` | fixed Gaussian, selected model, measurable admitted event | historical substance recorded; current declaration binding open |
+| `T3-N` | `NativeSpine M` and exact-readout soundness | historical selected-family and lift work recorded; current adapter open |
+| `T3-P` | `CoverageRoute μ M`, equivalently `μ M.admitted = 1` | open; principal analytical input is `SM-T08` |
+| T3 frontier | `∀ ν > 0, FrontierAt μ (M ν)` | depends on `T3-C + T3-N + T3-P` |
+
+The live fixed-law action bottleneck is the normalized content of old
+checkpoints `64`, `66`, `67`, `69`, and `70`:
+
+1. control nonlinear mode production or validated full residuals;
+2. combine low- and high-mode errors for arbitrary tolerance;
+3. obtain a cofinal threshold, subsequence, or certified high-mass union;
+4. prove tightness or mass exhaustion for the actual native cutoff actions;
+5. construct the fixed-law full-mass provider for every positive viscosity.
+
+Old checkpoint `65` supplied only a written example at one viscosity and one
+scale. It does not close the quantified theorem. Old checkpoint `92` and
+`95–100` are downstream provider binding, assembly, native work-pass, audit,
+and register-update tasks; they do not add another mathematical route.
+
+The action route should terminate at:
 
 ```lean
 CoverageRoute μ M
 ```
 
-that is, `μ M.admitted = 1`. A finite-window provider may establish the same
-output instead. See [`T3_STRONG_MEASUREMAN_PLAN.md`](T3_STRONG_MEASUREMAN_PLAN.md).
+A finite-window provider may establish the same output through
+`coverage_of_sections` or `coverage_of_realization`, but a null lift gap alone
+does not prove full window mass.
 
 ## R3 specialization
 
-`R3_STRONG_MEASUREMAN` (`SM-R09`) is `MMSM-F` at `d = 3` and whole
-space. It remains open. The current inputs are:
+`R3_STRONG_MEASUREMAN` (`SM-R09`) is the `d = 3`, whole-space frontier. It
+remains open. Its current inputs are:
 
 - the prescribed fixed law and measurability;
 - a native exact-readout `NativeSpine`;
@@ -47,7 +76,7 @@ space. It remains open. The current inputs are:
 | `SM03` | Window restriction/global realization is consumed by `coverage_of_sections` or `coverage_of_realization`. |
 | `SM04` | Null exceptional sets are `MMSM-X`; additional meagreness or nowhere-dense claims are separate. |
 | `SM-T01`–`SM-T07` | Historical torus-provider evidence. Reconnect their exact current declarations before using them in the one-file spine. |
-| `SM-T08` | Open fixed-law action provider. |
+| `SM-T08` | Open fixed-law action provider; normalized open core is recorded in the T3 plan. |
 | `SM-T09` | Open T3 specialization. |
 | `SM-T10` | Historical finite-section evidence; the current generic finite-section source is prepared and uncompiled. |
 | `SM-IFF` | Lateral cross-domain transfer, not a prerequisite of direct all-cell assembly. |
@@ -56,11 +85,13 @@ space. It remains open. The current inputs are:
 
 A periodic bundle covering historical `SM-T01` and `SM-T03`–`SM-T07` was
 reported checked at source commit
-`6f0c6446ded9a8ba72bb9e4fa484101e640c6452` with Lean 4.33.0.
-The old register also recorded historical checks for `SM03` and `SM-T10`.
+`6f0c6446ded9a8ba72bb9e4fa484101e640c6452` with Lean 4.33.0. The retired
+ZERGRUSH notebook also cited checks at historical commits for selected law,
+measurability, action, and lift declarations.
 
 That evidence remains attached only to those exact historical declarations.
 The former `B-Tier-Major-Major` paths are deleted and are not current source
-locations. The consolidated one-file spine has no matching work pass yet.
+locations. The consolidated one-file spine and a current T3 specialization
+have no matching native work pass yet.
 
 No theorem status is promoted by this register.
