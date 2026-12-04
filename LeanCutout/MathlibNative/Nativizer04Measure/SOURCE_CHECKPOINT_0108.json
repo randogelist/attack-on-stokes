@@ -1,0 +1,32 @@
+{
+  "schema": "stokes-native-import-source-checkpoint-v1",
+  "batch": "N04.6",
+  "status": "PARTIAL_STATIC_IMPORT_EXTRACTION_UNCOMPILED",
+  "source_revision": "af019146d2337b35b2fc98812d742331b3d6378c",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "source_readback": {
+    "method": "comparison of existing Git blob identifiers; no independently calculated hashes",
+    "copied_mathlib_modules": 765,
+    "upstream_source_modules_matched": 765,
+    "source_mismatches": [],
+    "mathlib_source_lines": 219890,
+    "reused_modules": 657,
+    "new_modules": 108,
+    "new_source_lines": 43331
+  },
+  "graph_check": {
+    "unresolved_mathlib_modules": 89,
+    "pending_matches_unresolved_edges": true,
+    "copied_subgraph_acyclic": true,
+    "closed_subgraph_modules": 673,
+    "new_closed_subgraph_modules": 16,
+    "root_closure": {
+      "Mathlib.MeasureTheory.Measure.MeasureSpace": false,
+      "Mathlib.MeasureTheory.Measure.Typeclasses.Probability": false
+    }
+  },
+  "compiler_run": false,
+  "live_caller_rewired": false,
+  "package_configured": false,
+  "verified_replacement": false
+}
