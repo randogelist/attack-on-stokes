@@ -13,7 +13,7 @@
 - [Whole space to periodic, limit identification](periodic-limit.md). A mixed norm with the cube supremum inside the time integral gives conditional uniqueness.
 - [Per-cube alternative](per-cube-uniqueness.md). A uniform short-time modulus also suffices under the per-cube norm.
 - [Energy scaling](energy-scaling.md) shows why the ordinary energy bounds alone cannot control the required Serrin norm in d >= 3.
-- [Time traces](time-trace.md) records the pinned Mathlib lemma that upgrades almost-everywhere agreement of continuous scalar pairings to agreement on a closed prefix.
+- [Canonical time-trace interface](../../../Spine/bridges/D1TimeTrace.md) records the scalar almost-everywhere-to-every-time upgrade and its remaining representative-level obligations.
 - [Unit-torus scaling](unit-torus-scaling.md) identifies the critical norm of the concentrating periodic data and proves a uniform initial window.
 - [Smooth-prefix comparison](smooth-prefix.md) identifies the limiting norm before the Euclidean endpoint and detects finite termination.
 - [Localized periodic initial window](localized-initial-window.md) gives convergence and uniform bounds for the opposite comparison on a common short interval.

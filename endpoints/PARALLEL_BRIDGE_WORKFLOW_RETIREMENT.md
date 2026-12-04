@@ -6,24 +6,36 @@ This is the canonical disposition record for the former `parallel-bridge-workflo
 
 - The 69 stage assignments and all 15 stage plans were reread against their canonical dossiers in `endpoints/subspines/`.
 - Completed files receive top and bottom `WORKED_THROUGH` markers and the `_done` suffix before their containing folder is eligible for deletion.
-- The scheduler is historical static-preparation infrastructure. It is not a Lean compiler route, proof receipt, final certification route, or current MMSM assembly.
-- The live MMSM target is `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`, with endpoint state in `endpoints/MMSM_ENDPOINTS.*`.
+- Stages 2–15 were deleted only after all 70 child files were confirmed `_done`.
+- The live MMSM target is `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`; the former scheduler is not a proof or execution route.
 
-## Completed workflow root and stages
+## D1 cleanup completed so far
 
-The standalone scheduler files were reread and renamed `_done`; reusable dimensional validation was migrated to `endpoints/validate_checkpoint_dimensions.py`. Stages 2–15 were deleted only after all 70 child files were confirmed `_done`. Their marked pre-deletion forms remain recoverable from parent commit `6679cfa3d8cdd3d812e68ce6e26d89fcac9108b1`.
+Completed generated/historical records are:
 
-`stage_1` remains because it contains the unresolved nested source package `stage_1/D1-TRANSFER/`.
+```text
+status_done.json
+packet_done.json
+packet_done.md
+H0108Audit_done.lean
+check-contract-bridges_done.py
+h0108-local-audit_done.txt
+h0108-revision-comparison_done.txt
+finite-front-lean-receipt_done.txt
+combined-lean-receipt_done.txt
+```
 
-## Completed D1 historical and generated records
+The first unique source migration is complete:
 
-The following D1 paths completed the reread, boundary-marker, and `_done` protocol:
+```text
+TimeTrace.lean
+  → LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D1TimeTrace.lean
 
-- generated records: `status_done.json`, `packet_done.json`, and `packet_done.md`;
-- historical probe/script: `H0108Audit_done.lean` and `check-contract-bridges_done.py`;
-- historical exact-scope records: `h0108-local-audit_done.txt`, `h0108-revision-comparison_done.txt`, `finite-front-lean-receipt_done.txt`, and `combined-lean-receipt_done.txt`.
+time-trace.md
+  → Spine/bridges/D1TimeTrace.md
+```
 
-The combined receipt was reread across its entire 327-line body. It records a former Lean 4.33.0 run over 21 D1 modules plus the selected `DimensionInitial` source, historical warnings, theorem axiom reports limited to `propext`, `Classical.choice`, and `Quot.sound`, and a final pass signal. It does not verify the current branch or consolidated MMSM source. Existing historical hashes were not recomputed.
+The stale copies are now `TimeTrace_done.lean` and `time-trace_done.md`, with top and bottom markers. The theorem name `D1Transfer.eqOn_closed_prefix_of_ae_eq` is preserved. The canonical note records that scalar probe equality still needs representative selection, a separating family, and native-contract assembly.
 
 ## D1 semantic cutoffs
 
@@ -32,14 +44,14 @@ The combined receipt was reread across its entire 327-line body. It records a fo
 | Planar whole-space | Weak velocity/stress, local strong convergence, and distributional Laplacian control | Native global classical velocity-pressure pair, smoothness, pressure regularity, and all compact-window Fourier moments; no `AllDimensions.NSE_A 2 ν` yet |
 | Three-dimensional literal-to-dimensional contract | Reconstruction under supplied compact Fourier-moment or Bessel-weighted hypotheses | Native derivation of those moment hypotheses from the literal H0108 witness |
 | Physical obstruction transfer | Finite endpoint forces divergence of a fixed localized vorticity-test deficit | A bound or other contradiction excluding the endpoint |
-| Time trace | Scalar continuous functions agreeing almost everywhere agree on a closed interval | Assembly over spatial probes to equality of selected velocity representatives and the full native contract |
+| Time trace | Canonical scalar almost-everywhere-to-every-time theorem | Assembly over spatial probes to equality of selected velocity representatives and the full native contract |
 | General-dimensional comparison | Conditional compactness, pressure, uniqueness, smooth-prefix, and Serrin-continuation arguments | Uniform comparison estimates and native assembly for either physical transfer direction |
 
-`PlanarPeriodicRestart.lean` reaches `planar_NSE_B`. Detailed local dispositions remain in `parallel-bridge-workflow/stage_1/D1-TRANSFER/RETENTION.md`.
+`PlanarPeriodicRestart.lean` reaches `planar_NSE_B`.
 
 ## Remaining deletion condition
 
-The workflow root and `stage_1` must remain until every remaining D1 file has been fully reread, marked at both boundaries, assigned a migrate/retain/retire disposition, and renamed `_done`. Unique Lean modules and human-authored notes require a stable destination before their old directory can be removed.
+The workflow root and `stage_1` remain because the D1 directory still contains unique unworked Lean modules and human-authored notes. Every remaining file must be fully reread, migrated or explicitly retired, marked at both boundaries, and renamed `_done` before the old directory can be removed.
 
 ## Evidence boundary
 
