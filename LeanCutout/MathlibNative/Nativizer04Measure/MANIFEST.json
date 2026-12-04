@@ -17,25 +17,11 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 108,
-  "new_source_lines": 43331,
-  "mathlib_modules": 765,
-  "mathlib_source_lines": 219890,
+  "new_modules": 122,
+  "new_source_lines": 48023,
+  "mathlib_modules": 779,
+  "mathlib_source_lines": 224582,
   "pending": [
-    "Mathlib.Data.Int.Interval",
-    "Mathlib.Data.Int.ConditionallyCompleteOrder",
-    "Mathlib.Topology.Instances.Discrete",
-    "Mathlib.Order.Filter.AtTopBot.Archimedean",
-    "Mathlib.Topology.MetricSpace.Basic",
-    "Mathlib.Topology.Homeomorph.Defs",
-    "Mathlib.Topology.Order.T5",
-    "Mathlib.Topology.ContinuousMap.Basic",
-    "Mathlib.Topology.MetricSpace.Cauchy",
-    "Mathlib.Data.Finset.Card",
-    "Mathlib.Data.Finset.Union",
-    "Mathlib.Data.Multiset.Pi",
-    "Mathlib.Algebra.Group.Subgroup.Defs",
-    "Mathlib.Algebra.Group.Submonoid.MulOpposite",
     "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
     "Mathlib.Algebra.Group.Submonoid.MulAction",
     "Mathlib.Data.Finset.Lattice.Prod",
@@ -110,7 +96,27 @@
     "Mathlib.Topology.Order.Compact",
     "Mathlib.Topology.MetricSpace.ProperSpace",
     "Mathlib.Topology.EMetricSpace.Diam",
-    "Mathlib.Topology.Bornology.Constructions"
+    "Mathlib.Topology.Bornology.Constructions",
+    "Mathlib.Algebra.Group.Embedding",
+    "Mathlib.Algebra.Ring.CharZero",
+    "Mathlib.Order.Interval.Finset.Basic",
+    "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+    "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+    "Mathlib.Topology.MetricSpace.Pseudo.Pi",
+    "Mathlib.Topology.MetricSpace.Defs",
+    "Mathlib.Topology.ContinuousMap.Defs",
+    "Mathlib.Topology.Maps.OpenQuotient",
+    "Mathlib.Order.Interval.Set.OrdConnectedComponent",
+    "Mathlib.Topology.Separation.Regular",
+    "Mathlib.Topology.EMetricSpace.Basic",
+    "Mathlib.Data.Finset.Basic",
+    "Mathlib.Data.Finset.Image",
+    "Mathlib.Data.Finset.Lattice.Lemmas",
+    "Mathlib.Data.Finset.Fold",
+    "Mathlib.Data.Multiset.Bind",
+    "Mathlib.Algebra.Group.Submonoid.Defs",
+    "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
+    "Mathlib.Algebra.Group.Submonoid.Basic"
   ],
   "external_imports": [
     "Aesop",
@@ -4422,6 +4428,78 @@
     ],
     "Mathlib.Topology.Order.Bornology": [
       "Mathlib.Topology.Bornology.Constructions"
+    ],
+    "Mathlib.Data.Int.Interval": [
+      "Mathlib.Algebra.Group.Embedding",
+      "Mathlib.Algebra.Ring.CharZero",
+      "Mathlib.Algebra.Ring.Int.Defs",
+      "Mathlib.Algebra.Order.Group.Unbundled.Int",
+      "Mathlib.Order.Interval.Finset.Basic"
+    ],
+    "Mathlib.Data.Int.ConditionallyCompleteOrder": [
+      "Mathlib.Data.Int.LeastGreatest",
+      "Mathlib.Order.ConditionallyCompleteLattice.Defs"
+    ],
+    "Mathlib.Topology.Instances.Discrete": [
+      "Mathlib.Topology.Order.Basic",
+      "Mathlib.Order.SuccPred.LinearLocallyFinite"
+    ],
+    "Mathlib.Order.Filter.AtTopBot.Archimedean": [
+      "Mathlib.Algebra.Order.Archimedean.Basic",
+      "Mathlib.Order.Filter.AtTopBot.Group",
+      "Mathlib.Order.Filter.CountablyGenerated",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Algebra.Order.Group.Basic"
+    ],
+    "Mathlib.Topology.MetricSpace.Basic": [
+      "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Pi",
+      "Mathlib.Topology.MetricSpace.Defs"
+    ],
+    "Mathlib.Topology.Homeomorph.Defs": [
+      "Mathlib.Topology.ContinuousMap.Defs",
+      "Mathlib.Topology.Maps.OpenQuotient"
+    ],
+    "Mathlib.Topology.Order.T5": [
+      "Mathlib.Order.Interval.Set.OrdConnectedComponent",
+      "Mathlib.Topology.Order.Basic",
+      "Mathlib.Topology.Separation.Regular"
+    ],
+    "Mathlib.Topology.ContinuousMap.Basic": [
+      "Mathlib.Data.Set.UnionLift",
+      "Mathlib.Topology.ContinuousMap.Defs",
+      "Mathlib.Topology.Homeomorph.Defs",
+      "Mathlib.Topology.Separation.Hausdorff"
+    ],
+    "Mathlib.Topology.MetricSpace.Cauchy": [
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Topology.EMetricSpace.Basic"
+    ],
+    "Mathlib.Data.Finset.Card": [
+      "Mathlib.Data.Finset.Basic",
+      "Mathlib.Data.Finset.Image",
+      "Mathlib.Data.Finset.Lattice.Lemmas"
+    ],
+    "Mathlib.Data.Finset.Union": [
+      "Mathlib.Data.Finset.Fold",
+      "Mathlib.Data.Multiset.Bind",
+      "Mathlib.Order.SetNotation"
+    ],
+    "Mathlib.Data.Multiset.Pi": [
+      "Mathlib.Data.Multiset.Bind"
+    ],
+    "Mathlib.Algebra.Group.Subgroup.Defs": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Algebra.Group.Submonoid.Defs",
+      "Mathlib.Data.Set.Inclusion",
+      "Mathlib.Tactic.Common",
+      "Mathlib.Tactic.FastInstance"
+    ],
+    "Mathlib.Algebra.Group.Submonoid.MulOpposite": [
+      "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
+      "Mathlib.Algebra.Group.Submonoid.Basic",
+      "Mathlib.Algebra.Group.Opposite"
     ]
   },
   "compiler_run": false,
