@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M10.6.md
+scope: sufficient closed forced modified-flow budget, distinct from terminal trace-one and dependent on actual modified-flow existence/continuation
+
 M10.6   |   FORCED_CLOSED_CRITICAL_ADMISSION_BUDGET
 Stage 7   |   Required
 
@@ -53,3 +59,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M10.6
+
+WORKED_THROUGH_END
+result: The mixed/self-interaction estimate, backward-tail budget, closed equality case, exact readout, endpoint trace/restart requirements, and separation from M10.4 are retained in endpoints/subspines/M10.6.md.
+filename_state: _done

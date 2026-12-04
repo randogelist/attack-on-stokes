@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M10.2.md
+scope: forced continuation implication requiring matched local theory, trace, uniqueness, low-frequency control, and extending force
+
 M10.2   |   FORCED_INTRINSIC_ACTION_CONTINUATION
 Stage 7   |   Required
 
@@ -45,3 +51,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M10.2
+
+WORKED_THROUGH_END
+result: The integrating-factor bound, critical interpolation, residual and terminal trace route, forced restart requirement, and contraposed infinite-action conclusion are retained in endpoints/subspines/M10.2.md. The scalar estimate alone does not supply continuation.
+filename_state: _done

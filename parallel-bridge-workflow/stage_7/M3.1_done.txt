@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M3.1.md
+scope: load-bearing native exact-readout soundness for MMSM; conditional on an actual graph hit and calibrated response, not an existence theorem for arbitrary data
+
 M3.1   |   GGH_EXACT_GRAPH_REGULARITY
 Stage 7   |   Required
 
@@ -55,3 +61,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M3.1
+
+WORKED_THROUGH_END
+result: The exact trace and projected equation, pressure recovery, midpoint uniqueness, smooth-data derivative bootstrap, positive-time smoothing, and outstanding native domain adapters are retained in endpoints/subspines/M3.1.md. This is the canonical soundness provider, not an arbitrary-data existence result.
+filename_state: _done

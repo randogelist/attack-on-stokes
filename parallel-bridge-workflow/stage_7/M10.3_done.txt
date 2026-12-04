@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M10.3.md
+scope: exact scalar and weighted-energy identities; no bound for unweighted velocity when q tends to zero and no continuation conclusion by itself
+
 M10.3   |   FORCED_UNIT_COMPENSATION_IDENTITY
 Stage 7   |   Required
 
@@ -48,3 +54,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M10.3
+
+WORKED_THROUGH_END
+result: The absolutely continuous primitive, scalar unit balance, quarter-power rescaling, weighted identity, zero-state/a.e. adapter requirement, and scope boundary are retained in endpoints/subspines/M10.3.md.
+filename_state: _done

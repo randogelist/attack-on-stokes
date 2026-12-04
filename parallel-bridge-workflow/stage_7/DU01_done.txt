@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/DU01.md
+scope: conditional first-obstruction locator from a supplied missing datum; it neither produces a missing datum nor proves universal coverage
+
 DU01   |   GGH_MISSING_DATUM_FIRST_OBSTRUCTION
 Stage 7   |   Required
 
@@ -52,3 +58,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge DU01
+
+WORKED_THROUGH_END
+result: The compact-minimum argument, initial small-data segment, log-amplitude endpoint, openness requirement, and conditional scope are retained in endpoints/subspines/DU01.md.
+filename_state: _done
