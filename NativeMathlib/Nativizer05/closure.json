@@ -586,18 +586,119 @@
         "Mathlib.Tactic.Linter.Header",
         "Lean.Message"
       ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.OverlappingInstances",
+      "path": "Mathlib/Tactic/Linter/OverlappingInstances.lean",
+      "upstream_blob": "4bfd16a8ee01df50bfb716eb02162bcc13587726",
+      "source_newlines": 236,
+      "imports": [
+        "Lean.Elab.Command",
+        "Mathlib.Lean.ContextInfo",
+        "Batteries.Lean.Position",
+        "Mathlib.Tactic.Linter.UnusedInstancesInType"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.PrivateModule",
+      "path": "Mathlib/Tactic/Linter/PrivateModule.lean",
+      "upstream_blob": "bf5a2aa6a32502618fcafc66ea7472ba82a4d725",
+      "source_newlines": 99,
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Environment",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.TacticDocumentation",
+      "path": "Mathlib/Tactic/Linter/TacticDocumentation.lean",
+      "upstream_blob": "bd0874afb9d4806bc91940e534088136297f254e",
+      "source_newlines": 55,
+      "imports": [
+        "Lean.Elab.Tactic.Doc",
+        "Lean.Parser.Tactic.Doc",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.UnusedTacticExtension",
+      "path": "Mathlib/Tactic/Linter/UnusedTacticExtension.lean",
+      "upstream_blob": "364c00bbb849aabf99e6b1bc304d4d125bbf1426",
+      "source_newlines": 122,
+      "imports": [
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Exception"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.UnusedTactic",
+      "path": "Mathlib/Tactic/Linter/UnusedTactic.lean",
+      "upstream_blob": "b2a8fad95429b89650c4567fd5868a41830efbab",
+      "source_newlines": 199,
+      "imports": [
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Unreachable",
+        "Lean.Parser.Syntax",
+        "Mathlib.Tactic.Linter.UnusedTacticExtension"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.UnusedInstancesInType",
+      "path": "Mathlib/Tactic/Linter/UnusedInstancesInType.lean",
+      "upstream_blob": "4a6ec648aff16806dff16b2f355a9c18be06a417",
+      "source_newlines": 394,
+      "imports": [
+        "Mathlib.Lean.Expr.Basic",
+        "Mathlib.Lean.Environment",
+        "Mathlib.Lean.Elab.InfoTree",
+        "Lean.Linter.Basic",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic",
+        "Batteries.Tactic.Lint.Misc"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.Style",
+      "path": "Mathlib/Tactic/Linter/Style.lean",
+      "upstream_blob": "fdf363f002d7df0e713a886af5d75fb99c278a64",
+      "source_newlines": 660,
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command",
+        "Mathlib.Tactic.DeclarationNames",
+        "Batteries.Tactic.Lint.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Linter.Whitespace",
+      "path": "Mathlib/Tactic/Linter/Whitespace.lean",
+      "upstream_blob": "0ba87d4e2b148f3877d077f5ad739058f698f1ec",
+      "source_newlines": 385,
+      "imports": [
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.TacticAnalysis.Declarations",
+      "path": "Mathlib/Tactic/TacticAnalysis/Declarations.lean",
+      "upstream_blob": "16e41e534055f6522c9d94fcb822c05d7ecf12b5",
+      "source_newlines": 726,
+      "imports": [
+        "Mathlib.Tactic.TacticAnalysis",
+        "Lean.Elab.Command",
+        "Mathlib.Lean.Elab.InfoTree",
+        "Lean.Meta.Tactic.TryThis",
+        "Mathlib.Tactic.ExtractGoal",
+        "Mathlib.Util.ParseCommand"
+      ]
     }
   ],
   "pending_mathlib_modules": [
-    "Mathlib.Tactic.Linter.OverlappingInstances",
-    "Mathlib.Tactic.Linter.PrivateModule",
-    "Mathlib.Tactic.Linter.TacticDocumentation",
-    "Mathlib.Tactic.Linter.UnusedTacticExtension",
-    "Mathlib.Tactic.Linter.UnusedTactic",
-    "Mathlib.Tactic.Linter.UnusedInstancesInType",
-    "Mathlib.Tactic.Linter.Style",
-    "Mathlib.Tactic.Linter.Whitespace",
-    "Mathlib.Tactic.TacticAnalysis.Declarations",
     "Mathlib.Tactic.TypeStar",
     "Mathlib.Tactic.Linter.Lint",
     "Mathlib.Tactic.MinImports",
@@ -605,19 +706,30 @@
     "Mathlib.Tactic.Translate.GuessName",
     "Mathlib.Lean.Meta.Simp",
     "Mathlib.Tactic.ExtendDoc",
-    "Mathlib.Tactic.Translate.TagUnfoldBoundary"
+    "Mathlib.Tactic.Translate.TagUnfoldBoundary",
+    "Mathlib.Lean.ContextInfo",
+    "Mathlib.Lean.Environment",
+    "Mathlib.Lean.Elab.InfoTree",
+    "Mathlib.Tactic.DeclarationNames",
+    "Mathlib.Tactic.TacticAnalysis",
+    "Mathlib.Tactic.ExtractGoal",
+    "Mathlib.Util.ParseCommand"
   ],
   "non_mathlib_import_frontier": [
     "Aesop.BuiltinRules",
     "Aesop.Frontend.Tactic",
     "Aesop.Main",
     "Batteries.Lean.NameMapAttribute",
+    "Batteries.Lean.Position",
     "Batteries.Lean.Syntax",
     "Batteries.Linter.UnreachableTactic",
     "Batteries.Logic",
     "Batteries.Tactic.Alias",
     "Batteries.Tactic.HelpCmd",
     "Batteries.Tactic.Init",
+    "Batteries.Tactic.Lint.Basic",
+    "Batteries.Tactic.Lint.Misc",
+    "Batteries.Tactic.Unreachable",
     "Batteries.Util.ExtendedBinder",
     "Batteries.Util.LibraryNote",
     "Batteries.Util.ProofWanted",
@@ -633,8 +745,11 @@
     "Lean.Elab.Exception",
     "Lean.Elab.MacroArgUtil",
     "Lean.Elab.ParseImportsFast",
+    "Lean.Elab.Tactic.Doc",
     "Lean.Elab.Tactic.Simp",
     "Lean.Elab.Term",
+    "Lean.Environment",
+    "Lean.Exception",
     "Lean.LabelAttribute",
     "Lean.LibrarySuggestions.Default",
     "Lean.Linter.Basic",
@@ -649,6 +764,8 @@
     "Lean.Meta.Transform",
     "Lean.Parser.Command",
     "Lean.Parser.Module",
+    "Lean.Parser.Syntax",
+    "Lean.Parser.Tactic.Doc",
     "Lean.Parser.Term",
     "Lean.PrettyPrinter.Delaborator",
     "Lean.PrettyPrinter.Delaborator.Basic",
