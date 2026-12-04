@@ -1,9 +1,0 @@
-WORKED_THROUGH_BEGIN
-former_path: CrossProject/RamanujanEquivalence/lean-toolchain
-original_blob: 025e59548e48cf71f2744154e2890beefe30a258
-source_parent: 4f17914d2bf5a93d48843b2c56b4276ee3c1b615
-disposition: retired with the standalone Ramanujan equivalence package
-content_summary: pinned leanprover/lean4:v4.33.0
-evidence_promotion: none
-filename_state: _done
-WORKED_THROUGH_END
