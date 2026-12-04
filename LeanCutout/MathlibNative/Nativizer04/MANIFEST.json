@@ -10,17 +10,9 @@
     "Mathlib.Order.SetNotation",
     "Mathlib.Data.Set.Basic"
   ],
-  "mathlib_modules": 36,
-  "mathlib_source_lines": 10388,
+  "mathlib_modules": 44,
+  "mathlib_source_lines": 11935,
   "pending": [
-    "Mathlib.Tactic.Linter.EmptyLine",
-    "Mathlib.Tactic.Linter.GlobalAttributeIn",
-    "Mathlib.Tactic.Linter.HashCommandLinter",
-    "Mathlib.Tactic.Linter.HaveILetI",
-    "Mathlib.Tactic.Linter.FlexibleLinter",
-    "Mathlib.Tactic.Linter.Multigoal",
-    "Mathlib.Tactic.Linter.OldObtain",
-    "Mathlib.Tactic.Linter.OverlappingInstances",
     "Mathlib.Tactic.Linter.PrivateModule",
     "Mathlib.Tactic.Linter.TacticDocumentation",
     "Mathlib.Tactic.Linter.UnusedTacticExtension",
@@ -45,7 +37,8 @@
     "Mathlib.Tactic.Translate.Attributes",
     "Mathlib.Tactic.Translate.ToDual",
     "Mathlib.Order.BoundedOrder.Basic",
-    "Mathlib.Order.Lattice"
+    "Mathlib.Order.Lattice",
+    "Mathlib.Lean.ContextInfo"
   ],
   "external_imports": [
     "Aesop.BuiltinRules",
@@ -54,6 +47,7 @@
     "Batteries.Lean.Expr",
     "Batteries.Lean.Meta.UnusedNames",
     "Batteries.Lean.NameMapAttribute",
+    "Batteries.Lean.Position",
     "Batteries.Lean.Syntax",
     "Batteries.Linter.UnreachableTactic",
     "Batteries.Tactic.Alias",
@@ -80,13 +74,16 @@
     "Lean.Linter.Basic",
     "Lean.Linter.Sets",
     "Lean.Message",
+    "Lean.Meta.Hint",
     "Lean.Meta.Tactic.Simp",
     "Lean.Meta.Tactic.TryThis",
     "Lean.Parser.Command",
     "Lean.Parser.Module",
+    "Lean.Parser.Term",
     "Lean.PrettyPrinter.Delaborator",
     "Lean.PrettyPrinter.Delaborator.Basic",
     "Lean.PrettyPrinter.Delaborator.Builtins",
+    "Lean.Server.InfoUtils",
     "Qq",
     "Std.Data.Iterators.Combinators.Zip",
     "Std.Data.Iterators.Producers.Range",
@@ -311,6 +308,48 @@
       "Std.Data.Iterators.Combinators.Zip",
       "Lean.Parser.Command",
       "Std.Data.Iterators.Producers.Range"
+    ],
+    "Mathlib.Tactic.Linter.EmptyLine": [
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command"
+    ],
+    "Mathlib.Tactic.Linter.GlobalAttributeIn": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Message"
+    ],
+    "Mathlib.Tactic.Linter.HashCommandLinter": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command"
+    ],
+    "Mathlib.Tactic.Linter.HaveILetI": [
+      "Lean.Meta.Hint",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Linter.FlexibleLinter": [
+      "Lean.Elab.Command",
+      "Lean.Elab.Tactic.Simp",
+      "Lean.Meta.Tactic.TryThis",
+      "Lean.Server.InfoUtils",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Term"
+    ],
+    "Mathlib.Tactic.Linter.Multigoal": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Term"
+    ],
+    "Mathlib.Tactic.Linter.OldObtain": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Message"
+    ],
+    "Mathlib.Tactic.Linter.OverlappingInstances": [
+      "Lean.Elab.Command",
+      "Mathlib.Lean.ContextInfo",
+      "Batteries.Lean.Position",
+      "Mathlib.Tactic.Linter.UnusedInstancesInType"
     ]
   },
   "live_caller_rewired": false,
