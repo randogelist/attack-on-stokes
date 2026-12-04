@@ -41,7 +41,9 @@ theorem wave_norm (d : ℕ) (z : Vec d) :
   have H' : ‖wave d z‖^2=(2*Real.pi*‖z‖)^2 := by
     rw [H]
     ring
-  exact (sq_eq_sq₀ (norm_nonneg _) (by positivity)).mp H'
+  have h := congrArg Real.sqrt H'
+  simpa only [Real.sqrt_sq (norm_nonneg (wave d z)),
+    Real.sqrt_sq (show 0≤2*Real.pi*‖z‖ by positivity)] using h
 
 theorem wave_measurable (d : ℕ) : Measurable (wave d) := by
   unfold wave FluxEnergy.wave
@@ -151,8 +153,7 @@ theorem pointwise_bound (d m : ℕ) (q r : Spectrum d) (z : Vec d) :
   have read : N volume 2 (fun x : Vec d => r (z-x))=‖r‖ := by
     unfold N
     rw [show (fun x : Vec d => r (z-x))=(fun x => r x) ∘ (fun x => z-x) from rfl,
-      eLpNorm_comp_measurePreserving (Lp.aestronglyMeasurable r) (reflect_preserving d z)]
-    rfl
+      eLpNorm_comp_measurePreserving (Lp.aestronglyMeasurable r) (reflect_preserving d z)] <;> rfl
   obtain ⟨int,est⟩ := integral_product volume (Lp.memLp q) hR
   change (∫ x,‖q x‖*‖r (z-x)‖)≤‖q‖*N volume 2 (fun x => r (z-x)) at est
   rw [read] at est
@@ -204,7 +205,8 @@ private theorem fluxL2_bound (d m : ℕ) (q r : Spectrum d) :
   let c := (2:ℝ)^(inputOrder d m)*‖q‖*‖r‖
   have hc : 0≤c := by dsimp [c]; positivity
   have hm := (decay_mem_two d).const_mul c
-  have h := eLpNorm_mono_ae_real (p:=2) (.of_forall (pointwise_bound d m q r))
+  have h := eLpNorm_mono_ae_real (μ:=(volume : Measure (Vec d))) (p:=2)
+    (.of_forall (pointwise_bound d m q r))
   have h' := ENNReal.toReal_mono hm.eLpNorm_ne_top h
   rw [← Lp.norm_toLp (weightedFlux d m q r) (weightedFlux_mem d m q r)] at h'
   change ‖fluxL2 d m q r‖ ≤ (eLpNorm (c • decay d) 2 volume).toReal at h'
