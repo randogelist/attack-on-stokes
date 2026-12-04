@@ -49,8 +49,8 @@
       "ENNReal.tsum_eq_iSup_sum",
       "Finset.le_sup",
       "iUnion₂_subset",
-      "iSup_le",
-      "le_iSup"
+      "CompleteLatticeCore.iSup_le",
+      "CompleteLatticeCore.le_iSup"
     ],
     "one_sub_iSup": [
       "ENNReal.sub_sub_cancel",
@@ -71,7 +71,7 @@
       "Nativizer02.ProbabilityMass.prob_le_one",
       "Set.compl_iInter",
       "MeasurableSet.iInter",
-      "iInf_congr"
+      "CompleteLatticeCore.iInf_congr"
     ]
   },
   "upstream_general_continuity_calls_removed_from_local_proofs": true,
@@ -88,6 +88,15 @@
     "package": "B-Tier-Lean-Tree-Mirror",
     "native_work_target": "+BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuityReceiver:leanArts",
     "live_caller_unchanged": true,
+    "compiler_run": false
+  },
+  "order_foundation": {
+    "batch": "N04.4",
+    "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/CompleteLatticeCore.lean",
+    "source_cutout": "LeanCutout/MathlibNative/Nativizer04Order/",
+    "source_graph_commit": "ceb82cfb709ba846585a4c70b0ca56ee2870a827",
+    "reference_replacements": 10,
+    "statement_preserved": true,
     "compiler_run": false
   }
 }

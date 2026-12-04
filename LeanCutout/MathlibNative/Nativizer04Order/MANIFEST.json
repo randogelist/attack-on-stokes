@@ -1,7 +1,7 @@
 {
   "schema": "stokes-nativizer04-order-cutout-v1",
   "batch": "N04.4",
-  "status": "STATIC_MATHLIB_IMPORT_CLOSURE_PREPARED_UNCOMPILED",
+  "status": "STATIC_MATHLIB_IMPORT_CLOSURE_WITH_ORDER_RECEIVER_PREPARED_UNCOMPILED",
   "source_repository": "leanprover-community/mathlib4",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "project_source_revision": "c2a9c187b66e5193f86cd64d67e49d0a7c1207ec",
@@ -1242,5 +1242,71 @@
     ]
   },
   "compiler_run": false,
-  "live_caller_rewired": false
+  "live_caller_rewired": false,
+  "source_readback": {
+    "revision": "ceb82cfb709ba846585a4c70b0ca56ee2870a827",
+    "method": "existing Git blob identifier comparison; no independently calculated hashes",
+    "upstream_modules_matched": 208,
+    "missing_mathlib_edges": 0
+  },
+  "package": {
+    "path": "LeanCutout/MathlibNative/Nativizer04Order",
+    "name": "StokesNativizer04Order",
+    "target": "Nativizer04Order",
+    "receiver_module": "Nativizer04Order.lean",
+    "local_core": "Nativizer04Order/CompleteLatticeCore.lean",
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "upstream_mathlib_require": false,
+    "external_locked_packages": [
+      {
+        "name": "importGraph",
+        "rev": "16f02aa7642864af59f1ff0e384a015994db9118"
+      },
+      {
+        "name": "aesop",
+        "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+      },
+      {
+        "name": "Qq",
+        "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81"
+      },
+      {
+        "name": "batteries",
+        "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+      },
+      {
+        "name": "Cli",
+        "rev": "6130a47896ce867c6a4a55373441e59e565bad0f"
+      }
+    ],
+    "isolated": true
+  },
+  "local_integration": {
+    "project_core": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/CompleteLatticeCore.lean",
+    "alternate_window_proof": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/WindowContinuity.lean",
+    "reference_replacements": 10,
+    "source_only": true,
+    "live_MMSM_caller_unchanged": true,
+    "compiler_run": false
+  },
+  "local_core_declarations": [
+    "le_sSup",
+    "sSup_le",
+    "sInf_le",
+    "le_sInf",
+    "iSup_congr",
+    "iInf_congr",
+    "le_iSup",
+    "iSup_le",
+    "iInf_le",
+    "le_iInf",
+    "le_iSup_of_le",
+    "iInf_le_of_le",
+    "window_inf_sup_congr"
+  ],
+  "receiving_declarations": [
+    "StokesNativizer04Order.finite_budget_bound",
+    "StokesNativizer04Order.all_horizons_lower_bound",
+    "StokesNativizer04Order.window_mass_expression_congr"
+  ]
 }

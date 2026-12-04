@@ -30,6 +30,7 @@ Prepared source only; not compiler verified.
 
 import BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass
 import BTierLeanTreeMirror.NativeImports.Nativizer02.CountableCore
+import BTierLeanTreeMirror.NativeImports.Nativizer04.CompleteLatticeCore
 
 open Set Function MeasureTheory Measure ENNReal
 open scoped ENNReal BigOperators
@@ -87,14 +88,14 @@ theorem measure_iUnion_nat {s : ℕ → Set α}
   have hSd : ∀ n, MeasurableSet (Sd n) := measurable_disjointedNat hm
   have hdis : Pairwise (Disjoint on Sd) :=
     Nativizer02.CountableCore.disjoint_disjointedNat s
-  refine le_antisymm ?_ (iSup_le fun i =>
+  refine le_antisymm ?_ (CompleteLatticeCore.iSup_le fun i =>
     Nativizer02.MeasureFoundation.measure_mono (subset_iUnion s i))
   calc
     μ (⋃ n, s n) = μ (⋃ n, Sd n) := by
       rw [show (⋃ n, Sd n) = ⋃ n, s n from Nativizer02.CountableCore.iUnion_disjointedNat s]
     _ = ∑' n, μ (Sd n) := Nativizer02.MeasureFoundation.measure_iUnion hdis hSd
     _ = ⨆ I : Finset ℕ, ∑ n ∈ I, μ (Sd n) := ENNReal.tsum_eq_iSup_sum
-    _ ≤ ⨆ n, μ (s n) := iSup_le fun I => by
+    _ ≤ ⨆ n, μ (s n) := CompleteLatticeCore.iSup_le fun I => by
       let N : ℕ := I.sup id
       have hN (n : ℕ) (hn : n ∈ I) : n ≤ N := Finset.le_sup (f := id) hn
       calc
@@ -103,18 +104,18 @@ theorem measure_iUnion_nat {s : ℕ → Set α}
         _ ≤ μ (s N) := Nativizer02.MeasureFoundation.measure_mono
           (iUnion₂_subset fun n hn =>
             (Nativizer02.CountableCore.disjointedNat_subset s n).trans (hs (hN n hn)))
-        _ ≤ ⨆ n, μ (s n) := le_iSup (fun n => μ (s n)) N
+        _ ≤ ⨆ n, μ (s n) := CompleteLatticeCore.le_iSup (fun n => μ (s n)) N
 
 /-- The bounded branch of the pinned ENNReal.sub_iSup proof at a = 1. -/
 theorem one_sub_iSup {f : ℕ → ℝ≥0∞} (h : ∀ i, f i ≤ 1) :
     (1 - ⨆ i, f i) = ⨅ i, 1 - f i := by
-  refine le_antisymm (le_iInf fun i => tsub_le_tsub_left (le_iSup f i) _) <|
-    ENNReal.le_sub_of_add_le_left (ne_top_of_le_ne_top one_ne_top <| iSup_le h) <|
-    add_le_of_le_tsub_right_of_le (iInf_le_of_le 0 tsub_le_self) <|
-    iSup_le fun i => ?_
+  refine le_antisymm (CompleteLatticeCore.le_iInf fun i => tsub_le_tsub_left (CompleteLatticeCore.le_iSup f i) _) <|
+    ENNReal.le_sub_of_add_le_left (ne_top_of_le_ne_top one_ne_top <| CompleteLatticeCore.iSup_le h) <|
+    add_le_of_le_tsub_right_of_le (CompleteLatticeCore.iInf_le_of_le 0 tsub_le_self) <|
+    CompleteLatticeCore.iSup_le fun i => ?_
   calc
     f i = 1 - (1 - f i) := (ENNReal.sub_sub_cancel one_ne_top (h i)).symm
-    _ ≤ 1 - (⨅ j, 1 - f j) := tsub_le_tsub_left (iInf_le (fun j => 1 - f j) i) _
+    _ ≤ 1 - (⨅ j, 1 - f j) := tsub_le_tsub_left (CompleteLatticeCore.iInf_le (fun j => 1 - f j) i) _
 
 /-- The probability complement formula in the direction needed below. -/
 theorem mass_eq_one_sub_compl [IsProbabilityMeasure μ] (t : Set α)
@@ -140,7 +141,7 @@ theorem measure_iInter_nat [IsProbabilityMeasure μ] {s : ℕ → Set α}
     _ = 1 - (⨆ n, μ ((s n)ᶜ)) := by
       rw [measure_iUnion_nat (μ := μ) hc (fun n => (hm n).compl)]
     _ = ⨅ n, 1 - μ ((s n)ᶜ) := one_sub_iSup hbound
-    _ = ⨅ n, μ (s n) := iInf_congr fun n =>
+    _ = ⨅ n, μ (s n) := CompleteLatticeCore.iInf_congr fun n =>
       (mass_eq_one_sub_compl (μ := μ) (s n) (hm n)).symm
 
 end BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity

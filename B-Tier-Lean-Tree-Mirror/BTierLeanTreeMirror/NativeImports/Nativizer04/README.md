@@ -13,3 +13,7 @@ work-check target: `+BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinu
 in package `B-Tier-Lean-Tree-Mirror`. This preserves the concurrently installed
 Nativizer05 caller while making N04.3 independently addressable. No compile
 request has been submitted.
+
+## N04.4 — complete-lattice source closure
+
+The separate `LeanCutout/MathlibNative/Nativizer04Order` package contains 208 pinned Mathlib modules (64 additional to the 144-module set cutout) and a local indexed-bound/congruence core. The identical project-side core is `CompleteLatticeCore.lean`; 10 order-lemma references in the N04.3 alternative proof now call it. Original theorem statements and live MMSM caller are unchanged. Static source preparation only; no native compiler receipt.
