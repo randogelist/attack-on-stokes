@@ -152,6 +152,60 @@ theorem spectralThreshold_moment {Z : Type*} [MeasurableSpace Z]
     ENNReal.ofReal_mul (Real.rpow_nonneg hC _)]
   ac_rfl
 
+/-- Strong Sobolev moment handoff with its exact constant.
+The tail estimate is the only low/high Fourier-split input.
+No Lp finiteness hypothesis on the physical function is used. -/
+theorem strongMoment_of_fourierSplit {A Z : Type*}
+    [MeasurableSpace A] [MeasurableSpace Z]
+    (μ : Measure A) (mμ : Measure Z) (b : Z → ℝ≥0∞)
+    (hb : AEMeasurable b mμ) (f : A → ℝ)
+    (hf : AEMeasurable f μ) (hf0 : 0 ≤ᵐ[μ] f)
+    (ρ : Z → ℝ) (hρ : Measurable ρ) (hρ0 : ∀ z,0 ≤ ρ z)
+    {C α p : ℝ} (hC : 0 ≤ C) (hα : 0 < α) (hp : 2 < p)
+    (m : ℕ) (hexp : α*(p-2) = (m:ℝ))
+    (htail : ∀ t > 0, μ {x | t < f x} * ENNReal.ofReal (t^2) ≤
+      4 * (∫⁻ z in {z | t < C*(ρ z)^α},b z ∂mμ)) :
+    (∫⁻ x,ENNReal.ofReal ((f x)^p) ∂μ) ≤
+      ((4*ENNReal.ofReal p) * (ENNReal.ofReal (C^(p-2)) *
+        (∫⁻ z,b z*ENNReal.ofReal ((ρ z)^m) ∂mμ))) /
+        ENNReal.ofReal (p-2) := by
+  let θ (z : Z) := C*(ρ z)^α
+  have hθ : Measurable θ := by unfold θ; fun_prop
+  have hθ0 (z : Z) : 0 ≤ θ z := mul_nonneg hC (Real.rpow_nonneg (hρ0 z) _)
+  have H := strongMoment_of_spectralTail μ mμ b hb f θ hf hf0 hθ hθ0 hp htail
+  dsimp only [θ] at H
+  rw [spectralThreshold_moment mμ b hb ρ hρ hρ0 hC hα hp m hexp] at H
+  have hpos : ENNReal.ofReal (p-2) ≠ 0 :=
+    (ENNReal.ofReal_pos.mpr (by linarith)).ne'
+  apply (ENNReal.le_div_iff_mul_le (Or.inl hpos) (Or.inl ENNReal.ofReal_ne_top)).2
+  rw [mul_comm _ (ENNReal.ofReal (p-2))]
+  exact H
+
+/-- Finite spectral energy therefore implies a finite strong
+physical moment. This is stronger than a weak-Lp tail bound. -/
+theorem strongMoment_lt_top_of_fourierSplit {A Z : Type*}
+    [MeasurableSpace A] [MeasurableSpace Z]
+    (μ : Measure A) (mμ : Measure Z) (b : Z → ℝ≥0∞)
+    (hb : AEMeasurable b mμ) (f : A → ℝ)
+    (hf : AEMeasurable f μ) (hf0 : 0 ≤ᵐ[μ] f)
+    (ρ : Z → ℝ) (hρ : Measurable ρ) (hρ0 : ∀ z,0 ≤ ρ z)
+    {C α p : ℝ} (hC : 0 ≤ C) (hα : 0 < α) (hp : 2 < p)
+    (m : ℕ) (hexp : α*(p-2) = (m:ℝ))
+    (htail : ∀ t > 0, μ {x | t < f x} * ENNReal.ofReal (t^2) ≤
+      4 * (∫⁻ z in {z | t < C*(ρ z)^α},b z ∂mμ))
+    (hfin : (∫⁻ z,b z*ENNReal.ofReal ((ρ z)^m) ∂mμ) < ⊤) :
+    (∫⁻ x,ENNReal.ofReal ((f x)^p) ∂μ) < ⊤ := by
+  have h := strongMoment_of_fourierSplit μ mμ b hb f hf hf0 ρ hρ hρ0
+    hC hα hp m hexp htail
+  have hn := ENNReal.mul_lt_top
+    (ENNReal.mul_lt_top (by norm_num : (4:ℝ≥0∞) < ⊤) ENNReal.ofReal_lt_top)
+    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hfin)
+  have hpos : ENNReal.ofReal (p-2) ≠ 0 :=
+    (ENNReal.ofReal_pos.mpr (by linarith)).ne'
+  exact h.trans_lt (ENNReal.div_lt_top hn.ne hpos)
+
+#check @strongMoment_of_fourierSplit
+#check @strongMoment_lt_top_of_fourierSplit
 #check @weightedTail_of_lowHigh
 #check @strongMoment_of_weightedTail
 #check @strongMoment_of_spectralTail
