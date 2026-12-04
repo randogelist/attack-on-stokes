@@ -4,13 +4,12 @@ Stages 2–15 and the standalone scheduler files are retired. The unique D1 pack
 
 ## D1 progress
 
-All generated records, historical receipts, mathematical notes, and seventeen source originals are `_done`. The latest batch preserves:
+All generated records, historical receipts, mathematical notes, and nineteen source originals are `_done`. The latest source batch preserves:
 
-- the dimension-three quotient/lift periodic contract equivalence;
-- uniform finite-window physical Laplacian and absolute-Fourier control;
-- the exact periodic planar theorem `planar_NSE_B`.
+- the full native Fourier-moment and inverse-transform reconstruction package;
+- the complete conditional dimension-three obstruction/comparison bridge.
 
-Five old Lean source files remain: `FourierMomentBounds`, `H0108DimensionalBridge`, `PlanarEnstrophy`, `PlanarExpandingSquares`, and `PlanarWeakLimit`.
+Three old Lean source files remain: `PlanarEnstrophy`, `PlanarExpandingSquares`, and `PlanarWeakLimit`.
 
 ## Preserved boundaries
 

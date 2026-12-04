@@ -7,21 +7,25 @@
 
 ## Worked-through source originals
 
-Seventeen stale source originals have completed full reread and `_done` retirement. The latest periodic batch is:
+Nineteen stale source originals have completed full reread and `_done` retirement. The latest batch is:
 
 ```text
-PeriodicContract3D.lean
-PlanarPalinstrophy.lean
-PlanarPeriodicRestart.lean
+FourierMomentBounds.lean
+H0108DimensionalBridge.lean
 ```
 
-Five source originals remain.
+Three source originals remain:
 
-## Exact endpoint boundary
+```text
+PlanarEnstrophy.lean
+PlanarExpandingSquares.lean
+PlanarWeakLimit.lean
+```
 
-- The quotient/lift periodic contracts agree at dimension three.
-- The planar periodic source proves `planar_NSE_B` at positive viscosity.
-- Finite-window Laplacian and absolute-Fourier bounds are available on expanding squares.
-- No Euclidean planar `NSE_A`, general physical transfer, or current post-migration verification is inferred.
+## Preserved scope
+
+- Native moments supply weighted-Fourier, inverse-transform, derivative, and pointwise control once a qualifying solution is already given.
+- The three-dimensional comparison bridge remains conditional on the moment upgrade or explicit obstruction transfers.
+- A finite endpoint forces divergence of a fixed localized vorticity-test deficit, but no bound excluding that divergence is proved.
 
 No work pass, final certification, database admission, or binary publication is asserted.

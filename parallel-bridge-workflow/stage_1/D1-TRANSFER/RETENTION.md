@@ -4,15 +4,15 @@ The stable lateral package is `Spine/lateral/D1-TRANSFER/`. All non-source recor
 
 ## Source originals completed
 
-Seventeen of twenty-two migrated Lean source originals are fully reread and retired. The latest batch preserves the three-dimensional periodic contract equivalence, the second-order expanding-square estimates, and the exact native periodic planar endpoint `planar_NSE_B`.
+Nineteen of twenty-two migrated Lean source originals are fully reread and retired. The latest batch preserves the full native Fourier-moment/reconstruction package and the complete conditional H0108 dimensional bridge.
+
+The Fourier source is a regularity/readout provider under supplied native moments, not an existence theorem. The H0108 bridge ends with divergence of a localized vorticity-test deficit at a hypothetical finite endpoint; it does not bound that deficit or close a physical transfer.
 
 ## Remaining blocker
 
-Five unmarked Lean source originals remain:
+Three unmarked Lean source originals remain:
 
 ```text
-FourierMomentBounds.lean
-H0108DimensionalBridge.lean
 PlanarEnstrophy.lean
 PlanarExpandingSquares.lean
 PlanarWeakLimit.lean
