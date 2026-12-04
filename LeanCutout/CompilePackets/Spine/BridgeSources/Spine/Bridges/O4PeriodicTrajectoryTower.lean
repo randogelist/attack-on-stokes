@@ -145,14 +145,18 @@ private theorem ambientRadial_ae (n : ℕ) (w : Field (model q)) :
 
 /-- One actual nested Bochner representative for the entire radial
 moment, built from finitely many global directional witnesses. -/
-private theorem radialAmbient_exists (u : Coordinate q) (n : ℕ)
-    (directional : ∀ i : Fin (q+2), ∃ z : ForceField q,
-      ∀ᵐ t ∂halfMeasure, ⇑(z t) =ᵐ[(model q).μ] fun k =>
+/-- Deterministic bounded reconstruction of a radial force from the
+actual even directional derivatives. This expression is continuous
+linear in each of its finitely many force inputs. -/
+def radialAmbient (n : ℕ) (z : Fin (q+2) → ForceField q) : ForceField q :=
+  (ambientRadial q n).compLp (∑ i : Fin (q+2), (-1:ℝ)^(n+1) • z i)
+
+theorem radialAmbient_ae (u : Coordinate q) (n : ℕ)
+    (z : Fin (q+2) → ForceField q)
+    (hz : ∀ i : Fin (q+2), ∀ᵐ t ∂halfMeasure, ⇑(z i t) =ᵐ[(model q).μ] fun k =>
         (frequency q i k)^(2*(n+1)) • (u.snd t).val k) :
-    ∃ z : ForceField q, ∀ᵐ t ∂halfMeasure,
-      ⇑(z t) =ᵐ[(model q).μ] fun k =>
+    ∀ᵐ t ∂halfMeasure, ⇑(radialAmbient q n z t) =ᵐ[(model q).μ] fun k =>
         rho q k^(n+1) • (u.snd t).val k := by
-  choose z hz using directional
   let w (i : Fin (q+2)) : ForceField q := (-1:ℝ)^(n+1) • z i
   have hw (i : Fin (q+2)) :
       ∀ᵐ t ∂halfMeasure, ⇑(w i t) =ᵐ[(model q).μ] fun k =>
@@ -175,7 +179,8 @@ private theorem radialAmbient_exists (u : Coordinate q) (n : ℕ)
     simp_rw [hk]
     rw [← Finset.sum_smul] <;> rfl
   let L := ambientRadial q n
-  refine ⟨L.compLp v,?_⟩
+  change ∀ᵐ t ∂halfMeasure, ⇑(L.compLp v t) =ᵐ[(model q).μ] fun k =>
+    rho q k^(n+1) • (u.snd t).val k
   filter_upwards [hv,L.coeFn_compLp v] with t ht hL
   rw [hL]
   filter_upwards [ambientRadial_ae q n (v t),ht] with k hk h
@@ -183,18 +188,32 @@ private theorem radialAmbient_exists (u : Coordinate q) (n : ℕ)
   change (rho q k^(n+1)/den q n k)*den q n k • (u.snd t).val k = _
   rw [div_mul_cancel₀ _ (den_pos q n k).ne']
 
+private theorem radialAmbient_exists (u : Coordinate q) (n : ℕ)
+    (directional : ∀ i : Fin (q+2), ∃ z : ForceField q,
+      ∀ᵐ t ∂halfMeasure, ⇑(z t) =ᵐ[(model q).μ] fun k =>
+        (frequency q i k)^(2*(n+1)) • (u.snd t).val k) :
+    ∃ z : ForceField q, ∀ᵐ t ∂halfMeasure,
+      ⇑(z t) =ᵐ[(model q).μ] fun k =>
+        rho q k^(n+1) • (u.snd t).val k := by
+  choose z hz using directional
+  exact ⟨radialAmbient q n z,radialAmbient_ae q u n z hz⟩
+
 /-- The radial representative is already real and solenoidal since its
 pointwise coefficient multiplier is real and even. Projecting it into
 the native closed sector leaves it exactly unchanged almost everywhere. -/
-private theorem project_radial (u : Coordinate q) (j : ℕ)
+def projectRadial : ForceField q →L[ℝ] Force q :=
+  (solenoidal (model q)).orthogonalProjectionOnto.compLpL 2 halfMeasure
+
+theorem projectRadial_ae (u : Coordinate q) (j : ℕ)
     (z : ForceField q)
     (hz : ∀ᵐ t ∂halfMeasure, ⇑(z t) =ᵐ[(model q).μ]
       fun k => rho q k^j • (u.snd t).val k) :
-    ∃ f : Force q, ∀ᵐ t ∂halfMeasure, ∀ k : Lattice (q+2),
-      (f t).val k = rho q k^j • (u.snd t).val k := by
+    ∀ᵐ t ∂halfMeasure, ∀ k : Lattice (q+2),
+      (projectRadial q z t).val k = rho q k^j • (u.snd t).val k := by
   let M := model q
   let P := (solenoidal M).orthogonalProjectionOnto
-  refine ⟨P.compLp z,?_⟩
+  change ∀ᵐ t ∂halfMeasure, ∀ k : Lattice (q+2),
+    ((P.compLp z) t).val k = rho q k^j • (u.snd t).val k
   filter_upwards [hz,P.coeFn_compLp z] with t ht hP
   have hmem : z t ∈ solenoidal M := by
     change FourierTrace.admissible M (z t)
@@ -213,6 +232,34 @@ private theorem project_radial (u : Coordinate q) (j : ℕ)
   intro k
   rw [show (P.compLp z) t = P (z t) from hP,hfix]
   exact Measure.ae_count_iff.mp ht k
+
+private theorem project_radial (u : Coordinate q) (j : ℕ)
+    (z : ForceField q)
+    (hz : ∀ᵐ t ∂halfMeasure, ⇑(z t) =ᵐ[(model q).μ]
+      fun k => rho q k^j • (u.snd t).val k) :
+    ∃ f : Force q, ∀ᵐ t ∂halfMeasure, ∀ k : Lattice (q+2),
+      (f t).val k = rho q k^j • (u.snd t).val k :=
+  ⟨projectRadial q z,projectRadial_ae q u j z hz⟩
+
+def radialCombine (n : ℕ) (z : Fin (q+2) → ForceField q) : Force q :=
+  projectRadial q (radialAmbient q n z)
+
+theorem radialCombine_ae (u : Coordinate q) (n : ℕ)
+    (z : Fin (q+2) → ForceField q)
+    (hz : ∀ i : Fin (q+2), ∀ᵐ t ∂halfMeasure, ⇑(z i t) =ᵐ[(model q).μ] fun k =>
+        (frequency q i k)^(2*(n+1)) • (u.snd t).val k) :
+    ∀ᵐ t ∂halfMeasure, ∀ k : Lattice (q+2),
+      (radialCombine q n z t).val k = rho q k^(n+1) • (u.snd t).val k :=
+  projectRadial_ae q u (n+1) (radialAmbient q n z) (radialAmbient_ae q u n z hz)
+
+theorem radialCombine_smooth (n : ℕ) :
+    ContDiff ℝ ∞ (radialCombine q n) := by
+  unfold radialCombine radialAmbient
+  apply (projectRadial q).contDiff.comp
+  apply ((ambientRadial q n).compLpL 2 halfMeasure).contDiff.comp
+  apply ContDiff.sum
+  intro i _
+  exact ((ContinuousLinearMap.proj i : (Fin (q+2) → ForceField q) →L[ℝ] ForceField q).contDiff).const_smul _
 
 theorem radialForce_exists (u : Coordinate q)
     (moments : ∀ (i : Fin (q+2)) (m : ℕ), ∃ z : ForceField q,
@@ -409,6 +456,8 @@ theorem solutionTower_injOn {ν : ℝ} (hν : 0 < ν) :
   exact (solutionTower_trace q hν a ha).symm.trans
     ((congrArg (towerTrace q) he).trans (solutionTower_trace q hν b hb))
 
+#check @radialCombine_ae
+#check @radialCombine_smooth
 #check @GGH_PERIODIC_RADIAL_FORCE_MOMENTS
 #check @GGH_PERIODIC_GLOBAL_TRAJECTORY_TOWER
 #check @chartTower_base
