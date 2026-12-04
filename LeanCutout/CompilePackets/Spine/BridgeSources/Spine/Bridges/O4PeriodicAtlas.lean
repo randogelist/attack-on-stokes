@@ -85,7 +85,7 @@ def level {ν : ℝ} (hν : 0 < ν) :
     change v - (O4PeriodicGraph.product q hν u v + O4PeriodicGraph.product q hν v u) =
       v - (M4_2.signedDuhamel (coordinates q) (forcing q hν) u v +
         M4_2.signedDuhamel (coordinates q) (forcing q hν) v u)
-    rw [signed_eq, signed_eq]
+    simp only [signed_eq]
 
 abbrev admitted {ν : ℝ} (hν : 0 < ν) : Set (V q) := (level q hν).admitted
 abbrev chart {ν : ℝ} (hν : 0 < ν) : V q → Coordinate q :=
@@ -104,8 +104,7 @@ theorem admitted_iff {ν : ℝ} (hν : 0 < ν) (a : V q) :
       (O4PeriodicGraph.heat q) a := by
   change (∃ u, (level q hν).graph u = (level q hν).heat a) ↔ _
   unfold GGHGraphRegular
-  simp only [graph_eq]
-  rfl
+  simp only [graph_eq] <;> rfl
 
 theorem open_admitted {ν : ℝ} (hν : 0 < ν) : IsOpen (admitted q hν) :=
   (level q hν).openAdmitted
@@ -159,6 +158,26 @@ theorem section_exact {ν : ℝ} (hν : 0 < ν) (s : Set (V q))
   · rintro ⟨a,ha,hit⟩
     exact ⟨a,ha,O4PeriodicGraph.graph_injective q hν
       ((chart_hit q hν (hs ha)).trans hit.symm)⟩
+
+/-- The selected derivative is exactly the constructed global response
+applied to the heat lift, including its initial trace. -/
+theorem tangent_eq {ν : ℝ} (hν : 0 < ν) (a : V q) :
+    tangent q hν a = (response q hν (chart q hν a)).comp (O4PeriodicGraph.heat q) := by
+  ext h
+  rfl
+
+/-- The full critical tangent range is closed. Smooth tangent density,
+when the prescribed smooth data core is dense, follows from the same
+native M6.2 projector rather than from a new completion hypothesis. -/
+theorem tangent_range {ν : ℝ} (hν : 0 < ν) (a : V q) (S : Set (V q))
+    (dense : Dense S) :
+    closure (tangent q hν a '' S) = range (tangent q hν a) ∧
+      IsClosed (range (tangent q hν a)) := by
+  rw [tangent_eq]
+  have h := M6_2.ofStokesResponse (O4PeriodicGraph.stokesData q hν)
+    (chart q hν a) (response q hν (chart q hν a))
+    (O4PeriodicGraph.GGH_PERIODIC_HALF_LINE_INVERSE q hν (chart q hν a)).1 S dense
+  exact ⟨h.1.2.1,h.2.1⟩
 
 /-- Strict representatives have exactly the graph-admitted traces
 once the native smooth reference density has been supplied. -/
@@ -275,6 +294,52 @@ theorem velocity_initial {ν : ℝ} (hν : 0 < ν) (x : Coordinate q) :
   change J M (StokesEvaluation.trace (scale M) hT u 0) = J M x.fst
   simpa only [ha,intervalIntegral.integral_same,add_zero] using hp
 
+/-- Periodic spectral gap: the same energy bound holds on every window
+and is independent of its length. -/
+theorem windowVelocity_bound {T ν t : ℝ} (hT : 0 < T) (hν : 0 < ν)
+    (x : Coordinate q) (ht : t ∈ Icc 0 T) :
+    ‖windowVelocity q hT hν x t‖ ≤ ‖x‖ := by
+  let M := model q
+  let z := restriction q T x
+  let u := GraphData.solve M false hT hν z
+  let p := StokesEvaluation.trace (scale M) hT u
+  have B := StokesGap.estimate (spectrum M false)
+    (PeriodicGraph.gap (d:=q+2) true) hν hT u p
+    (StokesEvaluation.trace_primitive (scale M) hT u)
+  have e := B.1 t ht
+  change ‖p t‖^2 ≤ PeriodicGraph.gapFactor true *
+    GraphInterpolation.graphEnergy M false hT hν u at e
+  rw [GraphData.weighted M false hT hν z] at e
+  have h : ‖p t‖^2 ≤ ‖z‖^2 := by
+    simpa [PeriodicGraph.gapFactor] using e
+  have hnorm : ‖p t‖ ≤ ‖z‖ :=
+    le_of_pow_le_pow_left₀ (by decide : (2 : ℕ) ≠ 0) (norm_nonneg _) h
+  exact hnorm.trans (restriction_bound q T x)
+
+theorem velocity_bound {ν : ℝ} (hν : 0 < ν) (x : Coordinate q)
+    {t : ℝ} (ht : 0 ≤ t) : ‖velocity q hν x t‖ ≤ ‖x‖ := by
+  exact windowVelocity_bound q (horizon_pos ⌊t⌋₊) hν x
+    ⟨ht,(Nat.lt_floor_add_one t).le⟩
+
+/-- Bounded evaluation of the same continuous half-line trajectory.
+No choice of a second velocity is involved. -/
+def eval {ν : ℝ} (hν : 0 < ν) (t : ℝ) (ht : 0 ≤ t) :
+    Coordinate q →L[ℝ] V q :=
+  (StokesEvaluation.eval (scale (model q)) (horizon_pos ⌊t⌋₊) t
+    ⟨ht,(Nat.lt_floor_add_one t).le⟩).comp
+      ((GraphData.solve (model q) false (horizon_pos ⌊t⌋₊) hν).comp
+        (restriction q (horizon ⌊t⌋₊)))
+
+theorem eval_apply {ν : ℝ} (hν : 0 < ν) (t : ℝ) (ht : 0 ≤ t) (x : Coordinate q) :
+    eval q hν t ht x = velocity q hν x t := rfl
+
+theorem eval_bound {ν : ℝ} (hν : 0 < ν) (t : ℝ) (ht : 0 ≤ t) :
+    ‖eval q hν t ht‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro x
+  rw [one_mul,eval_apply]
+  exact velocity_bound q hν x ht
+
 /-- Each exact global hit restricts to an exact hit of the registered
 physical finite-window graph at the same original datum. -/
 theorem hit_on_window {ν : ℝ} (hν : 0 < ν) {a : V q} {u : Coordinate q}
@@ -308,5 +373,7 @@ theorem hit_on_window {ν : ℝ} (hν : 0 < ν) {a : V q} {u : Coordinate q}
 #check @velocity_cont
 #check @velocity_initial
 #check @hit_on_window
+#check @tangent_range
+#check @eval_bound
 end
 end AttackOnStokes.Bridges.O4PeriodicAtlas
