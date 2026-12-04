@@ -159,5 +159,10 @@
   ],
   "non_mathlib_import_frontier": [],
   "native_build": "NOT_REQUESTED",
-  "live_caller_replacement": "NOT_VERIFIED"
+  "live_caller_replacement": "NOT_VERIFIED",
+  "caller_candidate": {
+    "record": "NativeMathlib/Nativizer05/MeasureStage/caller-integration.json",
+    "status": "PREPARED_UNCOMPILED",
+    "mathlib_import_retired": false
+  }
 }

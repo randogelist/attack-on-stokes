@@ -1,0 +1,46 @@
+{
+  "schema": "nativizer-caller-source-integration-v1",
+  "batch": "N5-03",
+  "classification": "PREPARED_MEASURE_CONTINUITY_SOURCE_REPLACEMENT_NOT_VERIFIED",
+  "upstream_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "base_caller_commit": "e366eb2f9d608d9b1ac8db848e2971e358e19da6",
+  "core": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer05/MeasureWindow.lean",
+  "upstream_source_modules": [
+    "Mathlib.MeasureTheory.Measure.MeasureSpace",
+    "Mathlib.MeasureTheory.OuterMeasure.Basic"
+  ],
+  "source_register": "NativeMathlib/Nativizer05/MeasureStage/closure.json",
+  "changed_callers": [
+    {
+      "path": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
+      "base_blob": "9a90dbab5a9166d6312460ad8b43dbe323736c0f",
+      "endpoint": "window_mass",
+      "replaced": [
+        "Monotone.measure_iUnion",
+        "Antitone.measure_iInter"
+      ]
+    },
+    {
+      "path": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Action.lean",
+      "base_blob": "fd908b467def8235a3defee8db963f06fa71171e",
+      "endpoint": "coverage_of_cutoffs",
+      "replaced": [
+        "measure_mono_null",
+        "measure_iUnion_null"
+      ]
+    }
+  ],
+  "new_native_theorems": [
+    "measure_iUnion_directed_nat",
+    "measure_iUnion_monotone_nat",
+    "measure_iInter_directed_nat",
+    "measure_iInter_antitone_nat",
+    "measure_iUnion_null_nat"
+  ],
+  "lower_dependencies": [
+    "Mathlib.MeasureTheory.Measure.MeasureSpace",
+    "BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation"
+  ],
+  "native_build": "NOT_REQUESTED",
+  "verified_replacement": false
+}

@@ -1,5 +1,6 @@
 import BTierLeanTreeMirror.MMSM.Common
 import BTierLeanTreeMirror.NativeImports.Nativizer05.IndexedSetCore
+import BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow
 
 /-!
 # MMSM finite-window endpoint
@@ -72,12 +73,12 @@ theorem window_mass [MeasurableSpace D]
     exact MeasurableSet.iUnion (hS m)
   have hmass (m : Nat) : μ (W.admitted m) = ⨆ k, μ (finiteTraces W c m k) := by
     rw [← finiteTraces_exhaust W c m]
-    apply Monotone.measure_iUnion
+    apply NativeImports.Nativizer05.MeasureWindow.measure_iUnion_monotone_nat
     intro i j hij a
     rintro ⟨x, hx, hk⟩
     exact ⟨x, hx, hk.trans hij⟩
   change μ (⋂ m, W.admitted m) = ⨅ m, ⨆ k, μ (finiteTraces W c m k)
-  rw [W.admitted_antitone.measure_iInter
+  rw [NativeImports.Nativizer05.MeasureWindow.measure_iInter_antitone_nat (μ := μ) W.admitted_antitone
     (fun m => (hm m).nullMeasurableSet) ⟨0, NativeImports.Nativizer02.ProbabilityMass.measure_ne_top μ _⟩]
   simp_rw [hmass]
 
