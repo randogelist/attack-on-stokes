@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/EH05.md
+scope: lateral M7/M8 branch support, not an MMSM premise
+
 EH05   |   GGH_EHRENFEST_OSGOOD_BRANCH_EQUIVALENCE
 Stage 15   |   Required
 
@@ -55,3 +61,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge EH05
+
+WORKED_THROUGH_END
+result: The complete argument, hypotheses, scope boundary, source anchors, and open AB63 obligation are retained in endpoints/subspines/EH05.md. This stage assignment adds no independent live content.
+filename_state: _done

@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/EH04.md
+scope: lateral endpoint-obstruction consequence, not endpoint existence and not an MMSM premise
+
 EH04   |   GGH_EHRENFEST_INFINITE_FLUX_OBSTRUCTION
 Stage 14   |   Required
 
@@ -50,3 +56,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge EH04
+
+WORKED_THROUGH_END
+result: The complete Osgood primitive argument, source anchor, endpoint hypothesis, proper-integral orientation, and unresolved native chain-rule adapter are retained in endpoints/subspines/EH04.md. This assignment supplies no endpoint witness.
+filename_state: _done
