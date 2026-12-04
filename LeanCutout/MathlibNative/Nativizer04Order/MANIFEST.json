@@ -1,0 +1,1002 @@
+{
+  "schema": "stokes-nativizer04-order-cutout-v1",
+  "batch": "N04.4",
+  "status": "PARTIAL_STATIC_IMPORT_EXTRACTION_UNCOMPILED",
+  "source_repository": "leanprover-community/mathlib4",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "project_source_revision": "c2a9c187b66e5193f86cd64d67e49d0a7c1207ec",
+  "roots": [
+    "Mathlib.Order.CompleteLattice.Basic"
+  ],
+  "base_cutout": {
+    "path": "LeanCutout/MathlibNative/Nativizer04/",
+    "revision": "c2a9c187b66e5193f86cd64d67e49d0a7c1207ec",
+    "mathlib_modules": 144,
+    "mathlib_source_lines": 39967,
+    "graph_reused": true,
+    "source_tree_reused": true
+  },
+  "new_modules": 10,
+  "new_source_lines": 5648,
+  "mathlib_modules": 154,
+  "mathlib_source_lines": 45615,
+  "pending": [
+    "Mathlib.Logic.Equiv.Set",
+    "Mathlib.Order.Hom.Basic",
+    "Mathlib.Order.Interval.Set.Defs",
+    "Mathlib.Order.WellFounded",
+    "Mathlib.Data.Set.Image",
+    "Mathlib.Data.Sum.Basic",
+    "Mathlib.Logic.Equiv.Option",
+    "Mathlib.Logic.Equiv.Sum",
+    "Mathlib.Order.Antisymmetrization",
+    "Mathlib.Order.Bounds.Defs",
+    "Mathlib.Order.Directed",
+    "Mathlib.Order.BoundedOrder.Monotone",
+    "Mathlib.Order.Interval.Set.Basic"
+  ],
+  "external_imports": [
+    "Aesop.BuiltinRules",
+    "Aesop.Frontend",
+    "Aesop.Frontend.Tactic",
+    "Aesop.Main",
+    "Batteries.Classes.Order",
+    "Batteries.Data.Nat.Lemmas",
+    "Batteries.Lean.Except",
+    "Batteries.Lean.Expr",
+    "Batteries.Lean.Meta.Inaccessible",
+    "Batteries.Lean.Meta.UnusedNames",
+    "Batteries.Lean.NameMapAttribute",
+    "Batteries.Lean.Position",
+    "Batteries.Lean.Syntax",
+    "Batteries.Linter.UnreachableTactic",
+    "Batteries.Logic",
+    "Batteries.Tactic.Alias",
+    "Batteries.Tactic.Exact",
+    "Batteries.Tactic.HelpCmd",
+    "Batteries.Tactic.Init",
+    "Batteries.Tactic.Lint",
+    "Batteries.Tactic.Lint.Basic",
+    "Batteries.Tactic.Lint.Misc",
+    "Batteries.Tactic.PermuteGoals",
+    "Batteries.Tactic.Trans",
+    "Batteries.Tactic.Unreachable",
+    "Batteries.Util.ExtendedBinder",
+    "Batteries.Util.LibraryNote",
+    "Batteries.Util.ProofWanted",
+    "ImportGraph.Imports.Redundant",
+    "ImportGraph.Imports.RequiredModules",
+    "ImportGraph.Tools",
+    "Init.Core",
+    "Lean.Compiler.CSimpAttr",
+    "Lean.Compiler.IR.CompilerM",
+    "Lean.Compiler.NoncomputableAttr",
+    "Lean.Data.AssocList",
+    "Lean.DeclarationRange",
+    "Lean.DocString",
+    "Lean.Elab.App",
+    "Lean.Elab.AssertExists",
+    "Lean.Elab.AuxDef",
+    "Lean.Elab.Binders",
+    "Lean.Elab.BuiltinNotation",
+    "Lean.Elab.Command",
+    "Lean.Elab.ConfigEval",
+    "Lean.Elab.DeclModifiers",
+    "Lean.Elab.DeclarationRange",
+    "Lean.Elab.DefView",
+    "Lean.Elab.Exception",
+    "Lean.Elab.InfoTree.Main",
+    "Lean.Elab.MacroArgUtil",
+    "Lean.Elab.ParseImportsFast",
+    "Lean.Elab.PreDefinition.Basic",
+    "Lean.Elab.SyntheticMVars",
+    "Lean.Elab.Tactic.Basic",
+    "Lean.Elab.Tactic.Conv.Basic",
+    "Lean.Elab.Tactic.Conv.Simp",
+    "Lean.Elab.Tactic.Doc",
+    "Lean.Elab.Tactic.ElabTerm",
+    "Lean.Elab.Tactic.Location",
+    "Lean.Elab.Tactic.RCases",
+    "Lean.Elab.Tactic.Simp",
+    "Lean.Elab.Term",
+    "Lean.Elab.Term.TermElabM",
+    "Lean.Environment",
+    "Lean.Exception",
+    "Lean.LabelAttribute",
+    "Lean.LibrarySuggestions.Default",
+    "Lean.Linter.Basic",
+    "Lean.Linter.Deprecated",
+    "Lean.Linter.Sets",
+    "Lean.Linter.TacticTypeCheck",
+    "Lean.Message",
+    "Lean.Meta.AppBuilder",
+    "Lean.Meta.CoeAttr",
+    "Lean.Meta.DiscrTree",
+    "Lean.Meta.Eqns",
+    "Lean.Meta.Hint",
+    "Lean.Meta.Match.MatcherInfo",
+    "Lean.Meta.Tactic.Assert",
+    "Lean.Meta.Tactic.Assumption",
+    "Lean.Meta.Tactic.Cases",
+    "Lean.Meta.Tactic.Cleanup",
+    "Lean.Meta.Tactic.Clear",
+    "Lean.Meta.Tactic.Delta",
+    "Lean.Meta.Tactic.Ext",
+    "Lean.Meta.Tactic.Refl",
+    "Lean.Meta.Tactic.Rfl",
+    "Lean.Meta.Tactic.Simp",
+    "Lean.Meta.Tactic.Simp.Main",
+    "Lean.Meta.Tactic.SplitIf",
+    "Lean.Meta.Tactic.Symm",
+    "Lean.Meta.Tactic.TryThis",
+    "Lean.Meta.Tactic.Util",
+    "Lean.Meta.Transform",
+    "Lean.Meta.TryThis",
+    "Lean.Parser.Command",
+    "Lean.Parser.Module",
+    "Lean.Parser.Syntax",
+    "Lean.Parser.Tactic.Doc",
+    "Lean.Parser.Term",
+    "Lean.PrettyPrinter",
+    "Lean.PrettyPrinter.Delaborator",
+    "Lean.PrettyPrinter.Delaborator.Basic",
+    "Lean.PrettyPrinter.Delaborator.Builtins",
+    "Lean.ResolveName",
+    "Lean.Server.CodeActions.Basic",
+    "Lean.Server.InfoUtils",
+    "Lean.Structure",
+    "Lean.Util.CollectAxioms",
+    "Lean.Util.FoldConsts",
+    "Lean.Util.Heartbeats",
+    "Qq",
+    "Std.Data.Iterators.Combinators.Zip",
+    "Std.Data.Iterators.Producers.Range",
+    "Std.Data.TreeMap.Basic",
+    "Std.Sync.Mutex"
+  ],
+  "graph": {
+    "Mathlib.Order.SetNotation": [
+      "Mathlib.Data.Set.Operations",
+      "Mathlib.Util.Notation3"
+    ],
+    "Mathlib.Data.Set.Basic": [
+      "Mathlib.Order.PropInstances",
+      "Mathlib.Tactic.Lift",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Data.Set.Operations": [
+      "Mathlib.Data.Set.CoeSort",
+      "Mathlib.Data.SProd",
+      "Mathlib.Data.Subtype",
+      "Mathlib.Order.Notation",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Tactic.Attr.Register",
+      "Aesop.BuiltinRules",
+      "Aesop.Frontend.Tactic",
+      "Aesop.Main"
+    ],
+    "Mathlib.Util.Notation3": [
+      "Lean.Elab.MacroArgUtil",
+      "Lean.PrettyPrinter.Delaborator",
+      "Mathlib.Lean.PrettyPrinter.Delaborator",
+      "Batteries.Lean.Syntax",
+      "Lean.PrettyPrinter.Delaborator.Builtins",
+      "Batteries.Linter.UnreachableTactic",
+      "Batteries.Util.ExtendedBinder",
+      "Lean.Elab.AuxDef",
+      "Mathlib.Lean.Elab.Term",
+      "Mathlib.Tactic.ScopedNS"
+    ],
+    "Mathlib.Order.PropInstances": [
+      "Mathlib.Order.Disjoint"
+    ],
+    "Mathlib.Tactic.Lift": [
+      "Batteries.Lean.Expr",
+      "Batteries.Lean.Meta.UnusedNames",
+      "Lean.Elab.Tactic.RCases",
+      "Mathlib.Tactic.TypeStar"
+    ],
+    "Mathlib.Tactic.Attr.Register": [
+      "Mathlib.Init",
+      "Lean.LabelAttribute",
+      "Lean.Meta.Tactic.Simp"
+    ],
+    "Mathlib.Data.Set.CoeSort": [
+      "Mathlib.Data.Set.Defs"
+    ],
+    "Mathlib.Data.SProd": [
+      "Mathlib.Tactic.FBinop"
+    ],
+    "Mathlib.Data.Subtype": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Tactic.AdaptationNote",
+      "Mathlib.Tactic.Simps.Basic"
+    ],
+    "Mathlib.Order.Notation": [
+      "Qq",
+      "Mathlib.Lean.PrettyPrinter.Delaborator",
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.ToDual",
+      "Lean.PrettyPrinter.Delaborator.Builtins"
+    ],
+    "Mathlib.Tactic.CrossRefAttribute": [
+      "Lean.Elab.Command",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Push.Attr": [
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.Simp"
+    ],
+    "Mathlib.Lean.PrettyPrinter.Delaborator": [
+      "Mathlib.Init",
+      "Lean.PrettyPrinter.Delaborator.Basic"
+    ],
+    "Mathlib.Lean.Elab.Term": [
+      "Mathlib.Init",
+      "Lean.Elab.Term"
+    ],
+    "Mathlib.Tactic.ScopedNS": [
+      "Mathlib.Util.WithWeakNamespace"
+    ],
+    "Mathlib.Order.Disjoint": [
+      "Mathlib.Order.BoundedOrder.Lattice"
+    ],
+    "Mathlib.Tactic.TypeStar": [
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Init": [
+      "Lean.Linter.Sets",
+      "Lean.LibrarySuggestions.Default",
+      "Mathlib.Lean.Linter",
+      "Mathlib.Tactic.AdaptationNote",
+      "Mathlib.Tactic.Lemma",
+      "Mathlib.Tactic.Linter.AuxLemma",
+      "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+      "Mathlib.Tactic.Linter.DirectoryDependency",
+      "Mathlib.Tactic.Linter.DocPrime",
+      "Mathlib.Tactic.Linter.DocString",
+      "Mathlib.Tactic.Linter.EmptyLine",
+      "Mathlib.Tactic.Linter.GlobalAttributeIn",
+      "Mathlib.Tactic.Linter.HashCommandLinter",
+      "Mathlib.Tactic.Linter.HaveILetI",
+      "Mathlib.Tactic.Linter.Header",
+      "Mathlib.Tactic.Linter.FlexibleLinter",
+      "Mathlib.Tactic.Linter.Multigoal",
+      "Mathlib.Tactic.Linter.OldObtain",
+      "Mathlib.Tactic.Linter.OverlappingInstances",
+      "Mathlib.Tactic.Linter.PrivateModule",
+      "Mathlib.Tactic.Linter.TacticDocumentation",
+      "Mathlib.Tactic.Linter.UnusedTacticExtension",
+      "Mathlib.Tactic.Linter.UnusedTactic",
+      "Mathlib.Tactic.Linter.UnusedInstancesInType",
+      "Mathlib.Tactic.Linter.Style",
+      "Mathlib.Tactic.Linter.Whitespace",
+      "Mathlib.Tactic.TacticAnalysis.Declarations",
+      "Mathlib.Tactic.TypeStar",
+      "Batteries.Tactic.HelpCmd",
+      "Batteries.Util.ProofWanted",
+      "ImportGraph.Tools",
+      "Mathlib.Tactic.Linter.Lint",
+      "Mathlib.Tactic.MinImports",
+      "Mathlib.Util.CodeActions"
+    ],
+    "Mathlib.Data.Set.Defs": [
+      "Batteries.Tactic.Alias",
+      "Batteries.Util.ExtendedBinder",
+      "Mathlib.Tactic.SetNotationForOrder",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Tactic.FBinop": [
+      "Lean.Elab.App",
+      "Lean.Elab.BuiltinNotation",
+      "Mathlib.Tactic.ToExpr"
+    ],
+    "Mathlib.Logic.Function.Basic": [
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Logic.Basic",
+      "Mathlib.Logic.Function.Defs",
+      "Mathlib.Logic.ExistsUnique",
+      "Mathlib.Logic.Nonempty",
+      "Mathlib.Logic.Nontrivial.Defs",
+      "Batteries.Tactic.Init",
+      "Mathlib.Order.Defs.Unbundled",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Tactic.AdaptationNote": [
+      "Lean.Meta.Tactic.TryThis",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Simps.Basic": [
+      "Lean.Elab.Tactic.Simp",
+      "Lean.Elab.App",
+      "Lean.Elab.ConfigEval",
+      "Mathlib.Lean.Expr.Basic",
+      "Mathlib.Util.AddRelatedDecl",
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.Translate.Attributes"
+    ],
+    "Mathlib.Tactic.Simps.NotationClass": [
+      "Mathlib.Init",
+      "Lean.Elab.Exception",
+      "Batteries.Lean.NameMapAttribute"
+    ],
+    "Mathlib.Tactic.ToDual": [
+      "Init.Core",
+      "Mathlib.Tactic.Translate.ToDual"
+    ],
+    "Mathlib.Util.WithWeakNamespace": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Order.BoundedOrder.Lattice": [
+      "Mathlib.Order.BoundedOrder.Basic",
+      "Mathlib.Order.Lattice"
+    ],
+    "Mathlib.Tactic.Linter.Header": [
+      "Lean.Elab.Command",
+      "Lean.Elab.ParseImportsFast",
+      "Std.Sync.Mutex",
+      "Lean.Parser.Module",
+      "Mathlib.Tactic.Linter.DirectoryDependency"
+    ],
+    "Mathlib.Lean.Linter": [
+      "Lean.Elab.Command",
+      "Lean.Linter.Basic",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Lemma": [
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Linter.AuxLemma": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command"
+    ],
+    "Mathlib.Tactic.Linter.DirectoryDependency": [
+      "Lean.Elab.Command",
+      "Lean.Elab.ParseImportsFast",
+      "Lean.Linter.Basic",
+      "Lean.Elab.AssertExists",
+      "Lean.Message"
+    ],
+    "Mathlib.Tactic.Linter.DocPrime": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command"
+    ],
+    "Mathlib.Tactic.Linter.DocString": [
+      "Mathlib.Tactic.Linter.Header",
+      "Std.Data.Iterators.Combinators.Zip",
+      "Lean.Parser.Command",
+      "Std.Data.Iterators.Producers.Range"
+    ],
+    "Mathlib.Tactic.Linter.EmptyLine": [
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command"
+    ],
+    "Mathlib.Tactic.Linter.GlobalAttributeIn": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Message"
+    ],
+    "Mathlib.Tactic.Linter.HashCommandLinter": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command"
+    ],
+    "Mathlib.Tactic.Linter.HaveILetI": [
+      "Lean.Meta.Hint",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Linter.FlexibleLinter": [
+      "Lean.Elab.Command",
+      "Lean.Elab.Tactic.Simp",
+      "Lean.Meta.Tactic.TryThis",
+      "Lean.Server.InfoUtils",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Term"
+    ],
+    "Mathlib.Tactic.Linter.Multigoal": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Term"
+    ],
+    "Mathlib.Tactic.Linter.OldObtain": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Message"
+    ],
+    "Mathlib.Tactic.Linter.OverlappingInstances": [
+      "Lean.Elab.Command",
+      "Mathlib.Lean.ContextInfo",
+      "Batteries.Lean.Position",
+      "Mathlib.Tactic.Linter.UnusedInstancesInType"
+    ],
+    "Mathlib.Tactic.Linter.PrivateModule": [
+      "Lean.Elab.Command",
+      "Lean.Environment",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.Linter.TacticDocumentation": [
+      "Lean.Elab.Tactic.Doc",
+      "Lean.Parser.Tactic.Doc",
+      "Mathlib.Tactic.Linter.Header",
+      "Batteries.Tactic.Lint.Basic"
+    ],
+    "Mathlib.Tactic.Linter.UnusedTacticExtension": [
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Exception"
+    ],
+    "Mathlib.Tactic.Linter.UnusedTactic": [
+      "Lean.Server.InfoUtils",
+      "Mathlib.Tactic.Linter.Header",
+      "Batteries.Tactic.Unreachable",
+      "Lean.Parser.Syntax",
+      "Mathlib.Tactic.Linter.UnusedTacticExtension"
+    ],
+    "Mathlib.Tactic.Linter.UnusedInstancesInType": [
+      "Mathlib.Lean.Expr.Basic",
+      "Mathlib.Lean.Environment",
+      "Mathlib.Lean.Elab.InfoTree",
+      "Lean.Linter.Basic",
+      "Mathlib.Tactic.Linter.Header",
+      "Batteries.Tactic.Lint.Basic",
+      "Batteries.Tactic.Lint.Misc"
+    ],
+    "Mathlib.Tactic.Linter.Style": [
+      "Lean.Elab.Command",
+      "Lean.Server.InfoUtils",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Parser.Command",
+      "Mathlib.Tactic.DeclarationNames",
+      "Batteries.Tactic.Lint.Basic"
+    ],
+    "Mathlib.Tactic.Linter.Whitespace": [
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Tactic.TacticAnalysis.Declarations": [
+      "Mathlib.Tactic.TacticAnalysis",
+      "Lean.Elab.Command",
+      "Mathlib.Lean.Elab.InfoTree",
+      "Lean.Meta.Tactic.TryThis",
+      "Mathlib.Tactic.ExtractGoal",
+      "Mathlib.Util.ParseCommand"
+    ],
+    "Mathlib.Tactic.Linter.Lint": [
+      "Batteries.Tactic.Lint",
+      "Lean.Linter.Deprecated",
+      "Mathlib.Tactic.DeclarationNames"
+    ],
+    "Mathlib.Tactic.MinImports": [
+      "Lean.Elab.DefView",
+      "Lean.Util.CollectAxioms",
+      "ImportGraph.Imports.Redundant",
+      "ImportGraph.Imports.RequiredModules",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Elab.DeclModifiers"
+    ],
+    "Mathlib.Util.CodeActions": [
+      "Mathlib.Util.CodeActions.BinderPlicity"
+    ],
+    "Mathlib.Tactic.SetNotationForOrder": [
+      "Batteries.Lean.NameMapAttribute",
+      "Lean.Elab.App",
+      "Mathlib.Lean.PrettyPrinter.Delaborator",
+      "Mathlib.Tactic.Translate.GuessName",
+      "Mathlib.Util.AddRelatedDecl"
+    ],
+    "Mathlib.Tactic.ToExpr": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Basic": [
+      "Mathlib.Lean.Meta.Simp",
+      "Batteries.Logic",
+      "Batteries.Util.LibraryNote",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Logic.Function.Defs": [
+      "Mathlib.Init",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Logic.ExistsUnique": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Nonempty": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Nontrivial.Defs": [
+      "Mathlib.Tactic.Push.Attr"
+    ],
+    "Mathlib.Order.Defs.Unbundled": [
+      "Mathlib.Data.Set.Defs",
+      "Batteries.Tactic.Alias",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Lean.Expr.Basic": [
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Meta.AppBuilder",
+      "Lean.Meta.Match.MatcherInfo",
+      "Lean.Meta.Transform",
+      "Lean.Structure"
+    ],
+    "Mathlib.Util.AddRelatedDecl": [
+      "Mathlib.Init",
+      "Lean.Elab.DeclarationRange",
+      "Lean.Linter.TacticTypeCheck"
+    ],
+    "Mathlib.Tactic.Translate.Attributes": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Translate.ToDual": [
+      "Mathlib.Tactic.Translate.TagUnfoldBoundary"
+    ],
+    "Mathlib.Order.BoundedOrder.Basic": [
+      "Mathlib.Order.Max",
+      "Mathlib.Order.ULift",
+      "Mathlib.Tactic.ByCases",
+      "Mathlib.Tactic.Finiteness.Attr"
+    ],
+    "Mathlib.Order.Lattice": [
+      "Mathlib.Data.Bool.Basic",
+      "Mathlib.Logic.Pairwise",
+      "Mathlib.Order.Monotone.Basic",
+      "Mathlib.Order.ULift"
+    ],
+    "Mathlib.Lean.ContextInfo": [
+      "Mathlib.Lean.Elab.Tactic.Meta",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Lean.Environment": [
+      "Lean.Environment",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Lean.Elab.InfoTree": [
+      "Mathlib.Lean.Environment",
+      "Lean.Server.InfoUtils",
+      "Lean.Meta.TryThis",
+      "Batteries.Tactic.Lint.Misc",
+      "Mathlib.Tactic.Linter.Header",
+      "Batteries.Tactic.Lint.Basic",
+      "Lean.Elab.Term.TermElabM"
+    ],
+    "Mathlib.Tactic.DeclarationNames": [
+      "Lean.DeclarationRange",
+      "Lean.ResolveName",
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Message"
+    ],
+    "Mathlib.Tactic.TacticAnalysis": [
+      "Lean.Util.Heartbeats",
+      "Lean.Server.InfoUtils",
+      "Mathlib.Lean.Elab.Tactic.Meta",
+      "Lean.Compiler.IR.CompilerM",
+      "Lean.Elab.Command",
+      "Mathlib.Lean.ContextInfo"
+    ],
+    "Mathlib.Tactic.ExtractGoal": [
+      "Lean.Elab.Term",
+      "Lean.Elab.Tactic.ElabTerm",
+      "Lean.Meta.Tactic.Cleanup",
+      "Lean.PrettyPrinter",
+      "Batteries.Lean.Meta.Inaccessible",
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.MinImports"
+    ],
+    "Mathlib.Util.ParseCommand": [
+      "Lean.Elab.Command",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Util.CodeActions.BinderPlicity": [
+      "Mathlib.Tactic.Linter.Header",
+      "Lean.Server.CodeActions.Basic"
+    ],
+    "Mathlib.Tactic.Translate.GuessName": [
+      "Std.Data.TreeMap.Basic",
+      "Mathlib.Data.String.Defs",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Lean.Meta.Simp": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Simp",
+      "Lean.Meta.DiscrTree"
+    ],
+    "Mathlib.Tactic.ExtendDoc": [
+      "Mathlib.Init",
+      "Lean.DocString"
+    ],
+    "Mathlib.Tactic.Translate.TagUnfoldBoundary": [
+      "Mathlib.Tactic.Translate.Core"
+    ],
+    "Mathlib.Order.Max": [
+      "Mathlib.Order.OrderDual"
+    ],
+    "Mathlib.Order.ULift": [
+      "Mathlib.Logic.Function.ULift",
+      "Mathlib.Order.Basic"
+    ],
+    "Mathlib.Tactic.ByCases": [
+      "Batteries.Tactic.PermuteGoals",
+      "Mathlib.Tactic.Push"
+    ],
+    "Mathlib.Tactic.Finiteness.Attr": [
+      "Mathlib.Init",
+      "Aesop.Frontend"
+    ],
+    "Mathlib.Data.Bool.Basic": [
+      "Mathlib.Logic.Basic",
+      "Mathlib.Order.Defs.LinearOrder"
+    ],
+    "Mathlib.Logic.Pairwise": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Data.Nat.Notation"
+    ],
+    "Mathlib.Order.Monotone.Basic": [
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Data.Int.Order.Basic",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Order.Compare",
+      "Mathlib.Order.Max",
+      "Mathlib.Order.Monotone.Defs",
+      "Mathlib.Order.RelClasses",
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.Contrapose"
+    ],
+    "Mathlib.Lean.Elab.Tactic.Meta": [
+      "Lean.Elab.SyntheticMVars",
+      "Mathlib.Tactic.Linter.Header"
+    ],
+    "Mathlib.Data.String.Defs": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Translate.Core": [
+      "Lean.Compiler.NoncomputableAttr",
+      "Lean.Elab.App",
+      "Lean.Meta.Tactic.Ext",
+      "Lean.Meta.Tactic.Rfl",
+      "Lean.Meta.Tactic.Symm",
+      "Lean.Meta.CoeAttr",
+      "Mathlib.Lean.Meta.Simp",
+      "Batteries.Lean.NameMapAttribute",
+      "Batteries.Tactic.Alias",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Tactic.Eqns",
+      "Mathlib.Tactic.Translate.Attributes",
+      "Mathlib.Tactic.Translate.GuessName",
+      "Mathlib.Tactic.Translate.Reorder",
+      "Mathlib.Tactic.Translate.UnfoldBoundary"
+    ],
+    "Mathlib.Order.OrderDual": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Order.Basic"
+    ],
+    "Mathlib.Logic.Function.ULift": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Order.Basic": [
+      "Mathlib.Data.Subtype",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Order.Defs.Prop",
+      "Mathlib.Order.Notation",
+      "Mathlib.Tactic.Spread",
+      "Mathlib.Tactic.Convert",
+      "Mathlib.Tactic.Inhabit",
+      "Mathlib.Tactic.SimpRw",
+      "Mathlib.Tactic.GCongr.Core",
+      "Mathlib.Tactic.Attr.Register",
+      "Mathlib.Tactic.FastInstance"
+    ],
+    "Mathlib.Tactic.Push": [
+      "Lean.Elab.Tactic.Conv.Simp",
+      "Lean.Elab.ConfigEval",
+      "Mathlib.Logic.Basic",
+      "Mathlib.Tactic.Conv",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Util.AtLocation"
+    ],
+    "Mathlib.Order.Defs.LinearOrder": [
+      "Batteries.Classes.Order",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Data.Ordering.Basic",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Tactic.Simps.Basic",
+      "Mathlib.Tactic.SplitIfs",
+      "Mathlib.Order.Defs.PartialOrder"
+    ],
+    "Mathlib.Data.Nat.Notation": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Data.Nat.Basic": [
+      "Mathlib.Data.Nat.Init",
+      "Mathlib.Logic.Basic",
+      "Mathlib.Logic.Nontrivial.Defs",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Tactic.GCongr.Core"
+    ],
+    "Mathlib.Data.Int.Order.Basic": [
+      "Mathlib.Data.Int.Notation",
+      "Mathlib.Data.Nat.Notation",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Tactic.ByCases"
+    ],
+    "Mathlib.Logic.Function.Iterate": [
+      "Mathlib.Logic.Function.Conjugate",
+      "Mathlib.Data.Nat.Notation"
+    ],
+    "Mathlib.Order.Compare": [
+      "Mathlib.Data.Ordering.Basic",
+      "Mathlib.Order.OrderDual"
+    ],
+    "Mathlib.Order.Monotone.Defs": [
+      "Mathlib.Data.Set.Operations",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Order.Basic",
+      "Mathlib.Tactic.Coe"
+    ],
+    "Mathlib.Order.RelClasses": [
+      "Mathlib.Logic.IsEmpty.Basic",
+      "Mathlib.Order.OrderDual",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.MkIffOfInductiveProp"
+    ],
+    "Mathlib.Tactic.Choose": [
+      "Mathlib.Logic.Function.Basic"
+    ],
+    "Mathlib.Tactic.Contrapose": [
+      "Mathlib.Tactic.Push"
+    ],
+    "Mathlib.Tactic.Eqns": [
+      "Mathlib.Init",
+      "Lean.Meta.Eqns",
+      "Batteries.Lean.NameMapAttribute",
+      "Lean.Elab.Exception",
+      "Lean.Elab.InfoTree.Main"
+    ],
+    "Mathlib.Tactic.Translate.Reorder": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Translate.UnfoldBoundary": [
+      "Lean.Meta.Tactic.Delta",
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.Simp"
+    ],
+    "Mathlib.Logic.Equiv.Defs": [
+      "Mathlib.Data.FunLike.Equiv",
+      "Mathlib.Data.Quot",
+      "Mathlib.Data.Subtype",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Tactic.Simps.Basic",
+      "Mathlib.Tactic.Substs",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "Mathlib.Order.Defs.Prop": [
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Tactic.Spread": [
+      "Mathlib.Init",
+      "Lean.Elab.Binders"
+    ],
+    "Mathlib.Tactic.Convert": [
+      "Mathlib.Data.Nat.Notation",
+      "Mathlib.Tactic.CongrExclamation"
+    ],
+    "Mathlib.Tactic.Inhabit": [
+      "Lean.Elab.Tactic.ElabTerm",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.SimpRw": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.GCongr.Core": [
+      "Batteries.Lean.Except",
+      "Batteries.Tactic.Exact",
+      "Lean.Meta.Tactic.Rfl",
+      "Lean.Meta.Tactic.Symm",
+      "Mathlib.Order.Defs.Unbundled",
+      "Mathlib.Tactic.Core",
+      "Mathlib.Tactic.GCongr.ForwardAttr"
+    ],
+    "Mathlib.Tactic.FastInstance": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.Conv": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Conv.Basic",
+      "Lean.Elab.Command"
+    ],
+    "Mathlib.Util.AtLocation": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Location",
+      "Lean.Meta.Tactic.Simp.Main"
+    ],
+    "Mathlib.Data.Ordering.Basic": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.SplitIfs": [
+      "Lean.Elab.Tactic.Location",
+      "Lean.Meta.Tactic.SplitIf",
+      "Lean.Elab.Tactic.Simp",
+      "Mathlib.Tactic.Core"
+    ],
+    "Mathlib.Order.Defs.PartialOrder": [
+      "Batteries.Tactic.Alias",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "Mathlib.Data.Nat.Init": [
+      "Batteries.Data.Nat.Lemmas",
+      "Batteries.Util.LibraryNote",
+      "Mathlib.Data.Int.Notation",
+      "Mathlib.Data.Nat.Notation"
+    ],
+    "Mathlib.Data.Int.Notation": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Function.Conjugate": [
+      "Mathlib.Logic.Function.Basic"
+    ],
+    "Mathlib.Tactic.Coe": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.IsEmpty.Basic": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.IsEmpty.Defs",
+      "Mathlib.Logic.Relator"
+    ],
+    "Mathlib.Tactic.MkIffOfInductiveProp": [
+      "Lean.Elab.DeclarationRange",
+      "Lean.Meta.Tactic.Cases",
+      "Mathlib.Lean.Meta",
+      "Mathlib.Lean.Name"
+    ],
+    "Mathlib.Data.FunLike.Equiv": [
+      "Mathlib.Data.FunLike.Embedding"
+    ],
+    "Mathlib.Data.Quot": [
+      "Mathlib.Logic.Relation",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Util.Notation3"
+    ],
+    "Mathlib.Logic.Unique": [
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.IsEmpty.Defs",
+      "Mathlib.Tactic.Inhabit"
+    ],
+    "Mathlib.Tactic.Substs": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.CongrExclamation": [
+      "Lean.Elab.ConfigEval",
+      "Lean.Elab.Tactic.RCases",
+      "Lean.Meta.Tactic.Assumption",
+      "Lean.Meta.Tactic.Rfl",
+      "Mathlib.Lean.Meta.CongrTheorems",
+      "Mathlib.Logic.Basic"
+    ],
+    "Mathlib.Tactic.Core": [
+      "Lean.Elab.PreDefinition.Basic",
+      "Lean.Elab.Tactic.ElabTerm",
+      "Lean.Elab.Tactic.RCases",
+      "Batteries.Lean.Expr",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Tactic.GCongr.ForwardAttr": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.IsEmpty.Defs": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Relator": [
+      "Mathlib.Logic.Function.Defs"
+    ],
+    "Mathlib.Lean.Meta": [
+      "Mathlib.Init",
+      "Lean.Elab.Term",
+      "Lean.Elab.Tactic.Basic",
+      "Lean.Meta.Tactic.Assert",
+      "Lean.Meta.Tactic.Clear"
+    ],
+    "Mathlib.Lean.Name": [
+      "Mathlib.Init",
+      "Lean.Meta.Match.MatcherInfo"
+    ],
+    "Mathlib.Data.FunLike.Embedding": [
+      "Mathlib.Data.FunLike.Basic"
+    ],
+    "Mathlib.Logic.Relation": [
+      "Mathlib.Logic.Relator",
+      "Mathlib.Tactic.Use",
+      "Mathlib.Tactic.MkIffOfInductiveProp",
+      "Mathlib.Tactic.SimpRw",
+      "Mathlib.Order.Defs.Prop",
+      "Mathlib.Order.Defs.Unbundled",
+      "Batteries.Logic",
+      "Batteries.Tactic.Trans"
+    ],
+    "Mathlib.Lean.Meta.CongrTheorems": [
+      "Lean.Meta.Tactic.Cleanup",
+      "Lean.Meta.Tactic.Refl",
+      "Mathlib.Logic.IsEmpty.Defs"
+    ],
+    "Mathlib.Data.FunLike.Basic": [
+      "Lean.Meta.CoeAttr",
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Util.CompileInductive",
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.SplitIfs"
+    ],
+    "Mathlib.Tactic.Use": [
+      "Lean.Meta.Tactic.Util",
+      "Lean.Elab.Tactic.Basic",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Util.CompileInductive": [
+      "Mathlib.Init",
+      "Lean.Elab.Command",
+      "Lean.Compiler.CSimpAttr",
+      "Lean.Util.FoldConsts",
+      "Lean.Data.AssocList"
+    ],
+    "Mathlib.Order.CompleteLattice.Basic": [
+      "Mathlib.Data.Set.NAry",
+      "Mathlib.Data.ULift",
+      "Mathlib.Order.Bounds.Image",
+      "Mathlib.Order.CompleteLattice.Defs",
+      "Mathlib.Order.Hom.Set"
+    ],
+    "Mathlib.Data.Set.NAry": [
+      "Mathlib.Data.Set.Prod"
+    ],
+    "Mathlib.Data.ULift": [
+      "Mathlib.Control.ULift",
+      "Mathlib.Logic.Equiv.Basic"
+    ],
+    "Mathlib.Order.Bounds.Image": [
+      "Mathlib.Data.Set.NAry",
+      "Mathlib.Order.Bounds.Basic"
+    ],
+    "Mathlib.Order.CompleteLattice.Defs": [
+      "Mathlib.Order.Bounds.Basic",
+      "Mathlib.Order.SetNotation"
+    ],
+    "Mathlib.Order.Hom.Set": [
+      "Mathlib.Logic.Equiv.Set",
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Order.Interval.Set.Defs",
+      "Mathlib.Order.WellFounded",
+      "Mathlib.Tactic.MinImports"
+    ],
+    "Mathlib.Data.Set.Prod": [
+      "Mathlib.Data.Set.Image",
+      "Mathlib.Data.SProd",
+      "Mathlib.Data.Sum.Basic"
+    ],
+    "Mathlib.Control.ULift": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Logic.Equiv.Basic": [
+      "Mathlib.Logic.Equiv.Option",
+      "Mathlib.Logic.Equiv.Sum",
+      "Mathlib.Logic.Function.Conjugate",
+      "Mathlib.Tactic.Lift",
+      "Mathlib.Data.Int.Notation"
+    ],
+    "Mathlib.Order.Bounds.Basic": [
+      "Mathlib.Order.Antisymmetrization",
+      "Mathlib.Order.Bounds.Defs",
+      "Mathlib.Order.Directed",
+      "Mathlib.Order.BoundedOrder.Monotone",
+      "Mathlib.Order.Interval.Set.Basic"
+    ]
+  },
+  "compiler_run": false,
+  "live_caller_rewired": false
+}
