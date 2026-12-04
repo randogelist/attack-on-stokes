@@ -5,3 +5,11 @@ This additive candidate compares the existing Init-only Nativizer05 predicate co
 ## N04.3 — measurable window continuity
 
 `WindowContinuity.lean` specializes the pinned Mathlib continuity-from-below and continuity-from-above proofs to the exact MMSM window setting (Nat-indexed measurable sets and a probability law). It uses the project-owned Nativizer02 first-occurrence decomposition and measure-additivity interfaces. The six local declarations and residual dependency edges are recorded in `WINDOW_CONTINUITY.json`; upstream theorem excerpts are retained in `UPSTREAM_WINDOW_CONTINUITY.txt`. A concurrent caller edit prevented safe rewiring; the local candidate is retained separately. This is declaration-level extraction/adaptation, not a second complete Mathlib module cutout. The shared Mathlib structures remain. Uncompiled; no verified replacement marker.
+
+The alternate receiving module `WindowContinuityReceiver.lean` exports
+`BTierLeanTreeMirror.MMSM.window_mass_native04` with the exact live
+`window_mass` signature (only its declaration name differs). Native
+work-check target: `+BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuityReceiver:leanArts`
+in package `B-Tier-Lean-Tree-Mirror`. This preserves the concurrently installed
+Nativizer05 caller while making N04.3 independently addressable. No compile
+request has been submitted.

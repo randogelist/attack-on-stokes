@@ -6,7 +6,7 @@
   "project_source_revision": "9632dd11133969ec5a50e267a78c385bde8f1e04",
   "live_caller": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
   "live_caller_rewired": false,
-  "original_theorem_statement_preserved": false,
+  "original_theorem_statement_preserved": true,
   "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/WindowContinuity.lean",
   "source_excerpts": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/UPSTREAM_WINDOW_CONTINUITY.txt",
   "upstream_endpoints": [
@@ -78,5 +78,16 @@
   "shared_mathlib_foundations_retained": true,
   "whole_module_import_closure_for_new_measure_cluster": false,
   "compiler_run": false,
-  "verified_replacement": false
+  "verified_replacement": false,
+  "original_theorem_statement_scope": "Live Window.lean remains untouched. The alternate receiving theorem uses the exact same signature except its name.",
+  "receiver": {
+    "path": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/WindowContinuityReceiver.lean",
+    "declaration": "BTierLeanTreeMirror.MMSM.window_mass_native04",
+    "original_signature": "theorem window_mass [MeasurableSpace D]\n    (μ : Measure D) [IsProbabilityMeasure μ]\n    (c : Cost W) (hS : ∀ m k, MeasurableSet (finiteTraces W c m k)) :\n    μ W.allAdmitted = ⨅ m, ⨆ k, μ (finiteTraces W c m k)",
+    "signature_source_commit": "f210ac5c1c1d0d3cabc3b639f25d9506e620512c",
+    "package": "B-Tier-Lean-Tree-Mirror",
+    "native_work_target": "+BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuityReceiver:leanArts",
+    "live_caller_unchanged": true,
+    "compiler_run": false
+  }
 }
