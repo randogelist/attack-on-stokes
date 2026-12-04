@@ -41,5 +41,3 @@ build PriorityBase/CanonicalIdentities \
   +PriorityIdentities.FourierPhasePower:leanArts \
   +PriorityIdentities.PhasePowerEuclidean:leanArts \
   +PriorityIdentities.HelicalCrossSpectrum:leanArts
-build LeanCutout/CompilePackets/AHVRPNT +AHVRPNTChecks.PriorityBase:leanArts
-(cd "$root/LeanCutout/CompilePackets/AHVRPNT" && lake env lean "$root/PriorityBase/AHVRPNT/CharacterReconstruction.lean")

@@ -1,0 +1,25 @@
+{
+  "WORKED_THROUGH_BEGIN": {
+    "former_path": "PriorityBase/AHVRPNT/worker-receipt.json",
+    "original_blob": "d6aeb713dfe63e6de923d356f7029a738d512730",
+    "source_parent": "4a60065cddc99593fbdfd5fe361de3a460401f67",
+    "disposition": "retired historical AHVRPNT worker receipt outside the active MMSM goal",
+    "evidence_promotion": "none"
+  },
+  "historical_record": {
+    "endpoint": "AHVRPNT",
+    "declarations": [
+      "PriorityBase.AHVRPNT.principal_reconstruction"
+    ],
+    "source_revision": "fde3d8002ae1b2c7186f1e597c12e3d3cfddb184",
+    "compiler": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "artifact_sha256": "04151575d487265abc1d822c0c0f31c0b22e84ceae5c30b4cc7e6ef1fcc69161",
+    "verification": "native warm replay and exact declaration import",
+    "current_status": "historical only; not current MMSM evidence"
+  },
+  "WORKED_THROUGH_END": {
+    "filename_state": "_done",
+    "original_recoverable_from_git_history": true
+  }
+}

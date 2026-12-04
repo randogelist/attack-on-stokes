@@ -1,0 +1,11 @@
+# WORKED_THROUGH_BEGIN
+# former_path: .github/actions/leaner-cached/action.yml
+# original_blob: dcc3356c03d8e83b97dac1562b4949414aaf05d2
+# source_parent: 4a60065cddc99593fbdfd5fe361de3a460401f67
+# disposition: retired orphaned local GitHub composite action
+# reason: main contains no .github/workflows consumer and no current reference; native work is governed by CI_WORKFLOW.md and ci/workflow.json through an explicitly assigned E: worker
+# evidence_promotion: none
+#
+# The complete original action remains recoverable from the original blob and Git history.
+# filename_state: _done
+# WORKED_THROUGH_END
