@@ -67,8 +67,7 @@ theorem charge_as_energy (v : E) :
   have f0 : f 0=0 := by simp [f]
   calc
     _ = ∫⁻ k, f k ∂Measure.count := by
-      rw [lintegral_count]
-      rfl
+      rw [lintegral_count] <;> rfl
     _ = ∫⁻ k : K q, f k.val ∂Measure.count :=
       SpatialFlux.Periodic.omit_zero f f0
     _ = ∫⁻ k : K q, ENNReal.ofReal (radius q k^(q+1) *
@@ -106,8 +105,7 @@ theorem weak_fourier_reality (v : E) (k : Fin (q+2) → ℤ) (i : Fin (q+2)) :
     rw [← L.integral_comp_comm (O2PeriodicKineticCalibration.fourier_integrable (q+2) v l)]
     apply integral_congr_ae
     filter_upwards with x
-    rw [map_smul]
-    rfl
+    rw [map_smul] <;> rfl
   rw [e,e,← integral_conj]
   apply integral_congr_ae
   filter_upwards with x
@@ -141,7 +139,7 @@ private theorem path_coeff_constraints (p : LHPath M ν a) {t : ℝ} (ht : 0 ≤
       convert h using 1
       apply Finset.sum_congr rfl
       intro i _
-      simp [C,O2PeriodicGradientReadout.angular,model,CriticalDuhamel.Periodic.model,
+      simp [C,O2PeriodicGradientReadout.angular,O4PeriodicHalfLine.model,CriticalDuhamel.Periodic.model,
         FourierTrace.periodic,mul_assoc]
     exact (mul_eq_zero.mp he).resolve_left hC
 
@@ -276,7 +274,8 @@ private theorem charge_aeMeasurable (p : LHPath M ν a) :
   · simp [hk]
   · simp only [hk,if_false]
     have hc := (O2PeriodicModalIntegrability.modal_continuous p k).norm.pow 2
-    exact (continuousOn_const.mul hc).aemeasurable measurableSet_Ici |>.ennreal_ofReal
+    exact ((continuousOn_const.mul hc).aestronglyMeasurable
+      measurableSet_Ici).aemeasurable.ennreal_ofReal
 
 /-- Finiteness of the actual normalized action implies finiteness
 of the unnormalized fourth-power integral and of its midpoint
@@ -340,7 +339,7 @@ theorem GGH_PERIODIC_MIDPOINT_OF_FINITE_ACTION (hν : 0<ν)
       apply lintegral_congr_ae
       filter_upwards [normeq] with t ht
       rw [ht,← pow_mul]
-      norm_num [← ENNReal.rpow_natCast]
+      norm_num [ENNReal.rpow_natCast]
     simpa using eq.trans_lt hi
   let b := hLp.toLp (midpointSlice q p)
   refine ⟨b,?_,?_⟩
