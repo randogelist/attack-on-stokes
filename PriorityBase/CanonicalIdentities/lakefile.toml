@@ -595,7 +595,7 @@ globs = ["MeasuremanPeriodicData", "MeasuremanSmoothFields"]
 
 [[lean_lib]]
 name = "QNSEDLocalization"
-srcDir = "../../parallel-bridge-workflow/stage_1/D1-TRANSFER"
+srcDir = "../../Spine/lateral/D1-TRANSFER"
 roots = []
 globs = ["LocalizedDatum"]
 
