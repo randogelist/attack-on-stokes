@@ -1,0 +1,182 @@
+O5 — HOMOGENEOUS FOURIER SOBOLEV EMBEDDING AND SERRIN BOUND
+Status: complete analytical derivation of the spatial inequalities;
+Lean scalar interpolation and exponent candidates prepared.
+Not a native Lean pass or O5 admission.
+
+1. ORIGINAL PHYSICAL SPECTRAL MODEL
+
+Fix d >= 2 and Omega in {R^d,T^d}. Use the original L2 field
+u and the exact Fourier transform from DimensionalGGHMMSM.
+On T^d impose the original zero-mean condition. It is essential for
+the homogeneous embedding. No zero-mean condition is imposed on R^d.
+
+In frequency space use xi in R^d with Lebesgue measure, or
+k in Z^d \ {0} with counting measure. Write z for a frequency,
+rho(z)=2*pi*|z|, and F(z)=hat u(z), using the actual finite-dimensional
+Euclidean component norm. Write dm for the indicated frequency measure.
+The exact spectral moment is
+    A^2 = integral rho(z)^(2s) |F(z)|^2 dm(z).
+For the two applications 2s=1 or d-1, this is precisely wholeSq/torusSq
+of the original module. No alternative norm is substituted.
+
+Let 0<s<d/2, alpha=(d-2s)/2 and p=2d/(d-2s).
+Then alpha>0, p>2 and alpha*(p-2)=2s.
+
+2. WEIGHTED LOW-FREQUENCY VOLUME
+
+There is a finite V_d with
+    m({0<rho<=R}) <= V_d R^d, R>0.
+For R^d take V_d=vol(B_1)/(2*pi)^d.
+For the lattice, the set is empty for R<2*pi. For R>=2*pi its
+cardinality is at most (2 floor(R/(2*pi))+1)^d <= (3R/(2*pi))^d.
+Thus V_d=(3/(2*pi))^d is a sufficient lattice choice.
+
+Split the punctured frequency ball into disjoint dyadic shells
+    2^(-j-1) R < rho <= 2^(-j) R, j>=0.
+On this shell the negative power is bounded by
+    rho^(-2s) <= (2^(-j-1) R)^(-2s).
+Summing their measures times this bound gives
+    integral_{0<rho<=R} rho^(-2s) dm
+      <= V_d 2^(2s) R^(d-2s) sum_{j>=0} 2^(-j(d-2s))
+      = L^2 R^(2 alpha),
+where
+    L = sqrt(V_d 2^(2s)/(1-2^(-(d-2s)))).
+All terms are nonnegative. The series converges because d-2s>0.
+The Euclidean zero frequency is null and the lattice zero frequency
+was removed by the original mean-zero condition.
+
+3. STRONG EMBEDDING BY ONE SPLIT AND LAYER CAKE
+
+Assume A<infinity. If A=0, weighted Fourier energy vanishes, and
+Plancherel together with the zero-mode convention gives u=0 in L2.
+Otherwise A>0.
+
+For R>0 let u_lo and u_hi be the inverse Fourier transforms of
+F 1_{rho<=R} and F 1_{rho>R}. For the Euclidean transform the low
+spectrum lies in L1 as well as L2 by weighted Cauchy--Schwarz:
+    integral_{rho<=R} |F| dm
+      <= (integral rho^(2s)|F|^2 dm)^(1/2)
+          (integral_{0<rho<=R} rho^(-2s) dm)^(1/2)
+      <= L A R^alpha.
+Its absolutely convergent inverse integral represents its L2 inverse
+by Fourier inversion compatibility. In the periodic case this is a
+finite Fourier sum. Thus on either domain
+    ||u_lo||_infinity <= L A R^alpha,
+    ||u_hi||_2^2 = integral_{rho>R} |F|^2 dm,
+    u=u_lo+u_hi as L2 classes.
+
+For lambda>0 take R(lambda)=(lambda/(2 L A))^(1/alpha).
+The low part has norm at most lambda/2. Chebyshev on the high part gives
+    measure{x: |u(x)|>lambda}
+       <= 4 lambda^(-2) integral_{rho>R(lambda)} |F|^2 dm.
+The right side is a measurable function of lambda (Tonelli for a
+nonnegative jointly measurable frequency threshold indicator).
+
+Use the exact extended-valued layer-cake identity and Tonelli:
+    integral |u|^p
+      = p integral_0^infty lambda^(p-1) measure{|u|>lambda} dlambda
+      <= 4p integral |F(z)|^2
+             (integral_0^(2 L A rho(z)^alpha) lambda^(p-3) dlambda) dm(z)
+      = [4p/(p-2)] (2 L A)^(p-2)
+             integral rho^(alpha(p-2)) |F|^2 dm
+      = [4p/(p-2)] (2 L)^(p-2) A^p.
+The endpoint of the inner interval has zero Lebesgue measure.
+Here p>2 is essential, and alpha(p-2)=2s gives the last identity.
+No prior Lp membership is used, since all layer-cake integrals are
+nonnegative extended integrals until the final finite bound.
+
+Taking p-th roots proves, on both original domains,
+    ||u||_{2d/(d-2s)} <= C_{d,s,Omega} ||u||_{dot H^s},
+with an explicit sufficient constant
+    C_{d,s,Omega} = (4p/(p-2) * (2L)^(p-2))^(1/p).
+This is a strong Lp estimate, not just a weak distributional bound.
+It uses only Fourier inversion, Plancherel, spectral volume, weighted
+Cauchy--Schwarz and layer cake. No new HLS theorem is assumed.
+
+4. ENERGY INTERPOLATION AND EXACT SERRIN EXPONENTS
+
+For any real L2 field w with weak gradient in L2, spectral Cauchy--Schwarz
+gives
+    integral rho |hat w|^2 dm
+       <= (integral |hat w|^2 dm)^(1/2)
+          (integral rho^2 |hat w|^2 dm)^(1/2)
+       = ||w||_2 ||grad w||_2.
+Use actual gradient calibration, not a separately postulated energy norm.
+On the torus the same inequality holds after removing the zero mode
+(the unweighted sum is at most the full L2 energy).
+
+Apply the embedding at s=1/2. Since d>=2, this is strictly below d/2.
+With q=2d/(d-1), obtain
+    ||w||_q <= C_{d,1/2,Omega} sqrt(||w||_2 ||grad w||_2).
+
+Apply the same embedding to u at s=(d-1)/2. This also lies strictly
+between 0 and d/2, and p=2d. Obtain
+    ||u||_{2d} <= C_{d,(d-1)/2,Omega} sqrt(midpoint(d,Omega,u)).
+Here midpoint is the SQUARED norm, so its fourth-power norm is
+midpoint^2, exactly as in the original MMSM action.
+
+For w=v-u, both paths are mean-zero on the torus. By the pointwise
+Euclidean contraction estimate and Holder with exponents (2d,q,2),
+    |B(w,w,u)| <= ||u||_{2d} ||w||_q ||grad w||_2
+                <= K sqrt(midpoint(u)) ||grad w||_2
+                     sqrt(||w||_2 ||grad w||_2),
+where K is the product of the two embedding constants.
+The physical B is the integral of (w . grad) w . u. No arbitrary
+abstract trilinear form is substituted for the physical term.
+
+In the notation of O5_GradientHandoff:
+    M=midpoint(u), X=||G(u)-G(v)||_2, Y=||u-v||_2,
+    2*N <= 2*K*sqrt(M)*X*sqrt(Y*X).
+This is precisely the remaining pointwise spatial comparison bound.
+Young absorption gives
+    2*N <= nu X^2 + 2 K^4 nu^(-3) M^2 Y^2.
+The coefficient is integrable whenever the designated prefix has
+finite midpoint action. There is no assumption that the competing
+weak path has finite midpoint action.
+
+5. THE MIXED-NORM TIME SUPPLY
+
+On any finite window I with positive viscosity, finite midpoint action
+A_I(u) means
+    integral_I midpoint(u(t))^2 dt = nu^3 A_I(u) < infinity.
+Hence
+    integral_I ||u(t)||_{2d}^4 dt
+       <= C_{d,(d-1)/2,Omega}^4 nu^3 A_I(u).
+For every energy-class path v (including u and w),
+    integral_I ||v(t)||_q^4 dt
+       <= C_{d,1/2,Omega}^4
+            (ess sup_I ||v(t)||_2^2) integral_I ||grad v(t)||_2^2 dt.
+With 1/(2d)+1/q=1/2, the two velocity factors multiply into
+L2_t L2_x and the gradient pairs in L2_t L2_x.
+The physical integrated convection term is absolutely integrable.
+These scalar bounds also supply the mixed-norm sizes required by
+O5_MixedNormLimit; the actual Bochner representatives and
+regularized test convergence must still be calibrated in Lean.
+
+6. EXACT NATIVE FORMALIZATION STATUS
+
+O5_SpectralInterpolation.lean prepares:
+  - ENNReal spectral Cauchy--Schwarz for arbitrary frequency measure;
+  - the corresponding real weighted moments;
+  - the original Euclidean order-one moment interpolation;
+  - the layer-cake exponent identities and scalar Serrin handoff;
+  - the fourth-power energy interpolation estimate.
+
+Outstanding native proof steps for this spatial module:
+  - the discrete counting-measure specialization and zero-mode handling;
+  - actual inverse-transform low/high decomposition and L1 bound,
+    for all original energy classes;
+  - the weighted spectral volume bound (including lattice counting);
+  - the extended layer-cake inequality and Tonelli calculation;
+  - conversion of the resulting finite integral to native MemLp/Lp,
+    and the physical vector Holder contraction.
+Existing mathlib ENNReal Holder and layer-cake theorem signatures were
+inspected at the pinned revision when accessible. Other pinned source
+requests intermittently returned 404; no revision substitution occurred.
+
+The analytical spatial estimate is derived here, not Lean-verified.
+The original witness regularization/cross balance, time-local
+momentum capture, finite-action strong continuity, covariance
+identification and the native build remain separate O5 obligations.
+No worker was assigned, and no local Lean/Lake/kernel audit,
+CI polling, or explicit hashing was performed.
