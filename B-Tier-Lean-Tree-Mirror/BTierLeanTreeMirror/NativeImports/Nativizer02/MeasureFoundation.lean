@@ -15,9 +15,12 @@ Measure/NullMeasurable.lean, Measure/AEDisjoint.lean.
 Canonical Mathlib structures, outer-measure fields, ENNReal and elementary
 set/filter/encoding infrastructure remain the foundation. The selected
 proof bodies below are local; no claim of full import independence.
+Batch N02.3 additionally localizes countable encoding and the measurable-hull
+choice; its actual hull is now project-owned, not the canonical Mathlib
+choice function. Public MMSM caller statements are unchanged.
 PREPARED_UNCOMPILED.
 -/
-import Mathlib.MeasureTheory.Measure.NullMeasurable
+import BTierLeanTreeMirror.NativeImports.Nativizer02.HullCore
 
 open Set Filter Function MeasureTheory Measure ENNReal Encodable
 open scoped ENNReal Function BigOperators
@@ -30,21 +33,16 @@ section Outer
 
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α} {s t : Set α}
 
-theorem measure_empty : μ ∅ = 0 := OuterMeasureClass.measure_empty μ
+theorem measure_empty : μ ∅ = 0 := μ.toOuterMeasure.empty
 
 theorem measure_mono (h : s ⊆ t) : μ s ≤ μ t :=
-  OuterMeasureClass.measure_mono μ h
+  μ.toOuterMeasure.mono h
 
 theorem measure_mono_null (h : s ⊆ t) (ht : μ t = 0) : μ s = 0 :=
   eq_bot_mono (measure_mono h) ht
 
-theorem measure_iUnion_le [Countable ι] (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑' i, μ (s i) := by
-  refine rel_iSup_tsum μ measure_empty (· ≤ ·) (fun t ↦ ?_) _
-  calc
-    μ (⋃ i, t i) = μ (⋃ i, disjointed t i) := by rw [iUnion_disjointed]
-    _ ≤ ∑' i, μ (disjointed t i) :=
-      OuterMeasureClass.measure_iUnion_nat_le _ _ (disjoint_disjointed _)
-    _ ≤ ∑' i, μ (t i) := by gcongr; exact disjointed_subset ..
+theorem measure_iUnion_le [Countable ι] (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑' i, μ (s i) :=
+  CountableCore.outerMeasure_iUnion_le μ.toOuterMeasure s
 
 theorem measure_biUnion_le {I : Set ι} (μ : Measure α) (hI : I.Countable) (s : ι → Set α) :
     μ (⋃ i ∈ I, s i) ≤ ∑' i : I, μ (s i) := by
@@ -94,21 +92,28 @@ theorem measure_mono_ae (H : s ≤ᵐ[μ] t) : μ s ≤ μ t :=
 theorem measure_congr (H : s =ᵐ[μ] t) : μ s = μ t :=
   le_antisymm (measure_mono_ae H.le) (measure_mono_ae H.symm.le)
 
+open scoped Classical in
+irreducible_def toMeasurable (μ : Measure α) (s : Set α) : Set α :=
+  if h : ∃ t, t ⊇ s ∧ MeasurableSet t ∧ t =ᵐ[μ] s then h.choose else
+    if h' : ∃ t, t ⊇ s ∧ MeasurableSet t ∧
+      ∀ u, MeasurableSet u → μ (t ∩ u) = μ (s ∩ u) then h'.choose
+    else (HullCore.exists_measurable_superset μ s).choose
+
 theorem subset_toMeasurable (μ : Measure α) (s : Set α) : s ⊆ toMeasurable μ s := by
-  rw [toMeasurable_def]; split_ifs with hs h's
-  exacts [hs.choose_spec.1, h's.choose_spec.1, (exists_measurable_superset μ s).choose_spec.1]
+  rw [MeasureFoundation.toMeasurable_def]; split_ifs with hs h's
+  exacts [hs.choose_spec.1, h's.choose_spec.1, (HullCore.exists_measurable_superset μ s).choose_spec.1]
 
 theorem measurableSet_toMeasurable (μ : Measure α) (s : Set α) :
     MeasurableSet (toMeasurable μ s) := by
-  rw [toMeasurable_def]; split_ifs with hs h's
+  rw [MeasureFoundation.toMeasurable_def]; split_ifs with hs h's
   exacts [hs.choose_spec.2.1, h's.choose_spec.2.1,
-          (exists_measurable_superset μ s).choose_spec.2.1]
+          (HullCore.exists_measurable_superset μ s).choose_spec.2.1]
 
 theorem measure_toMeasurable (s : Set α) : μ (toMeasurable μ s) = μ s := by
-  rw [toMeasurable_def]; split_ifs with hs h's
+  rw [MeasureFoundation.toMeasurable_def]; split_ifs with hs h's
   · exact measure_congr hs.choose_spec.2.2
   · simpa only [inter_univ] using h's.choose_spec.2.2 univ MeasurableSet.univ
-  · exact (exists_measurable_superset μ s).choose_spec.2.2
+  · exact (HullCore.exists_measurable_superset μ s).choose_spec.2.2
 
 theorem exists_measurable_superset_ae_eq (h : NullMeasurableSet s μ) :
     ∃ t ⊇ s, MeasurableSet t ∧ t =ᵐ[μ] s := by
@@ -120,7 +125,7 @@ theorem exists_measurable_superset_ae_eq (h : NullMeasurableSet s μ) :
     simpa only [union_empty] using hst.symm.union this
 
 theorem toMeasurable_ae_eq (h : NullMeasurableSet s μ) : toMeasurable μ s =ᵐ[μ] s := by
-  rw [toMeasurable_def, dif_pos (exists_measurable_superset_ae_eq h)]
+  rw [MeasureFoundation.toMeasurable_def, dif_pos (exists_measurable_superset_ae_eq h)]
   exact (exists_measurable_superset_ae_eq h).choose_spec.2.2
 
 theorem compl_toMeasurable_compl_ae_eq (h : NullMeasurableSet s μ) : (toMeasurable μ sᶜ)ᶜ =ᵐ[μ] s :=
@@ -183,10 +188,10 @@ include P0 m0 PU mU in
 theorem extend_iUnion {β} [Countable β] {f : β → Set α} (hd : Pairwise (Disjoint on f))
     (hm : ∀ i, P (f i)) : MeasureTheory.extend m (⋃ i, f i) = ∑' i, MeasureTheory.extend m (f i) := by
   cases nonempty_encodable β
-  rw [← Encodable.iUnion_decode₂, ← tsum_iUnion_decode₂]
+  rw [← CountableCore.iUnion_decode₂, ← CountableCore.tsum_iUnion_decode₂]
   · exact
-      extend_iUnion_nat PU (fun n => Encodable.iUnion_decode₂_cases P0 hm)
-        (mU _ (Encodable.iUnion_decode₂_disjoint_on hd))
+      extend_iUnion_nat PU (fun n => CountableCore.iUnion_decode₂_cases P0 hm)
+        (mU _ (CountableCore.iUnion_decode₂_disjoint_on hd))
   · exact extend_empty P0 m0
 
 end ExtendSet

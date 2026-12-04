@@ -128,3 +128,60 @@ No existing MMSM public statement, caller source, lake manifest, toolchain or
 provider pin is changed in this batch. The previously edited callers inherit
 the deeper implementation through ProbabilityMass. No compiler request,
 local Lean/Lake/kernel audit, evidence promotion or verified replacement entry.
+
+## Batch N02.3 — countable encoding and measurable hulls
+
+Base: `c90a669f2248552bf4f8aedb0c1f9dc45e1d408a`. Classification: **PREPARED_UNCOMPILED**.
+
+New modules:
+- `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/CountableCore.lean` (12 declarations)
+- `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/HullCore.lean` (6 declarations)
+
+The existing MeasureFoundation adds one project-owned `toMeasurable`
+choice definition, reproducing the upstream three-case construction with a
+local fallback measurable superset. Its former local proof bodies now refer
+to this choice and the local countable encoding. Measure monotonicity and
+empty mass use the canonical outer-measure structure fields directly,
+rather than the generic OuterMeasureClass API. The countable subadditivity
+proof uses a least-index disjointification and the local additive encoding
+reduction. The lower-level HullCore approximation constructs a measurable
+superset as a countable intersection approaching the trim infimum.
+
+New declaration-level inventory (19 declarations):
+- `iSup_decode₂`
+- `iUnion_decode₂`
+- `iUnion_decode₂_cases`
+- `iUnion_decode₂_disjoint_on`
+- `tsum_iSup_decode₂`
+- `tsum_iUnion_decode₂`
+- `rel_iUnion_tsum`
+- `disjointedNat`
+- `disjointedNat_subset`
+- `disjoint_disjointedNat`
+- `iUnion_disjointedNat`
+- `outerMeasure_iUnion_le`
+- `outerMeasure_le_trim`
+- `outerMeasure_trim_eq_iInf`
+- `exists_measurable_superset_eq_trim`
+- `measure_trimmed`
+- `measure_eq_trim`
+- `exists_measurable_superset`
+- `toMeasurable`
+
+Additional pinned upstream sources:
+- [NatInt.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean)
+- [Encodable/Lattice.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Logic/Encodable/Lattice.lean)
+- [Disjointed.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Order/Disjointed.lean)
+- [Induced.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/OuterMeasure/Induced.lean)
+- [MeasureSpaceDef.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean)
+
+Remaining external boundaries include `inducedOuterMeasure_eq_iInf`,
+`OuterMeasure.le_trim_iff`, canonical outer measure and trim definitions and
+fields, `tsum_extend_zero`, elementary encoding, ENNReal limit and lattice
+facts, canonical measurable spaces/measure/probability types, and tactic and
+simp dependencies. Local source references do not establish a kernel-level
+transitive dependency audit or eliminate the Mathlib imports. The old
+MeasureFoundation hull lemmas are internal candidates; their statements now
+refer to the project-owned hull function. MMSM public statements and callers
+remain unchanged. No compiler request, local Lean/Lake/kernel audit, verified
+replacement entry or evidence promotion.
