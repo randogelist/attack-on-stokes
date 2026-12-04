@@ -524,6 +524,8 @@ globs = [
   "XRegular.QFAEnstrophyControl",
   "XRegular.QFAWeakCrossTest",
   "XRegular.QNSEDRestartClosure",
+  "XRegular.QFAQualitativeEndpoint",
+  "XRegular.QFAQualitativeRestart",
   "XRegular.QNSEDCompactness",
   "XRegular.QFACompactH1Edge",
   "XRegular.QFAComparisonEdges",
