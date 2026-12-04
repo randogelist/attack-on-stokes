@@ -76,7 +76,7 @@ theorem window_mass [MeasurableSpace D]
     intro i j hij a
     rintro ⟨x, hx, hk⟩
     exact ⟨x, hx, hk.trans hij⟩
-  unfold Windows.allAdmitted
+  change μ (⋂ m, W.admitted m) = ⨅ m, ⨆ k, μ (finiteTraces W c m k)
   rw [W.admitted_antitone.measure_iInter
     (fun m => (hm m).nullMeasurableSet) ⟨0, NativeImports.Nativizer02.ProbabilityMass.measure_ne_top μ _⟩]
   simp_rw [hmass]
