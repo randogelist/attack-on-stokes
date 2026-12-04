@@ -8162,6 +8162,2656 @@
         "Mathlib.Topology.Order.Real",
         "Mathlib.Topology.UniformSpace.Real"
       ]
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Subgroup.MulOpposite",
+      "path": "Mathlib/Algebra/Group/Subgroup/MulOpposite.lean",
+      "upstream_blob": "33ac81ae335e7a12c79d4ef6a4fdd2347de3607b",
+      "source_newlines": 127,
+      "imports": [
+        "Mathlib.Algebra.Group.Subgroup.Defs",
+        "Mathlib.Algebra.Group.Submonoid.MulOpposite"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Subgroup/MulOpposite.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "path": "Mathlib/Order/ConditionallyCompleteLattice/Basic.lean",
+      "upstream_blob": "f55de6c45230386d380f8b3c7e92819e1870f583",
+      "source_newlines": 882,
+      "imports": [
+        "Mathlib.Data.Set.Lattice",
+        "Mathlib.Order.ConditionallyCompleteLattice.Defs",
+        "Mathlib.Order.ConditionallyCompletePartialOrder.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/ConditionallyCompleteLattice/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Filter.Tendsto",
+      "path": "Mathlib/Order/Filter/Tendsto.lean",
+      "upstream_blob": "7f85e578caf6eb1d37a45af5203cd059335be9b8",
+      "source_newlines": 312,
+      "imports": [
+        "Mathlib.Order.Filter.Basic",
+        "Mathlib.Order.Filter.Map"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Filter/Tendsto.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Filter.Prod",
+      "path": "Mathlib/Order/Filter/Prod.lean",
+      "upstream_blob": "9ba0b26e290fe850ba43a785d59881ff873a8936",
+      "source_newlines": 558,
+      "imports": [
+        "Mathlib.Order.Filter.Tendsto"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Filter/Prod.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Set.Finite.Basic",
+      "path": "Mathlib/Data/Set/Finite/Basic.lean",
+      "upstream_blob": "ad8fe01d4490f17d37511780d69b2a5411e9dcf2",
+      "source_newlines": 966,
+      "imports": [
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Tactic.Nontriviality"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Set/Finite/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Finset.Lattice.Fold",
+      "path": "Mathlib/Data/Finset/Lattice/Fold.lean",
+      "upstream_blob": "399d42aaf91c1b9f37a1d27743e9ef104e4689db",
+      "source_newlines": 813,
+      "imports": [
+        "Mathlib.Data.Finset.Fold",
+        "Mathlib.Data.Finset.Sum",
+        "Mathlib.Data.Multiset.Lattice",
+        "Mathlib.Data.Set.BooleanAlgebra",
+        "Mathlib.Order.Hom.BoundedLattice",
+        "Mathlib.Order.Nat"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Finset/Lattice/Fold.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Constructions",
+      "path": "Mathlib/Topology/Constructions.lean",
+      "upstream_blob": "2b7a4896b7af9ccdb23e9a9e320e5c2a7b235ecc",
+      "source_newlines": 1441,
+      "imports": [
+        "Mathlib.Algebra.Group.TypeTags.Basic",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Data.Finset.Piecewise",
+        "Mathlib.Data.SetLike.Basic",
+        "Mathlib.Order.Filter.Cofinite",
+        "Mathlib.Order.Filter.Curry",
+        "Mathlib.Topology.Constructions.SumProd",
+        "Mathlib.Topology.NhdsSet",
+        "Mathlib.Topology.WithTopology"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Constructions.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Tactic.SetLike",
+      "path": "Mathlib/Tactic/SetLike.lean",
+      "upstream_blob": "88530cf01633ed76b303237d722972d04add99db",
+      "source_newlines": 57,
+      "imports": [
+        "Aesop.Frontend",
+        "Batteries.Util.LibraryNote",
+        "Mathlib.Init"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Tactic/SetLike.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Nat.SuccPred",
+      "path": "Mathlib/Data/Nat/SuccPred.lean",
+      "upstream_blob": "9627a37cc541a855b76427a0b19303f948a38248",
+      "source_newlines": 97,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Nat",
+        "Mathlib.Algebra.Ring.Nat",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
+        "Mathlib.Algebra.Order.Sub.Unbundled.Basic",
+        "Mathlib.Algebra.Order.SuccPred",
+        "Mathlib.Data.Fin.Basic",
+        "Mathlib.Order.Nat",
+        "Mathlib.Order.SuccPred.Archimedean",
+        "Mathlib.Order.SuccPred.WithBot"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Nat/SuccPred.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.End",
+      "path": "Mathlib/Algebra/Group/End.lean",
+      "upstream_blob": "f2ad7a65fbacbf4a62ed3cef00c637a585a695ae",
+      "source_newlines": 802,
+      "imports": [
+        "Mathlib.Algebra.Group.Equiv.TypeTags",
+        "Mathlib.Algebra.Group.Pi.Basic",
+        "Mathlib.Algebra.Group.Prod",
+        "Mathlib.Algebra.Group.Units.Equiv",
+        "Mathlib.Data.Set.Basic",
+        "Mathlib.Tactic.Common",
+        "Mathlib.Tactic.Attr.Register"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/End.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.EMetricSpace.Diam",
+      "path": "Mathlib/Topology/EMetricSpace/Diam.lean",
+      "upstream_blob": "a2df423701992f0540f4a4d864c7d10459847cdc",
+      "source_newlines": 187,
+      "imports": [
+        "Mathlib.Topology.EMetricSpace.Pi"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/EMetricSpace/Diam.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Ring.Real",
+      "path": "Mathlib/Topology/Algebra/Ring/Real.lean",
+      "upstream_blob": "8881aa518447b3eaca2c0963688437172727c5cd",
+      "source_newlines": 129,
+      "imports": [
+        "Mathlib.Data.EReal.Operations",
+        "Mathlib.Topology.Algebra.Order.Field",
+        "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
+        "Mathlib.Topology.Bornology.Real",
+        "Mathlib.Topology.Instances.Int",
+        "Mathlib.Topology.Order.MonotoneContinuity",
+        "Mathlib.Topology.Order.Real",
+        "Mathlib.Topology.UniformSpace.Real"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Ring/Real.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.ContinuousMap.Basic",
+      "path": "Mathlib/Topology/ContinuousMap/Basic.lean",
+      "upstream_blob": "70dfd5b8693d60eebc4117feccab117d39201472",
+      "source_newlines": 517,
+      "imports": [
+        "Mathlib.Data.Set.UnionLift",
+        "Mathlib.Topology.ContinuousMap.Defs",
+        "Mathlib.Topology.Homeomorph.Defs",
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/ContinuousMap/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+      "path": "Mathlib/Algebra/Order/Group/Pointwise/Interval.lean",
+      "upstream_blob": "f90a9b4e3c43b89fb032b819baded1ad79fdb399",
+      "source_newlines": 903,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Defs",
+        "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Algebra.Order.Group.MinMax",
+        "Mathlib.Algebra.Order.Interval.Set.Monoid",
+        "Mathlib.Order.Interval.Set.OrderIso",
+        "Mathlib.Order.Interval.Set.UnorderedInterval",
+        "Mathlib.Algebra.Group.Pointwise.Set.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Group/Pointwise/Interval.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Pi",
+      "path": "Mathlib/Topology/MetricSpace/Pseudo/Pi.lean",
+      "upstream_blob": "a4d0deb374ca70cd1db31910b7e1b82e5eae4209",
+      "source_newlines": 181,
+      "imports": [
+        "Mathlib.Data.ENNReal.Lemmas",
+        "Mathlib.Topology.Bornology.Constructions",
+        "Mathlib.Topology.EMetricSpace.Pi",
+        "Mathlib.Topology.MetricSpace.Pseudo.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/Pseudo/Pi.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.ProperSpace",
+      "path": "Mathlib/Topology/MetricSpace/ProperSpace.lean",
+      "upstream_blob": "818ccb53b6b04d544d55007586b54ee21b3f5c45",
+      "source_newlines": 151,
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+        "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+        "Mathlib.Topology.MetricSpace.Pseudo.Pi",
+        "Mathlib.Topology.Order.IsLUB"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/ProperSpace.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Order.Compact",
+      "path": "Mathlib/Topology/Order/Compact.lean",
+      "upstream_blob": "676c1bf5eb219ad6da734a31ac967130757e1421",
+      "source_newlines": 548,
+      "imports": [
+        "Mathlib.Topology.Algebra.Support",
+        "Mathlib.Topology.Order.IntermediateValue",
+        "Mathlib.Topology.Order.IsLUB",
+        "Mathlib.Topology.Order.LocalExtr"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Order/Compact.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Order.MonotoneContinuity",
+      "path": "Mathlib/Topology/Order/MonotoneContinuity.lean",
+      "upstream_blob": "35c632f5aff769ab65dd5fc79636d9b2f644a519",
+      "source_newlines": 305,
+      "imports": [
+        "Mathlib.Topology.Homeomorph.Defs",
+        "Mathlib.Topology.Order.LeftRightNhds"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Order/MonotoneContinuity.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.Real",
+      "path": "Mathlib/Topology/UniformSpace/Real.lean",
+      "upstream_blob": "ca0477d4aa612b65288e18f0d30a2fa11032c5fe",
+      "source_newlines": 66,
+      "imports": [
+        "Mathlib.Topology.ContinuousMap.Basic",
+        "Mathlib.Topology.MetricSpace.Cauchy"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/UniformSpace/Real.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Submonoid.MulOpposite",
+      "path": "Mathlib/Algebra/Group/Submonoid/MulOpposite.lean",
+      "upstream_blob": "48715caa338ad499ee6264cf3103e2eaf00bc531",
+      "source_newlines": 187,
+      "imports": [
+        "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
+        "Mathlib.Algebra.Group.Submonoid.Basic",
+        "Mathlib.Algebra.Group.Opposite"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Submonoid/MulOpposite.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.ConditionallyCompleteLattice.Defs",
+      "path": "Mathlib/Order/ConditionallyCompleteLattice/Defs.lean",
+      "upstream_blob": "c534b3172d6739dacd8827747bfdafb9a0fdc120",
+      "source_newlines": 180,
+      "imports": [
+        "Mathlib.Order.Bounds.Basic",
+        "Mathlib.Order.SetNotation",
+        "Mathlib.Order.WellFounded"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/ConditionallyCompleteLattice/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Constructions.SumProd",
+      "path": "Mathlib/Topology/Constructions/SumProd.lean",
+      "upstream_blob": "ff2a20dc397df5309720b3f7c1fdbe83244dfbfc",
+      "source_newlines": 1073,
+      "imports": [
+        "Mathlib.Topology.Homeomorph.Defs",
+        "Mathlib.Topology.Maps.OpenQuotient",
+        "Mathlib.Topology.Separation.SeparatedNhds"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Constructions/SumProd.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.EMetricSpace.Pi",
+      "path": "Mathlib/Topology/EMetricSpace/Pi.lean",
+      "upstream_blob": "5b96678f747b7ed0e1aa170f066f0be42cd0caef",
+      "source_newlines": 93,
+      "imports": [
+        "Mathlib.Topology.EMetricSpace.Basic",
+        "Mathlib.Topology.UniformSpace.Pi"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/EMetricSpace/Pi.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.EReal.Operations",
+      "path": "Mathlib/Data/EReal/Operations.lean",
+      "upstream_blob": "ffd3ada1959d11a12d09189c36c5933eed5bee76",
+      "source_newlines": 910,
+      "imports": [
+        "Mathlib.Data.EReal.Basic",
+        "Batteries.Util.ProofWanted"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/EReal/Operations.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Order.Field",
+      "path": "Mathlib/Topology/Algebra/Order/Field.lean",
+      "upstream_blob": "7ae258bf5a369d52bdf44c85883429f5cf29b576",
+      "source_newlines": 317,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+        "Mathlib.Order.Filter.AtTopBot.Field",
+        "Mathlib.Topology.Algebra.Field",
+        "Mathlib.Topology.Algebra.Order.Group"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Order/Field.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
+      "path": "Mathlib/Topology/Algebra/IsUniformGroup/Defs.lean",
+      "upstream_blob": "6ef4e005cf55a1a86889883255a36ddf737ec95c",
+      "source_newlines": 715,
+      "imports": [
+        "Mathlib.Topology.UniformSpace.Basic",
+        "Mathlib.Topology.Algebra.Group.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/IsUniformGroup/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Bornology.Real",
+      "path": "Mathlib/Topology/Bornology/Real.lean",
+      "upstream_blob": "2c0f007db3f4352e05ae59032df6f357e28771b3",
+      "source_newlines": 35,
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Bounded",
+        "Mathlib.Topology.Order.Bornology"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Bornology/Real.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Instances.Int",
+      "path": "Mathlib/Topology/Instances/Int.lean",
+      "upstream_blob": "69cb8b310c8bb0a3e0e74dbb4062a22f09788558",
+      "source_newlines": 79,
+      "imports": [
+        "Mathlib.Data.Int.Interval",
+        "Mathlib.Data.Int.ConditionallyCompleteOrder",
+        "Mathlib.Topology.Instances.Discrete",
+        "Mathlib.Topology.MetricSpace.Bounded",
+        "Mathlib.Order.Filter.AtTopBot.Archimedean",
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Topology.Order.Bornology"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Instances/Int.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.ContinuousMap.Defs",
+      "path": "Mathlib/Topology/ContinuousMap/Defs.lean",
+      "upstream_blob": "f3a961ad2e07dea0cfb6c927764414c318e5d16c",
+      "source_newlines": 152,
+      "imports": [
+        "Mathlib.Data.FunLike.Basic",
+        "Mathlib.Tactic.Continuity",
+        "Mathlib.Tactic.Lift",
+        "Mathlib.Topology.Defs.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/ContinuousMap/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Homeomorph.Defs",
+      "path": "Mathlib/Topology/Homeomorph/Defs.lean",
+      "upstream_blob": "1a6cece2085aa57d65800673b3894eabf644957d",
+      "source_newlines": 569,
+      "imports": [
+        "Mathlib.Topology.ContinuousMap.Defs",
+        "Mathlib.Topology.Maps.OpenQuotient"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Homeomorph/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+      "path": "Mathlib/Algebra/Group/Pointwise/Set/Scalar.lean",
+      "upstream_blob": "cf7de00d2cf20ff00e3b974fc1bafae1ef446faa",
+      "source_newlines": 329,
+      "imports": [
+        "Mathlib.Algebra.Opposites",
+        "Mathlib.Algebra.Notation.Pi.Defs",
+        "Mathlib.Data.Set.NAry",
+        "Mathlib.Tactic.Monotonicity.Attr"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Pointwise/Set/Scalar.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Field.Basic",
+      "path": "Mathlib/Algebra/Order/Field/Basic.lean",
+      "upstream_blob": "f50b2c06f3020b5def59b4fb74ea6f05bd27f13e",
+      "source_newlines": 812,
+      "imports": [
+        "Mathlib.Algebra.Field.Basic",
+        "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+        "Mathlib.Algebra.Order.GroupWithZero.OrderIso",
+        "Mathlib.Algebra.Order.Ring.Abs",
+        "Mathlib.Data.Set.Monotone",
+        "Mathlib.Order.Bounds.OrderIso",
+        "Mathlib.Tactic.Positivity.Core"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Field/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Interval.Set.Monoid",
+      "path": "Mathlib/Algebra/Order/Interval/Set/Monoid.lean",
+      "upstream_blob": "d272521e25c660601ee216898f4ddbd5d878e784",
+      "source_newlines": 117,
+      "imports": [
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.Data.Set.Function",
+        "Mathlib.Order.Interval.Set.Basic",
+        "Mathlib.Algebra.Order.Monoid.Defs",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Interval/Set/Monoid.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.ENNReal.Lemmas",
+      "path": "Mathlib/Data/ENNReal/Lemmas.lean",
+      "upstream_blob": "5a6d41605da22aa1624fd5ec05a773bb51fe4fc6",
+      "source_newlines": 41,
+      "imports": [
+        "Mathlib.Algebra.Group.Indicator",
+        "Mathlib.Data.ENNReal.Basic",
+        "Mathlib.Data.Finset.Lattice.Fold"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/ENNReal/Lemmas.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Bornology.Constructions",
+      "path": "Mathlib/Topology/Bornology/Constructions.lean",
+      "upstream_blob": "8097fab3d59cec31a96f27d346de3770799e6ae6",
+      "source_newlines": 197,
+      "imports": [
+        "Mathlib.Algebra.Group.TypeTags.Basic",
+        "Mathlib.Topology.Bornology.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Bornology/Constructions.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+      "path": "Mathlib/Topology/MetricSpace/Pseudo/Defs.lean",
+      "upstream_blob": "a7f27cf04491d5e0d7d5a959bc2eb55a8e1d9f7c",
+      "source_newlines": 1297,
+      "imports": [
+        "Mathlib.Data.ENNReal.Real",
+        "Mathlib.Tactic.Bound.Attribute",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Topology.Bornology.Basic",
+        "Mathlib.Topology.EMetricSpace.Defs",
+        "Mathlib.Topology.UniformSpace.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/Pseudo/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+      "path": "Mathlib/Topology/MetricSpace/Pseudo/Basic.lean",
+      "upstream_blob": "0d1a6668760ace9c5aaebca8615b76f911019e3f",
+      "source_newlines": 288,
+      "imports": [
+        "Mathlib.Data.ENNReal.Real",
+        "Mathlib.Tactic.Bound.Attribute",
+        "Mathlib.Topology.EMetricSpace.Basic",
+        "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+        "Mathlib.Topology.Metrizable.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/Pseudo/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "path": "Mathlib/Topology/MetricSpace/Pseudo/Lemmas.lean",
+      "upstream_blob": "bd5e7cc7d3820491f99e382c0f3240ee6b99ff03",
+      "source_newlines": 127,
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
+        "Mathlib.Topology.Order.DenselyOrdered",
+        "Mathlib.Topology.UniformSpace.Compact"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/Pseudo/Lemmas.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Order.IsLUB",
+      "path": "Mathlib/Topology/Order/IsLUB.lean",
+      "upstream_blob": "c3dcdc6ce80b07cc83224c42d6dab63aa2c4faed",
+      "source_newlines": 461,
+      "imports": [
+        "Mathlib.Order.Filter.CountableInter",
+        "Mathlib.Topology.Order.LeftRightNhds"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Order/IsLUB.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Support",
+      "path": "Mathlib/Topology/Algebra/Support.lean",
+      "upstream_blob": "6724d9a28680cfee734a0e2be71203cd5ca0d9ee",
+      "source_newlines": 568,
+      "imports": [
+        "Mathlib.Algebra.Group.Submonoid.BigOperators",
+        "Mathlib.Algebra.GroupWithZero.Indicator",
+        "Mathlib.Algebra.Module.Basic",
+        "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+        "Mathlib.Topology.Homeomorph.Defs",
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Support.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Order.IntermediateValue",
+      "path": "Mathlib/Topology/Order/IntermediateValue.lean",
+      "upstream_blob": "c860a7b10030ec0bf2c28afa03b46bd489adb2f7",
+      "source_newlines": 971,
+      "imports": [
+        "Mathlib.Order.Interval.Set.Image",
+        "Mathlib.Order.CompleteLatticeIntervals",
+        "Mathlib.Topology.Order.DenselyOrdered",
+        "Mathlib.Topology.Order.Monotone",
+        "Mathlib.Topology.Connected.TotallyDisconnected"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Order/IntermediateValue.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Order.LocalExtr",
+      "path": "Mathlib/Topology/Order/LocalExtr.lean",
+      "upstream_blob": "371fea9ac08f6d3bd1481455d24d895fe6509966",
+      "source_newlines": 557,
+      "imports": [
+        "Mathlib.Order.Filter.Extr",
+        "Mathlib.Topology.ContinuousOn"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Order/LocalExtr.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Cauchy",
+      "path": "Mathlib/Topology/MetricSpace/Cauchy.lean",
+      "upstream_blob": "897bd81eec9f571453aa58a5533e12b1aab24cc1",
+      "source_newlines": 163,
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+        "Mathlib.Topology.EMetricSpace.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/Cauchy.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
+      "path": "Mathlib/Algebra/Group/Subsemigroup/MulOpposite.lean",
+      "upstream_blob": "c477bf9df23ae7ab62ae392c3ef314b8b11485f1",
+      "source_newlines": 178,
+      "imports": [
+        "Mathlib.Algebra.Group.Subsemigroup.Basic",
+        "Mathlib.Algebra.Opposites"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Subsemigroup/MulOpposite.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Submonoid.Basic",
+      "path": "Mathlib/Algebra/Group/Submonoid/Basic.lean",
+      "upstream_blob": "70af6fb8736879b105d2a17abfa50f695a6802a3",
+      "source_newlines": 417,
+      "imports": [
+        "Mathlib.Algebra.Group.Hom.Defs",
+        "Mathlib.Algebra.Group.Submonoid.Defs",
+        "Mathlib.Algebra.Group.Subsemigroup.Basic",
+        "Mathlib.Algebra.Group.Units.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Submonoid/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Maps.OpenQuotient",
+      "path": "Mathlib/Topology/Maps/OpenQuotient.lean",
+      "upstream_blob": "139d7c8ec14f05f234992f1b7a9be9e391a70b0a",
+      "source_newlines": 162,
+      "imports": [
+        "Mathlib.Topology.Maps.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Maps/OpenQuotient.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.EMetricSpace.Basic",
+      "path": "Mathlib/Topology/EMetricSpace/Basic.lean",
+      "upstream_blob": "2f755e399e3f56eb4936fdc3727d4c3e1b78f034",
+      "source_newlines": 353,
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Order.Interval.Finset.SuccPred",
+        "Mathlib.Data.Nat.SuccPred",
+        "Mathlib.Order.Interval.Finset.Nat",
+        "Mathlib.Topology.EMetricSpace.Defs",
+        "Mathlib.Topology.UniformSpace.Compact",
+        "Mathlib.Topology.UniformSpace.LocallyUniformConvergence",
+        "Mathlib.Topology.UniformSpace.UniformEmbedding"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/EMetricSpace/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Filter.AtTopBot.Field",
+      "path": "Mathlib/Order/Filter/AtTopBot/Field.lean",
+      "upstream_blob": "4fe1a879b4d2492fde4b99b912f1f72991675096",
+      "source_newlines": 319,
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Order.Filter.AtTopBot.Ring"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Filter/AtTopBot/Field.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Field",
+      "path": "Mathlib/Topology/Algebra/Field.lean",
+      "upstream_blob": "d845ce19acadadd51643a0a50335c6f7a163fc1f",
+      "source_newlines": 223,
+      "imports": [
+        "Mathlib.Algebra.Field.Subfield.Defs",
+        "Mathlib.Algebra.GroupWithZero.Divisibility",
+        "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+        "Mathlib.Topology.Algebra.GroupWithZero",
+        "Mathlib.Topology.Algebra.Ring.Basic",
+        "Mathlib.Topology.Order.LocalExtr"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Field.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Order.Group",
+      "path": "Mathlib/Topology/Algebra/Order/Group.lean",
+      "upstream_blob": "03b28d1be6511257eea67a0e9852501599f9d87d",
+      "source_newlines": 143,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Basic",
+        "Mathlib.Topology.Algebra.Group.Defs",
+        "Mathlib.Topology.Order.LeftRightNhds"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Order/Group.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.Basic",
+      "path": "Mathlib/Topology/UniformSpace/Basic.lean",
+      "upstream_blob": "06107840d37d0cee8a30cc4ce3d2bf7afff739b6",
+      "source_newlines": 1101,
+      "imports": [
+        "Mathlib.Data.Rel",
+        "Mathlib.Order.Filter.SmallSets",
+        "Mathlib.Topology.UniformSpace.Defs",
+        "Mathlib.Topology.ContinuousOn"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/UniformSpace/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Group.Basic",
+      "path": "Mathlib/Topology/Algebra/Group/Basic.lean",
+      "upstream_blob": "a726f7cc3df5fe4d8a70b071a793068c901e6c6b",
+      "source_newlines": 1498,
+      "imports": [
+        "Mathlib.Algebra.Group.Subgroup.Pointwise",
+        "Mathlib.Algebra.Group.Submonoid.Units",
+        "Mathlib.Algebra.Group.Submonoid.MulOpposite",
+        "Mathlib.Algebra.Order.Archimedean.Basic",
+        "Mathlib.Algebra.Order.Group.Pointwise.Interval",
+        "Mathlib.Order.Filter.Bases.Finite",
+        "Mathlib.Topology.Algebra.Group.Defs",
+        "Mathlib.Topology.Algebra.Monoid",
+        "Mathlib.Topology.Homeomorph.Lemmas"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Group/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Bounded",
+      "path": "Mathlib/Topology/MetricSpace/Bounded.lean",
+      "upstream_blob": "21b9c3843d5a62e445401b39b72fb72d91063ba8",
+      "source_newlines": 667,
+      "imports": [
+        "Mathlib.Topology.Order.Bornology",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Topology.MetricSpace.ProperSpace",
+        "Mathlib.Topology.MetricSpace.Cauchy",
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Topology.EMetricSpace.Diam"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/Bounded.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Order.Bornology",
+      "path": "Mathlib/Topology/Order/Bornology.lean",
+      "upstream_blob": "f7abb517fa382db72316758cf5f425a58ba381e9",
+      "source_newlines": 170,
+      "imports": [
+        "Mathlib.Topology.Bornology.Constructions"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Order/Bornology.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Int.Interval",
+      "path": "Mathlib/Data/Int/Interval.lean",
+      "upstream_blob": "8a85880d11b51d5eda2ce343e5fc174cfb9a8793",
+      "source_newlines": 200,
+      "imports": [
+        "Mathlib.Algebra.Group.Embedding",
+        "Mathlib.Algebra.Ring.CharZero",
+        "Mathlib.Algebra.Ring.Int.Defs",
+        "Mathlib.Algebra.Order.Group.Unbundled.Int",
+        "Mathlib.Order.Interval.Finset.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Int/Interval.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Int.ConditionallyCompleteOrder",
+      "path": "Mathlib/Data/Int/ConditionallyCompleteOrder.lean",
+      "upstream_blob": "7b15b462c15526a9d5bd93281ad7807470b2f814",
+      "source_newlines": 91,
+      "imports": [
+        "Mathlib.Data.Int.LeastGreatest",
+        "Mathlib.Order.ConditionallyCompleteLattice.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Int/ConditionallyCompleteOrder.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Instances.Discrete",
+      "path": "Mathlib/Topology/Instances/Discrete.lean",
+      "upstream_blob": "9e09daf5bf9b7ba915f81983e5043a8a08a4c2d3",
+      "source_newlines": 67,
+      "imports": [
+        "Mathlib.Topology.Order.Basic",
+        "Mathlib.Order.SuccPred.LinearLocallyFinite"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Instances/Discrete.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Filter.AtTopBot.Archimedean",
+      "path": "Mathlib/Order/Filter/AtTopBot/Archimedean.lean",
+      "upstream_blob": "dcafa4e223f82dfee7891d8d9f0e09c4de9ed6f3",
+      "source_newlines": 276,
+      "imports": [
+        "Mathlib.Algebra.Order.Archimedean.Basic",
+        "Mathlib.Order.Filter.AtTopBot.Group",
+        "Mathlib.Order.Filter.CountablyGenerated",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Algebra.Order.Group.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Filter/AtTopBot/Archimedean.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Basic",
+      "path": "Mathlib/Topology/MetricSpace/Basic.lean",
+      "upstream_blob": "a254c5c87e10002ac9a70cb36ef9532b66aa48e0",
+      "source_newlines": 315,
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Pseudo.Basic",
+        "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+        "Mathlib.Topology.MetricSpace.Pseudo.Pi",
+        "Mathlib.Topology.MetricSpace.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Tactic.Continuity",
+      "path": "Mathlib/Tactic/Continuity.lean",
+      "upstream_blob": "3b52fa7ece37f53a64dd734612b87c599b59d046",
+      "source_newlines": 49,
+      "imports": [
+        "Mathlib.Tactic.Continuity.Init"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Tactic/Continuity.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Defs.Basic",
+      "path": "Mathlib/Topology/Defs/Basic.lean",
+      "upstream_blob": "5d4bc0697dafcf98827172da24335cd44ce11aac",
+      "source_newlines": 252,
+      "imports": [
+        "Mathlib.Order.SetNotation",
+        "Mathlib.Tactic.Continuity",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.MkIffOfInductiveProp",
+        "Mathlib.Data.Nat.Notation",
+        "Mathlib.Util.DelabNonCanonical"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Defs/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Field.Basic",
+      "path": "Mathlib/Algebra/Field/Basic.lean",
+      "upstream_blob": "f903c5e449f4b30105c35766072af046c0f5f30b",
+      "source_newlines": 324,
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Ring.GrindInstances",
+        "Mathlib.Algebra.Ring.Commute",
+        "Mathlib.Algebra.Ring.Invertible",
+        "Mathlib.Order.OrderDual",
+        "Mathlib.Order.Lex",
+        "Mathlib.Algebra.Order.Ring.Synonym",
+        "Mathlib.Algebra.Order.GroupWithZero.Synonym",
+        "Mathlib.Tactic.Tauto"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Field/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+      "path": "Mathlib/Algebra/GroupWithZero/Units/Lemmas.lean",
+      "upstream_blob": "c6e2833629cfb0f9a0ae9c634d73fbc26ad6bcf7",
+      "source_newlines": 152,
+      "imports": [
+        "Mathlib.Algebra.Group.Units.Hom",
+        "Mathlib.Algebra.GroupWithZero.Commute",
+        "Mathlib.Algebra.GroupWithZero.Hom"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/GroupWithZero/Units/Lemmas.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.GroupWithZero.OrderIso",
+      "path": "Mathlib/Algebra/Order/GroupWithZero/OrderIso.lean",
+      "upstream_blob": "5b00ce6bfe4502ee4f871b03bac97e528df24713",
+      "source_newlines": 91,
+      "imports": [
+        "Mathlib.Algebra.Order.GroupWithZero.Basic",
+        "Mathlib.Algebra.GroupWithZero.Units.Equiv",
+        "Mathlib.Order.Hom.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/GroupWithZero/OrderIso.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Ring.Abs",
+      "path": "Mathlib/Algebra/Order/Ring/Abs.lean",
+      "upstream_blob": "06a4434d33bfe7820491a24053dddbcc7588a390",
+      "source_newlines": 283,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Abs",
+        "Mathlib.Algebra.Order.Ring.Basic",
+        "Mathlib.Algebra.Order.Ring.Int",
+        "Mathlib.Algebra.Ring.Divisibility.Basic",
+        "Mathlib.Algebra.Ring.Int.Units",
+        "Mathlib.Data.Nat.Cast.Order.Ring"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Ring/Abs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Bounds.OrderIso",
+      "path": "Mathlib/Order/Bounds/OrderIso.lean",
+      "upstream_blob": "a53ff75b80bdbe7e78695f2507cae909069cc4c1",
+      "source_newlines": 61,
+      "imports": [
+        "Mathlib.Order.Bounds.Image",
+        "Mathlib.Order.Hom.Set"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Bounds/OrderIso.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Bornology.Basic",
+      "path": "Mathlib/Topology/Bornology/Basic.lean",
+      "upstream_blob": "4b142e1d604446eafb9ee39b6a39a492d687c997",
+      "source_newlines": 333,
+      "imports": [
+        "Mathlib.Order.Filter.Cofinite"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Bornology/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.EMetricSpace.Defs",
+      "path": "Mathlib/Topology/EMetricSpace/Defs.lean",
+      "upstream_blob": "7008002199fb9a774e8029a6c70dfd52f59ce209",
+      "source_newlines": 1014,
+      "imports": [
+        "Mathlib.Data.ENNReal.Inv",
+        "Mathlib.Topology.UniformSpace.Basic",
+        "Mathlib.Topology.UniformSpace.OfFun"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/EMetricSpace/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Metrizable.Basic",
+      "path": "Mathlib/Topology/Metrizable/Basic.lean",
+      "upstream_blob": "d4027322b65f22ac53e6493d5b23e647d003905a",
+      "source_newlines": 210,
+      "imports": [
+        "Mathlib.Topology.UniformSpace.Pi"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Metrizable/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
+      "path": "Mathlib/Topology/MetricSpace/Pseudo/Constructions.lean",
+      "upstream_blob": "2b6fdf53288f974a8ce1b44e36f3aaca30802065",
+      "source_newlines": 265,
+      "imports": [
+        "Mathlib.Topology.Bornology.Constructions",
+        "Mathlib.Topology.MetricSpace.Pseudo.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/Pseudo/Constructions.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Order.DenselyOrdered",
+      "path": "Mathlib/Topology/Order/DenselyOrdered.lean",
+      "upstream_blob": "96fae95f47aa9eab1e28797322f82e80edb9b02a",
+      "source_newlines": 316,
+      "imports": [
+        "Mathlib.Topology.Order.IsLUB"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Order/DenselyOrdered.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.Compact",
+      "path": "Mathlib/Topology/UniformSpace/Compact.lean",
+      "upstream_blob": "e4943aae703bf509837fba8e61d5b385e9a2fe0d",
+      "source_newlines": 206,
+      "imports": [
+        "Mathlib.Topology.UniformSpace.Basic",
+        "Mathlib.Topology.Compactness.Compact"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/UniformSpace/Compact.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Connected.TotallyDisconnected",
+      "path": "Mathlib/Topology/Connected/TotallyDisconnected.lean",
+      "upstream_blob": "8fa3ab59abb2ee9b26fd5b98c8c52e3307a1d923",
+      "source_newlines": 364,
+      "imports": [
+        "Mathlib.Topology.Connected.Clopen"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Connected/TotallyDisconnected.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Filter.Extr",
+      "path": "Mathlib/Order/Filter/Extr.lean",
+      "upstream_blob": "5f806dabb506226739ee4a2f2ab3592d89af89de",
+      "source_newlines": 778,
+      "imports": [
+        "Mathlib.Order.Filter.Tendsto",
+        "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+        "Mathlib.Algebra.Order.Group.Defs",
+        "Mathlib.Data.Finset.Lattice.Fold",
+        "Mathlib.Tactic.CrossRefAttribute"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Filter/Extr.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Maps.Basic",
+      "path": "Mathlib/Topology/Maps/Basic.lean",
+      "upstream_blob": "84685026e27afe17242ad7aa3150104fe8085807",
+      "source_newlines": 877,
+      "imports": [
+        "Mathlib.Topology.Order",
+        "Mathlib.Topology.NhdsSet"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Maps/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "path": "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+      "upstream_blob": "3745e5cb7ff4b16ad6532357837698f4bf54c4a8",
+      "source_newlines": 752,
+      "imports": [
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Algebra.Order.BigOperators.Group.Multiset",
+        "Mathlib.Algebra.Order.Group.Nat",
+        "Mathlib.Data.Multiset.OrderedMonoid",
+        "Mathlib.Tactic.Bound.Attribute",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+        "Mathlib.Data.Multiset.Powerset",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Pow"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Interval.Finset.SuccPred",
+      "path": "Mathlib/Algebra/Order/Interval/Finset/SuccPred.lean",
+      "upstream_blob": "b35cd824a34e1bc865023b3aba2432c77aeac8bc",
+      "source_newlines": 271,
+      "imports": [
+        "Mathlib.Algebra.Order.SuccPred",
+        "Mathlib.Order.Interval.Finset.SuccPred"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Interval/Finset/SuccPred.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.LocallyUniformConvergence",
+      "path": "Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean",
+      "upstream_blob": "b4092ca5e7bab617ebbb879248a678abaefa2e6d",
+      "source_newlines": 350,
+      "imports": [
+        "Mathlib.Topology.UniformSpace.UniformConvergence"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.UniformEmbedding",
+      "path": "Mathlib/Topology/UniformSpace/UniformEmbedding.lean",
+      "upstream_blob": "1aaf86a3677273ffa84beb6c50b384428c8da5f6",
+      "source_newlines": 608,
+      "imports": [
+        "Mathlib.Topology.UniformSpace.Cauchy",
+        "Mathlib.Topology.UniformSpace.Separation",
+        "Mathlib.Topology.DenseEmbedding"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/UniformSpace/UniformEmbedding.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Filter.AtTopBot.Ring",
+      "path": "Mathlib/Order/Filter/AtTopBot/Ring.lean",
+      "upstream_blob": "f1671161924faf7062e3fa6d420d8d0dbde186d3",
+      "source_newlines": 106,
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Defs",
+        "Mathlib.Order.Filter.AtTopBot.Group"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Filter/AtTopBot/Ring.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Field.Subfield.Defs",
+      "path": "Mathlib/Algebra/Field/Subfield/Defs.lean",
+      "upstream_blob": "39d027bfa4c2627f4803aeaa9a8b635abe3e59f5",
+      "source_newlines": 345,
+      "imports": [
+        "Mathlib.Algebra.Field.Basic",
+        "Mathlib.Algebra.Ring.Subring.Defs",
+        "Mathlib.Algebra.Order.Ring.Unbundled.Rat"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Field/Subfield/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.GroupWithZero.Divisibility",
+      "path": "Mathlib/Algebra/GroupWithZero/Divisibility.lean",
+      "upstream_blob": "4a2d08613d6ba244c581ef296c6db610d3488650",
+      "source_newlines": 190,
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Units.Basic",
+        "Mathlib.Algebra.Divisibility.Units",
+        "Mathlib.Data.Nat.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/GroupWithZero/Divisibility.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.GroupWithZero",
+      "path": "Mathlib/Topology/Algebra/GroupWithZero.lean",
+      "upstream_blob": "ad409ad08d53ad030bfd8f29cb2825a19b33872e",
+      "source_newlines": 388,
+      "imports": [
+        "Mathlib.Algebra.Group.Pi.Lemmas",
+        "Mathlib.Algebra.GroupWithZero.Units.Equiv",
+        "Mathlib.Topology.Algebra.Monoid",
+        "Mathlib.Topology.Homeomorph.Lemmas"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/GroupWithZero.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Ring.Basic",
+      "path": "Mathlib/Topology/Algebra/Ring/Basic.lean",
+      "upstream_blob": "83f775a32f24ea7d544c3b18240a79a2843feb08",
+      "source_newlines": 595,
+      "imports": [
+        "Mathlib.Algebra.Order.AbsoluteValue.Basic",
+        "Mathlib.Algebra.Ring.Opposite",
+        "Mathlib.Algebra.Ring.Prod",
+        "Mathlib.Algebra.Ring.Subring.Basic",
+        "Mathlib.Topology.Algebra.ContinuousMonoidHom",
+        "Mathlib.Topology.Algebra.Group.GroupTopology"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Ring/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Group.Basic",
+      "path": "Mathlib/Algebra/Order/Group/Basic.lean",
+      "upstream_blob": "1dfc6000e70ad8f3ad463b1633cd164a63522b76",
+      "source_newlines": 118,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+        "Mathlib.Algebra.Order.Monoid.Defs",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Pow"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Group/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Group.Defs",
+      "path": "Mathlib/Topology/Algebra/Group/Defs.lean",
+      "upstream_blob": "714d597f316ab4725ddce04d8293fcaefa2b614f",
+      "source_newlines": 165,
+      "imports": [
+        "Mathlib.Topology.Algebra.Monoid.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Group/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Rel",
+      "path": "Mathlib/Data/Rel.lean",
+      "upstream_blob": "010eadd374f95a2bb806899150366db5b8cd2dbc",
+      "source_newlines": 609,
+      "imports": [
+        "Mathlib.Data.Set.Prod",
+        "Mathlib.Order.RelIso.Basic",
+        "Mathlib.Order.SetNotation"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Rel.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.Defs",
+      "path": "Mathlib/Topology/UniformSpace/Defs.lean",
+      "upstream_blob": "2ebe8974574aa038d14fbba7b12c0dffa1485fc7",
+      "source_newlines": 718,
+      "imports": [
+        "Mathlib.Data.Rel.Cover",
+        "Mathlib.Topology.Order"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/UniformSpace/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Subgroup.Pointwise",
+      "path": "Mathlib/Algebra/Group/Subgroup/Pointwise.lean",
+      "upstream_blob": "056d5154d9d5b0a9f155d6580fd594c75dbf8169",
+      "source_newlines": 574,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.End",
+        "Mathlib.Algebra.Group.Pointwise.Set.Lattice",
+        "Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas",
+        "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic",
+        "Mathlib.Algebra.Group.Submonoid.Pointwise",
+        "Mathlib.GroupTheory.GroupAction.ConjAct"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Subgroup/Pointwise.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Submonoid.Units",
+      "path": "Mathlib/Algebra/Group/Submonoid/Units.lean",
+      "upstream_blob": "43f53ae8b81f865d024fed06f3e1e00a68a99e1f",
+      "source_newlines": 355,
+      "imports": [
+        "Mathlib.Algebra.Group.Submonoid.Operations",
+        "Mathlib.Algebra.Group.Submonoid.Pointwise",
+        "Mathlib.Algebra.Group.Subgroup.Lattice"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Submonoid/Units.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Archimedean.Basic",
+      "path": "Mathlib/Algebra/Order/Archimedean/Basic.lean",
+      "upstream_blob": "739a8386bdac7f88c775a5958cd4805fdf0d2ab2",
+      "source_newlines": 516,
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Order.Archimedean.Defs",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Order.Directed",
+        "Mathlib.Data.Rat.Floor",
+        "Mathlib.Algebra.Order.Group.Basic",
+        "Mathlib.Algebra.Order.Monoid.Units",
+        "Mathlib.Algebra.Order.Ring.Pow",
+        "Mathlib.Data.Int.LeastGreatest"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Archimedean/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Monoid",
+      "path": "Mathlib/Topology/Algebra/Monoid.lean",
+      "upstream_blob": "0dac831950493b3a8af9373f5f9c6cd99b6f4538",
+      "source_newlines": 1088,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Finprod",
+        "Mathlib.Algebra.BigOperators.Pi",
+        "Mathlib.Algebra.Group.Submonoid.Basic",
+        "Mathlib.Algebra.Group.ULift",
+        "Mathlib.Order.Filter.Pointwise",
+        "Mathlib.Topology.Algebra.MulAction",
+        "Mathlib.Topology.ContinuousMap.Basic",
+        "Mathlib.Topology.Algebra.Monoid.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Monoid.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Homeomorph.Lemmas",
+      "path": "Mathlib/Topology/Homeomorph/Lemmas.lean",
+      "upstream_blob": "37889e18b3cb3730482438d09c58cb07792b2773",
+      "source_newlines": 595,
+      "imports": [
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Topology.Connected.LocallyConnected",
+        "Mathlib.Topology.DenseEmbedding",
+        "Mathlib.Topology.Connected.TotallyDisconnected",
+        "Mathlib.Topology.Baire.Lemmas"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Homeomorph/Lemmas.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.CharZero",
+      "path": "Mathlib/Algebra/Ring/CharZero.lean",
+      "upstream_blob": "67892502660c3f19ce76a880b5fa7032ce0c5ca9",
+      "source_newlines": 119,
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Units.Basic",
+        "Mathlib.Algebra.Notation.Support",
+        "Mathlib.Algebra.Ring.Units",
+        "Mathlib.Data.Nat.Cast.Basic",
+        "Mathlib.Logic.Embedding.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Ring/CharZero.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Interval.Finset.Basic",
+      "path": "Mathlib/Order/Interval/Finset/Basic.lean",
+      "upstream_blob": "5ace55c79a47d7e731db4ecdcb20eef29b1a1bcc",
+      "source_newlines": 1180,
+      "imports": [
+        "Mathlib.Order.Cover",
+        "Mathlib.Order.Interval.Finset.Defs",
+        "Mathlib.Order.Preorder.Finite"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Interval/Finset/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Int.LeastGreatest",
+      "path": "Mathlib/Data/Int/LeastGreatest.lean",
+      "upstream_blob": "c1d12ce4c2de1a8e017cf0947f0f35ec71f58d24",
+      "source_newlines": 118,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.OrderIso",
+        "Mathlib.Algebra.Ring.Int.Defs",
+        "Mathlib.Data.Nat.Find",
+        "Mathlib.Order.Bounds.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Int/LeastGreatest.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Defs",
+      "path": "Mathlib/Topology/MetricSpace/Defs.lean",
+      "upstream_blob": "40da52da8f67b62e84f5f2e3a4f5388b1812a9ed",
+      "source_newlines": 263,
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Pseudo.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/MetricSpace/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Ring.Synonym",
+      "path": "Mathlib/Algebra/Order/Ring/Synonym.lean",
+      "upstream_blob": "7608b653076760e8410f8c90c9356fd215022d21",
+      "source_newlines": 183,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Synonym",
+        "Mathlib.Algebra.Ring.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Ring/Synonym.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.GroupWithZero.Units.Equiv",
+      "path": "Mathlib/Algebra/GroupWithZero/Units/Equiv.lean",
+      "upstream_blob": "225564579cb09916248438ecb3d27f2b0671139a",
+      "source_newlines": 73,
+      "imports": [
+        "Mathlib.Algebra.Group.Units.Equiv",
+        "Mathlib.Algebra.GroupWithZero.Units.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/GroupWithZero/Units/Equiv.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Ring.Basic",
+      "path": "Mathlib/Algebra/Order/Ring/Basic.lean",
+      "upstream_blob": "6bd5827d8ae7733a476545b2db493ace10d4f3bc",
+      "source_newlines": 214,
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Defs",
+        "Mathlib.Algebra.Ring.Parity",
+        "Mathlib.Tactic.Bound.Attribute"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Ring/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Divisibility.Basic",
+      "path": "Mathlib/Algebra/Ring/Divisibility/Basic.lean",
+      "upstream_blob": "0d86efaaf2ecb2e1b04e4e1806dd8f295b4e06fd",
+      "source_newlines": 188,
+      "imports": [
+        "Mathlib.Algebra.Divisibility.Hom",
+        "Mathlib.Algebra.Group.Equiv.Basic",
+        "Mathlib.Algebra.Ring.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Ring/Divisibility/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Int.Units",
+      "path": "Mathlib/Algebra/Ring/Int/Units.lean",
+      "upstream_blob": "96a9b58ab9906d77b81bd483045eee8872d0808b",
+      "source_newlines": 38,
+      "imports": [
+        "Mathlib.Algebra.Ring.Int.Defs",
+        "Mathlib.Algebra.Ring.Units",
+        "Mathlib.Algebra.Group.Int.Units"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Ring/Int/Units.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Bounds.Image",
+      "path": "Mathlib/Order/Bounds/Image.lean",
+      "upstream_blob": "85a84b61bdf40dca7cbae348f324b05a6445c253",
+      "source_newlines": 442,
+      "imports": [
+        "Mathlib.Data.Set.NAry",
+        "Mathlib.Order.Bounds.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Bounds/Image.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Order",
+      "path": "Mathlib/Topology/Order.lean",
+      "upstream_blob": "4476de9fddcb5caada61257963098bf19e9dea76",
+      "source_newlines": 1063,
+      "imports": [
+        "Mathlib.Topology.Continuous",
+        "Mathlib.Topology.Defs.Induced"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Order.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.DenseEmbedding",
+      "path": "Mathlib/Topology/DenseEmbedding.lean",
+      "upstream_blob": "243ba4a265f69115e4089f5baadb212c40eecc92",
+      "source_newlines": 406,
+      "imports": [
+        "Mathlib.Topology.Bases",
+        "Mathlib.Topology.Separation.Regular"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/DenseEmbedding.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Subring.Defs",
+      "path": "Mathlib/Algebra/Ring/Subring/Defs.lean",
+      "upstream_blob": "f9df568ccb0b4f13b396cab627cccfba759fd0f0",
+      "source_newlines": 430,
+      "imports": [
+        "Mathlib.Algebra.Ring.Subsemiring.Defs",
+        "Mathlib.RingTheory.NonUnitalSubring.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Ring/Subring/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Ring.Unbundled.Rat",
+      "path": "Mathlib/Algebra/Order/Ring/Unbundled/Rat.lean",
+      "upstream_blob": "3beca7b6ee5efeeffd4c434d6413b11eeac12787",
+      "source_newlines": 157,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+        "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+        "Mathlib.Algebra.Order.Group.Unbundled.Int",
+        "Mathlib.Data.Rat.Defs",
+        "Mathlib.Algebra.Ring.Int.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Ring/Unbundled/Rat.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Divisibility.Units",
+      "path": "Mathlib/Algebra/Divisibility/Units.lean",
+      "upstream_blob": "74bc823dae16bdfde6115d020c5de83ee07cda08",
+      "source_newlines": 268,
+      "imports": [
+        "Mathlib.Algebra.Divisibility.Basic",
+        "Mathlib.Algebra.Group.Units.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Divisibility/Units.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.AbsoluteValue.Basic",
+      "path": "Mathlib/Algebra/Order/AbsoluteValue/Basic.lean",
+      "upstream_blob": "04b1a4dacc86be99c63c144d5e4c50de544a59f5",
+      "source_newlines": 568,
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Regular",
+        "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+        "Mathlib.Algebra.Order.Hom.Basic",
+        "Mathlib.Algebra.Order.Ring.Abs",
+        "Mathlib.Tactic.Positivity.Core"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/AbsoluteValue/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Opposite",
+      "path": "Mathlib/Algebra/Ring/Opposite.lean",
+      "upstream_blob": "035f922bc9a36946c40d08e600ed36d602a465c5",
+      "source_newlines": 275,
+      "imports": [
+        "Mathlib.Algebra.Group.Equiv.Opposite",
+        "Mathlib.Algebra.GroupWithZero.Opposite",
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Data.Int.Cast.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Ring/Opposite.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Prod",
+      "path": "Mathlib/Algebra/Ring/Prod.lean",
+      "upstream_blob": "94357bd286e99c9ea5c2975a95b2ca198c99c166",
+      "source_newlines": 342,
+      "imports": [
+        "Mathlib.Data.Int.Cast.Prod",
+        "Mathlib.Algebra.GroupWithZero.Prod",
+        "Mathlib.Algebra.Ring.CompTypeclasses",
+        "Mathlib.Algebra.Ring.Equiv"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Ring/Prod.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Subring.Basic",
+      "path": "Mathlib/Algebra/Ring/Subring/Basic.lean",
+      "upstream_blob": "a39e4dfbea06d80cdaf2a93a379ea50fb8b36e48",
+      "source_newlines": 1176,
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Group.Subgroup.Basic",
+        "Mathlib.Algebra.Ring.Subring.Defs",
+        "Mathlib.Algebra.Ring.Subsemiring.Basic",
+        "Mathlib.RingTheory.NonUnitalSubring.Basic",
+        "Mathlib.Data.Set.Finite.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Ring/Subring/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.ContinuousMonoidHom",
+      "path": "Mathlib/Topology/Algebra/ContinuousMonoidHom.lean",
+      "upstream_blob": "9e09e4146624ce09d1039f60d8921a61bf5270df",
+      "source_newlines": 603,
+      "imports": [
+        "Mathlib.Algebra.Group.Equiv.Basic",
+        "Mathlib.Algebra.Group.Prod",
+        "Mathlib.Topology.Algebra.Group.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/ContinuousMonoidHom.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Group.GroupTopology",
+      "path": "Mathlib/Topology/Algebra/Group/GroupTopology.lean",
+      "upstream_blob": "5074ba1bd69c409b22a285688d1fe636de69876b",
+      "source_newlines": 194,
+      "imports": [
+        "Mathlib.Topology.Algebra.Group.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Group/GroupTopology.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Monoid.Defs",
+      "path": "Mathlib/Topology/Algebra/Monoid/Defs.lean",
+      "upstream_blob": "ce0d24800f89a7897927104b17efa7c5540e84cf",
+      "source_newlines": 179,
+      "imports": [
+        "Mathlib.Topology.Constructions.SumProd",
+        "Mathlib.Algebra.Group.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/Monoid/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Rel.Cover",
+      "path": "Mathlib/Data/Rel/Cover.lean",
+      "upstream_blob": "50ea431063238f8b9c7adcea4c5e4a0a2824dd7b",
+      "source_newlines": 83,
+      "imports": [
+        "Mathlib.Data.Rel.Separated"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Rel/Cover.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Action.End",
+      "path": "Mathlib/Algebra/Group/Action/End.lean",
+      "upstream_blob": "ae70099641ac33417a60b2f35adce2d91fe8ffd4",
+      "source_newlines": 248,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Basic",
+        "Mathlib.Algebra.Group.Action.Hom",
+        "Mathlib.Algebra.Group.End"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Action/End.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Pointwise.Set.Lattice",
+      "path": "Mathlib/Algebra/Group/Pointwise/Set/Lattice.lean",
+      "upstream_blob": "7d6a33cc4df4cf37a7ee77482b254ba65756b539",
+      "source_newlines": 336,
+      "imports": [
+        "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+        "Mathlib.Data.Set.Lattice.Image",
+        "Mathlib.Algebra.Group.Pointwise.Set.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Pointwise/Set/Lattice.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas",
+      "path": "Mathlib/Algebra/Group/Subgroup/MulOppositeLemmas.lean",
+      "upstream_blob": "78551c5eba913f93306c1171deccd3e117c25e20",
+      "source_newlines": 150,
+      "imports": [
+        "Mathlib.Algebra.Group.Subgroup.Basic",
+        "Mathlib.Algebra.Group.Subgroup.MulOpposite",
+        "Mathlib.Algebra.Group.Submonoid.MulOpposite",
+        "Mathlib.Logic.Encodable.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Subgroup/MulOppositeLemmas.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic",
+      "path": "Mathlib/Algebra/Group/Subgroup/ZPowers/Basic.lean",
+      "upstream_blob": "a0e1738206669bfa4a99db5d8feeaf5773003000",
+      "source_newlines": 149,
+      "imports": [
+        "Mathlib.Algebra.Divisibility.Basic",
+        "Mathlib.Algebra.Group.Subgroup.Map",
+        "Mathlib.Algebra.Group.Int.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Subgroup/ZPowers/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Submonoid.Pointwise",
+      "path": "Mathlib/Algebra/Group/Submonoid/Pointwise.lean",
+      "upstream_blob": "e2c09a095bacfa7dfa7f20c54f955820cfe2559b",
+      "source_newlines": 301,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Pointwise.Set.Basic",
+        "Mathlib.Algebra.Group.Submonoid.Membership",
+        "Mathlib.Algebra.Order.BigOperators.Group.List",
+        "Mathlib.Order.WellFoundedSet"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Submonoid/Pointwise.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Submonoid.Operations",
+      "path": "Mathlib/Algebra/Group/Submonoid/Operations.lean",
+      "upstream_blob": "c31d1fc2ee1a36634467d972488e207852e56831",
+      "source_newlines": 1192,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Faithful",
+        "Mathlib.Algebra.Group.Pi.Lemmas",
+        "Mathlib.Algebra.Group.Prod",
+        "Mathlib.Algebra.Group.Submonoid.Basic",
+        "Mathlib.Algebra.Group.Submonoid.MulAction",
+        "Mathlib.Algebra.Group.TypeTags.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Submonoid/Operations.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+      "path": "Mathlib/Algebra/Group/Subgroup/Lattice.lean",
+      "upstream_blob": "39795007baa68c35eac387377724294f9d37ec05",
+      "source_newlines": 694,
+      "imports": [
+        "Mathlib.Algebra.Group.Submonoid.Operations",
+        "Mathlib.Algebra.Group.Subgroup.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Subgroup/Lattice.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Archimedean.Defs",
+      "path": "Mathlib/Algebra/Order/Archimedean/Defs.lean",
+      "upstream_blob": "33026f4b49bb918f6b562ea7fd7a0a3b875004a8",
+      "source_newlines": 102,
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Defs",
+        "Mathlib.Algebra.Order.Group.OrderIso",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Pow"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Archimedean/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Floor.Semiring",
+      "path": "Mathlib/Algebra/Order/Floor/Semiring.lean",
+      "upstream_blob": "8af0bf21b086d4dd5ae3c92c52e6b2d5c5ae9235",
+      "source_newlines": 450,
+      "imports": [
+        "Mathlib.Algebra.Order.Floor.Defs",
+        "Mathlib.Order.Interval.Set.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Floor/Semiring.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Rat.Floor",
+      "path": "Mathlib/Data/Rat/Floor.lean",
+      "upstream_blob": "613f5decc4b6b5dcf3388b4fc73d2f72ac691a2e",
+      "source_newlines": 417,
+      "imports": [
+        "Mathlib.Algebra.Order.Round",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Rat/Floor.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Ring.Pow",
+      "path": "Mathlib/Algebra/Order/Ring/Pow.lean",
+      "upstream_blob": "58962a3427fc786d906bf79c4e8a6542872d3506",
+      "source_newlines": 109,
+      "imports": [
+        "Mathlib.Data.Nat.Cast.Commute",
+        "Mathlib.Data.Nat.Cast.Order.Ring",
+        "Mathlib.Tactic.Abel"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Ring/Pow.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.ULift",
+      "path": "Mathlib/Algebra/Group/ULift.lean",
+      "upstream_blob": "375f8ee797273cc3455d7695576aaad804fb8562",
+      "source_newlines": 141,
+      "imports": [
+        "Mathlib.Algebra.Group.Equiv.Defs",
+        "Mathlib.Algebra.Group.InjSurj"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/ULift.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.Filter.Pointwise",
+      "path": "Mathlib/Order/Filter/Pointwise.lean",
+      "upstream_blob": "436fb1c429bdfaf1647c836e401ddb74e18dad20",
+      "source_newlines": 1170,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Pointwise.Set.Basic",
+        "Mathlib.Algebra.GroupWithZero.Action.Defs",
+        "Mathlib.Algebra.GroupWithZero.Units.Basic",
+        "Mathlib.Algebra.Order.Group.OrderIso",
+        "Mathlib.Algebra.Order.Monoid.Defs",
+        "Mathlib.Algebra.Ring.Defs",
+        "Mathlib.Order.Filter.AtTopBot.Map",
+        "Mathlib.Order.Filter.NAry",
+        "Mathlib.Order.Filter.Ultrafilter.Defs",
+        "Mathlib.Data.Finset.Attr"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/Filter/Pointwise.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.MulAction",
+      "path": "Mathlib/Topology/Algebra/MulAction.lean",
+      "upstream_blob": "ce466c4e934f2ebcf48a415a71ca1918dafbb196",
+      "source_newlines": 398,
+      "imports": [
+        "Mathlib.Algebra.Torsor.Defs",
+        "Mathlib.GroupTheory.GroupAction.SubMulAction",
+        "Mathlib.Order.Filter.Pointwise",
+        "Mathlib.Topology.Algebra.Constructions",
+        "Mathlib.Topology.Algebra.ConstMulAction",
+        "Mathlib.Topology.Algebra.Group.Defs",
+        "Mathlib.Topology.Connected.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Algebra/MulAction.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Connected.LocallyConnected",
+      "path": "Mathlib/Topology/Connected/LocallyConnected.lean",
+      "upstream_blob": "9b57ca543bc018aba0497ed49cfea5dd2d154c42",
+      "source_newlines": 248,
+      "imports": [
+        "Mathlib.Topology.Connected.Basic",
+        "Mathlib.Topology.Connected.Clopen"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Connected/LocallyConnected.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Baire.Lemmas",
+      "path": "Mathlib/Topology/Baire/Lemmas.lean",
+      "upstream_blob": "db6caef6a2859955dac31e6939a554fb068525c4",
+      "source_newlines": 276,
+      "imports": [
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Topology.Constructions",
+        "Mathlib.Topology.GDelta.Basic",
+        "Mathlib.Topology.Maps.OpenQuotient",
+        "Mathlib.Tactic.CrossRefAttribute"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Baire/Lemmas.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Continuous",
+      "path": "Mathlib/Topology/Continuous.lean",
+      "upstream_blob": "1cfeed8be7abc4e8bd4ce81034b01817aa7e57fa",
+      "source_newlines": 457,
+      "imports": [
+        "Mathlib.Topology.ClusterPt"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Continuous.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Topology.Defs.Induced",
+      "path": "Mathlib/Topology/Defs/Induced.lean",
+      "upstream_blob": "7526293e644df38a5a2564f8c52a2bd7f561fc82",
+      "source_newlines": 170,
+      "imports": [
+        "Mathlib.Data.Set.Lattice.Image",
+        "Mathlib.Topology.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Topology/Defs/Induced.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Subsemiring.Defs",
+      "path": "Mathlib/Algebra/Ring/Subsemiring/Defs.lean",
+      "upstream_blob": "c0aeb69b76bc87557ac0650f496b2125a382f629",
+      "source_newlines": 431,
+      "imports": [
+        "Mathlib.RingTheory.NonUnitalSubsemiring.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Ring/Subsemiring/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Rat.Defs",
+      "path": "Mathlib/Data/Rat/Defs.lean",
+      "upstream_blob": "c252257fc8dd95665ee891f3740fbd7503f05111",
+      "source_newlines": 284,
+      "imports": [
+        "Mathlib.Algebra.Group.Defs",
+        "Mathlib.Data.Nat.Basic",
+        "Mathlib.Data.Rat.Init",
+        "Mathlib.Order.Basic",
+        "Mathlib.Tactic.Common"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Rat/Defs.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Hom.Basic",
+      "path": "Mathlib/Algebra/Order/Hom/Basic.lean",
+      "upstream_blob": "d645cbb2a06c3337990bc5cf48437b0e230ff3a7",
+      "source_newlines": 324,
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Hom",
+        "Mathlib.Algebra.Order.Group.Abs",
+        "Mathlib.Algebra.Ring.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/Hom/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.GroupWithZero.Opposite",
+      "path": "Mathlib/Algebra/GroupWithZero/Opposite.lean",
+      "upstream_blob": "43698ea93f8d7c9680628604fbd7aae68f39fff5",
+      "source_newlines": 109,
+      "imports": [
+        "Mathlib.Algebra.Group.Opposite",
+        "Mathlib.Algebra.GroupWithZero.InjSurj",
+        "Mathlib.Algebra.GroupWithZero.NeZero"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/GroupWithZero/Opposite.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Int.Cast.Prod",
+      "path": "Mathlib/Data/Int/Cast/Prod.lean",
+      "upstream_blob": "c683da27f5d4022aa2e519c4afc040c6ce538958",
+      "source_newlines": 36,
+      "imports": [
+        "Mathlib.Data.Int.Cast.Basic",
+        "Mathlib.Data.Nat.Cast.Prod"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Int/Cast/Prod.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.GroupWithZero.Prod",
+      "path": "Mathlib/Algebra/GroupWithZero/Prod.lean",
+      "upstream_blob": "23e6607a9df9fc68847a23be67cfd52ae0456ac4",
+      "source_newlines": 81,
+      "imports": [
+        "Mathlib.Algebra.Group.Prod",
+        "Mathlib.Algebra.GroupWithZero.Hom",
+        "Mathlib.Algebra.GroupWithZero.Units.Basic",
+        "Mathlib.Algebra.GroupWithZero.WithZero"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/GroupWithZero/Prod.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Subgroup.Basic",
+      "path": "Mathlib/Algebra/Group/Subgroup/Basic.lean",
+      "upstream_blob": "5fa1fa1e91518a7faa920b6bb10a3071a09f0577",
+      "source_newlines": 1189,
+      "imports": [
+        "Mathlib.Algebra.Group.Conj",
+        "Mathlib.Algebra.Group.Pi.Lemmas",
+        "Mathlib.Algebra.Group.Subgroup.Ker",
+        "Mathlib.Algebra.Group.Torsion"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Subgroup/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Subsemiring.Basic",
+      "path": "Mathlib/Algebra/Ring/Subsemiring/Basic.lean",
+      "upstream_blob": "0d670dff45982d3a2dd021cf7049061be39d8cbe",
+      "source_newlines": 1062,
+      "imports": [
+        "Mathlib.Algebra.Group.Submonoid.BigOperators",
+        "Mathlib.Algebra.Ring.Action.Subobjects",
+        "Mathlib.Algebra.Ring.Equiv",
+        "Mathlib.Algebra.Ring.Prod",
+        "Mathlib.Algebra.Ring.Subsemiring.Defs",
+        "Mathlib.GroupTheory.Submonoid.Centralizer",
+        "Mathlib.RingTheory.NonUnitalSubsemiring.Basic",
+        "Mathlib.Algebra.Module.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Ring/Subsemiring/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Data.Rel.Separated",
+      "path": "Mathlib/Data/Rel/Separated.lean",
+      "upstream_blob": "f5949882537985ca54e12707824dbd381c1d4efb",
+      "source_newlines": 75,
+      "imports": [
+        "Mathlib.Data.Set.Pairwise.Basic",
+        "Mathlib.Data.Rel"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Data/Rel/Separated.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Action.Basic",
+      "path": "Mathlib/Algebra/Group/Action/Basic.lean",
+      "upstream_blob": "80f99ffbf458368609f40f27b3f54542f6d8f479",
+      "source_newlines": 213,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Units",
+        "Mathlib.Algebra.Group.Invertible.Basic",
+        "Mathlib.Algebra.Group.Pi.Basic",
+        "Mathlib.Logic.Embedding.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Action/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Action.Hom",
+      "path": "Mathlib/Algebra/Group/Action/Hom.lean",
+      "upstream_blob": "de34ab018778466cfaab8a45fa60c368c5a98b97",
+      "source_newlines": 111,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Pretransitive",
+        "Mathlib.Algebra.Group.Hom.Defs",
+        "Mathlib.Tactic.ToDual"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Action/Hom.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Subgroup.Map",
+      "path": "Mathlib/Algebra/Group/Subgroup/Map.lean",
+      "upstream_blob": "18e5b603b44325bd885ea7e71355bb93d9d17bb1",
+      "source_newlines": 590,
+      "imports": [
+        "Mathlib.Algebra.Group.Subgroup.Lattice",
+        "Mathlib.Algebra.Group.TypeTags.Hom"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Subgroup/Map.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Action.Pointwise.Set.Basic",
+      "path": "Mathlib/Algebra/Group/Action/Pointwise/Set/Basic.lean",
+      "upstream_blob": "d8b8eff457a715c75c5195b5a7a6ec72bc78ac24",
+      "source_newlines": 387,
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Basic",
+        "Mathlib.Algebra.Group.Action.Opposite",
+        "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+        "Mathlib.Algebra.Group.Units.Equiv",
+        "Mathlib.Data.Set.Lattice.Image",
+        "Mathlib.Data.Set.Pairwise.Basic",
+        "Mathlib.Algebra.Group.Pointwise.Set.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Action/Pointwise/Set/Basic.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Submonoid.Membership",
+      "path": "Mathlib/Algebra/Group/Submonoid/Membership.lean",
+      "upstream_blob": "01e73b2c7a7a477425f26fe33de37d32db5ad5cc",
+      "source_newlines": 570,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
+        "Mathlib.Algebra.FreeMonoid.Basic",
+        "Mathlib.Algebra.Group.Idempotent",
+        "Mathlib.Algebra.Group.Nat.Hom",
+        "Mathlib.Algebra.Group.Submonoid.MulOpposite",
+        "Mathlib.Algebra.Group.Submonoid.Operations",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Int.Basic",
+        "Mathlib.Algebra.Group.Int.Defs"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Group/Submonoid/Membership.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Algebra.Order.BigOperators.Group.List",
+      "path": "Mathlib/Algebra/Order/BigOperators/Group/List.lean",
+      "upstream_blob": "2e7559ef3766143160fc3e33cd705164cd6dcae2",
+      "source_newlines": 276,
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual",
+        "Mathlib.Algebra.BigOperators.Group.List.Basic"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Algebra/Order/BigOperators/Group/List.lean",
+        "upstream_blob_verified": true
+      }
+    },
+    {
+      "module": "Mathlib.Order.WellFoundedSet",
+      "path": "Mathlib/Order/WellFoundedSet.lean",
+      "upstream_blob": "d3312cd54e6acf3f03f028df1c76ca9f61be4b40",
+      "source_newlines": 980,
+      "imports": [
+        "Mathlib.Data.Prod.Lex",
+        "Mathlib.Data.Sigma.Lex",
+        "Mathlib.Order.RelIso.Set",
+        "Mathlib.Order.WellQuasiOrder",
+        "Mathlib.Tactic.TFAE"
+      ],
+      "source_reuse": {
+        "worker": "N6",
+        "project_commit": "a0100beb15204b950876be92e703e2099e783cd9",
+        "path": "LeanCutout/Nativizer06/ProbabilityStage/Mathlib/Order/WellFoundedSet.lean",
+        "upstream_blob_verified": true
+      }
     }
   ],
   "reused_prior_modules": [
@@ -8253,7 +10903,6 @@
     "Mathlib.Logic.Function.DependsOn",
     "Mathlib.Data.List.Nodup",
     "Mathlib.Algebra.Quotient",
-    "Mathlib.Algebra.Group.Subgroup.MulOpposite",
     "Mathlib.GroupTheory.GroupAction.Defs",
     "Mathlib.Algebra.Notation.Indicator",
     "Mathlib.Data.Int.Cast.Pi",
@@ -8263,13 +10912,10 @@
     "Mathlib.Order.PartialSups",
     "Mathlib.Order.Interval.Finset.Fin",
     "Mathlib.Order.Interval.Finset.SuccPred",
-    "Mathlib.Order.ConditionallyCompleteLattice.Basic",
     "Mathlib.Order.ConditionallyCompletePartialOrder.Indexed",
     "Mathlib.Order.Filter.AtTopBot.Disjoint",
-    "Mathlib.Order.Filter.Tendsto",
     "Mathlib.Data.Set.Finite.Lemmas",
     "Mathlib.Data.Finset.Prod",
-    "Mathlib.Order.Filter.Prod",
     "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
     "Mathlib.Order.Filter.Cofinite",
     "Mathlib.Order.Hom.BoundedLattice",
@@ -8299,7 +10945,6 @@
     "Mathlib.Algebra.Module.End",
     "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
     "Mathlib.Data.Finset.Preimage",
-    "Mathlib.Data.Set.Finite.Basic",
     "Mathlib.Logic.Equiv.List",
     "Mathlib.Data.Set.Sigma",
     "Mathlib.Order.Filter.Defs",
@@ -8328,19 +10973,16 @@
     "Mathlib.Data.ENat.Defs",
     "Mathlib.Logic.Equiv.Nat",
     "Mathlib.Data.Finset.Card",
-    "Mathlib.Data.Finset.Lattice.Fold",
     "Mathlib.Data.Finset.Union",
     "Mathlib.Data.Fintype.EquivFin",
     "Mathlib.Order.CompleteLattice.Finset",
     "Mathlib.Order.Filter.Basic",
-    "Mathlib.Topology.Constructions",
     "Mathlib.Data.Finite.Sigma",
     "Mathlib.Data.Set.Subset",
     "Mathlib.Topology.Clopen",
     "Mathlib.Topology.Compactness.Compact",
     "Mathlib.Topology.Connected.Basic",
     "Mathlib.Lean.Expr.ExtraRecognizers",
-    "Mathlib.Tactic.SetLike",
     "Mathlib.Data.Fin.Basic",
     "Mathlib.Data.PNat.Equiv",
     "Mathlib.Data.FunLike.Equiv",
@@ -8349,7 +10991,6 @@
     "Mathlib.Algebra.Group.Nat.Units",
     "Mathlib.Algebra.Order.Ring.WithTop",
     "Mathlib.Algebra.Order.Sub.WithTop",
-    "Mathlib.Data.Nat.SuccPred",
     "Mathlib.Data.NNReal.Defs",
     "Mathlib.Data.ENat.Pow",
     "Mathlib.Data.ULift",
@@ -8366,20 +11007,79 @@
     "Mathlib.Topology.Order.Monotone",
     "Mathlib.Data.Fintype.Order",
     "Mathlib.Topology.Order.MonotoneConvergence",
-    "Mathlib.Algebra.Group.End",
-    "Mathlib.Topology.EMetricSpace.Diam",
     "Mathlib.Topology.Algebra.InfiniteSum.Order",
     "Mathlib.Topology.Algebra.InfiniteSum.Ring",
-    "Mathlib.Topology.Algebra.Ring.Real",
-    "Mathlib.Topology.ContinuousMap.Basic",
-    "Mathlib.Algebra.Order.Group.Pointwise.Interval",
-    "Mathlib.Topology.MetricSpace.Pseudo.Pi",
     "Mathlib.Data.Rat.Encodable",
     "Mathlib.Topology.MetricSpace.Isometry",
-    "Mathlib.Topology.MetricSpace.ProperSpace",
-    "Mathlib.Topology.Order.Compact",
-    "Mathlib.Topology.Order.MonotoneContinuity",
-    "Mathlib.Topology.UniformSpace.Real"
+    "Mathlib.Algebra.Group.Subgroup.Defs",
+    "Mathlib.Order.ConditionallyCompletePartialOrder.Basic",
+    "Mathlib.Data.Finset.Fold",
+    "Mathlib.Data.Finset.Sum",
+    "Mathlib.Data.Multiset.Lattice",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Data.Finset.Piecewise",
+    "Mathlib.Topology.NhdsSet",
+    "Mathlib.Algebra.Order.SuccPred",
+    "Mathlib.Order.SuccPred.WithBot",
+    "Mathlib.Algebra.Group.Equiv.TypeTags",
+    "Mathlib.Topology.UniformSpace.Pi",
+    "Mathlib.Algebra.Group.Submonoid.BigOperators",
+    "Mathlib.Algebra.GroupWithZero.Indicator",
+    "Mathlib.Algebra.Module.Basic",
+    "Mathlib.Order.CompleteLatticeIntervals",
+    "Mathlib.Algebra.Group.Subsemigroup.Basic",
+    "Mathlib.Algebra.Group.Submonoid.Defs",
+    "Mathlib.Tactic.Continuity.Init",
+    "Mathlib.Util.DelabNonCanonical",
+    "Mathlib.Topology.UniformSpace.OfFun",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Algebra.Order.BigOperators.Group.Multiset",
+    "Mathlib.Data.Multiset.OrderedMonoid",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Data.Multiset.Powerset",
+    "Mathlib.Topology.UniformSpace.UniformConvergence",
+    "Mathlib.Topology.UniformSpace.Cauchy",
+    "Mathlib.Topology.UniformSpace.Separation",
+    "Mathlib.GroupTheory.GroupAction.ConjAct",
+    "Mathlib.Logic.Equiv.Fin.Basic",
+    "Mathlib.Algebra.Group.Int.Units",
+    "Mathlib.RingTheory.NonUnitalSubring.Defs",
+    "Mathlib.RingTheory.NonUnitalSubring.Basic",
+    "Mathlib.Algebra.Group.Submonoid.MulAction",
+    "Mathlib.Algebra.Order.Floor.Defs",
+    "Mathlib.Algebra.Order.Round",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Algebra.GroupWithZero.Action.Defs",
+    "Mathlib.Order.Filter.NAry",
+    "Mathlib.Order.Filter.Ultrafilter.Defs",
+    "Mathlib.Algebra.Torsor.Defs",
+    "Mathlib.GroupTheory.GroupAction.SubMulAction",
+    "Mathlib.Topology.Algebra.Constructions",
+    "Mathlib.Topology.Algebra.ConstMulAction",
+    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Topology.GDelta.Basic",
+    "Mathlib.Topology.ClusterPt",
+    "Mathlib.Topology.Basic",
+    "Mathlib.RingTheory.NonUnitalSubsemiring.Defs",
+    "Mathlib.Data.Nat.Cast.Prod",
+    "Mathlib.Algebra.Group.Conj",
+    "Mathlib.Algebra.Group.Subgroup.Ker",
+    "Mathlib.Algebra.Ring.Action.Subobjects",
+    "Mathlib.GroupTheory.Submonoid.Centralizer",
+    "Mathlib.RingTheory.NonUnitalSubsemiring.Basic",
+    "Mathlib.Algebra.Module.Defs",
+    "Mathlib.Algebra.Group.Action.Units",
+    "Mathlib.Algebra.Group.Action.Pretransitive",
+    "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
+    "Mathlib.Algebra.FreeMonoid.Basic",
+    "Mathlib.Algebra.Group.Idempotent",
+    "Mathlib.Algebra.BigOperators.Group.List.Basic",
+    "Mathlib.Data.Prod.Lex",
+    "Mathlib.Data.Sigma.Lex",
+    "Mathlib.Order.RelIso.Set",
+    "Mathlib.Order.WellQuasiOrder"
   ],
   "non_mathlib_import_frontier": [
     "Aesop",
