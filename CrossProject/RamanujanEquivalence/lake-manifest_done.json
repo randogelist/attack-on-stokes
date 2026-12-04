@@ -1,0 +1,14 @@
+{
+  "WORKED_THROUGH_BEGIN": {
+    "former_path": "CrossProject/RamanujanEquivalence/lake-manifest.json",
+    "original_blob": "e240d190129b07a8961b8dc2a2aa70f2889f5913",
+    "source_parent": "4f17914d2bf5a93d48843b2c56b4276ee3c1b615"
+  },
+  "disposition": "retired with the standalone Ramanujan equivalence package",
+  "content_summary": "Lake manifest 1.2.0 for ramanujan-equivalence, fixed Lean toolchain and Mathlib dependency graph",
+  "evidence_promotion": "none",
+  "filename_state": "_done",
+  "WORKED_THROUGH_END": {
+    "complete_original": "recoverable from the original blob and Git history"
+  }
+}
