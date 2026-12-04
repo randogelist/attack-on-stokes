@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/EH02.md
+scope: lateral observable identity; no radial flux bound, endpoint witness, or MMSM coverage conclusion
+
 EH02   |   GGH_EHRENFEST_EXPECTATION_IDENTITY
 Stage 13   |   Required
 
@@ -50,3 +56,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge EH02
+
+WORKED_THROUGH_END
+result: The commutator sign, centered-covariance form, identity-observable check, native graph-metric hypotheses, and missing formal operator adapter are retained in endpoints/subspines/EH02.md. No endpoint or probability conclusion is added.
+filename_state: _done

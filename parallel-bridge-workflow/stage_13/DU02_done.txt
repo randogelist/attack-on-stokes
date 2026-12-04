@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/DU02.md
+scope: lateral constructive/obstructive equivalence, stronger/different from MMSM measure-one coverage
+
 DU02   |   GGH_CONSTRUCTIVE_IFF_NOT_OBSTRUCTIVE
 Stage 13   |   Required
 
@@ -51,3 +57,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge DU02
+
+WORKED_THROUGH_END
+result: The fixed-context equivalences, required total retraction and onto decoder hypotheses, collision argument, and unresolved truth of M7/M8 are retained in endpoints/subspines/DU02.md. This assignment supplies no universal coverage or obstruction witness.
+filename_state: _done
