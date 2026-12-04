@@ -93,9 +93,10 @@ theorem dyadic_weight_product {d m : ℕ} (hm : m < d)
       field_simp [pow_ne_zero _ hn]
       <;> ring
     _ = _ := by
+      have hh : ((1/2:ℝ)^n)^(d-m) = ((1/2:ℝ)^(d-m))^n := by
+        rw [← pow_mul,Nat.mul_comm n (d-m),pow_mul]
       unfold dyadicRadius
-      rw [mul_pow,← pow_mul, Nat.mul_comm n (d-m),pow_mul]
-      ring
+      rw [mul_pow,hh]
 
 /-- Polynomial low-frequency volume growth implies the exact
 homogeneous inverse-weight power R^(d-m). No finiteness of the
@@ -126,13 +127,13 @@ theorem weighted_lowFrequency_bound {A : Type*} [MeasurableSpace A]
       have hpow : (dyadicRadius R (n+1))^m ≤ (ρ x)^m :=
         pow_le_pow_left₀ hpos.le hn.1.le m
       have hw : ENNReal.ofReal (((ρ x)^m)⁻¹) ≤ c n :=
-        ENNReal.ofReal_le_ofReal (inv_le_inv₀ (pow_pos hpos m)
-          (pow_pos (hpos.trans hn.1) m) |>.2 hpow)
+        ENNReal.ofReal_le_ofReal (by
+          simpa only [one_div] using one_div_le_one_div_of_le (pow_pos hpos m) hpow)
       rw [Set.indicator_of_mem hx]
       exact hw.trans ((show c n = f n x by
         simp only [f,Set.indicator_of_mem hn]).le.trans (ENNReal.le_tsum n))
-    · rw [Set.indicator_of_notMem hx]
-      exact zero_le
+    · simpa only [Set.indicator_of_notMem hx] using
+        (zero_le (∑' n,f n x))
   have hterm (n : ℕ) : (∫⁻ x,f n x ∂μ) ≤
       (V * ENNReal.ofReal ((2:ℝ)^m * R^(d-m))) *
         (ENNReal.ofReal ((1/2:ℝ)^(d-m)))^n := by
@@ -164,6 +165,29 @@ theorem weighted_lowFrequency_bound {A : Type*} [MeasurableSpace A]
       ENNReal.tsum_le_tsum hterm
     _ = _ := by rw [ENNReal.tsum_mul_left,ENNReal.tsum_geometric]
 
+/-- Finiteness of the weighted low-frequency volume is derived
+from m<d, not imposed separately. -/
+theorem weighted_lowFrequency_lt_top {A : Type*} [MeasurableSpace A]
+    (μ : Measure A) (ρ : A → ℝ) (hρ : Measurable ρ)
+    (d m : ℕ) (hm : m < d) (V : ℝ≥0∞) (hV : V < ⊤)
+    (hvol : ∀ r > 0, μ (lowFrequency ρ r) ≤ V * (ENNReal.ofReal r)^d)
+    {R : ℝ} (hR : 0 < R) :
+    (∫⁻ x in lowFrequency ρ R, ENNReal.ofReal (((ρ x)^m)⁻¹) ∂μ) < ⊤ := by
+  have hq : (1/2:ℝ)^(d-m) < 1 := by
+    cases he : d-m with
+    | zero => omega
+    | succ k =>
+      rw [pow_succ]
+      have h := pow_le_one₀ (by norm_num : 0 ≤ (1/2:ℝ))
+        (by norm_num : (1/2:ℝ) ≤ 1) (n:=k)
+      linarith
+  have hq' : ENNReal.ofReal ((1/2:ℝ)^(d-m)) < 1 := by
+    simpa only [ENNReal.ofReal_one] using
+      (ENNReal.ofReal_lt_ofReal_iff (by norm_num : 0 < (1:ℝ))).2 hq
+  exact (weighted_lowFrequency_bound μ ρ hρ d m hm V hvol hR).trans_lt
+    (ENNReal.mul_lt_top (ENNReal.mul_lt_top hV ENNReal.ofReal_lt_top)
+      (ENNReal.inv_lt_top.mpr (tsub_pos_iff_lt.mpr hq')))
+
 /-- Concrete Euclidean volume constant for the native 2*pi
 normalization, in the original full-volume measure. -/
 theorem euclidean_lowFrequency_growth (d : ℕ) (hd : 0 < d) :
@@ -190,6 +214,7 @@ theorem euclidean_lowFrequency_growth (d : ℕ) (hd : 0 < d) :
       ac_rfl
 
 #check @weighted_lowFrequency_bound
+#check @weighted_lowFrequency_lt_top
 #check @euclidean_lowFrequency_growth
 
 end
