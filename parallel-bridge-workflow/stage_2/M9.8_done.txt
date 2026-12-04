@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M9.8.md
+scope: open forced pure-Euclidean scope extension; only the failure of constant suspension, localized trial, exact collar residual, and conditional repair criterion are derived
+
 M9.8   |   FDSN_TRANSVERSE_FLAT_RESIDUAL_LIFT
 Stage 2   |   Required
 
@@ -59,3 +65,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M9.8
+
+WORKED_THROUGH_END
+result: The infinite-energy failure of constant suspension, compact transverse localization, exact horizontal and vertical collar residuals, conditional repair/comparison criterion, and unresolved correction, terminal smoothness, and competitor exclusion are retained in endpoints/subspines/M9.8.md. TFRL_n remains open.
+filename_state: _done

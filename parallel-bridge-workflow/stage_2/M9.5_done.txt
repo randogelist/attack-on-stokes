@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M9.5.md
+scope: forced periodic compact-factor suspension for n>=3; target-dimensional competitor exclusion depends on a separate uniqueness adapter and is not an MMSM premise
+
 M9.5   |   FDSN_PERIODIC_ALL_DIMENSIONAL_SUSPENSION
 Stage 2   |   Required
 
@@ -57,3 +63,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M9.5
+
+WORKED_THROUGH_END
+result: The constant transverse lift, exact product PDE, volume-scaled energy and dissipation, persistence of terminal speed witnesses, target-dimensional Gronwall comparison, foundation mismatch, and remaining n-dimensional uniqueness/operator adapters are retained in endpoints/subspines/M9.5.md.
+filename_state: _done

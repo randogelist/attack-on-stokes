@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M9.3.md
+scope: explicit manufactured forced regular witnesses; not singular seeds, not unforced regularity, and not an MMSM provider
+
 M9.3   |   FDSN_EXPLICIT_REGULAR_WITNESSES
 Stage 2   |   Required
 
@@ -48,3 +54,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M9.3
+
+WORKED_THROUGH_END
+result: The periodic shear calculation, Euclidean two-coordinate curl bump, manufactured forces, nonzero time slice, trace/support/finite-energy checks, and remaining arbitrary-dimensional namespace adapters are retained in endpoints/subspines/M9.3.md.
+filename_state: _done

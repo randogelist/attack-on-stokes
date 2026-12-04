@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M6.5.md
+scope: finite-dimensional accessible-endpoint Borel geometry; native application still requires openness of the actual admitted set and gives no coverage or full-boundary nullity
+
 M6.5   |   GGH_ACCESSIBLE_ENDPOINTS_BOREL
 Stage 2   |   Required
 
@@ -51,3 +57,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M6.5
+
+WORKED_THROUGH_END
+result: The rational-anchor component construction, endpoint semicontinuity, Borel graph tests, log-polar transport, finite-section scope, and remaining native endpoint-function adapters are retained in endpoints/subspines/M6.5.md.
+filename_state: _done

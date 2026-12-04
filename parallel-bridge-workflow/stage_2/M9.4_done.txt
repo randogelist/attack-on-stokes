@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M9.4.md
+scope: source-bound R3/T3 seed adapters; upstream declarations are not current consumer verification and higher-dimensional exclusions need separate proofs
+
 M9.4   |   FDSN_PINNED_R3_T3_SINGULAR_SEEDS
 Stage 2   |   Required
 
@@ -63,3 +69,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M9.4
+
+WORKED_THROUGH_END
+result: The separate periodic and R3 source witnesses, receiving Seed requirements, energy/dissipation and time-support adapters, competitor predicates, foundation mismatch, and absence of any higher-dimensional promotion are retained in endpoints/subspines/M9.4.md.
+filename_state: _done

@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/D2-EUCLID.md
+scope: optional all-dimensional Euclidean Fourier-core identification; full native real/vector inverse, angular-measure, and Schwartz adapters remain open and no regularity theorem follows
+
 D2-EUCLID   |   ARITHMETICAL_CINF_SIGMA_DIMENSIONAL_EUCLIDEAN
 Stage 2   |   Optional
 
@@ -46,3 +52,7 @@ Include the declaration references used and any matching verification receipt.
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge D2-EUCLID
+
+WORKED_THROUGH_END
+result: The weighted Plancherel model, Hermitian/transverse constraints, all-order Fréchet intersection, smooth inversion, angular q=2πξ normalization, distinct Schwartz version, and remaining all-dimensional native adapters are retained in endpoints/subspines/D2-EUCLID.md.
+filename_state: _done

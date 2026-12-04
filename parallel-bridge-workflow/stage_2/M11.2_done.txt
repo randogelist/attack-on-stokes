@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M11.2.md
+scope: optional FK finite-root squeeze under external sharpness and monotonicity hypotheses; no PDE implication and no core dependency
+
 M11.2   |   PC_SHARPNESS_LIMIT
 Stage 2   |   Optional
 
@@ -46,3 +52,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M11.2
+
+WORKED_THROUGH_END
+result: The sub/supercritical bracketing, monotone finite-root squeeze, radius normalization, external physical-threshold identification, and optional status are retained in endpoints/subspines/M11.2.md.
+filename_state: _done

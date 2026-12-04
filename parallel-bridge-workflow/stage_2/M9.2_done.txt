@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M9.2.md
+scope: forced residual-cocycle action on a specified correction space; support-restricted subgroups need not be transitive on the full fibre and this is not an MMSM dependency
+
 M9.2   |   FDSN_ADDITIVE_ACTION_AND_FIBRES
 Stage 2   |   Required
 
@@ -44,3 +50,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M9.2
+
+WORKED_THROUGH_END
+result: The telescoping residual cocycle, identity/inverse laws, freeness, permitted-correction orbit classification, support restriction, and pressure-quotient boundary are retained in endpoints/subspines/M9.2.md.
+filename_state: _done

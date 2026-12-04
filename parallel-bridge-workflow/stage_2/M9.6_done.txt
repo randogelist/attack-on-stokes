@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M9.6.md
+scope: forced R3-by-compact-cylinder lift; energy scaling is derived, but exclusion of every target competitor needs a justified cylinder relative-energy comparison and no pure Euclidean lift follows
+
 M9.6   |   FDSN_R3_CYLINDRICAL_TRANSFER
 Stage 2   |   Required
 
@@ -54,3 +60,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M9.6
+
+WORKED_THROUGH_END
+result: The cylindrical product PDE, exact volume factors, compact-core witness persistence, pure-Euclidean infinite-energy obstruction, conditional relative-energy comparison, and remaining target-class uniqueness/decay adapters are retained in endpoints/subspines/M9.6.md.
+filename_state: _done
