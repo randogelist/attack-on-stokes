@@ -1,0 +1,189 @@
+[
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.NatCast",
+    "path": "Mathlib/Algebra/Order/Monoid/NatCast.lean",
+    "upstream_blob": "052f330208c0714b02e0b138d9b273a46f2b9756",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+      "Mathlib.Algebra.Order.ZeroLEOne",
+      "Mathlib.Data.Nat.Cast.Defs"
+    ],
+    "newlines": 105
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.Unbundled.MinMax",
+    "path": "Mathlib/Algebra/Order/Monoid/Unbundled/MinMax.lean",
+    "upstream_blob": "3d1f8007a80dfc98ba20a9d78fed57afafc3056b",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Basic"
+    ],
+    "newlines": 134
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Defs",
+    "path": "Mathlib/Algebra/Ring/Defs.lean",
+    "upstream_blob": "5bcb9b4e73ec7762d67e742e38ee513a988633ea",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Defs",
+      "Mathlib.Data.Int.Cast.Defs",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.Spread"
+    ],
+    "newlines": 531
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.GrindInstances",
+    "path": "Mathlib/Algebra/Ring/GrindInstances.lean",
+    "upstream_blob": "a662558363e4255113778daa350402ce309ab1a9",
+    "imports": [
+      "Mathlib.Algebra.Ring.Defs",
+      "Mathlib.Data.Int.Cast.Basic"
+    ],
+    "newlines": 111
+  },
+  {
+    "module": "Mathlib.Tactic.Tauto",
+    "path": "Mathlib/Tactic/Tauto.lean",
+    "upstream_blob": "dcfc8e0826ee02eb238cd0d2e096ed35ba4f537c",
+    "imports": [
+      "Lean.Elab.Tactic.Classical",
+      "Lean.Elab.Tactic.Config",
+      "Mathlib.Logic.Basic",
+      "Qq",
+      "Mathlib.Lean.Meta",
+      "Mathlib.Tactic.CasesM",
+      "Mathlib.Tactic.Core"
+    ],
+    "newlines": 252
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE",
+    "path": "Mathlib/Algebra/Order/Monoid/Unbundled/ExistsOfLE.lean",
+    "upstream_blob": "506961d65399eb79e52f5486743d7bee0c125c0e",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+      "Mathlib.Order.MinMax"
+    ],
+    "newlines": 94
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+    "path": "Mathlib/Algebra/Order/Group/Unbundled/Abs.lean",
+    "upstream_blob": "e45ec70e41eee14ae5659c5e55a1cf9afec5f535",
+    "imports": [
+      "Mathlib.Algebra.Group.Even",
+      "Mathlib.Algebra.Group.Pi.Basic",
+      "Mathlib.Algebra.Order.Group.Lattice",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "newlines": 314
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+    "path": "Mathlib/Algebra/Order/Group/Unbundled/Basic.lean",
+    "upstream_blob": "208efcc3f833f677a34da286e44e9978a7ee3ac7",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+      "Mathlib.Algebra.Order.Sub.Defs"
+    ],
+    "newlines": 798
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Group.Unbundled.Int",
+    "path": "Mathlib/Algebra/Order/Group/Unbundled/Int.lean",
+    "upstream_blob": "29a16113927141ea995fad867e17dada63da20ee",
+    "imports": [
+      "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+      "Mathlib.Algebra.Group.Int.Defs",
+      "Mathlib.Data.Int.Basic"
+    ],
+    "newlines": 143
+  },
+  {
+    "module": "Mathlib.Data.Rat.Defs",
+    "path": "Mathlib/Data/Rat/Defs.lean",
+    "upstream_blob": "c252257fc8dd95665ee891f3740fbd7503f05111",
+    "imports": [
+      "Mathlib.Algebra.Group.Defs",
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Data.Rat.Init",
+      "Mathlib.Order.Basic",
+      "Mathlib.Tactic.Common"
+    ],
+    "newlines": 284
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Int.Defs",
+    "path": "Mathlib/Algebra/Ring/Int/Defs.lean",
+    "upstream_blob": "8c650bf6f7a3b3840b388b6f980a39f358f75e81",
+    "imports": [
+      "Mathlib.Algebra.CharZero.Defs",
+      "Mathlib.Algebra.Ring.Defs",
+      "Mathlib.Algebra.Group.Int.Defs",
+      "Mathlib.Data.Int.Basic",
+      "Mathlib.Data.Int.Cast.Basic"
+    ],
+    "newlines": 93
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Units.Basic",
+    "path": "Mathlib/Algebra/GroupWithZero/Units/Basic.lean",
+    "upstream_blob": "f5962b7713cfc6a7f89d4e813fa21a8160ec563c",
+    "imports": [
+      "Mathlib.Algebra.Group.Units.Basic",
+      "Mathlib.Algebra.GroupWithZero.Basic",
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Lean.Meta.CongrTheorems",
+      "Mathlib.Tactic.Contrapose",
+      "Mathlib.Tactic.Spread",
+      "Mathlib.Tactic.Convert",
+      "Mathlib.Tactic.Nontriviality"
+    ],
+    "newlines": 531
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Basic",
+    "path": "Mathlib/Algebra/Ring/Basic.lean",
+    "upstream_blob": "377ab3dc195de9d04e0ed97371e0d5881f77c9b6",
+    "imports": [
+      "Mathlib.Algebra.Group.Commute.Defs",
+      "Mathlib.Algebra.Group.Hom.Instances",
+      "Mathlib.Algebra.GroupWithZero.NeZero",
+      "Mathlib.Algebra.Opposites",
+      "Mathlib.Algebra.Ring.Defs",
+      "Mathlib.Tactic.TFAE"
+    ],
+    "newlines": 292
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Nat.Defs",
+    "path": "Mathlib/Algebra/Group/Nat/Defs.lean",
+    "upstream_blob": "e7cecb813b1b258aae1a9c59a85488742926ba21",
+    "imports": [
+      "Mathlib.Algebra.Group.Defs"
+    ],
+    "newlines": 87
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Commute",
+    "path": "Mathlib/Algebra/Ring/Commute.lean",
+    "upstream_blob": "5ee61f26fb82ca22608396ce96109b9599eae06e",
+    "imports": [
+      "Mathlib.Algebra.Ring.Semiconj",
+      "Mathlib.Algebra.Ring.Units",
+      "Mathlib.Algebra.Group.Commute.Defs",
+      "Mathlib.Data.Bracket"
+    ],
+    "newlines": 265
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Invertible",
+    "path": "Mathlib/Algebra/Ring/Invertible.lean",
+    "upstream_blob": "f6dd9d7a84a87fda261c627d09769f7847f45f17",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Invertible",
+      "Mathlib.Algebra.Ring.Defs"
+    ],
+    "newlines": 145
+  }
+]

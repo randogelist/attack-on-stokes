@@ -1,0 +1,181 @@
+[
+  {
+    "module": "Mathlib.Algebra.Group.Action.Faithful",
+    "path": "Mathlib/Algebra/Group/Action/Faithful.lean",
+    "upstream_blob": "bb73aa1a73b64f6b2895d3f4cc26ab7e6fb4a355",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Defs"
+    ],
+    "newlines": 144
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Pi.Basic",
+    "path": "Mathlib/Algebra/Group/Pi/Basic.lean",
+    "upstream_blob": "1b4e34b84ed51f92016c6075397dd86ec05b663f",
+    "imports": [
+      "Mathlib.Algebra.Group.Defs",
+      "Mathlib.Algebra.Notation.Pi.Basic",
+      "Mathlib.Data.Sum.Basic",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Tactic.Spread"
+    ],
+    "newlines": 244
+  },
+  {
+    "module": "Mathlib.Data.Set.Piecewise",
+    "path": "Mathlib/Data/Set/Piecewise.lean",
+    "upstream_blob": "3b8f01b777e09a45d1ef37f58522d27faea4936c",
+    "imports": [
+      "Mathlib.Data.Set.Function"
+    ],
+    "newlines": 184
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Regular",
+    "path": "Mathlib/Algebra/GroupWithZero/Regular.lean",
+    "upstream_blob": "cc8c99501f7f19d85831728405eb8eeffb4f95d0",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Defs",
+      "Mathlib.Tactic.Push"
+    ],
+    "newlines": 111
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Hom.Basic",
+    "path": "Mathlib/Algebra/Order/Hom/Basic.lean",
+    "upstream_blob": "d645cbb2a06c3337990bc5cf48437b0e230ff3a7",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Hom",
+      "Mathlib.Algebra.Order.Group.Abs",
+      "Mathlib.Algebra.Ring.Defs"
+    ],
+    "newlines": 324
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Ring.Abs",
+    "path": "Mathlib/Algebra/Order/Ring/Abs.lean",
+    "upstream_blob": "06a4434d33bfe7820491a24053dddbcc7588a390",
+    "imports": [
+      "Mathlib.Algebra.Order.Group.Abs",
+      "Mathlib.Algebra.Order.Ring.Basic",
+      "Mathlib.Algebra.Order.Ring.Int",
+      "Mathlib.Algebra.Ring.Divisibility.Basic",
+      "Mathlib.Algebra.Ring.Int.Units",
+      "Mathlib.Data.Nat.Cast.Order.Ring"
+    ],
+    "newlines": 283
+  },
+  {
+    "module": "Mathlib.Tactic.Positivity.Core",
+    "path": "Mathlib/Tactic/Positivity/Core.lean",
+    "upstream_blob": "7966f979454fa4fb072e0f5492758d02a30ee679",
+    "imports": [
+      "Mathlib.Control.Basic",
+      "Mathlib.Algebra.Order.Invertible",
+      "Mathlib.Algebra.Order.Ring.Cast",
+      "Mathlib.Tactic.HaveI",
+      "Mathlib.Tactic.NormNum.Core"
+    ],
+    "newlines": 616
+  },
+  {
+    "module": "Mathlib.Algebra.Order.GroupWithZero.OrderIso",
+    "path": "Mathlib/Algebra/Order/GroupWithZero/OrderIso.lean",
+    "upstream_blob": "5b00ce6bfe4502ee4f871b03bac97e528df24713",
+    "imports": [
+      "Mathlib.Algebra.Order.GroupWithZero.Basic",
+      "Mathlib.Algebra.GroupWithZero.Units.Equiv",
+      "Mathlib.Order.Hom.Basic"
+    ],
+    "newlines": 91
+  },
+  {
+    "module": "Mathlib.Data.Set.Monotone",
+    "path": "Mathlib/Data/Set/Monotone.lean",
+    "upstream_blob": "693f62507ec01d42604112c7018e78d0f3ac1f88",
+    "imports": [
+      "Mathlib.Data.Set.Function"
+    ],
+    "newlines": 213
+  },
+  {
+    "module": "Mathlib.Order.Bounds.OrderIso",
+    "path": "Mathlib/Order/Bounds/OrderIso.lean",
+    "upstream_blob": "a53ff75b80bdbe7e78695f2507cae909069cc4c1",
+    "imports": [
+      "Mathlib.Order.Bounds.Image",
+      "Mathlib.Order.Hom.Set"
+    ],
+    "newlines": 61
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Group.Abs",
+    "path": "Mathlib/Algebra/Order/Group/Abs.lean",
+    "upstream_blob": "91700fe5dec73de7938f0d03425407418f5db188",
+    "imports": [
+      "Mathlib.Algebra.Order.Group.Defs",
+      "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Pow"
+    ],
+    "newlines": 263
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Pi.Lemmas",
+    "path": "Mathlib/Algebra/Group/Pi/Lemmas.lean",
+    "upstream_blob": "190be2eb25d05e5424241d70cd638e98951d0246",
+    "imports": [
+      "Mathlib.Algebra.Group.Commute.Defs",
+      "Mathlib.Algebra.Group.Hom.Instances",
+      "Mathlib.Algebra.Group.Pi.Basic",
+      "Mathlib.Algebra.Group.Torsion",
+      "Mathlib.Data.Set.Piecewise",
+      "Mathlib.Logic.Pairwise",
+      "Mathlib.Util.Delaborators"
+    ],
+    "newlines": 520
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Pi",
+    "path": "Mathlib/Algebra/GroupWithZero/Pi.lean",
+    "upstream_blob": "b3901f472c735cc61721d3a8863636f5892b4bfb",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Defs",
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Group.Pi.Basic"
+    ],
+    "newlines": 77
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.CompTypeclasses",
+    "path": "Mathlib/Algebra/Ring/CompTypeclasses.lean",
+    "upstream_blob": "930b2f215fc7fe42033d79210c1f062502ecc418",
+    "imports": [
+      "Mathlib.Algebra.Ring.Equiv"
+    ],
+    "newlines": 185
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Hom.Defs",
+    "path": "Mathlib/Algebra/Ring/Hom/Defs.lean",
+    "upstream_blob": "86e2ff51531ddfe3424da0c71167b51defc9b5de",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Hom",
+      "Mathlib.Algebra.Ring.Defs",
+      "Mathlib.Algebra.Ring.Basic"
+    ],
+    "newlines": 637
+  },
+  {
+    "module": "Mathlib.Order.CompleteLattice.Basic",
+    "path": "Mathlib/Order/CompleteLattice/Basic.lean",
+    "upstream_blob": "41b80c78b1127468eb1d68faf67e4a6d0f9a3763",
+    "imports": [
+      "Mathlib.Data.Set.NAry",
+      "Mathlib.Data.ULift",
+      "Mathlib.Order.Bounds.Image",
+      "Mathlib.Order.CompleteLattice.Defs",
+      "Mathlib.Order.Hom.Set"
+    ],
+    "newlines": 980
+  }
+]

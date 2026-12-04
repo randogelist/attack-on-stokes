@@ -7,14 +7,33 @@
   "target": "Nativizer3SetOrder",
   "roots": [
     "Mathlib.Order.SetNotation",
-    "Mathlib.Data.Set.Basic"
+    "Mathlib.Data.Set.Basic",
+    "Mathlib.Data.Real.Basic"
   ],
   "upstream": "leanprover-community/mathlib4@db584cd6d46c92f209a44c0f1c829460d327499d",
-  "mathlib_modules": 144,
-  "source_newlines": 39967,
-  "internal_import_edges": 302,
+  "mathlib_modules": 504,
+  "source_newlines": 132163,
+  "internal_import_edges": 1355,
   "unresolved_mathlib_imports": 0,
   "source_readback": "matched existing upstream Git blob identities",
+  "available_targets": [
+    "Nativizer3SetOrder",
+    "Nativizer3RealBasic"
+  ],
+  "non_mathlib_pinned_packages": 8,
+  "batches": [
+    {
+      "id": "N3-01",
+      "added_modules": 144,
+      "source_newlines": 39967
+    },
+    {
+      "id": "N3-02",
+      "root": "Mathlib.Data.Real.Basic",
+      "added_modules": 360,
+      "source_newlines": 92196
+    }
+  ],
   "caller_replacement": false,
   "native_compilation": "not_authorized_not_run",
   "evidence_promotion": false

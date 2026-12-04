@@ -1,0 +1,11 @@
+[
+  {
+    "module": "Mathlib.Order.TypeTags",
+    "path": "Mathlib/Order/TypeTags.lean",
+    "upstream_blob": "6cbeffd0c1baca319cb5f914461fd64ff202acdc",
+    "imports": [
+      "Mathlib.Order.Notation"
+    ],
+    "newlines": 73
+  }
+]

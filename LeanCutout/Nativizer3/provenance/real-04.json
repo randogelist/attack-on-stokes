@@ -1,0 +1,179 @@
+[
+  {
+    "module": "Mathlib.Order.Lex",
+    "path": "Mathlib/Order/Lex.lean",
+    "upstream_blob": "c02b60cf85b1ac0994d70afb82c8355ee80e3c21",
+    "imports": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Order.Basic"
+    ],
+    "newlines": 159
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Ring.Synonym",
+    "path": "Mathlib/Algebra/Order/Ring/Synonym.lean",
+    "upstream_blob": "7608b653076760e8410f8c90c9356fd215022d21",
+    "imports": [
+      "Mathlib.Algebra.Order.Group.Synonym",
+      "Mathlib.Algebra.Ring.Defs"
+    ],
+    "newlines": 183
+  },
+  {
+    "module": "Mathlib.Algebra.Order.GroupWithZero.Synonym",
+    "path": "Mathlib/Algebra/Order/GroupWithZero/Synonym.lean",
+    "upstream_blob": "39d0b6b7f9e31280555eb162f695a42c8c7fefbe",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Defs",
+      "Mathlib.Algebra.Order.Group.Synonym"
+    ],
+    "newlines": 89
+  },
+  {
+    "module": "Mathlib.Data.NNRat.Defs",
+    "path": "Mathlib/Data/NNRat/Defs.lean",
+    "upstream_blob": "776ba33529f3a0e9ee2fa89ade54406a6d6460a0",
+    "imports": [
+      "Mathlib.Algebra.Order.Group.Unbundled.Int",
+      "Mathlib.Algebra.Order.Nonneg.Basic",
+      "Mathlib.Algebra.Order.Ring.Unbundled.Rat",
+      "Mathlib.Algebra.Ring.Rat",
+      "Mathlib.Data.Set.Operations",
+      "Mathlib.Order.Bounds.Defs",
+      "Mathlib.Order.GaloisConnection.Defs"
+    ],
+    "newlines": 430
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Commute.Defs",
+    "path": "Mathlib/Algebra/Group/Commute/Defs.lean",
+    "upstream_blob": "94867aebf3fbc5b9d40259190889c68284db5953",
+    "imports": [
+      "Mathlib.Algebra.Group.Semiconj.Defs"
+    ],
+    "newlines": 212
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Semiconj.Basic",
+    "path": "Mathlib/Algebra/Group/Semiconj/Basic.lean",
+    "upstream_blob": "ae3eebae10c6fa7acd463af810e124b2d2bdb736",
+    "imports": [
+      "Mathlib.Algebra.Group.Semiconj.Defs",
+      "Mathlib.Algebra.Group.Basic"
+    ],
+    "newlines": 59
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Units.Hom",
+    "path": "Mathlib/Algebra/Group/Units/Hom.lean",
+    "upstream_blob": "253a16e52bc0469a2071c2c29a03a97951d790f7",
+    "imports": [
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Group.Hom.Basic",
+      "Mathlib.Algebra.Group.Units.Basic"
+    ],
+    "newlines": 305
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Commute",
+    "path": "Mathlib/Algebra/GroupWithZero/Commute.lean",
+    "upstream_blob": "a33a41f684ea8fe2d3fa39f31fe871f942d214d4",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Semiconj",
+      "Mathlib.Algebra.Group.Commute.Units",
+      "Mathlib.Tactic.Nontriviality"
+    ],
+    "newlines": 102
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Hom",
+    "path": "Mathlib/Algebra/GroupWithZero/Hom.lean",
+    "upstream_blob": "74531ee178a91fffdc638372fb627b00dbd02f4f",
+    "imports": [
+      "Mathlib.Algebra.Group.Hom.Basic",
+      "Mathlib.Algebra.GroupWithZero.Basic"
+    ],
+    "newlines": 268
+  },
+  {
+    "module": "Mathlib.Algebra.Group.TypeTags.Hom",
+    "path": "Mathlib/Algebra/Group/TypeTags/Hom.lean",
+    "upstream_blob": "08109e347f98b4b77468ef48982fa8f950c8a26f",
+    "imports": [
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Group.Hom.Basic",
+      "Mathlib.Algebra.Group.TypeTags.Basic"
+    ],
+    "newlines": 173
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Parity",
+    "path": "Mathlib/Algebra/Ring/Parity.lean",
+    "upstream_blob": "8672c229f5f79c68409a19d56dec0553366582b3",
+    "imports": [
+      "Mathlib.Algebra.Group.Int.Even",
+      "Mathlib.Data.Nat.Cast.Basic",
+      "Mathlib.Data.Nat.Cast.Commute",
+      "Mathlib.Data.Set.Operations",
+      "Mathlib.Logic.Function.Iterate"
+    ],
+    "newlines": 446
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Divisibility",
+    "path": "Mathlib/Algebra/GroupWithZero/Divisibility.lean",
+    "upstream_blob": "4a2d08613d6ba244c581ef296c6db610d3488650",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Units.Basic",
+      "Mathlib.Algebra.Divisibility.Units",
+      "Mathlib.Data.Nat.Basic"
+    ],
+    "newlines": 190
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Int.Parity",
+    "path": "Mathlib/Algebra/Ring/Int/Parity.lean",
+    "upstream_blob": "83077d8a5c7046a52de40271927bd02cd02a470c",
+    "imports": [
+      "Mathlib.Algebra.Ring.Parity",
+      "Mathlib.Algebra.Ring.Int.Defs",
+      "Mathlib.Algebra.Group.Int.Even"
+    ],
+    "newlines": 158
+  },
+  {
+    "module": "Mathlib.Data.PNat.Defs",
+    "path": "Mathlib/Data/PNat/Defs.lean",
+    "upstream_blob": "356d11930206650e510fbebe23289bdcec01c636",
+    "imports": [
+      "Mathlib.Data.Int.Order.Basic",
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Data.PNat.Notation",
+      "Mathlib.Order.Basic",
+      "Mathlib.Tactic.Coe",
+      "Mathlib.Tactic.Lift"
+    ],
+    "newlines": 240
+  },
+  {
+    "module": "Mathlib.Data.Nat.Find",
+    "path": "Mathlib/Data/Nat/Find.lean",
+    "upstream_blob": "1a61e465b21bd939100fed36612b5ab9a028b564",
+    "imports": [
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Tactic.Push",
+      "Batteries.Tactic.Init"
+    ],
+    "newlines": 259
+  },
+  {
+    "module": "Mathlib.Order.Bounds.Defs",
+    "path": "Mathlib/Order/Bounds/Defs.lean",
+    "upstream_blob": "d02aaa9c363b980177e6867d65bd09f4d8eee155",
+    "imports": [
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Tactic.ToDual"
+    ],
+    "newlines": 63
+  }
+]

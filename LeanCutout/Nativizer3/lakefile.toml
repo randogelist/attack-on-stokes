@@ -1,15 +1,34 @@
 name = "Nativizer3SetOrder"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["Nativizer3SetOrder"]
 fixedToolchain = true
 license = "Apache-2.0"
 licenseFiles = ["LICENSE"]
 
 [[require]]
+name = "plausible"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/plausible"
+rev = "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+
+[[require]]
+name = "LeanSearchClient"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/LeanSearchClient"
+rev = "5f4d51b81cbd3f6b32b156bfad9056621a040404"
+
+[[require]]
 name = "importGraph"
 scope = "leanprover-community"
 git = "https://github.com/leanprover-community/import-graph"
 rev = "16f02aa7642864af59f1ff0e384a015994db9118"
+
+[[require]]
+name = "proofwidgets"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/ProofWidgets4"
+rev = "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+options = {errorOnBuild = "ProofWidgets failed to reuse pre-built JS code. Native cache preparation is required."}
 
 [[require]]
 name = "aesop"
@@ -42,3 +61,6 @@ leanOptions = {pp.unicode.fun = true, autoImplicit = false, maxSynthPendingDepth
 
 [[lean_lib]]
 name = "Nativizer3SetOrder"
+
+[[lean_lib]]
+name = "Nativizer3RealBasic"

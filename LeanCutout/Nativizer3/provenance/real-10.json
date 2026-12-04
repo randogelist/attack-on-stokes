@@ -1,0 +1,186 @@
+[
+  {
+    "module": "Mathlib.Tactic.NormNum.Core",
+    "path": "Mathlib/Tactic/NormNum/Core.lean",
+    "upstream_blob": "576a8048ee47b91ad0e97d9f6e4a9eea508a313f",
+    "imports": [
+      "Mathlib.Lean.Expr.Rat",
+      "Mathlib.Tactic.Hint",
+      "Mathlib.Tactic.NormNum.Result",
+      "Mathlib.Util.Qq",
+      "Lean.Elab.Tactic.Try"
+    ],
+    "newlines": 370
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Units.Equiv",
+    "path": "Mathlib/Algebra/GroupWithZero/Units/Equiv.lean",
+    "upstream_blob": "225564579cb09916248438ecb3d27f2b0671139a",
+    "imports": [
+      "Mathlib.Algebra.Group.Units.Equiv",
+      "Mathlib.Algebra.GroupWithZero.Units.Basic"
+    ],
+    "newlines": 73
+  },
+  {
+    "module": "Mathlib.Order.Hom.Basic",
+    "path": "Mathlib/Order/Hom/Basic.lean",
+    "upstream_blob": "c67d0ab956210799fa8552258c894af3aac9bce7",
+    "imports": [
+      "Mathlib.Order.Disjoint",
+      "Mathlib.Order.RelIso.Basic",
+      "Mathlib.Tactic.Monotonicity.Attr",
+      "Mathlib.Tactic.PPWithUniv"
+    ],
+    "newlines": 1347
+  },
+  {
+    "module": "Mathlib.Order.Bounds.Image",
+    "path": "Mathlib/Order/Bounds/Image.lean",
+    "upstream_blob": "85a84b61bdf40dca7cbae348f324b05a6445c253",
+    "imports": [
+      "Mathlib.Data.Set.NAry",
+      "Mathlib.Order.Bounds.Basic"
+    ],
+    "newlines": 442
+  },
+  {
+    "module": "Mathlib.Order.Hom.Set",
+    "path": "Mathlib/Order/Hom/Set.lean",
+    "upstream_blob": "697e985d89be04a848ce3e452a3c0c24b06c469e",
+    "imports": [
+      "Mathlib.Logic.Equiv.Set",
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Order.Interval.Set.Defs",
+      "Mathlib.Order.WellFounded",
+      "Mathlib.Tactic.MinImports"
+    ],
+    "newlines": 250
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.Unbundled.Pow",
+    "path": "Mathlib/Algebra/Order/Monoid/Unbundled/Pow.lean",
+    "upstream_blob": "1206a324df55b2b88c79b0b350f627c572037dcf",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual",
+      "Mathlib.Tactic.Lift",
+      "Mathlib.Tactic.Monotonicity.Attr"
+    ],
+    "newlines": 321
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Torsion",
+    "path": "Mathlib/Algebra/Group/Torsion.lean",
+    "upstream_blob": "8dbf0726d4bbfcf65678122d3a34f11a83410f33",
+    "imports": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Tactic.MkIffOfInductiveProp"
+    ],
+    "newlines": 95
+  },
+  {
+    "module": "Mathlib.Util.Delaborators",
+    "path": "Mathlib/Util/Delaborators.lean",
+    "upstream_blob": "2a6c2567120c5cbb7bcfae3cac6e69ebc176e11e",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.PrettyPrinter.Delaborator.Builtins",
+      "Mathlib.Util.PPOptions"
+    ],
+    "newlines": 179
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Hom.Defs",
+    "path": "Mathlib/Algebra/Group/Hom/Defs.lean",
+    "upstream_blob": "5aa3b8cc69dd7572c03f0c1a48469221a8434ccb",
+    "imports": [
+      "Mathlib.Algebra.Group.Defs",
+      "Mathlib.Algebra.Notation.Pi.Defs",
+      "Mathlib.Data.FunLike.Basic",
+      "Mathlib.Logic.Function.Iterate"
+    ],
+    "newlines": 1108
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Equiv",
+    "path": "Mathlib/Algebra/Ring/Equiv.lean",
+    "upstream_blob": "01f6881c0fb6653c814a4207b602d2ee061f7b7e",
+    "imports": [
+      "Mathlib.Algebra.Group.Equiv.Opposite",
+      "Mathlib.Algebra.GroupWithZero.Equiv",
+      "Mathlib.Algebra.GroupWithZero.InjSurj",
+      "Mathlib.Algebra.Notation.Prod",
+      "Mathlib.Algebra.Ring.Hom.Defs",
+      "Mathlib.Logic.Equiv.Set",
+      "Mathlib.Util.Delaborators",
+      "Mathlib.Tactic.DSimpPercent"
+    ],
+    "newlines": 994
+  },
+  {
+    "module": "Mathlib.Data.Set.NAry",
+    "path": "Mathlib/Data/Set/NAry.lean",
+    "upstream_blob": "6cac5450f6e7afcfcb3714621f846fb436accd45",
+    "imports": [
+      "Mathlib.Data.Set.Prod"
+    ],
+    "newlines": 335
+  },
+  {
+    "module": "Mathlib.Data.ULift",
+    "path": "Mathlib/Data/ULift.lean",
+    "upstream_blob": "23e06effdc20b51caf789a71c2f89e67d3626db6",
+    "imports": [
+      "Mathlib.Control.ULift",
+      "Mathlib.Logic.Equiv.Basic"
+    ],
+    "newlines": 139
+  },
+  {
+    "module": "Mathlib.Order.CompleteLattice.Defs",
+    "path": "Mathlib/Order/CompleteLattice/Defs.lean",
+    "upstream_blob": "86abda9d041f214370cafe2a899fcbe95fd1a0e2",
+    "imports": [
+      "Mathlib.Order.Bounds.Basic",
+      "Mathlib.Order.SetNotation"
+    ],
+    "newlines": 361
+  },
+  {
+    "module": "Mathlib.Tactic.Basic",
+    "path": "Mathlib/Tactic/Basic.lean",
+    "upstream_blob": "405074ee98c5f1e30ddaccba0fb04c6ec33bfc66",
+    "imports": [
+      "Lean.Elab.BuiltinCommand",
+      "Mathlib.Tactic.PPWithUniv",
+      "Mathlib.Tactic.ExtendDoc",
+      "Mathlib.Tactic.Linter.OldObtain",
+      "Batteries.Util.LibraryNote"
+    ],
+    "newlines": 154
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Opposite",
+    "path": "Mathlib/Algebra/Group/Opposite.lean",
+    "upstream_blob": "5668d2f7882e822bb32e262ff84d0bdb9fa1b939",
+    "imports": [
+      "Mathlib.Algebra.Group.Commute.Defs",
+      "Mathlib.Algebra.Group.InjSurj",
+      "Mathlib.Algebra.Group.Torsion",
+      "Mathlib.Algebra.Opposites",
+      "Mathlib.Tactic.Conv"
+    ],
+    "newlines": 299
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.InjSurj",
+    "path": "Mathlib/Algebra/GroupWithZero/InjSurj.lean",
+    "upstream_blob": "382fae62eb993e9db0432e4c3ad8adc4bfe006c5",
+    "imports": [
+      "Mathlib.Algebra.Group.InjSurj",
+      "Mathlib.Algebra.GroupWithZero.NeZero"
+    ],
+    "newlines": 213
+  }
+]

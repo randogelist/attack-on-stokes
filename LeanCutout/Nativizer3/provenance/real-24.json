@@ -1,0 +1,16 @@
+[
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
+    "path": "Mathlib/Algebra/Order/Monoid/Unbundled/WithTop.lean",
+    "upstream_blob": "40a49218ad1d4b67e4f5e7ea7747a4ba0c65415b",
+    "imports": [
+      "Mathlib.Algebra.CharZero.Defs",
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE",
+      "Mathlib.Algebra.Order.ZeroLEOne",
+      "Mathlib.Order.WithBot"
+    ],
+    "newlines": 762
+  }
+]

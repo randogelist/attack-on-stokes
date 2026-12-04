@@ -1,0 +1,18 @@
+[
+  {
+    "module": "Mathlib.Order.WithBot",
+    "path": "Mathlib/Order/WithBot.lean",
+    "upstream_blob": "330fe865bdd45f57b53eae43347a7d2cbe105adf",
+    "imports": [
+      "Mathlib.Logic.Nontrivial.Basic",
+      "Mathlib.Order.TypeTags",
+      "Mathlib.Data.Option.NAry",
+      "Mathlib.Tactic.Contrapose",
+      "Mathlib.Tactic.Lift",
+      "Mathlib.Data.Option.Basic",
+      "Mathlib.Order.Lattice",
+      "Mathlib.Order.BoundedOrder.Basic"
+    ],
+    "newlines": 989
+  }
+]

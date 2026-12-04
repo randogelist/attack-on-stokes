@@ -1,0 +1,182 @@
+[
+  {
+    "module": "Mathlib.Logic.Equiv.Basic",
+    "path": "Mathlib/Logic/Equiv/Basic.lean",
+    "upstream_blob": "15df8adf560a48e8eb5f83854967893b909b3951",
+    "imports": [
+      "Mathlib.Logic.Equiv.Option",
+      "Mathlib.Logic.Equiv.Sum",
+      "Mathlib.Logic.Function.Conjugate",
+      "Mathlib.Tactic.Lift",
+      "Mathlib.Data.Int.Notation"
+    ],
+    "newlines": 1079
+  },
+  {
+    "module": "Mathlib.Tactic.ToAdditive",
+    "path": "Mathlib/Tactic/ToAdditive.lean",
+    "upstream_blob": "db9f0f5cae594508666f28f000b35c621a5bdae3",
+    "imports": [
+      "Mathlib.Tactic.Translate.ToAdditive"
+    ],
+    "newlines": 35
+  },
+  {
+    "module": "Mathlib.Data.Prod.Basic",
+    "path": "Mathlib/Data/Prod/Basic.lean",
+    "upstream_blob": "e3141291db236b56207504819286bab8feca4ddf",
+    "imports": [
+      "Lean.PrettyPrinter.Delaborator.Builtins",
+      "Mathlib.Logic.Function.Defs",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Tactic.Inhabit",
+      "Batteries.Tactic.Trans",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "newlines": 345
+  },
+  {
+    "module": "Mathlib.Data.Set.Image",
+    "path": "Mathlib/Data/Set/Image.lean",
+    "upstream_blob": "cf5b1e49e7485a3a51fe3c52b50ae5068a171867",
+    "imports": [
+      "Batteries.Tactic.Congr",
+      "Mathlib.Data.Option.Basic",
+      "Mathlib.Data.Prod.Basic",
+      "Mathlib.Data.Set.Subsingleton",
+      "Mathlib.Data.Set.SymmDiff",
+      "Mathlib.Data.Set.Inclusion"
+    ],
+    "newlines": 1418
+  },
+  {
+    "module": "Mathlib.Tactic.GRewrite.Elab",
+    "path": "Mathlib/Tactic/GRewrite/Elab.lean",
+    "upstream_blob": "213dfd28dc98df92c611ed8d0e875a70832fea91",
+    "imports": [
+      "Lean.Elab.Tactic.Rewrite",
+      "Lean.Elab.ConfigEval",
+      "Mathlib.Tactic.GRewrite.Core"
+    ],
+    "newlines": 319
+  },
+  {
+    "module": "Mathlib.Lean.Meta.Basic",
+    "path": "Mathlib/Lean/Meta/Basic.lean",
+    "upstream_blob": "5cc5e027a0b88370b589aeb5de355559145c324c",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Meta.AppBuilder",
+      "Lean.Meta.Coe"
+    ],
+    "newlines": 125
+  },
+  {
+    "module": "Mathlib.Tactic.ClickSuggestions.TryPremises",
+    "path": "Mathlib/Tactic/ClickSuggestions/TryPremises.lean",
+    "upstream_blob": "306662fe4b976fcfbe846af13c0cbe202d5ed187",
+    "imports": [
+      "Mathlib.Tactic.ClickSuggestions.FindPremises"
+    ],
+    "newlines": 214
+  },
+  {
+    "module": "Mathlib.Tactic.ClickSuggestions.Unfold",
+    "path": "Mathlib/Tactic/ClickSuggestions/Unfold.lean",
+    "upstream_blob": "91c4a0a3e7f8433b02122311af94df9e09032bdc",
+    "imports": [
+      "Mathlib.Tactic.Widget.SelectPanelUtils",
+      "Mathlib.Lean.GoalsLocation",
+      "Mathlib.Lean.Meta.KAbstractPositions",
+      "Lean.Server.Rpc.RequestHandling",
+      "Mathlib.Tactic.NthRewrite",
+      "ProofWidgets.Component.Basic",
+      "ProofWidgets.Component.OfRpcMethod",
+      "Mathlib.Tactic.ClickSuggestions.Util"
+    ],
+    "newlines": 173
+  },
+  {
+    "module": "Mathlib.Lean.Meta.KAbstractPositions",
+    "path": "Mathlib/Lean/Meta/KAbstractPositions.lean",
+    "upstream_blob": "55291bb6c9111e5d561589900d47b0b831290a42",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.HeadIndex",
+      "Lean.Meta.ExprLens",
+      "Lean.Meta.Check"
+    ],
+    "newlines": 94
+  },
+  {
+    "module": "Mathlib.Lean.MessageData.Trace",
+    "path": "Mathlib/Lean/MessageData/Trace.lean",
+    "upstream_blob": "50cf68fcabcef7089cd824c29b1a033afd3d0d5e",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Message"
+    ],
+    "newlines": 82
+  },
+  {
+    "module": "Mathlib.Tactic.FunProp.Decl",
+    "path": "Mathlib/Tactic/FunProp/Decl.lean",
+    "upstream_blob": "cf1f5bdd2164d71c4a14633855bd21fee293f6be",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 160
+  },
+  {
+    "module": "Mathlib.Tactic.FunProp.FunctionData",
+    "path": "Mathlib/Tactic/FunProp/FunctionData.lean",
+    "upstream_blob": "5412551c59b0f3c4fc90e1e7e485f21637dbb08f",
+    "imports": [
+      "Mathlib.Tactic.FunProp.Mor",
+      "Mathlib.Tactic.FunProp.ToBatteries"
+    ],
+    "newlines": 314
+  },
+  {
+    "module": "Mathlib.Tactic.FunProp.Mor",
+    "path": "Mathlib/Tactic/FunProp/Mor.lean",
+    "upstream_blob": "7f7a38e350b58e950f1dd39c093a54717d9daf4a",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Meta.CoeAttr"
+    ],
+    "newlines": 176
+  },
+  {
+    "module": "Mathlib.Tactic.FunProp.Theorems",
+    "path": "Mathlib/Tactic/FunProp/Theorems.lean",
+    "upstream_blob": "9aaefd8367e4bac64a8a2f3296878c5af9b8dad4",
+    "imports": [
+      "Mathlib.Tactic.FunProp.Decl",
+      "Mathlib.Tactic.FunProp.Types",
+      "Mathlib.Tactic.FunProp.FunctionData",
+      "Mathlib.Lean.Meta.RefinedDiscrTree.Initialize",
+      "Mathlib.Lean.Meta.RefinedDiscrTree.Lookup"
+    ],
+    "newlines": 412
+  },
+  {
+    "module": "Mathlib.Tactic.FunProp.ToBatteries",
+    "path": "Mathlib/Tactic/FunProp/ToBatteries.lean",
+    "upstream_blob": "4ef8fa00261c940930260a13877bb275a0ae2c01",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 162
+  },
+  {
+    "module": "Mathlib.Tactic.FunProp.Types",
+    "path": "Mathlib/Tactic/FunProp/Types.lean",
+    "upstream_blob": "567f7d889d7f88e1459ff93519e9a7fc675219e6",
+    "imports": [
+      "Mathlib.Lean.Meta.RefinedDiscrTree.Basic",
+      "Mathlib.Tactic.FunProp.FunctionData"
+    ],
+    "newlines": 198
+  }
+]

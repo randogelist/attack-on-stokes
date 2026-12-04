@@ -1,0 +1,162 @@
+[
+  {
+    "module": "Mathlib.Algebra.Group.Units.Defs",
+    "path": "Mathlib/Algebra/Group/Units/Defs.lean",
+    "upstream_blob": "df6228899a2fbb3670f1eae00889fe280c570137",
+    "imports": [
+      "Mathlib.Algebra.Group.Commute.Defs"
+    ],
+    "newlines": 661
+  },
+  {
+    "module": "Mathlib.Tactic.Subsingleton",
+    "path": "Mathlib/Tactic/Subsingleton.lean",
+    "upstream_blob": "5836c129df077213b2bbd3dbc906f8dbad569461",
+    "imports": [
+      "Lean.Meta.Tactic.Refl",
+      "Mathlib.Logic.Basic"
+    ],
+    "newlines": 192
+  },
+  {
+    "module": "Mathlib.Tactic.Attr.Core",
+    "path": "Mathlib/Tactic/Attr/Core.lean",
+    "upstream_blob": "215b4e419a86f27cc04c19c62d653864584c4681",
+    "imports": [
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "newlines": 26
+  },
+  {
+    "module": "Mathlib.Algebra.NeZero",
+    "path": "Mathlib/Algebra/NeZero.lean",
+    "upstream_blob": "de8620b16b0c76749fc6f3215bfa09525193037e",
+    "imports": [
+      "Mathlib.Logic.Basic",
+      "Mathlib.Order.Defs.PartialOrder"
+    ],
+    "newlines": 62
+  },
+  {
+    "module": "Mathlib.Algebra.Notation.Defs",
+    "path": "Mathlib/Algebra/Notation/Defs.lean",
+    "upstream_blob": "281afb2937ae4c9412e543ca3cbccfe84c2892cb",
+    "imports": [
+      "Mathlib.Tactic.Simps.NotationClass",
+      "Mathlib.Tactic.ToAdditive"
+    ],
+    "newlines": 181
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.Unbundled.Defs",
+    "path": "Mathlib/Algebra/Order/Monoid/Unbundled/Defs.lean",
+    "upstream_blob": "0e4a1637743fee2bdcb13bc48a2c0069b0b43e3e",
+    "imports": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Order.Basic",
+      "Mathlib.Order.Monotone.Defs"
+    ],
+    "newlines": 578
+  },
+  {
+    "module": "Mathlib.Algebra.Notation.Prod",
+    "path": "Mathlib/Algebra/Notation/Prod.lean",
+    "upstream_blob": "1c65ea7ff93cfc066e0b82f5f3880f1852710f32",
+    "imports": [
+      "Mathlib.Algebra.Notation.Defs",
+      "Mathlib.Data.Prod.Basic"
+    ],
+    "newlines": 173
+  },
+  {
+    "module": "Mathlib.Tactic.Bound.Init",
+    "path": "Mathlib/Tactic/Bound/Init.lean",
+    "upstream_blob": "f2a48a6687e86630888c530029ba0c5706733cce",
+    "imports": [
+      "Mathlib.Init",
+      "Aesop.Frontend.Command"
+    ],
+    "newlines": 19
+  },
+  {
+    "module": "Mathlib.Data.Set.Prod",
+    "path": "Mathlib/Data/Set/Prod.lean",
+    "upstream_blob": "84643529d5f2e0377ceba8ce765f179f8c4ce948",
+    "imports": [
+      "Mathlib.Data.Set.Image",
+      "Mathlib.Data.SProd",
+      "Mathlib.Data.Sum.Basic"
+    ],
+    "newlines": 1026
+  },
+  {
+    "module": "Mathlib.Data.Set.Restrict",
+    "path": "Mathlib/Data/Set/Restrict.lean",
+    "upstream_blob": "efa8e9ee08c862ce77ae970297b9414be2ac0bf2",
+    "imports": [
+      "Mathlib.Data.Set.Image"
+    ],
+    "newlines": 349
+  },
+  {
+    "module": "Mathlib.Algebra.Order.IsBotOne",
+    "path": "Mathlib/Algebra/Order/IsBotOne.lean",
+    "upstream_blob": "71ddfa91212a9a71bd7ce4526a0eb5d8b44b9edd",
+    "imports": [
+      "Mathlib.Algebra.Order.ZeroLEOne",
+      "Mathlib.Order.BoundedOrder.Lattice"
+    ],
+    "newlines": 169
+  },
+  {
+    "module": "Mathlib.Tactic.GRewrite",
+    "path": "Mathlib/Tactic/GRewrite.lean",
+    "upstream_blob": "735224e0c7a5390dd6d04624f1f8086cd738e463",
+    "imports": [
+      "Mathlib.Tactic.GRewrite.Elab"
+    ],
+    "newlines": 20
+  },
+  {
+    "module": "Mathlib.Logic.OpClass",
+    "path": "Mathlib/Logic/OpClass.lean",
+    "upstream_blob": "00c35a5b3831df5b47c15c7eb0046af242db601b",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 65
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Equiv.Basic",
+    "path": "Mathlib/Algebra/Group/Equiv/Basic.lean",
+    "upstream_blob": "db36814809cda39f42b42969b0ea6ea42fda22dc",
+    "imports": [
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Group.Hom.Basic",
+      "Mathlib.Logic.Equiv.Basic",
+      "Mathlib.Tactic.Spread"
+    ],
+    "newlines": 252
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Equiv.Opposite",
+    "path": "Mathlib/Algebra/Group/Equiv/Opposite.lean",
+    "upstream_blob": "f55c5180e8473cd46cbf1b686938bac99ac39700",
+    "imports": [
+      "Mathlib.Algebra.Group.Equiv.Basic",
+      "Mathlib.Algebra.Group.Opposite"
+    ],
+    "newlines": 242
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Group.OrderIso",
+    "path": "Mathlib/Algebra/Order/Group/OrderIso.lean",
+    "upstream_blob": "400baf0164f2f78240e25882b134dc0ddbe16bd2",
+    "imports": [
+      "Mathlib.Algebra.Group.Units.Equiv",
+      "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+      "Mathlib.Order.Hom.Basic"
+    ],
+    "newlines": 117
+  }
+]

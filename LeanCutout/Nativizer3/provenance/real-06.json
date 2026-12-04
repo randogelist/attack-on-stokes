@@ -1,0 +1,174 @@
+[
+  {
+    "module": "Mathlib.Order.GaloisConnection.Defs",
+    "path": "Mathlib/Order/GaloisConnection/Defs.lean",
+    "upstream_blob": "4ab966280e4dd1f7188a49ab6e7dafc14c91391c",
+    "imports": [
+      "Mathlib.Order.BoundedOrder.Basic",
+      "Mathlib.Order.Monotone.Basic"
+    ],
+    "newlines": 311
+  },
+  {
+    "module": "Mathlib.Tactic.GCongr.CoreAttrs",
+    "path": "Mathlib/Tactic/GCongr/CoreAttrs.lean",
+    "upstream_blob": "0f9910640133f958ea20ae79ace2334280924701",
+    "imports": [
+      "Mathlib.Tactic.GCongr.Core"
+    ],
+    "newlines": 35
+  },
+  {
+    "module": "Mathlib.Tactic.Hint",
+    "path": "Mathlib/Tactic/Hint.lean",
+    "upstream_blob": "94ee3359dc864fe9f799d65c54d067fb1153e5da",
+    "imports": [
+      "Lean.Meta.Tactic.TryThis",
+      "Batteries.Control.Nondet.Basic",
+      "Batteries.Linter.UnreachableTactic",
+      "Mathlib.Tactic.Basic"
+    ],
+    "newlines": 134
+  },
+  {
+    "module": "Mathlib.Data.Rat.Init",
+    "path": "Mathlib/Data/Rat/Init.lean",
+    "upstream_blob": "1583d46e237792c89bf490d4b1684ce8f4b73054",
+    "imports": [
+      "Mathlib.Data.Nat.Notation",
+      "Batteries.Classes.RatCast"
+    ],
+    "newlines": 85
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Action.Opposite",
+    "path": "Mathlib/Algebra/Group/Action/Opposite.lean",
+    "upstream_blob": "1992f05d04b5d32b3eddbc9faec3b0cb684c3625",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Defs",
+      "Mathlib.Algebra.Group.Opposite"
+    ],
+    "newlines": 180
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Opposite",
+    "path": "Mathlib/Algebra/GroupWithZero/Opposite.lean",
+    "upstream_blob": "43698ea93f8d7c9680628604fbd7aae68f39fff5",
+    "imports": [
+      "Mathlib.Algebra.Group.Opposite",
+      "Mathlib.Algebra.GroupWithZero.InjSurj",
+      "Mathlib.Algebra.GroupWithZero.NeZero"
+    ],
+    "newlines": 109
+  },
+  {
+    "module": "Mathlib.Algebra.Notation.Pi.Basic",
+    "path": "Mathlib/Algebra/Notation/Pi/Basic.lean",
+    "upstream_blob": "985958718155dc817ba82b0e7eaa07362b313d69",
+    "imports": [
+      "Mathlib.Algebra.Notation.Pi.Defs",
+      "Mathlib.Logic.Function.Basic"
+    ],
+    "newlines": 131
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Units.Basic",
+    "path": "Mathlib/Algebra/Group/Units/Basic.lean",
+    "upstream_blob": "1be6d4bfc6cae154060b80660e56ac8b0d483ef4",
+    "imports": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Algebra.Group.Commute.Defs",
+      "Mathlib.Algebra.Group.Units.Defs",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Tactic.Lift",
+      "Mathlib.Tactic.Subsingleton",
+      "Mathlib.Tactic.Attr.Core",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "newlines": 484
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.NeZero",
+    "path": "Mathlib/Algebra/GroupWithZero/NeZero.lean",
+    "upstream_blob": "c7f41e74392d170198ad5d7f774c6407dc7f76c7",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Defs",
+      "Mathlib.Algebra.NeZero"
+    ],
+    "newlines": 58
+  },
+  {
+    "module": "Mathlib.Data.Int.Cast.Defs",
+    "path": "Mathlib/Data/Int/Cast/Defs.lean",
+    "upstream_blob": "281e7b622c16ce94feda4ab1a7f70e325607eb76",
+    "imports": [
+      "Mathlib.Data.Nat.Cast.Defs"
+    ],
+    "newlines": 51
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.Defs",
+    "path": "Mathlib/Algebra/Order/Monoid/Defs.lean",
+    "upstream_blob": "dd37c102b672a670a70e3875f5734706b36f63ff",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Basic"
+    ],
+    "newlines": 127
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Sub.Defs",
+    "path": "Mathlib/Algebra/Order/Sub/Defs.lean",
+    "upstream_blob": "30dc35453b785c8b88c20efc9ed082b6a2b90904",
+    "imports": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Basic",
+      "Mathlib.Order.Lattice"
+    ],
+    "newlines": 413
+  },
+  {
+    "module": "Mathlib.Algebra.Notation.Pi.Defs",
+    "path": "Mathlib/Algebra/Notation/Pi/Defs.lean",
+    "upstream_blob": "77be7fd2c8ebe0f0e1dce25043113ad5e2303fd7",
+    "imports": [
+      "Mathlib.Algebra.Notation.Defs",
+      "Mathlib.Tactic.Push.Attr",
+      "Mathlib.Logic.Function.Defs",
+      "Batteries.Tactic.Alias"
+    ],
+    "newlines": 165
+  },
+  {
+    "module": "Mathlib.Algebra.Order.GroupWithZero.Defs",
+    "path": "Mathlib/Algebra/Order/GroupWithZero/Defs.lean",
+    "upstream_blob": "40e8ee9d4c90cd7de002282692c26aff90da3ac2",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Defs",
+      "Mathlib.Tactic.MkIffOfInductiveProp",
+      "Mathlib.Util.Notation3"
+    ],
+    "newlines": 472
+  },
+  {
+    "module": "Mathlib.Algebra.Order.ZeroLEOne",
+    "path": "Mathlib/Algebra/Order/ZeroLEOne.lean",
+    "upstream_blob": "9a761a0b3108913016b087086ef9b087ef178cdd",
+    "imports": [
+      "Mathlib.Algebra.Notation.Pi.Defs",
+      "Mathlib.Algebra.Notation.Prod",
+      "Mathlib.Order.Basic"
+    ],
+    "newlines": 67
+  },
+  {
+    "module": "Mathlib.Tactic.Bound.Attribute",
+    "path": "Mathlib/Tactic/Bound/Attribute.lean",
+    "upstream_blob": "9a241f15c459587424e3ba37c8e15ea2bcd35554",
+    "imports": [
+      "Aesop",
+      "Mathlib.Tactic.Bound.Init",
+      "Qq"
+    ],
+    "newlines": 145
+  }
+]

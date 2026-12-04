@@ -1,0 +1,169 @@
+[
+  {
+    "module": "Mathlib.Tactic.NthRewrite",
+    "path": "Mathlib/Tactic/NthRewrite.lean",
+    "upstream_blob": "27b316cfbc291b87f2b941c6a991e7e2472a1972",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 134
+  },
+  {
+    "module": "Mathlib.Tactic.Observe",
+    "path": "Mathlib/Tactic/Observe.lean",
+    "upstream_blob": "9622a4703242d03be72810f56206ad3acfc32f95",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.TryThis",
+      "Lean.Elab.Tactic.ElabTerm",
+      "Lean.Meta.Tactic.LibrarySearch"
+    ],
+    "newlines": 63
+  },
+  {
+    "module": "Mathlib.Tactic.RSuffices",
+    "path": "Mathlib/Tactic/RSuffices.lean",
+    "upstream_blob": "d22a6ae46b939055a34f1463e6e34372a4b5bd5c",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 34
+  },
+  {
+    "module": "Mathlib.Tactic.Recover",
+    "path": "Mathlib/Tactic/Recover.lean",
+    "upstream_blob": "6369293bf3ed03cd23568fbe166a6ac9606b8cb4",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 74
+  },
+  {
+    "module": "Mathlib.Tactic.Relation.Rfl",
+    "path": "Mathlib/Tactic/Relation/Rfl.lean",
+    "upstream_blob": "b95d5f88387d5386ee1b075994bd55fe25c3ae1f",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.Rfl"
+    ],
+    "newlines": 49
+  },
+  {
+    "module": "Mathlib.Tactic.Rename",
+    "path": "Mathlib/Tactic/Rename.lean",
+    "upstream_blob": "638721ead3adcc698b1ad98a797f8bf762875a3d",
+    "imports": [
+      "Lean.Elab.Tactic.ElabTerm",
+      "Mathlib.Init"
+    ],
+    "newlines": 47
+  },
+  {
+    "module": "Mathlib.Tactic.RenameBVar",
+    "path": "Mathlib/Tactic/RenameBVar.lean",
+    "upstream_blob": "c0c603051afe141d3e1ef9535305ff1b5d57ff12",
+    "imports": [
+      "Lean.Elab.Tactic.Location",
+      "Mathlib.Lean.Expr.Basic",
+      "Mathlib.Util.Tactic"
+    ],
+    "newlines": 57
+  },
+  {
+    "module": "Mathlib.Tactic.Says",
+    "path": "Mathlib/Tactic/Says.lean",
+    "upstream_blob": "1f40f050d65aca747765bb0fb2df581d5e978ba1",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.TryThis",
+      "Qq.Match",
+      "Mathlib.Lean.Elab.InfoTree",
+      "Batteries.Linter.UnreachableTactic",
+      "Mathlib.Tactic.Basic",
+      "Mathlib.Util.ParseCommand"
+    ],
+    "newlines": 114
+  },
+  {
+    "module": "Mathlib.Tactic.Set",
+    "path": "Mathlib/Tactic/Set.lean",
+    "upstream_blob": "18ef36392de9c2a56b27bdd64575b35d64784ae1",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.ElabTerm"
+    ],
+    "newlines": 90
+  },
+  {
+    "module": "Mathlib.Tactic.SimpIntro",
+    "path": "Mathlib/Tactic/SimpIntro.lean",
+    "upstream_blob": "c4ad8766cc46ef15fe82740a198d51c03d11a0df",
+    "imports": [
+      "Lean.Elab.Tactic.Simp",
+      "Mathlib.Init"
+    ],
+    "newlines": 88
+  },
+  {
+    "module": "Mathlib.Tactic.Simproc.ExistsAndEq",
+    "path": "Mathlib/Tactic/Simproc/ExistsAndEq.lean",
+    "upstream_blob": "0684540ca62d4dbd103546dfe89e9874c6c256d1",
+    "imports": [
+      "Mathlib.Init",
+      "Qq",
+      "Qq.MatchImpl",
+      "Qq.Typ"
+    ],
+    "newlines": 438
+  },
+  {
+    "module": "Mathlib.Tactic.SuccessIfFailWithMsg",
+    "path": "Mathlib/Tactic/SuccessIfFailWithMsg.lean",
+    "upstream_blob": "5865fe6f975f1c9419613afb876d47c5dad003c3",
+    "imports": [
+      "Lean.Elab.Eval",
+      "Lean.Elab.Tactic.BuiltinTactic",
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.TryThis"
+    ],
+    "newlines": 68
+  },
+  {
+    "module": "Mathlib.Tactic.SudoSetOption",
+    "path": "Mathlib/Tactic/SudoSetOption.lean",
+    "upstream_blob": "2cf0acc76508e75da67e9f5ca617104beefa05c8",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 56
+  },
+  {
+    "module": "Mathlib.Tactic.SwapVar",
+    "path": "Mathlib/Tactic/SwapVar.lean",
+    "upstream_blob": "248be13a34cee21681a2e70ffc657731d6a3fdfb",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 53
+  },
+  {
+    "module": "Mathlib.Tactic.ToFun",
+    "path": "Mathlib/Tactic/ToFun.lean",
+    "upstream_blob": "408556bf78d00bdae15d1af7108b39bec7988262",
+    "imports": [
+      "Mathlib.Util.AddRelatedDecl",
+      "Mathlib.Tactic.Push",
+      "Mathlib.Tactic.Translate.Attributes"
+    ],
+    "newlines": 82
+  },
+  {
+    "module": "Mathlib.Tactic.TermCongr",
+    "path": "Mathlib/Tactic/TermCongr.lean",
+    "upstream_blob": "07dfbf4317141db95ef59bb02e926658f6bb6ca4",
+    "imports": [
+      "Mathlib.Lean.Meta.CongrTheorems"
+    ],
+    "newlines": 739
+  }
+]

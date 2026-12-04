@@ -1,0 +1,165 @@
+[
+  {
+    "module": "Mathlib.Algebra.Order.AddGroupWithTop",
+    "path": "Mathlib/Algebra/Order/AddGroupWithTop.lean",
+    "upstream_blob": "31bde1e3952a6532e162cd90ee2512ed9ab62f83",
+    "imports": [
+      "Mathlib.Algebra.CharZero.Defs",
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
+      "Mathlib.Algebra.Order.Monoid.WithTop",
+      "Mathlib.Algebra.Regular.Basic"
+    ],
+    "newlines": 273
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Group.Units",
+    "path": "Mathlib/Algebra/Order/Group/Units.lean",
+    "upstream_blob": "369ad6d0c81a2a0841f8e8acac1e90e737bfef59",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Defs",
+      "Mathlib.Algebra.Order.Monoid.Units"
+    ],
+    "newlines": 26
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.OrderDual",
+    "path": "Mathlib/Algebra/Order/Monoid/OrderDual.lean",
+    "upstream_blob": "b4320cfb32e4dfb5dd57839d54631ae3de30ea22",
+    "imports": [
+      "Mathlib.Algebra.Order.Group.Synonym",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual",
+      "Mathlib.Algebra.Order.Monoid.Defs"
+    ],
+    "newlines": 34
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.TypeTags",
+    "path": "Mathlib/Algebra/Order/Monoid/TypeTags.lean",
+    "upstream_blob": "8a7eccfb153c6c6a313e141e997802157015c469",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.TypeTags",
+      "Mathlib.Algebra.Order.Monoid.Canonical.Defs"
+    ],
+    "newlines": 45
+  },
+  {
+    "module": "Mathlib.Data.Prod.PProd",
+    "path": "Mathlib/Data/Prod/PProd.lean",
+    "upstream_blob": "be6ac68aca5e8e6c2615abeb33fce04e09446f4c",
+    "imports": [
+      "Batteries.Logic",
+      "Mathlib.Init"
+    ],
+    "newlines": 54
+  },
+  {
+    "module": "Mathlib.Control.EquivFunctor",
+    "path": "Mathlib/Control/EquivFunctor.lean",
+    "upstream_blob": "0700a48ebb99dbc061c99b34931bf01644996643",
+    "imports": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Tactic.Convert"
+    ],
+    "newlines": 104
+  },
+  {
+    "module": "Mathlib.Data.Option.Defs",
+    "path": "Mathlib/Data/Option/Defs.lean",
+    "upstream_blob": "deb95bf324272c7eb6d054c0f228642db5057dba",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 59
+  },
+  {
+    "module": "Mathlib.Logic.Equiv.Prod",
+    "path": "Mathlib/Logic/Equiv/Prod.lean",
+    "upstream_blob": "b5fceded97edfb73af734515603960ebb12942fc",
+    "imports": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Tactic.Contrapose"
+    ],
+    "newlines": 529
+  },
+  {
+    "module": "Mathlib.Order.SymmDiff",
+    "path": "Mathlib/Order/SymmDiff.lean",
+    "upstream_blob": "c5d81d84edb3c2e5c3b3263da06ac9cea8adaeac",
+    "imports": [
+      "Mathlib.Order.BooleanAlgebra.Basic",
+      "Mathlib.Logic.Equiv.Basic"
+    ],
+    "newlines": 605
+  },
+  {
+    "module": "Mathlib.Tactic.ClickSuggestions.Rewrite",
+    "path": "Mathlib/Tactic/ClickSuggestions/Rewrite.lean",
+    "upstream_blob": "c431c08afe050ea4c4046501033290205dcf6cf7",
+    "imports": [
+      "Mathlib.Tactic.ClickSuggestions.SectionState",
+      "Mathlib.Control.Basic"
+    ],
+    "newlines": 155
+  },
+  {
+    "module": "Mathlib.Tactic.ClickSuggestions.GRewrite",
+    "path": "Mathlib/Tactic/ClickSuggestions/GRewrite.lean",
+    "upstream_blob": "4bff790065b76a2dd0459ad8c3885656e209b4c1",
+    "imports": [
+      "Mathlib.Tactic.ClickSuggestions.SectionState",
+      "Lean.Meta.ExprLens"
+    ],
+    "newlines": 245
+  },
+  {
+    "module": "Mathlib.Tactic.ClickSuggestions.Apply",
+    "path": "Mathlib/Tactic/ClickSuggestions/Apply.lean",
+    "upstream_blob": "8c826766f493cffea8b56ff79fe71e18d7d46c34",
+    "imports": [
+      "Mathlib.Tactic.ClickSuggestions.SectionState"
+    ],
+    "newlines": 120
+  },
+  {
+    "module": "Mathlib.Tactic.ClickSuggestions.ApplyAt",
+    "path": "Mathlib/Tactic/ClickSuggestions/ApplyAt.lean",
+    "upstream_blob": "a292d5b628767aeff049df4937f745fb3b461f82",
+    "imports": [
+      "Mathlib.Tactic.ClickSuggestions.SectionState",
+      "Mathlib.Tactic.ApplyAt"
+    ],
+    "newlines": 102
+  },
+  {
+    "module": "Mathlib.Lean.FoldEnvironment",
+    "path": "Mathlib/Lean/FoldEnvironment.lean",
+    "upstream_blob": "91e548801c9aea285c7a5b3f94683e53c8bee4ac",
+    "imports": [
+      "Lean.Meta.Basic",
+      "Mathlib.Init"
+    ],
+    "newlines": 109
+  },
+  {
+    "module": "Mathlib.Lean.Meta.RefinedDiscrTree.Encode",
+    "path": "Mathlib/Lean/Meta/RefinedDiscrTree/Encode.lean",
+    "upstream_blob": "eaedd01ff9c5b75dacc59ac53b2759e2ecc85967",
+    "imports": [
+      "Mathlib.Lean.Meta.RefinedDiscrTree.Basic",
+      "Lean.Meta.DiscrTree",
+      "Lean.Meta.LazyDiscrTree"
+    ],
+    "newlines": 321
+  },
+  {
+    "module": "Mathlib.Order.Heyting.Basic",
+    "path": "Mathlib/Order/Heyting/Basic.lean",
+    "upstream_blob": "37ded42dddf0587e59bb8f4829de8f2265555a8e",
+    "imports": [
+      "Mathlib.Order.PropInstances",
+      "Mathlib.Order.GaloisConnection.Defs"
+    ],
+    "newlines": 974
+  }
+]

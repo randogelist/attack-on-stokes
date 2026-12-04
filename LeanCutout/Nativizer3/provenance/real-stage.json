@@ -1,0 +1,9 @@
+{
+  "schema": "nativizer3-real-source-stage",
+  "root": "Mathlib.Data.Real.Basic",
+  "base_tree": "9f13aa0596a5b1dc7b23d90a84ea81b293ce38ba",
+  "stage": 26,
+  "added": 360,
+  "newlines": 92196,
+  "pending": []
+}

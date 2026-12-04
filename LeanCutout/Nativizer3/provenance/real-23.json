@@ -1,0 +1,76 @@
+[
+  {
+    "module": "Mathlib.Algebra.Group.WithOne.Defs",
+    "path": "Mathlib/Algebra/Group/WithOne/Defs.lean",
+    "upstream_blob": "3c850ff484721ee0f53a122a98ba64e265e9179c",
+    "imports": [
+      "Mathlib.Algebra.Group.Defs",
+      "Mathlib.Data.Option.Basic",
+      "Mathlib.Logic.Nontrivial.Basic",
+      "Mathlib.Tactic.Common"
+    ],
+    "newlines": 233
+  },
+  {
+    "module": "Mathlib.Data.Option.NAry",
+    "path": "Mathlib/Data/Option/NAry.lean",
+    "upstream_blob": "8a2a77648046de548f8ea9e4c497caed71c19ae8",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 194
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.WithTop",
+    "path": "Mathlib/Algebra/Order/Monoid/WithTop.lean",
+    "upstream_blob": "895064b9a9fa210512c5691f0c750ec8d6cb6a3b",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
+      "Mathlib.Algebra.Order.Monoid.Canonical.Defs"
+    ],
+    "newlines": 71
+  },
+  {
+    "module": "Mathlib.Algebra.Regular.Basic",
+    "path": "Mathlib/Algebra/Regular/Basic.lean",
+    "upstream_blob": "8f567ab997558fe79bcca329b10b8cedf0fce746",
+    "imports": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Algebra.Group.Commute.Defs",
+      "Mathlib.Algebra.Group.Units.Defs",
+      "Mathlib.Algebra.Regular.Defs"
+    ],
+    "newlines": 249
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.Units",
+    "path": "Mathlib/Algebra/Order/Monoid/Units.lean",
+    "upstream_blob": "a2c4b062dccaea3ead19a99ee127eab52f1773aa",
+    "imports": [
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Algebra.Group.Units.Defs"
+    ],
+    "newlines": 73
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Monoid.Unbundled.TypeTags",
+    "path": "Mathlib/Algebra/Order/Monoid/Unbundled/TypeTags.lean",
+    "upstream_blob": "f3478598636d4f79b332d6fd29d7aad0ac2be199",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE",
+      "Mathlib.Algebra.Group.TypeTags.Basic",
+      "Mathlib.Order.BoundedOrder.Basic"
+    ],
+    "newlines": 172
+  },
+  {
+    "module": "Mathlib.Tactic.ClickSuggestions.SectionState",
+    "path": "Mathlib/Tactic/ClickSuggestions/SectionState.lean",
+    "upstream_blob": "63fed7067a554a33772a58f6ce3bf892b83966f8",
+    "imports": [
+      "Mathlib.Tactic.ClickSuggestions.Util",
+      "ProofWidgets.Component.FilterDetails"
+    ],
+    "newlines": 154
+  }
+]

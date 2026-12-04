@@ -1,0 +1,184 @@
+[
+  {
+    "module": "Mathlib.Tactic.DefEqTransformations",
+    "path": "Mathlib/Tactic/DefEqTransformations.lean",
+    "upstream_blob": "d399668bd6e6929380f494b923a2bb5af4c423bd",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Conv.Basic"
+    ],
+    "newlines": 364
+  },
+  {
+    "module": "Mathlib.Tactic.DeprecateTo",
+    "path": "Mathlib/Tactic/DeprecateTo.lean",
+    "upstream_blob": "96a3d1352a2db9c895b0bb0386a4b23db4de7e9a",
+    "imports": [
+      "Std.Time.Format",
+      "Batteries.Tactic.Alias",
+      "Mathlib.Init"
+    ],
+    "newlines": 155
+  },
+  {
+    "module": "Mathlib.Tactic.DepRewrite",
+    "path": "Mathlib/Tactic/DepRewrite.lean",
+    "upstream_blob": "d098c43be9bb4f7dcd7368a01dfda5e72a364e6f",
+    "imports": [
+      "Lean.Elab.Tactic.Simp",
+      "Lean.Elab.Tactic.Conv.Basic",
+      "Lean.Elab.Tactic.Rewrite",
+      "Mathlib.Init",
+      "Lean.Elab.ConfigEval"
+    ],
+    "newlines": 677
+  },
+  {
+    "module": "Mathlib.Tactic.DSimpPercent",
+    "path": "Mathlib/Tactic/DSimpPercent.lean",
+    "upstream_blob": "360c8dccdcc18980dfd6508bcc63fa7f22ddf481",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 64
+  },
+  {
+    "module": "Mathlib.Tactic.ErwQuestion",
+    "path": "Mathlib/Tactic/ErwQuestion.lean",
+    "upstream_blob": "337b95a702aebf3530a021839f051c9afaa40f67",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Rewrite"
+    ],
+    "newlines": 151
+  },
+  {
+    "module": "Mathlib.Tactic.ExistsI",
+    "path": "Mathlib/Tactic/ExistsI.lean",
+    "upstream_blob": "c2e9e49a513c80b1c3ef92956695d5ee5dd610e6",
+    "imports": [
+      "Mathlib.Init"
+    ],
+    "newlines": 41
+  },
+  {
+    "module": "Mathlib.Tactic.FailIfNoProgress",
+    "path": "Mathlib/Tactic/FailIfNoProgress.lean",
+    "upstream_blob": "c23445db681b70c965717e7e7ecf127fa167bdaa",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Basic",
+      "Lean.Meta.Tactic.Util"
+    ],
+    "newlines": 89
+  },
+  {
+    "module": "Mathlib.Tactic.Find",
+    "path": "Mathlib/Tactic/Find.lean",
+    "upstream_blob": "504e6508128843ccdb1d198303796239532dee50",
+    "imports": [
+      "Mathlib.Init",
+      "Batteries.Util.Cache",
+      "Lean.HeadIndex",
+      "Lean.Elab.Command"
+    ],
+    "newlines": 168
+  },
+  {
+    "module": "Mathlib.Tactic.FunProp",
+    "path": "Mathlib/Tactic/FunProp.lean",
+    "upstream_blob": "5520c3927b2e92d9b64d78bb9727ade421c8c857",
+    "imports": [
+      "Mathlib.Tactic.FunProp.Decl",
+      "Mathlib.Tactic.FunProp.FunctionData",
+      "Mathlib.Tactic.FunProp.Mor",
+      "Mathlib.Tactic.FunProp.Theorems",
+      "Mathlib.Tactic.FunProp.ToBatteries",
+      "Mathlib.Tactic.FunProp.Types",
+      "Mathlib.Tactic.FunProp.Attr",
+      "Mathlib.Tactic.FunProp.Core",
+      "Mathlib.Tactic.FunProp.Elab"
+    ],
+    "newlines": 356
+  },
+  {
+    "module": "Mathlib.Tactic.GrindAttrs",
+    "path": "Mathlib/Tactic/GrindAttrs.lean",
+    "upstream_blob": "f36fea446321514bf08e0e0d2d56048c47ab174d",
+    "imports": [
+      "Lean.Meta.Tactic.Grind.RegisterCommand",
+      "Mathlib.Init"
+    ],
+    "newlines": 110
+  },
+  {
+    "module": "Mathlib.Tactic.GuardGoalNums",
+    "path": "Mathlib/Tactic/GuardGoalNums.lean",
+    "upstream_blob": "f74462e5f33356a58d470e0a79fbfdb666182488",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Basic"
+    ],
+    "newlines": 25
+  },
+  {
+    "module": "Mathlib.Tactic.GuardHypNums",
+    "path": "Mathlib/Tactic/GuardHypNums.lean",
+    "upstream_blob": "4ee6fd0061948e63ba7e8ec3a920adfc99f1c352",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Basic"
+    ],
+    "newlines": 29
+  },
+  {
+    "module": "Mathlib.Tactic.HigherOrder",
+    "path": "Mathlib/Tactic/HigherOrder.lean",
+    "upstream_blob": "4cc2a51b82ae2198051897f759df6056d42a424b",
+    "imports": [
+      "Lean.Meta.Tactic.Apply",
+      "Lean.Meta.Tactic.Assumption",
+      "Lean.Meta.MatchUtil",
+      "Lean.Meta.Tactic.Intro",
+      "Lean.Elab.DeclarationRange",
+      "Lean.Meta.Tactic.Simp",
+      "Mathlib.Init"
+    ],
+    "newlines": 127
+  },
+  {
+    "module": "Mathlib.Tactic.InferParam",
+    "path": "Mathlib/Tactic/InferParam.lean",
+    "upstream_blob": "54162cb300b14d4ef545dca4da43649393c9b310",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Basic",
+      "Lean.Meta.Tactic.Replace"
+    ],
+    "newlines": 40
+  },
+  {
+    "module": "Mathlib.Tactic.IrreducibleDef",
+    "path": "Mathlib/Tactic/IrreducibleDef.lean",
+    "upstream_blob": "a6eb7bc8296a91be518a9784093d270d8f6aa47c",
+    "imports": [
+      "Mathlib.Tactic.Eqns",
+      "Mathlib.Util.TermReduce"
+    ],
+    "newlines": 111
+  },
+  {
+    "module": "Mathlib.Tactic.Linter",
+    "path": "Mathlib/Tactic/Linter.lean",
+    "upstream_blob": "d766e086e4ebcf7652de07c5dd3e39075612d21d",
+    "imports": [
+      "Mathlib.Tactic.Linter.HaveLetLinter",
+      "Mathlib.Tactic.Linter.MinImports",
+      "Mathlib.Tactic.Linter.PPRoundtrip",
+      "Mathlib.Tactic.Linter.PrivateModule",
+      "Mathlib.Tactic.Linter.UnusedInstancesInType",
+      "Mathlib.Tactic.Linter.UpstreamableDecl"
+    ],
+    "newlines": 19
+  }
+]

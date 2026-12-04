@@ -1,0 +1,173 @@
+[
+  {
+    "module": "Mathlib.Tactic.FunProp.Attr",
+    "path": "Mathlib/Tactic/FunProp/Attr.lean",
+    "upstream_blob": "e0e8b89ad02e2fb4453246b3ca77ba2db3aa0415",
+    "imports": [
+      "Mathlib.Tactic.FunProp.Decl",
+      "Mathlib.Tactic.FunProp.Theorems"
+    ],
+    "newlines": 45
+  },
+  {
+    "module": "Mathlib.Tactic.FunProp.Core",
+    "path": "Mathlib/Tactic/FunProp/Core.lean",
+    "upstream_blob": "06ac499c5a091f449e219d03b58a8b6421b2eb41",
+    "imports": [
+      "Mathlib.Tactic.FunProp.Theorems",
+      "Mathlib.Tactic.FunProp.ToBatteries",
+      "Mathlib.Tactic.FunProp.Types",
+      "Mathlib.Lean.Expr.Basic",
+      "Batteries.Tactic.Exact",
+      "Qq"
+    ],
+    "newlines": 718
+  },
+  {
+    "module": "Mathlib.Tactic.FunProp.Elab",
+    "path": "Mathlib/Tactic/FunProp/Elab.lean",
+    "upstream_blob": "c941602cd21102a9626e63f0b44497fc4bcb7386",
+    "imports": [
+      "Lean.Elab.Tactic.Config",
+      "Mathlib.Tactic.FunProp.Core",
+      "Lean.Elab.InfoTree.Main"
+    ],
+    "newlines": 181
+  },
+  {
+    "module": "Mathlib.Util.TermReduce",
+    "path": "Mathlib/Util/TermReduce.lean",
+    "upstream_blob": "56ecde14b9b0f963ba84b9d71e9da8637c12dee3",
+    "imports": [
+      "Lean.Meta.Tactic.Delta",
+      "Mathlib.Init"
+    ],
+    "newlines": 94
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.HaveLetLinter",
+    "path": "Mathlib/Tactic/Linter/HaveLetLinter.lean",
+    "upstream_blob": "65a3dfcc4bffbe922c0a10a54af8d53263b9b0da",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Elab.Command",
+      "Lean.Server.InfoUtils"
+    ],
+    "newlines": 130
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.MinImports",
+    "path": "Mathlib/Tactic/Linter/MinImports.lean",
+    "upstream_blob": "01648ac8527692018d737dacd425d5443a56a924",
+    "imports": [
+      "ImportGraph.Imports.ImportGraph",
+      "ImportGraph.Graph.TransitiveClosure",
+      "Mathlib.Tactic.MinImports"
+    ],
+    "newlines": 176
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.PPRoundtrip",
+    "path": "Mathlib/Tactic/Linter/PPRoundtrip.lean",
+    "upstream_blob": "baf1b92e4d82a53e0d45f78150df88a1c94c2a7c",
+    "imports": [
+      "Lean.Elab.Command",
+      "Mathlib.Init"
+    ],
+    "newlines": 147
+  },
+  {
+    "module": "Mathlib.Tactic.Linter.UpstreamableDecl",
+    "path": "Mathlib/Tactic/Linter/UpstreamableDecl.lean",
+    "upstream_blob": "60c3d108f7fcb79cac24c1cf11648ccf01437cb9",
+    "imports": [
+      "Mathlib.Init",
+      "ImportGraph.Tools.FindHome"
+    ],
+    "newlines": 130
+  },
+  {
+    "module": "Mathlib.Util.Tactic",
+    "path": "Mathlib/Util/Tactic.lean",
+    "upstream_blob": "e5bafd44e7ea67550bc869cea7ccf86a252531fa",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.MetavarContext"
+    ],
+    "newlines": 80
+  },
+  {
+    "module": "Mathlib.Tactic.Widget.SelectPanelUtils",
+    "path": "Mathlib/Tactic/Widget/SelectPanelUtils.lean",
+    "upstream_blob": "d844c5e76bd6a64717a67a6d7c26482dcee5ce18",
+    "imports": [
+      "Lean.Meta.ExprLens",
+      "Mathlib.Tactic.Widget.SelectInsertParamsClass",
+      "ProofWidgets.Component.MakeEditLink",
+      "ProofWidgets.Data.Html"
+    ],
+    "newlines": 120
+  },
+  {
+    "module": "Mathlib.Lean.Meta.RefinedDiscrTree",
+    "path": "Mathlib/Lean/Meta/RefinedDiscrTree.lean",
+    "upstream_blob": "e51f6df86354ddaf5f7c749a7d5c522b6607111c",
+    "imports": [
+      "Mathlib.Lean.Meta.RefinedDiscrTree.Lookup",
+      "Mathlib.Lean.Meta.RefinedDiscrTree.Initialize"
+    ],
+    "newlines": 157
+  },
+  {
+    "module": "Mathlib.Lean.GoalsLocation",
+    "path": "Mathlib/Lean/GoalsLocation.lean",
+    "upstream_blob": "0a9b5029973601c653a2350a7ca35392600ab261",
+    "imports": [
+      "Mathlib.Init",
+      "Lean.Meta.Tactic.Util",
+      "Lean.SubExpr"
+    ],
+    "newlines": 38
+  },
+  {
+    "module": "Mathlib.Logic.Nontrivial.Basic",
+    "path": "Mathlib/Logic/Nontrivial/Basic.lean",
+    "upstream_blob": "d0eec00ab8e63fcddf10419e7ff59cac105738b1",
+    "imports": [
+      "Mathlib.Data.Prod.Basic",
+      "Mathlib.Logic.Function.Basic",
+      "Mathlib.Logic.Nontrivial.Defs",
+      "Mathlib.Logic.Unique",
+      "Mathlib.Order.Defs.LinearOrder",
+      "Mathlib.Tactic.Attr.Register"
+    ],
+    "newlines": 89
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Invertible.Defs",
+    "path": "Mathlib/Algebra/Group/Invertible/Defs.lean",
+    "upstream_blob": "2d1673614e51a0bd5b0dd0928254cd6653977b3e",
+    "imports": [
+      "Mathlib.Algebra.Group.Defs"
+    ],
+    "newlines": 276
+  },
+  {
+    "module": "Mathlib.Data.Nat.Cast.NeZero",
+    "path": "Mathlib/Data/Nat/Cast/NeZero.lean",
+    "upstream_blob": "23bd2c743e917faef94772b59553be37a6e4d712",
+    "imports": [
+      "Mathlib.Data.Nat.Cast.Defs"
+    ],
+    "newlines": 30
+  },
+  {
+    "module": "Mathlib.Data.Nat.Sqrt",
+    "path": "Mathlib/Data/Nat/Sqrt.lean",
+    "upstream_blob": "6e0e55b225761cc0112e2b1c8d1d394ef867bfec",
+    "imports": [
+      "Mathlib.Data.Nat.Basic"
+    ],
+    "newlines": 139
+  }
+]
