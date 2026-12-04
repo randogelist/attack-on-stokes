@@ -1,18 +1,40 @@
 # Parallel bridge workflow retirement register
 
-Stages 2–15 and the standalone scheduler files are retired. The unique D1 package lives at `Spine/lateral/D1-TRANSFER/`.
+## Completed scheduler retirement
 
-## D1 progress
+The former 69-job scheduler, all 15 stage plans, and every assignment record were worked through. Stages 2–15 and the active-looking root scheduler files have already been removed after their contents reached `_done` state.
 
-All generated records, historical receipts, mathematical notes, and twenty-one source originals are `_done`. The latest source batch preserves:
+## D1 package complete
 
-- the exact expanding-square approximation, rescaled PDE, H¹, enstrophy, and integrated-Laplacian package;
-- the whole-plane weak velocity/stress, local compactness, momentum, and distributional-Laplacian endpoint.
+Every file in `parallel-bridge-workflow/stage_1/D1-TRANSFER/` has now completed the recursive protocol:
 
-Only `PlanarEnstrophy.lean` remains unmarked in the old D1 directory.
+1. complete reread;
+2. explicit migrate, retain-as-history, or retire disposition;
+3. top and bottom completion markers;
+4. `_done` filename state.
 
-## Preserved boundaries
+The last source completed was `PlanarEnstrophy.lean`. Its canonical source preserves the full vorticity/enstrophy foundation, native domain realizations, periodic gluing and uniqueness interfaces, and final theorem `planar_periodic_classical_unique`.
 
-D1 is lateral to direct MMSM assembly. The periodic planar theorem is reached, but whole-plane `NSE_A`, pressure/classical regularity, the reverse three-dimensional moment upgrade, both physical transfer directions, and a finite-endpoint deficit bound remain open. Historical receipts do not verify the migrated package.
+Canonical replacements are:
 
-No Lean, Lake, kernel audit, native-worker execution, evidence promotion, database admission, or binary publication was performed.
+```text
+Spine/lateral/D1-TRANSFER/
+LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D1TimeTrace.lean
+Spine/bridges/D1TimeTrace.md
+endpoints/subspines/D1-TRANSFER.md
+```
+
+The fully marked D1 directory is now eligible for deletion. After its deletion, `stage_1` can be removed because all remaining stage files are already `_done`; the workflow root can then be removed because its standalone files are already `_done`.
+
+## Preserved mathematical boundary
+
+- D1 is lateral to direct MMSM assembly.
+- The periodic planar theorem `planar_NSE_B` is reached.
+- Whole-plane `AllDimensions.NSE_A 2 ν` is not reached.
+- The reverse three-dimensional moment upgrade remains open.
+- Neither physical domain-transfer implication is proved.
+- The finite-endpoint comparison deficit remains unbounded.
+
+## Evidence boundary
+
+This cleanup is static source organization. Historical receipts are not current verification. No Lean, Lake, kernel audit, native-worker execution, evidence promotion, final certification, database admission, or binary publication was performed.

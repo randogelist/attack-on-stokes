@@ -5,21 +5,21 @@
 - **Current verification:** not rerun after migration.
 - **MMSM relation:** optional comparison/transfer route; not required by the direct per-domain MMSM assembly.
 
-## Worked-through source originals
+## Migration status
 
-Twenty-one stale source originals have completed full reread and `_done` retirement. The latest batch is:
+All 22 unique Lean source originals from the former workflow package have been fully reread and retired under the `_done` protocol. All human-authored notes, generated packet records, scheduler metadata, historical receipts, and the historical local compiler script have also completed that protocol.
 
-```text
-PlanarExpandingSquares.lean
-PlanarWeakLimit.lean
-```
+The stable package retains the original flat source layout. `D1TimeTrace.lean` is also present in the active bridge-source area for direct reuse.
 
-Only `PlanarEnstrophy.lean` remains unmarked in the old workflow source directory.
+## Exact mathematical boundary
 
-## Preserved scope
+- `LowDimTransfer.lean` closes the native `d ≤ 1` equivalence.
+- `PlanarPeriodicRestart.lean`, using the enstrophy and uniqueness foundation, closes `planar_NSE_B`.
+- The whole-plane construction does not yet close `AllDimensions.NSE_A 2 ν`.
+- The reverse three-dimensional literal-to-dimensional direction still needs the native moment upgrade.
+- Neither physical domain-transfer implication is proved.
+- The localized vorticity-test deficit at a finite endpoint is forced to diverge but is not bounded.
 
-- The expanding-square source supplies exact rescaled PDE identities, uniform physical H¹ control, enstrophy balance, and an integrated Laplacian budget.
-- The weak-limit source supplies a whole-plane L² velocity/stress package, local strong convergence, momentum identity, and distributional Laplacians.
-- It does not supply pressure, classical smoothness, all native Fourier moments, or `AllDimensions.NSE_A 2 ν`.
+## Evidence boundary
 
-No work pass, final certification, database admission, or binary publication is asserted.
+The source migration and retirement were static. No post-migration Lean, Lake, kernel audit, native-worker execution, evidence promotion, final certification, database admission, or binary publication was performed.
