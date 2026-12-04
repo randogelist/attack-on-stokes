@@ -133,13 +133,13 @@ def jetPolynomial (P : ℝ → A →L[ℝ] B) (U : B → X) (m : ℕ) (a : A) : 
 
 theorem jetPolynomial_eq (P : ℝ → A →L[ℝ] B) (U : B → X)
     (m : ℕ) (a : A) (hP : ContDiffAt ℝ m P 0)
-    (hU : ContDiffAt ℝ ∞ U (P 0 a)) :
+    (hU : ContDiffAt ℝ m U (P 0 a)) :
     iteratedDeriv m (fun h => U (P h a)) 0 = jetPolynomial P U m a := by
   let L := ContinuousLinearMap.apply ℝ B a
   have hC : ContDiffAt ℝ m (fun h => P h a) 0 :=
     L.contDiff.contDiffAt.comp 0 hP
   have h : ContDiffAt ℝ m U ((fun h => P h a) 0) :=
-    hU.of_le (by exact_mod_cast (le_top : (m : ℕ∞) ≤ ⊤))
+    hU
   have eq := iteratedFDeriv_comp h hC (i:=m) le_rfl
   rw [iteratedDeriv_eq_iteratedFDeriv,
     show (fun h => U (P h a)) = U ∘ (fun h => P h a) from rfl,eq]
@@ -180,10 +180,12 @@ theorem parameterJet_smooth (P : ℝ → A →L[ℝ] B) (U : B → X)
     (hU : ContDiffAt ℝ ∞ U (P 0 a)) :
     ContDiffAt ℝ ∞ (fun b => iteratedDeriv m (fun h => U (P h b)) 0) a := by
   apply (jetPolynomial_smooth P U m a hU).congr_of_eventuallyEq
+  have hm : ContDiffAt ℝ m U (P 0 a) :=
+    hU.of_le (by exact_mod_cast (le_top : (m : ℕ∞) ≤ ⊤))
   have near := (P 0).continuous.continuousAt.tendsto.eventually
-    (hU.eventually (by simp))
+    (hm.eventually (by simp))
   filter_upwards [near] with b hb
-  exact (jetPolynomial_eq P U m b hP hb).symm
+  exact jetPolynomial_eq P U m b hP hb
 
 end ParameterJet
 
