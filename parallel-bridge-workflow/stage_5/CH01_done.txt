@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/CH01.md
+scope: periodic T3 small-critical-data inclusion at the original strict source radius; not universal coverage and still dependent on native graph/readout adapters
+
 CH01   |   GGH_H12_SIGMA_ZERO_SMALL_INCLUSION
 Stage 5   |   Required
 
@@ -63,3 +69,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge CH01
+
+WORKED_THROUGH_END
+result: The original SmallH12 source radius, one same global T3 solution, finite-horizon graph membership, strict chart construction, exact critical readout, positive-time smoothness, and remaining native graph adapters are retained in endpoints/subspines/CH01.md. No universal or Euclidean coverage is inferred.
+filename_state: _done

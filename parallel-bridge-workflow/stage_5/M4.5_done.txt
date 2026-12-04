@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M4.5.md
+scope: load-bearing smooth datum/reference density in the ambient linear Stokes graph; reference paths are not automatically nonlinear NSE solutions
+
 M4.5   |   GGH_SMOOTH_CORE_CALIBRATION
 Stage 5   |   Required
 
@@ -54,3 +60,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M4.5
+
+WORKED_THROUGH_END
+result: The periodic and Euclidean coordinate approximations, trace-preserving Stokes lifts, full ambient graph density, fixed-smooth-trace fibre density, and remaining weighted/physical smoothness adapters are retained in endpoints/subspines/M4.5.md. No nonlinear solution density is inferred.
+filename_state: _done

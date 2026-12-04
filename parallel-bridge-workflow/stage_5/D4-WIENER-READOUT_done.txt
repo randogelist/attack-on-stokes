@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/D4-WIENER-READOUT.md
+scope: optional periodic high-viscosity exact-readout provider; datum-dependent Fourier threshold and no universal fixed-viscosity coverage
+
 D4-WIENER-READOUT   |   GGH readout of the periodic Wiener solution
 Stage 5   |   Optional
 
@@ -37,3 +43,7 @@ Include the declaration references used and any matching verification receipt.
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge D4-WIENER-READOUT
+
+WORKED_THROUGH_END
+result: The periodic datum-dependent viscosity threshold, one ordinary global solution, finite-horizon graph/readout lift, strict chart argument, exact trace correction, and distinction from critical smallness are retained in endpoints/subspines/D4-WIENER-READOUT.md. This optional provider does not give all-data coverage at one fixed viscosity.
+filename_state: _done

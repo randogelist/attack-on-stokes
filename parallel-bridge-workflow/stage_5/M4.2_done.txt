@@ -1,3 +1,9 @@
+WORKED_THROUGH_BEGIN
+reread_on: 2026-12-04
+disposition: merged canonical assignment; scheduler copy retired
+canonical_replacement: endpoints/subspines/M4.2.md
+scope: load-bearing native Duhamel and linear-response infrastructure; bounded-layer inverse control does not imply global nonlinear surjectivity or MMSM coverage
+
 M4.2   |   GGH_NATIVE_DUHAMEL_RESPONSE
 Stage 5   |   Required
 
@@ -57,3 +63,7 @@ owners. Local work is static; Lean, Lake, kernel audits and hashing are outside 
 
 Generate this packet from the repository root
   python parallel-bridge-workflow/run.py --bridge M4.2
+
+WORKED_THROUGH_END
+result: The critical product and L4 interpolation, signed retarded map, causal orthogonal-cell decomposition, finite nilpotent inverse, bounded-layer quantitative response, safe-order adapter, and remaining domain calibrations are retained in endpoints/subspines/M4.2.md. No global surjectivity is inferred.
+filename_state: _done
