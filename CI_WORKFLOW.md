@@ -1,31 +1,76 @@
-# Native E: work-check contract
+# MMSM native work-check contract
 
-The machine-readable authority is [`ci/workflow.json`](ci/workflow.json). The
-private `randogelist/test/main` repository is the sole scheduler-facing route
-for new Lean work. This research repository publishes source only.
+**Role:** conditional operational input for compilation, native diagnostics, or
+evidence handling. Routine MMSM reparsing does not require this file.
 
-## Execution boundary
+The project goal is defined by [`PROJECT_GOAL.txt`](PROJECT_GOAL.txt). The
+machine-readable operational authority is [`ci/workflow.json`](ci/workflow.json).
+The private `randogelist/test/main` repository is the sole scheduler-facing
+route for new Lean work; this research repository publishes source only.
 
-- Host: native Debian WSL2 distribution `Leaner` stored on `E:\WSL`.
-- Worker: explicitly assigned `leaner-e` slot with a persistent pinned Lean
-  installation and compatible dependency cache on E:.
-- No fallback: never execute Lean, Lake, or kernel audits in the assistant
-  workspace, GitHub-hosted runners, Netcup, or Docker.
+## Exact MMSM target
+
+The consolidated B-Tier source package is:
+
+```text
+package: B-Tier-Lean-Tree-Mirror
+default Lake target: BTierLeanTreeMirror
+source: B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
+capstone: BTierLeanTreeMirror.MMSM.MMSM_of_routes
+```
+
+This identifies the logical all-cell assembly. It does not supply the native
+Gaussian, soundness, window, or action providers required by the theorem. A
+provider-specific work request may name another exact package and target, but
+must remain bound to the current MMSM goal and its declared scope.
+
+## Authorization and execution boundary
+
+- Lean execution requires an explicit user assignment of the exact source,
+  package, target, and native worker. Inspection or publication is not compiler
+  authorization.
+- Work runs only in the native Debian WSL2 distribution `Leaner` stored under
+  `E:\WSL`, on the explicitly assigned `leaner-e` worker.
+- The worker must use a persistent pinned Lean installation and a compatible
+  dependency cache on E:.
+- Never run Lean, Lake, or kernel audits in the assistant workspace,
+  GitHub-hosted runners, Netcup, or Docker. There is no fallback route.
 - Compiled outputs and compatible cache remain on E:. GitHub artifact and cache
   uploads are disabled.
 
-## Submission
+## Immutable submission
 
-A compile request is an immutable file on private `randogelist/test/main`
-bound to exactly one repository commit, package, target, and assigned worker.
-Publication acknowledgement means only `SUBMITTED`; queue, running, and finish
-states require matching request-bound observations. A status read never starts
-or restarts work. Do not poll CI or GitHub.
+A compile request is a new immutable file on private `randogelist/test/main`
+containing exactly:
 
-## Evidence
+```text
+repository
+commit
+package
+target
+worker
+```
 
-A successful native work check is not final certification. The following remain
-separate gates:
+The request must bind one published source commit to one package, one target,
+and one explicitly assigned worker. Never overwrite or reuse a request; a
+correction or retry requires a fresh request identity.
+
+Publication acknowledgement establishes only `SUBMITTED`. The remaining states
+require matching request-bound observations:
+
+```text
+SUBMITTED -> QUEUED -> PREPARING_OR_TRANSITION -> RUNNING -> FINISHED
+```
+
+A missing, stale, or mismatched observation is `UNKNOWN`. Reading status never
+starts or restarts work. Do not poll CI or GitHub.
+
+## Result and evidence boundary
+
+A native result is meaningful only for its exact request binding: source
+commit, package, target, worker, run, and attempt. Exit zero may establish a
+scoped native work pass; it does not establish the MMSM theorem, any provider
+outside that target, or a stronger evidence stage.
 
 ```text
 prepared source
@@ -35,9 +80,18 @@ prepared source
   -> authorized publication
 ```
 
-Missing, stale, or mismatched observations are `UNKNOWN`, never a pass. No
-provider pin, theorem status, project goal, or evidence classification changes
-merely because this contract is read.
+These stages remain distinct. Do not perform explicit hashing without separate
+authorization. Queue state, cache reuse, infrastructure success, or unrelated
+compilation cannot promote theorem evidence.
 
-The expanded pre-reduction operational guide is preserved at
+## Provider observation
+
+The currently observed workflow provider is
+`randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78`.
+It targets WSL-Leaner on E:, retires Netcup dispatch, forbids local Lean/Lake
+execution, and provides no fallback. This is a read-only observation, not a
+provider-pin adoption, runtime connection, project-goal change, or evidence
+promotion.
+
+The expanded historical operational guide remains at
 `ci/archive/CI_WORKFLOW_2026-12-04.md`.
