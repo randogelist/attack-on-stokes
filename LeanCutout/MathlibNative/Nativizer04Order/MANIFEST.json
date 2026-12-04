@@ -16,21 +16,16 @@
     "graph_reused": true,
     "source_tree_reused": true
   },
-  "new_modules": 38,
-  "new_source_lines": 17205,
-  "mathlib_modules": 182,
-  "mathlib_source_lines": 57172,
+  "new_modules": 52,
+  "new_source_lines": 21214,
+  "mathlib_modules": 196,
+  "mathlib_source_lines": 61181,
   "pending": [
-    "Mathlib.Algebra.Order.IsBotOne",
-    "Mathlib.Order.BooleanAlgebra.Set",
-    "Mathlib.Data.Set.Restrict",
-    "Mathlib.Logic.Embedding.Basic",
-    "Mathlib.Control.Combinators",
-    "Mathlib.Data.Set.Insert",
-    "Mathlib.Tactic.ByContra",
-    "Mathlib.Order.SymmDiff",
-    "Mathlib.Tactic.CasesM",
-    "Mathlib.Util.PPOptions"
+    "Mathlib.Tactic.Simproc.ExistsAndEq",
+    "Mathlib.Algebra.Notation.Pi.Defs",
+    "Mathlib.Algebra.Notation.Prod",
+    "Mathlib.Order.BooleanAlgebra.Defs",
+    "Mathlib.Tactic.GRewrite"
   ],
   "external_imports": [
     "Aesop",
@@ -94,6 +89,7 @@
     "Lean.Elab.Tactic.Classical",
     "Lean.Elab.Tactic.Config",
     "Lean.Elab.Tactic.Conv.Basic",
+    "Lean.Elab.Tactic.Conv.Pattern",
     "Lean.Elab.Tactic.Conv.Simp",
     "Lean.Elab.Tactic.Doc",
     "Lean.Elab.Tactic.ElabTerm",
@@ -1136,6 +1132,65 @@
       "Mathlib.Init",
       "Lean.PrettyPrinter.Delaborator.Builtins",
       "Mathlib.Util.PPOptions"
+    ],
+    "Mathlib.Algebra.Order.IsBotOne": [
+      "Mathlib.Algebra.Order.ZeroLEOne",
+      "Mathlib.Order.BoundedOrder.Lattice"
+    ],
+    "Mathlib.Order.BooleanAlgebra.Set": [
+      "Mathlib.Data.Set.Insert",
+      "Mathlib.Order.BooleanAlgebra.Basic",
+      "Mathlib.Tactic.Tauto",
+      "Mathlib.Tactic.FastInstance"
+    ],
+    "Mathlib.Data.Set.Restrict": [
+      "Mathlib.Data.Set.Image"
+    ],
+    "Mathlib.Logic.Embedding.Basic": [
+      "Mathlib.Data.Option.Basic",
+      "Mathlib.Data.Prod.Basic",
+      "Mathlib.Data.Prod.PProd",
+      "Mathlib.Data.Sum.Basic",
+      "Mathlib.Logic.Equiv.Basic"
+    ],
+    "Mathlib.Control.Combinators": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Data.Set.Insert": [
+      "Aesop",
+      "Mathlib.Data.Set.Disjoint",
+      "Mathlib.Tactic.Simproc.ExistsAndEq"
+    ],
+    "Mathlib.Tactic.ByContra": [
+      "Batteries.Tactic.Init",
+      "Mathlib.Tactic.Push"
+    ],
+    "Mathlib.Order.SymmDiff": [
+      "Mathlib.Order.BooleanAlgebra.Basic",
+      "Mathlib.Logic.Equiv.Basic"
+    ],
+    "Mathlib.Tactic.CasesM": [
+      "Mathlib.Init",
+      "Lean.Elab.Tactic.Conv.Pattern"
+    ],
+    "Mathlib.Util.PPOptions": [
+      "Mathlib.Init"
+    ],
+    "Mathlib.Algebra.Order.ZeroLEOne": [
+      "Mathlib.Algebra.Notation.Pi.Defs",
+      "Mathlib.Algebra.Notation.Prod",
+      "Mathlib.Order.Basic"
+    ],
+    "Mathlib.Order.BooleanAlgebra.Basic": [
+      "Mathlib.Order.BooleanAlgebra.Defs",
+      "Mathlib.Tactic.GRewrite"
+    ],
+    "Mathlib.Data.Prod.PProd": [
+      "Batteries.Logic",
+      "Mathlib.Init"
+    ],
+    "Mathlib.Data.Set.Disjoint": [
+      "Mathlib.Data.Set.Basic"
     ]
   },
   "compiler_run": false,
