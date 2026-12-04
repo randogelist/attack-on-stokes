@@ -312,7 +312,7 @@ private theorem sum_direction (h k : DataTower q) (x : Space q) (i : Fin (q+2)) 
     _ = L (∑ j : Fin (q+2), (lift q h x j) • EuclideanSpace.single j (1:ℝ)) := by
       rw [map_sum]
       simp only [partial,L,map_smul,smul_eq_mul]
-    _ = _ := by rw [basis_sum,he]; rfl
+    _ = _ := by rw [basis_sum,he] <;> rfl
 
 /-- Differentiate the literal antisymmetric tensor by the ordinary
 product rule in the actual Euclidean lift. -/
@@ -354,9 +354,7 @@ theorem GGH_PERIODIC_PHYSICAL_BRACKET_IDENTITY (h k : DataTower q) :
       simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.mul_sum]
       ring
     _ = _ := by
-      rw [partial_trace_zero,partial_trace_zero,mul_zero,mul_zero,add_zero,sub_zero,
-        sum_direction,sum_direction]
-      rfl
+      simp only [partial_trace_zero,mul_zero,add_zero,sub_zero,sum_direction] <;> rfl
 
 /-- Only the native Fréchet continuity of the constructed bracket
 remains for the physical bracket structure of the tangent module. -/
@@ -508,8 +506,7 @@ private theorem bracketJet_base (h k : DataTower q) (i : Fin (q+2)) (x : Space q
   intro j _
   simp only [bracketExpr,JetExpr.eval,ContinuousMap.sub_apply,ContinuousMap.mul_apply,
     D2_TORUS.jetMap_eq,D2_TORUS.jets]
-  rw [partial_eq q k i j x,partial_eq q h i j x]
-  rfl
+  rw [partial_eq q k i j x,partial_eq q h i j x] <;> rfl
 
 /-- Every jet of the literal physical commutator is a finite polynomial
 in input jets. This is the native all-order Leibniz estimate underlying
@@ -550,10 +547,13 @@ theorem bracketJet_eq (h k : DataTower q) (w : List (Fin (q+2)))
 private theorem jet_on_tower_continuous (w : List (Fin (q+2))) (i : Fin (q+2)) :
     Continuous (fun a : DataTower q => D2_TORUS.jetMap (decodeTower q a) w i) := by
   letI : TopologicalSpace (PhysicalData q) := D2_TORUS.physicalTopology (q+2)
-  have hc : Continuous (fun a : PhysicalData q => fun w i => D2_TORUS.jetMap a w i) :=
-    continuous_induced_dom
-  exact (continuous_apply i).comp ((continuous_apply w).comp
-    (hc.comp (continuous_decodeTower q)))
+  have hi : Topology.IsInducing (fun v : PhysicalData q =>
+      fun w i => D2_TORUS.jetMap v w i) := ⟨rfl⟩
+  apply continuous_iff_continuousAt.mpr
+  intro a
+  have H := hi.tendsto_nhds_iff.mp
+    ((continuous_decodeTower q).continuousAt (x:=a).tendsto)
+  exact tendsto_pi_nhds.mp (tendsto_pi_nhds.mp H w) i
 
 private theorem expr_continuous (e : JetExpr q) :
     Continuous (fun p : DataTower q × DataTower q =>
@@ -573,16 +573,22 @@ theorem GGH_PERIODIC_PHYSICAL_BRACKET_CONTINUOUS :
   letI : TopologicalSpace (PhysicalData q) := D2_TORUS.physicalTopology (q+2)
   have H : Continuous (fun p : DataTower q × DataTower q =>
       decodeTower q (bracket q p.1 p.2)) := by
-    apply continuous_induced_rng.mpr
-    apply continuous_pi
+    have hi : Topology.IsInducing (fun v : PhysicalData q =>
+        fun w i => D2_TORUS.jetMap v w i) := ⟨rfl⟩
+    apply continuous_iff_continuousAt.mpr
+    intro p
+    apply hi.tendsto_nhds_iff.mpr
+    apply tendsto_pi_nhds.mpr
     intro w
-    apply continuous_pi
+    apply tendsto_pi_nhds.mpr
     intro i
     have hc : Continuous (fun p : DataTower q × DataTower q =>
         ∑ j : Fin (q+2), JetExpr.eval q (decodeTower q p.1) (decodeTower q p.2)
-          (JetExpr.iter q w (bracketExpr q j i))) :=
-      continuous_finset_sum _ (fun j _ => expr_continuous q _)
-    exact hc.congr (fun p => (bracketJet_eq q p.1 p.2 w i).symm)
+          (JetExpr.iter q w (bracketExpr q j i))) := by
+      first
+      | exact continuous_finsetSum _ (fun j _ => expr_continuous q _)
+      | exact continuous_finset_sum _ (fun j _ => expr_continuous q _)
+    exact (hc.congr (fun p => (bracketJet_eq q p.1 p.2 w i).symm)).continuousAt.tendsto
   exact ((O4PeriodicFrechetDatum.continuous_encodeTower q).comp H).congr
     (fun p => encode_decodeTower q (bracket q p.1 p.2))
 
