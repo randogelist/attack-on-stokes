@@ -63,3 +63,68 @@ A worker and exact source commit must be explicitly assigned before
 compilation. No CI request or local Lean/Lake/kernel audit was performed.
 The inventory and verified-replacement register remain unchanged until
 matching evidence is available.
+
+## Batch N02.2 — deeper measure foundation
+
+Base: `4cd7ae8711ded7d67da49f6c661df9ff039465bf`. Status remains **PREPARED_UNCOMPILED**.
+New module: `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/MeasureFoundation.lean`.
+
+29 lower-level proof declarations are copied/specialized, with original
+upstream proof bodies where applicable. ProbabilityMass now routes through
+project-owned measurable-subset selection, disjointification, null-difference
+invariance, measure congruence, countable additivity, and monotonicity.
+The project-owned additivity proof reproduces the upstream extension and
+countable-encoding route down to the canonical measure's `m_iUnion` and
+`empty` fields.
+
+New declarations (dependency order by sections):
+
+- `measure_empty`
+- `measure_mono`
+- `measure_mono_null`
+- `measure_iUnion_le`
+- `measure_biUnion_le`
+- `measure_biUnion_finset_le`
+- `measure_iUnion_fintype_le`
+- `measure_union_le`
+- `measure_biUnion_null_iff`
+- `ae_eq_empty`
+- `ae_le_set`
+- `sdiff_ae_eq_self`
+- `sdiff_null_ae_eq_self`
+- `measure_mono_ae`
+- `measure_congr`
+- `subset_toMeasurable`
+- `measurableSet_toMeasurable`
+- `measure_toMeasurable`
+- `exists_measurable_superset_ae_eq`
+- `toMeasurable_ae_eq`
+- `compl_toMeasurable_compl_ae_eq`
+- `exists_measurable_subset_ae_eq`
+- `exists_null_pairwise_disjoint_sdiff`
+- `extend_eq`
+- `extend_iUnion_nat`
+- `extend_empty`
+- `extend_iUnion`
+- `measure_eq_extend`
+- `measure_iUnion`
+
+Additional upstream sources (same Mathlib pin):
+- [Mathlib/MeasureTheory/OuterMeasure/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/OuterMeasure/Basic.lean)
+- [Mathlib/MeasureTheory/OuterMeasure/AE.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/OuterMeasure/AE.lean)
+- [Mathlib/MeasureTheory/OuterMeasure/Induced.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/OuterMeasure/Induced.lean)
+- [Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean)
+- [Mathlib/MeasureTheory/Measure/NullMeasurable.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/NullMeasurable.lean)
+- [Mathlib/MeasureTheory/Measure/AEDisjoint.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Measure/AEDisjoint.lean)
+
+The initial batch's remaining-dependency list above is historical. The
+current stopping boundary includes canonical Mathlib types, `toMeasurable`
+choice and `exists_measurable_superset`, `OuterMeasureClass` fields,
+`rel_iSup_tsum`, disjointed/encoding lemmas, ENNReal and filter/set infrastructure,
+and implicit elaboration/simp dependencies. A theorem-level extraction is not
+an import-closure elimination or an audited kernel dependency graph.
+
+No existing MMSM public statement, caller source, lake manifest, toolchain or
+provider pin is changed in this batch. The previously edited callers inherit
+the deeper implementation through ProbabilityMass. No compiler request,
+local Lean/Lake/kernel audit, evidence promotion or verified replacement entry.

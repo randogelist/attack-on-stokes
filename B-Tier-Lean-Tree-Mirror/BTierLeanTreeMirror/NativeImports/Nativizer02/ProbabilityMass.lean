@@ -15,6 +15,7 @@ The canonical Mathlib measure and probability typeclass are retained for ABI
 compatibility; the selected proof chain is reproduced below. This is a source
 candidate, not a native compiler receipt or a Mathlib-free library.
 -/
+import BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
 open Filter Set Function MeasureTheory Measure ENNReal
@@ -32,23 +33,23 @@ theorem exists_subordinate_pairwise_disjoint [Countable ι] {s : ι → Set α}
     ∃ t : ι → Set α,
       (∀ i, t i ⊆ s i) ∧
         (∀ i, s i =ᵐ[μ] t i) ∧ (∀ i, MeasurableSet (t i)) ∧ Pairwise (Disjoint on t) := by
-  choose t ht_sub htm ht_eq using fun i => exists_measurable_subset_ae_eq (h i)
-  rcases exists_null_pairwise_disjoint_sdiff hd with ⟨u, hum, hu₀, hud⟩
+  choose t ht_sub htm ht_eq using fun i => MeasureFoundation.exists_measurable_subset_ae_eq (h i)
+  rcases MeasureFoundation.exists_null_pairwise_disjoint_sdiff hd with ⟨u, hum, hu₀, hud⟩
   exact
     ⟨fun i => t i \ u i, fun i => sdiff_subset.trans (ht_sub _), fun i =>
-      (ht_eq _).symm.trans (sdiff_null_ae_eq_self (hu₀ i)).symm, fun i => (htm i).diff (hum i),
+      (ht_eq _).symm.trans (MeasureFoundation.sdiff_null_ae_eq_self (hu₀ i)).symm, fun i => (htm i).diff (hum i),
       hud.mono fun i j h =>
         h.mono (sdiff_subset_sdiff_left (ht_sub i)) (sdiff_subset_sdiff_left (ht_sub j))⟩
 
 /-- Pinned NullMeasurable.measure_iUnion₀; uses the local subordinate-family proof.
-Ordinary countable additivity for measurable sets is the foundational boundary. -/
+Ordinary countable additivity now uses the local MeasureFoundation proof. -/
 theorem measure_iUnion₀ [Countable ι] {f : ι → Set α} (hd : Pairwise (AEDisjoint μ on f))
     (h : ∀ i, NullMeasurableSet (f i) μ) : μ (⋃ i, f i) = ∑' i, μ (f i) := by
   rcases ProbabilityMass.exists_subordinate_pairwise_disjoint h hd with ⟨t, _ht_sub, ht_eq, htm, htd⟩
   calc
-    μ (⋃ i, f i) = μ (⋃ i, t i) := measure_congr (.countable_iUnion ht_eq)
-    _ = ∑' i, μ (t i) := MeasureTheory.measure_iUnion htd htm
-    _ = ∑' i, μ (f i) := tsum_congr fun i => measure_congr (ht_eq _).symm
+    μ (⋃ i, f i) = μ (⋃ i, t i) := MeasureFoundation.measure_congr (.countable_iUnion ht_eq)
+    _ = ∑' i, μ (t i) := MeasureFoundation.measure_iUnion htd htm
+    _ = ∑' i, μ (f i) := tsum_congr fun i => MeasureFoundation.measure_congr (ht_eq _).symm
 
 /-- Pinned NullMeasurable.measure_union₀_aux, with the local countable-union proof. -/
 theorem measure_union₀_aux (hs : NullMeasurableSet s μ) (ht : NullMeasurableSet t μ)
@@ -71,7 +72,7 @@ theorem measure_compl₀ (h : NullMeasurableSet s μ) (hs : μ s ≠ ∞) :
 The normalization field replaces the upstream zero-or-probability case split. -/
 theorem prob_le_one [IsProbabilityMeasure μ] : μ s ≤ 1 := by
   calc
-    μ s ≤ μ univ := measure_mono (subset_univ s)
+    μ s ≤ μ univ := MeasureFoundation.measure_mono (subset_univ s)
     _ = 1 := IsProbabilityMeasure.measure_univ
 
 /-- Pinned Probability.one_le_prob_iff, specialized to probability measures. -/
