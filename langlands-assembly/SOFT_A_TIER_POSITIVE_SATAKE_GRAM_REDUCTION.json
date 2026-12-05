@@ -1,0 +1,40 @@
+{
+  "classification": "SOFT_A_TIER_POSITIVE_SATAKE_GRAM_REDUCTION_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "modules": [
+    "LanglandsAssembly.SoftATierExactPLSISatakeGramEnergy",
+    "LanglandsAssembly.SoftATierExactPLSICayleySatakeGramBridge",
+    "LanglandsAssembly.SoftATierExactPLSIPositiveSatakeGramReduction"
+  ],
+  "audits": [
+    "LanglandsAssembly.SoftATierExactPLSISatakeGramEnergyAudit",
+    "LanglandsAssembly.SoftATierExactPLSICayleySatakeGramBridgeAudit",
+    "LanglandsAssembly.SoftATierExactPLSIPositiveSatakeGramReductionAudit"
+  ],
+  "local_gram_energy": "sum_j (|alpha_j| - |alpha_j|^-1)^2",
+  "power_one_identity": "balancedPowerMass(1) = 2 * rank + localGramEnergy",
+  "local_zero_criterion": "localGramEnergy = 0 iff SatakeRamanujan",
+  "minimal_positive_reduction": "0 <= cayleyDefect(Re rho) <= c(D,rho) * localGramEnergy(S_v), with 0 <= c(D,rho)",
+  "strong_exact_realization": "cayleyDefect(Re rho) = c(D,rho) * localGramEnergy(S_v), with 0 < c(D,rho)",
+  "frontier_hierarchy": [
+    "SatakeRadialCompleteness -> SatakeGramEnergyCompleteness",
+    "SatakeGramEnergyCompleteness iff SatakeBalancedMomentCompleteness",
+    "CayleySatakeGramRealization -> PositiveCayleySatakeGramReduction",
+    "PositiveCayleySatakeGramReduction -> SatakeGramEnergyCompleteness"
+  ],
+  "derived_equivalences_under_positive_reduction": [
+    "GRAND_RH_PLUS iff RAMANUJAN_GL",
+    "FiniteArithmeticBound iff RAMANUJAN_GL",
+    "AHVRPNTUniversalResolventExhaustion iff RAMANUJAN_GL"
+  ],
+  "derived_equivalences_under_exact_realization": [
+    "FamilyCayleyZeroLoss iff FamilySatakeGramZeroLoss",
+    "GlobalPLSIConservation iff FamilySatakeGramZeroLoss",
+    "GRAND_RH_PLUS iff FamilySelectedSatakeRamanujan"
+  ],
+  "selected_positive_reduction_asserted": false,
+  "selected_exact_realization_asserted": false,
+  "target_nodes_stored_in_reduction": false,
+  "native_work_pass": false,
+  "final_certification": false
+}
