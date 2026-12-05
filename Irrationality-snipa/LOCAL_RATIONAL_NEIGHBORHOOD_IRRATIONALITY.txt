@@ -1,0 +1,216 @@
+IRRATIONALITY-SNIPA | LOCAL RATIONAL NEIGHBORHOOD
+B-TIER DERIVATION
+Endpoint: LOCAL_RATIONAL_NEIGHBORHOOD_IRRATIONALITY
+Parent: PI_SINGLE_NEGATIVE_L1_IRRATIONALITY.txt
+Parent commit: 5e650378cc17a5a43d492903c80f403a7142bf6f
+Branch: main
+Scope: lateral research; frozen MMSM project goal unchanged.
+Evidence: on-paper derivation; not Lean-verified.
+
+1. FIX THE ANALYTIC INPUT AND RATIONAL NEIGHBORHOOD
+
+Retain the actual holomorphic primitive on |z|<sqrt(2):
+  f(z)=4 integral_0^z dt/[1+(t-1)^2],  f(0)=0.
+Its Taylor series at zero has rational coefficients.
+For r=1+delta with |delta|<1 the local identity is
+  f(1+delta)=pi+4 sum_(j>=0) (-1)^j delta^(2j+1)/(2j+1).
+The constant at the new center is pi itself; do not claim that
+this centered series has rational constant coefficient before
+establishing its irrationality.
+
+Use the fixed rational search region
+  r in Q intersect [3/4,5/4],
+so the entire interval lies in the original convergence disk.
+For each such r define
+  alpha=f(r)/2,
+  A/B=r/(2-r), A,B coprime positive integers,
+  delta=r-1.
+
+By elementary arctangent integration,
+  alpha=2(arctan(delta)+pi/4),
+  0<alpha<pi,
+  tan(alpha/2)=A/B,
+  sin(alpha)=2AB/(A^2+B^2),
+  cos(alpha)=(B^2-A^2)/(A^2+B^2).
+These are actual exact identities, independent of any irrationality
+claim. In particular alpha is rational iff f(r) is rational.
+The rational input height A+B is known, while any hypothetical
+denominator b of alpha remains arbitrary and unknown.
+
+2. TAILOR AN INTEGER-ENDPOINT POSITIVE KERNEL
+
+Define
+  h(x)=B cos(x)+A sin(x),  0<=x<=alpha.
+
+Then h''+h=0, and, by the preceding rational trigonometric identities,
+  h(0)=h(alpha)=B,
+  h'(0)=A,  h'(alpha)=-A.
+
+Moreover
+  h(x)=sqrt(A^2+B^2) cos(x-alpha/2)>0
+throughout the closed interval, since 0<alpha<pi.
+
+The relation (A-B)/(A+B)=delta yields
+  A^2+B^2=(A+B)^2 (1+delta^2)/2
+           <= (17/32)(A+B)^2
+           < (9/16)(A+B)^2.
+Thus the following purely rational height bound is valid:
+  h(x) <= H(r) := 3(A+B)/4.
+
+This optimization avoids clearing both separate sine and cosine
+denominators A^2+B^2. The endpoint symmetry and primitive pair
+(A,B) give exact integrality directly.
+
+3. DENOMINATOR-PARAMETRIC INTEGRAL IDENTITY
+
+Hypothetically assume alpha=a/b with a,b positive integers.
+For every integer n>=1 use the Niven polynomial and ODE primitive
+from the pi benchmark:
+  P(x)=x^n(a-bx)^n/n!,
+  Q(x)=sum_(j=0)^n (-1)^j P^(2j)(x).
+Every derivative P^(k)(0) is an integer: expansion shows the
+possibly nonzero values are integer coefficients times
+(n+j)!/n!. Also P(alpha-x)=P(x), so
+  Q(alpha)=Q(0), Q'(alpha)=-Q'(0),
+and Q(0),Q'(0) belong to Z.
+The finite differential identity is Q''+Q=P.
+
+Define the half-normalized L1 integral
+  J=(1/2) integral_0^alpha P(x) h(x) dx.
+The integrand is strictly positive in the interior, so J>0.
+Integrating the derivative of Q' h-Q h' gives the exact identity
+  J=A Q(0)-B Q'(0) in Z.
+Thus under hypothetical rationality, J is a positive integer.
+The factor 1/2 is justified by the exact endpoint symmetry; no
+division of an arbitrary integer by two is being assumed.
+
+4. OPTIMIZE THE KERNEL ORDER: LINEAR IN b
+
+Choose the rational upper bound
+  U(r)=8/5+2|r-1| <= 21/10
+for alpha. To justify pi/2<8/5 without any irrationality input,
+use arctan(1)=arctan(1/2)+arctan(1/3), and for 0<=t<=1
+  arctan(t) <= t-t^3/3+t^5/5.
+The two rational upper bounds are 223/480 and 391/1215.
+Twice their sum is strictly less than 8/5.
+Also |arctan(delta)|<=|delta|. Hence alpha<U(r).
+
+Set C(r)=U(r)H(r)/2=3 U(r)(A+B)/8.
+
+The earlier benchmark used n quadratic in b. Instead use
+  n! >= (n/3)^n for n>=1.
+Indeed log(n!)>=integral_1^n log(t)dt=n log(n)-n+1
+and e<3. All these estimates are elementary and independent of
+the irrationality target.
+
+Since x(a-bx)=b x(alpha-x)<=b U(r)^2/4, we obtain
+  0<J <= C(r) (b U(r)^2/4)^n/n!
+       <= C(r) [3 b U(r)^2/(4n)]^n.
+
+Allow a rational contraction parameter eta in (0,1), and an integer
+seed m>=1. Choose the universal kernel-order rule
+  kappa=3 U(r)^2/(4 eta),
+  K=ceil(kappa),
+  n=n(r,eta,m,b)=max(ceil(kappa*b),m).
+Then n>=max(K,m), and the previous bracket is at most eta.
+It follows uniformly over all hypothetical a,b that
+  0<J <= C(r) eta^n <= C(r) eta^max(K,m).
+
+Define the signed rational witness for this registered input:
+  W_f(r;eta,m)=C(r) eta^max(K,m)-1
+if r is rational in the selected neighborhood, eta is rational
+in (0,1), m is a positive integer, and the actual analytic
+template is accepted. For invalid inputs or seeds return +1
+(UNDETERMINED).
+
+A negative score yields 0<J<1, contradicting J in Z. Hence
+  W_f(r;eta,m)<0 implies f(r) not in Q.
+This is a finite seed encoding a universal proof rule, not
+a computation of the integral for a guessed b.
+All score comparisons are exact rational/integer comparisons.
+
+For eta=1/2,
+  kappa=3 U(r)^2/2,
+  K<=7,
+  n=max(ceil(3 U(r)^2 b/2),m)<=max(7b,m),
+  W_f(r;m)=C(r)/2^max(K,m)-1.
+The degree of P is 2n, now linear in b for fixed r,m.
+The bound is sufficient, not claimed globally degree-optimal.
+Eta can be varied to trade the linear coefficient in b against
+the seed order required for the fixed known input height.
+
+5. EXPLICIT FINITE-SEED BENCHMARKS
+
+With eta=1/2, the smallest accepted positive integer m satisfies
+  C(r)<2^max(K,m).
+The following values use exact rational arithmetic:
+  r            A,B        K      C(r)       smallest m
+  3/4          3,5        7      63/10      1
+  9/10         9,11       5      27/2       1
+  99/100       99,101     4      243/2      7
+  1            1,1        4      6/5        1
+  101/100      101,99     4      243/2      7
+  11/10        11,9       5      27/2       1
+  5/4          5,3        7      63/10      1
+
+In particular at r=1, m=1, eta=1/2:
+  alpha=pi/2,
+  n=ceil(96b/25),
+  W_pi= (6/5)/16-1 = -37/40 < 0.
+The previous benchmark used n=128 b^2 at seed 8 for pi itself.
+The new b denotes the hypothetical denominator of pi/2; it
+need not equal that of pi. The meaningful improvement is
+the change of order from quadratic to linear, not a direct
+numerical comparison with an identical denominator.
+
+For m uniformly sampled from {1,...,M}, the success probability
+for this fixed registered r is the exact fraction satisfying
+the displayed integer inequality. If C(r)<2^K all seeds pass.
+Otherwise the minimal positive accepted m is the least integer
+with 2^m>C(r), and only seeds at least that large pass.
+No statistical assumption about irrationality enters this count.
+
+An adaptive seed rule can eliminate rejection within this
+specific analytic family. Find the least nonnegative integer
+ell with 2^ell>C(r), by exact integer comparisons, and choose
+m=max(1,ell+s), for any nonnegative integer s. Then W<0
+for every s, and in fact W<2^(-s)-1 when m>=ell+s.
+This is a certificate-generation optimization, not a new
+probabilistic theorem for arbitrary functions.
+
+Increasing the height of r can increase C(r) even as r approaches
+1. The adaptive order depends only logarithmically on that height
+for eta=1/2. The radius of the rational neighborhood is fixed
+independently of both the input height and the unknown denominator.
+
+6. GENERAL RECEIVER AND LIMITATIONS
+
+This is an extension of the earlier homogeneous ODE template.
+Its endpoint data need not be zero. It suffices to have a
+positive solution h''+h=0 on [0,alpha], with symmetric endpoint
+values h(0)=h(alpha)=B and antisymmetric derivatives
+h'(0)=-h'(alpha)=A, where A,B are integers, together with certified
+rational bounds U>=alpha and H>=h. The same half-normalized
+integral, integer boundary identity, and contraction bound
+then apply. The actual analytic endpoint identities and
+positivity require independent proof for each admitted input.
+
+Proposed B-Tier endpoints:
+  RATIONAL_HALF_ANGLE_INTEGER_ENDPOINT_KERNEL
+  SYMMETRIC_ODE_L1_INTEGER_CERTIFICATE
+  LINEAR_DENOMINATOR_KERNEL_ORDER
+  LOCAL_RATIONAL_NEIGHBORHOOD_IRRATIONALITY
+  ADAPTIVE_RATIONAL_SEED_ADMISSION
+
+The argument gives irrationality for every rational input of
+this particular analytic function on [3/4,5/4], including pi
+at r=1, without assuming pi irrational. Irrationality at a
+nearby argument alone would not prove irrationality at r=1;
+the exact certificate at r=1 is required. This is a known
+arctangent irrationality phenomenon with a derived Niven-style
+certificate and optimized finite seed rule, not a claim of
+historical novelty or an algorithm for all analytic functions.
+No implication to TPC or the Twin-Prime Liouville Constant is
+obtained without a new independent analytic certificate there.
+No executable proof checker, Lean compilation, kernel audit,
+final certification, or project-goal change has been performed.
