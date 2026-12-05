@@ -1,0 +1,247 @@
+IRRATIONALITY-SNIPA | PI BENCHMARK
+B-TIER DERIVATION
+Endpoint: PI_SINGLE_NEGATIVE_L1_IRRATIONALITY
+General receiver: DENOMINATOR_PARAMETRIC_ODE_L1_CERTIFICATE
+Parent: Irrationality-snipa/B-Tier-derived.txt
+Parent source commit: 33393da7e9c5cb3c8982ca43f98ee6681cac1ad4
+Branch: main
+Scope: lateral research, no change to PROJECT_GOAL.txt.
+Evidence: on-paper proof, not a Lean work pass or final certification.
+
+1. OBJECTIVE AND ANALYTIC INPUT
+
+Retain the selected one-sided zero-error contract:
+
+  W_f(r,s)<0 implies f(r) is irrational.
+
+The two outputs are IRRATIONAL and UNDETERMINED. The seed must
+supply a finite, deterministically checkable certificate, not a
+statistical estimate of irrationality. This benchmark uses the
+classical Niven integral argument; it is not a new proof of pi's
+irrationality in the historical sense. The contribution here is
+the explicit seed-dependent certificate receiver and exact
+denominator-independent signed score.
+
+Define on |z|<sqrt(2) the unique holomorphic primitive
+
+  f(z) = 4 integral_0^z dt/(t^2-2t+2),  f(0)=0.
+
+The poles of its derivative are 1+i and 1-i. Its Taylor
+coefficients are rational: if f'(z)=sum c_k z^k, coefficient
+comparison gives c_0=2, c_1=2, and
+c_k=c_(k-1)-c_(k-2)/2 for k>=2. The coefficients of f are
+c_k/(k+1) at degree k+1.
+
+At the rational argument r=1, strictly inside the disk,
+
+  alpha=f(1)=4 integral_0^1 dt/(1+(t-1)^2)=pi.
+
+Use the elementary arctangent identity, positivity of sin on
+(0,pi), sin(0)=sin(pi)=0, cos(0)=1 and cos(pi)=-1.
+Also 0<alpha<4 follows directly from the integral. None of these
+inputs presupposes the irrationality of pi.
+
+2. DENOMINATOR-PARAMETRIC POLYNOMIAL
+
+Suppose, for contradiction, alpha=a/b with positive integers a,b.
+There is no bound on b and no need to find the hypothetical a,b.
+For each integer n>=1 set
+
+  P(x)=x^n(a-bx)^n/n!,
+  I=integral_0^alpha P(x) sin(x) dx.
+
+The integrand is positive in the interior, so I>0 and
+I=||P sin||_(L1(0,alpha)).
+
+Expansion gives
+  P(x)=sum_(j=0)^n (-1)^j choose(n,j) a^(n-j)b^j x^(n+j)/n!.
+
+Every derivative of P at zero is an integer: a nonzero such
+derivative has order n+j and contains the factor (n+j)!/n!,
+which is integral. All other derivatives are zero. Since
+P(alpha-x)=P(x), differentiation shows
+P^(k)(alpha)=(-1)^k P^(k)(0), also integral.
+
+Set
+  Q(x)=sum_(j=0)^n (-1)^j P^(2j)(x).
+
+Since deg P=2n, Q''+Q=P by telescoping. Differentiating gives
+
+  (Q'(x) sin(x)-Q(x) cos(x))'=P(x) sin(x).
+
+The exact endpoint identity is therefore
+  I=Q(alpha)+Q(0) in Z.
+
+In fact the even derivative symmetry gives I=2Q(0), an even
+integer, but ordinary integrality is sufficient. Positivity
+forces I>=1.
+
+3. ONE FINITE SEED ELIMINATES EVERY HYPOTHETICAL DENOMINATOR
+
+A seed m is a positive integer. Accept the kernel parameter
+only for m>4. The seed represents the universal order rule
+
+  n=n(m,b)=2 m^2 b^2.
+
+This is a finite description of a family indexed by the
+hypothetical denominator b, not an actual enumeration of all b.
+
+For 0<=x<=alpha,
+  0<=x(a-bx)=b x(alpha-x)<=b alpha^2/4<=4b.
+The integer n is even. The final n/2 factors of n! are at least
+n/2, so n! >= (n/2)^(n/2). Since |sin x|<=1, alpha<4,
+
+  0<I <= 4 (4b)^n/n!
+       <= 4 (4b/sqrt(n/2))^n
+        = 4 (4/m)^(2m^2 b^2)
+       <= 4 (4/m)^(2m^2).
+
+The last inequality uses m>4 and b>=1. All steps are uniform
+over the hypothetical numerator and denominator.
+
+Define the exact rational witness for this registered input:
+
+  W_pi(m)=4 (4/m)^(2m^2)-1   if m is an integer >4;
+         =1                 otherwise.
+
+For m>4, the negative sign is checked by the finite integer
+inequality
+
+  4 * 4^(2m^2) < m^(2m^2).
+
+If W_pi(m)<0, the integral is a positive integer less than one,
+contradiction. Thus
+
+  W_pi(m)<0 implies f(1) not in Q.
+
+Equivalently, if f(1) were rational, every seed would have a
+nonnegative witness. The proof does not assume any upper bound
+on a rational denominator and does not rely on numerical
+approximation to pi.
+
+Explicit certified seed:
+  m=8,
+  n(8,b)=128 b^2,
+  W_pi(8)=4*(1/2)^128-1 = 2^(-126)-1 < 0.
+
+The certificate is finite even though the contradiction is
+quantified over every b. It consists of the verified analytic
+template, the seed integer, and the exact sign inequality.
+
+4. PROBABILISTIC SEARCH BENCHMARK
+
+Choose m uniformly from the finite set {1,...,16}. Reject
+m<=4 and otherwise compare the two exact integers above.
+Every m>=5 passes: 4*(4/m)^(2m^2) <=4*(4/5)^50<1,
+the last strict inequality already following from
+4*4^10<5^10. Thus twelve of the sixteen seeds are negative.
+
+Proposed exact verifier for this registered analytic input:
+
+  verify_pi_seed(m):
+    if m is not an integer or m<=4: return UNDETERMINED
+    N = 2*m*m
+    if 4 * 4^N < m^N:
+      return IRRATIONAL, certificate(template_PI, m)
+    return UNDETERMINED
+
+An implementation should first validate that the input function
+and argument are the registered f and r=1, or validate an
+explicit equality/analytic endpoint certificate. Do not apply
+this fixed-input checker to arbitrary unrelated functions.
+The analytic template itself must be proved or independently
+checked; the integer comparison alone proves nothing about an
+unregistered target.
+
+For independent uniform trials on this specified seed set,
+  p=12/16=3/4,
+  Pr(success by M trials)=1-(1/4)^M,
+  Pr(false IRRATIONAL)=0 conditional on the sound template.
+
+These probabilities are exact for the designed benchmark,
+not measured results of running an implementation. Sampling is
+unnecessary for pi once m=8 is known. Randomness is intended
+for discovery across a richer template/parameter space.
+
+5. GENERAL DENOMINATOR-PARAMETRIC ODE RECEIVER
+
+The Niven template generalizes without relying on pi as a
+particular named constant.
+
+Let alpha=f(r)>0 be the actual value at a rational argument.
+Require a certified positive rational bound B>=alpha, an
+integer lambda>=1, a positive rational H, a positive integer
+D, and an actual twice continuously differentiable real kernel
+h on [0,alpha] satisfying:
+
+  h''+lambda h=0;
+  h(0)=h(alpha)=0;
+  0<h(x)<=H for 0<x<alpha;
+  D*h'(0) and D*h'(alpha) belong to Z.
+
+These are finite proof/template obligations about the actual
+analytic input, not guesses about its numerical value.
+
+Under the hypothesis alpha=a/b, use the same polynomial P.
+Define
+  Q_lambda(x)=sum_(j=0)^n (-1)^j lambda^(n-j) P^(2j)(x).
+
+The polynomial identity is
+  Q_lambda''+lambda Q_lambda=lambda^(n+1) P.
+
+Hence the derivative of Q_lambda' h-Q_lambda h' equals
+lambda^(n+1) P h. It follows that
+
+  J=D lambda^(n+1) integral_0^alpha P(x)h(x) dx
+   =D Q_lambda(0) h'(0)-D Q_lambda(alpha) h'(alpha)
+   in Z_{>0}.
+
+For seed m a positive integer with m>lambda B^2/4,
+choose n=2m^2 b^2 as before. The bound is
+
+  0<J <= D lambda B H * (lambda B^2/(4m))^(2m^2 b^2)
+       <= D lambda B H * (lambda B^2/(4m))^(2m^2).
+
+Define the signed rational score
+
+  W(f,r;certificate,m)
+    = D lambda B H * (lambda B^2/(4m))^(2m^2)-1
+
+when the entire input-bound analytic certificate is validated
+and m>lambda B^2/4, and +1 otherwise.
+
+A negative score proves irrationality by the same integer
+contradiction. All remaining sign tests are rational/integer
+tests. For every fixed valid analytic certificate, sufficiently
+large m gives a negative score. This is a new certificate
+template alongside, not identical to, the earlier normalized
+Taylor-remainder receiver. It certifies the smallness and
+nonvanishing of a denominator-parametric L1 integral in one
+proof rather than constructing unconditional rational
+approximants indexed only by truncation order.
+
+The pi benchmark is lambda=D=H=1, B=4, h=sin. The
+general ODE template is limited: in this homogeneous
+second-order constant-coefficient case the positive kernel
+forces alpha to be its first positive zero. It does not
+automatically handle arbitrary irrational constants or all
+analytic functions. More expressive integral, differential
+and linear-form identities are a subsequent research task.
+
+6. ENDPOINTS AND EVIDENCE BOUNDARY
+
+  PI_RATIONAL_ANALYTIC_EVALUATION
+  NIVEN_POLYNOMIAL_ENDPOINT_INTEGRALITY
+  PI_DENOMINATOR_PARAMETRIC_L1_BOUND
+  PI_SINGLE_NEGATIVE_L1_IRRATIONALITY
+  DENOMINATOR_PARAMETRIC_ODE_L1_CERTIFICATE
+
+All these have the on-paper derivations above.
+The selected probabilistic target and the downstream
+Twin-Prime Liouville Constant are unchanged. In particular,
+this template does not manufacture a certificate for that
+constant: the actual analytic endpoint/nonvanishing identity
+would need independent proof. No native Lean execution, kernel
+audit, research axiom admission, final certification, database
+admission, or binary publication is claimed. No executable
+verifier has been built or run in this work batch.
