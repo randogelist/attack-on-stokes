@@ -11,43 +11,44 @@ open PotentiallyATierableUniversalClosure
 /-!
 # Potentially A-Tierable conditional-formal-closure audit
 
-The generic roots below take every construction condition as an ordinary Lean
-argument.  Their theorem-level audit should therefore contain no design-stage
+The generic conditional root takes every forward construction as an ordinary
+Lean argument.  Its theorem-level audit should therefore contain no design-stage
 research axiom.
 
-The selected roots project from exactly two visible condition packages:
+The selected conditional root projects from exactly two visible packages:
 
 * `PotentiallyATierableGrandRHClosure.potentiallyATierableConditions`;
-* `potentiallyATierableUniversalExtension`.
+* `potentiallyATierableUniversalForwardExtension`.
 
-They may also expose the copied Cayley structural package.  They must not depend
-on a `GRAND_RH_PLUS`, `UNIVERSAL_RH_PLUS`, or selected Dedekind-RH inhabitant.
-The conditional premise remains visible in the theorem type.
+The reverse-equivalence package is deliberately absent from that root and is
+used only by the full equivalence chain.  None of these selected roots may
+depend on a `GRAND_RH_PLUS`, `UNIVERSAL_RH_PLUS`, or selected Dedekind-RH
+inhabitant.  Dedekind RH remains visible as the theorem premise.
 -/
 
-/-- The generic full chain is constructed solely from explicit conditions. -/
-example
-    (A : IdentityPackage)
-    (C : ConditionalFormalClosureConditions A) :
-    UniversalGrandDedekindFullEquivalenceChain
-      A C.universalFamily C.langlandsFamily C.dedekindFamily :=
-  C.fullEquivalenceChain
-
-/-- Generic endpoint equivalence under explicit construction conditions. -/
-example
-    (A : IdentityPackage)
-    (C : ConditionalFormalClosureConditions A) :
-    UNIVERSAL_RH_PLUS C.universalFamily ↔
-      DEDEKIND_RH C.dedekindFamily :=
-  UNIVERSAL_RH_PLUS_IFF_DEDEKIND_RH_OF_CONDITIONS C
-
-/-- The generic conditional formal closure retains Dedekind RH as premise. -/
+/-- The generic minimal condition object has only the two forward transfers. -/
 example
     (A : IdentityPackage)
     (C : ConditionalFormalClosureConditions A) :
     DEDEKIND_RH C.dedekindFamily →
       UNIVERSAL_RH_PLUS C.universalFamily :=
   UNIVERSAL_RH_PLUS_CONDITIONAL_FORMAL_CLOSURE C
+
+/-- The first forward edge is separately exposed. -/
+example
+    (A : IdentityPackage)
+    (C : ConditionalFormalClosureConditions A) :
+    DEDEKIND_RH C.dedekindFamily →
+      GRAND_RH_PLUS C.langlandsFamily :=
+  DEDEKIND_RH_TO_GRAND_RH_PLUS_OF_FORWARD_CONDITIONS C
+
+/-- The second forward edge is separately exposed. -/
+example
+    (A : IdentityPackage)
+    (C : ConditionalFormalClosureConditions A) :
+    GRAND_RH_PLUS C.langlandsFamily →
+      UNIVERSAL_RH_PLUS C.universalFamily :=
+  GRAND_RH_PLUS_TO_UNIVERSAL_RH_PLUS_OF_FORWARD_CONDITIONS C
 
 /-- Both target nodes are reached from the same explicit premise. -/
 example
@@ -58,11 +59,47 @@ example
       GRAND_RH_PLUS C.langlandsFamily :=
   FULL_THREE_NODE_CONDITIONAL_FORMAL_CLOSURE C
 
-/-- The selected condition object contains no RH proof field. -/
+/-- Reverse embeddings upgrade the forward object to the complete chain. -/
+example
+    (A : IdentityPackage)
+    (C : FullEquivalenceConditions A) :
+    UniversalGrandDedekindFullEquivalenceChain
+      A
+      C.forward.universalFamily
+      C.forward.langlandsFamily
+      C.forward.dedekindFamily :=
+  C.fullEquivalenceChain
+
+/-- Generic endpoint equivalence under the stronger explicit conditions. -/
+example
+    (A : IdentityPackage)
+    (C : FullEquivalenceConditions A) :
+    UNIVERSAL_RH_PLUS C.forward.universalFamily ↔
+      DEDEKIND_RH C.forward.dedekindFamily :=
+  UNIVERSAL_RH_PLUS_IFF_DEDEKIND_RH_OF_FULL_CONDITIONS C
+
+/-- The selected minimal condition object contains no RH proof field. -/
 example : ConditionalFormalClosureConditions cayleyIdentities :=
   selectedConditionalFormalClosureConditions
 
-/-- The selected six-node equivalence chain is exposed. -/
+/-- Exact selected conditional-formal-closure root. -/
+example :
+    DEDEKIND_RH selectedDedekindFamily →
+      UNIVERSAL_RH_PLUS selectedUniversalFamily :=
+  POTENTIALLY_A_TIERABLE_CONDITIONAL_FORMAL_CLOSURE
+
+/-- The selected root reaches both Grand and Universal RH-plus. -/
+example :
+    DEDEKIND_RH selectedDedekindFamily →
+      UNIVERSAL_RH_PLUS selectedUniversalFamily ∧
+      GRAND_RH_PLUS selectedLanglandsFamily :=
+  POTENTIALLY_A_TIERABLE_FULL_THREE_NODE_CLOSURE
+
+/-- The optional reverse package supplies the selected full conditions. -/
+example : FullEquivalenceConditions cayleyIdentities :=
+  selectedFullEquivalenceConditions
+
+/-- The selected six-node equivalence chain is exposed separately. -/
 example :
     UniversalGrandDedekindFullEquivalenceChain
       cayleyIdentities
@@ -71,7 +108,7 @@ example :
       selectedDedekindFamily :=
   POTENTIALLY_A_TIERABLE_FULL_EQUIVALENCE_CHAIN
 
-/-- All three RH-level equivalence edges are copied from the conditions. -/
+/-- All three RH-level equivalence edges are copied from the full conditions. -/
 example :
     (UNIVERSAL_RH_PLUS selectedUniversalFamily ↔
       GRAND_RH_PLUS selectedLanglandsFamily) ∧
@@ -81,31 +118,21 @@ example :
       DEDEKIND_RH selectedDedekindFamily) :=
   POTENTIALLY_A_TIERABLE_THREE_NODE_EQUIVALENCE
 
-/-- Exact selected conditional-formal-closure root. -/
-example :
-    DEDEKIND_RH selectedDedekindFamily →
-      UNIVERSAL_RH_PLUS selectedUniversalFamily :=
-  POTENTIALLY_A_TIERABLE_CONDITIONAL_FORMAL_CLOSURE
-
-/-- The root reaches both Grand and Universal RH-plus. -/
-example :
-    DEDEKIND_RH selectedDedekindFamily →
-      UNIVERSAL_RH_PLUS selectedUniversalFamily ∧
-      GRAND_RH_PLUS selectedLanglandsFamily :=
-  POTENTIALLY_A_TIERABLE_FULL_THREE_NODE_CLOSURE
-
-#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.ConditionalFormalClosureConditions.fullEquivalenceChain
-#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.UNIVERSAL_RH_PLUS_IFF_DEDEKIND_RH_OF_CONDITIONS
-#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.DEDEKIND_RH_TO_GRAND_RH_PLUS_OF_FULL_CONDITIONS
+#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.DEDEKIND_RH_TO_GRAND_RH_PLUS_OF_FORWARD_CONDITIONS
+#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.GRAND_RH_PLUS_TO_UNIVERSAL_RH_PLUS_OF_FORWARD_CONDITIONS
 #print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.DEDEKIND_RH_TO_UNIVERSAL_RH_PLUS_OF_CONDITIONS
 #print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.UNIVERSAL_RH_PLUS_CONDITIONAL_FORMAL_CLOSURE
 #print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.FULL_THREE_NODE_CONDITIONAL_FORMAL_CLOSURE
+#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.FullEquivalenceConditions.fullEquivalenceChain
+#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.UNIVERSAL_RH_PLUS_IFF_DEDEKIND_RH_OF_FULL_CONDITIONS
 #print axioms LanglandsAssembly.PotentiallyATierableGrandRHClosure.potentiallyATierableConditions
-#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.potentiallyATierableUniversalExtension
+#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.potentiallyATierableUniversalForwardExtension
 #print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.selectedConditionalFormalClosureConditions
-#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.POTENTIALLY_A_TIERABLE_FULL_EQUIVALENCE_CHAIN
-#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.POTENTIALLY_A_TIERABLE_THREE_NODE_EQUIVALENCE
 #print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.POTENTIALLY_A_TIERABLE_CONDITIONAL_FORMAL_CLOSURE
 #print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.POTENTIALLY_A_TIERABLE_FULL_THREE_NODE_CLOSURE
+#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.potentiallyATierableReverseEquivalenceExtension
+#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.selectedFullEquivalenceConditions
+#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.POTENTIALLY_A_TIERABLE_FULL_EQUIVALENCE_CHAIN
+#print axioms LanglandsAssembly.PotentiallyATierableUniversalClosure.POTENTIALLY_A_TIERABLE_THREE_NODE_EQUIVALENCE
 
 end LanglandsAssembly
