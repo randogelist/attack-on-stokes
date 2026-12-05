@@ -315,9 +315,7 @@ private theorem principal_term_real (χ : DirichletCharacter ℂ 1)
   have him : ((Real.log (m : ℝ) : ℂ) * -responsePoint X t).im =
       -(t * Real.log (m : ℝ)) := by
     simp [responsePoint, point, Complex.mul_im] <;> ring
-  rw [hre, him, Real.cos_neg]
-  unfold logWeight
-  ring
+  rw [hre, him, Real.cos_neg] <;> (unfold logWeight; ring)
 
 theorem principal_primeSum_real (χ : DirichletCharacter ℂ 1)
     (X : ℕ) (t : ℝ) :
@@ -390,8 +388,7 @@ theorem finiteReadout_eq_cosine (χ : DirichletCharacter ℂ 1)
       rw [integral_finsetSum]
       · apply Finset.sum_congr rfl
         intro m hm
-        rw [integral_const_mul]
-        rfl
+        rw [integral_const_mul] <;> rfl
       · intro m hm
         exact (moment_integrable f (Real.log (m : ℝ))).const_mul _
 

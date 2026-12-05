@@ -73,10 +73,8 @@ theorem moment_kill (f : Test) (h b w : ℝ) :
           show (t - -h) * w = t * w + h * w by ring,
           Real.cos_sub, Real.cos_add]
         ring]
-    rw [integral_const_mul]
-    rfl
-  rw [he]
-  ring
+    rw [integral_const_mul] <;> rfl
+  rw [he] <;> ring
 
 private def seed (w : ℝ) : Test :=
   ⟨⟨fun t => compactCutoff 0 t * Real.cos (t * w),
@@ -93,8 +91,7 @@ private theorem seed_pos (w : ℝ) : 0 < moment (seed w) w := by
     rw [mul_assoc, ← pow_two]
     exact mul_nonneg (compactCutoff_nonneg 0 t) (sq_nonneg _)
   · change compactCutoff 0 0 * Real.cos (0 * w) * Real.cos (0 * w) ≠ 0
-    rw [compactCutoff_eq_one 0 0 (by simp)]
-    simp
+    rw [compactCutoff_eq_one 0 0 (by simp)] <;> simp
 
 private theorem exists_separating_shift {w b : ℝ}
     (hw : 0 ≤ w) (hb : 0 ≤ b) (hne : w ≠ b) :
