@@ -1,3 +1,4 @@
+import LanglandsAssembly.DedekindGrandRHStrengthening
 import LanglandsAssembly.HypothesizedObjects
 
 set_option autoImplicit false
@@ -19,6 +20,10 @@ family and supplies only the two still-open transfer bridges:
   registered Dedekind family;
 * exact zero-preserving embedding of every datum of the registered Dedekind
   family into the selected Langlands family.
+
+The strengthening layer factors the positive reduction through the minimal
+Cayley-transport node and assembles an exact zero-loss equivalence before
+returning to the two RH statements.
 -/
 
 structure DedekindGrandRHBridgePackage where
@@ -41,6 +46,13 @@ abbrev dedekindBridgeLanglandsFamily : LanglandsFamily :=
 abbrev dedekindBridgeFamily : DedekindFamily :=
   dedekindRHEndpointFamily
 
+/-- The selected positive reduction factored through the minimal middle node. -/
+def dedekindBridgeCayleyTransport :
+    DedekindCayleyTransport
+      ATierGrandRHStructural.identities
+      dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
+  dedekindGrandRHBridgePackage.positiveReduction.toCayleyTransport
+
 /-- Dedekind RH implies GrandRH-plus through the explicit positive reduction. -/
 theorem HYPOTHESIZED_DEDEKIND_RH_TO_GRAND_RH_PLUS
     (hDedekind : DEDEKIND_RH dedekindBridgeFamily) :
@@ -61,12 +73,22 @@ theorem HYPOTHESIZED_GRAND_RH_PLUS_TO_DEDEKIND_RH
   GRAND_RH_PLUS_TO_DEDEKIND_RH
     dedekindGrandRHBridgePackage.subfamilyEmbedding hGrand
 
+/-- The selected package supplies the exact family/Dedekind zero-loss bridge. -/
+theorem HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE :
+    DedekindGrandRHCayleyBridge
+      ATierGrandRHStructural.identities
+      dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
+  DEDEKIND_GRAND_RH_CAYLEY_BRIDGE_OF_TRANSPORT_AND_EMBEDDING
+    dedekindBridgeCayleyTransport
+    dedekindGrandRHBridgePackage.subfamilyEmbedding
+
 /-- The assembled B-Tier equivalence for the selected families. -/
 theorem HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH :
     GRAND_RH_PLUS dedekindBridgeLanglandsFamily ↔
       DEDEKIND_RH dedekindBridgeFamily :=
-  A_TIER_GRAND_RH_PLUS_IFF_DEDEKIND_RH
-    dedekindGrandRHBridgePackage.positiveReduction
+  GRAND_RH_PLUS_IFF_DEDEKIND_RH_OF_CAYLEY_TRANSPORT
+    ATierGrandRHStructural.identities
+    dedekindBridgeCayleyTransport
     dedekindGrandRHBridgePackage.subfamilyEmbedding
 
 end Hypothesized
