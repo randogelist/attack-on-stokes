@@ -13,8 +13,10 @@ open ATierGrandRHStructural
 # B-Tier Dedekind–GrandRH bridge package
 
 `dedekindRHEndpointPackage` already selects the Dedekind family and supplies the
-visible `DEDEKIND_RH` endpoint hypothesis.  This package chooses the Langlands
-family and supplies only the two still-open transfer bridges:
+visible `DEDEKIND_RH` endpoint hypothesis. The registered
+`cayleyAxiomEndpointPackage` supplies the exact A-Tier Cayley structural
+identities. This package chooses the Langlands family and supplies only the two
+still-open transfer bridges:
 
 * positive Cayley-defect reduction from every Langlands zero to a zero of the
   registered Dedekind family;
@@ -34,7 +36,7 @@ structure DedekindGrandRHBridgePackage where
   langlandsFamily : LanglandsFamily
   positiveReduction :
     PositiveDedekindCayleyReduction
-      ATierGrandRHStructural.identities
+      cayleyStructuralIdentities
       dedekindRHEndpointFamily langlandsFamily
   subfamilyEmbedding :
     DedekindSubfamilyEmbedding
@@ -53,7 +55,7 @@ abbrev dedekindBridgeFamily : DedekindFamily :=
 /-- The selected positive reduction factored through the minimal middle node. -/
 def dedekindBridgeCayleyTransport :
     DedekindCayleyTransport
-      ATierGrandRHStructural.identities
+      cayleyStructuralIdentities
       dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
   dedekindGrandRHBridgePackage.positiveReduction.toCayleyTransport
 
@@ -80,7 +82,7 @@ theorem HYPOTHESIZED_GRAND_RH_PLUS_TO_DEDEKIND_RH
 /-- The selected package supplies the exact family/Dedekind zero-loss bridge. -/
 theorem HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE :
     DedekindGrandRHCayleyBridge
-      ATierGrandRHStructural.identities
+      cayleyStructuralIdentities
       dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
   DEDEKIND_GRAND_RH_CAYLEY_BRIDGE_OF_TRANSPORT_AND_EMBEDDING
     dedekindBridgeCayleyTransport
@@ -89,10 +91,10 @@ theorem HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE :
 /-- The selected package exposes the complete four-node equivalence chain. -/
 theorem HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN :
     DedekindGrandRHFullEquivalenceChain
-      ATierGrandRHStructural.identities
+      cayleyStructuralIdentities
       dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
   FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_CAYLEY_BRIDGE
-    ATierGrandRHStructural.identities
+    cayleyStructuralIdentities
     dedekindBridgeFamily
     dedekindBridgeLanglandsFamily
     HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE
@@ -101,13 +103,13 @@ theorem HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN :
 theorem HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_COMPONENTS :
     (DEDEKIND_RH dedekindBridgeFamily ↔
       DedekindCayleyZeroLoss
-        ATierGrandRHStructural.identities dedekindBridgeFamily) ∧
+        cayleyStructuralIdentities dedekindBridgeFamily) ∧
     (DedekindCayleyZeroLoss
-        ATierGrandRHStructural.identities dedekindBridgeFamily ↔
+        cayleyStructuralIdentities dedekindBridgeFamily ↔
       FamilyCayleyZeroLoss
-        ATierGrandRHStructural.identities dedekindBridgeLanglandsFamily) ∧
+        cayleyStructuralIdentities dedekindBridgeLanglandsFamily) ∧
     (FamilyCayleyZeroLoss
-        ATierGrandRHStructural.identities dedekindBridgeLanglandsFamily ↔
+        cayleyStructuralIdentities dedekindBridgeLanglandsFamily ↔
       GRAND_RH_PLUS dedekindBridgeLanglandsFamily) ∧
     (DEDEKIND_RH dedekindBridgeFamily ↔
       GRAND_RH_PLUS dedekindBridgeLanglandsFamily) :=
