@@ -1,0 +1,27 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_THREE_ANALYTIC_GRH_TARGET_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTThreeAnalyticGRHTarget",
+  "audit": "LanglandsAssembly.AHVRPNTThreeAnalyticGRHTargetAudit",
+  "closed_frontiers": [
+    "LocalDualityTarget via AHVRPNTSharpCutoff.actualLocalDualityProvider",
+    "completion anchor via AHVRPNTStandardCompletionBridge.standardAnchor",
+    "primitive completion zero readout and reflection via standardPrimitiveCompletionBridge"
+  ],
+  "remaining_analytic_targets": [
+    "MovingAbelTarget",
+    "FixedTailTarget",
+    "HarmonicLiftTarget"
+  ],
+  "exact_reduced_target": "Nonempty ThreeAnalyticClosure",
+  "old_four_target_equivalent_to_three_target": true,
+  "standing_arithmetic_root": "AHVRPNTSharpCutoff.ahvrpntUnconditional",
+  "local_duality_axiom_added": false,
+  "rh_or_grh_axiom_added": false,
+  "remaining_target_inhabitants_asserted": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}
