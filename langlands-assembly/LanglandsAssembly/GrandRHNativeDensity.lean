@@ -29,6 +29,7 @@ theorem circleSupport_measurable : MeasurableSet circleSupport :=
 
 theorem circleTerm_continuous (c : ℕ → ℂ) (b : ℝ) (j : ℕ) :
     Continuous (circleTerm c b j) := by
+  change Continuous (fun z : ℂ => circleTerm c b j z)
   by_cases hj : j = 0
   · simpa [circleTerm, hj] using
       (continuous_const : Continuous (fun _ : ℂ => (0 : ℂ)))
@@ -89,8 +90,9 @@ theorem harmonic_hasSum (c : ℕ → ℂ) (b : ℝ) (k : ℕ) (z : ℂ)
     (circleSeries_summable c b z hz hw).hasSum
   have hc : HasSum (fun j => star (circleTerm c b j z))
       (star (circleSeries c b z)) := by
-    simpa only [Complex.star_def, Complex.conjCLE_apply] using
-      (Complex.conjCLE : ℂ →L[ℝ] ℂ).hasSum hs
+    change HasSum (fun j => (Complex.conjCLE : ℂ →L[ℝ] ℂ) (circleTerm c b j z))
+      ((Complex.conjCLE : ℂ →L[ℝ] ℂ) (circleSeries c b z))
+    exact (Complex.conjCLE : ℂ →L[ℝ] ℂ).hasSum hs
   have he : circleSeries c b z + star (circleSeries c b z) =
       ((2 * (circleSeries c b z).re : ℝ) : ℂ) := by
     simpa only [Complex.star_def] using Complex.add_conj (circleSeries c b z)
@@ -113,6 +115,7 @@ theorem harmonic_norm_le (c : ℕ → ℂ) (b : ℝ) (j k : ℕ) (z : ℂ)
 
 theorem harmonic_integrable (c : ℕ → ℂ) (b : ℝ) (B : CircleFourierBase)
     (j k : ℕ) : Integrable (harmonicTerm c b j k) B.measure := by
+  change Integrable (fun z : ℂ => harmonicTerm c b j k z) B.measure
   by_cases hj : j = 0
   · simp [harmonicTerm, hj]
   · simp only [harmonicTerm, if_neg hj]
