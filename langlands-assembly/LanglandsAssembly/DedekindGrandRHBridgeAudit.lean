@@ -127,6 +127,21 @@ example :
       dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
   HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN
 
+/-- The selected family alignment exposes the chain followed by the RH arrow. -/
+example :
+    DedekindGrandRHRiemannReductionChain
+      cayleyStructuralIdentities
+      dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
+  HYPOTHESIZED_DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_CHAIN
+
+/-- A separate Dedekind/Riemann equivalence upgrades the selected chain. -/
+example
+    (R : DedekindRiemannEquivalence dedekindBridgeFamily) :
+    DedekindGrandRHRiemannFullEquivalenceChain
+      cayleyStructuralIdentities
+      dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
+  FULL_SELECTED_DEDEKIND_GRAND_RH_RIEMANN_EQUIVALENCE_CHAIN R
+
 /-- The complete chain is visible as three adjacent links and the composite. -/
 example :
     (DEDEKIND_RH dedekindBridgeFamily ↔
@@ -142,6 +157,24 @@ example :
     (DEDEKIND_RH dedekindBridgeFamily ↔
       GRAND_RH_PLUS dedekindBridgeLanglandsFamily) :=
   HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_COMPONENTS
+
+/-- The selected reduction components retain the final arrows as implications. -/
+example :
+    (DEDEKIND_RH dedekindBridgeFamily ↔
+      DedekindCayleyZeroLoss
+        cayleyStructuralIdentities dedekindBridgeFamily) ∧
+    (DedekindCayleyZeroLoss
+        cayleyStructuralIdentities dedekindBridgeFamily ↔
+      FamilyCayleyZeroLoss
+        cayleyStructuralIdentities dedekindBridgeLanglandsFamily) ∧
+    (FamilyCayleyZeroLoss
+        cayleyStructuralIdentities dedekindBridgeLanglandsFamily ↔
+      GRAND_RH_PLUS dedekindBridgeLanglandsFamily) ∧
+    (GRAND_RH_PLUS dedekindBridgeLanglandsFamily →
+      _root_.RiemannHypothesis) ∧
+    (DEDEKIND_RH dedekindBridgeFamily →
+      _root_.RiemannHypothesis) :=
+  HYPOTHESIZED_DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_COMPONENTS
 
 /-- The selected B-Tier package exposes the endpoint equivalence. -/
 example :
@@ -176,6 +209,9 @@ example :
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_COMPONENTS
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_CHAIN
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_COMPONENTS
+#print axioms LanglandsAssembly.Hypothesized.FULL_SELECTED_DEDEKIND_GRAND_RH_RIEMANN_EQUIVALENCE_CHAIN
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH
 
 end LanglandsAssembly
