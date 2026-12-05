@@ -147,7 +147,12 @@ theorem realTest_of_weakGradient
     intro x
     change ContDiff ℝ ∞ (fun y : Vec d => ψ (x+y) • z)
     exact (hψ.comp (contDiff_const.add contDiff_id)).smul contDiff_const
-  have h := hweak i φ ht
+  have hRaw := hweak i φ ht
+  have h : (∫ x : Vec d, ⟪g i x, φ x⟫_ℝ) =
+      -(∫ x : Vec d, ⟪v x, dx (euclidean d) φ i x⟫_ℝ) := by
+    change (∫ x : Vec d, ⟪g i x, φ x⟫_ℝ ∂(euclidean d).μ) =
+      -(∫ x : Vec d, ⟪v x, dx (euclidean d) φ i x⟫_ℝ ∂(euclidean d).μ)
+    exact hRaw
   have hgPair : (∫ x : Vec d, P (ψ x • G i x)) =
       ∫ x : Vec d, ⟪g i x, φ x⟫_ℝ := by
     apply integral_congr_ae
