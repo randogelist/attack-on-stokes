@@ -1,6 +1,7 @@
 import LanglandsAssembly.ATierCayleyAudit
 import LanglandsAssembly.ATierHXYAudit
 import LanglandsAssembly.Audit
+import LanglandsAssembly.GrandRHEquivalencesAudit
 import LanglandsAssembly.HypothesizedAudit
 
 /-!
@@ -14,6 +15,9 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   `ATierHXYAudit`.
 * `ATierCayley` records the exact Cayley RH-equivalence atlas without asserting
   any Cayley criterion.
+* `ATierGrandRHStructural` supplies the explicit A-Tier structural identity
+  hypothesis used by `GrandRHEquivalences` to prove the family all-slope,
+  cofinal-slope, Cayley-zero-loss, Cayley-saturation, and unit-energy atlases.
 * `HypothesizedObjects` contains the five explicit B-Tier native endpoint
   inhabitants used by the conditional `LANGLANDS_COMPLETION` assembly.
 * `GrandRHPlusPackage` supplies one selected abstract Langlands family together
