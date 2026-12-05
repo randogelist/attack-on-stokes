@@ -2,6 +2,7 @@ import LanglandsAssembly.GrandRHArithmeticSkeleton
 import LanglandsAssembly.GrandRHAxiomTransport
 import LanglandsAssembly.GrandRHFourierClosure
 import LanglandsAssembly.GrandRHNativeCircle
+import LanglandsAssembly.GrandRHNativeDensity
 
 set_option autoImplicit false
 noncomputable section
@@ -123,3 +124,29 @@ example (A : AutomorphicData) (C : CompletedData A)
 #print axioms LanglandsAssembly.GrandRHNativeCircle.GRAND_RH_COMPLETED_FROM_WEIGHTED_L2
 
 end LanglandsAssembly.GrandRHNativeCircle
+
+namespace LanglandsAssembly.GrandRHNativeDensity
+
+open GrandRHArithmeticSkeleton GrandRHAxiomTransport GrandRHFourierClosure GrandRHNativeCircle
+
+example (c : ℕ → ℂ) : CircleMoments c ↔ WeightedL2 c :=
+  circleMoments_iff_weightedL2_native c
+
+example (A : AutomorphicData) (C : CompletedData A)
+    (U : CompletedAutomorphicUniverse) (E : ExactCompletedCoverage C U)
+    (tail : ExponentialTail A) (obs : TaylorObstruction A) :
+    AutomorphicCircleMoments A → GRAND_RH_COMPLETED_ON U :=
+  GRAND_RH_COMPLETED_FROM_CIRCLE_MOMENTS A C U E tail obs
+
+#print axioms LanglandsAssembly.GrandRHNativeDensity.circleSeries_continuousOn
+#print axioms LanglandsAssembly.GrandRHNativeDensity.circleDensity_aemeasurable
+#print axioms LanglandsAssembly.GrandRHNativeDensity.harmonic_hasSum
+#print axioms LanglandsAssembly.GrandRHNativeDensity.densityCorrection_integral
+#print axioms LanglandsAssembly.GrandRHNativeDensity.densityExpansion_native
+#print axioms LanglandsAssembly.GrandRHNativeDensity.densityMoment_native
+#print axioms LanglandsAssembly.GrandRHNativeDensity.circleMomentWitness_native
+#print axioms LanglandsAssembly.GrandRHNativeDensity.circleMoments_iff_weightedL2_native
+#print axioms LanglandsAssembly.GrandRHNativeDensity.completedRH_iff_automorphicCircleMoments
+#print axioms LanglandsAssembly.GrandRHNativeDensity.GRAND_RH_COMPLETED_FROM_CIRCLE_MOMENTS
+
+end LanglandsAssembly.GrandRHNativeDensity
