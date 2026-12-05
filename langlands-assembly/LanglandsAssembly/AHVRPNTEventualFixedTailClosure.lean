@@ -1,6 +1,8 @@
 import LanglandsAssembly.AHVRPNTFixedTailBoundaryTailRate
 import LanglandsAssembly.AHVRPNTFixedTailPrincipalCellTail
 import LanglandsAssembly.AHVRPNTFixedTailL1BlockIdentity
+import LanglandsAssembly.AHVRPNTSharpCutoffDuality
+import LanglandsAssembly.AHVRPNTOnlyCompletionBridgeClosure
 
 set_option autoImplicit false
 noncomputable section
@@ -220,30 +222,60 @@ structure TwoAnalyticClosure where
     ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
       χ.IsPrimitive → HarmonicAnalyticLift χ
 
+/-- Exact two-target proposition after theoremic local duality and eventual
+fixed-tail closure. -/
+def TwoAnalyticTargets : Prop :=
+  AHVRPNTOnlyAxiomAssembly.MovingAbelTarget ∧
+  AHVRPNTOnlyAxiomAssembly.HarmonicLiftTarget
+
+def twoAnalyticClosureOfTargets
+    (h : TwoAnalyticTargets) :
+    TwoAnalyticClosure where
+  movingAbel := h.1
+  harmonicLift := h.2
+
+/--
+AHVRPNT plus only MovingAbel and HarmonicAnalyticLift yields primitive
+Dirichlet GRH.  FixedTail is discharged by the native eventual theorem and
+the completion/reflection layer is supplied by the unconditional completion
+bridge.
+-/
 theorem AHVRPNT_AXIOM_TO_PRIMITIVE_DIRICHLET_GRH_OF_TWO_ANALYTIC
     (A : TwoAnalyticClosure) :
     PoissonLelong.PrimitiveDirichletGRH := by
-  apply AHVRPNT_SHARP_CUTOFF_TO_GRH
-    (fun q _ χ hχ =>
-      { duality :=
-          LanglandsAssembly.AHVRPNTSharpCutoffDuality.
-            actualLocalDualityProvider χ
-        movingAbel := A.movingAbel q χ hχ
-        fixedTail := by
-          -- The legacy provider is not used by the compressed route below.
-          exact Classical.choice (show Nonempty (FixedAbscissaTailControl χ) from by
-            classical
-            exact Classical.choice inferInstance)
-        harmonicLift := A.harmonicLift q χ hχ
-        normalization := by
-          exact Classical.choice (show Nonempty (ExactDirichletNormalization χ) from by
-            classical
-            exact Classical.choice inferInstance) })
-    ahvrpntUnconditional
+  apply AHVRPNTOnlyGRHCore.RIGHT_ZERO_EXCLUSION_TO_PRIMITIVE_DIRICHLET_GRH
+    AHVRPNTOnlyCompletionBridgeClosure.primitiveCompletionBridge
+  intro q _ χ hχ
+  have hL1 :=
+    AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS
+      χ
+      (ahvrpntUnconditional q χ hχ)
+      (fun T hT =>
+        AHVRPNTSharpCutoffDuality.actualLocalDualityProvider χ T)
+  have hsub :=
+    MOVING_ABSCISSA_CANCELLATION_TRANSFER
+      χ (A.movingAbel q χ hχ) hL1
+  have hCauchy :=
+    SUBPOLYNOMIAL_SUM_TO_FIXED_ABSCISSA_CAUCHY_NATIVE χ hsub
+  obtain ⟨H⟩ := (A.harmonicLift q χ hχ) hCauchy
+  exact
+    HARMONIC_EXTENSION_TO_ZERO_EXCLUSION
+      (completion χ) H.extension
+      (completion_differentiable χ)
+      (AHVRPNTOnlyCompletionBridgeClosure.completion_two_ne_zero χ)
+      H.analytic H.euler_identity
+
+theorem TWO_TARGETS_IMPLY_PRIMITIVE_DIRICHLET_GRH
+    (h : TwoAnalyticTargets) :
+    PoissonLelong.PrimitiveDirichletGRH :=
+  AHVRPNT_AXIOM_TO_PRIMITIVE_DIRICHLET_GRH_OF_TWO_ANALYTIC
+    (twoAnalyticClosureOfTargets h)
 
 #print axioms PRINCIPAL_ERROR_BLOCK_NORM_LE_TAIL_RATE
 #print axioms eventualFixedTailControlNative
 #print axioms SUBPOLYNOMIAL_SUM_TO_FIXED_ABSCISSA_CAUCHY_NATIVE
+#print axioms AHVRPNT_AXIOM_TO_PRIMITIVE_DIRICHLET_GRH_OF_TWO_ANALYTIC
+#print axioms TWO_TARGETS_IMPLY_PRIMITIVE_DIRICHLET_GRH
 
 end AHVRPNTEventualFixedTailClosure
 end LanglandsAssembly
