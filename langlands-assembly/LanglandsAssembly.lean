@@ -31,6 +31,10 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   reduction through a minimal transport structure, and supplies stronger
   matching-real-part, literal-zero-cover, and finite positive-decomposition
   routes to the same equivalence.
+* `DedekindGrandRHFullChain` packages the complete adjacent equivalence chain
+  `DEDEKIND_RH ↔ DedekindCayleyZeroLoss ↔ FamilyCayleyZeroLoss ↔ GRAND_RH_PLUS`,
+  exposes every link simultaneously, and derives the endpoint equivalence by
+  composition rather than by a separate hidden shortcut.
 * `HypothesizedObjects` also contains the five explicit B-Tier native endpoint
   inhabitants used by the conditional `LANGLANDS_COMPLETION` assembly.
 * `GrandRHPlusPackage` supplies one selected abstract Langlands family together
