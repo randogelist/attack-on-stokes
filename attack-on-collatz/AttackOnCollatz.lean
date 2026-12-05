@@ -10,3 +10,4 @@ import AttackOnCollatz.FixedVarianceProvider
 import AttackOnCollatz.DyadicSieveTransfer
 import AttackOnCollatz.SieveEnergy
 import AttackOnCollatz.SieveCRT
+import AttackOnCollatz.SieveHarmonic

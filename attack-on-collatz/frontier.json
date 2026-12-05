@@ -32,7 +32,7 @@
       "FixedWindowVarianceRate"
     ],
     "arithmetic_normalization": "DERIVED_FROM_MASS_CONSERVATION_CANDIDATE",
-    "sieve_status": "ENERGY_AND_CRT_PROOF_CANDIDATES_HARMONIC_CUTOFF_OPEN",
+    "sieve_status": "ENERGY_CRT_HARMONIC_PROOF_CANDIDATES_SCALAR_CUTOFF_OPEN",
     "b_tier_reduced": [
       "BalancedCoalescenceEstimate",
       "FixedWindowVarianceRate"
@@ -46,8 +46,8 @@
     },
     {
       "id": "M2",
-      "target": "Native validate exact energy and CRT; construct harmonic lower bound and scalar cutoff",
-      "status": "SIEVE_ENERGY_CRT_SOURCE_CANDIDATES_HARMONIC_CUTOFF_OPEN"
+      "target": "Native validate exact energy, CRT and harmonic denominator; construct scalar cutoff",
+      "status": "SIEVE_FINITE_PROOF_CANDIDATES_SCALAR_CUTOFF_OPEN"
     },
     {
       "id": "M3",
@@ -56,7 +56,7 @@
     }
   ],
   "evidence": {
-    "source": "PREPARED_SIEVE_CRT_NOT_COMPILED",
+    "source": "PREPARED_SIEVE_HARMONIC_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -105,9 +105,10 @@
     "AttackOnCollatz.FiniteSquareSieve",
     "AttackOnCollatz.DyadicSieveTransfer",
     "AttackOnCollatz.SieveEnergy",
-    "AttackOnCollatz.SieveCRT"
+    "AttackOnCollatz.SieveCRT",
+    "AttackOnCollatz.SieveHarmonic"
   ],
   "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_frontier_reduced",
   "additional_native_target": "+AttackOnCollatz.DyadicSieveTransfer:leanArts",
-  "sieve_native_target": "+AttackOnCollatz.SieveCRT:leanArts"
+  "sieve_native_target": "+AttackOnCollatz.SieveHarmonic:leanArts"
 }
