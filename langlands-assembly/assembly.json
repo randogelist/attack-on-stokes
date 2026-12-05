@@ -1,0 +1,25 @@
+{
+  "schema": "langlands-assembly-hypothesis-batch-v1",
+  "branch": "langlands-angle",
+  "package": "langlands-assembly",
+  "target": "LanglandsAssembly",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "status": "PREPARED_SOURCE_ONLY",
+  "assistant_local_lean_execution": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "endpoints": [
+    "LanglandsAssembly.QQRHIdentification",
+    "LanglandsAssembly.HVRBernsteinGrowth",
+    "LanglandsAssembly.HVRPositiveResolvent",
+    "LanglandsAssembly.PrincipalAHVR",
+    "LanglandsAssembly.PrincipalAHVRPNT"
+  ],
+  "batch": "LanglandsAssembly.NativeEndpointBatch",
+  "standing_hypothesis": "LanglandsAssembly.StandingNativeHypotheses",
+  "open_lift": "LanglandsAssembly.NativeToLanglandsLift",
+  "conditional_root": "LanglandsAssembly.QQRH_HVR_AHVR_AHVRPNT_TO_LANGLANDS_COMPLETION",
+  "completion": "LanglandsAssembly.LANGLANDS_COMPLETION",
+  "grand_rh_consequence": "LanglandsAssembly.LANGLANDS_COMPLETION_TO_GRAND_RH_PLUS"
+}
