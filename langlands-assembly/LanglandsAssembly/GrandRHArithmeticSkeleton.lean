@@ -175,7 +175,7 @@ theorem subexponential_transfer {x y : ℕ → ℂ}
     ‖x k‖ = ‖(x k - y k) + y k‖ := by rw [sub_add_cancel]
     _ ≤ ‖x k - y k‖ + ‖y k‖ := norm_add_le _ _
     _ ≤ B + C * b ^ k := add_le_add (hxy k) (hc k)
-    _ ≤ B * b ^ k + C * b ^ k := add_le_add_right hBmul _
+    _ ≤ B * b ^ k + C * b ^ k := add_le_add hBmul le_rfl
     _ = (B + C) * b ^ k := by ring
 
 theorem subexponential_iff_of_boundedDifference {x y : ℕ → ℂ}
