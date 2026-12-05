@@ -45,6 +45,36 @@ scalar implication. It may be investigated as an additional hypothesis.
 Use the parent repository's [agent contract](../AGENTS.md) and
 [CI workflow](../CI_WORKFLOW.md). The observed provider revision is
 `286f544daf68c3dbb0aba5f3493f105d92157d78`; no provider-pin adoption is made.
-No Lean package, worker assignment, CI request, compilation, or kernel audit
-has been created. The scalar implication is a formalization candidate only.
+The Lean package is prepared at the pinned foundation below. No worker
+assignment, CI request, compilation, or kernel audit has been performed.
+The scalar implication is a formalization candidate only.
 Do not promote this conditional skeleton to an unconditional counterexample.
+
+## Formal receiving spine (prepared, not compiled)
+
+Package: `attack-on-ym` · module/target: `AttackOnYM`.
+Lean: `4.33.0`; Mathlib: `db584cd6d46c92f209a44c0f1c829460d327499d`.
+The local dependency on PriorityBase/CanonicalIdentities reuses the literal
+native NSE_B statement and its canonical Galerkin definitions. Dependency
+resolution and type checking await an explicitly assigned native E worker.
+
+- [NSEObstruction.lean](AttackOnYM/NSEObstruction.lean): literal
+  `NSE_B_T3`, fixed obstructed datum and canonical squared-enstrophy action.
+- [Axioms.lean](AttackOnYM/Axioms.lean): the sole newly declared research axiom,
+  `AttackOnYM.AX_NSE_B_T3_OBSTRUCTION : ¬ NSE_B_T3`. This is the expressly
+  selected hypothesis, not a verified counterexample.
+- [YMInterface.lean](AttackOnYM/YMInterface.lean): actual typed Hilbert transfer,
+  equilibrium probability and indicator-correlation interface. AX02 is an
+  explicit receiving parameter, not an asserted existence theorem.
+- [GPTransfer.lean](AttackOnYM/GPTransfer.lean): AX03 event/scale admission,
+  B05 escape readout, O01 conditional quantum persistence and scalar lemmas.
+- [AttackOnYM.lean](AttackOnYM.lean): the conditional capstone, both with
+  the NSE obstruction supplied as a binder and with the declared axiom.
+
+Physical continuum identification is still a separate obligation. The
+abstract GP observable record does not establish that its entries coincide
+with the actual renormalized gauge curvature. B01 and B05 are explicitly
+unformalized analytic providers; O01 is the open physical estimate.
+The capstone concludes absence of a positive spectral gap for the supplied
+physical realization, not nonexistence of all gapped Yang–Mills theories.
+No file in the parent research spine imports the new axiom by this setup.

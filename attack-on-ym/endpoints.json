@@ -15,28 +15,64 @@
     "mode": "SOFT_CONDITIONAL_CANDIDATE",
     "compiled": false,
     "worker": null,
-    "certified": false
+    "certified": false,
+    "package": "attack-on-ym",
+    "target": "AttackOnYM",
+    "module_target": "+AttackOnYM:leanArts",
+    "source": "AttackOnYM.lean",
+    "capstone": "AttackOnYM.NSE_YM_QUANTITATIVE_GAP_COLLAPSE",
+    "binder_capstone": "AttackOnYM.NSE_YM_QUANTITATIVE_GAP_COLLAPSE_of_obstruction",
+    "source_status": "PREPARED_NOT_COMPILED",
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "native_dependency": "../PriorityBase/CanonicalIdentities",
+    "custom_axioms": [
+      {
+        "name": "AttackOnYM.AX_NSE_B_T3_OBSTRUCTION",
+        "type": "¬ AttackOnYM.NSE_B_T3",
+        "classification": "USER_SELECTED_RESEARCH_HYPOTHESIS"
+      }
+    ],
+    "explicit_providers": [
+      "physical YMTransfer and YMMarkovInterface",
+      "NSE_FOURIERMAN_DIVERGENCE_PROVIDER",
+      "GPEventAdmission including physical observable identification",
+      "EscapeReadout",
+      "QuadraticPersistence"
+    ],
+    "dependency_resolution": "UNVERIFIED"
   },
   "endpoints": [
     {
       "id": "AX01",
       "name": "NSE_B_T3_OBSTRUCTION",
-      "status": "HYPOTHESIS",
-      "dependencies": []
+      "status": "DECLARED_RESEARCH_AXIOM_UNCOMPILED",
+      "dependencies": [],
+      "declaration": "AttackOnYM.AX_NSE_B_T3_OBSTRUCTION",
+      "source": "AttackOnYM/Axioms.lean",
+      "literal_predicate": "MethbokeAddon.EhrenfestObstruction.NSE_B",
+      "quantifier": "not (forall positive viscosities, NSE_B)"
     },
     {
       "id": "AX02",
       "name": "YM_PHYSICAL_MARKOV_REALIZATION",
-      "status": "OPEN_PHYSICAL_INTERFACE",
-      "dependencies": []
+      "status": "TYPED_RECEIVING_INTERFACE_PHYSICAL_PROVIDER_OPEN",
+      "dependencies": [],
+      "source": "AttackOnYM/YMInterface.lean",
+      "declarations": [
+        "AttackOnYM.YMTransfer",
+        "AttackOnYM.YMMarkovInterface"
+      ]
     },
     {
       "id": "AX03",
       "name": "YM_GP_OBSERVABLE_ADMISSION",
-      "status": "OPEN_PHYSICAL_INTERFACE",
+      "status": "TYPED_RECEIVING_INTERFACE_PHYSICAL_PROVIDER_OPEN",
       "dependencies": [
         "AX02"
-      ]
+      ],
+      "source": "AttackOnYM/GPTransfer.lean",
+      "declaration": "AttackOnYM.GPEventAdmission"
     },
     {
       "id": "B01",
@@ -45,7 +81,10 @@
       "dependencies": [
         "AX01",
         "standard NSE continuation and Galerkin convergence"
-      ]
+      ],
+      "formal_status": "EXPLICIT_ANALYTICAL_PROVIDER_NOT_YET_PROVED_IN_LEAN",
+      "declaration": "AttackOnYM.NSE_FOURIERMAN_DIVERGENCE_PROVIDER",
+      "source": "AttackOnYM/NSEObstruction.lean"
     },
     {
       "id": "B02",
@@ -79,7 +118,9 @@
         "B04",
         "AX02",
         "AX03"
-      ]
+      ],
+      "source": "AttackOnYM/GPTransfer.lean",
+      "declaration": "AttackOnYM.GPEventAdmission.QuadraticPersistence"
     },
     {
       "id": "O01a",
@@ -98,7 +139,10 @@
       "dependencies": [
         "AX02",
         "AX03"
-      ]
+      ],
+      "formal_status": "EXPLICIT_ANALYTICAL_PROVIDER_NOT_YET_PROVED_IN_LEAN",
+      "declaration": "AttackOnYM.GPEventAdmission.EscapeReadout",
+      "source": "AttackOnYM/GPTransfer.lean"
     },
     {
       "id": "B06",
@@ -106,18 +150,28 @@
       "status": "ON_PAPER_CONDITIONAL",
       "dependencies": [
         "AX02"
-      ]
+      ],
+      "formal_status": "INDICATOR_IDENTITY_EXPLICIT_AX02_FIELD; CORRELATION_BOUND_PROOF_PREPARED_NOT_COMPILED",
+      "declaration": "AttackOnYM.YMMarkovInterface.gap_le_conductance",
+      "source": "AttackOnYM/YMInterface.lean"
     },
     {
       "id": "B07",
       "name": "NSE_YM_QUANTITATIVE_GAP_COLLAPSE",
       "status": "ON_PAPER_CONDITIONAL",
       "dependencies": [
+        "AX01",
+        "AX02",
+        "AX03",
+        "B01",
         "B04",
         "B05",
         "B06",
         "O01"
-      ]
+      ],
+      "formal_status": "CONDITIONAL_SOURCE_PREPARED_NOT_COMPILED",
+      "declaration": "AttackOnYM.NSE_YM_QUANTITATIVE_GAP_COLLAPSE",
+      "source": "AttackOnYM.lean"
     },
     {
       "id": "B08",
@@ -160,6 +214,8 @@
     "AX01 is not an established NSE counterexample",
     "No proof of physical GP persistence or continuum realization",
     "No unconditional Yang–Mills conclusion",
-    "No Lean verification"
+    "No Lean verification",
+    "No evidence of actual continuum physical realization, formal dependency resolution, compilation, or axiom audit",
+    "No other research axiom introduced in the new source; inherited dependencies not audited."
   ]
 }
