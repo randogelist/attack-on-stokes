@@ -34,14 +34,27 @@ example
       DedekindGrandRHCayleyBridge A K F :=
   GRAND_RH_PLUS_IFF_DEDEKIND_RH_iff_cayleyBridge A K F
 
-/-- A matching-real-part zero cover is sufficient for the equivalence. -/
+/-- Transport and embedding assemble all three adjacent equivalences. -/
 example
+    (A : IdentityPackage)
+    (K : DedekindFamily)
+    (F : LanglandsFamily)
+    (T : DedekindCayleyTransport A K F)
+    (E : DedekindSubfamilyEmbedding K F) :
+    DedekindGrandRHFullEquivalenceChain A K F :=
+  FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_TRANSPORT_AND_EMBEDDING
+    A T E
+
+/-- A matching-real-part zero cover is sufficient for the full chain. -/
+example
+    (A : IdentityPackage)
     (K : DedekindFamily)
     (F : LanglandsFamily)
     (C : DedekindRealPartZeroCover K F)
     (E : DedekindSubfamilyEmbedding K F) :
-    GRAND_RH_PLUS F ↔ DEDEKIND_RH K :=
-  GRAND_RH_PLUS_IFF_DEDEKIND_RH_OF_REAL_PART_ZERO_COVER C E
+    DedekindGrandRHFullEquivalenceChain A K F :=
+  FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_REAL_PART_ZERO_COVER
+    A C E
 
 /-- A finite positive Dedekind defect decomposition is independently sufficient. -/
 example
@@ -50,8 +63,9 @@ example
     (F : LanglandsFamily)
     (R : FinitePositiveDedekindCayleyDecomposition A K F)
     (E : DedekindSubfamilyEmbedding K F) :
-    GRAND_RH_PLUS F ↔ DEDEKIND_RH K :=
-  GRAND_RH_PLUS_IFF_DEDEKIND_RH_OF_FINITE_POSITIVE_DECOMPOSITION A R E
+    DedekindGrandRHFullEquivalenceChain A K F :=
+  FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_FINITE_DECOMPOSITION
+    A R E
 
 /-- The registered Dedekind endpoint is available on the bridge family. -/
 example : DEDEKIND_RH dedekindBridgeFamily :=
@@ -68,7 +82,30 @@ example :
       dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
   HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE
 
-/-- The selected B-Tier package exposes the full equivalence. -/
+/-- The selected package exposes the complete four-node chain. -/
+example :
+    DedekindGrandRHFullEquivalenceChain
+      ATierGrandRHStructural.identities
+      dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
+  HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN
+
+/-- The complete chain is visible as three adjacent links and the composite. -/
+example :
+    (DEDEKIND_RH dedekindBridgeFamily ↔
+      DedekindCayleyZeroLoss
+        ATierGrandRHStructural.identities dedekindBridgeFamily) ∧
+    (DedekindCayleyZeroLoss
+        ATierGrandRHStructural.identities dedekindBridgeFamily ↔
+      FamilyCayleyZeroLoss
+        ATierGrandRHStructural.identities dedekindBridgeLanglandsFamily) ∧
+    (FamilyCayleyZeroLoss
+        ATierGrandRHStructural.identities dedekindBridgeLanglandsFamily ↔
+      GRAND_RH_PLUS dedekindBridgeLanglandsFamily) ∧
+    (DEDEKIND_RH dedekindBridgeFamily ↔
+      GRAND_RH_PLUS dedekindBridgeLanglandsFamily) :=
+  HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_COMPONENTS
+
+/-- The selected B-Tier package exposes the endpoint equivalence. -/
 example :
     GRAND_RH_PLUS dedekindBridgeLanglandsFamily ↔
       DEDEKIND_RH dedekindBridgeFamily :=
@@ -84,9 +121,16 @@ example :
 #print axioms LanglandsAssembly.GRAND_RH_PLUS_IFF_DEDEKIND_RH_OF_CAYLEY_TRANSPORT
 #print axioms LanglandsAssembly.GRAND_RH_PLUS_IFF_DEDEKIND_RH_OF_REAL_PART_ZERO_COVER
 #print axioms LanglandsAssembly.GRAND_RH_PLUS_IFF_DEDEKIND_RH_OF_FINITE_POSITIVE_DECOMPOSITION
+#print axioms LanglandsAssembly.FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_CAYLEY_BRIDGE
+#print axioms LanglandsAssembly.FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_TRANSPORT_AND_EMBEDDING
+#print axioms LanglandsAssembly.FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_REAL_PART_ZERO_COVER
+#print axioms LanglandsAssembly.FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_FINITE_DECOMPOSITION
+#print axioms LanglandsAssembly.DedekindGrandRHFullEquivalenceChain.dedekindRH_iff_grandRHPlus
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_RH
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_ENDPOINT_TO_GRAND_RH_PLUS
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_COMPONENTS
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH
 
 end LanglandsAssembly
