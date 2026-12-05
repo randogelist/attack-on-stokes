@@ -1,5 +1,5 @@
+import LanglandsAssembly.ATierableAxiomEndpoints
 import LanglandsAssembly.Assembly
-import LanglandsAssembly.DedekindGrandRHBridge
 import LanglandsAssembly.EndpointConnections
 
 set_option autoImplicit false
@@ -11,48 +11,54 @@ namespace Hypothesized
 /-!
 # Hypothesized endpoint objects
 
-The first five declarations are deliberate hypotheses whose result types match
-the five native endpoint contracts exported by `NativeEndpoints`. They are not
-proofs of those endpoints and remain visible in every axiom audit.
+The project input endpoints are now copied and classified in
+`ATierableAxiomEndpoints`.  This module preserves the historical public names
+while sourcing them from that explicit registry.
 
-The historical Cayley structural input is registered through the exact named
-`CayleyAxiomEndpointPackage`. This is the same A-Tier adapter previously exposed
-as `ATierGrandRHStructural.identities`, now carried in the common endpoint
-registry like the other admitted theorem packages.
-
-`dedekindRHEndpointPackage` registers one selected abstract Dedekind family and
-an inhabitant of the exact `DEDEKIND_RH` endpoint published by
-`DedekindGrandRHBridge`. It is an explicit hypothesis, not a proof of Dedekind
-RH for every possible family.
-
-`grandRHPlusPackage` is a separate selected-family hypothesis for the frozen
-`GRAND_RH_PLUS` endpoint. It deliberately does not assert `GRAND_RH_PLUS F` for
-every arbitrary `LanglandsFamily`.
-
-The specialization and principal-compatibility declarations are the two
-explicit conditional bridges used to connect the selected GrandRH-plus family
-to the Riemann, HVR, H_XY, AHVR, AHVRPNT, QQRH, and Cayley endpoint layers.
+The A-Tierable registry contains QQRH, both HVR endpoints, principal AHVR,
+principal AHVRPNT, H_XY, the Cayley closure and structural packages, and the
+selected-family Dedekind-RH endpoint.  It deliberately excludes
+`GRAND_RH_PLUS`, which remains a separate B-Tier target hypothesis only for the
+older top-down connection package.
 -/
 
-axiom qqrhIdentification : QQRHIdentification
+open ATierableAxiomEndpoints
 
-axiom hvrBernsteinGrowth : HVRBernsteinGrowth
+/-- Backward-compatible names for the copied A-Tierable endpoint axioms. -/
+abbrev qqrhIdentification : QQRHIdentification :=
+  ATierableAxiomEndpoints.qqrhEndpoint
 
-axiom hvrPositiveResolvent : HVRPositiveResolvent
+abbrev hvrBernsteinGrowth : HVRBernsteinGrowth :=
+  ATierableAxiomEndpoints.hvrBernsteinEndpoint
 
-axiom principalAHVR : PrincipalAHVR
+abbrev hvrPositiveResolvent : HVRPositiveResolvent :=
+  ATierableAxiomEndpoints.hvrResolventEndpoint
 
-axiom principalAHVRPNT : PrincipalAHVRPNT
+abbrev principalAHVR : PrincipalAHVR :=
+  ATierableAxiomEndpoints.principalAHVREndpoint
 
-/-- The five hypothesized endpoints assembled into the compiler-facing batch. -/
+abbrev principalAHVRPNT : PrincipalAHVRPNT :=
+  ATierableAxiomEndpoints.principalAHVRPNTEndpoint
+
+/-- The copied A-Tierable batch, excluding the GrandRH-plus target. -/
+abbrev aTierableAxiomEndpointBatch :
+    ATierableAxiomEndpoints.AxiomEndpointBatch :=
+  ATierableAxiomEndpoints.endpointBatch
+
+/-- Public witness for the complete copied A-Tierable axiom layer. -/
+theorem HYPOTHESIZED_A_TIERABLE_AXIOM_ENDPOINTS :
+    Nonempty ATierableAxiomEndpoints.AxiomEndpointBatch :=
+  ATierableAxiomEndpoints.A_TIERABLE_AXIOM_ENDPOINT_BATCH
+
+/-- The five historical native endpoints assembled into their existing batch. -/
 def nativeEndpointBatch : NativeEndpointBatch where
-  qqrh := qqrhIdentification
-  hvrBernstein := hvrBernsteinGrowth
-  hvrResolvent := hvrPositiveResolvent
-  principalAHVR := principalAHVR
-  principalAHVRPNT := principalAHVRPNT
+  qqrh := aTierableAxiomEndpointBatch.qqrh
+  hvrBernstein := aTierableAxiomEndpointBatch.hvrBernstein
+  hvrResolvent := aTierableAxiomEndpointBatch.hvrResolvent
+  principalAHVR := aTierableAxiomEndpointBatch.principalAHVR
+  principalAHVRPNT := aTierableAxiomEndpointBatch.principalAHVRPNT
 
-/-- Public proposition-level witness that the hypothesized batch is available. -/
+/-- Public proposition-level witness that the historical native batch is available. -/
 theorem HYPOTHESIZED_NATIVE_ENDPOINT_BATCH :
     Nonempty NativeEndpointBatch :=
   ⟨nativeEndpointBatch⟩
@@ -61,17 +67,37 @@ theorem HYPOTHESIZED_NATIVE_ENDPOINT_BATCH :
 instance standingNativeHypotheses : StandingNativeHypotheses where
   batch := nativeEndpointBatch
 
-/-- The exact named Cayley A-Tier axiom package admitted by this assembly. -/
+/-- The exact copied H_XY theorem package. -/
+abbrev hxyAxiomEndpointPackage :
+    ATierableAxiomEndpoints.HXYEndpointPackage :=
+  aTierableAxiomEndpointBatch.hxy
+
+/-- Public witness for the copied H_XY endpoint. -/
+theorem HYPOTHESIZED_HXY_ENDPOINT :
+    Nonempty ATierableAxiomEndpoints.HXYEndpointPackage :=
+  ⟨hxyAxiomEndpointPackage⟩
+
+/-- The exact copied Cayley RH-equivalence closure package. -/
+abbrev cayleyClosureAxiomEndpointPackage :
+    ATierableAxiomEndpoints.CayleyClosureEndpointPackage :=
+  aTierableAxiomEndpointBatch.cayleyClosure
+
+/-- The exact named Cayley structural package admitted by this assembly. -/
 abbrev cayleyAxiomEndpointPackage :
     ATierGrandRHStructural.CayleyAxiomEndpointPackage :=
-  ATierGrandRHStructural.cayleyAxiomEndpointPackage
+  aTierableAxiomEndpointBatch.cayleyStructural
 
 /-- The structural identities projected from the registered Cayley package. -/
 abbrev cayleyStructuralIdentities :
     ATierGrandRHStructural.IdentityPackage :=
   cayleyAxiomEndpointPackage.endpoint
 
-/-- Public witness for the selected Cayley axiom package. -/
+/-- Public witness for the selected Cayley closure package. -/
+theorem HYPOTHESIZED_CAYLEY_CLOSURE_PACKAGE :
+    Nonempty ATierableAxiomEndpoints.CayleyClosureEndpointPackage :=
+  ⟨cayleyClosureAxiomEndpointPackage⟩
+
+/-- Public witness for the selected Cayley structural package. -/
 theorem HYPOTHESIZED_CAYLEY_STRUCTURAL_PACKAGE :
     Nonempty ATierGrandRHStructural.CayleyAxiomEndpointPackage :=
   ⟨cayleyAxiomEndpointPackage⟩
@@ -81,36 +107,35 @@ theorem HYPOTHESIZED_CAYLEY_STRUCTURAL_IDENTITIES :
     Nonempty ATierGrandRHStructural.IdentityPackage :=
   ⟨cayleyStructuralIdentities⟩
 
-/-- One selected abstract Dedekind family together with its RH endpoint. -/
-structure DedekindRHEndpointPackage where
-  family : DedekindFamily
-  endpoint : DEDEKIND_RH family
+/-- Backward-compatible name for the selected Dedekind-RH package. -/
+abbrev DedekindRHEndpointPackage :=
+  ATierableAxiomEndpoints.DedekindRHAxiomEndpointPackage
 
-/-- Explicit endpoint hypothesis for the selected Dedekind family. -/
-axiom dedekindRHEndpointPackage : DedekindRHEndpointPackage
+abbrev dedekindRHEndpointPackage : DedekindRHEndpointPackage :=
+  aTierableAxiomEndpointBatch.dedekindRH
 
 /-- The selected Dedekind family carried by the endpoint hypothesis. -/
 abbrev dedekindRHEndpointFamily : DedekindFamily :=
   dedekindRHEndpointPackage.family
 
-/-- Public Dedekind-RH endpoint backed exactly by the visible package axiom. -/
+/-- Public Dedekind-RH endpoint backed exactly by the copied axiom package. -/
 theorem HYPOTHESIZED_DEDEKIND_RH :
     DEDEKIND_RH dedekindRHEndpointFamily :=
   dedekindRHEndpointPackage.endpoint
 
-/-- One selected abstract Langlands family together with the frozen endpoint. -/
+/-- One selected abstract Langlands family together with the frozen target. -/
 structure GrandRHPlusPackage where
   family : LanglandsFamily
   endpoint : GRAND_RH_PLUS family
 
-/-- Explicit B-Tier hypothesis supplying one selected family and GrandRH-plus. -/
+/-- Separate B-Tier hypothesis supplying one selected family and GrandRH-plus. -/
 axiom grandRHPlusPackage : GrandRHPlusPackage
 
 /-- The selected family carried by the explicit GrandRH-plus hypothesis. -/
 abbrev grandRHPlusFamily : LanglandsFamily :=
   grandRHPlusPackage.family
 
-/-- Public endpoint theorem backed exactly by `grandRHPlusPackage`. -/
+/-- Public target theorem backed exactly by `grandRHPlusPackage`. -/
 theorem HYPOTHESIZED_GRAND_RH_PLUS :
     GRAND_RH_PLUS grandRHPlusFamily :=
   grandRHPlusPackage.endpoint
@@ -123,42 +148,51 @@ axiom grandRHPlusRiemannSpecialization :
 axiom principalEndpointCompatibility :
   PrincipalEndpointCompatibility nativeEndpointBatch grandRHPlusFamily
 
-/-- The native five and selected-family GrandRH-plus in one compiler-facing object. -/
+/-- The historical native five and selected-family GrandRH-plus target. -/
 structure NativeGrandRHPlusBatch where
   native : NativeEndpointBatch
   family : LanglandsFamily
   grandRHPlus : GRAND_RH_PLUS family
 
-/-- Concrete hypothesis-backed aggregate for subsequent conditional closure work. -/
+/-- Concrete target-backed aggregate for the older top-down closure. -/
 def nativeGrandRHPlusBatch : NativeGrandRHPlusBatch where
   native := nativeEndpointBatch
   family := grandRHPlusFamily
   grandRHPlus := HYPOTHESIZED_GRAND_RH_PLUS
 
-/-- Public proposition-level witness for the complete hypothesis aggregate. -/
+/-- Public proposition-level witness for that target-backed aggregate. -/
 theorem HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS :
     Nonempty NativeGrandRHPlusBatch :=
   ⟨nativeGrandRHPlusBatch⟩
 
-/-- All registered axiom endpoints in one visible compiler-facing object. -/
+/--
+All copied A-Tierable inputs together with the separately marked GrandRH-plus
+target.  The nested `aTierable` field keeps the evidence boundary explicit.
+-/
 structure RegisteredAxiomEndpointBatch where
+  aTierable : ATierableAxiomEndpoints.AxiomEndpointBatch
   native : NativeEndpointBatch
+  hxy : ATierableAxiomEndpoints.HXYEndpointPackage
+  cayleyClosure : ATierableAxiomEndpoints.CayleyClosureEndpointPackage
   cayley : ATierGrandRHStructural.CayleyAxiomEndpointPackage
   langlandsFamily : LanglandsFamily
   grandRHPlus : GRAND_RH_PLUS langlandsFamily
   dedekindFamily : DedekindFamily
   dedekindRH : DEDEKIND_RH dedekindFamily
 
-/-- Complete currently registered axiom-endpoint batch. -/
+/-- Complete currently registered input-and-target axiom object. -/
 def registeredAxiomEndpointBatch : RegisteredAxiomEndpointBatch where
+  aTierable := aTierableAxiomEndpointBatch
   native := nativeEndpointBatch
+  hxy := hxyAxiomEndpointPackage
+  cayleyClosure := cayleyClosureAxiomEndpointPackage
   cayley := cayleyAxiomEndpointPackage
   langlandsFamily := grandRHPlusFamily
   grandRHPlus := HYPOTHESIZED_GRAND_RH_PLUS
   dedekindFamily := dedekindRHEndpointFamily
   dedekindRH := HYPOTHESIZED_DEDEKIND_RH
 
-/-- Public witness for the complete registered axiom-endpoint batch. -/
+/-- Public witness for the complete registered input-and-target object. -/
 theorem HYPOTHESIZED_REGISTERED_AXIOM_ENDPOINTS :
     Nonempty RegisteredAxiomEndpointBatch :=
   ⟨registeredAxiomEndpointBatch⟩
